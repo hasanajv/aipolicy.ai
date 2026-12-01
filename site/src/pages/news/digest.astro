@@ -1,0 +1,20 @@
+---
+// The daily top AI stories by day (no AI; api/src/news/digest.ts, docs/NEWS-DIGEST.md): every approved day, newest
+// first; ?day=YYYY-MM-DD shows one day. Approved days and items only (GET /v1/news/digests, /v1/news/digest).
+// Wording: content/news/news-publications.json (DRAFT).
+import NewsLayout from '../../layouts/NewsLayout.astro';
+import { DigestArchive } from '../../components/news/NewsDigest.jsx';
+import U from '../../content/news/ui.json';
+import X from '../../content/news/news-publications.json';
+---
+<NewsLayout title={`${X.digest.archiveTitle} — ${U.name}`} description={X.digest.archiveIntro} active="digest" compact npxExact={false}>
+  <div class="np-wrap np-wrap--narrow">
+    <header class="np-pagehead">
+      <p class="np-kicker">{U.name}</p>
+      <h1 class="np-pagehead__title">{X.digest.archiveTitle}</h1>
+      <p class="np-pagehead__dek">{X.digest.archiveIntro}</p>
+    </header>
+    <DigestArchive client:load />
+    <p class="np-note" style="margin-top:28px">{X.digest.method}</p>
+  </div>
+</NewsLayout>

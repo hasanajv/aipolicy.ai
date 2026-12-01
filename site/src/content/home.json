@@ -1,5 +1,5 @@
 {
-  "_status": "Mostly APPROVED wording. DRAFT (WP3.4, 30 Nov 2026), listed in docs/WORDING-PACK-5-ARMS.md: page.hero.stats[1] (4 → 5 arms), page.arms.title, page.arms.flow and workCycle (the five arms). page.arms.servicesFlow keeps the approved four-arm sentence for the Services page until its own rewrite is approved.",
+  "_status": "Mostly APPROVED wording. DRAFT (owner requests of 1 Dec 2026, docs/WORDING-PACK-HOME-2.md, not published before approval): page.hero (intro, primary, secondary, arms, armsLabel, stats), page.arms (eyebrow, title, flow, more), workCycle (the four arms), page.sectors.intro (new). Removed on 1 Dec 2026 with the Home \"The Problem\" and \"Alignment\" sections (owner request; docs/WORDING-PACK-HOME-2.md §11): page.alignment and page.problem.title. page.problem's other keys and `cases` stay: the app's AI Bias tab (AppBias.jsx) shows them. page.arms and workCycle stay for the app home (AppHome.jsx) and Services; the website home shows the architecture (content/architecture.json) instead. Earlier DRAFT (WP3.4, docs/WORDING-PACK-5-ARMS.md) superseded by the four arms. Removed on 1 Dec 2026 (old four-arm structure, no longer shown anywhere): the top-level `arms` list (Bias Registry, Research, Intelligence Hub, Advisory) and page.arms.servicesFlow; the Services page has its own text in content/services.json.",
   "cases": [
     {
       "place": "United States · 2022–2023",
@@ -88,52 +88,6 @@
       "teaser": "A ProPublica investigation found the COMPAS recidivism algorithm — used in US pre-trial and sentencing decisions — wrongly labelled Black defendants as future criminals at almost twice the rate of white defendants. The developer disputes the analysis.",
       "detail": "ProPublica analysed the risk scores of more than 7,000 people arrested in Broward County, Florida. The developer, Northpointe, disputed the analysis, saying the tool is equally fair to Black and white defendants. In 2016 the Wisconsin Supreme Court held that considering a COMPAS assessment at sentencing does not violate due process if used properly, with stated limitations and cautions.",
       "source": "ProPublica, \"Machine Bias\" and technical response (2016); Wisconsin Supreme Court, 2016 WI 68"
-    }
-  ],
-  "arms": [
-    {
-      "num": "01",
-      "name": "Bias Registry",
-      "desc": "Anonymous reporting of AI bias from real life — collected, verified and analysed, with optional confidential support. The public dataset is in development.",
-      "href": "/registry/",
-      "highlights": [
-        "Anonymous by default, no account required",
-        "Independent expert verification before publication",
-        "Optional routing to legal & advocacy support (in development)"
-      ]
-    },
-    {
-      "num": "02",
-      "name": "Research",
-      "desc": "Experiments with respondents, research built for peer review, commissioned studies and policy briefs — a programme in development.",
-      "href": "/research/",
-      "highlights": [
-        "Studies designed for FAccT / AIES submission",
-        "Mandated research for regulators & ministries",
-        "Monthly State of AI Bias briefing (planned)"
-      ]
-    },
-    {
-      "num": "03",
-      "name": "Intelligence Hub",
-      "desc": "A searchable repository of AI law, enforcement and standards, built to cover 110+ jurisdictions, and a register of algorithms declared by public bodies. Living databases, updated monthly.",
-      "href": "/intelligence-hub/",
-      "highlights": [
-        "Standards mapping — AI Act ↔ ISO 42001 ↔ NIST",
-        "Entries sourced and dated as each is published",
-        "Regulatory alerts (in build) and Ask aipolicy: research assistant (in build)"
-      ]
-    },
-    {
-      "num": "04",
-      "name": "Advisory",
-      "desc": "Independent AI bias audits, conformity assessment and mandated research, drawing on what the other three arms publish.",
-      "href": "/advisory/",
-      "highlights": [
-        "Pre- and post-deployment fairness audits",
-        "EU AI Act & global conformity assessments",
-        "Expert-witness reports for courts & regulators"
-      ]
     }
   ],
   "sectors": [
@@ -298,27 +252,19 @@
     },
     {
       "num": "3",
-      "name": "Analysis",
-      "desc": "Comparisons, trends, country profiles and governance indicators, counted from published records.",
-      "href": "/analysis/",
+      "name": "Research & Analysis",
+      "desc": "Comparisons, trends and country profiles counted from published records; Ask aipolicy (in build, for paying subscribers) and studies built for peer review.",
+      "href": "/research/",
       "color": "#7A5C3E",
-      "role": "Comparisons and trends"
+      "role": "Analysis and studies"
     },
     {
       "num": "4",
-      "name": "Research",
-      "desc": "Ask aipolicy (in build, for paying subscribers), the Research Lab and studies built for peer review.",
-      "href": "/research/",
-      "color": "#4A4F5C",
-      "role": "Ask aipolicy and studies"
-    },
-    {
-      "num": "5",
       "name": "News & Publications",
-      "desc": "Daily AI policy news, aipolicy Monthly, and reports and briefs.",
-      "href": "/publications/",
+      "desc": "Daily AI policy news, aipolicy monthly, and reports and briefs.",
+      "href": "/news/",
       "color": "#B23B2E",
-      "role": "News, Monthly, reports"
+      "role": "News, monthly, reports"
     }
   ],
   "sectorCaseCounts": [
@@ -339,28 +285,61 @@
     "hero": {
       "eyebrow": "AI Accountability & Policy Intelligence",
       "titleRest": "AI, for all.",
-      "intro": "aipolicy is a global platform for AI governance, alignment and research. It brings together comprehensive data, human expertise and advanced AI capabilities to explore regulation, algorithmic bias and emerging developments, advancing a more transparent, fair and accountable AI future.",
+      "intro": "aipolicy is an independent platform for AI governance, policy and research. It brings together sourced databases, monitoring and human expertise to follow regulation, algorithmic bias and emerging developments, for a more transparent, fair and accountable AI future.",
       "primary": {
-        "label": "Explore Bias Registry"
+        "label": "Explore Databases",
+        "href": "/databases/"
       },
       "secondary": {
-        "label": "Explore Intelligence Hub"
+        "label": "Explore Observatories",
+        "href": "/observatories/"
       },
       "stats": [
         {
           "value": "110+",
           "countTo": 110,
           "suffix": "+",
-          "label": "jurisdictions with published records"
+          "label": "jurisdictions in scope"
         },
         {
-          "value": "5",
-          "countTo": 5,
+          "value": "4",
+          "countTo": 4,
           "label": "arms, one purpose"
         },
         {
           "value": "CH",
-          "label": "Swiss office"
+          "label": "Swiss office, Bern"
+        }
+      ],
+      "armsLabel": "The four arms of aipolicy",
+      "arms": [
+        {
+          "num": "01",
+          "name": "Databases",
+          "text": "Open, sourced records on AI bias, AI law and public-sector AI",
+          "href": "/databases/",
+          "color": "#8E2E24"
+        },
+        {
+          "num": "02",
+          "name": "Observatories",
+          "text": "Six monitors following how AI develops",
+          "href": "/observatories/",
+          "color": "#2F5D62"
+        },
+        {
+          "num": "03",
+          "name": "Research & Analysis",
+          "text": "Comparisons, trends and studies drawn from the records",
+          "href": "/research/",
+          "color": "#7A5C3E"
+        },
+        {
+          "num": "04",
+          "name": "News & Publications",
+          "text": "Daily AI policy news, aipolicy monthly, reports and briefs",
+          "href": "/news/",
+          "color": "#B23B2E"
         }
       ]
     },
@@ -375,18 +354,16 @@
     },
     "arms": {
       "eyebrow": "How aipolicy Works",
-      "title": "Five arms, one purpose: fair AI for all.",
+      "title": "Four arms, one purpose: fair AI for all.",
       "more": {
-        "label": "See the full service portfolio →",
-        "href": "/services/"
+        "label": "Advisory: independent analysis on request →",
+        "href": "/advisory/"
       },
-      "flow": "The Databases hold sourced records on AI bias, AI law and public-sector AI. The Observatories, in build, follow six fields of AI as they develop. Analysis compares and charts what the records show. Research is built to answer questions from the evidence and to run studies with respondents. News & Publications brings daily news, aipolicy Monthly, and reports and briefs.",
-      "open": "Open",
-      "servicesFlow": "The Registry collects real-life reports of AI bias. Research is built to run experiments with respondents across the jurisdictions in scope. The Intelligence Hub tracks AI policy and regulation, and the trends they form, and holds a register of algorithms declared by public bodies. Advisory draws on all three, which puts it in a unique position to advise."
+      "flow": "The Databases hold sourced records on AI bias, AI law and public-sector AI. The Observatories, in build, follow six fields of AI as they develop. Research & Analysis compares and charts what the records show, and runs studies built for peer review. News & Publications brings daily news, aipolicy monthly, and reports and briefs.",
+      "open": "Open"
     },
     "problem": {
       "eyebrow": "The Problem",
-      "title": "AI is making life-altering decisions — biased, unseen, unchallenged.",
       "intro": "Prominent cases of alleged or documented AI bias from the United States and Europe.",
       "note": "Summarised from the cited public sources, not from our own investigations. Where litigation is pending, allegations are unproven and the subject's position is noted. Corrections:",
       "noteEmail": "info@aipolicy.ai",
@@ -402,48 +379,10 @@
       "title": "Priority sectors. High-stakes decisions.",
       "brief": "Sector risk brief",
       "report": {
-        "label": "Report an incident in this sector →",
+        "label": "Report an incident in this sector (in build) →",
         "href": "/report-bias/"
-      }
-    },
-    "alignment": {
-      "eyebrow": "Alignment",
-      "title": "Where alignment meets real decisions.",
-      "intro": "Alignment asks whether an AI system does what it was meant to do. aipolicy works on the practical side of that question: the gap between what a system was designed or approved to do and what it then does to real people. Each arm is built to cover one part of it.",
-      "arms": [
-        {
-          "num": "01",
-          "name": "Bias Registry",
-          "color": "#B23B2E",
-          "href": "/registry/",
-          "text": "Records what happens after deployment: individual reports of AI decisions, coded against a published taxonomy."
-        },
-        {
-          "num": "02",
-          "name": "Research",
-          "color": "#7A5C3E",
-          "href": "/research/",
-          "text": "Planned studies on whether assurance methods hold outside the settings they were tested in, built for peer review."
-        },
-        {
-          "num": "03",
-          "name": "Intelligence Hub",
-          "color": "#2F5D62",
-          "href": "/intelligence-hub/",
-          "text": "Tracks the laws, standards and public commitments that set what AI systems are expected to do."
-        },
-        {
-          "num": "04",
-          "name": "Advisory",
-          "color": "#4A4F5C",
-          "href": "/advisory/",
-          "text": "Built to test deployed systems as configured, where intent and behaviour come apart in practice."
-        }
-      ],
-      "more": {
-        "label": "Read the alignment programme",
-        "href": "/alignment/"
-      }
+      },
+      "intro": "Twelve sectors where an AI decision can change a person's life. Open one for a short brief on how bias can arise there."
     }
   }
 }

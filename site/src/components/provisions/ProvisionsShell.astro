@@ -1,0 +1,26 @@
+---
+// Page frame of the AI Law Provision Matrix (/ai-law-provisions/). Drawn with the Hub's classes (hub.css) so it reads
+// as one family with the databases. Wording: content/law-provisions.json (DRAFT, docs/WORDING-PACK-PROVISIONS.md).
+// Unlisted and noindex until the owner approves the wording (listing.listed).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/law-provisions.json';
+import '../../styles/hub.css';
+import '../../styles/provisions.css';
+const C = T.common, P = T.page;
+const trail = [{ name: C.crumb, href: '/databases/' }, { name: C.name, href: '/ai-law-provisions/' }];
+---
+<BaseLayout title={P.pageTitle} description={P.description} active="databases" noindex={!T.listing.listed} breadcrumbs={trail}>
+  <div class="hb">
+    <header class="hb-head hb-head--sub" data-database="law-provisions">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb"><a href="/databases/">{C.crumb}</a><span class="hb-crumb__sep" aria-hidden="true">/</span><span>{C.name}</span></p>
+        <h1 class="hb-title">{P.title}</h1>
+        <p class="hb-lede is-open">{P.lede}</p>
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <p class="lpm-notice" role="note"><strong>{C.notice}</strong> {C.noticeLong}</p>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

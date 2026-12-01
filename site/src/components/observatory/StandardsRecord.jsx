@@ -3,6 +3,7 @@
 // only, never its text), the evidence (kind, what the source states, the body that states it, the official reference for a
 // recognition in law, the source's own words quoted), the sources, related records (confirmed only), changes, corrections.
 // Always with the standing note: a standard's publication is not its adoption; nothing is shown to comply.
+import RecordFrame from '../dbviz/RecordFrame.jsx';
 import T from '../../content/standards-implementation.json';
 import { useApi, pageParam, safeUrl } from './lib.js';
 
@@ -19,10 +20,7 @@ export default function StandardsRecord({ id: given, initial } = {}) {
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const L = r.labels;
   return (
-    <article>
-      <h2>{r.title}</h2>
-      <p class="hb-card" role="note"><strong>{C.standingNote}</strong></p>
-      <p>{r.summary}</p>
+    <RecordFrame r={r} T={T} dataset="standards-implementation" base="/standards-implementation/" chips={[{ label: L.evidence_type }, { label: L.adoption_status }, r.country_name && { label: r.country_name }]} notes={[C.standingNote]}>
       <h3>{R.standardHead}</h3>
       <dl class="hb-kv">
         <Row k={F.standard} v={r.standard_reference} /><Row k={F.standardTitle} v={r.standard_title} /><Row k={F.standardBody} v={r.standard_body} />
@@ -43,13 +41,6 @@ export default function StandardsRecord({ id: given, initial } = {}) {
         {r.effective_on && <div><dt>{F.date}</dt><dd>{r.effective_on} · <Link u={r.effective_source} /></dd></div>}
         <Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} />
       </dl>
-      <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
-        {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
-      {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
-      {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}
-      {r.changes.length > 0 && <><h3>{R.changes}</h3><ul>{r.changes.map((c) => <li>{c.date?.slice(0, 10)} · {c.change}{c.note ? ` — ${c.note}` : ''}</li>)}</ul></>}
-      <p>{R.correction}</p>
-    </article>
+    </RecordFrame>
   );
 }

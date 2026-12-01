@@ -7,7 +7,7 @@
 // Rules, in this order:
 //   1. Short addresses (owner decision D7, 24 Nov 2026), permanent: /ai-bias/, /ai-regulation/, /ai-incidents/ and
 //      /countries/<x>/; and the addresses of removed pages (/procurement/*, /newsroom/, /intelligence-hub/sectors/);
-//      /news-and-publications/ → /publications/ (five arms, 30 Nov 2026). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
+//      /news-and-publications/ → /publications/ (five arms, 30 Nov 2026); /alignment/ → /about/#alignment (1 Dec 2026). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
 //   2. The address of the sitemap that @astrojs/sitemap wrote (/sitemap-0.xml) → /sitemap-index.xml.
 //   3. From the API's SEO manifest (GET /v1/seo/manifest, WP-2), when it can be read:
 //        * a record merged into another (merged_into) → the record that survives;
@@ -39,16 +39,37 @@ export const SHORT_ADDRESSES = [
   // Five arms (owner decision of 30 Nov 2026; WP3.4): arm 5 "News & Publications" lives at /publications/; the long form
   // of its name forwards there. No existing page moves: records and pages keep their addresses.
   { from: '/news-and-publications/', to: '/publications/' },
+  // Research & Analysis (owner decision of 1 Dec 2026): the Analysis arm is merged into /research/, and the Hub's
+  // comparison page into the canonical "Compare jurisdictions" (its ?countries= selection is carried over below).
+  { from: '/analysis/', to: '/research/' },
+  { from: '/analysis/*', to: '/research/' },
+  { from: '/intelligence-hub/compare/', to: '/research/compare/' },
+  // The Alignment page is retired (owner request of 1 Dec 2026): About has one paragraph on alignment, at #alignment.
+  { from: '/alignment/', to: '/about/#alignment' },
+];
+/** Rules that carry a query (Netlify matches the named parameter; written before the plain rule of the same address).
+ *  `from` may be a page of the build: the rule applies only when the parameter is present (the page keeps its other use). */
+export const QUERY_REDIRECTS = [
+  { from: '/intelligence-hub/compare/', query: 'countries=:c', to: '/research/compare/?j=:c' },
+  { from: '/intelligence-hub/profiles/compare/', query: 'j=:j', to: '/research/compare/?j=:j' },   // the sector mode (?s=) stays
+  { from: '/research/', query: 'ask=:q', to: '/ask/?ask=:q' },                                       // the chat has its own page (1 Dec 2026)
 ];
 
 const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];
 const skipped = [];
 const indexable = (urlPath) => {
-  const f = resolveInBuild(dist, urlPath);
+  const f = resolveInBuild(dist, urlPath.split('#')[0]);   // a target may name a section of its page (/about/#alignment)
   if (!f || !f.endsWith('.html')) return false;
   return !parsePage(fs.readFileSync(f, 'utf8'), urlPath).noindex;
 };
 const rule = (from, to, status = '301', query = '') => lines.push([from, query, to, status].filter(Boolean).join(' '));
+
+lines.push('', '# Addresses with a query (Research & Analysis, 1 Dec 2026)');
+for (const a of QUERY_REDIRECTS) {
+  const target = a.to.split('?')[0];
+  if (!indexable(target) && !resolveInBuild(dist, target)) { skipped.push(`${a.from}?${a.query}: target ${target} is not a page of this build`); continue; }
+  rule(a.from, a.to, '301!', a.query);
+}
 
 lines.push('', '# Short addresses (owner decision D7, 24 Nov 2026)');
 for (const a of SHORT_ADDRESSES) {

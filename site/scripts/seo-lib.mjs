@@ -147,7 +147,8 @@ export function robotsBlocked(rules, p) {
 /** Netlify `_redirects` lines: { from, query, to, status, force }. */
 export function readRedirects(file) {
   if (!fs.existsSync(file)) return [];
-  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/#.*/, '').trim()).filter(Boolean).map((l) => {
+  // A comment starts a line or a word (as Netlify reads the file): the '#' in a target such as /about/#alignment is not one.
+  return fs.readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.replace(/(^|\s)#.*/, '').trim()).filter(Boolean).map((l) => {
     const parts = l.split(/\s+/);
     const from = parts[0];
     const query = parts.slice(1).filter((x) => /^[a-z_]+=/i.test(x) && !/^\//.test(x) && !/^https?:/.test(x));

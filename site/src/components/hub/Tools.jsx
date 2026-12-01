@@ -6,7 +6,7 @@ import COUNTRIES from '../../data/hub-countries.json';
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
 import { Brand, brandify } from '../Brand.jsx';
-import AskBox from '../arms/AskBox.jsx';
+import F from '../../content/arms/five-arms.json';
 
 const C = T.common;
 
@@ -90,7 +90,8 @@ function Ask() {
   return (
     <div class="hb-ask">
       <p class="hb-note" role="note"><strong>{A.badge}.</strong> {A.notice}</p>
-      <AskBox arm="databases" id="hub-ask" />
+      {/* Owner, 1 Dec 2026: the chat opens only on its own page, /ask/. */}
+      <p><a class="hb-btn" href="/ask/">{F.ask.openInResearch} →</a></p>
     </div>
   );
 }

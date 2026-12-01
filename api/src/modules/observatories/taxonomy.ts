@@ -8,7 +8,10 @@
 // Also here: the risk categories of the AI Risk Intelligence Observatory (shared by aim_models.risks_stated and
 // obsv_risk_decisions, migration 290/291) and the fixed mappings from the codebooks of existing databases.
 
-export const TAXONOMY_VERSION = 1;
+export const TAXONOMY_VERSION = 2;
+// Changelog: v2 (1 Dec 2026) — two AI Research topics for the field's own subject, AI governance and law (the arXiv and
+// OpenAlex items about regulation, policy, privacy and copyright matched no topic in v1); see also POLICY_RELEVANCE in
+// datasets/research-publications/relevance.ts (which papers the AI Research observatory keeps).
 
 export interface Topic { code: string; label: string; definition: string; keywords: string[] }
 export type ObservatoryKey = 'frontier-ai' | 'ai-safety' | 'ai-risk' | 'ai-geopolitics' | 'ai-socioeconomic' | 'ai-research';
@@ -87,6 +90,8 @@ export const TOPICS: Record<ObservatoryKey, Topic[]> = {
     t('research_methods', 'New research methodologies', 'Publications that present a new method or dataset for AI research.', ['we propose a new method', 'novel method', 'new dataset', 'we introduce a benchmark', 'methodology']),
     t('research_debates', 'Major research debates', 'Publications that are positions, critiques or surveys of a debate.', ['position paper', 'we argue', 'critique', 'debate', 'survey']),
     t('emerging_topics', 'Emerging academic topics', 'Topics a person marks as emerging; never assigned by a rule.', []),
+    t('ai_governance_regulation', 'AI governance and regulation', 'Research on how AI is governed: law, regulation, public policy, standards and accountability of AI.', ['AI governance', 'governance of AI', 'governance of artificial intelligence', 'artificial intelligence governance', 'AI regulation', 'regulation of AI', 'regulating AI', 'regulation of artificial intelligence', 'AI policy', 'AI policies', 'AI law', 'AI Act', 'AI legislation', 'regulatory sandbox', 'algorithmic accountability', 'AI liability', 'AI standards', 'AI standardisation', 'AI standardization', 'AI auditing', 'AI audit']),
+    t('privacy_copyright', 'Privacy, data protection and copyright', 'Research on personal data, privacy and intellectual property in AI.', ['data protection', 'GDPR', 'privacy-preserving', 'personal data', 'copyright', 'intellectual property', 'fair use', 'training data licensing', 'data governance']),
   ],
 };
 

@@ -33,6 +33,7 @@ import { dateUndated, normaliseItems, clusterItems, markRepeats, preScoreStories
 import { assessStories, selectStories } from './assess.js';
 import { writeStory } from './write.js';
 import { NEWS_SOURCE_WHERE, hubCandidates } from './jobs.js';
+import { buildDailyDigest } from './digest.js';
 
 /** The owner's daily maximum (brief Part III 6.1: "up to five verified AI news articles per day"). No setting exceeds it. */
 export const DAILY_MAX = 5;
@@ -188,15 +189,21 @@ export async function runDailyNewsWindow(db: Db, ai: Ai | null, opts: WindowOpti
     return { status, day, run: runOut(row) } as WindowResult;
   };
 
+  // 1b. the daily "Top 5 in AI" digest (digest.ts): selected by written rules from the stories the crawler already
+  //     clustered, with NO AI call, whether AI is on or off. It waits for an editor's approval (auto-publish is off).
+  let digest: Record<string, unknown>;
+  try { const d = await buildDailyDigest(db, { now, by: opts.manual ? (opts.by ?? 'by hand') : 'daily window' }); digest = { status: d.status, items: (d as any).picked ?? null, shortfall: d.digest.shortfall }; }
+  catch (e) { digest = { error: (e as Error).message.slice(0, 200) }; }
+
   // 2. AI switched off: the day is recorded, nothing else runs, no AI call is attempted
   const off = await aiOffReason(db, ai, opts.startPaused ?? true);
-  if (off || !ai) return finish('skipped', { shortfall: ['ai_off'], reason: reasonText(0, target, ['ai_off'], off ?? 'AI switched off') });
+  if (off || !ai) return finish('skipped', { shortfall: ['ai_off'], reason: reasonText(0, target, ['ai_off'], off ?? 'AI switched off'), detail: { digest } });
 
   try {
     const s = await newsSettings(db);
     const fetcher = opts.fetcher ?? fetch;
     const codes = new Set<Shortfall>();
-    const detail: Record<string, unknown> = {};
+    const detail: Record<string, unknown> = { digest };
     // What the window may spend at its start: the news daily limit left today and the daily-news share left this month.
     const spend = await newsSpend(db);
     const share = (await ledgerStatus(db)).shares.find((x) => x.key === 'dailyNews');

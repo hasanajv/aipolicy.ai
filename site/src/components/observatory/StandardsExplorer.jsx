@@ -1,49 +1,63 @@
-// Standards Implementation Tracker — explorer (listed, owner 18 Nov 2026, evening; migration 136). Reads /v1/standards-implementation/records (published
-// only): search, filters (kind of evidence, what the source states, recognition in law, AI-specific or general, country),
-// facets with counts, pagination. Every row names the version its source states ("version not stated by the source") and
-// the body that states it; the standing note says that a publication is not an adoption and that nothing is shown to comply.
-import { useState } from 'preact/hooks';
+// Standards Implementation Tracker — the database page (Dec 2026): at-a-glance header, its charts (kinds of standard
+// named, AI-specific or general, access to the text, kind of evidence, what the sources state, where the evidence comes
+// from) and the explorer (dbviz/ObsDatabase.jsx). Reads /v1/standards-implementation/stats and /records, published only.
+// A standard's publication is not its adoption; no record shows that anyone complies with a standard.
 import T from '../../content/standards-implementation.json';
-import { useApi, fill } from './lib.js';
-import UseData from './UseData.jsx';
+import ObsDatabase, { fieldOf, countryItems } from '../dbviz/ObsDatabase.jsx';
+import { Panel, Bars, SegBar, CountMap } from '../dbviz/Charts.jsx';
+import { W, CAT, NEUTRAL } from '../dbviz/lib.js';
+import { fmtDate } from '../dbviz/lib.js';
 
-const E = T.explorer, C = T.common;
-export default function StandardsExplorer() {
-  const init = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
-  const [f, setF] = useState({ q: init.get('q') ?? '', evidence_type: '', adoption_status: '', recognition_kind: '', standard_scope: '', country: '', page: 1 });
-  const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
-  const exportQs = new URLSearchParams(Object.entries(f).filter(([k, v]) => k !== 'page' && v !== '' && v != null).map(([k, v]) => [k, String(v)])).toString();
-  const { data, error, loading } = useApi(`/v1/standards-implementation/records?${qs}`);
-  const set = (k, v) => setF({ ...f, [k]: v, page: k === 'page' ? v : 1 });
-  // The completeness rule: the API leaves out the facets and list fields filled for too few published records (none while
-  // nothing is published); a filter without a facet and a column no listed record has are not shown.
-  const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
-  const facet = (name, label) => data && !data.facets?.[name] ? null : (
-    <label class="hb-field"><span>{label}</span>
-      <select value={f[name]} onChange={(e) => set(name, e.currentTarget.value)}>
-        <option value="">{E.filters.all}</option>
-        {(data?.facets?.[name] ?? []).map((x) => <option value={x.code}>{x.label} ({x.n})</option>)}
-      </select></label>);
+const E = T.explorer, C = T.common, V = W.standards, CH = W.chart;
+const muted = (code) => /not_stated|not_determined|^other$/.test(code);
+const colours = (values) => values.map((v, i) => ({ ...v, color: muted(v.code) ? NEUTRAL : CAT[i % CAT.length] }));
+
+function charts({ stats, pick, active }) {
+  const kind = fieldOf(stats, 'standard_kind'), scope = fieldOf(stats, 'standard_scope'), access = fieldOf(stats, 'text_access'), ev = fieldOf(stats, 'evidence_type'), ad = fieldOf(stats, 'adoption_status');
+  const t = (f) => ({ head: [f?.label ?? '', CH.count], rows: (f?.values ?? []).map((v) => [v.label, v.n]) });
+  const onlyUndetermined = ad && ad.values.every((v) => v.code === 'not_determined' || !v.n);
   return (
-    <div>
-      <p class="hb-lede" role="note">{E.standingNote}</p>
-      <form class="hb-filters" role="search" aria-label={E.searchLabel} onSubmit={(e) => e.preventDefault()}>
-        <label class="hb-field"><span>{E.searchLabel}</span><input type="search" value={f.q} placeholder={E.searchPlaceholder} onInput={(e) => set('q', e.currentTarget.value)} /></label>
-        {facet('evidence_type', E.filters.type)}{facet('adoption_status', E.filters.status)}{facet('recognition_kind', E.filters.recognition)}{facet('standard_scope', E.filters.scope)}{facet('country', E.filters.country)}
-      </form>
-      {error === 'offline' || (error && !loading) ? <p>{C.offline}</p> : !data ? <p aria-busy="true">…</p> : !data.total ? <p class="hb-empty" data-empty>{C.empty}</p> : (
-        <>
-          <p>{fill(E.count, { n: data.total })}</p>
-          <div class="hb-table-wrap"><table class="hb-table hb-table--stack">
-            <thead><tr><th>{E.columns.record}</th>{has('standard_reference') && <th>{E.columns.standard}</th>}<th>{E.columns.version}</th>{has('evidence_type') && <th>{E.columns.type}</th>}<th>{E.columns.status}</th>{has('adopting_body_name') && <th>{E.columns.body}</th>}<th>{E.columns.country}</th></tr></thead>
-            <tbody>{data.items.map((r) => (
-              <tr><th><a href={`/standards-implementation/record/?id=${r.id}`}>{r.title}</a></th>
-                {has('standard_reference') && <td>{r.standard_reference}</td>}<td>{r.version_status === 'stated' ? r.standard_version : C.notStatedVersion}</td>
-                {has('evidence_type') && <td>{r.evidence_type_label}</td>}<td>{r.adoption_status_label}</td>{has('adopting_body_name') && <td>{r.adopting_body_name}</td>}<td>{r.country_name}</td></tr>))}</tbody></table></div>
-          <p><small>{C.standingNote}</small></p>
-          {data.pages > 1 && <p><button type="button" disabled={data.page <= 1} onClick={() => set('page', data.page - 1)}>←</button> {data.page} / {data.pages} <button type="button" disabled={data.page >= data.pages} onClick={() => set('page', data.page + 1)}>→</button></p>}
-        </>)}
-      <UseData T={T} api="/v1/standards-implementation" base="/standards-implementation/" qs={exportQs} />
-    </div>
+    <>
+      <div class="dv-row dv-row--2">
+        <Panel id="st-kind" title={V.byKind} sub={V.byKindSub} method={V.method} table={t(kind)}>
+          <Bars items={(kind?.values ?? []).filter((v) => v.n).sort((a, b) => b.n - a.n).map((v) => ({ ...v, muted: muted(v.code) }))} total={stats.total} onPick={(c) => pick('standard_kind', c)} active={active('standard_kind')} />
+        </Panel>
+        <Panel id="st-split" title={V.scope} method={V.method} table={{ head: [scope?.label ?? '', CH.count], rows: [...(scope?.values ?? []), ...(access?.values ?? [])].map((v) => [v.label, v.n]) }}>
+          <SegBar parts={colours(scope?.values ?? [])} onPick={(c) => pick('standard_scope', c)} />
+          <h4 class="dv-h4">{V.access}</h4>
+          <SegBar parts={colours(access?.values ?? [])} onPick={(c) => pick('text_access', c)} />
+        </Panel>
+      </div>
+      <div class="dv-row dv-row--map">
+        <Panel id="st-map" title={V.countries} method={`${CH.absenceNote} ${CH.coverageNote}`} table={{ head: [CH.country, CH.count], rows: stats.by_country.map((c) => [c.label, c.n]) }}>
+          <CountMap items={countryItems(stats)} onPick={(c) => pick('country', c)} active={active('country')} />
+        </Panel>
+        <Panel id="st-ev" title={V.evidence} sub={V.evidenceSub} method={V.method} table={t(ev)}
+          foot={ad && <><h4 class="dv-h4">{V.claims}</h4>{onlyUndetermined ? <p class="dv-sub">{V.claimsSub}</p> : <Bars items={ad.values.filter((v) => v.n)} total={stats.total} onPick={(c) => pick('adoption_status', c)} active={active('adoption_status')} />}</>}>
+          <Bars items={(ev?.values ?? []).filter((v) => v.n).map((v) => ({ ...v, muted: muted(v.code) }))} total={stats.total} onPick={(c) => pick('evidence_type', c)} active={active('evidence_type')} />
+        </Panel>
+      </div>
+    </>
   );
 }
+
+const CFG = {
+  dataset: 'standards-implementation', api: '/v1/standards-implementation', base: '/standards-implementation/', T, dated: true,
+  standingNote: E.standingNote, tableNote: C.standingNote,
+  filters: [{ name: 'standard_kind', label: E.filters.kind }, { name: 'standard_scope', label: E.filters.scope }, { name: 'evidence_type', label: E.filters.type }, { name: 'adoption_status', label: E.filters.status }, { name: 'text_access', label: T.record.fields.textAccess }, { name: 'version_status', label: T.record.fields.version }],
+  columns: [
+    { label: E.columns.record },
+    { label: E.columns.standard, when: (has) => has('standard_reference'), cell: (r) => r.standard_reference },
+    { label: E.columns.version, cell: (r) => (r.version_status === 'stated' ? r.standard_version : <span class="dv-muted">{C.notStatedVersion}</span>) },
+    { label: E.columns.type, when: (has) => has('evidence_type'), cell: (r) => r.evidence_type_label },
+    { label: E.columns.status, cell: (r) => <span class={`dv-chip dv-chip--${r.adoption_status === 'not_determined' ? 'plain' : 'ok'}`}>{r.adoption_status_label}</span> },
+    { label: E.columns.body, when: (has) => has('organisation_name'), cell: (r) => r.organisation_name },
+    { label: E.columns.country, cell: (r) => r.country_name },
+  ],
+  chips: (r) => [r.labels?.adoption_status && { label: r.labels.adoption_status }, r.labels?.standard_scope && { label: r.labels.standard_scope }].filter(Boolean),
+  facts: (r) => [[T.record.fields.standard, r.standard_reference], [T.record.fields.standardTitle, r.standard_title], [T.record.fields.standardBody, r.standard_body], [T.record.fields.version, r.version_status === 'stated' ? r.standard_version : C.notStatedVersion],
+    [T.record.fields.kind, r.labels?.standard_kind], [T.record.fields.textAccess, r.labels?.text_access], [T.record.fields.type, r.labels?.evidence_type], [T.record.fields.organisation, r.organisation_name], [T.record.fields.system, r.system_name],
+    [T.record.fields.words, r.evidence_text], [T.record.fields.statusAsOf, r.status_as_of && fmtDate(r.status_as_of)]],
+  charts,
+};
+export default function StandardsExplorer() { return <ObsDatabase cfg={CFG} />; }

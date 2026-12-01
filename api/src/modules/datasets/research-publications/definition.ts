@@ -90,9 +90,10 @@ export const RESEARCH_PUBLICATIONS = defineObservatory({
       { id: 'as_published', text: 'DRAFT — Bibliographic metadata is kept as published: title, authors in the published order, affiliations, venue, date and identifiers (DOI, arXiv, OpenAlex). Nothing is completed from memory or by AI.' },
       { id: 'abstract', text: 'DRAFT — The abstract is the published abstract, unchanged, and is shown only where its licence allows reuse.' },
       { id: 'topics', text: 'DRAFT — Topics are assigned by the source\'s own category, by written keyword rules or by a person; each record says which.' },
-      { id: 'not_quality', text: 'DRAFT — Inclusion follows written topic queries. It is not a judgement of a publication\'s quality or importance, and a preprint is not peer-reviewed.' },
+      { id: 'inclusion', text: 'DRAFT — Inclusion rule (AI-policy relevance v2, relevance.ts): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person.' },
+      { id: 'not_quality', text: 'DRAFT — Inclusion follows written topic queries and the relevance rule. It is not a judgement of a publication\'s quality or importance, and a preprint is not peer-reviewed.' },
       { id: 'review', text: 'DRAFT — Every record is checked by a person before it is published.' },
     ],
-    limitations: ['DRAFT — Not a complete bibliography: it holds publications found through the registered free sources by written topic queries.'],
+    limitations: ['DRAFT — Not a complete bibliography: it holds publications found through the registered free sources by written topic queries.', 'DRAFT — The keyword rules are written in English; papers in other languages are not admitted by rule.'],
   },
 });

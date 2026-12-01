@@ -52,23 +52,12 @@
 .ask__meta { display:block; font-size:12.5px; color:#C7CBD6; }
 .ask__key { display:block; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#8890A0; }
 
-/* Observatory page */
-.obs-figs { display:flex; gap:36px; flex-wrap:wrap; margin:22px 0 0; }
-.obs-fig dt { font-size:11.5px; color:#4A4F5C; letter-spacing:0.03em; }
-.obs-fig dd { margin:2px 0 0; font-family:'SF Mono','Roboto Mono',monospace; font-size:26px; font-weight:700; color:#161A22; }
-.obs-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr); gap:32px; padding:36px 0 72px; }
-.obs-empty { border:1px dashed #DCD6C8; background:#F6F3EC; padding:40px 28px; text-align:center; }
-.obs-empty .obs-empty__title { font-family:'Sora',sans-serif; font-style:italic; font-size:18px; color:#4A4F5C; margin:0 0 10px; }
-.obs-empty p { font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 auto; max-width:560px; }
+/* Observatory page: styles/observatories.css (1 Dec 2026). .obs-list is shared with Publications. */
 .obs-list { list-style:none; margin:0; padding:0; border-top:1px solid #DCD6C8; }
 .obs-list li { border-bottom:1px solid #DCD6C8; padding:12px 0; font-size:14.5px; line-height:1.5; }
 .obs-list a { color:#161A22; text-decoration:none; font-weight:600; }
 .obs-list a:hover { color:#B23B2E; }
 .obs-list__meta { display:block; font-size:12.5px; color:#4A4F5C; font-weight:400; margin-top:2px; }
-.obs-side h2 { font-family:'Sora',sans-serif; font-size:15px; font-weight:700; margin:0 0 10px; }
-.obs-side ul { margin:0 0 26px; padding:0 0 0 18px; font-size:14px; line-height:1.6; color:#4A4F5C; }
-.obs-side ul.obs-links { list-style:none; padding:0; }
-.obs-side ul.obs-links li { padding:4px 0; }
 .obs-note { font-size:13.5px; line-height:1.55; color:#4A4F5C; border-left:3px solid #B23B2E; padding:6px 0 6px 12px; margin:0 0 22px; }
 .arm-crumb { font-size:13px; margin:0 0 14px; }
 .arm-crumb a { color:#4A4F5C; }
@@ -84,7 +73,7 @@
 .pub-links { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 0; }
 
 @media (max-width:900px) {
-  .obs-grid, .pub-grid { grid-template-columns:1fr; }
+  .pub-grid { grid-template-columns:1fr; }
 }
 @media (max-width:640px) {
   .arm-wrap { padding:0 16px; }

@@ -188,7 +188,7 @@ describe('admin: dataset registry (read-only)', () => {
     // the two record datasets of the observatories (ai-models, research-publications, migration 290; not listed publicly).
     // The six intelligence observatories are views over the databases, not datasets: listed apart (`observatories`;
     // GET /v1/observatories), never in `items`, and never in GET /v1/datasets while they are not public.
-    expect(items).toHaveLength(15);
+    expect(items).toHaveLength(16);   // + Field Developments (migration 310, owner decision of 1 Dec 2026: the observatories' developments; not listed publicly)
     expect(items.some((x) => x.kind === 'intelligence_observatory')).toBe(false);
     expect(items.filter((x) => ['ai-models', 'research-publications'].includes(x.id)).map((x) => [x.id, x.status, x.public])).toEqual([['ai-models', 'in_development', false], ['research-publications', 'in_development', false]]);
     expect(body.observatories.map((x: any) => x.id)).toEqual(['frontier-ai-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory', 'ai-socioeconomic-observatory', 'ai-research-observatory']);
@@ -237,12 +237,16 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     expect(fs.existsSync(new URL('../../site/src/pages/procurement', import.meta.url))).toBe(false);
     // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');
-    // Alignment left the top menu (owner, 24 Nov 2026): it is a home-page section and a footer link
-    expect(siteJson('home.json').page.alignment.more.href).toBe('/alignment/');
+    // Alignment (owner, 1 Dec 2026): the page is retired; one paragraph on About (#alignment); /alignment/ forwards there
+    expect(siteJson('home.json').page).not.toHaveProperty('alignment');
+    expect(siteJson('about.json').alignment.text).toBeTruthy();
+    expect(JSON.stringify(nav)).not.toContain('/alignment/');
+    expect(fs.existsSync(new URL('../../site/src/pages/alignment.astro', import.meta.url))).toBe(false);
     // aipolicy 2.0 (owner, 30 Nov 2026): the menu shows the five arms (content/arms/five-arms.json) and the "aipolicy" menu;
     // the "aipolicy" menu holds About · Advisory · Contact (Advisory left the arms), and Pricing only when it is listed
     const arms = siteJson('arms/five-arms.json').arms as { id: string; href: string }[];
-    expect(arms.map((a) => a.id)).toEqual(['databases', 'observatories', 'analysis', 'research', 'publications']);
+    // 1 Dec 2026 (owner): Analysis and Research merged into one arm, Research & Analysis (/research/): four arms.
+    expect(arms.map((a) => a.id)).toEqual(['databases', 'observatories', 'research', 'publications']);
     expect(nav.main.map((x: any) => x.id)).toEqual([...arms.map((a) => a.id), 'services']);
     for (const a of arms) expect(nav.main.find((x: any) => x.id === a.id).href).toBe(a.href);
     expect(nav).not.toHaveProperty('exploreMenu');

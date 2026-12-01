@@ -1,0 +1,11 @@
+/* One status, the same everywhere (owner decision 1, 1 Dec 2026: Live / In build / Planned): a word and a shape
+   (filled dot, half dot, ring), never colour alone. Used by components/home/Status.jsx, the Home hero arms, the
+   architecture diagram's list view, the About section "How aipolicy is built" and the /databases/ cards. */
+.arch-st { display:inline-flex; align-items:center; gap:6px; flex:none; font-family:'Sora',sans-serif; font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; line-height:1; padding:4px 8px 4px 7px; border-radius:999px; white-space:nowrap; }
+.arch-st i { width:7px; height:7px; border-radius:50%; box-sizing:border-box; flex:none; }
+.arch-st--live { color:#005A63; background:#E6F1F0; border:1px solid #00707B; }
+.arch-st--live i { background:#00707B; }
+.arch-st--build { color:#7A4A10; background:#FBF1E2; border:1px dashed #B07A35; }
+.arch-st--build i { border:1.5px solid #9A6420; background:linear-gradient(90deg, #9A6420 50%, transparent 50%); }
+.arch-st--planned { color:#4A4F5C; background:transparent; border:1px dotted #8890A0; }
+.arch-st--planned i { border:1.5px solid #8890A0; }

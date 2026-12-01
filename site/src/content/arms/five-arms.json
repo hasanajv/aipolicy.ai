@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2).",
+  "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2). 1 Dec 2026 (owner decision): four arms — Databases · Observatories · Research & Analysis · News & Publications; the Analysis arm is merged into Research & Analysis (/research/; /analysis/ forwards there). The changed strings are listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md (DRAFT).",
   "arms": [
     {
       "id": "databases",
@@ -20,28 +20,19 @@
       "color": "#2F5D62"
     },
     {
-      "id": "analysis",
+      "id": "research",
       "num": "3",
-      "name": "Analysis",
-      "href": "/analysis/",
-      "role": "Comparisons and trends",
-      "text": "Comparisons, trends, country profiles and governance indicators, counted from published records.",
+      "name": "Research & Analysis",
+      "href": "/research/",
+      "role": "Research and data analysis",
+      "text": "Our research — the Research Lab, reports and the research programme — and tools that compare jurisdictions, follow events and trends, counted from published records.",
       "color": "#7A5C3E"
     },
     {
-      "id": "research",
-      "num": "4",
-      "name": "Research",
-      "href": "/research/",
-      "role": "Ask aipolicy and studies",
-      "text": "Ask aipolicy (in build, for paying subscribers), the Research Lab and studies built for peer review.",
-      "color": "#4A4F5C"
-    },
-    {
       "id": "publications",
-      "num": "5",
+      "num": "4",
       "name": "News & Publications",
-      "href": "/publications/",
+      "href": "/news/",
       "role": "News, Monthly, reports",
       "text": "Daily AI policy news, aipolicy Monthly, and reports and briefs.",
       "color": "#B23B2E"
@@ -88,10 +79,10 @@
     "subscribeHref": "/pricing/",
     "guidedLink": "Open the guided research page",
     "signIn": "Already a subscriber? Sign in",
-    "signInHref": "/auth/?next=%2Fresearch%2F",
+    "signInHref": "/auth/?next=%2Fask%2F",
     "ask": "Ask",
     "asking": "Searching the published records…",
-    "openInResearch": "Ask on the Research page",
+    "openInResearch": "Open Ask aipolicy",
     "newConversation": "New conversation",
     "allowance": "This month: {used} of your {total} Ask aipolicy allowance used.",
     "answer": {
@@ -146,7 +137,7 @@
       "gateTitle": "Answers are for subscribers",
       "gateText": "Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. Your question has not been sent anywhere.",
       "gateFree": "Without a subscription, the guided research page searches the same published records without AI.",
-      "redirect": "Opening your question on the Research page…",
+      "redirect": "Opening your question in Ask aipolicy…",
       "placeholder": "Ask about AI laws, cases, enforcement or public-sector algorithms"
     }
   },
@@ -155,7 +146,7 @@
     "description": "Ten open aipolicy databases in two groups: AI Bias (reports, documented cases, evaluations, remedies) and the Intelligence Hub (AI law, enforcement, public-sector AI). Updated monthly.",
     "kicker": "Databases",
     "title": "Ten open databases, in two groups.",
-    "lede": "The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly; a record is published only after a person has approved it.",
+    "lede": "The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly. Every record is checked against its source before publication.",
     "appTitle": "Databases",
     "groups": {
       "bias": {
@@ -176,7 +167,7 @@
     "labEyebrow": "Research Lab"
   },
   "app": {
-    "moreGroupTitle": "The five arms"
+    "moreGroupTitle": "The four arms"
   },
   "home_ask_note": "DRAFT (owner request 1 Dec 2026): the Ask aipolicy chat also appears on the Home page, directly under the hero."
 }

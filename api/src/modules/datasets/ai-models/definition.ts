@@ -45,7 +45,9 @@ const FIELDS: FieldDef[] = [
   { name: 'version_label', label: 'Version or size (as stated)', kind: 'text', table: 'specific', max: 120 },
   { name: 'developer_name', label: 'Developer', kind: 'text', table: 'specific', required: true, max: 300, visibility: 'identity' },
   { name: 'developer_entity_id', label: 'Developer (entity)', kind: 'entity', table: 'specific', entity: { role: 'developer', types: ['CO', 'ORG', 'RINST', 'INST'], nameField: 'developer_name' } },
-  { name: 'announced_on', label: 'Announced', kind: 'date', table: 'specific', required: true, help: 'The date of the developer\'s announcement or model card, as the source gives it.' },
+  { name: 'announced_on', label: 'Announced', kind: 'date', table: 'specific', required: true, help: 'The date of the developer\'s first public announcement (newsroom, blog, release notes, the model card\'s release date), as the source gives it.' },
+  { name: 'announced_basis', label: 'Basis of the date', kind: 'enum', table: 'specific', vocab: { announcement: { label: 'Announcement' }, repository_created: { label: 'Repository created (no dated announcement found)' } },
+    help: 'Announcement whenever a dated announcement exists; the repository\'s creation time only as a fallback (migration 336).' },
   { name: 'modalities', label: 'Modalities (as stated)', kind: 'list', table: 'specific', help: `Codes: ${Object.keys(MODALITIES).join(', ')}.` },
   { name: 'modalities_source_url', label: 'Source of the modalities', kind: 'url', table: 'specific' },
   { name: 'weights_access', label: 'Weights', kind: 'enum', table: 'specific', vocab: WEIGHTS, required: true, filter: true, facet: true },
@@ -64,6 +66,23 @@ const FIELDS: FieldDef[] = [
   { name: 'announcement_url', label: 'Announcement', kind: 'url', table: 'specific' },
   { name: 'status_as_of', label: 'Status as of', kind: 'date', table: 'specific', required: true },
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
+  // Model Disclosure (migration 335): what the developer published, each fact with its source and words (disclosure.ts).
+  { name: 'disclosure_checked_on', label: 'Disclosure checked on', kind: 'date', table: 'specific', help: 'The day you read the developer\'s materials for the disclosure items. An item left empty then reads "not found in the materials checked, as of this date".' },
+  { name: 'disclosure_materials', label: 'Disclosure: materials read', kind: 'list', table: 'specific', help: 'One address per line: the announcement, the model or system card, the safety report you read.' },
+  { name: 'disclosure_unread', label: 'Disclosure: materials linked but not read', kind: 'list', table: 'specific', help: 'One address per line (e.g. a PDF too large to fetch); shown so the public sees what "not found" rests on.' },
+  { name: 'compute_stated', label: 'Training compute (as stated)', kind: 'text', table: 'specific', max: 1000, help: 'The developer\'s exact words, e.g. "FLOPS: 6.4e23".' },
+  { name: 'compute_source_url', label: 'Source of the training compute', kind: 'url', table: 'specific' },
+  { name: 'needs_person', label: 'Needs a person (internal)', kind: 'text', table: 'specific', public: false, max: 1200 },
+  { name: 'compute_detail', label: 'Training compute: what is stated', kind: 'enum', table: 'specific', vocab: { training_compute: { label: 'The compute (FLOP, GPU-hours)' }, hardware_only: { label: 'Hardware only (partly stated)' } } },
+  { name: 'evals_stated', label: 'Safety evaluation results (as stated)', kind: 'longtext', table: 'specific', max: 2000, help: 'The developer\'s exact words about its safety or dangerous-capability evaluation results.' },
+  { name: 'evals_domains', label: 'Evaluation domains (as stated)', kind: 'list', table: 'specific', help: 'Codes: bio, cyber, autonomy, other — only the domains the developer names.' },
+  { name: 'evals_source_url', label: 'Source of the evaluation results', kind: 'url', table: 'specific' },
+  { name: 'external_testing_stated', label: 'External or government testing (as stated)', kind: 'longtext', table: 'specific', max: 2000 },
+  { name: 'external_testing_source_url', label: 'Source of the external testing', kind: 'url', table: 'specific' },
+  { name: 'framework_stated', label: 'Safety framework referred to (as stated)', kind: 'longtext', table: 'specific', max: 2000 },
+  { name: 'framework_source_url', label: 'Source of the framework reference', kind: 'url', table: 'specific' },
+  { name: 'legal_regimes_stated', label: 'Legal regimes the developer names (as stated)', kind: 'longtext', table: 'specific', max: 2000 },
+  { name: 'legal_regimes_source_url', label: 'Source of the legal regimes', kind: 'url', table: 'specific' },
 ];
 
 const BENCH_LINE = /^.+\s[—-]\s.+\s[—-]\s.+$/;
@@ -73,6 +92,9 @@ function checklist(r: FullRecord): CheckItem[] {
     { id: 'modalities_known', ok: (r.modalities ?? []).every((m: string) => m in MODALITIES), blocking: true, text: 'Modalities use the codebook codes', hint: Object.keys(MODALITIES).join(', ') },
     { id: 'risks_known', ok: (r.risks_stated ?? []).every((m: string) => m in RISKS), blocking: true, text: 'Stated risks use the risk categories', hint: Object.keys(RISKS).join(', ') },
     { id: 'benchmark_form', ok: (r.benchmark_results ?? []).every((b: string) => BENCH_LINE.test(b)), blocking: true, text: 'Each benchmark result reads "benchmark — setting — result" as stated' },
+    { id: 'eval_domains_known', ok: (r.evals_domains ?? []).every((m: string) => ['bio', 'cyber', 'autonomy', 'other'].includes(m)), blocking: true, text: 'Evaluation domains use the codes bio, cyber, autonomy, other' },
+    ...(r.needs_person ? [{ id: 'needs_person', ok: false, warn: true, text: `Needs a person: ${r.needs_person}`, hint: 'Decide it from the sources, then clear "Needs a person".' }] : []),
+    { id: 'disclosure_checked', ok: !!r.disclosure_checked_on, warn: true, text: 'Disclosure items checked from the developer\'s materials (Model Disclosure tracker; not blocking)', hint: 'Set "Disclosure checked on" and list the materials read.' },
   ];
   if ((r.benchmark_results ?? []).length) items.push({ id: 'benchmark_quote', ok: claimsOn('benchmark_results'), blocking: true, text: 'The benchmark results have a claim with the exact quotation from their source' });
   if (r.capabilities_stated) items.push({ id: 'capabilities_quote', ok: claimsOn('capabilities_stated'), blocking: true, text: 'The stated capabilities have a claim with the exact quotation from their source' });

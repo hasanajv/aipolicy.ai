@@ -1,12 +1,11 @@
 ---
 // Arm 1: Databases (WP3.4; owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md). The ten databases in two
-// groups, AI Bias and Intelligence Hub, with the "Report AI bias" button at the top; the Ask aipolicy box below them.
+// groups, AI Bias and Intelligence Hub, with the "Report AI bias" button at the top; a link card to Ask aipolicy (/ask/) below them.
 // App build: this page is the Databases tab and shows the databases only (owner: the database tabs show datasets only).
 // Wording: content/arms/five-arms.json (DRAFT); the panels keep their approved wording.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmHero from '../components/arms/ArmHero.astro';
 import DatabasesArm from '../components/arms/DatabasesArm.jsx';
-import AskBox from '../components/arms/AskBox.jsx';
 import F from '../content/arms/five-arms.json';
 import DB from '../content/arms/databases.json';
 import { isApp } from '../lib/app-mode.js';
@@ -18,7 +17,21 @@ const D = F.databases, arm = F.arms[0];
     <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : D.title} lede={D.lede} app={isApp}
       actions={[{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }]} />
     <DatabasesArm client:load app={isApp} />
-    {!isApp && <AskBox client:visible arm="databases" />}
+    {/* Ask aipolicy opens only on its own page, /ask/ (owner decision 1 Dec 2026): here a small link card, no chat window. */}
+    {!isApp && (
+      <aside class="db-ask" aria-labelledby="db-ask-h">
+        <p class="db-ask__k"><span id="db-ask-h">{DB.cards.ask.kicker}</span><span class="arm-badge">{DB.cards.ask.badge}</span></p>
+        <p class="db-ask__t">{DB.cards.ask.text}</p>
+        <a class="arm-btn arm-btn--ink" href={DB.cards.ask.href}>{DB.cards.ask.link} <span aria-hidden="true">→</span></a>
+      </aside>
+    )}
     <div style="height:72px"></div>
   </div>
 </BaseLayout>
+
+<style>
+  .db-ask { margin:40px 0 0; padding:22px 24px; background:#EFEAE0; border:1px solid #DCD6C8; border-left:4px solid #161A22; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 24px; align-items:center; }
+  .db-ask__k { grid-column:1 / -1; margin:0; display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
+  .db-ask__t { margin:0; font-size:14.5px; line-height:1.55; color:#4A4F5C; max-width:720px; }
+  @media (max-width:640px) { .db-ask { grid-template-columns:1fr; padding:18px 16px; } }
+</style>

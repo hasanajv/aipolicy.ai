@@ -6,6 +6,9 @@ import { VerifyBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
+import DbSummary from '../dbviz/Summary.jsx';
+import { StackRows } from '../dbviz/Charts.jsx';
+import { W as DV } from '../dbviz/lib.js';
 import Changes from './Changes.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
 import AU from '../../content/account/ui.json';
@@ -160,6 +163,11 @@ export default function HubDashboard({ app = false }) {
         )}
       </State>
 
+      {/* The databases' common header (Dec 2026): the span of the records' dates, the date of the data and the evidence
+          class of the published records (Knowledge Engine); the counts above are this dashboard's own. */}
+      <DbSummary id="law-and-standards" compact span={x ? { from: x.by_year.items[0] ? String(x.by_year.from) : null, to: x.by_year.items.at(-1)?.year ?? null, undated: x.by_year.undated, earlier: x.by_year.before } : undefined}
+        evidenceNote={DV.lawAndStandards.evidenceNote} />
+
       <div class="hd-row hd-row--32">
         <section class="hd-panel" aria-labelledby="hd-map">
           <h2 class="hd-h" id="hd-map">{D.mapTitle}</h2>
@@ -219,7 +227,12 @@ export default function HubDashboard({ app = false }) {
       <section class="hd-panel" aria-labelledby="hd-region">
         <h2 class="hd-h" id="hd-region">{D.regionTitle}</h2>
         <p class="hd-note">{D.regionNote}</p>
-        <State s={t}>{x && (
+        <State s={t}>{x && (<>
+          <p class="hd-note" style="margin-top:-8px">{DV.lawAndStandards.byRegionSub}</p>
+          <StackRows rows={x.by_region.filter((r) => r.jurisdictions > 1).map((r) => ({ code: r.region, label: r.region, parts: { law: r.laws_in_force, draft: r.drafts, policy: r.policies } }))}
+            segs={[{ code: 'law', label: D.lawsInForce, color: '#008C99' }, { code: 'draft', label: D.drafts, color: '#B23B2E' }, { code: 'policy', label: D.policies, color: '#B8801F' }]}
+            onPick={(region) => { location.href = `${HUB}/regulations/?region=${encodeURIComponent(region)}`; }} />
+          <p class="hd-note" style="margin:14px 0 6px">{DV.lawAndStandards.byRegionMethod}</p>
           <div class="hd-scroll"><table class="hd-grid">
             <thead><tr><th>{D.region}</th><th>{D.coverage}</th><th class="n">{D.lawsInForce}</th><th class="n">{D.drafts}</th><th class="n">{D.policies}</th><th class="n">{D.records}</th></tr></thead>
             <tbody>{x.by_region.filter((r) => r.jurisdictions > 1).map((r) => (
@@ -229,7 +242,7 @@ export default function HubDashboard({ app = false }) {
                 <td class="n">{num(r.laws_in_force)}</td><td class="n">{num(r.drafts)}</td><td class="n">{num(r.policies)}</td><td class="n"><b>{num(r.records)}</b></td>
               </tr>))}</tbody>
           </table></div>
-        )}</State>
+        </>)}</State>
       </section>
 
       <div class="hd-row hd-row--2">

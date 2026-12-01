@@ -41,16 +41,17 @@ export const COLLECTOR_JOB_LABELS: Record<string, string> = {
 
 /** The databases a cycle collects (the monthly update's RUN_DATASETS, incl. the observatories' two record datasets). */
 export const DATABASE_IDS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation',
-  'accountability', 'governance-implementation', 'ai-models', 'research-publications'] as const;
+  'accountability', 'governance-implementation', 'ai-models', 'research-publications', 'observatory-developments',
+  'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'] as const;   // step 2: the AI Safety and Geopolitics record types (docs/OBSERVATORIES.md §25–§26)
 
 /** The six observatories and the record datasets they own (modules/observatories/definitions.ts `own`). */
 export const OBSERVATORIES: { id: string; label: string; datasets: string[] }[] = [
-  { id: 'frontier-ai-observatory', label: 'Frontier AI & Model Intelligence Observatory', datasets: ['ai-models', 'research-publications'] },
-  { id: 'ai-safety-observatory', label: 'AI Safety & Alignment Observatory', datasets: ['research-publications'] },
-  { id: 'ai-risk-observatory', label: 'AI Risk Intelligence Observatory', datasets: ['ai-models', 'research-publications'] },
-  { id: 'ai-geopolitics-observatory', label: 'AI Geopolitics & Strategic Intelligence Observatory', datasets: ['research-publications'] },
-  { id: 'ai-socioeconomic-observatory', label: 'AI Socioeconomic Impact Observatory', datasets: ['research-publications'] },
-  { id: 'ai-research-observatory', label: 'AI Research Intelligence Observatory', datasets: ['research-publications'] },
+  { id: 'frontier-ai-observatory', label: 'Frontier AI & Model Intelligence Observatory', datasets: ['ai-models', 'observatory-developments'] },
+  { id: 'ai-safety-observatory', label: 'AI Safety & Alignment Observatory', datasets: ['research-publications', 'safety-commitments', 'safety-frameworks'] },
+  { id: 'ai-risk-observatory', label: 'AI Risk Intelligence Observatory', datasets: ['ai-models', 'research-publications', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments'] },
+  { id: 'ai-geopolitics-observatory', label: 'AI Geopolitics & Strategic Intelligence Observatory', datasets: ['research-publications', 'strategic-measures'] },
+  { id: 'ai-socioeconomic-observatory', label: 'AI Socioeconomic Impact Observatory', datasets: ['research-publications', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'] },
+  { id: 'ai-research-observatory', label: 'AI Research Intelligence Observatory', datasets: ['research-publications', 'observatory-developments'] },
 ];
 
 /** Workflows. Locked ones are decided elsewhere (the owner's rules, the cycle settings, WP4.3). */

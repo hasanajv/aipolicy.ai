@@ -6,6 +6,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
 import RegisterMap from './RegisterMap.jsx';
+import DbSummary from '../../dbviz/Summary.jsx';
+import { Panel, Treemap, Heat } from '../../dbviz/Charts.jsx';
+import { W as DV, num as dvNum, fill as dvFill } from '../../dbviz/lib.js';
 import DownloadLink from '../../account/DownloadLink.jsx';
 import AU from '../../../content/account/ui.json';
 import LicenceText, { citationParts } from '../../LicenceText.jsx';
@@ -180,6 +183,12 @@ export default function RegisterDashboard({ app = false }) {
       </ArState>
       <p class="ar-kindnote">{kind ? D.kindNoteOfficial : D.kindNote}</p>
 
+      {/* The databases' common header (Dec 2026): date of the data and evidence class of the published entries (Knowledge
+          Engine); the counts above are this dashboard's own. Then what the declared systems are used for (policy area,
+          public codes only) and policy area by level of government. */}
+      <DbSummary id="algorithm-register" compact span={null} />
+      {d && <PurposeViz d={d} kq={kq} />}
+
       <div class="hd-row hd-row--32">
         <section class="hd-panel" aria-labelledby="ar-map">
           <h2 class="hd-h" id="ar-map">{D.mapTitle}</h2>
@@ -304,6 +313,33 @@ export default function RegisterDashboard({ app = false }) {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+// What the declared systems are used for (Dec 2026): a treemap of the public policy-area codes (from the source's own
+// category, or checked by a person) and the same codes by level of government. Keyword-rule codes not yet checked and
+// entries without a code are counted apart in words, never drawn.
+function PurposeViz({ d, kq }) {
+  const V = DV.algorithmRegister;
+  const areas = (d.by_policy_area ?? []).filter((a) => a.code && a.code !== 'not_coded' && !a.withheld);
+  const withheld = (d.by_policy_area ?? []).find((a) => a.withheld)?.n ?? 0, notCoded = (d.by_policy_area ?? []).find((a) => a.code === 'not_coded')?.n ?? 0;
+  const levels = (d.by_level ?? []).filter((l) => l.code && l.code !== 'not_stated');
+  const cell = new Map((d.area_by_level ?? []).map((c) => [`${c.area}|${c.level}`, c.n]));
+  const rows = areas.slice(0, 14).map((a) => ({ code: a.code, label: a.label }));
+  const note = <p class="dv-sub dv-sub--small">{dvFill(V.withheld, { n: dvNum(withheld), m: dvNum(notCoded) })}</p>;
+  if (!areas.length) return null;
+  return (
+    <div class="dv-row dv-row--2" style="margin:0">
+      <Panel id="ar-tree" title={V.treemap} sub={V.treemapSub} method={V.treemapMethod} foot={note}
+        table={{ head: [V.area, DV.chart.count], rows: areas.map((a) => [a.label, a.n]) }}>
+        <Treemap items={areas} onPick={(c) => { location.href = systemsHref({ policy_area: c, kind: kq }); }} />
+      </Panel>
+      {d.area_by_level && <Panel id="ar-heat" title={V.byLevel} sub={V.byLevelSub} method={V.byLevelMethod}
+        table={{ head: [V.area, ...levels.map((l) => l.label)], rows: rows.map((r) => [r.label, ...levels.map((l) => cell.get(`${r.code}|${l.code}`) ?? 0)]) }}>
+        <Heat rows={rows} cols={levels.map((l) => ({ code: l.code, label: l.label }))} value={(r, c) => cell.get(`${r.code}|${c.code}`) ?? 0} rowHead={V.area}
+          onPick={(r, c) => { location.href = systemsHref({ policy_area: r, level: c, kind: kq }); }} />
+      </Panel>}
     </div>
   );
 }

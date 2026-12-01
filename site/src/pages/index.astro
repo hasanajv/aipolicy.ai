@@ -3,18 +3,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomePage from '../components/HomePage.jsx';
 import AppHome from '../components/AppHome.jsx';
-import HeroPhone from '../components/HeroPhone.astro';
-import '../styles/arms.css';   // the Ask aipolicy chat under the hero
+import HeroCtas from '../components/HeroCtas.astro';
 import { isApp } from '../lib/app-mode.js';
 import { organization, website } from '../lib/seo/schema.js';   // WP-4: the publisher (as /imprint/ states it) and the site with its search
 ---
 <BaseLayout title={"aipolicy — Global AI Governance, Policy and Research"} description={"aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly."} active="home" headerVariant="home" jsonLd={[organization(), website()]}>
-{isApp ? <AppHome client:load /> : <HomePage client:idle><HeroPhone slot="engine" /></HomePage>}
+{isApp ? <AppHome client:load /> : <HomePage client:idle><HeroCtas slot="engine" /></HomePage>}
 
 </BaseLayout>
 
 <style is:global>
-    /* Hero light & shade (minimal): paper that deepens toward the bottom, a soft ink shadow behind the device, a faint warm corner. */
+    /* Hero light & shade (minimal): paper that deepens toward the bottom, a soft ink shadow behind the diagram, a faint warm corner. */
     .hero-section {
       background:
         radial-gradient(900px 640px at 76% 50%, rgba(22,26,34,.13), rgba(22,26,34,0) 64%),
@@ -25,25 +24,24 @@ import { organization, website } from '../lib/seo/schema.js';   // WP-4: the pub
     .hero-section::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
       background:linear-gradient(115deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 38%); }
 
-    /* Hero proportions (desktop): one screen tall, one shared centre line for text and device. */
+    /* Hero proportions (desktop): one screen tall, one shared centre line for the text and the architecture diagram. */
     @media (min-width:1025px) {
       .hero-section { padding:40px 48px 40px !important; min-height:calc(100svh - 84px); display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; }
-      .hero-grid { max-width:1240px !important; width:100%; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) !important; gap:72px !important; }
-      /* the download row under the device adds ~90px to the right column; balance it so text and device share a centre */
-      .hero-grid > div:first-child { margin-bottom:92px; }
     }
+    @media (min-width:1181px) {
+      .hero-grid { max-width:1300px !important; width:100%; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:64px !important; }
+    }
+    /* The right column: the mini architecture diagram, its link, then the two buttons. Below 1181 px the hero is one
+       column and the diagram sits centred under the text. */
+    .hero-engine { display:flex; flex-direction:column; align-items:center; gap:22px; min-width:0; animation:fadeUp .9s ease both .15s; }
+    @media (max-width:1180px) { .hero-grid { grid-template-columns:minmax(0,1fr) !important; max-width:720px !important; } }
+    @media (prefers-reduced-motion: reduce) { .hero-engine { animation:none; } }
     @media (min-width:1025px) and (max-height:820px) { .hero-section { min-height:0; } }
 
 .sector-row:hover .sector-name { color:#B23B2E !important; }
-    @keyframes caseFadeIn { from { opacity:0; transform:translate(-50%,-50%) translateY(6px); } to { opacity:1; transform:translate(-50%,-50%) translateY(0); } }
     @media (max-width:640px) {
       .hero-section { padding:104px 20px 48px !important; }
       .hero-grid { gap:36px !important; }
-      .case-diagram { aspect-ratio:0.78 !important; padding:8px 4px !important; }
-      .case-node-circle { width:42px !important; height:42px !important; font-size:10px !important; }
-      .case-center-card { width:172px !important; padding:11px 13px 10px !important; }
-      .case-center-card h3 { font-size:12.5px !important; }
-      .case-center-card p { font-size:11px !important; }
     }
     @keyframes fadeUp { from { opacity:0; transform:translateY(14px);} to { opacity:1; transform:translateY(0);} }
     @keyframes bounceDown { 0%,100% { transform:translateY(0); opacity:0.55; } 50% { transform:translateY(6px); opacity:1; } }
@@ -64,9 +62,6 @@ import { organization, website } from '../lib/seo/schema.js';   // WP-4: the pub
     @keyframes travelDot { 0% { left:12.5%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:87.5%; opacity:0; } }
     @keyframes travelDotA { 0% { left:10%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:90%; opacity:0; } }
     @keyframes travelDotB { 0% { left:10%; opacity:0; } 6% { opacity:1; } 94% { opacity:1; } 100% { left:90%; opacity:0; } }
-    /* one continuous line only makes sense when the five arms sit in one row (line and dots run 10% → 90%: the centres of five columns) */
-    @media (max-width:760px) { .arms-line, .arms-dot { display:none !important; } }
-    @media (prefers-reduced-motion: reduce) { .arms-dot { display:none !important; } }
     @keyframes circlePulse { 0%,100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } 50% { box-shadow:0 0 0 6px rgba(178,59,46,0.14); } }
     @keyframes circScan { 0% { stroke-dashoffset:100; opacity:0; } 8% { opacity:0.75; } 92% { opacity:0.75; } 100% { stroke-dashoffset:0; opacity:0; } }
     @keyframes wordSwap { 0% { opacity:0; transform:translateY(3px); filter:blur(2px); } 100% { opacity:1; transform:translateY(0); filter:blur(0); } }
@@ -76,5 +71,32 @@ import { organization, website } from '../lib/seo/schema.js';   // WP-4: the pub
 </style>
 
 <style is:global>
+  /* Hero (owner request 1 Dec 2026): the aipolicy name, then the four arms appear gently one after another.
+     Load animation only (never on scroll); the arms end fully visible, and with reduced motion they are shown at once. */
+  .hero-brand { font-family:'Sora', sans-serif; font-weight:800; letter-spacing:-0.035em; font-size:clamp(52px,6.4vw,86px); line-height:0.95; margin:0 0 12px; color:#161A22; position:relative; z-index:1; }
+  .hero-tag { font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.015em; font-size:clamp(20px,2.1vw,27px); line-height:1.2; margin:0 0 18px; color:#161A22; position:relative; z-index:1; }
+  .hero-tag__word { color:#B23B2E; display:inline-block; animation:wordSwap 3.2s cubic-bezier(0.22,1,0.36,1) both; }
+  .hero-arms { position:relative; z-index:1; margin:0 0 28px; max-width:600px; }
+  .hero-arms ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 22px; }
+  .hero-arms li { opacity:0; animation:heroArmIn 0.8s cubic-bezier(0.22,1,0.36,1) forwards; animation-delay:calc(0.6s + var(--i) * 0.32s); }
+  .hero-arm { display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:10px; align-items:start; padding:11px 2px 12px; border-top:1px solid #DCD6C8; text-decoration:none; color:#161A22; transition:padding 0.2s ease; }
+  .hero-arm__num { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; color:var(--c); padding-top:4px; }
+  .hero-arm__body { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .hero-arm__name { font-family:'Sora', sans-serif; font-weight:700; font-size:16px; letter-spacing:-0.01em; transition:color 0.2s ease; }
+  .hero-arm__text { font-size:12.5px; line-height:1.4; color:#4A4F5C; }
+  .hero-arm__name .arch-st { margin-left:6px; vertical-align:2px; font-size:9px; padding:3px 6px 3px 5px; }
+  .hero-arm__go { color:var(--c); font-weight:700; padding-top:2px; transition:transform 0.2s ease; }
+  .hero-arm:hover { padding-left:6px; }
+  .hero-arm:hover .hero-arm__name { color:var(--c); }
+  .hero-arm:hover .hero-arm__go { transform:translateX(3px); }
+  .hero-arm:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+  @keyframes heroArmIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @media (max-width:560px) { .hero-arms ol { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-arms li { opacity:1; animation:none; }
+    .hero-tag__word { animation:none; }
+    .hero-arm, .hero-arm__go, .hero-arm__name { transition:none; }
+    .hero-arm:hover { padding-left:2px; }
+  }
   /* Engine panel at rest: freeze its looping CSS animations too (they resume on hover). */
 </style>

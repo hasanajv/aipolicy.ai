@@ -48,7 +48,7 @@
   "notes": [
     "Cancel any time: your plan runs until the end of the period you paid for.",
     "Payments are handled by Stripe; aipolicy never sees your card details.",
-    "The aipolicy Monthly newsletter stays free.",
+    "The aipolicy monthly newsletter stays free.",
     "Prices in US dollars."
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "_note": "APPROVED — wording for the newsletter pages, owner approval pack of 24 November 2026, item A3.3 (\"All recommended\"; listed in docs/NEWS-WORDING.md). Renamed to aipolicy Monthly on 24 Nov 2026 (owner decision \"Monthly newsletter instead of the Weekly\"; Changelog v1.14.20). The weekly* keys keep the wording of the aipolicy Weekly editions in the archive as published.",
+  "_note": "Owner decision 7 of 1 Dec 2026 (docs/WORDING-PACK-HOME-2.md §12): the publication is written \"aipolicy monthly\" (lowercase m) in all public wording; DRAFT until approved. APPROVED — wording for the newsletter pages, owner approval pack of 24 November 2026, item A3.3 (\"All recommended\"; listed in docs/NEWS-WORDING.md). Renamed to aipolicy monthly on 24 Nov 2026 (owner decision \"Monthly newsletter instead of the Weekly\"; Changelog v1.14.20). The weekly* keys keep the wording of the aipolicy Weekly editions in the archive as published.",
   "name": "aipolicy MONTHLY",
   "tagline": "Your Monthly Briefing on Global Artificial Intelligence",
-  "archiveTitle": "aipolicy Monthly",
+  "archiveTitle": "aipolicy monthly",
   "archiveIntro": "Every edition sent to subscribers, from the first. Each monthly edition lists what aipolicy published in its databases during the month and the month’s AI Policy News articles.",
   "archiveWeeklyNote": "The earlier editions of aipolicy Weekly each covered a week.",
   "archiveEmpty": "No editions published yet.",
@@ -33,8 +33,8 @@
   "comingUp": "Coming up",
   "sources": "Sources",
   "onAipolicy": "on aipolicy",
-  "disclosure": "aipolicy Monthly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source.",
-  "disclosureTemplate": "aipolicy Monthly is drafted automatically from fixed templates and the published records and articles it lists, without AI-written text; it is checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every item is linked to its record or article.",
+  "disclosure": "aipolicy monthly is an AI-assisted editorial briefing: it is written with AI from records the platform has published or approved for public communication, checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every factual statement is linked to its source.",
+  "disclosureTemplate": "aipolicy monthly is drafted automatically from fixed templates and the published records and articles it lists, without AI-written text; it is checked automatically, and read and approved by an editor before it is sent. It involves no original interviews. Every item is linked to its record or article.",
   "weeklyName": "aipolicy WEEKLY",
   "weeklyTitle": "aipolicy Weekly",
   "weeklyTagline": "Your Weekly Briefing on Global Artificial Intelligence",
@@ -53,7 +53,7 @@
   "notFound": "This edition could not be found.",
   "loading": "Loading the edition…",
   "prefsTitle": "Your e-mail preferences",
-  "prefsIntro": "Choose what aipolicy Monthly covers for you. Every edition is sent once a month, in English.",
+  "prefsIntro": "Choose what aipolicy monthly covers for you. Every edition is sent once a month, in English.",
   "prefsTopics": "Sections you want",
   "prefsTopicsNote": "Leave all unticked to receive every section.",
   "prefsFrequency": "How often",
@@ -64,6 +64,6 @@
   "prefsSaved": "Your preferences are saved.",
   "prefsInvalid": "This link is not valid or has expired. Use the link in your most recent edition.",
   "prefsFailed": "Your preferences could not be saved. Please try again later.",
-  "prefsUnsubscribe": "Stop receiving aipolicy Monthly",
+  "prefsUnsubscribe": "Stop receiving aipolicy monthly",
   "prefsUnsubscribeNote": "Unsubscribing removes your address; we keep only a scrambled fingerprint so it is never e-mailed again."
 }

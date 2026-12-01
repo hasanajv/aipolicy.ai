@@ -10,15 +10,15 @@
 // indicator is never a prediction; a relationship is never a causal claim; no country ranking is published until the owner
 // approves the benchmark methodology (switch 'benchmark_ranking', OFF). All labels are DRAFT wording.
 
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 export const OUTPUTS = ['signals', 'early_warning', 'benchmark', 'effectiveness', 'policy_tech_gap', 'comparison', 'timelines', 'trends'] as const;
 export type OutputId = (typeof OUTPUTS)[number];
 
 /** Query version per output: '<output>@<n>'. Raise n with every change of the output's rules or queries. */
 export const QUERY_VERSIONS: Record<OutputId, string> = {
-  signals: 'signals@1', early_warning: 'early_warning@1', benchmark: 'benchmark@1', effectiveness: 'effectiveness@1',
-  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@1', timelines: 'timelines@1', trends: 'trends@1',
+  signals: 'signals@2', early_warning: 'early_warning@1', benchmark: 'benchmark@1', effectiveness: 'effectiveness@1',
+  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@3', timelines: 'timelines@2', trends: 'trends@3',
 };
 
 /** Outputs whose result depends on the reference month (a moving window), so the month is part of their input hash. */
@@ -71,6 +71,29 @@ export const CONFIG_LIMITS: Record<Exclude<keyof AnalysisConfig, 'enforcement_th
 export const SWITCHES = { benchmark_ranking: false } as const;
 export type SwitchId = keyof typeof SWITCHES;
 
+/**
+ * Public features of Research & Analysis (owner decisions of 1 Dec 2026). Each has an on/off switch the owner controls
+ * (admin "Analysis engine"); a feature that is off answers 404 `not_published` on the public API and the website hides
+ * it. Default ON only for features with real data and a method shown (DRAFT until approved). Early warning, the
+ * policy–technology gap, the benchmark and the effectiveness tables are OFF: with the records held today a rise or a
+ * "gap" mostly reflects how far collection has got, not what happens (docs/ANALYSIS-METHODOLOGY.md §0). Their code and
+ * admin previews stay; nothing of them is public.
+ */
+export const FEATURES = {
+  compare: { label: 'Compare jurisdictions', default: true, outputs: ['comparison'] },
+  timeline: { label: 'Timeline', default: true, outputs: ['timelines'] },
+  trends: { label: 'Trends', default: true, outputs: ['trends'] },
+  signals: { label: 'Signals', default: true, outputs: ['signals'] },
+  early_warning: { label: 'Early-warning indicators', default: false, outputs: ['early_warning'] },
+  policy_tech_gap: { label: 'Policy–technology gap', default: false, outputs: ['policy_tech_gap'] },
+  benchmark: { label: 'Global AI Governance Benchmark (dimension values)', default: false, outputs: ['benchmark'] },
+  effectiveness: { label: 'Governance effectiveness tables', default: false, outputs: ['effectiveness'] },
+} as const;
+export type FeatureId = keyof typeof FEATURES;
+export const FEATURE_OF: Record<OutputId, FeatureId> = {
+  comparison: 'compare', timelines: 'timeline', trends: 'trends', signals: 'signals', early_warning: 'early_warning', policy_tech_gap: 'policy_tech_gap', benchmark: 'benchmark', effectiveness: 'effectiveness',
+};
+
 // ------------------------------------------------------------------ shared rule fragments
 /** Statuses of a Law & Standards record that mean the instrument applies. */
 export const IN_FORCE_STATUSES = ['in_force', 'partially_applicable'];
@@ -78,6 +101,13 @@ export const IN_FORCE_STATUSES = ['in_force', 'partially_applicable'];
 export const ADOPTED_STATUSES = ['adopted', 'in_force', 'partially_applicable'];
 /** A binding AI instrument: a legal record or a treaty that the record marks binding. */
 export const BINDING_RULE = 'Law & Standards record of kind "legal" (or an agreement of type "treaty") marked binding = yes';
+
+/** The status groups of the Law & Standards explorer (site components/hub/records-ui.jsx IN_FORCE_STATUSES /
+ *  DRAFT_STATUSES; LEGAL_STATUSES groups of intel/taxonomy.ts). The comparison counts with exactly these lists so that
+ *  each number equals the count the database's own list shows for the same filter (test: analysis-compare.test.ts). */
+export const LAW_APPLIES_GROUP = ['in_force', 'partially_applicable', 'fully_applicable', 'amended'];
+export const LAW_ADOPTED_GROUP = ['adopted', 'published'];
+export const LAW_DRAFT_GROUP = ['announced', 'under_consultation', 'drafted', 'introduced', 'under_review'];
 
 /** The 27 member states of the European Union: an EU instrument applies in them (used where a rule says "via the EU"). */
 export const EU_MEMBERS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
@@ -102,7 +132,31 @@ export const SIGNAL_RULES: SignalRule[] = [
     rule: 'AI model record published, with a recorded announcement date. While the AI Models dataset is not public this rule finds nothing.', date: 'the recorded announcement date' },
   { id: 'SIG-EVAL-NEW', version: 1, area: 'safety', label: 'New safety or system evaluation published', source: 'Evaluations (published records)',
     rule: 'Evaluation record published, with a recorded publication date of the evaluation report.', date: 'the recorded publication date (else the record date)' },
+  { id: 'SIG-OBS-DEV', version: 1, area: 'observatories', label: 'Policy, strategy or evaluation development (observatories)', source: 'Observatory developments (published by a person; shown on the observatory pages)',
+    rule: 'Observatory development published by a person, of kind framework or policy, strategy or investment, or evaluation, with a recorded event date. The source that reports it and its own words are shown with it.', date: 'the event date the source states' },
 ];
+export const SIGNAL_DEV_KINDS = ['framework_or_policy', 'strategy_or_investment', 'evaluation'];
+
+// ------------------------------------------------------------------ observatory developments (read-only integration)
+/** Codes of migration 310 (obd_developments.kind / evidence_status) and the six observatories, with DRAFT labels. */
+export const DEV_KIND_LABELS: Record<string, string> = {
+  model_release: 'Model release', compute_infrastructure: 'Compute and infrastructure', research_milestone: 'Research milestone', conference: 'Conference',
+  framework_or_policy: 'Framework or policy', evaluation: 'Evaluation', strategy_or_investment: 'Strategy or investment', incident: 'Incident', statistic: 'Statistic', other: 'Other development',
+};
+export const DEV_EVIDENCE_LABELS: Record<string, string> = {
+  announced_by_actor: 'Announced by the actor itself', official_record: 'Official record', reported_by_third_party: 'Reported by a third party', scheduled_by_organiser: 'Scheduled by its organiser',
+};
+export const OBSERVATORY_NAMES: Record<string, string> = {
+  'frontier-ai': 'Frontier AI & Models', 'ai-safety': 'AI Safety & Alignment', 'ai-risk': 'AI Risk Intelligence', 'ai-geopolitics': 'AI Geopolitics & Strategy',
+  'ai-socioeconomic': 'AI Socioeconomic Impact', 'ai-research': 'AI Research Intelligence',
+};
+/** Institution types (labels of intel/taxonomy.ts INSTITUTION_TYPES, copied: shared modules read dataset tables in SQL only). */
+export const INSTITUTION_TYPE_LABELS: Record<string, string> = {
+  ministry: 'Ministry', ai_regulator: 'AI regulatory authority', data_protection_authority: 'Data protection authority', digital_regulator: 'Digital regulator',
+  national_ai_office: 'National AI office', parliamentary_committee: 'Parliamentary committee', task_force: 'Government AI task force',
+  standards_body: 'Standards organisation', research_institution: 'Research institution', oversight_body: 'Public-sector AI oversight body',
+  independent_agency: 'Independent agency', court: 'Court', international_body: 'International organisation', other: 'Other',
+};
 
 // ------------------------------------------------------------------ 2. Early warning
 export const EW_AREAS = ['safety', 'governance', 'technology', 'geopolitics', 'socioeconomic', 'regulation', 'incidents'] as const;
@@ -265,3 +319,124 @@ export const ENGINE_NOTES = [
   'Counts of records held by aipolicy, not measures of how often something happens: a change can be a change in coverage.',
   'Indicators are not predictions; relationships are not causal claims; no ranking is published.',
 ];
+
+// ------------------------------------------------------------------ 6. Research & Analysis tools (comparison@3, timelines@2, trends@3)
+/** Incident Map / scaffold rule: a record counts for a jurisdiction when it is its country OR one of its other countries
+ *  (the databases' own list filter: routes/incidents.ts build(), modules/observatory/public.ts buildWhere()). */
+export const JURISDICTION_RULE = {
+  law: 'the jurisdiction recorded on the record (an EU instrument is the EU\'s; for a member state it is shown apart, "applies via the EU", never added to its own count)',
+  institutions: 'the country recorded on the institution',
+  register: 'the jurisdiction of the source register (regional and city entries count under their country)',
+  scaffold: 'the record\'s country or one of its other countries (the same rule as the database\'s own country filter)',
+};
+
+export interface CompareRowDef {
+  id: string; section: CompareSection; version: number; label: string; rule: string; dataset: string;
+  /** The database's own list page with the same filter (the number links to it), {code} = the jurisdiction. */
+  page: string | null;
+  /** The database's own public list endpoint with the same filter: the reconciliation script compares its total. */
+  api: string | null;
+  /** Only for EU member states. */
+  euOnly?: boolean;
+}
+export const COMPARE_SECTIONS = {
+  law: 'Laws, strategies and policies', institutions: 'Institutions', enforcement: 'Enforcement and cases', public_sector: 'Public-sector algorithms',
+  oversight: 'Assessments, evaluations and standards', governance: 'Governance indicators', observatories: 'From the observatories',
+} as const;
+export type CompareSection = keyof typeof COMPARE_SECTIONS;
+const L_APPLIES = LAW_APPLIES_GROUP.join(','), L_ADOPTED = LAW_ADOPTED_GROUP.join(','), L_DRAFT = LAW_DRAFT_GROUP.join(',');
+export const COMPARE_ROWS: CompareRowDef[] = [
+  { id: 'law_applies', section: 'law', version: 1, label: 'AI laws and regulations that apply', dataset: 'law-and-standards',
+    rule: `Law & Standards records of kind "legal" of the jurisdiction with a status of the explorer's "in force" group (${LAW_APPLIES_GROUP.join(', ')}).`,
+    page: `/intelligence-hub/regulations/?country={code}&status=${L_APPLIES}`, api: `/v1/intel/records?country={code}&kind=legal&status=${L_APPLIES}` },
+  { id: 'law_adopted', section: 'law', version: 1, label: 'Adopted, not yet applying', dataset: 'law-and-standards',
+    rule: `Law & Standards records of kind "legal" of the jurisdiction with status ${LAW_ADOPTED_GROUP.join(' or ')}.`,
+    page: `/intelligence-hub/regulations/?country={code}&status=${L_ADOPTED}`, api: `/v1/intel/records?country={code}&kind=legal&status=${L_ADOPTED}` },
+  { id: 'law_pipeline', section: 'law', version: 1, label: 'In the pipeline (announced, drafts, bills)', dataset: 'law-and-standards',
+    rule: `Law & Standards records of kind "legal" of the jurisdiction with a status of the explorer's "draft" group (${LAW_DRAFT_GROUP.join(', ')}).`,
+    page: `/intelligence-hub/regulations/?country={code}&status=${L_DRAFT}`, api: `/v1/intel/records?country={code}&kind=legal&status=${L_DRAFT}` },
+  { id: 'law_via_eu', section: 'law', version: 1, label: 'EU laws and regulations that apply (via the EU)', dataset: 'law-and-standards', euOnly: true,
+    rule: 'For an EU member state only: the EU\'s own records counted in "AI laws and regulations that apply". Shown apart and never added to the member state\'s own count.',
+    page: `/intelligence-hub/regulations/?country=EU&status=${L_APPLIES}`, api: `/v1/intel/records?country=EU&kind=legal&status=${L_APPLIES}` },
+  { id: 'strategy', section: 'law', version: 1, label: 'National AI strategy adopted', dataset: 'law-and-standards',
+    rule: 'Law & Standards records of kind "policy", type national AI strategy, status adopted.',
+    page: '/intelligence-hub/policies/?country={code}&subtype=national_ai_strategy&status=adopted', api: '/v1/intel/records?country={code}&kind=policy&subtype=national_ai_strategy&status=adopted' },
+  { id: 'policies', section: 'law', version: 1, label: 'Strategies and policies (all)', dataset: 'law-and-standards',
+    rule: 'Law & Standards records of kind "policy" of the jurisdiction, any type and status (strategies, action plans, guidelines, policy statements).',
+    page: '/intelligence-hub/policies/?country={code}', api: '/v1/intel/records?country={code}&kind=policy' },
+  { id: 'institutions', section: 'institutions', version: 1, label: 'Institutions with an AI mandate', dataset: 'law-and-standards',
+    rule: 'Published Law & Standards institutions (regulators, AI offices, ministries, committees …) of the country.',
+    page: '/intelligence-hub/institutions/?country={code}', api: '/v1/intel/institutions?country={code}' },
+  { id: 'enforcement', section: 'enforcement', version: 1, label: 'Enforcement and litigation actions', dataset: 'enforcement',
+    rule: `Published Enforcement & Litigation records; ${'jurisdiction: the record\'s country or one of its other countries'}.`,
+    page: '/enforcement/?country={code}', api: '/v1/enforcement/records?country={code}' },
+  { id: 'enforcement_decisions', section: 'enforcement', version: 1, label: 'Decisions and settlements', dataset: 'enforcement',
+    rule: `Of those, records whose procedural status records a decision or settlement (${DECIDED_ENFORCEMENT.join(', ')}). The latest is shown by its decision date.`,
+    page: `/enforcement/?country={code}&procedural_status=${DECIDED_ENFORCEMENT.join(',')}`, api: `/v1/enforcement/records?country={code}&procedural_status=${DECIDED_ENFORCEMENT.join(',')}` },
+  { id: 'incidents', section: 'enforcement', version: 1, label: 'Documented AI incidents', dataset: 'incident-map',
+    rule: 'Published AI Incident Map cases; jurisdiction: the case\'s country or one of its other countries.',
+    page: '/registry/incident-map/cases/?country={code}', api: '/v1/incidents/cases?country={code}' },
+  { id: 'incident_outcomes', section: 'enforcement', version: 1, label: 'Incidents with a court or regulator outcome', dataset: 'incident-map',
+    rule: `Of those, cases whose legal status records an outcome by a court or regulator (${COURT_REGULATOR_OUTCOMES.join(', ')}).`,
+    page: `/registry/incident-map/cases/?country={code}&status=${COURT_REGULATOR_OUTCOMES.join(',')}`, api: `/v1/incidents/cases?country={code}&status=${COURT_REGULATOR_OUTCOMES.join(',')}` },
+  { id: 'register_official', section: 'public_sector', version: 1, label: 'Algorithms in official public registers', dataset: 'algorithm-register',
+    rule: 'Global Algorithm Register entries of kind "official register" (published by a government\'s own register), not withdrawn; jurisdiction of the source register.',
+    page: '/intelligence-hub/algorithm-register/systems/?country={code}&kind=official_register', api: '/v1/algorithms/systems?country={code}&kind=official_register' },
+  { id: 'register_all', section: 'public_sector', version: 1, label: 'Public-sector algorithms recorded (all sources)', dataset: 'algorithm-register',
+    rule: 'All Global Algorithm Register entries of the jurisdiction (official registers, disclosures, inventories …), not withdrawn.',
+    page: '/intelligence-hub/algorithm-register/systems/?country={code}', api: '/v1/algorithms/systems?country={code}' },
+  { id: 'impact_assessments', section: 'oversight', version: 1, label: 'Published impact assessments', dataset: 'impact-assessments',
+    rule: 'Published AI Impact Assessments records; jurisdiction: the record\'s country or one of its other countries.', page: '/impact-assessments/?country={code}', api: '/v1/impact-assessments/records?country={code}' },
+  { id: 'evaluations', section: 'oversight', version: 1, label: 'Published evaluations and audits', dataset: 'evaluations',
+    rule: 'Published AI System Evaluation & Audit records; jurisdiction: the record\'s country or one of its other countries.', page: '/evaluations/?country={code}', api: '/v1/evaluations/records?country={code}' },
+  { id: 'standards', section: 'oversight', version: 1, label: 'Standards implementation records', dataset: 'standards-implementation',
+    rule: 'Published Standards Implementation records (adoptions, certifications, recognitions); jurisdiction: the record\'s country or one of its other countries.',
+    page: '/standards-implementation/?country={code}', api: '/v1/standards-implementation/records?country={code}' },
+  { id: 'accountability', section: 'oversight', version: 1, label: 'Accountability and remedy mechanisms', dataset: 'accountability',
+    rule: 'Published AI Accountability & Remedy records; jurisdiction: the record\'s country or one of its other countries.', page: '/accountability/?country={code}', api: '/v1/accountability/records?country={code}' },
+  { id: 'governance', section: 'governance', version: 1, label: 'Governance indicator values confirmed', dataset: 'governance-implementation',
+    rule: 'Governance Implementation observations with a value, confirmed by a person, for indicators a researcher approved (the latest period of each indicator is shown).',
+    page: '/governance-implementation/jurisdiction/?code={code}', api: null },
+  { id: 'geo_export_controls', section: 'observatories', version: 1, label: 'Export-control and chip-policy records', dataset: 'law-and-standards',
+    rule: 'Law & Standards records of the jurisdiction whose title or summary matches the AI Geopolitics observatory\'s written keyword rules for "AI export controls" or "semiconductor and compute policy" (taxonomy version 1, modules/observatories/taxonomy.ts). The words that matched are shown.',
+    page: null, api: null },
+  { id: 'obs_developments', section: 'observatories', version: 1, label: 'Observatory developments', dataset: 'observatory-developments',
+    rule: 'Dated developments the observatories follow (strategies, frameworks, investments, compute announcements, evaluations …), published by a person, of the jurisdiction (country or other countries), with the source that reports them.',
+    page: '/observatories/', api: null },
+];
+export const NO_RECORD = 'No published record (absence of records is not absence of activity)';
+
+/** Timeline event types: what each dated event is and which date it uses. */
+export const TIMELINE_TYPES: Record<string, { label: string; group: string; rule: string }> = {
+  law_introduced: { label: 'Introduced or announced', group: 'law', rule: 'Law & Standards record with a recorded date of introduction (else of announcement).' },
+  law_adopted: { label: 'Adopted', group: 'law', rule: 'Law & Standards record with a recorded adoption date.' },
+  law_in_force: { label: 'In force or applies', group: 'law', rule: 'Law & Standards record with a recorded date of entry into force (else of application).' },
+  law_adopted_in_force: { label: 'Adopted and in force', group: 'law', rule: 'De-duplication: when a record\'s adoption and entry-into-force dates are the same day, one event is shown, not two.' },
+  institution_established: { label: 'Institution established', group: 'institutions', rule: 'Law & Standards institution with a recorded establishment date.' },
+  enforcement_decision: { label: 'Enforcement decision', group: 'enforcement', rule: `Enforcement record whose procedural status is ${DECIDED_ENFORCEMENT.join(', ')}, at its decision date (else the record date).` },
+  enforcement_action: { label: 'Enforcement action recorded', group: 'enforcement', rule: 'Other Enforcement records (complaint, investigation, preliminary finding …) at the record date.' },
+  incident: { label: 'AI incident', group: 'incidents', rule: 'Incident Map case at its key date (ruling, decision or report); a case with a court or regulator outcome says so.' },
+  impact_assessment: { label: 'Impact assessment published', group: 'oversight', rule: 'Impact Assessment record at its publication date (else assessment date, else record date).' },
+  evaluation: { label: 'Evaluation published', group: 'oversight', rule: 'Evaluation record at the report\'s publication date (else the record date).' },
+  standard: { label: 'Standard adopted or effective', group: 'oversight', rule: 'Standards Implementation record at its effective date (else the record date).' },
+  accountability: { label: 'Accountability mechanism', group: 'oversight', rule: 'Accountability & Remedy record at its record date.' },
+  development: { label: 'Observatory development', group: 'observatories', rule: 'Observatory development published by a person, at the event date its source states.' },
+  model: { label: 'AI model announced', group: 'observatories', rule: 'AI Models record (once that dataset is published) at its announcement date.' },
+};
+
+/** Trend series: one per kind of event; the YEAR is the database's own year so a bar equals the database's list for that year.
+ *  No Algorithm Register series: the year a system was introduced is not a public field of the register (field
+ *  visibility), so its list cannot be filtered by it and the analysis does not count by it either. */
+export const TREND_SERIES: Record<string, { label: string; dataset: string; year: string; api: string | null }> = {
+  laws_adopted: { label: 'AI laws and regulations adopted', dataset: 'law-and-standards', year: 'year of the recorded adoption date (records of kind "legal")', api: '/v1/intel/records?kind=legal&year_adopted={year}' },
+  laws_in_force: { label: 'AI laws and regulations entering into force', dataset: 'law-and-standards', year: 'year of the recorded date of entry into force (records of kind "legal")', api: '/v1/intel/records?kind=legal&year_in_force={year}' },
+  strategies: { label: 'National AI strategies adopted', dataset: 'law-and-standards', year: 'year of the recorded adoption date (national AI strategies, any status)', api: '/v1/intel/records?kind=policy&subtype=national_ai_strategy&year_adopted={year}' },
+  institutions: { label: 'Institutions established', dataset: 'law-and-standards', year: 'year of the recorded establishment date', api: null },
+  enforcement: { label: 'Enforcement and litigation actions', dataset: 'enforcement', year: 'the record\'s year as the database defines it', api: '/v1/enforcement/records?year_from={year}&year_to={year}' },
+  incidents: { label: 'Documented AI incidents', dataset: 'incident-map', year: 'the year of the incident as recorded on the case', api: '/v1/incidents/cases?year_from={year}&year_to={year}' },
+  impact_assessments: { label: 'Impact assessments', dataset: 'impact-assessments', year: 'the record\'s year as the database defines it', api: '/v1/impact-assessments/records?year_from={year}&year_to={year}' },
+  evaluations: { label: 'Evaluations and audits', dataset: 'evaluations', year: 'the record\'s year as the database defines it', api: '/v1/evaluations/records?year_from={year}&year_to={year}' },
+  standards: { label: 'Standards implementation records', dataset: 'standards-implementation', year: 'the record\'s year as the database defines it', api: '/v1/standards-implementation/records?year_from={year}&year_to={year}' },
+  developments: { label: 'Observatory developments', dataset: 'observatory-developments', year: 'the year of the event date the source states', api: null },
+};
+export const COVERAGE_NOTE = 'A change in coverage is not a change in prevalence: these are records aipolicy has published so far, by the year of the event. Collection of the databases started in 2025–2026 and reaches back unevenly; the current year is incomplete.';

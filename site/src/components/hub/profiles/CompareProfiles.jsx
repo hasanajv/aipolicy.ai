@@ -1,4 +1,5 @@
-// /intelligence-hub/profiles/compare/?j=NL,DE or ?s=health,education[&in=XX] (DRAFT, unlisted): published records side by
+// /intelligence-hub/profiles/compare/?s=health,education[&in=XX] (DRAFT, unlisted): sectors side by side. Jurisdictions
+// (?j=…) forward to the canonical /research/compare/ (owner, 1 Dec 2026; also a 301 in _redirects). Published records side by
 // side for 2–6 jurisdictions or sectors (GET /v1/intelligence/compare). Columns are in name order whatever was asked; no
 // totals across databases, no colour scale, nothing highlighted as more or less.
 import { useEffect, useState } from 'preact/hooks';
@@ -10,14 +11,15 @@ const split = (v) => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 export default function CompareProfiles() {
   const q = useQuery();
-  const [mode, setMode] = useState('j');
+  const [mode, setMode] = useState('s');
   const [codes, setCodes] = useState(''), [sectors, setSectors] = useState([]), [inJ, setIn] = useState('');
   const [path, setPath] = useState(null);
   const sec = useIntel('/sectors');
   useEffect(() => {
     if (!q) return;
     if (q.get('s')) { setMode('s'); setSectors(split(q.get('s'))); setIn(q.get('in') ?? ''); run('s', '', split(q.get('s')), q.get('in') ?? ''); }
-    else { setCodes(split(q.get('j')).join(', ')); run('j', q.get('j') ?? '', [], ''); }
+    // Jurisdictions are compared on the canonical page of Research & Analysis (owner, 1 Dec 2026): forward with the selection.
+    else { location.replace(`/research/compare/${q.get('j') ? `?j=${encodeURIComponent(split(q.get('j')).join(',').toUpperCase())}` : ''}`); }
   }, [q]);
   function run(m, c, ss, i) {
     const u = new URLSearchParams();
@@ -35,10 +37,7 @@ export default function CompareProfiles() {
       <section class="hd-panel" aria-labelledby="pf-cmp-h">
         <h2 class="hd-h" id="pf-cmp-h">{T.pick}</h2>
         <form class="pf-form" onSubmit={(e) => { e.preventDefault(); run(mode, codes, sectors, inJ); }}>
-          <fieldset class="ci-toggle" style="border:0;padding:0;margin:0;display:flex;gap:14px">
-            <label><input type="radio" name="mode" checked={mode === 'j'} onChange={() => setMode('j')} /> {T.modeJurisdictions}</label>
-            <label><input type="radio" name="mode" checked={mode === 's'} onChange={() => setMode('s')} /> {T.modeSectors}</label>
-          </fieldset>
+          <p class="hd-note" style="margin:0"><a href="/research/compare/">{T.modeJurisdictions} →</a></p>
           {mode === 'j' ? <label class="hb-field" style="min-width:min(100%,320px)"><span>{T.codesLabel}</span><input type="text" value={codes} onInput={(e) => setCodes(e.currentTarget.value)} data-pf-codes /></label>
             : <>
               <label class="hb-field"><span>{T.sectorsLabel}</span><select multiple size={6} onChange={(e) => setSectors([...e.currentTarget.selectedOptions].map((o) => o.value))}>

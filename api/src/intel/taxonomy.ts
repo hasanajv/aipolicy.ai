@@ -13,6 +13,8 @@ export const SUBTYPES: Record<Kind, Record<string, string>> = {
     bill: 'Parliamentary bill', government_proposal: 'Government regulatory proposal', executive_order: 'Executive order', decree: 'Decree',
     ministerial_regulation: 'Ministerial regulation', binding_decision: 'Binding regulatory decision', amendment: 'Regulatory amendment',
     guidance: 'Regulatory guidance', code_of_practice: 'Code of practice', standard: 'Standard',
+    // the dividing rule (owner, 1 Dec 2026; migration 355): export controls and chip measures are governance instruments
+    export_control: 'Export-control rule or listing (AI chips, chip-making equipment, model weights)', chip_policy: 'Chip subsidy or industrial-policy act',
   },
   policy: {
     national_ai_strategy: 'National AI strategy', digital_strategy: 'Digital transformation strategy', action_plan: 'National AI action plan',

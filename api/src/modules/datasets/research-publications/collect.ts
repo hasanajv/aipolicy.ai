@@ -3,10 +3,10 @@
 // selection rules becomes a CANDIDATE in review — one per publication (a publication already held under its DOI, arXiv or
 // OpenAlex identifier is not added again). Nothing is published; no AI is used.
 //
+// Inclusion: the written AI-policy relevance rule v2 (relevance.ts), the same for OpenAlex and arXiv (1 Dec 2026; v1 kept
+// every OpenAlex match and admitted arXiv items by topic, and most OpenAlex matches were off-topic).
 // Topic classification: the written keyword rules of the taxonomy (modules/observatories/taxonomy.ts) over the title and
-// the abstract as published; basis "keyword_rule". A publication matching no topic is still kept when it came from a
-// targeted OpenAlex query (its query is recorded as the selection basis); an arXiv listing item is kept only when it
-// matches a topic of ARXIV_TOPIC_OBSERVATORIES.
+// the abstract as published; basis "keyword_rule".
 //
 // Institutions: an affiliation with a ROR identifier is matched to the canonical entity holding that identifier
 // (ent_identifiers scheme 'ror'), or a candidate entity of type RINST is created for it (by identifier only, never by
@@ -25,7 +25,8 @@ import { createRecord } from '../../observatory/store.js';
 import { newEntityId } from '../../entities/vocab.js';
 import { classifyText, TAXONOMY_VERSION } from '../../observatories/taxonomy.js';
 import { RESEARCH_PUBLICATIONS } from './definition.js';
-import { ARXIV_ADMITTING_TOPICS, ARXIV_MAX_CANDIDATES } from './sources.js';
+import { ARXIV_MAX_CANDIDATES } from './sources.js';
+import { policyRelevant, RELEVANCE_VERSION } from './relevance.js';
 import type { PublicationFields } from './connectors.js';
 import './connectors.js';
 
@@ -62,11 +63,9 @@ export async function candidatesFromItems(db: Db, sourceId: string, all: Publica
   for (const f of all) {
     const text = `${f.title} ${f.abstract ?? ''}`;
     const allTopics = classifyText(text);
-    const admitted = f.source === 'arxiv' ? allTopics.filter((t) => ARXIV_ADMITTING_TOPICS.includes(t.code)) : allTopics;
-    // arXiv listings: an admitting topic rule must match, and at most ARXIV_MAX_CANDIDATES a run. OpenAlex: a work whose
-    // abstract we hold must match a topic rule (the search engine's stemming admits unrelated works); one without an
-    // abstract is kept for a person to judge by its title.
-    if (!admitted.length && (f.source === 'arxiv' || f.abstract)) { stats.skipped_no_topic++; continue; }
+    // The AI-policy relevance rule v2 (relevance.ts), the same for every source; at most ARXIV_MAX_CANDIDATES arXiv items a run.
+    const verdict = policyRelevant({ title: f.title, abstract: f.abstract, language: f.language, topics: allTopics.map((x) => x.code) });
+    if (!verdict.keep) { stats.skipped_no_topic++; continue; }
     if (f.source === 'arxiv' && stats.kept >= ARXIV_MAX_CANDIDATES) { stats.skipped_cap = (stats.skipped_cap ?? 0) + 1; continue; }
     stats.kept++;
     if (await heldAs(db, f)) { stats.existing++; continue; }
@@ -88,7 +87,7 @@ export async function candidatesFromItems(db: Db, sourceId: string, all: Publica
         venue: f.venue, publication_type: f.publication_type, published_on: f.published_on, doi: f.doi, arxiv_id: f.arxiv_id, openalex_id: f.openalex_id, landing_url: f.landing_url,
         abstract: f.abstract, abstract_source_url: f.abstract_source_url, abstract_licence: f.abstract_licence, source_categories: f.source_categories,
         topics: allTopics.map((x) => x.code), topics_basis: allTopics.length ? 'keyword_rule' : null, open_access: f.open_access, language: f.language,
-        selection_basis: `${f.query}; taxonomy v${TAXONOMY_VERSION}${allTopics.length ? `; matched ${allTopics.map((x) => `${x.code} (${x.matched.slice(0, 3).join(', ')})`).join('; ')}` : '; no topic rule matched'}`.slice(0, 1000),
+        selection_basis: `${f.query}; relevance v${RELEVANCE_VERSION}: ${verdict.reason}; taxonomy v${TAXONOMY_VERSION}${allTopics.length ? `; matched ${allTopics.map((x) => `${x.code} (${x.matched.slice(0, 3).join(', ')})`).join('; ')}` : '; no topic rule matched'}`.slice(0, 1000),
         review_note: `Collected from ${sourceId} (${f.query}). Check the metadata against the publication's own record (arXiv or DOI page), confirm or correct the topics, then publish or reject.`,
       },
       sources,

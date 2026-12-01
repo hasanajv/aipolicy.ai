@@ -1,6 +1,66 @@
 {
-  "_status": "Entry v1.15.0 is DRAFT (WP3.4, 30 Nov 2026), awaiting the owner's approval; all other entries as published.",
+  "_status": "Entries v1.15.0, v1.16.0 and v1.16.1 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published.",
   "entries": [
+    {
+      "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026, items 4 and 10); listed in docs/WORDING-PACK-HOME-2.md §12. Publish only after the owner approves the wording; set the version and date then.",
+      "version": "v1.16.1",
+      "date": "2026-12-01",
+      "tag": "site · app",
+      "title": "One sentence on checking; AI Bias reporting is in build",
+      "desc": "Two statements about how aipolicy works were corrected so that they say only what is true today.",
+      "bullets": [
+        "How records are published: the site now says one thing everywhere: \"Every record is checked against its source before publication.\" It replaces the variants \"a record is published only after a person has approved it\" (Databases page and About) and \"checked by a person\" (the architecture on Home).",
+        "AI Bias page, Verified incidents: \"Reporting is open now\" → \"Reporting is in build and opens at launch\". The Bias Registry is in development before launch, and the page no longer suggests that reporting is open."
+      ]
+    },
+    {
+      "_status": "DRAFT — not approved (owner request of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md §11. Publish only after the owner approves the wording; set the version and date then.",
+      "version": "v1.16.0",
+      "date": "2026-12-01",
+      "tag": "site · app",
+      "title": "Home: how aipolicy is built; alignment moves to About",
+      "desc": "The home page now shows how aipolicy is built, in five layers from public sources to what people can use, with a status on every part: live, in build or planned. The \"The Problem\" and \"Alignment\" sections were removed from the home page, and the Alignment page was retired.",
+      "bullets": [
+        "New on the home page: a diagram of how aipolicy is built, small in the hero and in full directly under it. Sources (public and free only) feed one monthly cycle of collection and checking with a review gate before publication, then one shared record system, the four arms and what people can use. Advisory is shown outside the platform, behind the firewall. The written explanation is on About (/about/#how-aipolicy-is-built).",
+        "Each of the four arms on the home page now carries its status: Databases and Research & Analysis are live; Observatories and News & Publications are in build.",
+        "Removed from the home page: \"The Problem\" (its named cases remain on the app's AI Bias tab, each with its source; documented cases are in the AI Incident Map) and \"Alignment\". The arms row \"How aipolicy works\" was also removed, because it repeated the four arms of the hero.",
+        "The Alignment page (/alignment/) is retired. About now has one paragraph on how aipolicy approaches alignment, and /alignment/ forwards there (/about/#alignment). The page set out a programme, not results; nothing it described had been published as a finding."
+      ]
+    },
+    {
+      "_status": "DRAFT — not approved (1 Dec 2026); listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md. Publish only with the Research & Analysis change, after the owner approves its wording; set the date then.",
+      "version": "v1.16.0",
+      "date": "2026-12-01",
+      "tag": "site · app",
+      "title": "Research & Analysis: one arm, four tools",
+      "desc": "Owner's decision of 1 December 2026: the Analysis and Research arms are now one arm, Research & Analysis (/research/). The menu shows four arms: Databases, Observatories, Research & Analysis, News & Publications. The address /analysis/ forwards to /research/.",
+      "bullets": [
+        "Research & Analysis brings together our research (the Research Lab, reports and the research programme) and four data-analysis tools: Compare jurisdictions, Timeline, Trends and Signals. Each counts published records by written rules, without AI, and links every number to the records behind it.",
+        "Compare jurisdictions (/research/compare/) replaces the Intelligence Hub's comparison page, which forwards there. Each count equals the number the database's own list shows for the same filter.",
+        "Removed: the \"Planned\" analyses listed on the Analysis page (early warning, a governance benchmark, a policy–technology gap). With the records held today they would mostly show how far collection has got; they are not published.",
+        "Ask aipolicy (in build; for paying subscribers only) has its own page, /ask/."
+      ]
+    },
+    {
+      "_status": "DRAFT — not approved (owner requests of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md. Publish only after the owner approves the wording; set the version and date then.",
+      "version": "v1.16.0",
+      "date": "2026-12-01",
+      "tag": "site · app",
+      "title": "Four arms, Advisory as a service, clearer databases, one aipolicy monthly sign-up, accuracy fixes",
+      "desc": "The home page, About, Services and Alignment now describe the four arms: Databases, Observatories, Research & Analysis, and News & Publications. Advisory is described as a separate paid service behind the firewall. Several statements were corrected where they went beyond what aipolicy can show today.",
+      "bullets": [
+        "Home: the hero leads with the aipolicy name and the four arms; the buttons are \"Explore Databases\" and \"Explore Observatories\" (were \"Explore Bias Registry\" and \"Explore Intelligence Hub\"). The hero figure \"110+ jurisdictions with published records\" was wrong: 110+ is the scope; the Global AI Law & Standards Database has published records for fewer jurisdictions (shown live on its page). It now reads \"110+ jurisdictions in scope\" (About and the app home). \"5 arms\" became \"4 arms\".",
+        "Home: the platform description no longer says it brings together \"advanced AI capabilities\" (AI features are switched off and Ask aipolicy is in build); it now names sourced databases, monitoring and human expertise.",
+        "Home \"Alignment\" section and the Alignment page: the arm cards described the earlier structure (Bias Registry, Research, Intelligence Hub, Advisory). They now describe the Databases, Observatories and Research & Analysis, with Advisory as a separate service. The Alignment page listed the Intelligence Hub as \"SUBSCRIPTION\"; that label was removed (real-time alerts are in build and not sold).",
+        "Advisory page rewritten: consulting in the fields aipolicy covers (regulatory analysis by jurisdiction, policy briefings, research reports from the databases, training on request; public-sector algorithm and impact-assessment reviews and AI bias and accountability reviews in development). The former page described bias audits, conformity assessments and signed audit reports as if offered; aipolicy does not certify systems and its review methods are in development. The firewall statements of the Methodology page are now repeated on the Advisory page.",
+        "Methodology: \"We sell audits\" became \"We are building a paid advisory service\"; \"Our audits are opinions on evidence…\" became \"Advisory reviews, once they leave development, will be opinions on evidence…\".",
+        "Services: the overview no longer offers a \"pro-bono scoping call\" (no such programme is set up).",
+        "About: simplified to the four arms, the principles, the office and the founder. Principle 02 is now \"Evidence first\" and principle 06 states that each database publishes its method and that aipolicy's own work in the databases is CC BY 4.0 (was: protocols \"are to be published openly\"). The \"Who we serve\" section was removed.",
+        "Databases: one card per database with its live count, places covered, date of the data, cadence, licence and the buttons \"Browse records\" and \"Method\", and an \"At a glance\" summary (totals, coverage map, entries by database), all read live from the API.",
+        "AI Bias page: the support route for reporters (legal aid, advocacy groups, researchers) and the quarterly trend reports are now described as planned (the earlier text was in the present tense).",
+        "Newsletter: every sign-up on the website and in the app is the one aipolicy monthly subscription (same form wording, same double opt-in). Without a connection to the server the footer form no longer shows a confirmation; it says that nothing was sent."
+      ]
+    },
     {
       "_status": "DRAFT — not approved (WP3.4, 30 Nov 2026); listed in docs/WORDING-PACK-5-ARMS.md. Publish only with the five-arm structure, after the owner approves its wording; set the date then.",
       "version": "v1.15.0",

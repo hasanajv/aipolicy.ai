@@ -1,6 +1,6 @@
 // The Ask aipolicy box (Phase 5; owner's placement of 30 Nov 2026; docs/RESEARCH-ASSISTANT.md §8). On the Research page
 // (arm="research", also the app's Research tab, which renders the same page) it IS the chat; on the Databases,
-// Observatories and Analysis pages the same box opens the chat on the Research page with the question (/research/?ask=…#ask).
+// Observatories and Analysis pages the same box opens the chat on its own page with the question (/ask/?ask=…); since 1 Dec 2026 the chat lives at /ask/.
 // Ask aipolicy is for paying subscribers only and in build (CLAUDE.md rule 4). Access is checked on the SERVER for every
 // question (POST /v1/research-assistant/answer: 401 signed out, 403 subscription_required); what this box shows from
 // GET /access is cosmetic. Everyone else sees the box, the example questions and "Subscribe to ask" (to /pricing/,
@@ -120,7 +120,7 @@ export default function AskBox({ arm = 'research', id = 'ask' }) {
     setQ('');
     push({ role: 'user', text: question });
     if (!entitled) { push({ role: 'bot', kind: 'gate', text: question }); return; }      // nothing leaves the browser
-    if (!isChat) { push({ role: 'bot', kind: 'note', text: C.redirect }); location.href = `/research/?ask=${encodeURIComponent(question)}#ask`; return; }
+    if (!isChat) { push({ role: 'bot', kind: 'note', text: C.redirect }); location.href = `/ask/?ask=${encodeURIComponent(question)}`; return; }
     ask(question);
   }
 
@@ -139,7 +139,7 @@ export default function AskBox({ arm = 'research', id = 'ask' }) {
     if (pre && pre.trim().length >= 8) send(pre.slice(0, 500));
   }, [entitled]);
 
-  const signInFor = (question) => `/auth/?next=${encodeURIComponent(`/research/?ask=${encodeURIComponent(question)}#ask`)}`;
+  const signInFor = (question) => `/auth/?next=${encodeURIComponent(`/ask/?ask=${encodeURIComponent(question)}`)}`;
   const onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
 
   return (

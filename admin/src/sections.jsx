@@ -76,12 +76,12 @@ export const SECTIONS = {
   law: db('law-and-standards', {
     icon: 'book', count: 'policy',
     about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
-    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
+    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Provision Matrix', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
       t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
-    prefixes: ['hub'],
+    prefixes: ['hub', 'provision-matrix'],
   }),
   enforcement: obs('enforcement', 'Enforcement', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {
@@ -105,8 +105,16 @@ export const SECTIONS = {
     ['obsvGeo', 'ai-geopolitics-observatory', 'National AI strategies, international cooperation, export controls, compute and industrial policy.'],
     ['obsvSocio', 'ai-socioeconomic-observatory', 'AI in employment, welfare, public administration and services; socioeconomic research.'],
     ['obsvResearch', 'ai-research-observatory', 'Research publications with their bibliographic metadata, topics and institutions.']]
-    .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A view over the databases: its records are published by their own databases; new ones (AI models, publications) wait in AI Models and Research Publications. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
+    .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
   aiModels: obs('ai-models', 'AI Models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`),
+  developments: obs('observatory-developments', 'Developments', `Dated developments the observatories follow (compute announcements, conferences …), each with its source and the source's own words. ${OBS_ABOUT}`),
+  // step 2 (docs/OBSERVATORIES.md §29–§30): the AI Risk and AI Socioeconomic trackers' own items
+  riskRegister: obs('ai-risk-register', 'AI Risk Register', `Statements of official assessments about each AI risk category, in their own words, with the evidence level a person confirms (documented events, potential risk, speculative scenario). ${OBS_ABOUT}`),
+  securityIncidents: obs('ai-security-incidents', 'AI Security Incidents', `Reports of attacks on and misuse of AI systems (developers' threat reports, government advisories, MITRE ATLAS incidents): complete actor, technique and system from the report before publishing. ${OBS_ABOUT}`),
+  riskAssessments: obs('ai-risk-assessments', 'AI Risk Assessments', `Official national and international AI risk assessments; add new ones here with their register statements. ${OBS_ABOUT}`),
+  socioEvidence: obs('socioeconomic-evidence', 'Socioeconomic Evidence', `The evidence coding (method, outcomes, countries, sample, finding) of empirical studies held in Research Publications: check it against the paper. ${OBS_ABOUT}`),
+  socioIndicators: obs('socioeconomic-indicators', 'Socioeconomic Indicators', `Official statistics as Eurostat publishes them; a new release arrives as a batch of candidates once a year. ${OBS_ABOUT}`),
+  publicOpinion: obs('public-opinion-ai', 'Public Opinion on AI', `Survey results exactly as published (question wording, answer, country, result). ${OBS_ABOUT}`),
   publications: obs('research-publications', 'Research Publications', `Research publications with their bibliographic metadata as published and a topic classification by written rules or a person. ${OBS_ABOUT}`),
 
   // ------------------------------------------------------------------ News & Newsletter
@@ -241,7 +249,7 @@ export const NAV = [
   { group: null, items: ['home', 'review', 'approvals', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
   { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
-  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications'] },
+  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications', 'developments', 'riskRegister', 'securityIncidents', 'riskAssessments', 'socioEvidence', 'socioIndicators', 'publicOpinion'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },

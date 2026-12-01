@@ -6,6 +6,15 @@
 //                      the last 30 daily runs: date, window, articles produced, why fewer than five, cost
 //   PUT  /window       { hour, minute, maxArticles (≤ 5) }      administrators only
 //   POST /run          run today's window now, if it has not run today   administrators only (still once a day)
+//
+// The daily "Top 5 in AI" digest without AI (digest.ts; docs/NEWS-DIGEST.md):
+//   GET  /digest?day=            the day's digest (default today) with every item, its points and decision; recent days;
+//                                the auto-publish setting
+//   POST /digest/build           build today's digest now, if it has not been built today   administrators only (no AI, no cost)
+//   POST /digest/:day/approve    "Approve today's five": { rejects: [{ id, reason }] } — the rest is approved and published
+//                                (editors and administrators: the news area's edit right)
+//   POST /digest/items/:id/reject { reason }   reject (or withdraw) one item
+//   PUT  /digest/settings        { autoPublish }   a Super Administrator only (off by default)
 import { Hono } from 'hono';
 import { z } from 'zod';
 import type { Deps } from '../app.js';
@@ -13,6 +22,7 @@ import { readJson } from '../app.js';
 import { audit, type AdminEnv } from '../admin/auth.js';
 import { dailyRuns, windowSettings, setWindowSettings, windowLabel, aiOffReason, runDailyNewsWindow, DAILY_MAX, SHORTFALL_TEXT } from './window.js';
 import { briefingEnabled } from './daily.js';
+import { buildDailyDigest, digestFor, recentDigests, approveDigest, rejectDigestItem, digestSettings, setDigestSettings, DigestError, DIGEST_RULE_VERSION, DIGEST_MAX, SKIP_TEXT } from './digest.js';
 
 export function newsDailyAdmin(deps: Deps) {
   const { db } = deps;
@@ -44,6 +54,50 @@ export function newsDailyAdmin(deps: Deps) {
     const r = await runDailyNewsWindow(db, deps.ai ?? null, { fetcher: deps.newsFetcher ?? fetch, manual: true, by: c.get('staff').name, startPaused });
     await audit(deps, c.get('staff'), 'started the daily news window', r.status);
     return c.json(r);
+  });
+  // ---------------------------------------------------------------- the daily digest (no AI)
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const fail = (c: any, e: unknown) => e instanceof DigestError ? c.json({ error: e.code, message: e.message }, e.code === 'not_found' ? 404 : 400) : Promise.reject(e);
+  app.get('/digest', async (c) => {
+    const q = c.req.query('day');
+    const day = q && DAY.test(q) ? q : new Date().toISOString().slice(0, 10);
+    return c.json({ day, digest: await digestFor(db, day), recent: await recentDigests(db, 30), settings: await digestSettings(db),
+      rule: { version: DIGEST_RULE_VERSION, max: DIGEST_MAX, skipReasons: SKIP_TEXT }, canAutoPublish: c.get('staff').superAdmin === true });
+  });
+  app.post('/digest/build', async (c) => {
+    if (!isAdmin(c)) return c.json({ error: 'forbidden', message: 'Only administrators build the daily digest by hand.' }, 403);
+    const r = await buildDailyDigest(db, { by: c.get('staff').name });
+    await audit(deps, c.get('staff'), 'built the daily news digest', r.status);
+    return c.json(r);
+  });
+  const approveSchema = z.object({ rejects: z.array(z.object({ id: z.string().uuid(), reason: z.string().trim().min(1).max(500) })).max(DIGEST_MAX).default([]) }).strict();
+  app.post('/digest/:day/approve', async (c) => {
+    const day = c.req.param('day');
+    if (!DAY.test(day)) return c.json({ error: 'invalid' }, 400);
+    const b = approveSchema.safeParse((await readJson(c)) ?? {});
+    if (!b.success) return c.json({ error: 'invalid', message: 'Every rejected item needs a reason.' }, 400);
+    try {
+      const r = await approveDigest(db, day, c.get('staff').name, b.data.rejects);
+      await audit(deps, c.get('staff'), "approved the day's news digest", day, { approved: r.approved, rejected: b.data.rejects.length });
+      return c.json({ ok: true, ...r, digest: await digestFor(db, day) });
+    } catch (e) { return fail(c, e); }
+  });
+  app.post('/digest/items/:id/reject', async (c) => {
+    const b = z.object({ reason: z.string().trim().min(1).max(500) }).safeParse(await readJson(c));
+    if (!b.success) return c.json({ error: 'reason_required', message: 'A rejected item needs a reason.' }, 400);
+    try {
+      await rejectDigestItem(db, c.req.param('id'), b.data.reason, c.get('staff').name);
+      await audit(deps, c.get('staff'), 'rejected a news digest item', b.data.reason);
+      return c.json({ ok: true });
+    } catch (e) { return fail(c, e); }
+  });
+  app.put('/digest/settings', async (c) => {
+    if (c.get('staff').superAdmin !== true) return c.json({ error: 'super_admin_only', message: 'Only a Super Administrator switches auto-publish of the daily digest.' }, 403);
+    const b = z.object({ autoPublish: z.boolean() }).strict().safeParse(await readJson(c));
+    if (!b.success) return c.json({ error: 'invalid' }, 400);
+    const r = await setDigestSettings(db, b.data.autoPublish, c.get('staff').name);
+    await audit(deps, c.get('staff'), b.data.autoPublish ? 'switched ON auto-publish of the daily news digest' : 'switched off auto-publish of the daily news digest', '');
+    return c.json({ ok: true, settings: r });
   });
   return app;
 }

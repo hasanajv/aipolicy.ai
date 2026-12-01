@@ -1,69 +1,69 @@
 {
+  "_status": "DRAFT (owner request of 1 Dec 2026: \"about, maybe refined based on the new vision of aipolicy … as simple as possible\"; docs/WORDING-PACK-HOME-2.md): hero, figures, arms, advisory and principles 02 and 06. The office and founder texts are the approved wording, moved here unchanged from about.astro. The \"Who we serve\" section (served) was removed to keep the page simple; its wording is kept in the Changelog entry. Added 1 Dec 2026 (DRAFT, owner request: \"talk a little bit about the alignment in the About section (one paragraph)\"; docs/WORDING-PACK-HOME-2.md §11): `alignment`, the paragraph that replaces the retired /alignment/ page (which now forwards to /about/#alignment). Owner decision 11 (1 Dec 2026, docs/WORDING-PACK-HOME-2.md §12): the office and reach texts no longer claim multilingual reach; the site is in English and German, French and Italian are planned.",
   "hero": {
-    "eyebrow": "Who we are",
-    "title": "We follow AI bias from the first report to the final rule.",
-    "intro": "aipolicy is a global platform for AI governance, alignment and research, based in Bern, Switzerland, working for one thing: fair AI, for all."
+    "eyebrow": "About aipolicy",
+    "title": "Independent, evidence-based work on how AI is governed.",
+    "intro": "aipolicy, based in Bern, Switzerland, follows how AI is governed and how it affects people, from the first documented case to the final rule. The platform is in development, organised in four arms."
   },
-  "angles": [
+  "figures": [
+    {
+      "value": "4",
+      "label": "arms, one purpose"
+    },
+    {
+      "value": "CH",
+      "label": "Swiss office, Bern"
+    },
+    {
+      "value": "110+",
+      "label": "jurisdictions in scope"
+    }
+  ],
+  "arms": [
     {
       "num": "01",
-      "verb": "Hear it.",
-      "desc": "Real-life reports of AI bias, from the people who live it.",
-      "arm": "Bias Registry",
-      "href": "/registry/",
+      "verb": "Record it.",
+      "desc": "Open, sourced databases on AI bias, AI law and public-sector AI, updated monthly.",
+      "arm": "Databases",
+      "href": "/databases/",
       "color": "#8E2E24"
     },
     {
       "num": "02",
-      "verb": "Test it.",
-      "desc": "Experiments with respondents across the jurisdictions in scope.",
-      "arm": "Research",
+      "verb": "Watch it.",
+      "desc": "Six observatories, in build, that monitor frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "arm": "Observatories",
+      "href": "/observatories/",
+      "color": "#2F5D62"
+    },
+    {
+      "num": "03",
+      "verb": "Understand it.",
+      "desc": "Comparisons, trends and studies drawn from the records, built for peer review.",
+      "arm": "Research & Analysis",
       "href": "/research/",
       "color": "#7A5C3E"
     },
     {
-      "num": "03",
-      "verb": "Track it.",
-      "desc": "The laws and policies meant to stop it, and where they are heading.",
-      "arm": "Intelligence Hub",
-      "href": "/intelligence-hub/",
-      "color": "#2F5D62"
-    },
-    {
       "num": "04",
-      "verb": "Prevent it.",
-      "desc": "Advice built on all three, before deployment causes harm.",
-      "arm": "Advisory",
-      "href": "/advisory/",
+      "verb": "Explain it.",
+      "desc": "Daily AI policy news, aipolicy monthly, reports and briefs.",
+      "arm": "News & Publications",
+      "href": "/news/",
       "color": "#B23B2E"
     }
   ],
-  "served": [
-    {
-      "kicker": "Individuals impacted",
-      "title": "People affected by AI bias",
-      "desc": "A free, confidential place to report unequal treatment by any AI system is in development, with verification and free advice planned.",
-      "detail": "Anyone who believes an algorithm treated them unfairly — in hiring, credit, healthcare, housing, policing or elsewhere — will be able to submit a report to the aipolicy Registry anonymously, with no account or email required, once it is live. Reporters who opt in are planned to be confidentially connected to legal aid, advocacy groups or academic researchers relevant to their case, entirely free of charge."
-    },
-    {
-      "kicker": "Private sector",
-      "title": "Frontier AI labs & enterprise",
-      "desc": "Bias audits and regulatory readiness for companies building and deploying high-stakes models (in development).",
-      "detail": "aipolicy Advisory is being built to run independent bias and fairness audits, regulatory conformity assessments (EU AI Act, Swiss nDSG and beyond) and ongoing monitoring for companies deploying high-stakes AI systems — designed to produce signed reports that hold up to regulators, courts and public scrutiny, without ever taking equity or ongoing commercial stakes in the vendors it assesses."
-    },
-    {
-      "kicker": "Public sector",
-      "title": "Regulators, courts & institutions",
-      "desc": "Expert review and methodology for institutions overseeing algorithmic systems (planned).",
-      "detail": "aipolicy is being built to give regulators, courts and public agencies independent technical expertise: expert-witness support (planned), regulatory intelligence via the Intelligence Hub, and audit methodologies designed from the outset to be defensible in formal proceedings."
-    },
-    {
-      "kicker": "Academia",
-      "title": "European universities & academics",
-      "desc": "Joint research programmes and shared infrastructure with academic partners (planned).",
-      "detail": "aipolicy Research is being built to partner with European universities on studies submitted for peer review, to share registry data (anonymised) for academic analysis, and to co-host workshops and roundtables — extending, rather than duplicating, the existing academic literature on algorithmic bias."
-    }
-  ],
+  "advisory": {
+    "text": "Advisory is separate from the four arms and works behind a public firewall: it offers analysis, reports and briefings on request.",
+    "link": "About Advisory",
+    "href": "/advisory/"
+  },
+  "alignment": {
+    "kicker": "Alignment",
+    "title": "How aipolicy approaches alignment",
+    "text": "Alignment asks whether an AI system does what it was meant to do. aipolicy works on the practical side of that question: the gap between what a system was designed or approved to do and what it then does to real people. The Databases record what happens after deployment, each case and rule with its source. The Observatories, in build, are designed to follow what developers and governments commit to on frontier AI and safety, and how those commitments change. Research & Analysis compares what the records show and plans studies, built for peer review, on whether assurance methods hold outside the settings they were tested in. aipolicy does not forecast superintelligence, and it has no alignment findings of its own yet."
+  },
+  "principlesTitle": "Six rules we never bend.",
   "principles": [
     {
       "num": "01",
@@ -72,8 +72,8 @@
     },
     {
       "num": "02",
-      "title": "Methodological rigour",
-      "desc": "Every audit is built to follow a documented, reproducible methodology — designed to be defensible to regulators, courts and peer review."
+      "title": "Evidence first",
+      "desc": "Every record shows its sources. Every record is checked against its source before publication."
     },
     {
       "num": "03",
@@ -93,9 +93,26 @@
     {
       "num": "06",
       "title": "Open methodology",
-      "desc": "Audit protocols, taxonomies and tooling are to be published openly, so that they can be scrutinised, replicated and improved."
+      "desc": "Each database publishes its method, and aipolicy's own work in the databases is licensed CC BY 4.0, so that it can be scrutinised, replicated and improved."
     }
   ],
+  "office": {
+    "kicker": "Swiss office",
+    "place": "Bern, Switzerland",
+    "title": "Neutral ground for a contested technology.",
+    "text": "Swiss neutrality and legal certainty — close to Brussels, Strasbourg and Geneva, outside any single bloc. Independent of vendor or government capture, and built to comply with the GDPR & Swiss nDSG by design. The site is in English; German, French and Italian are planned."
+  },
+  "founder": {
+    "kicker": "Founder",
+    "name": "Dr. Valon Hasanaj",
+    "title": "Behind aipolicy.",
+    "text": "Dr. Valon Hasanaj is a Swiss-based academic specializing in AI bias and empirical research methods, investigating how algorithmic discrimination arises and how accountability can be built into AI systems.",
+    "email": "info@aipolicy.ai"
+  },
+  "reach": {
+    "title": "Global reach",
+    "text": "Swiss core; a worldwide expert network, assembled per engagement, is planned. EU · UK · US & beyond · English now; DE / FR / IT planned"
+  },
   "photos": {
     "hq": {
       "src": "/images/about/swiss-office.svg",

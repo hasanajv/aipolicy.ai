@@ -1,5 +1,7 @@
 // Registry pulse: a few headline figures from the Registry, refreshed every two weeks (GET /v1/registry/pulse).
-// Until a live pulse exists, the clearly labelled sample from content/registry-pulse.json is shown (content rule 5).
+// Until a live pulse exists nothing is shown (usability review 1 Dec 2026, fix 7): the labelled sample percentages read as
+// real findings to visitors, so they were removed (listed in docs/WORDING-PACK-USABILITY.md). The block appears only once
+// GET /v1/registry/pulse answers with live: true.
 import { Component } from 'preact';
 import t from '../content/registry-pulse.json';
 import { apiEnabled, API_BASE } from '../lib/api.js';
@@ -10,20 +12,21 @@ const fmt = (n) => Number(n).toLocaleString('en');
 const date = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export default class RegistryPulse extends Component {
-  state = { p: null, sample: true };
+  state = { p: null };
 
   async componentDidMount() {
     if (!apiEnabled) return;
     try {
       const res = await fetch(`${API_BASE}/v1/registry/pulse`, { credentials: 'omit', referrerPolicy: 'no-referrer' });
       const p = res.ok ? await res.json() : null;
-      if (p?.live) this.setState({ p, sample: false });
-    } catch { /* offline: keep the sample */ }
+      if (p?.live) this.setState({ p });
+    } catch { /* offline: nothing is shown */ }
   }
 
   render() {
-    const sample = this.state.sample;
-    const p = this.state.p ?? t.sample;
+    const p = this.state.p;
+    if (!p) return null;
+    const sample = false;
     const facts = (p.facts ?? []).filter((f) => t.facts[f.id]).slice(0, 3);
     const app = this.props.variant === 'app';
     return (

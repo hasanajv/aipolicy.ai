@@ -1,14 +1,15 @@
 {
   "header": {
     "num": "01",
-    "kicker": "Verified incident registry",
+    "kicker": "Incident registry",
     "armName": "aipolicy Bias Registry",
-    "intro": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters may seek advice and support. The structured database enables pattern detection, trend analysis and risk forecasting for researchers, regulators and the public.",
+    "intro": "A confidential reporting platform, in build, for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters will be able to ask for advice and support. The structured database is designed for pattern detection, trend analysis and risk forecasting for researchers, regulators and the public.",
     "whoTagline": "Anonymous. Verified. With optional support for individuals.",
     "ctaLabel": "Report AI bias — 3 minutes",
     "ctaHref": "/report-bias/",
     "accentColor": "#8E2E24",
-    "visual": "registry"
+    "visual": "registry",
+    "badge": "In build"
   },
   "capabilities": [
     {
@@ -19,7 +20,7 @@
     {
       "n": "02",
       "text": "Optional confidential referral to legal and advocacy support",
-      "detail": "Reporters who ask for help are routed, confidentially, to vetted legal-aid organisations, advocacy groups or regulators relevant to their sector and jurisdiction — aipolicy never shares contact details without explicit, separately-recorded consent."
+      "detail": "Reporters who ask for help are planned to be routed, confidentially, to vetted legal-aid organisations, advocacy groups or regulators relevant to their sector and jurisdiction — aipolicy will never share contact details without explicit, separately-recorded consent."
     },
     {
       "n": "03",
@@ -29,12 +30,12 @@
     {
       "n": "04",
       "text": "Expert triage and verification before public dataset entry",
-      "detail": "A trained reviewer checks each submission for internal consistency and plausibility before it enters the public, anonymised dataset — filtering noise without ever requiring identifying documentation from the reporter."
+      "detail": "A trained reviewer will check each submission for internal consistency and plausibility before it enters the public, anonymised dataset — filtering noise without ever requiring identifying documentation from the reporter."
     },
     {
       "n": "05",
       "text": "Pattern detection surfacing emerging sector-wide risks",
-      "detail": "Once enough verified reports accumulate in a sector or region, statistical pattern-detection flags clusters that may indicate a systemic issue with a specific vendor, algorithm or policy — often before any regulator or journalist has noticed."
+      "detail": "Once enough verified reports accumulate in a sector or region, statistical pattern detection is designed to flag clusters that may indicate a systemic issue with a specific vendor, algorithm or policy."
     },
     {
       "n": "06",
@@ -59,59 +60,59 @@
       "n": "02",
       "title": "Triage",
       "desc": "Expert review, ordered by severity; clarifying questions handled through encrypted channels.",
-      "detail": "A trained reviewer assesses each submission for internal consistency and completeness within 48 hours; if clarification is needed and the reporter opted into contact, questions are handled through an encrypted, confidential channel."
+      "detail": "A trained reviewer will assess each submission for internal consistency and completeness; if clarification is needed and the reporter opted into contact, questions will be handled through an encrypted, confidential channel."
     },
     {
       "n": "03",
       "title": "Verify",
       "desc": "Independent verification before entry into the public, anonymised dataset.",
-      "detail": "Before any report enters the public dataset, it undergoes independent verification against our structured taxonomy — checking plausibility and internal consistency without ever requiring the reporter to submit identifying evidence."
+      "detail": "Before any report enters the public dataset, it will undergo independent verification against our structured taxonomy — checking plausibility and internal consistency without ever requiring the reporter to submit identifying evidence."
     },
     {
       "n": "04",
       "title": "Support",
-      "desc": "Optional routing to legal aid, advocacy partners and academic researchers.",
-      "detail": "Reporters who explicitly opt in can be confidentially connected to legal-aid organisations, advocacy groups or academic researchers relevant to their case — a pathway that exists entirely separately from the anonymous public dataset."
+      "desc": "Optional routing to legal aid, advocacy groups and academic researchers (planned).",
+      "detail": "Reporters who explicitly opt in are planned to be confidentially connected to legal-aid organisations, advocacy groups or academic researchers relevant to their case — a pathway kept entirely separate from the anonymous public dataset."
     }
   ],
   "workstreams": [
     {
       "title": "Verified incidents",
       "tag": "In development",
-      "desc": "Anonymised, triaged incidents from the public registry — sortable by sector, region and harm type. Reporting is open now; the public browsable dataset is being assembled as verified reports accumulate.",
-      "detail": "Every incident here has passed independent verification for internal consistency before publication, and is stripped of any identifying detail — the dataset is built for pattern analysis, not individual case tracking."
+      "desc": "Anonymised, triaged incidents from the public registry — sortable by sector, region and harm type. Reporting is in build and opens at launch; the public browsable dataset will be assembled as verified reports accumulate.",
+      "detail": "Every incident here will have passed independent verification for internal consistency before publication, and will be stripped of any identifying detail — the dataset is built for pattern analysis, not individual case tracking."
     },
     {
       "title": "Trend reports",
       "tag": "In development",
       "desc": "Quarterly pattern-detection reports highlighting emerging AI-bias risks across sectors.",
-      "detail": "Each quarter, our analysts review clusters of verified reports to flag emerging systemic risks — a spike in a specific sector or vendor — often before any regulator or journalist has noticed the pattern."
+      "detail": "Each quarter, clusters of verified reports are planned to be reviewed to flag emerging systemic risks, such as a spike in one sector, once enough reports allow it."
     },
     {
       "title": "Support pathway",
       "tag": "In development",
-      "desc": "Confidential routing to legal, advocacy and academic support partners for affected reporters.",
-      "detail": "Reporters who opt into follow-up are matched, confidentially, to legal-aid organisations, advocacy groups or academic researchers suited to their sector and jurisdiction — never without their explicit consent."
+      "desc": "Confidential routing to legal, advocacy and academic support for affected reporters (planned).",
+      "detail": "Reporters who opt into follow-up are planned to be matched, confidentially, to legal-aid organisations, advocacy groups or academic researchers suited to their sector and jurisdiction — never without their explicit consent."
     }
   ],
   "otherArms": [
     {
-      "accent": "#7A5C3E",
+      "accent": "#2F5D62",
       "num": "02",
-      "name": "aipolicy Research",
-      "href": "/research/"
+      "name": "aipolicy Observatories",
+      "href": "/observatories/"
     },
     {
-      "accent": "#2F5D62",
+      "accent": "#7A5C3E",
       "num": "03",
-      "name": "aipolicy Intelligence Hub",
-      "href": "/intelligence-hub/"
+      "name": "aipolicy Research & Analysis",
+      "href": "/research/"
     },
     {
       "accent": "#B23B2E",
       "num": "04",
-      "name": "aipolicy Advisory",
-      "href": "/advisory/"
+      "name": "aipolicy News & Publications",
+      "href": "/news/"
     }
   ],
   "stats": [
@@ -127,5 +128,7 @@
       "value": "0",
       "label": "account or email required"
     }
-  ]
+  ],
+  "_otherArms_status": "DRAFT (1 Dec 2026, docs/WORDING-PACK-HOME-2.md): \"Explore the other arms\" lists the other three of the four arms (the AI Bias page belongs to Databases, arm 1); was Research, Intelligence Hub, Advisory.",
+  "_usability_status": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 6): header.kicker (was \"Verified incident registry\"), new header.badge \"In build\", header.intro, capabilities 02/04/05 detail, steps 02/03 detail and workstreams[0].detail moved to future tense (CLAUDE.md rule 1: the registry is not live); the \"within 48 hours\" promise was removed. Not approved yet."
 }

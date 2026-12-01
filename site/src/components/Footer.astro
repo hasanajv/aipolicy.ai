@@ -7,6 +7,7 @@
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 import apiDocs from '../content/api-docs.json';
+import monthly from '../content/monthly.json';   // the one aipolicy monthly sign-up (owner request 1 Dec 2026)
 const f = nav.footer;
 // A link with "when" appears only once its condition holds: "apiDocsListed" — the Public API page is listed only once
 // info@aipolicy.ai works (owner decision B11, 24 Nov 2026; content/api-docs.json listing.listed).
@@ -37,17 +38,17 @@ const hasStatus = Astro.slots.has('status');
           <slot name="status" />
         ) : (
           <div data-newsletter id="newsletter">
-            <div style={colTitle}>{f.newsletter.title}</div>
-            <p style="font-size:13px; color:#4A4F5C; margin:0 0 10px;">{f.newsletter.intro}</p>
+            <div style={colTitle}>{monthly.title}</div>
+            <p style="font-size:13px; color:#4A4F5C; margin:0 0 10px;">{monthly.intro}</p>
             <div data-newsletter-thanks role="status" hidden style="align-items:flex-start; gap:8px; border:1px solid #B23B2E; padding:10px 12px; background:#F6F3EC;">
               <span aria-hidden="true" style="color:#B23B2E; font-size:13px; line-height:1.4;">✓</span>
-              <span style="font-size:12.5px; line-height:1.45; color:#4A4F5C;">{f.newsletter.thanks}</span>
+              <span style="font-size:12.5px; line-height:1.45; color:#4A4F5C;">{monthly.thanks}</span>
             </div>
-            {/* Newsletter: front-end only unless PUBLIC_API_BASE is set (then double opt-in via the API). */}
-            <form data-newsletter-form style="display:flex; flex-direction:column; gap:8px;">
-              <label for="nl-email" class="visually-hidden">{f.newsletter.label}</label>
-              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={f.newsletter.placeholder} style="font-family:'Sora'; font-size:12.5px; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
-              <button type="submit" class="nl-subscribe" style="font-family:'Sora'; font-size:12.5px; font-weight:700; padding:9px 11px; background:#B23B2E; color:#F6F3EC; border:none; cursor:pointer;">{f.newsletter.button}</button>
+            {/* aipolicy monthly: the same double opt-in as every other sign-up (src/lib/monthly.js); without PUBLIC_API_BASE it says it is not connected. */}
+            <form data-newsletter-form data-offline={monthly.offline} style="display:flex; flex-direction:column; gap:8px;">
+              <label for="nl-email" class="visually-hidden">{monthly.label}</label>
+              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={monthly.placeholder} style="font-family:'Sora'; font-size:12.5px; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
+              <button type="submit" class="nl-subscribe" style="font-family:'Sora'; font-size:12.5px; font-weight:700; padding:9px 11px; background:#B23B2E; color:#F6F3EC; border:none; cursor:pointer;">{monthly.button}</button>
             </form>
           </div>
         )}
@@ -63,10 +64,10 @@ const hasStatus = Astro.slots.has('status');
 </footer>
 
 <script>
-  import { apiEnabled, apiPost } from '../lib/api.js';
+  import { subscribeMonthly, monthlyEnabled } from '../lib/monthly.js';
   import msgs from '../content/system-messages.json';
-  // Without a backend the form only shows the confirmation (front-end only, as in the reference).
-  // With PUBLIC_API_BASE set it starts the double opt-in: the API e-mails a confirmation link.
+  // aipolicy monthly: starts the double opt-in (the API e-mails a confirmation link). Without a backend nothing is sent
+  // and the form says so (it no longer shows a confirmation for a sign-up that did not happen).
   document.querySelectorAll<HTMLElement>('[data-newsletter]').forEach((box) => {
     const form = box.querySelector<HTMLFormElement>('[data-newsletter-form]');
     const thanks = box.querySelector<HTMLElement>('[data-newsletter-thanks]');
@@ -82,11 +83,11 @@ const hasStatus = Astro.slots.has('status');
     };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!apiEnabled) return done();
+      if (!monthlyEnabled) { error.textContent = form.dataset.offline || ''; error.hidden = false; return; }
       const button = form.querySelector('button');
       const email = (form.querySelector('input[type="email"]') as HTMLInputElement).value;
       if (button) button.disabled = true;
-      const res = await apiPost('/v1/subscriptions', { email, source: `footer:${location.pathname}` });
+      const res = await subscribeMonthly(email, `footer:${location.pathname}`);
       if (button) button.disabled = false;
       if (res.ok) return done();
       error.textContent = res.status === 429 ? msgs.errors.rateLimited : res.status === 0 ? msgs.errors.offline : msgs.errors.generic;

@@ -1,12 +1,17 @@
 // AIPolicy News home. Rendered at build from GET /v1/news/front when the API is reachable, then refreshed in the
 // browser. The lead and top stories are ordered by the API (importance, then recency); this view never re-ranks them.
+// News & Publications (owner, 1 Dec 2026): a narrow "From our publications" rail (latest monthly issue, latest report)
+// sits at the top of the right column; on phones it follows the top stories. While no article is published (AI is off),
+// the approved daily top AI stories (NewsDigest.jsx, no AI) are the page's main daily feed; otherwise the empty state.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate } from '../../lib/news.js';
 import { Card, Empty, Failed } from './parts.jsx';
 import NewsSignup from './NewsSignup.jsx';
+import { DigestFeed } from './NewsDigest.jsx';
+import { PubRail } from '../arms/Publications.jsx';
 
-export default function NewsHome({ initial = null }) {
+export default function NewsHome({ initial = null, digestPreview = null }) {
   const [front, setFront] = useState(initial);
   const [failed, setFailed] = useState(false);
   const [more, setMore] = useState([]);
@@ -32,8 +37,9 @@ export default function NewsHome({ initial = null }) {
     if (r.ok) { setMore((m) => [...m, ...r.data.items.filter((i) => !shown.has(i.id))]); setNext(r.data.next ?? 'end'); }
   };
 
+  if (digestPreview && !front?.lead) return <div class="np-columns np-columns--digest"><DigestFeed preview={digestPreview} /><PubRail /><Rail front={front} /></div>;
   if (!front) return apiEnabled ? (failed ? <Failed onRetry={load} /> : <div class="np-skeleton" aria-busy="true"><span class="visually-hidden">{U.loading}</span></div>) : <Empty />;
-  if (!front.lead) return <><Empty /><Rail front={front} /></>;
+  if (!front.lead) return <div class="np-columns np-columns--digest"><DigestFeed /><PubRail /><Rail front={front} /></div>;
   const top = front.top ?? [];
 
   return (
@@ -65,6 +71,7 @@ export default function NewsHome({ initial = null }) {
             return list.length ? list.map((l) => <Card item={l} variant="row" now={now} />) : <p class="np-muted">{U.empty}</p>; })()}
           {latest.length >= 12 && next !== 'end' && <button type="button" class="np-btn np-btn--wide" onClick={loadMore} disabled={busy}>{busy ? U.loading : U.loadMore}</button>}
         </section>
+        <PubRail />
         <Rail front={front} />
       </div>
 

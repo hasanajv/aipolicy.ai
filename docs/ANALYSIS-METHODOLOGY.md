@@ -1,6 +1,6 @@
 # Analysis engine — methodology and indicator definitions (DRAFT for the owner)
 
-**Status: DRAFT, awaiting the owner's approval.** Generated from `api/src/modules/analysis/definitions.ts` (engine version 1); do not edit by hand — change the definitions and regenerate with `npm run analysis:refresh -- --methodology`. Spec: aipolicy 2.0 Pillar 4 (4.1–4.6), Pillar 1 "Comparative capabilities", Part VIII. Nothing here is published on the website; the public wording of the Analysis arm belongs to the site and is shown to the owner separately.
+**Status: DRAFT, awaiting the owner's approval.** Generated from `api/src/modules/analysis/definitions.ts` (engine version 2); do not edit by hand — change the definitions and regenerate with `npm run analysis:refresh -- --methodology`. Spec: aipolicy 2.0 Pillar 4 (4.1–4.6), Pillar 1 "Comparative capabilities", Part VIII. The public wording of Research & Analysis belongs to the site (content/arms/analysis.json, DRAFT) and is listed for the owner in docs/WORDING-PACK-RESEARCH-ANALYSIS.md.
 
 - DRAFT wording; methodology awaiting the owner's approval.
 - Computed from published records only, by written rules; no AI.
@@ -8,7 +8,22 @@
 - Counts of records held by aipolicy, not measures of how often something happens: a change can be a change in coverage.
 - Indicators are not predictions; relationships are not causal claims; no ranking is published.
 
-## 1. AIPolicy Signals (query version signals@1)
+## 0. What is public (owner decisions of 1 Dec 2026)
+
+Each public feature has an on/off switch the owner controls (admin "Analysis engine"); a feature that is off is not on the website and its public endpoint answers 404 `not_published`.
+
+| Feature | Default | Why |
+|---|---|---|
+| Compare jurisdictions (`compare`) | ON | Counts and records of the published databases, each equal to the database's own list for the same filter; checked against those lists. |
+| Timeline (`timeline`) | ON | Dated events of published records, each with its record and source. |
+| Trends (`trends`) | ON | Records per year by the databases' own year; shown with the coverage caveat. |
+| Signals (`signals`) | ON | Significant developments by written rules, each with its record, rule and source. |
+| Early-warning indicators (`early_warning`) | OFF | Not defensible with today's data: the databases were collected in 2025–2026, so a rise between two windows mostly shows how far collection has got, not what happens. |
+| Policy–technology gap (`policy_tech_gap`) | OFF | Not defensible with today's data: Law & Standards coverage is still growing, so a "gap" would mostly be a gap in collection. |
+| Global AI Governance Benchmark (dimension values) (`benchmark`) | OFF | Too little data: few jurisdictions have enough components with a value (engine report: 17 scorable). |
+| Governance effectiveness tables (`effectiveness`) | OFF | Too few jurisdictions per cell for a meaningful descriptive table. |
+
+## 1. AIPolicy Signals (query version signals@2)
 
 A signal marks a significant development recorded in a published record. It is produced by a written rule, never by AI or a score, and always names the record that triggered it, the rule and the rule's version, the date of the event and the record's source address.
 
@@ -20,6 +35,7 @@ A signal marks a significant development recorded in a published record. It is p
 | SIG-INC-OUTCOME | 1 | incidents | Incident with a court or regulator outcome | Incident Map case whose legal status records an outcome by a court or a regulator: final court ruling, regulator decision, court ruling or regulator decision under appeal, claim rejected / no violation found, decision annulled. | the case's key date (ruling, decision or report) | AI Incident Map (published cases) |
 | SIG-MODEL-NEW | 1 | technology | New AI model recorded | AI model record published, with a recorded announcement date. While the AI Models dataset is not public this rule finds nothing. | the recorded announcement date | AI Models (Frontier AI observatory; counted only once the dataset is published) |
 | SIG-EVAL-NEW | 1 | safety | New safety or system evaluation published | Evaluation record published, with a recorded publication date of the evaluation report. | the recorded publication date (else the record date) | Evaluations (published records) |
+| SIG-OBS-DEV | 1 | observatories | Policy, strategy or evaluation development (observatories) | Observatory development published by a person, of kind framework or policy, strategy or investment, or evaluation, with a recorded event date. The source that reports it and its own words are shown with it. | the event date the source states | Observatory developments (published by a person; shown on the observatory pages) |
 
 - **Period.** A signal is listed when its event date is before the reference month; it is marked *recent* when the event falls in the last 12 complete months (setting `signal_recent_months`). Records without a usable date give no signal. A date known only to the year is kept, with its precision.
 - **Major enforcement threshold** (setting `enforcement_thresholds`, in each currency, no conversion): EUR 1,000,000; USD 1,000,000; GBP 1,000,000; CHF 1,000,000; CAD 1,500,000; AUD 1,500,000; SEK 10,000,000; NOK 10,000,000; DKK 7,500,000; PLN 4,000,000; HUF 400,000,000; JPY 150,000,000; KRW 1,300,000,000; INR 80,000,000; BRL 5,000,000; CNY 7,000,000. A sanction in a currency without a threshold is listed as "not assessed".
@@ -223,12 +239,92 @@ A gap here is a gap in what the databases record: technology records (register e
 | employment_ai — AI in employment and worker management | 1 | — | hiring_or_worker_management | no | `employment\|worker\|workplace\|hiring\|recruit\|labou?r` |
 | autonomous_systems — Autonomous vehicles and robots | 1 | — | autonomous_vehicle_or_robot | no | `autonomous\|self-driving\|automated driving\|driverless\|robot\|drone\|unmanned` |
 
-## 6. Comparative tables, timelines, trend series; reproducibility
+## 6. Research & Analysis tools: Compare jurisdictions, Timeline, Trends; reproducibility
 
-- **Country comparison data** (comparison@1): per jurisdiction with any published record, the counts of records per database and kind (binding instruments in force, national strategies, institutions, enforcement records and decisions, incidents and those with a court or regulator outcome, register entries, impact assessments, evaluations, accountability mechanisms, standards adoptions, Governance Implementation values), each with the record keys. Columns in a fixed order; jurisdictions in code order, never ranked.
-- **Regulatory and enforcement timelines** (timelines@1): dated adoption and entry-into-force events of Law & Standards records and decisions of Enforcement & Litigation records, newest first, each with its record and source address.
-- **Trend series** (trends@1): records per year of the event for ten series; the reference year is marked partial; records without a year are counted separately. A trend in records held is not a trend in events.
-- **Published records only.** Every input joins the Knowledge Engine's public filter (`ke_public_records`); the Bias Registry is never read.
+**The rule that matters most.** Every number of these tools is the number the database's own list shows for the same filter. Each comparison row is defined by that filter (the list page it links to and the public endpoint it is checked against), and the jurisdiction is matched as the database matches it:
+
+- Law & Standards: the jurisdiction recorded on the record (an EU instrument is the EU's; for a member state it is shown apart, "applies via the EU", never added to its own count).
+- Institutions: the country recorded on the institution.
+- Global Algorithm Register: the jurisdiction of the source register (regional and city entries count under their country).
+- AI Incident Map, Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: the record's country or one of its other countries (the same rule as the database's own country filter).
+
+### 6.1 Country comparison data — "Compare jurisdictions" (comparison@3)
+
+One to four jurisdictions side by side; rows grouped by topic; columns in the order the reader chose (never ranked). Each cell gives the count, a link to the database's list with the same filter, and up to five of the records behind it (newest first), each linked to its record page and its source. A cell with no record reads: "No published record (absence of records is not absence of activity)".
+
+| Group | Row | Rule | Database list (same filter) |
+|---|---|---|---|
+| Laws, strategies and policies | AI laws and regulations that apply (v1) | Law & Standards records of kind "legal" of the jurisdiction with a status of the explorer's "in force" group (in_force, partially_applicable, fully_applicable, amended). | `/intelligence-hub/regulations/?country={code}&status=in_force,partially_applicable,fully_applicable,amended` |
+| Laws, strategies and policies | Adopted, not yet applying (v1) | Law & Standards records of kind "legal" of the jurisdiction with status adopted or published. | `/intelligence-hub/regulations/?country={code}&status=adopted,published` |
+| Laws, strategies and policies | In the pipeline (announced, drafts, bills) (v1) | Law & Standards records of kind "legal" of the jurisdiction with a status of the explorer's "draft" group (announced, under_consultation, drafted, introduced, under_review). | `/intelligence-hub/regulations/?country={code}&status=announced,under_consultation,drafted,introduced,under_review` |
+| Laws, strategies and policies | EU laws and regulations that apply (via the EU) (v1) | For an EU member state only: the EU's own records counted in "AI laws and regulations that apply". Shown apart and never added to the member state's own count. | `/intelligence-hub/regulations/?country=EU&status=in_force,partially_applicable,fully_applicable,amended` |
+| Laws, strategies and policies | National AI strategy adopted (v1) | Law & Standards records of kind "policy", type national AI strategy, status adopted. | `/intelligence-hub/policies/?country={code}&subtype=national_ai_strategy&status=adopted` |
+| Laws, strategies and policies | Strategies and policies (all) (v1) | Law & Standards records of kind "policy" of the jurisdiction, any type and status (strategies, action plans, guidelines, policy statements). | `/intelligence-hub/policies/?country={code}` |
+| Institutions | Institutions with an AI mandate (v1) | Published Law & Standards institutions (regulators, AI offices, ministries, committees …) of the country. | `/intelligence-hub/institutions/?country={code}` |
+| Enforcement and cases | Enforcement and litigation actions (v1) | Published Enforcement & Litigation records; jurisdiction: the record's country or one of its other countries. | `/enforcement/?country={code}` |
+| Enforcement and cases | Decisions and settlements (v1) | Of those, records whose procedural status records a decision or settlement (final_decision, settled, under_appeal, overturned). The latest is shown by its decision date. | `/enforcement/?country={code}&procedural_status=final_decision,settled,under_appeal,overturned` |
+| Enforcement and cases | Documented AI incidents (v1) | Published AI Incident Map cases; jurisdiction: the case's country or one of its other countries. | `/registry/incident-map/cases/?country={code}` |
+| Enforcement and cases | Incidents with a court or regulator outcome (v1) | Of those, cases whose legal status records an outcome by a court or regulator (final_court_ruling, regulator_decision, court_ruling_under_appeal, regulator_decision_under_appeal, claim_rejected_or_no_violation_found, decision_annulled). | `/registry/incident-map/cases/?country={code}&status=final_court_ruling,regulator_decision,court_ruling_under_appeal,regulator_decision_under_appeal,claim_rejected_or_no_violation_found,decision_annulled` |
+| Public-sector algorithms | Algorithms in official public registers (v1) | Global Algorithm Register entries of kind "official register" (published by a government's own register), not withdrawn; jurisdiction of the source register. | `/intelligence-hub/algorithm-register/systems/?country={code}&kind=official_register` |
+| Public-sector algorithms | Public-sector algorithms recorded (all sources) (v1) | All Global Algorithm Register entries of the jurisdiction (official registers, disclosures, inventories …), not withdrawn. | `/intelligence-hub/algorithm-register/systems/?country={code}` |
+| Assessments, evaluations and standards | Published impact assessments (v1) | Published AI Impact Assessments records; jurisdiction: the record's country or one of its other countries. | `/impact-assessments/?country={code}` |
+| Assessments, evaluations and standards | Published evaluations and audits (v1) | Published AI System Evaluation & Audit records; jurisdiction: the record's country or one of its other countries. | `/evaluations/?country={code}` |
+| Assessments, evaluations and standards | Standards implementation records (v1) | Published Standards Implementation records (adoptions, certifications, recognitions); jurisdiction: the record's country or one of its other countries. | `/standards-implementation/?country={code}` |
+| Assessments, evaluations and standards | Accountability and remedy mechanisms (v1) | Published AI Accountability & Remedy records; jurisdiction: the record's country or one of its other countries. | `/accountability/?country={code}` |
+| Governance indicators | Governance indicator values confirmed (v1) | Governance Implementation observations with a value, confirmed by a person, for indicators a researcher approved (the latest period of each indicator is shown). | `/governance-implementation/jurisdiction/?code={code}` |
+| From the observatories | Export-control and chip-policy records (v1) | Law & Standards records of the jurisdiction whose title or summary matches the AI Geopolitics observatory's written keyword rules for "AI export controls" or "semiconductor and compute policy" (taxonomy version 1, modules/observatories/taxonomy.ts). The words that matched are shown. | records linked one by one |
+| From the observatories | Observatory developments (v1) | Dated developments the observatories follow (strategies, frameworks, investments, compute announcements, evaluations …), published by a person, of the jurisdiction (country or other countries), with the source that reports them. | `/observatories/` |
+
+### 6.2 Regulatory and enforcement timelines — "Timeline" (timelines@2)
+
+Dated events of every database and of the observatories, newest first, each with its record page and source. Filters: jurisdictions (with "EU instruments that apply" for a member state, marked as such), a group of countries, kinds of event, years, words in the title. A date known only to the year is shown as the year and placed after the dated events of that year. Records without a usable date are not placed; they are counted by kind under the timeline. The same record, event and date appear once.
+
+| Event | Rule |
+|---|---|
+| Introduced or announced | Law & Standards record with a recorded date of introduction (else of announcement). |
+| Adopted | Law & Standards record with a recorded adoption date. |
+| In force or applies | Law & Standards record with a recorded date of entry into force (else of application). |
+| Adopted and in force | De-duplication: when a record's adoption and entry-into-force dates are the same day, one event is shown, not two. |
+| Institution established | Law & Standards institution with a recorded establishment date. |
+| Enforcement decision | Enforcement record whose procedural status is final_decision, settled, under_appeal, overturned, at its decision date (else the record date). |
+| Enforcement action recorded | Other Enforcement records (complaint, investigation, preliminary finding …) at the record date. |
+| AI incident | Incident Map case at its key date (ruling, decision or report); a case with a court or regulator outcome says so. |
+| Impact assessment published | Impact Assessment record at its publication date (else assessment date, else record date). |
+| Evaluation published | Evaluation record at the report's publication date (else the record date). |
+| Standard adopted or effective | Standards Implementation record at its effective date (else the record date). |
+| Accountability mechanism | Accountability & Remedy record at its record date. |
+| Observatory development | Observatory development published by a person, at the event date its source states. |
+| AI model announced | AI Models record (once that dataset is published) at its announcement date. |
+
+### 6.3 Trend series — "Trends" (trends@3)
+
+**A change in coverage is not a change in prevalence: these are records aipolicy has published so far, by the year of the event. Collection of the databases started in 2025–2026 and reaches back unevenly; the current year is incomplete.**
+
+Records per year, one series per kind, for all jurisdictions, up to four jurisdictions or a group of countries (a record that names several of them counts once). The year is the one the database itself uses for its year filter, so each bar equals the database's list for that year. The current year is marked partial; records without a year are counted apart.
+
+| Series | Year used | Database list for one year |
+|---|---|---|
+| AI laws and regulations adopted | year of the recorded adoption date (records of kind "legal") | `/v1/intel/records?kind=legal&year_adopted={year}` |
+| AI laws and regulations entering into force | year of the recorded date of entry into force (records of kind "legal") | `/v1/intel/records?kind=legal&year_in_force={year}` |
+| National AI strategies adopted | year of the recorded adoption date (national AI strategies, any status) | `/v1/intel/records?kind=policy&subtype=national_ai_strategy&year_adopted={year}` |
+| Institutions established | year of the recorded establishment date | — |
+| Enforcement and litigation actions | the record's year as the database defines it | `/v1/enforcement/records?year_from={year}&year_to={year}` |
+| Documented AI incidents | the year of the incident as recorded on the case | `/v1/incidents/cases?year_from={year}&year_to={year}` |
+| Impact assessments | the record's year as the database defines it | `/v1/impact-assessments/records?year_from={year}&year_to={year}` |
+| Evaluations and audits | the record's year as the database defines it | `/v1/evaluations/records?year_from={year}&year_to={year}` |
+| Standards implementation records | the record's year as the database defines it | `/v1/standards-implementation/records?year_from={year}&year_to={year}` |
+| Observatory developments | the year of the event date the source states | — |
+
+### 6.4 Integration with the observatories (read-only)
+
+- **Observatory developments** (record type of migration 310, owned by the observatories): a development is used exactly when it is public on the observatory pages: `obs_records.state = 'published'`, dataset `observatory-developments` not retired (the observatories' own public rule, `modules/observatories/trackers/query.ts`). The dataset is not listed as a database, so it is not in `ke_public_records`. Used: observatory, kind, event date, country and other countries, title, source address and publisher, evidence status. They appear in Compare ("Observatory developments"), on the Timeline ("Observatory development") and in Signals (rule SIG-OBS-DEV), always with their source.
+- **Observatory topic rules**: the comparison row "Export-control and chip-policy records" applies the AI Geopolitics observatory's written keyword rules (`modules/observatories/taxonomy.ts`, version 1: topics export_controls and semiconductors_compute_policy) to the titles and summaries of published Law & Standards records.
+- **Tracker items on the shared record layer** (AI Models, Research Publications) are read through `ke_public_records`: nothing is counted until the owner lists those datasets. National AI strategies come from Law & Standards (the geopolitics observatory draws them from there too).
+- Nothing here writes to the observatories, and no observatory record is re-listed as a database record.
+
+### 6.5 Common rules
+
+- **Published records only.** Every database input joins the Knowledge Engine's public filter (`ke_public_records`); the Bias Registry is never read.
 - **Reproducibility.** Each output is stored with its query version, the configuration it used, the reference month, the content hash (SHA-256) of exactly the inputs it read, and the record keys or counts behind every number. A refresh whose inputs hash to a stored result reuses it; the same inputs always give the same output.
 - **No AI.** The one AI task (`analysis.summary`, a monthly written summary of these outputs for a person) is registered switched off and may never add a number, ranking, prediction or causal claim.
 
@@ -237,4 +333,5 @@ A gap here is a gap in what the databases record: technology records (register e
 1. Each part above (the admin page "Analysis engine" lists every part with its version and content hash; a Super Administrator approves a part with a note).
 2. Whether a ranking of the Global AI Governance Benchmark may ever be published (switch `benchmark_ranking`, OFF; it can only be switched on while the benchmark part is approved).
 3. The thresholds and minimums (settings listed in each part; defaults shown).
-4. Any public wording for the Analysis arm (none is published by this work).
+4. The public wording of Research & Analysis (docs/WORDING-PACK-RESEARCH-ANALYSIS.md).
+5. Whether any of the switched-off features should ever be published (switches in the admin page; OFF by default).

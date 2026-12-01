@@ -3,6 +3,7 @@
 // the PRACTICAL AVAILABILITY (a procedure documented by the institution, or evidence of use with its period) in two separate
 // sections, each with its own source; the items as the sources state them (or "not stated"); sources, related records
 // (confirmed only), changes. Always with the standing note: not legal advice; the official body is the place to ask.
+import RecordFrame from '../dbviz/RecordFrame.jsx';
 import T from '../../content/accountability.json';
 import { useApi, pageParam, safeUrl } from './lib.js';
 
@@ -20,10 +21,7 @@ export default function AccountabilityRecord({ id: given, initial } = {}) {
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const L = r.labels;
   return (
-    <article>
-      <h2>{r.title}</h2>
-      <p class="hb-card" role="note"><strong>{C.standingNote}</strong></p>
-      <p>{r.summary}</p>
+    <RecordFrame r={r} T={T} dataset="accountability" base="/accountability/" chips={[{ label: L.mechanism_type }, { label: L.legal_basis_status, tone: r.legal_basis_status === 'quoted' ? 'ok' : 'plain' }, r.country_name && { label: r.country_name }]} notes={[C.standingNote]}>
       <dl class="hb-kv">
         <Row k={F.type} v={L.mechanism_type} />
         {r.institution_status === 'named' ? <div><dt>{F.institution}</dt><dd>{r.institution_name} · <Link u={r.institution_source} /></dd></div> : <Row k={F.institution} v={L.institution_status} />}
@@ -51,13 +49,6 @@ export default function AccountabilityRecord({ id: given, initial } = {}) {
       <dl class="hb-kv">
         {KEYS.map((k) => <div><dt>{R.contents[k]}</dt><dd>{r[`${k}_status`] === 'stated' ? <><blockquote>{r[`${k}_text`]}</blockquote><Link u={r[`${k}_source`]} /></> : C.notStated}</dd></div>)}
       </dl>
-      <h3>{R.sources}</h3>
-      <ol>{r.sources.map((s) => <li>{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}{s.publisher && ` — ${s.publisher}`}{s.date && ` (${s.date})`} · {s.type_label}{s.official && ` · ${R.official}`}{s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}
-        {s.quote && <blockquote>{s.quote}</blockquote>}</li>)}</ol>
-      {r.events.length > 0 && <><h3>{R.steps}</h3><ul>{r.events.map((e) => <li>{e.date ?? '—'} · {e.type_label}: {e.description}</li>)}</ul></>}
-      {r.related.length > 0 && <><h3>{R.related}</h3><ul>{r.related.map((x) => <li>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}</ul></>}
-      {r.changes.length > 0 && <><h3>{R.changes}</h3><ul>{r.changes.map((c) => <li>{c.date?.slice(0, 10)} · {c.change}{c.note ? ` — ${c.note}` : ''}</li>)}</ul></>}
-      <p>{R.correction}</p>
-    </article>
+    </RecordFrame>
   );
 }

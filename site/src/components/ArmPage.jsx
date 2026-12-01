@@ -73,6 +73,8 @@ export default class ArmPage extends Component {
 
   render() {
     const v = this.renderVals();
+    // `bodyOnly` (opt-in, Research & Analysis, 1 Dec 2026): only the programme's body (capabilities, who it is for,
+    // steps, workstreams) — the page has its own arm header and the arms are in the menu. Other pages are unchanged.
     // `compact` (opt-in, used by the Research arm): a shorter hero so the block that follows is on the first screen.
     // Layout only — see .arm-c-* in styles/arm-visuals.css. Other arm pages do not pass it and are unchanged.
     // `compact="slim"` (the Bias Registry arm): slimmer still — a small plate and the figures as one line — so the
@@ -83,6 +85,7 @@ export default class ArmPage extends Component {
 
     return (
 <Fragment>
+{!p0.bodyOnly && (<Fragment>
 <section class={cls('arm-c-back')} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
   <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
@@ -161,6 +164,7 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
+</Fragment>)}
 {this.props.children}
 
 <section id="capabilities" style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
@@ -250,6 +254,7 @@ export default class ArmPage extends Component {
   </div>
 </section>
 
+{!p0.bodyOnly && (
 <section style="max-width:1440px; margin:0 auto; padding:56px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">Explore the other arms</div>{" "}
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:16px;">{" "}
@@ -262,6 +267,7 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
+)}
 </Fragment>
     );
   }

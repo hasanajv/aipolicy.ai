@@ -1,0 +1,924 @@
+{
+  "_status": "DRAFT, not approved (owner requests of 1 Dec 2026: \"a brief architecture of aipolicy, so people can see visually how the platform is built\"; then \"truly impressive, easy to follow … with the option to expand the architecture\" and \"the how aipolicy is built should be in about … in the home page mini version of architecture visual, and below in the page the expanded version\"; docs/WORDING-PACK-HOME-2.md §11–12). One source for: the mini diagram in the Home hero and the expanded diagram under it (components/home/ArchDiagram.jsx, keys `diagram` and `layers`/`arms`/`advisory`), the written section on About (/about/#how-aipolicy-is-built, key `about`), and the status chips on Home and /databases/ (`status`, `databaseStatus`). Every figure is read live from the public API (GET /v1/datasets, /v1/observatories, /v1/analysis/meta, /v1/news/meta); nothing is typed in here. Statuses use one scale everywhere: live / build / planned (owner decision 1, 1 Dec 2026).",
+  "eyebrow": "How aipolicy is built",
+  "title": "From public sources to what you can use, in five layers.",
+  "intro": "Everything on aipolicy starts from public sources. Every record is checked against its source before publication and kept in one shared record system. The four arms build on that record; Advisory sits outside it, behind a firewall.",
+  "status": {
+    "live": "Live",
+    "build": "In build",
+    "planned": "Planned"
+  },
+  "legend": {
+    "label": "Status",
+    "live": "open to use now",
+    "build": "being built; parts may show as a preview",
+    "planned": "decided, not started",
+    "note": "aipolicy is in development before launch: what is live today can still change, and every change is dated."
+  },
+  "layers": [
+    {
+      "id": "sources",
+      "num": "01",
+      "name": "Sources",
+      "text": "Public and free sources only.",
+      "items": [
+        {
+          "label": "Official gazettes and legislatures"
+        },
+        {
+          "label": "Regulators and courts"
+        },
+        {
+          "label": "Public registers"
+        },
+        {
+          "label": "AI developers' own publications"
+        },
+        {
+          "label": "Research repositories"
+        }
+      ]
+    },
+    {
+      "id": "checking",
+      "num": "02",
+      "name": "Collection & checking",
+      "text": "Every record is checked against its source before publication.",
+      "items": [
+        {
+          "label": "Monthly collection from the listed sources",
+          "status": "live"
+        },
+        {
+          "label": "Every record is checked against its source before publication",
+          "status": "live"
+        },
+        {
+          "label": "An evidence class on every record",
+          "status": "live"
+        },
+        {
+          "label": "Corrections made in public, with dates",
+          "status": "live",
+          "href": "/corrections/"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "num": "03",
+      "name": "Shared record system",
+      "sub": "the Knowledge Engine",
+      "text": "One record, kept in one place; every other part links to it.",
+      "items": [
+        {
+          "label": "Search across all published records",
+          "status": "live",
+          "href": "/search/"
+        },
+        {
+          "label": "One record layer for every database and observatory",
+          "status": "build"
+        },
+        {
+          "label": "Links between records: laws, regulators, cases, systems",
+          "status": "build"
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "num": "04",
+      "name": "Four arms",
+      "text": "Four products, each built on the same records."
+    },
+    {
+      "id": "use",
+      "num": "05",
+      "name": "What you can use",
+      "text": "Ways in, for everyone from the public to researchers and officials.",
+      "items": [
+        {
+          "label": "Search",
+          "status": "live",
+          "href": "/search/"
+        },
+        {
+          "label": "Data downloads and the open API",
+          "status": "live",
+          "href": "/api-docs/"
+        },
+        {
+          "label": "A citation for every database, with the date of the data",
+          "status": "live",
+          "href": "/databases/"
+        },
+        {
+          "label": "Ask aipolicy, for paying subscribers",
+          "status": "build",
+          "href": "/ask/"
+        },
+        {
+          "label": "Real-time alerts",
+          "status": "build"
+        }
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "id": "databases",
+      "num": "01",
+      "name": "Databases",
+      "href": "/databases/",
+      "color": "#8E2E24",
+      "status": "live",
+      "text": "Open, sourced records, updated monthly.",
+      "fallback": "Ten databases in two groups",
+      "count": "{n} databases · {entries} published entries",
+      "groups": [
+        {
+          "id": "bias",
+          "label": "AI Bias",
+          "count": "{n} databases",
+          "href": "/registry/"
+        },
+        {
+          "id": "hub",
+          "label": "Intelligence Hub",
+          "count": "{n} databases",
+          "href": "/intelligence-hub/"
+        }
+      ]
+    },
+    {
+      "id": "observatories",
+      "num": "02",
+      "name": "Observatories",
+      "href": "/observatories/",
+      "color": "#2F5D62",
+      "status": "build",
+      "text": "Six monitoring products on how AI develops: frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "fallback": "Six observatories",
+      "count": "{n} observatories · {running} with trackers running",
+      "published": "{n} published items"
+    },
+    {
+      "id": "research",
+      "num": "03",
+      "name": "Research & Analysis",
+      "href": "/research/",
+      "color": "#7A5C3E",
+      "status": "live",
+      "text": "What the records show, counted by written rules, and studies built for peer review.",
+      "items": [
+        {
+          "label": "Data tools",
+          "status": "live",
+          "href": "/research/#data-analysis",
+          "tools": [
+            {
+              "label": "Compare jurisdictions",
+              "feature": "compare",
+              "href": "/research/compare/"
+            },
+            {
+              "label": "Timeline",
+              "feature": "timeline",
+              "href": "/research/timeline/"
+            },
+            {
+              "label": "Trends",
+              "feature": "trends",
+              "href": "/research/trends/"
+            },
+            {
+              "label": "Signals",
+              "feature": "signals",
+              "href": "/research/signals/"
+            }
+          ]
+        },
+        {
+          "label": "Research Lab studies",
+          "status": "build",
+          "href": "/research/#experiments"
+        },
+        {
+          "label": "Monthly research reports",
+          "status": "planned",
+          "href": "/research/"
+        }
+      ]
+    },
+    {
+      "id": "publications",
+      "num": "04",
+      "name": "News & Publications",
+      "href": "/news/",
+      "color": "#B23B2E",
+      "status": "build",
+      "text": "What changes, in plain language, with the sources.",
+      "count": "{n} news articles published",
+      "items": [
+        {
+          "label": "Daily AI policy news",
+          "status": "build",
+          "href": "/news/"
+        },
+        {
+          "label": "aipolicy monthly (sign-up open)",
+          "status": "build",
+          "href": "/newsletter/"
+        }
+      ]
+    }
+  ],
+  "advisory": {
+    "kicker": "Separate service",
+    "name": "Advisory",
+    "href": "/advisory/",
+    "text": "Paid analysis, reports and briefings on request, in the fields the four arms cover. Outside the four arms.",
+    "items": [
+      {
+        "label": "Analysis, reports and briefings on request",
+        "status": "live"
+      },
+      {
+        "label": "Reviews of deployed AI systems",
+        "status": "build"
+      }
+    ],
+    "firewall": "Firewall",
+    "firewallText": "Findings never reach Advisory clients before they are published, and Advisory does not certify developers whose systems aipolicy examines.",
+    "open": "About Advisory"
+  },
+  "layerWord": "Layer",
+  "liveNote": "Figures read live from the aipolicy API on {date}.",
+  "offlineNote": "Figures appear here when the page can reach the aipolicy API.",
+  "databaseStatus": {
+    "_note": "Owner decision 2 (1 Dec 2026): the databases are Live everywhere; the Bias Registry is In build.",
+    "default": "live",
+    "bias-registry": "build"
+  },
+  "diagram": {
+    "title": "How aipolicy is built",
+    "eyebrow": "Architecture",
+    "lede": "From public sources to what you can use: one monthly cycle, one shared record system, four arms. Advisory sits outside, behind a firewall.",
+    "label": "Architecture diagram of aipolicy",
+    "hint": "Hover over a part of the diagram, or move to it with the Tab key, to see what it does.",
+    "hintTouch": "Tap a part of the diagram to see what it does.",
+    "cta": "See how aipolicy is built",
+    "detail": "Read how it works in detail",
+    "detailHref": "/about/#how-aipolicy-is-built",
+    "showList": "Show as a list",
+    "hideList": "Hide the list",
+    "listTitle": "The architecture as a list",
+    "pause": "Pause the animation",
+    "play": "Play the animation",
+    "open": "Open",
+    "cols": {
+      "sources": "Sources",
+      "cycle": "Monthly cycle",
+      "core": "Knowledge Engine",
+      "arms": "Four arms",
+      "use": "What you can use"
+    },
+    "aiOff": "AI off",
+    "aiOffTip": "AI is used only inside the monthly cycle, and it is switched off today.",
+    "firewall": "Firewall",
+    "publishedOnly": "published only",
+    "nodes": {
+      "src-gazettes": {
+        "label": "Gazettes & legislatures",
+        "short": "Gazettes",
+        "tip": "Official journals, gazettes and parliaments: the texts of laws and bills."
+      },
+      "src-regulators": {
+        "label": "Regulators & courts",
+        "short": "Regulators",
+        "tip": "Regulators' decisions and guidance, and court judgments."
+      },
+      "src-registers": {
+        "label": "Public registers",
+        "short": "Registers",
+        "tip": "Registers in which public bodies declare the algorithms and AI systems they use."
+      },
+      "src-developers": {
+        "label": "AI developers",
+        "short": "Developers",
+        "tip": "What AI developers publish themselves: model releases, safety frameworks, commitments."
+      },
+      "src-research": {
+        "label": "Research",
+        "short": "Research",
+        "tip": "Research repositories and published studies."
+      },
+      "sources": {
+        "label": "Sources",
+        "tip": "Public and free sources only: gazettes, regulators and courts, public registers, AI developers, research."
+      },
+      "collect": {
+        "label": "Collect",
+        "tip": "Once a month, every listed source is read and what is new or changed is collected."
+      },
+      "check": {
+        "label": "Check",
+        "sub": "against the source",
+        "tip": "Every record is checked against its source before publication."
+      },
+      "classify": {
+        "label": "Evidence class",
+        "tip": "Each record says what kind of evidence stands behind it, from verified to unverified."
+      },
+      "gate": {
+        "label": "Review gate",
+        "tip": "The checkpoint before publication: a record that has not passed its checks stays in review."
+      },
+      "cycle": {
+        "label": "Monthly cycle",
+        "tip": "One coordinated run each month: collect, check, classify, review, then update the record system."
+      },
+      "core": {
+        "label": "Knowledge Engine",
+        "sub": "Shared record system",
+        "tip": "One record, kept in one place; every database, observatory and tool links to it."
+      },
+      "core-records": {
+        "label": "Records",
+        "status": "build"
+      },
+      "core-links": {
+        "label": "Links",
+        "status": "build"
+      },
+      "core-search": {
+        "label": "Search index",
+        "status": "live"
+      },
+      "corrections": {
+        "label": "Corrections",
+        "tip": "Corrections are made in public, with dates; anyone can ask for one from a record's page.",
+        "href": "/corrections/",
+        "status": "live"
+      },
+      "use-search": {
+        "label": "Search",
+        "tip": "One search across everything published.",
+        "href": "/search/",
+        "status": "live"
+      },
+      "use-api": {
+        "label": "Downloads & API",
+        "tip": "Data downloads and the open API.",
+        "href": "/api-docs/",
+        "status": "live",
+        "short": "Data & API"
+      },
+      "use-cite": {
+        "label": "Citations",
+        "tip": "A citation for every database, with the date of its data.",
+        "href": "/databases/",
+        "status": "live"
+      },
+      "use-alerts": {
+        "label": "Alerts",
+        "tip": "Real-time alerts are in build and are not sold as part of a subscription.",
+        "status": "build"
+      },
+      "use-ask": {
+        "label": "Ask aipolicy",
+        "sub": "for subscribers",
+        "tip": "The research assistant, for paying subscribers only; in build.",
+        "href": "/ask/",
+        "status": "build"
+      },
+      "use": {
+        "label": "What you can use",
+        "tip": "Ways in, for everyone from the public to researchers and officials."
+      },
+      "advisory": {
+        "label": "Advisory",
+        "sub": "Separate paid service",
+        "tip": "Analysis, reports and briefings on request (live); reviews of deployed AI systems (in build). Works only from what is already published.",
+        "href": "/advisory/"
+      },
+      "firewall": {
+        "label": "Firewall",
+        "tip": "Findings never reach Advisory clients before they are published, and Advisory does not certify developers whose systems aipolicy examines."
+      }
+    },
+    "armTips": {
+      "databases": "Ten open, sourced databases in two groups: AI Bias and the Intelligence Hub.",
+      "observatories": "Six monitoring products on how AI develops, each with its own trackers.",
+      "research": "Comparisons, timelines, trends and signals counted from the records, and studies built for peer review.",
+      "publications": "Daily AI policy news and aipolicy monthly, in plain language, with the sources."
+    },
+    "armShort": {
+      "databases": "Databases",
+      "observatories": "Observatories",
+      "research": "Research & Analysis",
+      "publications": "News & Publications"
+    },
+    "counts": {
+      "databases": [
+        "{n} databases",
+        "{entries} entries"
+      ],
+      "observatories": [
+        "{n} observatories",
+        "{trackers} trackers"
+      ],
+      "research": [
+        "{n} data tools",
+        ""
+      ],
+      "publications": [
+        "{n} articles",
+        "published"
+      ]
+    },
+    "fallback": {
+      "databases": [
+        "10 databases",
+        ""
+      ],
+      "observatories": [
+        "6 observatories",
+        ""
+      ],
+      "research": [
+        "4 data tools",
+        ""
+      ],
+      "publications": [
+        "Daily news",
+        "aipolicy monthly"
+      ]
+    },
+    "liveNote": "Figures read live from the aipolicy API on {date}.",
+    "offlineNote": "Figures appear when the page can reach the aipolicy API."
+  },
+  "about": {
+    "id": "how-aipolicy-is-built",
+    "kicker": "How aipolicy is built",
+    "title": "How aipolicy is built, layer by layer",
+    "intro": "aipolicy is built in five layers, from public sources to what you can use. This is what happens at each step, and what is live, in build or planned today.",
+    "diagramLink": "See the diagram on the home page",
+    "diagramHref": "/#architecture",
+    "toc": "On this section",
+    "sections": [
+      {
+        "id": "sources",
+        "num": "01",
+        "title": "Sources",
+        "lede": "Public and free sources only. Nothing comes from paid databases or private leaks.",
+        "kinds": [
+          {
+            "label": "Official gazettes and legislatures",
+            "examples": "The EU Official Journal, the US Federal Register, national parliaments' press rooms."
+          },
+          {
+            "label": "Regulators and courts",
+            "examples": "Data protection authorities such as the CNIL, the Garante or the UK ICO; competition and consumer authorities; court judgments."
+          },
+          {
+            "label": "Public registers",
+            "examples": "Registers in which public bodies declare the algorithms they use, for example in the Netherlands or the United Kingdom."
+          },
+          {
+            "label": "AI developers' own publications",
+            "examples": "Model releases, system and model cards, safety frameworks and commitments, as the developer states them."
+          },
+          {
+            "label": "Research repositories",
+            "examples": "Published papers, working papers and reports, and the work of research institutes."
+          }
+        ]
+      },
+      {
+        "id": "cycle",
+        "num": "02",
+        "title": "The monthly cycle",
+        "lede": "Collection and checking run as one coordinated cycle each month. Each stage waits for the one before it.",
+        "stages": [
+          {
+            "label": "Start",
+            "text": "Checks the sources, the jobs still open and the spending limit before anything runs."
+          },
+          {
+            "label": "Collect",
+            "text": "Reads every listed source and collects what is new or changed."
+          },
+          {
+            "label": "Process",
+            "text": "Finds changes, names, duplicates and links between records.",
+            "ai": true
+          },
+          {
+            "label": "Check",
+            "text": "Checks each record against its source and gives it an evidence class.",
+            "ai": true
+          },
+          {
+            "label": "Review gate",
+            "text": "A record that has not passed its checks stays in review and is not published."
+          },
+          {
+            "label": "Record system and search",
+            "text": "Updates the shared record system and the search index."
+          },
+          {
+            "label": "Analysis",
+            "text": "Recounts the comparisons, trends and signals where the records changed."
+          },
+          {
+            "label": "aipolicy monthly",
+            "text": "Drafts the monthly briefing. It is never sent automatically.",
+            "ai": true
+          },
+          {
+            "label": "Report",
+            "text": "Records what was collected, what failed, what waits for review, and what it cost."
+          },
+          {
+            "label": "Close",
+            "text": "Closes the cycle and schedules the next one."
+          }
+        ],
+        "aiNote": "AI is used only inside this cycle, in the stages marked AI, and it is switched off today. Those stages then run by written rules or wait; nothing else depends on AI.",
+        "aiLabel": "AI step · switched off"
+      },
+      {
+        "id": "checking",
+        "num": "03",
+        "title": "Checking and the review gate",
+        "lede": "Every record is checked against its source before publication.",
+        "steps": [
+          {
+            "label": "Against the source",
+            "text": "Each record is compared with the sources it cites before it is published, and every record lists its sources."
+          },
+          {
+            "label": "Evidence class",
+            "text": "Each record says what kind of evidence stands behind it (below)."
+          },
+          {
+            "label": "Review gate",
+            "text": "Records that fail a check, or that the rules cannot decide, wait in review instead of being published."
+          },
+          {
+            "label": "Versions",
+            "text": "When a record changes, its earlier versions are kept with their dates."
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "num": "04",
+        "title": "Evidence classes",
+        "lede": "A class describes the evidence behind a record, not its importance.",
+        "classes": [
+          {
+            "key": "verified",
+            "label": "Verified",
+            "text": "Confirmed in an official primary source."
+          },
+          {
+            "key": "official_unverified",
+            "label": "Official, not independently verified",
+            "text": "From an official source, not yet confirmed independently."
+          },
+          {
+            "key": "secondary_reporting",
+            "label": "Secondary reporting",
+            "text": "From news or other secondary reports."
+          },
+          {
+            "key": "research_finding",
+            "label": "Research finding",
+            "text": "From published research."
+          },
+          {
+            "key": "ai_generated_interpretation",
+            "label": "AI-generated interpretation",
+            "text": "Written with AI and labelled as such."
+          },
+          {
+            "key": "unverified_submission",
+            "label": "Unverified submission",
+            "text": "Sent to aipolicy, not yet verified."
+          }
+        ]
+      },
+      {
+        "id": "corrections",
+        "num": "05",
+        "title": "Corrections",
+        "lede": "Corrections are public and dated.",
+        "text": "Every record page links to \"Ask for a correction or send a response\" and to the record's correction history. Corrections, clarifications and updates are published with their dates, and substantive changes to the site's own claims are listed in the Changelog.",
+        "links": [
+          {
+            "label": "Corrections and responses",
+            "href": "/corrections/"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog/"
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "num": "06",
+        "title": "The shared record system",
+        "sub": "the Knowledge Engine",
+        "lede": "One record, kept in one place; every other part links to it.",
+        "items": [
+          {
+            "label": "Search across all published records",
+            "status": "live",
+            "href": "/search/"
+          },
+          {
+            "label": "One record layer for every database and observatory",
+            "status": "build"
+          },
+          {
+            "label": "Links between records: laws, regulators, cases, systems",
+            "status": "build"
+          }
+        ],
+        "text": "A law, a regulator, a court case and an AI system can each appear in several databases. The record system keeps each of them once and links the records that mention them, so a search or a comparison counts it once."
+      },
+      {
+        "id": "arms",
+        "num": "07",
+        "title": "The four arms and their products",
+        "lede": "Four products, each built on the same records.",
+        "databasesTitle": "Databases",
+        "observatoriesTitle": "Observatories",
+        "researchTitle": "Research & Analysis",
+        "publicationsTitle": "News & Publications",
+        "observatoriesNote": "Each observatory lists its trackers, live, on its own page.",
+        "research": [
+          {
+            "label": "Compare jurisdictions",
+            "status": "live",
+            "href": "/research/compare/"
+          },
+          {
+            "label": "Timeline",
+            "status": "live",
+            "href": "/research/timeline/"
+          },
+          {
+            "label": "Trends",
+            "status": "live",
+            "href": "/research/trends/"
+          },
+          {
+            "label": "Signals",
+            "status": "live",
+            "href": "/research/signals/"
+          },
+          {
+            "label": "Research Lab studies",
+            "status": "build",
+            "href": "/experiments/"
+          },
+          {
+            "label": "Monthly research reports",
+            "status": "planned"
+          }
+        ],
+        "publications": [
+          {
+            "label": "Daily AI policy news",
+            "status": "build",
+            "href": "/news/"
+          },
+          {
+            "label": "aipolicy monthly (sign-up open)",
+            "status": "build",
+            "href": "/newsletter/"
+          },
+          {
+            "label": "Reports and briefs",
+            "status": "planned",
+            "href": "/publications/"
+          }
+        ]
+      },
+      {
+        "id": "use",
+        "num": "08",
+        "title": "What you can use",
+        "lede": "Ways in, for everyone from the public to researchers and officials.",
+        "items": [
+          {
+            "label": "Search",
+            "text": "One search across everything published.",
+            "status": "live",
+            "href": "/search/"
+          },
+          {
+            "label": "Downloads and the open API",
+            "text": "Each database can be downloaded and read through the API.",
+            "status": "live",
+            "href": "/api-docs/"
+          },
+          {
+            "label": "Citations",
+            "text": "A citation for every database and record, with the date of the data.",
+            "status": "live",
+            "href": "/databases/"
+          },
+          {
+            "label": "Alerts",
+            "text": "Real-time alerts are in build and are not sold as part of a subscription.",
+            "status": "build"
+          },
+          {
+            "label": "Ask aipolicy",
+            "text": "The research assistant answers from the published records, with a source for every statement. For paying subscribers only.",
+            "status": "build",
+            "href": "/ask/"
+          }
+        ]
+      },
+      {
+        "id": "advisory",
+        "num": "09",
+        "title": "Advisory and the firewall",
+        "lede": "Advisory is a separate paid service, outside the four arms.",
+        "items": [
+          {
+            "label": "Analysis, reports and briefings on request",
+            "status": "live"
+          },
+          {
+            "label": "Reviews of deployed AI systems",
+            "status": "build"
+          }
+        ],
+        "text": "Findings never reach Advisory clients before they are published, and Advisory does not certify developers whose systems aipolicy examines. Advisory works only from what is already public.",
+        "link": {
+          "label": "About Advisory",
+          "href": "/advisory/"
+        }
+      },
+      {
+        "id": "controls",
+        "num": "10",
+        "title": "AI and cost controls",
+        "lede": "In plain words.",
+        "points": [
+          {
+            "label": "AI is off until it is switched on",
+            "text": "AI is switched off today. It can be switched on only by the owner, and then only for the marked steps of the monthly cycle."
+          },
+          {
+            "label": "A monthly cap",
+            "text": "AI spending has a fixed monthly cap. Before each AI request its cost is set aside; a request that does not fit under the cap is refused before anything is sent."
+          },
+          {
+            "label": "Ask aipolicy has its own limit",
+            "text": "The research assistant has a separate, smaller limit per paying subscriber."
+          }
+        ]
+      }
+    ],
+    "paths": {
+      "title": "If you are new, start here",
+      "lede": "A few places to begin, depending on who you are.",
+      "groups": [
+        {
+          "who": "Members of the public",
+          "links": [
+            {
+              "label": "AI Incident Map",
+              "href": "/registry/incident-map/"
+            },
+            {
+              "label": "AI Policy News",
+              "href": "/news/"
+            },
+            {
+              "label": "Report AI bias",
+              "href": "/report-bias/",
+              "status": "build"
+            }
+          ]
+        },
+        {
+          "who": "Journalists",
+          "links": [
+            {
+              "label": "AI Policy News",
+              "href": "/news/"
+            },
+            {
+              "label": "Enforcement & litigation",
+              "href": "/enforcement/"
+            },
+            {
+              "label": "Press & media kit",
+              "href": "/press/"
+            },
+            {
+              "label": "Corrections",
+              "href": "/corrections/"
+            }
+          ]
+        },
+        {
+          "who": "Researchers",
+          "links": [
+            {
+              "label": "All databases",
+              "href": "/databases/"
+            },
+            {
+              "label": "Open API",
+              "href": "/api-docs/"
+            },
+            {
+              "label": "Methodology",
+              "href": "/methodology/"
+            },
+            {
+              "label": "Research Lab",
+              "href": "/experiments/",
+              "status": "build"
+            }
+          ]
+        },
+        {
+          "who": "Officials and public bodies",
+          "links": [
+            {
+              "label": "Law & Standards",
+              "href": "/intelligence-hub/law-and-standards/"
+            },
+            {
+              "label": "Algorithm Register",
+              "href": "/intelligence-hub/algorithm-register/"
+            },
+            {
+              "label": "Impact Assessments",
+              "href": "/impact-assessments/"
+            },
+            {
+              "label": "Compare jurisdictions",
+              "href": "/research/compare/"
+            }
+          ]
+        },
+        {
+          "who": "Companies",
+          "links": [
+            {
+              "label": "Law & Standards",
+              "href": "/intelligence-hub/law-and-standards/"
+            },
+            {
+              "label": "Standards Implementation",
+              "href": "/standards-implementation/"
+            },
+            {
+              "label": "Enforcement & litigation",
+              "href": "/enforcement/"
+            },
+            {
+              "label": "Advisory",
+              "href": "/advisory/"
+            }
+          ]
+        },
+        {
+          "who": "Civil society",
+          "links": [
+            {
+              "label": "Accountability & Remedy",
+              "href": "/accountability/"
+            },
+            {
+              "label": "Governance Implementation",
+              "href": "/governance-implementation/"
+            },
+            {
+              "label": "Corrections and responses",
+              "href": "/corrections/"
+            },
+            {
+              "label": "Report AI bias",
+              "href": "/report-bias/",
+              "status": "build"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

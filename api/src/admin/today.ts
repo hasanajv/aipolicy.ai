@@ -121,7 +121,7 @@ export function todayAdmin(deps: Deps) {
       F('Readers & API', 'Audience (visits, most read, without cookies)', 'every page', [['#/audience', 'Readers & API → Audience', 'audience']], null, '', 'monitored'),
       F('Readers & API', 'aipolicy app (download page, versions)', '/get-app/, /v1/app/latest, /v1/app/download', [['#/app', 'aipolicy App', 'config']], safe(`SELECT coalesce(sum(downloads), 0)::int AS n FROM app_releases`), 'downloads', 'managed'),
       F('Readers & API', 'Search engines (indexing feed)', '/v1/seo (website build)', [['#/system-health', 'Settings → System health', 'health']], safe(`SELECT count(*)::int AS n FROM search_documents`), 'documents in the public search index', 'monitored'),
-      F('Website pages', 'About, press, imprint, privacy, methodology, alignment, changelog, home', '/, /about/, /press/, /imprint/, /privacy/, /methodology/, /alignment/, /changelog/', [], null, '', 'outside'),
+      F('Website pages', 'About, press, imprint, privacy, methodology, changelog, home', '/, /about/, /press/, /imprint/, /privacy/, /methodology/, /changelog/', [], null, '', 'outside'),
     ];
     const out = [];
     for (const r of rows) out.push({ ...r, monitor: r.monitor ? await r.monitor : null });

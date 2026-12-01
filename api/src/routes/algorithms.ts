@@ -317,7 +317,11 @@ export function algorithmRoutes(deps: Deps) {
     return c.json({ snapshot: k.snapshot, data_as_of: k.data_as_of, next_update: k.next_update, kind: list(kq, CODE),
       totals: omitHidden(v, { ...totals, ...extra }), ...(await breakdowns(db, scope, params, v)),
       by_country: (await countryRows(scope, params)).map(({ code, name, n, official }) => ({ code, name, n, official })),
-      top_sources: topSources, top_bodies: await topBodies(db, scope, params, 15), transparency: await transparency(db, scope, params), latest_changes: changes });
+      top_sources: topSources, top_bodies: await topBodies(db, scope, params, 15), transparency: await transparency(db, scope, params), latest_changes: changes,
+      // Policy area by level of government (Dec 2026, the dashboard's cross table): public values only (pc), a withheld
+      // keyword-rule value counted as code null ("not yet checked"), exactly as by_policy_area.
+      ...(v.shows('level') ? { area_by_level: (await db.query<any>(`SELECT pc.policy_area AS area, s.level, count(*)::int AS n FROM ${SYS} WHERE ${scope} GROUP BY 1, 2 ORDER BY 1, 2`, params)).rows
+        .map((r) => ({ area: r.area, area_label: r.area == null ? WITHHELD_LABEL : labelOf(POLICY_AREAS, r.area) ?? r.area, level: r.level, level_label: r.level == null ? null : labelOf(LEVELS, r.level) ?? r.level, n: r.n })) } : {}) });
   });
 
   app.get('/map', async (c) => {

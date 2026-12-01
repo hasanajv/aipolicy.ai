@@ -6,6 +6,7 @@
 //   /article/:slug         one article with sources, corrections, related articles and Related Intelligence
 //   /meta                  categories, tags, regions and countries that have published articles
 //   /briefing, /briefings  the Daily Briefing
+//   /digest, /digests      the daily "Top 5 in AI" digest without AI (news/digest.ts): approved days and items only
 //   /sitemap.xml, /feed.xml   Google News sitemap (last 48 hours) and RSS
 //   /images/:sha/:w.:fmt   approved images (AVIF, WebP, JPEG)
 //   /push/*                web push opt-in
@@ -16,6 +17,7 @@ import { readJson } from '../app.js';
 import { publicImageOf } from '../news/images.js';
 import { REGIONS } from '../news/stages.js';
 import { pushConfigured, subscribe, unsubscribe } from '../news/push.js';
+import { publicDigest, publicDigestDays } from '../news/digest.js';
 
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
 /** The first paragraph, cut at a word (never mid-word) when it is long. */
@@ -209,6 +211,18 @@ export function newsRoutes(deps: Deps) {
     const rows = (await db.query<any>(`SELECT day, headline FROM news_briefings WHERE status = 'published' ORDER BY day DESC LIMIT 60`)).rows;
     cache(c, 300);
     return c.json({ items: rows.map((r) => ({ day: iso(r.day)!.slice(0, 10), headline: r.headline })) });
+  });
+
+  // ---------------------------------------------------------------- the daily digest (no AI; approved days and items only)
+  app.get('/digest', async (c) => {
+    const day = c.req.query('day');
+    const d = await publicDigest(db, day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null);
+    cache(c, d ? 300 : 60);
+    return c.json(d ?? { day: null, sources: 0, items: [], none: true });
+  });
+  app.get('/digests', async (c) => {
+    cache(c, 300);
+    return c.json({ items: await publicDigestDays(db) });
   });
 
   // ---------------------------------------------------------------- feeds

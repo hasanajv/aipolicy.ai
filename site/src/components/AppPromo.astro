@@ -96,6 +96,9 @@ const SWEEP = 8; // seconds per revolution
           </div>
         </div>
       </div>
+      {/* The phone mock-up's label (owner, 1 Dec 2026: the phone moved from the home hero to this page "keeping its
+          illustrative preview — not live data label"). */}
+      <p class="ap__illus">{P.engine.disclaimer}</p>
     </div>
   </div>
   <p class="visually-hidden">{promo.screenAlt}</p>
@@ -161,6 +164,7 @@ const SWEEP = 8; // seconds per revolution
   .ap__qr-label { font-size:13px; font-weight:700; color:#C9C4B8; max-width:110px; line-height:1.35; }
 
   /* Radar */
+  .ap__illus { position:absolute; left:50%; bottom:2px; transform:translateX(-50%); z-index:3; margin:0; white-space:nowrap; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:.04em; color:#C7CBD6; background:rgba(22,26,34,.78); border:1px solid rgba(246,243,236,.18); border-radius:999px; padding:5px 12px; }
   .ap__stage { position:relative; height:640px; display:flex; align-items:center; justify-content:center; }
   .ap__radar { position:absolute; width:600px; height:600px; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; }
   .ap__ring { position:absolute; left:50%; top:50%; border-radius:50%; border:1px solid rgba(232,120,90,.22); transform:translate(-50%,-50%); }

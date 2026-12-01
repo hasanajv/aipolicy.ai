@@ -178,7 +178,10 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 
 /* Justified running text (class set by a small script on real paragraphs only). */
 .tj { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
-@media (max-width: 420px) { .tj { hyphenate-limit-chars: 6 3 2; } }
+/* Phones (usability review 1 Dec 2026, fix 22): running text is left-aligned and never hyphenated. On a narrow column,
+   justified lines open wide gaps and split words, which is harder to read for everyone and especially for people with
+   dyslexia or low vision (WCAG 1.4.8). Wider screens keep the justified setting. */
+@media (max-width: 640px) { .tj { text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
 
 /* Platform name in page text (owner brand rule, 24 Nov 2026; lib/brand.js, components/Brand.*, src/middleware.js):
    "ai" in the brand red, "policy" in ink, always lower case, in the surrounding font. Red #B23B2E on paper/white/footer
@@ -192,3 +195,20 @@ a .brand.brand { color:inherit; }
 :is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .ap, .he-living, .is-dark) .brand.brand { color:inherit; }
 :is([style*="background:#161A22"], [style*="background: #161A22"], [style*="background:#1B2029"], [style*="background: #1B2029"], [style*="background:#0F1B2D"], [style*="background: #0F1B2D"], .wk-mast, .sf, .ap, .he-living, .is-dark) .brand-ai.brand-ai { color:#E8785A; }
 :is(button, [role="button"], [style*="background:#B23B2E"], [style*="background: #B23B2E"], [style*="background:#8E2E24"], [style*="background: #8E2E24"], [style*="background:#E8785A"], [style*="background: #E8785A"]) :is(.brand, .brand-ai):is(.brand, .brand-ai) { color:inherit; }
+/* Wordmark contrast (usability review 1 Dec 2026, fix 23): buttons and bands whose fill is set by a class rather than an
+   inline style. On red fills ("Ask aipolicy" in the phone menu, red buttons) the whole name takes the button's text
+   colour, so "ai" no longer disappears red-on-red; on ink fills "ai" takes the light red of the logo's light variant. */
+:is(.mobile-menu__cta, .btn-primary, .arm-cta--red, .arm-btn:not(.arm-btn--ink), .hdr-report:hover) :is(.brand, .brand-ai):is(.brand, .brand-ai) { color:inherit; }
+:is(.arm-btn--ink, .arm-cta:not(.arm-cta--red), .btn-ink) .brand.brand { color:inherit; }
+:is(.arm-btn--ink, .arm-cta:not(.arm-cta--red), .btn-ink) .brand-ai.brand-ai { color:#E8785A; }
+
+/* Privacy notice on phones (usability review 1 Dec 2026, fix 25): one line of text and one row of buttons, so the notice
+   covers about a tenth of a phone screen instead of a quarter. The full sentence stays on wider screens; on a phone it is
+   one tap away ("How we count visits"). The inline styles of the notice are set in BaseLayout.astro. */
+@media (max-width: 600px) {
+  .aipolicy-cookie-banner { padding: 10px 14px !important; gap: 8px 12px !important; }
+  .aipolicy-cookie-banner > div:first-child { font-size: 12.5px !important; line-height: 1.4 !important; }
+  .aipolicy-cookie-banner .ck-more { display: none; }
+  .aipolicy-cookie-banner .ck-btns { width: 100%; justify-content: flex-end; flex-wrap: nowrap !important; gap: 8px !important; }
+  .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 12.5px !important; min-height: 36px; }
+}

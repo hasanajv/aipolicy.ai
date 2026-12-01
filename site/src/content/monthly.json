@@ -1,0 +1,12 @@
+{
+  "_status": "DRAFT (owner request of 1 Dec 2026: \"subscription to newsletter redirects to monthly total subscription\"; docs/WORDING-PACK-HOME-2.md). The one aipolicy monthly sign-up: every newsletter sign-up on the website and in the app (footer, News & Publications, AI Policy News, the newsletter archive, the app's AI News tab, the home \"Subscribe\" button) reads these texts and posts to the same endpoint (POST /v1/subscriptions, double opt-in: the address is kept only after the reader confirms by e-mail). Code: src/lib/monthly.js. Name: \"aipolicy monthly\", lowercase m (owner, 1 Dec 2026).",
+  "name": "aipolicy monthly",
+  "title": "aipolicy monthly",
+  "intro": "A free monthly briefing on what aipolicy published in its databases and the month’s AI policy news. Confirm by e-mail; unsubscribe with one click.",
+  "label": "Your e-mail address",
+  "placeholder": "you@example.org",
+  "button": "Subscribe",
+  "thanks": "Thank you. Check your inbox to confirm your subscription to aipolicy monthly. We never share your address.",
+  "offline": "The sign-up is not connected yet on this version of the site.",
+  "anchor": "/newsletter/#subscribe"
+}

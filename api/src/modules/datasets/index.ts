@@ -15,5 +15,28 @@ import { AI_MODELS } from './ai-models/definition.js';
 import './ai-models/collect.js';
 import { RESEARCH_PUBLICATIONS } from './research-publications/definition.js';
 import './research-publications/collect.js';
+// Observatories are products (owner, 1 Dec 2026): the developments every observatory follows (docs/OBSERVATORIES.md §0)
+import { OBSERVATORY_DEVELOPMENTS } from './observatory-developments/definition.js';
+import './observatory-developments/collect.js';
+// Step 2 (1 Dec 2026): the AI Safety and AI Geopolitics observatories' own items (docs/OBSERVATORIES.md §25–§26)
+import { SAFETY_COMMITMENTS } from './safety-commitments/definition.js';
+import './safety-commitments/collect.js';
+import { SAFETY_FRAMEWORKS } from './safety-frameworks/definition.js';
+import './safety-frameworks/collect.js';
+import { STRATEGIC_MEASURES } from './strategic-measures/definition.js';
+import './strategic-measures/collect.js';
+import './strategic-measures/governance-feed.js';   // feeds Law & Standards (migration 355)
+// Step 2 (1 Dec 2026): the AI Risk Intelligence and AI Socioeconomic Impact observatories' own items (docs/OBSERVATORIES.md §29–§30)
+import { AI_RISK_REGISTER, AI_SECURITY_INCIDENTS, AI_RISK_ASSESSMENTS } from './ai-risk/definition.js';
+import './ai-risk/collect.js';
+import { SOCIOECONOMIC_EVIDENCE, SOCIOECONOMIC_INDICATORS, PUBLIC_OPINION_AI } from './socioeconomic/definition.js';
+import './socioeconomic/collect.js';
+// The evidence tracker holds key studies through Research Publications' own path (no repetition; boundary rule R1)
+import { setPublicationPort } from './socioeconomic/publications-port.js';
+import { fromOpenAlex } from './research-publications/connectors.js';
+import { candidatesFromItems as holdPublications } from './research-publications/collect.js';
+setPublicationPort({ fromOpenAlex, hold: (db, sourceId, items, stats) => holdPublications(db as any, sourceId, items as any, stats as any) });
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, AI_MODELS, RESEARCH_PUBLICATIONS];
+export const OBSERVATORY_DEFS = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, AI_MODELS, RESEARCH_PUBLICATIONS, OBSERVATORY_DEVELOPMENTS,
+  SAFETY_COMMITMENTS, SAFETY_FRAMEWORKS, STRATEGIC_MEASURES,
+  AI_RISK_REGISTER, AI_SECURITY_INCIDENTS, AI_RISK_ASSESSMENTS, SOCIOECONOMIC_EVIDENCE, SOCIOECONOMIC_INDICATORS, PUBLIC_OPINION_AI];

@@ -1,0 +1,35 @@
+{
+  "_status": "DRAFT — not approved. Owner request of 1 Dec 2026 (\"two pages where this publication format exists and the news exists\"; concept approved: one arm, two front pages, one switch) and the owner's scope of 1 Dec 2026 (\"5 top global ai news per day\", without AI while AI is off). Wording for the shared masthead of /news/ and /publications/ (and the app's AI News tab), the \"From our publications\" rail of the news page, and the daily top-five digest. Every string here is listed in docs/WORDING-PACK-NEWS-PUBLICATIONS.md for the owner's approval. Admin: docs/ADMIN-CONTENT-MAP.md.",
+  "masthead": {
+    "label": "aipolicy News & Publications",
+    "brand": "aipolicy",
+    "title": "News & Publications",
+    "switchLabel": "News or Publications",
+    "news": "News",
+    "publications": "Publications"
+  },
+  "rail": {
+    "title": "From our publications",
+    "issue": "aipolicy monthly",
+    "issueNone": "No issue has been published yet.",
+    "read": "Read",
+    "report": "Latest report or brief",
+    "reportNone": "No report or brief has been published yet.",
+    "all": "All publications"
+  },
+  "digest": {
+    "title": "Today’s top AI stories",
+    "titleDay": "Top AI stories",
+    "note": "Selected by aipolicy from {n} sources by written rules, without AI. The headlines and summaries are the publishers’ own; follow the link to read the original.",
+    "source": "Read at {source}",
+    "also": "Also reported by {n} sources",
+    "alsoOne": "Also reported by 1 source",
+    "noSummary": "The publisher gave no summary.",
+    "archive": "Earlier days",
+    "archiveTitle": "Top AI stories by day",
+    "archiveIntro": "Every day’s top AI stories as aipolicy selected and published them, newest first. The headlines and summaries are the publishers’ own.",
+    "archiveNone": "No day’s top stories have been published yet.",
+    "method": "How they are chosen: once a day, from the reports the aipolicy news crawler collected, by how many independent sources reported a story, the standing of those sources, its relevance to AI policy and governance, and how recent it is. Stories already listed in the last 60 days are not listed again. No AI is used; an editor approves every day before it is published.",
+    "previewLabel": "Review preview — selected by the rules, not yet approved or published. Not visible to the public."
+  }
+}

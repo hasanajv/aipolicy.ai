@@ -1,0 +1,23 @@
+---
+// Research & Analysis: the plain-language method of Compare jurisdictions, the Timeline, Trends and Signals (DRAFT,
+// awaiting the owner's approval). The technical method is generated from the code (GET /v1/analysis/methodology;
+// docs/ANALYSIS-METHODOLOGY.md). Wording: content/arms/analysis.json `method`.
+import Shell from '../../components/analysis/AnalysisShell.astro';
+import A from '../../content/arms/analysis.json';
+import { API_BASE, apiEnabled } from '../../lib/api.js';
+const M = A.method;
+---
+<Shell pageTitle={M.pageTitle} description={M.lede} title={M.title} lede={M.lede}>
+  <div class="an">
+    {M.sections.map((s) => (
+      <section class="an-panel">
+        <h2 class="an-h">{s.title}</h2>
+        <p class="an-note" style="margin:0">{s.text}</p>
+      </section>
+    ))}
+    {apiEnabled && <section class="an-panel">
+      <h2 class="an-h">{M.apiTitle}</h2>
+      <p class="an-note" style="margin:0">{M.apiText} <a href={`${API_BASE}/v1/analysis/methodology`}>{M.apiLink}</a></p>
+    </section>}
+  </div>
+</Shell>

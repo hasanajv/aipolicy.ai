@@ -1,94 +1,22 @@
 // Interactive island recreated from design reference pages/Home.dc.html.
 // The class mirrors the reference's Component (state + renderVals); markup is unchanged.
-import AskBox from './arms/AskBox.jsx';
 import { Component, Fragment } from 'preact';
 import home from '../content/home.json';
-import { brandify } from './Brand.jsx';
+import { Brand, brandify } from './Brand.jsx';
+import ArchDiagram from './home/ArchDiagram.jsx';
+import { Status } from './home/Status.jsx';
+import ARCH from '../content/architecture.json';
 const P = home.page; // page wording, shared with the app home (AppHome.jsx)
 
 // Copy and data live in src/content/home.json.
-// The engine panel in the hero is HeroPhone.astro (passed in as the "engine" slot).
-const CASES = home.cases, ARMS = home.arms, SECTORS = home.sectors, KINETIC_WORDS = home.kineticWords,
-  WORK_CYCLE = home.workCycle, SECTOR_CASE_COUNTS = home.sectorCaseCounts;
-
-// Geometry for the case diagram (visual only).
-function equalArcAngles(n, rx, ry) {
-  const steps = 3600;
-  const cum = [0];
-  let prevX = rx, prevY = 0;
-  for (let s = 1; s <= steps; s++) {
-    const t = (s / steps) * 2 * Math.PI;
-    const x = rx * Math.cos(t), y = ry * Math.sin(t);
-    const dx = x - prevX, dy = y - prevY;
-    cum.push(cum[s - 1] + Math.sqrt(dx * dx + dy * dy));
-    prevX = x; prevY = y;
-  }
-  const total = cum[steps];
-  const angles = [];
-  for (let i = 0; i < n; i++) {
-    const target = (i / n) * total;
-    let lo = 0, hi = steps;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (cum[mid] < target) lo = mid + 1; else hi = mid;
-    }
-    angles.push((lo / steps) * 2 * Math.PI - Math.PI / 2);
-  }
-  return angles;
-}
-
-
-
-const CASE_ANGLES = equalArcAngles(CASES.length, 38, 34);
-
-// Fade/slide-in for [data-reveal] blocks (reference helper "setup").
-function setupReveal(root, reduceMotion) {
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-  const els = root.querySelectorAll('[data-reveal]');
-  els.forEach((el) => {
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(18px)';
-  });
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  els.forEach((el) => io.observe(el));
-}
-
-// Stat counters count up when scrolled into view ([data-count-to], reference helper "setupCounters").
-function setupCounters(root, reduceMotion) {
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-  const els = root.querySelectorAll('[data-count-to]');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
-      const suffix = el.getAttribute('data-count-suffix') || '';
-      const start = performance.now();
-      const duration = 1100;
-      const tick = (now) => {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      io.unobserve(el);
-    });
-  }, { threshold: 0.4 });
-  els.forEach((el) => io.observe(el));
-}
+// The hero's right column: the mini architecture diagram (home/ArchDiagram.jsx) and, under it, the two buttons of
+// HeroCtas.astro (passed in as the "engine" slot). The phone mock-up moved to /get-app/ (owner, 1 Dec 2026).
+const SECTORS = home.sectors, KINETIC_WORDS = home.kineticWords, SECTOR_CASE_COUNTS = home.sectorCaseCounts;
+// The status of each arm (live / in build), one source for the hero and the architecture: content/architecture.json.
+const ARM_STATUS = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status]));
 
 export default class HomePage extends Component {
-  state = { activeCase: 0, servicesMenuOpen: false, activeSectorIdx: null, hoveredSectorIdx: null, kineticIdx: 0, subscribed: false };
+  state = { servicesMenuOpen: false, activeSectorIdx: null, hoveredSectorIdx: null, kineticIdx: 0, subscribed: false };
 
   componentDidMount() {
     this._onKeyDown = (e) => {
@@ -97,80 +25,20 @@ export default class HomePage extends Component {
     document.addEventListener('keydown', this._onKeyDown);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setupReveal(document, reduceMotion);
-    setupCounters(document, reduceMotion);
-
-    // Auto-rotation (headline word, case carousel, illustrative engine panel) is motion:
-    // it stays off when the visitor asks for reduced motion.
+    // Every section is complete at rest (owner request 1 Dec 2026): nothing is hidden until it is scrolled to.
+    // Auto-rotation (headline word, illustrative engine panel) is motion: it stays off when the visitor asks for reduced motion.
     if (reduceMotion) return;
-    this._setupCasePause();
     this._kineticInterval = setInterval(() => {
       this.setState(function(s){ return { kineticIdx: (s.kineticIdx + 1) % KINETIC_WORDS.length }; });
     }, 4200);
   }
 
-  // Case carousel: pauses while hovered, focused or off-screen (WCAG 2.2.2).
-  _setupCasePause() {
-    const el = document.querySelector('.case-diagram');
-    if (!el) { this._startCaseInterval(); return; }
-    let hovered = false, focused = false, visible = false;
-    const sync = () => {
-      this._casePaused = !(visible && !hovered && !focused);
-      this._casePaused ? clearInterval(this._caseInterval) : this._startCaseInterval();
-    };
-    el.addEventListener('mouseenter', () => { hovered = true; sync(); });
-    el.addEventListener('mouseleave', () => { hovered = false; sync(); });
-    el.addEventListener('focusin', () => { focused = true; sync(); });
-    el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) { focused = false; sync(); } });
-    this._caseIO = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.3 });
-    this._caseIO.observe(el);
-  }
-
-  _startCaseInterval() {
-    if (this._caseInterval) clearInterval(this._caseInterval);
-    if (this._casePaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    this._caseInterval = setInterval(() => {
-      this.setState(function(s){ var cur = s.activeCase === null ? 0 : s.activeCase; return { activeCase: (cur + 1) % CASES.length }; });
-    }, 4200);
-  }
-
   componentWillUnmount() {
-    if (this._caseInterval) clearInterval(this._caseInterval);
-    this._caseIO?.disconnect();
     if (this._kineticInterval) clearInterval(this._kineticInterval);
     if (this._onKeyDown) document.removeEventListener('keydown', this._onKeyDown);
   }
 
   renderVals() {
-    const activeIdx = this.state.activeCase === null ? 0 : this.state.activeCase;
-    const cases = CASES.map((c, i) => ({
-      ...c,
-      year: c.place.split('·')[1] ? c.place.split('·')[1].trim() : '',
-      shortTitle: c.title.length > 40 ? c.title.slice(0, 40) + '…' : c.title,
-      cardBg: i === activeIdx ? '#B23B2E' : '#F6F3EC',
-      cardBorder: i === activeIdx ? '#B23B2E' : '#DCD6C8',
-      yearColor: i === activeIdx ? '#F6F3EC' : '#161A22',
-      titleColor: i === activeIdx ? '#161A22' : '#4A4F5C',
-      lineColor: i === activeIdx ? '#B23B2E' : '#DCD6C8',
-      cardShadow: i === activeIdx ? '0 4px 12px rgba(178,59,46,0.35)' : 'none',
-      pingAnim: i === activeIdx ? 'pingRing 1.8s ease-out infinite' : 'none',
-      nx: (50 + 38 * Math.cos(CASE_ANGLES[i])).toFixed(1),
-      ny: (50 + 34 * Math.sin(CASE_ANGLES[i])).toFixed(1),
-      lny: (50 + 28 * Math.sin(CASE_ANGLES[i])).toFixed(1),
-      lnx: (50 + 31 * Math.cos(CASE_ANGLES[i])).toFixed(1),
-      labelDy: (Math.sin(CASE_ANGLES[i]) * 38).toFixed(0),
-      labelAlign: Math.cos(CASE_ANGLES[i]) > 0.25 ? 'left' : (Math.cos(CASE_ANGLES[i]) < -0.25 ? 'right' : 'center'),
-      labelTx: Math.cos(CASE_ANGLES[i]) > 0.25
-        ? `calc(${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)`
-        : (Math.cos(CASE_ANGLES[i]) < -0.25 ? `calc(-120px + ${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)` : `calc(-50% + ${(Math.cos(CASE_ANGLES[i]) * 30).toFixed(0)}px)`),
-      select: () => { this.setState({ activeCase: i }); this._startCaseInterval(); },
-      selectKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.setState({ activeCase: i }); this._startCaseInterval(); } },
-      // Starts with the visible year so the spoken name matches what sighted users see (WCAG 2.5.3).
-      ariaLabel: (c.place.split('·')[1] ? c.place.split('·')[1].trim() + ' — ' : '') + 'Case ' + (i + 1) + ' of ' + CASES.length + ': ' + c.title,
-      isActive: i === activeIdx,
-    }));
-    const activeCase = CASES[activeIdx];
-
     const sectors = SECTORS.map((sec, i) => {
       const caseCount = SECTOR_CASE_COUNTS[i] || 0;
       return {
@@ -190,14 +58,10 @@ export default class HomePage extends Component {
     const activeSector = this.state.activeSectorIdx !== null ? SECTORS[this.state.activeSectorIdx] : null;
 
     return {
-      cases,
-      activeCase,
-      arms: ARMS,
       sectors,
       activeSector,
       closeSectorDetail: () => this.setState({ activeSectorIdx: null }),
       stopPropagation: (e) => e.stopPropagation(),
-      workCycle: WORK_CYCLE.map(function(wc, i){ return Object.assign({}, wc, { pulseDelay: (i * 1.1).toFixed(1) }); }),
       kineticWord: KINETIC_WORDS[this.state.kineticIdx],
       servicesMenuOpen: this.state.servicesMenuOpen,
       openServicesMenu: () => this.setState({ servicesMenuOpen: true }),
@@ -235,31 +99,33 @@ export default class HomePage extends Component {
     <div class="hero-grid" style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:56px; align-items:center; position:relative; z-index:1;">{" "}
 
       <div style="animation:fadeUp 0.7s ease both; position:relative; padding-left:20px; border-left:2px solid #B23B2E;">{" "}
-        <div style="font-family:'Sora'; font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px; position:relative; z-index:1;">{P.hero.eyebrow}</div>{" "}
-        <h1 style="font-family:'Sora', sans-serif; font-weight:800; letter-spacing:-0.025em; font-size:clamp(38px,4.9vw,62px); line-height:1.03; margin:0 0 22px; text-shadow:0 1px 0 rgba(255,255,255,0.4); position:relative; z-index:1; min-height:2.06em;"><span key={v.kineticWord} style="color:#B23B2E; display:block; animation:wordSwap 3.2s cubic-bezier(0.22,1,0.36,1) both;">{v.kineticWord}</span>{P.hero.titleRest}</h1>{" "}
-        <p style="font-size:15.5px; line-height:1.62; color:#4A4F5C; max-width:510px; margin:0 0 34px; position:relative; z-index:1; text-align:justify; hyphens:auto;">{brandify(P.hero.intro)}</p>{" "}
-        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
-          <a href="/registry/" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(178,59,46,0.28); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-1">{P.hero.primary.label}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
-          <a href="/intelligence-hub/" style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(22,26,34,0.22); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-2">{P.hero.secondary.label}{" "}<span aria-hidden="true" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
-        </div>{" "}
-
-        <div style="margin-top:92px; display:flex; align-items:center; gap:36px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
-          <div>{" "}
-            <div data-count-to="110" data-count-suffix="+" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">110+</div>{" "}
-            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[0].label}</div>{" "}
-          </div>{" "}
-          <div>{" "}
-            <div data-count-to={P.hero.stats[1].countTo} style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">{P.hero.stats[1].value}</div>{" "}
-            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[1].label}</div>{" "}
-          </div>{" "}
-          <div>{" "}
-            <div style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">CH</div>{" "}
-            <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[2].label}</div>{" "}
-          </div>{" "}
+        <div style="font-family:'Sora'; font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px; position:relative; z-index:1;">{P.hero.eyebrow}</div>{" "}
+        {/* Hero (owner request 1 Dec 2026): the aipolicy name first, then the four arms appear one after another underneath.
+            The arms are in the server HTML and end fully visible (CSS animation on load, never on scroll); with
+            prefers-reduced-motion they are simply there. Order and wording: content/home.json page.hero.arms (DRAFT). */}
+        <h1 class="hero-brand"><Brand /></h1>{" "}
+        <p class="hero-tag"><span key={v.kineticWord} class="hero-tag__word">{v.kineticWord}</span>{" "}{P.hero.titleRest}</p>{" "}
+        <p style="font-size:15.5px; line-height:1.62; color:#4A4F5C; max-width:540px; margin:0 0 26px; position:relative; z-index:1; text-wrap:pretty;">{brandify(P.hero.intro)}</p>{" "}
+        <nav class="hero-arms" aria-label={P.hero.armsLabel}>{" "}
+          <ol>{" "}
+            {P.hero.arms.map((a, i) => (
+              <li key={a.href} style={`--i:${i}; --c:${a.color};`}>{" "}
+                <a href={a.href} class="hero-arm">{" "}
+                  <span class="hero-arm__num" aria-hidden="true">{a.num}</span>{" "}
+                  <span class="hero-arm__body"><span class="hero-arm__name">{a.name}{" "}<Status s={ARM_STATUS[a.href]} /></span><span class="hero-arm__text">{brandify(a.text)}</span></span>{" "}
+                  <span class="hero-arm__go" aria-hidden="true">→</span>{" "}
+                </a>{" "}
+              </li>
+            ))}{" "}
+          </ol>{" "}
+        </nav>{" "}
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
+          <a href={P.hero.primary.href} style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(178,59,46,0.28); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-1">{P.hero.primary.label}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
+          <a href={P.hero.secondary.href} style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(22,26,34,0.22); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-2">{P.hero.secondary.label}{" "}<span aria-hidden="true" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
         </div>{" "}
       </div>{" "}
 
-      <div class="hero-engine">{this.props.engine}</div>{" "}
+      <div class="hero-engine"><ArchDiagram variant="mini" />{this.props.engine}</div>{" "}
 
     </div>{" "}
 
@@ -270,103 +136,20 @@ export default class HomePage extends Component {
       </svg>{" "}
     </div>{" "}
   </section>{" "}
-  {/* Ask aipolicy chat, directly under the hero (owner request, 1 Dec 2026; wording DRAFT in content/arms/five-arms.json) */}
-  <section style="background:#F6F3EC; padding:44px 20px 8px;"><AskBox arm="research_home" id="home-ask" /></section>{" "}
+  {/* The Ask aipolicy chat is not on the home page (owner decision 1 Dec 2026): it opens as its own page, /ask/. */}
 
-  {" "}
-  <section style="max-width:1440px; margin:0 auto; padding:52px 32px 72px;">{" "}
-    <div style="text-align:center; max-width:720px; margin:0 auto 52px;" data-reveal="">{" "}
-      <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{brandify(P.arms.eyebrow)}</div>{" "}
-      <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 16px;">{P.arms.title}</h2>{" "}
-      <p style="font-size:17px; line-height:1.6; color:#161A22; font-weight:500; margin:0;">{P.arms.flow}</p>{" "}
-    </div>{" "}
-
-    <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap:0; align-items:start;">{" "}
-      <div class="arms-line" aria-hidden="true" style="position:absolute; top:38px; left:10%; width:80%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
-      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 9s linear infinite; animation-fill-mode:backwards;"></div>{" "}
-      <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 9s linear infinite; animation-delay:4.5s; animation-fill-mode:backwards;"></div>{" "}
-      {(v.workCycle ?? []).map((wc, $index) => (<Fragment key={$index}>{" "}
-        <a href={wc?.href} class="arm-step" style="text-decoration:none; color:#161A22; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; position:relative; z-index:1; padding:0 12px 10px;">{" "}
-          <div style={`width:76px; height:76px; border-radius:50%; background:#EFEAE0; border:2px solid ${wc?.color ?? ""}; display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:26px; color:${wc?.color ?? ""}; transition:all 0.2s ease; animation:circlePulse 4.5s ease-in-out infinite; animation-delay:${wc?.pulseDelay ?? ""}s;`} class="hv-home-3">{wc?.num}</div>{" "}
-          <h3 class="arm-step__name" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0;">{wc?.name}</h3>{" "}
-          <p style="font-size:13px; line-height:1.45; color:#4A4F5C; margin:0; max-width:180px;">{wc?.desc}</p>{" "}
-          <span class="arm-step__open" style={`color:${wc?.color ?? ""};`}>{P.arms.open}{" "}<span aria-hidden="true">→</span></span>{" "}
-        </a>{" "}
-      </Fragment>))}{" "}
-    </div>{" "}
-    <div style="text-align:center; margin-top:32px;">{" "}
-      <a href="/services/" style="font-size:14px; font-weight:700; color:#B23B2E;">{P.arms.more.label}</a>{" "}
-    </div>{" "}
-  </section>{" "}
-
-  {" "}
-  <section style="background:#EFEAE0; padding:76px 0 16px; border-top:1px solid #DCD6C8;">{" "}
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
-      <div style="text-align:center; max-width:820px; margin:0 auto 52px;" data-reveal="">{" "}
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.problem.eyebrow}</div>{" "}
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.problem.title}</h2>{" "}
-        <p style="font-size:14.5px; color:#4A4F5C; margin:0 0 8px;">{P.problem.intro}</p>{" "}
-        <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; line-height:1.55; color:#4A4F5C; margin:0;">{P.problem.note}{" "}<a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>{" "}
-      </div>{" "}
-
-      <div class="case-diagram" style="position:relative; width:100%; max-width:960px; aspect-ratio:1.6; margin:-20px auto -30px; padding:clamp(12px,3vw,24px) clamp(20px,9vw,90px); box-sizing:border-box; overflow:visible;">{" "}
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;">{" "}
-          <ellipse cx="50" cy="50" rx="38" ry="34" fill="none" stroke="#DCD6C8" stroke-width="0.25" stroke-dasharray="0.6 1.8" style="animation:radarSpin 60s linear infinite; transform-origin:50px 50px;"></ellipse>{" "}
-          <ellipse cx="50" cy="50" rx="26" ry="23" fill="none" stroke="#DCD6C8" stroke-width="0.22" stroke-dasharray="0.5 1.5" style="animation:radarSpin 44s linear infinite reverse; transform-origin:50px 50px;"></ellipse>{" "}
-          {(v.cases ?? []).map((c, $index) => (<Fragment key={$index}>{" "}
-            <line x1={c?.lnx} y1={c?.lny} x2="50" y2="50" stroke={c?.lineColor} stroke-width="0.35"></line>{" "}
-            <circle cx={c?.lnx} cy={c?.lny} r="0.55" fill={c?.lineColor}></circle>{" "}
-          </Fragment>))}{" "}
-        </svg>{" "}
-        {(v.cases ?? []).map((c, $index) => (<Fragment key={$index}>{" "}
-          <div style={`position:absolute; left:${c?.nx ?? ""}%; top:${c?.ny ?? ""}%; width:0; height:0; z-index:1;`}>{" "}
-            <button type="button" onClick={c?.select} onMouseEnter={c?.select} aria-label={c?.ariaLabel} aria-pressed={c?.isActive} class="case-node-circle" style={`position:absolute; left:0; top:0; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:${c?.cardBg ?? ""}; border:2px solid ${c?.cardBorder ?? ""}; display:flex; align-items:center; justify-content:center; text-align:center; appearance:none; margin:0; font-family:'Sora'; font-size:10px; font-weight:800; line-height:1.15; color:${c?.yearColor ?? ""}; cursor:pointer; transition:all 0.15s ease; box-shadow:${c?.cardShadow ?? ""}; padding:2px; box-sizing:border-box; word-break:keep-all; position:relative;`}>{c?.year}<span style={`position:absolute; inset:-2px; border-radius:50%; border:1px solid ${c?.lineColor ?? ""}; opacity:0.5; animation:${c?.pingAnim ?? ""};`}></span></button>{" "}
-          </div>{" "}
-        </Fragment>))}{" "}
-        <div key={`${v.activeCase?.year ?? ""}-${v.activeCase?.title ?? ""}`} class="case-center-card" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:210px; background:linear-gradient(165deg, #F6F3EC, #EFEAE0); border-radius:3px; padding:13px 16px 11px; text-align:left; z-index:1; box-shadow:0 20px 40px rgba(22,26,34,0.2), 0 4px 10px rgba(22,26,34,0.1); border-left:3px solid #B23B2E; animation:caseFadeIn 0.35s ease both;">{" "}
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">{" "}
-            <span style="font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E;">{P.problem.caseFile}</span>{" "}
-            <span style="font-family:'SF Mono','Roboto Mono',monospace; font-size:10px; color:#4A4F5C;">{v.activeCase?.year}</span>{" "}
-          </div>{" "}
-          <div style="font-size:10px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#4A4F5C; margin-bottom:4px;">{v.activeCase?.place}</div>{" "}
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:12.5px; line-height:1.25; margin:0 0 5px;">{v.activeCase?.title}</h3>{" "}
-          <p style="font-size:11.5px; line-height:1.45; color:#3A3F4B; margin:0 0 6px;">{v.activeCase?.teaser}</p>{" "}
-          <p style="font-size:10.5px; color:#4A4F5C; margin:0; border-top:1px solid #DCD6C8; padding-top:6px;">Source:{" "}{v.activeCase?.source}</p>{" "}
-        </div>{" "}
-      </div>{" "}
-      <p data-incident-map-link style="position:relative; z-index:2; text-align:center; margin:8px 0 30px;"><a href={P.problem.incidentMap.href} class="hv-home-imlink" style="display:inline-block; padding:6px 0; font-size:14.5px; font-weight:700; color:#161A22; text-decoration:underline; text-decoration-color:#B23B2E; text-decoration-thickness:2px; text-underline-offset:5px;">{P.problem.incidentMap.link}{" "}<span aria-hidden="true">→</span></a></p>{" "}
-    </div>{" "}
-  </section>{" "}
-
-  {" "}
-  <section aria-labelledby="home-alignment-title" style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">{" "}
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
-      <div style="text-align:center; max-width:760px; margin:0 auto 36px;" data-reveal="">{" "}
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.alignment.eyebrow}</div>{" "}
-        <h2 id="home-alignment-title" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.alignment.title}</h2>{" "}
-        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-align:justify; hyphens:auto;">{brandify(P.alignment.intro)}</p>{" "}
-      </div>{" "}
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:14px; max-width:1180px; margin:0 auto;">{" "}
-        {P.alignment.arms.map((a) => (<Fragment key={a.num}>{" "}
-          <a href={a.href} class="hv-home-4" style={`display:flex; flex-direction:column; gap:8px; padding:18px 18px 20px; border:1px solid #DCD6C8; border-top:3px solid ${a.color}; background:#F9F7F1; color:#161A22; text-decoration:none;`}>{" "}
-            <span style={`font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:${a.color};`}>{a.num}</span>{" "}
-            <span style="font-size:15.5px; font-weight:700;">{a.name}</span>{" "}
-            <span style="font-size:13px; line-height:1.5; color:#4A4F5C;">{a.text}</span>{" "}
-          </a>{" "}
-        </Fragment>))}{" "}
-      </div>{" "}
-      <div style="text-align:center; margin-top:28px;">{" "}
-        <a href={P.alignment.more.href} style="font-size:14px; font-weight:700; color:#B23B2E;">{P.alignment.more.label}{" "}<span aria-hidden="true">→</span></a>{" "}
-      </div>{" "}
-    </div>{" "}
-  </section>{" "}
+  {/* How aipolicy is built (owner requests of 1 Dec 2026): the expanded architecture diagram, directly under the hero,
+      where "The Problem" used to be. It replaces the earlier text-card "How aipolicy is built" section; the mini diagram
+      in the hero links down to it, and it links to the written explanation on About (/about/#how-aipolicy-is-built). */}
+  <ArchDiagram variant="full" id="architecture" />{" "}
 
   {" "}
   <section style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">{" "}
     <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
       <div style="text-align:center; max-width:720px; margin:0 auto 48px;" data-reveal="">{" "}
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.sectors.eyebrow}</div>{" "}
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0;">{P.sectors.title}</h2>{" "}
+        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.sectors.title}</h2>{" "}
+        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">{P.sectors.intro}</p>{" "}
       </div>{" "}
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:14px; max-width:1180px; margin:0 auto;">{" "}

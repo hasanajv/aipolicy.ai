@@ -8,6 +8,7 @@
 //   POST /recompute { force? }                    administrators: refresh now (recomputes only outputs whose inputs changed)
 //   PUT  /config { …settings }                    administrators: thresholds and minimums (validated ranges)
 //   PUT  /switches/:id { on }                     Super Administrator only; benchmark_ranking needs the approved methodology
+//   PUT  /features/:id { on }                     Super Administrator only: a public feature of Research & Analysis on or off
 //   GET  /methodology/:part/:version              the text of one methodology version
 //   POST /methodology/:part/:version/approve      Super Administrator (the owner) only, with a note
 import { Hono } from 'hono';
@@ -15,10 +16,10 @@ import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, isAdminRole, type AdminEnv } from './auth.js';
 import {
-  AnalysisError, approveMethodology, getConfig, getSwitches, lastRuns, latestOutput, methodologyBody, methodologyStatus, rankingPublished, refreshAnalysis, setConfig, setSwitch, syncMethodologies,
+  AnalysisError, approveMethodology, getConfig, getFeatures, getSwitches, setFeature, lastRuns, latestOutput, methodologyBody, methodologyStatus, rankingPublished, refreshAnalysis, setConfig, setSwitch, syncMethodologies,
 } from '../modules/analysis/engine.js';
 import { benchmarkRanking } from '../modules/analysis/compute.js';
-import { CONFIG_LIMITS, DEFAULT_CONFIG, OUTPUT_LABELS, OUTPUTS, type OutputId } from '../modules/analysis/definitions.js';
+import { CONFIG_LIMITS, DEFAULT_CONFIG, FEATURES, OUTPUT_LABELS, OUTPUTS, type OutputId } from '../modules/analysis/definitions.js';
 
 export function analysisAdmin(deps: Deps) {
   const { db } = deps;
@@ -37,7 +38,9 @@ export function analysisAdmin(deps: Deps) {
       return { id, label: OUTPUT_LABELS[id], last: l, stored_versions: n };
     }));
     const task = (await db.query<any>(`SELECT task, label, enabled, mode, note FROM ai_tasks WHERE task = 'analysis.summary'`)).rows[0] ?? null;
-    return c.json({ outputs, runs: await lastRuns(db), config: await getConfig(db), config_defaults: DEFAULT_CONFIG, config_limits: CONFIG_LIMITS, switches: await getSwitches(db),
+    const on = await getFeatures(db);
+    const features = Object.entries(FEATURES).map(([id, f]) => ({ id, label: f.label, on: on[id as keyof typeof on], default: f.default, outputs: f.outputs }));
+    return c.json({ outputs, features, runs: await lastRuns(db), config: await getConfig(db), config_defaults: DEFAULT_CONFIG, config_limits: CONFIG_LIMITS, switches: await getSwitches(db),
       ranking_published: await rankingPublished(db), methodology: await methodologyStatus(db), ai_task: task,
       can_recompute: isAdminRole(s.role), can_configure: isAdminRole(s.role), can_approve: s.superAdmin === true, sample: false });
   });
@@ -88,6 +91,18 @@ export function analysisAdmin(deps: Deps) {
       const sw = await setSwitch(db, c.req.param('id'), b.on, s.name);
       await audit(deps, s, `switched the analysis switch ${c.req.param('id')} ${b.on ? 'on' : 'off'}`, c.req.param('id'), { on: b.on });
       return c.json({ switches: sw, ranking_published: await rankingPublished(db) });
+    } catch (e) { return fail(c, e); }
+  });
+
+  app.put('/features/:id', async (c) => {
+    const s = c.get('staff');
+    if (!s.superAdmin) return c.json({ error: 'super_admin_only', message: 'Only a Super Administrator (the owner) publishes or withdraws an analysis feature.' }, 403);
+    const b = (await readJson(c)) as { on?: unknown } | undefined;
+    if (!b || typeof b.on !== 'boolean') return c.json({ error: 'invalid', message: '{ on: true | false } is required' }, 400);
+    try {
+      const f = await setFeature(db, c.req.param('id'), b.on, s.name);
+      await audit(deps, s, `switched the public analysis feature ${c.req.param('id')} ${b.on ? 'on' : 'off'}`, c.req.param('id'), { on: b.on });
+      return c.json({ features: f });
     } catch (e) { return fail(c, e); }
   });
 

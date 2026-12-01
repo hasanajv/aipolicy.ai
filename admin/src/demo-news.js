@@ -133,6 +133,8 @@ export function newsDemo({ method, p, seg, q, body, me, can, ok, bad, log }) {
   if (part === 'daily-runs' && !seg[2]) return ok({ window: { ...dailyWindow, label: wlabel(dailyWindow), dailyMax: 5 }, aiOff: 'Sample: AI switched off: paused until the owner switches AI on', briefing: { enabled: false },
     reasons: REASONS, today: null, runs: dailyRuns, totals: { days: dailyRuns.length, produced: dailyRuns.reduce((a, r) => a + r.produced, 0), costUsd: dailyRuns.reduce((a, r) => a + r.cost_usd, 0) } });
   if (part === 'daily-runs' && seg[2] === 'window') { if (!admin) return bad(403, 'forbidden'); dailyWindow = { ...dailyWindow, ...body, maxArticles: Math.min(5, body.maxArticles ?? dailyWindow.maxArticles) }; log('changed the daily news window (demo)'); return ok({ ok: true, window: { ...dailyWindow, label: wlabel(dailyWindow) } }); }
+  if (part === 'daily-runs' && seg[2] === 'digest') return seg[3] ? bad(403, 'Demo: the digest is not changed in the demonstration') : ok({ day: day(0), digest: null, recent: [], settings: { autoPublish: false },
+    rule: { version: 'top5-v1 (1 Dec 2026)', max: 5, skipReasons: {} }, canAutoPublish: false });
   if (part === 'daily-runs' && seg[2] === 'run') { if (!admin) return bad(403, 'forbidden'); log('started the daily news window (demo)'); return ok({ status: 'skipped', demo: 'Demo: no AI call was made' }); }
   // -------------------------------------------------------------- dashboard
   if (part === 'overview') return ok({

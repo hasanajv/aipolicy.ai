@@ -1,0 +1,96 @@
+---
+/**
+ * Website hero, under the architecture diagram: the two small buttons "Subscribe to aipolicy" and "Download aipolicy
+ * app", unchanged (owner, 1 Dec 2026: keep them exactly as they are). Moved here from HeroPhone.astro when the phone
+ * mock-up left the home page for /get-app/ (the app page has its own phone, AppPromo.astro, labelled as a preview).
+ * Download → /get-app/ (sends each phone to its store).
+ */
+import promo from '../content/app-promo.json';
+import { brandSplit } from '../lib/brand.js';
+// This component is passed into the HomePage island as a slot, where src/middleware.js does not style the brand name,
+// so the two button labels split it here (owner request 1 Dec 2026: "aipolicy" in the buttons with "ai" in red, as in the logo).
+const parts = (t: string) => brandSplit(t);
+---
+<div class="hp__get">
+   <div class="hp__ctas">
+    <a class="hp__dl hp__dl--nl" href={promo.newsletterPath} data-newsletter-jump aria-label={promo.newsletterAria}>
+      <span class="hp__dl-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+      <span>{parts(promo.newsletter).map((p) => (p === true ? <span class="brand"><span class="brand-ai">ai</span>policy</span> : p))}</span>
+      <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="hp__dl" href={promo.downloadPath}>
+      <span class="hp__dl-icon" aria-hidden="true"><b>a</b><i></i></span>
+      <span>{parts(promo.download).map((p) => (p === true ? <span class="brand"><span class="brand-ai">ai</span>policy</span> : p))}</span>
+      <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+    </a>
+   </div>
+    <p class="hp__benefit">{promo.benefit}</p>
+  </div>
+
+<style>
+  /* Download */
+  .hp__get { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .hp__dl { display:inline-flex; align-items:center; gap:12px; text-decoration:none; background:#161A22; color:#F6F3EC !important; font-size:15px; font-weight:700; letter-spacing:-.005em;
+    padding:8px 20px 8px 8px; border-radius:999px; box-shadow:0 14px 30px -14px rgba(22,26,34,.7); transition:transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .32s cubic-bezier(.2,.7,.2,1), background-color .28s ease, color .28s ease; -webkit-tap-highlight-color:transparent; }
+  .hp__dl:hover { background:#B23B2E; transform:translateY(-2px); box-shadow:0 18px 34px -14px rgba(178,59,46,.8); color:#F6F3EC !important; }
+  .hp__dl-icon { position:relative; width:34px; height:34px; border-radius:50%; background:#F6F3EC; color:#161A22; display:flex; align-items:center; justify-content:center; transition:background-color .28s ease, color .28s ease; }
+  .hp__dl-icon b { font-size:17px; font-weight:800; line-height:1; margin-top:-2px; }
+  .hp__dl-icon i { position:absolute; right:8px; top:7px; width:5px; height:5px; background:#B23B2E; transform:rotate(45deg); }
+  .hp__dl-arrow { opacity:.85; transition:transform .32s cubic-bezier(.2,.7,.2,1), opacity .28s ease; }
+  .hp__dl:active { transform:translateY(0) scale(.985); transition-duration:.08s; }
+  .hp__dl:focus-visible { outline:2px solid #161A22; outline-offset:3px; }
+  .hp__dl:hover .hp__dl-arrow { animation:hpDrop .6s ease; }
+  @keyframes hpDrop { 40% { transform:translateY(3px); } }
+  /* Two equal pills side by side; labels wrap to two lines so both fit under the phone. */
+  .hp__ctas { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; width:100%; max-width:540px; }
+  .hp__ctas .hp__dl { line-height:1.2; justify-content:flex-start; padding-right:16px; min-height:54px; box-sizing:border-box; }
+  .hp__ctas .hp__dl > span:not(.hp__dl-icon) { flex:1; min-width:0; }
+  .hp__ctas .hp__dl-icon, .hp__ctas .hp__dl-arrow { flex-shrink:0; }
+  .hp__get { width:100%; }
+  /* Compact pair (owner request 1 Dec 2026): smaller height, padding, type and icon circles; one line each where the
+     width allows; still at least 44px tall for touch. */
+  .hp__ctas { max-width:580px; gap:10px; }
+  .hp__ctas .hp__dl { min-height:46px; padding:5px 14px 5px 5px; gap:9px; font-size:14px; letter-spacing:0; }
+  .hp__ctas .hp__dl > span:not(.hp__dl-icon) { text-wrap:balance; line-height:1.2; }
+  .hp__ctas .hp__dl-icon { width:30px; height:30px; }
+  .hp__ctas .hp__dl-icon b { font-size:15px; }
+  .hp__ctas .hp__dl-icon i { right:7px; top:6px; width:4px; height:4px; }
+  .hp__ctas .hp__dl-icon svg { width:15px; height:15px; }
+  .hp__ctas .hp__dl-arrow { width:16px; height:16px; }
+  /* Narrower two-column hero (641–1180 px): drop the arrow so each label stays on one line. */
+  @media (min-width:641px) and (max-width:1180px) { .hp__ctas .hp__dl-arrow { display:none; } .hp__ctas .hp__dl { font-size:13.5px; padding-right:16px; } }
+  .hp__dl--nl { background:#FFFFFF; color:#161A22 !important; box-shadow:inset 0 0 0 1px rgba(22,26,34,.82), 0 1px 2px rgba(22,26,34,.05), 0 12px 26px -18px rgba(22,26,34,.38); }
+  .hp__dl--nl .hp__dl-icon { background:#161A22; color:#F6F3EC; }
+  .hp__dl--nl:hover { background:#B23B2E; color:#F6F3EC !important; box-shadow:inset 0 0 0 1px #B23B2E, 0 2px 4px rgba(178,59,46,.10), 0 18px 32px -16px rgba(178,59,46,.62); }
+  .hp__dl--nl:hover .hp__dl-icon { background:#F6F3EC; color:#B23B2E; }
+  .hp__dl--nl:hover .hp__dl-arrow { transform:translateX(4px); opacity:1; }
+  @media (prefers-reduced-motion: reduce) { .hp__dl, .hp__dl-icon, .hp__dl-arrow { transition:none; } .hp__dl:hover { transform:none; } .hp__dl--nl:hover .hp__dl-arrow { transform:none; } }
+  @keyframes hpNudge { 40% { transform:translateX(3px); } }
+  .hp__benefit { margin:0; font-size:13px; color:#4A4F5C; }
+  /* The brand name in the two buttons: "ai" in the logo red (on the ink button the lighter brand red used on dark
+     backgrounds, for contrast); on hover the buttons turn red and the name takes the button's text colour. */
+  .hp__dl .brand-ai { color:#E8785A; }
+  .hp__dl--nl .brand-ai { color:#B23B2E; }
+  .hp__dl:hover .brand-ai, .hp__dl:focus-visible .brand-ai { color:inherit; }
+
+  @media (max-width:640px) {
+    .hp__get { width:100%; }
+    .hp__ctas { grid-template-columns:1fr; }
+    .hp__ctas .hp__dl { justify-content:center; }
+    .hp__ctas .hp__dl > span:not(.hp__dl-icon) { flex:0 1 auto; }
+    .hp__dl { width:100%; justify-content:center; box-sizing:border-box; }
+  }
+</style>
+
+<script>
+  // "Subscribe to aipolicy": go to the one aipolicy monthly sign-up form (the footer's, same as /newsletter/#subscribe)
+  // and put the cursor in it. Without that form on the page (or without JavaScript) the link opens /newsletter/#subscribe.
+  document.querySelectorAll<HTMLAnchorElement>('[data-newsletter-jump]').forEach((a) => a.addEventListener('click', (e) => {
+    const input = document.getElementById('nl-email') as HTMLInputElement | null;
+    if (!input) return;
+    e.preventDefault();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    input.closest('[data-newsletter]')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => input.focus({ preventScroll: true }), reduce ? 0 : 450);
+  }));
+</script>

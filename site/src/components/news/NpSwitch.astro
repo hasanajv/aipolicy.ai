@@ -1,0 +1,15 @@
+---
+// The shared News & Publications masthead on the website (NpSwitch.jsx, rendered without JavaScript). It sticks under
+// the site header: a few lines below keep --npx-top equal to the header's height (safe-area inset included, as the
+// header carries it), so it never hides under a taller header (menu open, phone, app).
+import NpSwitch from './NpSwitch.jsx';
+interface Props { current: 'news' | 'publications'; exact?: boolean; app?: boolean }
+const { current, exact = true, app = false } = Astro.props;
+---
+<NpSwitch current={current} exact={exact} app={app} />
+<script>
+  const h = document.querySelector<HTMLElement>('.site-header');
+  const set = () => document.documentElement.style.setProperty('--npx-top', `${h ? Math.round(h.getBoundingClientRect().height) : 0}px`);
+  set();
+  if (h && 'ResizeObserver' in window) new ResizeObserver(set).observe(h);
+</script>

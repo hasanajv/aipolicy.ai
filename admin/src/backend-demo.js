@@ -21,6 +21,7 @@ import { duplicatesDemo } from './demo-duplicates.js';
 import { relationshipsDemo } from './demo-relationships.js';
 import { knowledgeDemo } from './demo-knowledge.js';
 import { analysisDemo } from './demo-analysis.js';
+import { provisionsDemo } from './demo-provisions.js';
 import { intelObservatoriesDemo } from './demo-intel-observatories.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
@@ -339,6 +340,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (ke) return ke;
   const an = analysisDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Analysis engine page (sample figures only)
   if (an) return an;
+  const lpm = provisionsDemo({ method, seg, body, me, can, ok, bad });   // AI Law Provision Matrix page (sample cells only)
+  if (lpm) return lpm;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

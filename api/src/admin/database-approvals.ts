@@ -35,7 +35,8 @@ import { decideItems, ApprovalError } from '../jobs/monthly-update-approve.js';
 import { rejectProposal } from '../intel/records.js';
 import { openRun, startRun, RUN_DATASETS } from '../jobs/monthly-update.js';
 import { intelObservatory } from '../modules/observatories/definitions.js';
-import { drawSql } from '../modules/observatories/draws.js';
+import { product, trackerDatasets } from '../modules/observatories/trackers/registry.js';
+import { baseSql } from '../modules/observatories/trackers/query.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
@@ -97,14 +98,22 @@ export function databaseApprovalsAdmin(deps: Deps) {
           run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null, link: `#/governance?observation=${r.id}`, edit_link: `#/governance?observation=${r.id}` });
       }
     } else if (d.kind === 'lens') {
-      // An observatory publishes nothing itself: its new records wait in AI Models and Research Publications and are
-      // decided there (approve_in 'screen'); listed here when they fall within the observatory's draws.
-      const o = intelObservatory(d.id)!;
-      for (const dr of o.draws.filter((x) => x.dataset === 'ai-models' || x.dataset === 'research-publications')) {
-        for (const r of (await db.query<any>(`SELECT o.id, o.title, o.country, o.state, o.created_at, o.created_by FROM obs_records o JOIN (${drawSql(o.slug, dr.id)}) x ON x.subject_type = 'obs_records' AND x.record_id = o.id
-            WHERE o.state IN ('candidate','in_review') ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows)
-          if (!items.some((i) => i.id === r.id)) push({ kind: 'review', id: r.id, title: r.title, country: r.country, state: r.state, created_at: iso(r.created_at), source: `${r.created_by} (${dr.dataset})`,
-            link: `#/observatory/${dr.dataset}/record/${r.id}`, edit_link: `#/observatory/${dr.dataset}/record/${r.id}`, approve_in: 'screen' });
+      // An observatory's tracker items (owner decision of 1 Dec 2026): its models, papers and developments waiting for a
+      // person, listed per tracker and decided HERE through their record database's own path (checklist, monthly gate).
+      const lens = intelObservatory(d.id)!;
+      const windows = new Map<string, Awaited<ReturnType<typeof runWindows>>>();
+      // view trackers read a database (migration 355): their items are reviewed in that database, not here
+      for (const t of (product(lens.slug)?.trackers ?? []).filter((x) => x.view !== 'profiles' && !x.fromView)) {
+        if (!windows.has(t.dataset)) windows.set(t.dataset, await runWindows(db, t.dataset));
+        const def = observatory(t.dataset)!;
+        for (const r of (await db.query<any>(`SELECT o.id, o.title, o.country, o.state, o.created_at, o.created_by ${baseSql(t, 'review')} ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows) {
+          if (items.some((i) => i.id === r.id)) continue;
+          const h = holds.get(r.id);
+          const run = h ? null : waitingRun(windows.get(t.dataset)!, t.dataset, r.created_at, r.id);
+          push({ kind: h ? 'held' : run ? 'update' : 'review', id: r.id, title: r.title, country: r.country, state: r.state, created_at: iso(r.created_at), source: r.created_by,
+            dataset: t.dataset, tracker: t.key, tracker_label: t.label, run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null,
+            link: `#/observatory/${def.slug}/record/${r.id}`, edit_link: `#/observatory/${def.slug}/record/${r.id}` });
+        }
       }
     } else if (d.id === 'law-and-standards') {
       const rows = (await db.query<any>(`SELECT id::text AS id, title, country, action, status, created_at FROM intel_proposals WHERE status IN ('pending','needs_research') ORDER BY created_at DESC, id LIMIT ${LIMIT}`)).rows;
@@ -133,61 +142,75 @@ export function databaseApprovalsAdmin(deps: Deps) {
       explain: gated ? 'Items an update brought in wait for you (the owner). Approving publishes each item through the database’s own checklist, as your approval; rejecting needs a reason. Records held by the source check and records sent to review by hand are listed too.'
         : d.id === 'incident-map' ? 'New candidates from the feeds and cases in review. Open each one to decide: a case names real organisations, so it is published only by a person, case by case.'
           : d.id === 'algorithm-register' ? 'The Register is updated by applying the refresh of the official registers, and its codes are checked one by one.'
-            : d.kind === 'lens' ? 'New records of this observatory (AI models, research publications) waiting for a person. Open each one: it is decided in its own database (AI Models or Research Publications), where updates also wait for your approval.' : 'What waits for a person in this database.' });
+            : d.kind === 'lens' ? 'What this observatory\'s trackers collected and what waits for a person, per tracker. Approve or reject here (a rejection needs a reason): each item goes through its record type\'s own checklist and, for items of a monthly update, your approval of that update.' : 'What waits for a person in this database.' });
   });
 
   const decideBody = z.object({ decision: z.enum(['approve', 'reject']), reason: z.string().trim().max(1000).optional(), note: z.string().trim().max(1000).optional(),
-    items: z.array(z.object({ kind: z.enum(['update', 'review']), id: z.string().min(1).max(80), run_id: z.number().int().positive().nullable().optional() })).min(1).max(300) }).strict();
+    items: z.array(z.object({ kind: z.enum(['update', 'review']), id: z.string().min(1).max(80), run_id: z.number().int().positive().nullable().optional(),
+      dataset: z.string().max(60).optional() })).min(1).max(300) }).strict();
   app.post('/:id/approvals/decide', async (c) => {
     const d = defOf(c);
     if (!d) return c.json({ error: 'not_found' }, 404);
     const b = decideBody.safeParse(await readJson(c));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
-    if (d.kind === 'lens') return c.json({ error: 'decide_in_database', message: 'An observatory publishes nothing itself: decide each record in its own database (AI Models or Research Publications).' }, 400);
     const s = who(c);
     if (!can(s.role, `${d.area}:edit` as Capability)) return c.json({ error: 'not_allowed' }, 403);
     const reason = b.data.reason?.trim() || null;
     if (b.data.decision === 'reject' && !(reason && reason.length >= 3)) return c.json({ error: 'reason_required', message: 'Write the reason for the rejection (it is kept with the record).' }, 400);
     const out = { published: [] as string[], rejected: [] as string[], released: [] as string[], refused: [] as { id: string; reason: string }[] };
-    // items a monthly update brought in: the owner's item decision, per run
-    const byRun = new Map<number, string[]>();
-    for (const x of b.data.items.filter((i) => i.kind === 'update')) {
-      if (!x.run_id) { out.refused.push({ id: x.id, reason: 'the update is not named' }); continue; }
-      byRun.set(x.run_id, [...(byRun.get(x.run_id) ?? []), x.id]);
-    }
-    for (const [run, ids] of byRun) {
-      try {
-        const r = await decideItems(db, run, d.id, ids, b.data.decision, s, b.data.decision === 'reject' ? reason : b.data.note?.trim() || null);
-        out.published.push(...r.published); out.rejected.push(...r.rejected); out.released.push(...r.released); out.refused.push(...r.refused);
-      } catch (e) {
-        if (e instanceof ApprovalError) { for (const id of ids) out.refused.push({ id, reason: e.message }); continue; }
-        throw e;
+    // One database's items through its own path (an observatory's tracker items are decided in their record database:
+    // the same functions, checklist and monthly gate; owner decision of 1 Dec 2026).
+    const decideIn = async (d: NonNullable<ReturnType<typeof defOf>>, items: typeof b.data.items) => {
+      // items a monthly update brought in: the owner's item decision, per run
+      const byRun = new Map<number, string[]>();
+      for (const x of items.filter((i) => i.kind === 'update')) {
+        if (!x.run_id) { out.refused.push({ id: x.id, reason: 'the update is not named' }); continue; }
+        byRun.set(x.run_id, [...(byRun.get(x.run_id) ?? []), x.id]);
       }
-    }
-    // records waiting for review (not from an update): the database's own path
-    const actor = { name: s.name, kind: 'person' as const, staffId: s.id };
-    for (const x of b.data.items.filter((i) => i.kind === 'review')) {
-      try {
-        if (d.kind === 'observatory') {
-          const o = observatory(d.id)!;
-          const st = (await db.query<{ state: string }>(`SELECT state FROM obs_records WHERE id = $1 AND dataset = $2`, [x.id, d.id])).rows[0]?.state;
-          if (!st) { out.refused.push({ id: x.id, reason: 'not found in this database' }); continue; }
-          if (b.data.decision === 'reject') { await moveRecord(db, o, x.id, 'rejected', actor, reason); out.rejected.push(x.id); continue; }
-          if (st === 'candidate') await submitRecord(db, o, x.id, actor, b.data.note ?? null);
-          await publishRecord(db, o, x.id, actor, { acknowledge: true, note: b.data.note ?? null });
-          out.published.push(x.id);
-        } else if (d.kind === 'governance') {
-          await decideObservation(db, Number(x.id), { decision: b.data.decision === 'approve' ? 'confirm' : 'reject', note: b.data.decision === 'approve' ? (b.data.note ?? 'Approved in the database’s Approvals list.') : reason! }, { name: s.name, staffId: s.id, role: s.role });
-          (b.data.decision === 'approve' ? out.published : out.rejected).push(x.id);
-        } else if (d.id === 'law-and-standards') {
-          if (b.data.decision === 'approve') { out.refused.push({ id: x.id, reason: 'a Law & Standards proposal is approved in “Proposals to verify”, one by one, against its official text' }); continue; }
-          await rejectProposal(db, x.id, s.name, reason!, 'rejected'); out.rejected.push(x.id);
-        } else out.refused.push({ id: x.id, reason: 'decided on its own screen' });
-      } catch (e) {
-        const extra = e instanceof ObservatoryError ? ((e.extra.open as string[] | undefined)?.join('; ') ?? (e.extra.message as string | undefined)) : e instanceof GovError ? e.code : null;
-        out.refused.push({ id: x.id, reason: (extra || (e as Error).message).slice(0, 300) });
+      for (const [run, ids] of byRun) {
+        try {
+          const r = await decideItems(db, run, d.id, ids, b.data.decision, s, b.data.decision === 'reject' ? reason : b.data.note?.trim() || null);
+          out.published.push(...r.published); out.rejected.push(...r.rejected); out.released.push(...r.released); out.refused.push(...r.refused);
+        } catch (e) {
+          if (e instanceof ApprovalError) { for (const id of ids) out.refused.push({ id, reason: e.message }); continue; }
+          throw e;
+        }
       }
-    }
+      // records waiting for review (not from an update): the database's own path
+      const actor = { name: s.name, kind: 'person' as const, staffId: s.id };
+      for (const x of items.filter((i) => i.kind === 'review')) {
+        try {
+          if (d.kind === 'observatory') {
+            const o = observatory(d.id)!;
+            const st = (await db.query<{ state: string }>(`SELECT state FROM obs_records WHERE id = $1 AND dataset = $2`, [x.id, d.id])).rows[0]?.state;
+            if (!st) { out.refused.push({ id: x.id, reason: 'not found in this database' }); continue; }
+            if (b.data.decision === 'reject') { await moveRecord(db, o, x.id, 'rejected', actor, reason); out.rejected.push(x.id); continue; }
+            if (st === 'candidate') await submitRecord(db, o, x.id, actor, b.data.note ?? null);
+            await publishRecord(db, o, x.id, actor, { acknowledge: true, note: b.data.note ?? null });
+            out.published.push(x.id);
+          } else if (d.kind === 'governance') {
+            await decideObservation(db, Number(x.id), { decision: b.data.decision === 'approve' ? 'confirm' : 'reject', note: b.data.decision === 'approve' ? (b.data.note ?? 'Approved in the database’s Approvals list.') : reason! }, { name: s.name, staffId: s.id, role: s.role });
+            (b.data.decision === 'approve' ? out.published : out.rejected).push(x.id);
+          } else if (d.id === 'law-and-standards') {
+            if (b.data.decision === 'approve') { out.refused.push({ id: x.id, reason: 'a Law & Standards proposal is approved in “Proposals to verify”, one by one, against its official text' }); continue; }
+            await rejectProposal(db, x.id, s.name, reason!, 'rejected'); out.rejected.push(x.id);
+          } else out.refused.push({ id: x.id, reason: 'decided on its own screen' });
+        } catch (e) {
+          const extra = e instanceof ObservatoryError ? ((e.extra.open as string[] | undefined)?.join('; ') ?? (e.extra.message as string | undefined)) : e instanceof GovError ? e.code : null;
+          out.refused.push({ id: x.id, reason: (extra || (e as Error).message).slice(0, 300) });
+        }
+      }
+    };
+    if (d.kind === 'lens') {
+      const lens = intelObservatory(d.id)!;
+      const allowed = trackerDatasets(lens.slug);
+      const groups = new Map<string, typeof b.data.items>();
+      for (const x of b.data.items) {
+        if (!x.dataset || !allowed.includes(x.dataset)) { out.refused.push({ id: x.id, reason: 'not an item of this observatory\'s trackers' }); continue; }
+        groups.set(x.dataset, [...(groups.get(x.dataset) ?? []), x]);
+      }
+      for (const [ds, items] of groups) await decideIn(databaseDefs().find((y) => y.id === ds)!, items);
+    } else await decideIn(d, b.data.items);
     await audit(deps, c.get('staff'), b.data.decision === 'approve' ? `approved items in the Approvals list (${d.id})` : `rejected items in the Approvals list (${d.id})`, d.id,
       { published: out.published.length, rejected: out.rejected.length, released: out.released.length, refused: out.refused.length, ...(reason ? { reason: reason.slice(0, 300) } : {}) });
     return c.json({ ok: true, ...out });

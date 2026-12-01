@@ -6,13 +6,23 @@
 import crypto from 'node:crypto';
 import {
   BENCHMARK_COMPONENTS, BENCHMARK_DIMENSIONS, BENCHMARK_RULES, CORRELATION_NOTE, DEFAULT_CONFIG, EFFECTIVENESS_RELATIONS, ENGINE_NOTES, ENGINE_VERSION, EW_AREAS, EW_INDICATORS, EW_STATUS,
-  GAP_NOTE, GAP_STATUS, GAP_TOPICS, OUTPUT_LABELS, QUERY_VERSIONS, SIGNAL_RULES,
+  GAP_NOTE, GAP_STATUS, GAP_TOPICS, OUTPUT_LABELS, QUERY_VERSIONS, SIGNAL_RULES, COMPARE_ROWS, COMPARE_SECTIONS, COVERAGE_NOTE, FEATURES, JURISDICTION_RULE, NO_RECORD, TIMELINE_TYPES, TREND_SERIES,
 } from './definitions.js';
 
 export const METHODOLOGY_PARTS = ['signals', 'early_warning', 'benchmark', 'effectiveness', 'policy_tech_gap', 'outputs'] as const;
 export type MethodologyPart = (typeof METHODOLOGY_PARTS)[number];
 
 const c = DEFAULT_CONFIG;
+const FEATURE_WHY: Record<string, string> = {
+  compare: 'Counts and records of the published databases, each equal to the database\'s own list for the same filter; checked against those lists.',
+  timeline: 'Dated events of published records, each with its record and source.',
+  trends: 'Records per year by the databases\' own year; shown with the coverage caveat.',
+  signals: 'Significant developments by written rules, each with its record, rule and source.',
+  early_warning: 'Not defensible with today\'s data: the databases were collected in 2025–2026, so a rise between two windows mostly shows how far collection has got, not what happens.',
+  policy_tech_gap: 'Not defensible with today\'s data: Law & Standards coverage is still growing, so a "gap" would mostly be a gap in collection.',
+  benchmark: 'Too little data: few jurisdictions have enough components with a value (engine report: 17 scorable).',
+  effectiveness: 'Too few jurisdictions per cell for a meaningful descriptive table.',
+};
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 function signals() {
@@ -83,11 +93,28 @@ function gap() {
 
 function outputs() {
   return [
-    '## 6. Comparative tables, timelines, trend series; reproducibility', '',
-    `- **${OUTPUT_LABELS.comparison}** (${QUERY_VERSIONS.comparison}): per jurisdiction with any published record, the counts of records per database and kind (binding instruments in force, national strategies, institutions, enforcement records and decisions, incidents and those with a court or regulator outcome, register entries, impact assessments, evaluations, accountability mechanisms, standards adoptions, Governance Implementation values), each with the record keys. Columns in a fixed order; jurisdictions in code order, never ranked.`,
-    `- **${OUTPUT_LABELS.timelines}** (${QUERY_VERSIONS.timelines}): dated adoption and entry-into-force events of Law & Standards records and decisions of Enforcement & Litigation records, newest first, each with its record and source address.`,
-    `- **${OUTPUT_LABELS.trends}** (${QUERY_VERSIONS.trends}): records per year of the event for ten series; the reference year is marked partial; records without a year are counted separately. A trend in records held is not a trend in events.`,
-    '- **Published records only.** Every input joins the Knowledge Engine\'s public filter (`ke_public_records`); the Bias Registry is never read.',
+    '## 6. Research & Analysis tools: Compare jurisdictions, Timeline, Trends; reproducibility', '',
+    '**The rule that matters most.** Every number of these tools is the number the database\'s own list shows for the same filter. Each comparison row is defined by that filter (the list page it links to and the public endpoint it is checked against), and the jurisdiction is matched as the database matches it:', '',
+    `- Law & Standards: ${JURISDICTION_RULE.law}.`, `- Institutions: ${JURISDICTION_RULE.institutions}.`, `- Global Algorithm Register: ${JURISDICTION_RULE.register}.`,
+    `- AI Incident Map, Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: ${JURISDICTION_RULE.scaffold}.`, '',
+    `### 6.1 ${OUTPUT_LABELS.comparison} — "Compare jurisdictions" (${QUERY_VERSIONS.comparison})`, '',
+    'One to four jurisdictions side by side; rows grouped by topic; columns in the order the reader chose (never ranked). Each cell gives the count, a link to the database\'s list with the same filter, and up to five of the records behind it (newest first), each linked to its record page and its source. A cell with no record reads: ' + `"${NO_RECORD}".`, '',
+    '| Group | Row | Rule | Database list (same filter) |', '|---|---|---|---|',
+    ...COMPARE_ROWS.map((r) => `| ${COMPARE_SECTIONS[r.section]} | ${cell(r.label)} (v${r.version}) | ${cell(r.rule)} | ${r.page ? `\`${r.page}\`` : 'records linked one by one'} |`), '',
+    `### 6.2 ${OUTPUT_LABELS.timelines} — "Timeline" (${QUERY_VERSIONS.timelines})`, '',
+    'Dated events of every database and of the observatories, newest first, each with its record page and source. Filters: jurisdictions (with "EU instruments that apply" for a member state, marked as such), a group of countries, kinds of event, years, words in the title. A date known only to the year is shown as the year and placed after the dated events of that year. Records without a usable date are not placed; they are counted by kind under the timeline. The same record, event and date appear once.', '',
+    '| Event | Rule |', '|---|---|', ...Object.values(TIMELINE_TYPES).map((t) => `| ${cell(t.label)} | ${cell(t.rule)} |`), '',
+    `### 6.3 ${OUTPUT_LABELS.trends} — "Trends" (${QUERY_VERSIONS.trends})`, '',
+    `**${COVERAGE_NOTE}**`, '',
+    'Records per year, one series per kind, for all jurisdictions, up to four jurisdictions or a group of countries (a record that names several of them counts once). The year is the one the database itself uses for its year filter, so each bar equals the database\'s list for that year. The current year is marked partial; records without a year are counted apart.', '',
+    '| Series | Year used | Database list for one year |', '|---|---|---|', ...Object.values(TREND_SERIES).map((t) => `| ${cell(t.label)} | ${cell(t.year)} | ${t.api ? `\`${t.api}\`` : '—'} |`), '',
+    '### 6.4 Integration with the observatories (read-only)', '',
+    '- **Observatory developments** (record type of migration 310, owned by the observatories): a development is used exactly when it is public on the observatory pages: `obs_records.state = \'published\'`, dataset `observatory-developments` not retired (the observatories\' own public rule, `modules/observatories/trackers/query.ts`). The dataset is not listed as a database, so it is not in `ke_public_records`. Used: observatory, kind, event date, country and other countries, title, source address and publisher, evidence status. They appear in Compare ("Observatory developments"), on the Timeline ("Observatory development") and in Signals (rule SIG-OBS-DEV), always with their source.',
+    '- **Observatory topic rules**: the comparison row "Export-control and chip-policy records" applies the AI Geopolitics observatory\'s written keyword rules (`modules/observatories/taxonomy.ts`, version 1: topics export_controls and semiconductors_compute_policy) to the titles and summaries of published Law & Standards records.',
+    '- **Tracker items on the shared record layer** (AI Models, Research Publications) are read through `ke_public_records`: nothing is counted until the owner lists those datasets. National AI strategies come from Law & Standards (the geopolitics observatory draws them from there too).',
+    '- Nothing here writes to the observatories, and no observatory record is re-listed as a database record.', '',
+    '### 6.5 Common rules', '',
+    '- **Published records only.** Every database input joins the Knowledge Engine\'s public filter (`ke_public_records`); the Bias Registry is never read.',
     '- **Reproducibility.** Each output is stored with its query version, the configuration it used, the reference month, the content hash (SHA-256) of exactly the inputs it read, and the record keys or counts behind every number. A refresh whose inputs hash to a stored result reuses it; the same inputs always give the same output.',
     '- **No AI.** The one AI task (`analysis.summary`, a monthly written summary of these outputs for a person) is registered switched off and may never add a number, ranking, prediction or causal claim.', '',
   ].join('\n');
@@ -101,13 +128,18 @@ export const partHash = (p: MethodologyPart) => 'sha256:' + crypto.createHash('s
 export function methodologyDocument() {
   return [
     '# Analysis engine — methodology and indicator definitions (DRAFT for the owner)', '',
-    `**Status: DRAFT, awaiting the owner's approval.** Generated from \`api/src/modules/analysis/definitions.ts\` (engine version ${ENGINE_VERSION}); do not edit by hand — change the definitions and regenerate with \`npm run analysis:refresh -- --methodology\`. Spec: aipolicy 2.0 Pillar 4 (4.1–4.6), Pillar 1 "Comparative capabilities", Part VIII. Nothing here is published on the website; the public wording of the Analysis arm belongs to the site and is shown to the owner separately.`, '',
+    `**Status: DRAFT, awaiting the owner's approval.** Generated from \`api/src/modules/analysis/definitions.ts\` (engine version ${ENGINE_VERSION}); do not edit by hand — change the definitions and regenerate with \`npm run analysis:refresh -- --methodology\`. Spec: aipolicy 2.0 Pillar 4 (4.1–4.6), Pillar 1 "Comparative capabilities", Part VIII. The public wording of Research & Analysis belongs to the site (content/arms/analysis.json, DRAFT) and is listed for the owner in docs/WORDING-PACK-RESEARCH-ANALYSIS.md.`, '',
     ...ENGINE_NOTES.map((n) => `- ${n}`), '',
+    '## 0. What is public (owner decisions of 1 Dec 2026)', '',
+    'Each public feature has an on/off switch the owner controls (admin "Analysis engine"); a feature that is off is not on the website and its public endpoint answers 404 `not_published`.', '',
+    '| Feature | Default | Why |', '|---|---|---|',
+    ...Object.entries(FEATURES).map(([k, f]) => `| ${f.label} (\`${k}\`) | ${f.default ? 'ON' : 'OFF'} | ${FEATURE_WHY[k] ?? ''} |`), '',
     ...METHODOLOGY_PARTS.map((p) => methodologyPart(p)),
     '## 7. What needs the owner\'s approval', '',
     '1. Each part above (the admin page "Analysis engine" lists every part with its version and content hash; a Super Administrator approves a part with a note).',
     '2. Whether a ranking of the Global AI Governance Benchmark may ever be published (switch `benchmark_ranking`, OFF; it can only be switched on while the benchmark part is approved).',
     '3. The thresholds and minimums (settings listed in each part; defaults shown).',
-    '4. Any public wording for the Analysis arm (none is published by this work).', '',
+    '4. The public wording of Research & Analysis (docs/WORDING-PACK-RESEARCH-ANALYSIS.md).',
+    '5. Whether any of the switched-off features should ever be published (switches in the admin page; OFF by default).', '',
   ].join('\n');
 }

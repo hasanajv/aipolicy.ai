@@ -1,0 +1,9 @@
+---
+// AI Law Provision Matrix: major AI laws coded provision by provision (owner decision of 1 Dec 2026). Data: GET
+// /v1/law-provisions (approved cells only). Wording DRAFT: content/law-provisions.json. Unlisted and noindex for now.
+import Shell from '../../components/provisions/ProvisionsShell.astro';
+import Matrix from '../../components/provisions/ProvisionMatrix.jsx';
+---
+<Shell>
+  <Matrix client:load />
+</Shell>

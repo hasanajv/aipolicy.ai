@@ -13,6 +13,8 @@ export default class ContactPage extends Component {
   // The line is only ever written into an empty field (or over the shorter line this code wrote itself).
   componentDidMount() {
     let q; try { q = new URLSearchParams(location.search); } catch { return; }
+    // From the Advisory page (?topic=advisory): preselect "Advisory" (admin Enquiries files it under Advisory).
+    if (q.get('topic') === 'advisory') { const sel = document.getElementById('c-5'); if (sel && !sel.value) sel.value = 'Advisory (analysis, reports, briefings)'; return; }
     if (q.get('topic') !== 'incident-map') return;
     const P = msgs.contactPrefill, id = String(q.get('case') ?? '').toUpperCase();
     const put = (line, over) => { const f = document.getElementById('c-6'); if (f && (!f.value || f.value === over)) { f.value = line; } return line; };
@@ -56,7 +58,7 @@ export default class ContactPage extends Component {
     <div>{" "}
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Contact</div>{" "}
       <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(30px,4vw,42px); line-height:1.1; margin:0 0 24px;">Let's talk.</h1>{" "}
-      <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0 0 40px; text-wrap:pretty;">Bias audits, research collaborations, regulatory intelligence, registry support — or guidance after an AI decision affected you. Confidential by default. We read every message and reply as soon as we can — reports of harm come first.</p>{" "}
+      <p style="font-size:15.5px; line-height:1.6; color:#4A4F5C; margin:0 0 40px; text-wrap:pretty;">Advisory enquiries, research collaborations, regulatory intelligence, registry support — or guidance after an AI decision affected you. Confidential by default. We read every message and reply as soon as we can — reports of harm come first.</p>{" "}
 
       <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:36px;">{" "}
         <div>{" "}
@@ -110,7 +112,7 @@ export default class ContactPage extends Component {
         <label for="c-5" style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">I'm interested in</label>{" "}
         <select id="c-5" name="interest" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:15px; padding:13px; border:1px solid #DCD6C8; background:#EFEAE0;">{" "}
           <option value="">Select a service…</option>{" "}
-          <option>Bias audit (Advisory)</option>{" "}
+          <option>Advisory (analysis, reports, briefings)</option>{" "}
           <option>Research collaboration</option>{" "}
           <option>Intelligence Hub access</option>{" "}
           <option>Registry / data licensing</option>{" "}

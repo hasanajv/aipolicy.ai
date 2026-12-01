@@ -1,22 +1,29 @@
 ---
-// One of the six observatories (WP3.4 template; data from the observatories API, WP3.1). The page is built for every
-// observatory listed in content/arms/observatories.json; it reads its published records in the browser and shows the
-// empty state ("Collection starts with the first monthly update") until there are any. Kept noindex while it has no
-// published records to show (an empty page is not indexed; cf. the country-profile rule, WP-5): switch `noindex` off
-// per observatory once records are published and its wording is approved.
+// One of the six observatories (owner decision of 1 Dec 2026; docs/OBSERVATORIES.md §0, §9). The same six parts for every
+// observatory: What's new this month · Trackers · Indicators & timelines · Monthly briefing · Sources & method · Related in
+// our databases. Published items only, read in the browser from the API; honest empty states until a person has published
+// one. Kept noindex while the wording is DRAFT and nothing is published.
+// Review preview (PUBLIC_OBS_REVIEW_PREVIEW=1, never production): the collected candidates are baked in at build time and
+// labelled "Review preview — collected, not yet reviewed or published".
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArmHero from '../../components/arms/ArmHero.astro';
 import { ObservatoryView } from '../../components/arms/Observatories.jsx';
 import O from '../../content/arms/observatories.json';
+import { previewSnapshot } from '../../lib/obs-review-preview.js';
+import '@fontsource/source-serif-4/400-italic.css';
 import '../../styles/arms.css';
+import '../../styles/observatories.css';
 export function getStaticPaths() {
   return O.items.map((o) => ({ params: { slug: o.slug } }));
 }
 const o = O.items.find((x) => x.slug === Astro.params.slug)!;
+const snap = previewSnapshot();
+const preview = snap ? { ...snap.observatories[o.api], generated_at: snap.generated_at } : undefined;
 ---
 <BaseLayout title={`${o.name} — ${O.pageTitleSuffix}`} description={`${o.name} (${O.badge.toLowerCase()}): ${o.short}`} active="observatories" noindex>
   <div class="arm-wrap">
     <ArmHero num={o.num} kicker={O.kicker} badge={O.badge} title={o.name} lede={o.short} crumb={{ label: O.back, href: '/observatories/' }} />
-    <ObservatoryView client:load slug={o.slug} />
+    <p class="obs-armline"><span class="obs-armline__k">{O.kicker}</span> {O.armExplainer} <a href={O.difference.href}>{O.difference.link} →</a></p>
+    <ObservatoryView client:load slug={o.slug} preview={preview} />
   </div>
 </BaseLayout>

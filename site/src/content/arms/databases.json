@@ -81,7 +81,7 @@
   "biasRegistry": {
     "_note": "The Bias Registry's own panel on the AI Bias arm page. Verbatim reuse of approved wording: kicker (the pre-launch kicker the Incident Map carried until 24 Nov 2026; kept for the Bias Registry, CLAUDE.md rule 1), text (arms/registry.json header.intro, first sentence), foot (registry-stats.json lede, second sentence), report (arms/registry.json header.ctaLabel), figure label (registry-stats.json total), open (registry-pulse.json more). New: figuresLabel.",
     "tag": "BR",
-    "kicker": "Database · In development",
+    "kicker": "Database · In build",
     "name": "Bias Registry",
     "text": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems.",
     "foot": "Individual reports are never shown.",
@@ -93,7 +93,8 @@
     "figures": {
       "total": "Reports in these statistics"
     },
-    "open": "See the full statistics"
+    "open": "See the full statistics",
+    "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md): kicker \"Database · In development\" → \"Database · In build\" (the owner's status words Live / In build / Planned)."
   },
   "summaries": {
     "_note": "\"What reports show\": the Bias Registry's public summaries template (owner, 24 Nov 2026, finishing package item 2). Filled only from GET /v1/registry/stats (aggregate only, small counts withheld, never a report); the downloads appear only once the statistics are published. Verbatim reuse: lede (registry-stats.json lede), rule (hub/intelligence.json method note, without its \"Bias Registry:\" prefix), method (registry-pulse.json method), use title (\"Use the data\"), format labels (account/ui.json download.formats, incident-map.json dash.use.csv), table labels (the API's aggregate tables). New: title, empty, useNote, licence (the dataset's licence scope, migration 230).",
@@ -120,6 +121,252 @@
           "Rights questions: shares of answers (CSV)"
         ]
       ]
+    }
+  },
+  "cards": {
+    "_status": "DRAFT (owner request of 1 Dec 2026: \"refine a little bit how well we present the datasets. it has to be super clear\"; docs/WORDING-PACK-HOME-2.md). The Databases page (/databases/) and the app's Databases tab show one card per database. Every figure on a card (record count, places covered, date of the data, next update, licence) is read live from GET /v1/datasets; nothing is typed in here. A database appears only if the API lists it (ds_datasets.public), in the group named below; one the API lists that is not named here appears under `otherTitle`. `oneLine`, `count`, `places` are the card's wording; `count.key`/`places.key` name the figure in the API's `records` object. `name`, `n`, `page` and `method` are only the build-time fallback (so the page reads complete without JavaScript); the live values from the API replace them.",
+    "intro": "Each database is a separate, sourced collection. Each card shows what the database holds, how much of it is published today and the date of its data. The figures are read live from the aipolicy API.",
+    "groups": [
+      {
+        "id": "bias",
+        "title": "AI Bias",
+        "note": "Four databases on what happens to people: documented cases of harm, evaluations and audits of AI systems, routes to remedy, and people's own reports of AI bias.",
+        "open": "Open the AI Bias page",
+        "href": "/registry/",
+        "items": [
+          "incident-map",
+          "evaluations",
+          "accountability",
+          "bias-registry"
+        ],
+        "color": "#B23B2E"
+      },
+      {
+        "id": "hub",
+        "title": "Intelligence Hub",
+        "note": "Six databases on the rules and how they are applied: AI law and standards, enforcement, public-sector algorithms, impact assessments, and how standards and governance are implemented.",
+        "open": "Open the Intelligence Hub",
+        "href": "/intelligence-hub/",
+        "items": [
+          "law-and-standards",
+          "enforcement",
+          "algorithm-register",
+          "impact-assessments",
+          "standards-implementation",
+          "governance-implementation"
+        ],
+        "color": "#008C99"
+      }
+    ],
+    "otherTitle": "Other databases",
+    "items": {
+      "incident-map": {
+        "oneLine": "Documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so, each with its public sources.",
+        "count": {
+          "key": "cases",
+          "label": "documented cases"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Incident Map",
+        "n": 1,
+        "page": "/registry/incident-map/",
+        "method": "/registry/incident-map/methodology/"
+      },
+      "evaluations": {
+        "oneLine": "Published evaluations and audits of AI systems and models, with the version and date tested and the evaluator's independence.",
+        "count": {
+          "key": "records",
+          "label": "evaluations"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI System Evaluation & Audit Database",
+        "n": 7,
+        "page": "/evaluations/",
+        "method": "/evaluations/methodology/"
+      },
+      "accountability": {
+        "oneLine": "Rights to explanation and human review, complaint routes, appeals and other remedies for AI decisions, each with its legal basis.",
+        "count": {
+          "key": "records",
+          "label": "mechanisms"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Accountability & Remedy Database",
+        "n": 9,
+        "page": "/accountability/",
+        "method": "/accountability/methodology/"
+      },
+      "bias-registry": {
+        "oneLine": "Confidential reports from people who experienced unfair treatment by an AI system. Only aggregate statistics are ever published.",
+        "count": {
+          "key": "reports_in_public_statistics",
+          "label": "reports in the public statistics"
+        },
+        "places": null,
+        "name": "aipolicy Bias Registry",
+        "n": 2,
+        "page": "/registry/",
+        "method": "/methodology/"
+      },
+      "law-and-standards": {
+        "oneLine": "AI laws, regulations, strategies and institutions around the world, each record with its sources.",
+        "count": {
+          "key": "records",
+          "label": "records"
+        },
+        "places": {
+          "key": "jurisdictions",
+          "label": "jurisdictions"
+        },
+        "name": "Global AI Law & Standards Database",
+        "n": 3,
+        "page": "/intelligence-hub/law-and-standards/",
+        "method": "/intelligence-hub/methodology/"
+      },
+      "enforcement": {
+        "oneLine": "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status.",
+        "count": {
+          "key": "records",
+          "label": "actions and cases"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Enforcement & Litigation Tracker",
+        "n": 8,
+        "page": "/enforcement/",
+        "method": "/enforcement/methodology/"
+      },
+      "algorithm-register": {
+        "oneLine": "Algorithmic and AI systems that public bodies themselves have declared in official registers and inventories.",
+        "count": {
+          "key": "systems",
+          "label": "declared systems"
+        },
+        "places": {
+          "key": "jurisdictions",
+          "label": "jurisdictions"
+        },
+        "name": "Global Algorithm Register",
+        "n": 4,
+        "page": "/intelligence-hub/algorithm-register/",
+        "method": "/intelligence-hub/algorithm-register/methodology/"
+      },
+      "impact-assessments": {
+        "oneLine": "Impact assessments of AI and algorithmic systems, with their framework, completion and availability.",
+        "count": {
+          "key": "records",
+          "label": "assessments"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Impact Assessment Registry",
+        "n": 5,
+        "page": "/impact-assessments/",
+        "method": "/impact-assessments/methodology/"
+      },
+      "standards-implementation": {
+        "oneLine": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version.",
+        "count": {
+          "key": "records",
+          "label": "pieces of evidence"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "Standards Implementation Tracker",
+        "n": 11,
+        "page": "/standards-implementation/",
+        "method": "/standards-implementation/methodology/"
+      },
+      "governance-implementation": {
+        "oneLine": "Indicators on AI governance approved by a researcher and observed per jurisdiction, each with its source. Not a ranking.",
+        "count": {
+          "key": "observations",
+          "label": "confirmed observations"
+        },
+        "places": {
+          "key": "jurisdictions",
+          "label": "jurisdictions"
+        },
+        "name": "AI Governance Implementation Database",
+        "n": 10,
+        "page": "/governance-implementation/",
+        "method": "/governance-implementation/codebook/"
+      }
+    },
+    "labels": {
+      "kicker": "Database {n}",
+      "inDevelopment": "In development",
+      "records": "Published",
+      "coverage": "Coverage",
+      "cadence": "Updates",
+      "cadenceValue": "Monthly",
+      "lastUpdate": "Date of the data",
+      "nextUpdate": "next update {date}",
+      "notDated": "not dated yet",
+      "withheld": "Not published yet: statistics appear once {k} reports may be published.",
+      "licence": "Open licence:",
+      "licenceAggregates": "aggregate statistics only",
+      "browse": "Browse records",
+      "method": "Method",
+      "loading": "Loading the live figures…",
+      "offline": "The live figures could not be loaded. Each database's own page shows them.",
+      "notConnected": "The live figures appear when the site is connected to the aipolicy API.",
+      "live": "Live figures from the aipolicy API, read {date}.",
+      "viewStats": "View the statistics",
+      "byYear": "Entries by year",
+      "byYearTip": "{year}: {n}",
+      "coverageBar": "{n} of {total} jurisdictions on the aipolicy list",
+      "peak": "peak {year}: {n}"
+    },
+    "overview": {
+      "title": "At a glance",
+      "tiles": {
+        "entries": "published entries across {n} databases",
+        "entriesNote": "Each database counts its own unit: cases, records, systems, assessments and so on.",
+        "places": "countries and jurisdictions with at least one published entry in the mapped databases",
+        "placesOf": "of {n} on the aipolicy jurisdiction list",
+        "date": "latest date of the data",
+        "next": "next monthly update {date}"
+      },
+      "mapTitle": "Where the databases have published entries",
+      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The Bias Registry and the AI Governance Implementation Database are not mapped here: the first publishes no places, the second has no country breakdown on this page yet.",
+      "mapLegend": "Databases with entries",
+      "mapNone": "none yet",
+      "mapTip": "{name}: {n} of the databases",
+      "barsTitle": "Published entries by database",
+      "barsNote": "Live counts. Bars share one scale, so the largest database sets the length.",
+      "tableSummary": "Show these figures as a table",
+      "table": {
+        "database": "Database",
+        "group": "Group",
+        "entries": "Published entries",
+        "places": "Places",
+        "date": "Date of the data"
+      },
+      "countriesSummary": "Countries and jurisdictions covered, by number of databases ({n})",
+      "withheld": "not published yet"
+    },
+    "ask": {
+      "kicker": "Ask aipolicy",
+      "badge": "In build",
+      "text": "Ask a question of these databases: answers come from the published records, with a source for every statement. Ask aipolicy is in build and will be available only to paying subscribers.",
+      "link": "Ask aipolicy",
+      "href": "/ask/"
     }
   }
 }

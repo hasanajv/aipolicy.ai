@@ -24,7 +24,7 @@ type Ctx = Awaited<ReturnType<typeof setup>>;
 const j = async (r: Response) => ({ status: r.status, body: await r.json() as any });
 const REF = '2026-11';
 
-const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [] });
+const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [], developments: [], groups: [] });
 const law = (o: Partial<Inputs['law'][number]> & { id: string }) => ({ key: `intel_records:${o.id}`, kind: 'legal', subtype: 'law', status: 'in_force', binding: true, country: 'NL', title: `Act ${o.id}`, text: `act ${o.id}`,
   adopted_on: null, in_force_on: null, introduced_on: null, published_on: null, url: `https://law.example.org/${o.id}`, ...o });
 
@@ -168,12 +168,12 @@ describe('Analysis engine: published records only, cached by content hash, serve
       'SIG-LAW-IN-FORCE:' + sig.result.signals.find((s: any) => s.rule === 'SIG-LAW-IN-FORCE').record_key].sort());
     const gap = (await latestOutput(ctx.db, 'policy_tech_gap'))!;
     expect(gap.result.rows.find((x: any) => x.jurisdiction === 'NL' && x.topic === 'generative_ai')).toMatchObject({ status: 'topic_binding_recorded', technology: { register_entries: { n: 3 }, incidents: { n: 1 } } });
-    // Publishing the DE case changes the incident inputs: outputs reading incidents recompute, the timelines (law, enforcement) do not.
+    // Publishing the DE case changes the incident inputs: every output reading incidents recomputes (since timelines@2 the timeline reads them too).
     await ctx.db.query(`UPDATE im_cases SET state = 'published', published_at = now(), first_published_at = now(), published_by = 'Test' WHERE id = 'IM-AN0002'`);
     const r3 = await refreshAnalysis(ctx.db, { by: 'test', ref: REF });
     expect(r3.outputs.signals!.recomputed).toBe(true);
     expect(r3.outputs.comparison!.recomputed).toBe(true);
-    expect(r3.outputs.timelines!.recomputed).toBe(false);
+    expect(r3.outputs.timelines!.recomputed).toBe(true);
     expect((await latestOutput(ctx.db, 'signals'))!.result.signals.some((s: any) => s.record_key === 'im_cases:IM-AN0002')).toBe(true);
     // A new reference month moves the windows of the time-relative outputs only.
     const r4 = await refreshAnalysis(ctx.db, { by: 'test', ref: '2026-12' });
@@ -187,7 +187,11 @@ describe('Analysis engine: published records only, cached by content hash, serve
     const meta = await j(await ctx.call('GET', '/v1/analysis/meta'));
     expect(meta.status).toBe(200);
     expect(meta.body).toMatchObject({ wording: 'draft', ranking_published: false });
-    for (const p of ['signals', 'early-warning', 'benchmark', 'effectiveness', 'policy-technology-gap', 'comparison', 'timelines', 'trends']) {
+    // Early warning, benchmark, effectiveness and the gap are switched off by default (owner, 1 Dec 2026): 404 until the owner publishes them.
+    for (const p of ['early-warning', 'benchmark', 'effectiveness', 'policy-technology-gap']) expect((await ctx.call('GET', `/v1/analysis/${p}`)).status, p).toBe(404);
+    const owner = await staffCaller(ctx, 'super_admin', 'The Owner');
+    for (const f of ['early_warning', 'benchmark', 'effectiveness', 'policy_tech_gap']) expect((await owner('PUT', `/analysis/features/${f}`, { on: true })).status).toBe(200);
+    for (const p of ['signals', 'early-warning', 'benchmark', 'effectiveness', 'policy-technology-gap', 'comparison?j=NL', 'timelines', 'trends']) {
       const r = await j(await ctx.call('GET', `/v1/analysis/${p}`));
       expect(r.status, p).toBe(200);
       expect(r.body.query_version, p).toMatch(/^[a-z_]+@\d+$/);
@@ -198,7 +202,7 @@ describe('Analysis engine: published records only, cached by content hash, serve
     }
     const s = await j(await ctx.call('GET', '/v1/analysis/signals?jurisdiction=NL&since=2026-01'));
     expect(s.body.total).toBeGreaterThan(0);
-    for (const x of s.body.items) { expect(x.record_key).toBeTruthy(); expect(x.rule).toMatch(/^SIG-/); expect(x.rule_version).toBe(1); }
+    for (const x of s.body.items) { expect(x.record_key).toBeTruthy(); expect(x.rule).toMatch(/^SIG-/); expect(x.rule_version).toBe(1); expect(x.href).toMatch(/^\//); }
     expect((await j(await ctx.call('GET', '/v1/analysis/signals?since=yesterday'))).status).toBe(400);
     const ew = await j(await ctx.call('GET', '/v1/analysis/early-warning'));
     expect(ew.body.indicators.every((x: any) => x.kind === 'indicator' && x.is_prediction === false)).toBe(true);
@@ -206,7 +210,7 @@ describe('Analysis engine: published records only, cached by content hash, serve
     expect(eff.body.correlation_not_causation).toMatch(/Correlation, not causation/);
     const cmp = await j(await ctx.call('GET', '/v1/analysis/comparison?jurisdictions=NL,DE'));
     expect(cmp.body.jurisdictions.map((x: any) => x.code)).toEqual(['NL', 'DE']);
-    expect((await j(await ctx.call('GET', '/v1/analysis/comparison?jurisdictions=NL'))).status).toBe(400);
+    expect((await j(await ctx.call('GET', '/v1/analysis/comparison'))).status).toBe(400);
     expect((await j(await ctx.call('GET', '/v1/analysis/benchmark/ranking'))).body).toMatchObject({ published: false, ranking: null });
     const m = await j(await ctx.call('GET', '/v1/analysis/methodology'));
     expect(m.body.markdown).toBe(methodologyDocument());
@@ -239,6 +243,9 @@ describe('Analysis engine: published records only, cached by content hash, serve
     expect((await j(await owner('POST', '/analysis/methodology/benchmark/1/approve', { note: 'Approved after reading the draft.' }))).body.methodology.find((x: any) => x.part === 'benchmark')).toMatchObject({ status: 'approved', approved_by: 'The Owner' });
     await expect(ctx.db.query(`UPDATE an_methodologies SET status = 'approved' WHERE part = 'signals'`)).rejects.toThrow(/an_methodology_approved_by_a_person/);
     expect((await j(await owner('PUT', '/analysis/switches/benchmark_ranking', { on: true }))).body).toMatchObject({ switches: { benchmark_ranking: true }, ranking_published: true });
+    // The benchmark is also a public feature the owner must switch on (off by default).
+    expect((await ctx.call('GET', '/v1/analysis/benchmark/ranking')).status).toBe(404);
+    await owner('PUT', '/analysis/features/benchmark', { on: true });
     const pub = await j(await ctx.call('GET', '/v1/analysis/benchmark/ranking'));
     expect(pub.body).toMatchObject({ published: true });
     expect(Array.isArray(pub.body.ranking)).toBe(true);

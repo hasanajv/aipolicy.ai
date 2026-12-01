@@ -75,6 +75,7 @@ import KnowledgeEngine from './pages/core/KnowledgeEngine.jsx';
 import Agents from './pages/agents/Agents.jsx';   // aipolicy 2.0 WP4.4 Agent Management centre
 import UpdateApprovals from './pages/approvals/UpdateApprovals.jsx';   // aipolicy 2.0 WP4.4 Update Approval Centre
 import AnalysisEngine from './pages/core/AnalysisEngine.jsx';
+import ProvisionMatrix from './pages/core/ProvisionMatrix.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
 import Relationships, { RegisterSystems } from './pages/core/Relationships.jsx';
@@ -364,6 +365,7 @@ function App() {
   else if (top === 'agents') page = can('automation') ? <Agents key={id ?? 'list'} task={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // aipolicy 2.0 WP4.4 AI agents (#/agents, #/agents/<task>)
   else if (top === 'update-approvals') page = can('dashboard') ? <UpdateApprovals /> : <NotAllowed />;   // aipolicy 2.0 WP4.4 Update Approval Centre
   else if (top === 'knowledge-engine') { const pair = id === 'cross' ? route.split('/')[3] ?? null : null; page = can('sources') ? <KnowledgeEngine key={pair ?? 'overview'} id={pair} /> : <NotAllowed />; }   // aipolicy 2.0 Knowledge Engine (#/knowledge-engine, #/knowledge-engine/cross/<pair>)
+  else if (top === 'provision-matrix') page = can('hub') ? <ProvisionMatrix key={id ?? 'overview'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // AI Law Provision Matrix (#/provision-matrix, #/provision-matrix/<law>)
   else if (top === 'analysis-engine') page = can('sources') ? <AnalysisEngine key={id ?? 'overview'} id={id ?? null} /> : <NotAllowed />;   // aipolicy 2.0 Analysis engine (#/analysis-engine, #/analysis-engine/<output>)
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;
   else if (top === 'coverage') page = can('coverage') ? <Coverage /> : <NotAllowed />;

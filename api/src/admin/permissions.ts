@@ -130,6 +130,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/experiments(\/|$)/, rw('experiments')],
   [/^\/research-outputs(\/|$)/, rw('experiments')],   // M7.3 research outputs and their links to Evaluation records (moved from the Weekly area)
   [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register
+  [/^\/law-provisions(\/|$)/, rw('hub')],               // AI Law Provision Matrix: cell review = hub:edit; import: administrators; the public API switch: Super Administrator (checked in the route)
   [/^\/incidents(\/|$)/, rw('incidents')],              // AI Incident Map
   [/^\/assignees$/, { read: 'reports:view', write: 'reports:edit' }],
   [/^\/(reports|reports\.xlsx|inbox)(\/|$)/, rw('reports')],

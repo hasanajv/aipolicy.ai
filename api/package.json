@@ -53,6 +53,9 @@
     "load-test": "node scripts/load-test.mjs",
     "sources:sync": "tsx src/jobs/sources-sync.ts",
     "observatories:collect": "tsx src/jobs/observatories-collect.ts",
+    "observatories:preview-export": "tsx src/jobs/observatories-preview-export.ts",
+    "news:digest-preview-export": "tsx src/jobs/news-digest-preview-export.ts",
+    "observatories:backfill": "tsx src/jobs/observatories-backfill.ts",
     "entities:sync": "tsx src/jobs/entities-sync.ts",
     "evidence:sync": "tsx src/jobs/evidence-sync.ts",
     "verification:sync": "tsx src/jobs/verification-sync.ts",
@@ -70,6 +73,8 @@
     "relationships:run": "tsx src/jobs/relationships.ts",
     "knowledge:sync": "tsx src/jobs/knowledge-sync.ts",
     "analysis:refresh": "tsx src/jobs/analysis-refresh.ts",
+    "provisions:import": "tsx src/jobs/law-provisions-import.ts",
+    "provisions:approve-first-release": "tsx src/jobs/law-provisions-approve-first-release.ts",
     "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts"
   },
   "dependencies": {

@@ -79,7 +79,7 @@ export default function JurisdictionProfile() {
           <p class="hd-note" style="margin:8px 0 0">{C.absence}</p>
         </section>
 
-        <p class="hd-note"><a href={`${ROOT}/compare/?j=${d.jurisdiction.code}`}>{T.compareLink}</a> · <a href={`${ROOT}/trends/?j=${d.jurisdiction.code}`}>{fill(T.trendsLink, { name: d.jurisdiction.name })}</a></p>
+        <p class="hd-note"><a href={`/research/compare/?j=${d.jurisdiction.code}`}>{T.compareLink}</a> · <a href={`/research/trends/?j=${d.jurisdiction.code}`}>{fill(T.trendsLink, { name: d.jurisdiction.name })}</a></p>
         <Provenance items={d.datasets.map((b) => b.provenance)} names={names} />
       </>}
       <How />

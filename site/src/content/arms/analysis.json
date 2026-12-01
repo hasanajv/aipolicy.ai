@@ -1,54 +1,305 @@
 {
-  "_status": "DRAFT — not approved. Wording for the Analysis arm landing page (/analysis/; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md. The cards reuse the approved titles and ledes of the existing pages verbatim (`from`: file#key, resolved by the page); only pageTitle, description, kicker, title, lede, the section titles and the `planned` block are new. No figures are shown here: every number lives on the linked page and is counted from published records.",
-  "pageTitle": "AI Governance Analysis: comparisons, trends, profiles — aipolicy",
-  "description": "Comparisons between jurisdictions, records over time, country profiles and governance indicators, counted from the published records of the aipolicy databases. Not scores or rankings.",
-  "kicker": "Analysis",
-  "title": "What the records show, side by side.",
-  "lede": "Analysis brings together the tools that compare and chart the published records of the aipolicy databases: comparisons between jurisdictions, records over time, country profiles and governance indicators. Every figure is counted from published records and links back to them; none is a score or a ranking.",
-  "sections": [
+  "_status": "DRAFT — not approved. Wording of the merged arm \"Research & Analysis\" (owner decision of 1 Dec 2026: Analysis and Research become one arm) and of its four analysis tools (Compare jurisdictions, Timeline, Trends, Signals) and their plain-language method page. Every string is listed old → new in docs/WORDING-PACK-RESEARCH-ANALYSIS.md for the owner's approval. The page /analysis/ now forwards to /research/ (301). The research parts of /research/ keep their approved wording (content/arms/research.json). No figure is written here: every number on these pages is counted from published records by the API (/v1/analysis/*) and links back to them.",
+  "page": {
+    "pageTitle": "Research & Analysis: AI policy research and data analysis — aipolicy",
+    "description": "aipolicy Research & Analysis: Ask aipolicy (in build, for paying subscribers), the Research Lab and research programme, and data analysis tools that compare jurisdictions, chart records over time and list significant developments, counted from published records.",
+    "kicker": "Research & Analysis",
+    "title": "Research and data analysis, from the published records.",
+    "lede": "Our own research — the Research Lab, reports and the research programme, built for peer review — and tools that analyse the published records of the aipolicy databases and observatories: compare jurisdictions side by side, follow events on a timeline, read trends and significant developments. Every number links to the records behind it; none is a score or a ranking.",
+    "jump": {
+      "label": "On this page",
+      "ask": "Ask aipolicy",
+      "research": "Our research",
+      "analysis": "Data analysis"
+    },
+    "research": {
+      "title": "Our research",
+      "note": "Studies, reports and the research programme of aipolicy Research, in development and built for peer review.",
+      "lab": "Research Lab",
+      "programme": "Research programme"
+    },
+    "analysis": {
+      "title": "Data analysis",
+      "note": "Tools that analyse the published records of the aipolicy databases and observatories by written rules, without AI. Each shows the rule it follows and links every number to the records behind it.",
+      "open": "Open",
+      "method": "How the analysis works",
+      "methodHref": "/research/method/",
+      "moreTitle": "More analysis in the Intelligence Hub",
+      "moreNote": "Country profiles, the world map, the calendar of dates, coverage and governance indicators keep their pages in the Intelligence Hub."
+    },
+    "ask": {
+      "text": "Ask a research question of the published records, with a source for every statement. In build; for paying subscribers only.",
+      "open": "Ask aipolicy",
+      "href": "/ask/"
+    }
+  },
+  "tools": [
     {
       "id": "compare",
-      "title": "Comparisons",
-      "items": [
-        { "from": "hub-ui#compare", "href": "/intelligence-hub/compare/" },
-        { "from": "intelligence#compare", "href": "/intelligence-hub/profiles/compare/" }
-      ]
+      "feature": "compare",
+      "href": "/research/compare/",
+      "name": "Compare jurisdictions",
+      "text": "Two to four jurisdictions side by side: laws that apply and in the pipeline, institutions, enforcement decisions, incidents with outcomes, public-sector algorithms, assessments, evaluations, standards, governance indicators and observatory facts — each count linked to its records."
+    },
+    {
+      "id": "timeline",
+      "feature": "timeline",
+      "href": "/research/timeline/",
+      "name": "Timeline",
+      "text": "The dated events of every database and the observatories for a jurisdiction or a topic: laws introduced, adopted and in force, decisions, incidents, assessments and developments, by year."
     },
     {
       "id": "trends",
-      "title": "Trends and timelines",
-      "items": [
-        { "from": "intelligence#trends", "href": "/intelligence-hub/profiles/trends/" },
-        { "from": "hub-ui#atlas", "href": "/intelligence-hub/atlas/" },
-        { "from": "hub-ui#calendar", "href": "/intelligence-hub/calendar/" }
-      ]
+      "feature": "trends",
+      "href": "/research/trends/",
+      "name": "Trends",
+      "text": "Published records per year — laws adopted, strategies, enforcement, incidents, assessments — for all jurisdictions, a selection or a group, with the coverage caveat beside every chart."
     },
     {
-      "id": "profiles",
-      "title": "Country profiles",
-      "items": [
-        { "from": "hub-ui#countries", "href": "/intelligence-hub/countries/" },
-        { "from": "intelligence#index", "href": "/intelligence-hub/profiles/" },
-        { "from": "coverage#", "href": "/intelligence-hub/coverage/" }
-      ]
-    },
-    {
-      "id": "indicators",
-      "title": "Governance indicators",
-      "items": [
-        { "from": "hub-ui#implementation", "href": "/intelligence-hub/implementation/" },
-        { "from": "governance#home", "href": "/governance-implementation/" }
-      ]
+      "id": "signals",
+      "feature": "signals",
+      "href": "/research/signals/",
+      "name": "Signals",
+      "text": "Significant developments month by month, flagged by written rules: binding instruments adopted or in force, major enforcement decisions, incidents with a court or regulator outcome, new evaluations and policy developments."
     }
   ],
-  "planned": {
-    "title": "Planned",
-    "note": "These analyses are planned. Each method will be published before any result, and no result is shown here until then.",
-    "items": [
-      { "name": "Signals", "text": "Significant developments across the databases and observatories, each traceable to its evidence." },
-      { "name": "Early warning", "text": "Developments that may become important, marked as possibilities and never as established facts." },
-      { "name": "Global AI Governance Benchmark", "text": "A comparative framework across jurisdictions, with its indicators and method published first." },
-      { "name": "Policy–technology gap", "text": "Where technical developments and regulatory or institutional responses diverge." }
-    ]
+  "more": [
+    {
+      "from": "hub-ui#countries",
+      "href": "/intelligence-hub/countries/"
+    },
+    {
+      "from": "intelligence#index",
+      "href": "/intelligence-hub/profiles/"
+    },
+    {
+      "from": "hub-ui#atlas",
+      "href": "/intelligence-hub/atlas/"
+    },
+    {
+      "from": "hub-ui#calendar",
+      "href": "/intelligence-hub/calendar/"
+    },
+    {
+      "from": "coverage#",
+      "href": "/intelligence-hub/coverage/"
+    },
+    {
+      "from": "hub-ui#implementation",
+      "href": "/intelligence-hub/implementation/"
+    },
+    {
+      "from": "governance#home",
+      "href": "/governance-implementation/"
+    }
+  ],
+  "common": {
+    "crumb": "Research & Analysis",
+    "loading": "Loading the published records…",
+    "error": "The analysis could not be loaded just now. Please try again later.",
+    "offline": "This analysis needs a connection to the aipolicy API.",
+    "notPublished": "This analysis is not published at present.",
+    "noRecord": "No published record (absence of records is not absence of activity)",
+    "computed": "Computed {date} from published records · {version} · method DRAFT",
+    "method": "Method",
+    "methodLink": "How this is counted",
+    "source": "Source",
+    "record": "Record",
+    "viaEu": "EU",
+    "jurisdictions": "Jurisdictions",
+    "addLabel": "Add a jurisdiction",
+    "addPlaceholder": "Type a country name…",
+    "noMatch": "No jurisdiction with that name.",
+    "remove": "Remove {name}",
+    "presets": "Quick sets",
+    "browseRegion": "Or choose from a region",
+    "anyRegion": "Choose a region…",
+    "noRecordsHint": "no published records yet",
+    "table": "Show as a table",
+    "year": "Year",
+    "records": "Records",
+    "partial": "partial year",
+    "all": "All jurisdictions",
+    "group": "Group of countries",
+    "anyGroup": "No group",
+    "reset": "Clear"
+  },
+  "compare": {
+    "pageTitle": "Compare jurisdictions on AI governance — aipolicy Research & Analysis",
+    "title": "Compare jurisdictions",
+    "lede": "Two to four jurisdictions side by side, from the published records of every aipolicy database and observatory. Each count is the number the database's own list shows for the same filter, and links to it; the records behind it are listed with their sources. No score and no ranking.",
+    "pick": "Jurisdictions to compare",
+    "pickHint": "Choose two to four. Type a name and pick it from the list, start from a quick set, or choose from a region.",
+    "needTwo": "Choose at least two jurisdictions to compare, or start from a quick set.",
+    "needOneMore": "Add at least one more jurisdiction to compare.",
+    "full": "Four jurisdictions are selected. Remove one to add another.",
+    "presetList": [
+      [
+        "EU · US · UK · China",
+        [
+          "EU",
+          "US",
+          "GB",
+          "CN"
+        ]
+      ],
+      [
+        "EU · US",
+        [
+          "EU",
+          "US"
+        ]
+      ],
+      [
+        "US · China",
+        [
+          "US",
+          "CN"
+        ]
+      ],
+      [
+        "Germany · France · Italy · Spain",
+        [
+          "DE",
+          "FR",
+          "IT",
+          "ES"
+        ]
+      ],
+      [
+        "Japan · South Korea · Singapore",
+        [
+          "JP",
+          "KR",
+          "SG"
+        ]
+      ],
+      [
+        "Canada · Australia · New Zealand",
+        [
+          "CA",
+          "AU",
+          "NZ"
+        ]
+      ],
+      [
+        "Brazil · India · South Africa",
+        [
+          "BR",
+          "IN",
+          "ZA"
+        ]
+      ]
+    ],
+    "topic": "Topic",
+    "onlyDiffer": "Only rows where they differ",
+    "share": "Copy link",
+    "copied": "Link copied",
+    "csv": "Download CSV",
+    "viaEuNote": "Applies via the EU: not added to the member state's own count.",
+    "notApplicable": "Not applicable",
+    "more": "and {n} more in the list",
+    "openList": "Open the list",
+    "rule": "Rule",
+    "noRanking": "Columns are in the order you chose. Every count is a count of published records; a larger number means more has been recorded so far, not better or stricter governance.",
+    "observatoryNote": "Observatory facts appear once a person has published them on the observatory pages; each shows the source that reports it."
+  },
+  "timeline": {
+    "pageTitle": "AI governance timeline by jurisdiction — aipolicy Research & Analysis",
+    "title": "Timeline",
+    "lede": "The dated events of every aipolicy database and the observatories, newest first: laws introduced, adopted and in force, institutions established, enforcement decisions, incidents, assessments, evaluations, standards and observatory developments. Each event links to its record and its source.",
+    "filters": "Filter the timeline",
+    "kinds": "Kinds of event",
+    "allKinds": "All kinds",
+    "words": "Words in the title",
+    "wordsPlaceholder": "e.g. biometric, chatbot, welfare",
+    "from": "From",
+    "to": "To",
+    "viaEu": "Include EU instruments that apply in a member state",
+    "histogram": "Events per year — choose a year to zoom in",
+    "allYears": "All years",
+    "count": "{n} events",
+    "count1": "1 event",
+    "undated": "{n} records without a recorded date are not placed on the timeline:",
+    "none": "No dated event matches this selection.",
+    "moreBtn": "Show more",
+    "yearOnly": "date known to the year only"
+  },
+  "trends": {
+    "pageTitle": "AI governance trends over time — aipolicy Research & Analysis",
+    "title": "Trends",
+    "lede": "Published records per year, one chart per kind of record, for all jurisdictions, up to four or a group of countries. The year is the one each database uses for its own year filter, so every bar equals that database's list for the year.",
+    "caveatTitle": "Read this first",
+    "caveat": "A change in coverage is not a change in prevalence. These are the records aipolicy has published so far, by the year of the event. The databases were built in 2025–2026 and reach back unevenly, so earlier years hold fewer records because less has been collected, not necessarily because less happened. The current year is incomplete.",
+    "selection": "Show",
+    "series": "Kinds of record",
+    "withoutYear": "{n} records without a year are not in the chart.",
+    "afterRef": "{n} records dated after this year are not shown.",
+    "empty": "No published record of this kind for the selection.",
+    "openList": "Open the list for {year}",
+    "yearRule": "Year used: {rule}."
+  },
+  "signals": {
+    "pageTitle": "AI policy signals by month — aipolicy Research & Analysis",
+    "title": "Signals",
+    "lede": "Significant developments, month by month, flagged by written rules rather than by judgement or AI: binding AI instruments adopted or entering into force, major enforcement decisions, incidents with a court or regulator outcome, new evaluations and policy developments reported by the observatories. Each names its rule and links to its record and source.",
+    "month": "Month",
+    "allMonths": "All months",
+    "rules": "Rules",
+    "allRules": "All rules",
+    "jurisdiction": "Jurisdiction",
+    "rulesTitle": "The rules",
+    "notJudgement": "A signal says that a record of this kind exists; it does not say that the development is good, bad or more important than others. A decision under appeal is not final.",
+    "none": "No signal for this selection.",
+    "notAssessed": "{n} enforcement decisions in a currency without a threshold are not assessed.",
+    "by": "Rule",
+    "count": "{n} signals",
+    "count1": "1 signal"
+  },
+  "method": {
+    "pageTitle": "How Research & Analysis counts — method (draft) — aipolicy",
+    "title": "How the analysis works",
+    "lede": "The rules behind Compare jurisdictions, the Timeline, Trends and Signals, in plain language. This method is a draft awaiting the owner's approval; the full technical text is published by the API.",
+    "sections": [
+      {
+        "title": "Published records only",
+        "text": "Every tool reads only records that a person has checked against their sources and published in an aipolicy database or observatory. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read."
+      },
+      {
+        "title": "The same number as the database",
+        "text": "Each count in Compare jurisdictions is defined by the database's own filter and links to that filtered list, so the number you see is the number the database shows. We check this automatically against every database list."
+      },
+      {
+        "title": "Which jurisdiction a record belongs to",
+        "text": "Law & Standards records and institutions count for the jurisdiction recorded on them. An EU instrument is the EU's: for a member state it is shown apart, as applying via the EU, and never added to the member state's own count. Algorithm Register entries count for the jurisdiction of their register. Incidents, enforcement actions, assessments, evaluations, standards and observatory developments count for their country and for each other country they name."
+      },
+      {
+        "title": "Dates and years",
+        "text": "The timeline places an event at the date its record states. A date known only to the year is shown as the year. Records without a usable date are not placed; they are counted by kind under the timeline. When a law is adopted and enters into force on the same day, it is one event, not two. Trends count by the year each database itself uses, so a bar equals the database's list for that year."
+      },
+      {
+        "title": "Coverage is not prevalence",
+        "text": "A rising line usually means that more has been collected, not that more has happened. The current year is incomplete. Absence of records is not absence of activity."
+      },
+      {
+        "title": "Signals are written rules",
+        "text": "A signal is produced by a written rule — for example, a binding instrument entered into force, or a sanction above a stated amount in its own currency — and always names the rule, the record and its source. It is not a judgement of importance."
+      },
+      {
+        "title": "Observatories",
+        "text": "Developments the observatories publish (strategies, frameworks, investments, compute announcements, evaluations) appear in the comparison, on the timeline and among the signals, with the source that reports them. The export-control and chip-policy row applies the AI Geopolitics observatory's written keyword rules to Law & Standards records."
+      },
+      {
+        "title": "What is not published",
+        "text": "Early-warning indicators, a policy–technology gap and a governance benchmark are not published: with the records held today they would mostly show how far collection has got. Their methods remain under review."
+      },
+      {
+        "title": "No AI, no ranking",
+        "text": "Every number is computed by written rules from published records, without AI. Nothing is a score or a ranking; columns follow your choice."
+      }
+    ],
+    "apiTitle": "Technical method",
+    "apiText": "The full method, generated from the rules the code applies, with each part's version and approval status:",
+    "apiLink": "Read the method (JSON, Markdown inside)"
   }
 }

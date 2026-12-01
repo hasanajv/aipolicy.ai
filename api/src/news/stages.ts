@@ -176,8 +176,8 @@ export async function markRepeats(db: Db) {
 
 // ------------------------------------------------------------------ pre-score (stage 4)
 interface ScoredItem { title: string; summary: string | null; published_at: string; fetched_at?: string; dated?: boolean; source_id: string; tier: number; category: string | null; grade?: string | null; editorial_relevance?: number }
-const OFFICIAL = new Set(['government', 'regulator', 'parliament', 'court', 'multilateral', 'standards', 'hub']);
-const SIGNAL: [RegExp, number][] = [
+export const OFFICIAL = new Set(['government', 'regulator', 'parliament', 'court', 'multilateral', 'standards', 'hub']);
+export const SIGNAL: [RegExp, number][] = [
   [/\b(law|act|bill|regulation|regulator|directive|decree|ordinance|executive order|parliament|congress|senate|ministry|minister|commission|court|ruling|lawsuit|fine|ban|sanction|investigation|treaty|agreement|summit|strategy|consultation|guidance|standard|code of practice|export control|antitrust)\b/i, 3],
   [/\b(gesetz|verordnung|loi|ley|legge|lei|wet|ustawa|zakon|ligj|regolamento|reglamento|règlement|ministerium|ministère|ministerio|parlamento|parlement|bundestag|tribunal|gericht)\b/i, 3],
   [/(法|规定|条例|監管|監督|规章|法案|規制|法律|규제|법안|قانون|закон|регулир)/, 3],

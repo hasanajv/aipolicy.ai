@@ -4,7 +4,8 @@ export default function Logo({ size = 40, variant = 'dark', href = '/' }) {
   const v = logoVals({ size, variant });
   const word = `font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:${v.wordmarkSize}px; letter-spacing:-0.02em; -webkit-text-stroke:1px ${v.inkColor};`;
   return (
-    <a href={href} style={`display:inline-flex; align-items:flex-end; text-decoration:none; color:${v.inkColor}; line-height:1; letter-spacing:-0.015em;`}>
+    // Screen readers say the name as one word (usability review 1 Dec 2026, fix 23), as Logo.astro does.
+    <a href={href} aria-label={href === '/' ? 'aipolicy — home' : 'aipolicy'} style={`display:inline-flex; align-items:flex-end; text-decoration:none; color:${v.inkColor}; line-height:1; letter-spacing:-0.015em;`}>
       <span style="position:relative; display:inline-block;">
         <span style={word}>a</span>
         <span aria-hidden="true" style={`position:absolute; left:50%; bottom:${v.aLineBottom}px; transform:translateX(-50%); width:${v.aiLineW}px; height:${v.aLineH}px; background:${v.accentColor};`}></span>

@@ -1,0 +1,26 @@
+---
+// Ask aipolicy: its own page (owner, 1 Dec 2026: the chat opens as a page only when someone clicks "Ask aipolicy";
+// it is not embedded on the Home page). The header button and every "Ask aipolicy" link lead here.
+// Paying subscribers only, checked on the server; in build (CLAUDE.md rule 4). Wording DRAFT: content/arms/five-arms.json `ask`.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AskBox from '../components/arms/AskBox.jsx';
+import F from '../content/arms/five-arms.json';
+import '../styles/arms.css';
+const A = F.ask;
+---
+<BaseLayout title={"Ask aipolicy — research assistant for subscribers"} description={"Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. In build; for paying subscribers."} active="ask">
+  <section class="ask-page">
+    <h1 class="ask-page__h1">Ask aipolicy</h1>
+    <AskBox client:load arm="research" id="ask" />
+    <p class="ask-page__more"><a href={A.href}>{A.guidedLink}</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .ask-page { background:#F6F3EC; padding:120px max(16px, env(safe-area-inset-left, 0px)) 64px; min-height:70vh; }
+  .ask-page :global(.ask) { margin-top:0; }
+  .ask-page__h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .ask-page__more { max-width:900px; margin:14px auto 0; font-size:13.5px; text-align:center; }
+  .ask-page__more a { color:#B23B2E; }
+  @media (max-width:640px) { .ask-page { padding-top:96px; padding-left:0; padding-right:0; } .ask-page__more { padding:0 16px; } }
+</style>

@@ -206,9 +206,10 @@ function observatoryStep(o: ObsCollector): StepDef {
 }
 
 // ---------------------------------------------------------------- the observatories' two record datasets (Phase 3/4)
-const OBS_COLLECT_TYPES = ['ai_models_collect_source', 'research_publications_collect_source'];
-const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', phase: 1, dataset: null, datasets: ['ai-models', 'research-publications'],
-  label: 'AI Models and Research Publications (the observatories\' record datasets): link the sources of the six observatories, collect every collected source (candidates only)', kind: 'collect', run: async (c) => {
+const OBS_COLLECT_TYPES = ['ai_models_collect_source', 'research_publications_collect_source', 'observatory_developments_collect_source',
+  'safety_frameworks_collect_source', 'safety_commitments_collect_source', 'strategic_measures_collect_source', 'law_standards_governance_feed'];
+const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', phase: 1, dataset: null, datasets: ['ai-models', 'research-publications', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'],
+  label: 'The observatories\' trackers (AI Models, Research Publications, Developments): link the sources of the six observatories, collect every collected source (candidates only)', kind: 'collect', run: async (c) => {
     if (!c.state.prepared) {
       try { c.state.prepare = await prepareObservatories(c.db); } catch (e) { c.state.prepare_error = errText(e); }
       c.state.prepared = true; await c.save();
@@ -226,7 +227,7 @@ const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', 
       FROM intel_jobs j LEFT JOIN src_sources s ON s.id = j.payload->>'source_id' WHERE j.type = ANY($1::text[]) AND j.idempotency_key LIKE $2 ORDER BY j.id`, [OBS_COLLECT_TYPES, `%:run-${c.runId}`])).rows;
     const sources = jobs.map(sourceOf), t = tallyOf(sources);
     const created = jobs.reduce((n, j) => n + (Number(j.stats?.created) || 0), 0);
-    const result: StepResult = { summary: `${sourcesLine(t)}; ${plural(created, 'new candidate')} for review. Nothing is published: both databases pass the owner's monthly approval.`,
+    const result: StepResult = { summary: `${sourcesLine(t)}; ${plural(created, 'new candidate')} for review. Nothing is published: every tracker item passes the owner's monthly approval.`,
       sources, tally: t, counts: { candidates_from_sources: created }, raw: { prepare: c.state.prepare ?? null }, errors: c.state.prepare_error ? [`Preparation failed: ${c.state.prepare_error}`] : [] };
     if (stillOpen(jobs) && !c.final) return { done: false, result, recheckMinutes: 5 };
     return done(result, !!c.state.prepare_error && !t.tried);
@@ -527,7 +528,8 @@ export const plan = () => STEPS.map((s, i) => ({ seq: i + 1, key: s.key, phase: 
 
 /** The databases an update can be started for on its own (the Bias Registry collects nothing). */
 export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation',
-  'ai-models', 'research-publications'] as const;   // aipolicy 2.0 Phase 4: the observatories' record datasets (docs/OBSERVATORIES.md §7)
+  'ai-models', 'research-publications', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures',
+  'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'] as const;   // aipolicy 2.0 Phase 4: the observatories' record datasets (docs/OBSERVATORIES.md §7)
 /** Steps that collect for every database at once: not run by an update started for some databases only. */
 const ALL_DATASET_COLLECTORS = new Set(['registry-collect', 'discovery']);
 /** The databases of a run (null: all of them). */

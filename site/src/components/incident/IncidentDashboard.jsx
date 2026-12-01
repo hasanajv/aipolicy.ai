@@ -10,6 +10,9 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import '../../styles/hub-records.css';
 import { T, IM, groupsOf, yearRow, groupFill, INK, TEAL, useIm, useImMeta, useAllCases, fill, num, pct, pctText, longDate, yearOf, imUrl, caseHref, casesHref, flag, countryName, enumLabel, enumOptions, groupOf, groupLabel, money, readQuery, writeQuery, orderYears, contactHref, plural, Mark, StatusBadge, GradeBadge, ImState } from './lib.jsx';
 import IncidentMap from './IncidentMap.jsx';
+import DbSummary from '../dbviz/Summary.jsx';
+import { Panel, Heat, StackRows } from '../dbviz/Charts.jsx';
+import { W as DV } from '../dbviz/lib.js';
 import DownloadLink from '../account/DownloadLink.jsx';
 import AU from '../../content/account/ui.json';
 import LicenceText, { citationParts } from '../LicenceText.jsx';
@@ -220,6 +223,10 @@ export default function IncidentDashboard({ app = false }) {
         {t && narrow && <p class="im-kpinote" data-kpi-note role="status"><span class="im-kpi__tag">{D.kpis.filtered}</span> {fill(D.kpis.filteredNote, { n: num(K.cases), total: num(ALL) })} <button type="button" class="rx-tool" data-kpi-reset onClick={() => set(EMPTY)}>{F.reset}</button></p>}
       </ImState>
 
+      {/* The databases' common header (Dec 2026): the span of the cases' key dates, the date of the data and the evidence
+          class of the published cases (Knowledge Engine); the counts above are this dashboard's own. */}
+      <DbSummary id="incident-map" compact span={all.data ? spanOf(all.data) : undefined} />
+
       <section class="hd-panel im-stage" aria-labelledby="im-map-h">
         <div class="im-stage__head">
           <div>
@@ -293,6 +300,8 @@ export default function IncidentDashboard({ app = false }) {
         </section>
       </div>
 
+      {cases && cases.length > 0 && <HarmViz cases={cases} meta={meta} groups={GROUPS} grp={grp} labelOf={(code) => enumLabel(meta, "harm_types", code)} />}
+
       <div class="hd-row hd-row--2">
         <section class="hd-panel" aria-labelledby="im-status">
           <h2 class="hd-h" id="im-status">{D.status.title}</h2>
@@ -359,6 +368,41 @@ export default function IncidentDashboard({ app = false }) {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+/** The span of the cases' key dates (published cases only, as the list gives them). */
+function spanOf(cases) {
+  const ds = cases.map((c) => c.date_key).filter(Boolean).sort();
+  return { from: ds[0] ?? null, to: ds.at(-1) ?? null, undated: cases.filter((c) => !c.date_key).length };
+}
+// Type of harm over time and by outcome (Dec 2026): counted from the cases shown (the dashboard's filters apply). A case can
+// document more than one type of harm, so a case is counted under each of its types; the totals per type add up to more
+// than the number of cases. Alleged or pending cases are allegations, not findings.
+function HarmViz({ cases, meta, groups, grp, labelOf }) {
+  const V = DV.incidentMap, CH = DV.chart;
+  const byHarm = new Map();
+  for (const c of cases) for (const h of c.harm_types ?? []) (byHarm.get(h) ?? byHarm.set(h, []).get(h)).push(c);
+  const harms = [...byHarm.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 10).map(([code, cs]) => ({ code, label: labelOf(code) ?? code, cases: cs }));
+  const years = [...new Set(cases.map((c) => yearOf(c.date_key)).filter((y) => y != null))].sort((a, b) => a - b);
+  const first = years[0], last = years.at(-1);
+  const cols = first == null ? [] : Array.from({ length: last - first + 1 }, (_, i) => ({ code: first + i, label: String(first + i) }));
+  const cnt = (h, y) => h.cases.filter((c) => yearOf(c.date_key) === y).length;
+  const segs = groups.map((g) => ({ code: g, label: groupLabel(meta, g), color: groupFill(g) }));
+  const rows = harms.map((h) => ({ code: h.code, label: h.label, parts: Object.fromEntries(groups.map((g) => [g, h.cases.filter((c) => grp(c) === g).length])) }));
+  const undated = cases.filter((c) => yearOf(c.date_key) == null).length;
+  return (
+    <div class="dv-charts">
+      <Panel id="im-harm-years" title={V.harmYears} sub={V.harmYearsSub} method={`${V.method} ${CH.coverageNote}`}
+        foot={undated ? <p class="dv-sub dv-sub--small dv-undated">{fill(CH.undatedNote, { n: num(undated), total: num(cases.length) })}</p> : null}
+        table={{ head: [V.harmLabel, ...cols.map((c) => c.label)], rows: harms.map((h) => [h.label, ...cols.map((c) => cnt(h, c.code))]) }}>
+        <Heat rows={harms} cols={cols} value={(r, c) => cnt(r, c.code)} rowHead={V.harmLabel} unit={CH.count} />
+      </Panel>
+      <Panel id="im-harm-outcome" title={V.harmOutcome} sub={V.harmOutcomeSub} method={V.method}
+        table={{ head: [V.harmLabel, ...segs.map((x) => x.label)], rows: rows.map((r) => [r.label, ...segs.map((x) => r.parts[x.code] ?? 0)]) }}>
+        <StackRows rows={rows} segs={segs} />
+      </Panel>
     </div>
   );
 }
