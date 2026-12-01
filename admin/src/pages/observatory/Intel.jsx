@@ -35,8 +35,8 @@ export default function IntelObservatory({ slug }) {
       <PageHeader title={`Records: ${o.name}`} back={{ href: `#/db/${o.id}`, label: 'Overview' }}
         sub="A view over the databases: every record it draws, by written rules. Published records are public; the rest wait in their own databases. Wording of the observatory is DRAFT." />
       <section class="card"><div class="card__head"><h2>What it draws</h2></div>
-        <div class="card__pad"><table class="table"><thead><tr><th>Draw</th><th>Database</th><th>Rule</th><th>Public</th><th>All</th></tr></thead>
-          <tbody>{def.draws.map((d) => <tr><td>{d.label}</td><td>{d.dataset}</td><td class="muted" style="font-size:13px">{o.draws.find((x) => x.id === d.draw)?.rule}</td><td>{num(d.public)}</td><td>{num(d.all)}</td></tr>)}</tbody></table>
+        <div class="card__pad"><div class="table-wrap"><table class="table"><thead><tr><th>Draw</th><th>Database</th><th>Rule</th><th>Public</th><th>All</th></tr></thead>
+          <tbody>{def.draws.map((d) => <tr><td>{d.label}</td><td>{d.dataset}</td><td class="muted" style="font-size:13px">{o.draws.find((x) => x.id === d.draw)?.rule}</td><td>{num(d.public)}</td><td>{num(d.all)}</td></tr>)}</tbody></table></div>
           {def.own.length > 0 && <p class="muted" style="font-size:13px">Its own new records: {def.own.map((x) => `${num(x.n)} ${x.state.replace('_', ' ')} in ${x.dataset}`).join(' · ')} — decided in <a href="#/db/ai-models/approvals">AI Models</a> and <a href="#/db/research-publications/approvals">Research Publications</a>.</p>}
           <p class="muted" style="font-size:13px; margin:0">Monthly summary: AI task <code>{def.ai_task?.task ?? o.aiTask}</code> — {def.ai_task?.enabled ? 'switched on' : 'switched off'} (mode {def.ai_task?.mode ?? 'B'}). Not produced while AI is off.</p>
         </div></section>
@@ -46,14 +46,14 @@ export default function IntelObservatory({ slug }) {
         {risk && <select class="input" aria-label="Kind of evidence" value={f.evidence} onChange={(e) => setF({ ...f, evidence: e.currentTarget.value, page: 1 })}><option value="">Every kind of evidence</option>{Object.entries(def.evidence_kinds ?? {}).map(([k, v]) => <option value={k}>{v.label}</option>)}<option value="not_classified">Not classified</option></select>}
       </div>
       {ll && !list ? <div class="card"><Loading /></div> : !list?.items?.length ? <div class="card"><Empty icon="search" title="No records" text="Nothing matches, or collection has not run yet: new records arrive with the first monthly update." /></div> :
-        <section class="card"><table class="table"><thead><tr><th>Record</th><th>Database</th><th>Date</th><th>Topics</th>{risk && <th>Evidence</th>}<th>State</th></tr></thead><tbody>
+        <section class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Record</th><th>Database</th><th>Date</th><th>Topics</th>{risk && <th>Evidence</th>}<th>State</th></tr></thead><tbody>
           {list.items.map((r) => <tr>
             <td>{r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}<div class="muted" style="font-size:12px">{r.id}{r.country ? ` · ${r.country}` : ''}</div></td>
             <td>{r.source_name}</td><td>{r.date ?? '—'}</td><td style="font-size:12.5px">{r.topic_labels.join(', ') || '—'}</td>
             {risk && <td><Pill tone={EV_TONE[r.risk_evidence] ?? 'off'}>{r.risk_evidence_label}</Pill><div class="muted" style="font-size:11.5px">{r.risk_evidence_basis}</div>
               {def.can.decide_risk && <Button size="sm" variant="ghost" onClick={() => setDlg({ key: r.key, title: r.title, evidence: r.risk_evidence ?? 'potential_risk', categories: r.risk_categories ?? [], reason: '', source_url: '' })}>Decide</Button>}</td>}
             <td><Pill tone={r.is_public ? 'ok' : STATE_TONE[r.state] ?? 'off'}>{r.is_public ? 'public' : (r.state ?? 'not public').replace('_', ' ')}</Pill></td></tr>)}
-        </tbody></table><div class="card__pad"><Pager page={list.page} total={list.total} pageSize={list.pageSize} onPage={(p) => setF({ ...f, page: p })} /></div></section>}
+        </tbody></table></div><div class="card__pad"><Pager page={list.page} total={list.total} pageSize={list.pageSize} onPage={(p) => setF({ ...f, page: p })} /></div></section>}
       <section class="card"><div class="card__head"><h2>Sources</h2><a class="btn btn--ghost btn--sm" href={`#/db/${o.id}/sources`}>Source health</a></div>
         <div class="card__pad"><ul class="activity">{def.sources.map((s) => <li><span><strong>{s.name}</strong> <span class="muted">· {s.note}</span></span><span class="muted">{s.access.replace(/_/g, ' ')}{s.enabled ? '' : ' · off'}</span></li>)}</ul></div></section>
       <Dialog open={!!dlg} title="Kind of risk evidence" onClose={() => setDlg(null)} footer={<><Button onClick={() => setDlg(null)}>Cancel</Button><Button variant="primary" loading={busy} onClick={decide}>Record the decision</Button></>}>
