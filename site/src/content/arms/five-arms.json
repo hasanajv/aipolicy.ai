@@ -54,7 +54,7 @@
     "href": "/pricing/"
   },
   "ask": {
-    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval.",
+    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval. Chat layout (owner request, 1 Dec 2026): the box is a mini chat window; a non-subscriber can type and send, the question stays in the browser and the reply bubble leads to Subscribe. New strings under ask.chat, DRAFT.",
     "kicker": "Ask aipolicy",
     "badge": "In build",
     "title": "Ask a question of the aipolicy databases.",
@@ -135,6 +135,19 @@
       "conversation_too_long": "This conversation has reached its length limit. Start a new conversation to ask more.",
       "refused": "This question was not accepted: it reads as an instruction to the system rather than a question about the records.",
       "unavailable": "Ask aipolicy could not answer just now. Please try again later."
+    },
+    "chat": {
+      "_status": "DRAFT (owner request 1 Dec 2026: Ask aipolicy as a mini chat window; docs/WORDING-PACK-ASK.md §Chat)",
+      "status": "Research assistant · answers only from published records",
+      "lock": "Paying subscribers only",
+      "tryAsking": "Try asking",
+      "send": "Send",
+      "you": "You",
+      "gateTitle": "Answers are for subscribers",
+      "gateText": "Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. Your question has not been sent anywhere.",
+      "gateFree": "Without a subscription, the guided research page searches the same published records without AI.",
+      "redirect": "Opening your question on the Research page…",
+      "placeholder": "Ask about AI laws, cases, enforcement or public-sector algorithms"
     }
   },
   "databases": {
@@ -164,5 +177,6 @@
   },
   "app": {
     "moreGroupTitle": "The five arms"
-  }
+  },
+  "home_ask_note": "DRAFT (owner request 1 Dec 2026): the Ask aipolicy chat also appears on the Home page, directly under the hero."
 }

@@ -56,8 +56,9 @@
     "href": "/auth/"
   },
   "cta": {
-    "label": "AI Policy News",
-    "href": "/news/"
+    "_note": "DRAFT (owner request 1 Dec 2026): the red header button opens the Ask aipolicy chat; AI Policy News stays in the menu under News & Publications. Was: label \"AI Policy News\", href \"/news/\".",
+    "label": "Ask aipolicy",
+    "href": "/research/#ask"
   },
   "footer": {
     "blurb": "aipolicy is a global platform for AI governance, alignment and research, based in Bern, Switzerland. Audits and a global incident registry are in development.",

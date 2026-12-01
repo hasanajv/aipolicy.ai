@@ -1,5 +1,6 @@
 // Interactive island recreated from design reference pages/Home.dc.html.
 // The class mirrors the reference's Component (state + renderVals); markup is unchanged.
+import AskBox from './arms/AskBox.jsx';
 import { Component, Fragment } from 'preact';
 import home from '../content/home.json';
 import { brandify } from './Brand.jsx';
@@ -269,6 +270,8 @@ export default class HomePage extends Component {
       </svg>{" "}
     </div>{" "}
   </section>{" "}
+  {/* Ask aipolicy chat, directly under the hero (owner request, 1 Dec 2026; wording DRAFT in content/arms/five-arms.json) */}
+  <section style="background:#F6F3EC; padding:44px 20px 8px;"><AskBox arm="research_home" id="home-ask" /></section>{" "}
 
   {" "}
   <section style="max-width:1440px; margin:0 auto; padding:52px 32px 72px;">{" "}
