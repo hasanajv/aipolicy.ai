@@ -6,6 +6,9 @@
 // set at build time; without it the form works as the API's captcha setting allows (none until the owner configures it).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/corrections.json';
+import { on } from '../../lib/features.js';
+// Duties on the state take requests only while they are public (content/features.json stateDuties; DRAFT label).
+const DATASETS = Object.entries(T.datasets).filter(([k]) => k !== 'state-duties' || on('stateDuties'));
 const RAW = import.meta.env.PUBLIC_API_BASE || '';
 const API = RAW === 'same-origin' ? '' : RAW.replace(/\/$/, '');
 const TURNSTILE = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
@@ -26,7 +29,7 @@ const input = 'width:100%; box-sizing:border-box; font:inherit; font-size:15px; 
         {Object.entries(F.kinds).map(([k, l], i) => <label style="display:block; margin:6px 0;"><input type="radio" name="kind" value={k} checked={i === 0} /> {l}</label>)}
       </fieldset>
       <label style={label} for="cf-dataset">{F.datasetLabel}</label>
-      <select id="cf-dataset" name="dataset" style={input}>{Object.entries(T.datasets).map(([k, l]) => <option value={k}>{l}</option>)}</select>
+      <select id="cf-dataset" name="dataset" style={input}>{DATASETS.map(([k, l]) => <option value={k}>{l}</option>)}</select>
       <label style={label} for="cf-record">{F.recordLabel}</label>
       <input id="cf-record" name="record_id" required maxlength="300" style={input} aria-describedby="cf-record-hint" />
       <p id="cf-record-hint" style="font-size:13px; color:#5A5F6B; margin:4px 0 0;">{F.recordHint}</p>
@@ -69,8 +72,10 @@ const input = 'width:100%; box-sizing:border-box; font:inherit; font-size:15px; 
       };
       form.querySelectorAll('input[name="kind"]').forEach((r) => r.addEventListener('change', show));
       show();
-      // A link like /corrections/?dataset=incident-map&id=IM-3FA9C2 fills the record in.
-      try { const q = new URLSearchParams(location.search); if (q.get("dataset")) form.querySelector("#cf-dataset").value = q.get("dataset"); if (q.get('id')) form.querySelector('#cf-record').value = q.get('id'); } catch {}
+      // A link like /corrections/?dataset=incident-map&id=IM-3FA9C2 fills the record in; &kind=organisation_response picks the
+      // kind (the "responsible authority" link of a duty on the state).
+      try { const q = new URLSearchParams(location.search); if (q.get("dataset")) form.querySelector("#cf-dataset").value = q.get("dataset"); if (q.get('id')) form.querySelector('#cf-record').value = q.get('id');
+        const k = form.querySelector(`input[name="kind"][value="${(q.get('kind') || '').replace(/[^a-z_]/g, '')}"]`); if (k) { k.checked = true; show(); } } catch {}
       const recordId = (dataset, v) => {
         v = v.trim();
         try { const u = new URL(v); const id = u.searchParams.get('id'); if (id) return id; if (dataset === 'news') return u.pathname.split('/').filter(Boolean).pop() || v; } catch {}

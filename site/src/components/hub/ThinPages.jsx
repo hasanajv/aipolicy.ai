@@ -1,5 +1,6 @@
-// Calendar and implementation tracker: two pages that depend on dated milestones and implementation steps. While the
-// published records carry none, each page says so in ONE panel (what will appear here, why it is empty now) instead of
+// Implementation tracker: a page that depends on dated milestones and implementation steps (the regulation calendar,
+// the other such page, was deleted by owner decision of 1 Dec 2026). While the
+// published records carry none, the page says so in ONE panel (what will appear here, why it is empty now) instead of
 // showing empty filters or a list where every instrument reads "Not assessed". Emptiness is read from the API.
 import { T, HUB, useApi, fill, num } from './lib.js';
 import { State } from './ui.jsx';
@@ -19,16 +20,6 @@ function Honest({ id, t, facts, links }) {
   );
 }
 
-function Calendar() {
-  // Any published milestone at all, past or future: if there is none, the date filters would have nothing to filter.
-  const s = useApi('/calendar?from=1990-01-01&to=2100-12-31');
-  const st = useApi('/stats');
-  const K = T.calendar.thin;
-  if (s.data && s.data.items.length) return <Directory view="calendar" />;
-  return <State s={s}>{s.data && <Honest id="calendar" t={K} facts={st.data ? fill(K.facts, { n: num(st.data.records) }) : K.factsPlain}
-    links={[[`${HUB}/regulations/?status=in_force`, K.linkLaws], [`${HUB}/developments/`, K.linkDevelopments]]} />}</State>;
-}
-
 function Implementation() {
   const s = useApi('/implementation');
   const K = T.implementation.thin;
@@ -39,5 +30,5 @@ function Implementation() {
     links={[[`${HUB}/regulations/?status=in_force`, K.linkLaws], [`${HUB}/methodology/#implementation`, K.linkMethod]]} />}</State>;
 }
 
-const VIEWS = { calendar: Calendar, implementation: Implementation };
+const VIEWS = { implementation: Implementation };
 export default function ThinPages({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }

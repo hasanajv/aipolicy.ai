@@ -34,7 +34,7 @@ import { runClaimed, ensureRegisteredTypes } from '../modules/jobs/registry.js';
 import { reserveHold, releaseHold } from '../modules/automation/window.js';
 import { cycleEstimate, dueInterim, listTargets, manualTargets, markRun } from '../modules/automation/schedules.js';
 import { AGENT_OF_AI_STEP, AGENT_DATASETS, OBSERVATORIES } from '../modules/automation/targets.js';
-import { readCycleSettings, nextCycleAt, startOf } from '../modules/automation/settings.js';
+import { readCycleSettings, nextCycleAt, startOf, CYCLE_JOB } from '../modules/automation/settings.js';
 import { startRun, openRun, getRun, stepsOf, requestCancel, tickMonthlyUpdate, RUN_DATASETS, type MuDeps, type StepRow } from './monthly-update.js';
 import { approvalsOf } from './monthly-update-approve.js';
 import { runKnowledgeSync } from './knowledge-sync.js';
@@ -44,7 +44,7 @@ import { refreshAnalysis } from '../modules/analysis/engine.js';
 import { COLLECT_SOURCE } from './collect.js';
 import { draftForCycle } from '../weekly/monthly.js';
 
-export const CYCLE_JOB = 'monthly-cycle';
+export { CYCLE_JOB };   // defined in modules/automation/settings.ts (no import cycle with worker.ts)
 export type StageStatus = 'pending' | 'running' | 'waiting' | 'succeeded' | 'failed' | 'skipped' | 'postponed' | 'cancelled';
 const TERMINAL: StageStatus[] = ['succeeded', 'failed', 'skipped', 'postponed', 'cancelled'];
 export const STAGES: { key: string; stage: number; label: string; ai?: boolean }[] = [

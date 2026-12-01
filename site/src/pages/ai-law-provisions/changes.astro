@@ -1,0 +1,17 @@
+---
+// "What changed in the text" (/ai-law-provisions/changes/?law=<matrix key>; S2 changes over time, package P5;
+// docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.10). Built only while the feature provisionHistory is on
+// (content/features.json: onWhenData law-provisions-changes.json `published`; scripts/drop-hidden-pages.mjs removes the
+// page otherwise, content rule 1). Data read in the browser from GET /v1/law-provisions/laws/{id}/changes.
+// Wording DRAFT: content/law-provisions-changes.json.
+import Shell from '../../components/provisions/ProvisionsShell.astro';
+import TextChanges from '../../components/provisions/TextChanges.jsx';
+import H from '../../content/law-provisions-changes.json';
+import T from '../../content/law-provisions.json';
+const P = H.page;
+const crumbs = [{ name: T.common.crumb, href: '/databases/' }, { name: T.common.name, href: '/ai-law-provisions/' }, { name: P.crumb, href: P.path }];
+---
+<Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} crumbs={crumbs}>
+  <TextChanges client:load />
+  <noscript><div class="ds-wrap ds-wrap--r"><p class="mx-noscript">{H.standingSentence}</p></div></noscript>
+</Shell>

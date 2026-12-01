@@ -25,3 +25,6 @@ export const pageParam = (given, name = 'id') => given ?? (typeof location !== '
 export const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.toString() : null; } catch { return null; } };
 export const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
 export const NOT_FINAL = ['investigation', 'complaint', 'preliminary_finding', 'under_appeal'];
+/** The standing note of a procedural status (C = content/enforcement.json `common`). A decision under appeal has been
+ *  decided and is not final: it has its own note, never "Not decided" (persona review 2, D2, 1 Dec 2026). */
+export const statusNote = (C, s) => (s === 'under_appeal' ? C.underAppealNote : NOT_FINAL.includes(s) ? C.notAFinding : s === 'settled' ? C.settledNote : null);

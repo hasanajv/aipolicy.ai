@@ -1,19 +1,28 @@
 // The Ask aipolicy box (Phase 5; owner's placement of 30 Nov 2026; docs/RESEARCH-ASSISTANT.md §8). On the Research page
 // (arm="research", also the app's Research tab, which renders the same page) it IS the chat; on the Databases,
-// Observatories and Analysis pages the same box opens the chat on the Research page with the question (/research/?ask=…#ask).
+// Observatories and Analysis pages the same box opens the chat on its own page with the question (/ask/?ask=…); since 1 Dec 2026 the chat lives at /ask/.
 // Ask aipolicy is for paying subscribers only and in build (CLAUDE.md rule 4). Access is checked on the SERVER for every
 // question (POST /v1/research-assistant/answer: 401 signed out, 403 subscription_required); what this box shows from
 // GET /access is cosmetic. Everyone else sees the box, the example questions and "Subscribe to ask" (to /pricing/,
 // Phase 6) — the question typed is then not sent anywhere. While AI is off the answer is the evidence-only mode: the
 // published records found for the question, with their links, dates ("undated") and evidence classes.
 // Wording: content/arms/five-arms.json `ask` (DRAFT, docs/WORDING-PACK-ASK.md).
-import { useEffect, useState } from 'preact/hooks';
+// Layout (owner request, 1 Dec 2026): a mini chat window. A non-subscriber can type and press Send; the question is
+// shown as their message and the reply bubble explains that answers are for subscribers, with Subscribe, Sign in and
+// the free guided page. The question is never sent to the server in that case.
+import { useEffect, useRef, useState } from 'preact/hooks';
 import F from '../../content/arms/five-arms.json';
 import { brandify } from '../Brand.jsx';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { isSignedIn, onAccountChange, readerToken } from '../../lib/account.js';
+import { pricingListed } from '../../lib/features.js';
 
 const A = F.ask;
+// Usability review 1 Dec 2026, fix 8: while no plans are on sale (lib/features.js pricingListed: subscriptions off, or
+// a pre-launch build with five-arms.json pricing.listed false) nobody can subscribe, so the box says that no plan is
+// on sale and offers the free guided page instead of "Subscribe to ask",
+// the sign-in line and a link to the unlisted /pricing/ page.
+const PLANS = pricingListed(F.pricing?.listed);
 const W = A.answer;
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? `{${k}}`));
 const usd = (n) => `US$${Number(n ?? 0).toFixed(2)}`;
@@ -76,36 +85,49 @@ function Answer({ a }) {
 }
 
 export default function AskBox({ arm = 'research', id = 'ask' }) {
+  const C = A.chat;
   const [q, setQ] = useState('');
   const [access, setAccess] = useState(null);           // GET /access (cosmetic)
-  const [busy, setBusy] = useState(false), [answer, setAnswer] = useState(null), [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msgs, setMsgs] = useState([]);                 // { role: 'user' | 'bot', kind?, text?, data? }
   const [history, setHistory] = useState([]);
   const examples = A.examples[arm] ?? A.examples.research;
   const inputId = `${id}-q`;
   const isChat = arm === 'research';
   const entitled = !!access?.entitled;
+  const logRef = useRef(null);
 
   const loadAccess = async () => {
     if (!apiEnabled || !isSignedIn()) return { signed_in: false, entitled: false };
     const r = await call('/access');
     return r.ok && r.data ? r.data : { signed_in: isSignedIn(), entitled: false };
   };
+  const push = (...m) => setMsgs((list) => [...list, ...m]);
+  useEffect(() => { const el = logRef.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs, busy]);
 
-  async function ask(text) {
-    const question = (text ?? q).trim();
-    if (question.length < 8) return;
-    setQ(question); setBusy(true); setErr('');
+  async function ask(question) {
+    setBusy(true);
     const r = await call('/answer', { method: 'POST', body: { question, ...(history.length ? { history } : {}) } });
     setBusy(false);
     if (r.status === 200 || (r.status === 429 && r.data?.error === 'allowance_exhausted')) {
-      if (r.data?.error) setErr(A.errors.allowance_exhausted);
-      setAnswer(r.data);
+      push({ role: 'bot', kind: 'answer', data: r.data, text: r.data?.error ? A.errors.allowance_exhausted : '' });
       setHistory((h) => [...h, question].slice(-9));
       loadAccess().then(setAccess);
       return;
     }
     const code = r.data?.error;
-    setErr(A.errors[code] ?? A.errors[r.status === 401 ? 'unauthorized' : r.status === 403 ? 'subscription_required' : 'unavailable']);
+    if (r.status === 401 || r.status === 403) { push({ role: 'bot', kind: 'gate', text: question }); loadAccess().then(setAccess); return; }
+    push({ role: 'bot', kind: 'error', text: A.errors[code] ?? A.errors.unavailable });
+  }
+
+  function send(text) {
+    const question = (text ?? q).trim();
+    if (question.length < 8 || busy) return;
+    setQ('');
+    push({ role: 'user', text: question });
+    if (!entitled) { push({ role: 'bot', kind: 'gate', text: question }); return; }      // nothing leaves the browser
+    if (!isChat) { push({ role: 'bot', kind: 'note', text: C.redirect }); location.href = `/ask/?ask=${encodeURIComponent(question)}`; return; }
+    ask(question);
   }
 
   useEffect(() => {
@@ -113,52 +135,73 @@ export default function AskBox({ arm = 'research', id = 'ask' }) {
     const refresh = () => loadAccess().then((a) => live && setAccess(a));
     refresh();
     const off = onAccountChange(refresh);
-    // A question passed from the box of another arm (/research/?ask=…#ask).
-    if (isChat) {
-      const pre = new URLSearchParams(location.search).get('ask');
-      if (pre) setQ(pre.slice(0, 500));
-    }
+    if (isChat) { const pre = new URLSearchParams(location.search).get('ask'); if (pre) setQ(pre.slice(0, 500)); }
     return () => { live = false; off(); };
   }, []);
-  // A subscriber who arrived with a question from another arm: ask it once access is known.
+  // A subscriber who arrived with a question from another page: ask it once access is known.
   useEffect(() => {
-    if (!isChat || !entitled || answer || busy) return;
+    if (!isChat || !entitled || msgs.length || busy) return;
     const pre = new URLSearchParams(location.search).get('ask');
-    if (pre && pre.trim().length >= 8) ask(pre.slice(0, 500));
+    if (pre && pre.trim().length >= 8) send(pre.slice(0, 500));
   }, [entitled]);
 
-  function submit(e) {
-    e.preventDefault();
-    if (!entitled) { location.href = A.subscribeHref; return; }
-    if (!isChat) { location.href = `/research/?ask=${encodeURIComponent(q.trim())}#ask`; return; }
-    ask();
-  }
+  const signInFor = (question) => `/auth/?next=${encodeURIComponent(`/ask/?ask=${encodeURIComponent(question)}`)}`;
+  const onKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
 
   return (
     <section class="ask" id={id} aria-labelledby={`${id}-h`} data-ask-box={arm} data-ask-access={access ? (entitled ? 'entitled' : access.signed_in ? 'signed-in' : 'signed-out') : 'loading'}>
-      <div>
-        <p class="ask__kicker">{brandify(A.kicker)} <span class="arm-badge">{A.badge}</span></p>
-        <h2 class="ask__title" id={`${id}-h`}>{brandify(A.title)}</h2>
-        <p class="ask__text">{brandify(A.text)}</p>
-        {entitled && access.allowance && <p class="ask__note">{fill(A.allowance, { used: usd(access.allowance.used_usd), total: usd(access.allowance.per_user_usd) })}</p>}
-      </div>
-      <form class="ask__form" action={entitled ? undefined : A.subscribeHref} method="get" onSubmit={submit}>
-        <label class="ask__label" for={inputId}>{A.label}</label>
-        <div class="ask__row">
-          <input class="ask__input" id={inputId} type="text" maxLength={500} value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder={A.placeholder} autocomplete="off" />
-          <button type="submit" class="ask__submit" disabled={busy}>{busy ? A.asking : entitled ? (isChat ? A.ask : A.openInResearch) : A.submit}</button>
+      <header class="ask__head">
+        <span class="ask__avatar" aria-hidden="true">a</span>
+        <div class="ask__who">
+          <h2 class="ask__title" id={`${id}-h`}>{brandify(A.kicker)} <span class="arm-badge">{A.badge}</span></h2>
+          <p class="ask__status">{C.status}</p>
         </div>
-        <p class="ask__ex-title" id={`${id}-ex`}>{A.examplesTitle}</p>
-        <ul class="ask__examples" aria-labelledby={`${id}-ex`}>
-          {examples.map((x) => <li><button type="button" class="ask__example" onClick={() => { setQ(x); document.getElementById(inputId)?.focus(); }}>{x}</button></li>)}
-        </ul>
-        {!entitled && <p class="ask__note">{brandify(A.note)} <a class="ask__link" href={A.href}>{A.guidedLink}</a>{!access?.signed_in && <> · <a class="ask__link" href={A.signInHref}>{A.signIn}</a></>}</p>}
-        {entitled && isChat && history.length > 0 && <p class="ask__note"><button type="button" class="ask__example" onClick={() => { setHistory([]); setAnswer(null); setErr(''); setQ(''); }}>{A.newConversation}</button></p>}
+        {!entitled && <span class="ask__lock"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg>{C.lock}</span>}
+      </header>
+
+      <div class="ask__log" ref={logRef} role="log" aria-live="polite" aria-label={A.kicker}>
+        <div class="ask__msg ask__msg--bot"><p class="ask__bubble">{brandify(A.text)}</p></div>
+        {!msgs.length && <div class="ask__suggest">
+          <p class="ask__ex-title" id={`${id}-ex`}>{C.tryAsking}</p>
+          <ul class="ask__examples" aria-labelledby={`${id}-ex`}>
+            {examples.map((x) => <li><button type="button" class="ask__example" onClick={() => send(x)}>{x}</button></li>)}
+          </ul>
+        </div>}
+        {msgs.map((m) => m.role === 'user'
+          ? <div class="ask__msg ask__msg--user"><p class="ask__bubble">{m.text}</p></div>
+          : <div class={`ask__msg ask__msg--bot ask__msg--${m.kind}`}>
+              {m.kind === 'gate' && <div class="ask__bubble ask__gate">
+                <p class="ask__gate-title">{brandify(PLANS ? C.gateTitle : C.gateTitleInBuild)}</p>
+                <p>{brandify(PLANS ? C.gateText : C.gateTextInBuild)}</p>
+                {PLANS ? <>
+                  <div class="ask__actions">
+                    <a class="ask__submit" href={A.subscribeHref}>{A.submit}</a>
+                    {!access?.signed_in && <a class="ask__ghost" href={signInFor(m.text)}>{A.signIn}</a>}
+                  </div>
+                  <p class="ask__note">{C.gateFree} <a class="ask__link" href={A.href}>{A.guidedLink}</a></p>
+                </> : <>
+                  <p class="ask__note">{C.gateFreeInBuild}</p>
+                  <div class="ask__actions"><a class="ask__submit" href={A.href}>{A.guidedLink}</a></div>
+                </>}
+              </div>}
+              {m.kind === 'answer' && <div class="ask__bubble ask__bubble--wide">{m.text && <p class="ask__error" role="alert">{m.text}</p>}<Answer a={m.data} /></div>}
+              {(m.kind === 'error' || m.kind === 'note') && <p class="ask__bubble">{m.text}</p>}
+            </div>)}
+        {busy && <div class="ask__msg ask__msg--bot"><p class="ask__bubble ask__typing">{A.asking}</p></div>}
+      </div>
+
+      <form class="ask__composer" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <label class="ask__label" for={inputId}>{A.label}</label>
+        <textarea class="ask__input" id={inputId} rows={1} maxLength={500} value={q} onInput={(e) => setQ(e.currentTarget.value)} onKeyDown={onKey} placeholder={C.placeholder} autocomplete="off" />
+        <button type="submit" class="ask__send" disabled={busy || q.trim().length < 8} aria-label={C.send}>
+          <span>{C.send}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21.9 12 3.4 3.6 3.4 10.1 16.6 12 3.4 13.9Z"/></svg>
+        </button>
       </form>
-      {(err || answer) && <div class="ask__result">
-        {err && <p class="ask__error" role="alert">{err}</p>}
-        {answer && <Answer a={answer} />}
-      </div>}
+      <div class="ask__foot">
+        {entitled && access.allowance && <span>{fill(A.allowance, { used: usd(access.allowance.used_usd), total: usd(access.allowance.per_user_usd) })}</span>}
+        {entitled && isChat && msgs.length > 0 && <button type="button" class="ask__link ask__linkbtn" onClick={() => { setHistory([]); setMsgs([]); setQ(''); }}>{A.newConversation}</button>}
+        {!entitled && !msgs.some((m) => m.kind === 'gate') && <span>{brandify(PLANS ? A.note : A.noteInBuild)} <a class="ask__link" href={A.href}>{A.guidedLink}</a></span>}
+      </div>
     </section>
   );
 }

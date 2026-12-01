@@ -18,9 +18,12 @@ const COVERAGE = {
 };
 const DEFAULTS = { enforcement_thresholds: { EUR: 1000000, USD: 1000000, GBP: 1000000 }, signal_recent_months: 12, ew_window_months: 12, ew_min_count: 5, ew_change_threshold: 0.5, benchmark_min_coverage: 0.5, benchmark_min_dimensions: 6, gap_min_technology_records: 3 };
 const LIMITS = { signal_recent_months: [1, 60], ew_window_months: [3, 36], ew_min_count: [1, 1000], ew_change_threshold: [0.05, 10], benchmark_min_coverage: [0.2, 1], benchmark_min_dimensions: [1, 9], gap_min_technology_records: [1, 1000] };
+const FEATURES = [['compare', 'Compare jurisdictions', true, ['comparison']], ['timeline', 'Timeline', true, ['timelines']], ['trends', 'Trends', true, ['trends']], ['signals', 'Signals', true, ['signals']],
+  ['early_warning', 'Early-warning indicators', false, ['early_warning']], ['policy_tech_gap', 'Policy–technology gap', false, ['policy_tech_gap']],
+  ['benchmark', 'Global AI Governance Benchmark (dimension values)', false, ['benchmark']], ['effectiveness', 'Governance effectiveness tables', false, ['effectiveness']]];
 const PARTS = ['signals', 'early_warning', 'benchmark', 'effectiveness', 'policy_tech_gap', 'outputs'];
 const state = {
-  config: { ...DEFAULTS, enforcement_thresholds: { ...DEFAULTS.enforcement_thresholds } }, ranking: false,
+  config: { ...DEFAULTS, enforcement_thresholds: { ...DEFAULTS.enforcement_thresholds } }, ranking: false, features: Object.fromEntries(FEATURES.map(([id, , on]) => [id, on])),
   methodology: PARTS.map((p, k) => ({ part: p, version: 1, status: 'draft', content_hash: H('abcdef0123456789'[k] + '7'), created_at: ago(30), approved_by: null, approved_at: null, approval_note: null, earlier_versions: [] })),
   runs: [{ id: 1, run_by: 'Sample Person (demo)', mode: 'manual', started_at: ago(30), finished_at: ago(30), stats: { recomputed: Object.keys(LABELS), new_methodology_drafts: 6 }, error: null }],
 };
@@ -38,7 +41,8 @@ export function analysisDemo({ method, seg, body, me, can, ok, bad, log }) {
   const owner = me.accountRole === 'super_admin' || me.superAdmin === true || me.role === 'super_admin';
   const ids = Object.keys(LABELS);
   if (seg[1] === 'summary') return ok({
-    outputs: ids.map((id, k) => ({ id, label: LABELS[id], last: last(id, k), stored_versions: 1 })), runs: state.runs, config: state.config, config_defaults: DEFAULTS, config_limits: LIMITS,
+    outputs: ids.map((id, k) => ({ id, label: LABELS[id], last: last(id, k), stored_versions: 1 })), runs: state.runs,
+    features: FEATURES.map(([id, label, def, outputs]) => ({ id, label, on: state.features[id], default: def, outputs })), config: state.config, config_defaults: DEFAULTS, config_limits: LIMITS,
     switches: { benchmark_ranking: state.ranking }, ranking_published: state.ranking && state.methodology.find((m) => m.part === 'benchmark').status === 'approved', methodology: state.methodology,
     ai_task: { task: 'analysis.summary', label: 'Analysis engine: monthly evidence summary (draft for a person)', enabled: false, mode: 'B', note: 'Registered disabled. (Sample data.)' },
     can_recompute: admin, can_configure: admin, can_approve: owner, sample: true,
@@ -61,6 +65,12 @@ export function analysisDemo({ method, seg, body, me, can, ok, bad, log }) {
     if (body?.on && state.methodology.find((m) => m.part === 'benchmark').status !== 'approved') return bad(409, 'methodology_not_approved', { message: 'The benchmark ranking can only be switched on while the benchmark methodology is approved by the owner.' });
     state.ranking = !!body?.on; log?.(`switched the analysis switch benchmark_ranking ${state.ranking ? 'on' : 'off'} (demo)`);
     return ok({ switches: { benchmark_ranking: state.ranking }, ranking_published: state.ranking });
+  }
+  if (seg[1] === 'features' && method === 'PUT') {
+    if (!owner) return bad(403, 'super_admin_only', { message: 'Only a Super Administrator (the owner) publishes or withdraws an analysis feature.' });
+    if (!(seg[2] in state.features) || typeof body?.on !== 'boolean') return bad(400, 'invalid');
+    state.features[seg[2]] = body.on; log?.(`switched the public analysis feature ${seg[2]} ${body.on ? 'on' : 'off'} (demo)`);
+    return ok({ features: state.features });
   }
   if (seg[1] === 'benchmark' && seg[2] === 'ranking-preview') return ok({ published: false, preview_only: true, note: 'INTERNAL PREVIEW — not published. (Sample data.)', ranking: [] });
   if (seg[1] === 'methodology' && seg[2]) {

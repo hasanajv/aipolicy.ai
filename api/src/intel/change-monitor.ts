@@ -24,6 +24,7 @@ import { matchLegalEvents, mentionsAi, EVENT_LABELS, type LegalMatch } from '../
 import { EDITABLE, INSTITUTION_FIELDS } from './records.js';
 import { LEGAL_STATUSES, statusesFor, type Kind } from './taxonomy.js';
 import { titleSimilarity } from './process.js';
+import { jobStamp } from '../modules/jobs/context.js';
 
 const DETECTED = 'Detected from a change in an official source (fixed rule, no AI)';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -33,10 +34,10 @@ interface Proposal { target_type: 'record' | 'institution'; target_id: string; c
   previous: Record<string, unknown>; reasons: string[]; impact: 'high' | 'normal'; confidence: 'medium' | 'low'; evidence: any[]; extras: Record<string, unknown> }
 
 async function insertProposal(db: Db, p: Proposal): Promise<string> {
-  return (await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, target_id, country, kind, title, fields, previous, extras, evidence, checks, confidence, impact, review_reasons)
-    VALUES ($1,'update',$2,$3,$4,$5,$6::jsonb,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11,$12,$13) RETURNING id::text AS id`,
+  return (await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, target_id, country, kind, title, fields, previous, extras, evidence, checks, confidence, impact, review_reasons, origin, run_id, collector_job_id)
+    VALUES ($1,'update',$2,$3,$4,$5,$6::jsonb,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11,$12,$13,'collector:law-monitor',$14,$15) RETURNING id::text AS id`,
     [p.target_type, p.target_id, p.country, p.kind, p.title.slice(0, 500), JSON.stringify(p.fields), JSON.stringify(p.previous), JSON.stringify(p.extras), JSON.stringify(p.evidence),
-      JSON.stringify({ change_detection: p.extras.change_detection }), p.confidence, p.impact, p.reasons])).rows[0]!.id;
+      JSON.stringify({ change_detection: p.extras.change_detection }), p.confidence, p.impact, p.reasons, jobStamp().runId, jobStamp().jobId])).rows[0]!.id;
 }
 const DEV_CATEGORY: Partial<Record<LegalMatch['type'], string>> = { draft: 'legislative_proposal', consultation: 'consultation', guidance: 'guidance', entry_into_force: 'implementation', amendment: 'implementation', repeal: 'status_change', institutional_change: 'institutional' };
 const ABOLISHED = /(?<!\p{L})(abolished|dissolved|supprim|dissout|aufgelöst|aufgehoben|suprimid|disuelt|soppress|opgeheven|extint)/iu;
@@ -258,13 +259,13 @@ export async function processListedItems(db: Db, i: { sourceId: string | null; i
     const fields = kind.type === 'consultation' ? { kind: 'consultation', subtype: 'public_consultation', status: 'open' }
       : kind.type === 'draft' ? { kind: 'legal', subtype: parliament ? 'bill' : 'draft', status: parliament ? 'introduced' : 'drafted' }
       : { kind: 'legal', subtype: 'guidance', status: 'published', binding: false };
-    const pid = (await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons)
-      VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,'low','high',$8) RETURNING id::text AS id`,
+    const pid = (await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, origin, run_id, collector_job_id)
+      VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,'low','high',$8,'collector:law-listing',$9,$10) RETURNING id::text AS id`,
       [country, fields.kind, item.title.slice(0, 500), JSON.stringify({ ...fields, title: item.title.slice(0, 500), original_title: item.title.slice(0, 500), original_language: language, official_url: item.url, ...(kind.date && kind.type === 'draft' ? { introduced_on: kind.date } : {}) }),
         JSON.stringify({ change_detection: { legal_event_id: evId, rule: kind.rule, origin: i.origin ?? 'listed_item', source_id: src?.id ?? null, item_title: item.title, item_summary: item.summary ?? null, published: item.published ?? null } }),
         JSON.stringify([{ url: item.url, field: 'record', claim: item.title, quote: kind.sentence, source_title: item.title, grade: 'A', quote_found: true }]),
         JSON.stringify({ change_detection: { rule: kind.rule } }),
-        ['New legal instrument', `Detected by a keyword rule in an official listing (${kind.rule}; no AI)`, 'Confidence low', 'Title as listed by the source, in its own language: write the English title before approving']])).rows[0]!.id;
+        ['New legal instrument', `Detected by a keyword rule in an official listing (${kind.rule}; no AI)`, 'Confidence low', 'Title as listed by the source, in its own language: write the English title before approving'], jobStamp().runId, jobStamp().jobId])).rows[0]!.id;
     await db.query(`UPDATE chg_legal_events SET state = 'proposed', proposal_id = $2 WHERE id = $1`, [evId, pid]);
     out.proposals++;
   }

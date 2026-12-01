@@ -7,7 +7,7 @@
 // Rules, in this order:
 //   1. Short addresses (owner decision D7, 24 Nov 2026), permanent: /ai-bias/, /ai-regulation/, /ai-incidents/ and
 //      /countries/<x>/; and the addresses of removed pages (/procurement/*, /newsroom/, /intelligence-hub/sectors/);
-//      /news-and-publications/ → /publications/ (five arms, 30 Nov 2026). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
+//      /news-and-publications/ → /publications/ (five arms, 30 Nov 2026); /alignment/ → /about/#alignment (1 Dec 2026). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
 //   2. The address of the sitemap that @astrojs/sitemap wrote (/sitemap-0.xml) → /sitemap-index.xml.
 //   3. From the API's SEO manifest (GET /v1/seo/manifest, WP-2), when it can be read:
 //        * a record merged into another (merged_into) → the record that survives;
@@ -20,13 +20,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import { distOf, siteDir, resolveInBuild, parsePage } from './seo-lib.mjs';
+import { hiddenRoutes } from './features-lib.mjs';
 
 const dist = distOf(process.argv[2]);
 if (!fs.existsSync(dist)) { console.error(`${dist} not found — run astro build first`); process.exit(1); }
 
 /** D7 short addresses. `from` must have no page of its own; `to` must be an indexable page of this build. */
 export const SHORT_ADDRESSES = [
-  { from: '/ai-bias/', to: '/registry/' },
+  { from: '/ai-bias/', to: '/registry/' },   // skipped while the Bias Registry page is hidden (target not in the build); see below
+  { from: '/ai-bias/', to: '/databases/', onlyWhenMissing: '/registry/' },
   { from: '/ai-regulation/', to: '/intelligence-hub/law-and-standards/' },
   { from: '/ai-incidents/', to: '/registry/incident-map/' },
   { from: '/ai-governance/', to: '/ai-governance/', onlyWhenIndexable: true },   // the DRAFT pillar itself: no rule until approved
@@ -39,20 +41,55 @@ export const SHORT_ADDRESSES = [
   // Five arms (owner decision of 30 Nov 2026; WP3.4): arm 5 "News & Publications" lives at /publications/; the long form
   // of its name forwards there. No existing page moves: records and pages keep their addresses.
   { from: '/news-and-publications/', to: '/publications/' },
+  // Research & Analysis (owner decision of 1 Dec 2026): the Analysis arm is merged into /research/, and the Hub's
+  // comparison page into the canonical "Compare jurisdictions" (its ?countries= selection is carried over below).
+  { from: '/analysis/', to: '/research/' },
+  { from: '/analysis/*', to: '/research/' },
+  { from: '/intelligence-hub/compare/', to: '/research/compare/' },
+  // The Alignment page is retired (owner request of 1 Dec 2026): About has one paragraph on alignment, at #alignment.
+  { from: '/alignment/', to: '/about/#alignment' },
+  // The regulation calendar is deleted (owner decision of 1 Dec 2026): its old address leads to the Hub's front page.
+  { from: '/intelligence-hub/calendar/', to: '/intelligence-hub/' },
+];
+/** Rules that carry a query (Netlify matches the named parameter; written before the plain rule of the same address).
+ *  `from` may be a page of the build: the rule applies only when the parameter is present (the page keeps its other use). */
+export const QUERY_REDIRECTS = [
+  { from: '/intelligence-hub/compare/', query: 'countries=:c', to: '/research/compare/?j=:c' },
+  { from: '/intelligence-hub/profiles/compare/', query: 'j=:j', to: '/research/compare/?j=:j' },   // the sector mode (?s=) stays
+  { from: '/research/', query: 'ask=:q', to: '/ask/?ask=:q' },                                       // the chat has its own page (1 Dec 2026)
 ];
 
 const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];
 const skipped = [];
 const indexable = (urlPath) => {
-  const f = resolveInBuild(dist, urlPath);
+  const f = resolveInBuild(dist, urlPath.split('#')[0]);   // a target may name a section of its page (/about/#alignment)
   if (!f || !f.endsWith('.html')) return false;
   return !parsePage(fs.readFileSync(f, 'utf8'), urlPath).noindex;
 };
 const rule = (from, to, status = '301', query = '') => lines.push([from, query, to, status].filter(Boolean).join(' '));
 
+lines.push('', '# Addresses with a query (Research & Analysis, 1 Dec 2026)');
+for (const a of QUERY_REDIRECTS) {
+  const target = a.to.split('?')[0];
+  if (!indexable(target) && !resolveInBuild(dist, target)) { skipped.push(`${a.from}?${a.query}: target ${target} is not a page of this build`); continue; }
+  rule(a.from, a.to, '301!', a.query);
+}
+
+// Pages of features that are switched off (content/features.json; owner decision 1 Dec 2026, "Everything visible is
+// Live"): removed from the build by drop-hidden-pages.mjs; their addresses forward to the feature's fallback with a
+// TEMPORARY redirect (302), so the address comes back by itself once the feature is switched on.
+lines.push('', '# Features not yet operating (content/features.json): temporary redirects until switched on');
+for (const h of hiddenRoutes()) {
+  if (resolveInBuild(dist, h.route)) { skipped.push(`${h.route}: a page exists at that address (feature ${h.key})`); continue; }
+  if (!resolveInBuild(dist, h.fallback)) { skipped.push(`${h.route}: fallback ${h.fallback} is not a page of this build`); continue; }
+  rule(h.prefix ? `${h.route}*` : h.route, h.fallback, '302');
+}
+
 lines.push('', '# Short addresses (owner decision D7, 24 Nov 2026)');
 for (const a of SHORT_ADDRESSES) {
   if (a.onlyWhenIndexable) continue;   // /ai-governance/ is the page's own address: nothing to redirect (listed for the record)
+  if (a.onlyWhenMissing && resolveInBuild(dist, a.onlyWhenMissing)) continue;   // the alternative target while the first one is hidden
+  if (lines.some((l) => l.startsWith(`${a.from} `))) continue;   // an earlier rule for this address applies
   if (resolveInBuild(dist, a.from)) { skipped.push(`${a.from}: a page exists at that address`); continue; }
   if (!indexable(a.to)) { skipped.push(`${a.from}: target ${a.to} is not an indexable page of this build`); continue; }
   rule(a.from, a.to);

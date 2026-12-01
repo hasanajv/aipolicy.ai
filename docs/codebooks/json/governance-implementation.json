@@ -1,0 +1,1661 @@
+{
+  "profile": "data-package",
+  "name": "governance-implementation",
+  "title": "AI Governance Implementation Database",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../governance-implementation.md",
+  "description": "Indicators of how AI governance is implemented in each jurisdiction, each observation with its source. Not a ranking. A living database, updated monthly.",
+  "api": "/v1/governance-implementation",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this observatory (the indicator codebook and the coding of observations) is available under CC BY 4.0 — reuse with credit to aipolicy. Laws, official pages and reports cited as evidence remain their authors' and keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Governance Implementation Database, {edition}. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
+  "resources": [
+    {
+      "name": "codebook",
+      "title": "Codebook",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "title": "Identifier",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "name",
+            "title": "Indicator",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "status",
+            "title": "Status",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "status_label",
+            "title": "Status (label)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "version",
+            "title": "Version",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "approved_version",
+            "title": "Approved version",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "approved_on",
+            "title": "Approved on",
+            "type": "string",
+            "description": null,
+            "format": "date"
+          },
+          {
+            "name": "methodology_ref",
+            "title": "Methodology reference",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "dimension",
+            "title": "Dimension",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "layer",
+            "title": "Layer",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "concept",
+            "title": "Concept",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "operational_definition",
+            "title": "Operational definition",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "unit",
+            "title": "Unit",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "value_type",
+            "title": "Value type",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "allowed_values",
+            "title": "Values",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "source",
+            "title": "Source",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "coding_rules",
+            "title": "Coding rules",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "evidence_requirements",
+            "title": "Evidence requirements",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "missing_data_treatment",
+            "title": "Missing data",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "update_frequency",
+            "title": "Update frequency",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "limitations",
+            "title": "Limitations",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "derived_from_platform_data",
+            "title": "Proposed from the platform's published data by the rule",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "licence",
+            "title": "Licence of aipolicy's work",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "url",
+            "title": "Indicator page",
+            "type": "string",
+            "description": null,
+            "format": "uri"
+          }
+        ]
+      }
+    },
+    {
+      "name": "observations",
+      "title": "Observations",
+      "schema": {
+        "fields": [
+          {
+            "name": "indicator_id",
+            "title": "Indicator",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "indicator",
+            "title": "Indicator name",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "indicator_version",
+            "title": "Indicator version",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "jurisdiction",
+            "title": "Jurisdiction (code)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "jurisdiction_name",
+            "title": "Jurisdiction",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "period",
+            "title": "Period",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "as_of",
+            "title": "As of",
+            "type": "string",
+            "description": null,
+            "format": "date"
+          },
+          {
+            "name": "value_status",
+            "title": "Value status",
+            "type": "string",
+            "description": null,
+            "constraints": {
+              "enum": [
+                "value",
+                "not_collected",
+                "not_applicable",
+                "no_evidence_found"
+              ]
+            },
+            "x-aipolicy": {
+              "values": [
+                {
+                  "code": "value",
+                  "label": "Value recorded",
+                  "definition": "A value with its source and the evidence the coding rules require."
+                },
+                {
+                  "code": "not_collected",
+                  "label": "Not collected",
+                  "definition": "No observation has been recorded yet. This says nothing about the jurisdiction."
+                },
+                {
+                  "code": "not_applicable",
+                  "label": "Not applicable",
+                  "definition": "The indicator does not apply to this jurisdiction, for the reason recorded (for example, no national level of government of that kind)."
+                },
+                {
+                  "code": "no_evidence_found",
+                  "label": "No evidence found",
+                  "definition": "A person searched the sources named in the coding rules on the date recorded and found no evidence. This is not a \"no\"."
+                }
+              ]
+            }
+          },
+          {
+            "name": "value_status_label",
+            "title": "Value status (label)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "value",
+            "title": "Value",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "value_code",
+            "title": "Value (code)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "value_number",
+            "title": "Value (number)",
+            "type": "number",
+            "description": null
+          },
+          {
+            "name": "value_currency",
+            "title": "Currency",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "value_date",
+            "title": "Value (date)",
+            "type": "string",
+            "description": null,
+            "format": "date"
+          },
+          {
+            "name": "value_text",
+            "title": "Value (text)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "source_url",
+            "title": "Source",
+            "type": "string",
+            "description": null,
+            "format": "uri"
+          },
+          {
+            "name": "source_title",
+            "title": "Source title",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "source_publisher",
+            "title": "Source publisher",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "evidence_quote",
+            "title": "Evidence (short quotation)",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "evidence_records",
+            "title": "Evidence records on aipolicy",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "coding_note",
+            "title": "Coding note",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "search_note",
+            "title": "What was searched",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "searched_on",
+            "title": "Searched on",
+            "type": "string",
+            "description": null,
+            "format": "date"
+          },
+          {
+            "name": "origin",
+            "title": "Origin",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "confirmed_on",
+            "title": "Confirmed on",
+            "type": "string",
+            "description": null,
+            "format": "date"
+          },
+          {
+            "name": "licence",
+            "title": "Licence of aipolicy's work",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "source_licence",
+            "title": "Licence of the source content",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "url",
+            "title": "Indicator page",
+            "type": "string",
+            "description": null,
+            "format": "uri"
+          }
+        ]
+      }
+    }
+  ],
+  "value_statuses": [
+    {
+      "code": "value",
+      "label": "Value recorded",
+      "definition": "A value with its source and the evidence the coding rules require."
+    },
+    {
+      "code": "not_collected",
+      "label": "Not collected",
+      "definition": "No observation has been recorded yet. This says nothing about the jurisdiction."
+    },
+    {
+      "code": "not_applicable",
+      "label": "Not applicable",
+      "definition": "The indicator does not apply to this jurisdiction, for the reason recorded (for example, no national level of government of that kind)."
+    },
+    {
+      "code": "no_evidence_found",
+      "label": "No evidence found",
+      "definition": "A person searched the sources named in the coding rules on the date recorded and found no evidence. This is not a \"no\"."
+    }
+  ],
+  "layers": [
+    {
+      "code": "de_jure",
+      "label": "De jure",
+      "definition": "What law and binding official instruments provide (formal rules)."
+    },
+    {
+      "code": "institutional_capacity",
+      "label": "Institutional capacity",
+      "definition": "Which bodies, mandates, units, registers and resources exist to carry out the rules."
+    },
+    {
+      "code": "de_facto",
+      "label": "De facto",
+      "definition": "What is observably done in practice: publications, decisions, entries and other outputs."
+    }
+  ],
+  "indicator_seed": [
+    {
+      "id": "GOV-LEG-01",
+      "dimension": "legislation",
+      "layer": "de_jure",
+      "name": "AI-specific binding law in force",
+      "concept": "Whether the jurisdiction has a binding legal instrument specifically about artificial intelligence that is in force.",
+      "operational_definition": "At least one law or regulation of the jurisdiction itself, whose subject is AI (not a general law with incidental AI provisions), is in force or partially or fully applicable at the date of observation.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that an AI-specific binding law or regulation of the jurisdiction is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no AI-specific binding law is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Published records of the Global AI Law & Standards Database (aipolicy dataset 3), each resting on the official text; the official gazette or legal database of the jurisdiction.",
+      "coding_rules": "Yes: a published Law & Standards record of kind \"legal\", subtype law or regulation, AI relation \"AI-specific\", binding, status in force, partially applicable, fully applicable or amended, whose country is the jurisdiction. Instruments of a supranational union are coded for the union (EU), not for its member states. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The instrument(s) with their official address and status as the record states them (the record ids are kept as evidence).",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never (every jurisdiction can have law), with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "The Law & Standards Database is not complete; a missing instrument stays \"not collected\". \"AI-specific\" follows the database's classification. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "law_ai_law_in_force"
+    },
+    {
+      "id": "GOV-LEG-02",
+      "dimension": "legislation",
+      "layer": "de_jure",
+      "name": "AI-specific bill or draft law under consideration",
+      "concept": "Whether an AI-specific legislative proposal of the jurisdiction is pending.",
+      "operational_definition": "At least one AI-specific bill or draft law or regulation of the jurisdiction is announced, under consultation, drafted, introduced or under legislative review at the date of observation.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that an AI-specific bill or draft of the jurisdiction is pending."
+        }
+      ],
+      "source_description": "Published records of the Global AI Law & Standards Database (aipolicy dataset 3), each resting on the official text; parliamentary and government websites.",
+      "coding_rules": "Yes: a published Law & Standards record of kind \"legal\", AI relation \"AI-specific\", whose status is in the \"before adoption\" group (announced, under consultation, drafted, introduced, under legislative review), whose country is the jurisdiction. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The proposal(s) with their address and status as the record states them.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A pending bill says nothing about its chances of adoption. No \"no\" value: the absence of a pending bill is not observed. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "law_ai_bill_pending"
+    },
+    {
+      "id": "GOV-LEG-03",
+      "dimension": "legislation",
+      "layer": "de_jure",
+      "name": "National AI strategy adopted",
+      "concept": "Whether the government has adopted a national AI strategy (a policy instrument, not binding law).",
+      "operational_definition": "A national AI strategy or equivalent national policy document on AI, adopted or being implemented at the date of observation.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a national AI strategy is adopted or being implemented."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that the jurisdiction has no national AI strategy (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Published records of the Global AI Law & Standards Database (aipolicy dataset 3), each resting on the official text (policy records); the government's official publication.",
+      "coding_rules": "Yes: a published Law & Standards record of kind \"policy\", subtype national AI strategy, status adopted or published, being implemented or completed, whose country is the jurisdiction. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The strategy with its official address as the record states it.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A strategy is a statement of intent; it is not evidence of implementation. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "law_national_ai_strategy"
+    },
+    {
+      "id": "GOV-LEG-04",
+      "dimension": "legislation",
+      "layer": "de_jure",
+      "name": "Rules on automated decision-making by public bodies in law",
+      "concept": "Whether binding law sets specific rules for decisions taken or supported by automated systems in public administration.",
+      "operational_definition": "A provision in force in an administrative-procedure, data-protection or AI law that regulates automated or algorithm-supported decisions by public bodies.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a provision in force regulates automated decisions by public bodies."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such provision is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts (gazette, official legal database).",
+      "coding_rules": "Yes: the provision is quoted from the official text with its article or section. General data-protection rules on automated decisions count when they apply to public bodies. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted, with the instrument, the article and the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Legal interpretation is required; coded by a person from the official text. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-INS-01",
+      "dimension": "institutional_responsibilities",
+      "layer": "de_jure",
+      "name": "Competent authority for AI designated in law",
+      "concept": "Whether law designates a public body as competent for supervising AI rules.",
+      "operational_definition": "A binding instrument in force names one or more bodies as competent authority, market surveillance authority or supervisory authority for AI.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that law designates a competent authority for AI."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no body is designated (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts; official notifications of designated authorities.",
+      "coding_rules": "Yes: the designating provision is quoted. The body's name is recorded in the coding note. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with its official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "quarterly",
+      "limitations": "Designation is not evidence of capacity or activity (see the institutional-capacity and de-facto indicators). Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-INS-02",
+      "dimension": "institutional_responsibilities",
+      "layer": "institutional_capacity",
+      "name": "Central government unit responsible for public-sector AI",
+      "concept": "Whether a unit of central government is responsible for the use of AI in public administration.",
+      "operational_definition": "An official source of the government names a unit (ministry department, agency, office) with a mandate for AI use in the public sector.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that an official source names such a unit with its mandate."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such unit exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official government websites, organisation charts, decrees.",
+      "coding_rules": "Yes: the official source names the unit and its mandate on AI in the public sector; the unit's name goes in the coding note. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The official page or act, quoted where it states the mandate.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: jurisdictions without a central government of their own (for example a union), with the reason, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Mandates and names change often; \"as of\" matters. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-INS-03",
+      "dimension": "institutional_responsibilities",
+      "layer": "institutional_capacity",
+      "name": "Coordination mechanism between authorities on AI",
+      "concept": "Whether a formal mechanism coordinates the bodies responsible for AI.",
+      "operational_definition": "A board, committee, network or agreement established by an official act or official page that coordinates two or more public bodies on AI.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a formal coordination mechanism exists."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that none exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official acts and official pages of the bodies concerned.",
+      "coding_rules": "Yes: the act or page establishing the mechanism, with its members. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The establishing act or official page, quoted.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Existence of a mechanism says nothing about how often it meets or what it decides. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-RCP-01",
+      "dimension": "regulatory_capacity",
+      "layer": "institutional_capacity",
+      "name": "Staff working on AI supervision (full-time equivalents)",
+      "concept": "The staff the competent authority states it assigns to AI supervision.",
+      "operational_definition": "The number of full-time equivalents (or persons, as stated) working on AI supervision in the competent authority, as its own annual report or an official answer states it for the period.",
+      "unit": "full-time equivalents (as stated)",
+      "value_type": "count",
+      "allowed_values": [],
+      "source_description": "Annual reports, budget documents, official answers to parliamentary questions.",
+      "coding_rules": "Record the number exactly as stated, with what it counts in the coding note (FTE or persons; which unit). Never estimated, never summed across bodies. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The sentence or table quoted, with the page address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: no competent authority designated (then see GOV-INS-01), with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Figures are self-reported and not comparable across authorities with different mandates. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-RCP-02",
+      "dimension": "regulatory_capacity",
+      "layer": "institutional_capacity",
+      "name": "Budget for AI supervision (as stated)",
+      "concept": "The budget an official source states for AI supervision.",
+      "operational_definition": "The amount allocated to AI supervision for the period in an official budget document or annual report, with its currency.",
+      "unit": "amount in the stated currency",
+      "value_type": "amount",
+      "allowed_values": [],
+      "source_description": "Budget laws, annual reports, official answers.",
+      "coding_rules": "Record the amount and currency exactly as stated; never converted, never estimated. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The line quoted with the document address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: no competent authority designated, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Budgets are rarely itemised for AI; amounts in different currencies are not compared here. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-RCP-03",
+      "dimension": "regulatory_capacity",
+      "layer": "de_jure",
+      "name": "Power to obtain information from providers or deployers of AI",
+      "concept": "Whether the competent authority has legal powers to request documentation and information about AI systems.",
+      "operational_definition": "A provision in force gives a competent authority the power to require information or documentation about an AI system from its provider or deployer.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a provision gives such a power."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such power exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted with its article. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "A power in law is not evidence of its use. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-PST-01",
+      "dimension": "public_sector_transparency",
+      "layer": "de_jure",
+      "name": "Duty for public bodies to disclose their use of algorithmic or AI systems",
+      "concept": "Whether public bodies are required to disclose that they use algorithmic or AI systems.",
+      "operational_definition": "A binding instrument or binding government standard in force requires public bodies to publish information about the algorithmic or AI systems they use.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a duty is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such duty is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts and binding government standards.",
+      "coding_rules": "Yes: the provision or standard quoted, with its scope (all public bodies, central government only). Voluntary standards are noted, not coded \"yes\". Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "A duty says nothing about compliance with it. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-PST-02",
+      "dimension": "public_sector_transparency",
+      "layer": "de_facto",
+      "name": "Public bodies publish statements on their AI use",
+      "concept": "Whether public bodies of the jurisdiction actually publish transparency statements on their use of AI.",
+      "operational_definition": "At least one transparency statement, AI use statement or equivalent publication by a public body of the jurisdiction, for the period.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one such statement was published in the period."
+        }
+      ],
+      "source_description": "Official websites of public bodies; central portals of statements.",
+      "coding_rules": "Yes: the address of one statement and its date. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The statement's address and a short quotation.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "One statement is the threshold; it says nothing about how many bodies publish. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-REG-01",
+      "dimension": "registers",
+      "layer": "institutional_capacity",
+      "name": "Official public register of algorithmic or AI systems at national or Union level",
+      "concept": "Whether an official public register lists algorithmic or AI systems used by public bodies at national (or Union) level.",
+      "operational_definition": "A register maintained by a public body at national (or Union) level, publicly accessible, listing algorithmic or AI systems used by public bodies, whose entries the Global Algorithm Register holds.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a register exists and its entries are held by the Global Algorithm Register."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such register exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Sources of the Global Algorithm Register (aipolicy dataset 4) whose entries the Register holds.",
+      "coding_rules": "Yes: a source of the Global Algorithm Register of kind \"official register\", level national or supranational, whose entries the Register holds (at least one entry), with its public address, for the jurisdiction. Registers run by researchers, NGOs or private persons are not official registers. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The register's name, operator, address and the number of entries held (the source id is kept as evidence); the person confirming checks that the operator is a public body.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "Registers the Global Algorithm Register lists but does not yet hold are not counted by the derivation; a person may code them. A register is not evidence of completeness of its entries. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "register_national"
+    },
+    {
+      "id": "GOV-REG-02",
+      "dimension": "registers",
+      "layer": "institutional_capacity",
+      "name": "Official public register of algorithmic or AI systems at sub-national level",
+      "concept": "Whether at least one regional or local public body of the jurisdiction keeps an official public register of its algorithmic or AI systems.",
+      "operational_definition": "At least one register maintained by a regional or local public body of the jurisdiction, publicly accessible, whose entries the Global Algorithm Register holds.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one such sub-national register exists and its entries are held."
+        }
+      ],
+      "source_description": "Sources of the Global Algorithm Register (aipolicy dataset 4) whose entries the Register holds.",
+      "coding_rules": "Yes: a source of the Global Algorithm Register of kind \"official register\", level regional or local, whose entries the Register holds (at least one entry), with its public address, for the jurisdiction. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "Each register's name, operator, address and entries held.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: jurisdictions without regional or local government, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "Only registers known to the Global Algorithm Register; no \"no\" value. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "register_subnational"
+    },
+    {
+      "id": "GOV-REG-03",
+      "dimension": "registers",
+      "layer": "de_facto",
+      "name": "Entries published in the jurisdiction's official registers (as held)",
+      "concept": "How many entries the jurisdiction's official registers publish, as the Global Algorithm Register holds them.",
+      "operational_definition": "The number of entries of the jurisdiction's official registers (all levels) held by the Global Algorithm Register and neither withdrawn nor hidden, at the date of observation.",
+      "unit": "register entries",
+      "value_type": "count",
+      "allowed_values": [],
+      "source_description": "Sources of the Global Algorithm Register (aipolicy dataset 4) whose entries the Register holds.",
+      "coding_rules": "Count the entries held from official registers of the jurisdiction (kind \"official register\", entries held), not withdrawn and not hidden. The count is a fact about the registers, not about the use of AI. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The registers counted with their entries held and retrieval dates.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "Registers differ in scope and in what one entry is; counts are not comparable across jurisdictions and are never a measure of good governance. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "register_entries"
+    },
+    {
+      "id": "GOV-REG-04",
+      "dimension": "registers",
+      "layer": "de_jure",
+      "name": "Legal obligation to record systems in a public register",
+      "concept": "Whether law requires public bodies to record algorithmic or AI systems in a public register.",
+      "operational_definition": "A binding provision in force requires (some) public bodies to record their algorithmic or AI systems in a publicly accessible register.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such an obligation is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such obligation is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted with its scope. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Many registers are voluntary; an obligation is not evidence of compliance. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-IAS-01",
+      "dimension": "impact_assessment",
+      "layer": "de_jure",
+      "name": "Required impact assessment of algorithmic or AI systems used by public bodies",
+      "concept": "Whether public bodies must assess the impact of algorithmic or AI systems before using them.",
+      "operational_definition": "A binding provision or binding government directive in force requires an algorithmic, AI or fundamental-rights impact assessment for (some) systems used by public bodies.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a requirement is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such requirement is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts and binding directives.",
+      "coding_rules": "Yes: the provision quoted. Data-protection impact assessments count only where the provision names automated or AI systems. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "A requirement says nothing about the quality of assessments. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-IAS-02",
+      "dimension": "impact_assessment",
+      "layer": "de_jure",
+      "name": "Requirement to publish the impact assessment or its summary",
+      "concept": "Whether a required assessment, or its summary, must be published.",
+      "operational_definition": "A binding provision in force requires publication of the assessment or of a summary of it.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that publication is required."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that publication is not required (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts and binding directives.",
+      "coding_rules": "Yes: the provision quoted. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: no assessment requirement (GOV-IAS-01 not \"yes\"), with the reason, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-IAS-03",
+      "dimension": "impact_assessment",
+      "layer": "de_facto",
+      "name": "Completed impact assessment published",
+      "concept": "Whether at least one completed impact assessment of an algorithmic or AI system in the jurisdiction is published.",
+      "operational_definition": "At least one record published in the AI Impact Assessment Registry, of the jurisdiction, with completion status \"completed\" and the document or its summary published at a recorded address.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one completed assessment is published."
+        }
+      ],
+      "source_description": "Published records of the AI Impact Assessment Registry (aipolicy dataset 5).",
+      "coding_rules": "Yes: a published Impact Assessment record of the jurisdiction with completion status \"completed\", document availability \"published\" or \"summary published\" and the document address. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the document address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "Only assessments a person has published in the Registry; publication is not evidence of quality. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "impact_assessment_published"
+    },
+    {
+      "id": "GOV-PRC-01",
+      "dimension": "procurement_transparency",
+      "layer": "de_jure",
+      "name": "AI-specific procurement rules for public buyers",
+      "concept": "Whether public buyers must follow rules or standard clauses specific to AI.",
+      "operational_definition": "A binding rule, binding guideline or mandatory model clause set in force applies specifically to the procurement of AI systems by public bodies.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such rules are in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such rules are in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official procurement rules, guidelines and model clauses.",
+      "coding_rules": "Yes: the rule quoted. Voluntary model clauses are noted, not coded \"yes\". Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The rule quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-PRC-02",
+      "dimension": "procurement_transparency",
+      "layer": "de_facto",
+      "name": "Award of an AI-related public contract published",
+      "concept": "Whether at least one award or contract for an AI-related system or service is published.",
+      "operational_definition": "At least one record published in the AI Procurement & Vendor Database, of the jurisdiction, at the stage award or contract.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one award or contract is published."
+        }
+      ],
+      "source_description": "Published records of the AI Procurement & Vendor Database (aipolicy dataset 6), each resting on an official notice.",
+      "coding_rules": "Yes: a published Procurement record of the jurisdiction with stage \"award\" or \"contract\". A tender alone does not count. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the notice address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "An award is not a deployment. Only notices a person has published in the database. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "procurement_award_published"
+    },
+    {
+      "id": "GOV-PRC-03",
+      "dimension": "procurement_transparency",
+      "layer": "de_facto",
+      "name": "Contract text for an AI system published",
+      "concept": "Whether public buyers publish the contracts for AI systems, in full or redacted.",
+      "operational_definition": "At least one contract (full or redacted) for an AI system bought by a public body of the jurisdiction is published on an official portal.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one contract text is published."
+        }
+      ],
+      "source_description": "Official procurement and contract-publication portals.",
+      "coding_rules": "Yes: the address of the published contract. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The contract address and its title.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-OVR-01",
+      "dimension": "oversight_requirements",
+      "layer": "de_jure",
+      "name": "Human oversight required for high-risk or automated decisions",
+      "concept": "Whether law requires human oversight of AI systems or automated decisions in defined cases.",
+      "operational_definition": "A binding provision in force requires human oversight, human intervention or human review for high-risk AI systems or for automated decisions.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a requirement is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such requirement is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted with its scope. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "A requirement in law is not evidence of effective oversight. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-OVR-02",
+      "dimension": "oversight_requirements",
+      "layer": "de_jure",
+      "name": "Record-keeping or logging requirements for AI systems",
+      "concept": "Whether law requires logs or records of the operation of AI systems.",
+      "operational_definition": "A binding provision in force requires automatic logging or record-keeping for (some) AI systems.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a requirement is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such requirement is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-OVR-03",
+      "dimension": "oversight_requirements",
+      "layer": "de_jure",
+      "name": "Prohibited AI practices defined in law",
+      "concept": "Whether law prohibits specific AI practices.",
+      "operational_definition": "A binding provision in force prohibits one or more defined AI practices (for example social scoring or certain biometric identification).",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one prohibition is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no prohibition is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted; the practices prohibited are listed in the coding note as the text names them. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-CMP-01",
+      "dimension": "complaint_appeal",
+      "layer": "de_jure",
+      "name": "Right to explanation, human review or to contest an automated decision in law",
+      "concept": "Whether law gives a right to an explanation, a human review or to contest a decision involving automated systems.",
+      "operational_definition": "At least one mechanism published in the AI Accountability & Remedy Observatory, of the jurisdiction, of kind right to explanation, human review or contest/object, with its legal basis quoted from the official text and formally in force.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a right is in force in law."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such right exists in law (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Published records of the AI Accountability & Remedy Observatory (aipolicy dataset 9); official legal texts.",
+      "coding_rules": "Yes: a published Accountability record of the jurisdiction, kind right to explanation, human review or contest/object, legal basis \"quoted\", formal status \"in force\". Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the provision quoted and its official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A right in law is not evidence that it is available or effective in practice (see GOV-CMP-02). Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "accountability_right_in_law"
+    },
+    {
+      "id": "GOV-CMP-02",
+      "dimension": "complaint_appeal",
+      "layer": "institutional_capacity",
+      "name": "Complaint route documented by an official body",
+      "concept": "Whether an official body documents a procedure to complain about or appeal against a decision involving AI or automated systems.",
+      "operational_definition": "At least one mechanism published in the AI Accountability & Remedy Observatory, of the jurisdiction, of kind administrative complaint, administrative appeal, ombuds complaint or equality-body complaint, whose practical availability is a documented procedure (or observed in use) at the address of the official page.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that an official body documents such a complaint route."
+        }
+      ],
+      "source_description": "Published records of the AI Accountability & Remedy Observatory (aipolicy dataset 9).",
+      "coding_rules": "Yes: a published Accountability record of the jurisdiction of one of the four kinds, practical availability \"documented procedure\" or \"observed in use\", with the address of the official page. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the official page address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A documented route is not evidence that it is accessible or effective. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "accountability_documented_route"
+    },
+    {
+      "id": "GOV-CMP-03",
+      "dimension": "complaint_appeal",
+      "layer": "de_facto",
+      "name": "Complaints about AI or automated decisions reported by a competent body",
+      "concept": "How many complaints concerning AI or automated decisions a competent body reports for a period.",
+      "operational_definition": "The number of complaints concerning AI or automated decisions that one named competent body reports for the period, as its annual report states it.",
+      "unit": "complaints (as stated, one body)",
+      "value_type": "count",
+      "allowed_values": [],
+      "source_description": "Annual reports of data protection authorities, ombuds and equality bodies.",
+      "coding_rules": "Record the number exactly as the body states it, the body and what is counted in the coding note; never summed across bodies, never estimated. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The sentence or table quoted with the report address and the period it covers.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Counting practices differ; numbers are not comparable across bodies or jurisdictions. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-ENF-01",
+      "dimension": "enforcement",
+      "layer": "de_jure",
+      "name": "Power to sanction breaches of AI rules",
+      "concept": "Whether a body has legal power to impose sanctions for breaches of AI rules.",
+      "operational_definition": "A binding provision in force empowers a body to impose fines or other sanctions for breaches of AI-specific rules.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a power is in force."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such power is in force (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts.",
+      "coding_rules": "Yes: the provision quoted. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: no AI-specific rules in force (then see GOV-LEG-01), with the reason, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-ENF-02",
+      "dimension": "enforcement",
+      "layer": "de_facto",
+      "name": "Final decision by a regulator or court concerning an AI system published",
+      "concept": "Whether at least one final regulatory decision or court ruling concerning an AI system in the jurisdiction is published.",
+      "operational_definition": "At least one record published in the AI Regulatory Enforcement & Litigation Tracker, of the jurisdiction, whose procedural status is \"final decision\" with the address of the official decision.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one final decision is published."
+        }
+      ],
+      "source_description": "Published records of the AI Regulatory Enforcement & Litigation Tracker (aipolicy dataset 8).",
+      "coding_rules": "Yes: a published Enforcement record of the jurisdiction with procedural status \"final decision\" and the official decision address. An investigation is never a decision. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the official decision address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "Only decisions a person has published in the Tracker. A decision is not a finding of wrongdoing unless it says so. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "enforcement_final_decision"
+    },
+    {
+      "id": "GOV-ENF-03",
+      "dimension": "enforcement",
+      "layer": "de_facto",
+      "name": "Sanctions imposed under AI-specific law (as stated)",
+      "concept": "How many sanctions a competent authority reports under AI-specific law for a period.",
+      "operational_definition": "The number of sanctions under AI-specific law that one competent authority reports for the period.",
+      "unit": "sanctions (as stated, one authority)",
+      "value_type": "count",
+      "allowed_values": [],
+      "source_description": "Annual reports and official statistics of competent authorities.",
+      "coding_rules": "Record the number exactly as stated, the authority in the coding note; never summed, never estimated. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The sentence or table quoted with the address and period.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: no AI-specific law in force, with the reason, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-STD-01",
+      "dimension": "standards_adoption",
+      "layer": "de_jure",
+      "name": "Technical standard for AI referenced in law or an official act",
+      "concept": "Whether law or an official act of the jurisdiction references a technical standard for AI.",
+      "operational_definition": "At least one record published in the Standards Implementation Tracker, of the jurisdiction, with a recognition in law (harmonised reference published, referenced in law, mandatory by law, presumption or safe harbour, recommended in official guidance) and its official reference.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a standard is referenced in law or an official act."
+        }
+      ],
+      "source_description": "Published records of the Standards Implementation Tracker (aipolicy dataset 11), each with the official reference.",
+      "coding_rules": "Yes: a published Standards Implementation record of the jurisdiction with a recognition kind and its official reference. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the official reference address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A reference is not evidence that anyone applies or complies with the standard. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "standards_referenced_in_law"
+    },
+    {
+      "id": "GOV-STD-02",
+      "dimension": "standards_adoption",
+      "layer": "institutional_capacity",
+      "name": "National standards body participates in international AI standardisation",
+      "concept": "Whether the national standards body takes part in the international committee on AI standards (ISO/IEC JTC 1/SC 42).",
+      "operational_definition": "The national standards body is listed as a participating or observing member of ISO/IEC JTC 1/SC 42 at the date of observation.",
+      "unit": "jurisdiction-year (membership status)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "participating",
+          "label": "Participating member",
+          "definition": "Listed as a participating (P) member of the committee."
+        },
+        {
+          "code": "observing",
+          "label": "Observing member",
+          "definition": "Listed as an observing (O) member of the committee."
+        },
+        {
+          "code": "not_member",
+          "label": "Not a member",
+          "definition": "The official membership list, read in full on the date recorded, does not list the national body (quoted list address)."
+        }
+      ],
+      "source_description": "The committee's official membership page (read by a person; iso.org refuses automated requests).",
+      "coding_rules": "Code the status as the official membership list shows it on the date recorded. \"Not a member\" only from the complete official list. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The membership page address and the date read.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: jurisdictions without a national standards body that is an ISO member, with the reason, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Membership is not evidence of activity in the committee. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-STD-03",
+      "dimension": "standards_adoption",
+      "layer": "de_facto",
+      "name": "Public body states it applies a standard to an AI system",
+      "concept": "Whether a public body of the jurisdiction states that it applies a technical standard to an algorithmic or AI system.",
+      "operational_definition": "At least one record published in the Standards Implementation Tracker, of the jurisdiction, of evidence type \"public-sector application\" with the statement \"applied\" as the source states it.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that a public body states it applies a standard."
+        }
+      ],
+      "source_description": "Published records of the Standards Implementation Tracker (aipolicy dataset 11).",
+      "coding_rules": "Yes: a published Standards Implementation record of the jurisdiction, evidence type public-sector application, adoption status \"stated applied\". The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The record(s) with the source address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\". The derivation proposes only a value; where the platform's data shows nothing, nothing is proposed and the observation stays \"not collected\".",
+      "update_frequency": "monthly",
+      "limitations": "A statement of use is not evidence of compliance. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": "standards_use_stated"
+    },
+    {
+      "id": "GOV-IND-01",
+      "dimension": "independent_oversight",
+      "layer": "institutional_capacity",
+      "name": "Independent body with a mandate over public-sector AI use",
+      "concept": "Whether a body independent of the government has a mandate to oversee the use of AI or algorithms by public bodies.",
+      "operational_definition": "An ombuds institution, supreme audit institution, human-rights institution or dedicated independent body whose mandate (in law or its own official statement) covers public-sector AI or algorithm use.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a body has that mandate."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such body has that mandate (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts and the bodies' official pages.",
+      "coding_rules": "Yes: the mandate quoted; the body's name in the coding note. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The mandate quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-IND-02",
+      "dimension": "independent_oversight",
+      "layer": "de_facto",
+      "name": "Audit or review of public-sector AI published by an independent body",
+      "concept": "Whether an independent body published an audit, inquiry or review of public-sector AI use in the period.",
+      "operational_definition": "At least one audit, inquiry or review report on public-sector algorithm or AI use by an ombuds, audit institution or other independent body, published in the period.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one such report was published in the period."
+        }
+      ],
+      "source_description": "Official pages of ombuds institutions, audit institutions and independent bodies.",
+      "coding_rules": "Yes: the report's address and publication date. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The report address and a short quotation of its subject.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-IND-03",
+      "dimension": "independent_oversight",
+      "layer": "institutional_capacity",
+      "name": "Data protection authority with powers over automated decisions",
+      "concept": "Whether an independent data protection authority has powers covering automated decision-making.",
+      "operational_definition": "An independent data protection authority exists whose powers in law cover automated decisions or profiling.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such an authority with such powers exists."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such authority exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official legal texts; the authority's official page.",
+      "coding_rules": "Yes: the provision giving the powers quoted. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The provision quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-PAR-01",
+      "dimension": "participation",
+      "layer": "de_facto",
+      "name": "Public consultation held on an AI law or strategy",
+      "concept": "Whether the government held a public consultation on an AI law, regulation or strategy in the period.",
+      "operational_definition": "At least one public consultation open to everyone, on a draft AI law, regulation or strategy of the jurisdiction, held in the period.",
+      "unit": "jurisdiction-year (yes)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that at least one such consultation was held in the period."
+        }
+      ],
+      "source_description": "Official consultation portals and government pages.",
+      "coding_rules": "Yes: the consultation's address and dates. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The consultation page address and its dates quoted.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Holding a consultation says nothing about how its results were used. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-PAR-02",
+      "dimension": "participation",
+      "layer": "institutional_capacity",
+      "name": "Standing advisory body on AI that includes civil society",
+      "concept": "Whether a standing advisory body on AI includes members from civil society.",
+      "operational_definition": "An advisory council, board or committee on AI established by an official act or official page, whose stated membership includes civil-society organisations or members.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a body exists."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such body exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official acts and pages.",
+      "coding_rules": "Yes: the act or page with the membership. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The membership quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-RES-01",
+      "dimension": "research_capacity",
+      "layer": "institutional_capacity",
+      "name": "Public research funding programme dedicated to AI",
+      "concept": "Whether a public research funder runs a programme dedicated to AI.",
+      "operational_definition": "A research funding programme or call dedicated to AI, run by a public funder of the jurisdiction, open or running in the period.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such a programme runs in the period."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such programme runs (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official pages of public research funders.",
+      "coding_rules": "Yes: the programme's address and period. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The programme page address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Says nothing about the size of the programme. Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    },
+    {
+      "id": "GOV-RES-02",
+      "dimension": "research_capacity",
+      "layer": "institutional_capacity",
+      "name": "Public institute for AI safety, testing or evaluation",
+      "concept": "Whether a public institute or office dedicated to AI safety, testing or evaluation exists.",
+      "operational_definition": "A public body or unit established by an official act or official page with a mandate for AI safety, testing or evaluation.",
+      "unit": "jurisdiction-year (yes / no)",
+      "value_type": "categorical",
+      "allowed_values": [
+        {
+          "code": "yes",
+          "label": "Yes",
+          "definition": "A source meeting the evidence requirements shows that such an institute exists."
+        },
+        {
+          "code": "no",
+          "label": "No",
+          "definition": "An official source states that no such institute exists (for example an official overview, a government answer or a complete official list), quoted. Absence of evidence is never coded \"no\"."
+        }
+      ],
+      "source_description": "Official acts and pages.",
+      "coding_rules": "Yes: the establishing act or page with the mandate. Code \"no\" only when an official source states the absence, quoted; otherwise record \"no evidence found\" with the search. The period is the calendar year the observation describes; \"as of\" is the date the status was last confirmed in a source.",
+      "evidence_requirements": "The mandate quoted with the official address.",
+      "missing_data_treatment": "Not collected until a person or a confirmed derivation records an observation (the default; says nothing about the jurisdiction). Not applicable: never, with the reason recorded. No evidence found: a person searched the sources named above on a recorded date and found nothing; the search (sources, terms, date) is recorded. None of these states is shown as 0 or \"no\".",
+      "update_frequency": "annually",
+      "limitations": "Draft definition from the brief's dimensions, awaiting a researcher's approval.",
+      "derivation": null
+    }
+  ],
+  "database_rules": [
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_confirmation_basis_check",
+      "check": "CHECK ((confirmation_basis = ANY (ARRAY['person'::text, 'owner_decision'::text])))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_confirmed_by_a_person",
+      "check": "CHECK (((review_state <> 'confirmed'::text) OR ((confirmed_by_name IS NOT NULL) AND (confirmed_at IS NOT NULL) AND ((confirmed_by_staff IS NOT NULL) OR ((confirmation_basis = 'owner_decision'::text) AND (confirmation_decision IS NOT NULL) AND (btrim(confirmation_decision) <> ''::text))))))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_derived_states_a_value",
+      "check": "CHECK (((origin = 'person'::text) OR (value_status = 'value'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_missing_has_no_value",
+      "check": "CHECK (((value_status = 'value'::text) OR (num_nonnulls(value_code, value_number, value_currency, value_date, value_text) = 0)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_no_evidence_found_documented",
+      "check": "CHECK (((value_status <> 'no_evidence_found'::text) OR ((search_note IS NOT NULL) AND (btrim(search_note) <> ''::text) AND (searched_on IS NOT NULL))))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_not_applicable_explained",
+      "check": "CHECK (((value_status <> 'not_applicable'::text) OR ((coding_note IS NOT NULL) AND (btrim(coding_note) <> ''::text))))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_obs_value_with_source_and_evidence",
+      "check": "CHECK (((value_status <> 'value'::text) OR ((num_nonnulls(value_code, value_number, value_date, value_text) = 1) AND (source_url IS NOT NULL) AND ((evidence_quote IS NOT NULL) OR (jsonb_array_length(evidence_refs) > 0)))))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_as_of_check",
+      "check": "CHECK (((as_of IS NULL) OR (as_of ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_evidence_quote_check",
+      "check": "CHECK (((evidence_quote IS NULL) OR (length(evidence_quote) <= 1500)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_evidence_refs_check",
+      "check": "CHECK ((jsonb_typeof(evidence_refs) = 'array'::text))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_origin_check",
+      "check": "CHECK (((origin = 'person'::text) OR (origin ~ '^derived:[a-z_]+$'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_period_check",
+      "check": "CHECK ((period ~ '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$'::text))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_review_state_check",
+      "check": "CHECK ((review_state = ANY (ARRAY['proposed'::text, 'confirmed'::text, 'rejected'::text, 'withdrawn'::text])))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_searched_on_check",
+      "check": "CHECK (((searched_on IS NULL) OR (searched_on ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_value_currency_check",
+      "check": "CHECK (((value_currency IS NULL) OR (value_currency ~ '^[A-Z]{3}$'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_value_date_check",
+      "check": "CHECK (((value_date IS NULL) OR (value_date ~ '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$'::text)))"
+    },
+    {
+      "table": "gov_observations",
+      "name": "gov_observations_value_status_check",
+      "check": "CHECK ((value_status = ANY (ARRAY['value'::text, 'not_collected'::text, 'not_applicable'::text, 'no_evidence_found'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicator_approval_basis_check",
+      "check": "CHECK ((approval_basis = ANY (ARRAY['person'::text, 'owner_decision'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicator_approved_by_a_person",
+      "check": "CHECK (((status <> 'approved'::text) OR ((approved_by_name IS NOT NULL) AND (approved_at IS NOT NULL) AND (methodology_ref IS NOT NULL) AND (btrim(methodology_ref) <> ''::text) AND (approved_version = version) AND ((approved_by_staff IS NOT NULL) OR ((approval_basis = 'owner_decision'::text) AND (approval_note IS NOT NULL) AND (btrim(approval_note) <> ''::text))))))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicator_categorical_has_values",
+      "check": "CHECK (((value_type <> 'categorical'::text) OR (jsonb_array_length(allowed_values) >= 1)))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicator_complete_when_approved",
+      "check": "CHECK (((status <> 'approved'::text) OR ((btrim(concept) <> ''::text) AND (btrim(operational_definition) <> ''::text) AND (btrim(unit) <> ''::text) AND (btrim(source_description) <> ''::text) AND (btrim(coding_rules) <> ''::text) AND (btrim(evidence_requirements) <> ''::text) AND (btrim(missing_data_treatment) <> ''::text) AND (btrim(limitations) <> ''::text))))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicator_not_composite",
+      "check": "CHECK ((NOT (lower(((name || ' '::text) || unit)) ~ '\\m(score|scores|scoring|index|indices|indexes|rank|ranks|ranked|ranking|rankings|composite|league)\\M'::text)))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_allowed_values_check",
+      "check": "CHECK ((jsonb_typeof(allowed_values) = 'array'::text))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_derivation_check",
+      "check": "CHECK (((derivation IS NULL) OR (derivation ~ '^[a-z_]+$'::text)))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_id_check",
+      "check": "CHECK ((id ~ '^GOV-[A-Z]{3}-[0-9]{2}$'::text))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_layer_check",
+      "check": "CHECK ((layer = ANY (ARRAY['de_jure'::text, 'institutional_capacity'::text, 'de_facto'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_status_check",
+      "check": "CHECK ((status = ANY (ARRAY['draft'::text, 'approved'::text, 'withdrawn'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_update_frequency_check",
+      "check": "CHECK ((update_frequency = ANY (ARRAY['continuous'::text, 'monthly'::text, 'quarterly'::text, 'annually'::text, 'irregular'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_value_type_check",
+      "check": "CHECK ((value_type = ANY (ARRAY['categorical'::text, 'count'::text, 'amount'::text, 'date'::text, 'text'::text])))"
+    },
+    {
+      "table": "gov_indicators",
+      "name": "gov_indicators_version_check",
+      "check": "CHECK ((version >= 1))"
+    }
+  ]
+}

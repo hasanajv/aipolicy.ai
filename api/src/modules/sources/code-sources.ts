@@ -5,6 +5,8 @@
 //   * sources known to require payment, recorded as "not collected: paid access" (owner's data-access rule,
 //     18 Nov 2026) so coverage reports can state the gap. They are never fetched.
 import type { Access, Category, Connector } from './vocab.js';
+import { RISK_CODE_SOURCES } from '../datasets/ai-risk/sources.js';
+import { SOCIO_CODE_SOURCES } from '../datasets/socioeconomic/sources.js';
 
 export interface CodeSource {
   id: string; name: string; category: Category; official: boolean; tier: 1 | 2 | 3 | 4; basis: string;
@@ -326,6 +328,31 @@ CODE_SOURCES.push(
     terms_note: 'Public API, no key (HTTP 200, 30 Nov 2026); robots.txt "Allow: /"; rate limit 500 requests per 5 minutes. Only repository metadata is read (name, dates, task, licence tag); model cards keep their own licences and no text is copied.',
     access_note: 'Collected once a month inside the monthly update: the newest models of a written list of developers\' OFFICIAL organisation accounts (modules/datasets/ai-models/sources.ts); quantised copies and adapters are skipped by written rules. A repository is the developer\'s own publication of open weights; a person checks each candidate against the model card.',
     enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30, config: { per_org: 5 } },
+  // collected (monthly): the AI Research observatory's conference calendar (owner decision of 1 Dec 2026: observatories
+  // have their own sources). One source for the official pages of the curated list (modules/datasets/observatory-developments/
+  // conferences.ts); each page and its robots.txt checked on 1 Dec 2026; only the dates line is compared, nothing is copied.
+  { ...OBSV, id: 'int-observatory-conference-pages', name: 'Official pages of major AI and AI-policy conferences (curated list)', category: 'research', official: false, tier: 3, basis: 'code:research',
+    website: 'https://neurips.cc/', datasets: ['observatory-developments', LENS.research], connector: 'html_listing', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'Each official page answered 200 and its robots.txt allows the page (1 Dec 2026). Only the dates line is read and quoted; the pages keep their own terms.',
+    access_note: 'Collected once a month inside the monthly update: a conference becomes a candidate only when its official page still shows the dates line checked by a person, word for word.',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30 },
+  // collected (monthly): the step-2 trackers of AI Safety and AI Geopolitics (owner decision of 1 Dec 2026; docs/OBSERVATORIES.md §25–§26).
+  // Curated lists of official pages and documents; each page and its robots.txt checked on 1 Dec 2026; only the quoted words are compared.
+  { ...OBSV, id: 'int-obs-safety-framework-documents', name: 'Developers\' frontier safety framework documents (curated list)', category: 'company', official: false, tier: 3, basis: 'code:company',
+    website: 'https://metr.org/fsp', datasets: ['safety-frameworks', LENS.safety], connector: 'html_listing', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'Each developer\'s own document or page answered 200 and its robots.txt allows it (1 Dec 2026), except those named in frameworks.ts as left out. Only short quotations are kept; the documents keep their own terms. METR\'s list is a lead only.',
+    access_note: 'Collected once a month inside the monthly update: a framework version is a candidate only when every quoted word is still in its document; a changed document is noted for a person.',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30 },
+  { ...OBSV, id: 'int-obs-safety-commitment-pages', name: 'Official pages of safety-commitment instruments (curated list: Seoul commitments, US voluntary commitments, EU GPAI Code of Practice)', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024', datasets: ['safety-commitments', LENS.safety], connector: 'html_listing', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'gov.uk (Open Government Licence v3.0), the archived White House site and the Commission\'s page answered 200 and allow robots (1 Dec 2026). Only the promise, the signatory lines and the date lines are quoted.',
+    access_note: 'Collected once a month inside the monthly update: a promise is a candidate only when its words and the developer\'s name are still on the official page.',
+    enabled: true, country: 'INT', languages: ['en'], frequency_hours: 24 * 30 },
+  { ...OBSV, id: 'int-obs-geopolitics-official-pages', name: 'Official pages of legal thresholds, export controls and public AI investments (curated list)', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://digital-strategy.ec.europa.eu/en/faqs/general-purpose-ai-models-ai-act-questions-answers', datasets: ['strategic-measures', LENS.geo], connector: 'html_listing', collection: 'automatic', access: 'public', licence: null,
+    terms_note: 'Each official page or document answered 200 and its robots.txt allows it (1 Dec 2026); pages that could not be read are listed in curated.ts. Only the quoted words are kept.',
+    access_note: 'Collected once a month inside the monthly update: an entry is a candidate only when every quoted word is still on its official page; a changed page is noted for a person.',
+    enabled: true, country: 'INT', languages: ['en', 'pt'], frequency_hours: 24 * 30 },
   // registered, read by a person: safety and alignment
   { ...OBSV, id: 'ca-caisi', name: 'Canadian AI Safety Institute (ISED)', category: 'government', official: true, tier: 1, basis: 'code:government',
     website: 'https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute', datasets: [LENS.safety], connector: 'manual', collection: 'manual', access: 'public', licence: null,
@@ -347,8 +374,10 @@ CODE_SOURCES.push(
     access_note: 'Read by a person; the earlier topic address answered 404 on 30 Nov 2026 (robots.txt allows the site).', enabled: false, country: 'EU', languages: ['en'] },
   // geopolitics and strategy
   { ...OBSV, id: 'us-federal-register-bis', name: 'US Federal Register API: rules of the Bureau of Industry and Security (export controls on advanced computing and AI)', category: 'gazette', official: true, tier: 1, basis: 'code:gazette',
-    website: 'https://www.federalregister.gov/agencies/industry-and-security-bureau', api_url: 'https://www.federalregister.gov/api/v1/documents.json', datasets: [LENS.geo], connector: 'api_json', collection: 'none', access: 'not_collected_robots', licence: 'US government work, public domain (17 U.S.C. 105)',
-    access_note: 'not collected automatically: robots.txt of www.federalregister.gov answered HTTP 403 to an automated request on 30 Nov 2026 (treated as "everything disallowed"). A person may read the rules; Law & Standards records cite them.', enabled: false, country: 'US', languages: ['en'] },
+    website: 'https://www.federalregister.gov/agencies/industry-and-security-bureau', api_url: 'https://www.federalregister.gov/api/v1/documents.json', datasets: ['strategic-measures', LENS.geo], connector: 'api_json', collection: 'automatic', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)',
+    terms_note: 'Checked again on 1 Dec 2026 through the platform client: robots.txt of www.federalregister.gov allows /api/v1/ and the API answered 200 without a key (on 30 Nov 2026 an automated request had been answered 403). The document pages (/documents/…) redirect to unblock.federalregister.gov, which disallows robots: they are linked for readers, never fetched.',
+    access_note: 'Collected once a month inside the monthly update (AI Geopolitics observatory, export controls): BIS rules found by two written term queries, kept only by the written inclusion rule (modules/datasets/strategic-measures/collect.ts). The quoted words are the Federal Register\'s own abstract.',
+    enabled: true, country: 'US', languages: ['en'], frequency_hours: 24 * 30 },
   { ...OBSV, id: 'us-bis', name: 'US Bureau of Industry and Security: press releases and rules', category: 'government', official: true, tier: 1, basis: 'code:government',
     website: 'https://www.bis.gov/', datasets: [LENS.geo], connector: 'manual', collection: 'manual', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)',
     access_note: 'Read by a person; robots.txt allows the site (30 Nov 2026); the earlier news address answered 404, the listing address is to be set and tested before any automatic collection.', enabled: false, country: 'US', languages: ['en'] },
@@ -359,10 +388,11 @@ CODE_SOURCES.push(
     website: 'https://www.un.org/global-digital-compact/en', datasets: [LENS.geo], connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
     access_note: 'not collected automatically: the page answered HTTP 403 to an automated request on 30 Nov 2026. A person may read the UN texts on international AI governance.', enabled: false, country: 'INT', languages: ['en'] },
   // socioeconomic impact
-  { ...OBSV, id: 'eu-eurostat-isoc-eb-ai', name: 'Eurostat: use of artificial intelligence in enterprises (dataset isoc_eb_ai, JSON-stat API)', category: 'government', official: true, tier: 1, basis: 'code:government',
-    website: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table', api_url: 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai', datasets: [LENS.socio], connector: 'manual', collection: 'manual', access: 'public', licence: 'CC-BY-4.0',
-    terms_note: 'Eurostat data are reusable under CC BY 4.0 (Commission reuse policy). The API answered 200 without a key on 30 Nov 2026.',
-    access_note: 'Read by a person until an indicator is approved by a researcher (Governance Implementation pattern: an official statistic becomes a value only with its methodology approved). Not a ranking.', enabled: false, country: 'EU', languages: ['en'] },
+  // step 2 (1 Dec 2026, docs/OBSERVATORIES.md §30): collected monthly for the socioeconomic indicators tracker (its datasets isoc_eb_ai and isoc_ai_iaiu)
+  { ...OBSV, id: 'eu-eurostat-isoc-eb-ai', name: 'Eurostat dissemination API: use of artificial intelligence by enterprises (isoc_eb_ai) and individuals (isoc_ai_iaiu), JSON-stat', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table', api_url: 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai', datasets: [LENS.socio, 'socioeconomic-indicators'], connector: 'api_json', collection: 'automatic', access: 'public', licence: 'CC-BY-4.0',
+    terms_note: 'Eurostat data are reusable under CC BY 4.0 (Commission reuse policy). The API answered 200 without a key on 30 Nov 2026 and 1 Dec 2026.',
+    access_note: 'Collected once a month inside the monthly update: the series of modules/datasets/socioeconomic/curated.ts EUROSTAT_SERIES, stored as published; each new release is a candidate a person approves. Not a ranking.', enabled: true, country: 'EU', languages: ['en'], frequency_hours: 24 * 30 },
   { ...OBSV, id: 'int-ilo-ai-work', name: 'International Labour Organization: research on AI and the world of work', category: 'igo', official: false, tier: 2, basis: 'code:igo',
     website: 'https://www.ilo.org/artificial-intelligence', datasets: [LENS.socio], connector: 'manual', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person (the address redirects, HTTP 301, 30 Nov 2026; robots.txt allows the site): working papers and reports on AI and employment.', enabled: false, country: 'INT', languages: ['en'] },
@@ -392,6 +422,9 @@ CODE_SOURCES.push(
     website: null, datasets: ['research-publications', LENS.research], connector: 'manual', collection: 'none', access: 'not_collected_paid',
     access_note: 'not collected: paid access. Subscription citation databases are never bought or used; OpenAlex (CC0) and arXiv (CC0 metadata) are used instead.', enabled: false, country: 'INT' },
 );
+
+// step 2 (1 Dec 2026): the sources of the AI Risk Intelligence and AI Socioeconomic Impact trackers (docs/OBSERVATORIES.md §29–§30)
+CODE_SOURCES.push(...RISK_CODE_SOURCES, ...SOCIO_CODE_SOURCES);
 
 // ------------------------------------------------------------------ when the licences above were checked
 // The date each section (and its doc) records for the one request that read the publisher's licence statement. A source

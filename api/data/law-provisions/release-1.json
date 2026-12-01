@@ -1,0 +1,2698 @@
+{
+ "release": "release-1",
+ "codebook_version": 2,
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official texts; two passes",
+ "method": "Coded from the official text of each instrument, never from memory or summaries. Every quotation was checked by program to occur word for word inside the cited article of the official text saved on the coding date (letters and digits compared; case, spacing and punctuation ignored). Second pass: each cell re-read against its quotation. Then checked cell by cell by an independent AI model (Claude Fable 5.2) against the saved official texts; the cells it questioned were decided by written codebook rules (codebook version 2) and re-checked.",
+ "changed_since_independent_check": [
+  "kr-ai-basic-act/sandboxes",
+  "us-co-sb26-189/human_oversight",
+  "cn-deep-synthesis/risk_management",
+  "cn-algorithm-recommendation/risk_management",
+  "cn-algorithm-recommendation/conformity_assessment",
+  "eu-ai-act/redress",
+  "us-ut-aipa/penalties",
+  "eu-ai-act/documentation_logging",
+  "kr-ai-basic-act/application_dates",
+  "us-ca-sb53/documentation_logging",
+  "us-co-sb26-189/documentation_logging"
+ ],
+ "laws": [
+  {
+   "law": {
+    "key": "eu-ai-act",
+    "record_id_prefix": "f51814ed",
+    "record_key": "artificial-intelligence-act-regulation-eu-2024-1689-eu",
+    "short": "EU AI Act",
+    "jurisdiction": "European Union",
+    "text_version": "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (“Digital Omnibus on AI”): consolidated version of 27 July 2026 (CELEX 02024R1689-20260727), checked against the two Official Journal texts.",
+    "language": "en",
+    "language_note": "English (one of the authentic language versions).",
+    "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "source_note": "Publications Office of the European Union. The consolidated version (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727) is a documentation tool without legal effect; the authentic texts are those in the Official Journal (OJ L, 2024/1689, 12.7.2024 and OJ L, 2026/1744, 24.7.2026). Provisions marked “as amended 2026” were changed by Regulation (EU) 2026/1744. Amendment check, 1 December 2026: the Publications Office database lists one act amending Regulation (EU) 2024/1689, namely Regulation (EU) 2026/1744; no consolidated version later than 27 July 2026 exists.",
+    "text_style": "eu",
+    "texts": [
+     "eu-consol.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Article 3(1)",
+     "quote": "‘AI system’ means a machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments;",
+     "note": "Article 3(63) separately defines “general-purpose AI model”.",
+     "structured": {
+      "term": "AI system"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Article 2(1)",
+     "quote": "providers and deployers of AI systems that have their place of establishment or are located in a third country, where the output produced by the AI system is used in the Union;",
+     "note": "Also providers placing systems or general-purpose models on the Union market “irrespective of whether those providers are established or located within the Union or in a third country” (Article 2(1)(a)).",
+     "structured": {
+      "extraterritorial": "yes"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "present",
+     "articles": "Article 2(3)",
+     "quote": "This Regulation does not apply to AI systems where and in so far they are placed on the market, put into service, or used with or without modification exclusively for military, defence or national security purposes, regardless of the type of entity carrying out those activities.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "present",
+     "articles": "Article 2(6), (8)",
+     "quote": "This Regulation does not apply to AI systems or AI models, including their output, specifically developed and put into service for the sole purpose of scientific research and development.",
+     "note": "Article 2(8) also excludes research, testing and development before placing on the market or putting into service; testing in real world conditions is not covered by that exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "present",
+     "articles": "Article 2(12); Article 53(2)",
+     "quote": "This Regulation does not apply to AI systems released under free and open-source licences, unless they are placed on the market or put into service as high-risk AI systems or as an AI system that falls under Article 5 or 50.",
+     "note": "For general-purpose models, Article 53(2) lifts the documentation duties for open-source models with public weights, except models with systemic risk.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "present",
+     "articles": "Articles 5, 6, 50, 51",
+     "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.",
+     "note": "The Regulation does not use the word “tier”. Its classes are: prohibited practices (Article 5), high-risk systems (Article 6), systems with transparency obligations (Article 50), and general-purpose models, with a further class for systemic risk (Article 51).",
+     "structured": {
+      "tiers": [
+       "prohibited practices",
+       "high-risk AI systems",
+       "AI systems with transparency obligations",
+       "general-purpose AI models",
+       "general-purpose AI models with systemic risk"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Article 5(1), (1a), (1b) (as amended 2026)",
+     "quote": "The following AI practices shall be prohibited:",
+     "note": "Ten points after the 2026 amendment, which added points (ba) (non-consensual intimate or sexually explicit material of an identifiable person) and (bb) (child sexual abuse material), applying from 2 December 2026.",
+     "structured": {
+      "practices": [
+       "subliminal, manipulative or deceptive techniques (a)",
+       "exploiting vulnerabilities (b)",
+       "non-consensual intimate or sexually explicit material (ba)",
+       "child sexual abuse material (bb)",
+       "social scoring (c)",
+       "predicting criminal offences from profiling alone (d)",
+       "untargeted scraping for facial recognition databases (e)",
+       "emotion inference at work and in education (f)",
+       "biometric categorisation by sensitive characteristics (g)",
+       "real-time remote biometric identification in public spaces for law enforcement, with exceptions (h)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "present",
+     "articles": "Article 6(1), (2); Annex III; Annex I",
+     "quote": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+     "note": "Two routes: safety components of products under Annex I legislation (Article 6(1), narrowed by paragraphs 1a–1c added in 2026) and the eight areas of Annex III. Article 6(3) lets a provider conclude that an Annex III system is not high-risk.",
+     "structured": {
+      "term": "high-risk AI system",
+      "areas": [
+       "biometrics",
+       "critical infrastructure",
+       "education and vocational training",
+       "employment and workers management",
+       "essential private and public services",
+       "law enforcement",
+       "migration, asylum and border control",
+       "administration of justice and democratic processes"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Article 9(1), (2)",
+     "quote": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",
+     "note": "For general-purpose models with systemic risk, Article 55(1)(b) requires systemic risks to be assessed and mitigated.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "present",
+     "articles": "Article 27(1)",
+     "quote": "shall perform an assessment of the impact on fundamental rights that the use of such system may produce.",
+     "note": "Limited to certain deployers: bodies governed by public law, private entities providing public services, and deployers of credit scoring and life or health insurance systems (Annex III, points 5(b) and (c)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "present",
+     "articles": "Article 10(1)–(4) (paragraph 1 as amended 2026)",
+     "quote": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+     "note": "Article 4a, added in 2026, allows special categories of personal data to be processed for bias detection and correction under conditions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Article 50(1), (3), (5)",
+     "quote": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system",
+     "note": "Unless obvious to a reasonably well-informed person. Deployers of emotion recognition or biometric categorisation systems must inform the people exposed (Article 50(3)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "present",
+     "articles": "Article 50(2), (4); Article 111(4)",
+     "quote": "shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.",
+     "note": "Deployers must disclose deep fakes and AI-generated text published to inform the public on matters of public interest (Article 50(4)). Systems placed on the market before 2 August 2026 must comply with Article 50(2) by 2 December 2026 (Article 111(4), added 2026).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "present",
+     "articles": "Article 14(1); Article 26(2)",
+     "quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+     "note": "Deployers must assign human oversight to competent natural persons (Article 26(2)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "present",
+     "articles": "Article 15(1)",
+     "quote": "High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle.",
+     "note": "Providers of general-purpose models with systemic risk must ensure adequate cybersecurity protection (Article 55(1)(d)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Article 11(1); Article 12(1); Article 18(1); Article 19(1); Article 26(6)",
+     "quote": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.",
+     "note": "Technical documentation must be drawn up before placing on the market and kept up to date (Article 11); providers keep the documentation for 10 years after the system is placed on the market or put into service (Article 18(1)) and logs for at least six months (Article 19); deployers also keep logs for at least six months (Article 26(6)). The 2026 amendment added a simplified documentation form for smaller companies.",
+     "structured": {
+      "retention": [
+       "technical documentation and related documents: 10 years after placing on the market or putting into service (Article 18(1))",
+       "automatically generated logs: at least six months (providers, Article 19(1); deployers, Article 26(6))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "present",
+     "articles": "Article 43",
+     "quote": "the provider shall opt for one of the following conformity assessment procedures based on:",
+     "note": "Internal control (Annex VI) or assessment with a notified body (Annex VII), depending on the system and on whether harmonised standards were applied.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "present",
+     "articles": "Article 49(1)–(3); Article 71",
+     "quote": "the provider or, where applicable, the authorised representative shall register themselves and their system in the EU database referred to in Article 71.",
+     "note": "Before placing an Annex III high-risk system on the market. Public-authority deployers register their use (Article 49(3)); critical infrastructure systems are registered at national level (Article 49(5)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Article 72(1)",
+     "quote": "Providers shall establish and document a post-market monitoring system in a manner that is proportionate to the nature of the AI technologies and the risks of the high-risk AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "present",
+     "articles": "Article 73(1)–(4); Article 55(1)(c)",
+     "quote": "Providers of high-risk AI systems placed on the Union market shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred.",
+     "note": "Not later than 15 days after becoming aware; 2 days for a widespread infringement or serious disruption of critical infrastructure; 10 days in the event of death. Providers of general-purpose models with systemic risk report serious incidents to the AI Office without undue delay (Article 55(1)(c)).",
+     "structured": {
+      "deadline": "15 days; 2 days (widespread infringement or critical infrastructure); 10 days (death)",
+      "recipient": "market surveillance authorities of the Member State where the incident occurred"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "present",
+     "articles": "Article 22(1); Article 54(1)",
+     "quote": "providers established in third countries shall, by written mandate, appoint an authorised representative which is established in the Union.",
+     "note": "Applies to providers of high-risk systems (Article 22) and of general-purpose models (Article 54).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "present",
+     "articles": "Article 53(1); Article 55(1)",
+     "quote": "draw up and make publicly available a sufficiently detailed summary about the content used for training of the general-purpose AI model, according to a template provided by the AI Office.",
+     "note": "All providers of general-purpose models: technical documentation, information for downstream providers, a copyright policy and the training content summary (Article 53). Models with systemic risk also: model evaluation, risk assessment and mitigation, incident reporting, cybersecurity (Article 55).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "present",
+     "articles": "Article 51(1), (2); Annex XIII",
+     "quote": "A general-purpose AI model shall be presumed to have high impact capabilities pursuant to paragraph 1, point (a), when the cumulative amount of computation used for its training measured in floating point operations is greater than",
+     "note": "The figure in the Official Journal is 10^25 (printed with a superscript; the quotation stops before it). The Commission may also designate a model by decision using the Annex XIII criteria, and may amend the threshold by delegated act (Article 51(3)).",
+     "structured": {
+      "compute": "> 10^25 floating point operations (cumulative training compute; presumption)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "present",
+     "articles": "Article 86(1)",
+     "quote": "shall have the right to obtain from the deployer clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken.",
+     "note": "For decisions based on the output of an Annex III high-risk system (except critical infrastructure) that produce legal effects or similarly significantly affect the person; applies only where Union law does not already provide the right (Article 86(3)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Article 85",
+     "quote": "any natural or legal person having grounds to consider that there has been an infringement of the provisions of this Regulation may submit complaints to the relevant market surveillance authority.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Article 110; Article 85",
+     "quote": "In Annex I to Directive (EU) 2020/1828 of the European Parliament and of the Council",
+     "note": "The Regulation creates no right of action, review of a decision or compensation rule of its own. Article 110 adds the Regulation to Annex I of the Representative Actions Directive, which opens a collective route (injunctions and redress measures brought by qualified entities) under that other act. Article 85 is “without prejudice to other administrative or judicial remedies”; the complaint and the explanation right are coded separately.",
+     "structured": {
+      "private_right_of_action": "not stated; collective representative actions through Directive (EU) 2020/1828"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Article 70(1); Article 75(1) (as amended 2026); Article 101",
+     "quote": "Each Member State shall establish or designate as national competent authorities at least one notifying authority and at least one market surveillance authority for the purposes of this Regulation.",
+     "note": "The Commission, through the AI Office, supervises general-purpose models and may fine their providers (Article 101). Since the 2026 amendment the AI Office is exclusively competent for certain AI systems based on general-purpose models from the same provider (Article 75(1)).",
+     "structured": {
+      "authority": "National market surveillance authorities; European Commission (AI Office) for general-purpose AI models"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Article 99(3)–(6a); Article 101(1)",
+     "quote": "shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher.",
+     "note": "Highest band, for prohibited practices. Other bands: EUR 15 000 000 or 3 % (operator obligations, Article 99(4)); EUR 7 500 000 or 1 % (incorrect information, Article 99(5)); general-purpose model providers: 3 % or EUR 15 000 000 (Article 101). For SMEs the lower of the two figures applies (Article 99(6)); the 2026 amendment extends this to small mid-caps for the two lower bands (Article 99(6a)).",
+     "structured": {
+      "max_amount": 35000000,
+      "currency": "EUR",
+      "turnover_percent": 7,
+      "basis": "whichever is higher (undertakings); prohibited practices",
+      "type": "administrative fine"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "present",
+     "articles": "Article 57(1) (as amended 2026)",
+     "quote": "Member States shall ensure that their competent authorities establish at least one AI regulatory sandbox at national level, which shall be operational by 2 August 2027.",
+     "note": "The date was moved from 2 August 2026 by the 2026 amendment, which also allows an AI Office sandbox at Union level (Article 57(3a)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Article 113, first paragraph",
+     "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+     "note": "Published on 12 July 2024; in force on 1 August 2024.",
+     "structured": {
+      "date": "2024-08-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Article 113 (as amended 2026); Article 111",
+     "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and",
+     "note": "General application from 2 August 2026. The 2026 amendment moved the high-risk dates (previously 2 August 2026 and 2 August 2027) and added the dates of 2 December 2026.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Chapters I and II (general provisions, prohibited practices)",
+        "date": "2025-02-02"
+       },
+       {
+        "what": "Notified bodies, general-purpose AI models, governance, penalties (except Article 101), Article 78",
+        "date": "2025-08-02"
+       },
+       {
+        "what": "Articles 102 to 110",
+        "date": "2026-07-27"
+       },
+       {
+        "what": "General application (including Article 50 and Article 101)",
+        "date": "2026-08-02"
+       },
+       {
+        "what": "Article 5(1)(ba) and (bb), (1a), (1b); Article 50(2) for systems already on the market before 2 August 2026",
+        "date": "2026-12-02"
+       },
+       {
+        "what": "General-purpose AI models placed on the market before 2 August 2025; national sandboxes operational",
+        "date": "2027-08-02"
+       },
+       {
+        "what": "High-risk AI systems under Article 6(2) and Annex III",
+        "date": "2027-12-02"
+       },
+       {
+        "what": "High-risk AI systems under Article 6(1) and Annex I",
+        "date": "2028-08-02"
+       },
+       {
+        "what": "High-risk AI systems intended for public authorities, placed on the market earlier",
+        "date": "2030-08-02"
+       },
+       {
+        "what": "AI components of large-scale IT systems (Annex X)",
+        "date": "2030-12-31"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "kr-ai-basic-act",
+    "record_id_prefix": "a04da188",
+    "record_key": "framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-kr",
+    "short": "Korea AI Basic Act",
+    "jurisdiction": "Republic of Korea",
+    "text_version": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법, as shown on the official current-law page on 1 December 2026: in force as amended by Act No. 21311 of 20 January 2026 (fully applicable from 21 July 2026; original Act No. 20676 of 21 January 2025), and already showing the amendment by Act No. 22076 of 20 October 2026 (Articles 15 and 15-2), which applies from 21 April 2027.",
+    "language": "ko",
+    "language_note": "Coded from the official Korean text. An official English translation of this amended version was not retrieved; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+    "source_note": "Korean Law Information Center (Ministry of Government Legislation), current-law page read on 1 December 2026. The Act leaves thresholds and details to its Enforcement Decree, which is a separate Law & Standards record and is not coded here.",
+    "text_style": "kr",
+    "texts": [
+     "kr-b2.txt"
+    ],
+    "other_texts": [
+     "kr-search.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Article 2(1), (2)",
+     "quote": "“인공지능시스템”이란 다양한 수준의 자율성과 적응성을 가지고 주어진 목표를 위하여 실제 및 가상환경에 영향을 미치는 예측, 추천, 결정 등의 결과물을 추론하는 인공지능 기반 시스템을 말한다.",
+     "note": "Article 2 also defines “artificial intelligence” (item 1), “high-impact AI” (item 4) and “generative AI” (item 5).",
+     "structured": {
+      "term": "인공지능 (artificial intelligence); 인공지능시스템 (AI system)"
+     },
+     "translation": "“AI system” means an AI-based system that, with varying levels of autonomy and adaptiveness, infers outputs such as predictions, recommendations and decisions that affect real and virtual environments, for given objectives.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Article 4(1)",
+     "quote": "이 법은 국외에서 이루어진 행위라도 국내 시장 또는 이용자에게 영향을 미치는 경우에는 적용한다.",
+     "structured": {
+      "extraterritorial": "yes"
+     },
+     "translation": "This Act applies even to acts carried out abroad where they affect the domestic market or users.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "present",
+     "articles": "Article 4(2)",
+     "quote": "이 법은 국방 또는 국가안보 목적으로만 개발ㆍ이용되는 인공지능으로서 대통령령으로 정하는 인공지능에 대하여는 적용하지 아니한다.",
+     "note": "The AI concerned is to be specified by Presidential Decree.",
+     "translation": "This Act does not apply to AI developed and used solely for national defence or national security purposes, as prescribed by Presidential Decree.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No research and development exemption found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source models found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "present",
+     "articles": "Article 2(4), (5); Articles 31, 32, 34",
+     "quote": "“고영향 인공지능”이란 사람의 생명, 신체의 안전 및 기본권에 중대한 영향을 미치거나 위험을 초래할 우려가 있는 인공지능시스템으로서 다음 각 목의 어느 하나의 영역에서 활용되는 것을 말한다.",
+     "note": "Three named groups carry their own duties: high-impact AI, generative AI, and AI systems whose cumulative training compute is at or above a threshold set by decree. There is no prohibited tier.",
+     "structured": {
+      "tiers": [
+       "high-impact AI",
+       "generative AI",
+       "AI systems at or above a training-compute threshold"
+      ]
+     },
+     "translation": "“High-impact AI” means an AI system that may have a significant effect on, or pose a risk to, human life, physical safety and fundamental rights, and that is used in any of the following areas.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No prohibited AI practices found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "present",
+     "articles": "Article 2(4)",
+     "quote": "채용, 대출 심사 등 개인의 권리ㆍ의무 관계에 중대한 영향을 미치는 판단 또는 평가",
+     "note": "The term is “high-impact AI”. Ten listed areas plus areas added by Presidential Decree.",
+     "structured": {
+      "term": "고영향 인공지능 (high-impact AI)",
+      "areas": [
+       "energy supply",
+       "drinking water production",
+       "health care provision and systems",
+       "medical devices and digital medical devices",
+       "nuclear materials and facilities",
+       "biometric analysis for criminal investigation or arrest",
+       "judgements or evaluations with a significant effect on individual rights and duties, such as hiring and loan screening",
+       "operation of transport means, facilities and systems",
+       "decisions of public bodies affecting the public (eligibility for public services, charges)",
+       "student evaluation in early childhood, primary and secondary education",
+       "other areas set by Presidential Decree"
+      ]
+     },
+     "translation": "judgements or evaluations that have a significant effect on an individual’s rights and obligations, such as hiring and loan screening",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Article 34(1)(1); Article 32(1)",
+     "quote": "위험관리방안의 수립ㆍ운영",
+     "note": "For high-impact AI (Article 34). For AI systems at or above the compute threshold, Article 32(1) requires identification, assessment and mitigation of risks across the life cycle.",
+     "translation": "establishing and operating a risk management plan",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "partial",
+     "articles": "Article 35(1)",
+     "quote": "사전에 사람의 기본권에 미치는 영향을 평가(이하 “영향평가”라 한다)하기 위하여 노력하여야 한다.",
+     "note": "A duty to endeavour, not a firm obligation. Since the 2026 amendment the assessment must take account of the characteristics of vulnerable groups. Public bodies are to give priority to products and services that have been assessed (Article 35(2)).",
+     "translation": "shall endeavour to assess in advance the impact on people’s fundamental rights (“impact assessment”).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No requirement on the quality or management of training or input data for operators. Training data appears only as something to be explained: operators of high-impact AI must have a plan to explain, among other things, an overview of the training data (Article 34(1)(2)), coded under the right to an explanation. Article 15 concerns State policy on training data.",
+     "second_pass": "changed"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Article 31(1)",
+     "quote": "인공지능사업자는 고영향 인공지능이나 생성형 인공지능을 이용한 제품 또는 서비스를 제공하려는 경우 제품 또는 서비스가 해당 인공지능에 기반하여 운용된다는 사실을 이용자에게 사전에 고지하여야 한다.",
+     "note": "Applies to products and services using high-impact AI or generative AI.",
+     "translation": "An AI business operator that intends to provide a product or service using high-impact AI or generative AI shall notify users in advance that the product or service is operated on the basis of that AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "present",
+     "articles": "Article 31(2), (3)",
+     "quote": "인공지능사업자는 생성형 인공지능 또는 이를 이용한 제품 또는 서비스를 제공하는 경우 그 결과물이 생성형 인공지능에 의하여 생성되었다는 사실을 표시하여야 한다.",
+     "note": "Outputs that are hard to tell from reality (sound, image, video) must be notified or labelled so that users clearly recognise them, with a lighter manner allowed for artistic or creative works (Article 31(3)).",
+     "translation": "An AI business operator that provides generative AI, or a product or service using it, shall indicate that the output was generated by generative AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "present",
+     "articles": "Article 34(1)(4)",
+     "quote": "고영향 인공지능에 대한 사람의 관리ㆍ감독",
+     "note": "For high-impact AI.",
+     "translation": "human management and supervision of high-impact AI",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Article 32(1); Article 34(1)",
+     "quote": "인공지능 수명주기 전반에 걸친 위험의 식별ㆍ평가 및 완화",
+     "note": "The Act requires “safety” and “safety and reliability” to be secured through risk measures. It sets no accuracy, robustness or cybersecurity requirement in terms.",
+     "translation": "identification, assessment and mitigation of risks across the whole AI life cycle",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Article 34(1)(5)",
+     "quote": "안전성ㆍ신뢰성 확보를 위한 조치의 내용을 확인할 수 있는 문서의 작성과 보관",
+     "note": "For high-impact AI. No logging duty found.",
+     "translation": "preparing and keeping documents that make it possible to verify the measures taken to secure safety and reliability",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "Article 30(3); Article 33(1)",
+     "quote": "인공지능사업자가 고영향 인공지능을 제공하는 경우 사전에 검ㆍ인증등을 받도록 노력하여야 한다.",
+     "note": "A duty to endeavour to obtain verification or certification beforehand. Operators must also review in advance whether their AI is high-impact and may ask the Minister to confirm (Article 33).",
+     "translation": "An AI business operator that provides high-impact AI shall endeavour to obtain verification, certification and the like in advance.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration of systems in a database found. Nearby duties: results of safety measures are submitted to the Minister (Article 32(2)); a domestic representative is notified to the Minister (Article 36).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Article 32(1)(2)",
+     "quote": "인공지능 관련 안전사고를 모니터링하고 대응하는 위험관리체계 구축",
+     "note": "Applies to AI systems at or above the compute threshold set by Presidential Decree.",
+     "translation": "building a risk management system that monitors and responds to AI-related safety incidents",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No duty to report incidents to an authority found. Article 32(2) requires the results of the safety measures to be submitted to the Minister, which is not an incident report.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "present",
+     "articles": "Article 36(1)",
+     "quote": "국내에 주소 또는 영업소가 없는 인공지능사업자로서 이용자 수, 매출액 등이 대통령령으로 정하는 기준에 해당하는 자는 다음 각 호의 사항을 대리하는 자(이하 “국내대리인”이라 한다)를 서면으로 지정하고, 이를 과학기술정보통신부장관에게 신고하여야 한다.",
+     "note": "Thresholds (number of users, sales) are set by Presidential Decree.",
+     "translation": "An AI business operator with no address or place of business in Korea that meets criteria set by Presidential Decree, such as number of users and sales, shall designate in writing a person to act for it in the following matters (“domestic representative”) and notify the Minister of Science and ICT.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "present",
+     "articles": "Article 31(1), (2); Article 32",
+     "quote": "인공지능사업자는 학습에 사용된 누적 연산량이 대통령령으로 정하는 기준 이상인 인공지능시스템의 안전성을 확보하기 위하여 다음 각 호의 사항을 이행하여야 한다.",
+     "note": "The Act does not use “general-purpose AI”. It places duties on generative AI (notice and labelling, Article 31) and on AI systems above a training-compute threshold (risk measures and reporting of results, Article 32).",
+     "translation": "An AI business operator shall carry out the following to secure the safety of an AI system whose cumulative compute used for training is at or above the standard set by Presidential Decree.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "partial",
+     "articles": "Article 32(1)",
+     "quote": "학습에 사용된 누적 연산량이 대통령령으로 정하는 기준 이상인 인공지능시스템",
+     "note": "The Act fixes the criterion (cumulative training compute) and leaves the figure to Presidential Decree. The decree was not coded, so no figure is recorded here.",
+     "structured": {
+      "compute": "criterion: cumulative training compute; figure set by Presidential Decree (not coded)"
+     },
+     "translation": "an AI system whose cumulative compute used for training is at or above the standard set by Presidential Decree",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "partial",
+     "articles": "Article 3(2); Article 34(1)(2)",
+     "quote": "영향받는 자는 인공지능의 최종결과 도출에 활용된 주요 기준 및 원리 등에 대하여 기술적ㆍ합리적으로 가능한 범위에서 명확하고 의미 있는 설명을 제공받을 수 있어야 한다.",
+     "note": "Stated as a basic principle, without a request procedure. Operators of high-impact AI must set up and carry out a plan for explaining results and the main criteria used (Article 34(1)(2)).",
+     "translation": "An affected person shall be able to receive a clear and meaningful explanation, to the extent technically and reasonably possible, of the main criteria and principles used to derive the AI’s final result.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "partial",
+     "articles": "Article 40(1)(2)",
+     "quote": "위반에 대한 신고를 받거나 민원이 접수된 경우",
+     "note": "The text does not set up a complaint procedure; it lists a report or civil complaint as a ground on which the Minister may investigate.",
+     "translation": "where a report of a violation is received or a civil complaint is filed",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No individual remedy, review or compensation rule found. Operators of high-impact AI must have a user protection plan (Article 34(1)(3)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Article 40(1), (3); Article 43(2)",
+     "quote": "과학기술정보통신부장관은 제1항 및 제2항에 따른 조사 결과 인공지능사업자가 이 법을 위반한 사실이 있다고 인정되면 인공지능사업자에게 해당 위반행위의 중지나 시정을 위하여 필요한 조치를 명할 수 있다.",
+     "structured": {
+      "authority": "Minister of Science and ICT"
+     },
+     "translation": "Where, following an investigation, the Minister of Science and ICT finds that an AI business operator has violated this Act, the Minister may order the measures needed to stop or correct the violation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Article 43(1)",
+     "quote": "다음 각 호의 어느 하나에 해당하는 자에게는 3천만원 이하의 과태료를 부과한다.",
+     "note": "Administrative fine for three cases: failing to give the notice under Article 31(1); failing to designate a domestic representative; failing to comply with a suspension or correction order. Article 42 (imprisonment or fine for leaking committee secrets) concerns committee members, not AI operators.",
+     "structured": {
+      "max_amount": 30000000,
+      "currency": "KRW",
+      "basis": "per person in breach",
+      "type": "administrative fine (과태료)"
+     },
+     "translation": "A person falling under any of the following shall be subject to an administrative fine of not more than 30 million won.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "partial",
+     "articles": "Article 19(3)",
+     "quote": "「정보통신 진흥 및 융합 활성화 등에 관한 특별법」 제37조에 따른 임시허가 및 같은 법 제38조의2에 따른 실증을 위한 규제특례가 원활히 시행될 수 있도록 적극 지원하여야 한다.",
+     "note": "The Act creates no sandbox of its own. It obliges the Government to actively support the operation of two regimes of another act for AI convergence products and services: temporary permits and regulatory exceptions for demonstration (Special Act on Promotion of Information and Communications Technology, Articles 37 and 38-2). Article 24 (testing and demonstration facilities) is support, not regulatory relief.",
+     "translation": "[The Government] shall actively support the smooth operation of temporary permits under Article 37 of the Special Act on Promotion of Information and Communications Technology and Vitalization of Convergence and of regulatory exceptions for demonstration under Article 38-2 of that Act.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Addenda (Act No. 20676), Article 1",
+     "quote": "이 법은 공포 후 1년이 경과한 날부터 시행한다.",
+     "note": "Promulgated on 21 January 2025; in force from 22 January 2026.",
+     "structured": {
+      "date": "2026-01-22"
+     },
+     "translation": "This Act enters into force one year after its promulgation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Addenda (Act No. 20676), Article 1 proviso; Addenda (Act No. 21311); Articles 15 and 15-2 (application-date marks)",
+     "quote": "다만, 제2조제4호라목 중 디지털의료기기에 관한 부분은 2026년 1월 24일부터 시행한다.",
+     "note": "The January 2026 amendment took effect on 22 January 2026, with several amended provisions (including the second sentence of Article 35(1) on vulnerable groups) taking effect six months after promulgation. A further amendment promulgated on 20 October 2026 (Act No. 22076: Article 15(4) and (5) deleted, Article 15(6) amended, new Article 15-2 on an integrated training-data system) applies from 21 April 2027; the official text marks these articles with that date, and the addendum of that Act was not retrieved.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Article 2(4)(d), part on digital medical devices",
+        "date": "2026-01-24"
+       },
+       {
+        "what": "Amending Act No. 21311 (general)",
+        "date": "2026-01-22"
+       },
+       {
+        "what": "Amended Articles 3(5), 6(2)(7)–(8), 16(3)–(5), 17-2, 18, 22-3 and 35(1) second sentence",
+        "date": "2026-07-21"
+       },
+       {
+        "what": "Act No. 22076 of 20 October 2026: Article 15 as amended and new Article 15-2",
+        "date": "2027-04-21"
+       }
+      ]
+     },
+     "translation": "Provided that the part of Article 2(4)(d) concerning digital medical devices enters into force on 24 January 2026.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "jp-ai-promotion",
+    "record_id_prefix": "2341c658",
+    "record_key": "act-on-promotion-of-research-and-development-and-utilization-of-artificial-intel-jp",
+    "short": "Japan AI Promotion Act",
+    "jurisdiction": "Japan",
+    "text_version": "Act No. 53 of 2025 (令和七年法律第五十三号), e-Gov revision 507AC0000000053_20250901 (current, fully in force since 1 September 2025).",
+    "language": "ja",
+    "language_note": "Coded from the official Japanese text. No official English translation of the full Act was found (the Cabinet Office publishes only an overview in provisional English translation); the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://laws.e-gov.go.jp/law/507AC0000000053",
+    "source_note": "e-Gov Law Search (Digital Agency), read through its public API on 1 December 2026. Dates checked against the Cabinet Office page https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html. The e-Gov text leaves out Articles 3 and 4 of the Supplementary Provisions (amendments to other acts); they were read in the text as enacted on the House of Representatives site (https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/21720250604053.htm) and no cell depends on them.",
+    "text_style": "jp",
+    "texts": [
+     "jp-ja.txt",
+     "jp-shugiin.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Article 2",
+     "quote": "「人工知能関連技術」とは、人工的な方法により人間の認知、推論及び判断に係る知的な能力を代替する機能を実現するために必要な技術並びに入力された情報を当該技術を利用して処理し、その結果を出力する機能を実現するための情報処理システムに関する技術をいう。",
+     "note": "The Act defines “AI-related technology”, not “AI system”.",
+     "structured": {
+      "term": "人工知能関連技術 (AI-related technology)"
+     },
+     "translation": "“AI-related technology” means technology needed to realise, by artificial means, functions that substitute for the intellectual abilities involved in human cognition, inference and judgement, and technology concerning information processing systems that realise the function of processing input information using that technology and outputting the result.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "No territorial scope clause found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No exclusion found. Article 3(2) names AI-related technology as important from the standpoint of security; that is a policy statement, not an exemption.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No exemption found (the Act places no regulatory duties from which research could be exempted).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source technology found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "No risk classification found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No prohibited practices found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk systems found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "No risk management duty on businesses. Article 13 has the State prepare guidelines in line with international norms.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No impact assessment duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No data requirement found. Article 12 concerns the State making datasets and facilities available.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "No duty to tell people they are dealing with AI. Article 3(4) states, as a basic principle, that measures such as securing transparency in the process of research, development and use must be taken; it places no disclosure duty on businesses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No labelling duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No human oversight duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "No accuracy, robustness or cybersecurity requirement found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "No documentation or logging duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "No assessment or certification found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No monitoring duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No reporting duty on businesses. Under Article 16 the State itself analyses cases where rights and interests were infringed.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a domestic representative found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations specific to general-purpose or foundation models found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The Act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "No individual right to an explanation found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "No complaint route found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No remedy for individuals found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "partial",
+     "articles": "Article 16; Article 19",
+     "quote": "研究開発機関、活用事業者その他の者に対する指導、助言、情報の提供その他の必要な措置を講ずるものとする。",
+     "note": "No body with sanctioning powers. The State researches and analyses cases and may give guidance, advice and information (Article 16); businesses must cooperate with State measures (Article 7). The AI Strategy Headquarters in the Cabinet (Article 19) coordinates policy.",
+     "structured": {
+      "authority": "The State (guidance and advice); AI Strategy Headquarters (policy coordination). No sanctioning power."
+     },
+     "translation": "[The State] shall take guidance, advice, provision of information and other necessary measures towards research and development institutions, business operators using AI and others.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "No penalties found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "No regulatory sandbox found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Supplementary Provisions, Article 1",
+     "quote": "この法律は、公布の日から施行する。",
+     "note": "Promulgated on 4 June 2025 (date from the e-Gov record).",
+     "structured": {
+      "date": "2025-06-04"
+     },
+     "translation": "This Act comes into force on the day of its promulgation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Supplementary Provisions, Article 1 (proviso)",
+     "quote": "第三章及び第四章並びに附則第三条及び第四条の規定は、公布の日から起算して三月を超えない範囲内において政令で定める日から施行する。",
+     "note": "Chapter III (AI Basic Plan) and Chapter IV (AI Strategy Headquarters) came into force on 1 September 2025 (date from the e-Gov record and the Cabinet Office page).",
+     "structured": {
+      "dates": [
+       {
+        "what": "Chapter III (AI Basic Plan) and Chapter IV (AI Strategy Headquarters)",
+        "date": "2025-09-01"
+       }
+      ]
+     },
+     "translation": "Provided that Chapters III and IV and Articles 3 and 4 of the Supplementary Provisions come into force on the day set by Cabinet Order within three months from the day of promulgation.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "cn-deep-synthesis",
+    "record_id_prefix": "3b231f42",
+    "record_key": "provisions-on-the-administration-of-deep-synthesis-internet-information-services-cn",
+    "short": "China Deep Synthesis Provisions",
+    "jurisdiction": "China",
+    "text_version": "互联网信息服务深度合成管理规定, as promulgated (Order No. 12 of the Cyberspace Administration of China, the Ministry of Industry and Information Technology and the Ministry of Public Security), in force since 10 January 2023. Later amendments were not searched beyond the official page.",
+    "language": "zh",
+    "language_note": "Coded from the official Chinese text. No official English translation was found; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+    "source_note": "Cyberspace Administration of China, official publication page, read on 1 December 2026. Amendment check, 1 December 2026: the official page shows the text as promulgated with no amendment or repeal notice; the national register of rules was not searched.",
+    "text_style": "cn",
+    "texts": [
+     "cn-deep.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Article 23",
+     "quote": "深度合成技术，是指利用深度学习、虚拟现实等生成合成类算法制作文本、图像、音频、视频、虚拟场景等网络信息的技术",
+     "note": "The regulated technology is “deep synthesis technology”; the text does not define artificial intelligence.",
+     "structured": {
+      "term": "深度合成技术 (deep synthesis technology)"
+     },
+     "translation": "Deep synthesis technology means technology that uses generative and synthetic algorithms such as deep learning and virtual reality to produce text, images, audio, video, virtual scenes and other online information.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Article 2",
+     "quote": "在中华人民共和国境内应用深度合成技术提供互联网信息服务（以下简称深度合成服务），适用本规定。",
+     "note": "Applies to services provided within the territory; reach to providers abroad is not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "translation": "These Provisions apply to the use of deep synthesis technology to provide internet information services (deep synthesis services) within the territory of the People’s Republic of China.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No military or national-security exclusion found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No research exemption found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source technology found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "partial",
+     "articles": "Articles 19, 20",
+     "quote": "具有舆论属性或者社会动员能力的深度合成服务提供者，应当按照《互联网信息服务算法推荐管理规定》履行备案和变更、注销备案手续。",
+     "note": "No named scheme of risk classes. One group of providers, those “with public opinion attributes or social mobilisation capacity”, carries extra duties (filing, security assessment).",
+     "translation": "Deep synthesis service providers with public opinion attributes or social mobilisation capacity shall carry out filing, change and cancellation formalities under the Algorithmic Recommendation Provisions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Articles 6, 18",
+     "quote": "深度合成服务提供者和使用者不得利用深度合成服务制作、复制、发布、传播虚假新闻信息。",
+     "note": "Also: no use of deep synthesis services for information or activities prohibited by laws and administrative regulations (Article 6(1)); no deleting, altering or hiding of deep synthesis labels (Article 18).",
+     "structured": {
+      "practices": [
+       "producing or spreading information prohibited by law, or activities endangering national security, public interest or others’ lawful rights (Art. 6(1))",
+       "producing or spreading fake news information (Art. 6(2))",
+       "deleting, altering or hiding deep synthesis labels (Art. 18)"
+      ]
+     },
+     "translation": "Deep synthesis service providers and users must not use deep synthesis services to produce, copy, publish or disseminate fake news information.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "partial",
+     "articles": "Article 15(2); Articles 19, 20",
+     "quote": "（一）生成或者编辑人脸、人声等生物识别信息的；",
+     "note": "The text does not define “high-risk”. Heavier duties attach to (a) tools that generate or edit biometric information such as faces and voices, or special objects and scenes that may involve national security or public interest (security assessment, Article 15) and (b) providers with public opinion attributes or social mobilisation capacity.",
+     "structured": {
+      "term": "not named; biometric generation or editing tools; providers with public opinion attributes or social mobilisation capacity"
+     },
+     "translation": "(1) generating or editing biometric information such as faces and voices;",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "partial",
+     "articles": "Article 7; Article 15(1)",
+     "quote": "深度合成服务提供者应当落实信息安全主体责任，建立健全用户注册、算法机制机理审核、科技伦理审查、信息发布审核、数据安全、个人信息保护、反电信网络诈骗、应急处置等管理制度，具有安全可控的技术保障措施。",
+     "note": "Management systems for information security (and periodic review of algorithm mechanisms under Article 15(1)); the text does not frame them as identifying, assessing and reducing risks.",
+     "translation": "Deep synthesis service providers shall bear primary responsibility for information security and establish and improve management systems for user registration, review of algorithm mechanisms, science and technology ethics review, review of published information, data security, personal information protection, countering telecom and online fraud, and emergency response, with safe and controllable technical safeguards.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No assessment of effects on individuals or rights found. Security assessments are coded under conformity assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "present",
+     "articles": "Article 14(1)",
+     "quote": "深度合成服务提供者和技术支持者应当加强训练数据管理，采取必要措施保障训练数据安全；训练数据包含个人信息的，应当遵守个人信息保护的有关规定。",
+     "note": "Where biometric editing is offered, users must be prompted to inform the person concerned and obtain separate consent (Article 14(2)).",
+     "translation": "Providers and technical supporters shall strengthen the management of training data and take necessary measures to keep training data secure; where training data contains personal information, the rules on personal information protection shall be followed.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "articles": "Article 17(1)(1)",
+     "quote": "（一）智能对话、智能写作等模拟自然人进行文本的生成或者编辑服务；",
+     "note": "No separate duty to tell a person they are talking to a machine. The effect is reached through labelling: output of services that simulate a natural person, such as intelligent dialogue, must carry a conspicuous label alerting the public (Article 17).",
+     "translation": "(1) services that generate or edit text simulating a natural person, such as intelligent dialogue and intelligent writing;",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "present",
+     "articles": "Articles 16, 17",
+     "quote": "深度合成服务提供者对使用其服务生成或者编辑的信息内容，应当采取技术措施添加不影响用户使用的标识，并依照法律、行政法规和国家有关规定保存日志信息。",
+     "note": "Two layers: a technical mark on all generated or edited content (Article 16) and a conspicuous label where the public might be confused or misled (Article 17).",
+     "translation": "Providers shall use technical measures to add a mark that does not affect use to content generated or edited with their services, and keep log information as required by laws, administrative regulations and state rules.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No human oversight duty. Article 10 requires review of users’ input data and synthesis results “by technical or manual means”, which leaves the choice open.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "present",
+     "articles": "Articles 7, 14(1)",
+     "quote": "具有安全可控的技术保障措施",
+     "note": "Security only: safe and controllable technical safeguards and security of training data. No accuracy or robustness requirement found.",
+     "translation": "have safe and controllable technical safeguards",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Articles 10(2), 16",
+     "quote": "记录并留存相关网络日志",
+     "note": "Log retention under Articles 10 and 16; records of handling of unlawful information must be kept (Articles 10(3), 11). No technical documentation duty.",
+     "translation": "record and retain the relevant network logs",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "present",
+     "articles": "Articles 15(2), 20",
+     "quote": "应当依法自行或者委托专业机构开展安全评估",
+     "note": "A security assessment, carried out by the provider or a professional body, for tools that generate or edit biometric or sensitive content, and for new products, applications or functions with public opinion attributes or social mobilisation capacity. Not a conformity assessment in the product-safety sense.",
+     "translation": "shall, in accordance with law, carry out a security assessment themselves or entrust a professional institution to do so",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "present",
+     "articles": "Article 19",
+     "quote": "完成备案的深度合成服务提供者和技术支持者应当在其对外提供服务的网站、应用程序等的显著位置标明其备案编号并提供公示信息链接。",
+     "note": "Filing (备案) under the Algorithmic Recommendation Provisions; applies to providers with public opinion attributes or social mobilisation capacity, and to technical supporters by reference.",
+     "translation": "Providers and technical supporters that have completed filing shall show their filing number and a link to the published information in a prominent place on their websites and applications.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Article 15(1)",
+     "quote": "深度合成服务提供者和技术支持者应当加强技术管理，定期审核、评估、验证生成合成类算法机制机理。",
+     "translation": "Providers and technical supporters shall strengthen technical management and regularly review, assess and verify the mechanisms of their generative and synthetic algorithms.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "partial",
+     "articles": "Articles 10(3), 11",
+     "quote": "及时向网信部门和有关主管部门报告",
+     "note": "Reports concern unlawful or harmful information and false information found on the service, not safety incidents or malfunctions.",
+     "translation": "promptly report to the cyberspace administration and the competent departments",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a domestic representative found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "partial",
+     "articles": "Articles 14, 15",
+     "quote": "深度合成服务提供者和技术支持者提供具有以下功能的模型、模板等工具的",
+     "note": "The text has no notion of a general-purpose model. It regulates generative (“deep synthesis”) technology as such and reaches “technical supporters” who supply models and templates (training data management, algorithm review, security assessment).",
+     "translation": "where providers and technical supporters supply tools such as models and templates with the following functions",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "absent",
+     "note": "No quantitative threshold (compute, users, revenue) found. The extra duties turn on a qualitative criterion (public opinion attributes or social mobilisation capacity).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "No individual right to an explanation found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Article 12",
+     "quote": "深度合成服务提供者应当设置便捷的用户申诉和公众投诉、举报入口，公布处理流程和反馈时限，及时受理、处理和反馈处理结果。",
+     "note": "A duty on providers; the text sets no separate complaint route to the authorities.",
+     "translation": "Providers shall set up convenient channels for user appeals and for public complaints and reports, publish the handling process and time limits for a reply, and accept, handle and report back promptly.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Article 12",
+     "quote": "用户申诉",
+     "note": "User appeals to the provider only. No compensation rule or right of action is stated; liability follows other laws (Article 22).",
+     "structured": {
+      "private_right_of_action": "not stated"
+     },
+     "translation": "user appeals",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Articles 3, 21",
+     "quote": "国家网信部门负责统筹协调全国深度合成服务的治理和相关监督管理工作。国务院电信主管部门、公安部门依据各自职责负责深度合成服务的监督管理工作。",
+     "structured": {
+      "authority": "Cyberspace Administration of China, with the telecommunications and public security authorities"
+     },
+     "translation": "The national cyberspace administration is responsible for overall coordination of the governance and supervision of deep synthesis services nationwide. The telecommunications authority of the State Council and the public security authorities supervise within their respective duties.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "partial",
+     "articles": "Article 22",
+     "quote": "深度合成服务提供者和技术支持者违反本规定的，依照有关法律、行政法规的规定处罚；造成严重后果的，依法从重处罚。",
+     "note": "No amounts stated; penalties follow other laws and administrative regulations by cross-reference. Authorities may order suspension of services where there is a significant information security risk (Article 21).",
+     "structured": {
+      "max_amount": null,
+      "currency": "CNY",
+      "basis": "not stated in the coded text (set by other laws)",
+      "type": "by cross-reference"
+     },
+     "translation": "Providers and technical supporters that violate these Provisions shall be punished under the relevant laws and administrative regulations; where serious consequences result, the punishment shall be heavier in accordance with law.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "No regulatory sandbox found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Article 25",
+     "quote": "本规定自2023年1月10日起施行。",
+     "structured": {
+      "date": "2023-01-10"
+     },
+     "translation": "These Provisions take effect on 10 January 2023.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No staged dates found; one date for the whole text.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "cn-algorithm-recommendation",
+    "record_id_prefix": "bdffe31f",
+    "record_key": "provisions-on-the-administration-of-algorithmic-recommendation-in-internet-infor-cn",
+    "short": "China Algorithmic Recommendation Provisions",
+    "jurisdiction": "China",
+    "text_version": "互联网信息服务算法推荐管理规定, as promulgated (Order No. 9 of the Cyberspace Administration of China, the Ministry of Industry and Information Technology, the Ministry of Public Security and the State Administration for Market Regulation), in force since 1 March 2022. Later amendments were not searched beyond the official page.",
+    "language": "zh",
+    "language_note": "Coded from the official Chinese text. No official English translation was found; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+    "source_note": "Cyberspace Administration of China, official publication page, read on 1 December 2026. Amendment check, 1 December 2026: the official page shows the text as promulgated with no amendment or repeal notice; the national register of rules was not searched.",
+    "text_style": "cn",
+    "texts": [
+     "cn-algo.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Article 2(2)",
+     "quote": "前款所称应用算法推荐技术，是指利用生成合成类、个性化推送类、排序精选类、检索过滤类、调度决策类等算法技术向用户提供信息。",
+     "note": "The regulated technology is “algorithmic recommendation technology”; the text does not define artificial intelligence.",
+     "structured": {
+      "term": "算法推荐技术 (algorithmic recommendation technology)"
+     },
+     "translation": "The use of algorithmic recommendation technology referred to in the preceding paragraph means providing information to users by means of algorithm technologies such as generation and synthesis, personalised push, ranking and selection, search and filtering, and scheduling and decision-making.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Article 2(1)",
+     "quote": "在中华人民共和国境内应用算法推荐技术提供互联网信息服务（以下简称算法推荐服务），适用本规定。",
+     "note": "Applies to services provided within the territory; reach to providers abroad is not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "translation": "These Provisions apply to the use of algorithmic recommendation technology to provide internet information services (algorithmic recommendation services) within the territory of the People’s Republic of China.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No military or national-security exclusion found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No research exemption found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source technology found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "partial",
+     "articles": "Article 23",
+     "quote": "建立算法分级分类安全管理制度",
+     "note": "The text orders a graded and categorised security management system and lists the criteria (public opinion attributes or social mobilisation capacity, content category, number of users, importance of the data, degree of intervention in user behaviour). It does not itself define the grades.",
+     "translation": "establish a graded and categorised security management system for algorithms",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Articles 8, 14, 15, 18(2), 21",
+     "quote": "不得设置诱导用户沉迷、过度消费等违反法律法规或者违背伦理道德的算法模型",
+     "structured": {
+      "practices": [
+       "algorithm models that induce addiction or excessive consumption (Art. 8)",
+       "fake accounts, fake likes, comments and shares; manipulating rankings, search results or trending lists (Art. 14)",
+       "unreasonable restriction of other providers; monopoly and unfair competition (Art. 15)",
+       "pushing harmful information to minors or inducing minors’ internet addiction (Art. 18)",
+       "unreasonable differential treatment in prices and other transaction terms based on consumer characteristics (Art. 21)"
+      ]
+     },
+     "translation": "must not set up algorithm models that induce users to become addicted or to consume excessively, or that otherwise violate laws and regulations or run against ethics and morals",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "partial",
+     "articles": "Articles 24, 27",
+     "quote": "具有舆论属性或者社会动员能力的算法推荐服务提供者应当按照国家有关规定开展安全评估。",
+     "note": "The text does not define “high-risk”. Providers “with public opinion attributes or social mobilisation capacity” carry extra duties (filing, security assessment).",
+     "structured": {
+      "term": "not named; providers with public opinion attributes or social mobilisation capacity"
+     },
+     "translation": "Algorithmic recommendation service providers with public opinion attributes or social mobilisation capacity shall carry out a security assessment in accordance with the relevant state rules.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "partial",
+     "articles": "Article 7; Article 8",
+     "quote": "算法推荐服务提供者应当落实算法安全主体责任，建立健全算法机制机理审核、科技伦理审查、用户注册、信息发布审核、数据安全和个人信息保护、反电信网络诈骗、安全评估监测、安全事件应急处置等管理制度和技术措施",
+     "note": "Management systems and technical measures for algorithm security, including security assessment and monitoring and emergency response (and periodic review under Article 8); the text does not frame them as identifying, assessing and reducing risks.",
+     "translation": "Providers shall bear primary responsibility for algorithm security and establish and improve management systems and technical measures for review of algorithm mechanisms, science and technology ethics review, user registration, review of published information, data security and personal information protection, countering telecom and online fraud, security assessment and monitoring, and emergency response to security incidents",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No assessment of effects on individuals or rights found. The algorithm self-assessment report filed under Article 24 and the security assessment under Article 27 are coded under registration and conformity assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "partial",
+     "articles": "Article 10; Article 7",
+     "quote": "算法推荐服务提供者应当加强用户模型和用户标签管理",
+     "note": "Covers user models and user tags, and data security systems under Article 7. No requirement on training data.",
+     "translation": "Providers shall strengthen the management of user models and user tags",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Article 16",
+     "quote": "算法推荐服务提供者应当以显著方式告知用户其提供算法推荐服务的情况，并以适当方式公示算法推荐服务的基本原理、目的意图和主要运行机制等。",
+     "translation": "Providers shall inform users in a conspicuous way that they provide algorithmic recommendation services, and publish in an appropriate way the basic principles, purposes and main operating mechanisms of the service.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "present",
+     "articles": "Article 9(1)",
+     "quote": "发现未作显著标识的算法生成合成信息的，应当作出显著标识后，方可继续传输。",
+     "note": "A duty to label unlabelled algorithm-generated synthetic information before it is transmitted further. Detailed labelling rules sit in other instruments.",
+     "translation": "Where algorithm-generated synthetic information without a conspicuous label is found, it may be transmitted further only after a conspicuous label has been added.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "present",
+     "articles": "Article 11",
+     "quote": "建立完善人工干预和用户自主选择机制",
+     "note": "Manual intervention mechanisms for the pages and key positions of the service (home page, trending lists, selections, pop-ups).",
+     "translation": "establish and improve mechanisms for manual intervention and for users’ own choice",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Article 7",
+     "quote": "落实算法安全主体责任",
+     "note": "Security is required as an organisational responsibility (algorithm security responsibility, security assessment and monitoring, emergency response), without a stated technical requirement for the algorithm itself. No accuracy or robustness requirement found.",
+     "translation": "bear primary responsibility for algorithm security",
+     "second_pass": "changed"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Article 28(2)",
+     "quote": "算法推荐服务提供者应当依法留存网络日志",
+     "note": "Log retention. Records of handling unlawful information must also be kept (Article 9(2)). No technical documentation duty apart from the filing.",
+     "translation": "Providers shall retain network logs in accordance with law",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "Article 27; Article 28(1)",
+     "quote": "具有舆论属性或者社会动员能力的算法推荐服务提供者应当按照国家有关规定开展安全评估。",
+     "note": "A security assessment for one group of providers only (public opinion attributes or social mobilisation capacity), imposed by reference to other state rules and with no requirement that it come before the service starts (filing under Article 24 is within ten working days after the start). The authorities also carry out security assessments (Article 28).",
+     "translation": "Providers with public opinion attributes or social mobilisation capacity shall carry out a security assessment in accordance with the relevant state rules.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "present",
+     "articles": "Articles 24–26",
+     "quote": "应当在提供服务之日起十个工作日内通过互联网信息服务算法备案系统填报服务提供者的名称、服务形式、应用领域、算法类型、算法自评估报告、拟公示内容等信息，履行备案手续。",
+     "note": "Applies to providers with public opinion attributes or social mobilisation capacity. The filing number must be displayed (Article 26).",
+     "structured": {
+      "deadline": "within ten working days of starting to provide the service"
+     },
+     "translation": "shall, within ten working days of starting to provide the service, file through the internet information service algorithm filing system the provider’s name, form of service, field of application, type of algorithm, algorithm self-assessment report, content to be published and other information.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Article 8",
+     "quote": "算法推荐服务提供者应当定期审核、评估、验证算法机制机理、模型、数据和应用结果等",
+     "translation": "Providers shall regularly review, assess and verify algorithm mechanisms, models, data and application results",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "partial",
+     "articles": "Article 9(2)",
+     "quote": "发现违法信息的，应当立即停止传输，采取消除等处置措施，防止信息扩散，保存有关记录，并向网信部门和有关部门报告。",
+     "note": "Reports concern unlawful information found on the service, not safety incidents or malfunctions.",
+     "translation": "Where unlawful information is found, transmission shall stop at once, measures such as removal shall be taken to stop it spreading, records shall be kept, and a report shall be made to the cyberspace administration and the relevant departments.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a domestic representative found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations specific to general-purpose or foundation models. “Generation and synthesis” algorithms are one of the five algorithm types listed in Article 2.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The text has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "present",
+     "articles": "Article 17(3)",
+     "quote": "算法推荐服务提供者应用算法对用户权益造成重大影响的，应当依法予以说明并承担相应责任。",
+     "note": "A duty on the provider to explain; the text does not describe a request procedure.",
+     "translation": "Where a provider’s use of algorithms has a major impact on users’ rights and interests, the provider shall give an explanation in accordance with law and bear the corresponding responsibility.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Articles 22, 30",
+     "quote": "任何组织和个人发现违反本规定行为的，可以向网信部门和有关部门投诉、举报。",
+     "note": "Both routes: complaints to the authorities (Article 30) and a duty on providers to run convenient channels for user appeals and public complaints (Article 22).",
+     "translation": "Any organisation or individual that finds a violation of these Provisions may complain or report to the cyberspace administration and the relevant departments.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Articles 17, 22",
+     "quote": "算法推荐服务提供者应当向用户提供不针对其个人特征的选项，或者向用户提供便捷的关闭算法推荐服务的选项。",
+     "note": "Users may switch off personalised recommendation, select or delete user tags, and appeal to the provider. No compensation rule or right of action is stated.",
+     "structured": {
+      "private_right_of_action": "not stated"
+     },
+     "translation": "Providers shall offer users options not based on their personal characteristics, or a convenient option to switch off the algorithmic recommendation service.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Article 3",
+     "quote": "国家网信部门负责统筹协调全国算法推荐服务治理和相关监督管理工作。国务院电信、公安、市场监管等有关部门依据各自职责负责算法推荐服务监督管理工作。",
+     "structured": {
+      "authority": "Cyberspace Administration of China, with the telecommunications, public security and market regulation authorities"
+     },
+     "translation": "The national cyberspace administration is responsible for overall coordination of the governance and supervision of algorithmic recommendation services nationwide. The telecommunications, public security, market regulation and other departments of the State Council supervise within their respective duties.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Articles 31–33",
+     "quote": "拒不改正或者情节严重的，责令暂停信息更新，并处一万元以上十万元以下罚款。",
+     "note": "Applies where laws and administrative regulations have no rule of their own: first a warning, public criticism and an order to correct within a time limit; then suspension of information updates and the fine quoted.",
+     "structured": {
+      "min_amount": 10000,
+      "max_amount": 100000,
+      "currency": "CNY",
+      "basis": "where correction is refused or circumstances are serious",
+      "type": "administrative fine"
+     },
+     "translation": "Where correction is refused or the circumstances are serious, suspension of information updates shall be ordered, together with a fine of not less than 10,000 yuan and not more than 100,000 yuan.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "No regulatory sandbox found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Article 35",
+     "quote": "本规定自2022年3月1日起施行。",
+     "structured": {
+      "date": "2022-03-01"
+     },
+     "translation": "These Provisions take effect on 1 March 2022.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No staged dates found; one date for the whole text.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-ca-sb53",
+    "record_id_prefix": "633f3283",
+    "record_key": "transparency-in-frontier-artificial-intelligence-act-sb-53-us",
+    "short": "California SB 53",
+    "jurisdiction": "United States — California",
+    "text_version": "Chaptered bill: Statutes of 2025, Chapter 138 (approved and filed 29 September 2025). California Code history notes checked on 1 December 2026 (Business and Professions Code §§ 22757.10–22757.16: \"Added by Stats. 2025, Ch. 138\"; no later amendment listed).",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+    "source_note": "Text taken from the California Legislature’s official bulk data (downloads.leginfo.legislature.ca.gov, pubinfo_2025.zip, BILL_VERSION_TBL 20250SB5390CHP and LAW_SECTION_TBL), because the bill page blocks automated readers. The link opens the same chaptered text. Amendment check, 1 December 2026: the official bulk data of 29 November 2026 shows Business and Professions Code §§ 22757.10–22757.16 only as added by Stats. 2025, ch. 138; the two 2026 chaptered AI bills read (SB 1159, AB 1405) do not amend those sections.",
+    "text_style": "us-ca",
+    "texts": [
+     "ca-sb53.txt",
+     "ca-law.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.11(b); see also (f), (i)",
+     "quote": "“Artificial intelligence model” means an engineered or machine-based system that varies in its level of autonomy and that can, for explicit or implicit objectives, infer from the input it receives how to generate outputs that can influence physical or virtual environments.",
+     "note": "The Act defines “artificial intelligence model”, “foundation model” and “frontier model”; it does not define “AI system”.",
+     "structured": {
+      "term": "artificial intelligence model"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "No clause states where the chapter applies or whether it reaches developers outside California. “Frontier developer” is defined by training compute, not by place. Sec. 5(f) (pre-emption of local rules) is not a territorial scope clause.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "partial",
+     "articles": "Sec. 5(d) of the Act; Bus. & Prof. Code § 22757.11(c)(2)(B)",
+     "quote": "This act shall not apply to the extent that it strictly conflicts with the terms of a contract between a federal government entity and a frontier developer.",
+     "note": "No general military or national-security exclusion. Two narrower carve-outs: conflicting federal contracts (quoted) and “lawful activity of the federal government”, which is left out of “catastrophic risk”.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 22757.11(e)(2)",
+     "quote": "“Deploy” does not include making a frontier model available to a third party for the primary purpose of developing or evaluating the frontier model.",
+     "note": "Not an exemption for research as such: the duties tied to deployment (transparency report) do not attach when a model is shared mainly for development or evaluation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source or openly released models found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "The Act does not sort AI into risk classes. It distinguishes two kinds of developer (“frontier developer” and “large frontier developer”); that distinction is coded under the threshold provision.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No AI use or practice is banned. § 22757.12(e) forbids materially false or misleading statements about catastrophic risk, which is a rule on statements, not on AI practices.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No list of high-risk uses or sectors. The Act is built on “catastrophic risk” from frontier models (§ 22757.11(c)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.12(a), (b)",
+     "quote": "A large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its internet website a frontier AI framework",
+     "note": "Applies to large frontier developers only and to catastrophic risk only. The framework must cover thresholds, mitigations, third-party assessment, incident response and internal governance; reviewed at least once per year.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No assessment of effects on individuals or rights is required. Assessments of catastrophic risk (§ 22757.12(a)(2), (c)(2)) are coded under risk management.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No requirement on training or input data found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "No duty to tell a person that they are dealing with AI. The public “transparency report” is coded under documentation and under general-purpose models.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No labelling or watermarking duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No duty of human oversight. The phrase “no meaningful human oversight” appears only inside the definition of catastrophic risk.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 22757.12(a)(7)",
+     "quote": "Cybersecurity practices to secure unreleased model weights from unauthorized modification or transfer by internal or external parties.",
+     "note": "A large frontier developer must describe these practices in its framework and comply with the framework; the Act sets no accuracy, robustness or security standard of its own.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.12(c)(1), (f)(2)",
+     "quote": "a frontier developer shall clearly and conspicuously publish on its internet website a transparency report containing all of the following:",
+     "note": "Published before or with deployment of a new or substantially modified frontier model. Redacted information must be retained unredacted for five years (§ 22757.12(f)(2)). No logging duty.",
+     "structured": {
+      "retention": [
+       "unredacted information behind redactions in published documents: five years (§ 22757.12(f)(2))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "No pre-deployment check, certification or third-party assessment is required. The framework must describe how third parties are used (§ 22757.12(a)(5)); it does not require their use.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration or filing of models or developers found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No duty to monitor a deployed model. Nearby provisions: yearly review of the framework (§ 22757.12(b)(1)) and identifying and responding to critical safety incidents (§ 22757.12(a)(8)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.13(c)(1), (2)",
+     "quote": "frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the Office of Emergency Services within 15 days of discovering the critical safety incident.",
+     "note": "Within 24 hours to an appropriate authority where there is an imminent risk of death or serious physical injury (§ 22757.13(c)(2)).",
+     "structured": {
+      "deadline": "15 days; 24 hours where there is an imminent risk of death or serious physical injury",
+      "recipient": "Office of Emergency Services"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a representative or agent in the state found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.12(c)(2); see § 22757.11(f), (i)",
+     "quote": "a large frontier developer shall include in the transparency report required by paragraph (1) summaries of all of the following:",
+     "note": "The whole chapter is addressed to developers of frontier models, defined as foundation models above a compute threshold: framework, transparency report, internal-use risk summaries to the Office of Emergency Services, incident reports, whistleblower protections.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.11(i)(1), (j)",
+     "quote": "“Frontier model” means a foundation model that was trained using a quantity of computing power greater than 10^26 integer or floating-point operations.",
+     "note": "A second threshold defines a “large frontier developer”: annual gross revenues, with affiliates, above $500,000,000 in the preceding calendar year (§ 22757.11(j)). The Department of Technology reviews the definitions yearly from 1 January 2027 (§ 22757.14).",
+     "structured": {
+      "compute": "> 10^26 integer or floating-point operations (training, including later fine-tuning)",
+      "revenue": "> USD 500,000,000 annual gross revenues (large frontier developer)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "No individual right to an explanation or to information about a decision found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 22757.13(a)",
+     "quote": "The Office of Emergency Services shall establish a mechanism to be used by a frontier developer or a member of the public to report a critical safety incident",
+     "note": "A reporting route for critical safety incidents, open to the public, rather than a complaint procedure about violations. Covered employees may also report to the Attorney General (Labor Code § 1107.1).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Labor Code § 1107.1(f), (h)",
+     "quote": "The court is authorized to award reasonable attorney’s fees to a plaintiff who brings a successful action for a violation of this section.",
+     "note": "Remedies exist only for covered employees (whistleblower protection: civil action, injunctive relief). No remedy for members of the public; civil penalties are recovered only by the Attorney General (§ 22757.15(b)).",
+     "structured": {
+      "private_right_of_action": "covered employees only (retaliation)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.15(b)",
+     "quote": "A civil penalty described in this section shall be recovered in a civil action brought only by the Attorney General.",
+     "note": "The Office of Emergency Services receives incident reports and risk summaries but has no penalty power under the chapter.",
+     "structured": {
+      "authority": "Attorney General of California"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 22757.15(a)",
+     "quote": "in an amount dependent upon the severity of the violation that does not exceed one million dollars ($1,000,000) per violation.",
+     "note": "Civil penalty; applies to large frontier developers.",
+     "structured": {
+      "max_amount": 1000000,
+      "currency": "USD",
+      "basis": "per violation",
+      "type": "civil penalty"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "No regulatory sandbox. Government Code § 11546.8 plans a public computing cluster (“CalCompute”), which is not a sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "California Code history note to Bus. & Prof. Code §§ 22757.10–22757.16",
+     "quote": "Effective January 1, 2026.",
+     "note": "The bill itself has no effective-date clause. The date is the one printed in the official California Code history note (“Added by Stats. 2025, Ch. 138, Sec. 2. (SB 53) Effective January 1, 2026.”).",
+     "structured": {
+      "date": "2026-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "partial",
+     "articles": "Government Code § 11546.8(k)",
+     "quote": "This section shall become operative only upon an appropriation in a budget act, or other measure, for the purposes of this section.",
+     "note": "No staged dates for developers’ duties. One section (CalCompute) becomes operative only upon appropriation; the first yearly reports by state bodies are due from 1 January 2027 (§§ 22757.13(g), 22757.14).",
+     "structured": {
+      "dates": [
+       {
+        "what": "Government Code § 11546.8 (CalCompute)",
+        "date": "upon appropriation"
+       },
+       {
+        "what": "First yearly reports by the Office of Emergency Services, Department of Technology and Attorney General",
+        "date": "2027-01-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-co-sb26-189",
+    "record_id_prefix": "2f3a3798",
+    "record_key": "colorado-sb-26-189-automated-decision-making-technology-law-replacing-the-colora-us",
+    "short": "Colorado SB 26-189",
+    "jurisdiction": "United States — Colorado",
+    "text_version": "Session Laws of Colorado 2026, Chapter 131 (Senate Bill 26-189, approved 14 May 2026), which repeals and re-enacts Part 17 of Article 1 of Title 6, Colorado Revised Statutes. Takes effect 1 January 2027: not yet in force on the coding date.",
+    "language": "en",
+    "language_note": "English (official). The session law prints new text in capitals; quotations are given in ordinary case, wording unchanged.",
+    "source_url": "https://leg.colorado.gov/bills/sb26-189",
+    "source_note": "Colorado General Assembly bill page; text coded from the Session Laws PDF linked there (Chapter 131). The earlier Colorado AI Act (SB 24-205) is not coded: this Act repealed and re-enacted its provisions before they applied. Amendment check, 1 December 2026: the session list of the General Assembly shows no 2026 extraordinary session after the Act; later bills amending Part 17 were not otherwise searched.",
+    "text_style": "us-co",
+    "texts": [
+     "co-clean.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1701(2)(a)",
+     "quote": "\"Automated decision-making technology\" or \"ADMT\" means a technology that processes personal data and uses computation to generate output, including predictions, recommendations, classifications, rankings, scores, or other information that is used to make, guide, or assist a decision, judgment, or determination concerning an individual.",
+     "note": "The regulated technology is “automated decision-making technology”, not “artificial intelligence”; the Act does not define AI. § 6-1-1701(2)(b) lists excluded technologies.",
+     "structured": {
+      "term": "automated decision-making technology (ADMT)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1701(4)(b), (7), (8)(a)",
+     "quote": "\"Deployer\" means a person doing business in Colorado that deploys a covered ADMT.",
+     "note": "Scope is set through the definitions (developer and deployer “doing business in Colorado”; consumers who are Colorado residents or whose opportunity in Colorado is evaluated), not by a separate scope clause. Reach beyond the state is not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No military, defence or national-security exclusion found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1701(8)(b)(I)(A); § 6-1-1708(4)",
+     "quote": "Solely for research purposes and the ADMT is not used in a consequential decision in the research",
+     "note": "A person who develops and uses an ADMT only for research is not a “developer”. Research and development by pharmaceutical or medical device manufacturers under FDA oversight is also excluded (§ 6-1-1708(4)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source technology found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "One regulated class only (“covered ADMT”, used to materially influence a consequential decision); no graded tiers.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No use or practice is banned by the Act. Liability for discrimination stays with existing anti-discrimination law (§ 6-1-1707).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+     "quote": "\"Covered ADMT\" means automated decision-making technology that is used to materially influence a consequential decision.",
+     "note": "Consequential decisions are tied to seven “covered domains” (§ 6-1-1701(6)): education, employment, residential real estate, financial or lending services, insurance, health-care services, essential government services and public benefits. The Act does not use the words “high-risk”.",
+     "structured": {
+      "term": "covered ADMT / consequential decision",
+      "areas": [
+       "education",
+       "employment",
+       "residential real estate",
+       "financial or lending services",
+       "insurance",
+       "health-care services",
+       "essential government services and public benefits"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "No risk management programme or policy is required in the re-enacted Part 17.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No impact assessment is required in the re-enacted Part 17.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No requirement on the quality or management of training or input data. Developers must describe the categories of training data to deployers (§ 6-1-1702(1)(b)), coded under documentation; consumers may ask for correction of personal data (§ 6-1-1705), coded under redress.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1704(1), (2)",
+     "quote": "Prior to a deployer using a covered ADMT to materially influence a consequential decision, the deployer shall provide a clear and conspicuous notice to a consumer that the deployer used or will use a covered ADMT in a consequential decision affecting the consumer",
+     "note": "May be met by a prominent public notice at points of consumer interaction (§ 6-1-1704(2)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No labelling or watermarking duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No duty to design for, or to exercise, human oversight. Developers must give deployers instructions for meaningful human review (§ 6-1-1702(1)(d)), which is a documentation duty and is coded there; human review of an individual decision on request (§ 6-1-1705) is coded under redress.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "No accuracy, robustness or cybersecurity requirement found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1702(1), (4); § 6-1-1703",
+     "quote": "A deployer shall retain, for not less than three years after the date of a consequential decision or for a longer period if required by applicable state or federal law, records reasonably necessary to demonstrate compliance with this part 17.",
+     "note": "Developers must give each deployer documentation (intended uses, categories of training data, known limitations, instructions) and keep records for not less than three years (§ 6-1-1702).",
+     "structured": {
+      "retention": [
+       "records needed to show compliance: not less than three years (developers, § 6-1-1702(4); deployers, § 6-1-1703)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "No pre-deployment assessment or certification found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration or filing duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No monitoring duty. Developers must tell deployers about material updates and changes within a reasonable time (§ 6-1-1702(2)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No duty to report incidents to an authority found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a representative in the state found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations specific to general-purpose or foundation models. Foundation models and large language models are mentioned only in exclusions from definitions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The Act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1704(3)",
+     "quote": "A plain language description of the consequential decision and the role the covered ADMT played in the consequential decision",
+     "note": "Owed within thirty days after a consequential decision that results in an adverse outcome, with a process to request more information. The attorney general is to adopt rules on these disclosures on or before 1 January 2027.",
+     "structured": {
+      "deadline": "within thirty days after the decision"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "No complaint route to an authority, and no duty on deployers to run a complaints procedure, is set out in Part 17.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1705(1)(a); § 6-1-1709(1)",
+     "quote": "An opportunity for meaningful human review and reconsideration of the consequential decision, to the extent commercially reasonable.",
+     "note": "Also instructions for requesting and correcting personal data used in the decision. The Act states that it creates no new private right of action; existing rights and remedies are kept (§ 6-1-1706(4), § 6-1-1709).",
+     "structured": {
+      "private_right_of_action": "none created (“Nothing in this part 17 creates a new private right of action”)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "C.R.S. § 6-1-1706(1)",
+     "quote": "The attorney general shall enforce this part 17 through the \"Colorado Consumer Protection Act\", this article 1.",
+     "note": "Until 1 January 2030 a notice of violation and a sixty-day cure period come first where the attorney general considers a cure possible (§ 6-1-1706(3)).",
+     "structured": {
+      "authority": "Attorney General of Colorado"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "partial",
+     "articles": "C.R.S. § 6-1-1706(2)(a)",
+     "quote": "A violation of this part 17 is a deceptive trade practice and is subject to the provisions of the \"Colorado Consumer Protection Act\", this article 1.",
+     "note": "The Act states no amount. Penalties follow from the Colorado Consumer Protection Act by cross-reference; that Act was not coded here.",
+     "structured": {
+      "max_amount": null,
+      "currency": "USD",
+      "basis": "not stated in the coded text (set by the Colorado Consumer Protection Act)",
+      "type": "civil penalties by cross-reference"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "No regulatory sandbox found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 5(1) of the Act",
+     "quote": "Except as otherwise provided in subsection (2) of this section, this act takes effect January 1, 2027.",
+     "note": "Not yet in force on the coding date.",
+     "structured": {
+      "date": "2027-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Section 5(2), (3) of the Act; C.R.S. § 6-1-1706(3)(f)",
+     "quote": "This act applies to consequential decisions made on or after January 1, 2027.",
+     "note": "Rule-making provisions took effect upon passage (approved 14 May 2026). The cure-period subsection is repealed on 1 January 2030.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Rule-making provisions (§§ 6-1-1704(4), 6-1-1705(3), 6-1-1706(6))",
+        "date": "2026-05-14"
+       },
+       {
+        "what": "Attorney general’s rules on post-adverse outcome disclosures and consumer rights",
+        "date": "2027-01-01"
+       },
+       {
+        "what": "Applies to consequential decisions made on or after",
+        "date": "2027-01-01"
+       },
+       {
+        "what": "Cure-period subsection (§ 6-1-1706(3)) repealed",
+        "date": "2030-01-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-tx-hb149",
+    "record_id_prefix": "d7574c15",
+    "record_key": "texas-responsible-artificial-intelligence-governance-act-traiga-hb-149-us",
+    "short": "Texas TRAIGA (HB 149)",
+    "jurisdiction": "United States — Texas",
+    "text_version": "Enrolled bill H.B. No. 149, 89th Legislature, Regular Session (2025), as finally passed.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+    "source_note": "Texas Legislature Online, enrolled version (HTML; the same text as the PDF linked in the Law & Standards record). Section numbers are those of the Business & Commerce Code as added by the Act. Amendment check, 1 December 2026: not completed. The official statutes site could not be read by program; the next regular session of the Legislature begins in January 2027, and no special-session act was searched.",
+    "text_style": "us-tx",
+    "texts": [
+     "tx-flat.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Bus. & Com. Code § 551.001(1)",
+     "quote": "\"Artificial intelligence system\" means any machine-based system that, for any explicit or implicit objective, infers from the inputs the system receives how to generate outputs, including content, decisions, predictions, or recommendations, that can influence physical or virtual environments.",
+     "structured": {
+      "term": "artificial intelligence system"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Bus. & Com. Code § 551.002",
+     "quote": "This subtitle applies only to a person who: (1) promotes, advertises, or conducts business in this state; (2) produces a product or service used by residents of this state; or (3) develops or deploys an artificial intelligence system in this state.",
+     "note": "Reaches persons outside Texas whose product or service is used by Texas residents.",
+     "structured": {
+      "extraterritorial": "yes"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No military, defence or national-security exclusion found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "partial",
+     "articles": "Bus. & Com. Code § 552.105(f)",
+     "quote": "The attorney general may not bring an action to collect a civil penalty under this section against a person for an artificial intelligence system that has not been deployed.",
+     "note": "Not a research exemption in terms: civil penalties cannot be sought for a system that has not been deployed. Testing is also possible in the sandbox programme (Chapter 553), where Subchapter B of Chapter 552 still applies.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source systems found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "The Act does not sort AI systems into risk classes.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Bus. & Com. Code §§ 552.052–552.057",
+     "quote": "A person may not develop or deploy an artificial intelligence system in a manner that intentionally aims to incite or encourage a person to: (1) commit physical self-harm, including suicide; (2) harm another person; or (3) engage in criminal activity.",
+     "note": "Six prohibitions, most of them requiring intent. Two bind governmental entities only (social scoring, § 552.053; biometric identification without consent, § 552.054).",
+     "structured": {
+      "practices": [
+       "manipulation to incite self-harm, harm to others or crime (§ 552.052)",
+       "social scoring by governmental entities (§ 552.053)",
+       "biometric identification by governmental entities without consent (§ 552.054)",
+       "sole intent to infringe constitutional rights (§ 552.055)",
+       "intent to unlawfully discriminate against a protected class (§ 552.056)",
+       "sexually explicit content, child pornography and unlawful deep fakes (§ 552.057)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk systems or consequential decisions is defined.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "partial",
+     "articles": "Bus. & Com. Code § 552.105(e)(2)(D)",
+     "quote": "if the defendant substantially complies with the most recent version of the \"Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile\" published by the National Institute of Standards and Technology or another nationally or internationally recognized risk management framework for artificial intelligence systems, an internal review process.",
+     "note": "No duty to run a risk management process. Substantial compliance with a recognised framework matters only as part of a defence to liability.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No impact assessment duty for developers or deployers. Applicants to the sandbox must include “a benefit assessment that addresses potential impacts on consumers, privacy, and public safety” (§ 553.052(b)(2)); that applies to sandbox applications only.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No requirement on training or input data. Section 2 of the Act changes the biometric identifier law (Bus. & Com. Code § 503.001) and largely exempts AI training from it; that is an exemption, not a data requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "articles": "Bus. & Com. Code § 552.051(b), (f)",
+     "quote": "A governmental agency that makes available an artificial intelligence system intended to interact with consumers shall disclose to each consumer, before or at the time of interaction, that the consumer is interacting with an artificial intelligence system.",
+     "note": "Limited to governmental agencies and, under § 552.051(f), providers of health care services or treatment. No general duty for businesses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No labelling or watermarking duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No human oversight duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "No accuracy, robustness or cybersecurity requirement for AI systems found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "No standing duty to keep documentation or logs. The attorney general may request descriptions and documentation through a civil investigative demand after a complaint (§ 552.103(b)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "No pre-market or pre-deployment assessment found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration of systems or developers. State agencies must list their AI systems in internal information-resources reviews (Government Code § 2054.0965(b)(2), as amended), which is an inventory inside government.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No monitoring duty. Post-deployment monitoring appears only as something the attorney general may ask a person to describe (§ 552.103(b)(7)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No incident reporting duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a representative in the state found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations specific to general-purpose, foundation or frontier models found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The Act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "No individual right to an explanation found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Bus. & Com. Code § 552.102",
+     "quote": "The attorney general shall create and maintain an online mechanism on the attorney general's Internet website through which a consumer may submit a complaint under this chapter to the attorney general.",
+     "note": "To be posted not later than 1 September 2026 (Section 8 of the Act).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "articles": "Bus. & Com. Code § 552.101(b)",
+     "quote": "This chapter does not provide a basis for, and is not subject to, a private right of action for a violation of this chapter or any other law.",
+     "note": "The text expressly excludes a private right of action; no appeal, review or compensation route for individuals found.",
+     "structured": {
+      "private_right_of_action": "expressly excluded"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Bus. & Com. Code §§ 552.101(a), 552.106",
+     "quote": "The attorney general has exclusive authority to enforce this chapter, except to the extent provided by Section 552.106.",
+     "note": "State licensing agencies may add sanctions against their licensees after a finding of violation and on the attorney general’s recommendation (§ 552.106).",
+     "structured": {
+      "authority": "Attorney General of Texas"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Bus. & Com. Code §§ 552.105(a), 552.106(b)",
+     "quote": "for each violation the court determines to be uncurable, not less than $80,000 and not more than $200,000",
+     "note": "Civil penalties after a 60-day cure period: $10,000–$12,000 per curable violation; $80,000–$200,000 per uncurable violation; $2,000–$40,000 per day for a continued violation. Licensing agencies: monetary penalty not to exceed $100,000.",
+     "structured": {
+      "max_amount": 200000,
+      "currency": "USD",
+      "basis": "per uncurable violation; up to USD 40,000 per day for a continued violation",
+      "type": "civil penalty"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "present",
+     "articles": "Bus. & Com. Code § 553.051(a); § 553.053",
+     "quote": "The department, in consultation with the council, shall create a regulatory sandbox program that enables a person to obtain legal protection and limited access to the market in this state to test innovative artificial intelligence systems without obtaining a license, registration, or other regulatory authorization.",
+     "note": "Run by the Department of Information Resources; testing for not more than 36 months, extendable for good cause.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 10 of the Act",
+     "quote": "This Act takes effect January 1, 2026.",
+     "structured": {
+      "date": "2026-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Section 8 of the Act",
+     "quote": "Not later than September 1, 2026, the attorney general shall post on the attorney general's Internet website the information and online mechanism required by Section 552.102",
+     "note": "One later date, for the complaint mechanism.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Attorney general’s online complaint mechanism (§ 552.102)",
+        "date": "2026-09-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-ut-aipa",
+    "record_id_prefix": "a0e3a011",
+    "record_key": "utah-artificial-intelligence-policy-act-sb-149-2024-us",
+    "short": "Utah AI Policy Act",
+    "jurisdiction": "United States — Utah",
+    "text_version": "Utah Code as currently published: Title 13, Chapter 72 (Artificial Intelligence Policy Act, as amended by Chapter 127, 2026 General Session) and Title 13, Chapter 77 (Generative Artificial Intelligence — Consumer Disclosures and Enforcement, enacted 2025, amended by Chapter 95, 2026 General Session), with the repeal date in § 63I-2-213.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://le.utah.gov/xcode/Title13/Chapter72/13-72.html",
+    "source_note": "Utah Legislature, Utah Code (current version, read on 1 December 2026). SB 149 (2024) created both the Office of AI Policy with its learning laboratory and the generative AI disclosure rules; the disclosure rules now sit in Chapter 77 (https://le.utah.gov/xcode/Title13/Chapter77/13-77.html), so both chapters are coded. Chapter 72a (mental health chatbots) is a separate 2025 law and is not coded. Amendment check, 1 December 2026: current-version markers on le.utah.gov read for chapters 72 and 77 and § 63I-2-213.",
+    "text_style": "us-ut",
+    "texts": [
+     "ut-c72.txt",
+     "ut-c77.txt",
+     "ut-63I.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Utah Code § 13-72-101(3); § 13-77-101(4)",
+     "quote": "\"Artificial intelligence\" means a machine-based system that makes predictions, recommendations, or decisions influencing real or virtual environments.",
+     "note": "Chapter 77 separately defines “generative artificial intelligence” (§ 13-77-101(4)).",
+     "structured": {
+      "term": "artificial intelligence; generative artificial intelligence"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "No clause on territorial reach found. The learning laboratory concerns AI technology used “in the state” (§ 13-72-401(1)); the disclosure duties attach to suppliers in consumer transactions and to regulated occupations without a territorial rule.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "No military, defence or national-security exclusion found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No research exemption found. Testing under relaxed rules is possible through regulatory mitigation agreements, coded under sandboxes.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment for open-source technology found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "partial",
+     "articles": "Utah Code § 13-77-101(5); § 13-77-103",
+     "quote": "\"High-risk artificial intelligence interaction\" means an interaction with generative artificial intelligence that involves:",
+     "note": "One distinction only: for regulated occupations, disclosure must be made up front when the interaction is “high-risk”; otherwise disclosure is owed on request. There is no wider scheme of risk classes.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No AI practice is banned. § 13-77-102 provides that use of generative AI is no defence to a consumer protection violation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "present",
+     "articles": "Utah Code § 13-77-101(5)",
+     "quote": "the provision of personalized recommendations, advice, or information that could reasonably be relied upon to make significant personal decisions",
+     "note": "A “high-risk artificial intelligence interaction” covers collection of sensitive personal information (health, financial, biometric data) and personalised financial, legal, medical or mental health advice; further cases may be added by division rule. It applies to interactions with generative AI only.",
+     "structured": {
+      "term": "high-risk artificial intelligence interaction",
+      "areas": [
+       "collection of health, financial or biometric data",
+       "financial advice or services",
+       "legal advice or services",
+       "medical advice or services",
+       "mental health advice or services"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "No general risk management duty. Applicants for a regulatory mitigation agreement must show “an effective plan to monitor and minimize identified risks from testing” (§ 13-72-402(1)(d)); that applies to participants only.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No impact assessment duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "No requirement on training or input data found in the two chapters coded.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Utah Code § 13-77-103(1)(a), (2)",
+     "quote": "shall disclose to the individual that the individual is interacting with generative artificial intelligence and not a human, if the individual asks or otherwise prompts the supplier about whether artificial intelligence is being used.",
+     "note": "Two duties: on a clear request in consumer transactions; and up front, without a request, for regulated occupations in a high-risk interaction (§ 13-77-103(2), (3)). A safe harbour applies where the AI itself discloses clearly at the outset and throughout (§ 13-77-104).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No duty to label or watermark AI-generated content found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No human oversight duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "No accuracy, robustness or cybersecurity requirement found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "No documentation or logging duty of general application. Regulatory mitigation agreements set reporting requirements for participants (§ 13-72-401(4)(e)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "No pre-market assessment or certification found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration or filing duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No general monitoring duty. The Office audits participants while a regulatory mitigation agreement is in effect (§ 13-72-401(6)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No incident reporting duty found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a representative in the state found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers or providers of general-purpose or generative models as such. Chapter 77 binds those who use generative AI to interact with consumers; that is coded under transparency to users.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The chapters coded have no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "No individual right to an explanation of a decision found.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "No complaint route is set out in the chapters coded. Enforcement is by the Division of Consumer Protection under Title 13, Chapter 2, which was not coded.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Utah Code § 13-77-105(5)(d); § 13-77-106",
+     "quote": "order payment of disgorged money to an individual injured by a violation of this chapter",
+     "note": "A court may order this in an action brought by the division. No private right of action is created or excluded in terms; other remedies are not displaced (§ 13-77-106).",
+     "structured": {
+      "private_right_of_action": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Utah Code § 13-77-105(2), (3)",
+     "quote": "The division shall administer and enforce this chapter in accordance with Chapter 2, Division of Consumer Protection.",
+     "note": "The attorney general advises the division and acts as its counsel. The Office of Artificial Intelligence Policy (§ 13-72-201) runs the learning laboratory and is not an enforcement body.",
+     "structured": {
+      "authority": "Utah Division of Consumer Protection"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Utah Code § 13-77-105(7)(a); § 13-77-105(4)(a), (5)(e)",
+     "quote": "A person who violates an administrative or court order issued for a violation of this chapter is subject to a civil penalty of up to $5,000 for each violation.",
+     "note": "The highest figure in the text. For a violation of the chapter itself, the division director may impose an administrative fine of up to $2,500 per violation, and a court may impose a fine of up to $2,500 per violation and order disgorgement.",
+     "structured": {
+      "max_amount": 5000,
+      "currency": "USD",
+      "basis": "per violation of an administrative or court order; USD 2,500 per violation of the chapter",
+      "type": "civil penalty; administrative fine"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "present",
+     "articles": "Utah Code § 13-72-301(1); § 13-72-401(2); § 13-72-403",
+     "quote": "The office may grant, on a temporary basis, regulatory mitigation to a participant by entering into a regulatory mitigation agreement or a joint interpretation agreement with the office and relevant agency heads or governmental entity heads.",
+     "note": "The Artificial Intelligence Learning Laboratory Program. A demonstration period may not exceed 12 months; up to two 12-month extensions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Utah Code, Title 13, Chapter 72 (effective-date line)",
+     "quote": "Effective 5/1/2024",
+     "note": "Date printed in the Utah Code for Chapter 72. The coded text itself has no effective-date clause.",
+     "structured": {
+      "date": "2024-05-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Utah Code § 63I-2-213(2); Title 13, Chapter 77 (effective-date line)",
+     "quote": "Title 13, Chapter 72, Artificial Intelligence Policy Act, is repealed July 1, 2027.",
+     "note": "Chapter 77 (disclosure and enforcement) is shown as effective 7 May 2025. Chapter 72 carries a repeal (sunset) date.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Chapter 77 (generative AI disclosures and enforcement) effective",
+        "date": "2025-05-07"
+       },
+       {
+        "what": "Chapter 72 (Office of AI Policy, learning laboratory) repealed",
+        "date": "2027-07-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  }
+ ]
+}

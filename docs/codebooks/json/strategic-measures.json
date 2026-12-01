@@ -1,0 +1,864 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "strategic-measures",
+  "title": "Strategic Measures",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../strategic-measures.md",
+  "description": "DRAFT — wording for the owner's approval. Dated public measures of states on AI: legal thresholds that trigger obligations, export controls and chip policy, and government-announced AI investments, each with the official source and its words. Shown on the AI Geopolitics observatory page; not a database of its own.",
+  "coverage": "DRAFT — Measures found in the registered official sources (the Federal Register for US export-control rules; official pages of the curated list). National strategies and agreements are in the Global AI Law & Standards Database.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "measure",
+  "id_pattern": "^GM-[0-9A-F]{8,12}$",
+  "api": "/v1/strategic-measures",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "ogm_measures",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Strategic Measures, {edition}. https://aipolicy.ai/observatories/ai-geopolitics/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (our neutral words)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary (our words, optional)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "track",
+        "title": "Track",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "threshold",
+            "export_control",
+            "investment"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "threshold",
+              "label": "Threshold in law",
+              "definition": "A number written in a law, regulation, executive order or official guidance that triggers obligations or a legal presumption."
+            },
+            {
+              "code": "export_control",
+              "label": "Export control & chip policy",
+              "definition": "An export-control rule, an entity listing affecting AI chips, a chip subsidy or industrial-policy measure."
+            },
+            {
+              "code": "investment",
+              "label": "Public AI investment",
+              "definition": "A government-announced AI investment, with its amount and currency as stated."
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Jurisdiction",
+        "type": "string",
+        "description": "ISO 3166 alpha-2 code, or EU. (schema note: ISO 3166 alpha-2, or EU)",
+        "constraints": {
+          "required": true,
+          "maxLength": 8
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "measure_type",
+        "title": "Type of measure",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "compute_threshold",
+            "other_threshold",
+            "export_rule",
+            "entity_listing",
+            "licence_policy",
+            "equipment_control",
+            "subsidy_industrial",
+            "public_investment",
+            "public_private_mobilisation"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "compute_threshold",
+              "label": "Compute threshold",
+              "definition": null
+            },
+            {
+              "code": "other_threshold",
+              "label": "Other threshold (users, revenue …)",
+              "definition": null
+            },
+            {
+              "code": "export_rule",
+              "label": "Export-control rule",
+              "definition": null
+            },
+            {
+              "code": "entity_listing",
+              "label": "Entity listing",
+              "definition": null
+            },
+            {
+              "code": "licence_policy",
+              "label": "Licensing policy",
+              "definition": null
+            },
+            {
+              "code": "equipment_control",
+              "label": "Control on chip-making equipment",
+              "definition": null
+            },
+            {
+              "code": "subsidy_industrial",
+              "label": "Chip subsidy or industrial policy",
+              "definition": null
+            },
+            {
+              "code": "public_investment",
+              "label": "Public investment",
+              "definition": null
+            },
+            {
+              "code": "public_private_mobilisation",
+              "label": "Investment to mobilise (public and private)",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "instrument_title",
+        "title": "Instrument (as named)",
+        "type": "string",
+        "description": "(schema note: as the source names it)",
+        "constraints": {
+          "maxLength": 500
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "issuing_body",
+        "title": "Issuing body",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "event_date",
+        "title": "Date",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "effective_date",
+        "title": "Takes effect",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "status",
+        "title": "Status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "in_force",
+            "applies_from",
+            "adopted",
+            "announced",
+            "guidance",
+            "revoked",
+            "rescinded"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "in_force",
+              "label": "In force",
+              "definition": null
+            },
+            {
+              "code": "applies_from",
+              "label": "Applies from the stated date",
+              "definition": null
+            },
+            {
+              "code": "adopted",
+              "label": "Adopted",
+              "definition": null
+            },
+            {
+              "code": "announced",
+              "label": "Announced",
+              "definition": null
+            },
+            {
+              "code": "guidance",
+              "label": "Guidance (not binding)",
+              "definition": null
+            },
+            {
+              "code": "revoked",
+              "label": "Revoked",
+              "definition": null
+            },
+            {
+              "code": "rescinded",
+              "label": "Rescinded",
+              "definition": null
+            }
+          ],
+          "filter": true
+        }
+      },
+      {
+        "name": "status_quote",
+        "title": "Words stating the status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 800
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "status_url",
+        "title": "Source of the status",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "threshold_text",
+        "title": "Threshold (as written)",
+        "type": "string",
+        "description": "(schema note: the value as the source writes it (\"10^25 floating-point operations\"))",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "threshold_log10",
+        "title": "Threshold (power of ten)",
+        "type": "number",
+        "description": "log10 of the value: 10^25 → 25; 10,000 → 4. (schema note: log10 of the value (10^25 FLOP → 25), so every threshold fits one log scale)",
+        "x-aipolicy": {
+          "kind": "number",
+          "table": "ogm_measures",
+          "column_type": "double precision",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "threshold_unit",
+        "title": "Unit",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "training_operations",
+            "operations_per_second",
+            "business_users",
+            "revenue",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "training_operations",
+              "label": "Operations used for training (FLOP)",
+              "definition": "Integer or floating-point operations used to train a model."
+            },
+            {
+              "code": "operations_per_second",
+              "label": "Computing capacity (operations per second)",
+              "definition": "Theoretical maximum operations per second of a computing cluster."
+            },
+            {
+              "code": "business_users",
+              "label": "Registered business users",
+              "definition": null
+            },
+            {
+              "code": "revenue",
+              "label": "Revenue",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "threshold_triggers",
+        "title": "What it triggers",
+        "type": "string",
+        "description": "(schema note: what the threshold triggers, in the source's words where possible)",
+        "constraints": {
+          "maxLength": 800
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "article",
+        "title": "Article",
+        "type": "string",
+        "description": "(schema note: the citation as the source gives it (\"Article 51(2) AI Act\"))",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "amount_text",
+        "title": "Amount (as stated)",
+        "type": "string",
+        "description": "(schema note: as stated (\"R$ 23 bilhões\"))",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "amount_value",
+        "title": "Amount (number, in its own currency)",
+        "type": "number",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "number",
+          "table": "ogm_measures",
+          "column_type": "numeric",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "currency",
+        "title": "Currency",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 3
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "purpose",
+        "title": "Purpose (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 800
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "ls_record_id",
+        "title": "Law & Standards record (link only)",
+        "type": "string",
+        "description": "(schema note: the Law & Standards record of the instrument (a link only))",
+        "constraints": {
+          "maxLength": 64
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "source_publisher",
+        "title": "Publisher of the source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_quote",
+        "title": "The source's own words",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 1600
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "evidence_status",
+        "title": "Evidence status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "official_record",
+            "announced_by_actor",
+            "reported_by_third_party",
+            "scheduled_by_organiser"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "The body's own legal text, gazette or official page."
+            },
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the government",
+              "definition": "The government says so itself; amounts and plans as announced, not audited."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": null
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": null
+            }
+          ],
+          "filter": true
+        }
+      },
+      {
+        "name": "fr_document_number",
+        "title": "Federal Register document",
+        "type": "string",
+        "description": "(schema note: the Federal Register's document number (export-control rules))",
+        "constraints": {
+          "maxLength": 40
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ogm_measures",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_record",
+      "label": "Official record (gazette, register, legal text)",
+      "definition": null
+    },
+    {
+      "code": "official_page",
+      "label": "Official page of the government or body",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_record",
+    "official_page"
+  ],
+  "event_types": [],
+  "status_field": "status",
+  "methodology_rules": [
+    {
+      "id": "quoted",
+      "text": "DRAFT — Every measure carries its official source and the source's own words; thresholds with their article; amounts as stated."
+    },
+    {
+      "id": "currencies",
+      "text": "DRAFT — Amounts are never converted and never added up across currencies."
+    },
+    {
+      "id": "no_repetition",
+      "text": "DRAFT — National strategies, action plans and agreements are records of the Global AI Law & Standards Database; a measure links to the record of its instrument and copies nothing."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Not a complete record of any country's measures: it holds what the registered official sources show and the written rules select."
+  ],
+  "inclusion": {
+    "keywords": [
+      "export control",
+      "advanced computing",
+      "entity list",
+      "FLOP",
+      "investment"
+    ],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "quote",
+      "kind": "blocking",
+      "text": [
+        "The measure has its source address and the source's own words"
+      ]
+    },
+    {
+      "id": "dates",
+      "kind": "blocking",
+      "text": [
+        "Dates read YYYY, YYYY-MM or YYYY-MM-DD, as the source gives them"
+      ]
+    },
+    {
+      "id": "threshold",
+      "kind": "blocking",
+      "text": [
+        "A threshold has its value, unit and article"
+      ]
+    },
+    {
+      "id": "investment",
+      "kind": "blocking",
+      "text": [
+        "An investment has its amount as stated and its currency (never converted)"
+      ]
+    },
+    {
+      "id": "status",
+      "kind": "blocking",
+      "text": [
+        "A revoked or rescinded measure has the words and source that say so"
+      ]
+    },
+    {
+      "id": "quote_checked",
+      "kind": "warning",
+      "text": [
+        "Open the source and check that the quoted words are there, unchanged"
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "ogm_measures_currency_check",
+      "check": "CHECK (((currency IS NULL) OR (currency ~ '^[A-Z]{3}$'::text)))"
+    },
+    {
+      "name": "ogm_measures_effective_date_check",
+      "check": "CHECK (((effective_date IS NULL) OR (effective_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "ogm_measures_event_date_check",
+      "check": "CHECK (((event_date IS NULL) OR (event_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "ogm_measures_evidence_status_check",
+      "check": "CHECK ((evidence_status = ANY (ARRAY['announced_by_actor'::text, 'official_record'::text, 'reported_by_third_party'::text, 'scheduled_by_organiser'::text])))"
+    },
+    {
+      "name": "ogm_measures_measure_type_check",
+      "check": "CHECK (((measure_type IS NULL) OR (measure_type = ANY (ARRAY['compute_threshold'::text, 'other_threshold'::text, 'export_rule'::text, 'entity_listing'::text, 'licence_policy'::text, 'equipment_control'::text, 'subsidy_industrial'::text, 'public_investment'::text, 'public_private_mobilisation'::text]))))"
+    },
+    {
+      "name": "ogm_measures_status_check",
+      "check": "CHECK (((status IS NULL) OR (status = ANY (ARRAY['in_force'::text, 'applies_from'::text, 'adopted'::text, 'announced'::text, 'guidance'::text, 'revoked'::text, 'rescinded'::text]))))"
+    },
+    {
+      "name": "ogm_measures_threshold_unit_check",
+      "check": "CHECK (((threshold_unit IS NULL) OR (threshold_unit = ANY (ARRAY['training_operations'::text, 'operations_per_second'::text, 'business_users'::text, 'revenue'::text, 'other'::text]))))"
+    },
+    {
+      "name": "ogm_measures_track_check",
+      "check": "CHECK ((track = ANY (ARRAY['threshold'::text, 'export_control'::text, 'investment'::text])))"
+    },
+    {
+      "name": "ogm_quote_length",
+      "check": "CHECK (((source_quote IS NULL) OR ((length(btrim(source_quote)) >= 3) AND (length(btrim(source_quote)) <= 1600))))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => (r.event_date ? { date_key: r.event_date } : r.effective_date ? { date_key: r.effective_date } : {})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "strategic_measures_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": []
+  }
+}

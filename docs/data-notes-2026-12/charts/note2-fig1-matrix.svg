@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 738" width="720" height="738" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">How 20 legal instruments treat the labelling of AI-generated content</title>
+<desc id="d">9 instruments contain a labelling duty, 2 bind only the State without a labelling rule, 9 contain none. China AI Content Labelling Measures: Labelling duty found (Articles 4, 5, 6); China Algorithmic Recommendation Provisions: Labelling duty found (Article 9(1)); China Deep Synthesis Provisions: Labelling duty found (Articles 16, 17); China Interim Measures for Anthropomorphic AI Interaction Services: Labelling duty found (Article 18(1)); China Interim Measures for Generative AI Services: Labelling duty found (Article 12); Korea AI Basic Act: Labelling duty found (Article 31(2), (3)); Korea AI Basic Act Enforcement Decree: Labelling duty found (Article 23(2), (3)); EU AI Act: Labelling duty found (Article 50(2), (4); Article 111(4)); California AI Transparency Act (SB 942): Labelling duty found (Bus. &amp; Prof. Code § 22757.3(a)); California CCPA regulations (ADMT, risk assessments, cybersecurity audits): Not found in the text; California SB 243 (companion chatbots): Not found in the text; California SB 53: Not found in the text; Colorado SB 26-189: Not found in the text; New York RAISE Act: Not found in the text; Texas TRAIGA (HB 149): Not found in the text; Utah AI Policy Act: Not found in the text; Council of Europe Framework Convention on AI (CETS 225): Partly: binds the State only, no labelling rule (Article 8); Taiwan AI Basic Act: Partly: binds the State only, no labelling rule (Article 4(5)); Italy Law 132/2025 on AI: Not found in the text; Japan AI Promotion Act: Not found in the text</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#cfcfcf"/><rect width="2.5" height="6" fill="#8a8a8a"/></pattern></defs>
+<rect width="720" height="738" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" fill="#191919" font-weight="600" text-anchor="start" >9 of 20 instruments contain a duty to label AI-generated content</text>
+<text x="24" y="56" font-size="13" fill="#666666" font-weight="400" text-anchor="start" >AI Law Provision Matrix, provision &quot;Labelling of AI-generated content&quot; · texts as in force on 1 December 2026</text>
+<circle cx="31" cy="80" r="7" fill="#1b64be"/><text x="44" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Labelling duty found</text>
+<circle cx="221" cy="80" r="7" fill="#84b9f3"/><text x="234" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Partly: binds the State only, no labelling rule</text>
+<circle cx="541" cy="80" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="554" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Not found in the text</text>
+<line x1="24" y1="114" x2="696" y2="114" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="130" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >China</text>
+<circle cx="178" cy="126" r="7" fill="#1b64be"/><text x="194" y="130" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >China AI Content Labelling Measures</text>
+<text x="696" y="130" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Articles 4, 5, 6</text>
+<circle cx="178" cy="150" r="7" fill="#1b64be"/><text x="194" y="154" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >China Algorithmic Recommendation Provisions</text>
+<text x="696" y="154" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 9(1)</text>
+<circle cx="178" cy="174" r="7" fill="#1b64be"/><text x="194" y="178" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >China Deep Synthesis Provisions</text>
+<text x="696" y="178" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Articles 16, 17</text>
+<circle cx="178" cy="198" r="7" fill="#1b64be"/><text x="194" y="202" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >China Anthropomorphic AI Interaction Measures</text>
+<text x="696" y="202" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 18(1)</text>
+<circle cx="178" cy="222" r="7" fill="#1b64be"/><text x="194" y="226" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >China Interim Measures for Generative AI Services</text>
+<text x="696" y="226" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 12</text>
+<line x1="24" y1="244" x2="696" y2="244" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="260" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >Republic of Korea</text>
+<circle cx="178" cy="256" r="7" fill="#1b64be"/><text x="194" y="260" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Korea AI Basic Act</text>
+<text x="696" y="260" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 31(2), (3)</text>
+<circle cx="178" cy="280" r="7" fill="#1b64be"/><text x="194" y="284" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Korea AI Basic Act Enforcement Decree</text>
+<text x="696" y="284" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 23(2), (3)</text>
+<line x1="24" y1="302" x2="696" y2="302" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="318" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >European Union</text>
+<circle cx="178" cy="314" r="7" fill="#1b64be"/><text x="194" y="318" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >EU AI Act</text>
+<text x="696" y="318" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 50(2), (4); Article 111(4)</text>
+<line x1="24" y1="336" x2="696" y2="336" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="352" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >United States</text>
+<circle cx="178" cy="348" r="7" fill="#1b64be"/><text x="194" y="352" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >California AI Transparency Act (SB 942)</text>
+<text x="696" y="352" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >§ 22757.3(a)</text>
+<circle cx="178" cy="372" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="376" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >California CCPA regulations (ADMT)</text>
+<text x="696" y="376" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="396" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="400" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >California SB 243 (companion chatbots)</text>
+<text x="696" y="400" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="420" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="424" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >California SB 53</text>
+<text x="696" y="424" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="444" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="448" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Colorado SB 26-189</text>
+<text x="696" y="448" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="468" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="472" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >New York RAISE Act</text>
+<text x="696" y="472" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="492" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="496" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Texas TRAIGA (HB 149)</text>
+<text x="696" y="496" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<circle cx="178" cy="516" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="520" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Utah AI Policy Act</text>
+<text x="696" y="520" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<line x1="24" y1="538" x2="696" y2="538" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="554" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >Council of Europe</text>
+<circle cx="178" cy="550" r="7" fill="#84b9f3"/><text x="194" y="554" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Framework Convention on AI (CETS 225)</text>
+<text x="696" y="554" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 8</text>
+<line x1="24" y1="572" x2="696" y2="572" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="588" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >Taiwan</text>
+<circle cx="178" cy="584" r="7" fill="#84b9f3"/><text x="194" y="588" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Taiwan AI Basic Act</text>
+<text x="696" y="588" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >Article 4(5)</text>
+<line x1="24" y1="606" x2="696" y2="606" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="622" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >Italy</text>
+<circle cx="178" cy="618" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="622" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Italy Law 132/2025 on AI</text>
+<text x="696" y="622" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<line x1="24" y1="640" x2="696" y2="640" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="656" font-size="11.5" fill="#666666" font-weight="600" text-anchor="start" >Japan</text>
+<circle cx="178" cy="652" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="194" y="656" font-size="12.5" fill="#191919" font-weight="400" text-anchor="start" >Japan AI Promotion Act</text>
+<text x="696" y="656" font-size="11.5" fill="#666666" font-weight="400" text-anchor="end" >—</text>
+<text x="24" y="692" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >&quot;Not found&quot; describes the text coded, not the whole legal system: another instrument of the same jurisdiction</text>
+<text x="24" y="708" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >may contain a labelling rule.</text>
+<text x="24" y="724" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >Source: aipolicy AI Law Provision Matrix, releases 1 and 2; all 20 cells confirmed by the independent check, 1 Dec 2026. DRAFT.</text>
+</svg>

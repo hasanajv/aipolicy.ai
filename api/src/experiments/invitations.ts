@@ -23,7 +23,7 @@ function invitationEmail(cfg: Pick<Config, 'publicSiteUrl' | 'publicApiUrl'>, e:
   const what = FORMAT_LINE[e.design?.format ?? 'survey'] ?? 'a short study';
   const subject = `Take part: ${e.title}`;
   const text = [`aipolicy Research has opened ${what}: ${e.title}.`, '', e.summary, '', `It takes about ${e.minutes} minute${e.minutes === 1 ? '' : 's'} and is anonymous: we do not ask for your name or e-mail address.`, '',
-    `Take part: ${link}`, '', '—', 'You receive this because you subscribe to aipolicy Monthly.', `Stop study invitations (keep the newsletter): ${stop}`, `Unsubscribe from everything: ${leave}`].join('\n');
+    `Take part: ${link}`, '', '—', 'You receive this because you subscribe to aipolicy monthly.', `Stop study invitations (keep the newsletter): ${stop}`, `Unsubscribe from everything: ${leave}`].join('\n');
   const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
   const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ESC[ch] ?? ch);
   const html = `<!doctype html><html><body style="margin:0;background:#F6F3EC;font-family:Arial,sans-serif;color:#161A22">
@@ -34,7 +34,7 @@ function invitationEmail(cfg: Pick<Config, 'publicSiteUrl' | 'publicApiUrl'>, e:
 <p style="margin:0 0 14px;font-size:16px;line-height:1.55">${esc(e.summary)}</p>
 <p style="margin:0 0 22px;font-size:14px;color:#4A4F5C">About ${e.minutes} minute${e.minutes === 1 ? '' : 's'} · anonymous · ${esc(what)}</p>
 <a href="${esc(link)}" style="display:inline-block;background:#B23B2E;color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:4px">Take part</a></td></tr>
-<tr><td style="padding:22px 24px;font-size:12px;line-height:1.6;color:#4A4F5C">You receive this because you subscribe to aipolicy Monthly.<br>
+<tr><td style="padding:22px 24px;font-size:12px;line-height:1.6;color:#4A4F5C">You receive this because you subscribe to aipolicy monthly.<br>
 <a href="${esc(stop)}" style="color:#8E2E24">Stop study invitations</a> (keep the newsletter) · <a href="${esc(leave)}" style="color:#8E2E24">Unsubscribe from everything</a></td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, text, html, oneClick: `${cfg.publicApiUrl}/v1/subscriptions/unsubscribe?token=${encodeURIComponent(token)}` };

@@ -1,0 +1,379 @@
+{
+ "release": "2026-12-01",
+ "manifest_version": 1,
+ "title": "Data release of 1 December 2026: Provision Matrix batches 1 and 2, observatory trackers, news digest, independent verification and the first-release approvals",
+ "decisions": "docs/architecture/DECISIONS.md, 1 Dec 2026: first-release AI-checked approval only for independently confirmed items; every monthly update approved by a person; the dividing rule (governance instruments live in Law & Standards); everything visible is Live; open downloads.",
+ "how_to_run": "cd api && npm run data:release -- --apply data/releases/2026-12-01.json [--no-live] [--confirm-approvals] [--only <step,...>] [--report <file.json>] [--preview-dir <dir>]. Without --confirm-approvals the approval steps are dry runs (they print what would be approved and why the rest stays in review). deploy/first-data.sh runs it as its last step.",
+ "requires": {
+  "migrations_through": "366_ke_last_checked_and_official_address.sql",
+  "ai": "off (AI_ENABLED=0); no step calls an AI provider",
+  "network": "steps marked live fetch public sources only, robots.txt honoured (the platform's collector HTTP client); --no-live skips them"
+ },
+ "replay": "Every step is idempotent: imports never overwrite a cell or record, collectors never create a key twice, verdict files are imported once (by file and target), approvals only touch candidates that pass every condition, and closing a first release cannot be undone. Replaying the manifest on a database that already holds the data changes nothing.",
+ "steps": [
+  {
+   "id": "migrate",
+   "kind": "migrate",
+   "description": "Bring the schema to head (356–362: archive schema, target registry, run-stamp gate, first-release guard, verification store, target status, record contract; 363–364: per-law first release and matrix audit fixes; 365: catalogue texts and Governance Implementation \"monthly\"; 366: Knowledge Engine last-checked dates and official source addresses)."
+  },
+  {
+   "id": "provisions-import",
+   "kind": "provisions-import",
+   "description": "AI Law Provision Matrix: three INTEGRATED releases built by scripts/law-provisions-integrate.mjs (byte-reproducible; sha256 below): release-1-v3 = release 1 + its codebook-v3 patch (five cells under version 3, the rest under version 2); release-2-v31 = release 2 + release-1-2-v31-patch + the lead decisions of 1 Dec 2026 (lead-decisions-2026-12-01.json); release-3-v31 = release 3 (10 instruments, each with its scope_type) + the lead decisions, stamped codebook \"3.1\" (stored as 4); the lead decisions also record the GDPR's amendment status from the EU Publications Office data. Every cell is a CANDIDATE; a newly imported law opens its own first release (lpm_laws.first_release_open, migration 363). A law without a Law & Standards record is skipped (the matrix never creates one) and is imported on a later replay once a person has approved its intake candidate.",
+   "files": [
+    {
+     "file": "law-provisions/release-1-v3.json",
+     "sha256": "f8855b9612e162490ec582e046ea1809a183f5add316820b87bfed832667a163",
+     "built_from": [
+      "law-provisions/release-1.json",
+      "law-provisions/release-1-v3-patch.json"
+     ]
+    },
+    {
+     "file": "law-provisions/release-2-v31.json",
+     "sha256": "98a1460a0e56509a0d7984caa646151f4ddafc6c12347d87b35d24327d71d492",
+     "built_from": [
+      "law-provisions/release-2.json",
+      "law-provisions/release-1-2-v31-patch.json",
+      "law-provisions/lead-decisions-2026-12-01.json"
+     ]
+    },
+    {
+     "file": "law-provisions/release-3-v31.json",
+     "sha256": "b2d9355e9541337babe45c9aef4902abc707157f53a9ad52456e0c5fa4d28bf0",
+     "built_from": [
+      "law-provisions/release-3.json",
+      "law-provisions/lead-decisions-2026-12-01.json"
+     ]
+    }
+   ],
+   "patch": {
+    "files": [
+     "law-provisions/release-1-v3-patch.json",
+     "law-provisions/release-1-2-v31-patch.json",
+     "law-provisions/lead-decisions-2026-12-01.json"
+    ],
+    "on_existing_release": "On a database that already holds a base release, the import leaves those cells as they are; this step lists the cells whose stored values differ from the integrated release (differs_from_release). A person applies them with \"Correct\" in the admin (Law & Standards → Provision Matrix), reading each against the official text; nothing is changed by this job, and the first release of an existing law is closed, so a change is never approved on the AI-checked basis."
+   }
+  },
+  {
+   "id": "intake-candidates",
+   "kind": "intake-candidates",
+   "file": "releases/2026-12-01/intake-candidates.json",
+   "description": "Law & Standards candidate records the matrix needs, through the normal intake (intel_proposals, pending, decided by a person in the verification queue): China's Interim Measures for Generative AI Services and the Council of Europe Convention (release 2), the New York City AEDT rules, California SB 1119 and the Illinois BIPA (release 3). Each field's quotation is found word for word in the saved official text first; an instrument already in the intake gains the matrix key and the quotations instead of a second candidate."
+  },
+  {
+   "id": "sources-sync",
+   "kind": "sources-sync",
+   "description": "The central source registry brought in step with the code-defined sources of the trackers (modules/sources/sync.ts; the same as npm run sources:sync): without it the step-2 collectors (curated pages, OpenAlex, arXiv, MITRE ATLAS, Eurostat, survey toplines, Federal Register) have no registry row and are not collected."
+  },
+  {
+   "id": "observatories-collect",
+   "kind": "observatories-collect",
+   "live": true,
+   "description": "Every tracker collector, run once by hand (the monthly cycle runs them afterwards): Frontier AI (official Hugging Face organisations, developers' newsrooms, compute & infrastructure, conference pages), Research Publications (OpenAlex, arXiv), AI Safety (commitments pages, framework documents), AI Geopolitics (public investments; the governance feed now proposes thresholds, export controls and chip measures to Law & Standards: the 355 move made permanent), AI Risk (curated sources, MITRE ATLAS, newsrooms, advisories), AI Socioeconomic (key studies, Eurostat, survey toplines). Candidates only."
+  },
+  {
+   "id": "observatories-backfill",
+   "kind": "observatories-backfill",
+   "live": true,
+   "description": "Frontier AI verified backfill (ai-models/backfill-data.ts: model releases Dec 2024 – Nov 2026 with the disclosure facts of the flagship releases; observatory-developments/compute-backfill-data.ts): every address fetched again, a candidate only when its words and date are still there."
+  },
+  {
+   "id": "news-digest",
+   "kind": "news-digest",
+   "live": true,
+   "description": "AI Policy News: crawl of every active news source (robots.txt honoured), the no-AI stages (dates, normalise without embeddings, cluster, repeats, pre-score) and today's daily digest by rule top5-v2. The day waits for an editor's approval (auto-publish is off)."
+  },
+  {
+   "id": "verification-import",
+   "kind": "verification-import",
+   "folder": "verification/2026-12-01",
+   "description": "The independent Fable 5.2 verdicts of 1 Dec 2026 (manifest.json with sha256): matrix batch 1, its v3 re-check (5 cells), matrix batch 2, matrix batch 3 and its blind second check, Frontier backfill, step-2 observatory trackers. Matched to items by stable keys (law/provision; dataset + origin key; Frontier names with their source address; the governance feed's keys for what moved to Law & Standards)."
+  },
+  {
+   "id": "first-release-matrix-b1",
+   "kind": "first-release-matrix",
+   "release": "law-provisions/release-1-v3.json",
+   "confirmed": "verification/2026-12-01/matrix-cells-b1-v3.json",
+   "description": "First-release approval (per law) of batch 1: only cells the independent check confirmed with the same value, unchanged since the import, quotation inside the cited article, and re-checked where changed after the check."
+  },
+  {
+   "id": "first-release-matrix-b2",
+   "kind": "first-release-matrix",
+   "release": "law-provisions/release-2-v31.json",
+   "confirmed": "verification/2026-12-01/matrix-cells-b2.json",
+   "description": "First-release approval (per law) of batch 2 (same four conditions). Cells of laws without a Law & Standards record are not imported, so nothing of them is approved."
+  },
+  {
+   "id": "first-release-matrix-b3",
+   "kind": "first-release-matrix",
+   "release": "law-provisions/release-3-v31.json",
+   "confirmed": [
+    "verification/2026-12-01/matrix-cells-b3.json",
+    "verification/2026-12-01/matrix-cells-b3-blind.json"
+   ],
+   "description": "First-release approval (per law) of batch 3, PER LAW (each newly coded law is its own first release): the blind second check overrides the first check for the GDPR, Peru, India and the NYC rules and re-checks the changed cells of the others; a cell is approved only when confirmed (all its rows), unchanged since the import, quotation inside the cited article, re-checked where changed. The law's first release closes after its approval run."
+  },
+  {
+   "id": "first-release-trackers",
+   "kind": "first-release-trackers",
+   "targets": [
+    "ai-models",
+    "observatory-developments",
+    "research-publications",
+    "safety-commitments",
+    "safety-frameworks",
+    "strategic-measures",
+    "ai-risk-register",
+    "ai-security-incidents",
+    "ai-risk-assessments",
+    "socioeconomic-evidence",
+    "socioeconomic-indicators",
+    "public-opinion-ai"
+   ],
+   "description": "First-release approval of each observatory tracker (npm run first-release:approve): confirmed by the independent check, the same item that was checked (source address and value still there), quote check and checklist clear. Everything else stays in review for a person."
+  },
+  {
+   "id": "news-first-release",
+   "kind": "news-first-release",
+   "live": true,
+   "description": "First release of the daily digest (lead decision of 1 Dec 2026): a program check of each of the day's items (address fetched, the publisher's headline found on the page, date inside the 36-hour window, source not refused by robots.txt), recorded as verdicts (target news). The day is approved under the AI-check account only if every item passes; otherwise it waits for the owner. Then the news first release is closed: every later day is the owner's one-click approval (npm run news:first-release)."
+  },
+  {
+   "id": "close-first-release",
+   "kind": "close-first-release",
+   "targets": [
+    "ai-models",
+    "observatory-developments",
+    "research-publications",
+    "safety-commitments",
+    "safety-frameworks",
+    "strategic-measures",
+    "ai-risk-register",
+    "ai-security-incidents",
+    "ai-risk-assessments",
+    "socioeconomic-evidence",
+    "socioeconomic-indicators",
+    "public-opinion-ai"
+   ],
+   "only_after_approvals": true,
+   "description": "After the approvals are confirmed: close the first release of every target that had one (at least one AI-checked approval). From then on every item is approved by a person; items still in review that were collected outside a monthly run are adopted into a run by a person (fail-closed gate, migration 358). The Provision Matrix's first release is per law (closed by its approval step), not here."
+  },
+  {
+   "id": "accuracy-corrections",
+   "kind": "accuracy-corrections",
+   "file": "releases/2026-12-01/accuracy-recheck/corrections.json",
+   "sha256": "486cd9d08dd4285f0089950e6796f0991b114d0792c99e2b5207600ad3d50f99",
+   "by": "accuracy-recheck-2026-12-01",
+   "basis": "pre-publication accuracy recheck, 1 Dec 2026, source quoted",
+   "description": "The corrections of the pre-publication accuracy recheck of 1 Dec 2026 (releases/2026-12-01/accuracy-recheck/report.md; every quotation found word for word in the fetched source) applied to published records through applyCheckCorrections(…, {allowPublished: true}): record history, a new record version and a public change-log line name the recheck; nothing is deleted. All 50 high-confidence rows; of the 32 medium rows the 20 whose basis can be shown to readers (date of an announcement, the portal's publication metadata, the upload folder of the address: written into the 'supports' text and quotation of the source the date was read from, because the four databases have no date-basis column yet). The 12 rows under `hold` wait for a person, each with its reason. Partial dates stay partial (YYYY, YYYY-MM). A row is applied only while the record still holds the value the check read; a replay changes nothing.",
+   "hold": [
+    {
+     "record_id": "EN-CED10B49",
+     "field": "decided_on",
+     "reason": "The record cites two orders (the Memorandum Decision and Order filed 28 March 2016 and a later order of 20 October 2016, its 'status as of'). A person confirms which one the record takes as 'the decision'. Candidate: 2016-03-28 (filing stamp)."
+    },
+    {
+     "record_id": "IA-529DBE45",
+     "field": "assessed_on",
+     "reason": "The source writes '12/3/2024'. Reading it as 12 March 2024 is a reading of the day/month order, not a basis that can be shown: a person confirms the order (United Kingdom source, day-first by convention), or the year '2024' is stored."
+    },
+    {
+     "record_id": "IA-1BF1389D",
+     "field": "assessed_on",
+     "reason": "The document carries this date on its cover, but the passage read does not say 'approved' or 'signed', and the completion reads 'not stated'. The publication checklist accepts an assessment date only for a completed assessment: a person decides whether a published final assessment document counts as 'completed (as stated by a source)' (code-fixes §6). Candidate date in corrections.json."
+    },
+    {
+     "record_id": "IA-A5D53DA7",
+     "field": "assessed_on",
+     "reason": "The document carries this date on its cover, but the passage read does not say 'approved' or 'signed', and the completion reads 'not stated'. The publication checklist accepts an assessment date only for a completed assessment: a person decides whether a published final assessment document counts as 'completed (as stated by a source)' (code-fixes §6). Candidate date in corrections.json."
+    },
+    {
+     "record_id": "IA-E0081E51",
+     "field": "assessed_on",
+     "reason": "The document carries this date on its cover, but the passage read does not say 'approved' or 'signed', and the completion reads 'not stated'. The publication checklist accepts an assessment date only for a completed assessment: a person decides whether a published final assessment document counts as 'completed (as stated by a source)' (code-fixes §6). Candidate date in corrections.json."
+    },
+    {
+     "record_id": "ST-013274BB",
+     "field": "adoption_status",
+     "reason": "Coding 'what the source states' is defined in the codebook as a person's task; the proposed code is an AI reading of the quoted passage. A person (or the lead, by an explicit decision) accepts or rejects it. Candidate code, body and source in corrections.json."
+    },
+    {
+     "record_id": "ST-7CFF7CC3",
+     "field": "adoption_status",
+     "reason": "Coding 'what the source states' is defined in the codebook as a person's task; the proposed code is an AI reading of the quoted passage. A person (or the lead, by an explicit decision) accepts or rejects it. Candidate code, body and source in corrections.json."
+    },
+    {
+     "record_id": "ST-F9E2FBE5",
+     "field": "adoption_status",
+     "reason": "Coding 'what the source states' is defined in the codebook as a person's task; the proposed code is an AI reading of the quoted passage. A person (or the lead, by an explicit decision) accepts or rejects it. Candidate code, body and source in corrections.json."
+    },
+    {
+     "record_id": "ST-905E1176",
+     "field": "adoption_status",
+     "reason": "Coding 'what the source states' is defined in the codebook as a person's task; the proposed code is an AI reading of the quoted passage. A person (or the lead, by an explicit decision) accepts or rejects it. Candidate code, body and source in corrections.json."
+    },
+    {
+     "record_id": "ST-F6751146",
+     "field": "adoption_status",
+     "reason": "Coding 'what the source states' is defined in the codebook as a person's task; the proposed code is an AI reading of the quoted passage. A person (or the lead, by an explicit decision) accepts or rejects it. Candidate code, body and source in corrections.json."
+    },
+    {
+     "record_id": "AM-1C41A59B",
+     "field": "formal_status",
+     "reason": "The agency page gives the effective date of the whole regulation package (1 January 2026); the record's legal basis is only named, no provision is quoted. If the regulations give the automated-decision rules a later compliance date, 'adopted, not yet applicable' is the truthful code. A person confirms against the approved regulation text. Candidate: in force."
+    },
+    {
+     "record_id": "AM-3AF3470F",
+     "field": "formal_status",
+     "reason": "The agency page gives the effective date of the whole regulation package (1 January 2026); the record's legal basis is only named, no provision is quoted. If the regulations give the automated-decision rules a later compliance date, 'adopted, not yet applicable' is the truthful code. A person confirms against the approved regulation text. Candidate: in force."
+    }
+   ],
+   "extra_fields": {
+    "EV-F6B1E2D8|tested_to": {
+     "fields": {
+      "tested_status": "stated",
+      "tested_source": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf"
+     },
+     "reason": "A test period needs 'Test period: stated' and its source (evaluations definition); the source is the peer-review document the month was read in, already cited on the record."
+    }
+   },
+   "new_sources": {
+    "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577": {
+     "source_type": "court_judgment",
+     "title": "[2021] EWCA Crim 577 (Find Case Law)",
+     "publisher": "The National Archives"
+    },
+    "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en": {
+     "source_type": "official_decision",
+     "title": "Press release IP/26/203 (Press Corner data service: the same release as the page)",
+     "publisher": "European Commission"
+    },
+    "https://open.canada.ca/data/api/action/package_show?id=c839bedc-0d5f-4b02-98a7-671d1f60ac51": {
+     "source_type": "official_register",
+     "title": "Open Government Portal: the dataset's own record (machine-readable)",
+     "publisher": "Government of Canada"
+    },
+    "https://open.canada.ca/data/api/action/package_show?id=c088f841-2d79-4c7e-9281-cc65cbae1b06": {
+     "source_type": "official_register",
+     "title": "Open Government Portal: the dataset's own record (machine-readable)",
+     "publisher": "Government of Canada"
+    },
+    "https://open.canada.ca/data/api/action/package_show?id=b4a417f7-5040-4328-9863-bb8bbb8568c3": {
+     "source_type": "official_register",
+     "title": "Open Government Portal: the dataset's own record (machine-readable)",
+     "publisher": "Government of Canada"
+    }
+   }
+  },
+  {
+   "id": "persona-review-corrections",
+   "kind": "accuracy-corrections",
+   "file": "releases/2026-12-01/accuracy-recheck/persona-review-corrections.json",
+   "sha256": "229c12daff053a0b3aa562f39a0e8e4d469a0c2f1561f4971446e1164ef6dfca",
+   "by": "persona-review-2026-12-01",
+   "basis": "persona usability review 2, 1 Dec 2026, source quoted",
+   "description": "Two corrections from the persona usability review 2 of 1 Dec 2026 (docs/USABILITY-REVIEW-2-2026-12-01.md, D3 and D4), applied to published Enforcement records through applyCheckCorrections(…, {allowPublished: true}) like the recheck above: record history, a new record version and a public change-log line; nothing is deleted. D3, EN-ECC1A6EF (Garante / OpenAI): the status 'Overturned or annulled' keeps its value and gets its stated official basis: the Garante's own notice on its press release (Tribunale di Roma, judgment n. 4153/2026, published 18 March 2026, opposition upheld) is stored as that source's quotation and in its 'supports' text, and in 'Appeal (details)'. D4, EN-E602BCA1 (European Commission / X, Grok): country IE → EU, the jurisdiction of the authority (the tracker's own placement rule); the template summary follows. Both quotations were found word for word in the fetched sources. A row is applied only while the record still holds the value the check read; a replay changes nothing."
+  },
+  {
+   "id": "standing-corrections",
+   "kind": "standing-corrections",
+   "file": "releases/2026-12-01/standing-corrections/corrections.json",
+   "sha256": "a3cfa5339f413d12c006673d5e0ec9e70d33e9b9fb2942dc88452bfcdd96dadc",
+   "by": "standing-corrections-2026-12-01",
+   "basis": "Standing corrections of 1 Dec 2026 (official sources quoted)",
+   "description": "Corrections C1–C5 and N1–N5 of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md; lead decisions of 1 Dec 2026; Changelog v1.16.4 DRAFT; docs/WORDING-PACK-PROVISIONS.md \"Standing corrections (1 Dec 2026)\"), applied to the database through src/jobs/standing-corrections.ts; the sealed release files are not edited. Colorado SB 26-189: source note (C1); notes of the answers entry into force and enforcement authority (the 2024 Part 17 stays the statute's text until 31 Dec 2026; the federal court order of 27 April 2026 as reported in the Final Fiscal Note of 8 September 2026). New York RAISE Act: text version (N1); notes of the answers prohibited practices (N2) and entry into force (Chapter 699 took effect by its terms on 19 March 2026). Law & Standards record of Colorado SB 24-205 (C3, C4): status repealed -> in force (in force 17 May 2024, applicable 30 June 2026, ends 31 Dec 2026), summary corrected, the fiscal note and Section 5(1) of the session law added as sources with their quotations. Each answer note gets an 'edited' trail line \"Correction: <reason>\" that the text-versions data move rebuilds as a `correction` version, so this step stays BEFORE any text-versions-backfill step. A text is replaced only while it still holds the words the check read; nothing is deleted; a replay changes nothing."
+  },
+  {
+   "id": "text-versions-backfill",
+   "kind": "text-versions-backfill",
+   "file": "law-provisions/text-versions/seed.json",
+   "sha256": "e500df1066761046b5cabb7d0e035f8904ee8f3bc86985bdc90bb03d15538e10",
+   "description": "Changes over time (S2), the data move of migration 368 (docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.3): the text versions of every coded law from the hand-checked seed (api/data/law-provisions/text-versions/seed.json, read as it is: no fact in it is changed), and one ledger row for every published state of every answer (rebuilt from the answers' trail, including the 'Correction:' lines of standing-corrections, which is why this step comes after it). Backups and a move ledger in the archive schema; the database function raises and writes nothing when its equality check fails. Earlier texts the seed lists as planned without an official address are not registered and are listed; dates the seed gives without a basis are entered with the basis person_entered. Once every published answer is in the ledger, the mirror check is switched on (lpm_settings.ledger_mirror; never off again). Idempotent: a replay adds nothing."
+  },
+  {
+   "id": "text-versions-import",
+   "kind": "text-versions-import",
+   "files": [
+    { "file": "law-provisions/text-versions/wave-a-final/eu-ai-act__2021-proposal.json", "sha256": "bc59383e97cc1ec575b5b4ff850022c1130818160250a1b7cd2623cb423947ea" },
+    { "file": "law-provisions/text-versions/wave-a-final/eu-ai-act__2024-oj.json", "sha256": "839bd8eee01974f25b0962e76d0739c23d1ceb3d38b37051f3402392ae416762" },
+    { "file": "law-provisions/text-versions/wave-a-final/us-ny-raise__2025-ch699.json", "sha256": "b44846c642e21b95e828726006368fa9751781eecd0c366aa55b8c1dc112ff5c" },
+    { "file": "law-provisions/text-versions/wave-a-final/us-ca-sb1047__2024-enrolled.json", "sha256": "e58016501034c46b48ef853ab037b6a6dd9748ab4b9a35a6984bade4cd2a11cb" }
+   ],
+   "independent_check": { "file": "law-provisions/text-versions/wave-a-blind/verdicts.json", "sha256": "5544efedde6a716e9991a50bc844cd11d2c5f1cb14629dc6664752a4fe95a4b5" },
+   "approval_basis": "first_release_ai_checked",
+   "public_history_on": true,
+   "description": "Changes over time (S2), back-coding Wave A (design §2.7): the final values of four earlier texts (wave-a-final/, FINAL.json; every recommended verdict of the blind second coding accepted, agreement 118 of 124) imported as candidate answer versions through the one importer (api/src/jobs/law-text-version-import.ts; every quotation checked by program inside its cited article of the saved text). With --confirm-approvals they are approved on the basis first_release_ai_checked under the AI-check account, naming the final file and the blind verdicts (owner decision D1: a back-coded earlier text is released like a first release, once per text version), and each text version's first release is then closed: every later change is approved by a person. California SB 1047 is skipped until its law has a Law & Standards record (the matrix never creates one). Once answers of an earlier text are published, the public history is switched on (lpm_settings.public_api_history; content rule 1). Without --confirm-approvals: candidates only, a dry run of the approvals."
+  },
+  {
+   "id": "text-versions-history-export",
+   "kind": "text-versions-history-export",
+   "dir": "preview",
+   "description": "Changes over time (S2): the three history files of the release (ai-law-provisions-history.csv, -text-versions.csv, -law-links.csv), exactly as the public API serves them (published versions of public laws; approval basis and date, never a name), written to --preview-dir with their sha256 and scanned for names and e-mail addresses. Nothing is written while the public history is off."
+  },
+  {
+   "id": "state-duties-import",
+   "kind": "state-duties-import",
+   "duties": {
+    "file": "state-duties/release-1/duties.json",
+    "sha256": "8ac7cc0d0020efb9cb39461a2e9e17f21c34e13a8f240e705ce9a7852b283f0e"
+   },
+   "delivery": {
+    "file": "state-duties/release-1/delivery.json",
+    "sha256": "1b213f19e43c82cabd02644728d9cc41f2055b9c0f818d54e9c7118a7090572a"
+   },
+   "places": {
+    "file": "state-duties/release-1/search-places.json",
+    "sha256": "9334a407100fe73605609124ce184a684654bca23c457212a614b153f5ef94b4"
+   },
+   "description": "Duties on the state, release 1 (S3; api/data/state-duties/release-1/; lead decisions in LEAD-DECISIONS.md): 91 coded duties of six laws loaded as CANDIDATES (the two the lead rejected after the independent check are stored as rejected and never published), with the law's current text version, the anchor's ledger row and the addressee's entity filled in where they resolve (lead decision 9); then their units; then the declared search places (62 are scoped by duty_ids, so they follow the duties; the searches name places, so the places precede the delivery rows); then the delivery rows and their searches. A \"no official notice found\" row the database's absence rule refuses (a required place with a possible notice the coder set aside) is loaded as not yet checked, with the reason, for a person. Needs the text versions of the six laws (text-versions-backfill). Nothing is published; idempotent."
+  },
+  {
+   "id": "state-duties-search-places",
+   "kind": "state-duties-search-places",
+   "file": "state-duties/release-1/search-places.json",
+   "sha256": "9334a407100fe73605609124ce184a684654bca23c457212a614b153f5ef94b4",
+   "description": "The declared search places of release 1 brought up to date from the hand-checked file (migration 370's loader; already loaded by state-duties-import, so a replay adds and changes nothing). Never deletes or retires a place."
+  },
+  {
+   "id": "state-duties-first-release",
+   "kind": "state-duties-first-release",
+   "verdicts": {
+    "file": "state-duties/release-1/independent-check/verdicts.json",
+    "sha256": "7e0f6f800197f29b7401a02bae4993321c687064d03ece09fe2b8ab35d779c62"
+   },
+   "delivery": {
+    "file": "state-duties/release-1/delivery.json",
+    "sha256": "1b213f19e43c82cabd02644728d9cc41f2055b9c0f818d54e9c7118a7090572a"
+   },
+   "site_file": "../site/src/content/state-duties-live.json",
+   "description": "First release of the duties on the state (owner's delegation of 1 Dec 2026): the independent check's verdicts become two verification campaigns of the target state-duties (duties; delivery); the rows it CONFIRMED (and delivery rows corrected only in a note, every claim field confirmed) are approved on the basis first_release_ai_checked under the AI-check account, each naming its verdicts. Rows not confirmed (SD-us-ca-sb53-003/-005, the two status corrections SDD-0314 and SDD-0388, rows the absence rule refused, the untracked units the check did not list one by one) stay candidates for a person. Then the public switch sd_settings.public_api goes on and the site's switch file site/src/content/state-duties-live.json is written (the site shows the pages exactly while it lists a law). The first release of each law stays open for the follow-up research of lead decision 10; the admin closes it. Dry run without --confirm-approvals."
+  },
+  {
+   "id": "checks",
+   "kind": "checks",
+   "description": "Invariants after the release: no AI-check approval outside first release; every AI-checked approval names its verdicts; closed first releases; nothing personal in public exports; row counts of the deterministic steps.",
+   "expect": {
+    "lpm_cells_min": 558,
+    "lpm_laws_min": 18,
+    "verify_campaign_files": [
+     "matrix-cells.json",
+     "frontier-findings.json",
+     "observatories-findings.json",
+     "matrix-cells-b1-v3.json",
+     "matrix-cells-b2.json",
+     "matrix-cells-b3.json",
+     "matrix-cells-b3-blind.json"
+    ],
+    "intake_candidates": 5
+   }
+  },
+  {
+   "id": "preview-exports",
+   "kind": "preview-exports",
+   "dir": "preview",
+   "description": "The review-preview files for the preview builds (never production): observatories-preview.json (npm run observatories:preview-export: candidates and published items in the public API's shapes) and news-digest-preview.json (npm run news:digest-preview-export: today's five, waiting for approval), written to --preview-dir and scanned for anything personal (e-mail addresses, staff names, internal review fields)."
+  }
+ ]
+}

@@ -1,0 +1,3142 @@
+{
+  "_status": "DRAFT — not approved, not published. Usability review fix 21 (docs/USABILITY-REVIEW-2026-12-01.md): glossary with tap-to-define terms. Every line is listed in docs/WORDING-PACK-GLOSSARY.md for the owner's approval (CLAUDE.md working rule). Definitions follow the code they cite in `basis`; a term whose basis says 'general meaning' is not defined in aipolicy's code and gives only its common meaning. `_check` is the word count and Flesch-Kincaid grade of `plain` (target: at most 30 words, grade 8 or lower); it is for review and is not shown.",
+  "version": "draft-2026-12-01",
+  "ui": {
+    "_status": "DRAFT",
+    "pageTitle": "Glossary — aipolicy",
+    "description": "Plain-language meanings of the words used on aipolicy's databases, observatories and tools.",
+    "title": "Glossary",
+    "lede": "What the words on this site mean, in plain language. Where a word has a set meaning in our databases, the definition follows it.",
+    "searchLabel": "Find a word",
+    "searchPlaceholder": "e.g. binding, settlement, open weights",
+    "noMatch": "No word matches. Try a shorter word.",
+    "categoryAll": "All topics",
+    "related": "Related words",
+    "appearsOn": "Where you see it",
+    "more": "More detail",
+    "tapHint": "Words with a dotted line have a short meaning. Tap or select one to read it.",
+    "popoverClose": "Close",
+    "popoverOpen": "Open in the glossary",
+    "notAdvice": "These meanings help you read the site. They are not legal advice."
+  },
+  "pages": {
+    "databases": "/databases/",
+    "observatories": "/observatories/",
+    "research": "/research/",
+    "intelligence-hub": "/intelligence-hub/",
+    "ai-bias": "/registry/",
+    "incident-map": "/registry/incident-map/",
+    "evaluations": "/evaluations/",
+    "accountability": "/accountability/",
+    "bias-registry": "/registry/",
+    "law-and-standards": "/intelligence-hub/law-and-standards/",
+    "enforcement": "/enforcement/",
+    "algorithm-register": "/intelligence-hub/algorithm-register/",
+    "impact-assessments": "/impact-assessments/",
+    "standards-implementation": "/standards-implementation/",
+    "governance-implementation": "/governance-implementation/",
+    "ai-law-provisions": "/ai-law-provisions/",
+    "research-publications": "/research-publications/",
+    "obs-frontier-ai": "/observatories/frontier-ai/",
+    "obs-ai-safety": "/observatories/ai-safety/",
+    "obs-ai-risk": "/observatories/ai-risk/",
+    "obs-ai-geopolitics": "/observatories/ai-geopolitics/",
+    "obs-ai-socioeconomic": "/observatories/ai-socioeconomic/",
+    "obs-ai-research": "/observatories/ai-research/",
+    "research-compare": "/research/compare/",
+    "research-timeline": "/research/timeline/",
+    "research-trends": "/research/trends/",
+    "research-signals": "/research/signals/",
+    "research-method": "/research/method/",
+    "hub-countries": "/intelligence-hub/countries/",
+    "hub-profiles": "/intelligence-hub/profiles/",
+    "hub-atlas": "/intelligence-hub/atlas/",
+    "hub-coverage": "/intelligence-hub/coverage/",
+    "hub-developments": "/intelligence-hub/developments/",
+    "hub-implementation": "/intelligence-hub/implementation/",
+    "hub-international": "/intelligence-hub/international/",
+    "hub-institutions": "/intelligence-hub/institutions/",
+    "hub-changes": "/intelligence-hub/changes/",
+    "governance-codebook": "/governance-implementation/codebook/",
+    "search": "/search/",
+    "home": "/",
+    "about": "/about/",
+    "methodology": "/methodology/"
+  },
+  "categories": [
+    "How aipolicy is organised",
+    "Sources and evidence",
+    "Places and scope",
+    "Laws and rules",
+    "AI Law Provision Matrix",
+    "AI models and systems",
+    "Safety, testing and risk",
+    "Public-sector AI and assessments",
+    "Enforcement and remedies",
+    "Research methods",
+    "Using the data",
+    "Your data and privacy"
+  ],
+  "terms": [
+    {
+      "id": "accountability-mechanism",
+      "term": "Accountability mechanism",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A route people can use when AI affects them. It can be an explanation, a human review, a complaint, an appeal or a remedy.",
+      "related": [
+        "remedy",
+        "legal-basis",
+        "practical-availability"
+      ],
+      "appearsOn": [
+        "accountability"
+      ],
+      "basis": "accountability.json explorer.lede",
+      "_check": {
+        "words": 24,
+        "fkGrade": 6.3
+      }
+    },
+    {
+      "id": "adopted",
+      "term": "Adopted",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Formally approved by the body that makes the law. A law can be adopted but not yet in force.",
+      "related": [
+        "draft-bill",
+        "in-force",
+        "entry-into-force"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "research-signals",
+        "hub-implementation"
+      ],
+      "basis": "routes/intel.ts definitions.adopted_not_in_force",
+      "_check": {
+        "words": 19,
+        "fkGrade": 3.0
+      }
+    },
+    {
+      "id": "aggregate-statistics",
+      "term": "Aggregate statistics",
+      "aliases": [],
+      "category": "Your data and privacy",
+      "plain": "Totals and shares across many reports, never one person's report. Small counts are held back so no one can be identified.",
+      "related": [],
+      "appearsOn": [
+        "bias-registry",
+        "ai-bias"
+      ],
+      "basis": "arms/databases.json summaries.rule and method",
+      "_check": {
+        "words": 21,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "incident",
+      "term": "AI incident",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "An event in which an AI or automated system harmed people, or is alleged in court to have. The AI Incident Map records such cases with sources.",
+      "related": [
+        "documented-event",
+        "evidence-grade",
+        "incident-reporting"
+      ],
+      "appearsOn": [
+        "incident-map",
+        "obs-ai-risk"
+      ],
+      "basis": "incident-map.json dash.lede",
+      "_check": {
+        "words": 27,
+        "fkGrade": 5.4
+      }
+    },
+    {
+      "id": "provision-matrix",
+      "term": "AI Law Provision Matrix",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A table of major AI laws read clause by clause against the same list of questions. Each answer gives the article and the law's exact words.",
+      "note": "First release: cells were coded by an AI model in two passes, a program checked every quotation word for word, and a second independent AI run coded every cell again; cells where both agreed were approved by aipolicy's lead engineer, the rest wait for a person. Later updates are approved by a person, cell by cell.",
+      "related": [
+        "provision",
+        "codebook",
+        "cell"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "research-compare"
+      ],
+      "basis": "law-provisions.json page; api/src/modules/datasets/law-provisions/codebook.ts",
+      "_check": {
+        "words": 26,
+        "fkGrade": 4.9
+      }
+    },
+    {
+      "id": "ai-model",
+      "term": "AI model",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "The trained core of an AI system, such as a large language model. Products are built on top of models.",
+      "related": [
+        "ai-system",
+        "general-purpose-ai",
+        "open-weights"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai",
+        "evaluations"
+      ],
+      "basis": "evaluations SYSTEM_KIND.ai_model",
+      "_check": {
+        "words": 20,
+        "fkGrade": 3.1
+      }
+    },
+    {
+      "id": "ai-system",
+      "term": "AI system",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A product or tool that uses AI to do a task, such as a chatbot, a hiring tool or a fraud checker.",
+      "note": "Laws define AI in different ways. The Matrix records the exact term each law defines.",
+      "related": [
+        "ai-model",
+        "algorithm"
+      ],
+      "appearsOn": [
+        "evaluations",
+        "incident-map",
+        "algorithm-register"
+      ],
+      "basis": "evaluations SYSTEM_KIND; law-provisions ai_definition",
+      "_check": {
+        "words": 22,
+        "fkGrade": 6.9
+      }
+    },
+    {
+      "id": "algorithm",
+      "term": "Algorithm",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A set of steps a computer follows to reach a result. In public services it may score, sort or flag cases.",
+      "related": [
+        "ai-system",
+        "automated-decision"
+      ],
+      "appearsOn": [
+        "algorithm-register",
+        "incident-map"
+      ],
+      "basis": "General meaning; Global Algorithm Register scope",
+      "_check": {
+        "words": 21,
+        "fkGrade": 3.7
+      }
+    },
+    {
+      "id": "algorithm-register",
+      "term": "Algorithm register",
+      "aliases": [],
+      "category": "Public-sector AI and assessments",
+      "plain": "An official list where a public body says which algorithms or AI systems it uses. The Global Algorithm Register brings these lists together.",
+      "related": [
+        "declared"
+      ],
+      "appearsOn": [
+        "algorithm-register",
+        "intelligence-hub"
+      ],
+      "basis": "hub/ui-register.json kinds.official_register; methodology",
+      "_check": {
+        "words": 23,
+        "fkGrade": 7.9
+      }
+    },
+    {
+      "id": "algorithmic-discrimination",
+      "term": "Algorithmic discrimination",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Unfair or unequal treatment of people that an AI system produces or makes worse.",
+      "related": [
+        "bias",
+        "incident"
+      ],
+      "appearsOn": [
+        "obs-ai-risk",
+        "incident-map",
+        "evaluations"
+      ],
+      "basis": "ai-risk/definition.ts category definition",
+      "_check": {
+        "words": 14,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "alignment",
+      "term": "Alignment",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Whether an AI system does what it was meant to do. We look at the gap between what a system was approved to do and what it does to people.",
+      "related": [
+        "safety-framework",
+        "evaluation"
+      ],
+      "appearsOn": [
+        "obs-ai-safety",
+        "about"
+      ],
+      "basis": "about.json alignment.text",
+      "_check": {
+        "words": 30,
+        "fkGrade": 4.4
+      }
+    },
+    {
+      "id": "allegation",
+      "term": "Allegation",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A claim that has not been proven. Pending cases and settlements stay allegations.",
+      "related": [
+        "complaint",
+        "finding",
+        "settlement"
+      ],
+      "appearsOn": [
+        "incident-map",
+        "enforcement"
+      ],
+      "basis": "incident-map.json banner.tones.alleged_or_pending",
+      "_check": {
+        "words": 13,
+        "fkGrade": 5.1
+      }
+    },
+    {
+      "id": "announced-by-actor",
+      "term": "Announced by the actor",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The company or body says so itself, for example on its blog. We have not checked it on our own.",
+      "related": [
+        "self-reported",
+        "field-development"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai",
+        "obs-ai-geopolitics",
+        "observatories"
+      ],
+      "basis": "observatory-developments EVIDENCE_STATUS.announced_by_actor",
+      "_check": {
+        "words": 20,
+        "fkGrade": 3.7
+      }
+    },
+    {
+      "id": "api",
+      "term": "API",
+      "aliases": [
+        "Application Programming Interface"
+      ],
+      "category": "Using the data",
+      "plain": "A way for computer programs to read our published data straight from us. No one has to use the website.",
+      "related": [
+        "open-data"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "databases"
+      ],
+      "basis": "law-provisions.json download.api; api-docs",
+      "_check": {
+        "words": 20,
+        "fkGrade": 3.7
+      }
+    },
+    {
+      "id": "appeal",
+      "term": "Appeal",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "Asking a higher court or body to change a decision. A decision under appeal is not final.",
+      "related": [
+        "decision",
+        "overturned"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map",
+        "accountability",
+        "research-signals"
+      ],
+      "basis": "enforcement STATUS (decision under appeal)",
+      "_check": {
+        "words": 17,
+        "fkGrade": 6.5
+      }
+    },
+    {
+      "id": "application-date",
+      "term": "Application date",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "The date from which a part of a law must be followed. Different parts of one law can apply on different dates.",
+      "related": [
+        "entry-into-force",
+        "in-force"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts application_dates",
+      "_check": {
+        "words": 22,
+        "fkGrade": 3.7
+      }
+    },
+    {
+      "id": "audit",
+      "term": "Audit",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A formal check of a system, or of how it is used. It can be done by an auditor, a regulator or an audit firm.",
+      "related": [
+        "evaluation",
+        "independent-evaluation"
+      ],
+      "appearsOn": [
+        "evaluations"
+      ],
+      "basis": "evaluations TYPE.audit",
+      "_check": {
+        "words": 25,
+        "fkGrade": 4.9
+      }
+    },
+    {
+      "id": "automated-decision",
+      "term": "Automated decision",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A decision about a person made by a computer, or with its help. Examples are a benefit or a loan.",
+      "related": [
+        "algorithm",
+        "human-review",
+        "right-to-explanation"
+      ],
+      "appearsOn": [
+        "accountability",
+        "incident-map",
+        "algorithm-register"
+      ],
+      "basis": "law-provisions ai_definition example (\"automated decision-making technology\"); accountability lede",
+      "_check": {
+        "words": 20,
+        "fkGrade": 6.0
+      }
+    },
+    {
+      "id": "benchmark",
+      "term": "Benchmark",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A standard test used to measure what an AI model can do. Results under different settings cannot be compared.",
+      "note": "aipolicy shows benchmark results exactly as stated, with the source. It never combines them into a score or ranks models.",
+      "related": [
+        "evaluation",
+        "model-card"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai",
+        "evaluations"
+      ],
+      "basis": "trackers/registry.ts benchmarks note; evaluations TYPE.benchmark_study",
+      "_check": {
+        "words": 19,
+        "fkGrade": 6.1
+      }
+    },
+    {
+      "id": "bias",
+      "term": "Bias (in AI)",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "When an AI system gives worse or unfair results for some groups of people. There is no single correct test for fairness.",
+      "related": [
+        "algorithmic-discrimination",
+        "evaluation"
+      ],
+      "appearsOn": [
+        "ai-bias",
+        "evaluations",
+        "incident-map",
+        "methodology"
+      ],
+      "basis": "methodology.json limits (\"no single correct definition of fairness\")",
+      "_check": {
+        "words": 22,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "binding",
+      "term": "Binding",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Legally required: people or companies must follow it, and it can be enforced. A law in force is binding.",
+      "note": "aipolicy marks a draft as \"binding if adopted\": a proposal does not bind anyone until it is adopted.",
+      "related": [
+        "non-binding",
+        "soft-law",
+        "in-force"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "research-signals",
+        "hub-countries"
+      ],
+      "basis": "api/src/intel/classify.ts publicBinding, LAW_IN_FORCE",
+      "_check": {
+        "words": 19,
+        "fkGrade": 5.5
+      }
+    },
+    {
+      "id": "cc-by",
+      "term": "CC BY 4.0",
+      "aliases": [
+        "CC BY",
+        "Creative Commons Attribution"
+      ],
+      "category": "Using the data",
+      "plain": "A free licence. You may reuse and share the material, even for profit, if you name the source. Our own work in the databases uses it.",
+      "note": "Texts and data from other sources keep their own terms. In many databases each row names both licences.",
+      "related": [
+        "open-data",
+        "citation"
+      ],
+      "appearsOn": [
+        "databases",
+        "law-and-standards",
+        "enforcement",
+        "about"
+      ],
+      "basis": "hub/ui.json dash.licence; about.json principles + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 26,
+        "fkGrade": 2.8
+      }
+    },
+    {
+      "id": "cell",
+      "term": "Cell",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "One answer in the Matrix: one law and one question. It gives the value, the article, the exact words and the coding date.",
+      "related": [
+        "provision-matrix",
+        "value-present",
+        "value-not-found"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions.json cell",
+      "_check": {
+        "words": 23,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "certification",
+      "term": "Certification",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A formal statement by a named body that something meets a standard. We record it only as a source states it.",
+      "note": "A certification test records a procedure. It is not a finding by aipolicy that a system is safe or lawful.",
+      "related": [
+        "conformity-assessment",
+        "standard"
+      ],
+      "appearsOn": [
+        "standards-implementation",
+        "evaluations"
+      ],
+      "basis": "standards-implementation rules; evaluations TYPE.conformity_test",
+      "_check": {
+        "words": 21,
+        "fkGrade": 5.4
+      }
+    },
+    {
+      "id": "verification",
+      "term": "Checked against its source",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The source was opened and found to say what the record says. Each database's method says which of its records were checked this way.",
+      "related": [
+        "source",
+        "verified",
+        "published"
+      ],
+      "appearsOn": [
+        "databases",
+        "law-and-standards",
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "DECISIONS.md 1 Dec 2026, \"Truthful verification wording\": the platform-wide sentence is replaced by wording that is true per database (DRAFT).",
+      "_check": {
+        "words": 22,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "code-of-practice",
+      "term": "Code of practice",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A written set of good practices for a sector. Companies may sign up to one; whether it is binding depends on the law behind it.",
+      "related": [
+        "soft-law",
+        "safety-commitment"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "obs-ai-safety"
+      ],
+      "basis": "intel/verify.ts (guideline type); safety-commitments INSTRUMENT_VOCAB.eu_gpai_code_2025",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "codebook",
+      "term": "Codebook",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The written list of questions or categories, with what counts for each. Everyone who codes uses the same codebook, so results can be compared.",
+      "note": "A released codebook is never edited. A change of meaning becomes a new version, and each cell keeps the version it was coded under. The Matrix codebook is at version 3.",
+      "related": [
+        "provision",
+        "indicator"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "governance-implementation",
+        "governance-codebook"
+      ],
+      "basis": "law-provisions/codebook.ts; governance-implementation.json codebook.lede",
+      "_check": {
+        "words": 24,
+        "fkGrade": 6.3
+      }
+    },
+    {
+      "id": "coding-date",
+      "term": "Coding date",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The day the text was read and the answer recorded. Laws change, so an answer is true for the text as it stood that day.",
+      "related": [
+        "cell",
+        "under-recheck"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions.json cell.coded",
+      "_check": {
+        "words": 25,
+        "fkGrade": 2.5
+      }
+    },
+    {
+      "id": "complaint",
+      "term": "Complaint or lawsuit",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "Someone has raised a case with an authority or a court. Its claims are allegations that have not been proven.",
+      "related": [
+        "allegation",
+        "investigation"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "accountability",
+        "incident-map"
+      ],
+      "basis": "enforcement STATUS (complaint or lawsuit filed)",
+      "_check": {
+        "words": 20,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "compute-threshold",
+      "term": "Compute threshold",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A number in a law, often an amount of computing used for training. Above it, a model or its maker has extra duties.",
+      "note": "aipolicy records the figure exactly as the law writes it. Some laws use other thresholds, such as revenue or number of users.",
+      "related": [
+        "flop",
+        "frontier-model",
+        "general-purpose-ai"
+      ],
+      "appearsOn": [
+        "obs-ai-geopolitics",
+        "ai-law-provisions"
+      ],
+      "basis": "strategic-measures THRESHOLD track; law-provisions systemic_risk_threshold",
+      "_check": {
+        "words": 23,
+        "fkGrade": 6.3
+      }
+    },
+    {
+      "id": "conformity-assessment",
+      "term": "Conformity assessment",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A check, before an AI system is sold or used, that it meets the law's requirements. The provider or an outside body can carry it out.",
+      "related": [
+        "certification",
+        "harmonised-standard",
+        "high-risk-ai"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "standards-implementation",
+        "evaluations"
+      ],
+      "basis": "law-provisions/codebook.ts conformity_assessment",
+      "_check": {
+        "words": 26,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "correction",
+      "term": "Correction",
+      "aliases": [],
+      "category": "Using the data",
+      "plain": "A public fix to something we published. Every real change to a claim gets a dated entry in the Changelog.",
+      "related": [],
+      "appearsOn": [
+        "about"
+      ],
+      "basis": "CLAUDE.md rule 7; corrections pages",
+      "note": "Corrections are listed on the Corrections page, and the Changelog keeps a dated list of changes to the site.",
+      "_check": {
+        "words": 20,
+        "fkGrade": 5.4
+      }
+    },
+    {
+      "id": "coverage",
+      "term": "Coverage",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "How much aipolicy has collected for a place or a topic so far. A gap in coverage is a gap in our collection, not a lack of activity.",
+      "related": [
+        "jurisdictions-in-scope"
+      ],
+      "appearsOn": [
+        "hub-coverage",
+        "research-trends",
+        "databases",
+        "law-and-standards"
+      ],
+      "basis": "hub/coverage.json note",
+      "note": "Coverage is not prevalence: more records can mean more has been collected, not that more has happened. Earlier years often hold fewer records for this reason.",
+      "_check": {
+        "words": 28,
+        "fkGrade": 6.7
+      }
+    },
+    {
+      "id": "data-poisoning",
+      "term": "Data poisoning",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Slipping bad or false data into what an AI learns from, so that it later behaves wrongly.",
+      "related": [
+        "prompt-injection"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "ai-risk/definition.ts TECHNIQUES.data_poisoning (label; general meaning)",
+      "_check": {
+        "words": 17,
+        "fkGrade": 7.0
+      }
+    },
+    {
+      "id": "data-protection-authority",
+      "term": "Data protection authority",
+      "aliases": [
+        "DPA"
+      ],
+      "category": "Enforcement and remedies",
+      "plain": "The public body that enforces the rules on personal data in a country. It also takes complaints.",
+      "related": [
+        "regulator",
+        "dpia",
+        "dsar"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "accountability"
+      ],
+      "basis": "accountability INSTITUTION types",
+      "_check": {
+        "words": 17,
+        "fkGrade": 6.5
+      }
+    },
+    {
+      "id": "dpia",
+      "term": "Data protection impact assessment (DPIA)",
+      "aliases": [
+        "DPIA"
+      ],
+      "category": "Public-sector AI and assessments",
+      "plain": "A review of the risks to people when their personal data is used. Article 35 of the GDPR asks for one in some cases.",
+      "related": [
+        "impact-assessment",
+        "fria",
+        "personal-data"
+      ],
+      "appearsOn": [
+        "impact-assessments"
+      ],
+      "basis": "impact-assessments/definition.ts KIND.dpia + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 24,
+        "fkGrade": 3.8
+      }
+    },
+    {
+      "id": "database",
+      "term": "Database",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A collection of records of one kind, such as AI laws or court cases. Each record shows where its facts come from.",
+      "note": "At aipolicy, databases are the record of how AI is governed. They answer the question \"what exists?\" Anything that is a law or an official act lives in a database, once.",
+      "related": [
+        "record",
+        "observatory",
+        "living-database"
+      ],
+      "appearsOn": [
+        "databases",
+        "intelligence-hub",
+        "ai-bias"
+      ],
+      "basis": "docs/architecture/DECISIONS.md, 1 Dec 2026 (databases vs observatories); arms/observatories.json difference.databases",
+      "_check": {
+        "words": 22,
+        "fkGrade": 2.6
+      }
+    },
+    {
+      "id": "decision",
+      "term": "Decision or judgment",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "An authority or a court has decided the matter. It may still be appealed.",
+      "related": [
+        "appeal",
+        "finding",
+        "sanction"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement STATUS (decision or judgment)",
+      "_check": {
+        "words": 14,
+        "fkGrade": 4.0
+      }
+    },
+    {
+      "id": "declared",
+      "term": "Declared",
+      "aliases": [],
+      "category": "Public-sector AI and assessments",
+      "plain": "Listed by the public body itself in an official register. Bodies that do not have to declare, for example in defence, are missing.",
+      "related": [
+        "algorithm-register"
+      ],
+      "appearsOn": [
+        "algorithm-register"
+      ],
+      "basis": "hub/ui-register.json dash.caveat",
+      "_check": {
+        "words": 23,
+        "fkGrade": 7.4
+      }
+    },
+    {
+      "id": "deepfake",
+      "term": "Deepfake",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Fake video, images or audio made with AI to look or sound like a real person.",
+      "related": [
+        "content-labelling",
+        "generative-ai"
+      ],
+      "appearsOn": [
+        "obs-ai-risk",
+        "ai-law-provisions"
+      ],
+      "basis": "ai-risk/definition.ts harmful_content_fraud; TECHNIQUES.deepfake_impersonation + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 16,
+        "fkGrade": 5.4
+      }
+    },
+    {
+      "id": "deployer",
+      "term": "Deployer",
+      "aliases": [],
+      "category": "Public-sector AI and assessments",
+      "plain": "The organisation that uses an AI system. An example is a city council using a tool it bought.",
+      "related": [
+        "provider"
+      ],
+      "appearsOn": [
+        "evaluations",
+        "accountability",
+        "ai-law-provisions"
+      ],
+      "basis": "evaluations deployer_name (\"Organisation using the system\")",
+      "_check": {
+        "words": 18,
+        "fkGrade": 6.3
+      }
+    },
+    {
+      "id": "field-development",
+      "term": "Development",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A dated event in a field of AI, such as a model release or a new safety framework. It comes with the source and the source's own words.",
+      "related": [
+        "observatory"
+      ],
+      "appearsOn": [
+        "observatories",
+        "obs-frontier-ai",
+        "obs-ai-safety",
+        "obs-ai-research"
+      ],
+      "basis": "api/src/modules/datasets/observatory-developments/definition.ts",
+      "_check": {
+        "words": 28,
+        "fkGrade": 4.6
+      }
+    },
+    {
+      "id": "documented-event",
+      "term": "Documented event",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The source says the harm or misuse has really happened. An example is a reported incident.",
+      "related": [
+        "potential-risk",
+        "speculative-scenario",
+        "incident"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "api/src/modules/datasets/ai-risk/definition.ts evidence levels",
+      "_check": {
+        "words": 16,
+        "fkGrade": 5.2
+      }
+    },
+    {
+      "id": "doi",
+      "term": "DOI",
+      "aliases": [
+        "Digital Object Identifier"
+      ],
+      "category": "Research methods",
+      "plain": "Digital Object Identifier: a lasting code for a paper or a dataset. It means the item can always be found and cited.",
+      "related": [
+        "citation"
+      ],
+      "appearsOn": [
+        "research-publications",
+        "obs-ai-research"
+      ],
+      "basis": "research-publications/definition.ts identifiers (DOI / arXiv / OpenAlex) + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 22,
+        "fkGrade": 6.9
+      }
+    },
+    {
+      "id": "draft-bill",
+      "term": "Draft or bill",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A proposed law that has not been adopted yet. A draft is not law.",
+      "related": [
+        "adopted",
+        "in-force"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "research-trends",
+        "hub-countries"
+      ],
+      "basis": "api/src/routes/intel.ts definitions.drafts",
+      "_check": {
+        "words": 14,
+        "fkGrade": 0.6
+      }
+    },
+    {
+      "id": "dsar",
+      "term": "DSAR (data subject access request)",
+      "aliases": [
+        "DSAR",
+        "subject access request"
+      ],
+      "category": "Your data and privacy",
+      "plain": "A request you send to a firm or a body to see, fix or delete the data it holds on you.",
+      "related": [
+        "personal-data",
+        "data-protection-authority"
+      ],
+      "appearsOn": [
+        "accountability"
+      ],
+      "basis": "data-request.json rights; navigation.json footer (\"Data request (DSAR)\") + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 21,
+        "fkGrade": 6.6
+      }
+    },
+    {
+      "id": "empirical-study",
+      "term": "Empirical study",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A study that measures what happens in real life. It is not an opinion or a review of other work.",
+      "related": [
+        "rct",
+        "quasi-experiment"
+      ],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts (only empirical studies)",
+      "note": "The Socioeconomic observatory codes only empirical studies whose abstract states a method: a randomised trial, a quasi-experiment, a survey, administrative data (records kept by governments or firms) or modelling (estimates, not observed results).",
+      "_check": {
+        "words": 20,
+        "fkGrade": 4.2
+      }
+    },
+    {
+      "id": "enforcement-action",
+      "term": "Enforcement action",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A step by a regulator or a court about a broken rule. Examples are an investigation, a fine or a court ruling.",
+      "related": [
+        "investigation",
+        "decision",
+        "procedural-status"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "research-signals"
+      ],
+      "basis": "api/src/modules/datasets/enforcement/definition.ts",
+      "_check": {
+        "words": 22,
+        "fkGrade": 7.5
+      }
+    },
+    {
+      "id": "enforcement-authority",
+      "term": "Enforcement authority",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The public body a law puts in charge of checking that its rules are followed and acting when they are not.",
+      "related": [
+        "regulator",
+        "penalties"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "enforcement",
+        "accountability"
+      ],
+      "basis": "law-provisions/codebook.ts enforcement_authority",
+      "_check": {
+        "words": 21,
+        "fkGrade": 7.8
+      }
+    },
+    {
+      "id": "entry-into-force",
+      "term": "Entry into force",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "The date a law starts to have legal effect.",
+      "related": [
+        "in-force",
+        "application-date"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts entry_into_force",
+      "_check": {
+        "words": 9,
+        "fkGrade": 2.3
+      }
+    },
+    {
+      "id": "evaluation",
+      "term": "Evaluation",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A test of an AI system or model to see how it performs or behaves. A result applies only to the version, setup and date tested.",
+      "related": [
+        "audit",
+        "benchmark",
+        "independent-evaluation",
+        "red-teaming"
+      ],
+      "appearsOn": [
+        "evaluations",
+        "obs-ai-safety",
+        "obs-frontier-ai"
+      ],
+      "basis": "evaluations/definition.ts rules",
+      "_check": {
+        "words": 26,
+        "fkGrade": 5.4
+      }
+    },
+    {
+      "id": "evidence-class",
+      "term": "Evidence class",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "A label that says what kind of evidence stands behind a record, for example an official source or a research study. It is not a measure of importance.",
+      "note": "aipolicy sets the class with one fixed rule from facts it already keeps: who published the source, whether a person reviewed the record and whether the source supports the claim. Six classes: verified; official, not independently verified; secondary reporting; research finding; AI-generated interpretation; unverified submission.",
+      "related": [
+        "verified",
+        "official-unverified",
+        "secondary-reporting",
+        "research-finding"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories",
+        "law-and-standards"
+      ],
+      "basis": "api/src/modules/knowledge/records.ts EVIDENCE_CLASSES and evidenceClassOf; dbviz.json summary.evidenceNote",
+      "_check": {
+        "words": 28,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "evidence-grade",
+      "term": "Evidence grade (A, B, C)",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "How strong the sources of an Incident Map case are. A: an official paper was read. B: other sources or a study confirm it. C: news or NGO reports only.",
+      "note": "Grade C needs at least two independent outlets, or one in-depth investigation. The legal status shown for a grade C case is as those sources report it.",
+      "related": [
+        "incident",
+        "primary-source"
+      ],
+      "appearsOn": [
+        "incident-map"
+      ],
+      "basis": "incident-map.json definitions.evidence_grade and gradeShort",
+      "_check": {
+        "words": 30,
+        "fkGrade": 3.1
+      }
+    },
+    {
+      "id": "exemption",
+      "term": "Exemption",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A part of a law that says its rules do not apply to some uses. Examples are defence, research or open-source AI.",
+      "related": [
+        "territorial-scope",
+        "open-weights"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts exempt_defence, exempt_research, exempt_open_source",
+      "_check": {
+        "words": 22,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "export-control",
+      "term": "Export control",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "A government rule that limits selling some goods abroad. Examples are advanced AI chips, or the machines that make them.",
+      "related": [],
+      "appearsOn": [
+        "obs-ai-geopolitics"
+      ],
+      "basis": "strategic-measures TRACK.export_control + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 20,
+        "fkGrade": 6.0
+      }
+    },
+    {
+      "id": "finding",
+      "term": "Finding",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "What a deciding body concluded: that a rule was broken, or not. When nobody has decided, there is no finding.",
+      "related": [
+        "decision",
+        "allegation",
+        "preliminary-finding"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement FINDING vocabulary",
+      "_check": {
+        "words": 20,
+        "fkGrade": 6.0
+      }
+    },
+    {
+      "id": "flop",
+      "term": "FLOP",
+      "aliases": [
+        "FLOPs"
+      ],
+      "category": "AI models and systems",
+      "plain": "Short for floating-point operations: single calculations a computer does. Some laws count the total used to train a model as a measure of its size.",
+      "related": [
+        "compute-threshold"
+      ],
+      "appearsOn": [
+        "obs-ai-geopolitics",
+        "ai-law-provisions",
+        "obs-frontier-ai"
+      ],
+      "basis": "strategic-measures/definition.ts training_operations (\"Integer or floating-point operations used to train a model\") + general meaning (wording beyond the code; please check)",
+      "note": "Training compute is the total number of operations used to train a model. aipolicy records it only as the developer or the law states it.",
+      "_check": {
+        "words": 25,
+        "fkGrade": 7.7
+      }
+    },
+    {
+      "id": "frontier-model",
+      "term": "Frontier model",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "One of the most capable AI models of its time. Laws and companies define the term in different ways.",
+      "related": [
+        "general-purpose-ai",
+        "compute-threshold",
+        "safety-framework"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai",
+        "obs-ai-safety",
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts gpai_obligations; observatories/definitions.ts + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 4.9
+      }
+    },
+    {
+      "id": "fria",
+      "term": "Fundamental-rights impact assessment (FRIA)",
+      "aliases": [
+        "FRIA",
+        "IAMA"
+      ],
+      "category": "Public-sector AI and assessments",
+      "plain": "A review of how an AI system may affect people's basic rights. Article 27 of the EU AI Act asks for one in some cases.",
+      "related": [
+        "impact-assessment",
+        "dpia"
+      ],
+      "appearsOn": [
+        "impact-assessments"
+      ],
+      "basis": "impact-assessments/definition.ts KIND.fundamental_rights + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 25,
+        "fkGrade": 3.9
+      }
+    },
+    {
+      "id": "general-purpose-ai",
+      "term": "General-purpose AI model",
+      "aliases": [
+        "GPAI"
+      ],
+      "category": "AI models and systems",
+      "plain": "An AI model that can do many different tasks, not just one, and that others can build products on.",
+      "note": "Laws use different words for this: general-purpose, foundation, frontier or generative models. The Matrix records duties placed on the makers of such models.",
+      "related": [
+        "ai-model",
+        "frontier-model"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "obs-frontier-ai",
+        "obs-ai-safety"
+      ],
+      "basis": "law-provisions/codebook.ts theme gpai and gpai_obligations + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 7.3
+      }
+    },
+    {
+      "id": "generative-ai",
+      "term": "Generative AI",
+      "aliases": [],
+      "category": "AI models and systems",
+      "plain": "AI that makes new text, images, sound or video in answer to a request.",
+      "related": [
+        "deepfake",
+        "content-labelling"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "obs-frontier-ai"
+      ],
+      "basis": "law-provisions/codebook.ts gpai_obligations",
+      "_check": {
+        "words": 14,
+        "fkGrade": 5.0
+      }
+    },
+    {
+      "id": "guidance",
+      "term": "Guidance",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Advice from a public body on how to read or apply a rule. It is usually not binding.",
+      "related": [
+        "non-binding",
+        "soft-law"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "hub-implementation",
+        "obs-ai-geopolitics"
+      ],
+      "basis": "strategic-measures MEASURE_STATUS.guidance (\"Guidance (not binding)\")",
+      "_check": {
+        "words": 18,
+        "fkGrade": 5.0
+      }
+    },
+    {
+      "id": "harmonised-standard",
+      "term": "Harmonised standard",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "In the EU, a standard whose reference is published in the EU Official Journal. Following it can help show that a product meets the law.",
+      "note": "aipolicy records a harmonised status only with the official reference. What follows from it in law is decided by the law and the courts.",
+      "related": [
+        "standard",
+        "conformity-assessment"
+      ],
+      "appearsOn": [
+        "standards-implementation"
+      ],
+      "basis": "standards-implementation/definition.ts (harmonised reference in the EU Official Journal) + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "high-risk-ai",
+      "term": "High-risk AI system",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "AI used in areas a law lists as high-risk or high-impact. These uses must meet stricter rules. Each law sets its own list.",
+      "note": "The Matrix records the exact term each law uses (for example \"high-risk\", \"high-impact\" or \"consequential\") and the areas it lists.",
+      "related": [
+        "risk-classification",
+        "conformity-assessment",
+        "impact-assessment"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "law-and-standards"
+      ],
+      "basis": "law-provisions/codebook.ts high_risk_categories",
+      "_check": {
+        "words": 23,
+        "fkGrade": 2.3
+      }
+    },
+    {
+      "id": "citation",
+      "term": "How to cite",
+      "aliases": [],
+      "category": "Using the data",
+      "plain": "What to give when you use our data: the database, the record, the date of the data and the licence.",
+      "related": [
+        "cc-by",
+        "doi"
+      ],
+      "appearsOn": [
+        "databases",
+        "law-and-standards",
+        "observatories"
+      ],
+      "basis": "hub/ui-register.json entrance.living.text; observatories method.cite",
+      "_check": {
+        "words": 20,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "human-oversight",
+      "term": "Human oversight",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A duty to make sure a person can watch over an AI system and step in or stop it while it runs.",
+      "related": [
+        "human-review"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "evaluations"
+      ],
+      "basis": "law-provisions/codebook.ts human_oversight",
+      "_check": {
+        "words": 22,
+        "fkGrade": 7.5
+      }
+    },
+    {
+      "id": "human-review",
+      "term": "Human review",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A right to have a person look again at a decision made by or with an automated system.",
+      "related": [
+        "right-to-explanation",
+        "human-oversight",
+        "appeal"
+      ],
+      "appearsOn": [
+        "accountability",
+        "ai-law-provisions"
+      ],
+      "basis": "accountability MECHANISM (\"Human review or intervention\")",
+      "_check": {
+        "words": 18,
+        "fkGrade": 7.8
+      }
+    },
+    {
+      "id": "impact-assessment",
+      "term": "Impact assessment",
+      "aliases": [],
+      "category": "Public-sector AI and assessments",
+      "plain": "A written review of how an AI system may affect people or their rights, done before or during use.",
+      "note": "An assessment documents what an organisation examined. It does not show that a system is lawful, safe, fair or compliant. A planned assessment is not a completed one.",
+      "related": [
+        "fria",
+        "dpia",
+        "high-risk-ai"
+      ],
+      "appearsOn": [
+        "impact-assessments",
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts impact_assessment; impact-assessments/definition.ts",
+      "_check": {
+        "words": 19,
+        "fkGrade": 8.0
+      }
+    },
+    {
+      "id": "implementation",
+      "term": "Implementation",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "What happens after a law is passed: guidance, new bodies, staff, sandboxes and enforcement. Passing a law is not the same as putting it to work.",
+      "related": [
+        "adopted"
+      ],
+      "appearsOn": [
+        "hub-implementation",
+        "governance-implementation"
+      ],
+      "basis": "hub/ui.json implementation.lede",
+      "_check": {
+        "words": 26,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "implementing-act",
+      "term": "Implementing rules",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Detailed rules made under a main law to explain how it works in practice, such as a decree.",
+      "note": "In the AI Law Provision Matrix, implementing rules are not coded in the first batch.",
+      "related": [
+        "law",
+        "guidance"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "hub-implementation"
+      ],
+      "basis": "law-provisions/codebook.ts RULES_V3 (implementing instruments)",
+      "_check": {
+        "words": 18,
+        "fkGrade": 7.2
+      }
+    },
+    {
+      "id": "in-force",
+      "term": "In force",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A law that has legal effect now. Some parts may still apply only from later dates.",
+      "related": [
+        "entry-into-force",
+        "application-date",
+        "adopted"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "research-signals",
+        "hub-countries"
+      ],
+      "basis": "intel/classify.ts LAW_IN_FORCE",
+      "_check": {
+        "words": 16,
+        "fkGrade": 3.0
+      }
+    },
+    {
+      "id": "inclusion-rule",
+      "term": "Inclusion rule",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "The written rule that says what goes into a database or tracker. Being in it is not a mark of quality.",
+      "related": [
+        "tracker",
+        "codebook"
+      ],
+      "appearsOn": [
+        "observatories",
+        "research-publications",
+        "obs-ai-research"
+      ],
+      "basis": "research-publications.json explorer.standingNote; DECISIONS.md 1 Dec 2026 (written inclusion criteria)",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "independent-evaluation",
+      "term": "Independent evaluation",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A test by someone apart from the maker and the user of the system, as a source says. We never assume it.",
+      "related": [
+        "self-reported",
+        "evaluation"
+      ],
+      "appearsOn": [
+        "evaluations"
+      ],
+      "basis": "evaluations INDEPENDENCE.independent_stated and not_stated",
+      "_check": {
+        "words": 22,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "indicator",
+      "term": "Indicator",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A defined measure, such as whether a government has a national AI strategy, recorded for each place with its source. Each indicator is shown on its own.",
+      "note": "An indicator is used only after a researcher approves it. A missing value is shown as its state (not collected, not applicable, or no evidence found), never as 0 or \"no\".",
+      "related": [
+        "codebook",
+        "no-ranking"
+      ],
+      "appearsOn": [
+        "governance-implementation",
+        "governance-codebook",
+        "hub-atlas"
+      ],
+      "basis": "governance-implementation.json common.standingNote",
+      "_check": {
+        "words": 27,
+        "fkGrade": 7.2
+      }
+    },
+    {
+      "id": "international-agreement",
+      "term": "International agreement",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "An agreement between countries, such as a treaty or a joint statement. Only some, like treaties, bind the countries that join.",
+      "related": [],
+      "appearsOn": [
+        "hub-international",
+        "obs-ai-geopolitics",
+        "law-and-standards"
+      ],
+      "basis": "observatories/definitions.ts (Law & Standards records of kind agreement)",
+      "note": "A treaty binds the countries that join it under international law. A declaration is a joint statement of shared aims and is usually not binding.",
+      "_check": {
+        "words": 21,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "investigation",
+      "term": "Investigation",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "An authority is looking into a matter. Nothing has been decided. An investigation is not a finding of wrongdoing.",
+      "related": [
+        "procedural-status",
+        "finding"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement STATUS (investigation opened)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 7.4
+      }
+    },
+    {
+      "id": "jailbreak",
+      "term": "Jailbreak",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A trick that gets an AI model to ignore its safety rules. It then gives answers it should refuse.",
+      "related": [
+        "prompt-injection",
+        "red-teaming"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "ai-risk/definition.ts TECHNIQUES.jailbreak (label; general meaning)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "jurisdiction",
+      "term": "Jurisdiction",
+      "aliases": [],
+      "category": "Places and scope",
+      "plain": "A place with its own laws, such as a country, a US state or the European Union.",
+      "related": [
+        "jurisdictions-in-scope",
+        "territorial-scope"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "research-compare",
+        "hub-countries",
+        "governance-implementation"
+      ],
+      "basis": "hub/intelligence.json index.scope; strategic-measures jurisdiction field (ISO code or EU)",
+      "_check": {
+        "words": 17,
+        "fkGrade": 5.6
+      }
+    },
+    {
+      "id": "jurisdictions-in-scope",
+      "term": "Jurisdictions in scope",
+      "aliases": [],
+      "category": "Places and scope",
+      "plain": "The places aipolicy aims to cover. Being in scope does not mean a place is already covered.",
+      "note": "The scope includes countries, the European Union and international instruments. A place in scope may have few or no records yet.",
+      "related": [
+        "jurisdiction",
+        "coverage"
+      ],
+      "appearsOn": [
+        "home",
+        "law-and-standards",
+        "intelligence-hub",
+        "hub-profiles",
+        "governance-implementation"
+      ],
+      "basis": "CLAUDE.md rule 2; hub/intelligence.json index.scope",
+      "_check": {
+        "words": 17,
+        "fkGrade": 4.4
+      }
+    },
+    {
+      "id": "content-labelling",
+      "term": "Labelling of AI content",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A duty to mark text, images, sound or video made or changed by AI. This can be a label or a watermark.",
+      "related": [
+        "deepfake",
+        "transparency-users"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts content_labelling",
+      "_check": {
+        "words": 22,
+        "fkGrade": 3.7
+      }
+    },
+    {
+      "id": "law",
+      "term": "Law",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A rule made by a parliament or a government that people and firms must follow. We record each law with its official text.",
+      "related": [
+        "binding",
+        "draft-bill"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "ai-law-provisions"
+      ],
+      "basis": "api/src/intel/classify.ts",
+      "_check": {
+        "words": 23,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "legal-basis",
+      "term": "Legal basis",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "The law or rule that creates a right or a duty. We quote it from the official text where we can.",
+      "related": [
+        "practical-availability",
+        "accountability-mechanism"
+      ],
+      "appearsOn": [
+        "accountability"
+      ],
+      "basis": "accountability LEGAL_BASIS vocabulary",
+      "_check": {
+        "words": 21,
+        "fkGrade": 2.6
+      }
+    },
+    {
+      "id": "living-database",
+      "term": "Living database",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A database that is updated every month. Records can be added, corrected or withdrawn, so give the date of the data when you cite it.",
+      "related": [
+        "monthly-update"
+      ],
+      "appearsOn": [
+        "intelligence-hub",
+        "law-and-standards",
+        "algorithm-register",
+        "incident-map",
+        "enforcement"
+      ],
+      "basis": "hub/ui-register.json entrance.living.text",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "model-card",
+      "term": "Model card",
+      "aliases": [
+        "system card"
+      ],
+      "category": "AI models and systems",
+      "plain": "A document a developer publishes about a model: what it is for, how it was tested and its limits. A self-report, not an independent check.",
+      "related": [
+        "self-reported"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai",
+        "evaluations"
+      ],
+      "basis": "evaluations SOURCE_TYPES.developer_publication (\"model card, system card, technical report\": a self-report) + general meaning (wording beyond the code; please check)",
+      "note": "A system card is the same kind of document for a whole AI product or a released model with its safety measures.",
+      "_check": {
+        "words": 25,
+        "fkGrade": 7.7
+      }
+    },
+    {
+      "id": "monthly-update",
+      "term": "Monthly update",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "The regular round in which sources are read again and new items are prepared. A person approves the new items before they are published.",
+      "related": [
+        "living-database"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories",
+        "hub-changes"
+      ],
+      "basis": "docs/architecture/DECISIONS.md, 1 Dec 2026 (structured periodic updates; monthly updates approved by a person)",
+      "_check": {
+        "words": 24,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "national-ai-strategy",
+      "term": "National AI strategy",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A government's plan for AI: its goals, money and actions. It is a policy, not binding law.",
+      "related": [
+        "non-binding",
+        "soft-law"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "obs-ai-geopolitics",
+        "governance-implementation"
+      ],
+      "basis": "governance-implementation/codebook.ts (\"a policy instrument, not binding law\")",
+      "_check": {
+        "words": 17,
+        "fkGrade": 4.4
+      }
+    },
+    {
+      "id": "non-binding",
+      "term": "Non-binding",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Not required by law. Strategies, guidance and many codes of practice say what should happen. But they cannot be enforced like a law.",
+      "related": [
+        "binding",
+        "soft-law",
+        "guidance"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "hub-countries",
+        "obs-ai-geopolitics"
+      ],
+      "basis": "api/src/routes/intel.ts definitions.guidance; intel/verify.ts",
+      "_check": {
+        "words": 23,
+        "fkGrade": 3.8
+      }
+    },
+    {
+      "id": "no-ranking",
+      "term": "Not a ranking",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "aipolicy counts and lists; it does not score, rate or rank countries, companies or systems. A bigger count means more has been recorded.",
+      "related": [
+        "coverage",
+        "indicator"
+      ],
+      "appearsOn": [
+        "research-compare",
+        "hub-atlas",
+        "governance-implementation",
+        "obs-frontier-ai"
+      ],
+      "basis": "arms/analysis.json compare; governance-implementation.json common.standingNote",
+      "_check": {
+        "words": 23,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "value-not-applicable",
+      "term": "Not applicable",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The question cannot come up, because it depends on another rule that is not in this text.",
+      "related": [
+        "value-not-found"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts VALUES.not_applicable",
+      "_check": {
+        "words": 17,
+        "fkGrade": 7.7
+      }
+    },
+    {
+      "id": "value-not-found",
+      "term": "Not found",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The rule was not found in this text on the coding date. Other laws of the same place may still cover it.",
+      "note": "\"Not found\" is a statement about the text that was read. It is never a judgement about the law in practice.",
+      "related": [
+        "value-present",
+        "value-partly",
+        "coding-date"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts VALUES.absent",
+      "_check": {
+        "words": 22,
+        "fkGrade": 2.6
+      }
+    },
+    {
+      "id": "observatory",
+      "term": "Observatory",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A page that watches one field of AI as it changes, such as new models or AI risks. It shows what is new each month, with sources.",
+      "note": "Observatories watch how AI itself, and its effects, are changing. They may show a law or a case only as a link back to the database where it lives; they never store it again.",
+      "related": [
+        "database",
+        "tracker",
+        "field-development"
+      ],
+      "appearsOn": [
+        "observatories",
+        "obs-frontier-ai",
+        "obs-ai-safety",
+        "obs-ai-risk",
+        "obs-ai-geopolitics",
+        "obs-ai-socioeconomic",
+        "obs-ai-research"
+      ],
+      "basis": "docs/architecture/DECISIONS.md, 1 Dec 2026; api/src/modules/observatories/definitions.ts",
+      "_check": {
+        "words": 27,
+        "fkGrade": 1.9
+      }
+    },
+    {
+      "id": "official-source",
+      "term": "Official source",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "A source put out by a public body, such as a government, a court or a regulator. An example is a court's own website.",
+      "related": [
+        "source",
+        "primary-source"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "enforcement",
+        "incident-map",
+        "ai-law-provisions"
+      ],
+      "basis": "records.ts OFFICIAL tiers (tier1_official_primary, tier2_igo)",
+      "_check": {
+        "words": 24,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "official-statistic",
+      "term": "Official statistic",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A figure from a national or international statistics office. We show the values just as the office published them.",
+      "related": [],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts (Socioeconomic Indicators)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 8.0
+      }
+    },
+    {
+      "id": "official-unverified",
+      "term": "Official, not independently verified",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The record comes from an official source, but a person has not yet checked this record on its own.",
+      "related": [
+        "evidence-class",
+        "official-source"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories"
+      ],
+      "basis": "records.ts evidenceBasis(\"official_unverified\")",
+      "_check": {
+        "words": 19,
+        "fkGrade": 6.7
+      }
+    },
+    {
+      "id": "ombuds",
+      "term": "Ombuds",
+      "aliases": [
+        "ombudsman"
+      ],
+      "category": "Enforcement and remedies",
+      "plain": "An office that is not part of the government. It looks into complaints about how public bodies treated people.",
+      "related": [
+        "complaint"
+      ],
+      "appearsOn": [
+        "accountability"
+      ],
+      "basis": "accountability MECHANISM (\"Complaint to an ombuds\") + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 5.5
+      }
+    },
+    {
+      "id": "open-data",
+      "term": "Open data",
+      "aliases": [],
+      "category": "Using the data",
+      "plain": "Data you can download and reuse under an open licence, with its sources and method.",
+      "related": [
+        "cc-by",
+        "api"
+      ],
+      "appearsOn": [
+        "observatories",
+        "databases"
+      ],
+      "basis": "arms/observatories.json trackers.openData",
+      "_check": {
+        "words": 15,
+        "fkGrade": 6.8
+      }
+    },
+    {
+      "id": "open-weights",
+      "term": "Open weights",
+      "aliases": [
+        "open-weight"
+      ],
+      "category": "AI models and systems",
+      "plain": "The developer shares the model's weights, the numbers it learned in training. Anyone can then download and run it, under the stated licence.",
+      "note": "Open weights is not always the same as open source: the licence may set limits. The opposite is closed weights: the model is offered only through the developer's own products or API.",
+      "related": [
+        "ai-model",
+        "exemption"
+      ],
+      "appearsOn": [
+        "obs-frontier-ai"
+      ],
+      "basis": "api/src/modules/datasets/ai-models/definition.ts WEIGHTS.open_weights",
+      "_check": {
+        "words": 23,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "overturned",
+      "term": "Overturned or annulled",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "An earlier decision was cancelled by a court or higher body, and no later ruling restored it. It no longer stands.",
+      "related": [
+        "appeal",
+        "decision"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement STATUS (overturned); incident-map decision_annulled",
+      "_check": {
+        "words": 21,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "value-partly",
+      "term": "Partly",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The text covers the subject only in part, for example as a principle, for a small group, or with details left to later rules. The note says which.",
+      "related": [
+        "value-present",
+        "value-not-found"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts VALUES.partial",
+      "_check": {
+        "words": 28,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "peer-review",
+      "term": "Peer review",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "When independent experts check a study before a journal publishes it. A preprint has not been peer-reviewed as such.",
+      "note": "aipolicy's own research is built for peer review; none of it is externally peer-reviewed yet.",
+      "related": [
+        "preprint"
+      ],
+      "appearsOn": [
+        "research-publications",
+        "obs-ai-research",
+        "research"
+      ],
+      "basis": "research-publications.json; CLAUDE.md rule 3 + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 6.7
+      }
+    },
+    {
+      "id": "penalties",
+      "term": "Penalties",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The fines or other punishments a law sets for breaking it. We record amounts as written, in the law's own money.",
+      "related": [
+        "sanction",
+        "enforcement-authority"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "enforcement"
+      ],
+      "basis": "law-provisions/codebook.ts penalties",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "personal-data",
+      "term": "Personal data",
+      "aliases": [],
+      "category": "Your data and privacy",
+      "plain": "Any facts about a person who can be identified. Examples are a name, an email address or a case number linked to them.",
+      "related": [
+        "dsar",
+        "dpia"
+      ],
+      "appearsOn": [
+        "accountability",
+        "impact-assessments"
+      ],
+      "basis": "General meaning (data protection law)",
+      "_check": {
+        "words": 23,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "potential-risk",
+      "term": "Potential risk",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The source says AI can or could cause this, based on tests or lab results, but does not report that it has happened in real life.",
+      "related": [
+        "documented-event",
+        "speculative-scenario"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "ai-risk/definition.ts evidence levels",
+      "_check": {
+        "words": 26,
+        "fkGrade": 7.7
+      }
+    },
+    {
+      "id": "practical-availability",
+      "term": "Practical availability",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "Whether a right can really be used: a documented procedure, or evidence that people have used it. A right in law does not prove this.",
+      "related": [
+        "legal-basis",
+        "accountability-mechanism"
+      ],
+      "appearsOn": [
+        "accountability"
+      ],
+      "basis": "accountability/definition.ts rules; PRACTICE vocabulary",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "preliminary-finding",
+      "term": "Preliminary finding",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "An authority's first view that a rule was broken. It is not final, and the other side can answer.",
+      "related": [
+        "finding",
+        "decision"
+      ],
+      "appearsOn": [
+        "enforcement"
+      ],
+      "basis": "enforcement STATUS / FINDING (preliminary)",
+      "_check": {
+        "words": 19,
+        "fkGrade": 4.9
+      }
+    },
+    {
+      "id": "preprint",
+      "term": "Preprint",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A research paper shared in public before other experts have reviewed it.",
+      "related": [
+        "peer-review"
+      ],
+      "appearsOn": [
+        "research-publications",
+        "obs-ai-research"
+      ],
+      "basis": "research-publications/definition.ts rules + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 12,
+        "fkGrade": 7.8
+      }
+    },
+    {
+      "id": "value-present",
+      "term": "Present",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The law's text contains this rule. The cell gives the article and a quotation.",
+      "related": [
+        "value-partly",
+        "value-not-found",
+        "cell"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts VALUES.present",
+      "_check": {
+        "words": 14,
+        "fkGrade": 4.0
+      }
+    },
+    {
+      "id": "primary-source",
+      "term": "Primary source",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The original document, such as the text of a law or a court ruling. It is not a report about it.",
+      "related": [
+        "official-source"
+      ],
+      "appearsOn": [
+        "law-and-standards",
+        "incident-map",
+        "hub-developments"
+      ],
+      "basis": "hub/ui.json common.devNote; incident-map.json definitions.evidence_grade.A",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "private-right-of-action",
+      "term": "Private right of action",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A right for a person, not just the state, to take a company or body to court under a law.",
+      "related": [],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts redress structured field",
+      "_check": {
+        "words": 20,
+        "fkGrade": 7.0
+      }
+    },
+    {
+      "id": "procedural-status",
+      "term": "Procedural status",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "How far a legal matter has got: opened, decided, appealed, settled or closed.",
+      "related": [
+        "investigation",
+        "decision",
+        "appeal",
+        "settlement"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement/definition.ts header rule",
+      "_check": {
+        "words": 13,
+        "fkGrade": 5.8
+      }
+    },
+    {
+      "id": "prohibited-practice",
+      "term": "Prohibited practice",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "An AI use that a law bans outright.",
+      "related": [
+        "risk-classification",
+        "high-risk-ai"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts prohibited_practices",
+      "_check": {
+        "words": 8,
+        "fkGrade": 0.8
+      }
+    },
+    {
+      "id": "prompt-injection",
+      "term": "Prompt injection",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Hidden orders placed in text an AI reads, such as a web page or an email. They make it do things its user did not want.",
+      "related": [
+        "jailbreak",
+        "data-poisoning"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "ai-risk/definition.ts TECHNIQUES.prompt_injection (label; general meaning)",
+      "_check": {
+        "words": 26,
+        "fkGrade": 3.1
+      }
+    },
+    {
+      "id": "provider",
+      "term": "Provider or developer",
+      "aliases": [],
+      "category": "Public-sector AI and assessments",
+      "plain": "The company or body that makes an AI system or model and offers it to others.",
+      "related": [
+        "deployer"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "evaluations",
+        "obs-frontier-ai"
+      ],
+      "basis": "law-provisions gpai_obligations; evaluations developer_name",
+      "_check": {
+        "words": 16,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "provision",
+      "term": "Provision",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "One part of a law that sets a rule, such as a duty to label AI content. In the Matrix, it is one of 31 questions.",
+      "related": [
+        "provision-matrix",
+        "codebook"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts (31 provisions in six themes)",
+      "_check": {
+        "words": 26,
+        "fkGrade": 3.5
+      }
+    },
+    {
+      "id": "public-opinion-survey",
+      "term": "Public opinion survey",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A poll of what people think about AI. We show each result exactly as published. We never set two surveys against each other.",
+      "related": [
+        "survey-study"
+      ],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts (Public Opinion on AI)",
+      "_check": {
+        "words": 23,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "published",
+      "term": "Published",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "Checked against its sources and approved for the public. Drafts and items still waiting for review are never shown or counted.",
+      "related": [
+        "record",
+        "verification"
+      ],
+      "appearsOn": [
+        "research",
+        "research-compare",
+        "research-trends",
+        "research-signals",
+        "observatories"
+      ],
+      "basis": "arms/analysis.json method (\"Published records only\"); observatory-developments definition (a person publishes)",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.2
+      }
+    },
+    {
+      "id": "quasi-experiment",
+      "term": "Quasi-experiment",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A study that compares groups not picked at random. It uses a natural change, such as a new rule, to estimate the effect of AI.",
+      "note": "Examples include difference-in-differences, regression discontinuity, event studies and staggered introductions.",
+      "related": [
+        "rct",
+        "empirical-study"
+      ],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts METHOD.quasi_experiment",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "quotation",
+      "term": "Quotation (exact words)",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The source's own words, copied exactly. We never change them, and we check that they are really in the source.",
+      "related": [
+        "source"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "observatories",
+        "obs-ai-safety"
+      ],
+      "basis": "law-provisions/codebook.ts; observatory-developments rules (obd_quoted)",
+      "_check": {
+        "words": 20,
+        "fkGrade": 3.1
+      }
+    },
+    {
+      "id": "rct",
+      "term": "Randomised controlled trial (RCT)",
+      "aliases": [
+        "RCT"
+      ],
+      "category": "Research methods",
+      "plain": "A study where people are picked at random to use AI or not, so the two groups can be fairly compared.",
+      "related": [
+        "quasi-experiment",
+        "empirical-study"
+      ],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts METHOD.rct",
+      "_check": {
+        "words": 21,
+        "fkGrade": 7.2
+      }
+    },
+    {
+      "id": "record",
+      "term": "Record",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "One entry in a database, such as one law, one court case or one public-sector system. It lists its facts and the sources behind them.",
+      "related": [
+        "database",
+        "source",
+        "published"
+      ],
+      "appearsOn": [
+        "databases",
+        "law-and-standards",
+        "enforcement",
+        "incident-map",
+        "algorithm-register"
+      ],
+      "basis": "api/src/modules/knowledge/records.ts (common record layer)",
+      "_check": {
+        "words": 25,
+        "fkGrade": 4.9
+      }
+    },
+    {
+      "id": "red-teaming",
+      "term": "Red-teaming",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "Testing an AI system by trying hard to make it fail or misbehave, as an attacker would. The aim is to find problems first.",
+      "related": [
+        "evaluation",
+        "jailbreak"
+      ],
+      "appearsOn": [
+        "evaluations",
+        "obs-ai-safety"
+      ],
+      "basis": "evaluations TYPE.red_teaming (label only; general meaning)",
+      "_check": {
+        "words": 24,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "regulator",
+      "term": "Regulator",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A public body that watches over a sector and can act when its rules are broken. Data protection and consumer bodies are examples.",
+      "related": [
+        "enforcement-authority",
+        "data-protection-authority"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "accountability",
+        "incident-map"
+      ],
+      "basis": "enforcement KIND.regulatory (\"a regulator, a data protection authority, an equality body, a competition or consumer authority\")",
+      "_check": {
+        "words": 23,
+        "fkGrade": 7.9
+      }
+    },
+    {
+      "id": "regulatory-sandbox",
+      "term": "Regulatory sandbox",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A space where firms can test AI under lighter rules, with a regulator watching.",
+      "related": [
+        "implementation"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "hub-implementation"
+      ],
+      "basis": "law-provisions/codebook.ts sandboxes + general meaning (wording beyond the code; please check)",
+      "_check": {
+        "words": 14,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "remedy",
+      "term": "Remedy",
+      "aliases": [
+        "redress"
+      ],
+      "category": "Enforcement and remedies",
+      "plain": "A way to put a wrong right. Examples are a new look at a decision, a change to it, or money paid as compensation.",
+      "related": [
+        "accountability-mechanism",
+        "appeal"
+      ],
+      "appearsOn": [
+        "accountability",
+        "ai-law-provisions"
+      ],
+      "basis": "accountability REMEDIES vocabulary",
+      "_check": {
+        "words": 24,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "research-finding",
+      "term": "Research finding (evidence class)",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The record rests on research papers, not on an official source.",
+      "related": [
+        "evidence-class",
+        "peer-review"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories",
+        "incident-map"
+      ],
+      "basis": "records.ts evidenceBasis(\"research_finding\")",
+      "_check": {
+        "words": 11,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "right-to-explanation",
+      "term": "Right to an explanation",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A right to be told how a decision about you was made. It may include the part a computer system played.",
+      "related": [
+        "transparency-users",
+        "human-review"
+      ],
+      "appearsOn": [
+        "accountability",
+        "ai-law-provisions"
+      ],
+      "basis": "accountability MECHANISM; law-provisions right_explanation",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.2
+      }
+    },
+    {
+      "id": "risk-classification",
+      "term": "Risk classification",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "Sorting AI into classes, for example by how much harm it could do, with different rules for each class.",
+      "related": [
+        "high-risk-ai",
+        "prohibited-practice"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "law-and-standards"
+      ],
+      "basis": "law-provisions/codebook.ts risk_tiers",
+      "_check": {
+        "words": 19,
+        "fkGrade": 8.0
+      }
+    },
+    {
+      "id": "risk-management",
+      "term": "Risk management",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A duty to keep finding, judging and reducing the risks of an AI system.",
+      "related": [
+        "impact-assessment"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts risk_management",
+      "_check": {
+        "words": 14,
+        "fkGrade": 6.7
+      }
+    },
+    {
+      "id": "safety-commitment",
+      "term": "Safety commitment",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A public promise by an AI developer about safety. We record the promise and any public proof that it was kept.",
+      "note": "\"No public evidence found\" means a person looked in the places named in the method and found none. It does not mean nothing was done.",
+      "related": [
+        "safety-framework",
+        "code-of-practice"
+      ],
+      "appearsOn": [
+        "obs-ai-safety"
+      ],
+      "basis": "api/src/modules/datasets/safety-commitments/definition.ts",
+      "_check": {
+        "words": 21,
+        "fkGrade": 6.5
+      }
+    },
+    {
+      "id": "safety-framework",
+      "term": "Safety framework",
+      "aliases": [],
+      "category": "Safety, testing and risk",
+      "plain": "A developer's own plan for checking its strongest models for serious risks. It says which risk levels lead to extra steps.",
+      "note": "aipolicy records each published version separately, with the risk areas it covers and its threshold wording quoted exactly.",
+      "related": [
+        "safety-commitment",
+        "frontier-model"
+      ],
+      "appearsOn": [
+        "obs-ai-safety"
+      ],
+      "basis": "api/src/modules/datasets/safety-frameworks/definition.ts",
+      "_check": {
+        "words": 21,
+        "fkGrade": 5.9
+      }
+    },
+    {
+      "id": "sanction",
+      "term": "Sanction",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "A penalty or order from an authority or a court, such as a fine. We show an amount only once it is decided or paid.",
+      "related": [
+        "penalties",
+        "decision"
+      ],
+      "appearsOn": [
+        "enforcement"
+      ],
+      "basis": "enforcement rules (amount shown only where decided or a settlement was paid)",
+      "_check": {
+        "words": 25,
+        "fkGrade": 5.3
+      }
+    },
+    {
+      "id": "secondary-reporting",
+      "term": "Secondary reporting (evidence class)",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The record rests on reports by others, such as the press, and a person has not yet checked it on its own.",
+      "related": [
+        "evidence-class"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories"
+      ],
+      "basis": "records.ts evidenceBasis(\"secondary_reporting\")",
+      "_check": {
+        "words": 22,
+        "fkGrade": 6.9
+      }
+    },
+    {
+      "id": "self-reported",
+      "term": "Self-reported",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "Said by a company about itself, for example a developer that tested its own model. It is not an independent check.",
+      "related": [
+        "independent-evaluation",
+        "announced-by-actor",
+        "model-card"
+      ],
+      "appearsOn": [
+        "evaluations",
+        "obs-frontier-ai",
+        "obs-ai-safety"
+      ],
+      "basis": "api/src/modules/datasets/evaluations/definition.ts INDEPENDENCE.self_reported_by_developer",
+      "_check": {
+        "words": 21,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "incident-reporting",
+      "term": "Serious-incident reporting",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A duty to tell an authority when an AI system is part of a serious incident. There is often a deadline.",
+      "related": [
+        "incident"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts incident_reporting",
+      "_check": {
+        "words": 21,
+        "fkGrade": 6.5
+      }
+    },
+    {
+      "id": "settlement",
+      "term": "Settlement",
+      "aliases": [],
+      "category": "Enforcement and remedies",
+      "plain": "The two sides agreed to end the case. A settlement is not a finding of wrongdoing, and the claims stay unproven.",
+      "related": [
+        "allegation",
+        "finding"
+      ],
+      "appearsOn": [
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "enforcement STATUS (settled); incident-map settlement_no_admission",
+      "_check": {
+        "words": 21,
+        "fkGrade": 4.2
+      }
+    },
+    {
+      "id": "signal",
+      "term": "Signal",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "A development flagged because it meets a written rule, such as a binding law entering into force. A signal does not say it is good, bad or more important.",
+      "related": [
+        "written-rule",
+        "binding"
+      ],
+      "appearsOn": [
+        "research-signals"
+      ],
+      "basis": "arms/analysis.json signals.lede and notJudgement",
+      "_check": {
+        "words": 29,
+        "fkGrade": 7.2
+      }
+    },
+    {
+      "id": "soft-law",
+      "term": "Soft law",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "Rules that are not legally binding, such as guidelines, declarations and codes of practice. They can still shape what governments and companies do.",
+      "related": [
+        "non-binding",
+        "guidance",
+        "code-of-practice"
+      ],
+      "appearsOn": [
+        "law-and-standards"
+      ],
+      "basis": "api/src/modules/research-assistant/evidence.ts (soft law = non-binding)",
+      "_check": {
+        "words": 23,
+        "fkGrade": 7.9
+      }
+    },
+    {
+      "id": "source",
+      "term": "Source",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The document or page a fact comes from, such as a law, a court ruling or a news report. Every record links to its sources.",
+      "related": [
+        "official-source",
+        "verification"
+      ],
+      "appearsOn": [
+        "databases",
+        "law-and-standards",
+        "enforcement",
+        "incident-map"
+      ],
+      "basis": "api/src/modules/knowledge/records.ts",
+      "_check": {
+        "words": 25,
+        "fkGrade": 4.4
+      }
+    },
+    {
+      "id": "speculative-scenario",
+      "term": "Speculative scenario",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "The source talks about a possible future, or says experts disagree. We never show it as a fact.",
+      "related": [
+        "documented-event",
+        "potential-risk"
+      ],
+      "appearsOn": [
+        "obs-ai-risk"
+      ],
+      "basis": "ai-risk/definition.ts evidence levels",
+      "_check": {
+        "words": 18,
+        "fkGrade": 5.0
+      }
+    },
+    {
+      "id": "standard",
+      "term": "Standard",
+      "aliases": [],
+      "category": "Laws and rules",
+      "plain": "A technical paper from a standards body. It sets out an agreed way to do something. Using it is often a choice, unless a law requires it.",
+      "related": [
+        "harmonised-standard",
+        "conformity-assessment"
+      ],
+      "appearsOn": [
+        "standards-implementation",
+        "law-and-standards"
+      ],
+      "basis": "standards-implementation/definition.ts header + general meaning (wording beyond the code; please check)",
+      "note": "Publishing a standard is not the same as adopting it. aipolicy never reproduces the text of a standard, and never says that anyone complies with one.",
+      "_check": {
+        "words": 27,
+        "fkGrade": 5.0
+      }
+    },
+    {
+      "id": "survey-study",
+      "term": "Survey",
+      "aliases": [],
+      "category": "Research methods",
+      "plain": "Answers collected from workers, firms or the public. On its own, a survey shows patterns, not cause and effect.",
+      "related": [
+        "public-opinion-survey",
+        "rct"
+      ],
+      "appearsOn": [
+        "obs-ai-socioeconomic"
+      ],
+      "basis": "socioeconomic/definition.ts METHOD.survey",
+      "_check": {
+        "words": 19,
+        "fkGrade": 4.3
+      }
+    },
+    {
+      "id": "territorial-scope",
+      "term": "Territorial scope",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "Where, or to whom by place, a law applies. Some laws also reach companies based abroad that sell or have effects in the place.",
+      "related": [
+        "jurisdiction"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts territorial_scope",
+      "_check": {
+        "words": 24,
+        "fkGrade": 3.8
+      }
+    },
+    {
+      "id": "tracker",
+      "term": "Tracker",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A table inside an observatory that follows one kind of item, such as model releases or safety promises. You can filter, sort and search it.",
+      "note": "Nothing in a tracker is ranked. Each tracker states what it includes, how it stays current and what happens if a source fails.",
+      "related": [
+        "observatory",
+        "inclusion-rule"
+      ],
+      "appearsOn": [
+        "observatories",
+        "obs-frontier-ai",
+        "obs-ai-safety",
+        "obs-ai-risk",
+        "obs-ai-geopolitics",
+        "obs-ai-socioeconomic",
+        "obs-ai-research"
+      ],
+      "basis": "arms/observatories.json trackers.intro; api/src/modules/observatories/trackers/registry.ts",
+      "_check": {
+        "words": 25,
+        "fkGrade": 7.7
+      }
+    },
+    {
+      "id": "transparency-users",
+      "term": "Transparency to users",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "A duty to tell people they are dealing with AI, or that AI is used in a decision about them.",
+      "related": [
+        "content-labelling",
+        "right-to-explanation"
+      ],
+      "appearsOn": [
+        "ai-law-provisions",
+        "accountability"
+      ],
+      "basis": "law-provisions/codebook.ts transparency_users",
+      "_check": {
+        "words": 20,
+        "fkGrade": 7.6
+      }
+    },
+    {
+      "id": "value-unclear",
+      "term": "Unclear",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The text can be read more than one way on this point, and the coder did not choose. The note explains why.",
+      "related": [
+        "value-partly"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions/codebook.ts VALUES.unclear",
+      "_check": {
+        "words": 22,
+        "fkGrade": 1.6
+      }
+    },
+    {
+      "id": "under-recheck",
+      "term": "Under re-check",
+      "aliases": [],
+      "category": "AI Law Provision Matrix",
+      "plain": "The law's record changed after the cell was coded, for example by an amendment. The cell is being read against the text again.",
+      "related": [
+        "coding-date",
+        "cell"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions.json legend.recheckDef",
+      "_check": {
+        "words": 23,
+        "fkGrade": 4.8
+      }
+    },
+    {
+      "id": "verified",
+      "term": "Verified (evidence class)",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "A person reviewed this record on its own and found that its source supports it.",
+      "related": [
+        "evidence-class",
+        "verification"
+      ],
+      "appearsOn": [
+        "databases",
+        "observatories"
+      ],
+      "basis": "records.ts evidenceBasis(\"verified\")",
+      "_check": {
+        "words": 15,
+        "fkGrade": 5.2
+      }
+    },
+    {
+      "id": "working-translation",
+      "term": "Working translation",
+      "aliases": [],
+      "category": "Sources and evidence",
+      "plain": "aipolicy's own translation of a text that is not in English. It is not official; the original-language text is the one that counts.",
+      "related": [
+        "quotation"
+      ],
+      "appearsOn": [
+        "ai-law-provisions"
+      ],
+      "basis": "law-provisions.json cell.translation; method item 6",
+      "_check": {
+        "words": 23,
+        "fkGrade": 7.4
+      }
+    },
+    {
+      "id": "written-rule",
+      "term": "Written rule",
+      "aliases": [],
+      "category": "How aipolicy is organised",
+      "plain": "A fixed rule, set down in words, that a program follows to sort or count items. No AI and no personal judgement is used.",
+      "related": [
+        "inclusion-rule",
+        "signal"
+      ],
+      "appearsOn": [
+        "research",
+        "research-signals",
+        "observatories",
+        "obs-ai-risk"
+      ],
+      "basis": "api/src/modules/observatories/definitions.ts header comment (\"never by AI, never by a score\")",
+      "_check": {
+        "words": 24,
+        "fkGrade": 4.8
+      }
+    }
+  ]
+}

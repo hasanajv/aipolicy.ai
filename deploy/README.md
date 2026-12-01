@@ -1,6 +1,6 @@
 # Going live: one Hetzner server, database included
 
-Everything except the website runs on one Hetzner server: the database (PostgreSQL 17), the API and admin panel, the automation worker, HTTPS and the nightly backup. The website runs on Netlify and calls `https://api.aipolicy.ai`. Owner decision of 30 November 2026 (`docs/architecture/DECISIONS.md`, option b): no Supabase; the backups are copied off the server, encrypted.
+Everything except the website runs on one Hetzner server: the database (PostgreSQL 17), the API and admin panel, the automation worker, HTTPS and the nightly backup. The website runs on Netlify and calls `https://api.aipolicy.ai`. The Netlify build stops unless `PUBLIC_FEATURE_PROFILE` (`prelaunch` or `launch`) is set in Netlify's environment variables (`docs/ACTIVATION-CHECKLIST.md`, "Deploy safety"); the scripts in this folder do not build the website. Owner decision of 30 November 2026 (`docs/architecture/DECISIONS.md`, option b): no Supabase; the backups are copied off the server, encrypted.
 
 ```
 aipolicy.ai (Netlify) ──► api.aipolicy.ai (Hetzner: API + admin + worker + HTTPS + database + backup) ──► encrypted backups off the server

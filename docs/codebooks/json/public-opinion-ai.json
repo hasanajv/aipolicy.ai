@@ -1,0 +1,478 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "public-opinion-ai",
+  "title": "Public Opinion on AI",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../public-opinion-ai.md",
+  "description": "DRAFT — wording for the owner's approval. Results of major public surveys on AI recorded exactly as published: question wording, answer, country, fieldwork dates, sample and result, with the source. Shown on the AI Socioeconomic Impact Observatory page; not a database of its own.",
+  "coverage": "DRAFT — Results from a curated list of survey publications, each re-checked against its source every month; new surveys are added by a person.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "survey result",
+  "id_pattern": "^PO-[0-9A-F]{8,12}$",
+  "api": "/v1/public-opinion-ai",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "spo_findings",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Public Opinion on AI, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (survey — country — answer)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "survey",
+        "title": "Survey (its own name)",
+        "type": "string",
+        "description": "(schema note: the survey's own name)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "organisation",
+        "title": "Organisation",
+        "type": "string",
+        "description": "(schema note: who ran or published it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "question_key",
+        "title": "Question (key)",
+        "type": "string",
+        "description": "(schema note: groups the same question across countries (curated list key))",
+        "constraints": {
+          "required": true,
+          "maxLength": 120
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "question_wording",
+        "title": "Question (exactly as published)",
+        "type": "string",
+        "description": "(schema note: exactly as published)",
+        "constraints": {
+          "required": true,
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "answer",
+        "title": "Answer (as published)",
+        "type": "string",
+        "description": "(schema note: the answer option(s) the result counts, as published)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "field_start",
+        "title": "Fieldwork from",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "field_end",
+        "title": "Fieldwork to",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "published_on",
+        "title": "Published",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "sample_stated",
+        "title": "Sample (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "result_value",
+        "title": "Result (number)",
+        "type": "number",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "number",
+          "table": "spo_findings",
+          "column_type": "numeric",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "result_text",
+        "title": "Result (as published)",
+        "type": "string",
+        "description": "(schema note: the result as published (\"34%\"))",
+        "constraints": {
+          "required": true,
+          "maxLength": 120
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "source_quote",
+        "title": "The table row as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "spo_findings",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "research_record",
+      "label": "Research Publications record",
+      "definition": null
+    },
+    {
+      "code": "bibliographic_index",
+      "label": "Bibliographic index (OpenAlex)",
+      "definition": null
+    },
+    {
+      "code": "statistical_api",
+      "label": "Official statistical API",
+      "definition": null
+    },
+    {
+      "code": "official_table",
+      "label": "Official statistical table",
+      "definition": null
+    },
+    {
+      "code": "survey_report",
+      "label": "Survey report or topline",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "survey_report"
+  ],
+  "event_types": [],
+  "status_field": "result_text",
+  "methodology_rules": [
+    {
+      "id": "published",
+      "text": "DRAFT — Every result is recorded exactly as the survey organisation published it: question wording, answer option, country, fieldwork, sample and result."
+    },
+    {
+      "id": "no_comparison",
+      "text": "DRAFT — Results are compared across countries only within the same survey question; results of different surveys are never set against each other."
+    }
+  ],
+  "limitations": [
+    "DRAFT — A curated list of major surveys, not every survey on AI."
+  ],
+  "inclusion": {
+    "keywords": [
+      "survey",
+      "public opinion",
+      "artificial intelligence"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "opinion",
+        "label": "Public opinion",
+        "scope": "Every Public Opinion on AI item: results of the curated survey toplines, read table by table.",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — Major multi-country or national public surveys on AI by recognised survey organisations or official bodies, with a published topline or report that states the question wording, the country and the result.",
+          "DRAFT — A result is proposed only when the published table reads cleanly (each country label paired with its row of values); the row is kept as the source's words."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "as_published",
+      "kind": "blocking",
+      "text": [
+        "Question wording, answer and result exactly as published"
+      ]
+    },
+    {
+      "id": "dates",
+      "kind": "blocking",
+      "text": [
+        "Dates read YYYY, YYYY-MM or YYYY-MM-DD"
+      ]
+    },
+    {
+      "id": "no_comparison",
+      "kind": "warning",
+      "text": [
+        "Results of different surveys are not compared: wording, samples and fieldwork differ."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "spo_findings_field_end_check",
+      "check": "CHECK (((field_end IS NULL) OR (field_end ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "spo_findings_field_start_check",
+      "check": "CHECK (((field_start IS NULL) OR (field_start ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "spo_findings_published_on_check",
+      "check": "CHECK (((published_on IS NULL) OR (published_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "spo_findings_result_value_check",
+      "check": "CHECK (((result_value IS NULL) OR ((result_value >= (0)::numeric) AND (result_value <= (100)::numeric))))"
+    },
+    {
+      "name": "spo_quote_length",
+      "check": "CHECK (((source_quote IS NULL) OR ((length(btrim(source_quote)) >= 2) AND (length(btrim(source_quote)) <= 1500))))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => (r.published_on ? { date_key: r.published_on } : {})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "socioeconomic_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 730,
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "opinion",
+        "path": "collector_and_manual",
+        "sources": [
+          "int-socio-survey-toplines"
+        ],
+        "load": {
+          "items": "about 75 results when a survey is added (about twice a year); none otherwise",
+          "minutes": 30
+        },
+        "onBreak": "A topline that cannot be read, or whose table no longer reads cleanly, is noted in the collection run and the admin's source health; nothing is proposed from it.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; Public Opinion on AI → Records), who adds new surveys to socioeconomic/curated.ts.",
+        "pointInTime": {
+          "asOf": "2026-12-01",
+          "staleAfterDays": 240
+        }
+      }
+    ]
+  }
+}

@@ -17,12 +17,17 @@ const fonts = [
 
 const h = (type, style, ...children) => ({ type, props: { style: { display: 'flex', ...style }, children: children.flat() } });
 
+// A title that starts with the brand ("aipolicy News", owner 1 Dec 2026) shows "ai" in the brand red, as on the page.
+const brandTitle = (title) => (/^aipolicy\s/.test(title)
+  ? [h('span', { color: '#B23B2E' }, 'ai'), h('span', {}, title.slice(2))]
+  : title);
+
 const card = (title) =>
   h('div', { width: 1200, height: 630, boxSizing: 'border-box', background: '#F6F3EC', borderLeft: '14px solid #B23B2E', flexDirection: 'column', padding: '60px 76px 56px 62px', fontFamily: 'Sora' },
     h('div', { alignItems: 'baseline', fontFamily: 'Grotesk', fontWeight: 700, fontSize: 44, letterSpacing: -1, color: '#161A22' },
       h('span', { color: '#B23B2E' }, 'ai'), h('span', {}, 'policy')),
     h('div', { flexGrow: 1, alignItems: 'center' },
-      h('div', { fontSize: title.length > 48 ? 58 : 68, fontWeight: 800, color: '#161A22', lineHeight: 1.08, letterSpacing: -1.6, maxWidth: 1000 }, title)),
+      h('div', { fontSize: title.length > 48 ? 58 : 68, fontWeight: 800, color: '#161A22', lineHeight: 1.08, letterSpacing: -1.6, maxWidth: 1000 }, brandTitle(title))),
     h('div', { justifyContent: 'space-between', borderTop: '2px solid #DCD6C8', paddingTop: 24, fontSize: 24, color: '#4A4F5C' },
       h('span', {}, 'aipolicy.ai'),
       h('span', {}, 'Bern, Switzerland')));

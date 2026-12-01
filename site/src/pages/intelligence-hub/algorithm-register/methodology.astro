@@ -3,7 +3,11 @@
 import HubShell from '../../../components/hub/HubShell.astro';
 import RegisterPages from '../../../components/hub/register/RegisterPages.jsx';
 import U from '../../../content/hub/ui-register.json';
+import MethodologyBlock from '../../../components/ds/method/MethodologyBlock.astro';   // the detailed methodology (content/methodology/algorithm-register.json, DRAFT), under the existing text
+import DsRuntime from '../../../components/ds/DsRuntime.astro';
 ---
 <HubShell database="register" title={U.methodology.title} lede={U.methodology.lede} section="methodology">
   <RegisterPages client:load view="methodology" />
+  <MethodologyBlock block="algorithm-register" />
+  <DsRuntime />
 </HubShell>

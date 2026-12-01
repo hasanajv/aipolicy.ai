@@ -1,0 +1,17 @@
+{
+ "_note": "Written by the data-release step text-versions-import (api/src/jobs/law-text-version-import.ts) from the database: the laws of the AI Law Provision Matrix whose answers are published for more than one text, while the public history is switched on (lpm_settings.public_api_history); empty while it is off. features.json \"provisionHistory\" is on exactly while this list has an entry (onWhenData). Do not edit by hand.",
+ "laws": [
+  {
+   "law_id": "eu-ai-act",
+   "short_name": "EU AI Act",
+   "jurisdiction": "European Union",
+   "texts": 3
+  },
+  {
+   "law_id": "us-ny-raise",
+   "short_name": "New York RAISE Act",
+   "jurisdiction": "United States — New York",
+   "texts": 2
+  }
+ ]
+}

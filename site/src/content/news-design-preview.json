@@ -1,0 +1,278 @@
+{
+ "_note": "DESIGN-PREVIEW FIXTURE — not production data, never inserted into any database. Six sample articles written on 1 Dec 2026 from the publishers' own pages (robots.txt respected; quotations verbatim from the sources; no publisher image copied) so that the News pages can be seen with real-looking content. Read ONLY by src/lib/news-design-preview.js when the site is built with PUBLIC_NEWS_DESIGN_PREVIEW=1 (preview and artifact builds). scripts/check-public-build.mjs fails any other build that contains it. publishedAt is the SOURCE's publication time (dateOnly: the source gives a date without a time), not a publication by AI Policy News. When real AI Policy News articles exist (AI writing switched on), they replace these samples automatically. The banner wording is DRAFT (owner to confirm).",
+ "mode": "design_preview",
+ "writtenOn": "2026-12-01",
+ "generatedAt": "2026-12-01T13:00:00.000Z",
+ "banner": "Design preview — sample article written from the source for layout; aipolicy's own articles start when AI writing is switched on",
+ "bannerShort": "Design preview sample",
+ "bannerList": "Design preview — sample articles written from the sources for layout; aipolicy's own articles start when AI writing is switched on",
+ "byline": "Sample for layout, written from the sources listed below",
+ "briefing": {
+  "day": "2026-12-01",
+  "headline": "Calls for frontier AI laws in Washington, an industrial AI blueprint in Brussels",
+  "intro": "Six stories from the publishers' own reports of 30 November and 1 December 2026: proposals for US legislation and chip controls, a blueprint for European industrial AI, automated decision-making rules, public investment in South Korea and a change to how Google uses Search history.",
+  "items": [
+   {
+    "rank": 1,
+    "text": "Anthropic's founder asked the US Congress for frontier AI safeguards and said the company is delaying the training of its next model by at least six weeks, The National reports."
+   },
+   {
+    "rank": 4,
+    "text": "The EU's Special Envoy for Industrial AI presented a blueprint with 10 “game changers”; the Commission will review it and take stock in March 2027."
+   },
+   {
+    "rank": 2,
+    "text": "An IAPP analysis argues that privacy law, not AI-specific law, will govern AI agents, as automated decision-making rules take effect in Australia and California."
+   },
+   {
+    "rank": 6,
+    "text": "Nvidia announced expanded export control compliance programmes and three senior compliance and security roles."
+   },
+   {
+    "rank": 5,
+    "text": "Google says a new setting will let people keep Search Services History on and opt out of generative AI training for future activity."
+   },
+   {
+    "rank": 3,
+    "text": "South Korea's Public Growth Fund will invest over 10 trillion won in AI-related sectors next year, the financial regulator said, according to The Korea Herald."
+   }
+  ]
+ },
+ "articles": [
+  {
+   "slug": "sample-anthropic-delays-next-model-amodei-calls-for-ai-laws",
+   "rank": 1,
+   "headline": "Anthropic delays its next model as Amodei asks Congress for frontier AI laws",
+   "subtitle": "The company's founder set out five elements for legislation and called for stronger chip export controls, The National reports.",
+   "category": "policy",
+   "regions": [
+    "north_america"
+   ],
+   "countries": [
+    "US"
+   ],
+   "publishedAt": "2026-11-30T16:54:09.053Z",
+   "body": [
+    "Anthropic founder Dario Amodei on Monday urged the US Congress to introduce safeguards on the development of frontier artificial intelligence systems and said the company is postponing work on its next model, The National reports.",
+    "In a new essay, Mr Amodei set out five elements he believes effective AI legislation should have, according to the newspaper: risk assessment requirements, testing and auditing, independent auditors with employee-like access, speed limits on AI models' self-improvement and pacing the frontier. He also urged legislators to block AI developers from using their frontier models to train future generations of the technology for a 60 to 90-day period, which he said would give researchers more time for safety testing and security improvements.",
+    "The National reports that Anthropic is delaying the training of its next model by at least six weeks to improve its security, and that it would extend the delay if it is not satisfied with safety or security progress by January. The delay was undertaken, Mr Amodei said, “proactively, to hold ourselves to a higher standard of safety”, according to the newspaper.",
+    "Mr Amodei also called on Congress to pass three bills that he said would strengthen controls on chips and semiconductor equipment: the Match Act, the AI Overwatch Act and the Chips Security Act.",
+    "TechCrunch, which also covered the announcement, says in its summary that critics argue the company's lobbying and a leaked draft bill “tell a different story”."
+   ],
+   "sources": [
+    {
+     "publisher": "The National",
+     "url": "https://www.thenationalnews.com/future/technology/2026/11/30/ai-regulation-anthropic-amodei-claude-update/",
+     "title": "Anthropic's Dario Amodei calls for AI guardrails and delays Claude update",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T16:54:09.053Z",
+     "read": "article page"
+    },
+    {
+     "publisher": "TechCrunch — AI",
+     "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+     "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T15:59:45.000Z",
+     "read": "headline and feed description only (today's digest); the article page was not read because the publisher's robots.txt refuses Anthropic's readers"
+    }
+   ],
+   "words": 237
+  },
+  {
+   "slug": "sample-iapp-privacy-law-not-ai-law-will-govern-ai-agents",
+   "rank": 2,
+   "headline": "Privacy law, not AI law, will govern AI agents, IAPP analysis argues",
+   "subtitle": "Automated decision-making rules take effect in Australia on 10 December and in California on 1 January, the article notes.",
+   "category": "policy",
+   "regions": [
+    "global"
+   ],
+   "countries": [
+    "AU",
+    "US",
+    "EU"
+   ],
+   "publishedAt": "2026-11-30T14:35:22.231Z",
+   "body": [
+    "The centre of gravity of AI regulation lies in privacy and data protection law rather than in AI-specific statutes, an analysis published by the IAPP argues, pointing to two deadlines on automated decision-making (ADM) that arrive three weeks apart.",
+    "Beginning 10 December 2026, the article says, entities covered by Australia's Privacy Act must disclose in their privacy policies, under the new Australian Privacy Principle 1.7, how computer programs use personal information to make, or substantially contribute to, decisions that significantly affect individuals. From 1 January 2027, California begins enforcing regulations adopted by the California Privacy Protection Agency that require businesses using automated decision-making technology for significant decisions to provide pre-use notice, an opt-out or human appeal, and an explanation of the outcome.",
+    "The author, the IAPP's country leader for South Korea, adds that the European Data Protection Board has selected ADM in recruitment as the focus of its 2027 coordinated enforcement action, and expects more jurisdictions to legislate on ADM in the coming years.",
+    "The article gives two grounds. The first is structural: it describes AI acts as “static regimes” that guard the gate through which systems enter the market, while privacy law applies each time personal data is processed, and says only the latter “can properly capture AI agents”. The second is normative: as AI becomes more accurate than people, the author argues, AI Act-style human oversight loses its persuasive force, while the ADM provisions of privacy law rest “not on accuracy but on self-determination”."
+   ],
+   "sources": [
+    {
+     "publisher": "IAPP — News",
+     "url": "https://iapp.org/news/a/the-adm-moment-why-privacy-law-not-ai-law-will-govern-ai-agents",
+     "title": "The ADM moment: Why privacy law, not AI law, will govern AI agents",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T14:35:22.231Z",
+     "read": "article page (opening section)"
+    }
+   ],
+   "words": 246
+  },
+  {
+   "slug": "sample-korea-public-growth-fund-10-trillion-won-ai-sectors",
+   "rank": 3,
+   "headline": "South Korea's Public Growth Fund to invest over 10 trillion won in AI-related sectors next year",
+   "subtitle": "The Financial Services Commission says the fund has already provided more than 8 trillion won to AI-related firms, The Korea Herald reports.",
+   "category": "business",
+   "regions": [
+    "asia_pacific"
+   ],
+   "countries": [
+    "KR"
+   ],
+   "publishedAt": "2026-12-01T08:27:25.000Z",
+   "body": [
+    "South Korea's financial regulator said on Tuesday that the Public Growth Fund will invest over 10 trillion won ($7.55 billion) next year to support artificial intelligence-related sectors, The Korea Herald reports, carrying a dispatch from the Yonhap news agency.",
+    "The 150 trillion-won fund, financed by the state and the private sector and spearheaded by the Lee Jae Myung government, was launched in late 2025 to support seven projects over the next five years, including AI adoption, secondary batteries and biotechnology, according to the report.",
+    "According to the Financial Services Commission (FSC), the fund has provided over 8 trillion won in direct investment and financial support to AI-related firms through November this year.",
+    "“The finance sector's role is increasingly important at a time when many nations are focusing their competence on AI technology and infrastructure,” FSC chairman Lee Eog-weon said in a meeting, the newspaper reports.",
+    "Mr Lee added that the finance sector is one of the biggest beneficiaries of AI technology development and that the two sectors can create “a virtuous cycle” for each other's growth, according to the report."
+   ],
+   "sources": [
+    {
+     "publisher": "The Korea Herald",
+     "url": "https://www.koreaherald.com/article/10955738",
+     "title": "Public Growth Fund to invest over W10tr in key AI-related sectors next year: financial regulator",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-12-01T08:27:25.000Z",
+     "read": "article page"
+    }
+   ],
+   "words": 180
+  },
+  {
+   "slug": "sample-eu-envoy-industrial-ai-blueprint-12-18-months",
+   "rank": 4,
+   "headline": "EU envoy's industrial AI blueprint gives Europe 12 to 18 months to get into the race",
+   "subtitle": "Jim Hagemann Snabe proposes 10 “game changers” and asks for simpler rules, faster certification and financing; the Commission will now review the recommendations.",
+   "category": "policy",
+   "regions": [
+    "europe"
+   ],
+   "countries": [
+    "EU"
+   ],
+   "publishedAt": "2026-11-30T16:25:32.000Z",
+   "body": [
+    "Europe has roughly 12 to 18 months to get into the race on industrial AI, according to a blueprint that the EU's Special Envoy for Industrial AI, Jim Hagemann Snabe, presented to European Commission President Ursula von der Leyen on 30 November 2026.",
+    "The report says that “so far, Europe is far behind in the development of AI”, as quoted by Euronews, which reports its count of frontier AI models: 59 from the US, 35 from China and two from Europe including the UK. Instead, the report calls for a focus on adopting AI in the economic areas with the greatest value, Euronews reports.",
+    "The Commission says the blueprint proposes 10 “game changers”. Six address sectors: health, transport, advanced manufacturing, agri-food, defence and space, and robotics. Four address the technology stack: AI models, AI governance, AI compute and semiconductors. Among the targets reported by Euronews are raising Europe's share of global AI compute from under 5% today to 15% by 2030 and creating a European Chip Design House.",
+    "Mr Snabe also identifies four conditions for success, according to Euronews: making industrial data more accessible, simplifying rules, speeding up certification and mobilising financing.",
+    "The blueprint is not an official Commission strategy, Euronews notes. The Commission says it will now review the recommendations and that President von der Leyen announced it will take stock of progress in March 2027. A call for input on the recommendations is open, with submissions due by 22 January 2027."
+   ],
+   "sources": [
+    {
+     "publisher": "Euronews Next",
+     "url": "https://www.euronews.com/2026/11/30/europe-has-12-18-months-to-catch-up-with-us-and-china-in-ai-race-says-eu-envoy",
+     "title": "Europe has 12-18 months to catch up with US and China in AI race, says EU envoy",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T16:25:32.000Z",
+     "read": "article page"
+    },
+    {
+     "publisher": "European Commission",
+     "url": "https://commission.europa.eu/topics/artificial-intelligence/industrial-ai-blueprint_en",
+     "title": "Powering Europe’s economy with industrial AI",
+     "language": "en",
+     "official": true,
+     "publishedAt": "2026-11-30T10:04:43.000Z",
+     "read": "official page"
+    }
+   ],
+   "words": 243
+  },
+  {
+   "slug": "sample-google-separate-opt-out-ai-training-search-history",
+   "rank": 5,
+   "headline": "Google adds a separate opt-out from AI training for Search history",
+   "subtitle": "People will be able to keep Search Services History on without their future activity being used to train generative AI models, the company says.",
+   "category": "society",
+   "regions": [
+    "global"
+   ],
+   "countries": [
+    "INT"
+   ],
+   "publishedAt": "2026-11-30T15:00:00.000Z",
+   "body": [
+    "Google is introducing a setting that lets people keep their Search Services History on and opt out of having their future activity in Search services used to train generative AI models, the company says in a post on its blog.",
+    "The setting applies to Search services “including Google Search, Maps, and Shopping”, according to the post, and “will be rolling out globally over the coming months”. Google describes the change as giving people “more granular control” over their data and directs them to their Search Services History page to review and manage their settings.",
+    "The post speaks of future activity. It does not say how activity that is already saved will be treated, and it gives no reason for the change.",
+    "TechCrunch, which reported the change under the headline “Google backtracks on controversial AI training policy”, says in its summary that the reversal “follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices”."
+   ],
+   "sources": [
+    {
+     "publisher": "Google — The Keyword (company blog)",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "title": "We're rolling out a new model training control for Search Services History.",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T15:00:00.000Z",
+     "read": "company blog post"
+    },
+    {
+     "publisher": "TechCrunch — AI",
+     "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+     "title": "Google backtracks on controversial AI training policy",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T16:44:41.000Z",
+     "read": "headline and feed description only (today's digest); the article page was not read because the publisher's robots.txt refuses Anthropic's readers"
+    }
+   ],
+   "words": 158
+  },
+  {
+   "slug": "sample-nvidia-expands-export-control-compliance-programmes",
+   "rank": 6,
+   "headline": "Nvidia expands its export control compliance programmes and creates three senior roles",
+   "subtitle": "The chip maker will require non-US “Neocloud” providers to use a tool that verifies where its products are, its press release says.",
+   "category": "politics",
+   "regions": [
+    "north_america"
+   ],
+   "countries": [
+    "US"
+   ],
+   "publishedAt": "2026-11-30T00:00:00.000Z",
+   "dateOnly": true,
+   "body": [
+    "Nvidia on 30 November announced an expansion of its national security and export control compliance programmes, which the company says will strengthen oversight of how its technology is sold, deployed and accessed worldwide.",
+    "In its press release, the chip maker says it will require non-US “Neocloud” providers to use Fleet Intelligence, a tool that lets customers verify the identity and location of their products for BIS audits. Introduced in 2025, the tool covers over 100,000 data centre GPUs, according to the company, which says it will also continue post-shipment verifications at customer sites.",
+    "Nvidia says it is implementing the US Department of Commerce's new remote access rules worldwide and supports efforts by Congress to give those rules statutory authorisation.",
+    "The release announces three senior roles: a chief compliance officer, reporting to the chief executive and the board, for which Nvidia says it is evaluating external candidates; a chief security officer reporting directly to the chief executive; and a vice president of global intelligence leading a new team focused on national security.",
+    "“Protecting U.S. national security and advancing U.S. technological leadership are core priorities for NVIDIA,” chief executive Jensen Huang said in the release. The National reports that Mr Huang was scheduled to give a closed-door interview to three US House of Representatives panels on Tuesday and to appear publicly before the Senate banking committee on Thursday."
+   ],
+   "sources": [
+    {
+     "publisher": "NVIDIA Newsroom (company press release)",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+     "title": "NVIDIA Announces Expanded National Security and Export Controls Compliance Programs",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T00:00:00.000Z",
+     "read": "company press release"
+    },
+    {
+     "publisher": "The National",
+     "url": "https://www.thenationalnews.com/future/technology/2026/11/30/ai-regulation-anthropic-amodei-claude-update/",
+     "title": "Anthropic's Dario Amodei calls for AI guardrails and delays Claude update",
+     "language": "en",
+     "official": false,
+     "publishedAt": "2026-11-30T16:54:09.053Z",
+     "read": "article page (its closing paragraphs on Nvidia)"
+    }
+   ],
+   "words": 226
+  }
+ ]
+}

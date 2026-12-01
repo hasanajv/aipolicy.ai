@@ -95,7 +95,7 @@ const redirectMatch = (p) => [...redirects.filter((r) => !r.query.length).map((r
 });
 for (const r of redirects) {
   if (!r.to || !r.to.startsWith('/')) continue;
-  const target = r.to.replace(/:splat.*$/, '').split('?')[0];
+  const target = r.to.replace(/:splat.*$/, '').split(/[?#]/)[0];
   if (r.to.includes(':splat')) { if (!resolveInBuild(dist, target)) report('redirect-target-missing', r.from, `${r.from} → ${r.to}`); continue; }
   if (!resolveInBuild(dist, target)) report('redirect-target-missing', r.from, `${r.from} → ${r.to}`);
   if (!r.to.includes('?') && redirects.some((x) => !x.query.length && norm(x.from) === norm(target))) report('redirect-chain', r.from, `${r.from} → ${r.to} is itself redirected`);

@@ -106,7 +106,7 @@ export const ASSESSMENT_COLLECT = defineJob<z.ZodObject<{ source_id: z.ZodString
 
 /**
  * Queue the registry's collected sources that are due (worker job impact-assessments-collect, daily): a source is due
- * when its last collection attempt is older than its frequency (default weekly). `all` queues every collected source now
+ * when its last collection attempt is older than its frequency (the frequency set for the source, monthly by default). `all` queues every collected source now
  * (the admin's "Queue collection"). Sources that need a key are left out.
  */
 export async function scheduleAssessmentCollection(db: Db, o: { all?: boolean } = {}) {

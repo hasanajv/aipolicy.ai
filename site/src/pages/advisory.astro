@@ -1,20 +1,112 @@
 ---
-// Recreated from design reference pages/Advisory.dc.html
+// Advisory (owner request of 1 Dec 2026): consulting and advisory services in the fields aipolicy already covers, with the
+// firewall stated on the page. Static page (no island): wording in content/arms/advisory.json (DRAFT, listed in
+// docs/WORDING-PACK-HOME-2.md). Enquiries go to the contact form with ?topic=advisory, which preselects "Advisory"; they
+// reach the admin panel under Enquiries (advisory filter) and, once accepted, Engagements and the Firewall register.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArmPage from '../components/ArmPage.jsx';
-import arm from '../content/arms/advisory.json';
-import '../styles/arm-visuals.css';
+import ArmHero from '../components/arms/ArmHero.astro';
+import A from '../content/arms/advisory.json';
+import '../styles/arms.css';
+import { shown } from '../lib/features.js';
+// Design pass, part 4 (1 Dec 2026): a title block with the facts of the service (all from the page's own text), the Live
+// chip on what is offered, and the firewall as a drawing with its four rules as numbered notes. New labels:
+// content/design-pass-4.json `advisory`, `firewall` (DRAFT); the rules keep their wording.
+import Firewall from '../components/about/Firewall.astro';
+import { BrandBlock } from '../components/ds-pages/BrandBlock.jsx';
+import { StatusChip } from '../components/ds/StatusChip.jsx';
+import { Brand } from '../components/Brand.jsx';
+import D4 from '../content/design-pass-4.json';
+const TB = D4.advisory;
+const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
 ---
-<BaseLayout title={"aipolicy Advisory — Independent AI Bias Audits"} description={"Independent, methodology-driven AI bias audits and regulatory conformity assessments for institutions worldwide."} active="services">
-<div>
-  
+<BaseLayout title={A.pageTitle} description={A.description} active="services">
+  <div class="arm-wrap adv">
+    <ArmHero kicker={A.kicker} title={A.title} lede={A.lede} actions={[{ label: A.cta.label, href: A.cta.href }]}>
+      <p class="adv-status">{A.status}</p>
+      <BrandBlock class="adv-tb" tag={TB.sheet} cells={[{ k: TB.cells.offer, v: TB.cells.offerValue }, { k: TB.cells.check, v: TB.cells.checkValue }, { k: TB.cells.fees, v: TB.cells.feesValue }, { k: TB.cells.cert, v: TB.cells.certValue }]} />
+    </ArmHero>
 
-  
+    <section class="arm-section" aria-labelledby="adv-services">
+      <div class="arm-section__head"><h2 class="arm-h2" id="adv-services">{A.servicesTitle}</h2></div>
+      <p class="arm-note">{A.servicesNote}</p>
+      <ul class="adv-services">
+        {A.services.filter(shown).map((s) => (
+          <li class:list={['adv-service', { 'adv-service--dev': s.status === 'development' }]}>
+            <p class="adv-service__tag"><span>{tag(s.status)}</span><StatusChip /></p>
+            <h3 class="adv-service__name">{s.name}</h3>
+            <p class="adv-service__text">{s.text}</p>
+            <p class="adv-service__basis"><span>{A.basisLabel}</span> {s.basis}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <ArmPage client:load {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats} />
-  
+    <section class="arm-section adv-two" aria-label={`${A.whoTitle} · ${A.stepsTitle}`}>
+      <div>
+        <h2 class="arm-h2">{A.whoTitle}</h2>
+        <ul class="adv-who">{A.who.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="arm-h2">{A.stepsTitle}</h2>
+        <ol class="adv-steps">
+          {A.steps.map((st) => (
+            <li><span class="adv-steps__n" aria-hidden="true">{st.n}</span><span><b>{st.title}</b> — {st.text}</span></li>
+          ))}
+        </ol>
+      </div>
+    </section>
 
-  
-</div>
+    <section class="adv-fw" aria-labelledby="adv-firewall">
+      <h2 class="arm-h2" id="adv-firewall">{A.firewallTitle}</h2>
+      <p class="arm-note">{A.firewallNote}</p>
+      <Firewall rules={A.firewall} id="adv-fw">
+        <p class="fw__more"><a href={A.firewallLink.href}>{A.firewallLink.label} <span aria-hidden="true">→</span></a></p>
+      </Firewall>
+    </section>
 
+    <section class="adv-close" aria-labelledby="adv-close">
+      <div>
+        <h2 class="arm-h2" id="adv-close">{A.closingTitle}</h2>
+        <p>{A.closingText}</p>
+      </div>
+      <a class="arm-btn" href={A.cta.href}>{A.cta.label} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .adv-tb { margin-top:22px; max-width:440px; }
+  .adv-fw { margin:56px 0 0; }
+  .adv .adv-service__basis, .adv .adv-steps__n { font-size:max(12.5px, var(--ds-label)); }
+  .adv-service .adv-service__tag { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:var(--ds-label); }
+  .adv-status { margin:18px 0 0; max-width:780px; font-size:14px; line-height:1.55; color:#4A4F5C; border-left:3px solid #B23B2E; padding:4px 0 4px 12px; }
+  .adv-services { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:14px; }
+  .adv-service { display:flex; flex-direction:column; gap:8px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid #B23B2E; }
+  .adv-service--dev { background:#F6F3EC; border-top-color:#8890A0; border-style:solid dashed dashed; }
+  .adv-service__tag { margin:0; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; }
+  .adv-service--dev .adv-service__tag { color:#4A4F5C; }
+  .adv-service__name { margin:0; font-family:'Sora',sans-serif; font-weight:700; font-size:17px; line-height:1.3; }
+  .adv-service__text { margin:0; font-size:14.5px; line-height:1.55; color:#3A3F4B; flex:1; }
+  .adv-service__basis { margin:6px 0 0; padding-top:10px; border-top:1px solid #DCD6C8; font-size:12.5px; line-height:1.45; color:#4A4F5C; }
+  .adv-service__basis span { font-weight:700; color:#161A22; }
+  .adv-two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:40px; padding-top:48px; }
+  .adv-who { list-style:none; margin:16px 0 0; padding:0; border:1px solid #DCD6C8; background:#DCD6C8; display:flex; flex-direction:column; gap:1px; }
+  .adv-who li { background:#F6F3EC; padding:13px 16px; font-size:14.5px; font-weight:600; display:flex; gap:10px; align-items:center; }
+  .adv-who li::before { content:""; width:6px; height:6px; border-radius:50%; background:#B23B2E; flex-shrink:0; }
+  .adv-steps { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; }
+  .adv-steps li { display:flex; gap:14px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #DCD6C8; font-size:14.5px; line-height:1.5; color:#4A4F5C; }
+  .adv-steps b { color:#161A22; font-family:'Sora',sans-serif; }
+  .adv-steps__n { flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .adv-firewall { margin:56px 0 0; background:#161A22; color:#F6F3EC; padding:36px 32px; }
+  .adv-firewall .arm-h2 { color:#F6F3EC; }
+  .adv-firewall__note { margin:10px 0 22px; font-size:15px; line-height:1.6; color:#C9CDD6; max-width:760px; }
+  .adv-firewall__grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:1px; background:#2A2F3A; border:1px solid #2A2F3A; }
+  .adv-firewall__grid > div { background:#1B2029; padding:20px; }
+  .adv-firewall__label { margin:0 0 8px; font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#9AA2B0; }
+  .adv-firewall__text { margin:0; font-size:14.5px; line-height:1.6; color:#C9CDD6; }
+  .adv-firewall__more { margin:20px 0 0; }
+  .adv-firewall__more a { color:#E8785A; font-weight:700; font-size:14.5px; }
+  .adv-close { display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; margin:44px 0 72px; padding:28px 0 0; border-top:1px solid #DCD6C8; }
+  .adv-close p { margin:8px 0 0; font-size:15px; line-height:1.6; color:#4A4F5C; max-width:680px; }
+  @media (max-width:640px) { .adv-firewall { padding:28px 20px; } }
+</style>

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { publicOrigin } from '../../lib/app-mode.js';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, dateTime, longDate, countryName, isSaved, toggleSaved, savedArticle, share } from '../../lib/news.js';
-import { Picture, Cover, Card, Failed } from './parts.jsx';
+import { Picture, Cover, Card, Failed, SampleBanner } from './parts.jsx';
 import SaveButton from '../account/SaveButton.jsx';
 import { brandify } from '../Brand.jsx';
 
@@ -33,7 +33,7 @@ export default function NewsArticle({ initial = null, app = false }) {
   // A page built ahead of time checks the live article: an edit or correction made in the admin panel shows at once,
   // and an article taken off the site stops showing, without waiting for the next site build.
   useEffect(() => {
-    if (!initial || !apiEnabled) return;
+    if (!initial || !apiEnabled || initial.designPreview) return;   // a design-preview sample is not in the API
     getJson(`/v1/news/article/${initial.slug}`).then((r) => {
       if (r.ok && r.data) { setA(r.data); if (r.data.headline !== initial.headline) document.title = `${r.data.headline} — ${U.name}`; }
       else if (r.status === 404) setState('missing');
@@ -49,7 +49,7 @@ export default function NewsArticle({ initial = null, app = false }) {
 
   if (state === 'loading') return <div class="np-skeleton np-skeleton--article" aria-busy="true"><span class="visually-hidden">{U.loading}</span></div>;
   if (state === 'failed') return <Failed onRetry={load} />;
-  if (state === 'missing' || !a) return <div class="np-empty"><p class="np-empty__title">{U.notFound}</p><a class="np-btn" href={app ? '/app/news/' : '/news/'}>{U.backToNews}</a></div>;
+  if (state === 'missing' || !a) return <div class="np-empty"><p class="np-empty__title">{U.notFound}</p><a class="np-btn" href={app ? '/app/news/' : '/news/'}>{brandify(U.backToNews)}</a></div>;
 
   const url = typeof location !== 'undefined' ? `${publicOrigin()}${a.path}` : a.path;
   const onShare = async () => { const r = await share(a.headline, url); setShared(r === 'copied' ? A.copied : ''); if (r === 'copied') setTimeout(() => setShared(''), 2500); };
@@ -60,6 +60,7 @@ export default function NewsArticle({ initial = null, app = false }) {
   return (
     <article class="np-article" aria-labelledby="np-headline">
       {offline && <p class="np-notice" role="status">{U.app.offlineSaved}</p>}
+      {a.designPreview && <SampleBanner text={a.banner} article />}
       <header class="np-article__head">
         <p class="np-article__kickers">
           {a.breaking && <span class="np-flag">{U.breaking}</span>}
@@ -69,7 +70,8 @@ export default function NewsArticle({ initial = null, app = false }) {
         <h1 id="np-headline" class="np-article__title">{a.headline}</h1>
         {a.subtitle && <p class="np-article__dek">{a.subtitle}</p>}
         <div class="np-byline">
-          <p class="np-byline__who"><strong>{A.byline}</strong> <a href="#np-how" class="np-byline__ai">{A.disclosureShort}</a></p>
+          {a.designPreview ? <p class="np-byline__who"><a href="#np-how" class="np-byline__ai">{a.byline}</a></p>
+            : <p class="np-byline__who"><strong>{brandify(A.byline)}</strong> <a href="#np-how" class="np-byline__ai">{A.disclosureShort}</a></p>}
           <p class="np-byline__when">
             <span>{U.published} <time datetime={a.publishedAt}>{dateTime(a.publishedAt)}</time></span>
             {a.updatedAt && <span> · {U.updated} <time datetime={a.updatedAt}>{dateTime(a.updatedAt)}</time></span>}
@@ -111,7 +113,7 @@ export default function NewsArticle({ initial = null, app = false }) {
       <aside class="np-article__aside">
         <section id="np-how" class="np-how" aria-labelledby="np-how-h">
           <h2 id="np-how-h" class="np-h3">{A.disclosureTitle}</h2>
-          <p>{a.disclosure?.reviewedBy === 'automatic' ? A.disclosureAutomatic : A.disclosureEditor}</p>
+          <p data-news-design-preview={a.designPreview ? '' : undefined}>{a.designPreview ? a.banner : brandify(a.disclosure?.reviewedBy === 'automatic' ? A.disclosureAutomatic : A.disclosureEditor)}</p>
         </section>
 
         <section class="np-sources" aria-labelledby="np-src-h">

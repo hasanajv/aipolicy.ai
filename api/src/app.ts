@@ -1,3 +1,4 @@
+import { scrubContactText } from './core/contact-scrub.js';
 import { Hono, type Context } from 'hono';
 import { cors } from 'hono/cors';
 import { bodyLimit } from 'hono/body-limit';
@@ -26,7 +27,8 @@ import { hubDatasetRoutes } from './routes/hub-dataset.js';
 import { algorithmRoutes } from './routes/algorithms.js';
 import { incidentRoutes } from './routes/incidents.js';
 import { accountRoutes } from './routes/account.js';
-import { DOWNLOADS, requireReader } from './account/downloads.js';
+import { DOWNLOADS, openDownload } from './account/downloads.js';
+import { featureRoutes } from './routes/features.js';
 import { healthHandler, readyHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
 import { datasetRoutes } from './routes/datasets.js';
@@ -39,6 +41,9 @@ import { intelligenceRoutes } from './routes/intelligence.js';
 import { recordRoutes } from './routes/records.js';
 import { graphRoutes } from './routes/graph.js';
 import { analysisRoutes } from './routes/analysis.js';
+import { lawProvisionRoutes } from './routes/law-provisions.js';
+import { lawProvisionHistoryRoutes } from './routes/law-provisions-history.js';
+import { stateDutiesRoutes } from './routes/state-duties.js';
 import { appRoutes } from './routes/app.js';
 import { researchAssistantRoutes } from './routes/research-assistant.js';
 import { seoRoutes } from './routes/seo.js';
@@ -63,6 +68,9 @@ export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerif
   /** aipolicy 2.0 Phase 6 payments (commerce/stripe.ts): Stripe keys from the environment when left out; tests inject a fake provider. */
   commerce?: CommerceConfig }
 export type Env = { Variables: { clientKey: string; requestId: string; apiKeyId?: string } };
+
+/** Answers about the signed-in reader's own data (never public, never scrubbed). */
+const PERSONAL_ROUTES = /^\/v1\/(account|commerce|subscriptions|reports|experiments|newsletter|collect|contact)(\/|$)/;
 
 export function createApp(deps: Deps) {
   deps = { ...deps, usage: deps.usage ?? new UsageRecorder(deps.db) };
@@ -104,6 +112,22 @@ export function createApp(deps: Deps) {
     await next();
   });
   app.use('*', async (c, next) => { await next(); if (!c.res.headers.get('Cache-Control')) c.header('Cache-Control', 'no-store'); });
+  // Personal contact data never leaves in a public answer (lead decision of 1 Dec 2026; core/contact-scrub.ts): every text
+  // answer of a public GET under /v1 (JSON, CSV, plain text) has its e-mail addresses and telephone numbers replaced by
+  // "[contact removed]". Routes that answer a signed-in reader about their own account, payments, reports or studies keep
+  // their own data. Binary files (zip, xlsx) are built from rows the dataset's own mapper has already scrubbed.
+  app.use('/v1/*', async (c, next) => {
+    await next();
+    if (c.req.method !== 'GET' || PERSONAL_ROUTES.test(c.req.path)) return;
+    const type = c.res.headers.get('Content-Type') ?? '';
+    if (!/^(application\/(json|ld\+json|geo\+json)|text\/(csv|plain))/i.test(type) || !c.res.body) return;
+    // decoded with the byte-order mark kept (Response.text() drops it): a CSV download starts with one so that Excel reads the accents
+    const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(await c.res.arrayBuffer());
+    const clean = scrubContactText(text);
+    const headers = new Headers(c.res.headers);
+    headers.delete('Content-Length');
+    c.res = new Response(clean, { status: c.res.status, statusText: c.res.statusText, headers });
+  });
   // Global request budget across all clients (core/global-limit.ts): a flood from many addresses is answered 429 before
   // it reaches the database. Health and readiness are exempt; the admin panel has its own budget.
   // Requests with an API key draw on their own ceiling after the key is validated (keyedMiddleware, below).
@@ -169,8 +193,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
-  // Bulk data files (CSV, JSON, Excel) need a free reader account; everything else below stays public.
-  for (const path of Object.keys(DOWNLOADS)) app.use(path, requireReader(deps));
+  // Bulk data files (CSV, JSON, Excel, R): open without an account (owner, 1 Dec 2026), rate-limited per reader or per address.
+  for (const path of Object.keys(DOWNLOADS)) app.use(path, openDownload(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/registry', registryDownloadRoutes(deps));   // the Bias Registry's published aggregate tables as files
   app.route('/v1/intel', intelRoutes(deps));
@@ -190,9 +214,13 @@ export function createApp(deps: Deps) {
   app.route('/v1/records', recordRoutes(deps));   // aipolicy 2.0 Knowledge Engine: common record fields and evidence classes (published records; draft wording)
   app.route('/v1/graph', graphRoutes(deps));       // aipolicy 2.0 Knowledge Engine: entities, records and their links with provenance (public, confirmed or stated only)
   app.route('/v1/analysis', analysisRoutes(deps));   // aipolicy 2.0 Pillar 4: the Analysis engine (signals, indicators, benchmark dimensions, gap tables; published records, rules, no AI; draft wording)
+  app.route('/v1/law-provisions', lawProvisionRoutes(deps));   // AI Law Provision Matrix: laws coded clause by clause (approved cells only; draft wording; docs/LAW-PROVISION-MATRIX.md)
+  app.route('/v1/law-provisions', lawProvisionHistoryRoutes(deps));   // S2 changes over time: text versions, answer history, what changed in the text (404 until lpm_settings.public_api_history is on; stub until package P3)
+  app.route('/v1/state-duties', stateDutiesRoutes(deps));   // S3 duties on the state: deadlines and delivery (404 until sd_settings.public_api is on; stub until package P9)
   app.route('/v1/observatories', observatoriesRoutes(deps));   // aipolicy 2.0 Pillar 2: the six intelligence observatories (views over published records; draft wording)
   app.route('/v1/research-assistant', researchAssistantRoutes(deps));   // "Ask aipolicy" (in build): guided research over published data; AI answering mode built, off
   app.route('/v1/app', appRoutes(deps));   // the downloadable aipolicy app: latest version and its download (counted, nothing personal)
+  app.route('/v1/features', featureRoutes(deps));   // Everything visible is Live: which features' prerequisites exist on this server (booleans only)
   app.route('/v1/seo', seoRoutes(deps));   // SEO feed for the website build: indexing eligibility, public payloads only (docs/SEO-ARCHITECTURE.md §2.4)
 
   app.notFound((c) => c.json({ error: 'not_found' }, 404));

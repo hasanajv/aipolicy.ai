@@ -1,0 +1,8 @@
+---
+// The design system's behaviour, once per page (components/ds/enhance.js). Put it on every page that uses a ds
+// component with behaviour (PeelLayers, Stepper, Figure with tabs, LeaderLines, Term, data-ds-reveal). The inline line
+// sets `ds-js` before the page paints, so layers that are hidden with JavaScript never flash; everything else loads
+// as a deferred module. Pages are complete without it.
+---
+<script is:inline>document.documentElement.classList.add('ds-js');</script>
+<script>import './enhance.js';</script>

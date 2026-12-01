@@ -184,7 +184,7 @@ function Preview({ id, onClose }) {
       <p class="nw-preview__kicker">{CATEGORY[p.category] ?? p.category}{(p.countries ?? []).length ? ` · ${p.countries.join(', ')}` : ''}</p>
       <h1>{p.headline}</h1>
       <p class="nw-preview__dek">{p.subtitle}</p>
-      <p class="nw-preview__meta">AI Policy News · {fmtDateTime(p.publishedAt)}{p.updatedAt ? ` · updated ${fmtDateTime(p.updatedAt)}` : ''} · AI-assisted, based on the sources below</p>
+      <p class="nw-preview__meta">aipolicy News · {fmtDateTime(p.publishedAt)}{p.updatedAt ? ` · updated ${fmtDateTime(p.updatedAt)}` : ''} · AI-assisted, based on the sources below</p>
       {p.image ? (p.image.preview && <figure><img src={p.image.preview} alt={p.image.alt ?? ''} /><figcaption>{p.image.attribution}</figcaption></figure>)
         : <div class={`nw-cover nw-cover--${p.category}`} aria-hidden="true"><span>{CATEGORY[p.category] ?? p.category}</span></div>}
       {p.body.map((x) => <p>{x}</p>)}

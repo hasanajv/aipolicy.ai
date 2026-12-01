@@ -47,8 +47,18 @@ export function recordSeo(kind, item, path, group, { description } = {}) {
 // ------------------------------------------------------------------ descriptions and titles (SEO approval pack S27–S31, S33; owner, 24 Nov 2026)
 // Every sentence is filled from the record's own published fields: nothing is added, and a missing field is left out.
 const squash = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
-/** The first sentence of a text (up to the first ". ", "? " or "! "), or the text itself. */
-export const firstSentence = (s) => { const t = squash(s); const m = /^(.+?[.!?])(\s|$)/.exec(t); return m ? m[1] : t; };
+/** The first sentence of a text (up to the first ". ", "? " or "! "), or the text itself. A full stop that belongs to
+ *  an abbreviation ("N.D.", "U.S.", "Inc.", "No.", "e.g.", "i.e.", "Art.", "v.", an initial such as "J.") does not end
+ *  the sentence (1 Dec 2026: "… before US District Court, N.D. Illinois concerning …" was cut at "N.D."). */
+const ABBR = /(?:^|[\s(])(?:(?:[A-Za-z]\.){1,4}|Inc|Corp|Co|Ltd|LLC|No|Nos|Art|Arts|Sec|Reg|Dr|Mr|Mrs|Ms|Prof|St|vs|v|cf|approx|est|Dist|Cir|Jr|Sr)\.?$/;
+export const firstSentence = (s) => {
+  const t = squash(s), re = /[.!?](?=\s|$)/g;
+  for (let m; (m = re.exec(t));) {
+    if (m[0] === '.' && ABBR.test(t.slice(0, m.index + 1)) && m.index + 1 < t.length) continue;
+    return t.slice(0, m.index + 1);
+  }
+  return t;
+};
 /** Cut on a word at `max` characters (as hub/lib.js setDescription does at 300). */
 export const cutText = (s, max = 300) => { const t = squash(s); return t.length > max ? `${t.slice(0, t.lastIndexOf(' ', max - 3))}…` : t; };
 const join = (...parts) => parts.map(squash).filter(Boolean).join(' ');
@@ -61,10 +71,14 @@ export function lawDescription(payload) {
   const lead = [head, r.status_label].filter(Boolean).join(' — ');
   return cutText(join(lead ? `${lead}.` : '', firstSentence(r.summary), r.verification_label ? `${squash(r.verification_label).replace(/\.$/, '')}.` : ''));
 }
-/** S28 observatory records: "<status label>. <first summary sentence>", led by the "not a finding" note when given. */
+/** S28 observatory records: "<status label>. <first summary sentence> Record <ID>.", led by the "not a finding" note when given.
+ *  The record's own identifier closes the description (1 Dec 2026): two records can share a status and the first
+ *  sentence of their summaries (two court cases whose summaries open alike), and no two pages may share a description. */
 export function observatoryDescription(r, statusField, note = null) {
   const status = r?.labels?.[statusField];
-  return cutText(join(note ?? '', status ? `${squash(status).replace(/\.$/, '')}.` : '', firstSentence(r?.summary)));
+  const ref = r?.id ? ` Record ${squash(r.id)}.` : '';
+  const body = cutText(join(note ?? '', status ? `${squash(status).replace(/\.$/, '')}.` : '', firstSentence(r?.summary)), 300 - ref.length);
+  return body ? `${body}${ref}` : '';
 }
 /** S29 register countries: counts as the page shows them. */
 export function registerDescription(d, name) {

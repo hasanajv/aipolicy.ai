@@ -1,0 +1,484 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aipolicy design pass: Observatory template</title>
+<style>/* aipolicy design pass — shared design language (prototype). Tokens mirror site/src/styles/global.css; additions are marked NEW. */
+@font-face{font-family:Sora;font-weight:400;font-display:swap;src:url(fonts/sora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:600;font-display:swap;src:url(fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:800;font-display:swap;src:url(fonts/sora-latin-800-normal.woff2) format('woff2')}
+:root{
+  --paper:#F6F3EC;--paper-2:#EFEAE0;--paper-3:#EDE8DB;--ink:#161A22;--body:#3A3F4B;--muted:#4A4F5C;--rule:#DCD6C8;
+  --red:#B23B2E;--red-hover:#8E2E24;--red-on-dark:#E8785A;--teal:#2F5D62;--brown:#7A5C3E;
+  --mono:'SF Mono','Roboto Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  /* NEW: drawing surface, grid, rule-strong, hold colour, chart palette (validated, see design-system.html) */
+  --sheet:#FDFBF7;--grid:#E6E0D2;--rule-2:#BDB6A6;--amber:#8A5A0B;--amber-wash:#FBF3E0;--red-wash:#F6E4DF;--teal-wash:#E3EEEE;
+  --c1:#00707B;--c2:#B23B2E;--c3:#B47A12;--c4:#3B66B0;--c-other:#8C8577;--c1-light:#5FA8AE;
+  --e-out:cubic-bezier(.2,.7,.2,1);--t-fast:160ms;--t-med:320ms;--t-slow:600ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word;font-synthesis:none}
+h1,h2,h3,h4{text-wrap:balance;margin:0;letter-spacing:-.022em;line-height:1.12}
+p,li,dd{text-wrap:pretty}
+p{margin:0 0 12px}
+a{color:var(--red);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--red-hover)}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ai{color:var(--red);font-style:normal}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:12px 18px}
+.skip:focus{left:12px;top:12px;color:#fff}
+
+/* ---------- prototype chrome ---------- */
+.ribbon{background:var(--ink);color:#F6F3EC;font:700 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:8px 16px;text-align:center}
+.ribbon b{color:var(--red-on-dark)}
+.ribbon a{color:#F6F3EC;margin:0 6px}
+.site{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.site__bar{display:flex;align-items:center;gap:28px;max-width:1440px;margin:0 auto;padding:14px 32px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-.045em;color:var(--ink);text-decoration:none;line-height:1}
+.site nav{display:flex;gap:22px;font-size:14.5px;margin-left:auto}
+.site nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site nav a[aria-current]{border-color:var(--red);font-weight:600}
+.site nav a:hover{border-color:var(--rule-2)}
+.site__act{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule-2);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 14.5px Sora;padding:13px 20px;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:2px;cursor:pointer;min-height:46px;transition:background var(--t-fast)}
+.btn:hover{background:var(--red-hover);color:#fff}
+.btn.k{background:var(--ink)}.btn.k:hover{background:#2A2F3A}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.btn.s{padding:9px 14px;min-height:38px;font-size:13px}
+.btn .arr{transition:transform var(--t-fast)}.btn:hover .arr{transform:translateX(3px)}
+button.tb{font:600 13px Sora;color:var(--ink);background:#fff;border:1px solid var(--rule-2);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+button.tb:hover{border-color:var(--ink)}
+button.tb[aria-pressed=true],button.tb[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+.wrap.r{max-width:1244px}
+section.band{padding:64px 0;border-top:1px solid var(--rule)}
+section.band.tint{background:var(--paper-2)}
+section.band.dark{background:var(--ink);color:#F6F3EC;border-top:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,2.9vw,36px);font-weight:800;letter-spacing:-.03em}
+.sec-head p{grid-column:1;max-width:680px;color:var(--body);margin:0}
+.sec-head .more{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.draft{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px dashed var(--amber);border-radius:3px;padding:3px 5px;vertical-align:middle;white-space:nowrap;background:var(--amber-wash)}
+.sample{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dotted var(--muted);border-radius:3px;padding:3px 5px;white-space:nowrap}
+.footer{background:var(--paper-3);border-top:1px solid var(--rule);padding:44px 0 28px;font-size:13.5px;color:var(--body)}
+.footer__g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.footer h3{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.footer ul{list-style:none;margin:0;padding:0}.footer li{margin:0}.footer li a{color:var(--body);text-decoration:none;display:inline-block;padding:4px 0}
+.footer li a:hover{color:var(--red)}
+.footer__base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- annotation components ---------- */
+/* eyebrow / key label */
+.key{font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.key.ink{color:var(--muted)}
+/* status chip: the only public status is Live */
+.chip-live{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);border:1.2px solid currentColor;border-radius:999px;padding:4px 9px 4px 7px;white-space:nowrap;background:transparent}
+.chip-live:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dark .chip-live,.chip-live.on-dark{color:#8FC7CC}
+.tag{display:inline-flex;align-items:center;font:600 11.5px/1 Sora;color:var(--ink);border:1px solid var(--rule-2);background:#fff;border-radius:3px;padding:5px 8px;white-space:nowrap}
+.tag.ev{border-color:var(--teal);color:var(--teal);background:var(--teal-wash);font-weight:700}
+/* numbered marker (the phone replacement for a leader line) */
+.num{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/1 var(--mono);flex:none;padding:0 4px}
+.num.ink{background:var(--ink)}.num.o{background:var(--sheet);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+/* callout: a note that belongs to a point in a drawing */
+.callout{position:relative;border-top:1.5px solid var(--ink);padding:10px 0 0}
+.callout__h{display:flex;gap:9px;align-items:center;margin-bottom:6px}
+.callout__h h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.callout p{font-size:13.5px;line-height:1.5;color:var(--body);margin:0 0 6px}
+.callout .mono{font-size:11.5px;color:var(--muted);word-break:break-word}
+.callout ul{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px}
+.callout li{display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:var(--body)}
+.tick{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--teal);position:relative}
+.tick:after{content:"";position:absolute;left:4.5px;top:4.5px;width:6px;height:3.5px;border-left:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(-45deg)}
+/* leader line overlay (drawn by ds.js) */
+.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.leaders path{fill:none;stroke:var(--ink);stroke-width:1}
+.leaders circle{fill:var(--red);stroke:var(--sheet);stroke-width:1.5}
+.leaders .hot path{stroke:var(--red);stroke-width:1.6}
+/* stamp */
+.stamp{display:inline-flex;flex-direction:column;gap:2px;align-items:center;font:700 10.5px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1.6px solid var(--red);outline:1px solid var(--red);outline-offset:2px;border-radius:4px;padding:8px 12px;transform:rotate(-4deg);background:rgba(253,251,247,.7);text-align:center}
+.stamp b{font-size:12.5px;letter-spacing:.14em}
+.stamp.teal{color:var(--teal);border-color:var(--teal);outline-color:var(--teal)}
+/* dimension line: a measured span with a label */
+.dim{position:relative;height:18px;margin:6px 0}
+.dim:before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--red)}
+.dim:after{content:"";position:absolute;left:0;right:0;top:4px;height:10px;border-left:1px solid var(--red);border-right:1px solid var(--red)}
+.dim span{position:relative;z-index:1;display:table;margin:0 auto;background:var(--paper);padding:0 10px;font:700 10.5px/18px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+/* drawing sheet: grid paper with a frame */
+.sheet{position:relative;background:var(--sheet);border:1.5px solid var(--ink)}
+.gridpaper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+/* title block */
+.titleblock{display:grid;grid-template-columns:1fr 1fr;border:1.4px solid var(--ink);background:var(--paper);font:700 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;max-width:330px}
+.titleblock>*{padding:7px 10px;border-top:1px solid var(--ink)}
+.titleblock>*:nth-child(even){border-left:1px solid var(--ink)}
+.titleblock>.tb-logo{grid-column:1/-1;border-top:0;display:flex;justify-content:space-between;align-items:baseline;font:800 16px Sora;letter-spacing:-.03em;text-transform:none}
+.titleblock>.tb-logo small{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+/* quote: the exact words of a source */
+.quote{position:relative;margin:0;padding:10px 14px 10px 16px;border-left:3px solid var(--red);background:#fff;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.quote mark{background:linear-gradient(transparent 55%,#F3C9BF 55%);color:inherit}
+.quote cite{display:block;font:500 11.5px var(--mono);font-style:normal;color:var(--muted);margin-top:6px}
+/* peel tabs + layers */
+.peel>span{white-space:nowrap}.peel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.layers{position:relative}
+.layer{transition:opacity var(--t-med) var(--e-out),transform var(--t-med) var(--e-out)}
+.layer[hidden]{display:none}
+.layer.enter{opacity:0;transform:translateY(10px)}
+/* follow-one-record stepper */
+.follow{border-left:2px solid var(--red);padding:2px 0 4px 20px}
+.follow .row{display:flex;align-items:baseline;gap:14px}
+.follow .n{font:700 13px var(--mono);color:var(--muted);white-space:nowrap}
+.follow h3{font-size:26px;letter-spacing:-.03em;font-weight:700}
+.follow p.t{font-size:15px;line-height:1.5;color:var(--body);margin:8px 0 14px;min-height:46px;max-width:540px}
+.scrub{display:flex;align-items:center;gap:12px;max-width:540px}
+.scrub input{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:transparent;margin:0;cursor:pointer}
+.scrub input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+.scrub input::-moz-range-track{height:2px;background:var(--ink)}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red);margin-top:-10px}
+.scrub input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red)}
+.scrub button{font:700 17px Sora;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-2);background:#fff;cursor:pointer;color:var(--ink);flex:none}
+.scrub button:hover{border-color:var(--ink)}
+.steps-dots{display:flex;gap:0;max-width:540px;margin:2px 56px 0;justify-content:space-between;font:700 10.5px var(--mono);color:var(--muted)}
+/* list alternative */
+.alt{margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.alt[hidden]{display:none}
+.alt h3{font-size:17px;margin:0 0 10px}
+.alt ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 32px}
+.alt li{font-size:14px;line-height:1.5;color:var(--body)}
+.alt li b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.alt li span.m{font:700 11px var(--mono);color:var(--red);margin-right:6px}
+.alt ul{margin:4px 0 0;padding-left:16px}.alt ul li{display:list-item}
+.pill{font:700 10.5px var(--mono);letter-spacing:.08em;border-radius:999px;padding:3px 8px;border:1.2px solid currentColor;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.live{color:var(--teal)}.pill.off{color:var(--muted);border-style:dashed}
+
+/* ---------- figures (architecture drawings) ---------- */
+figure{margin:0}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig svg text{font-family:Sora,system-ui,sans-serif}
+.fig svg .m{font-family:var(--mono)}
+.note{font:500 11px/1.45 var(--mono);color:var(--muted);letter-spacing:.01em}
+svg [tabindex]:focus{outline:none}
+.lvi{transition:opacity .3s}
+svg[data-sel] .lvi{opacity:.16}
+svg[data-sel="1"] .lv[data-k="1"] .lvi,svg[data-sel="2"] .lv[data-k="2"] .lvi,svg[data-sel="3"] .lv[data-k="3"] .lvi,svg[data-sel="4"] .lv[data-k="4"] .lvi,svg[data-sel="5"] .lv[data-k="5"] .lvi{opacity:1}
+.lv,.tk,.ad,.bm,.fol{will-change:transform,opacity}
+.mg{cursor:pointer}
+
+/* ---------- charts ---------- */
+.figure{background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:20px 22px 16px;position:relative}
+.figure__no{font:700 10.5px var(--mono);letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.figure h3{font-size:19px;font-weight:700;margin-bottom:10px;max-width:640px}
+.figure .sub{font-size:13px;color:var(--muted);margin:0 0 12px;max-width:640px;line-height:1.5}
+.headline{display:flex;align-items:baseline;gap:10px;border-left:2px solid var(--red);padding-left:12px;margin:0 0 14px}
+.headline b{white-space:nowrap;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.headline span{font-size:13.5px;color:var(--body);line-height:1.4}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--body);margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Sora,system-ui,sans-serif;fill:var(--body)}
+.chart .ax{font-size:11.5px;fill:var(--muted)}
+.chart .val{font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--ink)}
+.chart .ann{font-size:11.5px;fill:var(--ink)}
+.chart .ann-k{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;fill:var(--red)}
+.chart [data-tip]{cursor:default}
+.chart [data-tip]:hover,.chart [data-tip]:focus{filter:brightness(.88);outline:none}
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:4px;max-width:260px;opacity:0;transform:translateY(4px);transition:opacity var(--t-fast),transform var(--t-fast)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--mono)}
+.figure__foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted);align-items:center}
+.ftabs{display:flex;gap:0;border:1px solid var(--rule-2);border-radius:999px;overflow:hidden;background:#fff}
+.ftabs button{font:600 12px Sora;border:0;background:transparent;padding:8px 13px;cursor:pointer;color:var(--ink);min-height:36px}
+.ftabs button[aria-selected=true]{background:var(--ink);color:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th,table.data td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.data thead th{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--ink);white-space:nowrap}
+table.data td.n,table.data th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.method-sheet{background:repeating-linear-gradient(0deg,transparent 0 27px,var(--grid) 27px 28px),var(--paper);border:1px dashed var(--rule-2);padding:14px 16px}
+.method-sheet dl{display:grid;grid-template-columns:150px 1fr;gap:0 16px;margin:0;font-size:13.5px;line-height:28px}
+.method-sheet dt{font:700 10.5px/28px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.method-sheet dd{margin:0;color:var(--ink)}
+
+/* reveal on scroll: transform/opacity only; complete without JS and with reduced motion */
+.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity var(--t-slow) var(--e-out),transform var(--t-slow) var(--e-out)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (max-width:1100px){.site nav{display:none}.menu-btn{display:grid}.site__act{margin-left:auto}}
+@media (max-width:760px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .site__bar{padding:10px 16px;gap:12px}.logo{font-size:23px}
+  .site__act .btn{display:none}
+  section.band{padding:40px 0}
+  .sec-head{grid-template-columns:1fr;margin-bottom:20px}
+  .footer__g{grid-template-columns:1fr 1fr}
+  .alt ol{grid-template-columns:1fr}
+  .follow{padding-left:14px}.follow h3{font-size:22px}.follow p.t{min-height:68px}
+  .figure{padding:16px 14px 12px}
+  .method-sheet dl{grid-template-columns:1fr}.method-sheet dt{margin-top:6px}
+  .ribbon{font-size:9.5px;letter-spacing:.04em}
+  p,li{hyphens:none;text-align:left}
+  button.tb{min-height:44px}.ftabs button{min-height:44px}
+  .sample{white-space:normal;line-height:1.4;display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+
+.obs-head{padding-top:22px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 14px}.crumb a{color:var(--muted)}
+.obs-head__g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start}
+.obs-head h1{font-size:clamp(30px,4.2vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:760px;margin-bottom:14px}
+.lede{font-size:18px;color:var(--body);max-width:640px}
+.rule-line{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--body);max-width:640px;border-top:1px solid var(--rule);padding-top:12px;margin:0}
+.obs-meta{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.obs-meta .titleblock{min-width:300px}
+.onpage{display:flex;gap:22px;flex-wrap:wrap;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:26px;padding:12px 0;font-size:13.5px}
+.onpage a{color:var(--ink);text-decoration:none;font-weight:600}.onpage a:hover{color:var(--red)}
+.tiles3{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.tiles3 li{padding:16px 22px 6px;border-left:1px solid var(--rule-2);display:flex;flex-direction:column}
+.tiles3 li:first-child{border-left:0;padding-left:0}
+.tiles3 b{font-size:54px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.tiles3 span:last-child{font-size:13.5px;color:var(--body);max-width:260px}
+.figure{margin-bottom:20px}
+.fig-g{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.figure .chart{max-width:900px}
+.trk{overflow-x:auto;border-top:1.5px solid var(--ink);margin-bottom:10px}
+.trk table{min-width:720px}
+.trk td b{font-weight:600}
+.trk .w{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.trk .w i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.strata-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:stretch}
+.strata{display:flex;flex-direction:column-reverse;gap:0;border-bottom:4px solid var(--ink)}
+.strata button{display:grid;grid-template-columns:44px 1fr;gap:0 10px;align-items:center;text-align:left;font-family:inherit;border:1.5px solid var(--ink);border-bottom:0;background:var(--sheet);padding:13px 16px;cursor:pointer;color:var(--ink);min-height:62px;transition:transform var(--t-med) var(--e-out),background var(--t-fast)}
+.strata button .mono{font-size:11px;font-weight:700;color:var(--red);grid-row:1/3}
+.strata button b{font-size:15.5px}.strata button span:last-child{font-size:12.5px;color:var(--muted)}
+.strata button:hover{background:#fff}
+.strata button[aria-selected=true]{background:var(--ink);color:#fff;transform:translateX(14px)}
+.strata button[aria-selected=true] span:last-child{color:#C9CDD6}.strata button[aria-selected=true] .mono{color:var(--red-on-dark)}
+.strata button:nth-child(1){background-image:repeating-linear-gradient(45deg,transparent 0 8px,rgba(22,26,34,.07) 8px 9px)}
+.strata button[aria-selected=true]:nth-child(1){background-image:none}
+.strata-read{padding:22px 24px}
+.strata-read h3{font-size:22px;margin-bottom:8px}
+.strata-read p{color:var(--body);max-width:560px}
+.strata-read ul{margin:10px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.strata-read li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;display:flex;gap:10px}
+.rel3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rel3 a{display:block;height:100%;background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:16px 18px;text-decoration:none;color:var(--body);font-size:13.5px;transition:transform var(--t-fast)}
+.rel3 a:hover{transform:translateY(-3px)}
+.rel3 b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0;line-height:1.25}.rel3 .mono{font-size:10.5px;color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:900px){.obs-head__g{grid-template-columns:1fr;gap:18px}.obs-meta{align-items:flex-start}.strata-g{grid-template-columns:1fr;gap:18px}.rel3{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .onpage{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;white-space:nowrap;scrollbar-width:none}
+ .tiles3{grid-template-columns:1fr}.tiles3 li{border-left:0;padding:12px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:86px 1fr;gap:0 12px;align-items:center}.tiles3 li:first-child{border-top:0}
+ .tiles3 b{font-size:40px;grid-row:1/3}.tiles3 .key{margin:0}
+ .obs-meta .titleblock{min-width:0;width:100%;max-width:none}
+ .strata button[aria-selected=true]{transform:translateX(6px)}
+ .lede{font-size:16.5px}
+}
+
+.trk td a{color:var(--ink)}.trk td a:hover{color:var(--red)}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon">Design pass prototype · <b>Observatory</b> · wording DRAFT · <a href="home.html">Home</a><a href="record.html">Record page</a><a href="matrix.html">Provision Matrix</a><a href="method.html">How we verify</a><a href="design-system.html">Design system</a></div>
+<header class="site"><div class="site__bar"><a class="logo" href="home.html" aria-label="aipolicy, home"><span class="ai">ai</span>policy</a>
+<nav aria-label="Main"><a href="record.html">Databases</a><a href="observatory.html" aria-current="page">Observatories</a><a href="matrix.html">Research &amp; Analysis</a><a href="home.html#today">News &amp; Publications</a><a href="method.html"><span class="ai">ai</span>policy ▾</a></nav>
+<div class="site__act"><button class="icon-btn" type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M16 16l4.5 4.5"/></svg></button><a class="btn s" href="home.html#start">Start here</a><button class="icon-btn menu-btn" type="button" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main id="main"><div class="wrap r obs-head">
+ <p class="crumb"><a href="home.html#arms">Observatories</a> / Frontier AI &amp; Models</p>
+ <div class="obs-head__g">
+  <div><h1>Frontier AI &amp; Model Intelligence Observatory</h1>
+   <p class="lede">Which AI models are released, by whom, how openly, and with what stated about them. <span class="draft">Draft</span></p>
+   <p class="rule-line"><span class="num ink">i</span><span>Observatories watch how AI itself, and its effects, are changing. Laws and cases live in the <a href="home.html#arms">databases</a>; this page links to them and never repeats them.</span></p></div>
+  <div class="obs-meta"><div class="titleblock"><div class="tb-logo"><span><span class="ai">ai</span>policy</span><small>Observatory 2.1</small></div><div>Collected monthly</div><div>Last: 1 Dec 2026</div><div>Checked by a person</div><div>Next: Jan 2027</div></div><span class="chip-live">Live</span></div>
+ </div>
+ <nav class="onpage" aria-label="On this page"><a href="#glance">At a glance</a><a href="#questions">Key questions</a><a href="#trackers">Trackers</a><a href="#method">Sources &amp; method</a><a href="#related">Related in our databases</a></nav>
+</div>
+
+<section class="band" id="glance" style="padding-top:36px"><div class="wrap r">
+ <ul class="tiles3">
+  <li><span class="key ink">Models in the tracker</span><b>29</b><span>releases announced by their developers, each with its source</span></li>
+  <li><span class="key ink">Developers</span><b>11</b><span>distinct developers with at least one release tracked</span></li>
+  <li><span class="key ink">Compute announcements</span><b>14</b><span>statements by companies about compute and infrastructure</span></li>
+ </ul>
+ <p class="note">Counts of what the trackers hold on 1 Dec 2026 (review preview). A count is not a measure of importance.</p>
+</div></section>
+
+<section class="band tint" id="questions"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Key questions</p><h2>What this observatory answers</h2></div><p>Each answer is a count computed by a written rule, with its chart, its table and its method one layer down. No scores, no rankings.</p></div>
+
+ <article class="figure" data-reveal>
+  <p class="figure__no"><span>Fig. 1 · Question 01</span></p>
+  <h3>Which developers publish open weights, and which do not state it?</h3>
+  <div class="fig-g"><div>
+   <div class="headline"><b>7 of 11</b><span>developers with at least one open-weight release</span></div>
+   <p class="legend"><span><i style="background:#00707B"></i>Open weights</span><span><i style="background:#8C8577"></i>Not stated</span></p></div>
+   <div class="ftabs" role="tablist" aria-label="Layers of figure 1"><button role="tab" type="button" data-k="chart" aria-selected="true">Chart</button><button role="tab" type="button" data-k="table" aria-selected="false" tabindex="-1">Table</button><button role="tab" type="button" data-k="method" aria-selected="false" tabindex="-1">Method</button></div></div>
+  <div class="layers">
+   <div class="layer chart" data-k="chart" id="f1"></div>
+   <div class="layer" data-k="table" hidden><table class="data" id="f1t"></table></div>
+   <div class="layer method-sheet" data-k="method" hidden><dl><dt>Rule</dt><dd>Releases per developer, split by whether the weights are published, as stated by the source.</dd><dt>“Not stated”</dt><dd>Is not “closed”: no source we hold says the weights are published.</dd><dt>Included</dt><dd>Models announced by their developer on an official page, by the written inclusion rule.</dd><dt>Not measured</dt><dd>A developer's importance, quality or openness overall. Order is by count, then name.</dd><dt>Updated</dt><dd>Monthly collection, checked by a person. Last: 1 Dec 2026.</dd></dl></div>
+  </div>
+  <p class="figure__foot"><span>Count of what the tracker holds. Never a ranking of developers.</span><a href="#trackers">Open the model tracker →</a></p>
+ </article>
+
+ <article class="figure" data-reveal>
+  <p class="figure__no"><span>Fig. 2 · Question 02</span></p>
+  <h3>Who is announcing compute and infrastructure, and when?</h3>
+  <div class="fig-g"><div><div class="headline"><b>3</b><span>companies announcing compute or infrastructure</span></div></div>
+   <div class="ftabs" role="tablist" aria-label="Layers of figure 2"><button role="tab" type="button" data-k="chart" aria-selected="true">Chart</button><button role="tab" type="button" data-k="table" aria-selected="false" tabindex="-1">Table</button><button role="tab" type="button" data-k="method" aria-selected="false" tabindex="-1">Method</button></div></div>
+  <div class="layers">
+   <div class="layer chart" data-k="chart" id="f2"></div>
+   <div class="layer" data-k="table" hidden><table class="data" id="f2t"></table></div>
+   <div class="layer method-sheet" data-k="method" hidden><dl><dt>Rule</dt><dd>Announcements per month, by the month of the announcement.</dd><dt>Source</dt><dd>The companies' own newsrooms. What a company says it builds or buys, not independently confirmed.</dd><dt>Read with care</dt><dd>Collection began in November 2026, so earlier months are empty, not quiet.</dd><dt>Updated</dt><dd>Monthly collection, checked by a person. Last: 1 Dec 2026.</dd></dl></div>
+  </div>
+  <p class="figure__foot"><span>Announcements as stated by the companies.</span><a href="#trackers">Open the compute tracker →</a></p>
+ </article>
+
+ <article class="figure" data-reveal>
+  <p class="figure__no"><span>Fig. 3 · Question 03</span><span class="sample">Specimen · sample shapes, not live data</span></p>
+  <h3>Which developers disclose what about their models?</h3>
+  <p class="sub">Shown here to fix the matrix style. On the site this figure appears only when the disclosure tracker holds published items.</p>
+  <div class="fig-g"><div><p class="legend"><span><i style="background:#00707B;border-radius:50%"></i>Stated, with source</span><span><i style="background:#FDFBF7;border-radius:50%;box-shadow:inset 0 0 0 1.3px #8C8577"></i>Not found on the date of the check</span></p></div>
+   <div class="ftabs" role="tablist" aria-label="Layers of figure 3"><button role="tab" type="button" data-k="chart" aria-selected="true">Chart</button><button role="tab" type="button" data-k="method" aria-selected="false" tabindex="-1">Method</button></div></div>
+  <div class="layers">
+   <div class="layer chart" data-k="chart" id="f3"></div>
+   <div class="layer method-sheet" data-k="method" hidden><dl><dt>Rule</dt><dd>For each release checked, each disclosure item is a fact with its source.</dd><dt>“Not found”</dt><dd>As of the date of the check. Not proof that the item does not exist.</dd><dt>Not measured</dt><dd>No score, no ranking. The matrix counts per item and developer.</dd></dl></div>
+  </div>
+ </article>
+</div></section>
+
+<section class="band" id="trackers"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Trackers</p><h2>Model tracker</h2></div><p>AI models as their developers announce and publish them. Sorted by date; never ranked. <a href="#">Download CSV</a> (free reader account).</p></div>
+ <div class="trk" role="region" aria-label="Model tracker table" tabindex="0" data-scroll><table class="data" id="trk"></table></div>
+ <p class="note">8 of 29 shown. Each row opens its record with the source and the quoted words.</p>
+</div></section>
+
+<section class="band tint" id="method"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Sources &amp; method</p><h2>How this observatory is built</h2></div><p>Peel a layer to see what is in it. The same five layers hold up every observatory.</p></div>
+ <div class="strata-g">
+  <div class="strata" role="tablist" aria-label="Method layers" aria-orientation="vertical" id="strata"></div>
+  <div class="strata-read sheet" id="strata-read" role="tabpanel" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band" id="related"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Related in our databases</p><h2>The governance record on the same field</h2></div><p>Links only. Each record lives once, in its database.</p></div>
+ <ul class="rel3"><li><a href="matrix.html"><span class="mono">AI Law Provision Matrix</span><b>Obligations for general-purpose models</b><span>Which laws place duties on model developers, with the article and the exact words.</span></a></li>
+ <li><a href="matrix.html"><span class="mono">AI Law Provision Matrix</span><b>Threshold for the most capable models</b><span>Where the law sets a threshold that triggers further duties.</span></a></li>
+ <li><a href="record.html"><span class="mono">Enforcement &amp; litigation</span><b>Actions that name a model developer</b><span>Each with its official decision or filing.</span></a></li></ul>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap r"><div class="footer__g"><div><a class="logo" href="home.html" aria-label="aipolicy, home"><span class="ai">ai</span>policy</a><p style="margin-top:12px;max-width:320px">Every record is checked against its source before publication. Bern, Switzerland.</p></div>
+<div><h3>The platform</h3><ul><li><a href="record.html">Databases</a></li><li><a href="observatory.html">Observatories</a></li><li><a href="matrix.html">Research &amp; Analysis</a></li><li><a href="home.html#today">News &amp; Publications</a></li></ul></div>
+<div><h3>Trust</h3><ul><li><a href="method.html">How we verify</a></li><li><a href="home.html#built">How aipolicy is built</a></li><li><a href="#">Standards &amp; independence</a></li><li><a href="#">Corrections</a></li></ul></div>
+<div><h3>Use it</h3><ul><li><a href="#">Data &amp; API</a></li><li><a href="#">Cite aipolicy</a></li><li><a href="#">Press kit</a></li><li><a href="design-system.html">Design system (prototype)</a></li></ul></div></div>
+<div class="footer__base"><span>© 2026 <span class="ai">ai</span>policy · Prototype footer: links shortened</span><span>Privacy · Imprint · Changelog</span></div></div></footer>
+<script>// aipolicy design pass — shared behaviour (prototype). Motion is transform/opacity only; everything is complete at rest.
+document.documentElement.classList.add('js');
+const DS=(()=>{
+ const q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+ const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ // ---- reveal on scroll
+ function reveal(){const els=qa('[data-reveal]');if(rm.matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+ // ---- tooltip for chart marks (hover + keyboard focus)
+ let tip;
+ function tips(){tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.appendChild(tip);
+  const show=(t,x,y)=>{tip.innerHTML=t.dataset.tip;tip.classList.add('on');const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+12))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
+  document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)show(t,e.clientX,e.clientY);else tip.classList.remove('on')});
+  document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();show(t,r.left+r.width/2,r.top)}});
+  document.addEventListener('focusout',()=>tip.classList.remove('on'))}
+ // ---- leader lines: connect [data-lead="id"] (the note) to [data-anchor="id"] (the point) inside a container
+ function leaders(box){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','leaders');svg.setAttribute('aria-hidden','true');box.appendChild(svg);
+  const draw=()=>{const b=box.getBoundingClientRect();let s='',nl=0,nr=0;if(getComputedStyle(box).getPropertyValue('--leaders').trim()=='off'){svg.innerHTML='';return}
+   qa('[data-lead]',box).forEach(n=>{const a=q('[data-anchor="'+n.dataset.lead+'"]',box);if(!a)return;const r=n.getBoundingClientRect(),t=a.getBoundingClientRect();if(!r.width||!t.width)return;
+    const left=r.left<t.left,x1=(left?r.right:r.left)-b.left,y1=r.top-b.top+11,x2=(left?t.left:t.right)-b.left+(left?-2:2),y2=t.top-b.top+Math.min(t.height/2,16);const k=left?nl++:nr++,gx=left?x1+16+k*11:x1-16-k*11;
+    s+=`<g data-for="${n.dataset.lead}"><path d="M${x1.toFixed(1)} ${y1.toFixed(1)}H${gx.toFixed(1)}V${y2.toFixed(1)}H${x2.toFixed(1)}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.5"/></g>`});
+   svg.innerHTML=s};
+  draw();new ResizeObserver(draw).observe(box);addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
+  // hover / focus a note: its leader and its anchor light up
+  qa('[data-lead]',box).forEach(n=>{const on=v=>{const g=q('g[data-for="'+n.dataset.lead+'"]',svg);g&&g.classList.toggle('hot',v);const a=q('[data-anchor="'+n.dataset.lead+'"]',box);a&&a.classList.toggle('hot',v)};
+   n.addEventListener('pointerenter',()=>on(1));n.addEventListener('pointerleave',()=>on(0));n.addEventListener('focusin',()=>on(1));n.addEventListener('focusout',()=>on(0))});
+  return draw}
+ // ---- figure tabs (Chart / Table / Method): the method is a layer under the chart
+ function ftabs(){qa('.ftabs').forEach(tl=>{const fig=tl.closest('.figure'),btns=qa('button',tl);
+  const sel=k=>{btns.forEach(b=>{const on=b.dataset.k==k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+   qa('.layer',fig).forEach(l=>{const on=l.dataset.k==k;if(on&&l.hidden){l.hidden=false;l.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>l.classList.remove('enter')))}else if(!on)l.hidden=true})};
+  btns.forEach((b,i)=>{b.addEventListener('click',()=>sel(b.dataset.k));b.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=btns[(i+(e.key=='ArrowRight'?1:btns.length-1))%btns.length];n.focus();sel(n.dataset.k)}})})})}
+ // ---- charts (SVG; text in text inks, colour on marks only; 4px rounded data-ends; 2px surface gaps)
+ const C={c1:'#00707B',c2:'#B23B2E',c3:'#B47A12',c4:'#3B66B0',other:'#8C8577',light:'#5FA8AE',grid:'#E6E0D2',ink:'#161A22',muted:'#4A4F5C',sheet:'#FDFBF7'};
+ const rbar=(x,y,w,h,r,fill,extra)=>{r=Math.min(r,w/2,h/2);return `<path d="M${x} ${y}h${w-r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 -${r} ${r}h${-(w-r)}z" fill="${fill}" ${extra||''}/>`};
+ const rcol=(x,y,w,h,r,fill,extra)=>{r=Math.min(r,w/2,h);return `<path d="M${x} ${y+h}v${-(h-r)}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-r}z" fill="${fill}" ${extra||''}/>`};
+ // stacked horizontal bars. rows:[{label,vals:[..]}], series:[{name,color}], opts:{W,labelW,max,ann:[{row,text,key}]}
+ function hbars(el,rows,series,o){o=o||{};const W=o.W||720,lw=o.labelW||150,bh=o.bh||16,gap=o.gap||12,top=o.top||6,rw=o.right||40,pw=W-lw-rw,max=o.max||Math.max(...rows.map(r=>r.vals.reduce((a,b)=>a+b,0))),H=top+rows.length*(bh+gap)+(o.axis===false?0:22);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Bar chart')}">`;
+  const ticks=o.ticks||[0,max];if(o.axis!==false)ticks.forEach(t=>{const x=lw+pw*t/max;s+=`<line x1="${x}" y1="${top-2}" x2="${x}" y2="${H-20}" stroke="${C.grid}"/><text class="ax" x="${x}" y="${H-5}" text-anchor="middle">${t}</text>`});
+  rows.forEach((r,i)=>{const y=top+i*(bh+gap);let x=lw,tot=r.vals.reduce((a,b)=>a+b,0);s+=`<text class="ax" x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" style="font-size:${o.fs||12.5}px;fill:${C.ink}">${esc(r.label)}</text>`;
+   const last=r.vals.map((v,j)=>v>0?j:-1).filter(j=>j>=0).pop();
+   r.vals.forEach((v,j)=>{if(!v)return;const w=pw*v/max,ww=Math.max(2,w-(j==last?0:2));const t=`data-tip="${esc(r.label)} · ${esc(series[j].name)}: &lt;b&gt;${v}&lt;/b&gt;" tabindex="-1"`;s+=j==last?rbar(x,y,ww,bh,4,series[j].color,t):`<rect x="${x}" y="${y}" width="${ww}" height="${bh}" fill="${series[j].color}" ${t}/>`;x+=w});
+   if(o.values!==false)s+=`<text class="val" x="${x+7}" y="${y+bh/2+4}">${tot}${r.suffix||''}</text>`});
+  s+=`<line x1="${lw}" y1="${top-2}" x2="${lw}" y2="${top+rows.length*(bh+gap)-gap+2}" stroke="${C.ink}"/>`;
+  (o.ann||[]).forEach(a=>{const y=top+a.row*(bh+gap)+bh/2,x0=lw+pw*a.at/max+ (a.dx||34),x1=a.x||W-170;s+=`<path d="M${x0} ${y}H${x1-8}" stroke="${C.ink}" fill="none"/><circle cx="${x0}" cy="${y}" r="3" fill="${C.c2}"/><text class="ann-k" x="${x1}" y="${y-6}">${esc(a.key)}</text>`+a.text.map((t,k)=>`<text class="ann" x="${x1}" y="${y+8+k*14}">${esc(t)}</text>`).join('')});
+  el.innerHTML=s+'</svg>'}
+ // columns over time. data:[{label,v}], opts:{W,H,max,ticks,color,ann}
+ function cols(el,data,o){o=o||{};const W=o.W||720,H=o.H||220,l=34,r=12,t=14,b=26,pw=W-l-r,ph=H-t-b,max=o.max||Math.max(...data.map(d=>d.v)),bw=Math.min(24,pw/data.length-4);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Column chart')}">`;
+  (o.ticks||[0,max]).forEach(v=>{const y=t+ph*(1-v/max);s+=`<line x1="${l}" y1="${y}" x2="${W-r}" y2="${y}" stroke="${v?C.grid:C.ink}"/><text class="ax" x="${l-8}" y="${y+4}" text-anchor="end">${v}</text>`});
+  data.forEach((d,i)=>{const cx=l+pw*(i+.5)/data.length,h=ph*d.v/max;if(d.v)s+=rcol(cx-bw/2,t+ph-h,bw,h,4,o.color||C.c1,`data-tip="${esc(d.tip||d.label)}: &lt;b&gt;${d.v}&lt;/b&gt;" tabindex="-1"`);
+   if(d.v&&(o.labelAll||d.mark))s+=`<text class="val" x="${cx}" y="${t+ph-h-6}" text-anchor="middle">${d.v}</text>`;
+   if(!o.every||i%o.every==0||d.mark)s+=`<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${esc(d.label)}</text>`;
+   if(d.ann){const y=t+ph-h+10,x1=cx-bw/2-8,tx=o.annX||cx-250;s+=`<path d="M${x1} ${y}H${tx+ (o.annW||190)}" stroke="${C.ink}" fill="none"/><circle cx="${x1}" cy="${y}" r="3" fill="${C.c2}"/><text class="ann-k" x="${tx}" y="${y-22}">${esc(d.ann.key)}</text>`+d.ann.text.map((x,k)=>`<text class="ann" x="${tx}" y="${y-8+k*14}">${esc(x)}</text>`).join('')}});
+  el.innerHTML=s+'</svg>'}
+ // dot matrix: rows × cols, value 1 filled / 0 ring
+ function dots(el,rows,colsL,o){o=o||{};const W=o.W||720,lw=o.labelW||150,top=o.top||46,rh=o.rh||26,pw=W-lw-10,H=top+rows.length*rh+6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Matrix')}">`;
+  colsL.forEach((c,j)=>{const x=lw+pw*(j+.5)/colsL.length;c.split('|').forEach((t,k,a)=>s+=`<text class="ax" x="${x}" y="${top-14-(a.length-1-k)*13}" text-anchor="middle" style="font-size:${o.hfs||11}px;font-weight:600;fill:${C.ink}">${esc(t)}</text>`)});
+  rows.forEach((r,i)=>{const y=top+i*rh+rh/2;s+=`<line x1="0" y1="${top+i*rh}" x2="${W}" y2="${top+i*rh}" stroke="${C.grid}"/><text class="ax" x="${lw-12}" y="${y+4}" text-anchor="end" style="font-size:12.5px;fill:${C.ink}">${esc(r.label)}</text>`;
+   r.vals.forEach((v,j)=>{const x=lw+pw*(j+.5)/colsL.length,t=`data-tip="${esc(r.label)} · ${esc(colsL[j].replace('|',' '))}: &lt;b&gt;${v?(o.yes||'named'):(o.no||'not found')}&lt;/b&gt;" tabindex="-1"`;s+=v?`<circle cx="${x}" cy="${y}" r="6" fill="${C.c1}" ${t}/>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${C.sheet}" stroke="${C.other}" stroke-width="1.3" ${t}/>`})});
+  el.innerHTML=s+'</svg>'}
+ // contrast ratio (WCAG 2.x)
+ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ function init(){reveal();tips();ftabs();qa('[data-leaders]').forEach(leaders)}
+ if(document.readyState!='loading')setTimeout(init,0);else document.addEventListener('DOMContentLoaded',init);
+ return {q,qa,esc,rm,hbars,cols,dots,contrast,C,leaders}})();
+</script>
+<script></script>
+<script>(()=>{const {q,esc,hbars,cols,dots,C}=DS,phone=matchMedia('(max-width:760px)');
+// Fig 1: model releases per developer (counts as shown in the 1 Dec 2026 review preview of the model tracker)
+const DEV=[['Allen Institute for AI',5,0],['Microsoft',5,0],['NVIDIA',5,0],['OpenAI',0,3],['Amazon',0,2],['Cohere',0,2],['IBM',2,0],['Mistral AI',1,1],['Aleph Alpha',1,0],['Swiss AI Initiative',1,0],['xAI',0,1]];
+const S=[{name:'Open weights',color:C.c1},{name:'Not stated',color:C.other}];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((m,i)=>({label:m,tip:m+' 2026',v:i==10?14:0}));
+MON[10].mark=1;MON[10].ann={key:'COLLECTION STARTS',text:['First monthly collection.','Earlier months are empty,','not quiet.']};
+const DIS=[['Developer A',1,1,1,0,1],['Developer B',1,1,0,0,1],['Developer C',1,0,0,0,0],['Developer D',1,1,1,1,0],['Developer E',0,1,0,0,0]];
+const draw=()=>{const p=phone.matches;
+ hbars(q('#f1'),DEV.map(r=>({label:r[0],vals:[r[1],r[2]]})),S,{W:p?358:900,labelW:p?128:170,bh:p?14:16,gap:p?9:11,ticks:[0,1,2,3,4,5],max:5,fs:p?11.5:12.5,right:p?26:270,label:'Model releases per developer, split by open weights or not stated',
+  ann:p?[]:[{row:3,at:3,key:'NOT STATED ≠ CLOSED',text:['No source we hold says','the weights are published.'],x:700},{row:8,at:1,key:'ONE RELEASE EACH',text:['Small counts: read as','what is tracked so far.'],x:700,dx:34}]});
+ cols(q('#f2'),MON,{W:p?358:900,H:p?200:250,max:20,ticks:[0,10,20],label:'Compute and infrastructure announcements per month, 2026',annX:p?40:430,annW:p?150:200,every:p?2:1});
+ dots(q('#f3'),DIS.map(r=>({label:r[0],vals:r.slice(1)})),['Evaluation|results','External|testing','Training|data','Compute|used','Safety|framework'],{W:p?358:900,labelW:p?92:170,top:50,rh:30,hfs:p?9.5:11,yes:'stated, with source'})};
+draw();phone.addEventListener('change',draw);
+q('#f1t').innerHTML='<thead><tr><th>Developer</th><th class="n">Open weights</th><th class="n">Not stated</th><th class="n">Releases</th></tr></thead><tbody>'+DEV.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[1]+r[2]}</td></tr>`).join('')+'</tbody>';
+q('#f2t').innerHTML='<thead><tr><th>Month (2026)</th><th class="n">Announcements</th></tr></thead><tbody>'+MON.map(m=>`<tr><td>${m.tip}</td><td class="n">${m.v}</td></tr>`).join('')+'</tbody>';
+// tracker rows as shown in the review preview
+const T=[['Introducing Grok 4.7','xAI','1 Dec 2026',0,'—'],['Introducing Mistral Multimodal Embed','Mistral AI','30 Nov 2026',0,'—'],['vermeer-L-CA','Microsoft','30 Nov 2026',1,'—'],['CogACT2-RoboDojo','Microsoft','26 Nov 2026',1,'—'],['CodonFM-Encodon-5B-CDWT-v1','NVIDIA','25 Nov 2026',1,'other'],['Amazon Bedrock Trusted Access API','Amazon','24 Nov 2026',0,'—'],['granite-docling-v2-2b','IBM','23 Nov 2026',1,'apache-2.0'],['Kolibri-1.1','Aleph Alpha','20 Nov 2026',1,'apache-2.0']];
+q('#trk').innerHTML='<thead><tr><th>Model</th><th>Developer</th><th>Date</th><th>Weights</th><th>Licence</th><th>Evidence</th></tr></thead><tbody>'+T.map(r=>`<tr><td><a href="record.html"><b>${esc(r[0])}</b></a></td><td>${r[1]}</td><td class="mono">${r[2]}</td><td><span class="w"><i style="background:${r[3]?C.c1:C.other}"></i>${r[3]?'Open weights':'Not stated'}</span></td><td class="mono">${r[4]}</td><td><span class="tag ev">Official source</span></td></tr>`).join('')+'</tbody>';
+// method strata (peelable layers, bottom up like the Blueprint)
+const L=[['01','Sources read','official pages only','Each tracker has its own list of official sources: developers\' model pages and newsrooms, and public model repositories of the developers themselves.',['Developers\' announcements and model cards','Developers\' own repositories','No news reports as the source of a fact']],
+['02','Inclusion rule','written, applied before review','A written rule decides what enters a tracker, so noise is filtered before a person sees it.',['A release must be announced by its developer','Repository names and scraped titles alone do not qualify','Precision is measured each month']],
+['03','Checks','against the source','Every item keeps its source, the quoted words and what the date is.',['Source fetched','Quotation found word for word','Date basis recorded (announcement, repository created)']],
+['04','Review gate','a person approves changes','Changes are approved by a person before they are published. What fails stays in review and is not shown.',['Monthly review queue per tracker','Rejected items are kept, not published']],
+['05','Update path','monthly, with a last-updated date','Every tracker and chart has a declared update path, a visible last update, and a flag when a source fails.',['Collected monthly','Last collection: 1 Dec 2026','Source failures are shown, not hidden']]];
+const st=q('#strata'),rd=q('#strata-read');
+st.innerHTML=L.map((l,i)=>`<button type="button" role="tab" aria-selected="${i==0}" tabindex="${i==0?0:-1}" data-i="${i}"><span class="mono">L${l[0]}</span><b>${l[1]}</b><span>${l[2]}</span></button>`).join('');
+const sel=i=>{[...st.children].forEach((b,j)=>{b.setAttribute('aria-selected',j==i);b.tabIndex=j==i?0:-1});const l=L[i];rd.innerHTML=`<p class="key">Layer ${l[0]}</p><h3>${l[1]}</h3><p>${l[3]}</p><ul>${l[4].map(x=>`<li><span class="tick"></span>${x}</li>`).join('')}</ul>`};
+st.addEventListener('click',e=>{const b=e.target.closest('button');b&&sel(+b.dataset.i)});
+st.addEventListener('keydown',e=>{const i=+document.activeElement.dataset.i;if(e.key=='ArrowUp'||e.key=='ArrowDown'){e.preventDefault();const n=Math.max(0,Math.min(L.length-1,i+(e.key=='ArrowUp'?1:-1)));sel(n);st.children[n].focus()}});
+sel(0);
+})();
+</script>
+</body></html>

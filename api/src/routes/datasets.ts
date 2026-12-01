@@ -7,6 +7,7 @@
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { datasetRows, liveFacts, publicDataset, type DatasetRow } from '../modules/publishing/datasets.js';
+import { targetStatus } from '../modules/targets/status.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { computeVisibility, fieldSpecs, publicSummary } from '../modules/publishing/field-visibility.js';
 // The specs of the completeness rule register themselves when imported (the observatories' with their definitions).
@@ -23,13 +24,16 @@ export function datasetRoutes(deps: Deps) {
   const { db, cfg } = deps;
   const app = new Hono<Env>();
   const opts = { registryPublicMin: cfg.registryPublicMin, registryCellMin: cfg.registryCellMin };
-  const shape = async (d: DatasetRow, next: string | null) => publicDataset(d, await liveFacts(db, d, opts), opts, { next_update: MONTHLY_RUN.has(d.id) ? next : null });
+  const statusOf = async () => new Map((await targetStatus(db).catch(() => [])).map((t) => [t.target_id, t]));
+  const shape = async (d: DatasetRow, next: string | null, st: Awaited<ReturnType<typeof statusOf>>) =>
+    publicDataset(d, await liveFacts(db, d, opts), opts, { next_update: MONTHLY_RUN.has(d.id) ? next : null, status: st.get(d.id) ?? null });
   const nextRun = async () => { const n = nextScheduled(new Date(), await monthlySettings(db)); return n ? n.toISOString() : null; };
 
   app.get('/', async (c) => {
     const next = await nextRun();
     const items = [];
-    for (const d of await datasetRows(db, { publicOnly: true })) items.push(await shape(d, next));
+    const st = await statusOf();
+    for (const d of await datasetRows(db, { publicOnly: true })) items.push(await shape(d, next, st));
     c.header('Cache-Control', 'public, max-age=300');
     return c.json({ items, total: items.length });
   });
@@ -53,7 +57,7 @@ export function datasetRoutes(deps: Deps) {
     const d = (await datasetRows(db, { publicOnly: true })).find((x) => x.id === id);
     if (!d) return c.json({ error: 'not_found' }, 404);
     c.header('Cache-Control', 'public, max-age=300');
-    return c.json(await shape(d, await nextRun()));
+    return c.json(await shape(d, await nextRun(), await statusOf()));
   });
 
   return app;

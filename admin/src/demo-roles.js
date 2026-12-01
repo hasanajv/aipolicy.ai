@@ -366,7 +366,7 @@ export const MATRIX = {
       "id": "editor",
       "label": "Editor",
       "brief": "Editor",
-      "help": "Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries."
+      "help": "Law & Standards (Intelligence Hub), aipolicy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries."
     },
     {
       "id": "researcher",
@@ -477,12 +477,12 @@ export const MATRIX = {
     {
       "id": "news:view",
       "area": "news",
-      "label": "AI Policy News: view"
+      "label": "aipolicy News: view"
     },
     {
       "id": "news:edit",
       "area": "news",
-      "label": "AI Policy News: change"
+      "label": "aipolicy News: change"
     },
     {
       "id": "advisory:view",

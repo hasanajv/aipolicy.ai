@@ -73,7 +73,7 @@ function Country({ code: given = null, initial = null, initialMeta = null } = {}
     const rows = (items ?? []).filter((r) => !r.withheld && !isBlank(r.code)).sort((a, b) => b.n - a.n).slice(0, 8);
     const blank = (items ?? []).filter((r) => !r.withheld && isBlank(r.code)).reduce((n, r) => n + r.n, 0);
     const withheld = (items ?? []).filter((r) => r.withheld).reduce((n, r) => n + r.n, 0);   // keyword-rule codes not yet checked by a person: not shown
-    return <>{rows.length ? <Bars of={N} color={color} items={rows.map((r) => ({ label: enumLabel(meta, field, r.code), n: r.n, href: systemsHref({ country: code, [filter]: r.code }) }))} /> : null}
+    return <>{rows.length ? <Bars of={N} color={color} field={field === 'status' ? 'status' : undefined} items={rows.map((r) => ({ label: enumLabel(meta, field, r.code), n: r.n, href: systemsHref({ country: code, [filter]: r.code }) }))} /> : null}
       {blank > 0 && <p class="ar-rest">{fill(field === 'policy_area' || field === 'function' ? U.dash.notCodedLine : U.dash.notStatedLine, { n: num(blank), total: num(N), pct: pctText(blank, N) })}</p>}
       {withheld > 0 && <p class="ar-rest" data-not-checked>{fill(U.dash.notCheckedLine, { n: num(withheld), total: num(N), pct: pctText(withheld, N) })}</p>}</>;
   };
@@ -82,7 +82,7 @@ function Country({ code: given = null, initial = null, initialMeta = null } = {}
       <p class="ar-caveat" role="note">{X.caveat}</p>
       <div class="hd-kpis ar-kpis--4">
         <a class="hd-kpi" href={systemsHref({ country: code })}><span class="hd-kpi__n">{num(N)}</span><span class="hd-kpi__l">{X.kpis.n}</span><span class="hd-kpi__s">{U.dash.kpis.systems[1]}</span></a>
-        <a class="hd-kpi" href={systemsHref({ country: code, kind: 'official_register' })}><span class="hd-kpi__n">{num(t.official_entries ?? t.official)}</span><span class="hd-kpi__l">{X.kpis.official}</span><span class="hd-kpi__s">{fill(U.dash.kpis.official[1], { pct: pct(t.official_entries ?? t.official ?? 0, N) })}</span></a>
+        <a class="hd-kpi" href={systemsHref({ country: code, kind: 'official_register' })}><span class="hd-kpi__n">{num(t.official_entries ?? t.official)}</span><span class="hd-kpi__l">{X.kpis.official}</span><span class="hd-kpi__s">{fill(U.dash.kpis.official[1], { pct: pctText(t.official_entries ?? t.official ?? 0, N) })}</span></a>
         <div class="hd-kpi"><span class="hd-kpi__n">{num(t.public_bodies ?? t.bodies)}</span><span class="hd-kpi__l">{X.kpis.bodies}</span><span class="hd-kpi__s">{U.dash.kpis.bodies[1]}</span></div>
         <div class="hd-kpi"><span class="hd-kpi__n">{num(t.sources ?? sources.length)}</span><span class="hd-kpi__l">{X.kpis.sources}</span><span class="hd-kpi__s">{U.dash.kpis.sources[1]}</span></div>
       </div>

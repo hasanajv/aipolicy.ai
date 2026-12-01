@@ -1,0 +1,1640 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "standards-implementation",
+  "title": "Standards Implementation Tracker",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../standards-implementation.md",
+  "description": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. A living database, updated monthly.",
+  "coverage": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": true,
+  "rules_wording": "approved",
+  "unit_of_observation": "piece of implementation evidence",
+  "id_pattern": "^ST-[0-9A-F]{8,12}$",
+  "api": "/v1/standards-implementation",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "std_adoptions",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Standards remain their publishers' and are never reproduced; laws, decisions and register entries keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Standards Implementation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "Who states what about which standard version, e.g. \"Sample body — use of Sample Standard 1:2024 stated in its register entry\".",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "In our own words: who states what about which version of which standard, where and when. Never \"X complies with / conforms to / implements the standard\"; say \"the register entry states that …\" and quote the source.",
+        "constraints": {
+          "required": true,
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country (of the body or law)",
+        "type": "string",
+        "format": "country-code",
+        "description": "EU for Union acts, INT for international bodies. (schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "filter": true
+        }
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries concerned",
+        "type": "array",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "countries",
+          "table": "obs_records",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Region or municipality",
+        "type": "string",
+        "description": "(schema note: free text or ISO 3166-2 where narrower than the country)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the date the source gives for the reference, adoption or use. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "standard_reference",
+        "title": "Standard (as the source names it)",
+        "type": "string",
+        "description": "Verbatim, e.g. \"EN 18286:2026\", \"NIST AI RMF 1.0\", \"ISO 42001\". (schema note: as the source writes it, e.g. \"EN 18286:2026\", \"NIST AI RMF 1.0\", \"ISO 42001\")",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "standard_id",
+        "title": "Catalogue entry (one version)",
+        "type": "string",
+        "description": "The catalogue entry of the version the source states (std_standards). Left empty when the source does not state the version. (schema note: the catalogue version (only with the version stated))",
+        "constraints": {
+          "maxLength": 80
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "standard_title",
+        "title": "Title of the standard",
+        "type": "string",
+        "description": "The official title (free public metadata). Never the text of the standard.",
+        "constraints": {
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "standard_body",
+        "title": "Body that publishes the standard",
+        "type": "string",
+        "description": "(schema note: the body that publishes the standard)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "standard_kind",
+        "title": "Kind of standard",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "international_standard",
+            "european_standard",
+            "harmonised_standard",
+            "national_standard",
+            "framework_or_guidance",
+            "technical_specification",
+            "technical_report",
+            "web_standard",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "international_standard",
+              "label": "International standard (for example ISO, IEC, ISO/IEC)",
+              "definition": null
+            },
+            {
+              "code": "european_standard",
+              "label": "European standard (CEN, CENELEC, ETSI)",
+              "definition": null
+            },
+            {
+              "code": "harmonised_standard",
+              "label": "Harmonised European standard",
+              "definition": "A European standard drafted on a request of the European Commission whose reference is published in the Official Journal."
+            },
+            {
+              "code": "national_standard",
+              "label": "National standard",
+              "definition": null
+            },
+            {
+              "code": "framework_or_guidance",
+              "label": "Framework or guidance document of a public body (for example the NIST AI RMF)",
+              "definition": null
+            },
+            {
+              "code": "technical_specification",
+              "label": "Technical specification",
+              "definition": null
+            },
+            {
+              "code": "technical_report",
+              "label": "Technical report",
+              "definition": null
+            },
+            {
+              "code": "web_standard",
+              "label": "Web standard (for example a W3C Recommendation)",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "standard_scope",
+        "title": "AI-specific or general",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "ai_specific",
+            "general_standard"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "ai_specific",
+              "label": "AI-specific standard",
+              "definition": null
+            },
+            {
+              "code": "general_standard",
+              "label": "General standard applied to an AI system",
+              "definition": "A standard that is not specific to AI (for example on accessibility, information security or risk management) named by a source for an AI or algorithmic system."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "version_status",
+        "title": "Version: stated?",
+        "type": "string",
+        "description": "Versions are separate. Stated only when the source names it.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source names the version (for example the year of the edition). The record concerns that version only."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The source does not name the version. The record is not linked to any one edition."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "standard_version",
+        "title": "Version (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 60
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.version_status === 'stated'"
+        }
+      },
+      {
+        "name": "version_source",
+        "title": "Version: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.version_status === 'stated'"
+        }
+      },
+      {
+        "name": "standard_published_on",
+        "title": "Standard published on (by its body)",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The standard’s own publication date. A publication is not an adoption.",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "text_access",
+        "title": "Access to the standard’s text",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "paid",
+            "free",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "paid",
+              "label": "Text sold by its publisher",
+              "definition": "The standard’s own text is sold. The tracker records only free public metadata and never reproduces it."
+            },
+            {
+              "code": "free",
+              "label": "Text free to read",
+              "definition": "The publisher makes the text available free of charge. The tracker links to it and does not reproduce it."
+            },
+            {
+              "code": "not_stated",
+              "label": "Access to the text not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "evidence_type",
+        "title": "Kind of evidence",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "legal_recognition",
+            "national_adoption",
+            "public_sector_application",
+            "policy_reference",
+            "implementation_guidance",
+            "certification_scheme",
+            "certification_stated",
+            "conformity_declared",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "legal_recognition",
+              "label": "Recognition in law",
+              "definition": "A law or an official act references the standard: a harmonised-standard reference published in the Official Journal, a reference in a law or regulation, a requirement or a presumption."
+            },
+            {
+              "code": "national_adoption",
+              "label": "Adoption by another standards body",
+              "definition": "A national or regional standards body adopts the standard as its own (for example an international standard adopted as a European or national standard)."
+            },
+            {
+              "code": "public_sector_application",
+              "label": "Use stated by a public body",
+              "definition": "A public body states, for example in its algorithm register entry, that a standard is used for a system."
+            },
+            {
+              "code": "policy_reference",
+              "label": "Reference in policy",
+              "definition": "A government strategy, policy or procurement rule refers to the standard."
+            },
+            {
+              "code": "implementation_guidance",
+              "label": "Official implementation guidance",
+              "definition": "A public body publishes guidance on implementing the standard."
+            },
+            {
+              "code": "certification_scheme",
+              "label": "Certification or accreditation scheme",
+              "definition": "A certification or accreditation scheme is set up for the standard."
+            },
+            {
+              "code": "certification_stated",
+              "label": "Certification stated",
+              "definition": "A named body states that a certificate against the standard was issued. The tracker does not check certificates."
+            },
+            {
+              "code": "conformity_declared",
+              "label": "Declaration of conformity stated",
+              "definition": "A named body states that it declared conformity with the standard. A declaration is a statement of that body, not a finding."
+            },
+            {
+              "code": "other",
+              "label": "Other evidence",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Kind not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "evidence_basis",
+        "title": "Kind: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "keyword_rule",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.evidence_type && r.evidence_type !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Keyword rule (not confirmed by a person)",
+              "definition": "Assigned by a written rule on the source text; a person has not confirmed it."
+            },
+            {
+              "code": "person",
+              "label": "Classified by a person",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "adoption_status",
+        "title": "What the source states",
+        "type": "string",
+        "description": "Only what a source states, with the body it names. Never inferred; a plan is not an adoption; a publication is not an adoption.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated_referenced",
+            "stated_required",
+            "stated_adopted",
+            "stated_recommended",
+            "stated_applied",
+            "stated_certified",
+            "stated_conformity_declared",
+            "stated_planned",
+            "stated_withdrawn",
+            "not_determined"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated_referenced",
+              "label": "Referenced in law (as the official act states)",
+              "definition": "An official act references the standard. Shown only with the official reference."
+            },
+            {
+              "code": "stated_required",
+              "label": "Required by law (as the official act states)",
+              "definition": "A law makes the standard mandatory. Shown only with the official reference."
+            },
+            {
+              "code": "stated_adopted",
+              "label": "Adopted (as the adopting body states)",
+              "definition": "A standards body or a public body states that it adopted the standard."
+            },
+            {
+              "code": "stated_recommended",
+              "label": "Recommended (as the body states)",
+              "definition": null
+            },
+            {
+              "code": "stated_applied",
+              "label": "Use stated by the body",
+              "definition": "The body states that it uses or applies the standard. The tracker does not check how, or whether the system meets it."
+            },
+            {
+              "code": "stated_certified",
+              "label": "Certification stated",
+              "definition": "A named body states that a certificate was issued; shown with the certifying body."
+            },
+            {
+              "code": "stated_conformity_declared",
+              "label": "Conformity declared by the body (its own statement)",
+              "definition": null
+            },
+            {
+              "code": "stated_planned",
+              "label": "Planned (as the body states)",
+              "definition": "A plan or an intention. A plan is not an adoption."
+            },
+            {
+              "code": "stated_withdrawn",
+              "label": "Withdrawn or replaced (as the body states)",
+              "definition": null
+            },
+            {
+              "code": "not_determined",
+              "label": "No claim recorded yet",
+              "definition": "A person has not yet recorded what the source states."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "recognition_kind",
+        "title": "Recognition in law",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "harmonised_reference_published",
+            "referenced_in_law",
+            "mandatory_by_law",
+            "presumption_or_safe_harbour",
+            "recommended_in_official_guidance"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>[\"stated_referenced\",\"stated_required\"].includes(r.adoption_status)",
+          "values": [
+            {
+              "code": "harmonised_reference_published",
+              "label": "Harmonised-standard reference published in the Official Journal",
+              "definition": "The Official Journal publishes the reference of a harmonised standard. The law says what follows from that; the tracker does not say that anyone complies."
+            },
+            {
+              "code": "referenced_in_law",
+              "label": "Referenced in a law or regulation",
+              "definition": null
+            },
+            {
+              "code": "mandatory_by_law",
+              "label": "Made mandatory by a law or regulation",
+              "definition": null
+            },
+            {
+              "code": "presumption_or_safe_harbour",
+              "label": "Basis of a legal presumption or defence",
+              "definition": "The law attaches a presumption, a defence or a safe harbour to following the standard. What follows is decided by the law and the courts."
+            },
+            {
+              "code": "recommended_in_official_guidance",
+              "label": "Recommended in official guidance",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "official_reference",
+        "title": "Official reference (the act)",
+        "type": "string",
+        "description": "The act as the official text titles it, e.g. \"Commission Implementing Decision (EU) 2026/2274 …\". (schema note: e.g. \"Commission Implementing Decision (EU) 2026/2274\")",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.recognition_kind"
+        }
+      },
+      {
+        "name": "official_reference_url",
+        "title": "Official reference: address",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.recognition_kind"
+        }
+      },
+      {
+        "name": "official_reference_source",
+        "title": "Official reference: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.recognition_kind"
+        }
+      },
+      {
+        "name": "adopting_body_name",
+        "title": "Body that adopts, references, applies or certifies (as the source names it)",
+        "type": "string",
+        "description": "Only as a source names it. Never assumed from the organisation the evidence concerns.",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => CLAIMS_NEEDING_ADOPTER(r.adoption_status)"
+        }
+      },
+      {
+        "name": "adopting_body_entity_id",
+        "title": "That body (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `adopting_body`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `adopting_body_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "adopting_body",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "adopting_body_name"
+          }
+        }
+      },
+      {
+        "name": "adopting_body_kind",
+        "title": "Kind of body",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "standards_body",
+            "national_standards_body",
+            "legislature",
+            "government",
+            "regulator",
+            "public_body",
+            "certification_body",
+            "accreditation_body",
+            "company",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "standards_body",
+              "label": "International or regional standards body",
+              "definition": null
+            },
+            {
+              "code": "national_standards_body",
+              "label": "National standards body",
+              "definition": null
+            },
+            {
+              "code": "legislature",
+              "label": "Legislature",
+              "definition": null
+            },
+            {
+              "code": "government",
+              "label": "Government or executive (for example the European Commission)",
+              "definition": null
+            },
+            {
+              "code": "regulator",
+              "label": "Regulator or supervisory authority",
+              "definition": null
+            },
+            {
+              "code": "public_body",
+              "label": "Other public body",
+              "definition": null
+            },
+            {
+              "code": "certification_body",
+              "label": "Certification body",
+              "definition": null
+            },
+            {
+              "code": "accreditation_body",
+              "label": "Accreditation body",
+              "definition": null
+            },
+            {
+              "code": "company",
+              "label": "Company",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "adopter_source",
+        "title": "That body: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!(r.adopting_body_name || r.adopting_body_kind)"
+        }
+      },
+      {
+        "name": "adopter_basis",
+        "title": "That body: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.adopting_body_name",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Named by the source",
+              "definition": null
+            },
+            {
+              "code": "person",
+              "label": "Checked by a person in the source",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "evidence_text",
+        "title": "The source’s own words",
+        "type": "string",
+        "description": "A short passage of the evidence (the law, the decision, the register entry), verbatim. Never the text of a standard.",
+        "constraints": {
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => CLAIMS_NEEDING_ADOPTER(r.adoption_status)"
+        }
+      },
+      {
+        "name": "evidence_source",
+        "title": "The source’s own words: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.evidence_text"
+        }
+      },
+      {
+        "name": "certification_body_name",
+        "title": "Certifying body (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.adoption_status === 'stated_certified'"
+        }
+      },
+      {
+        "name": "certificate_reference",
+        "title": "Certificate reference (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "certification_source",
+        "title": "Certification: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!(r.certification_body_name || r.certificate_reference)"
+        }
+      },
+      {
+        "name": "organisation_name",
+        "title": "Organisation the evidence concerns (as named)",
+        "type": "string",
+        "description": "For example the public body whose register entry names the standard. Not an adoption claim by itself.",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "organisation_entity_id",
+        "title": "Organisation (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `organisation`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `organisation_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "organisation",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "organisation_name"
+          }
+        }
+      },
+      {
+        "name": "system_name",
+        "title": "System concerned (as named)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "system_entity_id",
+        "title": "System (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `ai_system`, entity types SYS, MOD); the name as the source gives it is in `system_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "ai_system",
+            "types": [
+              "SYS",
+              "MOD"
+            ],
+            "nameField": "system_name"
+          }
+        }
+      },
+      {
+        "name": "effective_on",
+        "title": "Date (as stated)",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date the source gives for the reference, adoption, use or certificate. (schema note: the date the source gives for the adoption, reference or application)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "effective_source",
+        "title": "Date: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.effective_on"
+        }
+      },
+      {
+        "name": "sector",
+        "title": "Sector",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "health",
+            "welfare",
+            "employment",
+            "education",
+            "migration",
+            "policing_justice",
+            "finance",
+            "tax",
+            "insurance",
+            "housing",
+            "public_administration",
+            "transport",
+            "defence",
+            "research",
+            "cross_sector",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "health",
+              "label": "Health",
+              "definition": null
+            },
+            {
+              "code": "welfare",
+              "label": "Welfare and social services",
+              "definition": null
+            },
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": null
+            },
+            {
+              "code": "education",
+              "label": "Education",
+              "definition": null
+            },
+            {
+              "code": "migration",
+              "label": "Migration and borders",
+              "definition": null
+            },
+            {
+              "code": "policing_justice",
+              "label": "Policing and justice",
+              "definition": null
+            },
+            {
+              "code": "finance",
+              "label": "Public finance",
+              "definition": null
+            },
+            {
+              "code": "tax",
+              "label": "Tax and customs",
+              "definition": null
+            },
+            {
+              "code": "insurance",
+              "label": "Insurance",
+              "definition": null
+            },
+            {
+              "code": "housing",
+              "label": "Housing",
+              "definition": null
+            },
+            {
+              "code": "public_administration",
+              "label": "Public administration",
+              "definition": null
+            },
+            {
+              "code": "transport",
+              "label": "Transport",
+              "definition": null
+            },
+            {
+              "code": "defence",
+              "label": "Defence",
+              "definition": null
+            },
+            {
+              "code": "research",
+              "label": "Research",
+              "definition": null
+            },
+            {
+              "code": "cross_sector",
+              "label": "Not one sector",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date on which a source last confirmed the evidence.",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection rule (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which rule created a candidate)",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "std_adoptions",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_journal",
+      "label": "Official journal or gazette (an official act)",
+      "definition": null
+    },
+    {
+      "code": "legislation",
+      "label": "Law, regulation or bill (official text)",
+      "definition": null
+    },
+    {
+      "code": "official_register",
+      "label": "Official register or open-data record (algorithm register, inventory)",
+      "definition": null
+    },
+    {
+      "code": "authority_publication",
+      "label": "Publication of a public body",
+      "definition": null
+    },
+    {
+      "code": "regulator_publication",
+      "label": "Publication of a regulator or supervisory authority",
+      "definition": null
+    },
+    {
+      "code": "standards_body_publication",
+      "label": "Free public page of a standards body (catalogue entry, news)",
+      "definition": "Metadata only: the standard’s own text is never copied."
+    },
+    {
+      "code": "certification_register",
+      "label": "Public register of certificates or accreditations",
+      "definition": null
+    },
+    {
+      "code": "organisation_statement",
+      "label": "Statement of the organisation itself",
+      "definition": "The organisation describes its own use, certification or declaration."
+    },
+    {
+      "code": "law_and_standards_record",
+      "label": "aipolicy Law & Standards record",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_journal",
+    "legislation",
+    "official_register",
+    "authority_publication",
+    "regulator_publication",
+    "standards_body_publication",
+    "certification_register",
+    "organisation_statement"
+  ],
+  "event_types": [
+    {
+      "code": "standard_published",
+      "label": "Standard published (by its body; not an adoption)",
+      "definition": null
+    },
+    {
+      "code": "act_adopted",
+      "label": "Official act adopted",
+      "definition": null
+    },
+    {
+      "code": "reference_published",
+      "label": "Reference published",
+      "definition": null
+    },
+    {
+      "code": "adopted",
+      "label": "Adopted (as stated)",
+      "definition": null
+    },
+    {
+      "code": "applied_from",
+      "label": "Applied from (as stated)",
+      "definition": null
+    },
+    {
+      "code": "certificate_issued",
+      "label": "Certificate issued (as stated)",
+      "definition": null
+    },
+    {
+      "code": "withdrawn",
+      "label": "Withdrawn or replaced",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other step",
+      "definition": null
+    }
+  ],
+  "status_field": "adoption_status",
+  "methodology_rules": [
+    {
+      "id": "not_adoption",
+      "text": "A standard’s publication is not its adoption. The tracker records evidence of what happened to a standard after its publication — a reference in law, an adoption by another standards body, official guidance, a use stated by a public body, a certification or a declaration stated by a named body. The body that publishes a standard is never shown as adopting it by publishing it."
+    },
+    {
+      "id": "named_body",
+      "text": "An adoption, a use, a certification or a declaration of conformity is shown only with a source that names the body concerned, and with that source’s own words quoted. It is never inferred that an organisation complies with, or implements, a standard."
+    },
+    {
+      "id": "official_reference",
+      "text": "A harmonised or referenced status in law is shown only with the official reference: the act, its address and the source that shows it. Links to the Law & Standards record of that law are proposed by written rules that need two signals and are shown only after a person confirms them."
+    },
+    {
+      "id": "versions",
+      "text": "Versions are separate. A record concerns the version its source names; where the source names none, the record says so and is linked to no edition."
+    },
+    {
+      "id": "never_complies",
+      "text": "The tracker never says that something complies with or conforms to a standard. Where a body states that it applies a standard, holds a certificate or declared conformity, that is shown as its statement, quoted with its source."
+    },
+    {
+      "id": "no_text",
+      "text": "Standards are often sold by their publishers. The tracker records only free public metadata (reference, version, title, body, date) and short passages of the evidence; it never reproduces the text of a standard."
+    },
+    {
+      "id": "selection",
+      "text": "Candidates come from free public sources only — official acts in the EU Official Journal, the European Commission’s page on AI Act standardisation, algorithm registers whose entries name a standard, and free public pages of standards bodies read by a person — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+    }
+  ],
+  "limitations": [
+    "It is not a complete list of standards adoptions. Most uses of standards are not published, and certificates are often not public.",
+    "A country or body with more records is not necessarily one that uses standards more: it may publish more, or publish in the places we read.",
+    "The tracker describes statements and official acts. It does not check certificates, audit implementations or assess whether anything meets a standard."
+  ],
+  "inclusion": {
+    "keywords": [
+      "harmonised standard",
+      "harmonised standards",
+      "implementing decision",
+      "standard",
+      "standards"
+    ],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "never_complies",
+      "kind": "blocking",
+      "text": [
+        "The title and summary do not say that anything complies with or conforms to a standard",
+        "Our own words say that something complies with or conforms to a standard"
+      ]
+    },
+    {
+      "id": "claim_recorded",
+      "kind": "blocking",
+      "text": [
+        "What the source states is recorded, with the body it names",
+        "No claim recorded yet: record what the source states (referenced, adopted, use stated, certification stated \\u2026) with the body it names, or reject the candidate"
+      ]
+    },
+    {
+      "id": "no_inferred_adoption",
+      "kind": "blocking",
+      "text": [
+        "No adoption, use or certification in our own words beyond what a source states",
+        "The title or summary reports an adoption, a use or a certification, but no claim stated by a source is recorded"
+      ]
+    },
+    {
+      "id": "publication_not_adoption",
+      "kind": "blocking",
+      "text": [
+        "The body that publishes the standard is recorded as adopting or applying it: a standard’s publication is not its adoption",
+        "A claim rests on evidence other than the standard’s own publication"
+      ]
+    },
+    {
+      "id": "adopter_source",
+      "kind": "blocking",
+      "text": [
+        "No adopting body recorded (never assumed)",
+        "The body has the source that names it",
+        "The adopting body needs a source, cited on the record, that names it"
+      ]
+    },
+    {
+      "id": "evidence_quoted",
+      "kind": "blocking",
+      "text": [
+        "No claim recorded",
+        "The source’s own words are quoted, with the source on the record",
+        "Quote the source’s own words, from a source cited on the record"
+      ]
+    },
+    {
+      "id": "official_reference",
+      "kind": "blocking",
+      "text": [
+        "No recognition in law recorded",
+        "The recognition in law has its official reference among the sources",
+        "A harmonised or referenced status in law needs the official reference (the act and its address) among the sources"
+      ]
+    },
+    {
+      "id": "version_source",
+      "kind": "blocking",
+      "text": [
+        "Version not stated by the source (the record is linked to no edition)",
+        "The stated version has its source",
+        "The stated version needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "certification_source",
+      "kind": "blocking",
+      "text": [
+        "No certification recorded",
+        "The certification has its source",
+        "A certification needs the source that states it, cited on the record"
+      ]
+    },
+    {
+      "id": "status_source",
+      "kind": "blocking",
+      "text": [
+        "The evidence has its primary source",
+        "No official act, law, register entry or publication is marked as establishing the evidence"
+      ]
+    },
+    {
+      "id": "not_standard_text",
+      "kind": "warning",
+      "text": [
+        "The quotation comes from a standards body’s site"
+      ]
+    },
+    {
+      "id": "type_rule",
+      "kind": "warning",
+      "text": [
+        "The kind of evidence was assigned by a written rule"
+      ]
+    },
+    {
+      "id": "attribution",
+      "kind": "warning",
+      "text": [
+        "The summary reports an adoption or a use without saying who states it"
+      ]
+    },
+    {
+      "id": "planned",
+      "kind": "warning",
+      "text": [
+        "A plan is recorded: it is shown as a plan, never as an adoption"
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the note: \"…\""
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "std_adopter_has_its_source",
+      "check": "CHECK ((((adopting_body_name IS NULL) AND (adopting_body_entity_id IS NULL) AND (adopting_body_kind IS NULL)) OR (adopter_source IS NOT NULL)))"
+    },
+    {
+      "name": "std_adoptions_adopter_basis_check",
+      "check": "CHECK ((adopter_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))"
+    },
+    {
+      "name": "std_adoptions_adopting_body_kind_check",
+      "check": "CHECK ((adopting_body_kind = ANY (ARRAY['standards_body'::text, 'national_standards_body'::text, 'legislature'::text, 'government'::text, 'regulator'::text, 'public_body'::text, 'certification_body'::text, 'accreditation_body'::text, 'company'::text, 'other'::text])))"
+    },
+    {
+      "name": "std_adoptions_adoption_status_check",
+      "check": "CHECK ((adoption_status = ANY (ARRAY['stated_referenced'::text, 'stated_required'::text, 'stated_adopted'::text, 'stated_recommended'::text, 'stated_applied'::text, 'stated_certified'::text, 'stated_conformity_declared'::text, 'stated_planned'::text, 'stated_withdrawn'::text, 'not_determined'::text])))"
+    },
+    {
+      "name": "std_adoptions_evidence_basis_check",
+      "check": "CHECK ((evidence_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))"
+    },
+    {
+      "name": "std_adoptions_evidence_type_check",
+      "check": "CHECK ((evidence_type = ANY (ARRAY['legal_recognition'::text, 'national_adoption'::text, 'public_sector_application'::text, 'policy_reference'::text, 'implementation_guidance'::text, 'certification_scheme'::text, 'certification_stated'::text, 'conformity_declared'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "std_adoptions_recognition_kind_check",
+      "check": "CHECK ((recognition_kind = ANY (ARRAY['harmonised_reference_published'::text, 'referenced_in_law'::text, 'mandatory_by_law'::text, 'presumption_or_safe_harbour'::text, 'recommended_in_official_guidance'::text])))"
+    },
+    {
+      "name": "std_adoptions_sector_check",
+      "check": "CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'cross_sector'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "std_adoptions_standard_kind_check",
+      "check": "CHECK ((standard_kind = ANY (ARRAY['international_standard'::text, 'european_standard'::text, 'harmonised_standard'::text, 'national_standard'::text, 'framework_or_guidance'::text, 'technical_specification'::text, 'technical_report'::text, 'web_standard'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "std_adoptions_standard_scope_check",
+      "check": "CHECK ((standard_scope = ANY (ARRAY['ai_specific'::text, 'general_standard'::text])))"
+    },
+    {
+      "name": "std_adoptions_text_access_check",
+      "check": "CHECK ((text_access = ANY (ARRAY['paid'::text, 'free'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "std_adoptions_version_status_check",
+      "check": "CHECK ((version_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "std_certification_with_certifier",
+      "check": "CHECK ((((adoption_status <> 'stated_certified'::text) OR ((certification_body_name IS NOT NULL) AND (certification_source IS NOT NULL))) AND (((certification_body_name IS NULL) AND (certificate_reference IS NULL)) OR (certification_source IS NOT NULL))))"
+    },
+    {
+      "name": "std_claim_names_its_adopter",
+      "check": "CHECK (((adoption_status = 'not_determined'::text) OR ((adopting_body_name IS NOT NULL) AND (adopter_source IS NOT NULL) AND (evidence_text IS NOT NULL) AND (evidence_source IS NOT NULL))))"
+    },
+    {
+      "name": "std_date_has_its_source",
+      "check": "CHECK (((effective_on IS NULL) OR (effective_source IS NOT NULL)))"
+    },
+    {
+      "name": "std_publication_is_not_adoption",
+      "check": "CHECK ((((adoption_status = 'not_determined'::text) OR ((evidence_type IS NOT NULL) AND (evidence_type <> 'not_stated'::text))) AND (NOT ((adoption_status = ANY (ARRAY['stated_adopted'::text, 'stated_applied'::text, 'stated_certified'::text, 'stated_conformity_declared'::text])) AND (adopting_body_name IS NOT NULL) AND (standard_body IS NOT NULL) AND (aip_fold(btrim(adopting_body_name)) = aip_fold(btrim(standard_body)))))))"
+    },
+    {
+      "name": "std_quote_is_short",
+      "check": "CHECK (((evidence_text IS NULL) OR ((evidence_source IS NOT NULL) AND (length(evidence_text) <= 1500))))"
+    },
+    {
+      "name": "std_recognition_with_official_reference",
+      "check": "CHECK ((((recognition_kind IS NULL) AND (adoption_status <> ALL (ARRAY['stated_referenced'::text, 'stated_required'::text]))) OR ((recognition_kind IS NOT NULL) AND (official_reference IS NOT NULL) AND (official_reference_url IS NOT NULL) AND (official_reference_source IS NOT NULL))))"
+    },
+    {
+      "name": "std_version_stated_with_source",
+      "check": "CHECK ((((version_status IS DISTINCT FROM 'stated'::text) AND (standard_version IS NULL) AND (standard_id IS NULL)) OR ((version_status = 'stated'::text) AND (standard_version IS NOT NULL) AND (version_source IS NOT NULL))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const d = r.effective_on ?? r.standard_published_on;\n  if (r.effective_on) out.date_key = r.effective_on; else if (!r.date_key && d) out.date_key = d;\n  if (!r.adoption_status) out.adoption_status = 'not_determined';\n  if (!r.text_access) out.text_access = 'not_stated';\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "database",
+      "collector": {
+        "kind": "jobs",
+        "step": "standards-collect",
+        "jobTypes": [
+          "standards_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": false
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": []
+  }
+}

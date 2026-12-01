@@ -1,0 +1,155 @@
+{
+ "about": "Law & Standards CANDIDATE records needed by the AI Law Provision Matrix (release-2): two instruments coded in batch 2 have no Law & Standards record, and the matrix never creates one. They enter the normal intake (intel_proposals, status pending) and wait for a person in Law & Standards → Verification queue. Every field below is backed by a quotation that the data-release job finds word for word in the saved official text before proposing (api/data/law-provisions/texts/). Nothing here is published. Source: scratchpad/provmatrix-b2/candidates.md and law-metadata.json (1 Dec 2026).",
+ "candidates": [
+  {
+   "matrix_law": "cn-genai-measures",
+   "country": "CN",
+   "fields": {
+    "kind": "legal",
+    "subtype": "regulation",
+    "title": "Interim Measures for the Management of Generative Artificial Intelligence Services",
+    "original_title": "生成式人工智能服务管理暂行办法",
+    "original_language": "zh",
+    "status": "in_force",
+    "binding": true,
+    "ai_relation": "ai_specific",
+    "adopted_on": "2023-07-10",
+    "in_force_on": "2023-08-15",
+    "official_url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+    "gazette_ref": "Order No. 15 of the Cyberspace Administration of China and six other departments"
+   },
+   "evidence": [
+    {
+     "field": "title",
+     "quote": "生成式人工智能服务管理暂行办法",
+     "text_file": "cn-genai.txt"
+    },
+    {
+     "field": "adopted_on",
+     "quote": "2023年7月10日",
+     "text_file": "cn-genai.txt"
+    },
+    {
+     "field": "in_force_on",
+     "quote": "现予公布，自2023年8月15日起施行。",
+     "text_file": "cn-genai.txt"
+    },
+    {
+     "field": "gazette_ref",
+     "quote": "第15号",
+     "text_file": "cn-genai.txt"
+    }
+   ],
+   "publisher": "Cyberspace Administration of China",
+   "review_note": "Coded in the AI Law Provision Matrix (release-2, law key cn-genai-measures); the cells are imported as soon as a person approves this record. Official text: CAC publication page (saved 1 Dec 2026). No amendment notice found; the national register of rules was not searched."
+  },
+  {
+   "matrix_law": "coe-ai-convention",
+   "country": null,
+   "fields": {
+    "kind": "agreement",
+    "subtype": "treaty",
+    "binding": true,
+    "ai_relation": "ai_specific",
+    "title": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225)",
+    "official_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601081",
+    "gazette_ref": "OJ L, 2026/1081, 13.5.2026"
+   },
+   "evidence": [
+    {
+     "field": "title",
+     "quote": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law",
+     "text_file": "coe-cets225-oj.txt"
+    },
+    {
+     "field": "gazette_ref",
+     "quote": "OJ L, 2026/1081, 13.5.2026",
+     "text_file": "coe-cets225-oj.txt"
+    }
+   ],
+   "publisher": "Publications Office of the European Union (Official Journal)",
+   "review_note": "NEEDS A PERSON: status and entry into force are NOT verified (the Council of Europe Treaty Office refused automated access on 1 Dec 2026; no date and no in-force status may be recorded until a person reads the Treaty Office page for CETS 225: https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225). Text read: the English text in the Official Journal of the EU. The EU's conclusion (Council Decision (EU) 2026/1080) belongs with this record. Coded in the AI Law Provision Matrix (release-2, law key coe-ai-convention)."
+  },
+  {
+   "matrix_law": "us-nyc-aedt-rules",
+   "country": "US",
+   "fields": {
+    "kind": "legal",
+    "subtype": "regulation",
+    "binding": true,
+    "ai_relation": "ai_specific",
+    "title": "New York City rules on automated employment decision tools (6 RCNY §§ 5-300 to 5-304)",
+    "official_url": "https://rules.cityofnewyork.us/wp-content/uploads/2023/04/DCWP-NOA-for-Use-of-Automated-Employment-Decisionmaking-Tools-2.pdf"
+   },
+   "evidence": [
+    {
+     "field": "title",
+     "quote": "Subchapter T: Automated Employment Decision Tools",
+     "text_file": "nyc-dcwp-rule.txt"
+    },
+    {
+     "field": "kind",
+     "quote": "Notice of Adoption of Final Rule",
+     "text_file": "nyc-dcwp-rule.txt"
+    }
+   ],
+   "publisher": "New York City Department of Consumer and Worker Protection",
+   "release": "release-3",
+   "review_note": "NEEDS A PERSON: the notice carries no adoption date and no effective date; the rules portal and the online Rules of the City of New York refused automated access (HTTP 403), so the amendment check is not completed. Implementing rules under Local Law 144 of 2021 (record 2598b40b). Coded in the AI Law Provision Matrix (release-3, law key us-nyc-aedt-rules)."
+  },
+  {
+   "matrix_law": "us-ca-sb1119",
+   "country": "US",
+   "fields": {
+    "kind": "legal",
+    "subtype": "law",
+    "binding": true,
+    "ai_relation": "ai_specific",
+    "title": "California SB 1119 (Adam’s Law): companion chatbots and children’s safety",
+    "official_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1119"
+   },
+   "evidence": [
+    {
+     "field": "title",
+     "quote": "This chapter shall be known as “Adam’s Law.”",
+     "text_file": "ca-sb1119-chp.txt"
+    },
+    {
+     "field": "title",
+     "quote": "Companion Chatbots: Children’s Safety",
+     "text_file": "ca-sb1119-chp.txt"
+    }
+   ],
+   "publisher": "California Legislature",
+   "release": "release-3",
+   "review_note": "NEEDS A PERSON: Statutes of 2026, Chapter 190 (chaptered 10 September 2026, per the Legislature's bulk data); takes effect 1 January 2027 under the general rule for non-urgency statutes (not written in the bill: confirm). Link it to the SB 243 record (7e4453f2) as \"amends\". Coded in the AI Law Provision Matrix (release-3, law key us-ca-sb1119)."
+  },
+  {
+   "matrix_law": "us-il-bipa",
+   "country": "US",
+   "fields": {
+    "kind": "legal",
+    "subtype": "law",
+    "binding": true,
+    "ai_relation": "indirect",
+    "title": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+    "official_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/074000140K15.htm"
+   },
+   "evidence": [
+    {
+     "field": "title",
+     "quote": "This Act may be cited as the Biometric Information Privacy Act.",
+     "text_file": "il-bipa-ilcs.txt"
+    },
+    {
+     "field": "adopted_on",
+     "quote": "(Source: P.A. 95-994, eff. 10-3-08.)",
+     "text_file": "il-bipa-ilcs.txt"
+    }
+   ],
+   "publisher": "Illinois General Assembly",
+   "release": "release-3",
+   "review_note": "NEEDS A PERSON: a general law on biometric data (not AI-specific), coded as an AI-relevant general law (scope_type general_law_ai_relevant). Enacted by P.A. 95-994 (effective 3 October 2008); Sections 10 and 20 amended by P.A. 103-769 (effective 2 August 2024). Coded in the AI Law Provision Matrix (release-3, law key us-il-bipa)."
+  }
+ ]
+}

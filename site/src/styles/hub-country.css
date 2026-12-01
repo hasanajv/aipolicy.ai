@@ -172,6 +172,8 @@ th[aria-sort="ascending"] .ci-sort i, th[aria-sort="descending"] .ci-sort i { co
   .cy-band > li:nth-child(2n) { border-right: 0; }
   .cy-band > li:last-child { grid-column: 1 / -1; border-bottom: 0; }
   .cy-row, .cy-cite, .cy-empty__grid { grid-template-columns: minmax(0, 1fr); }
+  /* tablet: the evidence label wraps instead of pushing the records table past the page edge (32 px at 768 px) */
+  .cy-table .hb-vf { white-space: normal; flex-wrap: wrap; }
 }
 @media (max-width: 700px) {
   .cy, .ci { gap: 16px; }

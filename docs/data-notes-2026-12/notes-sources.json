@@ -1,0 +1,672 @@
+{
+ "generated_on": "2026-12-01",
+ "status": "DRAFT — for the owner; nothing here is published",
+ "how_to_read": "Each statement id (A1, A2 … / B1, B2 …) appears in the note as a superscript-style tag. \"records\" lists the record ids or matrix cells the statement is counted from; \"check\" lists the independent-check rows that confirm them.",
+ "inputs": {
+  "safety trackers": {
+   "read": "a private COPY of scratchpad/obs-sg/pg (PGlite), one process, read-only, on 1 Dec 2026; the copy was deleted; dump kept at data-notes/work/obs-dump.json",
+   "tables": [
+    "osc_commitments (44 rows, 20 Seoul)",
+    "osf_frameworks (27 rows)"
+   ],
+   "curated files": [
+    "api/src/modules/datasets/safety-commitments/instruments.ts",
+    "api/src/modules/datasets/safety-frameworks/frameworks.ts"
+   ],
+   "independent check": "scratchpad/fable-verify-obs/findings.json (item-level final_verdict)"
+  },
+  "provision matrix": {
+   "files": [
+    "api/data/law-provisions/release-1.json",
+    "api/data/law-provisions/release-2.json",
+    "scratchpad/provmatrix-b2/release-1-v3-patch.json",
+    "scratchpad/provmatrix-b2/timeline.json"
+   ],
+   "independent check": [
+    "scratchpad/fable-verify-matrix/cells.json",
+    "scratchpad/fable-verify-matrix-b2/cells.json",
+    "scratchpad/fable-verify-matrix-b2/timeline-check.json"
+   ]
+  },
+  "figures": {
+   "palette": "dataviz reference palette: ordinal blue steps 550 (#1b64be) and 250 (#84b9f3) on #ffffff, validated with validate_palette.js --ordinal; neutral greys for \"not yet assessed\"",
+   "build": "data-notes/work/build.py"
+  }
+ },
+ "notes": {
+  "note-1-seoul-2024": {
+   "A1": {
+    "statement": "20 organisations are listed as having agreed to the Frontier AI Safety Commitments (16 on 21 May 2024, 4 added on 7 February 2025).",
+    "value": {
+     "total": 20,
+     "listed_2024-05-21": 16,
+     "added_2025-02-07": 4
+    },
+    "records": [
+     "SC-BC401B10",
+     "SC-9D73C001",
+     "SC-F1C25851",
+     "SC-1A6E43E0",
+     "SC-38B14036",
+     "SC-C8EE76FC",
+     "SC-0A806733",
+     "SC-948F04DB",
+     "SC-D13AF436",
+     "SC-65BE6CD8",
+     "SC-2DE815FB",
+     "SC-D204F6CD",
+     "SC-C9353DA6",
+     "SC-5F6F61BC",
+     "SC-0683E99B",
+     "SC-D4970870",
+     "SC-6CC02D87",
+     "SC-685D673C",
+     "SC-96C10BC7",
+     "SC-8DE8FD61"
+    ],
+    "fields": [
+     "osc_commitments.developer_name",
+     "made_on",
+     "named_quote"
+    ],
+    "check": "fable-verify-obs/findings.json: field \"developer named on official page\" for each id"
+   },
+   "A2": {
+    "statement": "The promise and its deadline, quoted.",
+    "value": {
+     "promise_quote": "to demonstrate how they have achieved this by publishing a safety framework focused on severe risks by the upcoming AI Summit in France",
+     "due_on": "2025-02-10",
+     "due_quote": "gathered in Paris on 10 and 11 February 2025 to hold the AI Action Summit",
+     "promise_url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+     "due_url": "https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet"
+    },
+    "records": [
+     "SC-BC401B10"
+    ],
+    "fields": [
+     "promise_quote",
+     "due_on",
+     "due_quote"
+    ],
+    "curated_source": "api/src/modules/datasets/safety-commitments/instruments.ts (seoul_frontier_2024)"
+   },
+   "A3": {
+    "statement": "6 of 20 organisations have a confirmed framework version dated on or before 10 February 2025.",
+    "value": 6,
+    "records": [
+     "SC-D4970870",
+     "SC-D13AF436",
+     "SC-5F6F61BC",
+     "SC-F1C25851",
+     "SC-C8EE76FC",
+     "SC-9D73C001",
+     "SF-202FC424",
+     "SF-E0D2E17F",
+     "SF-2092E7D6",
+     "SF-C89C0965",
+     "SF-EDAA1D8E",
+     "SF-3DB32EDB"
+    ],
+    "rule": "delivery_status = done AND final_verdict = confirmed for the commitment and for the framework version it rests on",
+    "check": [
+     "fable-verify-obs/findings.json#item_id=SC-D4970870 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-D13AF436 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-5F6F61BC (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-F1C25851 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-C8EE76FC (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-9D73C001 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-202FC424 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-E0D2E17F (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-2092E7D6 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-C89C0965 (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-EDAA1D8E (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SF-3DB32EDB (final_verdict=confirmed)"
+    ]
+   },
+   "A4": {
+    "statement": "14 organisations are shown as not yet assessed: 3 with a framework document whose date cannot be placed against the summit day, 11 with no dated framework version in the tracker.",
+    "value": {
+     "not_yet_assessed": 14,
+     "document_date_not_settled": [
+      "Microsoft",
+      "NVIDIA",
+      "xAI"
+     ],
+     "no_dated_version_in_tracker": [
+      "01.ai",
+      "Cohere",
+      "G42",
+      "IBM",
+      "Inflection AI",
+      "Meta",
+      "Minimax",
+      "Mistral AI",
+      "Samsung Electronics",
+      "Technology Innovation Institute",
+      "Zhipu.ai"
+     ]
+    },
+    "records": [
+     "SC-2DE815FB",
+     "SC-0683E99B",
+     "SC-96C10BC7",
+     "SC-BC401B10",
+     "SC-1A6E43E0",
+     "SC-38B14036",
+     "SC-0A806733",
+     "SC-948F04DB",
+     "SC-65BE6CD8",
+     "SC-D204F6CD",
+     "SC-C9353DA6",
+     "SC-6CC02D87",
+     "SC-685D673C",
+     "SC-8DE8FD61"
+    ],
+    "rule": "final_verdict = needs_person → shown as not yet assessed (NVIDIA SC-0683E99B, xAI SC-96C10BC7); stored delivery_status = not_assessed → not yet assessed",
+    "check": [
+     "fable-verify-obs/findings.json#item_id=SC-2DE815FB (final_verdict=confirmed)",
+     "fable-verify-obs/findings.json#item_id=SC-0683E99B (final_verdict=needs_person)",
+     "fable-verify-obs/findings.json#item_id=SC-96C10BC7 (final_verdict=needs_person)"
+    ]
+   },
+   "A5": {
+    "statement": "Dates of the six framework versions and days before the summit.",
+    "value": {
+     "OpenAI": {
+      "version": "Preparedness Framework, Beta",
+      "dated": "2023-12-18",
+      "days_before_summit": 420,
+      "date_quote": "December 18, 2023 Preparedness Framework (Beta)",
+      "date_basis": "stated_in_document"
+     },
+     "Magic": {
+      "version": "AGI Readiness Policy, Version 1.0",
+      "dated": "2024-07-02",
+      "days_before_summit": 223,
+      "date_quote": "AGI Readiness Policy Version 1.0 — July 2, 2024",
+      "date_basis": "stated_in_document"
+     },
+     "Naver": {
+      "version": "AI Safety Framework (ASF), ASF",
+      "dated": "2024-08-07",
+      "days_before_summit": 187,
+      "date_quote": "Aug 7, 2024 NAVER’s AI Safety Framework (ASF)",
+      "date_basis": "stated_in_document"
+     },
+     "Anthropic": {
+      "version": "Responsible Scaling Policy, Version 2.0",
+      "dated": "2024-10-15",
+      "days_before_summit": 118,
+      "date_quote": "Version 2.0 (effective October 15, 2024)",
+      "date_basis": "developer_page"
+     },
+     "Google": {
+      "version": "Frontier Safety Framework, Version 2.0",
+      "dated": "2025-02-04",
+      "days_before_summit": 6,
+      "date_quote": "4th February 2025 Frontier Safety Framework Version 2.0",
+      "date_basis": "stated_in_document"
+     },
+     "Amazon": {
+      "version": "Frontier Model Safety Framework, as published",
+      "dated": "2025-02-09",
+      "days_before_summit": 1,
+      "date_quote": "This report was published on February 9, 2025, and updated September 17, 2026.",
+      "date_basis": "developer_page"
+     }
+    },
+    "records": [
+     "SF-202FC424",
+     "SF-E0D2E17F",
+     "SF-2092E7D6",
+     "SF-C89C0965",
+     "SF-EDAA1D8E",
+     "SF-3DB32EDB"
+    ],
+    "fields": [
+     "osf_frameworks.published_on",
+     "date_quote",
+     "date_basis"
+    ],
+    "rule": "days = 2025-02-10 minus published_on"
+   },
+   "A6": {
+    "statement": "Two of the six versions are dated within seven days of the summit. For three organisations (OpenAI, Anthropic, Google) a framework version in the tracker is dated before the commitments were published on 21 May 2024. Magic's policy (2 July 2024) is dated before Magic was added to the list (7 February 2025).",
+    "value": {
+     "within_7_days": [
+      "Google",
+      "Amazon"
+     ],
+     "version_in_force_predates_listing": [
+      "OpenAI",
+      "Magic"
+     ],
+     "first_version_predates_listing": {
+      "OpenAI": "SF-202FC424 2023-12-18",
+      "Magic": "SF-E0D2E17F 2024-07-02",
+      "Anthropic": "SF-3DD49CBB 2023-09-19",
+      "Google": "SF-11E03910 2024-05-17"
+     }
+    },
+    "records": [
+     "SF-202FC424",
+     "SF-E0D2E17F",
+     "SF-2092E7D6",
+     "SF-C89C0965",
+     "SF-EDAA1D8E",
+     "SF-3DB32EDB",
+     "SF-202FC424",
+     "SF-E0D2E17F",
+     "SF-3DD49CBB",
+     "SF-11E03910"
+    ]
+   },
+   "A7": {
+    "statement": "Risk domains named in the quoted words of the 5 documents read (Amazon's PDF was not read).",
+    "value": {
+     "cbrn": 4,
+     "cyber": 3,
+     "autonomy": 2,
+     "ai_rnd": 3,
+     "loss_of_control": 2,
+     "manipulation": 1
+    },
+    "records": [
+     "SF-202FC424",
+     "SF-E0D2E17F",
+     "SF-2092E7D6",
+     "SF-C89C0965",
+     "SF-EDAA1D8E",
+     "SF-3DB32EDB"
+    ],
+    "fields": [
+     "osf_frameworks.risk_domains",
+     "domain_quotes",
+     "thresholds_stated",
+     "not_read_note"
+    ],
+    "rule": "keyword rule DOMAIN_RULES in api/src/modules/datasets/safety-frameworks/frameworks.ts"
+   },
+   "A8": {
+    "statement": "The tracker holds 25 confirmed framework versions from 8 developers; 16 are dated after February 2025.",
+    "value": {
+     "confirmed_versions": 25,
+     "developers": [
+      "Amazon",
+      "Anthropic",
+      "Google",
+      "Magic",
+      "Microsoft",
+      "Naver",
+      "OpenAI",
+      "xAI"
+     ],
+     "dated_after_2025-02": 16,
+     "held_for_a_person": [
+      "SF-819A5446",
+      "SF-727ADDAE"
+     ]
+    },
+    "records": [
+     "SF-3DB32EDB",
+     "SF-EFF05C49",
+     "SF-3DD49CBB",
+     "SF-C89C0965",
+     "SF-87649695",
+     "SF-F756C181",
+     "SF-DB9ECE8B",
+     "SF-820404D2",
+     "SF-E7502E0C",
+     "SF-8914C76F",
+     "SF-7E98CD1A",
+     "SF-202FC424",
+     "SF-E0D81027",
+     "SF-11E03910",
+     "SF-EDAA1D8E",
+     "SF-6624B078",
+     "SF-AA985C42",
+     "SF-1A3BEF99",
+     "SF-8E539EDA",
+     "SF-BC8E5063",
+     "SF-E004C512",
+     "SF-4109C57B",
+     "SF-2092E7D6",
+     "SF-420B22E9",
+     "SF-E0D2E17F"
+    ],
+    "rule": "final_verdict = confirmed; \"after\" = published_on month later than 2025-02"
+   },
+   "A9": {
+    "statement": "Limit: documents left out of the tracker because they state no date or could not be read (Meta, OpenAI \"Frontier Governance Framework\", Cohere, G42).",
+    "records": [],
+    "curated_source": "api/src/modules/datasets/safety-frameworks/frameworks.ts, header comment \"Left out on 1 Dec 2026\"; fable-verify-obs/report.md, systemic issue 5"
+   }
+  },
+  "note-2-content-labelling": {
+   "B1": {
+    "statement": "20 instruments are coded for the provision \"Labelling of AI-generated content\" (9 in release 1, 11 in release 2); all 20 cells were confirmed by the independent check.",
+    "value": {
+     "release-1": 9,
+     "release-2": 11,
+     "confirmed": 20
+    },
+    "records": [
+     "eu-ai-act/content_labelling @release-1",
+     "kr-ai-basic-act/content_labelling @release-1",
+     "jp-ai-promotion/content_labelling @release-1",
+     "cn-deep-synthesis/content_labelling @release-1",
+     "cn-algorithm-recommendation/content_labelling @release-1",
+     "us-ca-sb53/content_labelling @release-1",
+     "us-co-sb26-189/content_labelling @release-1",
+     "us-tx-hb149/content_labelling @release-1",
+     "us-ut-aipa/content_labelling @release-1",
+     "us-ca-sb243/content_labelling @release-2",
+     "us-ca-sb942/content_labelling @release-2",
+     "us-ca-ccpa-admt/content_labelling @release-2",
+     "us-ny-raise/content_labelling @release-2",
+     "cn-genai-measures/content_labelling @release-2",
+     "coe-ai-convention/content_labelling @release-2",
+     "kr-ai-basic-act-decree/content_labelling @release-2",
+     "it-l132-2025/content_labelling @release-2",
+     "tw-ai-basic-act/content_labelling @release-2",
+     "cn-ai-labelling-measures/content_labelling @release-2",
+     "cn-anthropomorphic-ai/content_labelling @release-2"
+    ],
+    "check": [
+     "fable-verify-matrix/cells.json (provision_key=content_labelling, 9 rows, agree=true)",
+     "fable-verify-matrix-b2/cells.json (provision_key=content_labelling, 11 rows, agree=true)"
+    ],
+    "codebook": "api/src/modules/datasets/law-provisions/codebook.ts, content_labelling: \"A duty to label, watermark or otherwise mark content as generated or altered by AI, including deepfake disclosure.\"",
+    "patch_note": "provmatrix-b2/release-1-v3-patch.json changes 5 release-1 cells, none of them a content_labelling cell."
+   },
+   "B2": {
+    "statement": "9 contain a labelling duty, 2 are coded \"partly\", 9 contain none.",
+    "value": {
+     "present": 9,
+     "absent": 9,
+     "partial": 2
+    },
+    "records": {
+     "present": [
+      "eu-ai-act/content_labelling @release-1",
+      "kr-ai-basic-act/content_labelling @release-1",
+      "cn-deep-synthesis/content_labelling @release-1",
+      "cn-algorithm-recommendation/content_labelling @release-1",
+      "us-ca-sb942/content_labelling @release-2",
+      "cn-genai-measures/content_labelling @release-2",
+      "kr-ai-basic-act-decree/content_labelling @release-2",
+      "cn-ai-labelling-measures/content_labelling @release-2",
+      "cn-anthropomorphic-ai/content_labelling @release-2"
+     ],
+     "partial": [
+      "coe-ai-convention/content_labelling @release-2",
+      "tw-ai-basic-act/content_labelling @release-2"
+     ],
+     "absent": [
+      "jp-ai-promotion/content_labelling @release-1",
+      "us-ca-sb53/content_labelling @release-1",
+      "us-co-sb26-189/content_labelling @release-1",
+      "us-tx-hb149/content_labelling @release-1",
+      "us-ut-aipa/content_labelling @release-1",
+      "us-ca-sb243/content_labelling @release-2",
+      "us-ca-ccpa-admt/content_labelling @release-2",
+      "us-ny-raise/content_labelling @release-2",
+      "it-l132-2025/content_labelling @release-2"
+     ]
+    }
+   },
+   "B3": {
+    "statement": "Counts by jurisdiction.",
+    "value": {
+     "China": {
+      "present": 5
+     },
+     "Republic of Korea": {
+      "present": 2
+     },
+     "European Union": {
+      "present": 1
+     },
+     "United States (state laws and rules)": {
+      "absent": 7,
+      "present": 1
+     },
+     "Council of Europe (treaty)": {
+      "partial": 1
+     },
+     "Taiwan": {
+      "partial": 1
+     },
+     "Italy": {
+      "absent": 1
+     },
+     "Japan": {
+      "absent": 1
+     }
+    },
+    "records": {
+     "China": [
+      "cn-deep-synthesis/content_labelling @release-1",
+      "cn-algorithm-recommendation/content_labelling @release-1",
+      "cn-genai-measures/content_labelling @release-2",
+      "cn-ai-labelling-measures/content_labelling @release-2",
+      "cn-anthropomorphic-ai/content_labelling @release-2"
+     ],
+     "Republic of Korea": [
+      "kr-ai-basic-act/content_labelling @release-1",
+      "kr-ai-basic-act-decree/content_labelling @release-2"
+     ],
+     "European Union": [
+      "eu-ai-act/content_labelling @release-1"
+     ],
+     "United States (state laws and rules)": [
+      "us-ca-sb53/content_labelling @release-1",
+      "us-co-sb26-189/content_labelling @release-1",
+      "us-tx-hb149/content_labelling @release-1",
+      "us-ut-aipa/content_labelling @release-1",
+      "us-ca-sb243/content_labelling @release-2",
+      "us-ca-sb942/content_labelling @release-2",
+      "us-ca-ccpa-admt/content_labelling @release-2",
+      "us-ny-raise/content_labelling @release-2"
+     ],
+     "Council of Europe (treaty)": [
+      "coe-ai-convention/content_labelling @release-2"
+     ],
+     "Taiwan": [
+      "tw-ai-basic-act/content_labelling @release-2"
+     ],
+     "Italy": [
+      "it-l132-2025/content_labelling @release-2"
+     ],
+     "Japan": [
+      "jp-ai-promotion/content_labelling @release-1"
+     ]
+    }
+   },
+   "B4": {
+    "statement": "Quotations and articles for the nine duties and the two \"partly\" cells.",
+    "value": {
+     "EU AI Act": {
+      "articles": "Article 50(2), (4); Article 111(4)",
+      "quote": "shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.",
+      "working_translation_not_official": null,
+      "language": "en"
+     },
+     "Korea AI Basic Act": {
+      "articles": "Article 31(2), (3)",
+      "quote": "인공지능사업자는 생성형 인공지능 또는 이를 이용한 제품 또는 서비스를 제공하는 경우 그 결과물이 생성형 인공지능에 의하여 생성되었다는 사실을 표시하여야 한다.",
+      "working_translation_not_official": "An AI business operator that provides generative AI, or a product or service using it, shall indicate that the output was generated by generative AI.",
+      "language": "ko"
+     },
+     "China Deep Synthesis Provisions": {
+      "articles": "Articles 16, 17",
+      "quote": "深度合成服务提供者对使用其服务生成或者编辑的信息内容，应当采取技术措施添加不影响用户使用的标识，并依照法律、行政法规和国家有关规定保存日志信息。",
+      "working_translation_not_official": "Providers shall use technical measures to add a mark that does not affect use to content generated or edited with their services, and keep log information as required by laws, administrative regulations and state rules.",
+      "language": "zh"
+     },
+     "China Algorithmic Recommendation Provisions": {
+      "articles": "Article 9(1)",
+      "quote": "发现未作显著标识的算法生成合成信息的，应当作出显著标识后，方可继续传输。",
+      "working_translation_not_official": "Where algorithm-generated synthetic information without a conspicuous label is found, it may be transmitted further only after a conspicuous label has been added.",
+      "language": "zh"
+     },
+     "California AI Transparency Act (SB 942)": {
+      "articles": "Bus. & Prof. Code § 22757.3(a)",
+      "quote": "To the extent it is technically feasible, a covered provider shall include a latent disclosure that meets all of the following criteria in any image, video, or audio content, or content that is any combination thereof, created or altered, except by minor modification, by the covered provider’s GenAI system:",
+      "working_translation_not_official": null,
+      "language": "en"
+     },
+     "China Interim Measures for Generative AI Services": {
+      "articles": "Article 12",
+      "quote": "提供者应当按照《互联网信息服务深度合成管理规定》对图片、视频等生成内容进行标识。",
+      "working_translation_not_official": "Providers shall label generated content such as images and video in accordance with the Provisions on the Administration of Deep Synthesis Internet Information Services.",
+      "language": "zh"
+     },
+     "Korea AI Basic Act Enforcement Decree": {
+      "articles": "Article 23(2), (3)",
+      "quote": "기계가 판독할 수 있는 방법. 이 경우 그 결과물이 생성형 인공지능에 의하여 생성되었다는 사실을 1회 이상 안내 문구ㆍ음성 등으로 제공해야 한다.",
+      "working_translation_not_official": "A machine-readable method. In this case, the fact that the output was generated by generative AI must be provided at least once by a notice text, voice or the like.",
+      "language": "ko"
+     },
+     "China AI Content Labelling Measures": {
+      "articles": "Articles 4, 5, 6",
+      "quote": "服务提供者应当按照《互联网信息服务深度合成管理规定》第十六条的规定，在生成合成内容的文件元数据中添加隐式标识，隐式标识包含生成合成内容属性信息、服务提供者名称或者编码、内容编号等制作要素信息。",
+      "working_translation_not_official": "Service providers shall, in accordance with Article 16 of the Deep Synthesis Provisions, add an implicit label in the file metadata of generated or synthetic content; the implicit label contains production information such as the attributes of the content, the name or code of the service provider and the content number.",
+      "language": "zh"
+     },
+     "China Interim Measures for Anthropomorphic AI Interaction Services": {
+      "articles": "Article 18(1)",
+      "quote": "拟人化互动服务提供者应当履行人工智能生成合成内容标识义务",
+      "working_translation_not_official": "Providers of anthropomorphic interaction services shall fulfil the obligation to label AI-generated synthetic content",
+      "language": "zh"
+     },
+     "Council of Europe Framework Convention on AI (CETS 225)": {
+      "articles": "Article 8",
+      "quote": "including with regard to the identification of content generated by artificial intelligence systems.",
+      "working_translation_not_official": null,
+      "language": "en"
+     },
+     "Taiwan AI Basic Act": {
+      "articles": "Article 4(5)",
+      "quote": "人工智慧之產出應做適當資訊揭露或標記",
+      "working_translation_not_official": "AI outputs should be appropriately disclosed or marked",
+      "language": "zh"
+     }
+    },
+    "records": [
+     "eu-ai-act/content_labelling @release-1",
+     "kr-ai-basic-act/content_labelling @release-1",
+     "cn-deep-synthesis/content_labelling @release-1",
+     "cn-algorithm-recommendation/content_labelling @release-1",
+     "us-ca-sb942/content_labelling @release-2",
+     "cn-genai-measures/content_labelling @release-2",
+     "kr-ai-basic-act-decree/content_labelling @release-2",
+     "cn-ai-labelling-measures/content_labelling @release-2",
+     "cn-anthropomorphic-ai/content_labelling @release-2",
+     "coe-ai-convention/content_labelling @release-2",
+     "tw-ai-basic-act/content_labelling @release-2"
+    ],
+    "check": "article_ok = true and quote_supports = true for each of these cells in the two cells.json files; quotation found word for word inside the cited article by the coder's program (release method)"
+   },
+   "B5": {
+    "statement": "The two \"partly\" cells bind the State, not operators, and set no labelling rule.",
+    "value": {
+     "Council of Europe Framework Convention on AI (CETS 225)": "Binds the State, not operators (each Party must adopt or maintain measures): transparency and oversight requirements must be in place, including on identifying AI-generated content; no labelling rule is set.",
+     "Taiwan AI Basic Act": "Binds the State, not operators: stated as a principle for the Government only; no labelling rule."
+    },
+    "records": [
+     "coe-ai-convention/content_labelling @release-2",
+     "tw-ai-basic-act/content_labelling @release-2"
+    ]
+   },
+   "B6": {
+    "statement": "Dates from which the nine duties apply; 5 of 9 in 2026; the earliest and latest.",
+    "value": {
+     "China Algorithmic Recommendation Provisions": {
+      "applies_from": "2022-03-01"
+     },
+     "China Deep Synthesis Provisions": {
+      "applies_from": "2023-01-10"
+     },
+     "China Interim Measures for Generative AI Services": {
+      "applies_from": "2023-08-15"
+     },
+     "China AI Content Labelling Measures": {
+      "applies_from": "2025-09-01"
+     },
+     "Korea AI Basic Act": {
+      "applies_from": "2026-01-22"
+     },
+     "Korea AI Basic Act Enforcement Decree": {
+      "applies_from": "2026-01-22"
+     },
+     "China Interim Measures for Anthropomorphic AI Interaction Services": {
+      "applies_from": "2026-07-15"
+     },
+     "California AI Transparency Act (SB 942)": {
+      "applies_from": "2026-08-02"
+     },
+     "EU AI Act": {
+      "applies_from": "2026-08-02",
+      "also": "2026-12-02"
+     }
+    },
+    "records": {
+     "China Algorithmic Recommendation Provisions": "cn-algorithm-recommendation/entry_into_force, structured.date (no later date for the labelling article in cn-algorithm-recommendation/application_dates)",
+     "China Deep Synthesis Provisions": "cn-deep-synthesis/entry_into_force, structured.date (no later date for the labelling article in cn-deep-synthesis/application_dates)",
+     "China Interim Measures for Generative AI Services": "provmatrix-b2/timeline.json, provisions.content_labelling.applies_from (checked: fable-verify-matrix-b2/timeline-check.json)",
+     "China AI Content Labelling Measures": "provmatrix-b2/timeline.json, provisions.content_labelling.applies_from (checked: fable-verify-matrix-b2/timeline-check.json)",
+     "Korea AI Basic Act": "kr-ai-basic-act/entry_into_force, structured.date (no later date for the labelling article in kr-ai-basic-act/application_dates)",
+     "Korea AI Basic Act Enforcement Decree": "provmatrix-b2/timeline.json, provisions.content_labelling.applies_from (checked: fable-verify-matrix-b2/timeline-check.json)",
+     "China Interim Measures for Anthropomorphic AI Interaction Services": "provmatrix-b2/timeline.json, provisions.content_labelling.applies_from (checked: fable-verify-matrix-b2/timeline-check.json)",
+     "California AI Transparency Act (SB 942)": "provmatrix-b2/timeline.json, provisions.content_labelling.applies_from (checked: fable-verify-matrix-b2/timeline-check.json)",
+     "EU AI Act": "eu-ai-act/application_dates, structured.dates (\"General application (including Article 50 …)\" and \"Article 50(2) for systems already on the market before 2 August 2026\")"
+    },
+    "check": "entry_into_force and application_dates cells of these laws: agree = true in cells.json; timeline: fable-verify-matrix-b2/timeline-check.json (\"confirmed\" list)"
+   },
+   "B7": {
+    "statement": "What the notes of the cells record about the kind of mark (machine-readable / visible), as quoted in the text of the note.",
+    "value": {
+     "EU AI Act": "Deployers must disclose deep fakes and AI-generated text published to inform the public on matters of public interest (Article 50(4)). Systems placed on the market before 2 August 2026 must comply with Article 50(2) by 2 December 2026 (Article 111(4), added 2026).",
+     "Korea AI Basic Act": "Outputs that are hard to tell from reality (sound, image, video) must be notified or labelled so that users clearly recognise them, with a lighter manner allowed for artistic or creative works (Article 31(3)).",
+     "China Deep Synthesis Provisions": "Two layers: a technical mark on all generated or edited content (Article 16) and a conspicuous label where the public might be confused or misled (Article 17).",
+     "China Algorithmic Recommendation Provisions": "A duty to label unlabelled algorithm-generated synthetic information before it is transmitted further. Detailed labelling rules sit in other instruments.",
+     "California AI Transparency Act (SB 942)": "A latent (embedded) disclosure only in the text coded: provider name, system name and version, time and date, unique identifier, whether the system created or altered the content. Text output is not covered. From 1 January 2028, capture device manufacturers must offer latent disclosures in captured content (§ 22757.3.3).",
+     "China Interim Measures for Generative AI Services": "The duty is stated here; how to label follows the Deep Synthesis Provisions (and, since 1 September 2025, the Measures for Labelling AI-Generated Synthetic Content, a separate instrument).",
+     "Korea AI Basic Act Enforcement Decree": "The labelling of generative AI output required by Article 31(2) of the Act may be human-perceivable or machine-readable; with a machine-readable mark, users must also be told at least once that the output was generated by generative AI.",
+     "China AI Content Labelling Measures": "Two kinds of label: explicit labels that users can perceive (Article 4, by type of content) and implicit labels in file metadata (Article 5; digital watermarks encouraged). Platforms that spread content must check metadata and add notices, including for suspected synthetic content (Article 6). Nobody may maliciously delete, alter, forge or hide the labels (Article 10(2)).",
+     "China Interim Measures for Anthropomorphic AI Interaction Services": "The duty is restated here; how to label follows the labelling rules for AI-generated synthetic content (a separate instrument)."
+    },
+    "records": [
+     "eu-ai-act/content_labelling @release-1",
+     "kr-ai-basic-act/content_labelling @release-1",
+     "cn-deep-synthesis/content_labelling @release-1",
+     "cn-algorithm-recommendation/content_labelling @release-1",
+     "us-ca-sb942/content_labelling @release-2",
+     "cn-genai-measures/content_labelling @release-2",
+     "kr-ai-basic-act-decree/content_labelling @release-2",
+     "cn-ai-labelling-measures/content_labelling @release-2",
+     "cn-anthropomorphic-ai/content_labelling @release-2"
+    ]
+   },
+   "B8": {
+    "statement": "Italy: Article 26 criminalises spreading deceptive AI-altered content (a ban, not a labelling duty). California SB 243: notifications concern the interaction, not the content.",
+    "value": {
+     "California SB 243 (companion chatbots)": "No duty to label or watermark generated content. The notifications concern the interaction, not the content.",
+     "Italy Law 132/2025 on AI": "No duty to label or watermark AI-generated content found in the text in force. Article 26 criminalises spreading deceptive AI-altered content; that is a ban, not a labelling duty."
+    },
+    "records": [
+     "it-l132-2025/content_labelling @release-2",
+     "us-ca-sb243/content_labelling @release-2"
+    ]
+   },
+   "B9": {
+    "statement": "Limit: Council of Europe Convention status and entry into force are not verified (held for a person); no date is shown for it.",
+    "records": [
+     "coe-ai-convention/entry_into_force @release-2 (needs_person = true)"
+    ],
+    "check": "fable-verify-matrix-b2/report.md, \"Final re-check\": 340 of 341 confirmed"
+   }
+  }
+ }
+}

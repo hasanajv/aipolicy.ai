@@ -1,0 +1,203 @@
+{
+  "_status": "DRAFT — not approved. New wording of the design pass, part 4 (1 Dec 2026): Research & Analysis and its tools, News & Publications, About, Services and Advisory, Press. Every string is listed in docs/WORDING-PACK-DESIGN-PASS.md, part 4. Existing wording stays in its own file (content/arms/analysis.json, content/news/news-publications.json, content/architecture.json, content/arms/advisory.json, content/services.json, content/about.json).",
+  "research": {
+    "flow": {
+      "key": "How the tools read the record",
+      "title": "From the published records to a number you can open",
+      "steps": [
+        {
+          "k": "Published records",
+          "v": "Only what the databases and observatories have published."
+        },
+        {
+          "k": "A written rule",
+          "v": "Each count follows a rule stated in words. No AI."
+        },
+        {
+          "k": "A figure",
+          "v": "A count, never a score or a ranking."
+        },
+        {
+          "k": "Back to the records",
+          "v": "Every number opens the records behind it."
+        }
+      ],
+      "span": "The same records, read four ways"
+    },
+    "laws": {
+      "key": "Comparing what the laws say?",
+      "title": "Compare laws, clause by clause",
+      "text": "Compare jurisdictions counts published records. To compare what AI laws actually say, article by article, use the AI Law Provision Matrix.",
+      "link": "Compare laws in the matrix",
+      "href": "/ai-law-provisions/"
+    },
+    "methodLayer": "Method, one layer down",
+    "methodOpen": "The full method of this tool"
+  },
+  "figure": {
+    "tabs": {
+      "chart": "Chart",
+      "table": "Table",
+      "method": "Method",
+      "comparison": "Comparison",
+      "list": "List"
+    },
+    "no": "Fig. {n}",
+    "compare": {
+      "headline": "{n} of {m}",
+      "headlineText": "rows where the counts differ",
+      "foot": "{n} jurisdictions side by side · counts of published records"
+    },
+    "trends": {
+      "headlineText": "published records with a year, {from}–{to}",
+      "headlineOne": "published records with a year, {from}",
+      "yearUsed": "Year used",
+      "notInChart": "Not in the chart",
+      "none": "None",
+      "readWith": "Read with care",
+      "computed": "Computed"
+    },
+    "timeline": {
+      "title": "Dated events per year",
+      "headlineText": "dated events in this selection",
+      "rules": "The date each kind of event uses",
+      "undated": "Not placed"
+    },
+    "signals": {
+      "title": "Signals per month",
+      "headlineText": "signals in this selection",
+      "chartLabel": "Signals per month, newest months",
+      "month": "Month",
+      "signals": "Signals",
+      "notJudgement": "What a signal says"
+    }
+  },
+  "methodPage": {
+    "peel": "Method of one tool:",
+    "peelGroup": "Show the method of one tool",
+    "whole": "All four",
+    "wholeKey": "Research & Analysis",
+    "wholeTitle": "One set of rules, four tools",
+    "wholeText": "Each tool has its own detailed methodology on its own page: what it reads, the written rule behind every number, its limits and how to cite it.",
+    "open": "Open the detailed methodology"
+  },
+  "news": {
+    "sheet": "Daily top five",
+    "day": "Day",
+    "sources": "Sources read",
+    "rule": "Rule",
+    "published": "Published",
+    "stories": "Stories",
+    "ruleKey": "Selected by written rules, without AI",
+    "wordsKey": "The publishers’ own words",
+    "wordsText": "Headlines and summaries are quoted from the publisher. Nothing here is written by aipolicy.",
+    "alsoKey": "Also reported by",
+    "sourcesOne": "1 source reports this",
+    "sourcesMany": "{n} sources report this",
+    "methodLink": "How the five are chosen, in detail",
+    "methodHref": "/news/digest/#method",
+    "archiveSheet": "Archive",
+    "days": "Days published",
+    "latest": "Latest day"
+  },
+  "publications": {
+    "plain": "This page lists what aipolicy has published to read at length. Each entry opens the page where the material itself is kept.",
+    "methodLink": "How the day’s top five stories are chosen",
+    "methodHref": "/news/digest/#method"
+  },
+  "about": {
+    "drawingKey": "The building, in one drawing",
+    "drawingNote": "The same drawing as on the home page. There you can peel it layer by layer and follow one record through it.",
+    "sheet": "How it is built",
+    "cells": {
+      "layers": "Layers",
+      "steps": "Sections",
+      "status": "Shown",
+      "statusValue": "Only what operates"
+    }
+  },
+  "firewall": {
+    "key": "The firewall, drawn",
+    "title": "Public work on one side, paid work on the other",
+    "public": "Public work",
+    "publicNote": "The four arms: open records, methods and corrections.",
+    "paid": "Paid work",
+    "paidNote": "Advisory: analysis, reports and briefings on request.",
+    "wall": "Firewall",
+    "flowYes": "Published material only",
+    "flowYesNote": "Advisory works from what is already public.",
+    "flowNo": "No advance findings",
+    "flowNoNote": "Nothing unpublished crosses, in either direction.",
+    "label": "Drawing of the firewall between aipolicy’s public work and Advisory: only published material crosses to Advisory; unpublished findings and advance notice never cross.",
+    "rules": "The four rules"
+  },
+  "advisory": {
+    "sheet": "Advisory",
+    "cells": {
+      "offer": "Offered",
+      "offerValue": "On request",
+      "check": "Before any work",
+      "checkValue": "Independence check",
+      "fees": "Fees",
+      "feesValue": "Quoted per enquiry",
+      "cert": "Certification",
+      "certValue": "None"
+    }
+  },
+  "press": {
+    "key": "aipolicy in brief",
+    "oneLine": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its official source.",
+    "twoKey": "In two sentences",
+    "two": "aipolicy brings together the world’s AI laws, enforcement cases, incidents and government uses of AI in one place, each record linked to its official source. Alongside that record it watches how AI itself is developing — frontier models, safety commitments, risks and economic effects — so anyone can see what exists, what is changing and where the gaps are.",
+    "differKey": "What is different",
+    "differ": "Most trackers tell you a law exists. aipolicy shows what it actually says, article by article, and compares it across countries.",
+    "trustKey": "What you can check",
+    "trust": [
+      "Every record links to its official source.",
+      "Every change is dated.",
+      "Corrections are public."
+    ],
+    "armsKey": "The four arms",
+    "arms": [
+      {
+        "name": "Databases",
+        "text": "the record of how AI is governed.",
+        "href": "/databases/"
+      },
+      {
+        "name": "Observatories",
+        "text": "watch how AI itself, and its effects, are changing.",
+        "href": "/observatories/"
+      },
+      {
+        "name": "Research & Analysis",
+        "text": "compare, follow trends, find the evidence.",
+        "href": "/research/"
+      },
+      {
+        "name": "News & Publications",
+        "text": "the day’s top AI-policy stories.",
+        "href": "/news/"
+      }
+    ],
+    "sheet": "Press kit",
+    "cells": {
+      "contact": "Contact",
+      "based": "Based in",
+      "basedValue": "Bern, Switzerland",
+      "verify": "Method",
+      "verifyValue": "How we verify"
+    },
+    "verifyHref": "/how-we-verify/",
+    "filmKey": "Film",
+    "description": "Press contact, boilerplate and brand assets for journalists covering AI governance and policy.",
+    "boilerplate": "aipolicy is an independent, evidence-based platform for AI governance and policy, based in Bern, Switzerland. It keeps open, sourced databases on how AI is governed, runs observatories on how AI itself is changing, publishes research and analysis built for peer review, and selects the day's top AI-policy stories by written rules.",
+    "assets": "For logo files and screenshots, write to",
+    "founder": "Founder. Research on algorithmic fairness, AI governance and the EU AI Act."
+  },
+  "independence": {
+    "withRegistry": "We are building a paid advisory service. We also run a registry of algorithmic harm. Those two facts have to be separated by structure, not by good intentions.",
+    "withRegistryLiveWhen": "biasReporting",
+    "withoutRegistry": "We are building a paid advisory service next to our public work. The two have to be separated by structure, not by good intentions."
+  }
+}

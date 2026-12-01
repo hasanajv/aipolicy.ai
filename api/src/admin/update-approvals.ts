@@ -38,7 +38,7 @@ type C = Context<AdminEnv>;
 export const UA_SOURCES = ['database', 'held', 'cycle', 'news', 'newsletter', 'knowledge', 'ai_output'] as const;
 export type UaSource = (typeof UA_SOURCES)[number];
 export const SOURCE_LABEL: Record<UaSource, string> = { database: 'Database approvals', held: 'Held by the source check', cycle: 'Monthly update: the owner\'s decision per database',
-  news: 'AI Policy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
+  news: 'aipolicy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
 export const BATCH_MAX = 100;
 const RUN_DONE = ['completed', 'partial', 'failed', 'cancelled'];
 const NEWSLETTER_WAITING = ['draft', 'data_check', 'quality_review', 'confidentiality_review', 'awaiting_approval'];

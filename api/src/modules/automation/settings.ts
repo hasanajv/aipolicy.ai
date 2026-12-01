@@ -2,6 +2,13 @@
 // (migration 296). Off by default: the owner turns the schedule on. AI is not switched on by anything here.
 import type { Db } from '../../db.js';
 
+/** The worker job that advances the monthly cycle. It lives here (a module without run-time imports) and not in
+ *  jobs/monthly-update-cycle.ts: worker.ts uses the name while it loads, and worker.ts and the cycle import each other
+ *  through the admin routes — started from the cycle's own command line (`npm run monthly:cycle`), the name was read
+ *  before the cycle module had finished loading ("Cannot access 'CYCLE_JOB' before initialization"; found by the release
+ *  verification of 1 Dec 2026). */
+export const CYCLE_JOB = 'monthly-cycle';
+
 export interface CycleSettings { enabled: boolean; day: number; hour: number; minute: number; rebuildHookUrl: string }
 export const DEFAULT_CYCLE: CycleSettings = { enabled: false, day: 1, hour: 2, minute: 0, rebuildHookUrl: '' };
 

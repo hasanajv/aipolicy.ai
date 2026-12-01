@@ -32,6 +32,7 @@ Admin page: AI Policy News → Daily runs (`#/aipolicy-news/daily-runs`). Tests:
 |---|---|---|
 | 0 | Before the configured time: returns `waiting` and records nothing | no |
 | 1 | Claims the UTC day: one row in `news_daily_runs` (primary key = day). If the row exists, returns `already_ran` — a second call the same day does nothing, whoever starts it | no |
+| 1b | The daily top AI stories without AI (`digest.ts`, docs/NEWS-DIGEST.md): up to five stories by a written rule, waiting for an editor's approval — built whether AI is on or off | no |
 | 2 | AI switched off? No provider, `AI_ENABLED=0`, the owner's pause, Cost Control Centre "all operational AI off" or "daily news off" → the day is recorded `skipped`, 0 articles, shortfall `ai_off` | no call attempted |
 | 3 | Free stages: dates, normalise, Hub candidates, cluster, 7-day repeats, pre-score | only headline embeddings (`news.embed`) |
 | 4 | Cross-day repeats (`setAsideRepeats`): open candidates that match a story published, scheduled, approved, in review or **rejected** in the last `lookbackDays` (60) — same address or overlapping headlines (overlap ≥ 0.6, the rule of `markRepeats`) — become `duplicate`, pointing at the earlier story | no |

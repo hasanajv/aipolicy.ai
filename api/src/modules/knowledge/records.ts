@@ -76,7 +76,15 @@ export const FIELD_MAP: Record<string, Record<string, string>> = {
 
 const COLS = `record_key, subject_type, record_id, public_id, dataset, record_type, title, description, country, other_countries, jurisdiction, responsible_institution, organisation,
   published_on, adopted_on, in_force_on, source_url, source_type, source_authority, verification_status, human_review, claim_support, classification_confidence, research_source, submission,
-  dims_basis, last_verified_at, pub_state, is_public, provenance, updated_at, evidence_class`;
+  dims_basis, last_verified_at, pub_state, is_public, provenance, updated_at, evidence_class, last_verified_basis`;
+
+/** What the date in `last_verified_at` is (ke_records.last_verified_basis, migration 366), and the label a reader is shown.
+ *  Only 'verified' may be called verified: a verification run that ended "secondary only" is a check, and the retrieval
+ *  date of an incident's sources says when they were last read, nothing more. */
+export const LAST_VERIFIED_LABELS: Record<string, string> = {
+  verified: 'Last verified', verification_run: 'Last checked', link_check_or_review: 'Last checked', sources_last_read: 'Sources last read',
+  register_retrieved: 'Last retrieved from the register', link_check: 'Last checked', confirmed: 'Last confirmed',
+};
 
 const iso = (v: unknown) => (v instanceof Date ? v.toISOString() : v == null ? null : String(v));
 
@@ -99,7 +107,8 @@ function shape(r: any) {
     dates: { published_on: r.published_on as string | null, adopted_on: r.adopted_on as string | null, in_force_on: r.in_force_on as string | null },
     source: { url: r.source_url as string | null, type: r.source_type as string | null, authority: r.source_authority as string | null },
     verification: { status: r.verification_status as string | null, human_review: r.human_review as string | null, claim_support: r.claim_support as string | null,
-      classification_confidence: r.classification_confidence as string | null, last_verified_at: iso(r.last_verified_at), derived_from: r.dims_basis as string },
+      classification_confidence: r.classification_confidence as string | null, last_verified_at: iso(r.last_verified_at),
+      last_verified_basis: (r.last_verified_basis ?? null) as string | null, last_verified_label: r.last_verified_basis ? LAST_VERIFIED_LABELS[r.last_verified_basis] ?? 'Last checked' : null, derived_from: r.dims_basis as string },
     evidence_class: r.evidence_class as EvidenceClass | null, evidence_basis: evidenceBasis(inputs),
     publication: { state: r.pub_state as string | null, public: !!r.is_public }, provenance: r.provenance as Record<string, unknown>, updated_at: iso(r.updated_at),
   };

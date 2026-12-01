@@ -1,0 +1,2925 @@
+{
+ "release": "release-3",
+ "codebook_version": 3,
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official texts; two passes",
+ "method": "Coded from the official text of each instrument, never from memory or summaries. Every quotation was checked by program to occur word for word inside the cited article, section or rule of the official text saved on the coding date (letters and digits compared; case, spacing and punctuation ignored). Second pass by the same coder: each cell re-read against its quotation and across laws for consistency (cells changed are marked). Then checked cell by cell by an independent AI model (Claude Fable 5.2) against the saved official texts (304 of 310 confirmed; four laws were not checked blind and are to be checked again); the cells it questioned were decided by the lead and are listed for re-checking. Every cell is a candidate until approved.",
+ "changed_since_independent_check": [
+  "us-il-hb3773/territorial_scope",
+  "us-nyc-aedt-rules/entry_into_force",
+  "us-il-sb315/territorial_scope",
+  "us-il-sb315/penalties",
+  "us-ca-sb1119/conformity_assessment",
+  "us-ca-sb1119/penalties",
+  "in-it-rules-sgi-2026/prohibited_practices",
+  "in-it-rules-sgi-2026/human_oversight",
+  "in-it-rules-sgi-2026/accuracy_security",
+  "in-it-rules-sgi-2026/post_market_monitoring",
+  "in-it-rules-sgi-2026/incident_reporting",
+  "in-it-rules-sgi-2026/systemic_risk_threshold",
+  "in-it-rules-sgi-2026/entry_into_force",
+  "eu-gdpr/territorial_scope",
+  "eu-gdpr/exempt_defence",
+  "eu-gdpr/exempt_open_source",
+  "eu-gdpr/impact_assessment",
+  "eu-gdpr/content_labelling",
+  "eu-gdpr/human_oversight",
+  "eu-gdpr/accuracy_security",
+  "eu-gdpr/documentation_logging",
+  "eu-gdpr/registration",
+  "eu-gdpr/local_representative",
+  "eu-gdpr/gpai_obligations",
+  "eu-gdpr/systemic_risk_threshold",
+  "eu-gdpr/right_explanation",
+  "eu-gdpr/complaint_mechanism",
+  "eu-gdpr/redress",
+  "eu-gdpr/enforcement_authority",
+  "eu-gdpr/penalties",
+  "eu-gdpr/sandboxes",
+  "eu-gdpr/entry_into_force",
+  "eu-gdpr/application_dates",
+  "us-il-bipa/ai_definition",
+  "us-il-bipa/territorial_scope",
+  "us-il-bipa/exempt_defence",
+  "us-il-bipa/exempt_research",
+  "us-il-bipa/exempt_open_source",
+  "us-il-bipa/risk_tiers",
+  "us-il-bipa/high_risk_categories",
+  "us-il-bipa/risk_management",
+  "us-il-bipa/impact_assessment",
+  "us-il-bipa/data_governance",
+  "us-il-bipa/transparency_users",
+  "us-il-bipa/content_labelling",
+  "us-il-bipa/human_oversight",
+  "us-il-bipa/accuracy_security",
+  "us-il-bipa/conformity_assessment",
+  "us-il-bipa/registration",
+  "us-il-bipa/post_market_monitoring",
+  "us-il-bipa/incident_reporting",
+  "us-il-bipa/local_representative",
+  "us-il-bipa/gpai_obligations",
+  "us-il-bipa/systemic_risk_threshold",
+  "us-il-bipa/right_explanation",
+  "us-il-bipa/complaint_mechanism",
+  "us-il-bipa/redress",
+  "us-il-bipa/enforcement_authority",
+  "us-il-bipa/penalties",
+  "us-il-bipa/sandboxes",
+  "us-il-bipa/entry_into_force",
+  "us-il-bipa/application_dates"
+ ],
+ "laws": [
+  {
+   "law": {
+    "key": "us-il-hb3773",
+    "record_id_prefix": "413cb5a8",
+    "record_key": null,
+    "short": "Illinois HB 3773 (AI in employment decisions)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — Illinois",
+    "text_version": "Illinois Public Act 103-0804 (HB 3773 Enrolled, 103rd General Assembly), as enacted: it amends the Illinois Human Rights Act, 775 ILCS 5/2-101 (new definitions of “artificial intelligence” and “generative artificial intelligence”) and 5/2-102 (new subdivision (L), use of artificial intelligence), effective 1 January 2026. The public act reprints the two amended sections in full; cells are coded on what the act adds, and existing text of the Human Rights Act is used only where the note says so. The rest of the Human Rights Act (charges, remedies, penalties) and any rules of the Department of Human Rights were not coded.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.ilga.gov/Documents/legislation/publicacts/103/PDF/103-0804.pdf",
+    "source_note": "Illinois General Assembly, public act PDF (21 pages). The site sends an incomplete certificate chain; the missing intermediate certificate was fetched from the issuer and the connection verified normally. Amendment check, 1 December 2026, on the Illinois Compiled Statutes pages of the General Assembly (saved): 775 ILCS 5/2-102(L) reads as enacted; the section’s source note lists P.A. 103-804 (eff. 1-1-26), 104-417 (eff. 8-15-25) and 104-793 (eff. 1-1-27), and subdivision (L) is the same in the text before and after P.A. 104-793. In 5/2-101 the two definitions are now lettered (N) and (O) (the public act letters them (M) and (N)). Rules of the Department of Human Rights under subdivision (L) were not searched: needs a person.",
+    "text_style": "us-il",
+    "texts": [
+     "il-pa103-0804.txt"
+    ],
+    "other_texts": [
+     "il-ilcs-2-101.txt",
+     "il-ilcs-2-102.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "775 ILCS 5/2-101(M), (N)",
+     "quote": "\"Artificial intelligence\" means a machine-based system that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.",
+     "note": "“Artificial intelligence” includes generative artificial intelligence, which is defined separately (subsection (N) of the public act). The definitions apply only to Article 2 (employment) of the Human Rights Act. In the compiled statutes they are now lettered (N) and (O).",
+     "structured": {
+      "term": "artificial intelligence; generative artificial intelligence"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "partial",
+     "articles": "775 ILCS 5/2-101(A)(1)(a)",
+     "quote": "Any individual performing services for remuneration within this State for an employer;",
+     "note": "The act adds no territorial clause for AI. Reach follows the existing definitions of the Human Rights Act that the public act reprints (“employee”: services performed within the State; “employer”, 5/2-101(B)(1)(a): “Any person employing one or more employees within Illinois”; neither definition was changed by the act). Employers outside Illinois are not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No military, defence or national-security exclusion for the use of AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No exclusion for research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No exclusion or lighter treatment for open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "The act does not sort AI into classes. It governs one use: AI in employment decisions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "775 ILCS 5/2-102(L)(1)",
+     "quote": "for an employer to use artificial intelligence that has the effect of subjecting employees to discrimination on the basis of protected classes under this Article or to use zip codes as a proxy for protected classes under this Article.",
+     "note": "Stated as a civil rights violation (“It is a civil rights violation: …”). It covers recruitment, hiring, promotion, renewal of employment, selection for training or apprenticeship, discharge, discipline, tenure, and the terms, privileges or conditions of employment. The test is effect, not intent.",
+     "structured": {
+      "practices": [
+       "employer use of AI in employment decisions that has the effect of subjecting employees to discrimination on the basis of protected classes (5/2-102(L)(1))",
+       "use of zip codes as a proxy for protected classes (5/2-102(L)(1))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk uses defined by areas. The act concerns a single area (employment) and does not name it a high-risk class.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No duty to run a risk management process, bias testing or audit.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No impact assessment or bias audit is required.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No requirement on training or input data. The ban on using zip codes as a proxy for protected classes is coded under prohibited practices.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "775 ILCS 5/2-102(L)(2)",
+     "quote": "For an employer to fail to provide notice to an employee that the employer is using artificial intelligence for the purposes described in paragraph (1).",
+     "note": "Failure to give notice is itself a civil rights violation. When notice is required, by when and by what means are left to rules of the Department (same subdivision); those rules were not read.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No labelling or watermarking duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No human oversight or human review duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No accuracy, robustness or cybersecurity requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No documentation or record-keeping duty specific to AI.",
+     "structured": {
+      "retention": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No assessment before use.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No registration or filing duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No monitoring duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No incident reporting duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No duty to appoint a representative in the State.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers of general-purpose or generative models. “Generative artificial intelligence” is defined only as part of what an employer may not use in a discriminatory way.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. The employee is owed notice that AI is used, not an explanation of a decision.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Not stated in the public act. The act makes these acts “civil rights violations”; the charge procedure for such violations is in other articles of the Human Rights Act, which the public act does not reprint and which were not coded.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No remedy is stated in the public act. Remedies for civil rights violations are in other articles of the Human Rights Act, not coded here.",
+     "structured": {
+      "private_right_of_action": "not stated in the public act (remedies for civil rights violations are in other articles of the Human Rights Act, not coded)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "partial",
+     "articles": "775 ILCS 5/2-102(L)",
+     "quote": "The Department shall adopt any rules necessary for the implementation and enforcement of this subdivision, including, but not limited to, rules on the circumstances and conditions that require notice, the time period for providing notice, and the means for providing notice.",
+     "note": "The Department (the Illinois Department of Human Rights, defined outside the reprinted sections) is named for rule-making on implementation and enforcement. Its powers to investigate and the sanctions for civil rights violations are in other articles of the Human Rights Act, not coded here.",
+     "structured": {
+      "authority": "Illinois Department of Human Rights (“the Department”): rule-making; powers to sanction not stated in the public act"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "No sanction is stated in the public act. Sanctions for civil rights violations are in other articles of the Human Rights Act, not coded here.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in Public Act 103-0804. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 99 of the Act",
+     "quote": "This Act takes effect January 1, 2026.",
+     "structured": {
+      "date": "2026-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "One date only (1 January 2026). No staged application.",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-nyc-ll144",
+    "record_id_prefix": "2598b40b",
+    "record_key": "new-york-city-local-law-144-of-2021-automated-employment-decision-tools-us",
+    "short": "New York City Local Law 144 (automated employment decision tools)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — New York City",
+    "text_version": "Local Laws of the City of New York for the Year 2021, No. 144 (Int. No. 1894-A), as enacted: adds Subchapter 25 (§§ 20-870 to 20-874) to Chapter 5 of Title 20 of the Administrative Code. The rules of the Department of Consumer and Worker Protection (6 RCNY §§ 5-300 to 5-304) are a separate instrument, coded separately (us-nyc-aedt-rules); the notes say where they add detail.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=4344524&GUID=B051915D-A9AC-451E-81F8-6596032FA3F9",
+    "source_note": "New York City Council legislative file for Int. 1894-2020, attachment “Local Law 144” (the local law as certified by the City Clerk). Enactment date on the file: 11 December 2021. Amendment check, 1 December 2026: NOT completed. The City’s online Administrative Code (American Legal Publishing) and the rules portal refused automated access (HTTP 403), so the current text of §§ 20-870 to 20-874 was not compared with the local law as enacted: needs a person. The Department’s page (saved) still describes the law in the same terms and says enforcement began on 5 July 2023.",
+    "text_style": "us-nyc",
+    "texts": [
+     "nyc-ll144.txt"
+    ],
+    "other_texts": [
+     "nyc-dcwp-rule.txt",
+     "nyc-dcwp-page.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Admin. Code § 20-870",
+     "quote": "The term “automated employment decision tool” means any computational process, derived from machine learning, statistical modeling, data analytics, or artificial intelligence, that issues simplified output, including a score, classification, or recommendation, that is used to substantially assist or replace discretionary decision making for making employment decisions that impact natural persons.",
+     "note": "The regulated technology is the “automated employment decision tool”; artificial intelligence itself is not defined in the law. Junk email filters, firewalls, antivirus software, calculators, spreadsheets, databases and data sets are excluded. The Department’s rules define the terms further.",
+     "structured": {
+      "term": "automated employment decision tool"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Admin. Code § 20-871(a), (b); § 20-870",
+     "quote": "In the city, it shall be unlawful for an employer or an employment agency to use an automated employment decision tool to screen a candidate or employee for an employment decision unless:",
+     "note": "Reach is by place of use (“in the city”); an “employment decision” is screening for employment or promotion “within the city”, and notices are owed to candidates and employees who reside in the city. Employers established elsewhere are not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No military, defence or national-security exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No exclusion for research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No exclusion or lighter treatment for open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "One regulated class only (automated employment decision tools used to screen for hiring or promotion).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No use is banned outright. Use of a tool is unlawful unless a bias audit was done within the year before and its summary is public (§ 20-871(a)): a condition for lawful use, coded under impact assessment and prior assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk uses defined by areas. The law concerns a single area (hiring and promotion) and does not name it a high-risk class.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No risk management process. The yearly bias audit is coded under impact assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "present",
+     "articles": "Admin. Code § 20-871(a)(1); § 20-870",
+     "quote": "Such bias audit shall include but not be limited to the testing of an automated employment decision tool to assess the tool’s disparate impact on persons of any component 1 category required to be reported by employers",
+     "note": "The bias audit is an impartial evaluation by an independent auditor of the tool’s disparate impact on persons, by the sex and race or ethnicity categories of the federal EEO-1 report. It must have been done no more than one year before the tool is used. The Department’s rules set what the audit must calculate.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No requirement on training or input data. On request, information about the type of data collected for the tool, its source and the data retention policy must be given (§ 20-871(b)(3)): coded under the right to an explanation. Data to be used for the bias audit is set in the Department’s rules.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Admin. Code § 20-871(b)(1)",
+     "quote": "That an automated employment decision tool will be used in connection with the assessment or evaluation of such employee or candidate that resides in the city.",
+     "note": "Notice at least ten business days before use, to each candidate or employee who resides in the city.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No labelling or watermarking duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No duty of human oversight. The notice must allow a candidate to request an alternative selection process or accommodation (§ 20-871(b)(1)): coded under redress.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No accuracy, robustness or cybersecurity requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Admin. Code § 20-871(a)(2)",
+     "quote": "A summary of the results of the most recent bias audit of such tool as well as the distribution date of the tool to which such audit applies has been made publicly available on the website of the employer or employment agency prior to the use of such tool.",
+     "note": "A published report about the tool. The law sets no record-keeping or retention period (the Department’s rules require the summary to stay posted for at least six months after the last use).",
+     "structured": {
+      "retention": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "Admin. Code § 20-871(a)(1)",
+     "quote": "Such tool has been the subject of a bias audit conducted no more than one year prior to the use of such tool; and",
+     "note": "An independent audit is a condition of use, so there is a prior third-party assessment. But the audit measures and discloses disparate impact; the law sets no requirement that the tool must meet and no pass mark. Coded “partly” for that reason; the audit itself is coded under impact assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No registration or filing with an authority. The audit summary is published on the employer’s own website.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "partial",
+     "articles": "Admin. Code § 20-871(a)(1)",
+     "quote": "Such tool has been the subject of a bias audit conducted no more than one year prior to the use of such tool; and",
+     "note": "No monitoring duty in terms. Because an audit older than one year no longer permits use, a tool in continued use must be audited again each year (the Department’s rules say so expressly, 6 RCNY § 5-301(a)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No incident reporting duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No duty to appoint a representative in the city.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers of general-purpose or generative models. The law binds employers and employment agencies that use a tool, not those who build it.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The law has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "partial",
+     "articles": "Admin. Code § 20-871(b)(2), (b)(3)",
+     "quote": "The job qualifications and characteristics that such automated employment decision tool will use in the assessment of such candidate or employee.",
+     "note": "Information given in advance about what the tool will assess, and, on written request, about the type of data collected, its source and the retention policy. No explanation of the outcome for the individual is required.",
+     "structured": {
+      "deadline": "notice at least 10 business days before use; data information within 30 days of a written request"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Not found in Local Law 144. The law sets out no route to complain to the Department or to the employer.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Admin. Code § 20-871(b)(1); § 20-874",
+     "quote": "Such notice shall be made no less than ten business days before such use and allow a candidate to request an alternative selection process or accommodation;",
+     "note": "The only individual entitlement is to be able to request an alternative selection process or accommodation; the law does not say the request must be granted (the Department’s rules state that nothing requires an employer to provide one). No private right of action is created; § 20-874 says the subchapter does not limit a candidate’s or employee’s right to bring a civil action, nor the Commission on Human Rights’ authority.",
+     "structured": {
+      "private_right_of_action": "none created; existing rights to bring a civil action are not limited (§ 20-874)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Admin. Code § 20-873; § 20-872(d)",
+     "quote": "The corporation counsel or such other persons designated by the corporation counsel on behalf of the department may initiate in any court of competent jurisdiction any action or proceeding that may be appropriate or necessary for correction of any violation issued pursuant this subchapter",
+     "note": "“The department” in Title 20 of the Administrative Code is the Department of Consumer and Worker Protection (its name is not given in the local law itself). Civil penalty proceedings are returnable to the Office of Administrative Trials and Hearings or an agency tribunal (§ 20-872(d)).",
+     "structured": {
+      "authority": "Department of Consumer and Worker Protection (“the department”); Corporation Counsel; Office of Administrative Trials and Hearings for penalty proceedings"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Admin. Code § 20-872(a)",
+     "quote": "is liable for a civil penalty of not more than $500 for a first violation and each additional violation occurring on the same day as the first violation, and not less than $500 nor more than $1,500 for each subsequent violation.",
+     "note": "Each day of unlawful use is a separate violation (§ 20-872(b)); each failure to give a required notice is a separate violation (§ 20-872(c)).",
+     "structured": {
+      "max_amount": 1500,
+      "min_amount": 500,
+      "currency": "USD",
+      "basis": "per subsequent violation (up to USD 500 for a first violation); each day of use and each missing notice is a separate violation",
+      "type": "civil penalty"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in Local Law 144. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 2 of the Local Law",
+     "quote": "This local law takes effect on January 1, 2023.",
+     "note": "The Department’s page says it began enforcing the law and its rule on 5 July 2023 (official page, saved; not part of the text coded).",
+     "structured": {
+      "date": "2023-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "The local law has one date only (1 January 2023). Outside the text: the Department announced that enforcement would begin on 5 July 2023 (official page, saved).",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-nyc-aedt-rules",
+    "record_id_prefix": null,
+    "record_key": null,
+    "short": "New York City rules on automated employment decision tools (6 RCNY §§ 5-300 to 5-304)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — New York City",
+    "text_version": "Rules of the City of New York, Title 6, Chapter 5, Subchapter T (Automated Employment Decision Tools), §§ 5-300 to 5-304, as adopted by the Department of Consumer and Worker Protection (Notice of Adoption of Final Rule, 2023). An implementing instrument under Local Law 144 of 2021: under codebook version 3 a provision is “present” only where the rules themselves state the duty.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://rules.cityofnewyork.us/wp-content/uploads/2023/04/DCWP-NOA-for-Use-of-Automated-Employment-Decisionmaking-Tools-2.pdf",
+    "source_note": "Notice of Adoption of Final Rule published on the City’s rules portal (PDF, 10 pages), linked from the Department’s page https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page . The notice carries no adoption date and no effective date. Amendment check, 1 December 2026: NOT completed. The rules portal page for this rule and the online Rules of the City of New York refused automated access (HTTP 403); the Department’s page (saved) links this notice as the rule and lists no later rule. Needs a person.",
+    "text_style": "us-nyc",
+    "texts": [
+     "nyc-dcwp-rule.txt",
+     "nyc-dcwp-page.txt"
+    ],
+    "other_texts": [
+     "nyc-ll144.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "6 RCNY § 5-300",
+     "quote": "“Machine learning, statistical modeling, data analytics, or artificial intelligence” means a group of mathematical, computer-based techniques:",
+     "note": "The rules define the phrase used in the law’s definition of an automated employment decision tool: techniques (i) that generate a prediction or a classification and (ii) for which a computer at least in part identifies the inputs, their relative importance and other parameters. They also define “simplified output” and say when a tool “substantially assists or replaces” discretionary decision making.",
+     "structured": {
+      "term": "automated employment decision tool (AEDT); machine learning, statistical modeling, data analytics, or artificial intelligence; simplified output"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "partial",
+     "articles": "6 RCNY § 5-303(a); § 5-304(b)",
+     "quote": "Before the use of an AEDT, an employer or employment agency in the city must make the following publicly available on the employment section of their website in a clear and conspicuous manner:",
+     "note": "Scope is set by the parent act (use “in the city”; residents of the city). The rules repeat the link to the city for publication and for notices and add no rule of their own on reach.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in the rules. No military, defence or national-security exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Not found in the rules. No exclusion for research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in the rules. No exclusion or lighter treatment for open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "One regulated class only (automated employment decision tools).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No use is banned outright. A tool may not be used if its most recent bias audit is more than one year old (§ 5-301(a)): a condition for lawful use.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk uses defined by areas.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Not found in the rules. No risk management process.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "partial",
+     "articles": "6 RCNY § 5-301(b), (c)",
+     "quote": "a bias audit must, at a minimum:",
+     "note": "Duty in the parent act (Local Law 144, Admin. Code § 20-871); the rules set its detail. The rules fix what a bias audit must calculate: selection rates or scoring rates and impact ratios for sex categories, race/ethnicity categories and intersectional categories, and the number of individuals in an unknown category; categories under 2% of the data may be left out with a justification (§ 5-301(d)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "present",
+     "articles": "6 RCNY § 5-302(a), (b)",
+     "quote": "A bias audit conducted pursuant to section 5-301 of this Chapter must use historical data of the AEDT.",
+     "note": "Stated by the rules themselves. The requirement concerns the data used to test the tool: historical data from the tool’s use; data of other employers only if the employer supplied its own data or has never used the tool; test data only where historical data is insufficient for a statistically significant audit, with an explanation in the summary. No requirement on training data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "articles": "6 RCNY § 5-304(b), (c)",
+     "quote": "Provide notice on the employment section of its website in a clear and conspicuous manner at least 10 business days before use of an AEDT;",
+     "note": "Duty in the parent act (Local Law 144, Admin. Code § 20-871); the rules set its detail. The rules list the permitted ways of giving notice: for candidates, the employment section of the website, a job posting, or mail or e-mail; for employees, a written policy or procedure, a job posting, or mail or e-mail; in each case at least 10 business days before use.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Not found in the rules. No labelling or watermarking duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Not found in the rules. No human oversight duty. The definition of an AEDT turns on how far a simplified output displaces human decision making (§ 5-300), which sets scope and is not a duty of oversight.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "Not found in the rules. No accuracy, robustness or cybersecurity requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "6 RCNY § 5-303(a), (c)",
+     "quote": "An employer or employment agency must keep the summary of results and distribution date posted for at least 6 months after its latest use of the AEDT for an employment decision.",
+     "note": "Stated by the rules themselves: what the published summary must contain (date of the audit, source and explanation of the data, number of individuals in an unknown category, numbers of applicants, selection or scoring rates and impact ratios for all categories, and the distribution date) and how long it stays posted.",
+     "structured": {
+      "retention": [
+       "summary of bias-audit results and distribution date: posted for at least 6 months after the latest use of the tool (§ 5-303(c))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "6 RCNY § 5-300; § 5-301(a)",
+     "quote": "“Independent auditor” means a person or group that is capable of exercising objective and impartial judgment on all issues within the scope of a bias audit of an AEDT.",
+     "note": "Duty in the parent act (Local Law 144, Admin. Code § 20-871); the rules set its detail. The rules say who may act as independent auditor (no involvement in using, developing or distributing the tool; no employment relationship with, or financial interest in, the employer or the vendor). As in the law, the audit measures and discloses; it sets no pass mark.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in the rules. No registration or filing with an authority.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "6 RCNY § 5-301(a)",
+     "quote": "An employer or employment agency may not use or continue to use an AEDT if more than one year has passed since the most recent bias audit of the AEDT.",
+     "note": "Stated by the rules themselves: continued use requires a new bias audit each year. No other monitoring duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "Not found in the rules. No incident reporting duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in the rules. No duty to appoint a representative in the city.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers of general-purpose or generative models. Vendors appear only in the definition of an independent auditor and as a source of historical data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The rules have no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "partial",
+     "articles": "6 RCNY § 5-304(d)",
+     "quote": "Post instructions on the employment section of its website in a clear and conspicuous manner for how to make a written request for such information, and if a written request is received, provide such information within 30 days; and",
+     "note": "Duty in the parent act (Local Law 144, Admin. Code § 20-871); the rules set its detail. The information is about the data (type collected, source, retention policy), not an explanation of an individual outcome. If disclosure would violate the law or interfere with a law enforcement investigation, the employer must explain that to the person.",
+     "structured": {
+      "deadline": "within 30 days of a written request"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Not found in the rules. The rules set out no route to complain.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "articles": "6 RCNY § 5-304(a)",
+     "quote": "Nothing in this subchapter requires an employer or employment agency to provide an alternative selection process.",
+     "note": "No individual remedy in the rules. The notice must include instructions for requesting an alternative selection process or a reasonable accommodation under other laws, if available; the rules state that an alternative process need not be provided (quoted).",
+     "structured": {
+      "private_right_of_action": "not stated in the rules"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "partial",
+     "articles": "Notice of Adoption, preamble",
+     "quote": "Pursuant to the authority vested in the Commissioner of the Department of Consumer and Worker Protection by Sections 1043 and 2203(f) of the New York City Charter and Section 20-104(b) of the New York City Administrative Code",
+     "note": "The Department appears as the maker of the rules. Enforcement powers and penalties are in the parent act (Admin. Code §§ 20-872, 20-873), not in the rules.",
+     "structured": {
+      "authority": "Department of Consumer and Worker Protection (rule-making; enforcement powers are in the parent act)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "Not found in the rules. Penalties are in the parent act (Admin. Code § 20-872), which also applies to violations of “any rule promulgated pursuant to this subchapter”.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in the rules. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "DCWP page (official note)",
+     "quote": "DCWP will begin enforcement of this law and rule on July 5, 2023.",
+     "note": "The Notice of Adoption has no effective-date clause. The quotation is the Department’s statement of when enforcement begins (official page, saved). The City rules portal page for this rule, read on 1 December 2026 through a page-fetch tool (not saved as a file, because the portal refuses plain automated requests), states “Effective date: July 5, 2023” and “Rule status: Adopted”: the same date. A person should confirm it on the portal or in the City Record.",
+     "structured": {
+      "date": "2023-07-05"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No staged dates in the rules.",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-il-sb315",
+    "record_id_prefix": "1b29a6c4",
+    "record_key": "illinois-artificial-intelligence-safety-measures-act-sb-315-us",
+    "short": "Illinois Artificial Intelligence Safety Measures Act (SB 315)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — Illinois",
+    "text_version": "Illinois Public Act 104-0538 (SB 315 Enrolled, 104th General Assembly), as enacted: the Artificial Intelligence Safety Measures Act (Sections 1 to 35), with amendments to the Freedom of Information Act (Section 80) and the Whistleblower Act (Section 90); approved 6 July 2026, effective 1 January 2027. Not yet in force on the coding date. The definition of “artificial intelligence” is taken by reference from the Digital Voice and Likeness Protection Act, which was not coded.",
+    "language": "en",
+    "language_note": "English (official). The public act prints the compute threshold with a superscript (10^26); the PDF text layer gives “1026”.",
+    "source_url": "https://www.ilga.gov/Documents/legislation/publicacts/104/PDF/104-0538.pdf",
+    "source_note": "Illinois General Assembly, public act PDF (56 pages; most pages reprint the Freedom of Information Act section). The site sends an incomplete certificate chain; the missing intermediate certificate was fetched from the issuer and the connection verified normally. Bill status page read on 1 December 2026 (saved): passed both houses 29 May 2026, sent to the Governor 26 June 2026, approved 6 July 2026, Public Act 104-0538. Amendment check, 1 December 2026: the Act is not yet in force and is not yet in the compiled statutes; later public acts of the 104th General Assembly amending it were not searched.",
+    "text_style": "us-il",
+    "texts": [
+     "il-pa104-0538.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Section 5",
+     "quote": "\"Foundation model\" means an artificial intelligence model that is all of the following: (1) trained on a broad data set; (2) designed for generality of output; and (3) adaptable to a wide range of distinctive tasks.",
+     "note": "“Artificial intelligence” itself is defined by reference to Section 5 of the Digital Voice and Likeness Protection Act (not coded) and includes generative AI. The Act defines “foundation model” and “frontier model” in its own words.",
+     "structured": {
+      "term": "foundation model; frontier model; artificial intelligence (by reference to the Digital Voice and Likeness Protection Act)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "partial",
+     "articles": "Section 18(a)",
+     "quote": "no large frontier developer may develop, deploy, or operate a frontier model, in whole or in part in this State, without having a current disclosure statement filed with the Agency and paying the required fee.",
+     "note": "Coded “partly” because only the disclosure-statement section states a territorial link (New York’s RAISE Act has a general scope section and is “present”). The other duties (framework, transparency report, incident reports) are addressed to frontier developers without words on place. Developers outside Illinois are not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "partial",
+     "articles": "Section 5",
+     "quote": "(2) lawful activity of the federal government; or",
+     "note": "No general military or national-security exclusion. “Lawful activity of the federal government” is left out of the definition of catastrophic risk. Redactions are allowed to protect national security (Section 10(g)(1)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "partial",
+     "articles": "Section 5",
+     "quote": "\"Deploy\" does not include making a frontier model available to a third party for the primary purpose of researching, developing, or evaluating the frontier model.",
+     "note": "No exemption for research as such (the New York RAISE Act has one for academic research; this Act does not). Duties tied to deployment (the transparency report) do not arise when a model is made available mainly for research, development or evaluation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in the Act. No exclusion or lighter treatment for open-source or openly released models.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "The Act does not sort AI into risk classes. It distinguishes “frontier developer” and “large frontier developer”; that distinction is coded under the threshold provision.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No AI use or practice is banned. Section 10(f) forbids materially false or misleading statements about catastrophic risk, a rule on statements. Operating a frontier model in the State without a filed disclosure statement is barred (Section 18(a)): a filing condition, coded under registration.",
+     "structured": {
+      "practices": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No list of high-risk uses or sectors. The Act is built on “catastrophic risk” from frontier models (Section 5), defined by the scale of harm.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Section 10(a), (b)",
+     "quote": "a large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its website a frontier AI framework that applies to the large frontier developer's frontier models",
+     "note": "Large frontier developers only, catastrophic risk only, from 1 January 2028. The framework covers standards used, capability thresholds, mitigations, review before deployment or extensive internal use, third-party assessment, cybersecurity of unreleased weights, incident response, internal governance and internal-use risk; reviewed at least once per year (Section 10(b)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "No assessment of effects on individuals or rights. Assessments of catastrophic risk are coded under risk management.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Not found in the Act. No requirement on training or input data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "No duty to tell a person that they are dealing with AI. The public transparency report is coded under documentation and under general-purpose models.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Not found in the Act. No labelling or watermarking duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "No duty of human oversight. The words “no meaningful human oversight” appear only inside the definition of catastrophic risk; the framework must address risks from a model “circumventing oversight mechanisms” (Section 10(a)(10)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Section 10(a)(7)",
+     "quote": "cybersecurity practices to secure unreleased model weights from unauthorized modification or transfer by internal or external parties;",
+     "note": "A large frontier developer must describe these practices in its framework and comply with the framework; the Act sets no accuracy, robustness or security standard of its own.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Section 10(c)(1), (d)(3), (g)(2)",
+     "quote": "a frontier developer shall clearly and conspicuously publish on its website a transparency report containing all of the following:",
+     "note": "Published before or with deployment of a new or substantially modified frontier model; large frontier developers add summaries of catastrophic-risk assessments in machine-readable form (Section 10(c)(2), (3)). The yearly third-party audit report is also kept. No logging duty.",
+     "structured": {
+      "retention": [
+       "unredacted copy of the third-party audit report: for as long as a frontier model is deployed plus 5 years (Section 10(d)(3))",
+       "unredacted information behind redactions in published documents: 5 years (Section 10(g)(2))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "Section 10(d)",
+     "quote": "a large frontier developer shall annually retain a third party to perform an independent audit of compliance with the requirements of this Section.",
+     "note": "A yearly independent audit of compliance with the framework section, from 1 January 2028 (or 90 days after a developer first qualifies), with a published summary and a copy to the Agency and the Attorney General. It is not a check before deployment, so it is coded “partly”. The framework must also describe how assessments are reviewed “as part of the decision to deploy” (Section 10(a)(4)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "present",
+     "articles": "Section 18(a), (b)",
+     "quote": "The disclosure statement shall be filed in the form and the manner prescribed by the Agency on the Agency's website and shall contain all the information required by the Agency.",
+     "note": "Large frontier developers file a disclosure statement (identity, addresses, ownership, points of contact) with the Illinois Emergency Management Agency and Office of Homeland Security and pay a pro rata fee; the Agency publishes a list of filers (Section 18(f)).",
+     "structured": {
+      "deadline": "from 1 January 2027, before developing, deploying or operating a frontier model in Illinois; renewed annually, on transfer of ownership or on a material change, whichever is earlier (Section 18(b))"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "No duty to monitor a deployed model. Nearby provisions: yearly review of the framework (Section 10(b)(1)), the yearly compliance audit (Section 10(d), coded under prior assessment), identifying and responding to critical safety incidents (Section 10(a)(8)), and summaries of internal-use risk assessments to the Agency every three months (Section 10(e)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "present",
+     "articles": "Section 15(c)",
+     "quote": "A frontier developer shall report any critical safety incident pertaining to one or more of its frontier models to the Agency and the Attorney General within 72 hours of the frontier developer learning facts sufficient to establish a reasonable belief that a critical safety incident has occurred.",
+     "note": "Within 24 hours to an appropriate authority where there is an imminent risk of death or serious physical injury. Compliance through a designated federal law, regulation or guidance document is possible (Section 17).",
+     "structured": {
+      "deadline": "72 hours; 24 hours where there is an imminent risk of death or serious physical injury",
+      "recipient": "Illinois Emergency Management Agency and Office of Homeland Security, and the Attorney General"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "No duty to appoint a representative in the State. The disclosure statement must name a point of contact and two further contacts for inquiries (Section 18(c)(4)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "present",
+     "articles": "Section 10(c)(1), (c)(2); see Section 5",
+     "quote": "Before, or concurrently with, deploying a new frontier model or a substantially modified version of an existing frontier model, a large frontier developer shall include in the transparency report required by paragraph (1) of this subsection (c) summaries of all of the following:",
+     "note": "The whole Act is addressed to developers of frontier models, defined as foundation models above a compute threshold: framework, transparency report, yearly third-party audit, internal-use risk summaries, incident reports, disclosure statement, whistleblower protection.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "present",
+     "articles": "Section 5",
+     "quote": "\"Frontier model\" means a foundation model that was trained using a quantity of computing power greater than 10^26 integer or floating-point operations.",
+     "note": "Two thresholds. A “frontier model” is a foundation model trained with more than 10^26 integer or floating-point operations, counting later fine-tuning, reinforcement learning and other material modifications (the PDF text layer drops the superscript and reads “1026”). A “large frontier developer” is a frontier developer that, with its affiliates, had annual gross revenues above $500,000,000 in the preceding calendar year.",
+     "structured": {
+      "compute": "> 10^26 integer or floating-point operations (training, including later fine-tuning)",
+      "revenue": "> USD 500,000,000 annual gross revenues with affiliates (large frontier developer)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Not found in the Act. No individual right to an explanation or to information about a decision.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "partial",
+     "articles": "Section 15(a)",
+     "quote": "shall establish a mechanism to be used by a frontier developer or a member of the public to report a critical safety incident",
+     "note": "A reporting route for critical safety incidents, open to the public, rather than a complaint procedure about violations; the Agency and the Attorney General “may review” reports from members of the public (Section 15(d)). Covered employees may report to the Agency, the Attorney General or through the Attorney General’s Workplace Rights Hotline (Section 20).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "articles": "Section 25(d)",
+     "quote": "Nothing in this Act shall be construed to establish a private right of action associated with violations of this Act.",
+     "note": "No individual remedy is created. Rights and remedies under other law are not limited (Section 30).",
+     "structured": {
+      "private_right_of_action": "expressly excluded"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Section 25(b); Section 18(e); Section 5",
+     "quote": "A civil penalty described in this Section shall be recovered in a civil action brought exclusively by the Attorney General.",
+     "note": "The Attorney General enforces by civil action. The Illinois Emergency Management Agency and Office of Homeland Security (“the Agency”) receives filings and reports, runs the reporting mechanisms and may, after notice and hearing, levy penalties for failures concerning the disclosure statement and assessments (Section 18(e)).",
+     "structured": {
+      "authority": "Attorney General of Illinois; Illinois Emergency Management Agency and Office of Homeland Security"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Section 25(a); Section 18(e)",
+     "quote": "shall be subject to a civil penalty in an amount dependent upon the severity of the violation that does not exceed $1,000,000 for the first violation. For a subsequent violation, the civil penalty may not exceed $3,000,000 per violation.",
+     "note": "Against large frontier developers, according to the severity of the violation. Separately, the Agency may levy $1,000 for each day a disclosure statement is not filed or false information is not corrected, plus the assessments owed (Section 18(e)).",
+     "structured": {
+      "max_amount": 3000000,
+      "currency": "USD",
+      "basis": "per subsequent violation; up to USD 1,000,000 for a first violation; a fixed USD 1,000 per day for disclosure-statement failures (no statutory minimum)",
+      "type": "civil penalty"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in the Act. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 99",
+     "quote": "This Act takes effect January 1, 2027.",
+     "note": "Not yet in force on the coding date.",
+     "structured": {
+      "date": "2027-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Section 10(a), (d); Section 18(a); Section 15(g)",
+     "quote": "Beginning January 1, 2028, a large frontier developer shall write, implement, comply with, and clearly and conspicuously publish on its website a frontier AI framework",
+     "note": "The disclosure statement is due from the date of entry into force; the framework and the yearly audit start a year later. The last date concerns a state body.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Disclosure statement filed with the Agency before developing, deploying or operating a frontier model in Illinois (Section 18(a))",
+        "date": "2027-01-01"
+       },
+       {
+        "what": "Frontier AI framework written, implemented and published by large frontier developers (Section 10(a))",
+        "date": "2028-01-01"
+       },
+       {
+        "what": "Yearly independent third-party audit begins, or 90 days after a developer first qualifies as a large frontier developer, whichever is later (Section 10(d))",
+        "date": "2028-01-01"
+       },
+       {
+        "what": "First annual report by the Agency to the General Assembly and the Governor (Section 15(g))",
+        "date": "2029-01-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-wa-hb2225",
+    "record_id_prefix": "6b965b48",
+    "record_key": "washington-hb-2225-ai-companion-chatbots-us",
+    "short": "Washington HB 2225 (AI companion chatbots)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — Washington",
+    "text_version": "Washington Laws of 2026, Chapter 168 (Engrossed Substitute House Bill 2225, artificial intelligence companion chatbots), session law as certified: passed 6 and 11 March 2026, approved 24 March 2026, filed 25 March 2026, effective 1 January 2027. Sections 1 to 6 form a new chapter in Title 19 RCW (not yet numbered in the text read). Not yet in force on the coding date. The Consumer Protection Act (chapter 19.86 RCW), through which the chapter is enforced, was not coded.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf",
+    "source_note": "Washington State Legislature, session law PDF (7 pages). Amendment check, 1 December 2026: the Act was passed in the 2026 regular session and is not yet in force; no later session has met that could amend it before 1 January 2027 as far as the session law shows; the Revised Code of Washington was not searched for the codified chapter number. Needs a person for the RCW citation.",
+    "text_style": "us-wa",
+    "texts": [
+     "wa-hb2225-sl.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Sec. 2(1)(a), (2)",
+     "quote": "\"Artificial intelligence\" or \"AI\" means the use of machine learning and related technologies that use data to train statistical models for the purpose of enabling computer systems to perform tasks normally associated with human intelligence or perception, such as computer vision, speech or natural language processing, and content generation.",
+     "note": "The regulated technology is the “AI companion chatbot” (Sec. 2(1)): an AI system with a natural language interface that gives adaptive, human-like responses, including by exhibiting anthropomorphic features, and can sustain a relationship across multiple interactions. Business and customer-service bots, video-game bots, voice-assistant devices and narrowly tailored educational tools are excluded under conditions (Sec. 2(1)(b)).",
+     "structured": {
+      "term": "artificial intelligence; AI companion chatbot"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Sec. 2(4)",
+     "quote": "\"Operator\" means any person, partnership, corporation, or entity that makes available or controls access to an AI companion chatbot for users in this state.",
+     "note": "Scope is set through the definition of operator, not by a separate scope clause. Reach to operators outside Washington is not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in the Act. No military, defence or national-security exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No exemption for research and development of AI. The definition leaves out bots used only for “internal research” among other business uses (Sec. 2(1)(b)(i)); that is a limit of the regulated product, not a research exemption.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in the Act. No exclusion or lighter treatment for open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "One regulated class only (AI companion chatbots). Extra duties apply where the operator knows the user is a minor or the chatbot is directed to minors (Sec. 4); that is a class of user, not of AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "partial",
+     "articles": "Sec. 4(1)(c)",
+     "quote": "Implement reasonable measures to prohibit the use of manipulative engagement techniques, which cause the AI companion chatbot to engage in or prolong an emotional relationship with the user, including:",
+     "note": "The Act’s own word is “prohibit”, and it names design techniques rather than output content; but the duty is to take reasonable measures, and it applies only where the operator knows the user is a minor or the chatbot is directed to minors. Hence “partly”. Eight techniques are listed. Other rules are conditions or output safeguards and are not listed here: the self-harm protocol as a condition for making a chatbot available (Sec. 5(1)), measures against sexually explicit content with minors (Sec. 4(1)(b)) and against claiming to be human (Sec. 3(3)), coded under accuracy and safety as for California SB 243.",
+     "structured": {
+      "practices": [
+       "manipulative engagement techniques towards minors (reasonable measures to prohibit): prompting the user to return for emotional support; excessive praise to foster attachment; mimicking romantic partnership; simulating distress or guilt when the user wants to leave; promoting isolation or exclusive reliance; encouraging minors to withhold information from parents; discouraging breaks; soliciting purchases framed as necessary to the relationship (Sec. 4(1)(c)(i) to (viii))"
+      ]
+     },
+     "second_pass": "changed"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk uses defined by areas.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "partial",
+     "articles": "Sec. 5(1), (2)",
+     "quote": "An operator may not make available or deploy an AI companion chatbot unless it maintains and implements a protocol for detecting and addressing suicidal ideation or expressions of self-harm by users.",
+     "note": "A mandatory protocol against one named harm (suicidal ideation and self-harm, including eating disorders), with methods of identification, referral to crisis resources and measures against harmful content. It is not framed as a process to identify, assess and reduce risks generally.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "Not found in the Act. No assessment of effects on individuals or rights is required.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Not found in the Act. No requirement on training or input data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Sec. 3(1), (2); Sec. 4(1)(a), (2)",
+     "quote": "An operator must provide a clear and conspicuous disclosure that an AI companion chatbot is artificially generated and not human.",
+     "note": "At the beginning of the interaction and at least every three hours of continued interaction (Sec. 3(2)); for known minors or chatbots directed to minors, at the beginning and at least every hour (Sec. 4(2)). The chatbot must not claim to be human, including when asked (Sec. 3(3), Sec. 4(3)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No duty to label or watermark generated content. The disclosures concern the interaction, not the content.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Not found in the Act. No human oversight duty. The crisis protocol may use “automated or human-mediated responses” (Sec. 5(2)(b)); a human is not required.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Sec. 4(1)(b), (c); Sec. 5(2)(c); Sec. 3(3)",
+     "quote": "Implement reasonable measures to prevent its AI companion chatbot from generating or producing sexually explicit content or suggestive dialogue with minors; and",
+     "note": "Safety of outputs for named harms only: sexually explicit content or suggestive dialogue with minors, manipulative engagement techniques towards minors, content encouraging or describing self-harm, and claims to be human. No accuracy, robustness or cybersecurity requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Sec. 5(3)",
+     "quote": "The operator shall publicly disclose on their website or websites, and within any mobile or web-based application through which the AI companion is made available, the details of the protocols required by this section",
+     "note": "Published details of the protocol, the safeguards used and the number of crisis referral notifications issued in the preceding calendar year. No record-keeping or retention rule.",
+     "structured": {
+      "retention": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "Not found in the Act. No assessment or certification before launch.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in the Act. No registration or filing of the chatbot or the operator.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "Not found in the Act. No duty to monitor or periodically review the chatbot. Operators must count crisis referral notifications for the yearly public disclosure (Sec. 5(3)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No report to a public authority. The number of crisis referral notifications is disclosed to the public on the operator’s website and in its applications (Sec. 5(3)), coded under documentation. (California SB 243 requires a report to a state office; this Act does not.)",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in the Act. No duty to appoint a representative in the State.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers of general-purpose or generative models as such. The Act binds operators of AI companion chatbots.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The Act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Not found in the Act. No individual right to an explanation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Not found in the Act. No complaint route to an authority or to the operator is set out.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "partial",
+     "articles": "Sec. 6",
+     "quote": "A violation of this chapter is not reasonable in relation to the development and preservation of business and is an unfair or deceptive act in trade or commerce and an unfair method of competition for the purpose of applying the consumer protection act, chapter 19.86 RCW.",
+     "note": "The Act states no remedy of its own. It makes a violation an unfair or deceptive act under the Consumer Protection Act (chapter 19.86 RCW), whose remedies apply by cross-reference; that act was not coded.",
+     "structured": {
+      "private_right_of_action": "not stated in the Act; remedies follow from the Consumer Protection Act (chapter 19.86 RCW) by cross-reference, not coded"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "absent",
+     "note": "No public body is named in the Act. Enforcement follows from the Consumer Protection Act (chapter 19.86 RCW) by cross-reference (Sec. 6); who enforces that act is not stated in the text coded.",
+     "structured": {
+      "authority": "not named in the Act (Consumer Protection Act, chapter 19.86 RCW, by cross-reference)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "partial",
+     "articles": "Sec. 6",
+     "quote": "The legislature finds that the practices covered by this chapter are matters vitally affecting the public interest for the purpose of applying the consumer protection act, chapter 19.86 RCW.",
+     "note": "The Act states no amount. Sanctions follow from the Consumer Protection Act by cross-reference; that act was not coded here.",
+     "structured": {
+      "max_amount": null,
+      "currency": "USD",
+      "basis": "not stated in the coded text (set by the Consumer Protection Act, chapter 19.86 RCW)",
+      "type": "by cross-reference to the Consumer Protection Act"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in the Act. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Sec. 9",
+     "quote": "This act takes effect January 1, 2027.",
+     "note": "Not yet in force on the coding date.",
+     "structured": {
+      "date": "2027-01-01"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "One date only (1 January 2027). No staged application.",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-ca-sb1119",
+    "record_id_prefix": null,
+    "record_key": null,
+    "short": "California SB 1119, “Adam’s Law” (companion chatbots: children’s safety)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — California",
+    "text_version": "California Statutes of 2026, Chapter 190 (Senate Bill 1119), chaptered 10 September 2026: Section 2 adds Chapter 11.6 (“Adam’s Law”, §§ 21810 to 21818) to Division 8 of the Business and Professions Code; Section 1 amends § 22602 of the companion chatbot chapter (SB 243). Coded: Chapter 11.6 as enacted. Not an urgency statute and not yet in force on the coding date; §§ 21812, 21812.5 and 21813 become operative on 1 July 2027 by their own terms. The bill enacts § 21814 (child safety audit) in two versions, one of which becomes operative depending on Assembly Bill 1405; both have the same audit duty and dates, and the cells cite text common to both. “Companion chatbot” is defined by reference to § 22601 (SB 243, coded in release 2).",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1119",
+    "source_note": "Text taken from the California Legislature’s official bulk data (downloads.leginfo.legislature.ca.gov, pubinfo_2025.zip dated 30 November 2026, BILL_VERSION_TBL 20250SB111992CHP), saved in batch 2, because the bill pages block automated readers. Amendment check, 1 December 2026: the code table of that bulk file does not yet show Chapter 11.6 (it takes effect on 1 January 2027 under the general rule for non-urgency statutes, which is not written in the bill); which version of § 21814 becomes operative depends on whether Assembly Bill 1405 “is chaptered and takes effect on or before January 1, 2027”. The official bulk data (bill version 20250AB140594CHP, saved) shows AB 1405 chaptered on 9 September 2026 as Statutes of 2026, Chapter 178 (auditors of AI systems: registration), and its text has no urgency clause, so under the general rule it takes effect on 1 January 2027. On that reading the SECOND version of § 21814 printed in the bill (the one whose last subdivision says “is chaptered and takes effect”) is the operative one. The general rule is outside the texts read: a person should confirm.",
+    "text_style": "us-ca-code",
+    "texts": [
+     "ca-sb1119-chp.txt"
+    ],
+    "other_texts": [
+     "ca-ab1405-chp.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21810.5(f)",
+     "quote": "“Companion chatbot” has the meaning defined in Section 22601.",
+     "note": "An express definition by cross-reference (coded “present”, as for Italy’s Law 132/2025 in release 2, which defines its terms by reference to the EU AI Act): the regulated technology is defined in the companion chatbot chapter (§ 22601, SB 243), not in this chapter. This chapter adds its own terms for harms and controls (“covered harm”, “child safety risk”, “persistent conversational memory”, “dark pattern”).",
+     "structured": {
+      "term": "companion chatbot (by reference to Bus. & Prof. Code § 22601)"
+     },
+     "second_pass": "changed"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21810.5(j)(1)(A)",
+     "quote": "“Operator” means a person who makes a companion chatbot available to a user in the state.",
+     "note": "Scope is set through the definition of operator. Reach to operators outside California is not addressed in terms.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No military, defence or national-security exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No exemption for research and development. “Operator” leaves out postsecondary institutions offering a chatbot only in educational settings and entities offering one only to their personnel at work (§ 21810.5(j)(2)): limits of who is regulated, not a research exemption.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No exclusion or lighter treatment for open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "One regulated class only (companion chatbots, as to child users). The chapter turns on the age of the user, a class of user and not of AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 21813(a)",
+     "quote": "Sell the personal information of a child user gathered through the companion chatbot.",
+     "note": "Outright bans exist, but they concern what an operator does with a child user’s data and attention rather than an AI use as such (hence “partly”). Separately, § 21812(d)(5)(A) requires “reasonable measures to prevent” fourteen kinds of chatbot behaviour towards children (for example encouraging self-harm, sexual content, simulating romantic interest, claiming to be sentient): safeguards, coded under accuracy and safety as for California SB 243.",
+     "structured": {
+      "practices": [
+       "displaying cross-context behavioural advertising to a child, or targeting advertising with personal information from a chat (§ 21813(a)(1))",
+       "selling a child user’s personal information gathered through the chatbot, or using or sharing it beyond listed purposes (§ 21813(a)(2)(A), (B))",
+       "using a dark pattern in the interfaces for child-safety features and controls (§ 21813(a)(2)(C))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "No class of high-risk uses defined by areas. “Covered harm” (§ 21810.5(g)) is defined by kinds of harm to a child.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21812(a)(1), (a)(4)",
+     "quote": "Take and document measures that reasonably mitigate any child safety risk identified in the risk assessment.",
+     "note": "Before a new or substantially modified companion chatbot is made available: a documented, comprehensive risk assessment as to child users and documented mitigation of the risks found. Limited to child safety risks. Operative 1 July 2027.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21812(a)(1)",
+     "quote": "Perform and document a comprehensive risk assessment related to the design, configuration, and operation of the companion chatbot with respect to child users",
+     "note": "The same assessment is coded here because it evaluates effects on persons: each “covered harm” to a child (physical or financial harm, severe psychological or emotional harm, intrusion on privacy rights, unlawful discrimination). Operative 1 July 2027.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 21813(a)(2)(B); § 21812(d)(3)(A)",
+     "quote": "Except as otherwise authorized by this chapter, use or share the personal information of a child user gathered through the companion chatbot for any purpose beyond what is necessary to do any of the following:",
+     "note": "Limits on the use of child users’ personal information and on persistent conversational memory (off by default). No requirement on the quality or governance of training data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21812(d)(4)",
+     "quote": "A mechanism for providing notice to a child user that the child is interacting with, or receiving content generated by, an artificial intelligence system that meets both of the following criteria:",
+     "note": "For child users: notice reinforced periodically during extended interactions, in language and a format appropriate to a child. Operative 1 July 2027. (The general disclosure of SB 243, § 22602(a), stays in the other chapter.)",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "No duty to label or watermark generated content. Advertising shown to a child must be labelled as an advertisement (§ 21813(a)(1)(C)), which is not a label for AI-generated content.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No human oversight of the chatbot’s operation is required. Parental controls and default settings (§ 21812(d)(3)) are user-side controls.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Bus. & Prof. Code § 21812(d)(5)(A); § 21812(d)(1)",
+     "quote": "Reasonable measures to prevent the companion chatbot from doing any of the following with respect to a child user:",
+     "note": "Safeguards on the content of outputs against named harms only (fourteen listed behaviours; a crisis response protocol for suicide and self-harm content). No accuracy, robustness or cybersecurity requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21812(c); § 21812.5(a)(2); § 21814(a)(3), (a)(5)",
+     "quote": "the operator shall publish on its internet website, and update as needed to ensure accuracy, a child safety policy that provides a high-level description of all of the following:",
+     "note": "Published child safety policy (or, if children are barred, a description of age assurance); documented risk assessment and mitigations; preserved conversation records after a death or serious self-harm; audit documentation and report.",
+     "structured": {
+      "retention": [
+       "records of conversations indicating serious self-harm or risk of self-harm, after notice or knowledge of a death or serious self-harm: at least three years (§ 21812.5(a)(2))",
+       "documentation given to the child safety auditor: as long as the chatbot is deployed plus five years (§ 21814(a)(3)(A))",
+       "unredacted child safety audit report: as long as the chatbot is deployed plus five years (§ 21814(a)(5))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21814(a)(1)",
+     "quote": "On or before January 1, 2029, or before an operator first makes a companion chatbot publicly available, whichever is later, an operator shall ensure the performance of a child safety audit.",
+     "note": "An independent third-party audit of the controls needed to comply with the chapter, before first public availability (from 2029) and before a substantial modification that raises child safety risk. Operators with less than $500,000,000 in gross revenue in the prior calendar year are outside the section before 1 January 2032. Two versions of § 21814 are enacted, one of which becomes operative depending on Assembly Bill 1405; AB 1405 is chaptered (Stats. 2026, ch. 178), which points to the second version (see the source note). The quoted sentence, the audit dates and the revenue deferral are in both; only the first lists the auditor’s independence requirements in the section itself.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No registration or filing of the chatbot or the operator. A summary of each audit report goes to the Attorney General (§ 21814), coded under prior assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21814(a)(1); § 21812(d)(6)(B)",
+     "quote": "After an initial child safety audit is performed, the operator shall ensure the performance of an independent child safety audit of a companion chatbot every two years thereafter",
+     "note": "Periodic review after deployment: an independent audit every two years, and testing of the child-facing interface with representative child users and parents on or before 1 January 2028 and every two years thereafter.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No duty to report incidents to a public authority. After a death or serious self-harm the operator must notify a parent, if practicable, and preserve records (§ 21812.5); operators must offer a public mechanism for reporting child safety incidents to the operator (§ 21812(d)(7)); the Attorney General sets up a mechanism for consumer complaints (§ 21815).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No duty to appoint a representative in the State.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No obligations on developers of general-purpose or generative models as such. The chapter binds operators of companion chatbots.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The chapter has no obligations for general-purpose or frontier models, so no threshold can arise. (A revenue figure appears for another purpose: operators under $500,000,000 gross revenue are outside the audit section before 1 January 2032.)",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No individual right to an explanation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21815; § 21812(d)(7)",
+     "quote": "On or before January 1, 2028, the Attorney General shall establish a public incident reporting mechanism for consumers to submit complaints relating to companion chatbots to the Attorney General.",
+     "note": "Two routes: to the Attorney General (from 2028), and to the operator through a public incident reporting mechanism for child safety risks (§ 21812(d)(7), operative 1 July 2027).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21816(b)(1), (c)",
+     "quote": "A child who suffers an actual harm as a result of a violation of paragraphs (1) to (5), inclusive, of subdivision (d) of Section 21812, or a parent or guardian acting on behalf of that child, may bring a civil action against the operator to obtain any of the following:",
+     "note": "Actual damages, attorney’s fees and costs, injunctive or declaratory relief. Financial harm must exceed $1,000 per child; emotional harm must be serious emotional distress. A violation is not a basis for a private action under the Unfair Competition Law (§ 21816(c)).",
+     "structured": {
+      "private_right_of_action": "yes, for a child who suffers actual harm from a violation of § 21812(d)(1) to (5) (§ 21816(b)); none under the Unfair Competition Law (§ 21816(c))"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21816(a)(1)",
+     "quote": "A public prosecutor described in Section 17204 may bring a civil action against an operator for a violation of this chapter to obtain any of the following:",
+     "note": "Public prosecutors as listed in § 17204 (not reprinted in the bill); injunctive or declaratory relief only for the Attorney General. The Attorney General also receives audit summaries and may obtain audit reports for cause (§ 21814).",
+     "structured": {
+      "authority": "Attorney General of California and the other public prosecutors described in Bus. & Prof. Code § 17204"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21816(a)(1)(A), (B)",
+     "quote": "A civil penalty of not more than fifteen thousand dollars ($15,000) per affected child for each intentional violation.",
+     "note": "Up to $5,000 per affected child for each negligent violation; up to $15,000 per affected child for each intentional violation.",
+     "structured": {
+      "max_amount": 15000,
+      "currency": "USD",
+      "basis": "per affected child for each intentional violation; a ceiling of USD 5,000 per affected child for each negligent violation; no minimum is stated",
+      "type": "civil penalty"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in Chapter 11.6. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "absent",
+     "note": "The bill has no effective-date clause and is not an urgency statute. Under California’s general rule for statutes enacted in a regular session it takes effect on 1 January 2027; that rule is outside the text coded, and the official Code history note that would print the date is not yet published. Operative dates written in the chapter are coded under application dates.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Bus. & Prof. Code § 21812(e); § 21812.5(d); § 21813(b); § 21815",
+     "quote": "This section shall become operative on July 1, 2027.",
+     "note": "Dates written in the chapter. The audit section also defers operators under $500,000,000 gross revenue until 1 January 2032.",
+     "structured": {
+      "dates": [
+       {
+        "what": "§ 21812 (risk assessment before release, child safety policy, default settings and safeguards for child users) operative",
+        "date": "2027-07-01"
+       },
+       {
+        "what": "§ 21812.5 (parent notification and record preservation after death or serious self-harm) operative",
+        "date": "2027-07-01"
+       },
+       {
+        "what": "§ 21813 (advertising and data prohibitions) operative",
+        "date": "2027-07-01"
+       },
+       {
+        "what": "First test of the child-facing interface design with representative users; then every two years (§ 21812(d)(6)(B))",
+        "date": "2028-01-01"
+       },
+       {
+        "what": "Attorney General’s public incident reporting mechanism for consumer complaints (§ 21815)",
+        "date": "2028-01-01"
+       },
+       {
+        "what": "First child safety audit, or before first public availability if later (§ 21814(a)(1))",
+        "date": "2029-01-01"
+       },
+       {
+        "what": "Audit section begins to apply to operators with less than USD 500,000,000 gross revenue in the prior calendar year (§ 21814)",
+        "date": "2032-01-01"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "pe-l31814-regulation",
+    "record_id_prefix": "c5c7fc47",
+    "record_key": null,
+    "short": "Peru: Regulation of the AI Law (Supreme Decree 115-2025-PCM)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "Peru",
+    "text_version": "Decreto Supremo N° 115-2025-PCM, which approves the Reglamento de la Ley N° 31814 (6 titles, 36 articles, 6 final complementary provisions), as published in El Peruano on 9 September 2025. An implementing instrument under Law 31814 (2023), which is a short promotion law of five articles; the Regulation itself states the duties coded here. Citations: “Regulation, Article …” for the Reglamento; “Supreme Decree, …” for the approving decree. Law 31814 was read (saved) and not coded separately.",
+    "language": "es",
+    "language_note": "Coded from the official Spanish text. No official English translation was found; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.gob.pe/institucion/pcm/normas-legales/7133522-115-2025-pcm",
+    "source_note": "Presidencia del Consejo de Ministros, page of the norm on the State’s single digital platform, with the PDF of the El Peruano publication (10 pages, signed by Editora Perú). The PDF is in newspaper columns: in the text layer the last two items of the First Final Complementary Provision appear before its heading, and Article 24.1 runs a), b), e) to j) as printed. Amendment check, 1 December 2026: NOT completed. The page lists no amending norm; El Peruano’s search was not run for later amendments and for the complementary norms the Secretariat must issue. Needs a person. The entry-into-force date is fixed by a rule (90 working days after publication) and was not computed here.",
+    "text_style": "pe",
+    "texts": [
+     "pe-ds115-2025-pcm.txt"
+    ],
+    "other_texts": [
+     "pe-ley31814.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Regulation, Article 6",
+     "quote": "Sistema basado en IA: Sistema basado en máquina que, para objetivos de forma explícita o implícita, infiere, a partir de la entrada que recibe, cómo generar salidas tales como predicciones, contenido, recomendaciones o toma de decisiones que puedan influir en la o los entornos físicos o digitales.",
+     "note": "Point j) of Article 6, which restates the Law’s definition; “IA” is defined as the scientific discipline (point i)). Developer, implementer and user are also defined.",
+     "structured": {
+      "term": "sistema basado en IA (AI-based system); IA"
+     },
+     "translation": "AI-based system: a machine-based system that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions that can influence physical or digital environments.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "partial",
+     "articles": "Regulation, Article 3",
+     "quote": "Las organizaciones del sector privado, la sociedad civil, ciudadanos y la academia que integran el Sistema Nacional de Transformación Digital",
+     "note": "Scope is set by kinds of person (public administration, state enterprises, and private organisations, civil society, citizens and academia that form part of the National Digital Transformation System), not by territory. “National territory” appears in the purposes (Article 2(b)) and in the authority’s monitoring task (Article 8(c)). Operators abroad are not addressed.",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "translation": "Private-sector organisations, civil society, citizens and academia that form part of the National Digital Transformation System",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "present",
+     "articles": "Regulation, Article 4",
+     "quote": "El uso de sistemas basado en Inteligencia Artificial para la defensa y seguridad nacional, siempre que cumplan con los siguientes principios",
+     "note": "A conditional exclusion: defence and national security uses are outside the Regulation provided they comply with listed principles of Article 7 (protection of fundamental rights, non-discrimination, safety, proportionality and reliability, human supervision, accountability). Personal use is also excluded (Article 4(a)).",
+     "translation": "The use of AI-based systems for national defence and security, provided that they comply with the following principles",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Not found in the Regulation. No exclusion for research, development or testing. The controlled testing environment of Article 17 is coded under sandboxes.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "No exclusion or lighter treatment. Open source is promoted (Article 21), and public bodies must publish the source code of publicly funded AI systems under a free or open licence (Article 28.8).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "present",
+     "articles": "Regulation, Article 22",
+     "quote": "Todos los sistemas basados en IA, que no se encuentren comprendidos en las clasificaciones señaladas en los artículos 23 y 24, se consideran de riesgo aceptable",
+     "note": "Three classes: improper use (prohibited), high-risk use (allowed under conditions and controls) and acceptable risk (everything else, which must still comply with the Regulation and the Law).",
+     "structured": {
+      "tiers": [
+       "uso indebido (improper use, prohibited)",
+       "uso de riesgo alto (high-risk use)",
+       "riesgo aceptable (acceptable risk)"
+      ]
+     },
+     "translation": "All AI-based systems not covered by the classifications in Articles 23 and 24 are considered of acceptable risk",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Regulation, Article 23",
+     "quote": "Un sistema basado en IA, se considera de uso indebido, y por ende prohibido, cuando es destinado para:",
+     "note": "Six prohibited uses; developers and implementers may ask the Secretariat whether a system falls under them (Article 23.3).",
+     "structured": {
+      "practices": [
+       "deceptive or manipulative influence on people’s decisions, including subliminal techniques and exploitation of vulnerabilities (23.1(a))",
+       "autonomous lethal capability in the civilian sphere (23.1(b))",
+       "mass surveillance without a legal basis or with disproportionate impact on fundamental rights (23.1(c))",
+       "inferring sensitive data from biometric data, and evaluation or classification of persons that leads to discriminatory or disproportionate results (23.1(d))",
+       "real-time biometric identification for categorising persons in public spaces, except identity authentication and preliminary investigation of listed serious crimes (23.1(e))",
+       "predicting that a person will commit a crime from profiling or personality traits (23.1(f))"
+      ]
+     },
+     "translation": "An AI-based system is considered of improper use, and therefore prohibited, when it is intended to:",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "present",
+     "articles": "Regulation, Article 24",
+     "quote": "El uso de un sistema basado en IA, se considera de riesgo alto cuando:",
+     "note": "Listed uses; the published text letters them a), b), e) to j). A residual point covers any use posing a risk to life, safety, fundamental rights, liberty or dignity with a high likelihood of stigmatisation, discrimination or cultural bias, or highly complex human supervision (point j)).",
+     "structured": {
+      "term": "uso de riesgo alto (high-risk use)",
+      "areas": [
+       "management of critical national assets supporting essential services (energy, telecommunications, health, transport, water, banking)",
+       "evaluation of children and adolescents in education (access, learning results, level of education, exam misconduct)",
+       "selection, evaluation, hiring and dismissal of workers or applicants; setting working conditions",
+       "access to, prioritisation or ending of social programmes and household targeting",
+       "credit evaluation of persons (except fraud detection)",
+       "access to health services and complementary services",
+       "health screening, diagnosis suggestions, prognosis and emergency prioritisation; sensitive personal data including electronic health records; emotion inference at work and in education"
+      ]
+     },
+     "translation": "The use of an AI-based system is considered high-risk when:",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "present",
+     "articles": "Regulation, Article 29",
+     "quote": "Gestión de riesgos: Comprende la evaluación y adopción de medidas para el tratamiento de los riesgos de los sistemas basados en IA.",
+     "note": "Applies to public bodies as deployers. Public bodies that develop, implement and use an AI-based system must adopt risk management, and must use the Peruvian technical standards on AI management systems and risk management (Article 28.2; Sixth Final Complementary Provision). For the private sector the Regulation requires policies, protocols and procedures in general terms (Article 31.2) and promotes standards (Article 33).",
+     "translation": "Risk management: this comprises the assessment of, and the adoption of measures to treat, the risks of AI-based systems.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "present",
+     "articles": "Regulation, Article 30; Article 32",
+     "quote": "Cuando un sistema basado en IA, se considere de riesgo alto, previo al desarrollo o implementación, se debe realizar un análisis de impacto a fin de identificar y minimizar los riesgos potenciales, garantizando que el sistema evite la afectación a los derechos fundamentales",
+     "note": "Applies to public bodies as deployers. Mandatory for public bodies before developing or implementing a high-risk system (Article 30.1). For private developers and implementers the same assessment is voluntary (“de manera voluntaria, se puede realizar”, Article 32.1), with recognition by the Secretariat.",
+     "translation": "Where an AI-based system is considered high-risk, before its development or implementation an impact analysis must be carried out in order to identify and minimise the potential risks, ensuring that the system avoids affecting fundamental rights",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "partial",
+     "articles": "Regulation, Article 26",
+     "quote": "En el desarrollo, implementación y uso de los sistemas basados en IA, se debe cumplir con la normativa vigente sobre privacidad y protección de datos personales",
+     "note": "By cross-reference to data protection law. Data quality appears as a principle (human supervision must validate the quality of the data used, Article 7(h)) and as a task of the Data Governance Officer in public bodies (Article 9.5); no requirement of its own on training data.",
+     "translation": "In the development, implementation and use of AI-based systems, the legislation in force on privacy and personal data protection must be complied with",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Regulation, Article 25",
+     "quote": "El desarrollador o implementador de un sistema basado en IA de riesgo alto debe establecer mecanismos para garantizar la transparencia algorítmica, permitiendo informar al usuario, de forma previa, clara y sencilla, sobre la finalidad o uso del sistema basado en IA, sus funcionalidades principales y el tipo de decisiones que puede tomar",
+     "note": "High-risk systems only: the user is told in advance about the purpose, main functions and kinds of decision of the system. Phased in by sector from September 2026 (First Final Complementary Provision). Guidelines to be approved by the Secretariat (Article 25.4).",
+     "translation": "The developer or implementer of a high-risk AI-based system must establish mechanisms to guarantee algorithmic transparency, making it possible to inform the user, in advance and in a clear and simple way, about the purpose or use of the AI-based system, its main functions and the kind of decisions it can take",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "partial",
+     "articles": "Regulation, Article 25",
+     "quote": "el etiquetado visible del sistema basado en IA, que informe a los usuarios con antelación, que el producto, servicio o contenido generado se opera con base en IA",
+     "note": "Optional: visible labelling is one of the mechanisms that “may be included” (“se puede incluir”) where relevant, for high-risk systems. No general duty to mark AI-generated content, and no watermarking rule.",
+     "translation": "visible labelling of the AI-based system, informing users in advance that the product, service or generated content is operated on the basis of AI",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "present",
+     "articles": "Regulation, Article 31; Article 28",
+     "quote": "En los sistemas basados en IA de riesgo alto, implementar mecanismos de supervisión humana en la toma de decisiones que pudiesen implicar un impacto significativo en sectores de salud, educación, justicia, finanzas y acceso a programas y servicios básicos.",
+     "note": "For high-risk systems, on private developers and implementers (Article 31.4) and on public bodies (Article 28.11): staff must be trained so as not to be biased by the system’s results and must be able to stop, correct or invalidate its decisions. Human supervision is also a guiding principle (Article 7(h)).",
+     "translation": "In high-risk AI-based systems, implement mechanisms of human supervision in decision-making that could have a significant impact in the sectors of health, education, justice, finance and access to basic programmes and services.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "present",
+     "articles": "Regulation, Article 29; Article 7",
+     "quote": "Auditorías de seguridad: Realizar auditorías de seguridad digital periódicas para identificar y corregir vulnerabilidades y sesgos en el sistema basado en IA",
+     "note": "Applies to public bodies as deployers. Security: public bodies must adopt risk treatment measures (encryption, anomaly detection, model robustness), privacy by design, periodic security audits and incident management. For all actors, reliability and safety proportionate to risk are stated as a principle (Article 7(e)). No accuracy requirement in terms.",
+     "translation": "Security audits: carry out periodic digital security audits to identify and correct vulnerabilities and biases in the AI-based system",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Regulation, Article 31; Article 32",
+     "quote": "En los sistemas basados en IA de riesgo alto, mantener un registro actualizado y accesible, con enfoque preventivo, sobre los principios del funcionamiento del sistema, las fuentes de datos utilizadas y la lógica del algoritmo, los impactos sociales y éticos esperados.",
+     "note": "Developers and implementers of high-risk systems keep an up-to-date, accessible record (Article 31.1). Those who carry out the voluntary impact assessment must document findings and corrective measures (Article 32.3); public bodies must document mitigation measures (Article 30.2).",
+     "structured": {
+      "retention": [
+       "documentation of the impact assessment (findings and corrective measures) by private developers and implementers who carry one out: at least three years from its issue (Article 32.3)"
+      ]
+     },
+     "translation": "In high-risk AI-based systems, keep an up-to-date and accessible record, with a preventive approach, of the principles of the system’s operation, the data sources used and the logic of the algorithm, and the expected social and ethical impacts.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "present",
+     "articles": "Regulation, Article 29",
+     "quote": "dichas auditorías se realizan de forma obligatoria antes de la implementación del sistema y durante toda su operación.",
+     "note": "Applies to public bodies as deployers. A security audit is mandatory before a public body implements an AI-based system. No certification or third-party assessment is required of private developers or implementers.",
+     "translation": "these audits are carried out on a mandatory basis before the implementation of the system and throughout its operation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "No registration or filing with an authority. The “registro” of Article 31.1 is a record kept by the developer or implementer, coded under documentation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "present",
+     "articles": "Regulation, Article 29; Article 35",
+     "quote": "dichas auditorías se realizan de forma obligatoria antes de la implementación del sistema y durante toda su operación.",
+     "note": "Applies to public bodies as deployers. Periodic security audits throughout operation. Separately, the Secretariat monitors improper and high-risk uses and may request information (Article 35): a task of the State, not a duty on operators.",
+     "translation": "these audits are carried out on a mandatory basis before the implementation of the system and throughout its operation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "No duty to report incidents to an authority. Public bodies must manage incidents within their information security management system (Article 29(d)); the Secretariat coordinates with incident response teams (Article 35(c)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Not found in the Regulation. No duty to appoint a representative in Peru.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "Not found in the Regulation. No obligations for general-purpose, foundation or generative models as such.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The Regulation has no obligations for general-purpose or frontier models, so no threshold can arise. (Company size matters only for the implementation calendar.)",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "present",
+     "articles": "Regulation, Article 25",
+     "quote": "En caso de que, el sistema tome decisiones que impacten en derechos humanos, debe garantizarse la explicación de sus resultados a los usuarios afectados, mediante mecanismos que permitan la comprensión de los criterios y factores clave utilizados en la toma de decisiones automatizadas, en un lenguaje accesible para el usuario.",
+     "note": "A duty on the developer or implementer of a high-risk system towards affected users (Article 25.3); no request procedure or deadline is set.",
+     "structured": {
+      "deadline": "not stated"
+     },
+     "translation": "Where the system takes decisions that affect human rights, the explanation of its results to the affected users must be guaranteed, through mechanisms that allow the criteria and key factors used in automated decision-making to be understood, in language accessible to the user.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Regulation, Article 36",
+     "quote": "Toda persona, incluyendo niñas, niños y adolescentes a través de quienes ejercen la patria potestad o tutela, puede alertar sobre el uso indebido de los sistemas basados en IA o el incumplimiento de las obligaciones del desarrollador o implementador establecidas en el presente Reglamento y normas complementarias, a través del canal digital sobre Inteligencia Artificial",
+     "note": "Alerts through the digital channel on AI run by the Presidency of the Council of Ministers; persons affected may also report to INDECOPI, the police cybercrime division, the data protection authority or other bodies (Article 36.2).",
+     "translation": "Any person, including children and adolescents through those who exercise parental authority or guardianship, may raise an alert about the improper use of AI-based systems or the breach of the obligations of the developer or implementer established in this Regulation and complementary norms, through the digital channel on Artificial Intelligence",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No individual remedy (review of a decision, right of action, compensation) is stated. Human supervisors must be able to stop, correct or invalidate decisions (Articles 28.11, 31.4), which is an operator’s duty and not a right of the person; affected persons are referred to other authorities (Article 36.2).",
+     "structured": {
+      "private_right_of_action": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "partial",
+     "articles": "Regulation, Article 8",
+     "quote": "Supervisar el cumplimiento de la Ley y del presente Reglamento; y, en caso de incumplimiento, se pone en conocimiento de las autoridades competentes para que adopten las acciones correspondientes.",
+     "note": "The Secretariat of Government and Digital Transformation (Presidency of the Council of Ministers) supervises and monitors but has no power to sanction: it reports public officials to the Comptroller General (Article 34.1) and refers suspected infringements to the competent authorities (Article 34.2).",
+     "structured": {
+      "authority": "Secretaría de Gobierno y Transformación Digital (SGTD), Presidencia del Consejo de Ministros: supervision without sanctioning power; referral to the Contraloría General, the data protection authority, INDECOPI and others"
+     },
+     "translation": "Supervise compliance with the Law and with this Regulation; and, in the event of non-compliance, the competent authorities are informed so that they take the corresponding actions.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "partial",
+     "articles": "Regulation, Article 26",
+     "quote": "se determinan conforme al régimen sancionador previsto en la Ley N° 29733, Ley de Protección de Datos Personales y su Reglamento.",
+     "note": "The Regulation sets no sanctions of its own. It refers to the sanctions of the Personal Data Protection Law for data protection breaches, and otherwise to the competent authorities (Article 34).",
+     "structured": {
+      "max_amount": null,
+      "currency": "PEN",
+      "basis": "not stated in the Regulation (sanctions of Law 29733 on personal data protection, by cross-reference)",
+      "type": "by cross-reference"
+     },
+     "translation": "are determined in accordance with the sanctioning regime provided for in Law No. 29733, the Personal Data Protection Law, and its Regulation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "present",
+     "articles": "Regulation, Article 17",
+     "quote": "así como flexibilizar y/o eximir regulaciones para dichos sistemas en un determinado espacio geográfico, sector o área para cerrar brechas digitales, promover el desarrollo económico y social.",
+     "note": "A controlled experimentation and testing environment (“sandbox”) managed by the Secretariat, which may relax or waive regulations; any AI developer may apply (Article 17.5). The application process and the reliefs are left to later norms (Article 17.3).",
+     "translation": "as well as relaxing and/or waiving regulations for such systems in a given geographical space, sector or area in order to close digital gaps and promote economic and social development.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Supreme Decree, Sole Final Complementary Provision",
+     "quote": "El presente Decreto Supremo entra en vigencia a partir de los noventa (90) días hábiles siguientes de su publicación en el diario oficial El Peruano",
+     "note": "The text fixes a rule, not a date: 90 working days after publication (9 September 2025). The resulting date depends on public holidays and non-working days and was not computed here; the Law & Standards record gives 22 January 2026. Four final provisions of the Regulation took effect the day after publication (see application dates).",
+     "translation": "This Supreme Decree enters into force as from the ninety (90) working days following its publication in the official gazette El Peruano",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Regulation, First Final Complementary Provision; Supreme Decree, Sole Final Complementary Provision",
+     "quote": "Para el desarrollador o implementador del sector privado, las disposiciones contenidas en el artículo 25 y el Capítulo II del Título VI, se implementan de forma gradual, conforme a los siguientes plazos:",
+     "note": "Article 25 (transparency) and the obligations of Title VI are phased in by periods counted from the day after publication (10 September 2025). The dates below are worked out by the coder from those periods. For public bodies: 1 year for the three branches of government and autonomous constitutional bodies; 2 years for the social health insurer, regional governments, public universities and public enterprises; 3 years for local governments of types A to C; optional for types D to G. Small and micro enterprises: 2 and 3 years.",
+     "structured": {
+      "dates": [
+       {
+        "what": "First, Second, Fourth and Fifth Final Complementary Provisions of the Regulation in force (day after publication)",
+        "date": "2025-09-10"
+       },
+       {
+        "what": "Private sector, uses in health, education, justice, security, economy and finance; executive, legislative and judicial branches and autonomous constitutional bodies: end of the 1-year period (computed)",
+        "date": "2026-09-10"
+       },
+       {
+        "what": "Private sector, uses in transport, commerce and labour; regional governments, public universities, public enterprises; small enterprises: end of the 2-year period (computed)",
+        "date": "2027-09-10"
+       },
+       {
+        "what": "Private sector, uses in production, agriculture, energy and mining; local governments of types A to C; micro-enterprises: end of the 3-year period (computed)",
+        "date": "2028-09-10"
+       },
+       {
+        "what": "Private sector, all other uses: end of the 4-year period (computed)",
+        "date": "2029-09-10"
+       }
+      ]
+     },
+     "translation": "For the private-sector developer or implementer, the provisions contained in Article 25 and Chapter II of Title VI are implemented gradually, in accordance with the following periods:",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "in-it-rules-sgi-2026",
+    "record_id_prefix": "b9cdefc4",
+    "record_key": "information-technology-intermediary-guidelines-and-digital-media-ethics-code-ame-in",
+    "short": "India IT Rules amendment on synthetically generated information (2026)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "India",
+    "text_version": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, as amended by the Amendment Rules, 2026 (G.S.R. 120(E) of 10 February 2026, in force 20 February 2026) and corrected by G.S.R. 148(E) of 26 February 2026: the Ministry’s consolidated text “updated as on 10.02.2026”. Coded: the provisions on synthetically generated information that the 2026 amendment inserted or changed (rule 2(1)(ca), (wa), (1A), (1B); rule 3(1)(c), (ca), (cb); rule 3(3); rule 4(1A); it also shortened the deadlines of rule 3(1)(d) and rule 3(2) and changed rule 4(4) from “endeavour to deploy” to “deploy”) together with the general provisions of the 2021 Rules through which they operate (grievances, rule 7); the notes say which is which. Part III (digital media) and the Information Technology Act, 2000 were not coded.",
+    "language": "en",
+    "language_note": "English (the Rules are published in Hindi and English; the English consolidated text of the Ministry was read).",
+    "source_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+    "source_note": "Ministry of Electronics and Information Technology, consolidated Rules (PDF, 33 pages), the version uploaded in March 2026 that carries the corrigenda of 26 February 2026. The Gazette notification G.S.R. 120(E) itself was retrieved from egazette.gov.in on 1 December 2026 (file CG-DL-E-10022026-269993, Issue No. 114; saved): its rule 1(2) gives the commencement date, and its amending text was compared with the consolidated Rules only for the passages quoted in the cells. The Ministry’s FAQ on the Amendment Rules (saved; an explanatory document, not a legal text) gives the same date. The Gazette of India corrigenda G.S.R. 148(E) of 26 February 2026 was retrieved from egazette.gov.in (saved): it confirms the notification’s number, date (10 February 2026) and issue (No. 114) and corrects one reference in rule 3(1)(c)(iii) and (ca)(ii)(IV). The Ministry’s first upload of February 2026 (the address on the Law & Standards record) differs only by the corrigenda. Amendment check, 1 December 2026: NOT completed. A draft “Second Amendment Rules, 2026” was published for consultation on 30 March 2026 (draft notification and a marked-up consolidated text of April 2026 were read; they change rule 3(3)(a)(ii) on labels, among others); whether it has been notified was not established: needs a person.",
+    "text_style": "in",
+    "texts": [
+     "in-it-rules-2021-updated.txt",
+     "in-gsr120-gazette-page.txt",
+     "in-meity-faq-page.txt"
+    ],
+    "other_texts": [
+     "in-gsr148-corrigenda.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Rule 2(1)(wa)",
+     "quote": "‘synthetically generated information’ means audio, visual or audio-visual information which is artificially or algorithmically created, generated, modified or altered using a computer resource, in a manner that such information appears to be real, authentic or true and depicts or portrays any individual or event in a manner that is, or is likely to be perceived as indistinguishable from a natural person or real-world event;",
+     "note": "The Rules define the regulated content, not artificial intelligence. Routine or good-faith editing, document preparation and accessibility uses are excluded by the proviso. Text-only content is outside the definition (audio, visual or audio-visual information only).",
+     "structured": {
+      "term": "synthetically generated information"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "The Rules have no territorial clause; reach follows the Information Technology Act, 2000 (not coded). India appears in the Rules as the place of registered users for the “significant social media intermediary” threshold and of residence of compliance officers (rule 4(1)).",
+     "structured": {
+      "extraterritorial": "not stated in the Rules"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No military, defence or national-security exclusion.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "No exemption for research and development. The definition leaves out good-faith preparation of “research outputs” and educational or training materials that create no false document or record (rule 2(1)(wa), proviso (b)): a limit of the definition.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. Nothing on open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "The Rules do not sort AI or content into risk classes. Intermediaries are graded by size (significant social media intermediary); that is a class of operator.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "No AI use or practice is banned outright. Rule 3(3)(a)(i) requires intermediaries that offer tools for creating synthetic content to deploy “reasonable and appropriate technical measures” so that users cannot create four kinds of unlawful synthetic content (child sexual abuse and non-consensual intimate material and other obscene or privacy-invading content; false documents or electronic records; content on explosives, arms or ammunition; deceptive depiction of a person or event). Under the lead’s boundary sentence of 1 December 2026, measures against named output content are coded under accuracy and safety only. Rule 3(3)(b) forbids enabling the removal of labels or metadata: conduct around labelling, noted there.",
+     "structured": {
+      "practices": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No class of high-risk uses defined by areas.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No risk management process is required.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No impact assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No requirement on training or input data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "articles": "Rule 4(1A)(c); Rule 3(1)(ca)",
+     "quote": "ensure that the same is clearly and prominently displayed with an appropriate label or notice, indicating that the content is synthetically generated:",
+     "note": "People are told through the label on the content, not by a separate notice that they are dealing with AI. Users of generation tools must also be informed at least every three months of the consequences of unlawful synthetic content (rule 3(1)(c), (ca)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "present",
+     "articles": "Rule 3(3)(a)(ii), (b); Rule 4(1A)",
+     "quote": "every such information not covered under sub-clause (i) of clause (a) is prominently labelled in a manner that ensures prominent visibility in the visual display that is easily noticeable and adequately perceivable, or, in the case of audio content, through a prominently prefixed audio disclosure",
+     "note": "Intermediaries whose computer resource enables the creation of synthetic content must label it visibly (or by an audio prefix) and embed permanent metadata or other provenance mechanisms, including a unique identifier, as far as technically feasible, and must not enable removal of the label or metadata (rule 3(3)(b)). Significant social media intermediaries must obtain user declarations, verify them by technical measures and display a label before publication (rule 4(1A)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "partial",
+     "articles": "Rule 4(4)",
+     "quote": "Provided further that such intermediary shall implement mechanisms for appropriate human oversight of measures deployed under this sub-rule, including a periodic review of any automated tools deployed by such intermediary:",
+     "note": "Significant social media intermediaries only, and only for the automated tools they must deploy to detect certain unlawful content (rape and child sexual abuse material, and re-uploads of removed content); new rule 2(1A) extends “information” in rule 4(4) to synthetically generated information. The proviso dates from 2021; the 2026 amendment turned the main duty of rule 4(4) from “endeavour to deploy” into “deploy”. No human oversight is required for tools that generate synthetic content or for the labelling measures of rules 3(3) and 4(1A).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "partial",
+     "articles": "Rule 3(3)(a)(i); Rule 4(1A)(b)",
+     "quote": "deploy appropriate technical measures, including automated tools or other suitable mechanisms, to verify the accuracy of such declaration, having regard to the nature, format, and source of such information; and",
+     "note": "Safeguards against four named kinds of unlawful synthetic content (rule 3(3)(a)(i): sexual-abuse, intimate, obscene or privacy-invading content; false documents or records; explosives, arms or ammunition; deceptive depiction of a person or event) and technical verification of users’ declarations. No accuracy, robustness or cybersecurity requirement for the generating system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "partial",
+     "articles": "Rule 3(1)(g), (h)",
+     "quote": "the intermediary shall, without vitiating the evidence in any manner, preserve such information and associated records for one hundred and eighty days for investigation purposes, or for such longer period as may be required by the court or by Government agencies who are lawfully authorised;",
+     "note": "Principal Rules of 2021, a general intermediary duty not specific to synthetic content: preservation of removed information and of registration data. It covers removed synthetic content like any other. No documentation about the generating tool is required; provenance metadata is coded under labelling.",
+     "structured": {
+      "retention": [
+       "removed or disabled information and associated records: 180 days, or longer if required by a court or authorised agency (rule 3(1)(g))",
+       "user registration information: 180 days after cancellation or withdrawal of registration (rule 3(1)(h))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No assessment before a tool or service is offered.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No registration or filing of tools, models or intermediaries.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "partial",
+     "articles": "Rule 4(4)",
+     "quote": "Provided also that the review of automated tools under this sub-rule shall evaluate the automated tools having regard to the accuracy and fairness of such tools, the propensity of bias and discrimination in such tools and the impact on privacy and security of such tools.",
+     "note": "On the same basis as human oversight: the periodic review of the automated detection tools that significant social media intermediaries must deploy under rule 4(4) (provisos dating from 2021). No duty to monitor or review a generation tool; intermediaries must act expeditiously on violations they become aware of (rule 3(1)(cb)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "partial",
+     "articles": "Rule 3(1)(l)",
+     "quote": "the intermediary shall report cyber security incidents and share related information with the Indian Computer Emergency Response Team in accordance with the policies and procedures as mentioned in the Information Technology (The Indian Computer Emergency Response Team and Manner of Performing Functions and Duties) Rules, 2013.",
+     "note": "Principal Rules of 2021, a general intermediary duty not specific to synthetic content: cyber security incidents only, by cross-reference to the CERT-In Rules, 2013 (not coded), which set the procedure and time limits. No reporting of incidents caused by synthetic content or by a generation tool as such. Offences that the law requires to be reported go to the appropriate authority (rule 3(1)(ca)(ii)(IV)).",
+     "structured": {
+      "deadline": "not stated in the Rules (set under the CERT-In Rules, 2013, not coded)",
+      "recipient": "Indian Computer Emergency Response Team (CERT-In)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "partial",
+     "articles": "Rule 4(1)(a), (b), (c)",
+     "quote": "appoint a Resident Grievance Officer, who shall, subject to clause (b), be responsible for the functions referred to in sub-rule (2) of rule 3.",
+     "note": "Principal Rules of 2021, a general intermediary duty not specific to synthetic content: significant social media intermediaries (and certain online gaming intermediaries) must appoint a Chief Compliance Officer, a nodal contact person and a Resident Grievance Officer, each resident in India. A narrow group of operators, and not a representative of foreign operators in terms.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "partial",
+     "articles": "Rule 3(3)(a)",
+     "quote": "Where an intermediary offers a computer resource which may enable, permit, or facilitate the creation, generation, modification, alteration, publication, transmission, sharing, or dissemination of information as synthetically generated information, it shall ensure that,—",
+     "note": "The Rules have no notion of a general-purpose model. They bind intermediaries that offer tools for creating synthetic content as such, but only for safeguards against unlawful content, labelling and provenance (compare China’s labelling measures in release 2).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "partial",
+     "articles": "Rule 2(1)(v); Rule 4(1A)",
+     "quote": "‘significant social media intermediary’ means a social media intermediary having number of registered users in India above such threshold as notified by the Central Government;",
+     "note": "A threshold in numbers of users only, with the figure left to a separate notification: the Rules fix the criterion (registered users in India) and the extra duties of rule 4, including the declaration, verification and labelling duties of rule 4(1A) for synthetic content. It is a threshold for platforms, not for models or for providers of generation tools. Coded “partly” under the lead decision of 1 December 2026 on user-number thresholds.",
+     "structured": {
+      "users": "criterion: registered users in India above a threshold notified by the Central Government; figure not in the Rules"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No right to an explanation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Rule 3(2)(a), (b)",
+     "quote": "The intermediary shall prominently publish on its website, mobile based application or both, as the case may be, the name of the Grievance Officer and his contact details as well as mechanism by which a user or a victim may make complaint against violation of the provisions of this rule",
+     "note": "Principal Rules of 2021, a general intermediary duty not specific to synthetic content: a Grievance Officer with deadlines that the 2026 amendment shortened (resolution within seven days; thirty-six hours for removal requests). Complaints about intimate or impersonating content, “including artificially morphed images”, must be acted on within two hours (rule 3(2)(b)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "Rule 3A(3)",
+     "quote": "may prefer an appeal to the Grievance Appellate Committee within a period of thirty days from the date of receipt of communication from the Grievance Officer.",
+     "note": "Principal Rules of 2021, a general intermediary duty not specific to synthetic content: appeal against the Grievance Officer’s decision, or against silence, to a Grievance Appellate Committee established by the Central Government; its orders bind the intermediary (rule 3A(7)). No damages or right of action in the Rules.",
+     "structured": {
+      "private_right_of_action": "not stated in the Rules"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "partial",
+     "articles": "Rule 6(1)",
+     "quote": "The Ministry may by order, for reasons to be recorded in writing, require any intermediary, which is not a significant social media intermediary, to comply with all or any of the obligations mentioned under rule 4",
+     "note": "The Ministry of Electronics and Information Technology makes and administers Part II and may extend rule 4 to other intermediaries; courts and authorised government agencies issue takedown orders and intimations (rule 3(1)(d)). The Rules give no body a power to fine: the consequence of non-observance is the loss of the liability exemption (rule 7).",
+     "structured": {
+      "authority": "Ministry of Electronics and Information Technology (no sanctioning power in the Rules); courts and authorised agencies for takedown"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "partial",
+     "articles": "Rule 7",
+     "quote": "Where an intermediary fails to observe these rules, the provisions of sub-section (1) of section 79 of the Act shall not be applicable to such intermediary and the intermediary shall be liable for punishment under any law for the time being in force",
+     "note": "The Rules state no amount. The sanction is the loss of the intermediary’s exemption from liability under section 79 of the Information Technology Act and exposure to punishment under other laws, by cross-reference.",
+     "structured": {
+      "max_amount": null,
+      "currency": "INR",
+      "basis": "not stated in the Rules (loss of the section 79 exemption; punishment under other laws)",
+      "type": "loss of liability exemption; penalties by cross-reference"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Not found in the Rules as to synthetically generated information. No regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Amendment Rules, 2026 (G.S.R. 120(E)), rule 1(2): Gazette of India notification (official page saved)",
+     "quote": "They shall come into force on the 20 th day of February, 2026.",
+     "note": "The commencement clause of the 2026 amendment, quoted from the Gazette of India notification of 10 February 2026 (the Gazette prints “20 th”). The consolidated Rules do not reprint this clause; the Ministry’s FAQ gives the same date. The 2021 Rules themselves came into force on publication (rule 1(2); 25 February 2021).",
+     "structured": {
+      "date": "2026-02-20"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No staged dates for the synthetic-content provisions in the text read.",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "eu-gdpr",
+    "record_id_prefix": "f1d894bf",
+    "record_key": "general-data-protection-regulation-regulation-eu-2016-679-eu",
+    "short": "EU General Data Protection Regulation (GDPR)",
+    "scope_type": "general_law_ai_relevant",
+    "jurisdiction": "European Union",
+    "text_version": "Regulation (EU) 2016/679, consolidated version of 4 May 2016 (CELEX 02016R0679-20160504; the Regulation as published in OJ L 119, 4.5.2016, with the corrigendum OJ L 127, 23.5.2018 incorporated), English. A general law on personal data, coded as an “AI-relevant general law”: it does not mention artificial intelligence, and every cell says what the text states about the processing of personal data, automated processing, profiling and automated decisions. A duty coded here applies to AI only where personal data are processed.",
+    "language": "en",
+    "language_note": "English (one of the authentic language versions).",
+    "source_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "source_note": "Text taken from the Publications Office of the European Union (https://publications.europa.eu/resource/celex/02016R0679-20160504, XHTML), because eur-lex.europa.eu answered automated requests with an empty HTTP 202 on the coding date. A consolidated text is a documentation tool; the Official Journal text is authentic (the consolidated file was not compared with the Official Journal file word by word; the Official Journal XHTML was retrieved and kept). Amendment check, 1 December 2026, on the Publications Office database (SPARQL endpoint; results saved in src/): no act is recorded as amending 32016R0679, and the only consolidated version of the Regulation is 02016R0679-20160504, the one coded. Both queries were run with a control: for the AI Act (32024R1689) they return the amending Regulation (EU) 2026/1744 and the consolidated version of 27 July 2026. The check is complete as far as that database goes; an act adopted but not yet recorded there would not show.",
+    "text_style": "eu",
+    "texts": [
+     "eu-gdpr-consol.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "partial",
+     "articles": "Article 4(4)",
+     "quote": "‘profiling’ means any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person",
+     "note": "General law, not AI-specific: no definition of artificial intelligence or of an AI system. The nearest defined term is “profiling”; a “decision based solely on automated processing” (Article 22) is used without a definition.",
+     "structured": {
+      "term": "profiling (no definition of AI)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Article 3(1), (2)",
+     "quote": "This Regulation applies to the processing of personal data of data subjects who are in the Union by a controller or processor not established in the Union, where the processing activities are related to:",
+     "note": "General law, not AI-specific: establishment in the Union (Article 3(1)); or, for controllers and processors not established in the Union, offering goods or services to data subjects in the Union or monitoring their behaviour there (Article 3(2)).",
+     "structured": {
+      "extraterritorial": "yes (Article 3(2))"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "partial",
+     "articles": "Article 2(2)(a), (b)",
+     "quote": "in the course of an activity which falls outside the scope of Union law;",
+     "note": "General law, not AI-specific: the articles do not name military, defence or national security. They exclude activities outside the scope of Union law, the common foreign and security policy, and processing by competent authorities for criminal law enforcement (Article 2(2)(d)); Member States may restrict rights for national security and defence (Article 23).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "partial",
+     "articles": "Article 89(1), (2); Article 5(1)(b)",
+     "quote": "Processing for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes, shall be subject to appropriate safeguards, in accordance with this Regulation, for the rights and freedoms of the data subject.",
+     "note": "General law, not AI-specific: a lighter regime for processing personal data for scientific research (compatible further processing, possible derogations from some rights), subject to safeguards. It is not an exemption for the research, development or testing of AI systems.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "General law, not AI-specific: nothing on open-source software or models.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "partial",
+     "articles": "Article 35(1)",
+     "quote": "is likely to result in a high risk to the rights and freedoms of natural persons",
+     "note": "General law, not AI-specific: no classes of AI. One heightened group exists: processing likely to result in a high risk, which triggers an impact assessment and, where the risk is not mitigated, prior consultation. Risk also scales the measures required (Articles 24, 25, 32).",
+     "structured": {
+      "tiers": [
+       "processing likely to result in a high risk to the rights and freedoms of natural persons (Article 35)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "partial",
+     "articles": "Article 22(1); Article 9(1)",
+     "quote": "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her.",
+     "note": "General law, not AI-specific: no AI use is banned outright. Two rules work as bans with exceptions: solely automated decisions with legal or similarly significant effects (allowed for contract, by law, or with explicit consent, with safeguards), and processing of special categories of personal data, including biometric data used to identify a person (Article 9(1), with the exceptions of Article 9(2)).",
+     "structured": {
+      "practices": [
+       "decisions based solely on automated processing, including profiling, with legal or similarly significant effects, outside the exceptions of Article 22(2)",
+       "processing of special categories of personal data, including biometric data for uniquely identifying a person, outside the exceptions of Article 9(2)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "partial",
+     "articles": "Article 35(3)",
+     "quote": "a systematic and extensive evaluation of personal aspects relating to natural persons which is based on automated processing, including profiling, and on which decisions are based that produce legal effects concerning the natural person or similarly significantly affect the natural person;",
+     "note": "General law, not AI-specific: the high-risk group is defined by kinds of processing, not by areas or sectors of AI use. Supervisory authorities publish further lists (Article 35(4)).",
+     "structured": {
+      "term": "processing likely to result in a high risk (data protection impact assessment required)",
+      "areas": [
+       "systematic and extensive evaluation of personal aspects based on automated processing, including profiling, with legal or similarly significant effects",
+       "large-scale processing of special categories of data or of data on criminal convictions and offences",
+       "systematic monitoring of a publicly accessible area on a large scale"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "partial",
+     "articles": "Article 24(1); Article 32(1); Article 35(7)",
+     "quote": "the controller shall implement appropriate technical and organisational measures to ensure and to be able to demonstrate that processing is performed in accordance with this Regulation. Those measures shall be reviewed and updated where necessary.",
+     "note": "General law, not AI-specific: measures must be set in view of the risks to the rights and freedoms of natural persons and kept under review, and security measures must be regularly tested (Article 32(1)(d)); for high-risk processing the impact assessment sets out the risks and the measures to address them. The text does not require a named risk management system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "present",
+     "articles": "Article 35(1), (3), (7)",
+     "quote": "the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data.",
+     "note": "General law, not AI-specific: data protection impact assessment, before processing likely to result in a high risk “in particular using new technologies”. It must assess necessity and proportionality, the risks to the rights and freedoms of data subjects and the measures to address them (Article 35(7)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "present",
+     "articles": "Article 5(1)",
+     "quote": "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed (‘data minimisation’);",
+     "note": "General law, not AI-specific: requirements on personal data whatever the technology: lawfulness, fairness and transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity and confidentiality; a lawful basis (Article 6) and stricter rules for special categories (Article 9). They apply to training and input data only so far as these are personal data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "present",
+     "articles": "Article 13(2)(f); Article 14(2)(g)",
+     "quote": "the existence of automated decision-making, including profiling, referred to in Article 22(1) and (4) and, at least in those cases, meaningful information about the logic involved, as well as the significance and the envisaged consequences of such processing for the data subject.",
+     "note": "General law, not AI-specific: the controller must tell the data subject, when the data are obtained, that automated decision-making (in the sense of Article 22) exists. There is no duty to say that a person is interacting with an AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to label or watermark AI-generated content.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to design for or to exercise oversight of a system in operation. The data subject’s right to obtain human intervention in a solely automated decision (Article 22(3)) is, under the codebook, a right to have one decision reviewed and is coded under redress.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "present",
+     "articles": "Article 32(1)",
+     "quote": "the ability to ensure the ongoing confidentiality, integrity, availability and resilience of processing systems and services;",
+     "note": "General law, not AI-specific: security and resilience of the systems and services that process personal data, with regular testing (Article 32(1)(b), (d)); this is a requirement on systems, which is why it is coded here, while the security of the data themselves (Article 5(1)(f)) is coded under data governance. “Accuracy” in Article 5(1)(d) is accuracy of the personal data, not of a system’s outputs; no robustness requirement for model outputs.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "Article 30(1), (4)",
+     "quote": "Each controller and, where applicable, the controller's representative, shall maintain a record of processing activities under its responsibility.",
+     "note": "General law, not AI-specific: records of processing activities, made available to the supervisory authority on request; processors keep their own (Article 30(2)). Not required of organisations with fewer than 250 persons unless the processing is risky, not occasional, or covers special categories (Article 30(5)). No retention period for the records.",
+     "structured": {
+      "retention": []
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "partial",
+     "articles": "Article 36(1)",
+     "quote": "The controller shall consult the supervisory authority prior to processing where a data protection impact assessment under Article 35 indicates that the processing would result in a high risk in the absence of measures taken by the controller to mitigate the risk.",
+     "note": "General law, not AI-specific: a prior check by the authority only where the impact assessment shows an unmitigated high risk; no general assessment of a system before it is offered or used. Certification is voluntary (Article 42).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "General law, not AI-specific: no registration or filing of processing, systems or controllers. The contact details of a data protection officer are communicated to the supervisory authority (Article 37(7)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "partial",
+     "articles": "Article 35(11)",
+     "quote": "Where necessary, the controller shall carry out a review to assess if processing is performed in accordance with the data protection impact assessment at least when there is a change of the risk represented by processing operations.",
+     "note": "General law, not AI-specific: a review duty tied to the impact assessment and to changes of risk; measures in general must be reviewed and updated where necessary (Article 24(1)). No standing duty to monitor a system after deployment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "present",
+     "articles": "Article 33(1)",
+     "quote": "the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the supervisory authority competent in accordance with Article 55",
+     "note": "General law, not AI-specific: personal data breaches only (a breach of security affecting personal data), unless unlikely to result in a risk; data subjects are told where the risk is high (Article 34). Not a duty to report AI incidents as such.",
+     "structured": {
+      "deadline": "without undue delay and, where feasible, not later than 72 hours after becoming aware",
+      "recipient": "the competent supervisory authority"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "present",
+     "articles": "Article 27(1)",
+     "quote": "Where Article 3(2) applies, the controller or the processor shall designate in writing a representative in the Union.",
+     "note": "General law, not AI-specific: not required for occasional processing that does not include large-scale special categories and is unlikely to result in a risk, nor for public authorities or bodies (Article 27(2)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "General law, not AI-specific: no obligations on developers or providers of AI models as such; the Regulation binds controllers and processors of personal data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "General law, not AI-specific: the Regulation has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "present",
+     "articles": "Article 15(1)(h); Article 12(3)",
+     "quote": "the existence of automated decision-making, including profiling, referred to in Article 22(1) and (4) and, at least in those cases, meaningful information about the logic involved, as well as the significance and the envisaged consequences of such processing for the data subject.",
+     "note": "General law, not AI-specific: a right of access with a request procedure. The words are “meaningful information about the logic involved”; the articles do not use the word “explanation”.",
+     "structured": {
+      "deadline": "without undue delay and in any event within one month of the request; may be extended by two further months (Article 12(3))"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Article 77(1)",
+     "quote": "every data subject shall have the right to lodge a complaint with a supervisory authority, in particular in the Member State of his or her habitual residence, place of work or place of the alleged infringement",
+     "note": "General law, not AI-specific: the authority must inform the complainant of progress and outcome (Article 77(2)); a judicial remedy lies against the authority (Article 78).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "Article 22(3); Article 79(1); Article 82(1)",
+     "quote": "at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision.",
+     "note": "General law, not AI-specific: human intervention and the right to contest a solely automated decision (Article 22(3)); rectification and erasure (Articles 16, 17); an effective judicial remedy against a controller or processor (Article 79); compensation for material or non-material damage (Article 82); representation by not-for-profit bodies (Article 80).",
+     "structured": {
+      "private_right_of_action": "yes: judicial remedy against a controller or processor (Article 79) and right to compensation (Article 82)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Article 51(1); Article 58(2)",
+     "quote": "Each Member State shall provide for one or more independent public authorities to be responsible for monitoring the application of this Regulation",
+     "note": "General law, not AI-specific: national supervisory authorities with investigative and corrective powers, including bans on processing and fines (Article 58); cooperation and consistency through the European Data Protection Board (Chapter VII).",
+     "structured": {
+      "authority": "independent supervisory authorities of the Member States; European Data Protection Board"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "present",
+     "articles": "Article 83(5), (6)",
+     "quote": "be subject to administrative fines up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher:",
+     "note": "General law, not AI-specific: the higher tier covers the principles, data subjects’ rights (Articles 12 to 22), transfers and non-compliance with an order. The lower tier is up to 10 000 000 EUR or 2 % of turnover (Article 83(4): among others Articles 25 to 39). Member States lay down other penalties (Article 84).",
+     "structured": {
+      "max_amount": 20000000,
+      "currency": "EUR",
+      "turnover_percent": 4,
+      "basis": "higher tier (Article 83(5), (6)): whichever is higher of the amount and the share of total worldwide annual turnover; the lower tier has a ceiling of 10 000 000 EUR or 2 % (Article 83(4)); no minimum fine is stated",
+      "type": "administrative fine"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "General law, not AI-specific: no regulatory sandbox in the Regulation.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Article 99(1)",
+     "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+     "note": "General law, not AI-specific: published on 4 May 2016 (OJ L 119, as the header of the consolidated text states); the twentieth day following is 24 May 2016 (date worked out by the coder from the rule).",
+     "structured": {
+      "date": "2016-05-24"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "present",
+     "articles": "Article 99(2)",
+     "quote": "It shall apply from 25 May 2018.",
+     "note": "General law, not AI-specific: no further remark.",
+     "structured": {
+      "dates": [
+       {
+        "what": "The Regulation applies",
+        "date": "2018-05-25"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-il-bipa",
+    "record_id_prefix": null,
+    "record_key": null,
+    "short": "Illinois Biometric Information Privacy Act (BIPA)",
+    "scope_type": "general_law_ai_relevant",
+    "jurisdiction": "United States — Illinois",
+    "text_version": "Illinois Compiled Statutes, 740 ILCS 14 (Biometric Information Privacy Act), Sections 1 to 99 as published by the Illinois General Assembly on 1 December 2026: enacted by P.A. 95-994 (effective 3 October 2008); Sections 10 and 20 as amended by P.A. 103-769 (effective 2 August 2024). A general law on biometric data, coded as an “AI-relevant general law”: it does not mention artificial intelligence, and every cell says what the text states about biometric identifiers and information, which face and voice recognition systems process.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/074000140K15.htm",
+    "source_note": "Illinois General Assembly, Illinois Compiled Statutes, one page per section (Sections 1, 5, 10, 15, 20, 25, 30 and 99; markup removed). The site sends an incomplete certificate chain; the missing intermediate certificate was fetched from the issuer and the connection verified normally. Amendment check, 1 December 2026: the compiled statutes are the current official compilation; the source notes show P.A. 95-994 and, for Sections 10 and 20, P.A. 103-769 (eff. 8-2-24); no later amendment is shown. The compiled statutes may lag recent public acts; not otherwise searched.",
+    "text_style": "us-ilcs",
+    "texts": [
+     "il-bipa-ilcs.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act does not define artificial intelligence or any technology. It defines data: “biometric identifier” (a retina or iris scan, fingerprint, voiceprint, or scan of hand or face geometry) and “biometric information” (Sec. 10).",
+     "structured": {
+      "term": "none (the Act defines “biometric identifier” and “biometric information”, kinds of data)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "General law, not AI-specific: no clause on territorial reach. The findings refer to “this State” (Sec. 5); the right of action lies in a State circuit court or as a supplemental claim in federal district court (Sec. 20).",
+     "structured": {
+      "extraterritorial": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "partial",
+     "articles": "740 ILCS 14/10; 14/25(e)",
+     "quote": "A private entity does not include a State or local government agency.",
+     "note": "General law, not AI-specific: no military or national-security exclusion in terms. Government is carved out: the Act binds “private entities” only, and does not apply to contractors, subcontractors or agents of a State agency or local government when working for it (Sec. 25(e)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "General law, not AI-specific: no exemption for research and development. Human biological samples used for valid scientific testing or screening are outside the definition of biometric identifier (Sec. 10): a limit on the data covered.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "General law, not AI-specific: nothing on open-source technology.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "General law, not AI-specific: no classes of systems or uses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "partial",
+     "articles": "740 ILCS 14/15(c)",
+     "quote": "No private entity in possession of a biometric identifier or biometric information may sell, lease, trade, or otherwise profit from a person's or a customer's biometric identifier or biometric information.",
+     "note": "General law, not AI-specific: an outright ban on a data practice, not on an AI use. Collection without prior written notice and written release, and disclosure without consent, are also unlawful (Sec. 15(b), (d)): conditions for lawful processing.",
+     "structured": {
+      "practices": [
+       "selling, leasing, trading or otherwise profiting from a person’s biometric identifier or biometric information (Sec. 15(c))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "General law, not AI-specific: no class of high-risk uses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "General law, not AI-specific: no risk management process.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "General law, not AI-specific: no impact assessment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "present",
+     "articles": "740 ILCS 14/15(b), (a), (e)",
+     "quote": "No private entity may collect, capture, purchase, receive through trade, or otherwise obtain a person's or a customer's biometric identifier or biometric information, unless it first:",
+     "note": "General law, not AI-specific: requirements on the lawfulness and management of biometric data, whatever the technology: written notice of collection, purpose and length of term; a written release; a public retention schedule; destruction when the purpose is satisfied or within 3 years of the last interaction. Security of the data is part of it: storage, transmission and protection with the reasonable standard of care within the industry, and no less protective than for other confidential and sensitive information (Sec. 15(e)). The Act does not speak of training data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to tell a person that AI is used. The subject must be told in writing that a biometric identifier or biometric information is being collected or stored, and why and for how long (Sec. 15(b)(1), (2)): notice about data, coded under data governance.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "General law, not AI-specific: no labelling duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "General law, not AI-specific: no human oversight duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "General law, not AI-specific: no requirement on the accuracy, robustness, safety or cybersecurity of a system. The duty to store, transmit and protect biometric data with the reasonable standard of care of the industry (Sec. 15(e)) is security of data and is coded under data governance, as the convention for general laws requires.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "present",
+     "articles": "740 ILCS 14/15(a)",
+     "quote": "must develop a written policy, made available to the public, establishing a retention schedule and guidelines for permanently destroying biometric identifiers and biometric information",
+     "note": "General law, not AI-specific: a published written policy. The period in the text is a limit on how long the data may be kept, not a period for keeping records.",
+     "structured": {
+      "retention": [
+       "biometric identifiers and information (a maximum, not a record-keeping period): destroyed when the initial purpose is satisfied or within 3 years of the individual’s last interaction with the private entity, whichever occurs first (Sec. 15(a))"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "General law, not AI-specific: no assessment before use.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "General law, not AI-specific: no registration or filing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "General law, not AI-specific: no monitoring duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to report incidents or breaches to an authority in this Act.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to appoint a representative.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "General law, not AI-specific: no obligations on developers of AI models. The Act binds private entities that hold or obtain biometric data.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "General law, not AI-specific: the Act has no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "General law, not AI-specific: no right to an explanation of a decision. The written notice before collection states purpose and length of term (Sec. 15(b)(2)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "General law, not AI-specific: no complaint route to a public authority or to the private entity. The Act is enforced by civil action of the person aggrieved (Sec. 20).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "740 ILCS 14/20(a)",
+     "quote": "Any person aggrieved by a violation of this Act shall have a right of action in a State circuit court or as a supplemental claim in federal district court against an offending party.",
+     "note": "General law, not AI-specific: for each violation: liquidated damages of $1,000 or actual damages, whichever is greater, for a negligent violation; $5,000 or actual damages for an intentional or reckless violation; attorneys’ fees and costs; other relief including an injunction. Since P.A. 103-769, repeated collection or disclosure of the same identifier from the same person by the same method is a single violation with at most one recovery (Sec. 20(b), (c)).",
+     "structured": {
+      "private_right_of_action": "yes (Sec. 20)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "absent",
+     "note": "General law, not AI-specific: no public body is named as supervising or enforcing the Act. Enforcement is by private civil action (Sec. 20).",
+     "structured": {
+      "authority": "none named; enforcement by private civil action"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "General law, not AI-specific: no fine or other public sanction is stated. The liquidated damages of $1,000 and $5,000 per violation recovered by the person aggrieved (Sec. 20(a)) are coded under redress, as codebook version 3 requires.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "General law, not AI-specific: no regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "740 ILCS 14/99",
+     "quote": "This Act takes effect upon becoming law.",
+     "note": "General law, not AI-specific: the text fixes the rule. The date is the one in the official source note printed under the section in the compiled statutes (“P.A. 95-994, eff. 10-3-08”).",
+     "structured": {
+      "date": "2008-10-03"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "General law, not AI-specific: no staged dates in the Act. Its amendment by P.A. 103-769 took effect on 2 August 2024 (source notes to Sections 10 and 20). Section 30 was repealed internally with effect from 1 January 2009.",
+     "structured": {
+      "dates": []
+     },
+     "second_pass": "agree"
+    }
+   ]
+  }
+ ]
+}

@@ -13,6 +13,8 @@ export const SUBTYPES: Record<Kind, Record<string, string>> = {
     bill: 'Parliamentary bill', government_proposal: 'Government regulatory proposal', executive_order: 'Executive order', decree: 'Decree',
     ministerial_regulation: 'Ministerial regulation', binding_decision: 'Binding regulatory decision', amendment: 'Regulatory amendment',
     guidance: 'Regulatory guidance', code_of_practice: 'Code of practice', standard: 'Standard',
+    // the dividing rule (owner, 1 Dec 2026; migration 355): export controls and chip measures are governance instruments
+    export_control: 'Export-control rule or listing (AI chips, chip-making equipment, model weights)', chip_policy: 'Chip subsidy or industrial-policy act',
   },
   policy: {
     national_ai_strategy: 'National AI strategy', digital_strategy: 'Digital transformation strategy', action_plan: 'National AI action plan',
@@ -51,6 +53,11 @@ export const LEGAL_STATUSES: Record<string, { label: string; definition: string;
   repealed:             { order: 12, group: 'ended',   label: 'Repealed', definition: 'No longer in force because it was repealed.' },
   withdrawn:            { order: 13, group: 'ended',   label: 'Withdrawn', definition: 'Withdrawn before adoption.' },
   superseded:           { order: 14, group: 'ended',   label: 'Superseded', definition: 'Replaced by another instrument (see relationships).' },
+  // Never law (lead decision D7 of 1 Dec 2026, docs/architecture/DECISIONS.md "Over-time and state-duties design decisions"):
+  // until now a vetoed, rejected or lapsed bill could only be recorded as "withdrawn", which says something else.
+  vetoed:               { order: 15, group: 'ended',   label: 'Vetoed', definition: 'Passed by the legislature and refused by the head of state or government; it did not become law.' },
+  rejected:             { order: 16, group: 'ended',   label: 'Rejected', definition: 'Voted down or refused by the competent body; it did not become law.' },
+  lapsed:               { order: 17, group: 'ended',   label: 'Lapsed', definition: 'Not adopted before the session or term ended; it did not become law.' },
 };
 export const POLICY_STATUSES: Record<string, string> = {
   announced: 'Announced', in_preparation: 'In preparation', under_consultation: 'Under consultation', adopted: 'Adopted or published',

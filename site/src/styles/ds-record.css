@@ -1,0 +1,129 @@
+/* The record as an annotated sheet (components/ds/record/RecordSheet.jsx; design/design-pass/record.html).
+   Classes are prefixed `rs-`. Tokens and the annotation components come from ds.css. Two views on one DOM:
+   .is-annotated  the existing record layout becomes the sheet, with numbered notes around it;
+   .is-plain      the existing layout exactly as before (the notes, footer, timeline and cite block are folded away). */
+.rs, .rs * { box-sizing: border-box; }
+.rs-tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 22px; }
+.rs-tools__m { font: 600 13.5px Sora, sans-serif; color: var(--ink); }
+.rs-switch { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px; overflow: hidden; background: #fff; }
+.rs-switch button { font: 600 13px Sora, sans-serif; border: 0; background: transparent; padding: 8px 14px; cursor: pointer; color: var(--ink); min-height: 40px; }
+.rs-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.rs-switch button:focus-visible, .rs-note:focus-visible, .rs-cite:focus-visible, .rs-btn:focus-visible, .rs-tools__m:focus-visible, .rs-obs > summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+/* the switch needs JavaScript; without it the annotated sheet is shown */
+html:not(.ds-js) .rs-switch { display: none; }
+
+/* ---------- the drawing: notes | sheet | notes ---------- */
+.rs-drawing { display: grid; grid-template-columns: 208px minmax(0, 1fr) 208px; gap: 40px; align-items: start; padding-bottom: 48px; }
+.rs-col { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; min-width: 0; }
+.rs-howto { font-size: 14px; line-height: 1.5; color: var(--body); }
+.rs-howto p { margin: 0 0 8px; }
+.rs-howto .ds-dim { margin-top: 14px; }
+.rs-note b { color: var(--ink); }
+.rs-open__h { font: 700 var(--ds-label)/1.3 var(--ds-mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) !important; margin: 10px 0 0 !important; }
+.rs-dash { flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--rule-2); position: relative; }
+.rs-dash::after { content: ""; position: absolute; left: 4.5px; right: 4.5px; top: 7.2px; border-top: 1.6px solid var(--muted); }
+.rs-doc { position: relative; min-width: 0; background: var(--sheet); border: 1.5px solid var(--ink); padding: 26px 28px 24px; box-shadow: 6px 6px 0 var(--paper-3, #E4DFD2); }
+.rs-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
+.rs-head__k { font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rs-head .ds-tag { white-space: normal; line-height: 1.25; }
+.rs-foot { display: flex; gap: 22px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.rs-foot__s { display: inline-flex; padding: 4px; }
+.rs-foot .ds-stamp { transform: rotate(-3deg); }
+.rs-foot .ds-titleblock { flex: 1 1 240px; min-width: 0; }
+.rs-foot .ds-titleblock > * { overflow-wrap: anywhere; }
+/* the numbered point on the sheet: shown where no leader line is drawn (narrow screens, print); set by the component */
+.rs [data-rs-n] { position: relative; }
+.rs.is-annotated [data-rs-n]::after { content: attr(data-rs-n); position: absolute; left: -11px; top: -11px; z-index: 2; display: none; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 50%; background: var(--sheet); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); font: 700 12px/1 var(--ds-mono); letter-spacing: 0; text-transform: none; font-style: normal; }
+/* inside the sheet the existing layouts read as one column, and what the sheet replaces is folded away */
+.rs.is-annotated [data-rs-plain] { display: none !important; }
+.rs.is-annotated .dv-rec { display: block; }
+.rs.is-annotated .rp-cols, .rs.is-annotated .rp-top { grid-template-columns: minmax(0, 1fr); }
+.rs.is-annotated .rp-side { position: static; }
+@media (min-width: 1280px) {
+  /* wide screens: the drawing may be wider than the page column, so the sheet keeps a readable measure */
+  .rs.is-annotated .rs-drawing { --rs-w: min(calc(100vw - 72px), 1320px); width: var(--rs-w); margin-left: calc((100% - var(--rs-w)) / 2); grid-template-columns: 224px minmax(0, 1fr) 224px; gap: 48px; }
+}
+@media (max-width: 1099.98px) {
+  .rs-drawing { grid-template-columns: minmax(0, 1fr); gap: 20px; --ds-leaders: off; padding-bottom: 36px; }
+  .rs-doc { order: -1; }
+  .rs-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; padding-top: 0; }
+  .rs-howto { display: none; }
+  .rs-col:empty { display: none; }
+  .rs.is-annotated [data-rs-n]::after { display: grid; }
+  /* the evidence-class tag is one short line: its number sits before the tag, not on its first letters (usability review 2) */
+  .rs.is-annotated .rs-head [data-rs-n] { margin-left: 36px; }
+  .rs.is-annotated .rs-head [data-rs-n]::after { left: -36px; top: 50%; transform: translateY(-50%); }
+}
+@media (max-width: 760px) {
+  .rs-col { grid-template-columns: minmax(0, 1fr); }
+  .rs-doc { padding: 18px 14px 16px; box-shadow: none; }
+  .rs-switch button { min-height: 44px; font-size: 13.5px; }
+  .rs-foot { gap: 16px; }
+  .rs.is-annotated [data-rs-n]::after { left: -9px; font-size: 13px; min-width: 24px; height: 24px; }
+}
+
+/* ---------- plain view: the page as it was ---------- */
+.rs.is-plain .rs-drawing { display: block; padding: 0; --ds-leaders: off; }
+.rs.is-plain .rs-col, .rs.is-plain .rs-head, .rs.is-plain .rs-foot, .rs.is-plain .rs-after { display: none; }
+.rs.is-plain .rs-doc { background: transparent; border: 0; padding: 0; box-shadow: none; }
+
+/* ---------- version history ---------- */
+.rs-after { border-top: 1px solid var(--rule); padding-top: 40px; display: grid; gap: 48px; }
+.rs-tl .ds-sec-head h2, .rs-use h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
+.rs-tl__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 0; }
+.rs-tl__i { position: relative; padding: 0 24px 0 0; border-top: 1.5px solid var(--ink); margin-top: 30px; }
+.rs-tl__d { position: absolute; top: -30px; left: 0; font-size: var(--ds-label); font-weight: 700; color: var(--red); }
+.rs-tl__dot { position: absolute; top: -7.5px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--paper); }
+.rs-tl__i h3 { font-size: 16px; margin: 18px 0 4px; letter-spacing: -.01em; }
+.rs-tl__i p { font-size: 14px; color: var(--body); line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
+.rs-tl__i--next { border-top-style: dashed; border-top-color: var(--rule-2); }
+.rs-tl__i--next .rs-tl__dot { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 3px var(--paper); }
+.rs-tl__i--next h3 { color: var(--muted); }
+.rs-tl__corr a { color: var(--ink); font-weight: 700; }
+@media (max-width: 1099.98px) { .rs-tl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .rs-tl__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rs-tl__i { border-top: 0; border-left: 1.5px solid var(--ink); margin: 0 0 0 6px; padding: 0 0 18px 20px; }
+  .rs-tl__i--next { border-left-style: dashed; border-left-color: var(--rule-2); }
+  .rs-tl__d { position: static; display: block; }
+  .rs-tl__dot { top: 2px; left: -7.5px; }
+  .rs-tl__i h3 { margin-top: 4px; }
+  .rs-after { padding-top: 28px; gap: 36px; }
+}
+
+/* ---------- cite and download ---------- */
+.rs-use { max-width: 760px; }
+.rs-use h2 { margin-bottom: 14px; }
+.rs-cite { font: 500 13px/1.6 var(--ds-mono); background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.rs-use__btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.rs-btn { font-size: 13.5px; padding: 10px 16px; min-height: 44px; }
+html:not(.ds-js) .rs-use__btns button { display: none; }
+
+/* ---------- the compact form: one value among many (a governance observation) ---------- */
+.rs-obs { margin-top: 8px; border-top: 1px dashed var(--rule-2); }
+.rs-obs > summary::-webkit-details-marker { display: none; }
+.rs-obs > summary::before { content: "+"; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.2px solid var(--rule-2); display: grid; place-items: center; font: 700 14px/1 var(--ds-mono); background: #fff; }
+.rs-obs[open] > summary::before { content: "–"; background: var(--ink); color: #fff; border-color: var(--ink); }
+.rs-obs > summary { list-style: none; cursor: pointer; font: 600 13px Sora, sans-serif; color: var(--ink); padding: 10px 0; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.rs-obs__list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+.rs-obs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--body); }
+.rs-obs__list b { color: var(--ink); display: block; }
+.rs-obs__list p { margin: 0; overflow-wrap: anywhere; }
+.rs-obs__list .ds-mono { font-size: var(--ds-label); color: var(--muted); }
+.rs-obs__list blockquote { margin: 4px 0 0; }
+
+@media print {
+  .rs-tools, .rs-howto { display: none !important; }
+  .rs-drawing { display: block !important; width: auto !important; margin: 0 !important; --ds-leaders: off; padding-bottom: 12pt; }
+  .rs-doc { box-shadow: none; padding: 10pt; }
+  .rs-col { display: block; }
+  .rs-note { break-inside: avoid; margin: 10pt 0 0 !important; }
+  .rs.is-annotated [data-rs-n]::after { display: grid; }
+  .rs.is-annotated .rs-head [data-rs-n] { margin-left: 36px; }
+  .rs.is-annotated .rs-head [data-rs-n]::after { left: -36px; top: 50%; transform: translateY(-50%); }
+  .rs-tl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rs-tl__i, .rs-use { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rs-note { transition: border-color var(--t-fast); }
+}

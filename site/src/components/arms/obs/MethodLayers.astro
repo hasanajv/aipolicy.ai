@@ -1,0 +1,62 @@
+---
+// The method of an observatory as five peelable layers (design pass, 1 Dec 2026; design/design-pass/observatory.html):
+// Sources · Inclusion rule · Checks · Review gate · Update path, the same five for every observatory, in the Blueprint's
+// language. Text: content/methodology/<key>.json (DRAFT; ten sections, plain words first, details that open) and the
+// shared blocks of content/methodology/_shared.json. Static: with JavaScript one layer is shown at a time (ds
+// PeelLayers); without it, and in print, every layer is shown, one under the other. The sections that are not one of
+// the five layers (what it is, fields, figures, limits, versions) follow under "The rest of the method".
+// Editor notes are not shown: a part's `source` (the code behind it), "Existing text…" parts and DRAFT markers.
+// No sentence of the method text is filtered here: wording that may not be public is changed in the content files.
+import { PeelLayers } from '../../ds/PeelLayers.jsx';
+import O from '../../../content/arms/observatories.json';
+import Details from './Details.astro';
+import SHARED from '../../../content/methodology/_shared.json';
+interface Props { m: any; id?: string }
+const { m, id = 'obs-strata' } = Astro.props;
+const S = O.strata;
+const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '');
+const title = (h: string) => clean(h).replace(/^\d+\.\s*/, '');
+const hidden = (d: any) => /^Existing text/i.test(d.h ?? '');
+const sec = (sid: string) => m.sections.find((s: any) => s.id === sid);
+const blocks = (s: any) => (s?.shared ?? []).map((k: string) => (SHARED.blocks as any)[k]).filter(Boolean);
+const layers = S.layers.map((l: any, i: number) => ({ ...l, key: String(i + 1), s: sec(l.section) })).filter((l: any) => l.s);
+const used = new Set(layers.map((l: any) => l.section));
+const rest = m.sections.filter((s: any) => !used.has(s.id));
+const what = sec('what');
+---
+<div class="obs-strata" data-no-justify>
+  <div class="obs-strata__head"><h3 class="obs-h3">{S.title}</h3><p class="obs-small">{S.intro}</p></div>
+  <div class="obs-strata__g">
+    <PeelLayers id={id} label={S.peel} groupLabel={S.group} panels={`${id}-read`} layers={layers.map((l: any) => ({ key: l.key, label: `${l.n} ${l.label}` }))} whole={{ label: S.whole }} />
+    <div class="ds-layers ds-sheet obs-strata__read" id={`${id}-read`} data-ds-layers aria-live="polite">
+      <div class="ds-layer" data-k="0">
+        <p class="ds-key">{S.wholeKicker}</p>
+        {what?.plain.slice(0, 2).map(clean).filter(Boolean).map((p: string) => <p>{p}</p>)}
+        <ol class="obs-strata__list">{layers.map((l: any) => <li><span class="ds-mono">{l.n}</span><b>{l.label}</b><span>{clean(l.s.plain[0])}</span></li>)}</ol>
+      </div>
+      {layers.map((l: any) => (
+        <div class="ds-layer" data-k={l.key} hidden>
+          <p class="ds-key">{S.layer.replace('{n}', l.n)} · {l.label}</p>
+          <h4 class="obs-strata__t">{title(l.s.h)}</h4>
+          {l.s.plain.map(clean).filter(Boolean).map((p: string) => <p>{p}</p>)}
+          {blocks(l.s).map((b: any) => <><h5 class="obs-strata__sub">{clean(b.h)}</h5>{b.plain.map(clean).filter(Boolean).map((p: string) => <p>{p}</p>)}</>)}
+          <Details list={[...l.s.details, ...blocks(l.s).flatMap((b: any) => b.details ?? [])]} />
+        </div>
+      ))}
+    </div>
+  </div>
+  {rest.length > 0 && (
+    <details class="ds-alt obs-strata__rest">
+      <summary>{S.more}</summary>
+      <p class="obs-small">{S.moreIntro}</p>
+      {rest.map((s: any) => (
+        <section class="obs-strata__sec">
+          <h4 class="obs-strata__t">{title(s.h)}</h4>
+          {s.plain.map(clean).filter(Boolean).map((p: string) => <p>{p}</p>)}
+          {blocks(s).map((b: any) => <><h5 class="obs-strata__sub">{clean(b.h)}</h5>{b.plain.map(clean).filter(Boolean).map((p: string) => <p>{p}</p>)}</>)}
+          <Details list={[...s.details, ...blocks(s).flatMap((b: any) => b.details ?? [])]} />
+        </section>
+      ))}
+    </details>
+  )}
+</div>

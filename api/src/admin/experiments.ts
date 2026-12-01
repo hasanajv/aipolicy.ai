@@ -437,7 +437,7 @@ export function experimentsAdmin(deps: Deps) {
   async function goFull(e: any, staff: { name: string }, announce: z.infer<typeof announceSchema>) {
     await db.query(`UPDATE experiments SET status = 'live', phase = 'full', announce = $2::jsonb, launched_at = COALESCE(launched_at, now()), full_launched_at = now(), updated_at = now() WHERE id = $1`, [e.id, JSON.stringify(announce)]);
     if (announce.email) await queueInvitation(db, e.id, staff.name);
-    const channels = [announce.email && 'e-mail to subscribers', announce.banner && 'pop-up on the website and in the app', announce.news && 'item in AI Policy News'].filter(Boolean);
+    const channels = [announce.email && 'e-mail to subscribers', announce.banner && 'pop-up on the website and in the app', announce.news && 'item in aipolicy News'].filter(Boolean);
     await log(e.id, staff.name, 'launch', `Full launch. Listed on the Research page${channels.length ? `; announced by ${channels.join(', ')}` : ''}.`);
   }
 

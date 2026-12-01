@@ -1,0 +1,2679 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "evaluations",
+  "title": "AI System Evaluation & Audit Database",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../evaluations.md",
+  "description": "Published evaluations and audits of AI systems and models, with the version, configuration and date tested, the evaluator and its independence, each with its source. A living database, updated monthly.",
+  "coverage": "A living database: it is updated every month, and new evaluations are added only after they have been checked against their sources. It is not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": true,
+  "rules_wording": "approved",
+  "unit_of_observation": "evaluation",
+  "id_pattern": "^EV-[0-9A-F]{8,12}$",
+  "api": "/v1/evaluations",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "evo_evaluations",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Evaluation reports remain their publishers' and keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI System Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "The evaluator, the kind of evaluation and the system, e.g. \"Sample institute — pre-deployment test of a sample model, version 1.0\".",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "In our own words: who evaluated which version of which system, how, when and what the report covers. Never \"the system is safe/compliant/fair\", never a pass/fail or a score the report does not state, never a comparison without metric, population, task and context.",
+        "constraints": {
+          "required": true,
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country of the evaluator",
+        "type": "string",
+        "format": "country-code",
+        "description": "The country of the evaluator or publishing body (INT for international bodies). (schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "filter": true
+        }
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries concerned",
+        "type": "array",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "countries",
+          "table": "obs_records",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Region or municipality",
+        "type": "string",
+        "description": "(schema note: free text or ISO 3166-2 where narrower than the country)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the end of the test period, else its start, else the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "evaluation_type",
+        "title": "Kind of evaluation",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "pre_deployment_test",
+            "post_deployment_test",
+            "audit",
+            "peer_review",
+            "red_teaming",
+            "benchmark_study",
+            "conformity_test",
+            "research_study",
+            "regulatory_test",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "pre_deployment_test",
+              "label": "Pre-deployment test",
+              "definition": "A test of a system or model before its release or deployment, for example by an AI safety or security institute with access given by the developer."
+            },
+            {
+              "code": "post_deployment_test",
+              "label": "Test of a system in use",
+              "definition": "A test of a system or model after it was released or deployed."
+            },
+            {
+              "code": "audit",
+              "label": "Audit",
+              "definition": "An audit of a system or of its use, for example by a public auditor, a regulator or an audit firm."
+            },
+            {
+              "code": "peer_review",
+              "label": "Peer review of a system",
+              "definition": "A review of a system by qualified experts, for example a peer review required by Canada’s Directive on Automated Decision-Making."
+            },
+            {
+              "code": "red_teaming",
+              "label": "Red-teaming exercise",
+              "definition": null
+            },
+            {
+              "code": "benchmark_study",
+              "label": "Benchmark study",
+              "definition": "Results on a named benchmark or test set, as published."
+            },
+            {
+              "code": "conformity_test",
+              "label": "Conformity or certification test",
+              "definition": "A test against a standard or a certification scheme. It records a procedure; it is not a finding that the system is safe or lawful."
+            },
+            {
+              "code": "research_study",
+              "label": "Research study",
+              "definition": null
+            },
+            {
+              "code": "regulatory_test",
+              "label": "Test by a regulator",
+              "definition": "A test carried out by a regulator or supervisory authority, for example in an investigation."
+            },
+            {
+              "code": "other",
+              "label": "Other evaluation",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Kind not stated in the sources",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "type_basis",
+        "title": "Kind: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "keyword_rule",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.evaluation_type && r.evaluation_type !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Keyword rule (not confirmed by a person)",
+              "definition": "Assigned by a written keyword rule on the source text; a person has not confirmed it."
+            },
+            {
+              "code": "person",
+              "label": "Classified by a person",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "category",
+        "title": "Main category",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "bias_fairness",
+            "disparate_performance",
+            "robustness",
+            "explainability",
+            "safety",
+            "security",
+            "privacy",
+            "reliability",
+            "accessibility",
+            "human_oversight",
+            "sector_performance",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "bias_fairness",
+              "label": "Bias and fairness",
+              "definition": null
+            },
+            {
+              "code": "disparate_performance",
+              "label": "Disparate performance across groups",
+              "definition": null
+            },
+            {
+              "code": "robustness",
+              "label": "Robustness",
+              "definition": null
+            },
+            {
+              "code": "explainability",
+              "label": "Explainability and transparency",
+              "definition": null
+            },
+            {
+              "code": "safety",
+              "label": "Safety",
+              "definition": null
+            },
+            {
+              "code": "security",
+              "label": "Security and misuse (including cyber capabilities)",
+              "definition": null
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy",
+              "definition": null
+            },
+            {
+              "code": "reliability",
+              "label": "Reliability and accuracy",
+              "definition": null
+            },
+            {
+              "code": "accessibility",
+              "label": "Accessibility",
+              "definition": null
+            },
+            {
+              "code": "human_oversight",
+              "label": "Human oversight",
+              "definition": null
+            },
+            {
+              "code": "sector_performance",
+              "label": "Performance in a sector",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "category_basis",
+        "title": "Category: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "keyword_rule",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.category && r.category !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Keyword rule (not confirmed by a person)",
+              "definition": "Assigned by a written keyword rule on the source text; a person has not confirmed it."
+            },
+            {
+              "code": "person",
+              "label": "Classified by a person",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "other_categories",
+        "title": "Other categories",
+        "type": "array",
+        "description": "Codes from the category list: bias_fairness, disparate_performance, robustness, explainability, safety, security, privacy, reliability, accessibility, human_oversight, sector_performance.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "evo_evaluations",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "system_name",
+        "title": "System or model evaluated (as named)",
+        "type": "string",
+        "description": "(schema note: the system or model as the report names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "system_entity_id",
+        "title": "System or model (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `ai_system`, entity types SYS, MOD); the name as the source gives it is in `system_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "ai_system",
+            "types": [
+              "SYS",
+              "MOD"
+            ],
+            "nameField": "system_name"
+          }
+        }
+      },
+      {
+        "name": "system_kind",
+        "title": "Kind of system",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "ai_model",
+            "ai_system",
+            "public_sector_algorithm",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "ai_model",
+              "label": "AI model",
+              "definition": "A model, such as a general-purpose language model, as released by its developer."
+            },
+            {
+              "code": "ai_system",
+              "label": "AI system or product",
+              "definition": null
+            },
+            {
+              "code": "public_sector_algorithm",
+              "label": "Algorithmic system used by a public body",
+              "definition": "A system listed in an algorithm register or used by a public body."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "developer_name",
+        "title": "Developer (as a source names it)",
+        "type": "string",
+        "description": "(schema note: the developer of the system, as a source names it)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "developer_entity_id",
+        "title": "Developer (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `developer`, entity types CO, ORG, INST, AUTH, DEPT); the name as the source gives it is in `developer_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "developer",
+            "types": [
+              "CO",
+              "ORG",
+              "INST",
+              "AUTH",
+              "DEPT"
+            ],
+            "nameField": "developer_name"
+          }
+        }
+      },
+      {
+        "name": "developer_source",
+        "title": "Developer: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.developer_name"
+        }
+      },
+      {
+        "name": "deployer_name",
+        "title": "Organisation using the system",
+        "type": "string",
+        "description": "Where the evaluation concerns a system used by a public body or another organisation. (schema note: the organisation that uses the system (a public body), where the report concerns one)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "deployer_entity_id",
+        "title": "Organisation using the system (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `deployer`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `deployer_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "deployer",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "deployer_name"
+          }
+        }
+      },
+      {
+        "name": "version_status",
+        "title": "Version tested: stated?",
+        "type": "string",
+        "description": "The model or system version as the report states it. A result applies only to the version tested.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "Quoted as the report states it, with its source. A result applies only to this."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The report does not state it. Results cannot be assumed to apply to other versions, configurations or dates."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "version_tested",
+        "title": "Version tested",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "version_source",
+        "title": "Version tested: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "configuration_status",
+        "title": "Configuration tested: stated?",
+        "type": "string",
+        "description": "Settings, access, mitigations and context as the report states them. A result applies only to the configuration tested.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "Quoted as the report states it, with its source. A result applies only to this."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The report does not state it. Results cannot be assumed to apply to other versions, configurations or dates."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "configuration_tested",
+        "title": "Configuration tested",
+        "type": "string",
+        "description": "(schema note: e.g. access given, mitigations on or off, settings, deployment context)",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "configuration_source",
+        "title": "Configuration tested: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "tested_status",
+        "title": "Test period: stated?",
+        "type": "string",
+        "description": "When the test was carried out, as the report states it. A result applies only to the date tested.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "Quoted as the report states it, with its source. A result applies only to this."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The report does not state it. Results cannot be assumed to apply to other versions, configurations or dates."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "tested_from",
+        "title": "Tested from",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: YYYY, YYYY-MM or YYYY-MM-DD as the report states it)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.tested_status === 'stated' && !r.tested_to",
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "tested_to",
+        "title": "Tested until",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "tested_source",
+        "title": "Test period: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.tested_status === 'stated'"
+        }
+      },
+      {
+        "name": "evaluator_name",
+        "title": "Evaluator",
+        "type": "string",
+        "description": "Who performed the evaluation, as a source states it. Never assumed from the publisher or the address.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "evaluator_entity_id",
+        "title": "Evaluator (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `evaluator`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `evaluator_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "evaluator",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "evaluator_name"
+          }
+        }
+      },
+      {
+        "name": "evaluator_kind",
+        "title": "Kind of evaluator",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "ai_safety_institute",
+            "regulator",
+            "public_auditor",
+            "public_body",
+            "independent_auditor",
+            "academic",
+            "standards_body",
+            "civil_society",
+            "developer",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "ai_safety_institute",
+              "label": "AI safety or security institute",
+              "definition": null
+            },
+            {
+              "code": "regulator",
+              "label": "Regulator or supervisory authority",
+              "definition": null
+            },
+            {
+              "code": "public_auditor",
+              "label": "Public auditor (court of audit, audit office)",
+              "definition": null
+            },
+            {
+              "code": "public_body",
+              "label": "Other public body",
+              "definition": null
+            },
+            {
+              "code": "independent_auditor",
+              "label": "Audit firm or independent auditor",
+              "definition": null
+            },
+            {
+              "code": "academic",
+              "label": "Researchers (university or research institute)",
+              "definition": null
+            },
+            {
+              "code": "standards_body",
+              "label": "Standards or testing body",
+              "definition": null
+            },
+            {
+              "code": "civil_society",
+              "label": "Civil society organisation",
+              "definition": null
+            },
+            {
+              "code": "developer",
+              "label": "The developer of the system",
+              "definition": "The organisation that developed the system evaluated it: a self-reported evaluation."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "evaluator_source",
+        "title": "Evaluator: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!(r.evaluator_name || r.evaluator_kind)"
+        }
+      },
+      {
+        "name": "evaluator_basis",
+        "title": "Evaluator: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.evaluator_name",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "person",
+              "label": "Checked by a person in the report",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "independence",
+        "title": "Independence",
+        "type": "string",
+        "description": "Only as a source states it. An evaluation by the developer is self-reported.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "independent_stated",
+            "commissioned",
+            "joint_with_developer",
+            "self_reported_by_developer",
+            "internal_to_deployer",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "independent_stated",
+              "label": "Independent (as stated by a source)",
+              "definition": "A source cited on the record states that the evaluator is independent of the developer and of the organisation using the system."
+            },
+            {
+              "code": "commissioned",
+              "label": "Commissioned by the developer or the user",
+              "definition": "A source states that the evaluation was commissioned or paid for by the developer or by the organisation using the system."
+            },
+            {
+              "code": "joint_with_developer",
+              "label": "Carried out with the developer",
+              "definition": "A source states that the developer took part, for example by giving access to the model or reviewing the results."
+            },
+            {
+              "code": "self_reported_by_developer",
+              "label": "Self-reported by the developer",
+              "definition": "The developer of the system evaluated it and published the results. A self-reported evaluation is not an independent one."
+            },
+            {
+              "code": "internal_to_deployer",
+              "label": "Internal to the organisation using the system",
+              "definition": "The organisation that uses the system evaluated it (for example its internal audit)."
+            },
+            {
+              "code": "not_stated",
+              "label": "Independence not stated",
+              "definition": "The sources do not say whether the evaluator is independent. It is not assumed."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "independence_text",
+        "title": "Independence: as the source states it",
+        "type": "string",
+        "description": "(schema note: what the source says about independence, quoted)",
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "independence_source",
+        "title": "Independence: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.independence && r.independence !== 'not_stated'"
+        }
+      },
+      {
+        "name": "publisher_name",
+        "title": "Publisher of the report",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "publisher_entity_id",
+        "title": "Publisher (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `publisher`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `publisher_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "publisher",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "publisher_name"
+          }
+        }
+      },
+      {
+        "name": "published_on",
+        "title": "Publication date",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "report_title",
+        "title": "Report title",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "report_url",
+        "title": "Report address",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => ['published', 'summary_published'].includes(r.report_availability)",
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "report_availability",
+        "title": "Public availability",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "published",
+            "summary_published",
+            "referenced_not_published",
+            "on_request",
+            "not_published",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "published",
+              "label": "Report published",
+              "definition": "The evaluation report, or its results, is published at the address given."
+            },
+            {
+              "code": "summary_published",
+              "label": "Summary published",
+              "definition": "Only a summary of the evaluation is published."
+            },
+            {
+              "code": "referenced_not_published",
+              "label": "Referred to, not published",
+              "definition": "A source refers to the evaluation, but the report is not published."
+            },
+            {
+              "code": "on_request",
+              "label": "Available on request",
+              "definition": null
+            },
+            {
+              "code": "not_published",
+              "label": "Not published",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Availability not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "report_language",
+        "title": "Language of the report",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 12
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "outcome_stated",
+        "title": "Pass/fail, score or rating (as stated)",
+        "type": "string",
+        "description": "Verbatim from the report, only where the report states one. Never computed, never inferred. (schema note: verbatim, e.g. \"did not meet the threshold\"; never computed) Applies to records whose report or summary is published.",
+        "constraints": {
+          "maxLength": 500
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.report_availability IN ('published', 'summary_published')",
+            "label": "whose report or summary is published"
+          }
+        }
+      },
+      {
+        "name": "outcome_scheme",
+        "title": "Scale or threshold of the outcome",
+        "type": "string",
+        "description": "Applies to records whose report or summary is published.",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.report_availability IN ('published', 'summary_published')",
+            "label": "whose report or summary is published"
+          }
+        }
+      },
+      {
+        "name": "outcome_source",
+        "title": "Outcome: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.outcome_stated"
+        }
+      },
+      {
+        "name": "outcome_basis",
+        "title": "Outcome: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "checked_in_document"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.outcome_stated",
+          "values": [
+            {
+              "code": "checked_in_document",
+              "label": "As stated in the report (checked by a person)",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "methodology_status",
+        "title": "Methodology",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "methodology_text",
+        "title": "Methodology: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "methodology_source",
+        "title": "Methodology: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "benchmark_status",
+        "title": "Benchmark or test set",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "benchmark_text",
+        "title": "Benchmark or test set: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "benchmark_source",
+        "title": "Benchmark or test set: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "sample_status",
+        "title": "Sample",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "sample_text",
+        "title": "Sample: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "sample_source",
+        "title": "Sample: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "population_status",
+        "title": "Population",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "population_text",
+        "title": "Population: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "population_source",
+        "title": "Population: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "task_status",
+        "title": "Task",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "task_text",
+        "title": "Task: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "task_source",
+        "title": "Task: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "groups_status",
+        "title": "Groups and fairness dimensions",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "groups_text",
+        "title": "Groups and fairness dimensions: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "groups_source",
+        "title": "Groups and fairness dimensions: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "results_status",
+        "title": "Results (performance, safety, robustness, transparency measures)",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "results_text",
+        "title": "Results (performance, safety, robustness, transparency measures): text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "results_source",
+        "title": "Results (performance, safety, robustness, transparency measures): source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "findings_status",
+        "title": "Main findings",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "findings_text",
+        "title": "Main findings: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "findings_source",
+        "title": "Main findings: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "limitations_status",
+        "title": "Limitations",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "limitations_text",
+        "title": "Limitations: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "limitations_source",
+        "title": "Limitations: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "uncertainty_status",
+        "title": "Statistical uncertainty",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "uncertainty_text",
+        "title": "Statistical uncertainty: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "uncertainty_source",
+        "title": "Statistical uncertainty: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "replication_status",
+        "title": "Replication",
+        "type": "string",
+        "description": "Stated in the report (quote it) or not stated in the reports consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the report",
+              "definition": "The report addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the report",
+              "definition": "The reports consulted do not address this. This does not mean the evaluator did not consider it."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "replication_text",
+        "title": "Replication: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "replication_source",
+        "title": "Replication: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "sector",
+        "title": "Sector",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "health",
+            "welfare",
+            "employment",
+            "education",
+            "migration",
+            "policing_justice",
+            "finance",
+            "tax",
+            "insurance",
+            "housing",
+            "public_administration",
+            "transport",
+            "defence",
+            "research",
+            "general_purpose",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "health",
+              "label": "Health",
+              "definition": null
+            },
+            {
+              "code": "welfare",
+              "label": "Welfare and social services",
+              "definition": null
+            },
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": null
+            },
+            {
+              "code": "education",
+              "label": "Education",
+              "definition": null
+            },
+            {
+              "code": "migration",
+              "label": "Migration and borders",
+              "definition": null
+            },
+            {
+              "code": "policing_justice",
+              "label": "Policing and justice",
+              "definition": null
+            },
+            {
+              "code": "finance",
+              "label": "Public finance",
+              "definition": null
+            },
+            {
+              "code": "tax",
+              "label": "Tax and customs",
+              "definition": null
+            },
+            {
+              "code": "insurance",
+              "label": "Insurance",
+              "definition": null
+            },
+            {
+              "code": "housing",
+              "label": "Housing",
+              "definition": null
+            },
+            {
+              "code": "public_administration",
+              "label": "Public administration",
+              "definition": null
+            },
+            {
+              "code": "transport",
+              "label": "Transport",
+              "definition": null
+            },
+            {
+              "code": "defence",
+              "label": "Defence",
+              "definition": null
+            },
+            {
+              "code": "research",
+              "label": "Research",
+              "definition": null
+            },
+            {
+              "code": "general_purpose",
+              "label": "General-purpose (not one sector)",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date on which a source last confirmed the report and its availability.",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection rule (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which rule created a candidate (register seed, collection))",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "evo_evaluations",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "evaluation_report",
+      "label": "Evaluation, test or audit report",
+      "definition": null
+    },
+    {
+      "code": "evaluation_summary",
+      "label": "Published summary of the evaluation",
+      "definition": null
+    },
+    {
+      "code": "official_register",
+      "label": "Official register or open-data record (algorithm register, inventory)",
+      "definition": null
+    },
+    {
+      "code": "authority_publication",
+      "label": "Publication of a public body",
+      "definition": null
+    },
+    {
+      "code": "regulator_publication",
+      "label": "Publication of a regulator or supervisory authority",
+      "definition": null
+    },
+    {
+      "code": "audit_report",
+      "label": "Report of a public auditor",
+      "definition": null
+    },
+    {
+      "code": "peer_review",
+      "label": "Peer review report",
+      "definition": null
+    },
+    {
+      "code": "benchmark_publication",
+      "label": "Benchmark results published by a public body or testing programme",
+      "definition": null
+    },
+    {
+      "code": "research_paper",
+      "label": "Research paper",
+      "definition": null
+    },
+    {
+      "code": "developer_publication",
+      "label": "Publication of the developer (model card, system card, technical report)",
+      "definition": "A self-report: the developer describes its own evaluation."
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "evaluation_report",
+    "evaluation_summary",
+    "official_register",
+    "authority_publication",
+    "regulator_publication",
+    "audit_report",
+    "peer_review",
+    "benchmark_publication",
+    "research_paper",
+    "developer_publication"
+  ],
+  "event_types": [
+    {
+      "code": "tested",
+      "label": "Tested",
+      "definition": null
+    },
+    {
+      "code": "published",
+      "label": "Report published",
+      "definition": null
+    },
+    {
+      "code": "updated",
+      "label": "Report updated",
+      "definition": null
+    },
+    {
+      "code": "replicated",
+      "label": "Replicated or re-tested",
+      "definition": null
+    },
+    {
+      "code": "responded",
+      "label": "Response of the developer or user",
+      "definition": null
+    },
+    {
+      "code": "withdrawn",
+      "label": "Report withdrawn",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other step",
+      "definition": null
+    }
+  ],
+  "status_field": "report_availability",
+  "methodology_rules": [
+    {
+      "id": "scope",
+      "text": "An evaluation result applies only to the version, configuration and date tested. Every record states the version, the configuration and the test period as the report states them, or says that the report does not state them. A result is never carried over to another version, another configuration or a later date."
+    },
+    {
+      "id": "not_inferred",
+      "text": "A pass or fail, a score or a rating is shown only as the report states it, verbatim, with the report as its source. It is never computed from the results or inferred from other facts."
+    },
+    {
+      "id": "evaluator",
+      "text": "Who performed an evaluation, and whether the evaluator is independent, is shown only as a source states it, with that source. It is never assumed from the publisher, the address or the kind of organisation. Where no source says so, the record says \"independence not stated\"."
+    },
+    {
+      "id": "self_report",
+      "text": "An evaluation carried out and published by the developer of the system is labelled \"self-reported by the developer\". A self-reported evaluation is never shown as independent."
+    },
+    {
+      "id": "not_certification",
+      "text": "An evaluation describes what was tested and what the report found. The observatory never says that a system is safe, secure, fair, lawful or compliant; where a report reaches a conclusion, it is quoted with its source."
+    },
+    {
+      "id": "no_comparison",
+      "text": "Results are quoted as each report states them and are never re-computed. Results measured with different metrics, on different populations, tasks or versions are not compared; any comparison states the metric, the population, the task and the context."
+    },
+    {
+      "id": "contents",
+      "text": "Methodology, benchmark, sample, population, task, groups, results, findings, limitations, statistical uncertainty and replication are quoted as the report states them, with their source, or marked \"not stated in the report\". They are never inferred."
+    },
+    {
+      "id": "links",
+      "text": "Links to systems in the Algorithm Register and to impact assessments are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them."
+    },
+    {
+      "id": "selection",
+      "text": "Candidates come from free public sources only — evaluations published by AI safety and security institutes and public bodies, and algorithm registers that link to evaluation, audit and peer-review reports — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+    }
+  ],
+  "limitations": [
+    "It is not a complete list of AI evaluations. Most evaluations are not published, and many are published by developers about their own systems.",
+    "A system or country with more records is not necessarily one that is tested more: it may publish more of its evaluations, or publish them in the places we read.",
+    "The observatory describes reports. It does not repeat the tests, assess the quality of the methods, or verify the results."
+  ],
+  "inclusion": {
+    "keywords": [
+      "evaluation",
+      "evaluating",
+      "assessment",
+      "audit",
+      "auditing",
+      "testing",
+      "red teaming",
+      "red-teaming",
+      "peer review",
+      "benchmark"
+    ],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "not_certification",
+      "kind": "blocking",
+      "text": [
+        "The title and summary do not say that the system is safe, secure, compliant, lawful or fair",
+        "Our own words say that the system is safe, secure, compliant, lawful or fair"
+      ]
+    },
+    {
+      "id": "no_inferred_outcome",
+      "kind": "blocking",
+      "text": [
+        "No pass/fail, score or rating in our own words beyond what the report states",
+        "The title or summary reports a pass/fail, a score or a rating, but no outcome stated by the report is recorded"
+      ]
+    },
+    {
+      "id": "scope_answered",
+      "kind": "blocking",
+      "text": [
+        "No result recorded yet",
+        "The version, configuration and date tested are recorded (stated or not stated)",
+        "A result applies only to the version, configuration and date tested: say whether the report states the …"
+      ]
+    },
+    {
+      "id": "scope_sources",
+      "kind": "blocking",
+      "text": [
+        "Each stated version, configuration and date has its source on the record",
+        "The stated … needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "status_source",
+      "kind": "blocking",
+      "text": [
+        "The evaluation has its source",
+        "No report, register entry or publication is marked as establishing the evaluation"
+      ]
+    },
+    {
+      "id": "evaluator_source",
+      "kind": "blocking",
+      "text": [
+        "Evaluator not yet recorded (never assumed)",
+        "The evaluator has its source",
+        "Who performed the evaluation needs a source, cited on the record, that says so"
+      ]
+    },
+    {
+      "id": "independence_source",
+      "kind": "blocking",
+      "text": [
+        "Independence not stated (shown as such; never assumed)",
+        "The independence has its source",
+        "Independence needs a source, cited on the record, that states it"
+      ]
+    },
+    {
+      "id": "self_report",
+      "kind": "blocking",
+      "text": [
+        "Not an evaluation by the developer",
+        "Self-reported by the developer (labelled as such)",
+        "The evaluator is the developer: the evaluation must be labelled \"self-reported by the developer\""
+      ]
+    },
+    {
+      "id": "outcome",
+      "kind": "blocking",
+      "text": [
+        "No pass/fail, score or rating recorded (none is ever inferred)",
+        "The outcome is as stated in the report, with its source",
+        "The outcome needs the report as a source cited on the record"
+      ]
+    },
+    {
+      "id": "developer_source",
+      "kind": "blocking",
+      "text": [
+        "No developer recorded",
+        "The developer has its source",
+        "The developer needs a source, cited on the record, that names it"
+      ]
+    },
+    {
+      "id": "report_source",
+      "kind": "blocking",
+      "text": [
+        "No report address recorded",
+        "The report is among the sources",
+        "The report address must be one of the record’s sources"
+      ]
+    },
+    {
+      "id": "categories",
+      "kind": "blocking",
+      "text": [
+        "Other categories are from the category list",
+        "Not a category code: …"
+      ]
+    },
+    {
+      "id": "type_rule",
+      "kind": "warning",
+      "text": [
+        "The kind of evaluation was assigned by a keyword rule"
+      ]
+    },
+    {
+      "id": "category_rule",
+      "kind": "warning",
+      "text": [
+        "The category was assigned by a keyword rule"
+      ]
+    },
+    {
+      "id": "comparison",
+      "kind": "warning",
+      "text": [
+        "The title or summary compares systems or results"
+      ]
+    },
+    {
+      "id": "quality_words",
+      "kind": "warning",
+      "text": [
+        "The summary calls the system robust, accurate or reliable in our own words"
+      ]
+    },
+    {
+      "id": "independence_open",
+      "kind": "warning",
+      "text": [
+        "Independence is not stated: it is shown as \"independence not stated\""
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the notes: \"… It does not show that the system is safe, fair or compliant.\"…"
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "evo_contents_never_inferred",
+      "check": "CHECK (((((methodology_status IS DISTINCT FROM 'stated'::text) AND (methodology_text IS NULL)) OR ((methodology_status = 'stated'::text) AND (methodology_text IS NOT NULL) AND (methodology_source IS NOT NULL))) AND (((benchmark_status IS DISTINCT FROM 'stated'::text) AND (benchmark_text IS NULL)) OR ((benchmark_status = 'stated'::text) AND (benchmark_text IS NOT NULL) AND (benchmark_source IS NOT NULL))) AND (((sample_status IS DISTINCT FROM 'stated'::text) AND (sample_text IS NULL)) OR ((sample_status = 'stated'::text) AND (sample_text IS NOT NULL) AND (sample_source IS NOT NULL))) AND (((population_status IS DISTINCT FROM 'stated'::text) AND (population_text IS NULL)) OR ((population_status = 'stated'::text) AND (population_text IS NOT NULL) AND (population_source IS NOT NULL))) AND (((task_status IS DISTINCT FROM 'stated'::text) AND (task_text IS NULL)) OR ((task_status = 'stated'::text) AND (task_text IS NOT NULL) AND (task_source IS NOT NULL))) AND (((groups_status IS DISTINCT FROM 'stated'::text) AND (groups_text IS NULL)) OR ((groups_status = 'stated'::text) AND (groups_text IS NOT NULL) AND (groups_source IS NOT NULL))) AND (((results_status IS DISTINCT FROM 'stated'::text) AND (results_text IS NULL)) OR ((results_status = 'stated'::text) AND (results_text IS NOT NULL) AND (results_source IS NOT NULL))) AND (((findings_status IS DISTINCT FROM 'stated'::text) AND (findings_text IS NULL)) OR ((findings_status = 'stated'::text) AND (findings_text IS NOT NULL) AND (findings_source IS NOT NULL))) AND (((limitations_status IS DISTINCT FROM 'stated'::text) AND (limitations_text IS NULL)) OR ((limitations_status = 'stated'::text) AND (limitations_text IS NOT NULL) AND (limitations_source IS NOT NULL))) AND (((uncertainty_status IS DISTINCT FROM 'stated'::text) AND (uncertainty_text IS NULL)) OR ((uncertainty_status = 'stated'::text) AND (uncertainty_text IS NOT NULL) AND (uncertainty_source IS NOT NULL))) AND (((replication_status IS DISTINCT FROM 'stated'::text) AND (replication_text IS NULL)) OR ((replication_status = 'stated'::text) AND (replication_text IS NOT NULL) AND (replication_source IS NOT NULL)))))"
+    },
+    {
+      "name": "evo_developer_has_its_source",
+      "check": "CHECK ((((developer_name IS NULL) AND (developer_entity_id IS NULL)) OR (developer_source IS NOT NULL)))"
+    },
+    {
+      "name": "evo_evaluations_benchmark_status_check",
+      "check": "CHECK ((benchmark_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_category_basis_check",
+      "check": "CHECK ((category_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))"
+    },
+    {
+      "name": "evo_evaluations_category_check",
+      "check": "CHECK ((category = ANY (ARRAY['bias_fairness'::text, 'disparate_performance'::text, 'robustness'::text, 'explainability'::text, 'safety'::text, 'security'::text, 'privacy'::text, 'reliability'::text, 'accessibility'::text, 'human_oversight'::text, 'sector_performance'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_configuration_status_check",
+      "check": "CHECK ((configuration_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_evaluation_type_check",
+      "check": "CHECK ((evaluation_type = ANY (ARRAY['pre_deployment_test'::text, 'post_deployment_test'::text, 'audit'::text, 'peer_review'::text, 'red_teaming'::text, 'benchmark_study'::text, 'conformity_test'::text, 'research_study'::text, 'regulatory_test'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_evaluator_basis_check",
+      "check": "CHECK ((evaluator_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))"
+    },
+    {
+      "name": "evo_evaluations_evaluator_kind_check",
+      "check": "CHECK ((evaluator_kind = ANY (ARRAY['ai_safety_institute'::text, 'regulator'::text, 'public_auditor'::text, 'public_body'::text, 'independent_auditor'::text, 'academic'::text, 'standards_body'::text, 'civil_society'::text, 'developer'::text, 'other'::text])))"
+    },
+    {
+      "name": "evo_evaluations_findings_status_check",
+      "check": "CHECK ((findings_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_groups_status_check",
+      "check": "CHECK ((groups_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_independence_check",
+      "check": "CHECK ((independence = ANY (ARRAY['independent_stated'::text, 'commissioned'::text, 'joint_with_developer'::text, 'self_reported_by_developer'::text, 'internal_to_deployer'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_limitations_status_check",
+      "check": "CHECK ((limitations_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_methodology_status_check",
+      "check": "CHECK ((methodology_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_outcome_basis_check",
+      "check": "CHECK ((outcome_basis = 'checked_in_document'::text))"
+    },
+    {
+      "name": "evo_evaluations_population_status_check",
+      "check": "CHECK ((population_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_replication_status_check",
+      "check": "CHECK ((replication_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_report_availability_check",
+      "check": "CHECK ((report_availability = ANY (ARRAY['published'::text, 'summary_published'::text, 'referenced_not_published'::text, 'on_request'::text, 'not_published'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_results_status_check",
+      "check": "CHECK ((results_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_sample_status_check",
+      "check": "CHECK ((sample_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_sector_check",
+      "check": "CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'general_purpose'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_system_kind_check",
+      "check": "CHECK ((system_kind = ANY (ARRAY['ai_model'::text, 'ai_system'::text, 'public_sector_algorithm'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_task_status_check",
+      "check": "CHECK ((task_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_tested_status_check",
+      "check": "CHECK ((tested_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_type_basis_check",
+      "check": "CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))"
+    },
+    {
+      "name": "evo_evaluations_uncertainty_status_check",
+      "check": "CHECK ((uncertainty_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluations_version_status_check",
+      "check": "CHECK ((version_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "evo_evaluator_has_its_source",
+      "check": "CHECK ((((evaluator_name IS NULL) AND (evaluator_entity_id IS NULL) AND (evaluator_kind IS NULL)) OR (evaluator_source IS NOT NULL)))"
+    },
+    {
+      "name": "evo_independence_has_its_source",
+      "check": "CHECK ((((independence = 'not_stated'::text) AND (independence_text IS NULL)) OR ((independence <> 'not_stated'::text) AND (independence_source IS NOT NULL))))"
+    },
+    {
+      "name": "evo_outcome_never_inferred",
+      "check": "CHECK ((((outcome_stated IS NULL) AND (outcome_scheme IS NULL) AND (outcome_source IS NULL) AND (outcome_basis IS NULL)) OR ((outcome_stated IS NOT NULL) AND (outcome_source IS NOT NULL) AND (outcome_basis IS NOT NULL))))"
+    },
+    {
+      "name": "evo_report_with_address",
+      "check": "CHECK (((report_availability = ANY (ARRAY['published'::text, 'summary_published'::text])) = (report_url IS NOT NULL)))"
+    },
+    {
+      "name": "evo_result_bound_to_scope",
+      "check": "CHECK ((((outcome_stated IS NULL) AND (results_status IS DISTINCT FROM 'stated'::text) AND (findings_status IS DISTINCT FROM 'stated'::text)) OR ((version_status IS NOT NULL) AND (configuration_status IS NOT NULL) AND (tested_status IS NOT NULL))))"
+    },
+    {
+      "name": "evo_scope_quoted",
+      "check": "CHECK (((((version_status IS DISTINCT FROM 'stated'::text) AND (version_tested IS NULL)) OR ((version_status = 'stated'::text) AND (version_tested IS NOT NULL) AND (version_source IS NOT NULL))) AND (((configuration_status IS DISTINCT FROM 'stated'::text) AND (configuration_tested IS NULL)) OR ((configuration_status = 'stated'::text) AND (configuration_tested IS NOT NULL) AND (configuration_source IS NOT NULL))) AND (((tested_status IS DISTINCT FROM 'stated'::text) AND (tested_from IS NULL) AND (tested_to IS NULL)) OR ((tested_status = 'stated'::text) AND (COALESCE(tested_from, tested_to) IS NOT NULL) AND (tested_source IS NOT NULL)))))"
+    },
+    {
+      "name": "evo_self_report_labelled",
+      "check": "CHECK ((((evaluator_kind IS DISTINCT FROM 'developer'::text) OR (independence = 'self_reported_by_developer'::text)) AND (NOT ((evaluator_entity_id IS NOT NULL) AND (evaluator_entity_id = developer_entity_id) AND (independence <> 'self_reported_by_developer'::text))) AND (NOT ((evaluator_name IS NOT NULL) AND (developer_name IS NOT NULL) AND (aip_fold(btrim(evaluator_name)) = aip_fold(btrim(developer_name))) AND (independence <> 'self_reported_by_developer'::text)))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const d = r.tested_to ?? r.tested_from ?? r.published_on;\n  if (d) out.date_key = d;\n  if (!r.independence) out.independence = 'not_stated';\n  if (!r.report_availability) out.report_availability = 'not_stated';\n  // An evaluation by the developer is self-reported: the evaluator's own source states who evaluated, so it is the\n  // independence source too. (A person can still record what the source says in independence_text.)\n  if (isSelfReport(r) && r.evaluator_source && (!r.independence || r.independence === 'not_stated')) {\n    out.independence = 'self_reported_by_developer';\n    out.independence_source = r.independence_source ?? r.evaluator_source;\n  }\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "database",
+      "collector": {
+        "kind": "jobs",
+        "step": "evaluations-collect",
+        "jobTypes": [
+          "evaluation_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": false
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": []
+  }
+}

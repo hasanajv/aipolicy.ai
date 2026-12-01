@@ -1,69 +1,74 @@
 ---
-// Arm 5: News & Publications (WP3.4; owner decision of 30 Nov 2026, owner: "arm 5 should be News & Publications").
-// Three sections: daily AI news (AI Policy News, /news/), aipolicy Monthly (latest edition, the archive at /newsletter/
-// and the free e-mail sign-up) and reports and briefs (Research library, Research reports). Addresses do not move.
-// Proposed address /publications/; /news-and-publications/ forwards here (seo-redirects.mjs SHORT_ADDRESSES).
-// Wording: content/arms/publications.json (DRAFT); approved labels reused from news/ui.json, weekly/ui.json and the
-// linked pages.
+// Publications: one of the two front pages of the News & Publications arm (owner request of 1 Dec 2026, concept approved:
+// "one arm, two front pages, one switch"). The menu opens the news page /news/; the shared masthead's switch
+// (NpSwitch) leads here and back. What this page holds, and the news page does not:
+//   (e) a slim strip of the three latest headlines, each leading to the news page
+//   (a) the latest aipolicy monthly issue as a large typographic cover, its contents, "Read this issue" and the one
+//       aipolicy monthly sign-up (src/lib/monthly.js through NewsSignup)
+//   (b) the earlier issues as a grid of covers by month (GET /v1/newsletter/editions; each opens its /newsletter/ edition)
+//   (c) "What changed this month": a link only when that page exists in this build (none yet: nothing is shown)
+//   (d) reports and briefs: the Research library and Research reports
+// /news-and-publications/ forwards here (seo-redirects.mjs SHORT_ADDRESSES). Wording: content/arms/publications.json and
+// content/news/news-publications.json (DRAFT, docs/WORDING-PACK-NEWS-PUBLICATIONS.md); approved labels reused.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArmHero from '../components/arms/ArmHero.astro';
-import { LatestNews, LatestMonthly } from '../components/arms/Publications.jsx';
-import NewsSignup from '../components/news/NewsSignup.jsx';
+import NpSwitch from '../components/news/NpSwitch.astro';
+import { Issues, LatestStrip } from '../components/arms/Publications.jsx';
 import P from '../content/arms/publications.json';
-import F from '../content/arms/five-arms.json';
-import NU from '../content/news/ui.json';
-import W from '../content/weekly/ui.json';
 import LIB from '../content/research/library-ui.json';
 import HUB from '../content/hub/ui.json';
+import { isApp } from '../lib/app-mode.js';
+import '@fontsource/source-serif-4/400.css';
+import '@fontsource/source-serif-4/600.css';
+import '@fontsource/source-serif-4/700.css';
 import '../styles/arms.css';
 import '../styles/news.css';
-const arm = F.arms[4];
+// Design pass, part 4 (1 Dec 2026): a plain line on what the page holds, the Live chip on what operates, and the link
+// to the method of the daily top five. Wording: content/design-pass-4.json `publications` (DRAFT).
+import { StatusChip } from '../components/ds/StatusChip.jsx';
+import D4 from '../content/design-pass-4.json';
+import '../styles/news-ds.css';
 const reports = [
   { title: LIB.library.title, text: LIB.library.lede, href: '/research/library/' },
   { title: HUB.reports.title, text: HUB.reports.lede, href: '/intelligence-hub/reports/' },
 ];
+// (c) Only when the page exists in this build: no placeholder.
+const pages = import.meta.glob('./what-changed*.astro');
+const pagesDir = import.meta.glob('./what-changed/index.astro');
+const whatChanged = Object.keys(pages).length + Object.keys(pagesDir).length > 0 ? P.whatChanged : null;
 ---
 <BaseLayout title={P.pageTitle} description={P.description} active="publications">
-  <div class="arm-wrap">
-    <ArmHero num={arm.num} kicker={P.kicker} title={P.title} lede={P.lede} />
+  <div class="np pc-page">
+    <NpSwitch current="publications" app={isApp} />
+    <div class="np-wrap">
+      <LatestStrip client:load />
+      <header class="pc-pagehead">
+        <h1 class="pc-pagehead__title">{P.title}</h1>
+        <p class="pc-pagehead__dek">{P.lede}</p>
+      </header>
+      <p class="pc-ds-plain" data-no-justify>{D4.publications.plain} <a href={D4.publications.methodHref}>{D4.publications.methodLink} →</a></p>
 
-    <section class="arm-section" aria-labelledby="pub-news" data-section="news">
-      <div class="arm-section__head"><h2 class="arm-h2" id="pub-news">{P.news.title}</h2><a class="arm-more" href="/news/">{P.news.open} <span aria-hidden="true">→</span></a></div>
-      <p class="arm-note">{NU.description}</p>
-      <div class="pub-grid">
-        <LatestNews client:visible />
-        <div class="pub-latest">
-          <p class="pub-latest__k">{NU.briefing}</p>
-          <p class="pub-muted">{NU.briefingIntro}</p>
-          <p class="pub-links"><a class="arm-more" href="/news/briefing/">{NU.briefingRead} <span aria-hidden="true">→</span></a></p>
-        </div>
-      </div>
-    </section>
+      <Issues client:load />
 
-    <section class="arm-section" aria-labelledby="pub-monthly" data-section="monthly" id="monthly">
-      <div class="arm-section__head"><h2 class="arm-h2" id="pub-monthly">{P.monthly.title}</h2><a class="arm-more" href="/newsletter/">{W.allEditions} <span aria-hidden="true">→</span></a></div>
-      <p class="arm-note">{W.archiveIntro}</p>
-      <div class="pub-grid">
-        <LatestMonthly client:visible />
-        <div>
-          <NewsSignup client:visible compact />
-          <p class="pub-muted" style="margin-top:8px">{P.monthly.free}</p>
-        </div>
-      </div>
-    </section>
+      {whatChanged && (
+        <section class="pc-changed" aria-labelledby="pc-changed-h">
+          <h2 class="pc-h2" id="pc-changed-h">{whatChanged.title}</h2>
+          <a href={whatChanged.href}><span>{whatChanged.text}</span><span aria-hidden="true">→</span></a>
+        </section>
+      )}
 
-    <section class="arm-section" aria-labelledby="pub-reports" data-section="reports">
-      <h2 class="arm-h2" id="pub-reports" style="margin-bottom:18px">{P.reports.title}</h2>
-      <ul class="arm-cards">
-        {reports.map((r) => (
-          <li class="arm-card" style="--c:#B23B2E">
-            <h3 class="arm-card__name"><a href={r.href}>{r.title}</a></h3>
-            <p class="arm-card__text">{r.text}</p>
-            <p class="arm-card__foot"><span></span><span aria-hidden="true">→</span></p>
-          </li>
-        ))}
-      </ul>
-    </section>
-    <div style="height:72px"></div>
+      <section class="pc-reports" aria-labelledby="pc-reports-h" data-section="reports">
+        <h2 class="pc-h2" id="pc-reports-h">{P.reports.title}</h2>
+        <ul class="arm-cards">
+          {reports.map((r) => (
+            <li class="arm-card" style="--c:#B23B2E">
+              <p class="pc-ds-st"><StatusChip /></p>
+              <h3 class="arm-card__name"><a href={r.href}>{r.title}</a></h3>
+              <p class="arm-card__text">{r.text}</p>
+              <p class="arm-card__foot"><span></span><span aria-hidden="true">→</span></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </BaseLayout>

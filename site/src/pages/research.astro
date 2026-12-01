@@ -1,34 +1,74 @@
 ---
-// Recreated from design reference pages/Research.dc.html
+// Research & Analysis (arm 3; owner decision of 1 Dec 2026: the Analysis and Research arms are one). Order on the page:
+// a compact entry to Ask aipolicy (its own page /ask/; shown once it operates, content/features.json), then "Our research" (the Research Lab, monthly reports and
+// the library, the research programme), then "Data analysis" (the analysis tools, each shown only while the owner has
+// it switched on, and the Hub's analysis pages). /analysis/ forwards here (301; scripts/seo-redirects.mjs).
+// Wording: content/arms/analysis.json `page` and `tools` (DRAFT); the research blocks keep their approved wording
+// (content/arms/research.json and the text below).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArmHero from '../components/arms/ArmHero.astro';
 import OpenStudies from '../components/OpenStudies.jsx';
 import ArmPage from '../components/ArmPage.jsx';
+import AnalysisTools from '../components/analysis/AnalysisTools.jsx';
 import arm from '../content/arms/research.json';
-import AskBox from '../components/arms/AskBox.jsx';   // Ask aipolicy, high on the page (owner, 30 Nov 2026; WP3.4)
+import A from '../content/arms/analysis.json';
 import F from '../content/arms/five-arms.json';
+import HUB from '../content/hub/ui.json';
+import INT from '../content/hub/intelligence.json';
+import COV from '../content/hub/coverage.json';
+import GOV from '../content/governance-implementation.json';
+import { on } from '../lib/features.js';
 import '../styles/arms.css';
 import '../styles/arm-visuals.css';
+import '../styles/analysis.css';
+// Design pass, part 4 (1 Dec 2026): "In plain words", the drawing of how the tools read the record, and the link to
+// the AI Law Provision Matrix for comparing what laws say. Wording: content/design-pass-4.json (DRAFT).
+import { PlainWords } from '../components/ds/PlainWords.jsx';
+import { DimensionLine } from '../components/ds/DimensionLine.jsx';
+import DsRuntime from '../components/ds/DsRuntime.astro';
+import D4 from '../content/design-pass-4.json';
+import { hiddenHref } from '../lib/features.js';
+import '../styles/analysis-ds.css';
+const FL = D4.research.flow, LAWS = D4.research.laws;
 const v = { monthlyReports: arm.monthlyReports };
+const P = A.page;
+const num = F.arms.find((a) => a.id === 'research')?.num;
+const SRC: Record<string, any> = { 'hub-ui': HUB, intelligence: INT, coverage: COV, governance: GOV };
+/** "file#key" → the approved { title, lede } of that Hub page (governance: its name and home lede), verbatim. */
+const resolve = (from: string) => {
+  const [file, key] = from.split('#');
+  const o = key ? SRC[file][key] : SRC[file];
+  return { title: file === 'governance' ? GOV.common.name : o.title, text: o.lede };
+};
+const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 ---
-<BaseLayout title={"aipolicy Research — Independent AI Bias Research Programme"} description={"An independent research programme on algorithmic bias, built for peer review. In development."} active="services">
+<BaseLayout title={P.pageTitle} description={P.description} active="research">
 <div>
-  
+  <div class="arm-wrap">
+    <ArmHero num={num} kicker={P.kicker} title={P.title} lede={P.lede}>
+      <nav class="an-jump" aria-label={P.jump.label}>{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
+    </ArmHero>
+    <div class="an-plain"><PlainWords page="research" /></div>
+    <!-- Ask aipolicy: a compact entry to its own page /ask/ (owner, 1 Dec 2026: the chat is never embedded). -->
+    {on('ask') && <a class="an-askcard" id="ask-entry" href={P.ask.href} data-ask-entry>
+      <span class="an-askcard__k">{F.ask.kicker}</span>
+      <span class="an-askcard__t">{P.ask.text}</span>
+      <span class="an-askcard__go">{P.ask.open} <span aria-hidden="true">→</span></span>
+    </a>}
+  </div>
 
-  
-
-  <ArmPage client:load compact {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
-    <!-- Experiments, directly under the (compact) hero: studies open now, each with "Participate" to its own page, and
-         studies announced as upcoming. Filled from the admin panel through the API; one calm line when there are none. -->
-    <!-- Ask aipolicy (in build; paying subscribers only), directly under the hero; then the Research Lab: the studies. -->
-    <div class="arm-wrap"><AskBox client:load arm="research" /></div>
-    <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:26px 32px 8px;">
+  <section id="our-research" aria-labelledby="rs-h" style="padding-top:24px;">
+    <div class="arm-wrap">
+      <h2 class="arm-h2" id="rs-h">{P.research.title}</h2>
+      <p class="arm-note">{P.research.note}</p>
+    </div>
+    {on('researchLab') && <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:10px 32px 8px;">
       <p class="arm-hero__kicker" style="margin-bottom:10px">{F.research.labEyebrow}</p>
       <OpenStudies client:load />
-    </section>
-  </ArmPage>
+    </section>}
 
-  
-
+  {/* Monthly reports and the library placeholder: shown once the first report is published (content/features.json researchReports). */}
+  {on('researchReports') && <Fragment>
   <section style="background:#F6F3EC; padding:64px 0 8px;">
     <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Monthly reports</div>
@@ -63,8 +103,50 @@ const v = { monthlyReports: arm.monthlyReports };
     </div>
   </section>
 
-  
+  </Fragment>}
+
+    <div class="arm-wrap" style="padding-top:40px"><p class="arm-hero__kicker" id="programme" style="margin:0">{P.research.programme}</p></div>
+    <ArmPage client:visible bodyOnly {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} />
+  </section>
+
+  <section id="data-analysis" class="arm-wrap" aria-labelledby="da-h" style="padding-bottom:72px;">
+    <div class="arm-section" style="border-top:1px solid #DCD6C8">
+      <div class="arm-section__head"><h2 class="arm-h2" id="da-h">{P.analysis.title}</h2><a class="arm-more" href={P.analysis.methodHref}>{P.analysis.method} →</a></div>
+      <p class="arm-note">{P.analysis.note}</p>
+      <figure class="an-flow ds-sheet" aria-labelledby="an-flow-h" data-no-justify>
+        <figcaption><p class="ds-key">{FL.key}</p><h3 class="an-flow__h" id="an-flow-h">{FL.title}</h3></figcaption>
+        <ol class="an-flow__steps">
+          {FL.steps.map((st, i) => <li><span class="ds-num" aria-hidden="true">{i + 1}</span><b>{st.k}</b><span>{st.v}</span></li>)}
+        </ol>
+        <DimensionLine bg="var(--sheet)">{FL.span}</DimensionLine>
+      </figure>
+      <AnalysisTools client:load />
+      {!hiddenHref(LAWS.href) && <a class="an-laws" href={LAWS.href}>
+        <span class="an-laws__k ds-key">{LAWS.key}</span>
+        <span class="an-laws__t">{LAWS.title}</span>
+        <span class="an-laws__p">{LAWS.text}</span>
+        <span class="an-laws__go">{LAWS.link} <span aria-hidden="true">→</span></span>
+      </a>}
+    </div>
+    <div class="arm-section">
+      <h3 class="arm-h2" style="font-size:20px">{P.analysis.moreTitle}</h3>
+      <p class="arm-note">{P.analysis.moreNote}</p>
+      <ul class="arm-cards">
+        {more.map((i) => (
+          <li class="arm-card arm-card--plain" style="--c:#7A5C3E">
+            <h4 class="arm-card__name"><a href={i.href}>{i.title}</a></h4>
+            <p class="arm-card__text">{i.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </div>
 
+<DsRuntime />
 </BaseLayout>
-<style>@media (max-width:640px){ .rx { padding:20px 16px 0 !important; } }</style>
+<script is:inline>
+  // Old links to the chat on this page (/research/#ask, /research/?ask=…) go to Ask aipolicy's own page, with the question.
+  (function () { if (!document.querySelector('[data-ask-entry]')) return; var q = new URLSearchParams(location.search); if (location.hash === '#ask' || q.has('ask')) location.replace('/ask/' + (q.has('ask') ? '?ask=' + encodeURIComponent(q.get('ask')) : '')); })();
+</script>
+<style>@media (max-width:640px){ .rx { padding:10px 16px 0 !important; } }</style>

@@ -8,6 +8,7 @@ import type { Config } from '../config.js';
 import type { Mailer } from '../mailer.js';
 import { log } from '../core/log.js';
 import type { SourceRow, StepResult } from './monthly-update.js';
+import { TARGETS, type TargetDef } from '../modules/targets/registry.js';
 
 /** The eleven datasets (docs/DATASETS.md), in the order of the owner's arms (DECISIONS 24 Nov 2026, item 1). */
 export const MU_DATASETS: { id: string; name: string; links: { label: string; href: string }[]; note?: string }[] = [
@@ -24,6 +25,28 @@ export const MU_DATASETS: { id: string; name: string; links: { label: string; hr
   { id: 'governance-implementation', name: 'AI Governance Implementation Observatory', links: [{ label: 'Governance Implementation (proposals)', href: '#/governance' }] },
 ];
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
+/**
+ * Every other target a monthly run works (Target Registry, `run: true`): the observatories' trackers and the Provision
+ * Matrix targets. They are DERIVED from the registry, never typed again, so a newly registered tracker is reported per
+ * target from its first run (release verification of 1 Dec 2026: the report listed ten databases while the run worked
+ * twenty-five targets; the trackers were only inside one platform step).
+ */
+export const REGISTRY_REPORT_TARGETS: readonly TargetDef[] = TARGETS.filter((t) => t.run && !MU_DATASETS.some((d) => d.id === t.id));
+/** Every target a run reports on, in report order: the databases first, then the trackers and the matrix targets. */
+export const REPORT_TARGET_IDS: readonly string[] = [...MU_DATASETS.map((d) => d.id), ...REGISTRY_REPORT_TARGETS.map((t) => t.id)];
+interface RunJob { id: number; type: string; status: string; error: string | null; stats: any; source_id: string | null; name: string | null; dead: boolean }
+/** A collector job's outcome as a source row (the same reading as the step's own list in jobs/monthly-update.ts). */
+function jobSource(j: RunJob): SourceRow {
+  const id = j.source_id ?? `job ${j.id}`, name = j.name ?? id;
+  if (j.status === 'succeeded') {
+    const st = j.stats ?? {};
+    if (st.ok === false) return { id, name, ok: false, reason: `${st.error_class ?? 'failed'}${st.error ? `: ${String(st.error).slice(0, 200)}` : ''}` };
+    return { id, name, ok: true, items: st.items ?? st.items_listed ?? null, new: st.created ?? st.new_instruments ?? null };
+  }
+  if (j.status === 'failed') return { id, name, ok: false, reason: `${j.dead ? 'dead letter after its last attempt' : 'failed'}: ${(j.error ?? '').slice(0, 200)}` };
+  if (j.status === 'cancelled') return { id, name, ok: false, reason: 'cancelled' };
+  return { id, name, ok: null, reason: j.status === 'queued' ? 'queued (a retry may be waiting)' : j.status };
+}
 
 const n = async (db: Db, sql: string, p: unknown[] = []) => Number((await db.query<{ n: number }>(sql, p)).rows[0]?.n ?? 0);
 const plural = (k: number, one: string, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
@@ -121,21 +144,65 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
     r.summary = datasetSentence(r, d.id);
     return r;
   });
+  // The trackers and the Provision Matrix targets (REGISTRY_REPORT_TARGETS): each with the outcome of its own collector
+  // jobs of this run. A collector job type can serve several trackers (one source feeds them all): each of them lists
+  // it, the note says so, and the totals below count every job once.
+  const wanted = REGISTRY_REPORT_TARGETS.filter((t) => !scope || scope.includes(t.id));
+  const jobTypes = [...new Set(wanted.flatMap((t) => (t.collector.kind === 'jobs' ? t.collector.jobTypes : [])))];
+  const runJobs = !jobTypes.length ? [] : (await db.query<RunJob>(`SELECT j.id::int AS id, j.type, j.status, j.error, j.stats, j.payload->>'source_id' AS source_id, s.name, j.dead_at IS NOT NULL AS dead
+      FROM intel_jobs j LEFT JOIN src_sources s ON s.id = j.payload->>'source_id'
+      WHERE j.type = ANY($1::text[]) AND (j.idempotency_key LIKE $2 OR j.payload @> $3::jsonb) ORDER BY j.id`, [jobTypes, `%:run-${runId}`, JSON.stringify({ monthly_update: runId })])).rows;
+  const stamped = async (table: string) => n(db, `SELECT count(*)::int AS n FROM ${table} WHERE run_id = $1`, [runId]).catch(() => 0);
+  const matrixNew: Record<string, number> = { 'law-provision-matrix': await stamped('lpm_cells'), 'law-thresholds': await stamped('lpm_threshold_values') };
+  const collectStep = (t: TargetDef) => (t.collector.kind === 'jobs' || t.collector.kind === 'step' ? steps.find((s) => s.key === (t.collector as { step: string }).step) : undefined);
+  for (const t of wanted) {
+    const types = t.collector.kind === 'jobs' ? t.collector.jobTypes : [];
+    const rows = runJobs.filter((j) => types.includes(j.type)).map(jobSource);
+    const own = steps.filter((s) => s.dataset === t.id && s.kind !== 'ai');
+    const step = collectStep(t);
+    const shared = REGISTRY_REPORT_TARGETS.filter((o) => o.id !== t.id && o.collector.kind === 'jobs' && o.collector.jobTypes.some((x) => types.includes(x))).map((o) => names.get(o.id) ?? o.label);
+    const stepBad = step && ['failed', 'timed_out', 'cancelled'].includes(step.status) && !own.includes(step);
+    const errors = [...own.flatMap((s) => [...((s.result as StepResult)?.errors ?? []), ...(s.status === 'failed' && !(s.result as StepResult)?.errors?.length && s.error ? [s.error] : [])].map((e: string) => `${s.label.split(':')[0]}: ${e}`)),
+      ...(stepBad ? [`${step.label.split(':')[0]}: ${step.status === 'failed' ? step.error ?? 'failed' : step.status === 'timed_out' ? 'stopped waiting at its time limit (still finishing in the background)' : 'cancelled'}`] : [])];
+    const relationships = Number(rels[t.id] ?? 0) + Number(obsLinks[t.id] ?? 0);
+    const r: DatasetReport = {
+      id: t.id, name: names.get(t.id) ?? t.label,
+      note: [types.length ? null : t.collector.kind === 'step' ? 'No sources of its own are read: a step of the run checks it.' : 'No collector: items come from a person\'s entry.',
+        shared.length ? `Its sources are read once for ${shared.join(', ')} as well: the same sources are listed there, and the totals count them once.` : null,
+        step && !step.dataset ? `Collected by the step “${step.label.split(':')[0]}”.` : null].filter(Boolean).join(' ') || null,
+      sources: { tried: rows.length, succeeded: rows.filter((x) => x.ok === true).length, failed: rows.filter((x) => x.ok === false).length, waiting: rows.filter((x) => x.ok === null).length,
+        failures: rows.filter((x) => x.ok === false).slice(0, 200).map((x) => ({ id: x.id, name: x.name, reason: x.reason ?? 'failed' })), not_collected: [] },
+      new_candidates: t.kind === 'matrix' ? Number(matrixNew[t.id] ?? 0) : Number(obsCandidates[t.id] ?? 0), proposed_changes: Number(suggestions[t.id] ?? 0), relationships_proposed: relationships,
+      duplicates: Number(dupes[t.id] ?? 0), awaiting_review: Number(review[t.id] ?? 0), awaiting_review_new: Number(reviewNew[t.id] ?? 0),
+      published_at_start: Number(run.baseline?.published?.[t.id] ?? 0), published_now: Number(published[t.id] ?? 0),
+      errors, steps: own.map(shortStep),
+      links: [{ label: 'Review list for this dataset', href: `#/review?dataset=${encodeURIComponent(t.id)}` }, { label: t.kind === 'matrix' ? 'Monthly update' : 'Workspace', href: t.kind === 'matrix' ? '#/monthly-update' : `#/db/${t.id}` },
+        ...(Number(dupes[t.id] ?? 0) ? [{ label: 'Possible duplicates', href: '#/duplicates' }] : []), ...(relationships ? [{ label: 'Relationships to confirm', href: '#/relationships' }] : [])],
+      summary: '',
+    };
+    r.summary = datasetSentence(r, t.id);
+    datasets.push(r);
+  }
+  const registryIds = new Set(wanted.map((t) => t.id));
+  const jobTally = runJobs.map(jobSource);
   const platformSteps = steps.filter((s) => !s.dataset && s.kind !== 'ai' && s.key !== 'report');
   const aiWaiting = steps.filter((s) => s.kind === 'ai').map((s) => ({ key: s.key, label: s.label, note: s.status === 'waiting_for_ai' ? 'Waiting for the AI switch' : (s.result as StepResult)?.summary ?? '' }));
   const others = steps.filter((s) => s.key !== 'report');
   const bad = (s: any) => ['failed', 'timed_out', 'cancelled'].includes(s.status);
   const collect = others.filter((s) => s.kind === 'collect');
   const status: RunReport['status'] = run.status === 'cancelling' || run.status === 'cancelled' ? 'cancelled' : collect.length && collect.every(bad) ? 'failed' : others.some(bad) ? 'partial' : 'completed';
-  const totals = datasets.reduce((t, d) => ({ sources_tried: t.sources_tried + d.sources.tried, sources_succeeded: t.sources_succeeded + d.sources.succeeded, sources_failed: t.sources_failed + d.sources.failed,
+  // Sources: the databases' own, plus every tracker collector job once (a job shared by several trackers is one source read).
+  const totals = datasets.reduce((t, d) => ({ sources_tried: t.sources_tried + (registryIds.has(d.id) ? 0 : d.sources.tried), sources_succeeded: t.sources_succeeded + (registryIds.has(d.id) ? 0 : d.sources.succeeded),
+    sources_failed: t.sources_failed + (registryIds.has(d.id) ? 0 : d.sources.failed),
     new_candidates: t.new_candidates + d.new_candidates, proposed_changes: t.proposed_changes + d.proposed_changes, duplicates: t.duplicates + d.duplicates, awaiting_review: t.awaiting_review + d.awaiting_review, errors: t.errors + d.errors.length }),
-  { sources_tried: 0, sources_succeeded: 0, sources_failed: 0, new_candidates: 0, proposed_changes: 0, duplicates: 0, awaiting_review: 0, errors: 0 });
+  { sources_tried: jobTally.length, sources_succeeded: jobTally.filter((x) => x.ok === true).length, sources_failed: jobTally.filter((x) => x.ok === false).length,
+    new_candidates: 0, proposed_changes: 0, duplicates: 0, awaiting_review: 0, errors: 0 });
   const platformErrors = platformSteps.flatMap((s) => ((s.result as StepResult)?.errors ?? (s.status === 'failed' && s.error ? [s.error] : [])).map((e: string) => `${s.label.split(':')[0]}: ${e}`));
   const label = { completed: 'finished', partial: 'finished with problems', failed: 'failed', cancelled: 'was cancelled' }[status];
   const text = [
     `Monthly update #${runId}, started by ${run.requested_by}, ${label}.`,
     scope ? `This update was started for ${datasets.map((d) => d.name).join(', ')} only; the other databases were not read.` : '',
-    `${plural(totals.sources_tried, 'source')} tried ${scope ? 'in this update' : 'across the eleven datasets'}: ${totals.sources_succeeded} read, ${totals.sources_failed} failed. ${plural(totals.new_candidates, 'new candidate')} and ${plural(totals.proposed_changes, 'proposed change')} were found; ${plural(totals.duplicates, 'possible duplicate')} were proposed. ${plural(totals.awaiting_review, 'item')} now wait for review.`,
+    `${plural(totals.sources_tried, 'source')} tried ${scope ? 'in this update' : `across the ${datasets.length} databases and trackers`}: ${totals.sources_succeeded} read, ${totals.sources_failed} failed. ${plural(totals.new_candidates, 'new candidate')} and ${plural(totals.proposed_changes, 'proposed change')} were found; ${plural(totals.duplicates, 'possible duplicate')} were proposed. ${plural(totals.awaiting_review, 'item')} now wait for review.`,
     'Nothing was published by this update. Every new or changed item waits in its review queue for a person; the Algorithm Register was compared, not refreshed.',
     aiWaiting.length ? (run.ai_paused ? `AI is paused, so ${plural(aiWaiting.length, 'AI step')} did not run (waiting for the AI switch): ${aiWaiting.map((a) => a.label).join('; ')}.` : `AI steps are never run by a monthly update: ${aiWaiting.map((a) => a.label).join('; ')}.`) : '',
     ...datasets.map((d) => `${d.name}: ${d.summary}`),

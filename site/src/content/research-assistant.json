@@ -1,13 +1,13 @@
 {
   "_draft_phase5": "DRAFT, not approved (Phase 5, 30 Nov 2026; docs/WORDING-PACK-ASK.md): `notice` changed (it said the assistant is not part of any subscription, which contradicts the owner's decision that the Ask aipolicy chat is for paying subscribers only) and `limits.no_match` added. `step2.themes.procurement` is no longer used by any rule (the Procurement database was removed); its removal from this file awaits the owner.",
   "_status": "New wording of 24 November 2026 (finishing package item 9). All of the research assistant's own words are in this file. The method notes shown with the results come from the API (approved intelligence-layer notes); database names, coverage, limitations, licences and field definitions come from the datasets registry and the data dictionaries.",
-  "pageTitle": "Ask aipolicy: research assistant (in build) — aipolicy",
+  "pageTitle": "Ask aipolicy: research assistant — aipolicy",
   "eyebrow": "Ask aipolicy",
   "title": "Research assistant",
-  "badge": "In build",
+  "badge": "",
   "lede": "A guided way to study the published records of the aipolicy databases. Describe what you want to study: the assistant shows which databases and fields can answer it, what they cannot answer, and the matching published records with their sources.",
-  "notice": "In build. This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat is available only to paying subscribers.",
-  "description": "Ask aipolicy (in build): find, compare and cite published records across the aipolicy databases.",
+  "notice": "This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat is available only to paying subscribers.",
+  "description": "Ask aipolicy: find, compare and cite published records across the aipolicy databases.",
   "step1": {
     "title": "1. What do you want to study?",
     "label": "Your research question or topic",
@@ -140,8 +140,8 @@
     "limit": "You keep the most sessions allowed. Delete one first."
   },
   "ai": {
-    "title": "Answer in words (in build, AI)",
-    "note": "In build. Answers only from the published records found for your question, and every statement cites a record. Check each statement against its source.",
+    "title": "Answer in words (AI)",
+    "note": "Written by AI only from the published records found for your question; every statement cites a record. Check each statement against its source.",
     "label": "Your question",
     "go": "Answer",
     "busy": "Reading the published records…",
@@ -156,5 +156,6 @@
     "hidden": "The research assistant is not available at the moment.",
     "error": "Something went wrong. Please try again.",
     "loading": "Loading…"
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

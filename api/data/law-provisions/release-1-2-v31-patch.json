@@ -1,0 +1,100 @@
+{
+ "release": "release-1-2-v31-patch",
+ "base": [
+  "release-1",
+  "release-2"
+ ],
+ "codebook_version": 3,
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official texts; two passes",
+ "method": "Changes to releases 1 and 2 that follow from the lead decisions of 1 December 2026 after the two checks of release 3 (boundary sentences on the lowest penalty amount and on user-number thresholds). release-1.json and release-2.json are not edited. The import never overwrites an existing cell: on a database that already holds these cells, the changes are made by a person with “Correct” in the admin.",
+ "changed_since_independent_check": [
+  "us-ny-raise/penalties",
+  "us-ca-sb942/systemic_risk_threshold"
+ ],
+ "changes": [
+  {
+   "cell": "us-ny-raise/penalties",
+   "value_before": "present",
+   "value_after": "present",
+   "fields_changed": [
+    "structured"
+   ],
+   "status": "decided by the lead",
+   "reason": "Boundary sentence of 1 December 2026 on penalties: the lowest amount is recorded only where the text states a minimum. USD 1,000 for each day (§ 1428(5)) is a fixed daily amount. Same change as Illinois SB 315 in release 3.",
+   "before": {
+    "provision": "penalties",
+    "value": "present",
+    "articles": "Gen. Bus. Law § 1427(1); § 1428(5)",
+    "quote": "in an amount not to exceed one million dollars for a first violation and in an amount not to exceed three million dollars per subsequent violation",
+    "note": "Against large frontier developers, according to the severity of the violation. Separately, the office may levy $1,000 for each day a disclosure statement is not filed or false information is not corrected, plus the assessments owed (§ 1428(5)).",
+    "structured": {
+     "max_amount": 3000000,
+     "min_amount": 1000,
+     "currency": "USD",
+     "basis": "per subsequent violation; up to USD 1,000,000 for a first violation; USD 1,000 per day for disclosure-statement failures",
+     "type": "civil penalty"
+    },
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "penalties",
+    "value": "present",
+    "articles": "Gen. Bus. Law § 1427(1); § 1428(5)",
+    "quote": "in an amount not to exceed one million dollars for a first violation and in an amount not to exceed three million dollars per subsequent violation",
+    "note": "Against large frontier developers, according to the severity of the violation. Separately, the office may levy $1,000 for each day a disclosure statement is not filed or false information is not corrected, plus the assessments owed (§ 1428(5)).",
+    "structured": {
+     "max_amount": 3000000,
+     "currency": "USD",
+     "basis": "per subsequent violation; up to USD 1,000,000 for a first violation; a fixed USD 1,000 per day for disclosure-statement failures (no statutory minimum)",
+     "type": "civil penalty"
+    },
+    "second_pass": "agree"
+   }
+  },
+  {
+   "cell": "us-ca-sb942/systemic_risk_threshold",
+   "value_before": "absent",
+   "value_after": "partial",
+   "fields_changed": [
+    "value",
+    "articles",
+    "quote",
+    "note",
+    "structured"
+   ],
+   "status": "follows from the lead decision; to be confirmed",
+   "reason": "Lead decision of 1 December 2026: a threshold provision with only a user-number threshold is coded “partly” with the users field filled (applied to India’s significant social media intermediary in release 3). The quotation passes the repository’s article-span check against ca-sb942-code.txt.",
+   "before": {
+    "provision": "systemic_risk_threshold",
+    "value": "absent",
+    "note": "No threshold for the most capable models or the largest GenAI providers in the text coded. A user threshold applies to distributors of content, not to providers of GenAI systems: a “large online platform” is one that exceeded 2,000,000 unique monthly users in the preceding 12 months (§ 22757.1(i)).",
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "systemic_risk_threshold",
+    "value": "partial",
+    "articles": "Bus. & Prof. Code § 22757.1(i)",
+    "quote": "“Large online platform” means a public-facing social media platform, file-sharing platform, mass messaging platform, or stand-alone search engine that distributes content to users who did not create or collaborate in creating the content that exceeded 2,000,000 unique monthly users during the preceding 12 months.",
+    "note": "A threshold in numbers of users only: platforms above 2,000,000 unique monthly users carry the provenance duties of § 22757.3.1 from 1 January 2027. It is a threshold for distributors of content, not for the most capable models or the largest GenAI providers; “covered provider” has no threshold in the text in force. Coded “partly” under the lead decision of 1 December 2026 on user-number thresholds.",
+    "structured": {
+     "users": "> 2,000,000 unique monthly users in the preceding 12 months (large online platform)"
+    },
+    "second_pass": "agree"
+   }
+  }
+ ],
+ "open_questions": [
+  {
+   "cell": "cn-anthropomorphic-ai/systemic_risk_threshold",
+   "value_now": "present",
+   "question": "Read literally, the same decision (“only a user-number threshold → partly”) would turn this cell from “present” to “partly”. Not put in the changes: here the figures are in the text itself (1,000,000 registered or 100,000 monthly active users, Article 22) and the threshold applies to the regulated AI service, which fits “present” with the users field as codebook version 3 wrote it. Lead to decide whether “partly” is meant only where the figure is left to later rules or the threshold is for platforms rather than AI providers."
+  },
+  {
+   "cell": "us-ca-sb942/penalties",
+   "value_now": "present",
+   "question": "min_amount 5,000 is the fixed ordinary penalty per violation (“in the amount of five thousand dollars”), not a stated minimum. Under the penalties sentence it should probably be removed and kept in the basis. Not decided."
+  }
+ ],
+ "reviewed": "All 20 laws of releases 1 and 2 read for (a) penalties.min_amount and (b) user-number thresholds. (a) min_amount kept where the text states a minimum: China Algorithmic Recommendation (一万元以上), China Anthropomorphic AI (一万元以上), Italy (multa da euro venticinquemila); changed: New York RAISE; open: California SB 942. (b) user-number thresholds: California SB 942 (changed), China Anthropomorphic AI (question). The Korean Decree’s 1,000,000-user figure belongs to the domestic representative, not to the threshold provision. No other cell is affected."
+}

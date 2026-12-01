@@ -1,0 +1,3084 @@
+{
+ "generated": "2026-12-01",
+ "scope": "75 published records of the Enforcement & Litigation Tracker (preview database copy pg-final-v4)",
+ "rules": [
+  "A basis is recorded only where the text of the record's own source states it; nothing is inferred.",
+  "stated = the source names the instrument and the article/section; partly stated = instrument only, or the basis is stated only in a press source, or only a procedural/power provision is cited; not stated = no instrument in the text read, or the source could not be read.",
+  "role says what the source does with the provision: violation_found, alleged (complaint, charge or settlement without a finding), investigated, claim_rejected, compliance_found, norm_applied / norm_interpreted (a court applies or interprets it), power_used, procedural.",
+  "Quotations are exact and in the original language; each was checked by program against the fetched text (letters and digits compared)."
+ ],
+ "records": [
+  {
+   "record_id": "EN-02F6CE61",
+   "title": "Ofcom fine on Itai Tech Ltd (Undress.cc) for failing to use highly effective age assurance (reported 27 November 2025)",
+   "country": "GB",
+   "authority": "Ofcom",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-BFE75E",
+   "bases": [
+    {
+     "instrument": "Online Safety Act 2023 (UK)",
+     "articles": [],
+     "quote": "Any service which fails to meet their age-check duties under the Online Safety Act can expect to face robust enforcement action, including significant fines.",
+     "source_url": "https://www.biometricupdate.com/202511/nudify-apps-face-the-wrath-of-online-safety-regulators-as-enforcement-ramps-up",
+     "source_type_in_record": "press",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Only a press source states the basis (the record has no Ofcom document); instrument named, no section. The record's second source (San Francisco City Attorney) concerns a different action.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.biometricupdate.com/202511/nudify-apps-face-the-wrath-of-online-safety-regulators-as-enforcement-ramps-up",
+     "type": "press",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-0BDF9EB0",
+   "title": "Garante, provv. n. 317 of 16 September 2021 (doc. web 9703988)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-DFC0D5",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "5(1)(c)",
+      "5(1)(e)",
+      "6",
+      "9",
+      "13",
+      "25",
+      "35",
+      "44",
+      "46"
+     ],
+     "quote": "rileva l’illiceità del trattamento effettuato dall’Università Commerciale “Luigi Bocconi” di Milano per violazione degli artt. 5, par. 1, lett. a), c) ed e), 6, 9, 13, 25, 35, 44 e 46 del Regolamento, nonché 2-sexies del Codice",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)",
+     "articles": [
+      "2-sexies"
+     ],
+     "quote": "per violazione degli artt. 5, par. 1, lett. a), c) ed e), 6, 9, 13, 25, 35, 44 e 46 del Regolamento, nonché 2-sexies del Codice",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-0FA7A173",
+   "title": "In the Matter of Hello Digit, LLC, File No. 2022-CFPB-0007 (consent order filed 10 August 2022)",
+   "country": "US",
+   "authority": "Consumer Financial Protection Bureau",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-26E855",
+   "bases": [
+    {
+     "instrument": "Consumer Financial Protection Act of 2010 (US)",
+     "articles": [
+      "§ 1031(a) (12 U.S.C. § 5531(a))",
+      "§ 1036(a)(1)(B) (12 U.S.C. § 5536(a)(1)(B))"
+     ],
+     "quote": "Digit engaged in deceptive acts and practices in violation of §§ 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+     "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_hello-digit-llc_consent-order_2022-08.pdf",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Consent order: the respondent consented 'without admitting or denying any of the findings of fact or conclusions of law'.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://files.consumerfinance.gov/f/documents/cfpb_hello-digit-llc_consent-order_2022-08.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-takes-action-against-hello-digit-for-lying-to-consumers-about-its-automated-savings-algorithm/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-0FE66EE7",
+   "title": "PIPEDA Findings #2022-001 (joint investigation of The TDL Group Corp.)",
+   "country": "CA",
+   "authority": "Office of the Privacy Commissioner of Canada",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-0664B8",
+   "bases": [
+    {
+     "instrument": "PIPEDA (Canada)",
+     "articles": [
+      "5(3)",
+      "6.1",
+      "Schedule 1, Principle 4.3"
+     ],
+     "quote": "Consequently, we find that Tim Hortons contravened: subsection 5(3) of the PIPEDA , section 5 of Quebec’s Private Sector Act, section 11 of PIPA-AB , and section 11 of PIPA-BC .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "6.1"
+     ]
+    },
+    {
+     "instrument": "Act respecting the protection of personal information in the private sector (Quebec)",
+     "articles": [
+      "5",
+      "6",
+      "12–14"
+     ],
+     "quote": "As such, Tim Hortons contravened section 6.1 as well as Principle 4.3 of Schedule 1 of PIPEDA , sections 6 and 12 – 14 of Quebec’s Private Sector Act, subsection 7(1) of PIPA‑AB , sections 6 – 8 of PIPA-BC .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "5"
+     ]
+    },
+    {
+     "instrument": "Personal Information Protection Act (Alberta)",
+     "articles": [
+      "11",
+      "7(1)"
+     ],
+     "quote": "section 11 of PIPA-AB",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "7(1)"
+     ]
+    },
+    {
+     "instrument": "Personal Information Protection Act (British Columbia)",
+     "articles": [
+      "11",
+      "6–8"
+     ],
+     "quote": "section 11 of PIPA-BC",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "6–8"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-11B6A1D8",
+   "title": "State of Texas v. Meta Platforms, Inc.",
+   "country": "US",
+   "authority": "Office of the Attorney General of Texas",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-0DFFE6",
+   "bases": [
+    {
+     "instrument": "Texas Capture or Use of Biometric Identifier Act (CUBI)",
+     "articles": [],
+     "quote": "Specifically, Meta’s data collection violated Texas's \"Capture or Use of Biometric Identifier\" Act (“CUBI”) and the Deceptive Trade Practices Act.",
+     "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Attorney General's announcement of a settlement; the statement is the Attorney General's allegation, not a court finding. No section given.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Texas Deceptive Trade Practices Act",
+     "articles": [],
+     "quote": "Specifically, Meta’s data collection violated Texas's \"Capture or Use of Biometric Identifier\" Act (“CUBI”) and the Deceptive Trade Practices Act.",
+     "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "As above.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-13281669",
+   "title": "CJEU, Case C-203/22, CK v Magistrat der Stadt Wien (Dun & Bradstreet Austria), judgment of 27 February 2025",
+   "country": "AT",
+   "authority": "Court of Justice of the European Union",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-BF7487",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [],
+     "quote": "an Austrian court found, by final decision, that Dun & Bradstreet had infringed the General Data Protection Regulation (GDPR).",
+     "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "norm_interpreted",
+     "confidence": "partly stated",
+     "note": "Only the Court's press release could be read (EUR-Lex returned HTTP 202 to the program). The press release names the GDPR and the trade-secrets directive without article numbers; the judgment itself must be read by a person for the articles.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62022CJ0203",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-143273E8",
+   "title": "Parliamentary inquiry report 'Ongekend onrecht' (17 December 2020); AP fine decisions of 7 December 2021 and 12 April 2022",
+   "country": "NL",
+   "authority": "Autoriteit Persoonsgegevens",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-D348E5",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [],
+     "quote": "Dit zijn ernstige overtredingen van de privacywet, de Algemene verordening gegevensbescherming (AVG).",
+     "source_url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "AP announcements name the GDPR only; the fine decisions themselves (PDF) are not among the record's sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.tweedekamer.nl/sites/default/files/atoms/files/20201217_eindverslag_parlementaire_ondervragingscommissie_kinderopvangtoeslag.pdf",
+     "type": "official_report",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/werkwijze-belastingdienst-in-strijd-met-de-wet-en-discriminerend",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-zwarte-lijst-fsv",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-147DFD07",
+   "title": "Verwaltungsgerichtshof, Ro 2025/04/0007, decision of 24 June 2026; DSB penal decision of 2019",
+   "country": "AT",
+   "authority": "Verwaltungsgerichtshof (Austria)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-567D74",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [],
+     "quote": "Das Bundesverwaltungsgericht hatte die Geldbuße der Datenschutzbehörde (DSB) wegen Verstößen gegen die DSGVO auf 16 Mio",
+     "source_url": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Court press notice; no article numbers.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.bvwg.gv.at/Aktuelles/Publikationen-des-BVwG/Ausgew-hlte-Entscheidungen-des-Bundesverwaltungsgerichts/Datenschutzverfahren--sterreichische-Post.html",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-268E0FE0",
+   "title": "Initiative for Social and Economic Rights, Health Equity and Policy Initiative & Unwanted Witness v. Attorney General and National Identification and Registration Authority (High Court, Kampala), Miscellaneous Cause No. 86 of 2022",
+   "country": "UG",
+   "authority": "High Court of Uganda",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-16A03C",
+   "bases": [
+    {
+     "instrument": "Constitution of Uganda",
+     "articles": [
+      "50(2)"
+     ],
+     "quote": "This Application was brought by Notice of Motion under Article 50(2) of the Constitution and rules 5, 6 & 9 of the Judicature (Amicus Curiae) Rules, S.I No. 54 of 2022",
+     "source_url": "https://www.accessnow.org/court-decision-digital-id-uganda",
+     "source_type_in_record": "court_judgment",
+     "role": "procedural",
+     "confidence": "not stated",
+     "note": "The court document among the sources is a ruling on an amicus application; it cites only the procedural basis of that application. The legal basis of the main cause (Misc. Cause No. 86 of 2022) is not stated in the record's sources. The NGO statement mentions the Registration of Persons Act 2015 as the law mandating the ID system, not as the basis of the claim.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.accessnow.org/court-decision-digital-id-uganda",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.unwantedwitness.org/download/Digital-ID-Litigation-_-PRESS-STATEMENT-FINAL.pdf",
+     "type": "ngo_report",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-2A4534BD",
+   "title": "EEOC v. iTutorGroup, Inc., et al., No. 1:22-cv-02565 (E.D.N.Y.)",
+   "country": "US",
+   "authority": "US Equal Employment Opportunity Commission",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-02197F",
+   "bases": [
+    {
+     "instrument": "Age Discrimination in Employment Act (US)",
+     "articles": [],
+     "quote": "iTutorGroup’s alleged conduct violates the Age Discrimination in Employment Act (ADEA), which prohibits employers from discriminating based on age.",
+     "source_url": "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "EEOC announcement of a settlement; no section given.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-2CCD9AFF",
+   "title": "Mata v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y.), Opinion and Order on Sanctions, 22 June 2023",
+   "country": "US",
+   "authority": "U.S. District Court, S.D.N.Y.",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-7435FE",
+   "bases": [
+    {
+     "instrument": "Federal Rules of Civil Procedure (US)",
+     "articles": [
+      "Rule 11(b)(2)",
+      "Rule 11(c)"
+     ],
+     "quote": "The Court concludes that Mr. LoDuca acted with subjective bad faith in violating Rule 11 in the following respects",
+     "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "The order to show cause cited 'Rule 11(b)(2) and (c), 28 U.S.C. § 1927 and the Court’s inherent powers'; the court declined to impose a separate sanction under § 1927.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-2DD97D29",
+   "title": "OIPC BC Investigation Report: Canadian Tire Associate Dealers' use of facial recognition technology (2023)",
+   "country": "CA",
+   "authority": "Office of the Information and Privacy Commissioner for British Columbia",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-6B0FD3",
+   "bases": [
+    {
+     "instrument": "Personal Information Protection Act (British Columbia)",
+     "articles": [],
+     "quote": "contravened the Personal Information Protection Act (PIPA).",
+     "source_url": "https://www.oipc.bc.ca/news-releases/3786",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "News release; the investigation report (with sections) is not among the record's sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.oipc.bc.ca/news-releases/3786",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-359E0F36",
+   "title": "In re TikTok, Inc., Consumer Privacy Litigation, No. 1:20-cv-04699 (N.D. Ill.)",
+   "country": "US",
+   "authority": "US District Court, N.D. Illinois",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-5955D6",
+   "bases": [
+    {
+     "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+     "articles": [],
+     "quote": "The Illinois Subclass asserts claims under the Illinois Biometric Information Privacy Act (“BIPA”), 740 Ill. Comp. Stat. 14/1 et seq.",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Class settlement approval: claims, not findings.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Video Privacy Protection Act (US)",
+     "articles": [
+      "18 U.S.C. § 2710"
+     ],
+     "quote": "Plaintiffs bring a claim under the Video Privacy Protection Act (“VPPA”), 18 U.S.C. § 2710",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Claim in a settled class action.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Computer Fraud and Abuse Act (US)",
+     "articles": [
+      "18 U.S.C. § 1030"
+     ],
+     "quote": "the complaint asserts for the Nationwide Class that Defendants have violated the federal Computer Fraud and Abuse Act (“CFAA”), 18 U.S.C. § 1030",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Claim in a settled class action.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-3A56592B",
+   "title": "ICO enforcement notices, Serco Leisure Operating Limited and associated trusts (February 2024)",
+   "country": "GB",
+   "authority": "Information Commissioner's Office",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-18C4CB",
+   "bases": [
+    {
+     "instrument": "UK data protection law (instrument not named in the announcement)",
+     "articles": [],
+     "quote": "The ICO’s investigation found that Serco Leisure and the trusts have been unlawfully processing the biometric data of more than 2,000 employees",
+     "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "not stated",
+     "note": "The announcement says 'unlawfully' and 'data protection law' without naming the instrument or article; the enforcement notices themselves are not among the record's sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "title": "Estate of Gene B. Lokken et al. v. UnitedHealth Group, Inc. et al., No. 23-cv-3514 (D. Minn.)",
+   "country": "US",
+   "authority": "U.S. District Court, D. Minn.",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-18C926",
+   "bases": [
+    {
+     "instrument": "State common law (breach of contract; implied covenant of good faith and fair dealing)",
+     "articles": [],
+     "quote": "Plaintiffs’ claims for breach of contract and breach of the implied covenant of good faith and fair dealing, however, survive preemption",
+     "source_url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "No statute is the basis of the surviving claims. The statute discussed is the Medicare Act preemption clause (42 U.S.C. § 1395w-26(b)(3)), under which the other state-law claims were dismissed.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Estate-of-Gene-B.-Lokken-et-al.-v.-UnitedHealth-Group-Inc.-et-al_2026.08.17_PLAINTIFFS-RESPONSE-TO-MOTION-TO-AMEND.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-3FA2D998",
+   "title": "Consiglio di Stato, Sez. VI, sentenza 8 April 2019, n. 2270",
+   "country": "IT",
+   "authority": "Consiglio di Stato",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-7E8387",
+   "bases": [
+    {
+     "instrument": "Italian administrative-law principles (impartiality, publicity, transparency); l. 241/1990; Constitution art. 97",
+     "articles": [],
+     "quote": "sussistendo nel caso di specie la violazione dei principi di imparzialità, pubblicità e trasparenza",
+     "source_url": "https://www.medialaws.eu/wp-content/uploads/2019/11/Consiglio-di-Stato-sez.-VI-8-aprile-2019-n.-2270.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "The holding names principles, not an article; the judgment cites art. 1 l. 241/90 and art. 97 Cost. in its reasoning on automation. Copy hosted by a law journal (medialaws.eu), not the court's site.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.medialaws.eu/wp-content/uploads/2019/11/Consiglio-di-Stato-sez.-VI-8-aprile-2019-n.-2270.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-4548ED22",
+   "title": "OPC Report of Findings: Erroneous quarantine notifications from ArriveCAN (Privacy Act complaint, 29 May 2023)",
+   "country": "CA",
+   "authority": "Office of the Privacy Commissioner of Canada",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-11B956",
+   "bases": [
+    {
+     "instrument": "Privacy Act (Canada)",
+     "articles": [
+      "6(2)"
+     ],
+     "quote": "constitute a failure by CBSA to take all reasonable steps to ensure the accuracy of the information that it used in an administrative decision, and thereby contravene subsection 6(2) of the Act.",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2022-23/pa_20230529_arrivecan/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2022-23/pa_20230529_arrivecan/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-479B78F5",
+   "title": "Mobley v. Workday, Inc., No. 3:23-cv-00770-RFL (N.D. Cal.)",
+   "country": "US",
+   "authority": "U.S. District Court, N.D. Cal.",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-0900EF",
+   "bases": [
+    {
+     "instrument": "Age Discrimination in Employment Act (US)",
+     "articles": [
+      "29 U.S.C. § 623(a)(2)"
+     ],
+     "quote": "29 U.S.C. § 623(a)(2)—the section of the ADEA governing disparate impact claims",
+     "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Pending litigation: claims. Title VII, the ADA and California FEHA are also pleaded (named without section in the orders read).",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Title VII of the Civil Rights Act of 1964; Americans with Disabilities Act; California Fair Employment and Housing Act",
+     "articles": [],
+     "quote": "Plaintiffs’ Disparate Impact Claims Under Title VII, the ADA, and the California FEHA",
+     "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.418.0.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "From the plaintiffs' class-certification filing.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/166151.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.418.0.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-4986C513",
+   "title": "Louis et al. v. SafeRent Solutions, LLC et al., No. 1:22-cv-10800 (D. Mass.)",
+   "country": "US",
+   "authority": "U.S. District Court, D. Mass.",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-65E0D0",
+   "bases": [
+    {
+     "instrument": "Fair Housing Act (US)",
+     "articles": [
+      "42 U.S.C. § 3604"
+     ],
+     "quote": "assert putative class action claims against SafeRent for alleged violations of the Fair Housing Act, 42 U.S.C. §§ 3604 et seq.",
+     "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160028.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Settlement agreement recital: allegations, no finding.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160462.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160028.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-4D0283E0",
+   "title": "Information Commissioner v Clearview AI Inc [2025] UKUT 319 (AAC); Court of Appeal CA-2026-000226",
+   "country": "GB",
+   "authority": "Information Commissioner's Office",
+   "procedural_status": "under_appeal",
+   "finding": null,
+   "incident_id": "IM-337C3A",
+   "bases": [
+    {
+     "instrument": "UK GDPR and GDPR",
+     "articles": [
+      "5(1)(a)",
+      "5(1)(e)",
+      "6",
+      "9(1)",
+      "14",
+      "15",
+      "16",
+      "17",
+      "21",
+      "22",
+      "35"
+     ],
+     "quote": "Sixthly, the processing is and has infringed Articles 15, 16, 17, 21 and 22 GDPR and UK GDPR.",
+     "source_url": "https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the ICO monetary penalty notice of 18 May 2022 (paras 69–75); each article is stated in its own sentence. The later tribunal and court stages concern jurisdiction (Articles 2 and 3), not these findings.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "9(1)",
+      "14",
+      "35"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/uk-upper-tribunal-hands-down-judgment-on-clearview-ai-inc/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.judiciary.uk/wp-content/uploads/2026/10/WC-2026.10.19-Clearview-Respondent.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.gov.uk/administrative-appeals-tribunal-decisions/the-information-commissioners-office-v-clearview-ai-inc-privacy-international-intervening-2025-ukut-319-aac",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-4DF102F7",
+   "title": "PIPEDA Findings #2021-001 (joint investigation of Clearview AI, Inc.)",
+   "country": "CA",
+   "authority": "Office of the Privacy Commissioner of Canada",
+   "procedural_status": "under_appeal",
+   "finding": null,
+   "incident_id": "IM-AB1BAE",
+   "bases": [
+    {
+     "instrument": "PIPEDA (Canada)",
+     "articles": [
+      "5(3)",
+      "6.1",
+      "Schedule 1, Principle 4.3"
+     ],
+     "quote": "Consequently, we find that Clearview contravened: principle 4.3 of Schedule 1, as well as section 6.1 of PIPEDA ; section 7(1) of PIPA AB ; sections 6-8 of PIPA BC ; and sections 6 and 12-14 of Quebec’s Private Sector Act.",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "5(3)"
+     ]
+    },
+    {
+     "instrument": "Provincial private-sector privacy Acts (Alberta PIPA; British Columbia PIPA; Quebec Private Sector Act; Quebec LCCJTI)",
+     "articles": [
+      "PIPA AB 7(1), 11, 16, 19",
+      "PIPA BC 6–8, 11, 14, 17",
+      "Quebec Private Sector Act 4, 6, 12–14",
+      "LCCJTI 44, 45"
+     ],
+     "quote": "Consequently, we find that Clearview contravened: subsection 5(3) of the PIPEDA , section 4 of Quebec’s Private Sector Act, sections 11, 14 and 17 of PIPA BC and sections 11, 16 and 19 of PIPA AB .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "LCCJTI 44, 45"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.priv.gc.ca/en/opc-news/news-and-announcements/2021/an_211214/",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://oipc.ab.ca/decision/p2021-12-2/",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-53E516EA",
+   "title": "Kisting-Leung v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)",
+   "country": "US",
+   "authority": "US District Court, E.D. California",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-19F8B9",
+   "bases": [
+    {
+     "instrument": "ERISA (US)",
+     "articles": [
+      "29 U.S.C. § 1132(a)(1)(B)",
+      "29 U.S.C. § 1132(a)(3)"
+     ],
+     "quote": "plaintiffs bring claims for denial of benefits, 29 U.S.C.",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Pending litigation: claims. The order also names California’s Unfair Competition Law. The PDF carries line numbers inside sentences, so the quotation is short.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-58C4FD50",
+   "title": "AP investigation report \"Fraudeaanpak DUO\" (11 November 2024)",
+   "country": "NL",
+   "authority": "Autoriteit Persoonsgegevens",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-A8BB18",
+   "bases": [
+    {
+     "instrument": "GDPR (named only as the page theme)",
+     "articles": [],
+     "quote": "De manier waarop DUO dat deed was discriminerend en daarom onrechtmatig, concludeert de Autoriteit Persoonsgegevens (AP) na onderzoek.",
+     "source_url": "https://www.autoriteitpersoonsgegevens.nl/actueel/fraudeaanpak-duo-discriminerend-en-illegaal",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "not stated",
+     "note": "The announcement says 'discriminatory and therefore unlawful' without naming an instrument or article in its text; the investigation report is not among the record's sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/fraudeaanpak-duo-discriminerend-en-illegaal",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-590C2E7B",
+   "title": "In the Matter of Steve Kramer, Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024",
+   "country": "US",
+   "authority": "Federal Communications Commission",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-C28765",
+   "bases": [
+    {
+     "instrument": "Truth in Caller ID Act of 2009 (Communications Act s. 227(e))",
+     "articles": [
+      "47 U.S.C. § 227(e)",
+      "47 CFR § 64.1604"
+     ],
+     "quote": "Steve Kramer IS LIABLE FOR A MONETARY FORFEITURE in the amount of six million dollars ($6,000,000) for violations of section 227(e) of the Communications Act, 47 U.S.C. § 227(e)",
+     "source_url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Forfeiture imposed under section 503(b) of the Communications Act and 47 CFR § 1.80.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://docs.fcc.gov/public/attachments/DOC-405811A1.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://docs.fcc.gov/public/attachments/DOC-404951A1.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-5F541939",
+   "title": "In re Clearview AI, Inc., Consumer Privacy Litigation, No. 1:21-cv-00135 (N.D. Ill.)",
+   "country": "US",
+   "authority": "US Court of Appeals for the Seventh Circuit",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-904AD3",
+   "bases": [
+    {
+     "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+     "articles": [],
+     "quote": "On behalf of an Illinois Subclass of Illinois residents, several claims under the state’s Biometric Information Privacy Act (BIPA).",
+     "source_url": "https://blogs.duanemorris.com/classactiondefense/wp-content/uploads/sites/56/2026/07/Clearview-AI-Inc.-Opinion-7.13.26.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Claims in multidistrict litigation; the appeal opinion (copy hosted by a law firm) vacated approval of the settlement. Other state-law claims are listed in the same passage.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://blogs.duanemorris.com/classactiondefense/wp-content/uploads/sites/56/2026/07/Clearview-AI-Inc.-Opinion-7.13.26.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.biometricupdate.com/202505/us-biometric-data-privacy-lawsuit-against-clearview-concludes-after-5-years",
+     "type": "press",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-5FC13670",
+   "title": "Datainspektionen (now IMY), decision of August 2019: facial recognition to monitor school attendance",
+   "country": "SE",
+   "authority": "Integritetsskyddsmyndigheten (IMY), formerly Datainspektionen",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-11C5CF",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [],
+     "quote": "The Swedish DPA concluded that the test violates several articles in GDPR and has imposed a fine on the municipality of approximately 20 000 euros.",
+     "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/facial-recognition-in-school-renders-swedens-first-gdpr-fine/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "The announcement says 'several articles' without listing them.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/facial-recognition-in-school-renders-swedens-first-gdpr-fine/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-601259E2",
+   "title": "Woodruff v. City of Detroit, No. 5:23-cv-11886 (E.D. Mich.)",
+   "country": "US",
+   "authority": "US District Court, E.D. Michigan",
+   "procedural_status": "under_appeal",
+   "finding": "no_violation",
+   "incident_id": "IM-BDF619",
+   "bases": [
+    {
+     "instrument": "42 U.S.C. § 1983; US Constitution, Fourth Amendment",
+     "articles": [
+      "42 U.S.C. § 1983",
+      "Fourth Amendment"
+     ],
+     "quote": "Plaintiff alleges that her rights under the Fourth Amendment were violated by Defendant when she was subjected to false arrest and imprisonment.",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-mied-5_23-cv-11886/pdf/USCOURTS-mied-5_23-cv-11886-1.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "claim_rejected",
+     "confidence": "stated",
+     "note": "Summary judgment was granted to the defendant: a claim, not a violation found. State-law counts are also listed.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "42 U.S.C. § 1983"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-mied-5_23-cv-11886/pdf/USCOURTS-mied-5_23-cv-11886-1.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.courtlistener.com/docket/71252521/porcha-woodruff-v-city-of-detroit-mi/",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-665C01A9",
+   "title": "ACLU v. Clearview AI, Inc. (Circuit Court of Cook County, Illinois)",
+   "country": "US",
+   "authority": "Circuit Court of Cook County, Illinois",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-835FE1",
+   "bases": [
+    {
+     "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+     "articles": [],
+     "quote": "alleging that Clearview violated the Illinois Biometric Information Privacy Act (“BIPA”), 740 ILCS 14/1 et seq., by collecting facial geometry without consent",
+     "source_url": "https://aclu.org/sites/default/files/field_document/exhibit_2_signed_settlement_agreement.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Settlement agreement recital. The agreement's terms refer to 740 ILCS 14/15 and 14/25.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://aclu.org/sites/default/files/field_document/exhibit_2_signed_settlement_agreement.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.aclu.org/press-releases/big-win-settlement-ensures-clearview-ai-complies-with-groundbreaking-illinois",
+     "type": "ngo_report",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-67E3EA81",
+   "title": "Garante, Ordinanza ingiunzione nei confronti di Clearview AI, 10 February 2022 (doc. web 9751362)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-2784A0",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "5(1)(b)",
+      "5(1)(e)",
+      "6",
+      "9",
+      "12",
+      "13",
+      "14",
+      "15",
+      "27"
+     ],
+     "quote": "per la violazione degli artt. 5, par. 1, lett. a), b) ed e), 6, 9, 12, 13, 14, 15 e 27",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751362",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751362",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751323",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-697B8246",
+   "title": "Huskey v. State Farm Fire & Casualty Co., No. 22 C 7014 (N.D. Ill.)",
+   "country": "US",
+   "authority": "US District Court, N.D. Illinois",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-AC9C23",
+   "bases": [
+    {
+     "instrument": "Fair Housing Act (US)",
+     "articles": [
+      "42 U.S.C. § 3604(a)",
+      "42 U.S.C. § 3604(b)",
+      "42 U.S.C. § 3605"
+     ],
+     "quote": "Plaintiffs here allege violations of three sections of the FHA: §§ 3604(a) and (b) (Count I), and § 3605 (Count II).",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-07014/pdf/USCOURTS-ilnd-1_22-cv-07014-0.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Ruling on a motion to dismiss: claims.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "42 U.S.C. § 3604(a)",
+      "42 U.S.C. § 3604(b)",
+      "42 U.S.C. § 3605"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-07014/pdf/USCOURTS-ilnd-1_22-cv-07014-0.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-6E9278B1",
+   "title": "National Non-Discrimination and Equality Tribunal of Finland, decision of 2018 (case number partly redacted in the publication)",
+   "country": "FI",
+   "authority": "National Non-Discrimination and Equality Tribunal of Finland",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-7CDD24",
+   "bases": [
+    {
+     "instrument": "Non-Discrimination Act (Finland, 1325/2014)",
+     "articles": [
+      "8"
+     ],
+     "quote": "which the decision of the Tribunal found to be contrary to section 8 of the Non-Discrimination Act and section 8e of the Act on Equality between Women and Men.",
+     "source_url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "English translation published by the Tribunal.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Act on Equality between Women and Men (Finland, 609/1986)",
+     "articles": [
+      "8e"
+     ],
+     "quote": "contrary to section 8 of the Non-Discrimination Act and section 8e of the Act on Equality between Women and Men.",
+     "source_url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.yvtltk.fi/en/decisions/multiple-discrimination-in-the-assessment-of-creditworthiness/",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-730D02DF",
+   "title": "Hamilton & Others v Post Office Ltd [2021] EWCA Crim 577; Post Office Horizon IT Inquiry",
+   "country": "GB",
+   "authority": "Court of Appeal (Criminal Division)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-C54BEC",
+   "bases": [
+    {
+     "instrument": "Criminal Appeal Act 1968 (UK); common-law abuse of process",
+     "articles": [
+      "2(1)"
+     ],
+     "quote": "we must proceed in accordance with section 2(1) of the Criminal Appeal Act 1968",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577",
+     "source_type_in_record": "court_judgment",
+     "role": "norm_applied",
+     "confidence": "stated",
+     "note": "The record's own link (bailii.org) returned a block page to the program; read instead from the official National Archives copy of the same judgment. The grounds are abuse of process (common law); s. 2(1) is the provision under which convictions were quashed as unsafe.",
+     "record_source_url": "https://www.bailii.org/ew/cases/EWCA/Crim/2021/577.html",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.bailii.org/ew/cases/EWCA/Crim/2021/577.html",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.postofficehorizoninquiry.org.uk/sir-wyns-address-after-publishing-volume-1-his-final-report-8-july",
+     "type": "official_report",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post_Office_Horizon_Inquiry_Volume_1_Rapid_Read.pdf",
+     "type": "official_report",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-76B51630",
+   "title": "Berliner Beauftragte für Datenschutz und Informationsfreiheit, fine notice announced 31 May 2023",
+   "country": "DE",
+   "authority": "Berliner Beauftragte für Datenschutz und Informationsfreiheit",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-ACCBCA",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "22(3)",
+      "5(1)(a)",
+      "15(1)(h)"
+     ],
+     "quote": "dass die Bank in dem konkreten Fall gegen Art. 22 Abs. 3, Art. 5 Abs. 1 lit. a und Art. 15 Abs. 1 lit. h DSGVO verstoßen hat.",
+     "source_url": "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2023/20230531_PM_Bussgeld_Bank.pdf",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Authority's press release on the fine notice.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2023/20230531_PM_Bussgeld_Bank.pdf",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-76D0811A",
+   "title": "In the Matter of Everalbum, Inc., FTC File No. 192 3172",
+   "country": "US",
+   "authority": "Federal Trade Commission",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-EAA864",
+   "bases": [
+    {
+     "instrument": "Federal Trade Commission Act (US)",
+     "articles": [
+      "Section 5(a)"
+     ],
+     "quote": "The proposed two-count complaint alleges that Everalbum violated Section 5(a) of the FTC Act by misrepresenting the company's practices with respect to Ever users' content.",
+     "source_url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01430.htm",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Consent agreement: allegation, settled.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01430.htm",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-783DD990",
+   "title": "NAIH decision NAIH-85-3/2022 (earlier case no. NAIH-7350/2021)",
+   "country": "HU",
+   "authority": "Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-9AEE1B",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "5(1)(b)",
+      "6(1)",
+      "6(4)",
+      "12(1)",
+      "13",
+      "21(1)",
+      "21(2)",
+      "24(1)",
+      "25(1)",
+      "25(2)"
+     ],
+     "quote": "5. cikk (1) bekezdés a) és b) pontját, 6. cikk (1) bekezdését, 6. cikk (4) bekezdését, 12. cikk (1) bekezdését, 13. cikkét, 21. cikk (1) és (2) bekezdését, 24. cikk (1) bekezdését, 25. cikk (1) és (2) bekezdését.",
+     "source_url": "https://www.naih.hu/hatarozatok-vegzesek?download=517:mesterseges-intelligencia-alkalmazasanak-adatvedelmi-kerdesei",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "The decision also states that the Authority did not find Article 22(1) applicable, and so found no breach of it.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.naih.hu/hatarozatok-vegzesek?download=517:mesterseges-intelligencia-alkalmazasanak-adatvedelmi-kerdesei",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-79B20D75",
+   "title": "R (Thompson and Carlo) v Commissioner of Police of the Metropolis [2026] EWHC 915 (Admin)",
+   "country": "GB",
+   "authority": "High Court of Justice, Divisional Court",
+   "procedural_status": "final_decision",
+   "finding": "no_violation",
+   "incident_id": "IM-F732D2",
+   "bases": [
+    {
+     "instrument": "European Convention on Human Rights",
+     "articles": [
+      "8",
+      "10",
+      "11"
+     ],
+     "quote": "The claimants’ human rights have not been breached whether under article 8 (ground 1) or under articles 10 and 11 (ground 2).",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915",
+     "source_type_in_record": "court_judgment",
+     "role": "claim_rejected",
+     "confidence": "stated",
+     "note": "Claim dismissed: the provisions were invoked and no breach was found.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-7D9C3B9A",
+   "title": "Gerechtshof Amsterdam, ECLI:NL:GHAMS:2023:804 (drivers v. Ola Netherlands B.V.)",
+   "country": "NL",
+   "authority": "Gerechtshof Amsterdam",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-FE0D17",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "15(1)(h)",
+      "22"
+     ],
+     "quote": "de in artikel 15 lid 1, sub h), AVG bedoelde informatie aan [appellant sub 1] c.s. moet verstrekken.",
+     "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:804",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Civil judgment ordering access; Article 22 is cited through Article 15(1)(h) (information on automated decision-making).",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "22"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:804",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-7E004A4B",
+   "title": "Barrows v. Humana, Inc., No. 3:23-cv-00654 (W.D. Ky.)",
+   "country": "US",
+   "authority": "US District Court, W.D. Kentucky",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-46A274",
+   "bases": [
+    {
+     "instrument": "State common law (breach of contract; implied covenant; unjust enrichment; common-law fraud)",
+     "articles": [],
+     "quote": "Count 1 (Breach of Contract), Count 2 (Breach of the Implied Covenant of Good Faith and Fair Dealing), Count 3 (Unjust Enrichment), and Count 8 (Common Law Fraud) may proceed",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_23-cv-00654/pdf/USCOURTS-kywd-3_23-cv-00654-0.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Claims; the statutory counts (North Carolina unfair-claims and unfair-competition law) are named without section and were dismissed.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_23-cv-00654/pdf/USCOURTS-kywd-3_23-cv-00654-0.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-7FA45BAA",
+   "title": "Hellenic DPA, Decision No 35/2022",
+   "country": "GR",
+   "authority": "Hellenic Data Protection Authority",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-FC3A47",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "6",
+      "9",
+      "12",
+      "14",
+      "15",
+      "27"
+     ],
+     "quote": "violated the principles of lawfulness and transparency (art. 5 paragraphs 1(a), 6, 9 GDPR) and its obligations under Articles 12, 14, 15 and 27 of the GDPR, imposing a fine of twenty million euros (20 000 000).",
+     "source_url": "https://www.dpa.gr/en/en/enimerwtiko/prakseisArxis/imposition-fine-clearview-ai-inc",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Authority's English summary of Decision 35/2022.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.dpa.gr/en/en/enimerwtiko/prakseisArxis/imposition-fine-clearview-ai-inc",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-7FF89607",
+   "title": "ICO reprimand, Chelmer Valley High School (July 2024)",
+   "country": "GB",
+   "authority": "Information Commissioner's Office",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-D7278F",
+   "bases": [
+    {
+     "instrument": "UK GDPR",
+     "articles": [],
+     "quote": "Under UK GDPR, failure to carry out a DPIA when required may leave you open to enforcement action",
+     "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/07/essex-school-reprimanded-after-using-facial-recognition-technology-for-canteen-payments/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "The announcement states the failure to carry out a data protection impact assessment and names the UK GDPR in a note to editors; no article. The reprimand itself is not among the sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/07/essex-school-reprimanded-after-using-facial-recognition-technology-for-canteen-payments/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-80D3C254",
+   "title": "Defensoria Pública do Estado de São Paulo e outros v. Companhia do Metropolitano de São Paulo, Processo 1010667-97.2022.8.26.0053",
+   "country": "BR",
+   "authority": "Tribunal de Justiça do Estado de São Paulo, 6ª Vara de Fazenda Pública",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-212F7C",
+   "bases": [
+    {
+     "instrument": "Lei Geral de Proteção de Dados (Brazil, Lei 13.709/2018)",
+     "articles": [],
+     "quote": "mas não está sendo observada a LGPD em vários aspectos.",
+     "source_url": "https://internetlab.org.br/wp-content/uploads/2022/03/doc_96439055.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "Plaintiffs' allegation as summarised in the interim decision (copy hosted by InternetLab). The decision also mentions art. 4, III LGPD as the defendant's possible framing.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://internetlab.org.br/wp-content/uploads/2022/03/doc_96439055.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-814D7E0C",
+   "title": "AP, decision of 16 May 2024 imposing a fine on Clearview AI Inc. (published 3 September 2024)",
+   "country": "NL",
+   "authority": "Autoriteit Persoonsgegevens",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-DDCA46",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "6(1)",
+      "9(1)",
+      "12(1)",
+      "14(1)",
+      "14(2)",
+      "12(3)",
+      "12(2)",
+      "15",
+      "27(1)"
+     ],
+     "quote": "Consequently, Clearview acts contrary to Article 12(1) GDPR, read in conjunction with Article 14(1) and (2) GDPR, and contrary to Article 5(1), opening words and subsection (a) GDPR.",
+     "source_url": "https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the EDPB's publication of the AP's summary; the AP's own announcement names the GDPR only.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "6(1)",
+      "9(1)",
+      "15",
+      "27(1)"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/en/current/dutch-dpa-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for-facial-recognition",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-824B91EB",
+   "title": "United States et al. v. RealPage, Inc. (M.D.N.C.)",
+   "country": "US",
+   "authority": "US Department of Justice",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-582414",
+   "bases": [
+    {
+     "instrument": "(not stated in the text that could be read)",
+     "articles": [],
+     "quote": null,
+     "source_url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "not stated",
+     "note": "The record's main source (justice.gov archive page) returned an empty page to the program. The settlement announcement that could be read names no statute as the basis (only the Tunney Act, for the comment procedure).",
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.justice.gov/archives/opa/pr/justice-department-sues-realpage-algorithmic-pricing-scheme-harms-millions-american-renters",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-919AC1B8",
+   "title": "Privacy Commissioner inquiry into Foodstuffs North Island's trial use of facial recognition technology (2025)",
+   "country": "NZ",
+   "authority": "Office of the Privacy Commissioner (New Zealand)",
+   "procedural_status": "final_decision",
+   "finding": "no_violation",
+   "incident_id": "IM-1F661B",
+   "bases": [
+    {
+     "instrument": "Privacy Act 2020 (New Zealand)",
+     "articles": [],
+     "quote": "The Inquiry found that FSNI’s trial use of FRT complied with the Privacy Act.",
+     "source_url": "https://www.privacy.org.nz/assets/DOCUMENTS/20250603-short-summary-FRT-inquiry-A1076632.pdf",
+     "source_type_in_record": "official_report",
+     "role": "compliance_found",
+     "confidence": "partly stated",
+     "note": "A finding of compliance, not of a violation; no principle number in the summary.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.privacy.org.nz/news/statements-media-releases/supermarket-trial-of-frt-inquiry-results-announced/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.privacy.org.nz/assets/DOCUMENTS/20250603-short-summary-FRT-inquiry-A1076632.pdf",
+     "type": "official_report",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-969BDCEE",
+   "title": "Garante, decision announced 25 January 2024 (doc. web 9977299, press release)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-E5E803",
+   "bases": [
+    {
+     "instrument": "Italian/EU data protection law (instrument not named in the press release)",
+     "articles": [],
+     "quote": "il Garante ha rilevato molteplici violazioni della normativa privacy.",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9977299",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "not stated",
+     "note": "Press release only; the decision (a separate doc. web) is not among the record's sources.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9977299",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-9A0B509C",
+   "title": "Australian Competition and Consumer Commission v Trivago N.V.",
+   "country": "AU",
+   "authority": "Australian Competition and Consumer Commission",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-930152",
+   "bases": [
+    {
+     "instrument": "Australian Consumer Law",
+     "articles": [],
+     "quote": "the Federal Court found the company had breached Australian Consumer Law over a \"lengthy period of time\"",
+     "source_url": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+     "source_type_in_record": "press",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Only a press source could be read: the ACCC page refuses automated readers (HTTP 403, robots file refused). No section.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.accc.gov.au/media-release/trivago-to-pay-447-million-in-penalties-for-misleading-consumers-over-hotel-room-rates",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+     "type": "press",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-9B4AFD71",
+   "title": "Raine v. OpenAI, Inc., et al. (San Francisco Superior Court, Case No. CGC-25-628528); ChatGPT Product Liability Cases, JCCP No. 5431",
+   "country": "US",
+   "authority": "Superior Court of California, County of San Francisco",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-3AB20F",
+   "bases": [
+    {
+     "instrument": "California Penal Code",
+     "articles": [
+      "§ 401(a)",
+      "§ 192(b)"
+     ],
+     "quote": "allege violation of",
+     "source_url": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "The document is a coordination petition memorandum (copy hosted by reason.com). It attributes the Penal Code allegations (negligence per se) to other coordinated cases (Lacey, Shamblin, Enneking, Ceccanti), not to Raine by name; the legal basis of the Raine complaint itself is not stated in the record's source.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "§ 401(a)",
+      "§ 192(b)"
+     ]
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-9F1D7A03",
+   "title": "IBM Corp. v. State of Indiana ex rel. Family & Social Services Administration (Ind. 2019)",
+   "country": "US",
+   "authority": "Indiana Supreme Court",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-7E15B0",
+   "bases": [
+    {
+     "instrument": "Indiana Code",
+     "articles": [
+      "§ 34-13-1-6"
+     ],
+     "quote": "Here, the relevant inquiry pursuant to Indiana Code section 34-13-1-6 is whether there was a final decree or judgment.",
+     "source_url": "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/",
+     "source_type_in_record": "court_judgment",
+     "role": "norm_interpreted",
+     "confidence": "partly stated",
+     "note": "The provision concerns post-judgment interest against the State. The underlying liability is breach of contract (common law); no statute is the basis of liability. Court's case summary page, not the opinion.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-A279A683",
+   "title": "R (Ayinde) v London Borough of Haringey; Al-Haroun v Qatar National Bank QPSC [2025] EWHC 1383 (Admin), Divisional Court, 6 June 2025",
+   "country": "GB",
+   "authority": "Courts and Tribunals Judiciary (High Court, King's Bench Division, Divisional Court)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-440B04",
+   "bases": [
+    {
+     "instrument": "Court's inherent (Hamid) jurisdiction; Contempt of Court Act 1981; Senior Courts Act 1981",
+     "articles": [
+      "Contempt of Court Act 1981 s. 14(1)",
+      "Senior Courts Act 1981 s. 51(6), (7)"
+     ],
+     "quote": "These two cases have been referred to a Divisional Court and listed together under the court’s Hamid jurisdiction.",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+     "source_type_in_record": "court_judgment",
+     "role": "norm_applied",
+     "confidence": "partly stated",
+     "note": "The basis of the proceedings is the court's inherent power; the statutes are cited as the court's available powers, not as provisions found violated. Read from the National Archives copy (the bailii link returned a block page) and consistent with the judiciary.uk PDF.",
+     "record_source_url": "https://www.bailii.org/ew/cases/EWHC/Admin/2025/1383.html",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "Contempt of Court Act 1981 s. 14(1)",
+      "Senior Courts Act 1981 s. 51(6), (7)"
+     ]
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.judiciary.uk/wp-content/uploads/2025/06/Ayinde-v-London-Borough-of-Haringey-and-Al-Haroun-v-Qatar-National-Bank.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.bailii.org/ew/cases/EWHC/Admin/2025/1383.html",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-B0FA33A3",
+   "title": "OPC Special Report to Parliament: Police use of Facial Recognition Technology in Canada and the way forward",
+   "country": "CA",
+   "authority": "Office of the Privacy Commissioner of Canada",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-2AE0EC",
+   "bases": [
+    {
+     "instrument": "Privacy Act (Canada)",
+     "articles": [
+      "4"
+     ],
+     "quote": "was therefore in contravention of Section 4 of the Act .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202021/sr_rcmp/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202021/sr_rcmp/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-B45C6608",
+   "title": "Republic v Tools for Humanity Corporation (US) & 8 others; Katiba Institute & 4 others (Ex parte Applicants), Judicial Review Application E119 of 2023",
+   "country": "KE",
+   "authority": "High Court of Kenya at Nairobi",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-450E2A",
+   "bases": [
+    {
+     "instrument": "Data Protection Act, 2019 (Kenya)",
+     "articles": [
+      "31"
+     ],
+     "quote": "without undertaking (or using an inadequate) Data Protection Impact Assessment contrary to section 31 of the Data Protection Act, 2019",
+     "source_url": "https://cyrilla.org/api/files/1747027404363yoypqc0n9ue.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the court's orders (copy hosted by cyrilla.org). The applicants also relied on Article 31 and Article 47 of the Constitution and the Fair Administrative Action Act.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://cyrilla.org/api/files/1747027404363yoypqc0n9ue.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-B4AA46BF",
+   "title": "AEPD, procedimiento PS/00120/2021 (resolución de terminación por pago voluntario)",
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-49CD7F",
+   "bases": [
+    {
+     "instrument": "(source not read)",
+     "articles": [],
+     "quote": null,
+     "source_url": "https://www.aepd.es/documento/ps-00120-2021.pdf",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "not stated",
+     "note": "The AEPD's robots.txt disallows automated reading of /documento/; the decision was not fetched. A person must read it.",
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.aepd.es/documento/ps-00120-2021.pdf",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-B6987673",
+   "title": "Garante per la protezione dei dati personali, provvedimento of 10 April 2025 [doc. web 10130115] (Luka Inc. / Replika)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "under_appeal",
+   "finding": null,
+   "incident_id": "IM-3A3D65",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [],
+     "quote": "l’Autorità ha ingiunto alla società di conformare i trattamenti alle disposizioni del Regolamento.",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Press release: describes missing legal bases, an inadequate privacy policy and no age verification, without article numbers. The decision (doc. web 10130115) is not the linked source.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "title": "R (Bridges) v Chief Constable of South Wales Police [2020] EWCA Civ 1058",
+   "country": "GB",
+   "authority": "Court of Appeal (Civil Division)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-4B2CA5",
+   "bases": [
+    {
+     "instrument": "European Convention on Human Rights",
+     "articles": [
+      "8(2)"
+     ],
+     "quote": "was not in accordance with the law for the purposes of Article 8(2).",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Declaration granted by the Court of Appeal. Read from the National Archives copy (bailii returned a block page); the judiciary.uk PDF among the sources has the same text.",
+     "record_source_url": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Data Protection Act 2018 (UK)",
+     "articles": [
+      "64(3)(b)",
+      "64(3)(c)"
+     ],
+     "quote": "its Data Protection Impact Assessment did not comply with section 64(3) (b) and (c) of the Data Protection Act 2018",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "record_source_url": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Equality Act 2010 (UK)",
+     "articles": [
+      "149"
+     ],
+     "quote": "The Respondent did not comply with the Public Sector Equality Duty in section 149 of the Equality Act 2010",
+     "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "record_source_url": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-Bridges-v-CC-South-Wales-ors-Judgment.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-C19C244A",
+   "title": "PIPEDA Findings #2020-004 (joint investigation of The Cadillac Fairview Corporation Limited)",
+   "country": "CA",
+   "authority": "Office of the Privacy Commissioner of Canada",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-C16440",
+   "bases": [
+    {
+     "instrument": "PIPEDA (Canada)",
+     "articles": [
+      "6.1",
+      "Schedule 1, Principle 4.3",
+      "Schedule 1, Principle 4.5.3"
+     ],
+     "quote": "Consequently, we find that CFCL contravened: principles 4.3 of Schedule 1, as well as section 6.1, of PIPEDA ; section 7(1) and section 13(1) of PIPA AB ; and sections 6 and 10(1) of PIPA BC .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Personal Information Protection Acts (Alberta; British Columbia)",
+     "articles": [
+      "PIPA AB 7(1), 13(1), 35",
+      "PIPA BC 6, 10(1), 35"
+     ],
+     "quote": "Consequently, we find that CFCL contravened: principle 4.5.3 of Schedule 1 of PIPEDA ; section 35 of PIPA AB ; and section 35 of PIPA BC .",
+     "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "PIPA AB 7(1), 13(1), 35",
+      "PIPA BC 6, 10(1), 35"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-C4988D5D",
+   "title": "Tribunal Supremo, Sala de lo Contencioso-Administrativo, sentencia of 11 September 2025, recurso de casación 7878/2024",
+   "country": "ES",
+   "authority": "Tribunal Supremo",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-FEEA0C",
+   "bases": [
+    {
+     "instrument": "Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno (Spain)",
+     "articles": [
+      "14.1",
+      "14.2",
+      "16"
+     ],
+     "quote": "son los artículos 14.1 y 2 y 16 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno",
+     "source_url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "norm_interpreted",
+     "confidence": "stated",
+     "note": "Provisions the Supreme Court was asked to interpret (limits to the right of access). Copy of the judgment hosted by a professional association; the court's own notice is the second source.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Noticias-Judiciales/El-Tribunal-Supremo-condena-a-la-Administracion-a-facilitar-a-una-Fundacion-Ciudadana-el-codigo-fuente-de-la-aplicacion-informatica-que-acredita-a-los-beneficiarios-del-bono-social-electrico",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-CDB22D29",
+   "title": "Glukhin v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023",
+   "country": "RU",
+   "authority": "European Court of Human Rights",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-308154",
+   "bases": [
+    {
+     "instrument": "European Convention on Human Rights",
+     "articles": [
+      "8",
+      "10"
+     ],
+     "quote": "a violation of Article 8 (right to respect for private life) of the European Convention on Human Rights, and a violation of Article 10 (freedom of expression) of the European Convention.",
+     "source_url": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=001-225655",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-CED10B49",
+   "title": "K.W. v. Armstrong, No. 1:12-cv-00022-BLW (D. Idaho)",
+   "country": "US",
+   "authority": "US District Court, District of Idaho",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-BAB40F",
+   "bases": [
+    {
+     "instrument": "US Constitution, Due Process Clause; Medicaid Act fair-hearing provisions",
+     "articles": [
+      "Fourteenth Amendment (Due Process Clause)"
+     ],
+     "quote": "we hold that the district court did not abuse its discretion in holding that the Plaintiffs were likely to prevail on their due process claim.",
+     "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/06/05/14-35296.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Preliminary-injunction appeal (likelihood of success), and a later district decision that inadequate notice 'violates the Due Process Clause'. The Medicaid Act is named without a U.S.C. section in the passages read (regulations 42 C.F.R. § 431.206 are cited).",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Americans with Disabilities Act; Rehabilitation Act (US)",
+     "articles": [
+      "42 U.S.C. § 12132",
+      "29 U.S.C. § 794(a)"
+     ],
+     "quote": "This, they argue, violates the antidiscrimination provisions of the ADA, 42 U.S.C. § 12132, and the Rehabilitation Act, 29 U.S.C. § 794(a).",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-13.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Plaintiffs' argument, not a finding.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-13.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-16.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/06/05/14-35296.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-D201BEE5",
+   "title": "IMY decision of February 2021 against the Swedish Police Authority",
+   "country": "SE",
+   "authority": "Integritetsskyddsmyndigheten (IMY)",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-B0ABB6",
+   "bases": [
+    {
+     "instrument": "Criminal Data Act (Sweden, 2018:1177)",
+     "articles": [],
+     "quote": "IMY imposes an administrative fine of SEK 2,500,000 (approximately EUR 250,000) on the Police Authority for infringements of the Criminal Data Act.",
+     "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/police-unlawfully-used-facial-recognition-app/",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "partly stated",
+     "note": "Announcement; no chapter or section.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/police-unlawfully-used-facial-recognition-app/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-D2A15FAC",
+   "title": "Garante per la protezione dei dati personali, urgent limitation order of 30 January 2025 (DeepSeek)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "preliminary_finding",
+   "finding": "none",
+   "incident_id": "IM-75CEB7",
+   "bases": [
+    {
+     "instrument": "(instrument not named in the press release)",
+     "articles": [],
+     "quote": "ha disposto, in via d’urgenza e con effetto immediato, la limitazione del trattamento dei dati degli utenti italiani",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10097450",
+     "source_type_in_record": "official_decision",
+     "role": "power_used",
+     "confidence": "not stated",
+     "note": "Press release: the measure (limitation of processing) is described; no instrument or article is cited. The order itself is not the linked source.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10097450",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-D6CDD721",
+   "title": "People of the State of California v. Sol Ecom, Inc., et al. (San Francisco Superior Court, filed August 2024)",
+   "country": "US",
+   "authority": "San Francisco City Attorney",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-F37921",
+   "bases": [
+    {
+     "instrument": "California Unfair Competition Law",
+     "articles": [],
+     "quote": "alleges violations of state and federal laws prohibiting deepfake pornography, image-based abuse, and child pornography, as well as violations of California’s Unfair Competition Law.",
+     "source_url": "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "partly stated",
+     "note": "City Attorney's announcement of a lawsuit; only the Unfair Competition Law is named, no section.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-D7E882B9",
+   "title": "Garante per la protezione dei dati personali, provvedimento of 1 October 2025 [doc. web 10174164] (Clothoff)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "preliminary_finding",
+   "finding": "none",
+   "incident_id": "IM-D369EA",
+   "bases": [
+    {
+     "instrument": "(instrument not named in the text that could be read)",
+     "articles": [],
+     "quote": null,
+     "source_url": "https://www.garanteprivacy.it/garante/doc.jsp?ID=10174320",
+     "source_type_in_record": "official_decision",
+     "role": "power_used",
+     "confidence": "not stated",
+     "note": "Press release: no instrument or article found in the text read; the order (doc. web 10174164) is not the linked source.",
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/garante/doc.jsp?ID=10174320",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-DCB74577",
+   "title": "CNIL délibération SAN-2023-021 (27 December 2023); Conseil d'État, 23 December 2025, n° 492830",
+   "country": "FR",
+   "authority": "Conseil d'État",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-9A804A",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "6(1)(f)",
+      "5(1)(c)",
+      "12",
+      "13",
+      "32"
+     ],
+     "quote": "plusieurs manquements au principe de minimisation des données prévu au c) du 1. de l'article 5 du même règlement, deux manquements aux obligations d'information découlant des articles 12 et 13 de ce règlement",
+     "source_url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the Conseil d'État's account of the CNIL decision. In the published text the name of the regulation is replaced by 'A...' (anonymisation error); 'f) du 1. de l'article 6' and 'article 32' are in the same sentence. The Conseil d'État's own outcome on each breach must be read by a person.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "6(1)(f)",
+      "32"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-DD66E265",
+   "title": "AP fine decision Uber (21 August 2026); Gerechtshof Amsterdam ECLI:NL:GHAMS:2023:793 and :796",
+   "country": "NL",
+   "authority": "Autoriteit Persoonsgegevens",
+   "procedural_status": "under_appeal",
+   "finding": null,
+   "incident_id": "IM-986224",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "22",
+      "13"
+     ],
+     "quote": "Article 22 (Automated individual decision making, including profiling) and Article 13 (Information to be provided where personal data are collected from the data subject)",
+     "source_url": "https://www.edpb.europa.eu/news/dutch-dpa-fines-uber-eur-824-990-000-for-unlawful-automated-decision-making-and-insufficient_en",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the EDPB's publication ('Legal Reference(s)'); the AP's own page says 'the prohibition of fully automated decision-making under the General Data Protection Regulation (GDPR)' without a number.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.autoriteitpersoonsgegevens.nl/en/current/uber-fined-nearly-825-million-euros-for-automated-driver-blocking",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.edpb.europa.eu/news/dutch-dpa-fines-uber-eur-824-990-000-for-unlawful-automated-decision-making-and-insufficient_en",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:793",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:796",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-DE241282",
+   "title": "A.M.C. v. Smith, No. 3:20-cv-00240 (M.D. Tenn.)",
+   "country": "US",
+   "authority": "US District Court, M.D. Tennessee",
+   "procedural_status": "complaint",
+   "finding": "none",
+   "incident_id": "IM-1A8AD5",
+   "bases": [
+    {
+     "instrument": "Medicaid Act (US); US Constitution, Due Process Clause",
+     "articles": [
+      "42 U.S.C. § 1396a(a)(3)",
+      "Fourteenth Amendment (Due Process Clause)"
+     ],
+     "quote": "the Court concludes that TennCare violated both the Medicaid Act and Due Process Clause by sending enrollees NODs citing to a 95-page compendium of TennCare regulations to support its termination decisions.",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "The section number is in the certified issues ('violates/violated 42 U.S.C. § 1396a(a)(3) and/or the Due Process Clause'). A 2026 order records a request to reconsider the § 1396a(a)(3) claim after Medina v. Planned Parenthood.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "42 U.S.C. § 1396a(a)(3)"
+     ]
+    },
+    {
+     "instrument": "Americans with Disabilities Act (US)",
+     "articles": [
+      "42 U.S.C. § 12132"
+     ],
+     "quote": "claim that TennCare has violated and is continuing to violate the Americans with Disabilities Act, (“ADA”) 42 U.S.C. § 12132",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Subclass claim as described by the court.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-4.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    },
+    {
+     "url": "https://affordablecareactlitigation.com/wp-content/uploads/2024/10/amc-order-re-nonappealability-9-19-24.pdf",
+     "type": "court_judgment",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-E602BCA1",
+   "title": "European Commission formal proceedings against X under the Digital Services Act concerning Grok (opened 26 January 2026)",
+   "country": "IE",
+   "authority": "European Commission",
+   "procedural_status": "investigation",
+   "finding": "none",
+   "incident_id": "IM-17D8D8",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2022/2065 (Digital Services Act)",
+     "articles": [
+      "34(1)",
+      "34(2)",
+      "35(1)",
+      "42(2)"
+     ],
+     "quote": "If proven, these failures would constitute infringements of Articles 34(1) and (2), 35(1) and 42(2) of the DSA.",
+     "source_url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en",
+     "source_type_in_record": "official_decision",
+     "role": "investigated",
+     "confidence": "stated",
+     "note": "Investigation: nothing has been found. The record's link is a page built by script; the same press release was read through the Commission's press-corner data address.",
+     "record_source_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_203",
+     "read_from_alternative_official_address": true,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_203",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-EB0F15C0",
+   "title": "College voor de Rechten van de Mens, oordeel 2023-111 (interim opinion 2022-146)",
+   "country": "NL",
+   "authority": "College voor de Rechten van de Mens",
+   "procedural_status": "final_decision",
+   "finding": "no_violation",
+   "incident_id": "IM-6BB50B",
+   "bases": [
+    {
+     "instrument": "Algemene wet gelijke behandeling (Netherlands)",
+     "articles": [
+      "7(1)(c)",
+      "1"
+     ],
+     "quote": "Op grond van artikel 7, eerste lid, onder c, in samenhang met artikel 1 van de Algemene wet gelijke behandeling (AWGB)",
+     "source_url": "https://oordelen.mensenrechten.nl/oordeel/2023-111",
+     "source_type_in_record": "official_decision",
+     "role": "norm_applied",
+     "confidence": "stated",
+     "note": "Outcome: no prohibited distinction in using the software; prohibited distinction found in the handling of the complaint.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://oordelen.mensenrechten.nl/oordeel/2023-111",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://oordelen.mensenrechten.nl/oordeel/2022-146",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-ECC1A6EF",
+   "title": "Garante per la protezione dei dati personali, provvedimento n. 755 of 2 November 2024; Tribunale di Roma, sentenza n. 4153/2026 (published 18 March 2026)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "overturned",
+   "finding": "none",
+   "incident_id": "IM-316839",
+   "bases": [
+    {
+     "instrument": "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)",
+     "articles": [
+      "166(7)"
+     ],
+     "quote": "utilizzando per la prima volta i nuovi poteri previsti dall’articolo 166, comma 7 del Codice Privacy",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+     "source_type_in_record": "official_decision",
+     "role": "power_used",
+     "confidence": "partly stated",
+     "note": "Press release: the only article cited is the power used (information campaign). The violations (no legal basis for training, transparency, breach notification, age verification) are described without article numbers; the GDPR is named for the one-stop-shop transfer to Ireland.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-ED2376CA",
+   "title": "State of Texas / Pieces Technologies, Inc. — settlement announced 18 September 2024",
+   "country": "US",
+   "authority": "Office of the Attorney General of Texas",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-104B1C",
+   "bases": [
+    {
+     "instrument": "(not stated in the announcement)",
+     "articles": [],
+     "quote": null,
+     "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-reaches-settlement-first-its-kind-healthcare-generative-ai-investigation",
+     "source_type_in_record": "official_decision",
+     "role": "alleged",
+     "confidence": "not stated",
+     "note": "Attorney General's settlement announcement: 'false and misleading statements', 'deceptive claims'; no statute is named in the text read.",
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "not stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-reaches-settlement-first-its-kind-healthcare-generative-ai-investigation",
+     "type": "official_decision",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-F500A251",
+   "title": "NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878",
+   "country": "NL",
+   "authority": "Rechtbank Den Haag",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-BE38FF",
+   "bases": [
+    {
+     "instrument": "European Convention on Human Rights",
+     "articles": [
+      "8(2)"
+     ],
+     "quote": "the court declares in this judgment that Section 65 SUWI Act and Chapter 5a SUWI Decree have no binding effect, being contrary to Article 8 paragraph 2 ECHR.",
+     "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "English translation published with the judgment. The claimants also invoked Articles 7 and 8 of the Charter, Article 17 ICCPR and Articles 5, 6, 13, 14, 22 and 28 GDPR.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-F83B24C1",
+   "title": "NHTSA Recall 23V-838 (Engineering Analysis EA22-002; Recall Query RQ24-009)",
+   "country": "US",
+   "authority": "National Highway Traffic Safety Administration",
+   "procedural_status": "investigation",
+   "finding": "none",
+   "incident_id": "IM-230D1E",
+   "bases": [
+    {
+     "instrument": "49 CFR Part 573 (US, defect and noncompliance reporting)",
+     "articles": [
+      "Part 573"
+     ],
+     "quote": "The information contained in this report was submitted pursuant to 49 CFR §573",
+     "source_url": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V838-8276.PDF",
+     "source_type_in_record": "official_decision",
+     "role": "procedural",
+     "confidence": "partly stated",
+     "note": "A manufacturer's recall report and NHTSA investigation summaries: the only provision cited is the reporting rule; a 'safety defect finding' is mentioned without citing the statute.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "partly stated",
+   "sources_in_record": [
+    {
+     "url": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V838-8276.PDF",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://static.nhtsa.gov/odi/inv/2024/INOA-RQ24009-12046.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://static.nhtsa.gov/odi/inv/2022/INCR-EA22002-14496.pdf",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-F9431C9A",
+   "title": "Tribunale di Bologna, ordinanza 31 December 2020, R.G. 2949/2019 (Filcams CGIL, Nidil CGIL, Filt CGIL v. Deliveroo Italia s.r.l.)",
+   "country": "IT",
+   "authority": "Tribunale di Bologna",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-9E395E",
+   "bases": [
+    {
+     "instrument": "d.lgs. 216/2003 (Italy, equal treatment in employment)",
+     "articles": [
+      "2",
+      "5(2)"
+     ],
+     "quote": "abbia colpito una categoria indeterminata di soggetti, rientrante nel disposto dell’art. 2 d.lgs. n. 216 del 2003.",
+     "source_url": "https://www.algoritmolegal.com/wp-content/uploads/2021/01/Sentencia-Bologna-Italia-Deliveroo-dic-2020-Original-italiano.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "From the court's reasoning on collective standing and discrimination (copy hosted by algoritmolegal.com). The operative part was not isolated by the program: a person should confirm which provision the finding of discrimination rests on.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "5(2)"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.algoritmolegal.com/wp-content/uploads/2021/01/Sentencia-Bologna-Italia-Deliveroo-dic-2020-Original-italiano.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9685994",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://apps.eurofound.europa.eu/platformeconomydb/italian-court-rules-that-the-deliveroo-algorithm-discriminates-workers-106121",
+     "type": "official_report",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-FE2593C3",
+   "title": "Trybunał Konstytucyjny, judgment of 6 June 2018, K 53/16",
+   "country": "PL",
+   "authority": "Trybunał Konstytucyjny",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-7A947F",
+   "bases": [
+    {
+     "instrument": "Constitution of the Republic of Poland",
+     "articles": [
+      "51(1)",
+      "51(5)",
+      "31(3)",
+      "92(1)"
+     ],
+     "quote": "Art. 34a ust. 3c ustawy powołanej w punkcie 1 jest niezgodny z art. 51 ust. 1 i 5 w związku z art. 31 ust. 3 oraz z art. 92 ust. 1 Konstytucji.",
+     "source_url": "https://eli.gov.pl/api/acts/DU/2018/1149/text/T/D20181149TK.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Constitutional review: Art. 34a(3c) of the Act on employment promotion found inconsistent; Art. 33(2b) found consistent with Arts. 45(1) and 78.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://eli.gov.pl/api/acts/DU/2018/1149/text/T/D20181149TK.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-FE7437CB",
+   "title": "Garante, provv. n. 234 of 10 June 2021 (doc. web 9675440) and provv. of 13 November 2024 (doc. web 10074601)",
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "procedural_status": "final_decision",
+   "finding": null,
+   "incident_id": "IM-F0487C",
+   "bases": [
+    {
+     "instrument": "Regulation (EU) 2016/679 (GDPR)",
+     "articles": [
+      "5(1)(a)",
+      "5(1)(c)",
+      "5(1)(d)",
+      "5(1)(e)",
+      "6",
+      "9(2)(b)",
+      "12",
+      "13",
+      "22(3)",
+      "25",
+      "28",
+      "32",
+      "35",
+      "88"
+     ],
+     "quote": "5, par. 1, lett. a) - anche con riferimento a quanto previsto dall’art. 1-bis del D. Lgs. n. 152 del 1997 -, c) e d) (principi di trasparenza, correttezza, adeguatezza, pertinenza ed esattezza del trattamento), e), 6, 9, par. 2, lett. b), 12, 13, 22, par. 3, 25, 28, 32, 35, 88 del Regolamento, agli artt. 2-septies e 114 del Codice e all’art. 47-quinquies, D. Lgs. n. 81/2015",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": "Decision of 13 November 2024 (doc. web 10074601). The 2021 decision (doc. web 9675440) lists Articles 5(1)(a), (c), (e); 13; 22(3); 25; 30(1) and further articles.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    },
+    {
+     "instrument": "Italian law: Codice privacy (d.lgs. 196/2003) arts. 2-septies, 114; d.lgs. 81/2015 art. 47-quinquies; d.lgs. 152/1997 art. 1-bis",
+     "articles": [
+      "Codice 2-septies",
+      "Codice 114",
+      "d.lgs. 81/2015 47-quinquies",
+      "d.lgs. 152/1997 1-bis"
+     ],
+     "quote": "agli artt. 2-septies e 114 del Codice e all’art. 47-quinquies, D. Lgs. n. 81/2015",
+     "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+     "source_type_in_record": "official_decision",
+     "role": "violation_found",
+     "confidence": "stated",
+     "note": null,
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01",
+     "articles_not_inside_the_quotation": [
+      "d.lgs. 152/1997 1-bis"
+     ]
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+     "type": "official_decision",
+     "role": "establishes_status"
+    },
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074840",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9675440",
+     "type": "official_decision",
+     "role": "supporting"
+    },
+    {
+     "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677377",
+     "type": "official_decision",
+     "role": "supporting"
+    }
+   ]
+  },
+  {
+   "record_id": "EN-FFD571FD",
+   "title": "In re Facebook Biometric Information Privacy Litigation, No. 3:15-cv-03747-JD (N.D. Cal.)",
+   "country": "US",
+   "authority": "US District Court, N.D. California",
+   "procedural_status": "settled",
+   "finding": "none",
+   "incident_id": "IM-099966",
+   "bases": [
+    {
+     "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+     "articles": [
+      "15(a)",
+      "15(b)"
+     ],
+     "quote": "violating Sections 15(a) and 15(b) of the",
+     "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-cv-03747/pdf/USCOURTS-cand-3_15-cv-03747-16.pdf",
+     "source_type_in_record": "court_judgment",
+     "role": "alleged",
+     "confidence": "stated",
+     "note": "Class members' allegation, settled. The PDF carries line numbers inside the sentence ('…of the 18 BIPA, 740 Ill. Comp. Stat. 14/15(a)-(b)'), so the quotation is short.",
+     "quote_found_in_source_by_program": true,
+     "retrieved_on": "2026-12-01"
+    }
+   ],
+   "confidence": "stated",
+   "sources_in_record": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-cv-03747/pdf/USCOURTS-cand-3_15-cv-03747-16.pdf",
+     "type": "court_judgment",
+     "role": "establishes_status"
+    }
+   ]
+  }
+ ]
+}

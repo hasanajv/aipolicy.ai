@@ -21,6 +21,7 @@ import { KINDS, ALL_SUBTYPES, ALL_STATUSES, SECTORS, THEMES, DEVELOPMENT_CATEGOR
 import { applyProposal, autoRules, passesAutoRules } from './records.js';
 import { enqueue, log, type Job } from './queue.js';
 import { DATE_SHAPE } from '../modules/quality/validate.js';
+import { jobStamp } from '../modules/jobs/context.js';
 
 const MAX_INPUT = 60_000;
 const nstr = (n: number) => z.string().max(n).nullable();
@@ -349,10 +350,10 @@ async function insertProposal(db: Db, p: { target_type: string; action: string; 
   // (the newest evidence wins review); otherwise both stay, so no proposed change disappears unseen.
   if (p.target_id) await db.query(`UPDATE intel_proposals SET status = 'superseded', decided_at = now(), decision_note = 'A newer proposal for this record arrived'
     WHERE target_id = $1 AND status = 'pending' AND NOT EXISTS (SELECT 1 FROM jsonb_object_keys(fields) k WHERE NOT (k = ANY($2::text[])))`, [p.target_id, Object.keys(p.fields)]);
-  const { rows } = await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, target_id, country, kind, title, fields, previous, extras, evidence, checks, confidence, impact, review_reasons, document_id, ai_provider, ai_model, prompt_version)
-    VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11::jsonb,$12,$13,$14,$15,$16,$17,$18) RETURNING id`,
+  const { rows } = await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, target_id, country, kind, title, fields, previous, extras, evidence, checks, confidence, impact, review_reasons, document_id, ai_provider, ai_model, prompt_version, origin, run_id, collector_job_id)
+    VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,$11::jsonb,$12,$13,$14,$15,$16,$17,$18,'collector:document',$19,$20) RETURNING id`,
     [p.target_type, p.action, p.target_id, p.country, p.kind, p.title.slice(0, 500), JSON.stringify(p.fields), p.previous ? JSON.stringify(p.previous) : null, JSON.stringify(p.extras), JSON.stringify(p.evidence), JSON.stringify(p.checks),
-      p.confidence, impact, p.reasons, p.doc.id, p.res.provider, p.res.model, p.res.promptVersion]);
+      p.confidence, impact, p.reasons, p.doc.id, p.res.provider, p.res.model, p.res.promptVersion, jobStamp().runId, jobStamp().jobId]);
   return rows[0]!.id;
 }
 

@@ -4,6 +4,8 @@
 //   GET /meta          fields, vocabularies with definitions, source types, sorts, counts, data date, wording status
 //   GET /records       list: q, country, the definition's enum filters, year_from/year_to, sort, page, pageSize; facets
 //   GET /records/:id   one record (404 unless published)
+//   GET /stats         counts for the database page's charts (filters as /records): per facet value, year, country;
+//                      amounts per year and currency, never converted (published records only; Dec 2026)
 //   GET /methodology   rules, limitations, licence, citation, codebook
 //   GET /changes       the public list of changes of published records
 //   GET /export.csv    the published records (filters as /records) — needs a free reader account (account/downloads.ts)
@@ -19,7 +21,7 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { datasetTerms, licenceLink, liveFacts, type DatasetRow } from '../modules/publishing/datasets.js';
-import { PUB, buildWhere, csvOf, exportRows, invalidQuery, listPublic, metaOf, publicRecord, vocabList, workbookOf, shownFields, visibilityOf } from '../modules/observatory/public.js';
+import { PUB, buildWhere, csvOf, exportRows, invalidQuery, listPublic, metaOf, publicRecord, statsPublic, vocabList, workbookOf, shownFields, visibilityOf } from '../modules/observatory/public.js';
 import type { ObservatoryDef } from '../modules/observatory/types.js';
 import { exportFilters, rPackage, zipResponseHeaders } from '../modules/publishing/r-package.js';
 import { fieldsFor } from './dictionary.js';
@@ -56,6 +58,13 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
     if (bad) return c.json({ error: 'invalid', field: bad }, 400);
     cache(c);
     return c.json(await listPublic(db, d, q));
+  });
+  app.get('/stats', async (c) => {
+    const q = c.req.query();
+    const bad = invalidQuery(d, q);
+    if (bad) return c.json({ error: 'invalid', field: bad }, 400);
+    cache(c);
+    return c.json(await statsPublic(db, d, q));
   });
   app.get('/records/:id', async (c) => {
     const r = await publicRecord(db, d, c.req.param('id'));

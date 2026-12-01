@@ -1,0 +1,680 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "enforcement",
+  "kind": "database",
+  "name": "AI Enforcement & Litigation Tracker",
+  "title": "How the AI Enforcement & Litigation Tracker is made, and how every figure is calculated",
+  "lede": "What one record is, which actions are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
+  "page": "/enforcement/",
+  "codebook": {
+    "page": "docs/codebooks/enforcement.md",
+    "data": "docs/codebooks/json/enforcement.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/enforcement.json › methodology (APPROVED, 18 Nov 2026)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The tracker records formal legal actions about AI systems: investigations, complaints and lawsuits, preliminary findings, decisions and judgments, appeals, settlements and closures.",
+        "One record is one action by one authority or court.",
+        "It is not a list of all enforcement. It holds the actions we could trace to official sources that we opened and read.",
+        "It is not a judgment of our own. An investigation is never a finding of wrongdoing. The record shows how far the matter has got and, separately, what a deciding body found."
+      ],
+      "details": [
+        {
+          "h": "Existing approved or draft text this block builds on",
+          "text": "site/src/content/enforcement.json › methodology (APPROVED, 18 Nov 2026). The sections \"What it is\" and \"What it is not\" there stay as they are; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status. A living database, updated monthly. A living database: it is updated every month, and new actions are added only after they have been checked against their official sources. It is not a complete list.",
+          "source": "ds_datasets (GET /v1/datasets/enforcement)"
+        },
+        {
+          "h": "Database or observatory?",
+          "text": "This is a database: part of \"the record of how AI is governed\". A legal or official governance instrument is stored in a database once; an observatory may only link to it.",
+          "source": "docs/architecture/DECISIONS.md, 1 Dec 2026 (the dividing rule)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An action is collected as a candidate when a registered official source publishes it and its text matches the written keyword rule below. A candidate is not yet a record: inclusion is decided at review.",
+        "Every record must cite at least one official source: the decision, the judgment, the filing or the authority's own publication."
+      ],
+      "details": [
+        {
+          "h": "Methodology rules served with the dataset (verbatim from the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "not_a_finding",
+                "An investigation is never a finding of wrongdoing. The procedural status says how far a matter has got; the finding says what a deciding body found. Where no body has decided, the finding is \"No finding\"."
+              ],
+              [
+                "sanction",
+                "An amount is shown as a sanction only where an authority or a court decided it, or a settlement was paid. A proposed or annulled amount is told in the outcome text, never as a figure."
+              ],
+              [
+                "position",
+                "While a matter is not final, the record gives the respondent’s position, or says that no public statement was found in the sources consulted."
+              ],
+              [
+                "sources",
+                "Every record cites at least one official source: the decision, the judgment, the filing or the authority’s own publication."
+              ],
+              [
+                "review",
+                "Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything."
+              ],
+              [
+                "review_basis (DRAFT entry beside the approved rule)",
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+              ],
+              [
+                "separate",
+                "The tracker is related to, but separate from, the AI Incident Map: a record is about the legal action, and links to an Incident Map case where both rest on the same source."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/enforcement/definition.ts (methodology.rules)"
+        },
+        {
+          "h": "Keyword rule for collected items (verbatim)",
+          "text": "Words: \"artificial intelligence\"; \"AI\"; \"A.I.\"; \"algorithm\"; \"algorithmic\"; \"automated decision\"; \"automated processing\"; \"automated individual decision\"; \"profiling\"; \"machine learning\"; \"facial recognition\"; \"biometric\"; \"chatbot\"; \"generative\"; \"large language model\"; \"LLM\"; \"ChatGPT\"; \"deepfake\"; \"scoring\"; \"recommender\"; \"intelligence artificielle\"; \"algorithme\"; \"künstliche Intelligenz\"; \"KI\"; \"Algorithmus\"; \"inteligencia artificial\"; \"algoritmo\"; \"intelligenza artificiale\"; \"kunstmatige intelligentie\". A registered source may override the list for itself.",
+          "source": "api/src/modules/datasets/enforcement/definition.ts (keywords); obs_dataset_sources.keywords"
+        },
+        {
+          "h": "Unit of observation",
+          "text": "One row = one action. The id is permanent: it is derived from the record's origin key and never changes. Pattern: ^EN-[0-9A-F]{8,12}$.",
+          "source": "docs/codebooks/enforcement.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Records come from the official publications of authorities and courts: decisions, judgments, filings, registers and press releases, read through their free public pages and feeds.",
+        "Some records start from AI Incident Map cases that are legal actions. The two records are linked, not merged.",
+        "The collection runs once a month by default."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "Collector jobs of type enforcement_collect_source, worked by the monthly-run step \"enforcement-collect\"."
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "A monthly run can be started",
+                "yes"
+              ],
+              [
+                "Run items wait for the owner's approval (gated)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Source types of a record",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Counts as official"
+            ],
+            "rows": [
+              [
+                "official_decision",
+                "Decision of the authority",
+                "yes"
+              ],
+              [
+                "court_judgment",
+                "Court judgment or order",
+                "yes"
+              ],
+              [
+                "court_filing",
+                "Court filing (complaint, petition)",
+                "yes"
+              ],
+              [
+                "authority_announcement",
+                "Announcement of the authority or court",
+                "yes"
+              ],
+              [
+                "official_register",
+                "Official register or case database",
+                "yes"
+              ],
+              [
+                "official_report",
+                "Official report",
+                "yes"
+              ],
+              [
+                "respondent_statement",
+                "Statement by the respondent",
+                ""
+              ],
+              [
+                "press",
+                "Press",
+                ""
+              ],
+              [
+                "ngo_report",
+                "Civil-society report",
+                ""
+              ],
+              [
+                "research",
+                "Research",
+                ""
+              ],
+              [
+                "other",
+                "Other",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/enforcement/definition.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Every field has a fixed name, a plain label and, where it is a classification, a closed list of values. The full list with every definition is in the codebook.",
+        "Procedural status says how far the matter has got: investigation, complaint, preliminary finding, final decision, under appeal, overturned, settled, closed without finding.",
+        "Finding says what a deciding body found: none, preliminary violation, violation, no violation, not stated.",
+        "The database refuses a finding where nothing was decided, and refuses a sanction amount unless the status is final decision, under appeal or settled."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form, and in the shared conventions that apply to every database.",
+          "source": "docs/codebooks/enforcement.md; docs/codebooks/json/enforcement.json; docs/codebooks/COMMON.md"
+        },
+        {
+          "h": "Classifications, dates and amounts (of 31 public fields; every field and every value of every list is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                "yes",
+                "Names the action: the authority or court, the respondent, the subject."
+              ],
+              [
+                "summary",
+                "Summary",
+                "longtext",
+                "yes",
+                "About the legal action in our own words, neutral; an allegation is written as an allegation."
+              ],
+              [
+                "country",
+                "Country",
+                "country",
+                "yes",
+                "(schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "date_key",
+                "Main date",
+                "date",
+                "",
+                "Set from the decision date, else the opening date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))"
+              ],
+              [
+                "action_type",
+                "Type of action",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "procedural_status",
+                "Procedural status",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "finding",
+                "Finding",
+                "enum",
+                "yes",
+                "Set automatically where no body has decided."
+              ],
+              [
+                "opened_on",
+                "Opened",
+                "date",
+                "",
+                "(schema note: YYYY, YYYY-MM or YYYY-MM-DD)"
+              ],
+              [
+                "decided_on",
+                "Decided",
+                "date",
+                "yes",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ],
+              [
+                "status_as_of",
+                "Status as of",
+                "date",
+                "yes",
+                "The date on which a source last confirmed the procedural status. (schema note: the date the procedural status was last confirmed in a source)"
+              ],
+              [
+                "sanction_type",
+                "Sanction or measure",
+                "enum",
+                "",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ],
+              [
+                "sanction_amount",
+                "Amount",
+                "number",
+                "",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ],
+              [
+                "sanction_currency",
+                "Currency",
+                "currency",
+                "yes",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ],
+              [
+                "appeal_status",
+                "Appeal",
+                "enum",
+                "yes",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ],
+              [
+                "final_status",
+                "Final status",
+                "enum",
+                "yes",
+                "Applies to records with a decision (decided, under appeal, overturned, settled or closed)."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/enforcement.json (schema)"
+        },
+        {
+          "h": "Event types of a record's timeline",
+          "table": {
+            "head": [
+              "Code",
+              "Label"
+            ],
+            "rows": [
+              [
+                "opened",
+                "Investigation opened"
+              ],
+              [
+                "complaint_filed",
+                "Complaint or lawsuit filed"
+              ],
+              [
+                "preliminary_finding",
+                "Preliminary finding"
+              ],
+              [
+                "hearing",
+                "Hearing"
+              ],
+              [
+                "decision",
+                "Decision or judgment"
+              ],
+              [
+                "appeal_lodged",
+                "Appeal lodged"
+              ],
+              [
+                "appeal_decided",
+                "Appeal decided"
+              ],
+              [
+                "settlement",
+                "Settlement"
+              ],
+              [
+                "closed",
+                "Closed"
+              ],
+              [
+                "other",
+                "Other step"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Values set by rule (verbatim code)",
+          "code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const s = status(r);\n  if (s && NO_FINDING.includes(s)) out.finding = 'none';\n  else if (s && r.finding && FINDINGS_ALLOWED[s] && !FINDINGS_ALLOWED[s]!.includes(r.finding)) out.finding = null;   // a person chooses again\n  if (s && NOT_FINAL.includes(s)) out.final_status = 'pending';\n  if (r.decided_on || r.opened_on) out.date_key = r.decided_on ?? r.opened_on;\n  return out;\n}",
+          "source": "api/src/modules/datasets/enforcement/definition.ts (normalise)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record lists its sources. At least one must be of an official type for this database.",
+        "The main date is the decision date. Where there is none, it is the date the action was opened.",
+        "42 published records had no quoted source in the record-contract report of 1 Dec 2026. Those records cite their sources but hold no word-for-word quotation."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The main-date rule (verbatim code)",
+          "code": "out.date_key = r.decided_on ?? r.opened_on",
+          "source": "api/src/modules/datasets/enforcement/definition.ts"
+        },
+        {
+          "h": "Open findings of the record-contract report",
+          "text": "No separate precision or basis column exists for this dataset's dates. 42 published records had no quoted source in the record-contract report of 1 Dec 2026.",
+          "source": "docs/codebooks/enforcement.md §9; docs/architecture/RECORD-CONTRACT-STATUS.md (1 Dec 2026, warn mode)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 76 records were published and 57 were held back for a person. 34 of the held records had no official source and were refused by the platform's own publication checklist.",
+        "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
+        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this database",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text (passing / failing)"
+            ],
+            "rows": [
+              [
+                "status_source",
+                "blocking",
+                "The procedural status has its source / No source is marked as establishing the procedural status"
+              ],
+              [
+                "finding_rule",
+                "blocking",
+                "The finding agrees with the procedural status / An investigation is never a finding of wrongdoing: the status \"…\" allows only: …"
+              ],
+              [
+                "sanction",
+                "blocking",
+                "No sanction is shown for a matter that was not decided / An amount is recorded although nothing was decided (a proposed or annulled amount belongs in the outcome text)"
+              ],
+              [
+                "appeal_pending",
+                "blocking",
+                "An appeal is recorded as lodged, but the status is \"Decision or judgment\" (no pending appeal)"
+              ],
+              [
+                "official_decision",
+                "warning",
+                "The address of the official decision is not recorded"
+              ],
+              [
+                "wording",
+                "warning",
+                "The title or summary uses words that state a finding (e.g. \"fined\", \"violated\") although nothing has been decided"
+              ],
+              [
+                "not_a_finding",
+                "note",
+                "Shown publicly with the note: \"Not decided. An investigation or a complaint is not a finding of wrongdoing.\""
+              ],
+              [
+                "under_appeal",
+                "note",
+                "Shown publicly with the note: \"Decided, under appeal. The decision is not final.\""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/enforcement/definition.ts"
+        },
+        {
+          "h": "Rules the database itself enforces",
+          "list": [
+            "enf_actions_action_type_check: CHECK ((action_type = ANY (ARRAY['regulatory'::text, 'litigation'::text, 'other'::text])))",
+            "enf_actions_appeal_status_check: CHECK ((appeal_status = ANY (ARRAY['none_known'::text, 'possible'::text, 'lodged'::text, 'decided'::text, 'not_applicable'::text])))",
+            "enf_actions_final_status_check: CHECK ((final_status = ANY (ARRAY['pending'::text, 'final'::text, 'unknown'::text])))",
+            "enf_actions_finding_check: CHECK ((finding = ANY (ARRAY['none'::text, 'preliminary_violation'::text, 'violation'::text, 'no_violation'::text, 'not_stated'::text])))",
+            "enf_actions_procedural_status_check: CHECK ((procedural_status = ANY (ARRAY['investigation'::text, 'complaint'::text, 'preliminary_finding'::text, 'final_decision'::text, 'under_appeal'::text, 'overturned'::text, 'settled'::text, 'closed_without_finding'::text])))",
+            "enf_actions_sanction_amount_check: CHECK (((sanction_amount IS NULL) OR (sanction_amount >= (0)::numeric)))",
+            "enf_actions_sanction_currency_check: CHECK (((sanction_currency IS NULL) OR (sanction_currency ~ '^[A-Z]{3}$'::text)))",
+            "enf_actions_sanction_type_check: CHECK ((sanction_type = ANY (ARRAY['fine'::text, 'order'::text, 'ban'::text, 'warning'::text, 'reprimand'::text, 'damages'::text, 'settlement_payment'::text, 'other'::text, 'none'::text])))",
+            "enf_amount_has_currency: CHECK (((sanction_amount IS NULL) OR (sanction_currency IS NOT NULL)))",
+            "enf_no_finding_without_decision: CHECK (((procedural_status IS NULL) OR (finding IS NULL) OR ((procedural_status = ANY (ARRAY['investigation'::text, 'complaint'::text, 'settled'::text, 'closed_without_finding'::text, 'overturned'::text])) AND (finding = 'none'::text)) OR ((procedural_status = 'preliminary_finding'::text) AND (finding = ANY (ARRAY['none'::text, 'preliminary_violation'::text, 'no_violation'::text]))) OR ((procedural_status = ANY (ARRAY['final_decision'::text, 'under_appeal'::text])) AND (finding = ANY (ARRAY['violation'::text, 'no_violation'::text, 'not_stated'::text])))))",
+            "enf_sanction_only_when_decided: CHECK (((sanction_amount IS NULL) OR (procedural_status = ANY (ARRAY['final_decision'::text, 'under_appeal'::text, 'settled'::text]))))"
+          ],
+          "source": "docs/codebooks/json/enforcement.json (database_rules)"
+        },
+        {
+          "h": "The initial collection",
+          "text": "Owner decision of 24 Nov 2026, \"Publish the initial collections after checking\". Recorded as the decision, never as a person's review: approval basis owner_decision, approver \"Owner decision of 24 Nov 2026\", no staff account; human review \"bulk-published, not individually reviewed\".",
+          "source": "docs/architecture/DECISIONS.md, 24 Nov 2026; migration 257"
+        },
+        {
+          "h": "Minimum precision of a verification campaign",
+          "text": "0.95",
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure on the page is read live from the public API. The charts below are the ones the page draws."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Where the actions are (map)",
+                "Published actions per main jurisdiction of the authority or court. One action is counted once."
+              ],
+              [
+                "Jurisdictions with the most published actions",
+                "The same counts as bars; the ten jurisdictions with most actions are shown."
+              ],
+              [
+                "Decisions by kind of authority and procedural status",
+                "Every published action is counted once, under its type of action (regulator or supervisory authority, court, other) and its procedural status as recorded. Pending matters are allegations, not findings."
+              ],
+              [
+                "Actions over time",
+                "Counted in the year of the public main date: the decision date where there is one, else the opening date. Actions with neither date are in the totals but not on the timeline. The timeline is drawn only when at least 3 actions have a date; otherwise the page says how many do."
+              ],
+              [
+                "Kind of sanction or measure",
+                "Published actions per kind of sanction or measure, as the record states it. Only actions with a decision carry the field (decided, under appeal, overturned, settled or closed); one action has one kind; kinds with no action are not drawn. The panel has its own method text (content key dbviz.json › enforcement.sanctionsMethod)."
+              ],
+              [
+                "Sanctions with an amount, by currency",
+                "For published actions that record both an amount and a currency: per year and currency, the number of actions, the sum of the amounts and the largest amount. Currencies are never converted or added together. Amounts with no public date are shown apart and placed in no year. An amount later reduced or annulled on appeal is shown as the record states it."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/*Explorer.jsx (charts); site/src/content/dbviz.json; GET /v1/enforcement/stats"
+        },
+        {
+          "h": "Filter counts beside the list",
+          "text": "Each filter value shows how many published records it would give. A filter is counted without its own choice applied, so the other values stay visible. Country counts are ordered by count, then code. Year counts are shown only when the main date is public.",
+          "source": "api/src/modules/observatory/public.ts (listPublic, facets)"
+        },
+        {
+          "h": "Date span",
+          "text": "Earliest and latest public main date, plus the number of published records without one.",
+          "source": "api/src/modules/observatory/public.ts (datePublic)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is updated once a month by default.",
+        "A published record is marked as possibly outdated when its last check is older than 183 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days (so a monthly target is stale 41 days after its last run)"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly"
+              ],
+              [
+                "Record \"outdated\" after",
+                "183 days without a check"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/enforcement.md §7"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a complete list. It contains the actions we could trace to official sources we opened and read.",
+        "A country with more records is not necessarily a country with more enforcement: it may publish more of its decisions.",
+        "A jurisdiction without records has nothing collected yet. Absence of records is not absence of activity."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The initial collection was not reviewed record by record by a person (see section 6).",
+            "Date precision and date basis are not stored as separate fields.",
+            "Quotations cannot yet be re-proved against a stored copy of the source text.",
+            "42 published records had no quoted source in the record-contract report of 1 Dec 2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, Excel and JSON, and a package for R. Each row carries two licence columns: aipolicy's own work, and the licence of the source content."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "Licence",
+          "text": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Decisions, judgments and other official texts remain their authors'; see Sources.",
+          "source": "ds_datasets"
+        },
+        {
+          "h": "API",
+          "text": "/v1/enforcement/records, /v1/enforcement/stats, /v1/enforcement/export.csv | .json | .xlsx; data dictionary at /v1/enforcement/dictionary.json.",
+          "source": "docs/API.md"
+        }
+      ]
+    }
+  ]
+}

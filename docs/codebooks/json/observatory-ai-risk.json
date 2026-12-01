@@ -1,0 +1,1418 @@
+{
+  "name": "observatory-ai-risk",
+  "title": "AI Risk Intelligence Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-ai-risk.md",
+  "stage": "active",
+  "tagline": "DRAFT — Which AI risks are documented, which are potential and which are speculative — kept apart, each in an official source's own words.",
+  "catalogue_id": "ai-risk-observatory",
+  "datasets": [
+    "ai-models",
+    "research-publications",
+    "ai-risk-register",
+    "ai-security-incidents",
+    "ai-risk-assessments"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Risk Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-risk/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "register",
+      "label": "Risk register",
+      "description": "DRAFT — A catalogue of AI risk categories. For each: how an official source defines it, what official assessments say about it in their own words, and the evidence level those words support — documented events, potential risk or speculative scenario — kept apart. Related Incident Map cases are counted and linked, never copied.",
+      "dataset": "ai-risk-register",
+      "table": "arr_statements",
+      "view": "table",
+      "scopeText": "Every AI Risk Register statement: definitions and assessment statements from a curated list of official assessments, each re-checked word for word against its source every month.",
+      "title": "o.title",
+      "date": "t.source_date",
+      "columns": [
+        "quote",
+        "category",
+        "level",
+        "source",
+        "date"
+      ],
+      "filters": [
+        {
+          "field": "category",
+          "kind": "enum"
+        },
+        {
+          "field": "level",
+          "kind": "enum"
+        },
+        {
+          "field": "role",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.quote",
+        "t.source_title",
+        "t.source_publisher"
+      ],
+      "sorts": {
+        "category": {
+          "label": "Category (A–Z)",
+          "sql": "t.category",
+          "dir": "asc"
+        },
+        "date": {
+          "label": "Date of the source (newest first)",
+          "sql": "t.source_date",
+          "dir": "desc"
+        }
+      },
+      "defaultSort": "category",
+      "notes": [
+        "DRAFT — Documented events: the source says the harm or misuse has occurred. Potential risk: it can or could occur, without real-world occurrence reported. Speculative scenario: a hypothesised scenario, or experts disagree whether it is possible. A speculative scenario is never shown as a fact.",
+        "DRAFT — A category's level on the cards is the strongest level among its approved statements (documented events, then potential risk, then speculative scenario) — a written rule over what is shown, never a score."
+      ],
+      "inclusion": [
+        "DRAFT — Sources: official national or international assessments and frameworks (governments, public agencies, international bodies, government-mandated scientific reports). Company blogs, press articles and opinion pieces are not sources of the register.",
+        "DRAFT — A statement is included only when it names one register category explicitly and its words are still on the official source (checked every month).",
+        "DRAFT — One definition per category; assessment statements only where the words support an evidence level by the written rule."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-ai-risk-curated-sources"
+        ],
+        "load": {
+          "items": "0–6 statements a month (when an official assessment is published); every statement re-checked automatically",
+          "minutes": 30
+        },
+        "onBreak": "A source that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin's source health; the statement is not proposed again until a person checks it. The page states the date of the last check.",
+        "maintainer": "An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Register → Records), who adds statements of new assessments to ai-risk/curated.ts or in the admin.",
+        "pointInTime": {
+          "asOf": "2026-12-01",
+          "staleAfterDays": 120
+        }
+      },
+      "display": "risk_register",
+      "fields": [
+        {
+          "name": "quote",
+          "title": "In the source's words",
+          "kind": "text",
+          "sql": "t.quote",
+          "note": "Quoted exactly from the source.",
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "category",
+          "title": "Risk category",
+          "kind": "enum",
+          "sql": "t.category",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "role",
+          "title": "Kind of statement",
+          "kind": "enum",
+          "sql": "t.role",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "definition",
+              "label": "Definition",
+              "definition": "How an official source defines the risk category."
+            },
+            {
+              "code": "assessment",
+              "label": "Assessment",
+              "definition": "What an official assessment says about the risk, with the evidence level its words support."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "how",
+          "title": "The document",
+          "kind": "enum",
+          "sql": "CASE t.role WHEN 'definition' THEN 'defines' ELSE 'assesses' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "defines",
+              "label": "Defines",
+              "definition": "The official document defines the risk category."
+            },
+            {
+              "code": "assesses",
+              "label": "Assesses",
+              "definition": "The official document says what is known about the risk (with an evidence level)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date_basis",
+          "title": "How the source date is known",
+          "kind": "text",
+          "sql": "t.source_date_basis",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "level",
+          "title": "Evidence level",
+          "kind": "enum",
+          "sql": "t.evidence_level",
+          "note": "What the source's words support, by the written rule; decided by the person who approves the statement. Not a measure of likelihood or severity.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "documented_events",
+              "label": "Documented events",
+              "definition": "The source reports, in its own words, that the harm or misuse has occurred (incidents, observed use, measured real-world effects)."
+            },
+            {
+              "code": "potential_risk",
+              "label": "Potential risk",
+              "definition": "The source says AI can or could cause it — from capabilities, tests or laboratory evidence — without reporting that it has occurred in the real world."
+            },
+            {
+              "code": "speculative_scenario",
+              "label": "Speculative scenario",
+              "definition": "The source presents it as a hypothesised or future scenario, or says experts disagree whether it is possible. Never shown as a fact."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "source",
+          "title": "Source",
+          "kind": "text",
+          "sql": "t.source_title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "publisher",
+          "title": "Publisher",
+          "kind": "text",
+          "sql": "t.source_publisher",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date of the source",
+          "kind": "date",
+          "sql": "t.source_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "locator",
+          "title": "Where in the source",
+          "kind": "text",
+          "sql": "t.locator",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence of the source",
+          "kind": "text",
+          "sql": "t.source_licence",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "assessment",
+          "title": "Assessment (risk-assessments tracker)",
+          "kind": "text",
+          "sql": "(SELECT a.title FROM obs_records a WHERE a.id = t.assessment_id)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "incident_map",
+          "title": "AI Incident Map cases (published) in this category",
+          "kind": "number",
+          "sql": "(SELECT count(*)::int FROM im_cases c WHERE c.state = 'published' AND (CASE t.category WHEN 'incidents_failures' THEN true WHEN 'privacy' THEN c.harm_types && ARRAY['privacy_or_data_protection_violation']::text[] WHEN 'algorithmic_discrimination' THEN c.harm_types && ARRAY['discrimination']::text[] ELSE false END))",
+          "note": "Counted by the written harm mapping (every Incident Map case counts as malfunctions and failures; discrimination; privacy and data protection). The cases stay in the Incident Map: follow the link.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "incident_map_url",
+          "title": "Open the Incident Map cases",
+          "kind": "url",
+          "sql": "CASE t.category WHEN 'incidents_failures' THEN '/registry/incident-map/cases/' WHEN 'privacy' THEN '/registry/incident-map/cases/?harm=privacy_or_data_protection_violation' WHEN 'algorithmic_discrimination' THEN '/registry/incident-map/cases/?harm=discrimination' END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source address",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "incidents",
+      "label": "Security incidents & attacks",
+      "description": "DRAFT — Documented attacks on AI systems and misuse of AI systems, as authoritative public sources report them: developers' threat reports on operations they disrupted, government security advisories and MITRE ATLAS case studies of real-world incidents. Date, actor as stated, technique, affected system and status, with the source's words.",
+      "dataset": "ai-security-incidents",
+      "table": "asi_incidents",
+      "view": "table",
+      "scopeText": "Every AI Security Incidents item: MITRE ATLAS case studies of type \"Incident\", developer threat reports whose title matches the written misuse rule, and curated government advisories.",
+      "title": "o.title",
+      "date": "t.reported_on",
+      "columns": [
+        "quote",
+        "issuer",
+        "date",
+        "actor_type",
+        "techniques",
+        "status"
+      ],
+      "filters": [
+        {
+          "field": "kind",
+          "kind": "enum"
+        },
+        {
+          "field": "actor_type",
+          "kind": "enum"
+        },
+        {
+          "field": "techniques",
+          "kind": "enum_list"
+        },
+        {
+          "field": "categories",
+          "kind": "enum_list"
+        },
+        {
+          "field": "status",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.source_quote",
+        "t.issuer",
+        "t.actor_stated",
+        "t.affected_system",
+        "o.title"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Reported (newest first)",
+          "sql": "t.reported_on",
+          "dir": "desc"
+        },
+        "issuer": {
+          "label": "Reported by (A–Z)",
+          "sql": "lower(t.issuer)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — What the source reports, with its words. \"Reported as having happened\" means the source says so (e.g. it disrupted the operation); aipolicy does not verify it independently.",
+        "DRAFT — Counts are counts of public reports, not of attacks. Harms to identified people are cases of the AI Incident Map and are not repeated here."
+      ],
+      "feed": {
+        "kind": "incident",
+        "label": "Security incident report",
+        "quote": "first_source_title"
+      },
+      "inclusion": [
+        "DRAFT — Only authoritative public sources: developers' own threat-intelligence reports on misuse of their systems (OpenAI, Anthropic, Microsoft, Google Threat Intelligence Group), government security advisories, and MITRE ATLAS case studies of type \"Incident\".",
+        "DRAFT — A developer's post is proposed only when its title matches the written misuse rule (it reports misuse, an operation or a threat actor); for the Google threat-intelligence blog the title must also name AI. ATLAS exercises and research are left out.",
+        "DRAFT — Never proposed twice: a monthly roll-up is left out when the same issuer published separate case pages that month, and a report already used by an ATLAS case study or as a source of an Incident Map case is not created again."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-mitre-atlas-data",
+          "openai",
+          "anthropic",
+          "microsoft-ai",
+          "google-gtig-blog",
+          "int-ai-risk-curated-sources"
+        ],
+        "load": {
+          "items": "3–10 reports a month (ATLAS releases, developers' case pages); government advisories added by a person",
+          "minutes": 45
+        },
+        "onBreak": "A source that fails (an ATLAS release that cannot be read, a feed that answers an error) is recorded in the collection run and shown in the admin's source health with its last success; nothing is created from it. The page shows the date of the last collection.",
+        "maintainer": "An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Security Incidents & Attacks → Records). The analyst completes actor, technique and system from the report before publishing."
+      },
+      "fields": [
+        {
+          "name": "quote",
+          "title": "In the source's words",
+          "kind": "text",
+          "sql": "t.source_quote",
+          "note": "Quoted from the report (for a developer's report, its title).",
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "issuer",
+          "title": "Reported by",
+          "kind": "text",
+          "sql": "t.issuer",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "kind",
+          "title": "Kind of source",
+          "kind": "enum",
+          "sql": "t.source_kind",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "developer_threat_report",
+              "label": "Developer's threat report",
+              "definition": "A developer's own report on malicious use of its AI systems (e.g. operations it disrupted)."
+            },
+            {
+              "code": "government_advisory",
+              "label": "Government advisory",
+              "definition": "A public security advisory or announcement of a government body (a CERT, a police or security agency)."
+            },
+            {
+              "code": "atlas_case_study",
+              "label": "MITRE ATLAS case study",
+              "definition": "A real-world incident case study of the MITRE ATLAS knowledge base (exercises and research are left out)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Reported",
+          "kind": "date",
+          "sql": "t.reported_on",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "year",
+          "title": "Year reported",
+          "kind": "enum",
+          "sql": "left(t.reported_on, 4)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "activity_date",
+          "title": "Activity (as the source dates it)",
+          "kind": "date",
+          "sql": "t.activity_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "actor",
+          "title": "Actor (as stated)",
+          "kind": "text",
+          "sql": "t.actor_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "actor_type",
+          "title": "Kind of actor",
+          "kind": "enum",
+          "sql": "t.actor_type",
+          "note": "As the source attributes it; an attribution the source does not establish is marked alleged.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "state_linked",
+              "label": "State-linked (as stated)",
+              "definition": "The source attributes the activity to actors linked to a state."
+            },
+            {
+              "code": "criminal",
+              "label": "Criminal (as stated)",
+              "definition": "The source describes the actors as criminals or financially motivated."
+            },
+            {
+              "code": "commercial",
+              "label": "Commercial (as stated)",
+              "definition": "The source attributes it to a company or a commercial operation (e.g. influence-for-hire)."
+            },
+            {
+              "code": "researcher",
+              "label": "Researcher or disclosed tester",
+              "definition": "The activity was carried out and disclosed by a researcher (a real system was affected)."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": "The source does not say who the actor is."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "techniques",
+          "title": "Techniques",
+          "kind": "enum_list",
+          "sql": "t.techniques",
+          "note": "Proposed by written rules from the source (for ATLAS, from the techniques the case study employs); checked by a person.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "phishing_social_engineering",
+              "label": "Phishing and social engineering",
+              "definition": null
+            },
+            {
+              "code": "malware_development",
+              "label": "Malware development",
+              "definition": null
+            },
+            {
+              "code": "influence_operation",
+              "label": "Influence operation",
+              "definition": null
+            },
+            {
+              "code": "fraud_scam",
+              "label": "Fraud or scam",
+              "definition": null
+            },
+            {
+              "code": "reconnaissance",
+              "label": "Reconnaissance",
+              "definition": null
+            },
+            {
+              "code": "vulnerability_research",
+              "label": "Vulnerability research",
+              "definition": null
+            },
+            {
+              "code": "prompt_injection",
+              "label": "Prompt injection",
+              "definition": null
+            },
+            {
+              "code": "jailbreak",
+              "label": "Jailbreak",
+              "definition": null
+            },
+            {
+              "code": "data_poisoning",
+              "label": "Data poisoning",
+              "definition": null
+            },
+            {
+              "code": "model_extraction",
+              "label": "Model or data extraction",
+              "definition": null
+            },
+            {
+              "code": "evasion",
+              "label": "Evasion of an AI model",
+              "definition": null
+            },
+            {
+              "code": "supply_chain",
+              "label": "AI supply-chain compromise",
+              "definition": null
+            },
+            {
+              "code": "deepfake_impersonation",
+              "label": "Deepfake or voice impersonation",
+              "definition": null
+            },
+            {
+              "code": "impersonation",
+              "label": "Impersonation",
+              "definition": "ATLAS \"Impersonation\": posing as a trusted person or organisation (not necessarily with synthetic media)."
+            },
+            {
+              "code": "financial_harm",
+              "label": "Financial harm",
+              "definition": "ATLAS \"Financial Harm\": an impact on the victim, not a technique of fraud."
+            },
+            {
+              "code": "automated_intrusion",
+              "label": "Automated intrusion (AI agent)",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "categories",
+          "title": "Risk categories",
+          "kind": "enum_list",
+          "sql": "t.categories",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "system",
+          "title": "Affected AI system (as stated)",
+          "kind": "text",
+          "sql": "t.affected_system",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "status",
+          "title": "Status",
+          "kind": "enum",
+          "sql": "t.status",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "confirmed_by_source",
+              "label": "Reported as having happened",
+              "definition": "The source reports the activity as having happened (e.g. it detected and disrupted it). Not independently verified by aipolicy."
+            },
+            {
+              "code": "alleged",
+              "label": "Alleged",
+              "definition": "The source reports an allegation or an attribution it does not establish."
+            },
+            {
+              "code": "pending",
+              "label": "Pending",
+              "definition": "Under investigation according to the source."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "atlas",
+          "title": "MITRE ATLAS case study",
+          "kind": "text",
+          "sql": "t.atlas_id",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date_basis",
+          "title": "How the dates are known",
+          "kind": "text",
+          "sql": "t.date_basis",
+          "note": "Dates are kept at the precision the source gives (a year, a month or a day).",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "How the source knows",
+          "kind": "enum",
+          "sql": "CASE t.source_kind WHEN 'developer_threat_report' THEN 'announced_by_actor' WHEN 'government_advisory' THEN 'official_record' ELSE 'reported_by_third_party' END",
+          "note": null,
+          "codebook": "`observatory-developments`.`evidence_status`",
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "assessments",
+      "label": "Official risk assessments",
+      "description": "DRAFT — Official national and international assessments of AI risks: who issued them, when, what kind of document, and which risk categories they cover. What each says about a risk is in the risk register, in its own words.",
+      "dataset": "ai-risk-assessments",
+      "table": "ara_assessments",
+      "view": "table",
+      "scopeText": "Every AI Risk Assessments item: a curated list of official assessments, each re-checked against its official page every month; new assessments are added by a person.",
+      "title": "o.title",
+      "date": "t.published_on",
+      "columns": [
+        "title",
+        "issuer",
+        "date",
+        "type",
+        "risks",
+        "defined"
+      ],
+      "filters": [
+        {
+          "field": "issuer_type",
+          "kind": "enum"
+        },
+        {
+          "field": "type",
+          "kind": "enum"
+        },
+        {
+          "field": "risks",
+          "kind": "enum_list"
+        }
+      ],
+      "search": [
+        "o.title",
+        "t.issuer",
+        "t.source_quote"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Published (newest first)",
+          "sql": "t.published_on",
+          "dir": "desc"
+        },
+        "issuer": {
+          "label": "Issued by (A–Z)",
+          "sql": "lower(t.issuer)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Official documents only. aipolicy lists what they cover; it does not grade assessments or their conclusions."
+      ],
+      "feed": {
+        "kind": "framework_or_policy",
+        "label": "Official assessment",
+        "quote": "first_source_title"
+      },
+      "inclusion": [
+        "DRAFT — A national or international assessment, threat assessment, risk framework or declaration issued by a government, a public agency, an international body or a government-mandated scientific panel, that assesses AI risks in its own text.",
+        "DRAFT — Included with at least one register statement quoted from it; re-checked against its official page every month."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-ai-risk-curated-sources",
+          "int-ai-safety-report",
+          "eu-enisa"
+        ],
+        "load": {
+          "items": "0–2 a month",
+          "minutes": 20
+        },
+        "onBreak": "An official page that cannot be read, or whose quoted words changed, is noted in the collection run and the admin's source health; the page states the date of the last check.",
+        "maintainer": "An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Assessments → Records).",
+        "pointInTime": {
+          "asOf": "2026-12-01",
+          "staleAfterDays": 120
+        }
+      },
+      "fields": [
+        {
+          "name": "title",
+          "title": "Assessment",
+          "kind": "text",
+          "sql": "o.title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "issuer",
+          "title": "Issued by",
+          "kind": "text",
+          "sql": "t.issuer",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "issuer_type",
+          "title": "Kind of issuer",
+          "kind": "enum",
+          "sql": "t.issuer_type",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "national_government",
+              "label": "National government",
+              "definition": "A government or ministry."
+            },
+            {
+              "code": "government_agency",
+              "label": "Government agency",
+              "definition": "A public agency (a standards body, a cyber security agency, a safety institute)."
+            },
+            {
+              "code": "international_body",
+              "label": "International body",
+              "definition": "An international or intergovernmental organisation or a group of governments."
+            },
+            {
+              "code": "intergovernmental_report",
+              "label": "Intergovernmental scientific report",
+              "definition": "A scientific report mandated by governments (e.g. the International AI Safety Report)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "type",
+          "title": "Kind of document",
+          "kind": "enum",
+          "sql": "t.document_type",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "risk_assessment",
+              "label": "Risk assessment",
+              "definition": null
+            },
+            {
+              "code": "national_risk_register",
+              "label": "National risk register",
+              "definition": null
+            },
+            {
+              "code": "threat_assessment",
+              "label": "Threat assessment",
+              "definition": null
+            },
+            {
+              "code": "scientific_report",
+              "label": "Scientific report",
+              "definition": null
+            },
+            {
+              "code": "risk_framework",
+              "label": "Risk framework or profile",
+              "definition": null
+            },
+            {
+              "code": "declaration",
+              "label": "Declaration",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "type_label",
+          "title": "Kind of document (name)",
+          "kind": "text",
+          "sql": "CASE t.document_type WHEN 'risk_assessment' THEN 'Risk assessment' WHEN 'national_risk_register' THEN 'National risk register' WHEN 'threat_assessment' THEN 'Threat assessment' WHEN 'scientific_report' THEN 'Scientific report' WHEN 'risk_framework' THEN 'Risk framework or profile' WHEN 'declaration' THEN 'Declaration' END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "scope",
+          "title": "National or international",
+          "kind": "enum",
+          "sql": "CASE WHEN t.issuer_type IN ('national_government','government_agency') THEN 'national' ELSE 'international' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "national",
+              "label": "National (a government or its agency)",
+              "definition": null
+            },
+            {
+              "code": "international",
+              "label": "International (an international body or panel)",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Published",
+          "kind": "date",
+          "sql": "t.published_on",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "risks",
+          "title": "Risks assessed",
+          "kind": "enum_list",
+          "sql": "t.risks_covered",
+          "note": "The categories of its assessment statements in the risk register.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "defined",
+          "title": "Risks defined",
+          "kind": "enum_list",
+          "sql": "t.risks_defined",
+          "note": "The categories it defines (its definition statements in the risk register).",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date_basis",
+          "title": "How the date is known",
+          "kind": "text",
+          "sql": "t.date_basis",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the document's words",
+          "kind": "text",
+          "sql": "t.source_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence",
+          "kind": "text",
+          "sql": "t.licence_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Official page",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "How the source knows",
+          "kind": "enum",
+          "sql": "'official_record'",
+          "note": null,
+          "codebook": "`observatory-developments`.`evidence_status`",
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "risk_matrix",
+      "label": "Risk register: what official assessments document, by category and evidence level",
+      "kind": "matrix",
+      "tracker": "register",
+      "group": "category",
+      "column": "level",
+      "where": "t.role = 'assessment'",
+      "rule": "DRAFT — One row per risk category, one column per evidence level: each cell counts the assessment statements of the register whose words support that level (documented events: the source says it has happened; potential risk: it can or could happen; speculative scenario: hypothesised, or experts disagree). A count of quoted statements — not a measure of likelihood or severity, never a score."
+    },
+    {
+      "id": "incidents_by_year",
+      "label": "Security incident reports over time, by risk category",
+      "kind": "matrix",
+      "tracker": "incidents",
+      "group": "categories",
+      "column": "year",
+      "years": true,
+      "rule": "DRAFT — One row per risk category, one column per year the report was published (every year in the range, empty years shown): the number of reports of the tracker (a report can name several categories). Counts of public reports, not of attacks."
+    },
+    {
+      "id": "incidents_tech_actor",
+      "label": "Techniques of documented misuse, by kind of actor",
+      "kind": "matrix",
+      "tracker": "incidents",
+      "group": "techniques",
+      "column": "actor_type",
+      "rule": "DRAFT — One row per technique, one column per kind of actor as the source attributes it: the number of reports (a report can name several techniques). Counts of public reports, not of attacks; attributions are the sources' own."
+    },
+    {
+      "id": "assessments_timeline",
+      "label": "Official risk assessments over time",
+      "kind": "dots",
+      "tracker": "assessments",
+      "group": "type_label",
+      "series": "scope",
+      "months": 48,
+      "rule": "DRAFT — Each official assessment is one dot at its publication date, on the row of its kind of document, coloured by whether a national or an international body issued it."
+    },
+    {
+      "id": "assessments_coverage",
+      "label": "Which risks official documents define and assess",
+      "kind": "matrix",
+      "tracker": "register",
+      "group": "category",
+      "column": "how",
+      "rule": "DRAFT — One row per risk category: the statements of official documents in the register that define it, and those that assess it (say what is known about it, with an evidence level). A framework such as NIST AI 600-1 defines categories without assessing them. A count of quoted statements, not of importance."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "documented_categories",
+      "label": "Categories with documented events",
+      "tracker": "register",
+      "kind": "distinct",
+      "field": "category",
+      "where": "t.role = 'assessment' AND t.evidence_level = 'documented_events'",
+      "basis": "DRAFT — Risk categories with at least one official statement that the harm or misuse has occurred (of the 12 categories of the register)."
+    },
+    {
+      "id": "speculative_share",
+      "label": "Statements describing speculative scenarios",
+      "tracker": "register",
+      "kind": "share",
+      "scope": "t.role = 'assessment'",
+      "where": "t.evidence_level = 'speculative_scenario'",
+      "basis": "DRAFT — Assessment statements whose source presents the risk as a hypothesised scenario or says experts disagree, out of all assessment statements."
+    },
+    {
+      "id": "incident_reports",
+      "label": "Security incident reports",
+      "tracker": "incidents",
+      "kind": "count",
+      "basis": "DRAFT — Reports of misuse of and attacks on AI systems from developers, governments and MITRE ATLAS (counts of reports, not of attacks)."
+    },
+    {
+      "id": "state_linked",
+      "label": "Reports naming state-linked actors",
+      "tracker": "incidents",
+      "kind": "share",
+      "where": "t.actor_type = 'state_linked'",
+      "basis": "DRAFT — As the reporting source attributes it."
+    },
+    {
+      "id": "assessments",
+      "label": "Official assessments",
+      "tracker": "assessments",
+      "kind": "count",
+      "basis": "DRAFT — National and international official assessments of AI risks in the tracker."
+    }
+  ],
+  "questions": [
+    {
+      "id": "risk-evidence-levels",
+      "question": "DRAFT — Which AI risk categories rest on documented events, and which on potential risks or speculative scenarios?",
+      "charts": [
+        "risk_matrix"
+      ],
+      "headlines": [
+        "documented_categories",
+        "speculative_share"
+      ],
+      "method": "DRAFT — Each official statement is classified by a written rule (documented events / potential risk / speculative scenario) and the classification is confirmed by the person who approves it. The matrix counts statements per category and level; a category's level is the strongest level among its statements. No AI, no score."
+    },
+    {
+      "id": "risk-misuse",
+      "question": "DRAFT — What misuse of AI systems and attacks on them are documented, by whom, and with which techniques?",
+      "charts": [
+        "incidents_tech_actor",
+        "incidents_by_year"
+      ],
+      "headlines": [
+        "incident_reports",
+        "state_linked"
+      ],
+      "method": "DRAFT — Public reports of authoritative sources, coded by written rules (actor as the source attributes it; techniques from the report or the ATLAS case study) and checked by a person. Counts are of reports, not of attacks."
+    },
+    {
+      "id": "risk-assessments",
+      "question": "DRAFT — Which risks do official assessments cover, and how has that changed over time?",
+      "charts": [
+        "assessments_timeline",
+        "assessments_coverage"
+      ],
+      "headlines": [
+        "assessments"
+      ],
+      "method": "DRAFT — What a document covers is read from its quoted statements in the register: the categories it defines and those it assesses; the timeline places each document at its publication date."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "incident-map",
+      "label": "AI Incident Map",
+      "href": "/registry/incident-map/"
+    },
+    {
+      "dataset": "enforcement",
+      "label": "AI Enforcement & Litigation Tracker",
+      "href": "/enforcement/"
+    },
+    {
+      "dataset": "accountability",
+      "label": "AI Accountability & Remedy Database",
+      "href": "/accountability/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "incident",
+    "evaluation",
+    "framework_or_policy"
+  ]
+}

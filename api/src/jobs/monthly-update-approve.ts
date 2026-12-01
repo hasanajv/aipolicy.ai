@@ -31,22 +31,42 @@ async function windowOf(db: Db, runId: number): Promise<Window | null> {
   const r = (await db.query<any>(`SELECT id::int AS id, status, requested_at, finished_at, options FROM mu_runs WHERE id = $1`, [runId])).rows[0];
   return r ? { id: r.id, status: r.status, from: iso(r.requested_at)!, to: iso(r.finished_at), scope: Array.isArray(r.options?.datasets) ? r.options.datasets : null } : null;
 }
-const W = (col: string) => `${col} >= $2::timestamptz AND ($3::timestamptz IS NULL OR ${col} <= $3::timestamptz)`;
 
 /** SQL: the item ($id column) has no decision of its own for this run (migration 264). */
-const NO_ITEM_DECISION = (col: string) => `NOT EXISTS (SELECT 1 FROM mu_item_approvals ia WHERE ia.run_id = $4 AND ia.dataset = $1 AND ia.item_id = ${col})`;
 
 /** The run's items of one database that wait for a decision (ids), in a fixed order. Items the owner decided one by one are not listed. */
 export async function runItems(db: Db, runId: number, dataset: string): Promise<string[]> {
+  // By the run STAMP (migration 358), never by time: whatever the run created, in or out of the run's scope.
   const w = await windowOf(db, runId);
-  if (!w || (w.scope && !w.scope.includes(dataset))) return [];
-  const p = [dataset, w.from, w.to, runId];
+  if (!w) return [];
+  const p = [dataset, runId];
+  const ND = (col: string) => `NOT EXISTS (SELECT 1 FROM mu_item_approvals ia WHERE ia.run_id = $2 AND ia.dataset = $1 AND ia.item_id = ${col})`;
   if (dataset === 'governance-implementation')
-    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM gov_observations WHERE $1 = $1 AND review_state = 'proposed' AND ${W('created_at')} AND ${NO_ITEM_DECISION('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM gov_observations WHERE $1 = $1 AND run_id = $2 AND review_state = 'proposed' AND ${ND('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
   if (dataset === 'law-and-standards')
-    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM intel_proposals WHERE $1 = $1 AND status IN ('pending','needs_research') AND ${W('created_at')} AND ${NO_ITEM_DECISION('id::text')} ORDER BY created_at, id`, p)).rows.map((r) => r.id);
-  return (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE dataset = $1 AND state IN ('candidate','in_review') AND ${W('created_at')} AND ${NO_ITEM_DECISION('id')} ORDER BY id`, p)).rows.map((r) => r.id);
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM intel_proposals WHERE $1 = $1 AND run_id = $2 AND status IN ('pending','needs_research') AND ${ND('id::text')} ORDER BY created_at, id`, p)).rows.map((r) => r.id);
+  if (dataset === 'law-provision-matrix')
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM lpm_cells WHERE $1 = $1 AND run_id = $2 AND state = 'candidate' AND ${ND('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
+  if (dataset === 'law-thresholds')
+    return (await db.query<{ id: string }>(`SELECT id::text AS id FROM lpm_threshold_values WHERE $1 = $1 AND run_id = $2 AND state = 'candidate' AND ${ND('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
+  // S2 (migration 367): candidate answer versions the run brought in.
+  if (dataset === 'law-text-versions')
+    // and candidate links between two laws, as 'link:<id>' (their own item ids under the gate, migration 372)
+    return (await db.query<{ id: string }>(`SELECT x.id FROM (SELECT id::text AS id, 0 AS o, id AS n FROM lpm_cell_versions WHERE run_id = $2 AND state = 'candidate'
+        UNION ALL SELECT 'link:' || id, 1, id FROM lpm_law_links WHERE run_id = $2 AND state = 'candidate') x WHERE $1 = $1 AND ${ND('x.id')} ORDER BY x.o, x.n`, p)).rows.map((r) => r.id);
+  // S3 (migration 369): delivery records the run created, and published records for which it wrote a candidate version;
+  if (dataset === 'state-duties')
+    // and duties the run brought in (a moved deadline: a candidate duty version), under the duty's id 'SD-…' (the id the
+    // triggers of sd_duties and sd_duty_versions pass to the gate)
+    return (await db.query<{ id: string }>(`SELECT x.id FROM (SELECT d.id::text AS id, 0 AS o, d.id::text AS k FROM sd_delivery d WHERE d.run_id = $2 AND d.state = 'candidate'
+        UNION SELECT v.delivery_id::text, 0, v.delivery_id::text FROM sd_delivery_versions v WHERE v.run_id = $2 AND v.state = 'candidate'
+        UNION SELECT s.id, 1, s.id FROM sd_duties s WHERE s.run_id = $2 AND s.state = 'candidate'
+        UNION SELECT w.duty_id, 1, w.duty_id FROM sd_duty_versions w WHERE w.run_id = $2 AND w.state = 'candidate') x
+      WHERE $1 = $1 AND ${ND('x.id')} ORDER BY x.o, lpad(x.k, 24, '0')`, p)).rows.map((r) => r.id);
+  return (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE dataset = $1 AND run_id = $2 AND state IN ('candidate','in_review') AND ${ND('id')} ORDER BY id`, p)).rows.map((r) => r.id);
 }
+/** Datasets whose items are released by an approval but still decided one by one by a person in their own review. */
+const RELEASE_ONLY = new Set(['law-and-standards', 'law-provision-matrix', 'law-thresholds', 'law-text-versions', 'state-duties']);
 
 /** Per gated database: how many items the run brought in that wait, and the owner's decision if there is one. */
 export async function approvalsOf(db: Db, runId: number) {
@@ -54,10 +74,12 @@ export async function approvalsOf(db: Db, runId: number) {
   const w = await windowOf(db, runId);
   const out = [];
   for (const dataset of GATED_DATASETS) {
-    if (w?.scope && !w.scope.includes(dataset)) continue;
+    const waiting = (await runItems(db, runId, dataset)).length;
     const d = decisions.find((x) => x.dataset === dataset);
-    out.push({ dataset, waiting: (await runItems(db, runId, dataset)).length, decision: d ? { ...d, decided_at: iso(d.decided_at) } : null,
+    if (w?.scope && !w.scope.includes(dataset) && !waiting && !d) continue;   // out of scope and nothing stamped with this run
+    out.push({ dataset, waiting, decision: d ? { ...d, decided_at: iso(d.decided_at) } : null,
       effect: dataset === 'law-and-standards' ? 'Approving lets the run\'s proposals be published; each is still decided in Verify.'
+        : RELEASE_ONLY.has(dataset) ? 'Approving lets the run\'s items be published; each is still decided by a person in the Provision Matrix review.'
         : 'Approving publishes the run\'s items of this database that pass the publication checklist, as your approval; the rest stay in review.' });
   }
   return out;
@@ -71,7 +93,8 @@ export async function decideDataset(db: Db, runId: number, dataset: string, deci
   if (!(GATED_DATASETS as readonly string[]).includes(dataset)) throw new ApprovalError('not_gated', 400, 'This database publishes nothing a run brings in by itself.');
   const w = await windowOf(db, runId);
   if (!w) throw new ApprovalError('not_found', 404, 'No such update.');
-  if (w.scope && !w.scope.includes(dataset)) throw new ApprovalError('not_in_run', 400, 'This update was started for other databases: it brought nothing into this one.');
+  if (w.scope && !w.scope.includes(dataset) && !(await runItems(db, runId, dataset)).length && !(await db.query(`SELECT 1 FROM mu_dataset_approvals WHERE run_id = $1 AND dataset = $2`, [runId, dataset])).rows.length)
+    throw new ApprovalError('not_in_run', 400, 'This update was started for other databases: it brought nothing into this one.');
   if (!TERMINAL_RUN.includes(w.status)) throw new ApprovalError('run_open', 409, 'The update is still running: decide when it has finished.');
   const cur = (await db.query<{ decision: string }>(`SELECT decision FROM mu_dataset_approvals WHERE run_id = $1 AND dataset = $2`, [runId, dataset])).rows[0];
   if (cur?.decision === 'approved') throw new ApprovalError('decided', 409, 'This database is already approved for this update.');
@@ -88,7 +111,7 @@ export async function decideDataset(db: Db, runId: number, dataset: string, deci
     for (const id of items) {
       if (held.has(id)) { outcome.left_in_review.push({ id, reason: 'held by a source check' }); continue; }
       try {
-        if (dataset === 'law-and-standards') { outcome.released++; continue; }
+        if (RELEASE_ONLY.has(dataset)) { outcome.released++; continue; }
         if (dataset === 'governance-implementation') { await decideObservation(db, Number(id), { decision: 'confirm', note: why }, { name: staff.name, staffId: staff.id, role: staff.role }); outcome.published.push(id); continue; }
         const d = observatory(dataset)!;
         const actor = { name: staff.name, kind: 'person' as const, staffId: staff.id };
@@ -133,6 +156,10 @@ export async function decideItems(db: Db, runId: number, dataset: string, ids: s
     try {
       if (dataset === 'law-and-standards') {
         if (decision === 'approve') out.released.push(id); else { await rejectProposal(db, id, staff.name, note!, 'rejected'); out.rejected.push(id); }
+        continue;
+      }
+      if (RELEASE_ONLY.has(dataset)) {
+        if (decision === 'approve') out.released.push(id); else out.refused.push({ id, reason: 'reject it in the Provision Matrix review (with its reason)' });
         continue;
       }
       if (dataset === 'governance-implementation') {

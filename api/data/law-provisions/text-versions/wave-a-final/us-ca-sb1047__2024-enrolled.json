@@ -1,0 +1,637 @@
+{
+ "file": "Wave A back-coding, FINAL values of one earlier text version (design docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md, 2.7; package P6). Built from wave-a/us-ca-sb1047__2024-enrolled.json with the lead’s decisions of 1 Dec 2026 on the blind check (wave-a-blind/verdicts.json, COMPARISON.md, STANDING.md).",
+ "text_version_id": "us-ca-sb1047@2024-enrolled",
+ "law_id": "us-ca-sb1047",
+ "seq": 1,
+ "matrix_role": "history_only",
+ "standing": "never_law",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official text; two passes",
+ "method": "Coded from the saved official text only, under codebook version 3.1 (stored as version 4), with the rules, quotation limits and quotation check of releases 1 to 3. Every quotation was checked by the repository’s program (quote-check.ts, unchanged) to occur word for word inside the cited article of the saved text. Second pass: every answer read again against the text, with a keyword search of the whole text per question (wave-a/verify.json). The second pass was made in the same run as the coding: it is not the separate, blind AI reading that a first release requires (see LEAD-NOTES.md).",
+ "state": "final",
+ "approval": {
+  "basis": "first_release_ai_checked",
+  "decision": "D1 (owner, 1 Dec 2026; docs/architecture/DECISIONS.md, \"Over-time and state-duties design decisions\"): back-coded earlier texts are released like the first release, once per text version, AI-checked",
+  "independent_check": {
+   "what": "a separate blind coding of all 31 questions from the saved text alone (Claude Fable 5.2, separate run; the wave-a answers were opened only after the blind files were written and their quotations checked)",
+   "files": [
+    "wave-a-blind/us-ca-sb1047__2024-enrolled.json",
+    "wave-a-blind/verdicts.json",
+    "wave-a-blind/COMPARISON.md"
+   ],
+   "quotations_checked_by_program": 19,
+   "quotation_problems": 0,
+   "agreement_on_value": {
+    "answers": 31,
+    "same_value": 28,
+    "rate": 90.3
+   },
+   "agreement_all_four_texts": {
+    "answers": 124,
+    "same_value": 118,
+    "rate": 95.2
+   },
+   "limit": "Same AI model as the first coder, so errors shared by the model are not caught. The blind coder had read codebook.ts and the method document, which name some earlier answers in general terms, but no answer of the four texts."
+  },
+  "state": "final values, not imported: imported and approved per text version by the release step that loads Wave A (first_release_ai_checked, approval_ref wave-a-blind/verdicts.json); nothing here is public until then",
+  "later_changes": "every later change to these answers is approved by a person"
+ },
+ "law": {
+  "key": "us-ca-sb1047",
+  "text_version": "California Senate Bill 1047 (2023–2024 Regular Session), Safe and Secure Innovation for Frontier Artificial Intelligence Models Act, as enrolled on 3 September 2024 (bill version 20230SB104788ENR): it would have added Chapter 22.6 (§§ 22602–22609) to Division 8 of the Business and Professions Code and §§ 11547.6 and 11547.6.1 to the Government Code. Vetoed on 29 September 2024. Never law.",
+  "language": "en",
+  "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1047",
+  "text_style": "us-ca-code",
+  "texts_dir": "api/data/law-provisions/text-versions/texts",
+  "texts": [
+   "ca-sb1047-enr.txt"
+  ],
+  "text_sha256": {
+   "ca-sb1047-enr.txt": "b834436640494fd77d1dcb6b020a6253f5b15861869868cf6ebd54509ecdc4d4"
+  }
+ },
+ "compared_with": {
+  "next_text_version": null,
+  "note": "No later text of the same instrument exists: the bill was vetoed. California SB 53 (2025) is a different instrument, joined by a link (seed.json, law_links), never compared as a text version."
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22602(b); see also (e), (f)",
+   "quote": "“Artificial intelligence” means an engineered or machine-based system that varies in its level of autonomy and that can, for explicit or implicit objectives, infer from the input it receives how to generate outputs that can influence physical or virtual environments.",
+   "note": "Also defined: “covered model” (subdivision (e)) and “covered model derivative” (subdivision (f)). The bill does not define “AI system”.",
+   "structured": {
+    "term": "artificial intelligence"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "absent",
+   "note": "No clause states where the chapter applies or whether it reaches developers outside California. “Developer” is defined by training compute and cost, not by place.",
+   "structured": {
+    "extraterritorial": "not stated"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(j)(1)",
+   "quote": "This section shall not apply to products or services to the extent that the requirements would strictly conflict with the terms of a contract with a federal government entity and a developer of a covered model.",
+   "note": "No general military or national-security exclusion. One narrower carve-out, for conflicting federal government contracts; other uses of the same model stay covered (§ 22603(j)(2)). The chapter also yields to federal pre-emption (§ 22609).",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "partial",
+    "final_value": "partial",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "exempt_research",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(b), (c)",
+   "quote": "Before using a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model or compliance with state or federal law",
+   "note": "Not an exemption for research as such: the duties of subdivision (b) and the ban of subdivision (c) do not attach to use that is exclusively related to training or reasonable evaluation of the model. The duties of subdivision (a) apply before training begins. No carve-out for academic research.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "partial",
+    "final_value": "partial",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No exclusion or lighter treatment in terms for open-source or openly released models. Nearby provisions: a “full shutdown” covers only models and derivatives “controlled by a developer” (§ 22602(k)); the open-source community has a seat on the Board of Frontier Models and is consulted on regulations (Gov. Code § 11547.6(c)(1)(A), (d)(3)(C)).",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "absent",
+   "note": "The bill does not sort AI into risk classes. It regulates one class, covered models and their derivatives; the compute and cost criteria are coded under the threshold provision.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(c)",
+   "quote": "A developer shall not use a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model or compliance with state or federal law or make a covered model or a covered model derivative available for commercial or public, or foreseeably public, use, if there is an unreasonable risk that the covered model or covered model derivative will cause or materially enable a critical harm.",
+   "note": "One ban, on a use or release defined by its risk and not by a named use. Coded \"present\" under coding-rule clarification R1 (DRAFT, 1 Dec 2026): the text is worded as a prohibition (\"shall not use … if\"); the ban is defined by a risk standard.",
+   "structured": {
+    "practices": [
+     "using a covered model or making it available for commercial or public use where there is an unreasonable risk that it will cause or materially enable a critical harm (a ban defined by a risk standard, not by a named use)"
+    ]
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "held_for_lead",
+    "rule": "R1",
+    "reasoning": "Same point and same wording as New York § 1421(2); the two answers must match."
+   },
+   "status": "final"
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "absent",
+   "note": "No list of high-risk uses or sectors. The bill is built on “critical harm” from covered models (§ 22602(g)).",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)(3), (a)(6), (d)",
+   "quote": "Implement a written and separate safety and security protocol that does all of the following:",
+   "note": "Developers of covered models only, and critical harm only. The protocol sets protections, a testing procedure, the conditions for a full shutdown and how it may be changed; it is reviewed every year (§ 22603(a)(6)), and the developer re-evaluates its procedures and safeguards every year (§ 22603(d)).",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "absent",
+   "note": "No assessment of effects on individuals or rights. Assessments of the risk of critical harm are coded under risk management and prior assessment.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "data_governance",
+   "value": "absent",
+   "note": "No requirement on training or input data found.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "transparency_users",
+   "value": "absent",
+   "note": "No duty to tell a person that they are dealing with AI.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "content_labelling",
+   "value": "absent",
+   "note": "No labelling or watermarking duty found. The developer must take reasonable care that the model’s actions “can be accurately and reliably attributed to them” (§ 22603(b)(4)), which is not a duty to mark content.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "human_oversight",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(a)(2)(A)",
+   "quote": "Implement the capability to promptly enact a full shutdown.",
+   "note": "One form of intervention only: the developer must be able to stop the training and operation of the covered model and of the derivatives it controls (§ 22602(k)); operators of computing clusters must be able to shut down a customer’s resources (§ 22604(a)(6)). No duty to oversee a model in operation. The words “limited human oversight” appear inside the definition of critical harm. Coded \"partly\" under coding-rule clarification R4 (DRAFT, 1 Dec 2026): keeping only a stop or shutdown capability counts as human oversight \"partly\".",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "present",
+    "final_value": "partial",
+    "verdict": "held_for_lead",
+    "rule": "R4",
+    "reasoning": "See disagreements: needs a new sentence on shutdown capability."
+   },
+   "status": "final"
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)(1); § 22603(b)(3)",
+   "quote": "Implement reasonable administrative, technical, and physical cybersecurity protections to prevent unauthorized access to, misuse of, or unsafe post-training modifications of, the covered model and all covered model derivatives controlled by the developer",
+   "note": "Cybersecurity and safety: cybersecurity protections before training begins, and reasonable care to implement safeguards against critical harm before use or release (§ 22603(b)(3)). No accuracy or robustness requirement.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)(5), (a)(7), (b)(2), (e)(5); § 22604(a)(5); § 22607(e)(2)",
+   "quote": "Retain an unredacted copy of the safety and security protocol for as long as the covered model is made available for commercial, public, or foreseeably public use plus five years, including records and dates of any updates or revisions.",
+   "note": "The developer publishes a redacted protocol and a redacted audit report and sends both to the Attorney General. Operators of computing clusters keep customer access records (§ 22604(a)(4), (5)).",
+   "structured": {
+    "retention": [
+     "unredacted safety and security protocol: for as long as the covered model is made available for commercial or public use plus five years (§ 22603(a)(5))",
+     "tests and test results: for as long as the covered model is made available plus five years (§ 22603(b)(2))",
+     "unredacted audit report: for as long as the covered model is made available plus five years (§ 22603(e)(5))",
+     "computing-cluster records of actions taken: seven years (§ 22604(a)(5))",
+     "internal disclosures by employees and the responses: a minimum of seven years (§ 22607(e)(2))"
+    ]
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(b)(1); § 22603(e)(1)",
+   "quote": "Assess whether the covered model is reasonably capable of causing or materially enabling a critical harm.",
+   "note": "An assessment by the developer before the model is used beyond training or evaluation or made available. In addition, from 1 January 2026 a third-party auditor audits compliance every year (§ 22603(e)(1)); that audit is not tied to release.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "registration",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(h)(1), (f)(1); § 22603(a)(7)(A)",
+   "quote": "A developer shall submit to the Attorney General a statement described by subdivision (f) no more than 30 days after using a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model",
+   "note": "A filing with an authority without a register: a signed statement of compliance for each covered model goes to the Attorney General within 30 days of first use or release and every year after; the redacted protocol is also sent to the Attorney General. No registration of models or developers in a database. Coded \"partly\" under coding-rule clarification R2 (DRAFT, 1 Dec 2026): a statement per model to an authority, with no register.",
+   "structured": {
+    "deadline": "no more than 30 days after first use beyond training or evaluation, or first commercial or public availability; then annually (§ 22603(f)(1), (h)(1))"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "present",
+    "final_value": "partial",
+    "verdict": "held_for_lead",
+    "rule": "R2",
+    "reasoning": "See disagreements: a per-model statement to an authority without a register."
+   },
+   "status": "final"
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(f)(1)(A), (2)(A); § 22603(d)",
+   "quote": "A developer of a covered model shall annually submit to the Attorney General a statement of compliance with the requirements of this section signed by the chief technology officer, or a more senior corporate officer, that meets the requirements of paragraph (2).",
+   "note": "A periodic review of the model itself: while the model remains in or available for commercial or public use, the yearly statement must contain an assessment of the nature and magnitude of the critical harms the model may cause (§ 22603(f)(2)(A)), and the developer re-evaluates its safeguards and capabilities every year (§ 22603(d)). Coded \"present\" under coding-rule clarification R3 (DRAFT, 1 Dec 2026): a periodic review that must assess the model itself while in use.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "held_for_lead",
+    "rule": "R3",
+    "reasoning": "See disagreements: the definition itself counts a periodic review of the model."
+   },
+   "status": "final"
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(g)",
+   "quote": "A developer of a covered model shall report each artificial intelligence safety incident affecting the covered model, or any covered model derivatives controlled by the developer, to the Attorney General within 72 hours of the developer learning of the artificial intelligence safety incident",
+   "note": "Or within 72 hours of learning facts sufficient to establish a reasonable belief that an incident has occurred.",
+   "structured": {
+    "deadline": "72 hours",
+    "recipient": "Attorney General of California"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "local_representative",
+   "value": "absent",
+   "note": "No duty to appoint a representative in the state.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a); see § 22602(e), (i)",
+   "quote": "Before beginning to initially train a covered model, the developer shall do all of the following:",
+   "note": "The whole chapter is addressed to developers of covered models, defined by training compute and cost: cybersecurity, full-shutdown capability, safety and security protocol, pre-release assessment and safeguards, yearly audit and statement of compliance, incident reports. Operators of computing clusters have duties of their own (§ 22604).",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22602(e)(1)",
+   "quote": "An artificial intelligence model trained using a quantity of computing power greater than 10^26 integer or floating-point operations, the cost of which exceeds one hundred million dollars ($100,000,000) when calculated using the average market prices of cloud compute at the start of training as reasonably assessed by the developer.",
+   "note": "Compute and cost together. Before 1 January 2027 the figures are in the text; from that date the compute figures are to be set by regulation of the Government Operations Agency, and the text figures continue until a regulation is adopted (§ 22602(e)(1)(B)). Dollar amounts are adjusted for inflation every year from 1 January 2026. No revenue test.",
+   "structured": {
+    "compute": "> 10^26 integer or floating-point operations and cost above USD 100,000,000 (training); fine-tuning: at least 3 × 10^25 operations and cost above USD 10,000,000; figures in the text apply before 1 January 2027"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No individual right to an explanation or to information about a decision found.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22607(e)(1)(A); § 22607(a)(1)",
+   "quote": "A developer shall provide a reasonable internal process through which an employee may anonymously disclose information to the developer if the employee believes in good faith that the information indicates that the developer has violated any provision of Section 22603 or any other law",
+   "note": "For a narrow group only: employees, including those of contractors and subcontractors, may disclose through the developer’s internal process and to the Attorney General or the Labor Commissioner. No route for members of the public.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "partial",
+    "final_value": "partial",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "redress",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22607(b); § 22608",
+   "quote": "An employee harmed by a violation of this subdivision may petition a court for appropriate temporary or preliminary injunctive relief as provided in Sections 1102.61 and 1102.62 of the Labor Code.",
+   "note": "Remedies exist only for employees (injunctive relief against retaliation). No remedy for members of the public is created; monetary and punitive damages are among the things the Attorney General may recover in a civil action (§ 22606(a)(5)). Rights and remedies under existing law are not limited (§ 22608).",
+   "structured": {
+    "private_right_of_action": "employees only (injunctive relief); otherwise not stated"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "partial",
+    "blind_value": "partial",
+    "final_value": "partial",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22606(a); Gov. Code § 11547.6(b)",
+   "quote": "The Attorney General may bring a civil action for a violation of this chapter and to recover all of the following:",
+   "note": "The Attorney General enforces by civil action. A new Board of Frontier Models in the Government Operations Agency approves the Agency’s regulations and guidance (Gov. Code § 11547.6(g)) and has no power to sanction. Employees may disclose to the Attorney General or the Labor Commissioner (§ 22607).",
+   "structured": {
+    "authority": "Attorney General of California"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22606(a)(1), (a)(3)",
+   "quote": "a civil penalty in an amount not exceeding 10 percent of the cost of the quantity of computing power used to train the covered model to be calculated using average market prices of cloud compute at the time of training for a first violation and in an amount not exceeding 30 percent of that value for any subsequent violation.",
+   "note": "For developers the penalty is a share of the cost of the training compute, not a sum of money or a share of turnover, and only for a violation on or after 1 January 2026 that causes death, bodily harm, harm to property or an imminent risk to public safety. The highest sum of money in the text is for operators of computing clusters and auditors: up to $50,000 for a first violation, $100,000 for a subsequent one and $10,000,000 in the aggregate for related violations (§ 22606(a)(3)). All figures are ceilings.",
+   "structured": {
+    "max_amount": 10000000,
+    "currency": "USD",
+    "basis": "aggregate for related violations by an operator of a computing cluster or an auditor (§ 22606(a)(3)); developers: up to 10 % of the cost of the training compute for a first violation and up to 30 % for a subsequent one (§ 22606(a)(1))",
+    "type": "civil penalty"
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "sandboxes",
+   "value": "absent",
+   "note": "No regulatory sandbox found. “CalCompute” (Gov. Code § 11547.6.1) is a planned public cloud computing cluster, a facility without regulatory relief.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "absent",
+   "note": "The bill has no effective-date clause and is not an urgency statute. It was vetoed on 29 September 2024 and never took effect. Operative dates written in the bill are coded under application dates.",
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "absent",
+    "blind_value": "absent",
+    "final_value": "absent",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  },
+  {
+   "provision": "application_dates",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(e)(1); § 22606(a)(1); § 22602(e)(1); Gov. Code § 11547.6(c)(1), (d)(1); § 11547.6.1(f)(1), (i)",
+   "quote": "Beginning January 1, 2026, a developer of a covered model shall annually retain a third-party auditor that conducts audits consistent with best practices for auditors to perform an independent audit of compliance with the requirements of this section.",
+   "note": "Dates written in the bill; none took effect, because the bill was vetoed.",
+   "structured": {
+    "dates": [
+     {
+      "what": "Yearly third-party audit begins (§ 22603(e)(1)); civil penalties for harmful violations occurring on or after this date (§ 22606(a)(1)); Board of Frontier Models composed (Gov. Code § 11547.6(c)(1)); CalCompute framework report due (Gov. Code § 11547.6.1(f)(1)); yearly inflation adjustment of dollar amounts begins",
+      "date": "2026-01-01"
+     },
+     {
+      "what": "Compute thresholds for covered models set by regulation of the Government Operations Agency (§ 22602(e)(1)(B)); first regulations on thresholds and auditing and first guidance due (Gov. Code § 11547.6(d)–(f))",
+      "date": "2027-01-01"
+     },
+     {
+      "what": "Gov. Code § 11547.6.1 (CalCompute) operative",
+      "date": "upon appropriation"
+     }
+    ]
+   },
+   "second_pass": "agree",
+   "change": null,
+   "decision": {
+    "wave_a_value": "present",
+    "blind_value": "present",
+    "final_value": "present",
+    "verdict": "agreed"
+   },
+   "status": "final"
+  }
+ ],
+ "finalised_on": "2026-12-01",
+ "finalised_by": "Matrix lead editor (Claude Opus 5.5, AI model, under the owner’s delegation of 1 Dec 2026); every recommended verdict of the blind check accepted",
+ "coding_rule_clarifications": {
+  "status": "DRAFT (lead, 1 Dec 2026); recorded in docs/LAW-PROVISION-MATRIX-METHOD.md, \"Coding-rule clarifications\"; codebook.ts unchanged until the owner approves the wording",
+  "rules": {
+   "R1": {
+    "provision": "prohibited_practices",
+    "sentence": "A ban defined by a risk standard and not by a named use is coded \"present\" only where the text itself is worded as a prohibition (\"shall not deploy … if\", \"shall not use … if\"); the note says that the ban is defined by a risk standard. A duty to make a system safe before deployment is not a ban."
+   },
+   "R2": {
+    "provision": "registration",
+    "sentence": "Sending a policy document (a protocol, a framework) to an authority is documentation, not registration or filing. A duty to send an authority a statement that identifies the model or its developer on first use, where no register exists, is coded \"partly\"."
+   },
+   "R3": {
+    "provision": "post_market_monitoring",
+    "sentence": "A yearly review of the developer’s own protocol, framework or compliance is not monitoring after deployment. A periodic review counts only where it must assess the system or model itself while it is in use; such a review is coded \"present\"."
+   },
+   "R4": {
+    "provision": "human_oversight",
+    "sentence": "A duty only to keep the capability to stop or shut down the AI, with no duty to oversee it in operation, is coded \"partly\"."
+   }
+  }
+ },
+ "changed_from_wave_a": [
+  {
+   "provision": "post_market_monitoring",
+   "from": "partial",
+   "to": "present"
+  }
+ ],
+ "counts": {
+  "answers": 31,
+  "by_value": {
+   "present": 13,
+   "absent": 12,
+   "partial": 6
+  }
+ }
+}

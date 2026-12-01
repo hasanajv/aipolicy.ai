@@ -1,0 +1,1199 @@
+{
+  "name": "observatory-ai-safety",
+  "title": "AI Safety & Alignment Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-ai-safety.md",
+  "stage": "active",
+  "tagline": "DRAFT — Which safety commitments AI developers made and what public evidence shows of their delivery, how their safety frameworks change, and what safety research is published.",
+  "catalogue_id": "ai-safety-observatory",
+  "datasets": [
+    "research-publications",
+    "safety-commitments",
+    "safety-frameworks"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Safety & Alignment Observatory, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "commitments",
+      "label": "Commitments vs delivery",
+      "description": "DRAFT — Public safety commitments of AI developers, one row per developer and promise: the promise in the instrument's own words, its date and due date, and the evidence of delivery as a public source shows it, with that source's words.",
+      "dataset": "safety-commitments",
+      "table": "osc_commitments",
+      "view": "table",
+      "scopeText": "Every Safety Commitments item: the promises of the curated instruments (Frontier AI Safety Commitments, Seoul 2024; US voluntary commitments, 2023; EU General-Purpose AI Code of Practice, 2025).",
+      "title": "o.title",
+      "date": "t.made_on",
+      "columns": [
+        "developer",
+        "instrument",
+        "quote",
+        "delivery",
+        "delivery_on"
+      ],
+      "filters": [
+        {
+          "field": "developer",
+          "kind": "values"
+        },
+        {
+          "field": "instrument",
+          "kind": "enum"
+        },
+        {
+          "field": "delivery",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "CASE lower(t.developer_name) WHEN 'google' THEN 'Google' WHEN 'google deepmind' THEN 'Google' WHEN 'nvidia' THEN 'NVIDIA' WHEN 'naver' THEN 'NAVER' WHEN 'inflection' THEN 'Inflection AI' WHEN 'inflection ai' THEN 'Inflection AI' WHEN 'mistral ai' THEN 'Mistral AI' WHEN 'amazon' THEN 'Amazon' WHEN 'zhipu.ai' THEN 'Zhipu AI' WHEN 'stability' THEN 'Stability AI' ELSE t.developer_name END",
+        "t.promise_quote",
+        "t.instrument_title",
+        "t.delivery_quote"
+      ],
+      "sorts": {
+        "developer": {
+          "label": "Developer (A–Z)",
+          "sql": "lower(CASE lower(t.developer_name) WHEN 'google' THEN 'Google' WHEN 'google deepmind' THEN 'Google' WHEN 'nvidia' THEN 'NVIDIA' WHEN 'naver' THEN 'NAVER' WHEN 'inflection' THEN 'Inflection AI' WHEN 'inflection ai' THEN 'Inflection AI' WHEN 'mistral ai' THEN 'Mistral AI' WHEN 'amazon' THEN 'Amazon' WHEN 'zhipu.ai' THEN 'Zhipu AI' WHEN 'stability' THEN 'Stability AI' ELSE t.developer_name END)",
+          "dir": "asc"
+        },
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "t.made_on",
+          "dir": "desc"
+        }
+      },
+      "defaultSort": "developer",
+      "notes": [
+        "DRAFT — Each promise is quoted from its instrument; the evidence of delivery is quoted from its own public source. Nothing here is a verdict on a developer, and nothing is ranked.",
+        "DRAFT — For the Seoul commitments a written rule proposes the evidence from the Safety frameworks tracker (the version in force at the Paris summit, 10 February 2025); a person decides every status."
+      ],
+      "inclusion": [
+        "DRAFT — An instrument is included when it is a public safety commitment of AI developers with an official page that lists who committed.",
+        "DRAFT — One item per developer and instrument, for the promise with a public deliverable (Seoul: publish a safety framework by the summit in France; US 2023: security testing before release; EU Code: sign and adhere).",
+        "DRAFT — EU Code signatories are included only when they are also named by another instrument here or have a framework in the Safety frameworks tracker (relevance threshold: developers of frontier models by our written lists).",
+        "DRAFT — A candidate is created only when the promise's words and the developer's name are still on the official page."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-obs-safety-commitment-pages"
+        ],
+        "load": {
+          "items": "0–5 new items a month (a new signatory or instrument); statuses re-checked when a framework is added",
+          "minutes": 20
+        },
+        "onBreak": "A page that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin's source health; nothing is created from it. The page states when the sources were last checked.",
+        "maintainer": "An analyst of the observatories (admin: AI Safety observatory → Approvals; Safety Commitments → Records), who also adds new instruments to instruments.ts."
+      },
+      "fields": [
+        {
+          "name": "developer",
+          "title": "Developer",
+          "kind": "text",
+          "sql": "CASE lower(t.developer_name) WHEN 'google' THEN 'Google' WHEN 'google deepmind' THEN 'Google' WHEN 'nvidia' THEN 'NVIDIA' WHEN 'naver' THEN 'NAVER' WHEN 'inflection' THEN 'Inflection AI' WHEN 'inflection ai' THEN 'Inflection AI' WHEN 'mistral ai' THEN 'Mistral AI' WHEN 'amazon' THEN 'Amazon' WHEN 'zhipu.ai' THEN 'Zhipu AI' WHEN 'stability' THEN 'Stability AI' ELSE t.developer_name END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "instrument",
+          "title": "Instrument",
+          "kind": "enum",
+          "sql": "t.instrument",
+          "note": null,
+          "codebook": "`safety-commitments`.`instrument`",
+          "values": [
+            {
+              "code": "seoul_frontier_2024",
+              "label": "Frontier AI Safety Commitments (Seoul, 2024)",
+              "definition": "The commitments agreed by organisations at the AI Seoul Summit, May 2024, as published by the UK government."
+            },
+            {
+              "code": "us_voluntary_2023",
+              "label": "US voluntary commitments (2023)",
+              "definition": "Voluntary commitments of AI companies announced by the White House in July and September 2023."
+            },
+            {
+              "code": "eu_gpai_code_2025",
+              "label": "EU General-Purpose AI Code of Practice (2025)",
+              "definition": "The code published by the European Commission in July 2025; signatories as listed on the Commission's page."
+            },
+            {
+              "code": "developer_framework",
+              "label": "The developer's own framework",
+              "definition": "A promise a developer makes in its own published safety framework or policy."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "The promise, in the instrument's words",
+          "kind": "text",
+          "sql": "t.promise_quote",
+          "note": "Quoted from the instrument.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "named",
+          "title": "Named by the source",
+          "kind": "text",
+          "sql": "t.named_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "made_on",
+          "title": "Date of the instrument",
+          "kind": "date",
+          "sql": "t.made_on",
+          "note": "The date the instrument was published or the list updated — not a signature date.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "made_on_basis",
+          "title": "What this date is",
+          "kind": "text",
+          "sql": "t.made_on_basis",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "signed",
+          "title": "Signature date",
+          "kind": "text",
+          "sql": "coalesce(t.signed_on, t.signed_on_note)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "due_on",
+          "title": "Due by",
+          "kind": "date",
+          "sql": "t.due_on",
+          "note": "As the instrument sets it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "due_quote",
+          "title": "Words that set the due date",
+          "kind": "text",
+          "sql": "t.due_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "due_url",
+          "title": "Source of the due date",
+          "kind": "url",
+          "sql": "t.due_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "delivery",
+          "title": "Evidence of delivery",
+          "kind": "enum",
+          "sql": "t.delivery_status",
+          "note": "What a public source shows, with its words. \"Not yet assessed\" until a person has checked; \"no public evidence found\" means none was found where we looked.",
+          "codebook": "`safety-commitments`.`delivery_status`",
+          "values": [
+            {
+              "code": "done",
+              "label": "Done",
+              "definition": "A public source shows the promised deliverable, on or before the stated date (or no date was set)."
+            },
+            {
+              "code": "done_after_due",
+              "label": "Done after the stated date",
+              "definition": "A public source shows the promised deliverable, dated after the date the instrument set."
+            },
+            {
+              "code": "partial",
+              "label": "Partial",
+              "definition": "A public source shows part of the promised deliverable (a person's decision, with the source's words)."
+            },
+            {
+              "code": "no_public_evidence",
+              "label": "No public evidence found",
+              "definition": "A person looked in the places named in Sources & method and found none. It does not mean nothing was done."
+            },
+            {
+              "code": "not_yet_due",
+              "label": "Not yet due",
+              "definition": "The date the instrument set has not been reached."
+            },
+            {
+              "code": "not_assessed",
+              "label": "Not yet assessed",
+              "definition": "Nobody has checked the delivery yet, or the promise has no dated public deliverable."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "delivery_quote",
+          "title": "Evidence, in its source's words",
+          "kind": "text",
+          "sql": "t.delivery_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "delivery_url"
+        },
+        {
+          "name": "delivery_on",
+          "title": "Date of the evidence",
+          "kind": "date",
+          "sql": "t.delivery_on",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "delivery_on_basis",
+          "title": "How the evidence's date is known",
+          "kind": "text",
+          "sql": "t.delivery_on_basis",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "delivery_url",
+          "title": "Evidence (source)",
+          "kind": "url",
+          "sql": "t.delivery_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Instrument (source)",
+          "kind": "url",
+          "sql": "t.promise_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "frameworks",
+      "label": "Safety frameworks",
+      "description": "DRAFT — Published versions of developers' frontier safety frameworks and policies: the version history, the date each document states, the risk domains it covers and its thresholds in its own words.",
+      "dataset": "safety-frameworks",
+      "table": "osf_frameworks",
+      "view": "table",
+      "scopeText": "Every Safety Frameworks item: one per published version whose document (or the developer's page) states its date.",
+      "title": "t.framework_name || ', ' || coalesce(t.version_label, '')",
+      "date": "t.published_on",
+      "columns": [
+        "framework",
+        "developer",
+        "date",
+        "domains",
+        "revision"
+      ],
+      "filters": [
+        {
+          "field": "developer",
+          "kind": "values"
+        },
+        {
+          "field": "domains",
+          "kind": "enum_list"
+        },
+        {
+          "field": "current",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.framework_name",
+        "t.developer_name",
+        "array_to_string(t.thresholds_stated, ' ')"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "t.published_on",
+          "dir": "desc"
+        },
+        "developer": {
+          "label": "Developer (A–Z)",
+          "sql": "lower(t.developer_name)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Coverage, checked 1 December 2026: the developers that agreed to the Frontier AI Safety Commitments and those in METR's public list of frontier safety policies, each version whose document or the developer's own page states a date (Anthropic: every version on its policy page). \"Latest\" and \"first\" mean latest and first in the tracker.",
+        "DRAFT — A framework is shown as its developer writes it. aipolicy does not assess whether it is adequate or followed, and never ranks frameworks.",
+        "DRAFT — Risk domains are read from the document's own words by written keyword rules; a domain not coded is not necessarily absent from the document."
+      ],
+      "feed": {
+        "kind": "framework_or_policy",
+        "label": "Framework or policy",
+        "quote": "t.date_quote"
+      },
+      "inclusion": [
+        "DRAFT — A developer's own published framework or policy for severe or catastrophic risks from frontier AI (not a general AI-principles page).",
+        "DRAFT — One item per version whose document, or the developer's own page, states its date; undated documents are listed for a person, not queued.",
+        "DRAFT — A candidate is created only when every quoted word is still in the document."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-obs-safety-framework-documents"
+        ],
+        "load": {
+          "items": "1–3 new versions a month",
+          "minutes": 30
+        },
+        "onBreak": "A document that cannot be read, or whose words changed (usually a new version), is noted in the collection run and the admin's source health; a person adds the new version to frameworks.ts. The page states when the sources were last checked.",
+        "maintainer": "An analyst of the observatories (admin: AI Safety observatory → Approvals; Safety Frameworks → Records)."
+      },
+      "fields": [
+        {
+          "name": "framework",
+          "title": "Framework and version",
+          "kind": "text",
+          "sql": "t.framework_name || ', ' || coalesce(t.version_label, '')",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "developer",
+          "title": "Developer",
+          "kind": "text",
+          "sql": "t.developer_name",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "t.published_on",
+          "note": "As the document or the developer's page states it; otherwise from the PDF's metadata (to the month) or the file name — see \"How the date is known\".",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date_basis",
+          "title": "How the date is known",
+          "kind": "enum",
+          "sql": "t.date_basis",
+          "note": null,
+          "codebook": "`safety-frameworks`.`date_basis`",
+          "values": [
+            {
+              "code": "stated_in_document",
+              "label": "Stated in the document",
+              "definition": null
+            },
+            {
+              "code": "developer_page",
+              "label": "Stated on the developer's page",
+              "definition": null
+            },
+            {
+              "code": "document_metadata",
+              "label": "From the document's metadata",
+              "definition": "The document states no publication date; the date is the PDF's own creation date, to the month. A person checks it."
+            },
+            {
+              "code": "file_name",
+              "label": "From the file name",
+              "definition": "The document states no date; the developer's file name carries one. A person checks it."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date_evidence",
+          "title": "Date evidence",
+          "kind": "text",
+          "sql": "t.date_evidence",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "domains",
+          "title": "Risk domains covered",
+          "kind": "enum_list",
+          "sql": "t.risk_domains",
+          "note": "By written keyword rules over the document's words shown below (or a person); see Sources & method.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "cbrn",
+              "label": "CBRN weapons",
+              "definition": "Uplift towards chemical, biological, radiological or nuclear weapons."
+            },
+            {
+              "code": "cyber",
+              "label": "Cyber offence",
+              "definition": "Uplift towards cyberattacks or the exploitation of vulnerabilities."
+            },
+            {
+              "code": "autonomy",
+              "label": "Autonomy & replication",
+              "definition": "Autonomous operation, self-replication or adaptation of a model."
+            },
+            {
+              "code": "ai_rnd",
+              "label": "AI R&D",
+              "definition": "Automation or acceleration of AI research and development, including self-improvement."
+            },
+            {
+              "code": "loss_of_control",
+              "label": "Loss of control",
+              "definition": "Undermining human control, misalignment, deceptive alignment or sabotage."
+            },
+            {
+              "code": "manipulation",
+              "label": "Persuasion & manipulation",
+              "definition": "Persuasion or harmful manipulation of people at scale."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "revision",
+          "title": "Version",
+          "kind": "enum",
+          "sql": "CASE WHEN (t.published_on = (SELECT min(f2.published_on) FROM osf_frameworks f2 JOIN obs_records o2 ON o2.id = f2.id WHERE lower(f2.developer_name) = lower(t.developer_name) AND o2.state IN ('candidate','in_review','published'))) THEN 'first' ELSE 'revision' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "first",
+              "label": "First version in the tracker",
+              "definition": null
+            },
+            {
+              "code": "revision",
+              "label": "Revision",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "current",
+          "title": "Latest in the tracker or earlier",
+          "kind": "enum",
+          "sql": "CASE WHEN (t.published_on = (SELECT max(f2.published_on) FROM osf_frameworks f2 JOIN obs_records o2 ON o2.id = f2.id WHERE lower(f2.developer_name) = lower(t.developer_name) AND o2.state IN ('candidate','in_review','published'))) THEN 'current' ELSE 'earlier' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "current",
+              "label": "Latest version in the tracker",
+              "definition": null
+            },
+            {
+              "code": "earlier",
+              "label": "Earlier version",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "Version and date, in the document's words",
+          "kind": "text",
+          "sql": "t.date_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "domain_quotes",
+          "title": "The document's words naming its risk domains",
+          "kind": "list",
+          "sql": "t.domain_quotes",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "thresholds",
+          "title": "Thresholds as stated (excerpts)",
+          "kind": "list",
+          "sql": "t.thresholds_stated",
+          "note": "Verbatim excerpts; read the document for the full text.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "not_read",
+          "title": "Document not read",
+          "kind": "text",
+          "sql": "t.not_read_note",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Document",
+          "kind": "url",
+          "sql": "coalesce(CASE WHEN t.not_read_note IS NOT NULL THEN t.landing_url END, t.document_url)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "landing_url",
+          "title": "Developer's page",
+          "kind": "url",
+          "sql": "t.landing_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "research",
+      "label": "Safety research",
+      "description": "DRAFT — Research publications on AI alignment, interpretability, robustness, evaluation, oversight and agentic risks: the papers of the Research Publications record type with one of these topics. The same records as the AI Research observatory — nothing is copied.",
+      "dataset": "research-publications",
+      "table": "rp_publications",
+      "view": "link",
+      "scope": "t.topics && ARRAY['alignment','safety_research','interpretability','robustness','evaluation_methods','model_evaluations','evaluations_and_audits','control_oversight','human_supervision','agentic_risks']::text[] AND o.title ~* '\\m(AI safety|safety|alignment|aligned|misalign\\w*|interpretab\\w*|mechanistic|red[- ]?team\\w*|jailbreak\\w*|adversarial|oversight|deceptive|sabotage|reward hacking|dangerous capabilit\\w*|guardrails?|harmful|unfaithful|activation patching|backdoor\\w*|corrigib\\w*|evals?|robustness)\\M'",
+      "scopeText": "Research Publications items with at least one safety topic (alignment, safety research, interpretability, robustness, evaluation methods, model evaluations, evaluations and audits, control and oversight, human supervision, agentic risks) by the written keyword rules of the topic taxonomy, AND a safety term in their own title (the written relevance rule shown in Sources & method).",
+      "database": {
+        "dataset": "research-publications",
+        "label": "Research Publications",
+        "href": "/research-publications/",
+        "params": {
+          "topics": "alignment,safety_research,interpretability,robustness,evaluation_methods,model_evaluations,evaluations_and_audits,control_oversight,human_supervision,agentic_risks"
+        }
+      },
+      "title": "o.title",
+      "date": "CASE WHEN t.published_on ~ '^\\d{4}-01-01$' AND t.openalex_id IS NOT NULL AND t.arxiv_id IS NULL THEN left(t.published_on, 4) ELSE t.published_on END",
+      "columns": [
+        "title",
+        "authors",
+        "venue",
+        "date",
+        "type",
+        "topics"
+      ],
+      "filters": [
+        {
+          "field": "type",
+          "kind": "enum"
+        },
+        {
+          "field": "topics",
+          "kind": "enum_list"
+        }
+      ],
+      "search": [
+        "o.title",
+        "array_to_string(t.authors, ' ')",
+        "t.venue",
+        "array_to_string(t.affiliations, ' ')"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Published (newest first)",
+          "sql": "t.published_on",
+          "dir": "desc"
+        },
+        "title": {
+          "label": "Title (A–Z)",
+          "sql": "lower(o.title)",
+          "dir": "asc"
+        },
+        "venue": {
+          "label": "Venue (A–Z)",
+          "sql": "lower(t.venue)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — A view of the Research Publications record type: the same papers appear in the AI Research observatory. Inclusion follows written keyword rules; it says nothing about a paper's quality.",
+        "DRAFT — A preprint is not peer-reviewed as such."
+      ],
+      "badges": [
+        {
+          "sql": "t.publication_type = 'preprint'",
+          "label": "Preprint",
+          "note": "Not peer-reviewed as such."
+        }
+      ],
+      "inclusion": [
+        "DRAFT — A paper is in this view when the taxonomy's written keyword rules give it at least one of the safety topics; \"responsible AI\" alone is not enough.",
+        "DRAFT — Relevance threshold: its own title also names a safety term (AI safety, alignment, misalignment, interpretability, mechanistic, red-teaming, jailbreak, adversarial, oversight, deceptive, sabotage, reward hacking, dangerous capabilities, guardrails, harmful, unfaithful, activation patching, backdoors, corrigibility, evals, robustness)."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "int-openalex-api",
+          "int-arxiv-rss"
+        ],
+        "load": {
+          "items": "reviewed in Research Publications (no separate review)",
+          "minutes": 0
+        },
+        "onBreak": "As for Research Publications: the admin's source health shows a failed collection; the page states when the sources were last checked.",
+        "maintainer": "The Research Publications reviewers (admin: AI Research observatory → Approvals)."
+      },
+      "fields": [
+        {
+          "name": "title",
+          "title": "Title",
+          "kind": "text",
+          "sql": "o.title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "url"
+        },
+        {
+          "name": "authors",
+          "title": "Authors",
+          "kind": "list",
+          "sql": "t.authors",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "venue",
+          "title": "Venue",
+          "kind": "text",
+          "sql": "t.venue",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Published",
+          "kind": "date",
+          "sql": "CASE WHEN t.published_on ~ '^\\d{4}-01-01$' AND t.openalex_id IS NOT NULL AND t.arxiv_id IS NULL THEN left(t.published_on, 4) ELSE t.published_on END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "type",
+          "title": "Type",
+          "kind": "enum",
+          "sql": "t.publication_type",
+          "note": null,
+          "codebook": "`research-publications`.`publication_type`",
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprint",
+              "definition": "Posted to a preprint repository (e.g. arXiv). Not peer-reviewed as such."
+            },
+            {
+              "code": "journal_article",
+              "label": "Journal article",
+              "definition": "Published in a journal, as its index states."
+            },
+            {
+              "code": "conference_paper",
+              "label": "Conference paper",
+              "definition": "Published in conference proceedings, as its index states."
+            },
+            {
+              "code": "report",
+              "label": "Report",
+              "definition": "A report of an institute, a public body or an organisation."
+            },
+            {
+              "code": "working_paper",
+              "label": "Working paper",
+              "definition": null
+            },
+            {
+              "code": "book_chapter",
+              "label": "Book or chapter",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "open_access",
+          "title": "Open access",
+          "kind": "enum",
+          "sql": "t.open_access",
+          "note": null,
+          "codebook": "`research-publications`.`open_access`",
+          "values": [
+            {
+              "code": "yes",
+              "label": "Open access (as its index states)",
+              "definition": null
+            },
+            {
+              "code": "no",
+              "label": "Not open access",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "topics",
+          "title": "Safety topics",
+          "kind": "enum_list",
+          "sql": "ARRAY(SELECT x FROM unnest(t.topics) x WHERE x = ANY(ARRAY['alignment','safety_research','interpretability','robustness','evaluation_methods','model_evaluations','evaluations_and_audits','control_oversight','human_supervision','agentic_risks']::text[]))",
+          "note": "By written keyword rules (or a person); see Sources & method.",
+          "codebook": "topics of this observatory (taxonomy version 2)",
+          "values": [
+            {
+              "code": "alignment",
+              "label": "AI alignment research",
+              "definition": "Research on making AI systems pursue intended goals and values."
+            },
+            {
+              "code": "safety_research",
+              "label": "AI safety research",
+              "definition": "Research on preventing harm from AI systems."
+            },
+            {
+              "code": "interpretability",
+              "label": "Interpretability",
+              "definition": "Research on understanding the internal workings of models."
+            },
+            {
+              "code": "robustness",
+              "label": "Robustness",
+              "definition": "Behaviour under distribution shift, adversarial inputs and attacks."
+            },
+            {
+              "code": "evaluation_methods",
+              "label": "Evaluation methodologies",
+              "definition": "How AI systems are tested, evaluated and red-teamed."
+            },
+            {
+              "code": "control_oversight",
+              "label": "Control and oversight",
+              "definition": "Keeping AI systems under control and their use under oversight."
+            },
+            {
+              "code": "human_supervision",
+              "label": "Human supervision",
+              "definition": "A person supervising, reviewing or able to override an AI system."
+            },
+            {
+              "code": "agentic_risks",
+              "label": "Agentic AI risks",
+              "definition": "Risks of AI agents that plan and act autonomously."
+            },
+            {
+              "code": "model_evaluations",
+              "label": "Model evaluations",
+              "definition": "Published evaluations of named AI models or systems."
+            },
+            {
+              "code": "evaluations_and_audits",
+              "label": "Evaluations and audits of AI systems",
+              "definition": "Published evaluations, audits and peer reviews of AI and algorithmic systems of any kind."
+            },
+            {
+              "code": "safety_frameworks",
+              "label": "Safety frameworks",
+              "definition": "Frameworks, policies and standards for developing and deploying AI safely."
+            },
+            {
+              "code": "responsible_ai",
+              "label": "Responsible AI research",
+              "definition": "Research on fairness, accountability and transparency of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "policy_topics",
+          "title": "AI-policy topics",
+          "kind": "enum_list",
+          "sql": "ARRAY(SELECT x FROM unnest(t.topics) x WHERE x = ANY(ARRAY['ai_governance_regulation','privacy_copyright','alignment','safety_research','interpretability','evaluation_methods','control_oversight','human_supervision','agentic_risks','safety_frameworks','model_evaluations','evaluations_and_audits','responsible_ai','systemic_risk','cyber_risk','bio_chem_misuse','autonomous_systems_risk','misinformation_manipulation','algorithmic_discrimination','power_concentration','critical_infrastructure','us_china_competition','european_strategy','ai_diplomacy','export_controls','semiconductors_compute_policy','industrial_policy','national_strategies','international_cooperation','employment','productivity','inequality','welfare_state','public_administration','labour_markets','public_services','social_protection','political_societal']::text[]))",
+          "note": "The topics that describe AI-policy research (the charts count these only); by written keyword rules or a person.",
+          "codebook": "topics of this observatory (taxonomy version 2)",
+          "values": [
+            {
+              "code": "alignment",
+              "label": "AI alignment research",
+              "definition": "Research on making AI systems pursue intended goals and values."
+            },
+            {
+              "code": "safety_research",
+              "label": "AI safety research",
+              "definition": "Research on preventing harm from AI systems."
+            },
+            {
+              "code": "interpretability",
+              "label": "Interpretability",
+              "definition": "Research on understanding the internal workings of models."
+            },
+            {
+              "code": "robustness",
+              "label": "Robustness",
+              "definition": "Behaviour under distribution shift, adversarial inputs and attacks."
+            },
+            {
+              "code": "evaluation_methods",
+              "label": "Evaluation methodologies",
+              "definition": "How AI systems are tested, evaluated and red-teamed."
+            },
+            {
+              "code": "control_oversight",
+              "label": "Control and oversight",
+              "definition": "Keeping AI systems under control and their use under oversight."
+            },
+            {
+              "code": "human_supervision",
+              "label": "Human supervision",
+              "definition": "A person supervising, reviewing or able to override an AI system."
+            },
+            {
+              "code": "agentic_risks",
+              "label": "Agentic AI risks",
+              "definition": "Risks of AI agents that plan and act autonomously."
+            },
+            {
+              "code": "model_evaluations",
+              "label": "Model evaluations",
+              "definition": "Published evaluations of named AI models or systems."
+            },
+            {
+              "code": "evaluations_and_audits",
+              "label": "Evaluations and audits of AI systems",
+              "definition": "Published evaluations, audits and peer reviews of AI and algorithmic systems of any kind."
+            },
+            {
+              "code": "safety_frameworks",
+              "label": "Safety frameworks",
+              "definition": "Frameworks, policies and standards for developing and deploying AI safely."
+            },
+            {
+              "code": "responsible_ai",
+              "label": "Responsible AI research",
+              "definition": "Research on fairness, accountability and transparency of AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "affiliations",
+          "title": "Affiliations (as given)",
+          "kind": "list",
+          "sql": "t.affiliations",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "doi",
+          "title": "DOI",
+          "kind": "text",
+          "sql": "t.doi",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "arxiv",
+          "title": "arXiv",
+          "kind": "text",
+          "sql": "t.arxiv_id",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "abstract",
+          "title": "Abstract (as published; only where its licence allows reuse)",
+          "kind": "text",
+          "sql": "t.abstract",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "abstract_licence",
+          "title": "Licence of the abstract",
+          "kind": "text",
+          "sql": "t.abstract_licence",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "institutions",
+          "title": "Institutions (by ROR identifier)",
+          "kind": "list",
+          "sql": "ARRAY(SELECT e.name FROM ent_entities e WHERE e.id = ANY(t.institution_entity_ids) AND e.status <> 'rejected' ORDER BY e.name)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "preprint",
+          "title": "Preprint or not",
+          "kind": "enum",
+          "sql": "CASE WHEN t.publication_type = 'preprint' THEN 'preprint' ELSE 'other' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprints",
+              "definition": "Not peer-reviewed as such."
+            },
+            {
+              "code": "other",
+              "label": "Other publications",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "url",
+          "title": "Address",
+          "kind": "url",
+          "sql": "coalesce(t.landing_url, CASE WHEN t.doi IS NOT NULL THEN 'https://doi.org/' || t.doi END, CASE WHEN t.arxiv_id IS NOT NULL THEN 'https://arxiv.org/abs/' || t.arxiv_id END)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "commitments_matrix",
+      "label": "Commitments and the public evidence of delivery, by developer",
+      "kind": "matrix",
+      "tracker": "commitments",
+      "group": "developer",
+      "column": "instrument",
+      "series": "delivery",
+      "rule": "DRAFT — One row per developer, one column per instrument; each cell shows the developer's promise under that instrument by its evidence of delivery (done; done after the stated date; partial; no public evidence found; not yet due; not yet assessed). Rows in alphabetical order. Not a score and not a ranking: a status says what a public source shows."
+    },
+    {
+      "id": "commitments_by_status",
+      "label": "Commitments by instrument and evidence of delivery",
+      "kind": "bars",
+      "tracker": "commitments",
+      "group": "instrument",
+      "series": "delivery",
+      "top": 8,
+      "rule": "DRAFT — Number of promises in the tracker per instrument, split by the evidence of delivery. A count of what the tracker holds, not of every promise made."
+    },
+    {
+      "id": "domains_matrix",
+      "label": "Risk domains named by each developer's latest framework version in the tracker",
+      "kind": "matrix",
+      "tracker": "frameworks",
+      "group": "developer",
+      "column": "domains",
+      "latest": true,
+      "where": "cardinality(t.risk_domains) > 0",
+      "rule": "DRAFT — One row per developer (its latest version in the tracker), one column per risk domain; a filled cell means the document's quoted words name the domain (written keyword rules). An empty cell is not proof that the document ignores the domain. Developers whose latest version could not be read, or names no domain in the quoted words, are left out. Never a score."
+    },
+    {
+      "id": "domains_all_versions",
+      "label": "Risk domains across every framework version",
+      "kind": "bars",
+      "tracker": "frameworks",
+      "group": "domains",
+      "series": "current",
+      "top": 8,
+      "rule": "DRAFT — Number of framework versions in the tracker whose quoted words name each risk domain, split into each developer's latest version and earlier versions. A count of documents, not of risk."
+    },
+    {
+      "id": "framework_timeline",
+      "label": "Framework versions over time, by developer",
+      "kind": "dots",
+      "tracker": "frameworks",
+      "group": "developer",
+      "series": "revision",
+      "months": 48,
+      "rule": "DRAFT — Each published version is one dot at the date its document states, on its developer's row: the first version in the tracker, then each revision. Versions whose date is given only as a month sit at the middle of the month."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "seoul_done",
+      "label": "Seoul signatories with a framework by the Paris summit",
+      "tracker": "commitments",
+      "kind": "share",
+      "tile": false,
+      "scope": "t.instrument = 'seoul_frontier_2024'",
+      "where": "t.delivery_status = 'done'",
+      "basis": "DRAFT — Of the organisations that agreed to the Frontier AI Safety Commitments (Seoul, 2024), those whose framework version in force on 10 February 2025 is in the tracker, with its date and words."
+    },
+    {
+      "id": "commitments",
+      "label": "Promises tracked",
+      "tracker": "commitments",
+      "kind": "count",
+      "basis": "DRAFT — Promises of the curated instruments, one per developer and instrument."
+    },
+    {
+      "id": "developers",
+      "label": "Developers with a published framework",
+      "tracker": "frameworks",
+      "kind": "distinct",
+      "field": "developer",
+      "basis": "DRAFT — Developers with at least one dated framework version in the tracker."
+    },
+    {
+      "id": "versions",
+      "label": "Framework versions",
+      "tracker": "frameworks",
+      "kind": "count",
+      "basis": "DRAFT — Dated versions, each with its document and words."
+    },
+    {
+      "id": "papers",
+      "label": "Safety research papers",
+      "tracker": "research",
+      "kind": "count",
+      "basis": "DRAFT — Research Publications items with a safety topic and a safety term in their title (a view; the same records as the AI Research observatory)."
+    }
+  ],
+  "questions": [
+    {
+      "id": "delivery",
+      "question": "DRAFT — Which developers' safety commitments have public evidence of delivery?",
+      "charts": [
+        "commitments_by_status"
+      ],
+      "headlines": [
+        "seoul_done"
+      ],
+      "method": "DRAFT — The matrix that opens the page shows every developer and instrument. Each promise is matched to public evidence by a written rule (Seoul: the developer's framework version in force on 10 February 2025, from the Safety frameworks tracker) or by a person; the matrix shows the status the source supports. Counts, never scores."
+    },
+    {
+      "id": "domains",
+      "question": "DRAFT — Which risk domains do the developers' latest framework versions in the tracker name?",
+      "charts": [
+        "domains_matrix"
+      ],
+      "method": "DRAFT — The latest version of each developer's framework in the tracker; a domain is marked when the document's quoted words match its written keyword rule."
+    },
+    {
+      "id": "revisions",
+      "question": "DRAFT — How often are safety frameworks revised, and by whom?",
+      "charts": [
+        "framework_timeline"
+      ],
+      "method": "DRAFT — Every dated version is a dot at the date its document states; the first version in the tracker is marked apart from revisions."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "evaluations",
+      "label": "AI System Evaluation & Audit Database",
+      "href": "/evaluations/"
+    },
+    {
+      "dataset": "standards-implementation",
+      "label": "Standards Implementation Tracker",
+      "href": "/standards-implementation/"
+    },
+    {
+      "dataset": "law-and-standards",
+      "label": "Global AI Law & Standards Database",
+      "href": "/intelligence-hub/law-and-standards/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "framework_or_policy",
+    "evaluation",
+    "research_milestone"
+  ]
+}

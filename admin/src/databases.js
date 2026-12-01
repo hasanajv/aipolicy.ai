@@ -6,28 +6,12 @@
 //   monthly  the monthly update reads it (approval per database for the gated ones, docs/MONTHLY-UPDATE.md §4c)
 //   fields   the completeness rule registers its fields (GET /datasets/fields)
 //   corrections  correction requests may concern its records (modules/corrections/subjects.ts)
-const obs = (id, key, label, extra = {}) => ({ id, key, label, area: 'observatories', records: `#/observatory/${id}`, recordsLabel: 'Records', kind: 'observatory', held: true, monthly: true, fields: true, corrections: true, ...extra });
+//
+// DERIVED from the Target Registry (api/src/modules/targets/registry.ts; technical backbone review of 1 Dec 2026, §2.1): one
+// entry per registry target that has an admin workspace, in registry order. Add a database or tracker there, not here.
+import { ADMIN_WORKSPACES } from '../../api/src/modules/targets/registry.ts';
 
-export const DATABASES = [
-  { id: 'bias-registry', key: 'registry', label: 'Bias Registry reports', area: 'reports', records: '#/reports', recordsLabel: 'Case queue', kind: 'registry', held: false, monthly: false, fields: false, corrections: false },
-  { id: 'incident-map', key: 'incidents', label: 'Incident Map', area: 'incidents', records: '#/incident-map/cases', recordsLabel: 'Cases', kind: 'native', held: false, monthly: true, fields: true, corrections: true },
-  obs('evaluations', 'evaluations', 'Evaluations'),
-  obs('accountability', 'accountability', 'Accountability & Remedy'),
-  { id: 'law-and-standards', key: 'law', label: 'Law & Standards', area: 'hub', records: '#/hub/records', recordsLabel: 'Records', kind: 'native', held: false, monthly: true, fields: true, corrections: true },
-  { id: 'algorithm-register', key: 'register', label: 'Algorithm Register', area: 'hub', records: '#/hub/register', recordsLabel: 'Entries and refresh', kind: 'native', held: false, monthly: true, fields: true, corrections: true },
-  obs('enforcement', 'enforcement', 'Enforcement & Litigation'),
-  obs('impact-assessments', 'impact', 'Impact Assessments'),
-  obs('standards-implementation', 'standards', 'Standards Implementation'),
-  { id: 'governance-implementation', key: 'governance', label: 'Governance Implementation', area: 'observatories', records: '#/governance', recordsLabel: 'Indicators and values', kind: 'governance', held: true, monthly: true, fields: true, corrections: true },
-  // aipolicy 2.0 Pillar 2 (docs/OBSERVATORIES.md): the two record datasets of the observatories, on the shared scaffold …
-  obs('ai-models', 'ai-models', 'AI Models', { corrections: false }),
-  obs('research-publications', 'research-publications', 'Research Publications', { corrections: false }),
-  // … and the six intelligence observatories: views over the databases (kind "lens"; their records are published by their
-  // own databases, so they have no held records, no fields of their own and no monthly approval of their own)
-  ...[['frontier-ai-observatory', 'frontier-ai', 'Frontier AI & Models'], ['ai-safety-observatory', 'ai-safety', 'AI Safety & Alignment'], ['ai-risk-observatory', 'ai-risk', 'AI Risk Intelligence'],
-    ['ai-geopolitics-observatory', 'ai-geopolitics', 'AI Geopolitics & Strategy'], ['ai-socioeconomic-observatory', 'ai-socioeconomic', 'AI Socioeconomic Impact'], ['ai-research-observatory', 'ai-research', 'AI Research Intelligence']]
-    .map(([id, slug, label]) => ({ id, key: slug, slug, label, area: 'observatories', records: `#/intel-observatory/${slug}`, recordsLabel: 'Records', kind: 'lens', held: false, monthly: false, fields: false, corrections: false })),
-];
+export const DATABASES = ADMIN_WORKSPACES.map((w) => ({ ...w }));
 export const databaseById = (id) => DATABASES.find((d) => d.id === id) ?? null;
 
 /**

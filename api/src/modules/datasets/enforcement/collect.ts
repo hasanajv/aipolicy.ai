@@ -75,7 +75,7 @@ export const ENFORCEMENT_COLLECT = defineJob<z.ZodObject<{ source_id: z.ZodStrin
   },
 });
 
-/** Queue the tracker's collected sources (weekly worker job). */
+/** Queue the tracker's collected sources (worker job; the frequency set for the source, monthly by default). */
 export async function scheduleTrackerCollection(db: Db) {
   const rows = (await db.query<{ id: string }>(`SELECT s.id FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id
     WHERE l.dataset = 'enforcement' AND l.collect AND s.enabled AND s.access IN ('public','free_registration') AND s.auth_secret_name IS NULL ORDER BY s.id`)).rows;

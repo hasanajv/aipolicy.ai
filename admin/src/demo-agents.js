@@ -68,7 +68,7 @@ let items = [
   created_at: daysAgo(age), age_days: age, run_id: run, link: source === 'cycle' ? `#/monthly-update/${run}` : database ? `#/db/${database}/approvals` : source === 'news' ? '#/aipolicy-news/articles' : source === 'newsletter' ? '#/newsletter/dashboard' : null,
   batch: { approve, reject }, why_not_batch: why, detail: null }));
 const batches = [];
-const SRC = { database: 'Database approvals', held: 'Held by the source check', cycle: 'Monthly update: the owner\'s decision per database', news: 'AI Policy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
+const SRC = { database: 'Database approvals', held: 'Held by the source check', cycle: 'Monthly update: the owner\'s decision per database', news: 'aipolicy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
 
 function approvalsView(me) {
   const owner = me.accountRole === 'super_admin';

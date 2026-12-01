@@ -472,9 +472,9 @@ describe('workbook, archive and public dataset', () => {
     expect(meta.citation.text).toMatch(/^aipolicy \(\d{4}\)\. Global AI Law & Standards Database, version 2026-10-r1, data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
     const files = (await ctx.db.query<any>(`SELECT * FROM intel_archives WHERE run_id = $1`, [id])).rows;
     const pubWb = files.find((f) => f.kind === 'workbook' && !f.internal), intWb = files.find((f) => f.kind === 'workbook' && f.internal);
-    // The files need a reader account: nothing without one, the same file with a download ticket.
+    // The files are open without an account (owner, 1 Dec 2026: open downloads); a signed-in reader's ticket still works.
     for (const p of [meta.download.xlsx, meta.download.csv]) {
-      expect((await ctx.callAnon('GET', p)).status).toBe(401);
+      expect((await ctx.callAnon('GET', p)).status).toBe(200);
       expect((await ctx.callAnon('GET', await ticketFor(ctx, p))).status).toBe(200);
     }
     const dl = await ctx.call('GET', meta.download.xlsx);

@@ -1,0 +1,919 @@
+{
+ "generated_at": "2026-12-01T11:44:14Z",
+ "seed": "recheck-2026-12-01 (order by md5(id || seed)); strata: Incident Map 6, Law & Standards records 6 and institutions 2, Algorithm Register 6, Impact Assessments 5, Enforcement 5, Accountability 3, Governance 3, Evaluations 2, Standards 2",
+ "summary": {
+  "sampled": 40,
+  "by_database": {
+   "algorithm-register": 6,
+   "governance-implementation": 3,
+   "incident-map": 6,
+   "law-and-standards:institution": 2,
+   "law-and-standards": 6,
+   "accountability": 3,
+   "enforcement": 5,
+   "evaluations": 2,
+   "impact-assessments": 5,
+   "standards-implementation": 2
+  },
+  "tally": {
+   "title": {
+    "ok": 37,
+    "not_checkable": 3
+   },
+   "date": {
+    "ok": 16,
+    "na": 21,
+    "not_checkable": 3
+   },
+   "jurisdiction": {
+    "ok": 37,
+    "not_checkable": 3
+   },
+   "source_url": {
+    "ok": 38,
+    "not_checkable": 2
+   },
+   "quotes": {
+    "na": 29,
+    "ok": 9,
+    "not_checkable": 1,
+    "fail": 1
+   }
+  },
+  "fully_checkable_records": 36,
+  "records_with_any_failure": [
+   "ST-1CCD9B77"
+  ],
+  "precision": {
+   "title": "37/37",
+   "date": "16/16",
+   "jurisdiction": "37/37",
+   "source_url": "38/38",
+   "quotes": "9/10"
+  },
+  "record_level_precision": "35/36"
+ },
+ "records": [
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-6AE07FDB52",
+   "title": "Intelligente Verkeersregelinstallatie (iVRI) - Flowtack",
+   "date": "2024-09",
+   "jurisdiction": "NL",
+   "main_source": "https://algoritmes.overheid.nl/nl/algoritme/71397157",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Entry title, body (Provincie Overijssel) and \"Begindatum 2024-09\" read on the register page."
+   }
+  },
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-9F145523A6",
+   "title": "Lexique intelligent",
+   "date": null,
+   "jurisdiction": "CA",
+   "main_source": "https://www.donneesquebec.ca/recherche/dataset/portrait-public-des-utilisations-de-l-ia-dans-l-administration-publique-quebecoise/resource/302dc7b6-f1c5-48bb-b05b-7b45ed964b2d#Numero=2025117",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row Numero 2025117 \"Lexique intelligent\", status \"Développement de la solution\", confirmed through the Québec portal's data service; the record has no date and the source gives none."
+   }
+  },
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-371A154387",
+   "title": "MedicalGuide project",
+   "date": "2020",
+   "jurisdiction": "CH",
+   "main_source": "https://data.jrc.ec.europa.eu/dataset/e8e7bddd-8510-4936-9fa6-7e1b399cbd92#PSTW-467",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "not_checkable",
+    "date": "not_checkable",
+    "jurisdiction": "not_checkable",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "The address resolves to the JRC Public Sector Tech Watch dataset page; the single row (PSTW-467) is inside a download that was not opened in this check."
+   }
+  },
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-842C17647A",
+   "title": "Instructional System Design Online Courses",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=DOJ-0091",
+   "http": 403,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row DOJ-0091 confirmed in the inventory file (official raw copy). The github.com page address itself could not be opened from this environment (its network rule, not the site)."
+   }
+  },
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-DC0BE0FC34",
+   "title": "Body Worn Cameras Data Management System",
+   "date": "2024-07-01",
+   "jurisdiction": "US",
+   "main_source": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=FRB-0021",
+   "http": 403,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row FRB-0021 confirmed; start date 2024-07-01 = operational_date in the file. Same remark on the address."
+   }
+  },
+  {
+   "database": "algorithm-register",
+   "record_id": "AR-E3CD8842EF",
+   "title": "Identifying people at risk of falling into large debts",
+   "date": "2021",
+   "jurisdiction": "NL",
+   "main_source": "https://data.jrc.ec.europa.eu/dataset/e8e7bddd-8510-4936-9fa6-7e1b399cbd92#PSTW-339",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "not_checkable",
+    "date": "not_checkable",
+    "jurisdiction": "not_checkable",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Same as above (row PSTW-339)."
+   }
+  },
+  {
+   "database": "governance-implementation",
+   "record_id": "105",
+   "title": "National AI strategy adopted",
+   "date": "2026-11-24",
+   "jurisdiction": "VN",
+   "main_source": "https://en.baochinhphu.vn/national-strategy-on-rd-and-application-of-artificial-intelligence-11140663.htm",
+   "http": 0,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "not_checkable",
+    "quotes": "na",
+    "note": "Vietnam: the source site disallows automated readers (robots.txt). Value not re-read. The record stores no quotation."
+   }
+  },
+  {
+   "database": "governance-implementation",
+   "record_id": "85",
+   "title": "National AI strategy adopted",
+   "date": "2026-11-24",
+   "jurisdiction": "KE",
+   "main_source": "https://www.data4sdgs.org/sites/default/files/2025-06/Kenya_AI_Strategy_2025_2030.pdf",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Kenya: the cited document is the \"Kenya AI Strategy 2025–2030\"; value \"yes\" supported. Hosted on data4sdgs.org, not a government site. No quotation stored. The date shown is the observation date (as of 2026-11-24), which is correct by definition."
+   }
+  },
+  {
+   "database": "governance-implementation",
+   "record_id": "38",
+   "title": "AI-specific bill or draft law announced or under consideration",
+   "date": "2026-11-24",
+   "jurisdiction": "CZ",
+   "main_source": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Czech Republic: the cited page says \"A legislative proposal designates the Telecommunication Office…\"; value \"yes\" supported. The source is artificialintelligenceact.eu, a third-party tracker, not an official source. No quotation stored."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-0DFFE6",
+   "title": "Texas v. Meta: USD 1.4 billion settlement over facial recognition on Facebook photos",
+   "date": "2024-07-30",
+   "jurisdiction": "US",
+   "main_source": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "All sources resolve; the stored quotation is found word for word; the date is in the source."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-3A3D65",
+   "title": "Italy: Garante fines Luka Inc. EUR 5 million over the Replika companion chatbot",
+   "date": "2025-04-10",
+   "jurisdiction": "IT",
+   "main_source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "All sources resolve; the stored quotation is found word for word; the date is in the source."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-D348E5",
+   "title": "Dutch childcare benefits scandal: risk selection and unlawful use of nationality data",
+   "date": "2021-12-07",
+   "jurisdiction": "NL",
+   "main_source": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+   "http": 200,
+   "sources_resolving": "9/9",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "All sources resolve; the stored quotation is found word for word; the date is in the source."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-76A672",
+   "title": "Brazil's INSS: audit findings on automated processing and denial of social security claims",
+   "date": "2024-09-30",
+   "jurisdiction": "BR",
+   "main_source": "https://portal.tcu.gov.br/imprensa/noticias/auditoria-avalia-controles-internos-do-inss-para-concessao-de-aposentadoria",
+   "http": 200,
+   "sources_resolving": "4/4",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "All four sources resolve; the date 2024-09-30 is in the source. The case stores no quotation."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-7435FE",
+   "title": "Avianca injury suit: sanctions for a court filing with ChatGPT-fabricated citations",
+   "date": "2023-06-22",
+   "jurisdiction": "US",
+   "main_source": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "All sources resolve; the stored quotation is found word for word; the date is in the source."
+   }
+  },
+  {
+   "database": "incident-map",
+   "record_id": "IM-F732D2",
+   "title": "Met Police live facial recognition policy: High Court dismisses judicial review (2026)",
+   "date": "2026-04-21",
+   "jurisdiction": "GB",
+   "main_source": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "All sources resolve; the stored quotation is found word for word; the date is in the source."
+   }
+  },
+  {
+   "database": "law-and-standards:institution",
+   "record_id": "48c0e1ff-2e52-4095-938a-ceb19c757680",
+   "title": "National Agency for Information Society",
+   "date": null,
+   "jurisdiction": "AL",
+   "main_source": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/albania",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Name found in the cited sources (a law-firm guide and Wikipedia: secondary sources; no official website stored)."
+   }
+  },
+  {
+   "database": "law-and-standards:institution",
+   "record_id": "b73da3e6-cd0a-4930-aeea-74da3c20e601",
+   "title": "Ministry of Science and Technology",
+   "date": null,
+   "jurisdiction": "HU",
+   "main_source": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "http": 200,
+   "sources_resolving": "3/3",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Name found in the cited sources."
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "0cb31089-6475-4efd-b746-c8f92dae9d43",
+   "title": "Bill regulating artificial intelligence systems (Boletin 16821-19)",
+   "date": "2024-05-07",
+   "jurisdiction": "CL",
+   "main_source": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16821-19",
+   "http": 403,
+   "sources_resolving": "0/3",
+   "stored_quotations": 2,
+   "quotation_check_by_program": [
+    "no_text",
+    "no_text"
+   ],
+   "date_found_in_source_by_program": "no",
+   "verdict": {
+    "title": "not_checkable",
+    "date": "not_checkable",
+    "jurisdiction": "not_checkable",
+    "source_url": "not_checkable",
+    "quotes": "not_checkable",
+    "note": "Chile: the three official addresses (senado.cl, camara.cl) refuse automated readers (HTTP 403). A person can open them in a browser."
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "358324a4-b193-4fe7-87c7-27892ece86a9",
+   "title": "National Artificial Intelligence Strategy of the Czech Republic 2030",
+   "date": "2024-07",
+   "jurisdiction": "CZ",
+   "main_source": "https://artificialintelligenceact.eu/national-implementation-plans/",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "bc95cfb8-4073-4c51-96fe-957fefaf17de",
+   "title": "Artificial Intelligence Strategy of the Federal Government",
+   "date": "2018-11",
+   "jurisdiction": "DE",
+   "main_source": "https://www.ki-strategie-deutschland.de/",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "8c95b38d-a160-42a3-b931-07a6e878829a",
+   "title": "Bill 2338/2023 (Legal Framework for Artificial Intelligence)",
+   "date": "2023-05-03",
+   "jurisdiction": "BR",
+   "main_source": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+   "http": 200,
+   "sources_resolving": "3/3",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "6a71b528-7d10-472e-b44a-afba08d88bac",
+   "title": "Hungary's Artificial Intelligence Strategy 2025-2030",
+   "date": "2025",
+   "jurisdiction": "HU",
+   "main_source": "https://cms.law/en/int/expert-guides/ai-regulation-scanner/hungary",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Year only (2025), as the source gives it."
+   }
+  },
+  {
+   "database": "law-and-standards",
+   "record_id": "cb130a22-e95a-4313-931a-93517a96a168",
+   "title": "Law 29(I)/2026 amending the Copyright and Related Rights Law (deepfakes)",
+   "date": "2026-03",
+   "jurisdiction": "CY",
+   "main_source": "https://legalblogs.wolterskluwer.com/copyright-blog/identity-in-the-age-of-synthetic-doubles-cyprus-adopts-new-copyright-provisions-on-deepfakes/",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "accountability",
+   "record_id": "AM-AFE8278B",
+   "title": "Commission nationale de l’informatique et des libertés (CNIL) — Complaint to an authority",
+   "date": null,
+   "jurisdiction": "FR",
+   "main_source": "https://www.cnil.fr/fr/plaintes",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "accountability",
+   "record_id": "AM-B9C57083",
+   "title": "Nationale ombudsman — Complaint to an ombuds",
+   "date": null,
+   "jurisdiction": "NL",
+   "main_source": "https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "accountability",
+   "record_id": "AM-C1AF63FC",
+   "title": "Directive on Automated Decision-Making (Canada), section 6.2.3 — Right to an explanation",
+   "date": null,
+   "jurisdiction": "CA",
+   "main_source": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "The quoted legal text (section 6.2.3) is found word for word."
+   }
+  },
+  {
+   "database": "enforcement",
+   "record_id": "EN-143273E8",
+   "title": "Parliamentary inquiry report 'Ongekend onrecht' (17 December 2020); AP fine decisions of 7 December 2021 and 12 April 2022",
+   "date": "2022-04-12",
+   "jurisdiction": "NL",
+   "main_source": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+   "http": 200,
+   "sources_resolving": "4/4",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": ""
+   }
+  },
+  {
+   "database": "enforcement",
+   "record_id": "EN-147DFD07",
+   "title": "Verwaltungsgerichtshof, Ro 2025/04/0007, decision of 24 June 2026; DSB penal decision of 2019",
+   "date": "2026-06-24",
+   "jurisdiction": "AT",
+   "main_source": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Decision \"Ro 2025/04/0007 vom 24. Juni 2026\" and the notice date 16.7.2026 read on the court's page. Known defect: doubled quotation marks in the summary (correction given)."
+   }
+  },
+  {
+   "database": "enforcement",
+   "record_id": "EN-53E516EA",
+   "title": "Kisting-Leung v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": "No main date before this check; the filing date is now given as a correction."
+   }
+  },
+  {
+   "database": "enforcement",
+   "record_id": "EN-9B4AFD71",
+   "title": "Raine v. OpenAI, Inc., et al. (San Francisco Superior Court, Case No. CGC-25-628528); ChatGPT Product Liability Cases, JCCP No. 5431",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "No main date; see needs-person (the source misprints the year of filing)."
+   }
+  },
+  {
+   "database": "enforcement",
+   "record_id": "EN-ECC1A6EF",
+   "title": "Garante per la protezione dei dati personali, provvedimento n. 755 of 2 November 2024; Tribunale di Roma, sentenza n. 4153/2026 (published 18 March 2026)",
+   "date": "2024-11-02",
+   "jurisdiction": "IT",
+   "main_source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": "yes",
+   "verdict": {
+    "title": "ok",
+    "date": "ok",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "evaluations",
+   "record_id": "EV-67BCC701",
+   "title": "San Francisco Police Department (SFPD) — Axon study \"Comparing quality between Officer-only and Draft One report narratives\" (Draft One)",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://data.sf.gov/d/9tj4-z32q#POL-Axon",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "evaluations",
+   "record_id": "EV-FB753274",
+   "title": "Immigration, Refugees and Citizenship Canada — Peer Review for Integrity Trends Analysis Tool (ITAT) - English (Algorithmic Impact Assessment – Integrity trends analysis tool)",
+   "date": null,
+   "jurisdiction": "CA",
+   "main_source": "https://open.canada.ca/data/en/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "impact-assessments",
+   "record_id": "IA-0933F055",
+   "title": "Small Business Administration — OCIO: Office of the Chief Information Officer — Algorithmic or AI impact assessment: Developer Code Assistant AI (inventory row SBA-33, vendor Amazon Web Services)",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=SBA-33",
+   "http": 403,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row SBA-33 confirmed in the inventory file (\"AI impact assessment completed: Yes\"). Same remark on the github.com address."
+   }
+  },
+  {
+   "database": "impact-assessments",
+   "record_id": "IA-2B26D49B",
+   "title": "State of Connecticut — OEC — Algorithmic or AI impact assessment: Canva AI",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://data.ct.gov/d/8kut-uzcx#h5095dfc05e0b",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row confirmed through the Connecticut portal's data service."
+   }
+  },
+  {
+   "database": "impact-assessments",
+   "record_id": "IA-B46DF2B1",
+   "title": "Social Security Administration — Chief Information Officer, Analytics and Improvements — Algorithmic or AI impact assessment: Continuing Disability Review Model",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=h4520d68d6c02",
+   "http": 403,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row confirmed by name in the inventory file (the row has no id in the file)."
+   }
+  },
+  {
+   "database": "impact-assessments",
+   "record_id": "IA-EA4070E6",
+   "title": "Department of Homeland Security — ICE — Algorithmic or AI impact assessment: Facial Recognition for Locating Vulnerable Populations",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/main/Data/2025_individually_reported_AI_use_cases.csv#record=DHS-2457",
+   "http": 403,
+   "sources_resolving": "0/1",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": "Row DHS-2457 confirmed."
+   }
+  },
+  {
+   "database": "impact-assessments",
+   "record_id": "IA-EECAFAE7",
+   "title": "Stichting Bureau Informatiediensten Nederland — Data protection impact assessment (DPIA): Signaal Kostendelers",
+   "date": null,
+   "jurisdiction": "NL",
+   "main_source": "https://algoritmes.overheid.nl/nl/algoritme/43858196",
+   "http": 200,
+   "sources_resolving": "2/2",
+   "stored_quotations": 0,
+   "quotation_check_by_program": [],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "na",
+    "note": ""
+   }
+  },
+  {
+   "database": "standards-implementation",
+   "record_id": "ST-1CCD9B77",
+   "title": "ADM-DDS — NIST AI Risk Management Framework named in the algorithm register entry for Dscout AI (statement of the supplier, Dscout, as reported in the entry)",
+   "date": null,
+   "jurisdiction": "US",
+   "main_source": "https://data.sf.gov/d/9tj4-z32q#ADM-DDS-Dscout_AI",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "MISSING"
+   ],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "fail",
+    "note": "The stored quotation starts with the label \"Bias testing (Q11): \", which is not in the source; the sentence after it is word for word. Correction given."
+   }
+  },
+  {
+   "database": "standards-implementation",
+   "record_id": "ST-B95CE767",
+   "title": "Gemeente Noordwijk — WCAG named in the algorithm register entry for Leeshulp op gemeente websites",
+   "date": null,
+   "jurisdiction": "NL",
+   "main_source": "https://algoritmes.overheid.nl/nl/algoritme/29344954",
+   "http": 200,
+   "sources_resolving": "1/1",
+   "stored_quotations": 1,
+   "quotation_check_by_program": [
+    "exact"
+   ],
+   "date_found_in_source_by_program": null,
+   "verdict": {
+    "title": "ok",
+    "date": "na",
+    "jurisdiction": "ok",
+    "source_url": "ok",
+    "quotes": "ok",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -60,6 +60,9 @@ export function suggestBriefStatus(r: { kind: string; subtype?: string | null; s
   const nonBindingType = ['guidance', 'code_of_practice'].includes(r.subtype ?? '');
   if (!s) return { suggested: null, ambiguous: ['legal', 'agreement', 'policy'].includes(r.kind), reasons: ['No status is recorded'] };
   if (['repealed', 'superseded', 'withdrawn', 'expired'].includes(s)) return { suggested: s as BriefStatus, ambiguous: false, reasons: [] };
+  // Never law (statuses added 1 Dec 2026, lead decision D7): the brief's own list has no such status, so nothing is decided
+  // here — "withdrawn" is offered as the nearest and a person records the mapping.
+  if (['vetoed', 'rejected', 'lapsed'].includes(s)) return { suggested: 'withdrawn', ambiguous: true, reasons: [`Recorded "${s}": the brief has no status for a bill that was vetoed, rejected or lapsed`] };
   if (r.kind === 'legal') {
     if (r.subtype === 'standard') return { suggested: 'standard', ambiguous: false, reasons: [] };
     if (nonBindingType) return { suggested: 'guidance', ambiguous: false, reasons: [] };

@@ -54,7 +54,7 @@ const DS = [
   ['bias-registry', 2, 'aipolicy Bias Registry', 'registry_aggregate', 'in_development', true, { reports_in_public_statistics: null }, 'continuous', '/methodology/'],
   ['law-and-standards', 3, 'Global AI Law & Standards Database', 'database', 'in_development', true, { records: 366, jurisdictions: 115, institutions: 149 }, 'monthly', '/intelligence-hub/methodology/'],
   ['algorithm-register', 4, 'Global Algorithm Register', 'database', 'in_development', true, { systems: 9821, jurisdictions: 48, sources_listed: 77, sources_ingested: 36 }, 'monthly', '/intelligence-hub/algorithm-register/methodology/'],
-  ['news', null, 'AI Policy News', 'publication', 'in_development', false, { articles: 0 }, 'daily', null],
+  ['news', null, 'aipolicy News', 'publication', 'in_development', false, { articles: 0 }, 'daily', null],
   ['weekly', null, 'aipolicy Monthly', 'publication', 'in_development', false, { editions: 0 }, 'weekly', null],
   ['impact-assessments', 5, 'AI Impact Assessment Registry', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['evaluations', 7, 'AI System Evaluation & Audit Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],

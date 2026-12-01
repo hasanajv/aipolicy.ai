@@ -1,0 +1,469 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "socioeconomic-indicators",
+  "title": "AI Socioeconomic Indicators",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../socioeconomic-indicators.md",
+  "description": "DRAFT — wording for the owner's approval. Official statistics on AI adoption, stored as the producer publishes them (values, unit, flags, release date, licence) and shown as charts per country. Shown on the AI Socioeconomic Impact Observatory page; not a database of its own.",
+  "coverage": "DRAFT — Series of free official statistics with open licences, read from the producers' own APIs.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "series",
+  "id_pattern": "^SX-[0-9A-F]{8,12}$",
+  "api": "/v1/socioeconomic-indicators",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "sei_series",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Socioeconomic Indicators, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (indicator — country)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "producer",
+        "title": "Producer",
+        "type": "string",
+        "description": "(schema note: e.g. Eurostat)",
+        "constraints": {
+          "required": true,
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "dataset_code",
+        "title": "Producer's dataset code",
+        "type": "string",
+        "description": "(schema note: the producer's dataset code (isoc_eb_ai))",
+        "constraints": {
+          "required": true,
+          "maxLength": 80
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "series_key",
+        "title": "Series (dataset and dimension codes)",
+        "type": "string",
+        "description": "(schema note: dataset + dimension codes (stable across releases))",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "indicator_label",
+        "title": "Indicator (as the producer labels it)",
+        "type": "string",
+        "description": "(schema note: as the producer labels it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "unit",
+        "title": "Unit (as the producer labels it)",
+        "type": "string",
+        "description": "(schema note: as the producer labels it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "geo_code",
+        "title": "Geography code",
+        "type": "string",
+        "description": "(schema note: the producer's geography code)",
+        "constraints": {
+          "required": true,
+          "maxLength": 40
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "geo_label",
+        "title": "Geography (as the producer labels it)",
+        "type": "string",
+        "description": "(schema note: as the producer labels it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "periods",
+        "title": "Periods",
+        "type": "array",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sei_series",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "obs_values",
+        "title": "Values (as published)",
+        "type": "array",
+        "description": "(schema note: as published, one per period)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sei_series",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "obs_flags",
+        "title": "Flags (as published: period and the producer's flag, e.g. 2023:b)",
+        "type": "array",
+        "description": "(schema note: the producer's flags as \"<period>:<flag>\" (e.g. \"2023:b\"), only for flagged periods)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sei_series",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "release_date",
+        "title": "Release (the producer's update date)",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Read from (API address)",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the API address the values were read from)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "table_url",
+        "title": "The producer's table",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the producer's own table page)",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "licence_stated",
+        "title": "Licence",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sei_series",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "research_record",
+      "label": "Research Publications record",
+      "definition": null
+    },
+    {
+      "code": "bibliographic_index",
+      "label": "Bibliographic index (OpenAlex)",
+      "definition": null
+    },
+    {
+      "code": "statistical_api",
+      "label": "Official statistical API",
+      "definition": null
+    },
+    {
+      "code": "official_table",
+      "label": "Official statistical table",
+      "definition": null
+    },
+    {
+      "code": "survey_report",
+      "label": "Survey report or topline",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "statistical_api",
+    "official_table"
+  ],
+  "event_types": [],
+  "status_field": "release_date",
+  "methodology_rules": [
+    {
+      "id": "published",
+      "text": "DRAFT — Values, units, flags and labels are the producer's own, read from its official API; nothing is estimated, filled, adjusted or combined."
+    },
+    {
+      "id": "release",
+      "text": "DRAFT — Each release of the producer is a new item; the page shows, per series, the latest release a person approved."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Definitions, coverage and breaks in series are the producer's: read its metadata through the link."
+  ],
+  "inclusion": {
+    "keywords": [
+      "artificial intelligence",
+      "enterprises",
+      "generative AI"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "indicators",
+        "label": "Official indicators",
+        "scope": "The latest approved release of each series of AI Socioeconomic Indicators (Eurostat isoc_eb_ai and isoc_ai_iaiu).",
+        "scope_sql": "NOT EXISTS (SELECT 1 FROM sei_series t2 JOIN obs_records o2 ON o2.id = t2.id WHERE t2.series_key = t.series_key AND t2.release_date > t.release_date\n  AND (o2.state = 'published' OR (o.state <> 'published' AND o2.state IN ('candidate','in_review'))))",
+        "criteria": [
+          "DRAFT — Free official statistics with an open licence, read from the producer's own API: Eurostat's enterprises using AI (10 or more persons employed) and individuals using generative AI tools, in total and for work.",
+          "DRAFT — Every geography Eurostat publishes for these series, except the euro-area aggregates (the EU-27 aggregate is kept). A series with no published value is left out."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "aligned",
+      "kind": "blocking",
+      "text": [
+        "One published value per period"
+      ]
+    },
+    {
+      "id": "as_published",
+      "kind": "warning",
+      "text": [
+        "Values are the producer's strings, unchanged (a missing value stays as the producer marks it). Compare one value with the producer's table before publishing."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "sei_aligned",
+      "check": "CHECK ((cardinality(periods) = cardinality(obs_values)))"
+    },
+    {
+      "name": "sei_flags_form",
+      "check": "CHECK ((array_to_string(obs_flags, '|'::text) ~ '^([^:|]+:[^|]+(\\|[^:|]+:[^|]+)*)?$'::text))"
+    },
+    {
+      "name": "sei_series_release_date_check",
+      "check": "CHECK (((release_date IS NULL) OR (release_date ~ '^\\d{4}-\\d{2}-\\d{2}'::text)))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => (r.release_date ? { date_key: String(r.release_date).slice(0, 10) } : {})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "socioeconomic_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 400,
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "indicators",
+        "path": "monthly_collector",
+        "sources": [
+          "eu-eurostat-isoc-eb-ai"
+        ],
+        "load": {
+          "items": "none most months; about 107 series once a year when Eurostat publishes a new release (June), approved as a batch",
+          "minutes": 30
+        },
+        "onBreak": "If Eurostat's API fails or changes, the run records the error and the admin's source health shows it; the page keeps the last approved release and states its release date.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Indicators → Records). New series are added to EUROSTAT_SERIES in socioeconomic/curated.ts."
+      }
+    ]
+  }
+}

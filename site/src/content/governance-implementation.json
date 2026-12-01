@@ -98,10 +98,10 @@
   },
   "use": {
     "useTitle": "Use the data",
-    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
     "codebookNote": "Every indicator with its status: drafts are marked as drafts awaiting a researcher's approval. The codebook is aipolicy's own work (CC BY 4.0).",
     "observationsTitle": "Confirmed observations",
-    "observationsNote": "Only values a person has confirmed, for indicators a researcher has approved: one row per indicator, jurisdiction and period, with its source. There is no total, score or index.",
+    "observationsNote": "Only confirmed values, for approved indicators: one row per indicator, jurisdiction and period, with its source. The first collection was confirmed on 24 November 2026 by the owner's decision after an independent source check; later values are confirmed one by one by a person. There is no total, score or index.",
     "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
     "formats": {
       "csv": "Download as CSV",

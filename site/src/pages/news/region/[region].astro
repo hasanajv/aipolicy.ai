@@ -3,15 +3,15 @@
 import NewsLayout from '../../../layouts/NewsLayout.astro';
 import NewsList from '../../../components/news/NewsList.jsx';
 import U from '../../../content/news/ui.json';
-import { buildFetch } from '../../../lib/news.js';
+import { newsFetch } from '../../../lib/news-design-preview.js';   // samples only in a design-preview build (never production)
 
 export function getStaticPaths() {
   return Object.entries(U.regions).map(([slug, name]) => ({ params: { region: slug }, props: { slug, name } }));
 }
 const { slug, name } = Astro.props;
-const initial = await buildFetch(`/v1/news?region=${slug}&limit=20`);
+const initial = await newsFetch(`/v1/news?region=${slug}&limit=20`);
 ---
-<NewsLayout title={`${name} — ${U.name}`} description={slug === 'global' ? U.regionDescriptionGlobal : U.regionDescription.replace('{name}', name)} compact>
+<NewsLayout title={`${name} — ${U.name}`} description={slug === 'global' ? U.regionDescriptionGlobal : U.regionDescription.replace('{name}', name)} compact noindex={!!initial?.designPreview}>
   <div class="np-wrap">
     <header class="np-pagehead">
       <p class="np-kicker">{U.regionsTitle}</p>

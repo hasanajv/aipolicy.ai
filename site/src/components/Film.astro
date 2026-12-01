@@ -1,0 +1,104 @@
+---
+// The film slot: "Watch: aipolicy in 2 minutes" (owner decision 1 Dec 2026, "Intro film"). One component for Home,
+// About and Press:   <Film />   (inside a Preact page: <Film slot="film" />)
+//
+// - Rendered only when the film file is in site/public/video/ at build time; until then NOTHING is rendered (no
+//   poster, no promise to watch). File names: content/home-design.json `film.files`.
+// - Lazy: the page requests no film data before the reader presses Watch. The video element has preload="none" and no
+//   sources; the script adds them on the press. Small screens (≤ 760 px), data-saver and slow connections get the
+//   720p file; others get WebM first, then the 1080p MP4.
+// - It never plays by itself. It starts with sound because the press is the reader's own action; if the browser
+//   refuses, the player's controls are there. Captions are on by default. Closing the dialog stops the film and
+//   returns focus to the button.
+// - The "short version" switch appears only once the 60-second cut is in public/video/.
+// - Without JavaScript the button is a plain link to the film file.
+// The app build does not show it (the app keeps its own minimal home).
+import fs from 'node:fs';
+import path from 'node:path';
+import H from '../content/home-design.json';
+import { isApp } from '../lib/app-mode.js';
+import '../styles/ds.css';
+import '../styles/film.css';
+
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const F = H.film, f = F.files;
+// the build runs from site/ (like scripts/*.mjs); import.meta.url points into the build output here
+const has = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
+const available = !isApp && has(f.mp4);
+const small = has(f.mp4Small) ? f.mp4Small : f.mp4;
+const full = { mp4: f.mp4, small, webm: has(f.webm) ? f.webm : null, vtt: has(f.captions) ? f.captions : null };
+const short = has(f.shortMp4) ? { mp4: f.shortMp4, small: f.shortMp4, webm: null, vtt: has(f.shortCaptions) ? f.shortCaptions : null } : null;
+const poster = has(f.poster) ? f.poster : null;
+---
+{available && (
+  <Fragment>
+  <a class:list={['hm-film', cls]} href={small} data-film-open aria-haspopup="dialog" aria-controls="hm-film">
+    <span class="hm-film__poster">
+      {poster ? <img src={poster} alt="" width="160" height="90" loading="lazy" decoding="async" /> : (
+        <svg viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="#161A22" /><path d="M0 70h160M20 70V38h70v32M90 50h34v20M20 54h70M38 38v-10h34v10" fill="none" stroke="#F6F3EC" stroke-opacity=".5" stroke-width="1" /><rect x="128" y="24" width="5" height="50" fill="#E8785A" opacity=".8" /></svg>
+      )}
+      <span class="hm-film__play" aria-hidden="true"></span>
+    </span>
+    <span class="hm-film__t"><b>{F.label}</b><small>{F.meta}</small></span>
+  </a>
+  <dialog class="hm-filmd" id="hm-film" aria-labelledby="hm-film-h">
+    <div class="hm-filmd__in">
+      <div class="hm-filmd__top"><h2 id="hm-film-h">{F.title}</h2><button class="hm-filmd__x" type="button" data-film-close aria-label={F.close}>×</button></div>
+      <video class="hm-filmd__v" controls playsinline preload="none" data-film data-poster={poster} data-full={JSON.stringify(full)} data-short={short ? JSON.stringify(short) : undefined} data-captions-label={F.captionsLabel}>
+        <p>{F.fallback} <a href={f.mp4}>{F.open}</a></p>
+      </video>
+      {short && (
+        <div class="hm-filmd__cuts" role="group" aria-label={F.title}>
+          <button class="ds-tb" type="button" data-film-cut="full" aria-pressed="true">{F.full}</button>
+          <button class="ds-tb" type="button" data-film-cut="short" aria-pressed="false">{F.short}</button>
+        </div>
+      )}
+    </div>
+  </dialog>
+  </Fragment>
+)}
+
+<script>
+  const d = document.getElementById('hm-film') as HTMLDialogElement | null;
+  const v = d?.querySelector('video[data-film]') as HTMLVideoElement | null;
+  if (d && v && typeof d.showModal === 'function') {
+    // the 720p file for small screens, data-saver and slow connections
+    const light = () => {
+      const c = (navigator as any).connection;
+      return matchMedia('(max-width: 760px)').matches || !!c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType || '');
+    };
+    const load = (cut: string) => {
+      const f = JSON.parse((cut === 'short' ? v.dataset.short : v.dataset.full) || 'null');
+      if (!f) return;
+      v.pause();
+      v.querySelectorAll('source, track').forEach((n) => n.remove());
+      const add = (tag: string, attrs: Record<string, string>) => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, val)); v.append(n); };
+      if (light()) add('source', { src: f.small, type: 'video/mp4' });
+      else { if (f.webm) add('source', { src: f.webm, type: 'video/webm' }); add('source', { src: f.mp4, type: 'video/mp4' }); }
+      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt, default: '' });
+      if (v.dataset.poster) v.poster = v.dataset.poster;
+      v.load();
+      // captions on by default
+      const on = () => { for (const t of Array.from(v.textTracks)) if (t.kind === 'captions') t.mode = 'showing'; };
+      on(); v.addEventListener('loadedmetadata', on, { once: true });
+      d.querySelectorAll('[data-film-cut]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filmCut === cut)));
+    };
+    let opener: HTMLElement | null = null;
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      const a = t.closest('[data-film-open]') as HTMLElement | null;
+      if (a && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey) {
+        e.preventDefault(); opener = a;
+        if (!v.querySelector('source')) load('full');
+        d.showModal();
+        v.play().catch(() => {});
+        return;
+      }
+      const cut = t.closest('[data-film-cut]') as HTMLElement | null;
+      if (cut) { load(cut.dataset.filmCut || 'full'); v.play().catch(() => {}); return; }
+      if (t.closest('[data-film-close]') || t === d) d.close();
+    });
+    d.addEventListener('close', () => { v.pause(); opener?.focus(); });
+  }
+</script>

@@ -1,5 +1,5 @@
 // Bulk downloads of the AI Governance Implementation Observatory (migration 146; docs/GOVERNANCE-IMPLEMENTATION.md §7):
-// served by routes/governance.ts behind the shared reader-account gate (account/downloads.ts: requireReader, ticket,
+// served by routes/governance.ts behind the shared download middleware (account/downloads.ts: openDownload, open without an account since 1 Dec 2026,
 // reader_downloads). Two tables, each as CSV, Excel and JSON:
 //
 //   codebook      every indicator of the public codebook (withdrawn entries excluded, as in GET /indicators), with its

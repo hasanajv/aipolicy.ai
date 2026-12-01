@@ -25,7 +25,7 @@ const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOStrin
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 const MANUAL_NOTE = 'Started by hand where the work is done (the study page in the Research Lab).';
-const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'AI Policy News', weekly: 'aipolicy Monthly' };
+const DATASET_LABEL: Record<string, string> = { 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', news: 'aipolicy News', weekly: 'aipolicy Monthly' };
 
 /** Links from a run into the admin pages of what it touched (where the run table records it). */
 async function runLinks(db: Deps['db'], run: RunRow): Promise<{ label: string; href: string }[]> {

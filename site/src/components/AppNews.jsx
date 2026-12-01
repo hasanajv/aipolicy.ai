@@ -1,6 +1,8 @@
 // App "AI News" tab: AIPolicy News built for the phone. Top (lead, top stories, Daily Briefing), Latest (with a
 // country filter), Sections, Saved (on this device, readable offline) and Search, plus notification opt-in.
-// Same API and the same article page as the website.
+// Same API and the same article page as the website. At the top, the shared News & Publications switch (owner request
+// of 1 Dec 2026: the same two tabs as the website's masthead); while no article is published, Top shows the approved
+// daily top AI stories (no AI; NewsDigest.jsx) instead of the empty state.
 import { useEffect, useState } from 'preact/hooks';
 import N from '../content/newsroom.json';
 import U from '../content/news/ui.json';
@@ -9,7 +11,8 @@ import { Card, Empty, Failed } from './news/parts.jsx';
 import NewsBookmarks from './news/NewsBookmarks.jsx';
 import NewsPush from './news/NewsPush.jsx';
 import NewsSignup from './news/NewsSignup.jsx';
-import F from '../content/arms/five-arms.json';
+import NpSwitch from './news/NpSwitch.jsx';
+import { DigestFeed } from './news/NewsDigest.jsx';
 import '../styles/app-home.css';
 import '../styles/news.css';
 
@@ -45,6 +48,7 @@ export default function AppNews({ title }) {
   return (
     <div class="ah an">
       <section class="ah-hero an-hero">
+        <NpSwitch current="news" app />
         <p class="an-masthead">{U.name}</p>
         <h1 class="visually-hidden">{title}</h1>
         {X.launched && tab === 'top' && <a class="ax-card" href={X.href}>
@@ -60,7 +64,7 @@ export default function AppNews({ title }) {
       </nav>
 
       <div class="an-body">
-        {tab === 'top' && (!apiEnabled ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <Empty /> : <>
+        {tab === 'top' && (!apiEnabled ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <DigestFeed /> : <>
           {front.breaking?.filter((b) => b.id !== front.lead?.id).length > 0 && <section class="np-breaking an-breaking" aria-label={U.breaking}><span class="np-breaking__label">{U.breaking}</span><ul>{front.breaking.filter((b) => b.id !== front.lead?.id).map((b) => <li><a href={articleHref(b.slug)}>{b.headline}</a></li>)}</ul></section>}
           <Card item={front.lead} variant="lead" eager />
           <div class="an-stack">{front.top.map((t, i) => <Card item={t} variant={i === 0 ? 'feature' : 'row'} />)}</div>
@@ -75,12 +79,9 @@ export default function AppNews({ title }) {
           <div class="an-stack">{front.latest.map((l) => <Card item={l} variant="row" />)}</div>
           <NewsPush />
         </>)}
-        {/* aipolicy Monthly and arm 5 in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the
-            website) and the way to News & Publications (Monthly archive, reports and briefs). Approved labels only. */}
-        {tab === 'top' && <>
-          <NewsSignup compact />
-          <p class="an-pubs"><a href={F.arms[4].href}>{F.arms[4].name} <span aria-hidden="true">→</span></a></p>
-        </>}
+        {/* aipolicy monthly in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the website).
+            The way to the Publications page is the switch at the top (owner request of 1 Dec 2026). */}
+        {tab === 'top' && <NewsSignup compact />}
 
         {tab === 'latest' && <>
           <label class="an-filter">{U.app.countryFilter}

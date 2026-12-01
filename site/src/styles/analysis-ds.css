@@ -1,0 +1,90 @@
+/* Research & Analysis in the drawing language (design pass, part 4, 1 Dec 2026). Page-level: tokens and every `ds-`
+   class come from ds.css, which is not changed. Loaded by AnalysisShell.astro and pages/research.astro after
+   analysis.css. Classes: `an-fig` (a result as a figure frame), `an-flow` (how the tools read the record), `an-laws`
+   (the link to the AI Law Provision Matrix), `an-mp` (the method page), `an-methodlayer`. */
+@import './ds.css';
+
+.an-plain { margin: 22px 0 26px; }
+.an-wrap .an-plain { margin: 0 0 22px; }
+
+/* ---------- label floor: 12 px, 13 px on phones (var(--ds-label)) ---------- */
+.an-wrap .an-prov, .an-wrap .an-hist__axis, .an-wrap .an-small, .an-wrap .an-field > span, .an-wrap .an-tag, .an-wrap .an-c__meta, .an-wrap .an-c__note,
+.an-wrap .an-tl__date, .an-wrap .an-tl__meta, .an-wrap .an-tl__j, .an-wrap .an-muted, .an-wrap .an-rule summary, .an-wrap .an-rule p, .an-wrap .an-c__more, .an-wrap .an-cmp__sec th,
+.an-wrap .an-tip, .an-wrap .an-chip, .an-wrap .an-c__none, .an-wrap .an-tl__h, .an-wrap .an-empty, .an-wrap .an-check, .an-wrap .an-count, .an-wrap .an-linkbtn, .an-wrap .an-pager, .an-wrap .an-btn--sm, .an-wrap .an-topics a, .an-wrap .an-hist__col[data-tip]::after { font-size: max(var(--ds-label), 12.5px); }
+.an-wrap .an-prov, .an-wrap .an-hist__axis, .an-wrap .an-tl__date { font-family: var(--ds-mono); }
+.an-wrap .an-axis { font: 500 12px var(--ds-mono); fill: var(--muted); }
+@media (max-width: 760px) { .an-wrap .an-axis { font-size: 13px; } }
+
+/* ---------- a result as a figure frame ---------- */
+.an-fig { min-width: 0; }
+.an-fig.ds-figure { margin: 0 0 14px; }
+.an-fig .ds-figure__title { text-wrap: balance; }
+.an-fig .an-chart { margin: 4px 0 2px; }
+.an-fig .an-empty { margin: 0 0 8px; }
+.an-fig__k { font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.an-fig .ds-method dd { overflow-wrap: anywhere; }
+.an-fig .ds-method .an-prov { margin: 0; }
+.an-fig__after { margin-top: 4px; }
+.an-multiples { grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); align-items: start; }
+.an-multiples > .an-fig.ds-figure { margin: 0; background: var(--sheet); }
+.an-multiples > * { min-width: 0; }
+.an-fig--cmp { padding-bottom: 12px; }
+.an-fig--cmp .an-cmp-wrap { margin: 0; }
+.an-fig--cmp .an-topics { margin-top: 0; }
+.an-fig.an-hist { border: 1px solid var(--rule); border-top: 2px solid var(--ink); background: var(--sheet); padding: 20px 22px 16px; }
+.an-fig.an-hist .an-hist__plot { margin-top: 4px; }
+.an-sigchart svg { display: block; width: 100%; height: auto; }
+.an-wrap .an-hist__bar, .an-wrap .an-hist__col:hover .an-hist__bar { background: var(--c1); }
+.an-wrap .an-hist__col:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+@media (max-width: 760px) { .an-fig.an-hist { padding: 16px 14px 12px; } }
+
+/* ---------- how the tools read the record (arm page) ---------- */
+.an-flow { margin: 0 0 16px; padding: 18px 22px 12px; }
+.an-flow figcaption .ds-key { margin-bottom: 4px; }
+.an-flow__h { font: 700 18px/1.25 Sora, sans-serif; letter-spacing: -.01em; margin: 0 0 14px; color: var(--ink); }
+.an-flow__steps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.an-flow__steps li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-content: start; padding: 0 22px 8px 0; }
+.an-flow__steps li + li { padding-left: 22px; }
+.an-flow__steps li + li::before { content: ""; position: absolute; left: -12px; top: 11px; width: 22px; border-top: 1.5px solid var(--ink); }
+.an-flow__steps li + li::after { content: ""; position: absolute; left: 4px; top: 7px; width: 7px; height: 7px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); transform: rotate(45deg); }
+.an-flow__steps b { font: 700 15px/1.6 Sora, sans-serif; color: var(--ink); }
+.an-flow__steps li > span:last-child { grid-column: 2; font-size: 14px; line-height: 1.5; color: var(--body); }
+@media (max-width: 900px) {
+  .an-flow__steps { grid-template-columns: 1fr; gap: 12px; }
+  .an-flow__steps li, .an-flow__steps li + li { padding: 0; }
+  .an-flow__steps li + li::before, .an-flow__steps li + li::after { display: none; }
+  .an-flow { padding: 16px 14px 10px; }
+}
+.an-toolcard__st { margin: 0; }
+.arm-card .an-toolcard__st + .arm-card__name { margin-top: -2px; }
+.arm-cards[data-tools] .arm-card__foot { font-size: 13px; }
+
+/* ---------- compare laws: the link to the matrix ---------- */
+.an-laws { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 28px; align-items: center; margin: 16px 0 0; padding: 16px 20px; background: var(--sheet); border: 1.5px solid var(--ink); border-left: 4px solid var(--red); color: var(--ink); text-decoration: none; }
+.an-wrap .an-laws { margin: 0 0 16px; }
+.an-laws__k { margin: 0 0 2px; grid-column: 1; }
+.an-laws__t { grid-column: 1; font: 700 19px/1.25 Sora, sans-serif; letter-spacing: -.01em; }
+.an-laws__p { grid-column: 1; font-size: 14.5px; line-height: 1.55; color: var(--body); max-width: 760px; }
+.an-laws__go { grid-column: 2; grid-row: 1 / span 3; font: 700 14.5px Sora, sans-serif; background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 2px; white-space: nowrap; }
+.an-laws:hover .an-laws__go { background: var(--red); }
+.an-laws:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (max-width: 760px) { .an-laws { grid-template-columns: 1fr; padding: 14px; } .an-laws__go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; white-space: normal; } }
+
+/* ---------- the method, one layer down ---------- */
+.an-methodlayer { margin-top: 48px; }
+.an-methodlayer__dim { margin: 0 0 -24px; }
+.an-methodlayer .mt { margin-top: 32px; border-top: 0; }
+
+/* ---------- the method page ---------- */
+.an-mp__bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+.an-mp__bar .ds-titleblock { min-width: 260px; }
+.an-mp__read { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 16px 0; margin: 4px 0 8px; }
+.an-mp__read .ds-read__head h2 { font-size: 22px; margin: 0; letter-spacing: -.02em; line-height: 1.15; }
+.an-mp__read .ds-read__body a { color: var(--ink); text-underline-offset: 3px; }
+html:not(.ds-js) .an-mp__read .ds-layer + .ds-layer { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.an-mp__rules { list-style: none; margin: 0; padding: 6px 22px; }
+.an-mp__rule { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 0; }
+.an-mp__rule + .an-mp__rule { border-top: 1px solid var(--grid); }
+.an-mp__rule .an-h { font-size: 17px; }
+.an-mp__rule .an-note { max-width: 860px; font-size: 15px; }
+@media (max-width: 760px) { .an-mp__rules { padding: 2px 14px; } .an-mp__bar .ds-titleblock { min-width: 0; width: 100%; max-width: none; } }

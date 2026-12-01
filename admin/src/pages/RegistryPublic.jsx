@@ -79,7 +79,8 @@ export default function RegistryPublic() {
         <h2 class="nr-h">Rules that protect reporters</h2>
         <ul class="rules">
           <li><Icon name="check" size={15} /> Only reports whose author ticked “publish an anonymised, aggregated summary” are counted: <strong>{s.reportsConsented}</strong> of {s.reportsTotal}.</li>
-          <li><Icon name="check" size={15} /> Declined reports, duplicates and reports coded “not credible” are left out.</li>
+          <li><Icon name="check" size={15} /> A report is counted only after a reviewer has coded it: <strong>{s.inPublicStatistics ?? s.total}</strong> in the public statistics, <strong>{s.receivedNotYetCoded ?? 0}</strong> received and not yet coded.</li>
+          <li><Icon name="check" size={15} /> Declined reports, duplicates and reports coded “not credible” are left out. A report a reviewer coded “unverified” is counted.</li>
           <li><Icon name="check" size={15} /> Any count below {s.cellMin} is hidden (“fewer than {s.cellMin}”), so no small group can be singled out.</li>
           <li><Icon name="check" size={15} /> Only coded answers are used. Stories, organisation names and links are never read for the public figures.</li>
         </ul>

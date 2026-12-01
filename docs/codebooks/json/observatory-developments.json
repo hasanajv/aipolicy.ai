@@ -1,0 +1,687 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "observatory-developments",
+  "title": "Field Developments",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-developments.md",
+  "description": "DRAFT — wording for the owner's approval. Dated developments in the fields the six observatories follow (compute and infrastructure announcements, conferences, frameworks, strategies …), each with the source that reports it and the source's own words. Shown on the observatory pages; not a database of its own.",
+  "coverage": "DRAFT — Developments found through the observatories' registered sources by written rules. Not a complete record of a field.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "development",
+  "id_pattern": "^OD-[0-9A-F]{8,12}$",
+  "api": "/v1/observatory-developments",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "obd_developments",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Field Developments, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (our neutral words)",
+        "type": "string",
+        "description": "What happened, neutrally, e.g. \"NVIDIA — compute and infrastructure announcement (2026-11-18)\". Never a ranking or praise; the source's words go in the quote.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary (our words, optional)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the event date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "observatory",
+        "title": "Observatory",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "frontier-ai",
+            "ai-safety",
+            "ai-risk",
+            "ai-geopolitics",
+            "ai-socioeconomic",
+            "ai-research"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "frontier-ai",
+              "label": "Frontier AI & Models",
+              "definition": null
+            },
+            {
+              "code": "ai-safety",
+              "label": "AI Safety & Alignment",
+              "definition": null
+            },
+            {
+              "code": "ai-risk",
+              "label": "AI Risk Intelligence",
+              "definition": null
+            },
+            {
+              "code": "ai-geopolitics",
+              "label": "AI Geopolitics & Strategy",
+              "definition": null
+            },
+            {
+              "code": "ai-socioeconomic",
+              "label": "AI Socioeconomic Impact",
+              "definition": null
+            },
+            {
+              "code": "ai-research",
+              "label": "AI Research Intelligence",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "kind",
+        "title": "Kind of development",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "model_release",
+            "compute_infrastructure",
+            "research_milestone",
+            "conference",
+            "framework_or_policy",
+            "evaluation",
+            "strategy_or_investment",
+            "incident",
+            "statistic",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "model_release",
+              "label": "Model release",
+              "definition": "A developer announces or publishes an AI model or a new version of one."
+            },
+            {
+              "code": "compute_infrastructure",
+              "label": "Compute & infrastructure",
+              "definition": "An announcement about chips, accelerators, data centres, supercomputers, compute capacity or the energy for them."
+            },
+            {
+              "code": "research_milestone",
+              "label": "Research milestone",
+              "definition": "A publication or result its authors present as a new method or finding (as they state it)."
+            },
+            {
+              "code": "conference",
+              "label": "Conference",
+              "definition": "A scheduled scientific or policy conference, with the dates and place its organiser states."
+            },
+            {
+              "code": "framework_or_policy",
+              "label": "Framework or policy",
+              "definition": "A safety framework, policy, guideline or commitment published by a developer or a public body."
+            },
+            {
+              "code": "evaluation",
+              "label": "Evaluation",
+              "definition": "A published evaluation or test of an AI system (by its developer or a third party)."
+            },
+            {
+              "code": "strategy_or_investment",
+              "label": "Strategy or investment",
+              "definition": "A national strategy, a public programme or a stated investment."
+            },
+            {
+              "code": "incident",
+              "label": "Incident",
+              "definition": "A reported harm or failure involving an AI system (as its source reports it)."
+            },
+            {
+              "code": "statistic",
+              "label": "Statistic",
+              "definition": "A new official statistic or survey result."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "actors",
+        "title": "Actors (as the source names them)",
+        "type": "array",
+        "description": "(schema note: as the source names them)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "obd_developments",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "actor_entity_id",
+        "title": "Main actor (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `actor`, entity types CO, ORG, RINST, INST, IO, GOV, AUTH); the name as the source gives it is in `actors`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "actor",
+            "types": [
+              "CO",
+              "ORG",
+              "RINST",
+              "INST",
+              "IO",
+              "GOV",
+              "AUTH"
+            ],
+            "nameField": "actors"
+          }
+        }
+      },
+      {
+        "name": "event_date",
+        "title": "Date of the event",
+        "type": "string",
+        "format": "partial-date",
+        "description": "YYYY, YYYY-MM or YYYY-MM-DD, as the source gives it (for an announcement: the date of the post).",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "end_date",
+        "title": "End date (a conference)",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "location",
+        "title": "Place (as stated)",
+        "type": "string",
+        "description": "(schema note: a conference's city as its organiser states it)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "source_publisher",
+        "title": "Publisher of the source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_quote",
+        "title": "The source's own words",
+        "type": "string",
+        "description": "Exactly as the source writes it: a title, a sentence, a dates line. Never rewritten. (schema note: the source's own words (a title, a sentence, the dates line), never rewritten)",
+        "constraints": {
+          "required": true,
+          "maxLength": 1200
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "evidence_status",
+        "title": "Evidence status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "announced_by_actor",
+            "official_record",
+            "reported_by_third_party",
+            "scheduled_by_organiser"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "official_url",
+        "title": "Official page",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: a conference's or programme's official page)",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": "(schema note: internal: the written rule or list that created a candidate)",
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obd_developments",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "actor_announcement",
+      "label": "Announcement by the actor (newsroom, blog)",
+      "definition": null
+    },
+    {
+      "code": "official_page",
+      "label": "Official page of the organiser or body",
+      "definition": null
+    },
+    {
+      "code": "official_record",
+      "label": "Official record (register, gazette, decision)",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "research",
+      "label": "Research publication",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "actor_announcement",
+    "official_page",
+    "official_record"
+  ],
+  "event_types": [],
+  "status_field": "evidence_status",
+  "methodology_rules": [
+    {
+      "id": "quoted",
+      "text": "DRAFT — Every development carries the source that reports it and the source's own words, unchanged. Our title is neutral and never ranks."
+    },
+    {
+      "id": "evidence",
+      "text": "DRAFT — The evidence status says how the source knows: announced by the actor itself, an official record, reported by a third party, or scheduled by its organiser. An announcement is not independently verified."
+    },
+    {
+      "id": "rules",
+      "text": "DRAFT — Candidates are found by written rules over registered free sources (no AI); a person checks each one against its source before it is published."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Not a complete record of a field: it holds what the registered sources report and the written rules select."
+  ],
+  "inclusion": {
+    "keywords": [
+      "data center",
+      "datacenter",
+      "supercomputer",
+      "GPU",
+      "compute",
+      "infrastructure",
+      "conference"
+    ],
+    "trackers": [
+      {
+        "observatory": "frontier-ai",
+        "tracker": "compute",
+        "label": "Compute & infrastructure",
+        "scope": "Developments of the Frontier AI observatory of the kind \"compute & infrastructure\".",
+        "scope_sql": "t.observatory = 'frontier-ai' AND t.kind = 'compute_infrastructure'",
+        "criteria": [
+          "DRAFT — An announcement by the company itself, on its own newsroom, of chips, accelerators, data centres, supercomputers or compute capacity (the post's title matches the written compute rule; a person decides).",
+          "DRAFT — Not included: explainers, opinion pieces, letters, sustainability features and customer stories."
+        ]
+      },
+      {
+        "observatory": "ai-research",
+        "tracker": "conferences",
+        "label": "Conference calendar",
+        "scope": "Developments of the AI Research observatory of the kind \"conference\" (the curated list).",
+        "scope_sql": "t.observatory = 'ai-research' AND t.kind = 'conference'",
+        "criteria": [
+          "DRAFT — A curated list of major AI and AI-policy conferences (conferences.ts); a conference is listed when its official page states its dates."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "quote",
+      "kind": "blocking",
+      "text": [
+        "The development has its source address and the source's own words"
+      ]
+    },
+    {
+      "id": "date_form",
+      "kind": "blocking",
+      "text": [
+        "The date reads YYYY, YYYY-MM or YYYY-MM-DD, as the source gives it"
+      ]
+    },
+    {
+      "id": "kind_known",
+      "kind": "blocking",
+      "text": [
+        "The kind uses the codebook"
+      ]
+    },
+    {
+      "id": "quote_checked",
+      "kind": "warning",
+      "text": [
+        "Open the source and check that the quoted words are there, unchanged"
+      ]
+    },
+    {
+      "id": "announced",
+      "kind": "note",
+      "text": [
+        "Shown publicly as \"announced by the actor; not independently verified\"."
+      ]
+    },
+    {
+      "id": "conference_dates",
+      "kind": "note",
+      "text": [
+        "Dates and place as the organiser's official page states them; dates can change."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "obd_dates_ordered",
+      "check": "CHECK (((end_date IS NULL) OR (event_date IS NULL) OR (end_date >= event_date)))"
+    },
+    {
+      "name": "obd_developments_end_date_check",
+      "check": "CHECK (((end_date IS NULL) OR (end_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "obd_developments_event_date_check",
+      "check": "CHECK (((event_date IS NULL) OR (event_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "obd_developments_evidence_status_check",
+      "check": "CHECK ((evidence_status = ANY (ARRAY['announced_by_actor'::text, 'official_record'::text, 'reported_by_third_party'::text, 'scheduled_by_organiser'::text])))"
+    },
+    {
+      "name": "obd_developments_kind_check",
+      "check": "CHECK ((kind = ANY (ARRAY['model_release'::text, 'compute_infrastructure'::text, 'research_milestone'::text, 'conference'::text, 'framework_or_policy'::text, 'evaluation'::text, 'strategy_or_investment'::text, 'incident'::text, 'statistic'::text, 'other'::text])))"
+    },
+    {
+      "name": "obd_developments_observatory_check",
+      "check": "CHECK ((observatory = ANY (ARRAY['frontier-ai'::text, 'ai-safety'::text, 'ai-risk'::text, 'ai-geopolitics'::text, 'ai-socioeconomic'::text, 'ai-research'::text])))"
+    },
+    {
+      "name": "obd_quote_length",
+      "check": "CHECK (((source_quote IS NULL) OR ((length(btrim(source_quote)) >= 3) AND (length(btrim(source_quote)) <= 1200))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  return r.event_date ? { date_key: r.event_date } : {};\n}",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "observatory_developments_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": [
+      {
+        "observatory": "frontier-ai",
+        "tracker": "compute",
+        "path": "monthly_collector",
+        "sources": [
+          "nvidia",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "microsoft-ai",
+          "meta-ai",
+          "aws-ml",
+          "ibm",
+          "mistral",
+          "apple-ml"
+        ],
+        "load": {
+          "items": "about 5–15 candidates a month",
+          "minutes": 30
+        },
+        "onBreak": "A newsroom that fails is shown in the admin's source health; the page states the date of the last successful collection. A missed announcement is added by hand from the company's page.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (Compute & infrastructure)"
+      },
+      {
+        "observatory": "ai-research",
+        "tracker": "conferences",
+        "path": "collector_and_manual",
+        "sources": [
+          "int-observatory-conference-pages (each conference's official page)"
+        ],
+        "load": {
+          "items": "about 1–3 a month",
+          "minutes": 15
+        },
+        "onBreak": "When the dates line is no longer on the official page word for word, the collection notes it and a person updates the entry (conferences.ts); nothing is guessed.",
+        "maintainer": "AI Research reviewer — the curated list in the code (conferences.ts), approvals in the admin"
+      }
+    ]
+  }
+}

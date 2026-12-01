@@ -1,5 +1,5 @@
-// Free reader accounts (api/src/routes/account.ts): sign-in by e-mail link or WhatsApp code, saved items, follows,
-// and the download tickets for the databases' data files (see downloads.js).
+// Free reader accounts (api/src/routes/account.ts): sign-in by e-mail link or WhatsApp code, saved items and follows.
+// Data files download without an account (components/account/DownloadLink.jsx).
 // The session token lives in localStorage on this device and is sent as `Authorization: Bearer …`.
 // No cookies are used: the website, the API and the phone app are different origins.
 import { API_BASE, apiEnabled } from './api.js';
@@ -80,6 +80,28 @@ export function safeNext(v) {
     const u = new URL(v, base);
     return u.origin === base ? u.pathname + u.search + u.hash : '';
   } catch { return ''; }
+}
+/**
+ * "Sign in to follow …" (persona review 2, 1 Dec 2026): the sign-in address that comes back to `page` (path with its
+ * query) with the follow still pending, as ?follow=<ref>. The page completes the follow once the reader is signed in
+ * (pendingFollow) — the intent is no longer lost in the sign-in.
+ */
+export function followSignInHref(page, ref) {
+  const [path, query = ''] = String(page ?? '/').split('#')[0].split('?');
+  const q = new URLSearchParams(query); q.set('follow', String(ref));
+  const next = safeNext(`${path}?${q}`);
+  return next ? `/auth/?next=${encodeURIComponent(next)}` : '/auth/';
+}
+/** The follow carried through sign-in for this page (`search` = location.search), or '' when there is none or it is malformed. */
+export function pendingFollow(search) {
+  const v = new URLSearchParams(search ?? '').get('follow') ?? '';
+  return /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/.test(v) ? v : '';
+}
+/** The address without the pending follow (path, remaining query, fragment), for history.replaceState. */
+export function withoutPendingFollow(loc) {
+  const q = new URLSearchParams(loc.search ?? ''); q.delete('follow');
+  const s = q.toString();
+  return `${loc.pathname}${s ? `?${s}` : ''}${loc.hash ?? ''}`;
 }
 export async function signOut() { await accountFetch('/logout', { method: 'POST' }); setToken(''); }
 export async function deleteAccount() { const r = await accountFetch('/me', { method: 'DELETE' }); if (r.ok) setToken(''); return r.ok; }

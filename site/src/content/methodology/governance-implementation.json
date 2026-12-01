@@ -1,0 +1,363 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "governance-implementation",
+  "kind": "database",
+  "name": "AI Governance Implementation Database",
+  "title": "How the AI Governance Implementation Database is made, and how every figure is calculated",
+  "lede": "What an indicator and an observation are, when a value is recorded, how values are confirmed, and the exact rule behind every figure.",
+  "page": "/governance-implementation/",
+  "codebook": {
+    "page": "docs/codebooks/governance-implementation.md",
+    "data": "docs/codebooks/json/governance-implementation.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/governance-implementation.json",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The AI Governance Implementation Database holds indicators of how AI governance is put into practice in each jurisdiction. Each observation has its source.",
+        "One observation is one indicator, for one jurisdiction, for one year.",
+        "It is not a ranking, a score or an index. Each indicator stands on its own. The database refuses an indicator whose name or unit contains such words.",
+        "Jurisdictions in scope are not all covered. A jurisdiction without an observation has nothing collected yet."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/governance-implementation.json (home, codebook, indicator, jurisdiction, use; DRAFT). That text stays; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Indicators of how AI governance is implemented in each jurisdiction, each observation with its source. Not a ranking. A living database, updated monthly.",
+          "source": "ds_datasets"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An indicator is observed only after a researcher has approved its definition. No value of a draft indicator is ever public.",
+        "A value is recorded only with its source and the evidence its coding rules require.",
+        "A \"no\" is a value like any other: it needs an official source that states it. If a person searched and found nothing, the state is \"no evidence found\", never \"no\". If nothing was collected yet, the state is \"not collected\"."
+      ],
+      "details": [
+        {
+          "h": "Rules of the codebook file (verbatim code comment)",
+          "list": [
+            "Never a composite score, an index or a ranking: each indicator is observed on its own, per jurisdiction and period.",
+            "A \"no\" is a value like any other: it needs an official source that states it. Absence of evidence is the state \"no evidence found\" (with what was searched and when), never \"no\"; nothing collected yet is \"not collected\".",
+            "`derivation` names a written rule that PROPOSES a value from the platform's own published data exactly as the coding rules say; a person confirms each proposal. A derivation never proposes \"no\" or a missing-data state."
+          ],
+          "source": "api/src/modules/datasets/governance-implementation/codebook.ts; the written rules: derive.ts"
+        },
+        {
+          "h": "States of an observation",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "value",
+                "Value recorded",
+                "A value with its source and the evidence the coding rules require."
+              ],
+              [
+                "not_collected",
+                "Not collected",
+                "No observation has been recorded yet. This says nothing about the jurisdiction."
+              ],
+              [
+                "not_applicable",
+                "Not applicable",
+                "The indicator does not apply to this jurisdiction, for the reason recorded (for example, no national level of government of that kind)."
+              ],
+              [
+                "no_evidence_found",
+                "No evidence found",
+                "A person searched the sources named in the coding rules on the date recorded and found no evidence. This is not a \"no\"."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/governance-implementation (VALUE_STATUSES)"
+        },
+        {
+          "h": "Layers",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "de_jure",
+                "De jure",
+                "What law and binding official instruments provide (formal rules)."
+              ],
+              [
+                "institutional_capacity",
+                "Institutional capacity",
+                "Which bodies, mandates, units, registers and resources exist to carry out the rules."
+              ],
+              [
+                "de_facto",
+                "De facto",
+                "What is observably done in practice: publications, decisions, entries and other outputs."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/governance-implementation"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Values come from official sources named in each indicator's coding rules, and from the platform's own published records.",
+        "A written rule can propose a value from our own published data, for example from a law recorded in Law & Standards. It only proposes. A person confirms each proposal.",
+        "A rule never proposes \"no\" and never proposes a missing-data state."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "the monthly-run step \"governance-derive\""
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Gated",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Each indicator has a concept, an operational definition, a unit, allowed values with definitions, coding rules, evidence requirements and its own limitations.",
+        "The code seeds 41 indicators. Researchers may change an indicator; every change makes a new version. So the live definitions can differ from the seed.",
+        "An observation has a period (the calendar year it describes) and an \"as of\" date (when the status was last confirmed in a source)."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "The codebook of this database (version 1.0.0), which also exists in machine-readable form; live codebook: /governance-implementation/codebook/ and the codebook download.",
+          "source": "docs/codebooks/governance-implementation.md; docs/codebooks/json/governance-implementation.json"
+        },
+        {
+          "h": "Seed versus live definitions",
+          "text": "The codebook document lists the seed. Eight wording fixes were applied on 24 Nov 2026 in the database. For a release, the live table must be exported from the database or the codebook download.",
+          "source": "docs/codebooks/GAPS.md #11"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each observation shows its source. The database refuses a value without a source and without the evidence its coding rules require.",
+        "\"No evidence found\" records what was searched and when."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "Constraint",
+          "text": "gov_obs_value_with_source_and_evidence; gov_obs_derived_states_a_value (a derived observation always states a value).",
+          "source": "docs/codebooks/json/governance-implementation.json (database_rules)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "An observation is public only when it is confirmed. It can be confirmed by a person, or by a recorded decision of the owner.",
+        "The first collection (41 indicators and 79 observations) was published on 24 November 2026 by the owner's decision, after an independent check against the sources. 53 items were held back for a person. Those observations were not confirmed one by one by a person.",
+        "Values proposed in monthly updates are confirmed one by one by a person, and the run waits for the owner's approval.",
+        "An approved indicator is frozen: it can only change by a new version."
+      ],
+      "shared": [
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Confirmation rule (database constraint)",
+          "code": "CHECK (((review_state <> 'confirmed') OR ((confirmed_by_name IS NOT NULL) AND (confirmed_at IS NOT NULL) AND ((confirmed_by_staff IS NOT NULL) OR ((confirmation_basis = 'owner_decision') AND (confirmation_decision IS NOT NULL) AND (btrim(confirmation_decision) <> '')))))) ",
+          "source": "gov_obs_confirmed_by_a_person (docs/codebooks/json/governance-implementation.json)"
+        },
+        {
+          "h": "Initial collection",
+          "text": "\"The initial collection (41 indicators, 79 observations) was published on 24 Nov 2026 by the owner's decision after an independent source check; 53 items were held for a person.\"",
+          "source": "docs/codebooks/governance-implementation.md §5 (verbatim); docs/architecture/DECISIONS.md, 24 Nov 2026"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Figures count public observations only: confirmed, and for an approved indicator.",
+        "There is no total, score or index across indicators."
+      ],
+      "shared": [
+        "glance"
+      ],
+      "details": [
+        {
+          "h": "At a glance",
+          "table": {
+            "head": [
+              "Figure",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Approved indicators",
+                "count of indicators with status \"approved\""
+              ],
+              [
+                "Confirmed observations published",
+                "count of public observations"
+              ],
+              [
+                "Jurisdictions",
+                "count of distinct jurisdictions among public observations"
+              ],
+              [
+                "Data as of",
+                "the latest confirmation time among public observations"
+              ]
+            ]
+          },
+          "source": "api/src/modules/publishing/datasets.ts (governance-implementation counter)"
+        },
+        {
+          "h": "Which indicators have observations (GET /v1/governance-implementation/coverage)",
+          "text": "For each approved indicator, in codebook order (by dimension, then id): the number of public observations, the number of distinct jurisdictions among them, the count per state (value recorded, not applicable, no evidence found; \"not collected\" is left out because it is the absence of an observation), and, for a categorical indicator, the count per allowed value. \"In scope\" is the number of jurisdictions in the countries table.",
+          "source": "api/src/routes/governance.ts (/coverage)"
+        },
+        {
+          "h": "Map",
+          "text": "Dark: at least one confirmed observation. Light: nothing collected yet, which is not a finding about the jurisdiction.",
+          "source": "site/src/content/dbviz.json (governance.mapSub)"
+        },
+        {
+          "h": "Values per jurisdiction",
+          "text": "Values are shown per jurisdiction, listed by name. Jurisdictions without an observation are \"not collected\".",
+          "source": "api/src/routes/governance.ts (indicator note, verbatim)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The public update label for this database is \"monthly\", like the other databases: values the platform can derive from its own published data are recomputed in every monthly run. Values coded by a person are confirmed one by one as they are found, on no fixed date.",
+        "A monthly step proposes values from the platform's published data; a person confirms them."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency (schedule)",
+                "monthly"
+              ],
+              [
+                "Public label follows the schedule",
+                "yes (since 1 Dec 2026; before, the label was a reviewed exception, \"irregular\")"
+              ],
+              [
+                "Grace before \"stale\"",
+                "40 days"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly (set by migration 365; \"irregular\" before)"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; api/migrations/365_methodology_audit_catalogue.sql"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "No composite index exists, and none will be made without a methodology approved by the researchers.",
+        "Each indicator states its own limitations in the codebook.",
+        "The Law & Standards Database is not complete. A missing instrument leaves an observation \"not collected\".",
+        "Few jurisdictions have observations so far."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "The codebook of this database (its known limitations); aipolicy's analysis methodology, section 3 (limitations of the benchmark, which is not published).",
+          "source": "docs/codebooks/governance-implementation.md (Known limitations); docs/ANALYSIS-METHODOLOGY.md §3"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: the codebook and the confirmed observations, each as CSV, Excel and JSON, and a package for R. Each row carries two licence columns."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). AI Governance Implementation Database, {edition}. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "API",
+          "text": "/v1/governance-implementation (indicators, observations, coverage), /codebook.csv|xlsx|json|r.zip, /observations.csv|xlsx|json|r.zip.",
+          "source": "api/src/account/downloads.ts; api/src/routes/governance.ts"
+        }
+      ]
+    }
+  ]
+}

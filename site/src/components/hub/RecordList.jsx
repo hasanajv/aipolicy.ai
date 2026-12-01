@@ -55,7 +55,7 @@ function Results({ s, meta, sort, onSort, onPage, caption }) {
             <tr data-id={r.id} data-status={r.status ?? ''} data-group={statusGroup(r.status)}>
               <th scope="row">
                 <a class="rx-title" href={recordHref(r.id)} title={r.title}>{r.title}</a>
-                <span class="rx-sub">{r.country ? <a href={countryHref(r.country_slug)}>{flagOf(r.country) && <span aria-hidden="true">{flagOf(r.country)} </span>}{r.country_name}</a> : T.common.international}<span class="rx-sub__type"> · {r.type_label}</span></span>
+                <span class="rx-sub">{r.country ? <a href={countryHref(r.country_slug)}>{flagOf(r.country) && <span aria-hidden="true">{flagOf(r.country)} </span>}{r.country_name}</a> : T.common.international}{r.subnational && <span class="rx-sub__unit" data-subnational> · {r.subnational}</span>}<span class="rx-sub__type"> · {r.type_label}</span></span>
               </th>
               <td class="rx-c-type" title={r.type_label}>{r.type_label}</td>
               <td class="rx-c-status"><StatusChip meta={meta} r={r} /></td>
@@ -125,6 +125,8 @@ export default function RecordList({ kind, secondary }) {
     <div class="rx">
       <nav class="hb-tabs" aria-label={X.tabsLabel}>{X.tabs.map(([href, label, k]) => <a href={`${HUB}/${href}/`} aria-current={k === kind ? 'page' : undefined}>{label}</a>)}</nav>
 
+      {/* A "Filters" heading for screen-reader navigation (usability review 1 Dec 2026, fix 24); "Results" follows below. */}
+      <h2 class="visually-hidden">{E.filters}</h2>
       <form class="rx-bar" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q') ?? '').trim() }); }}>
         <Field label={E.search} cls="rx-q"><input type="search" name="q" value={f.q} placeholder={E.searchPlaceholder} onChange={(e) => set({ q: e.currentTarget.value.trim() })} /></Field>
         {sheet && <div class="rx-back" onClick={() => setSheet(false)} />}

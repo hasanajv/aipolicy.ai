@@ -1,0 +1,4939 @@
+{
+ "generated": "2026-12-01",
+ "note": "Research preparation for roadmap A1–A2. Every link is PROPOSED: none is published or written to any database. \"provision\" is a Provision Matrix key (law + provision) and is filled only where the law is coded.",
+ "counts": {
+  "provision-authority": 55,
+  "enforcement-legal-basis": 82,
+  "remedy-provision": 5,
+  "remedy-law": 3,
+  "incident-provision": 1,
+  "incident-legal-basis": 71
+ },
+ "enforcement_records_citing_a_coded_law": 0,
+ "links": [
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "National market surveillance authorities (one or more per Member State)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "quote": "Each Member State shall establish or designate as national competent authorities at least one notifying authority and at least one market surveillance authority for the purposes of this Regulation.",
+   "reason": "market surveillance and enforcement for AI systems",
+   "state": "proposed",
+   "citation": "Article 70(1); Article 75(1) (as amended 2026); Article 101",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "European Commission (AI Office)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-INST-0559E05192"
+   },
+   "basis": "designated by law",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "The AI Office supervises and enforces the rules for general-purpose AI models.",
+   "reason": "supervision and enforcement for general-purpose AI models",
+   "state": "proposed",
+   "citation": "Article 101; Article 75(1) (as amended 2026), as cited in the matrix cell; sentence quoted from the Commission page",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "European Data Protection Supervisor (EDPS)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "is the designated market surveillance authority for EU institutions, bodies and agencies.",
+   "reason": "market surveillance authority for EU institutions, bodies and agencies",
+   "state": "proposed",
+   "citation": null,
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Agenzia per la cybersicurezza nazionale",
+    "name_en": "National Cybersecurity Agency",
+    "country": "Italy",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Agenzia per la cybersicurezza nazionale | National Cybersecurity Agency",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Patērētāju tiesību aizsardzības centrs",
+    "name_en": "Consumer Rights Protection Centre",
+    "country": "Latvia",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Patērētāju tiesību aizsardzības centrs | Consumer Rights Protection Centre",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Комисия за регулиране на съобщенията (КРС)",
+    "name_en": "Communications Regulation Commission",
+    "country": "Bulgaria",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Комисия за регулиране на съобщенията (КРС) | Communications Regulation Commission",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Lietuvos Respublikos ryšių reguliavimo tarnyba",
+    "name_en": "Communications Regulatory Authority of the Republic of Lithuania",
+    "country": "Lithuania",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Lietuvos Respublikos ryšių reguliavimo tarnyba | Communications Regulatory Authority of the Republic of Lithuania",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Commission nationale pour la protection des données",
+    "name_en": "National Commission for Data Protection",
+    "country": "Luxembourg",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Commission nationale pour la protection des données | National Commission for Data Protection",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "ΕΠΙΤΡΟΠΟΣ ΕΠΙΚΟΙΝΩΝΙΩΝ",
+    "name_en": "Commissioner of Communications",
+    "country": "Cyprus",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "ΕΠΙΤΡΟΠΟΣ ΕΠΙΚΟΙΝΩΝΙΩΝ | Commissioner of Communications",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "L-Awtorità Maltija għall-Innovazzjoni Diġitali",
+    "name_en": "Malta Digital Innovation Authority (MDIA)",
+    "country": "Malta",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "L-Awtorità Maltija għall-Innovazzjoni Diġitali | Malta Digital Innovation Authority (MDIA)",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Český telekomunikační úřad",
+    "name_en": "Czech Telecommunication Office",
+    "country": "Czech Republic",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Český telekomunikační úřad | Czech Telecommunication Office",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Rijksinspectie Digitale Infrastructuur",
+    "name_en": "Dutch Authority for Digital Infrastructure",
+    "country": "Netherlands",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Rijksinspectie Digitale Infrastructuur | Dutch Authority for Digital Infrastructure",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Digitaliseringsstyrels",
+    "name_en": "Agency for Digital Government",
+    "country": "Denmark",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Digitaliseringsstyrels | Agency for Digital Government",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI)",
+    "name_en": "Commission for the Development and Security of Artificial Intelligence",
+    "country": "Poland",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji (KRiBSI) | Commission for the Development and Security of Artificial Intelligence",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Tarbijakaitse ja Tehnilise Järelevalve Amet",
+    "name_en": "Consumer Protection and Technical Regulatory Authority",
+    "country": "Estonia",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Tarbijakaitse ja Tehnilise Järelevalve Amet | Consumer Protection and Technical Regulatory Authority",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "ANACOM",
+    "name_en": "National Regulatory Authority for Communications",
+    "country": "Portugal",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "ANACOM | National Regulatory Authority for Communications",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Traficom",
+    "name_en": "Transport and Communications Agency",
+    "country": "Finland",
+    "entity_id_candidate": "E-INST-4836F2DB79"
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Traficom | Transport and Communications Agency",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "ANCOM",
+    "name_en": "National Authority for Management and Regulation in Communications of Romania",
+    "country": "Romania",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "ANCOM | National Authority for Management and Regulation in Communications of Romania",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF)",
+    "name_en": "Directorate General for Competition Policy, Consumer Affairs and Fraud Control",
+    "country": "France",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF) | Directorate General for Competition Policy, Consumer Affairs and Fraud Control",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI)",
+    "name_en": "Ministry of Investment, Regional Development and Informatics",
+    "country": "Slovakia",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Ministerstvo investícií, regionálneho rozvoja a informatizácie Slovenskej republiky (MIRRI) | Ministry of Investment, Regional Development and Informatics",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Bundesnetzagentur",
+    "name_en": "Federal Network Agency",
+    "country": "Germany",
+    "entity_id_candidate": "E-INST-42104BE995"
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Bundesnetzagentur | Federal Network Agency",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Agencija za komunikacijska omrežja in storitve Republike Slovenije (AKOS)",
+    "name_en": "Agency for Communication Networks and Services of the Republic of Slovenia",
+    "country": "Slovenia",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Agencija za komunikacijska omrežja in storitve Republike Slovenije (AKOS) | Agency for Communication Networks and Services of the Republic of Slovenia",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα",
+    "name_en": "Hellenic Data Protection Authority",
+    "country": "Greece",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα | Hellenic Data Protection Authority",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Agencia Española de Supervisión de Inteligencia Artificial",
+    "name_en": "Spanish Artificial Intelligence Surveillance Agency",
+    "country": "Spain",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Agencia Española de Supervisión de Inteligencia Artificial | Spanish Artificial Intelligence Surveillance Agency",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Tudományos és Technológiai Minisztérium",
+    "name_en": "Ministry of Science and Technology",
+    "country": "Hungary",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Tudományos és Technológiai Minisztérium | Ministry of Science and Technology",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Post- och telestyrelsen",
+    "name_en": "The Swedish Post and Telecom Authority",
+    "country": "Sweden",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Post- och telestyrelsen | The Swedish Post and Telecom Authority",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed, national designation pending",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Oifig IS na hÉireann",
+    "name_en": "AI Office of Ireland",
+    "country": "Ireland",
+    "entity_id_candidate": null
+   },
+   "basis": "national designation listed by the European Commission (Article 70)",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "quote": "Oifig IS na hÉireann | AI Office of Ireland",
+   "reason": "Single Point of Contact for market surveillance (Article 70)",
+   "state": "proposed",
+   "citation": "Article 70 (Single Point of Contact list)",
+   "designation_status": "listed",
+   "sanctioning_power_in_this_instrument": "not stated on the list"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "kr-ai-basic-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Minister of Science and ICT (Ministry of Science and ICT)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-AUTH-D7146693E0"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+   "quote": "과학기술정보통신부장관은 제1항 및 제2항에 따른 조사 결과 인공지능사업자가 이 법을 위반한 사실이 있다고 인정되면 인공지능사업자에게 해당 위반행위의 중지나 시정을 위하여 필요한 조치를 명할 수 있다.",
+   "reason": "investigation, corrective orders, administrative fines",
+   "state": "proposed",
+   "citation": "Article 40(1), (3); Article 43(2)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "kr-ai-basic-act-decree",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Minister of Science and ICT (Ministry of Science and ICT)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-AUTH-D7146693E0"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령",
+   "quote": "과학기술정보통신부장관은 제1항에 따른 요청을 받은 경우에는 요청을 받은 날부터 30일 이내에 그 결과를 회신해야 한다.",
+   "reason": "acts under the Decree; investigation and fines are in the Act",
+   "state": "proposed",
+   "citation": "Article 25(3); Article 32",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "in the Act (Articles 40, 43), not in the Decree"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "jp-ai-promotion",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "The State (guidance, advice, information)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://laws.e-gov.go.jp/law/507AC0000000053",
+   "quote": "研究開発機関、活用事業者その他の者に対する指導、助言、情報の提供その他の必要な措置を講ずるものとする。",
+   "reason": "guidance and advice only",
+   "state": "proposed",
+   "citation": "Article 16; Article 19",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "jp-ai-promotion",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "AI Strategy Headquarters (Cabinet)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://laws.e-gov.go.jp/law/507AC0000000053",
+   "quote": "研究開発機関、活用事業者その他の者に対する指導、助言、情報の提供その他の必要な措置を講ずるものとする。",
+   "reason": "policy coordination",
+   "state": "proposed",
+   "citation": "Article 19",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-deep-synthesis",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Cyberspace Administration of China",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-INST-A6B9162858"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+   "quote": "国家网信部门负责统筹协调全国深度合成服务的治理和相关监督管理工作。国务院电信主管部门、公安部门依据各自职责负责深度合成服务的监督管理工作。",
+   "reason": "overall coordination and supervision",
+   "state": "proposed",
+   "citation": "Articles 3, 21",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "by reference to other laws (Article 22)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-deep-synthesis",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "State Council telecommunications authority; public security authorities",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+   "quote": "国家网信部门负责统筹协调全国深度合成服务的治理和相关监督管理工作。国务院电信主管部门、公安部门依据各自职责负责深度合成服务的监督管理工作。",
+   "reason": "supervision within their duties",
+   "state": "proposed",
+   "citation": "Articles 3, 21",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "by reference to other laws (Article 22)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-algorithm-recommendation",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Cyberspace Administration of China",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-INST-A6B9162858"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+   "quote": "国家网信部门负责统筹协调全国算法推荐服务治理和相关监督管理工作。国务院电信、公安、市场监管等有关部门依据各自职责负责算法推荐服务监督管理工作。",
+   "reason": "overall coordination and supervision",
+   "state": "proposed",
+   "citation": "Article 3",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes (Articles 31–33)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-algorithm-recommendation",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "State Council telecommunications, public security and market regulation departments",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+   "quote": "国家网信部门负责统筹协调全国算法推荐服务治理和相关监督管理工作。国务院电信、公安、市场监管等有关部门依据各自职责负责算法推荐服务监督管理工作。",
+   "reason": "supervision within their duties",
+   "state": "proposed",
+   "citation": "Article 3",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes (Articles 31–33)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-genai-measures",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Cyberspace administration with the development and reform, education, science and technology, industry and information technology, public security, radio and television, and press and publication departments",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+   "quote": "网信、发展改革、教育、科技、工业和信息化、公安、广播电视、新闻出版等部门，依据各自职责依法加强对生成式人工智能服务的管理。",
+   "reason": "administration within their duties",
+   "state": "proposed",
+   "citation": "Article 16(1); Article 21",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes (Article 21)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-ai-labelling-measures",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Cyberspace, telecommunications, public security and radio and television authorities",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "quote": "违反本办法规定的，由网信、电信、公安和广播电视等有关主管部门依据职责，按照有关法律、行政法规、部门规章的规定予以处理。",
+   "reason": "handling of violations within their duties",
+   "state": "proposed",
+   "citation": "Article 13",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "by reference to other laws (Article 13)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "cn-anthropomorphic-ai",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Cyberspace Administration of China",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-INST-A6B9162858"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html",
+   "quote": "国家网信部门负责统筹协调全国拟人化互动服务的治理和相关监督管理工作",
+   "reason": "overall coordination and supervision",
+   "state": "proposed",
+   "citation": "Article 4(1); Article 30",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes (Article 30)"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-sb53",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of California",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "quote": "A civil penalty described in this section shall be recovered in a civil action brought only by the Attorney General.",
+   "reason": "civil action for civil penalties (exclusive)",
+   "state": "proposed",
+   "citation": "Bus. & Prof. Code § 22757.15(b)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-sb53",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "California Office of Emergency Services",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+   "quote": "The Office of Emergency Services shall establish a mechanism to be used by a frontier developer or a member of the public to report a critical safety incident",
+   "reason": "receives critical safety incident reports and risk summaries",
+   "state": "proposed",
+   "citation": "Bus. & Prof. Code § 22757.13(a)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-co-sb26-189",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of Colorado",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://leg.colorado.gov/bills/sb26-189",
+   "quote": "The attorney general shall enforce this part 17 through the \"Colorado Consumer Protection Act\", this article 1.",
+   "reason": "enforcement through the Colorado Consumer Protection Act",
+   "state": "proposed",
+   "citation": "C.R.S. § 6-1-1706(1)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-tx-hb149",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of Texas",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+   "quote": "The attorney general has exclusive authority to enforce this chapter, except to the extent provided by Section 552.106.",
+   "reason": "exclusive enforcement; online complaint mechanism",
+   "state": "proposed",
+   "citation": "Bus. & Com. Code §§ 552.101(a), 552.106",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ut-aipa",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Utah Division of Consumer Protection",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://le.utah.gov/xcode/Title13/Chapter72/13-72.html",
+   "quote": "The division shall administer and enforce this chapter in accordance with Chapter 2, Division of Consumer Protection.",
+   "reason": "administers and enforces the chapter",
+   "state": "proposed",
+   "citation": "Utah Code § 13-77-105(2), (3)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-sb243",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Office of Suicide Prevention (California Department of Public Health)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+   "quote": "The office shall post data from a report required by this section on its internet website.",
+   "reason": "receives annual reports and publishes data",
+   "state": "proposed",
+   "citation": "Bus. & Prof. Code § 22603(a), (c); § 22601(d)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-sb942",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of California; city attorneys; county counsel",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=8.&chapter=25.",
+   "quote": "to be collected in a civil action filed by the Attorney General, a city attorney, or a county counsel.",
+   "reason": "civil action for civil penalties",
+   "state": "proposed",
+   "citation": "Bus. & Prof. Code § 22757.4(a)(1)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-ccpa-admt",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "California Privacy Protection Agency",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+   "quote": "The Agency or the Attorney General may require a business to submit its risk assessment reports to the Agency or to the Attorney General at any time.",
+   "reason": "complaints, investigations, audits, probable-cause proceedings",
+   "state": "proposed",
+   "citation": "Cal. Code Regs. tit. 11, § 7157(e); § 7301(a); § 7304(a)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "powers to fine are in the statute, not the regulations"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ca-ccpa-admt",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of California",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf",
+   "quote": "The Agency or the Attorney General may require a business to submit its risk assessment reports to the Agency or to the Attorney General at any time.",
+   "reason": "may require risk assessment reports",
+   "state": "proposed",
+   "citation": "Cal. Code Regs. tit. 11, § 7157(e); § 7301(a); § 7304(a)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "powers to fine are in the statute, not the regulations"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ny-raise",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Attorney General of New York",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S08828&term=2025&Summary=Y&Actions=Y&Text=Y",
+   "quote": "The attorney general may bring a civil action to recover a civil penalty",
+   "reason": "civil action for civil penalties",
+   "state": "proposed",
+   "citation": "Gen. Bus. Law § 1427(1); § 1428(5); § 1420(16)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "us-ny-raise",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Office within the New York Department of Financial Services",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S08828&term=2025&Summary=Y&Actions=Y&Text=Y",
+   "quote": "The attorney general may bring a civil action to recover a civil penalty",
+   "reason": "implements the article, receives filings, may levy certain penalties",
+   "state": "proposed",
+   "citation": "Gen. Bus. Law § 1428(5); § 1420(16)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes (§ 1428(5))"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "coe-ai-convention",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Oversight mechanisms designated by each Party",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601081",
+   "quote": "Each Party shall establish or designate one or more effective mechanisms to oversee compliance with the obligations in this Convention.",
+   "reason": "oversight of compliance",
+   "state": "proposed",
+   "citation": "Article 26(1), (2); Article 23",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "coe-ai-convention",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Conference of the Parties",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601081",
+   "quote": "Each Party shall establish or designate one or more effective mechanisms to oversee compliance with the obligations in this Convention.",
+   "reason": "follow-up of implementation",
+   "state": "proposed",
+   "citation": "Article 23",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "it-l132-2025",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Agenzia per la cybersicurezza nazionale (ACN)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+   "quote": "l'ACN, anche ai fini di assicurare la tutela della cybersicurezza, come definita dall'articolo 1, comma 1, del decreto-legge 14 giugno 2021, n. 82, convertito, con modificazioni, dalla legge 4 agosto 2021, n. 109, e' responsabile per la vigilanza, ivi incluse le attivita' ispettive e sanzionatorie, dei sistemi di intelligenza artificiale",
+   "reason": "market surveillance, inspections and sanctions; single point of contact",
+   "state": "proposed",
+   "citation": "Art. 20(1), (2), (4)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "yes"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "it-l132-2025",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Agenzia per l’Italia digitale (AgID)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": "E-AUTH-0B02F3D361"
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+   "quote": "l'ACN, anche ai fini di assicurare la tutela della cybersicurezza, come definita dall'articolo 1, comma 1, del decreto-legge 14 giugno 2021, n. 82, convertito, con modificazioni, dalla legge 4 agosto 2021, n. 109, e' responsabile per la vigilanza, ivi incluse le attivita' ispettive e sanzionatorie, dei sistemi di intelligenza artificiale",
+   "reason": "notifying authority",
+   "state": "proposed",
+   "citation": "Art. 20(1)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "not stated in the quoted sentence"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "it-l132-2025",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "Banca d’Italia; CONSOB; IVASS",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+   "quote": "l'ACN, anche ai fini di assicurare la tutela della cybersicurezza, come definita dall'articolo 1, comma 1, del decreto-legge 14 giugno 2021, n. 82, convertito, con modificazioni, dalla legge 4 agosto 2021, n. 109, e' responsabile per la vigilanza, ivi incluse le attivita' ispettive e sanzionatorie, dei sistemi di intelligenza artificiale",
+   "reason": "market surveillance for the financial sectors",
+   "state": "proposed",
+   "citation": "Art. 20(2)",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "not stated in the quoted sentence"
+  },
+  {
+   "type": "provision-authority",
+   "from": {
+    "kind": "lpm_cell",
+    "law": "tw-ai-basic-act",
+    "provision": "enforcement_authority"
+   },
+   "to": {
+    "kind": "authority",
+    "name": "National Science and Technology Council (central); municipal and county governments (local)",
+    "name_en": null,
+    "country": null,
+    "entity_id_candidate": null
+   },
+   "basis": "designated by law",
+   "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093",
+   "quote": "本法所稱主管機關：在中央為國家科學及技術委員會；在地方為直轄市、縣（市）政府。",
+   "reason": "competent authority; no sanctioning power in the Act",
+   "state": "proposed",
+   "citation": "Article 2",
+   "designation_status": null,
+   "sanctioning_power_in_this_instrument": "no"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-02F6CE61"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Online Safety Act 2023 (UK)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (press source only)",
+   "source_url": "https://www.biometricupdate.com/202511/nudify-apps-face-the-wrath-of-online-safety-regulators-as-enforcement-ramps-up",
+   "quote": "Any service which fails to meet their age-check duties under the Online Safety Act can expect to face robust enforcement action, including significant fines.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0BDF9EB0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "5(1)(c)",
+     "5(1)(e)",
+     "6",
+     "9",
+     "13",
+     "25",
+     "35",
+     "44",
+     "46"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+   "quote": "rileva l’illiceità del trattamento effettuato dall’Università Commerciale “Luigi Bocconi” di Milano per violazione degli artt. 5, par. 1, lett. a), c) ed e), 6, 9, 13, 25, 35, 44 e 46 del Regolamento, nonché 2-sexies del Codice",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0BDF9EB0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)",
+    "articles": [
+     "2-sexies"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+   "quote": "per violazione degli artt. 5, par. 1, lett. a), c) ed e), 6, 9, 13, 25, 35, 44 e 46 del Regolamento, nonché 2-sexies del Codice",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0FA7A173"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Consumer Financial Protection Act of 2010 (US)",
+    "articles": [
+     "§ 1031(a) (12 U.S.C. § 5531(a))",
+     "§ 1036(a)(1)(B) (12 U.S.C. § 5536(a)(1)(B))"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_hello-digit-llc_consent-order_2022-08.pdf",
+   "quote": "Digit engaged in deceptive acts and practices in violation of §§ 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0FE66EE7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "PIPEDA (Canada)",
+    "articles": [
+     "5(3)",
+     "6.1",
+     "Schedule 1, Principle 4.3"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+   "quote": "Consequently, we find that Tim Hortons contravened: subsection 5(3) of the PIPEDA , section 5 of Quebec’s Private Sector Act, section 11 of PIPA-AB , and section 11 of PIPA-BC .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0FE66EE7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Act respecting the protection of personal information in the private sector (Quebec)",
+    "articles": [
+     "5",
+     "6",
+     "12–14"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+   "quote": "As such, Tim Hortons contravened section 6.1 as well as Principle 4.3 of Schedule 1 of PIPEDA , sections 6 and 12 – 14 of Quebec’s Private Sector Act, subsection 7(1) of PIPA‑AB , sections 6 – 8 of PIPA-BC .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0FE66EE7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Personal Information Protection Act (Alberta)",
+    "articles": [
+     "11",
+     "7(1)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+   "quote": "section 11 of PIPA-AB",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-0FE66EE7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Personal Information Protection Act (British Columbia)",
+    "articles": [
+     "11",
+     "6–8"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+   "quote": "section 11 of PIPA-BC",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-11B6A1D8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Texas Capture or Use of Biometric Identifier Act (CUBI)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+   "quote": "Specifically, Meta’s data collection violated Texas's \"Capture or Use of Biometric Identifier\" Act (“CUBI”) and the Deceptive Trade Practices Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-11B6A1D8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Texas Deceptive Trade Practices Act",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+   "quote": "Specifically, Meta’s data collection violated Texas's \"Capture or Use of Biometric Identifier\" Act (“CUBI”) and the Deceptive Trade Practices Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-13281669"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf",
+   "quote": "an Austrian court found, by final decision, that Dun & Bradstreet had infringed the General Data Protection Regulation (GDPR).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_interpreted",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-143273E8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+   "quote": "Dit zijn ernstige overtredingen van de privacywet, de Algemene verordening gegevensbescherming (AVG).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-147DFD07"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+   "quote": "Das Bundesverwaltungsgericht hatte die Geldbuße der Datenschutzbehörde (DSB) wegen Verstößen gegen die DSGVO auf 16 Mio",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-2A4534BD"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Age Discrimination in Employment Act (US)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit",
+   "quote": "iTutorGroup’s alleged conduct violates the Age Discrimination in Employment Act (ADEA), which prohibits employers from discriminating based on age.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-2CCD9AFF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Federal Rules of Civil Procedure (US)",
+    "articles": [
+     "Rule 11(b)(2)",
+     "Rule 11(c)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+   "quote": "The Court concludes that Mr. LoDuca acted with subjective bad faith in violating Rule 11 in the following respects",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-2DD97D29"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Personal Information Protection Act (British Columbia)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.oipc.bc.ca/news-releases/3786",
+   "quote": "contravened the Personal Information Protection Act (PIPA).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-359E0F36"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+   "quote": "The Illinois Subclass asserts claims under the Illinois Biometric Information Privacy Act (“BIPA”), 740 Ill. Comp. Stat. 14/1 et seq.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-359E0F36"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Video Privacy Protection Act (US)",
+    "articles": [
+     "18 U.S.C. § 2710"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+   "quote": "Plaintiffs bring a claim under the Video Privacy Protection Act (“VPPA”), 18 U.S.C. § 2710",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-359E0F36"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Computer Fraud and Abuse Act (US)",
+    "articles": [
+     "18 U.S.C. § 1030"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+   "quote": "the complaint asserts for the Nationwide Class that Defendants have violated the federal Computer Fraud and Abuse Act (“CFAA”), 18 U.S.C. § 1030",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-3C1A5B8D"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "State common law (breach of contract; implied covenant of good faith and fair dealing)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "quote": "Plaintiffs’ claims for breach of contract and breach of the implied covenant of good faith and fair dealing, however, survive preemption",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-3FA2D998"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Italian administrative-law principles (impartiality, publicity, transparency); l. 241/1990; Constitution art. 97",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.medialaws.eu/wp-content/uploads/2019/11/Consiglio-di-Stato-sez.-VI-8-aprile-2019-n.-2270.pdf",
+   "quote": "sussistendo nel caso di specie la violazione dei principi di imparzialità, pubblicità e trasparenza",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-4548ED22"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Privacy Act (Canada)",
+    "articles": [
+     "6(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2022-23/pa_20230529_arrivecan/",
+   "quote": "constitute a failure by CBSA to take all reasonable steps to ensure the accuracy of the information that it used in an administrative decision, and thereby contravene subsection 6(2) of the Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-479B78F5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Age Discrimination in Employment Act (US)",
+    "articles": [
+     "29 U.S.C. § 623(a)(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf",
+   "quote": "29 U.S.C. § 623(a)(2)—the section of the ADEA governing disparate impact claims",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-479B78F5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Title VII of the Civil Rights Act of 1964; Americans with Disabilities Act; California Fair Employment and Housing Act",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.408645/gov.uscourts.cand.408645.418.0.pdf",
+   "quote": "Plaintiffs’ Disparate Impact Claims Under Title VII, the ADA, and the California FEHA",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-4986C513"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Fair Housing Act (US)",
+    "articles": [
+     "42 U.S.C. § 3604"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160028.pdf",
+   "quote": "assert putative class action claims against SafeRent for alleged violations of the Fair Housing Act, 42 U.S.C. §§ 3604 et seq.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-4D0283E0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "UK GDPR and GDPR",
+    "articles": [
+     "5(1)(a)",
+     "5(1)(e)",
+     "6",
+     "9(1)",
+     "14",
+     "15",
+     "16",
+     "17",
+     "21",
+     "22",
+     "35"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf",
+   "quote": "Sixthly, the processing is and has infringed Articles 15, 16, 17, 21 and 22 GDPR and UK GDPR.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-4DF102F7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "PIPEDA (Canada)",
+    "articles": [
+     "5(3)",
+     "6.1",
+     "Schedule 1, Principle 4.3"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+   "quote": "Consequently, we find that Clearview contravened: principle 4.3 of Schedule 1, as well as section 6.1 of PIPEDA ; section 7(1) of PIPA AB ; sections 6-8 of PIPA BC ; and sections 6 and 12-14 of Quebec’s Private Sector Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-4DF102F7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Provincial private-sector privacy Acts (Alberta PIPA; British Columbia PIPA; Quebec Private Sector Act; Quebec LCCJTI)",
+    "articles": [
+     "PIPA AB 7(1), 11, 16, 19",
+     "PIPA BC 6–8, 11, 14, 17",
+     "Quebec Private Sector Act 4, 6, 12–14",
+     "LCCJTI 44, 45"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+   "quote": "Consequently, we find that Clearview contravened: subsection 5(3) of the PIPEDA , section 4 of Quebec’s Private Sector Act, sections 11, 14 and 17 of PIPA BC and sections 11, 16 and 19 of PIPA AB .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-53E516EA"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "ERISA (US)",
+    "articles": [
+     "29 U.S.C. § 1132(a)(1)(B)",
+     "29 U.S.C. § 1132(a)(3)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf",
+   "quote": "plaintiffs bring claims for denial of benefits, 29 U.S.C.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-590C2E7B"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Truth in Caller ID Act of 2009 (Communications Act s. 227(e))",
+    "articles": [
+     "47 U.S.C. § 227(e)",
+     "47 CFR § 64.1604"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+   "quote": "Steve Kramer IS LIABLE FOR A MONETARY FORFEITURE in the amount of six million dollars ($6,000,000) for violations of section 227(e) of the Communications Act, 47 U.S.C. § 227(e)",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-5F541939"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://blogs.duanemorris.com/classactiondefense/wp-content/uploads/sites/56/2026/07/Clearview-AI-Inc.-Opinion-7.13.26.pdf",
+   "quote": "On behalf of an Illinois Subclass of Illinois residents, several claims under the state’s Biometric Information Privacy Act (BIPA).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-5FC13670"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/facial-recognition-in-school-renders-swedens-first-gdpr-fine/",
+   "quote": "The Swedish DPA concluded that the test violates several articles in GDPR and has imposed a fine on the municipality of approximately 20 000 euros.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-601259E2"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "42 U.S.C. § 1983; US Constitution, Fourth Amendment",
+    "articles": [
+     "42 U.S.C. § 1983",
+     "Fourth Amendment"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (claim rejected)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-mied-5_23-cv-11886/pdf/USCOURTS-mied-5_23-cv-11886-1.pdf",
+   "quote": "Plaintiff alleges that her rights under the Fourth Amendment were violated by Defendant when she was subjected to false arrest and imprisonment.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "claim_rejected",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-665C01A9"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://aclu.org/sites/default/files/field_document/exhibit_2_signed_settlement_agreement.pdf",
+   "quote": "alleging that Clearview violated the Illinois Biometric Information Privacy Act (“BIPA”), 740 ILCS 14/1 et seq., by collecting facial geometry without consent",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-67E3EA81"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "5(1)(b)",
+     "5(1)(e)",
+     "6",
+     "9",
+     "12",
+     "13",
+     "14",
+     "15",
+     "27"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751362",
+   "quote": "per la violazione degli artt. 5, par. 1, lett. a), b) ed e), 6, 9, 12, 13, 14, 15 e 27",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-697B8246"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Fair Housing Act (US)",
+    "articles": [
+     "42 U.S.C. § 3604(a)",
+     "42 U.S.C. § 3604(b)",
+     "42 U.S.C. § 3605"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-07014/pdf/USCOURTS-ilnd-1_22-cv-07014-0.pdf",
+   "quote": "Plaintiffs here allege violations of three sections of the FHA: §§ 3604(a) and (b) (Count I), and § 3605 (Count II).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-6E9278B1"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Non-Discrimination Act (Finland, 1325/2014)",
+    "articles": [
+     "8"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+   "quote": "which the decision of the Tribunal found to be contrary to section 8 of the Non-Discrimination Act and section 8e of the Act on Equality between Women and Men.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-6E9278B1"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Act on Equality between Women and Men (Finland, 609/1986)",
+    "articles": [
+     "8e"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+   "quote": "contrary to section 8 of the Non-Discrimination Act and section 8e of the Act on Equality between Women and Men.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-730D02DF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Criminal Appeal Act 1968 (UK); common-law abuse of process",
+    "articles": [
+     "2(1)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577",
+   "quote": "we must proceed in accordance with section 2(1) of the Criminal Appeal Act 1968",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_applied",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-76B51630"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "22(3)",
+     "5(1)(a)",
+     "15(1)(h)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2023/20230531_PM_Bussgeld_Bank.pdf",
+   "quote": "dass die Bank in dem konkreten Fall gegen Art. 22 Abs. 3, Art. 5 Abs. 1 lit. a und Art. 15 Abs. 1 lit. h DSGVO verstoßen hat.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-76D0811A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Federal Trade Commission Act (US)",
+    "articles": [
+     "Section 5(a)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01430.htm",
+   "quote": "The proposed two-count complaint alleges that Everalbum violated Section 5(a) of the FTC Act by misrepresenting the company's practices with respect to Ever users' content.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-783DD990"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "5(1)(b)",
+     "6(1)",
+     "6(4)",
+     "12(1)",
+     "13",
+     "21(1)",
+     "21(2)",
+     "24(1)",
+     "25(1)",
+     "25(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.naih.hu/hatarozatok-vegzesek?download=517:mesterseges-intelligencia-alkalmazasanak-adatvedelmi-kerdesei",
+   "quote": "5. cikk (1) bekezdés a) és b) pontját, 6. cikk (1) bekezdését, 6. cikk (4) bekezdését, 12. cikk (1) bekezdését, 13. cikkét, 21. cikk (1) és (2) bekezdését, 24. cikk (1) bekezdését, 25. cikk (1) és (2) bekezdését.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-79B20D75"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "European Convention on Human Rights",
+    "articles": [
+     "8",
+     "10",
+     "11"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (claim rejected)",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915",
+   "quote": "The claimants’ human rights have not been breached whether under article 8 (ground 1) or under articles 10 and 11 (ground 2).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "claim_rejected",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-7D9C3B9A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "15(1)(h)",
+     "22"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:804",
+   "quote": "de in artikel 15 lid 1, sub h), AVG bedoelde informatie aan [appellant sub 1] c.s. moet verstrekken.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-7E004A4B"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "State common law (breach of contract; implied covenant; unjust enrichment; common-law fraud)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_23-cv-00654/pdf/USCOURTS-kywd-3_23-cv-00654-0.pdf",
+   "quote": "Count 1 (Breach of Contract), Count 2 (Breach of the Implied Covenant of Good Faith and Fair Dealing), Count 3 (Unjust Enrichment), and Count 8 (Common Law Fraud) may proceed",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-7FA45BAA"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "6",
+     "9",
+     "12",
+     "14",
+     "15",
+     "27"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.dpa.gr/en/en/enimerwtiko/prakseisArxis/imposition-fine-clearview-ai-inc",
+   "quote": "violated the principles of lawfulness and transparency (art. 5 paragraphs 1(a), 6, 9 GDPR) and its obligations under Articles 12, 14, 15 and 27 of the GDPR, imposing a fine of twenty million euros (20 000 000).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-7FF89607"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "UK GDPR",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/07/essex-school-reprimanded-after-using-facial-recognition-technology-for-canteen-payments/",
+   "quote": "Under UK GDPR, failure to carry out a DPIA when required may leave you open to enforcement action",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-80D3C254"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Lei Geral de Proteção de Dados (Brazil, Lei 13.709/2018)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://internetlab.org.br/wp-content/uploads/2022/03/doc_96439055.pdf",
+   "quote": "mas não está sendo observada a LGPD em vários aspectos.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-814D7E0C"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "6(1)",
+     "9(1)",
+     "12(1)",
+     "14(1)",
+     "14(2)",
+     "12(3)",
+     "12(2)",
+     "15",
+     "27(1)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en",
+   "quote": "Consequently, Clearview acts contrary to Article 12(1) GDPR, read in conjunction with Article 14(1) and (2) GDPR, and contrary to Article 5(1), opening words and subsection (a) GDPR.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-919AC1B8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Privacy Act 2020 (New Zealand)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (no violation found)",
+   "source_url": "https://www.privacy.org.nz/assets/DOCUMENTS/20250603-short-summary-FRT-inquiry-A1076632.pdf",
+   "quote": "The Inquiry found that FSNI’s trial use of FRT complied with the Privacy Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "compliance_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-9A0B509C"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Australian Consumer Law",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (press source only)",
+   "source_url": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+   "quote": "the Federal Court found the company had breached Australian Consumer Law over a \"lengthy period of time\"",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-9B4AFD71"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "California Penal Code",
+    "articles": [
+     "§ 401(a)",
+     "§ 192(b)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+   "quote": "allege violation of",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-9F1D7A03"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Indiana Code",
+    "articles": [
+     "§ 34-13-1-6"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/",
+   "quote": "Here, the relevant inquiry pursuant to Indiana Code section 34-13-1-6 is whether there was a final decree or judgment.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_interpreted",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-A279A683"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Court's inherent (Hamid) jurisdiction; Contempt of Court Act 1981; Senior Courts Act 1981",
+    "articles": [
+     "Contempt of Court Act 1981 s. 14(1)",
+     "Senior Courts Act 1981 s. 51(6), (7)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "quote": "These two cases have been referred to a Divisional Court and listed together under the court’s Hamid jurisdiction.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_applied",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B0FA33A3"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Privacy Act (Canada)",
+    "articles": [
+     "4"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202021/sr_rcmp/",
+   "quote": "was therefore in contravention of Section 4 of the Act .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B45C6608"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Data Protection Act, 2019 (Kenya)",
+    "articles": [
+     "31"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://cyrilla.org/api/files/1747027404363yoypqc0n9ue.pdf",
+   "quote": "without undertaking (or using an inadequate) Data Protection Impact Assessment contrary to section 31 of the Data Protection Act, 2019",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B6987673"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+   "quote": "l’Autorità ha ingiunto alla società di conformare i trattamenti alle disposizioni del Regolamento.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B9C506D7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "European Convention on Human Rights",
+    "articles": [
+     "8(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+   "quote": "was not in accordance with the law for the purposes of Article 8(2).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B9C506D7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Data Protection Act 2018 (UK)",
+    "articles": [
+     "64(3)(b)",
+     "64(3)(c)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+   "quote": "its Data Protection Impact Assessment did not comply with section 64(3) (b) and (c) of the Data Protection Act 2018",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-B9C506D7"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Equality Act 2010 (UK)",
+    "articles": [
+     "149"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+   "quote": "The Respondent did not comply with the Public Sector Equality Duty in section 149 of the Equality Act 2010",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-C19C244A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "PIPEDA (Canada)",
+    "articles": [
+     "6.1",
+     "Schedule 1, Principle 4.3",
+     "Schedule 1, Principle 4.5.3"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+   "quote": "Consequently, we find that CFCL contravened: principles 4.3 of Schedule 1, as well as section 6.1, of PIPEDA ; section 7(1) and section 13(1) of PIPA AB ; and sections 6 and 10(1) of PIPA BC .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-C19C244A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Personal Information Protection Acts (Alberta; British Columbia)",
+    "articles": [
+     "PIPA AB 7(1), 13(1), 35",
+     "PIPA BC 6, 10(1), 35"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+   "quote": "Consequently, we find that CFCL contravened: principle 4.5.3 of Schedule 1 of PIPEDA ; section 35 of PIPA AB ; and section 35 of PIPA BC .",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-C4988D5D"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno (Spain)",
+    "articles": [
+     "14.1",
+     "14.2",
+     "16"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+   "quote": "son los artículos 14.1 y 2 y 16 de la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_interpreted",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-CDB22D29"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "European Convention on Human Rights",
+    "articles": [
+     "8",
+     "10"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf",
+   "quote": "a violation of Article 8 (right to respect for private life) of the European Convention on Human Rights, and a violation of Article 10 (freedom of expression) of the European Convention.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-CED10B49"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "US Constitution, Due Process Clause; Medicaid Act fair-hearing provisions",
+    "articles": [
+     "Fourteenth Amendment (Due Process Clause)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/06/05/14-35296.pdf",
+   "quote": "we hold that the district court did not abuse its discretion in holding that the Plaintiffs were likely to prevail on their due process claim.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-CED10B49"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Americans with Disabilities Act; Rehabilitation Act (US)",
+    "articles": [
+     "42 U.S.C. § 12132",
+     "29 U.S.C. § 794(a)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-idd-1_12-cv-00022/pdf/USCOURTS-idd-1_12-cv-00022-13.pdf",
+   "quote": "This, they argue, violates the antidiscrimination provisions of the ADA, 42 U.S.C. § 12132, and the Rehabilitation Act, 29 U.S.C. § 794(a).",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-D201BEE5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Criminal Data Act (Sweden, 2018:1177)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/police-unlawfully-used-facial-recognition-app/",
+   "quote": "IMY imposes an administrative fine of SEK 2,500,000 (approximately EUR 250,000) on the Police Authority for infringements of the Criminal Data Act.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-D6CDD721"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "California Unfair Competition Law",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+   "quote": "alleges violations of state and federal laws prohibiting deepfake pornography, image-based abuse, and child pornography, as well as violations of California’s Unfair Competition Law.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-DCB74577"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "6(1)(f)",
+     "5(1)(c)",
+     "12",
+     "13",
+     "32"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830",
+   "quote": "plusieurs manquements au principe de minimisation des données prévu au c) du 1. de l'article 5 du même règlement, deux manquements aux obligations d'information découlant des articles 12 et 13 de ce règlement",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-DD66E265"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "22",
+     "13"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.edpb.europa.eu/news/dutch-dpa-fines-uber-eur-824-990-000-for-unlawful-automated-decision-making-and-insufficient_en",
+   "quote": "Article 22 (Automated individual decision making, including profiling) and Article 13 (Information to be provided where personal data are collected from the data subject)",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-DE241282"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Medicaid Act (US); US Constitution, Due Process Clause",
+    "articles": [
+     "42 U.S.C. § 1396a(a)(3)",
+     "Fourteenth Amendment (Due Process Clause)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+   "quote": "the Court concludes that TennCare violated both the Medicaid Act and Due Process Clause by sending enrollees NODs citing to a 95-page compendium of TennCare regulations to support its termination decisions.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-DE241282"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Americans with Disabilities Act (US)",
+    "articles": [
+     "42 U.S.C. § 12132"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+   "quote": "claim that TennCare has violated and is continuing to violate the Americans with Disabilities Act, (“ADA”) 42 U.S.C. § 12132",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-E602BCA1"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2022/2065 (Digital Services Act)",
+    "articles": [
+     "34(1)",
+     "34(2)",
+     "35(1)",
+     "42(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the authority's announcement of an investigation (no finding)",
+   "source_url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en",
+   "quote": "If proven, these failures would constitute infringements of Articles 34(1) and (2), 35(1) and 42(2) of the DSA.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "investigated",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-EB0F15C0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Algemene wet gelijke behandeling (Netherlands)",
+    "articles": [
+     "7(1)(c)",
+     "1"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://oordelen.mensenrechten.nl/oordeel/2023-111",
+   "quote": "Op grond van artikel 7, eerste lid, onder c, in samenhang met artikel 1 van de Algemene wet gelijke behandeling (AWGB)",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "norm_applied",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-ECC1A6EF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)",
+    "articles": [
+     "166(7)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the authority's announcement",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+   "quote": "utilizzando per la prima volta i nuovi poteri previsti dall’articolo 166, comma 7 del Codice Privacy",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "power_used",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-F500A251"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "European Convention on Human Rights",
+    "articles": [
+     "8(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878",
+   "quote": "the court declares in this judgment that Section 65 SUWI Act and Chapter 5a SUWI Decree have no binding effect, being contrary to Article 8 paragraph 2 ECHR.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-F83B24C1"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "49 CFR Part 573 (US, defect and noncompliance reporting)",
+    "articles": [
+     "Part 573"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source (procedural provision)",
+   "source_url": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V838-8276.PDF",
+   "quote": "The information contained in this report was submitted pursuant to 49 CFR §573",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "procedural",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-F9431C9A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "d.lgs. 216/2003 (Italy, equal treatment in employment)",
+    "articles": [
+     "2",
+     "5(2)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.algoritmolegal.com/wp-content/uploads/2021/01/Sentencia-Bologna-Italia-Deliveroo-dic-2020-Original-italiano.pdf",
+   "quote": "abbia colpito una categoria indeterminata di soggetti, rientrante nel disposto dell’art. 2 d.lgs. n. 216 del 2003.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-FE2593C3"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Constitution of the Republic of Poland",
+    "articles": [
+     "51(1)",
+     "51(5)",
+     "31(3)",
+     "92(1)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://eli.gov.pl/api/acts/DU/2018/1149/text/T/D20181149TK.pdf",
+   "quote": "Art. 34a ust. 3c ustawy powołanej w punkcie 1 jest niezgodny z art. 51 ust. 1 i 5 w związku z art. 31 ust. 3 oraz z art. 92 ust. 1 Konstytucji.",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-FE7437CB"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "5(1)(c)",
+     "5(1)(d)",
+     "5(1)(e)",
+     "6",
+     "9(2)(b)",
+     "12",
+     "13",
+     "22(3)",
+     "25",
+     "28",
+     "32",
+     "35",
+     "88"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+   "quote": "5, par. 1, lett. a) - anche con riferimento a quanto previsto dall’art. 1-bis del D. Lgs. n. 152 del 1997 -, c) e d) (principi di trasparenza, correttezza, adeguatezza, pertinenza ed esattezza del trattamento), e), 6, 9, par. 2, lett. b), 12, 13, 22, par. 3, 25, 28, 32, 35, 88 del Regolamento, agli artt. 2-septies e 114 del Codice e all’art. 47-quinquies, D. Lgs. n. 81/2015",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-FE7437CB"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Italian law: Codice privacy (d.lgs. 196/2003) arts. 2-septies, 114; d.lgs. 81/2015 art. 47-quinquies; d.lgs. 152/1997 art. 1-bis",
+    "articles": [
+     "Codice 2-septies",
+     "Codice 114",
+     "d.lgs. 81/2015 47-quinquies",
+     "d.lgs. 152/1997 1-bis"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+   "quote": "agli artt. 2-septies e 114 del Codice e all’art. 47-quinquies, D. Lgs. n. 81/2015",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "enforcement-legal-basis",
+   "from": {
+    "kind": "enforcement",
+    "id": "EN-FFD571FD"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+    "articles": [
+     "15(a)",
+     "15(b)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the source as an allegation (no finding)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-cv-03747/pdf/USCOURTS-cand-3_15-cv-03747-16.pdf",
+   "quote": "violating Sections 15(a) and 15(b) of the",
+   "reason": "The instrument is not one of the 20 laws coded in the Provision Matrix, so no provision key is attached.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "remedy-provision",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-6A63B0FE",
+    "mechanism_type": "administrative_complaint"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "complaint_mechanism",
+    "cell_articles": "Article 85"
+   },
+   "basis": "same legal basis (the remedy record quotes the article the matrix cell cites)",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "quote": "Without prejudice to other administrative or judicial remedies, any natural or legal person having grounds to consider that there has been an infringement of the provisions of this Regulation may submit complaints to the relevant market surveillance authority. In accordance with Regulation (EU) 2019/1020, such complaints shall be taken into account for the purpose of conducting market surveillance activities, and shall be handled in line with the dedicated procedures established therefor by the market surveillance authorities.",
+   "reason": "The remedy record quotes Article 85; the matrix cells complaint_mechanism and redress both cite Article 85.",
+   "state": "proposed",
+   "remedy_legal_basis": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 85"
+  },
+  {
+   "type": "remedy-provision",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-6A63B0FE",
+    "mechanism_type": "administrative_complaint"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "redress",
+    "cell_articles": "Article 110; Article 85"
+   },
+   "basis": "same legal basis (the remedy record quotes the article the matrix cell cites)",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "quote": "Without prejudice to other administrative or judicial remedies, any natural or legal person having grounds to consider that there has been an infringement of the provisions of this Regulation may submit complaints to the relevant market surveillance authority. In accordance with Regulation (EU) 2019/1020, such complaints shall be taken into account for the purpose of conducting market surveillance activities, and shall be handled in line with the dedicated procedures established therefor by the market surveillance authorities.",
+   "reason": "The remedy record quotes Article 85; the matrix cells complaint_mechanism and redress both cite Article 85.",
+   "state": "proposed",
+   "remedy_legal_basis": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 85"
+  },
+  {
+   "type": "remedy-provision",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-BE14AC4C",
+    "mechanism_type": "right_to_explanation"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "right_explanation",
+    "cell_articles": "Article 86(1)"
+   },
+   "basis": "same legal basis (the remedy record quotes the article the matrix cell cites)",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "quote": "1. Any affected person subject to a decision which is taken by the deployer on the basis of the output from a high-risk AI system listed in Annex III, with the exception of systems listed under point 2 thereof, and which produces legal effects or similarly significantly affects that person in a way that they consider to have an adverse impact on their health, safety or fundamental rights shall have the right to obtain from the deployer clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken. 2. Paragraph 1 shall not apply to the use of AI systems for which exceptions from, or restrictions to, the obligation under that paragraph follow from Union or national law in compliance with Union law. 3. This Article shall apply only to the extent that the right referred to in paragraph 1 is not otherwise provided for under Union law.",
+   "reason": "The remedy record quotes Article 86; the matrix cell right_explanation cites Article 86(1).",
+   "state": "proposed",
+   "remedy_legal_basis": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 86"
+  },
+  {
+   "type": "remedy-provision",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-82DCC3FD",
+    "mechanism_type": "transparency_obligation"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "transparency_users",
+    "cell_articles": "Article 50(1), (3), (5)"
+   },
+   "basis": "same legal basis (the remedy record quotes the article the matrix cell cites)",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "quote": "1. Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use. This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+   "reason": "The remedy record quotes Article 50(1); the matrix cell transparency_users cites Article 50(1), (3), (5).",
+   "state": "proposed",
+   "remedy_legal_basis": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 50(1)"
+  },
+  {
+   "type": "remedy-law",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-BDF7A64B",
+    "mechanism_type": "information_notice"
+   },
+   "to": {
+    "kind": "lpm_law",
+    "law": "eu-ai-act",
+    "provision": null
+   },
+   "basis": "same legal basis (law level only)",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "quote": "11. Without prejudice to Article 50 of this Regulation, deployers of high-risk AI systems referred to in Annex III that make decisions or assist in making decisions related to natural persons shall inform the natural persons that they are subject to the use of the high-risk AI system. For high-risk AI systems used for law enforcement purposes Article 13 of Directive (EU) 2016/680 shall apply.",
+   "reason": "The remedy record quotes Article 26(11); no matrix cell cites Article 26(11) (cells cite 26(2) and 26(6)). Linked to the law only; a person decides whether a cell should cite it.",
+   "state": "proposed",
+   "remedy_legal_basis": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 26(11)"
+  },
+  {
+   "type": "remedy-provision",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-E47EDE27",
+    "mechanism_type": "opt_out"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "cn-algorithm-recommendation",
+    "provision": "redress",
+    "cell_articles": "Articles 17, 22"
+   },
+   "basis": "same legal basis (the remedy record quotes the article the matrix cell cites)",
+   "source_url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+   "quote": "算法推荐服务提供者应当向用户提供不针对其个人特征的选项，或者向用户提供便捷的关闭算法推荐服务的选项。用户选择关闭算法推荐服务的，算法推荐服务提供者应当立即停止提供相关服务。",
+   "reason": "The remedy record quotes Article 17, first paragraph; the matrix cell redress cites Articles 17, 22 and quotes the first paragraph of Article 17.",
+   "state": "proposed",
+   "remedy_legal_basis": "Provisions on the Administration of Algorithmic Recommendation in Internet Information Services, Article 17, first paragraph"
+  },
+  {
+   "type": "remedy-law",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-1C41A59B",
+    "mechanism_type": "access_to_information"
+   },
+   "to": {
+    "kind": "lpm_law",
+    "law": "us-ca-ccpa-admt",
+    "provision": null
+   },
+   "basis": "same legal basis (law level only)",
+   "source_url": "https://cppa.ca.gov/regulations/ccpa_updates.html",
+   "quote": null,
+   "reason": "The remedy record names the regulations without a section (legal basis \"named\"); linked to the law only.",
+   "state": "proposed",
+   "remedy_legal_basis": "CCPA regulations on automated decision-making technology, risk assessments and cybersecurity audits, None"
+  },
+  {
+   "type": "remedy-law",
+   "from": {
+    "kind": "remedy",
+    "id": "AM-3AF3470F",
+    "mechanism_type": "opt_out"
+   },
+   "to": {
+    "kind": "lpm_law",
+    "law": "us-ca-ccpa-admt",
+    "provision": null
+   },
+   "basis": "same legal basis (law level only)",
+   "source_url": "https://cppa.ca.gov/regulations/ccpa_updates.html",
+   "quote": null,
+   "reason": "The remedy record names the regulations without a section (legal basis \"named\"); linked to the law only.",
+   "state": "proposed",
+   "remedy_legal_basis": "CCPA regulations on automated decision-making technology, risk assessments and cybersecurity audits, None"
+  },
+  {
+   "type": "incident-provision",
+   "from": {
+    "kind": "incident",
+    "id": "IM-0042AA"
+   },
+   "to": {
+    "kind": "lpm_cell",
+    "law": "eu-ai-act",
+    "provision": "prohibited_practices",
+    "cell_articles": "Article 5(1), (1a), (1b) (as amended 2026)"
+   },
+   "basis": "stated in the incident's source (an NGO's assessment)",
+   "source_url": "https://www.amnesty.org/en/latest/news/2024/11/denmark-ai-powered-welfare-system-fuels-mass-surveillance-and-risks-discriminating-against-marginalized-groups-report/",
+   "quote": "functions as a social scoring system under the new EU Artificial Intelligence law (AI Act) — and should therefore be banned",
+   "reason": "Amnesty International's assessment, rejected by the operator (same page); no authority or court has decided. The source names the AI Act's social scoring ban without an article number; the matrix cell prohibited_practices cites Article 5(1).",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated",
+   "instrument": "Regulation (EU) 2024/1689 (AI Act)",
+   "articles": [],
+   "needs_person_approval": true
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-D5BAFF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Regulation (EU) 2016/679 (GDPR)",
+    "articles": [
+     "5(1)(a)",
+     "6(1)",
+     "9(1)",
+     "5(1)(e)",
+     "13(1)(c)",
+     "13(2)(a)",
+     "35(7)(b)",
+     "35(7)(c)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (authority's announcement)",
+   "source_url": "https://www.dataprotection.ie/en/news-media/press-releases/dpc-announces-conclusion-investigation-use-facial-matching-technology-connection-public-services",
+   "quote": "Infringed Articles 5(1)(a), 6(1), and 9(1) GDPR by failing to identify a valid lawful basis for the collection of biometric data",
+   "reason": "Decision under appeal according to the incident record.",
+   "state": "proposed",
+   "role": "violation_found",
+   "confidence": "stated"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-5BA76F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Fair Housing Act (US)",
+    "articles": [],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the incident's source (Department of Justice case page)",
+   "source_url": "https://www.justice.gov/crt/case/united-states-v-meta-platforms-inc-fka-facebook-inc-sdny",
+   "quote": "in violation of the Fair Housing Act (FHA).",
+   "reason": "Complaint allegation; settled.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "partly stated"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-6A31B5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "Florida Computer Pornography and Child Exploitation Prevention Act; Florida Deceptive and Unfair Trade Practices Act",
+    "articles": [
+     "Fla. Stat. § 847.0135(5)(a)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (order on motions to dismiss)",
+   "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.flmd.433581/gov.uscourts.flmd.433581.115.0.pdf",
+   "quote": "Plaintiff alleges that Defendants are negligent per se because Defendants violated the Florida Computer Pornography and Child Exploitation Prevention Act (“FCPCEPA”), Florida Statute § 847.0135(5)(a).",
+   "reason": "Allegations; other tort claims are pleaded.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-49A0D8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "42 U.S.C. § 1983; US Constitution (due process)",
+    "articles": [
+     "42 U.S.C. § 1983"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (Sixth Circuit opinion)",
+   "source_url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/23a0125p-06.pdf",
+   "quote": "a claim brought under 42 U.S.C. § 1983",
+   "reason": "Claim as described by the court; the opinion also reports an earlier finding that the Agency violated section 303 of the Social Security Act, 42 U.S.C. § 503(a).",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-6E9086"
+   },
+   "to": {
+    "kind": "instrument",
+    "instrument": "US Constitution, Fourth Amendment",
+    "articles": [
+     "Fourth Amendment"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision (order on motion to dismiss)",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-03773/pdf/USCOURTS-ilnd-1_22-cv-03773-1.pdf",
+   "quote": "Williams brings a claim against the Williams Defendant Officers for false arrest in violation of the Fourth Amendment.",
+   "reason": "Claims in litigation linked to the incident.",
+   "state": "proposed",
+   "role": "alleged",
+   "confidence": "stated"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-BFE75E"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Online Safety Act 2023 (UK)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.biometricupdate.com/202511/nudify-apps-face-the-wrath-of-online-safety-regulators-as-enforcement-ramps-up",
+   "quote": null,
+   "reason": "Through enforcement record EN-02F6CE61 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-02F6CE61"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-DFC0D5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)",
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+   "quote": null,
+   "reason": "Through enforcement record EN-0BDF9EB0 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-0BDF9EB0"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-26E855"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Consumer Financial Protection Act of 2010 (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_hello-digit-llc_consent-order_2022-08.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-0FA7A173 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-0FA7A173"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-0664B8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Act respecting the protection of personal information in the private sector (Quebec)",
+     "PIPEDA (Canada)",
+     "Personal Information Protection Act (Alberta)",
+     "Personal Information Protection Act (British Columbia)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2022/pipeda-2022-001/",
+   "quote": null,
+   "reason": "Through enforcement record EN-0FE66EE7 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-0FE66EE7"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-0DFFE6"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Texas Capture or Use of Biometric Identifier Act (CUBI)",
+     "Texas Deceptive Trade Practices Act"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture",
+   "quote": null,
+   "reason": "Through enforcement record EN-11B6A1D8 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-11B6A1D8"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-BF7487"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-13281669 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-13281669"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-D348E5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.autoriteitpersoonsgegevens.nl/actueel/boete-belastingdienst-voor-discriminerende-en-onrechtmatige-werkwijze",
+   "quote": null,
+   "reason": "Through enforcement record EN-143273E8 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-143273E8"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-567D74"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+   "quote": null,
+   "reason": "Through enforcement record EN-147DFD07 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-147DFD07"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-02197F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Age Discrimination in Employment Act (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit",
+   "quote": null,
+   "reason": "Through enforcement record EN-2A4534BD (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-2A4534BD"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-7435FE"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Federal Rules of Civil Procedure (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-2CCD9AFF (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-2CCD9AFF"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-6B0FD3"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Personal Information Protection Act (British Columbia)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.oipc.bc.ca/news-releases/3786",
+   "quote": null,
+   "reason": "Through enforcement record EN-2DD97D29 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-2DD97D29"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-5955D6"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Computer Fraud and Abuse Act (US)",
+     "Illinois Biometric Information Privacy Act (740 ILCS 14)",
+     "Video Privacy Protection Act (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_20-cv-04699/pdf/USCOURTS-ilnd-1_20-cv-04699-1.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-359E0F36 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-359E0F36"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-18C926"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "State common law (breach of contract; implied covenant of good faith and fair dealing)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/Lokken_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-3C1A5B8D (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-3C1A5B8D"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-7E8387"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Italian administrative-law principles (impartiality, publicity, transparency); l. 241/1990; Constitution art. 97"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.medialaws.eu/wp-content/uploads/2019/11/Consiglio-di-Stato-sez.-VI-8-aprile-2019-n.-2270.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-3FA2D998 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-3FA2D998"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-11B956"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Privacy Act (Canada)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2022-23/pa_20230529_arrivecan/",
+   "quote": null,
+   "reason": "Through enforcement record EN-4548ED22 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-4548ED22"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-0900EF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Age Discrimination in Employment Act (US)",
+     "Title VII of the Civil Rights Act of 1964; Americans with Disabilities Act; California Fair Employment and Housing Act"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-479B78F5 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-479B78F5"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-65E0D0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Fair Housing Act (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/160028.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-4986C513 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-4986C513"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-337C3A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "UK GDPR and GDPR"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-4D0283E0 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-4D0283E0"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-AB1BAE"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "PIPEDA (Canada)",
+     "Provincial private-sector privacy Acts (Alberta PIPA; British Columbia PIPA; Quebec Private Sector Act; Quebec LCCJTI)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2021/pipeda-2021-001/",
+   "quote": null,
+   "reason": "Through enforcement record EN-4DF102F7 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-4DF102F7"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-19F8B9"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "ERISA (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-caed-2_23-cv-01477/pdf/USCOURTS-caed-2_23-cv-01477-8.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-53E516EA (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-53E516EA"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-C28765"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Truth in Caller ID Act of 2009 (Communications Act s. 227(e))"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-590C2E7B (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-590C2E7B"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-904AD3"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Illinois Biometric Information Privacy Act (740 ILCS 14)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://blogs.duanemorris.com/classactiondefense/wp-content/uploads/sites/56/2026/07/Clearview-AI-Inc.-Opinion-7.13.26.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-5F541939 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-5F541939"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-11C5CF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/facial-recognition-in-school-renders-swedens-first-gdpr-fine/",
+   "quote": null,
+   "reason": "Through enforcement record EN-5FC13670 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-5FC13670"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-BDF619"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "42 U.S.C. § 1983; US Constitution, Fourth Amendment"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-mied-5_23-cv-11886/pdf/USCOURTS-mied-5_23-cv-11886-1.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-601259E2 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-601259E2"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-835FE1"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Illinois Biometric Information Privacy Act (740 ILCS 14)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://aclu.org/sites/default/files/field_document/exhibit_2_signed_settlement_agreement.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-665C01A9 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-665C01A9"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-2784A0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9751362",
+   "quote": null,
+   "reason": "Through enforcement record EN-67E3EA81 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-67E3EA81"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-AC9C23"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Fair Housing Act (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ilnd-1_22-cv-07014/pdf/USCOURTS-ilnd-1_22-cv-07014-0.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-697B8246 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-697B8246"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-7CDD24"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Act on Equality between Women and Men (Finland, 609/1986)",
+     "Non-Discrimination Act (Finland, 1325/2014)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_the_assessment_of_creditworthiness2.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-6E9278B1 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-6E9278B1"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-C54BEC"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Criminal Appeal Act 1968 (UK); common-law abuse of process"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2021/577",
+   "quote": null,
+   "reason": "Through enforcement record EN-730D02DF (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-730D02DF"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-ACCBCA"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/pressemitteilungen/2023/20230531_PM_Bussgeld_Bank.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-76B51630 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-76B51630"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-EAA864"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Federal Trade Commission Act (US)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2021-01-25/html/2021-01430.htm",
+   "quote": null,
+   "reason": "Through enforcement record EN-76D0811A (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-76D0811A"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-9AEE1B"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.naih.hu/hatarozatok-vegzesek?download=517:mesterseges-intelligencia-alkalmazasanak-adatvedelmi-kerdesei",
+   "quote": null,
+   "reason": "Through enforcement record EN-783DD990 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-783DD990"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-F732D2"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "European Convention on Human Rights"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2026/915",
+   "quote": null,
+   "reason": "Through enforcement record EN-79B20D75 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-79B20D75"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-FE0D17"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:GHAMS:2023:804",
+   "quote": null,
+   "reason": "Through enforcement record EN-7D9C3B9A (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-7D9C3B9A"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-46A274"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "State common law (breach of contract; implied covenant; unjust enrichment; common-law fraud)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-kywd-3_23-cv-00654/pdf/USCOURTS-kywd-3_23-cv-00654-0.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-7E004A4B (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-7E004A4B"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-FC3A47"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.dpa.gr/en/en/enimerwtiko/prakseisArxis/imposition-fine-clearview-ai-inc",
+   "quote": null,
+   "reason": "Through enforcement record EN-7FA45BAA (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-7FA45BAA"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-D7278F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "UK GDPR"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/07/essex-school-reprimanded-after-using-facial-recognition-technology-for-canteen-payments/",
+   "quote": null,
+   "reason": "Through enforcement record EN-7FF89607 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-7FF89607"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-212F7C"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Lei Geral de Proteção de Dados (Brazil, Lei 13.709/2018)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://internetlab.org.br/wp-content/uploads/2022/03/doc_96439055.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-80D3C254 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-80D3C254"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-DDCA46"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.edpb.europa.eu/news/dutch-supervisory-authority-imposes-a-fine-on-clearview-because-of-illegal-data-collection-for_en",
+   "quote": null,
+   "reason": "Through enforcement record EN-814D7E0C (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-814D7E0C"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-1F661B"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Privacy Act 2020 (New Zealand)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.privacy.org.nz/assets/DOCUMENTS/20250603-short-summary-FRT-inquiry-A1076632.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-919AC1B8 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-919AC1B8"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-930152"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Australian Consumer Law"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.rnz.co.nz/news/world/465742/australian-court-fines-trivago-45m-for-misleading-customers-on-hotel-pricing-claims",
+   "quote": null,
+   "reason": "Through enforcement record EN-9A0B509C (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-9A0B509C"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-3AB20F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "California Penal Code"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://reason.com/wp-content/uploads/2026/06/chatgpt-product-liability-cases-coordination.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-9B4AFD71 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-9B4AFD71"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-7E15B0"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Indiana Code"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://caseclips.courts.in.gov/2019/07/01/ibm-v-state/",
+   "quote": null,
+   "reason": "Through enforcement record EN-9F1D7A03 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-9F1D7A03"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-440B04"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Court's inherent (Hamid) jurisdiction; Contempt of Court Act 1981; Senior Courts Act 1981"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383",
+   "quote": null,
+   "reason": "Through enforcement record EN-A279A683 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-A279A683"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-2AE0EC"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Privacy Act (Canada)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202021/sr_rcmp/",
+   "quote": null,
+   "reason": "Through enforcement record EN-B0FA33A3 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-B0FA33A3"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-450E2A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Data Protection Act, 2019 (Kenya)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://cyrilla.org/api/files/1747027404363yoypqc0n9ue.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-B45C6608 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-B45C6608"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-3A3D65"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10132048",
+   "quote": null,
+   "reason": "Through enforcement record EN-B6987673 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-B6987673"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-4B2CA5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Data Protection Act 2018 (UK)",
+     "Equality Act 2010 (UK)",
+     "European Convention on Human Rights"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058",
+   "quote": null,
+   "reason": "Through enforcement record EN-B9C506D7 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-B9C506D7"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-C16440"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "PIPEDA (Canada)",
+     "Personal Information Protection Acts (Alberta; British Columbia)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2020/pipeda-2020-004/",
+   "quote": null,
+   "reason": "Through enforcement record EN-C19C244A (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-C19C244A"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-FEEA0C"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Ley 19/2013 de transparencia, acceso a la información pública y buen gobierno (Spain)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://coiiclm.org/wp-content/uploads/2025/09/sentencia-codigo-fuente-aplicacion-BOSCO.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-C4988D5D (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-C4988D5D"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-308154"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "European Convention on Human Rights"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-CDB22D29 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-CDB22D29"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-BAB40F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Americans with Disabilities Act; Rehabilitation Act (US)",
+     "US Constitution, Due Process Clause; Medicaid Act fair-hearing provisions"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/06/05/14-35296.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-CED10B49 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-CED10B49"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-B0ABB6"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Criminal Data Act (Sweden, 2018:1177)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.imy.se/en/about-us/arkiv/nyhetsarkiv/police-unlawfully-used-facial-recognition-app/",
+   "quote": null,
+   "reason": "Through enforcement record EN-D201BEE5 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-D201BEE5"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-F37921"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "California Unfair Competition Law"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://sfcityattorney.org/city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography/",
+   "quote": null,
+   "reason": "Through enforcement record EN-D6CDD721 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-D6CDD721"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-9A804A"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-12-23/492830",
+   "quote": null,
+   "reason": "Through enforcement record EN-DCB74577 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-DCB74577"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-986224"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.edpb.europa.eu/news/dutch-dpa-fines-uber-eur-824-990-000-for-unlawful-automated-decision-making-and-insufficient_en",
+   "quote": null,
+   "reason": "Through enforcement record EN-DD66E265 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-DD66E265"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-1A8AD5"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Americans with Disabilities Act (US)",
+     "Medicaid Act (US); US Constitution, Due Process Clause"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-tnmd-3_20-cv-00240/pdf/USCOURTS-tnmd-3_20-cv-00240-3.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-DE241282 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-DE241282"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-17D8D8"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Regulation (EU) 2022/2065 (Digital Services Act)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en",
+   "quote": null,
+   "reason": "Through enforcement record EN-E602BCA1 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-E602BCA1"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-6BB50B"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Algemene wet gelijke behandeling (Netherlands)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://oordelen.mensenrechten.nl/oordeel/2023-111",
+   "quote": null,
+   "reason": "Through enforcement record EN-EB0F15C0 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-EB0F15C0"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-316839"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Codice in materia di protezione dei dati personali (d.lgs. 196/2003, Italy)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+   "quote": null,
+   "reason": "Through enforcement record EN-ECC1A6EF (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-ECC1A6EF"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-BE38FF"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "European Convention on Human Rights"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878",
+   "quote": null,
+   "reason": "Through enforcement record EN-F500A251 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-F500A251"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-230D1E"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "49 CFR Part 573 (US, defect and noncompliance reporting)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V838-8276.PDF",
+   "quote": null,
+   "reason": "Through enforcement record EN-F83B24C1 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-F83B24C1"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-9E395E"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "d.lgs. 216/2003 (Italy, equal treatment in employment)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.algoritmolegal.com/wp-content/uploads/2021/01/Sentencia-Bologna-Italia-Deliveroo-dic-2020-Original-italiano.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-F9431C9A (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-F9431C9A"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-7A947F"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Constitution of the Republic of Poland"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://eli.gov.pl/api/acts/DU/2018/1149/text/T/D20181149TK.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-FE2593C3 (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-FE2593C3"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-F0487C"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Italian law: Codice privacy (d.lgs. 196/2003) arts. 2-septies, 114; d.lgs. 81/2015 art. 47-quinquies; d.lgs. 152/1997 art. 1-bis",
+     "Regulation (EU) 2016/679 (GDPR)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601",
+   "quote": null,
+   "reason": "Through enforcement record EN-FE7437CB (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-FE7437CB"
+  },
+  {
+   "type": "incident-legal-basis",
+   "from": {
+    "kind": "incident",
+    "id": "IM-099966"
+   },
+   "to": {
+    "kind": "instrument",
+    "instruments": [
+     "Illinois Biometric Information Privacy Act (740 ILCS 14)"
+    ],
+    "coded_in_provision_matrix": false,
+    "provision": null
+   },
+   "basis": "stated in the decision or source of the linked enforcement record",
+   "source_url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_15-cv-03747/pdf/USCOURTS-cand-3_15-cv-03747-16.pdf",
+   "quote": null,
+   "reason": "Through enforcement record EN-FFD571FD (existing link im_cases, basis shared_source_document, proposed); see legal-basis.json for articles and quotations.",
+   "state": "proposed",
+   "via_enforcement_record": "EN-FFD571FD"
+  }
+ ]
+}

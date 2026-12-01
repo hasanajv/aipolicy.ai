@@ -1,0 +1,287 @@
+{
+ "blind": true,
+ "coder": "Claude Fable 5.2 (AI model), independent blind coding from the official text alone; wave-a files not opened before this file was written",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "law": {
+  "key": "eu-ai-act",
+  "text_version": "Commission proposal COM(2021) 206 final, 21.4.2021 (never law in this form)",
+  "text_style": "eu",
+  "texts": [
+   "eu-ai-act-2021-proposal.txt",
+   "eu-ai-act-2021-proposal-annexes.txt"
+  ]
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "Article 3(1); Annex I",
+   "quote": "‘artificial intelligence system’ (AI system) means software that is developed with one or more of the techniques and approaches listed in Annex I and can, for a given set of human-defined objectives, generate outputs such as content, predictions, recommendations, or decisions influencing the environments they interact with",
+   "structured": {
+    "term": "artificial intelligence system (AI system)"
+   }
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "present",
+   "articles": "Article 2(1)",
+   "quote": "providers placing on the market or putting into service AI systems in the Union, irrespective of whether those providers are established within the Union or in a third country",
+   "note": "Also providers and users in a third country where the output is used in the Union (Article 2(1)(c)).",
+   "structured": {
+    "extraterritorial": "yes"
+   }
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "present",
+   "articles": "Article 2(3)",
+   "quote": "This Regulation shall not apply to AI systems developed or used exclusively for military purposes.",
+   "note": "Military purposes only; defence and national security are not named."
+  },
+  {
+   "provision": "exempt_research",
+   "value": "absent",
+   "note": "No exclusion of research, development or testing in Article 2 or elsewhere in the articles. Looked for: research, development, testing before placing on the market. Sandboxes (Article 53) are coded under the sandbox question."
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No exclusion or lighter treatment of free or open-source AI found; the words do not occur in the articles."
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "present",
+   "articles": "Articles 5, 6, 52",
+   "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall also be considered high-risk.",
+   "note": "Three classes with their own consequences: prohibited practices (Title II), high-risk systems (Title III), certain systems with transparency obligations (Title IV).",
+   "structured": {
+    "tiers": [
+     "prohibited artificial intelligence practices",
+     "high-risk AI systems",
+     "certain AI systems subject to transparency obligations"
+    ]
+   }
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "Article 5(1)",
+   "quote": "The following artificial intelligence practices shall be prohibited:",
+   "structured": {
+    "practices": [
+     "subliminal techniques causing physical or psychological harm",
+     "exploitation of vulnerabilities of a group due to age or disability",
+     "social scoring by public authorities",
+     "real-time remote biometric identification in publicly accessible spaces for law enforcement (with exceptions)"
+    ]
+   }
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "present",
+   "articles": "Article 6(2); Annex III",
+   "quote": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+   "note": "Also safety components of products under the legislation in Annex II (Article 6(1)).",
+   "structured": {
+    "term": "high-risk AI systems",
+    "areas": [
+     "biometric identification and categorisation of natural persons",
+     "management and operation of critical infrastructure",
+     "education and vocational training",
+     "employment, workers management and access to self-employment",
+     "access to and enjoyment of essential private services and public services and benefits",
+     "law enforcement",
+     "migration, asylum and border control management",
+     "administration of justice and democratic processes"
+    ]
+   }
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "Article 9(1)",
+   "quote": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems."
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "partial",
+   "articles": "Article 29(6)",
+   "quote": "Users of high-risk AI systems shall use the information provided under Article 13 to comply with their obligation to carry out a data protection impact assessment under Article 35 of Regulation (EU) 2016/679 or Article 27 of Directive (EU) 2016/680, where applicable.",
+   "note": "By cross-reference to another act only: the proposal creates no impact assessment of its own; it points to the data protection impact assessment of the GDPR and the Law Enforcement Directive."
+  },
+  {
+   "provision": "data_governance",
+   "value": "present",
+   "articles": "Article 10(1)",
+   "quote": "High-risk AI systems which make use of techniques involving the training of models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5."
+  },
+  {
+   "provision": "transparency_users",
+   "value": "present",
+   "articles": "Article 52(1)",
+   "quote": "Providers shall ensure that AI systems intended to interact with natural persons are designed and developed in such a way that natural persons are informed that they are interacting with an AI system, unless this is obvious from the circumstances and the context of use."
+  },
+  {
+   "provision": "content_labelling",
+   "value": "present",
+   "articles": "Article 52(3)",
+   "quote": "shall disclose that the content has been artificially generated or manipulated",
+   "note": "Deep fakes only (image, audio or video), duty on users; no machine-readable marking duty for providers."
+  },
+  {
+   "provision": "human_oversight",
+   "value": "present",
+   "articles": "Article 14(1)",
+   "quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which the AI system is in use."
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "Article 15(1)",
+   "quote": "High-risk AI systems shall be designed and developed in such a way that they achieve, in the light of their intended purpose, an appropriate level of accuracy, robustness and cybersecurity, and perform consistently in those respects throughout their lifecycle.",
+   "note": "Covers accuracy, robustness and cybersecurity."
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "Articles 11, 12, 20, 50",
+   "quote": "The provider shall, for a period ending 10 years after the AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:",
+   "note": "Technical documentation (Art. 11), logging capabilities (Art. 12), keeping of logs (Art. 20) and of documents (Art. 50).",
+   "structured": {
+    "retention": [
+     "10 years after placing on the market or putting into service: technical documentation, quality management documentation, EU declaration of conformity (Article 50)",
+     "a period appropriate in the light of the intended purpose and applicable legal obligations: automatically generated logs (Article 20(1)); no fixed period"
+    ]
+   }
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "present",
+   "articles": "Articles 19(1), 43",
+   "quote": "Providers of high-risk AI systems shall ensure that their systems undergo the relevant conformity assessment procedure in accordance with Article 43, prior to their placing on the market or putting into service."
+  },
+  {
+   "provision": "registration",
+   "value": "present",
+   "articles": "Article 51",
+   "quote": "Before placing on the market or putting into service a high-risk AI system referred to in Article 6(2), the provider or, where applicable, the authorised representative shall register that system in the EU database referred to in Article 60.",
+   "structured": {
+    "deadline": "before placing on the market or putting into service"
+   }
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "present",
+   "articles": "Article 61(1)",
+   "quote": "Providers shall establish and document a post-market monitoring system in a manner that is proportionate to the nature of the artificial intelligence technologies and the risks of the high-risk AI system."
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "Article 62(1)",
+   "quote": "Such notification shall be made immediately after the provider has established a causal link between the AI system and the incident or malfunctioning or the reasonable likelihood of such a link, and, in any event, not later than 15 days after the providers becomes aware of the serious incident or of the malfunctioning.",
+   "structured": {
+    "deadline": "immediately after establishing a causal link, and not later than 15 days after becoming aware",
+    "recipient": "market surveillance authorities of the Member States where the incident or breach occurred"
+   }
+  },
+  {
+   "provision": "local_representative",
+   "value": "present",
+   "articles": "Article 25(1)",
+   "quote": "Prior to making their systems available on the Union market, where an importer cannot be identified, providers established outside the Union shall, by written mandate, appoint an authorised representative which is established in the Union.",
+   "note": "Only where an importer cannot be identified."
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "absent",
+   "note": "The proposal has no provisions on general-purpose, foundation or generative models as such. Looked for: general purpose, foundation model, generative; the only occurrence of \"general purpose\" is in recital 17 (social scoring)."
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "not_applicable",
+   "note": "Depends on obligations for general-purpose models, which the proposal does not contain."
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No right of an affected person to an explanation of a decision. Article 13 requires transparency and instructions towards users (deployers), not affected persons."
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "absent",
+   "note": "No route for persons to complain about a breach is stated in the articles. Article 63 applies Regulation (EU) 2019/1020 on market surveillance; the proposal itself states no complaint right or procedure."
+  },
+  {
+   "provision": "redress",
+   "value": "absent",
+   "note": "No individual remedy in the text: no review of a decision, right of action or compensation. The amending Articles 75 to 82 concern product legislation, not collective redress.",
+   "structured": {
+    "private_right_of_action": "not stated"
+   }
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "Articles 59, 63",
+   "quote": "National competent authorities shall be established or designated by each Member State for the purpose of ensuring the application and implementation of this Regulation.",
+   "note": "The national supervisory authority acts as market surveillance authority (Article 59(2)); the European Data Protection Supervisor for Union institutions (Article 72).",
+   "structured": {
+    "authority": "national competent authorities of the Member States (national supervisory authority as market surveillance authority); European Data Protection Supervisor for Union institutions"
+   }
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "Article 71(3)",
+   "quote": "The following infringements shall be subject to administrative fines of up to 30 000 000 EUR or, if the offender is company, up to 6 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:",
+   "note": "Lower tiers: EUR 20 000 000 or 4 % (71(4)); EUR 10 000 000 or 2 % (71(5)). No minimum stated.",
+   "structured": {
+    "max_amount": 30000000,
+    "currency": "EUR",
+    "turnover_percent": 6,
+    "basis": "non-compliance with Article 5 (prohibited practices) or Article 10 (data); whichever is higher",
+    "type": "administrative fine"
+   }
+  },
+  {
+   "provision": "sandboxes",
+   "value": "present",
+   "articles": "Article 53(1)",
+   "quote": "AI regulatory sandboxes established by one or more Member States competent authorities or the European Data Protection Supervisor shall provide a controlled environment that facilitates the development, testing and validation of innovative AI systems for a limited time before their placement on the market or putting into service pursuant to a specific plan.",
+   "note": "Sandboxes are provided for; Member States are not obliged to set one up."
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "present",
+   "articles": "Article 85(1)",
+   "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+   "note": "A rule only: the proposal was never published as an act in this form, so no date results. Date field left empty."
+  },
+  {
+   "provision": "application_dates",
+   "value": "present",
+   "articles": "Article 85(2), (3)",
+   "quote": "Title III, Chapter 4 and Title VI shall apply from [three months following the entry into force of this Regulation];",
+   "note": "All dates are relative and in square brackets; no calendar date results. The dates field holds the periods as written.",
+   "structured": {
+    "dates": [
+     {
+      "what": "General application: 24 months following entry into force (Article 85(2))",
+      "date": null
+     },
+     {
+      "what": "Title III, Chapter 4 (notifying authorities and notified bodies) and Title VI (governance): three months following entry into force",
+      "date": null
+     },
+     {
+      "what": "Article 71 (penalties): twelve months following entry into force",
+      "date": null
+     }
+    ]
+   }
+  }
+ ]
+}

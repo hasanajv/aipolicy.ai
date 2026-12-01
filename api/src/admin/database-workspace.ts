@@ -37,7 +37,8 @@ import { approvalsOf, runItems } from '../jobs/monthly-update-approve.js';
 import { collectorsGated, openRun } from '../jobs/monthly-update.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { INTEL_OBSERVATORIES, intelObservatory } from '../modules/observatories/definitions.js';
-import { drawCounts, ownRecordStates } from '../modules/observatories/outputs.js';
+import { product } from '../modules/observatories/trackers/registry.js';
+import { baseSql } from '../modules/observatories/trackers/query.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
@@ -69,14 +70,19 @@ async function counts(db: Db, d: DbDef) {
       note: 'Bias Registry cases are confidential: only counts are shown here, and only aggregate figures are ever published.' };
   }
   if (d.kind === 'lens') {
+    // An observatory's own trackers (owner decision of 1 Dec 2026): its items by review state, per tracker.
     const o = intelObservatory(d.id)!;
-    const draws = await drawCounts(db, o.slug);
-    const own = await ownRecordStates(db, o.slug);
-    const st = (s: string[]) => own.filter((x) => s.includes(x.state)).reduce((a, x) => a + x.n, 0);
-    return { total: draws.reduce((a, x) => a + x.all, 0), published: draws.reduce((a, x) => a + x.public, 0), held: 0, candidates: st(['candidate']), in_review: st(['in_review']), corrections_open: corr,
-      extra: [...draws.map((x) => ({ label: `${x.label}: public records drawn (all: ${x.all})`, n: x.public, href: `#/intel-observatory/${o.slug}?draw=${x.draw}` })),
-        ...[...new Set(own.map((x) => x.dataset))].map((ds) => ({ label: `New records waiting in ${ds === 'ai-models' ? 'AI Models' : 'Research Publications'} (candidates and in review)`, n: own.filter((x) => x.dataset === ds && ['candidate', 'in_review'].includes(x.state)).reduce((a, x) => a + x.n, 0), href: `#/db/${ds}/approvals` }))],
-      note: 'An observatory is a view over the databases: its records are published by their own databases. Counts are per draw (a record drawn twice counts twice).' };
+    const p = product(o.slug)!;
+    let published = 0, candidates = 0, inReview = 0;
+    const extra: { label: string; n: number; href: string }[] = [];
+    for (const t of p.trackers.filter((x) => x.view !== 'profiles')) {
+      const st = Object.fromEntries((await db.query<{ state: string; n: number }>(`SELECT o.state, count(*)::int AS n ${baseSql(t, 'preview')} GROUP BY 1`)).rows.map((r) => [r.state, r.n]));
+      published += st.published ?? 0; candidates += st.candidate ?? 0; inReview += st.in_review ?? 0;
+      extra.push({ label: `${t.label}: waiting for review (published: ${st.published ?? 0})`, n: (st.candidate ?? 0) + (st.in_review ?? 0), href: `#/intel-observatory/${o.slug}?tracker=${t.key}` });
+    }
+    return { total: published + candidates + inReview, published, held: 0, candidates, in_review: inReview, corrections_open: corr, extra,
+      note: p.stage === 'active' ? 'An observatory follows its field with its own trackers. Each item is approved or rejected by a person (Approvals); nothing is published automatically.'
+        : 'This observatory\'s trackers are in build (step 2). Its page shows its scope and the honest state until then.' };
   }
   if (d.kind === 'observatory') {
     const by = Object.fromEntries((await db.query<{ state: string; n: number }>(`SELECT state, count(*)::int AS n FROM obs_records WHERE dataset = $1 GROUP BY 1`, [d.id])).rows.map((r) => [r.state, r.n]));
@@ -253,8 +259,9 @@ export function databaseWorkspaceAdmin(deps: Deps) {
     const r = d && await rowOf(d.id);
     if (!d || !r) return c.json({ error: 'not_found' }, 404);
     const lens = intelObservatory(d.id);
-    const exports = d.ws?.exports ?? (lens ? [{ label: 'Published records (JSON, public API)', href: `/v1/observatories/${lens.slug}/records`, kind: 'public' as const },
-      ...lens.outputs.filter((x) => x.kind !== 'summary').map((x) => ({ label: `${x.label} (JSON, public API)`, href: `/v1/observatories/${lens.slug}/outputs/${x.id}`, kind: 'public' as const }))] : null) ?? (d.id === 'bias-registry' ? (['csv', 'xlsx', 'json'] as const).map((f) => ({ label: `Published aggregate tables (${f.toUpperCase()}, reader account)`, href: `/v1/registry/aggregates.${f}`, kind: 'public' as const })) : []);
+    const exports = d.ws?.exports ?? (lens ? [{ label: 'What\'s new this month (JSON, public API)', href: `/v1/observatories/${lens.slug}/feed`, kind: 'public' as const },
+      ...(product(lens.slug)?.trackers ?? []).map((t) => ({ label: `${t.label} (JSON, public API)`, href: `/v1/observatories/${lens.slug}/trackers/${t.key}`, kind: 'public' as const })),
+      { label: 'Indicators (JSON, public API)', href: `/v1/observatories/${lens.slug}/indicators`, kind: 'public' as const }] : null) ?? (d.id === 'bias-registry' ? (['csv', 'xlsx', 'json'] as const).map((f) => ({ label: `Published aggregate tables (${f.toUpperCase()}, reader account)`, href: `/v1/registry/aggregates.${f}`, kind: 'public' as const })) : []);
     const snapshots = (await db.query<any>(`SELECT version, created_at, row_counts, checksum, created_by FROM ds_snapshots WHERE dataset = $1 ORDER BY created_at DESC LIMIT 24`, [d.id])).rows.map((s) => ({ ...s, created_at: iso(s.created_at) }));
     const key = DOWNLOAD_KEY[d.id] ?? d.id;
     const dl = (await db.query<any>(`SELECT format, count(*)::int AS n, count(DISTINCT user_id)::int AS readers FROM reader_downloads WHERE database = $1 AND downloaded_at > now() - interval '30 days' GROUP BY 1 ORDER BY 2 DESC`, [key])).rows;

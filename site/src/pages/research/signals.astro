@@ -1,0 +1,12 @@
+---
+// Research & Analysis: Signals (owner decisions of 1 Dec 2026). Data: GET /v1/analysis (published records, written rules,
+// no AI). The owner can switch this feature off (admin "Analysis engine"): the page then says it is not published.
+// Wording: content/arms/analysis.json (DRAFT).
+import Shell from '../../components/analysis/AnalysisShell.astro';
+import Tool from '../../components/analysis/Signals.jsx';
+import A from '../../content/arms/analysis.json';
+const T = A.signals;
+---
+<Shell pageTitle={T.pageTitle} description={T.lede} title={T.title} lede={T.lede} tool="signals">
+  <Tool client:load />
+</Shell>

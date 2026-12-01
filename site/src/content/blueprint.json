@@ -1,0 +1,114 @@
+{
+  "_status": "DRAFT, not approved (design pass, 1 Dec 2026; docs/WORDING-PACK-DESIGN-PASS.md). The wording of the Blueprint: the drawing of aipolicy as a building (components/ds/blueprint/), its \"peel a layer\" notes, the eight steps of \"follow one record\" and its list form. The four arms (name, colour, status) come from content/architecture.json `arms`; whether the archive's Records and Links shelves are live comes from architecture.json `layers[record].items` (`from`). Everything drawn is Live; a shelf that is not live is drawn as an outline, without a status; a use with `liveWhen` is drawn only once that feature is on (content/features.json). Counts on the four arms are read from the public API in the browser; nothing is typed in here. Labels inside the drawing are short because they must stay readable at 12 px.",
+  "aria": "Section drawing of aipolicy as a building. Foundations: public sources. Ground floor: a checking hall where records are checked against their sources and pass a review gate. First floor: one archive, the Knowledge Engine. Second floor: four rooms, the four arms. Roof terrace: what you can use. Advisory is a separate building behind a firewall.",
+  "sources": [
+    { "icon": "doc", "lines": ["Gazettes &", "legislatures"], "short": "Gazettes", "list": "Official gazettes and legislatures" },
+    { "icon": "bank", "lines": ["Regulators &", "courts"], "short": "Regulators", "list": "Regulators and courts" },
+    { "icon": "table", "lines": ["Public registers"], "short": "Registers", "list": "Public registers" },
+    { "icon": "chip", "lines": ["AI developers"], "short": "Developers", "list": "AI developers' own publications" },
+    { "icon": "book", "lines": ["Research"], "short": "Research", "list": "Research repositories" }
+  ],
+  "hall": {
+    "collect": "COLLECT", "check": "CHECK", "class": "EVIDENCE CLASS", "classShort": "CLASS",
+    "gate": "REVIEW GATE", "gateShort": "GATE", "held": "HELD", "cycle": "ONE MONTHLY CYCLE", "ai": "AI", "aiOff": {"when": "aiWriting", "on": "ON", "off": "OFF"}
+  },
+  "archive": {
+    "cabinets": [
+      { "id": "rec", "label": "RECORDS", "short": "RECORDS", "from": 1 },
+      { "id": "lnk", "label": "LINKS BETWEEN RECORDS", "short": "LINKS", "from": 2 },
+      { "id": "idx", "label": "SEARCH", "short": "SEARCH", "from": 0 }
+    ]
+  },
+  "arms": {
+    "databases": { "icon": "db", "unit": "databases" },
+    "observatories": { "icon": "eye", "unit": "observatories" },
+    "research": { "icon": "bars", "unit": "data tools" },
+    "publications": { "icon": "news", "unit": "" }
+  },
+  "uses": [
+    { "icon": "search", "label": "Search", "short": "Search", "href": "/search/" },
+    { "icon": "download", "label": "Data & API", "short": "Data & API", "href": "/databases/" },
+    { "icon": "quote", "label": "Citations", "short": "Citations", "href": "/databases/" },
+    { "icon": "compare", "label": "Compare laws", "short": "Compare", "href": "/ai-law-provisions/" },
+    { "icon": "globe", "label": "Country pages", "short": "Countries", "href": "/intelligence-hub/countries/" }
+  ],
+  "live": "Live",
+  "levels": [
+    { "k": 1, "floor": "Foundations", "name": "Public sources", "sub": "free and official only", "peel": "Sources",
+      "text": "Public and free sources only. Nothing private, nothing paid for." },
+    { "k": 2, "floor": "Ground floor", "name": "The checking hall", "sub": "checked against the source", "head": "Checked against the source", "peel": "Checking hall",
+      "text": "Records are checked against their sources and pass a review gate before publication. One run each month.",
+      "items": [
+        { "label": "Collect, monthly", "live": true },
+        { "label": "Check against the source", "live": true },
+        { "label": "An evidence class on every record", "live": true },
+        { "label": "Review gate: what fails stays in review", "live": true },
+        { "label": "AI: off", "off": true }
+      ] },
+    { "k": 3, "floor": "First floor", "name": "The archive", "sub": "the Knowledge Engine", "head": "One shared record · Knowledge Engine", "peel": "Archive",
+      "text": "The Knowledge Engine. One record, kept in one place; every other part links to it.",
+      "items": [
+        { "label": "Search index", "from": 0 },
+        { "label": "Records", "from": 1 },
+        { "label": "Links between records", "from": 2 }
+      ] },
+    { "k": 4, "floor": "Second floor", "name": "Four arms", "sub": "one record, four uses of it", "head": "Four arms", "side": "four rooms, one record", "peel": "Four arms",
+      "text": "Four rooms on the same floor, each built on the same records." },
+    { "k": 5, "floor": "Roof terrace", "name": "What you can use", "sub": "open to everyone", "head": "What you can use", "side": "open to everyone", "peel": "Terrace",
+      "text": "Open to everyone, from the public to researchers and officials." }
+  ],
+  "levelWord": "Level",
+  "whole": {
+    "key": "Section A–A", "title": "The whole building", "peel": "Whole building",
+    "text": "Read it from the ground up: public sources, a checking hall with a review gate, one archive, four arms, and a terrace open to everyone. Peel a layer to see what is in it."
+  },
+  "steps": [
+    { "title": "Collected", "text": "Once a month, every listed public source is read. A new document is picked up from the foundations." },
+    { "title": "Quote matched", "text": "At the checking desk, the words quoted in the record are looked up in the source itself." },
+    { "title": "Date checked", "text": "The date in the record is checked against the source." },
+    { "title": "Evidence class", "text": "The record says what kind of evidence stands behind it." },
+    { "title": "Review gate", "text": "A record passes the review gate before it is published. What fails stays in review." },
+    { "title": "One record", "text": "Stored once in the archive, the Knowledge Engine. Every change is kept and dated." },
+    { "title": "Four arms", "text": "The same record serves Databases, Observatories, Research & Analysis and News & Publications." },
+    { "title": "Yours to use", "text": "Search it, download it, cite it. Found an error? It goes back to the checking hall." }
+  ],
+  "advisory": {
+    "name": "Advisory", "sub": "separate paid service", "subLines": ["separate", "service"],
+    "next": "NEXT DOOR, NOT INSIDE", "sees": ["Sees published records only,", "like any reader."],
+    "firewall": "FIREWALL", "wall": "Nothing passes before publication.",
+    "wallNote": ["Advisory does not certify developers", "whose systems aipolicy examines."],
+    "phone": ["separate paid service", "sees published records only"]
+  },
+  "corrections": {
+    "chute": "CORRECTIONS CHUTE · FROM READERS", "short": "CORRECTIONS FROM READERS",
+    "phone": ["↑ corrections from readers go", "back to the checking hall"]
+  },
+  "titleBlock": { "section": "SECTION A–A", "what": "HOW IT IS BUILT", "scale": "NOT TO SCALE", "counts": "COUNTS FROM THE API", "rev": "REV {date}" },
+  "ui": {
+    "kicker": "Architecture",
+    "title": "How aipolicy is built",
+    "intro": "A section through the building: public sources as foundations, a checking hall with a gate, one archive, four rooms, and a terrace open to everyone.",
+    "seeBuilt": "See how aipolicy is built",
+    "peel": "Peel a layer:",
+    "peelGroup": "Peel a layer",
+    "pause": "Pause the animation",
+    "play": "Play the animation",
+    "list": "Show as a list",
+    "listTitle": "The architecture as a list",
+    "follow": "Follow one record",
+    "followLabel": "Follow one record through the building",
+    "prev": "Previous step",
+    "next": "Next step",
+    "range": "Step in the record's journey",
+    "note": "Counts are read from the aipolicy API. Only what is live carries the Live mark.",
+    "outside": "Outside the platform",
+    "outsideItems": [
+      "Corrections: readers report an error; it goes back to checking and is corrected in public, with the date",
+      "Advisory: a separate paid service behind a firewall. It sees published records only"
+    ],
+    "listCycle": "Monthly cycle: collect, check, review",
+    "listArchive": "Knowledge Engine: one shared record system",
+    "newsDaily": "daily top 5"
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
+}

@@ -48,7 +48,7 @@
       "country": "Country"
     },
     "count": "{n} published records",
-    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
     "useTitle": "Use the data",
     "formats": {
       "csv": "Download as CSV",
@@ -137,7 +137,7 @@
       },
       {
         "h": "How a record is checked",
-        "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically."
+        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
       },
       {
         "h": "What it is not",

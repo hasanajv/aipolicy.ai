@@ -1,0 +1,53 @@
+{
+ "generated_at": "2026-12-01T14:20:00Z",
+ "origin": "Persona usability review 2 of 1 Dec 2026 (docs/USABILITY-REVIEW-2-2026-12-01.md, D3 and D4): two published Enforcement records whose page contradicted its own sources or its own jurisdiction rule.",
+ "method": "Each source was fetched from its public address on 1 Dec 2026; each quotation was found word for word in the fetched text by program before the correction was written. No official publication of the judgment itself (court site) was found; the authority's own notice on its press release is the official source that states it.",
+ "confidence_levels": {
+  "high": "the source itself states the value in the quoted words"
+ },
+ "count": 2,
+ "corrections": [
+  {
+   "item": "D3 status 'Overturned or annulled' without a source that states the 2026 judgment",
+   "record_id": "EN-ECC1A6EF",
+   "dataset": "enforcement",
+   "table": "enf_actions",
+   "field": "appeal_note",
+   "old": null,
+   "new": "OpenAI's opposition to the Garante's decision n. 755 of 2 November 2024 was upheld by the Tribunale di Roma, judgment n. 4153/2026, published 18 March 2026, as stated in the Garante's own notice on its press release",
+   "quote": "Il provvedimento n. 755 del 2 novembre 2024 è stato temporaneamente rimosso dal sito web del Garante per la protezione dei dati personali a seguito della sentenza del Tribunale di Roma n. 4153/2026, pubbl. il 18/03/2026, con la quale è stata accolta l’opposizione proposta avverso il provvedimento del Garante",
+   "quote_kind": "word for word in the fetched source",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+   "source_retrieved_at": "2026-12-01T14:05:00Z",
+   "date_basis": null,
+   "date_precision": null,
+   "value_basis": null,
+   "confidence": "high",
+   "source_supports": "The procedural status (overturned): a notice the Garante added at the top of this press release states that the Tribunale di Roma, by judgment n. 4153/2026 published on 18 March 2026, upheld the opposition against decision n. 755 of 2 November 2024, and that the decision was temporarily removed from the Garante's website. The notice is quoted here; the judgment itself was not read.",
+   "note": "The record's only source is the Garante's press release of 20 Dec 2024; the same page now carries the Garante's notice of the 2026 judgment. The notice is recorded as the quotation of that source and in its 'supports' text, so the status has a stated official basis. The status itself is unchanged (it agrees with the notice).",
+   "record_title": "Garante per la protezione dei dati personali, provvedimento n. 755 of 2 November 2024; Tribunale di Roma, sentenza n. 4153/2026 (published 18 March 2026)",
+   "apply_via": "applyCheckCorrections(db, def, id, { fields, sources }, by, note, { allowPublished: true })"
+  },
+  {
+   "item": "D4 filed under the respondent's country instead of the jurisdiction of the authority",
+   "record_id": "EN-E602BCA1",
+   "dataset": "enforcement",
+   "table": "enf_actions",
+   "field": "country",
+   "old": "IE",
+   "new": "EU",
+   "quote": "The European Commission has launched a new formal investigation against X under the Digital Services Act (DSA).",
+   "quote_kind": "word for word in the fetched source",
+   "source_url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/203&language=en",
+   "source_retrieved_at": "2026-12-01T14:06:00Z",
+   "date_basis": null,
+   "date_precision": null,
+   "value_basis": null,
+   "confidence": "high",
+   "source_supports": "Jurisdiction: the authority is the European Commission, so the action is filed under the European Union (the tracker places an action by the jurisdiction of the authority or court, not by the respondent's seat).",
+   "note": "The tracker's own rule places an action by the jurisdiction of the authority or court. The authority is the European Commission (Digital Services Act); Ireland is the seat of X's EU establishment, not the jurisdiction of the authority.",
+   "record_title": "European Commission formal proceedings against X under the Digital Services Act concerning Grok (opened 26 January 2026)",
+   "apply_via": "applyCheckCorrections(db, def, id, { fields, sources }, by, note, { allowPublished: true })"
+  }
+ ]
+}

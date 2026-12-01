@@ -38,8 +38,37 @@ jobs:
       - run: npm run typecheck
       - run: npm run typecheck:tests
       - run: npm run check:boundaries
+      - run: npm run check:migrations   # the freeze rule: manifest, unique increasing numbers, unchanged hashes (docs/architecture/MIGRATIONS.md)
       - run: npm test -- --shard=${{ matrix.shard }}/4
       - run: npm audit --omit=dev --audit-level=high
+
+  # Parity (technical backbone review of 1 Dec 2026, §2.7/§4): production runs PostgreSQL only, so the suite also runs on a
+  # real postgres:17 server (npm run test:pg with TEST_PG_URL), and the schema migrated from zero is compared with the
+  # committed api/schema.sql (pg_dump -s, normalised). Refresh the snapshot with `npm run schema:snapshot` after a migration.
+  api-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }
+    defaults: { run: { working-directory: api } }
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      TEST_PG_URL: postgres://postgres@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: api/package-lock.json }
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client-17 || sudo apt-get install -y postgresql-client
+      - if: matrix.shard == 1
+        run: npm run schema:snapshot -- --check   # migrate a fresh database from zero and diff pg_dump -s with api/schema.sql
+      - run: npm run test:pg -- --shard=${{ matrix.shard }}/4
 
   admin:
     runs-on: ubuntu-latest
@@ -59,6 +88,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults: { run: { working-directory: site } }
+    # Both feature profiles must pass the same build checks (docs/ACTIVATION-CHECKLIST.md). The profile is always set
+    # explicitly: the build stops without it (site/scripts/require-feature-profile.mjs).
+    strategy:
+      fail-fast: false
+      matrix: { profile: [prelaunch, launch] }
+    env:
+      PUBLIC_FEATURE_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

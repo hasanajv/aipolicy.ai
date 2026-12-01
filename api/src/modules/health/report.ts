@@ -3,6 +3,7 @@
 // "not known" instead of guessing. Also the checks behind the Home security alerts (M6.1) and the alert e-mails
 // (job "system-health", migration 101): each check names the capability a person needs to see it.
 import fs from 'node:fs';
+import { firstReleaseGates } from '../verification/release-gate.js';
 import type { Db } from '../../db.js';
 import type { Config } from '../../config.js';
 import { readAiControl, aiSpentToday, aiSpentThisMonth } from '../../ai/control.js';
@@ -12,6 +13,8 @@ import { storageRoot } from '../../core/storage.js';
 import { diskUsage } from '../documents/store.js';
 import { secretStatus } from '../config/store.js';
 import { backupChecks, backupHealth } from './backup-status.js';
+import { targetChecks, targetStatus } from '../targets/status.js';
+import { migrationStatus } from '../../migrate.js';
 
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
 const ageS = (d: unknown) => (d == null ? null : Math.max(0, Math.round((Date.now() - new Date(d as string).getTime()) / 1000)));
@@ -159,6 +162,18 @@ export async function securityChecks(db: Db, cfg: Config): Promise<Check[]> {
 /** Platform and job checks for the health page and the alert e-mails. */
 export async function platformChecks(db: Db): Promise<Check[]> {
   const out: Check[] = [];
+  // First-release verification (lead decision of 1 Dec 2026): a collection rule whose first-pass precision is below the
+  // target's minimum needs a rule review; a campaign with fewer than 20 decided verdicts released only re-checked items.
+  for (const g of await firstReleaseGates(db).catch(() => [])) {
+    if (g.rule_review_needed) out.push({ key: `verification:rule_review:${g.target_id}`, category: 'platform', severity: 'warning',
+      title: `Rule review needed: ${g.target_id} (first-pass precision ${((g.first_pass.precision ?? 0) * 100).toFixed(1)} %, minimum ${((g.min_precision ?? 0) * 100).toFixed(0)} %)`,
+      detail: `Independent check #${g.campaign_id}: ${g.first_pass.confirmed} of ${g.first_pass.decided} collected values confirmed at the first pass (after corrections and re-check: ${g.final.confirmed} of ${g.final.decided}). The collection rules of this tracker should be reviewed before the next monthly update.`,
+      link: '#/system-health', capability: 'health:view' });
+    if (g.small_sample) out.push({ key: `verification:small_sample:${g.target_id}`, category: 'platform', severity: 'warning',
+      title: `Small verification sample: ${g.target_id} (${g.final.decided} decided verdicts, fewer than 20)`,
+      detail: `Independent check #${g.campaign_id}: only items individually confirmed in the re-check may be released on the AI-checked basis; a larger check is needed for a precision figure.`,
+      link: '#/system-health', capability: 'health:view' });
+  }
   const d = await databaseHealth(db);
   if (!d.ok) out.push({ key: 'db:unavailable', category: 'platform', severity: 'critical', title: 'The database does not answer', detail: (d as any).error ?? null, link: '#/system-health', capability: 'health:view' });
   const w = await workerHealth(db);
@@ -181,6 +196,13 @@ export async function platformChecks(db: Db): Promise<Check[]> {
   for (const r of n.runs) if (r.tripped_last_run) out.push({ key: `network:${r.table}`, category: 'platform', severity: 'warning', title: `Network outage stopped the last run: ${r.label}`,
     detail: r.error, link: '#/system-health', capability: 'health:view' });
   out.push(...backupChecks());   // WP7.2: the status file of the backup container (none without BACKUP_STATUS_FILE)
+  // Technical backbone review of 1 Dec 2026: stale targets and broken sources (aip_target_status), and the migration guard.
+  out.push(...await targetChecks(db).catch(() => []));
+  const m = await migrationStatus(db).catch(() => null);
+  if (m?.checksum_mismatch.length) out.push({ key: 'migrations:checksum_mismatch', category: 'platform', severity: 'warning', title: `${m.checksum_mismatch.length} applied migration file(s) changed after they were applied`,
+    detail: `${m.checksum_mismatch.join(', ')} — a migration is frozen once applied (docs/architecture/MIGRATIONS.md).`, link: '#/system-health', capability: 'health:view' });
+  if (m?.out_of_order.length) out.push({ key: 'migrations:out_of_order', category: 'platform', severity: 'critical', title: `${m.out_of_order.length} pending migration file(s) numbered below the highest applied one`,
+    detail: m.out_of_order.join(', '), link: '#/system-health', capability: 'health:view' });
   return out;
 }
 
@@ -189,6 +211,8 @@ export async function healthReport(db: Db, cfg: Config) {
   const [database, worker, queue, jobs, storage, network, audit, ai] = [await databaseHealth(db), await workerHealth(db), await queueHealth(db), await jobsHealth(db),
     await storageHealth(db), await networkHealth(db), await auditHealth(db), await aiHealth(db, cfg)];
   const checks = [...(await platformChecks(db)), ...(await securityChecks(db, cfg))];
+  const targets = await targetStatus(db).catch(() => []);
+  const migrations = await migrationStatus(db).catch(() => null);
   const reviewSync = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'review.last_sync'`)).rows[0]?.value ?? null;
   const search = await one(db, `SELECT count(*)::int AS documents, max(indexed_at) AS last FROM search_documents`).catch(() => null);
   const alerts = (await db.query<any>(`SELECT key, category, severity, title, first_seen_at, last_seen_at, notified_at, notified_count FROM sys_alerts WHERE resolved_at IS NULL ORDER BY severity, first_seen_at`)).rows
@@ -197,7 +221,7 @@ export async function healthReport(db: Db, cfg: Config) {
   return {
     checked_at: new Date().toISOString(),
     overall: checks.some((c) => c.severity === 'critical') ? 'critical' : checks.length ? 'warning' : 'ok',
-    database, worker, queue, jobs, storage, network, audit, ai,
+    database, worker, queue, jobs, storage, network, audit, ai, targets, migrations,
     email: { configured: !!cfg.mail?.smtpUrl, note: cfg.mail?.smtpUrl ? 'An e-mail service is configured (SMTP_URL).' : 'No e-mail service is configured: mail (including alerts) is logged, not sent. The owner has not chosen a provider yet.' },
     backups: backupHealth(),   // WP7.2 (backup-status.ts): 'not_known' without BACKUP_STATUS_FILE
     review_sync: reviewSync, search_index: search ? { documents: search.documents, last_indexed_at: iso(search.last) } : null,

@@ -352,7 +352,7 @@ export interface Decision {
   proposed_corrections: Record<string, unknown>; summary: string; needs_human_review: boolean;
 }
 const site = (u: string) => domainOf(u).split('.').slice(-2).join('.');
-const ENDED = ['repealed', 'withdrawn', 'superseded', 'expired'];
+const ENDED = ['repealed', 'withdrawn', 'superseded', 'expired', 'vetoed', 'rejected', 'lapsed'];
 
 /** One decision from the source checks of one subject. Pure: the same checks always give the same decision. */
 export function decide(s: Pick<Subject, 'target' | 'subtype' | 'status' | 'claims'>, checks: CheckRow[]): Decision {

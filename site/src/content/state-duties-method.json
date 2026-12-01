@@ -1,0 +1,410 @@
+{
+ "_note": "DRAFT for the owner's approval (CLAUDE.md working rule). The page copy of /ai-law-provisions/state-duties/methodology/, made from the reviewer copy docs/STATE-DUTIES-METHOD.md (same text; section 10 holds the counts of release 1 as published by the data release of 1 December 2026). Listed in docs/WORDING-PACK-PROVISIONS.md, \"Duties on the state\". Shown only while the public API of the duties on the state is on (features.json stateDuties). Words that judge a government are never used (api/test/state-duties-wording.test.ts).",
+ "page": {
+  "path": "/ai-law-provisions/state-duties/methodology/",
+  "pageTitle": "How the duties on the state are worked out — aipolicy",
+  "description": "What counts as a duty an AI law places on the government, how each deadline is read, what official sources must show before a duty is shown as done, how the places searched are declared, and how every figure is counted. Information, not legal advice.",
+  "crumbs": [
+   "AI Law Provision Matrix",
+   "Deadlines for governments",
+   "Method"
+  ],
+  "title": "Duties on the state: how they are worked out",
+  "lede": "Most AI laws also tell the government itself to do things by a certain date. This page explains how aipolicy lists those duties, how it reads what official sources show, and how every number on the pages is counted. Each section starts in plain words; open the parts below a section for the full detail.",
+  "notice": "Information, not legal advice.",
+  "noticeLong": "Each row records what the text of a law requires of a government and what official sources show on the date given. It is not an assessment of how well a government works, and it is not legal advice.",
+  "writtenLabel": "Method as of 1 December 2026 · codebook version 1",
+  "draftLabel": "Draft wording, for the owner's approval",
+  "backLink": "Back to the deadlines",
+  "detailsLabel": "Full detail",
+  "tocLabel": "On this page"
+ },
+ "words": {
+  "title": "Words used on this page",
+  "items": [
+   {
+    "term": "Duty on the state",
+    "text": "Something the text of a law says a government body must do, as a single act that can be seen in public, such as naming an authority or publishing a list."
+   },
+   {
+    "term": "Addressee",
+    "text": "Who must do it, as the law names them: a ministry, a regulator, the European Commission, or \"each Member State\"."
+   },
+   {
+    "term": "Deadline",
+    "text": "The date by which the law says the act must be done. Some laws give a date (\"by 2 August 2025\"); others give a period (\"within twelve months of entry into force\")."
+   },
+   {
+    "term": "Delivery status",
+    "text": "What official sources show about whether the act has been done."
+   },
+   {
+    "term": "Unit",
+    "text": "One body that must deliver. A duty on \"each Member State\" of the EU has 27 units, one per country."
+   },
+   {
+    "term": "Official source",
+    "text": "A government gazette, the body's own website, a parliament's record, or, for EU countries, a European Commission page. News articles and law-firm notes never count as evidence."
+   },
+   {
+    "term": "As of",
+    "text": "The date on which aipolicy last checked."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "what-it-is",
+   "n": 1,
+   "title": "In one paragraph",
+   "plain": [
+    "Most AI laws do not only set rules for companies. They also tell the government itself to do things by a certain date: name a regulator, publish guidance, open a testing sandbox, adopt implementing rules, report to parliament.",
+    "\"Duties on the state\" lists those duties for each law, with the law's own words and deadline, and shows what official sources say about whether each one has been done. It answers a simple question: is the state doing what its own AI law requires of it?",
+    "A law whose regulator was never named, or whose rules were never adopted, exists mostly on paper. This database makes that visible, with evidence. It is a part of the AI Law Provision Matrix: the same laws, read from the same saved official texts."
+   ]
+  },
+  {
+   "id": "inclusion",
+   "n": 2,
+   "title": "What counts as a duty on the state",
+   "plain": [
+    "A passage of a law is listed only when all four of these are true.",
+    "It is an obligation: the law says \"shall\" or \"must\", or the same in its own language. \"May\" gives a power, not a duty, and is left out.",
+    "The addressee is a government body: a government, ministry, regulator or supranational body, or each member of a named group of governments.",
+    "The act is a single thing that can be seen in public, for example a designation, an adopted rule, a published document, an opened facility or a report sent. Ongoing duties without a single act, such as \"shall cooperate\", are left out because no one could ever say they were done.",
+    "It is not a duty on a parliament to pass a law. A power the law delegates to the government, which the government must use within a set period, is included."
+   ],
+   "details": [
+    {
+     "id": "users-of-ai",
+     "summary": "What is not listed here",
+     "paragraphs": [
+      "Duties on public bodies as users of AI, for example a ministry that must assess a system before using it, are not listed here. They are answers in the AI Law Provision Matrix.",
+      "A passage that creates a body by the law itself, without placing an act on a named body (\"there is hereby established …\"), is not a duty on the state: nothing is left for a government to do. Two such passages were coded and then excluded before publication (section 10)."
+     ],
+     "order": [
+      "paragraphs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kinds",
+   "n": 3,
+   "title": "The kinds of duty",
+   "plain": [
+    "Every duty is sorted into one of nine kinds. The list is closed; \"Other\" carries a note and the list is reviewed at each codebook version."
+   ],
+   "details": [
+    {
+     "id": "kind-list",
+     "summary": "The nine kinds",
+     "table": {
+      "caption": "Kinds of duty",
+      "columns": [
+       "Kind",
+       "Examples"
+      ],
+      "rows": [
+       [
+        "Authority designated",
+        "Naming the supervising authority, a contact point, or a list of bodies."
+       ],
+       [
+        "Implementing rules adopted",
+        "Decrees, regulations, delegated or implementing acts the law requires."
+       ],
+       [
+        "Guidance issued",
+        "Guidelines, templates or codes the body must publish."
+       ],
+       [
+        "Sandbox or facility opened",
+        "A regulatory sandbox or testing facility that must be operating."
+       ],
+       [
+        "Register or list published",
+        "A public register, database or list."
+       ],
+       [
+        "Report or review delivered",
+        "An evaluation or report due to parliament or the public."
+       ],
+       [
+        "Body established",
+        "A council, office or committee that must be set up."
+       ],
+       [
+        "Plan adopted",
+        "A national plan or strategy."
+       ],
+       [
+        "Other",
+        "Anything else, with a note."
+       ]
+      ]
+     },
+     "order": [
+      "table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rows",
+   "n": 4,
+   "title": "What each row shows",
+   "plain": [
+    "For every duty: what must be done, in one neutral sentence; who must do it, in the law's words; the article; and the law's exact words, quoted from the official text. A program checks that the quotation really appears in the text, the same check the matrix uses.",
+    "The deadline: a fixed date is shown as written. A period (\"within twelve months of entry into force\") is shown as written, together with the date aipolicy computed from it, marked \"Date computed by aipolicy\" so you can check the arithmetic yourself. A recurring duty (\"every two years\") shows its first due date and the period. A duty with no deadline is listed on its law's page but never appears in the deadline lists; a yearly duty with no first date is shown as \"Every year; no due date stated\".",
+    "For every body that must deliver, one status, with what aipolicy must have to show it."
+   ],
+   "details": [
+    {
+     "id": "statuses",
+     "summary": "The statuses, and what each needs",
+     "table": {
+      "caption": "Delivery statuses",
+      "columns": [
+       "Status shown",
+       "What it means",
+       "What aipolicy must have to show it"
+      ],
+      "rows": [
+       [
+        "Done on [date]",
+        "An official source shows the act was done on that date.",
+        "The address of the official source, its words and the date of the act."
+       ],
+       [
+        "Done (date not established)",
+        "An official source shows the act, but not when it was done.",
+        "The address, the words and the time aipolicy read the page. The date of the page itself is shown as \"page dated …\" and is never used as the date of the act."
+       ],
+       [
+        "Done on [date], after the deadline of [date]",
+        "As above, with a date after the deadline.",
+        "An established date. Dates are compared at the precision they are given; a month-only date is not treated as its first or last day."
+       ],
+       [
+        "Partly done: [what]",
+        "An official source shows part of the act.",
+        "As above, plus a note saying which part."
+       ],
+       [
+        "As reported by the European Commission on [date]",
+        "For an EU country: the only evidence is the Commission's statement, not the country's own notice.",
+        "The Commission's page, its words and the time it was read. Never shown as \"done\" on that list alone."
+       ],
+       [
+        "No official notice found as of [date]",
+        "aipolicy searched every listed official place on that date and found nothing.",
+        "A record of every place searched, with the date. Without it, the database refuses this status."
+       ],
+       [
+        "Not yet due ([deadline])",
+        "The deadline has not arrived.",
+        "Nothing."
+       ],
+       [
+        "Not yet checked by aipolicy",
+        "The duty is listed, but delivery has not been researched yet.",
+        "Nothing. These rows are shown, never hidden."
+       ]
+      ]
+     },
+     "paragraphs": [
+      "When a deadline has passed and nothing has been found, the row says exactly that: \"The deadline of [date] has passed. No official notice found as of [date].\" aipolicy never uses a word that judges a government, because finding no notice is not proof that nothing was done. A program test fails the build if such a word appears in the pages or in the API's own text."
+     ],
+     "order": [
+      "table",
+      "paragraphs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gathering",
+   "n": 5,
+   "title": "How the information is gathered and checked",
+   "plain": [
+    "Reading the law. Each duty is read from the current official text of the law, which is the same saved text the matrix uses. Every duty records which version of the text it comes from.",
+    "Checking the reading. A program checks the quotation against the text. For the first release of each law, a second, independent AI reading confirms each duty and each delivery status. That check must open the official source itself and find the words. Anything it cannot confirm waits for a person. Every later change is approved by a person at aipolicy.",
+    "Declaring where to look. For each body, aipolicy lists in advance the official places it searches: the gazette, the body's site, the parliament's record, and the Commission's pages for EU countries. This list is public on every row that says no notice was found."
+   ],
+   "details": [
+    {
+     "id": "monthly",
+     "summary": "The monthly check",
+     "paragraphs": [
+      "Each month a program searches every listed place for every duty that is due within 60 days or whose deadline has passed. It records what it looked at and when. It never sets a status by itself."
+     ],
+     "list": [
+      "If it finds a possible notice, that becomes a lead for a person to read.",
+      "If every required place was read and nothing was found, it proposes renewing \"No official notice found as of [date]\" with the new date.",
+      "If a required place could not be reached, nothing is proposed: the old date stays, and the page keeps showing it."
+     ],
+     "note": "A person approves every change, after the owner has approved the month's update for this database.",
+     "order": [
+      "paragraphs",
+      "list",
+      "note"
+     ]
+    },
+    {
+     "id": "history",
+     "summary": "History, amendments and corrections",
+     "paragraphs": [
+      "Nothing is overwritten. Every status a row has ever had is kept, with its date and evidence, so you can see when a duty was done or when a deadline moved.",
+      "If an amendment moves a deadline, both dates are shown and the change is marked \"New text\". If aipolicy corrects its own reading, the change is marked \"Corrected by aipolicy\" with its date and reason. The two are never mixed up."
+     ],
+     "order": [
+      "paragraphs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "figures",
+   "n": 6,
+   "title": "How the numbers are counted",
+   "plain": [
+    "Duties per law counts every duty that meets the rule in section 2, in the current text, and is published.",
+    "Status counts count units, not duties. A duty on \"each Member State\" with 27 units adds 27 to the counts, one per country.",
+    "There are no scores, rankings or percentages per government. Laws differ in how many duties they set and how hard those duties are, so a league table would mislead."
+   ],
+   "details": [
+    {
+     "id": "tabs",
+     "summary": "The three lists of the deadlines page",
+     "list": [
+      "\"Due in the next 90 days\" lists units with status \"Not yet due\" whose deadline falls within the next 90 days from today.",
+      "\"Deadline passed\" lists units whose deadline is before today and whose status is not done. Each keeps its own status text.",
+      "\"Done\" lists units with \"Done\" or \"Done … after the deadline\".",
+      "Units with \"Not yet checked by aipolicy\" are counted separately and are never added to any other group.",
+      "A date given only as a month or a year passes at the end of that month or year: it is compared at its own precision."
+     ],
+     "order": [
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "use",
+   "n": 7,
+   "title": "How you can use this",
+   "plain": [
+    "Researchers: a dated time series of whether governments act on their own AI laws. Each row has its source, its quotation and its full history, and everything is downloadable as CSV (duties, delivery, delivery history and places searched).",
+    "Public officials: see which duties similar laws placed on other governments and how they met them. Deadlines are also available as a calendar file.",
+    "Companies: many of a law's practical effects wait on the state, for example rules that must be adopted or a regulator that must be named. The calendar labels government deadlines \"Duty on the government\", apart from the deadlines that apply to you, so the two are never confused.",
+    "Journalists and NGOs: check in minutes whether a government has done what its law required, with the official source or the list of places searched. Quote the status line as shown: \"No official notice found as of [date]\" is precise; a stronger word would claim more than aipolicy knows.",
+    "Governments: if a row is wrong, send us the official notice. Every row has the link \"Are you the responsible authority? Send us the official notice.\" It needs no account. An official address is a lead; the status changes once a person at aipolicy has read the official source. The decision is published in the row's history, usually within the next monthly update."
+   ]
+  },
+  {
+   "id": "limits",
+   "n": 8,
+   "title": "What this database does not tell you",
+   "plain": [
+    "\"No official notice found as of [date]\" means aipolicy did not find one in the places listed, on the date shown. It does not mean the act was not done.",
+    "Notices that are not online, or that a program cannot read, are not found until a person or the authority points to them.",
+    "\"Done\" means an official source shows the act, for example a designation or a published rule. It says nothing about whether the body works well, is funded, or is independent.",
+    "\"Partly\" and computed deadlines involve a reading by aipolicy; the rule and the arithmetic are always shown.",
+    "Only duties written in the coded law are listed. Duties set in implementing rules or other laws are not, unless that text is coded too.",
+    "For EU countries, \"As reported by the European Commission\" is the Commission's statement, not the country's own notice.",
+    "Sources in other languages are read in the original. Quotations carry an aipolicy working translation, which is not official.",
+    "The first release of each law was checked by a program and an independent AI reading. Every later change is approved by a person. No lawyer of the jurisdiction has reviewed the rows.",
+    "Coverage is the laws listed on the page, not every law of a jurisdiction.",
+    "Dates are compared at their own precision."
+   ]
+  },
+  {
+   "id": "approval",
+   "n": 9,
+   "title": "Approval",
+   "plain": [
+    "The first release of each law was approved by aipolicy's lead engineer, an AI system (Claude), under a decision of aipolicy's owner, only for rows an independent AI check confirmed against the official source: the source fetched, the words found, the date and facts confirmed. Rows the check could not confirm, or corrected in a way that changes what the row says, wait for a person.",
+    "Every later change, including each month's renewal of \"No official notice found as of [date]\", is approved by a person at aipolicy. Approver names are kept internally; each row shows the basis and the date of its approval."
+   ]
+  },
+  {
+   "id": "coverage",
+   "n": 10,
+   "title": "Coverage at first release",
+   "plain": [
+    "Six laws: the EU AI Act (current consolidated text), Italy Law 132/2025, the Korea AI Basic Act, Colorado SB 26-189, California SB 53 and Texas HB 149.",
+    "91 duties were coded from the saved official texts. 87 are published. Two were excluded before publication because the passage creates a body by the law itself (section 2). Two California duties wait for a person, who decides how their yearly deadline is read.",
+    "The 87 published duties have 399 units. 129 are checked by aipolicy; 270 are units of EU Member-State duties not checked yet. For the EU, two duties on all 27 Member States are tracked country by country: designating authorities (due 2 August 2025) and the list of fundamental-rights bodies (due 2 November 2024). The other Member-State duties are listed as \"Not yet checked by aipolicy\" and added in later releases."
+   ],
+   "details": [
+    {
+     "id": "counts",
+     "summary": "The counts of release 1, by law and by status",
+     "table": {
+      "caption": "Release 1, as published on 1 December 2026",
+      "columns": [
+       "Law",
+       "Duties published",
+       "Units",
+       "Units checked by aipolicy"
+      ],
+      "rows": [
+       [
+        "EU AI Act",
+        "54",
+        "366",
+        "96"
+       ],
+       [
+        "Italy Law 132/2025",
+        "15",
+        "15",
+        "15"
+       ],
+       [
+        "Korea AI Basic Act",
+        "6",
+        "6",
+        "6"
+       ],
+       [
+        "California SB 53",
+        "4",
+        "4",
+        "4"
+       ],
+       [
+        "Colorado SB 26-189",
+        "3",
+        "3",
+        "3"
+       ],
+       [
+        "Texas HB 149",
+        "5",
+        "5",
+        "5"
+       ],
+       [
+        "Total",
+        "87",
+        "399",
+        "129"
+       ]
+      ]
+     },
+     "paragraphs": [
+      "Units by status: done 31; done after the deadline 8; partly done 13; as reported by the European Commission 14; no official notice found as of 1 December 2026: 8; not yet due 12; not yet checked by aipolicy 313 (270 untracked units, and 43 tracked units: rows not researched yet, and rows that wait for a person).",
+      "Duties by kind: implementing rules 24; report or review 19; guidance 14; other 7; authority designated 6; register or list 6; sandbox or facility 5; body established 4; plan 2. Deadlines: 15 dates written in the text, 8 counted from an event (7 with a date computed by aipolicy), 7 recurring, 57 with no deadline stated.",
+      "The independent check confirmed every quotation (91 of 91) and its precision on the fields of each campaign was 1.000 for the duties and 0.991 for delivery, above the release threshold of 0.95. Five rows that said \"No official notice found as of 1 December 2026\" were not published: in each, a required place showed a passage the coder had read and set aside, and the database allows the status only when every required place showed nothing. They wait for a person. The counts on the pages are read live and may differ from this table after later approvals."
+     ],
+     "order": [
+      "table",
+      "paragraphs"
+     ]
+    }
+   ]
+  }
+ ]
+}

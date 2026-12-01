@@ -66,9 +66,12 @@ import { prepareAccountability } from '../modules/datasets/accountability/index.
 import { prepareGovernance } from '../modules/datasets/governance-implementation/index.js';
 import { buildReport, sendNotice, takeBaseline } from './monthly-update-report.js';
 import { prepareObservatories, scheduleObservatoryCollection } from './observatories-collect.js';
+import { runTextWatch, runTextQueue } from './provision-matrix-text-watch.js';
+import { runStateDutiesCheck, STATE_DUTIES_CHECK_UNIT } from './state-duties-check.js';
 import { runWaitingVerification } from '../intel/verify.js';
 import { verifierFetcher } from '../intel/verify-fetch.js';
 import { manualTargets } from '../modules/automation/schedules.js';
+import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 
 export const MU_JOB = 'monthly-update';
 export const MU_STEP_TYPE = 'monthly_update_step';
@@ -172,6 +175,12 @@ const OBSERVATORIES: ObsCollector[] = [
   { key: 'evaluations-collect', dataset: 'evaluations', label: 'AI System Evaluation & Audit Observatory: link sources, candidates from the Algorithm Register, collect every linked source', job: EVALUATION_COLLECT, prepare: prepareEvaluations, prepareLabel: 'candidates from our own data' },
   { key: 'standards-collect', dataset: 'standards-implementation', label: 'Standards Implementation Tracker: link sources, write the catalogue, collect every linked source', job: STANDARDS_COLLECT, prepare: prepareStandards, prepareLabel: 'catalogue and candidates' },
 ];
+// Each tracker step works exactly the job types the Target Registry gives its dataset (checked here and in test/target-registry.test.ts).
+for (const o of OBSERVATORIES) {
+  const t = targetById(o.dataset);
+  if (!t || t.collector.kind !== 'jobs' || t.collector.step !== o.key || t.collector.jobTypes.join() !== o.job.type)
+    throw new Error(`monthly-update: step ${o.key} (job ${o.job.type}) does not match the Target Registry entry of ${o.dataset}`);
+}
 const notCollectedReason = (s: { collect: boolean; enabled: boolean; access: string; auth_secret_name: string | null }) =>
   !s.collect ? 'read by a person (collection is off for this dataset)' : !s.enabled ? 'switched off in the source registry'
     : !collectable(s.access) ? `not collected: ${String(s.access).replace(/_/g, ' ')}` : s.auth_secret_name ? 'needs a login: not collected' : null;
@@ -205,10 +214,14 @@ function observatoryStep(o: ObsCollector): StepDef {
   } };
 }
 
-// ---------------------------------------------------------------- the observatories' two record datasets (Phase 3/4)
-const OBS_COLLECT_TYPES = ['ai_models_collect_source', 'research_publications_collect_source'];
-const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', phase: 1, dataset: null, datasets: ['ai-models', 'research-publications'],
-  label: 'AI Models and Research Publications (the observatories\' record datasets): link the sources of the six observatories, collect every collected source (candidates only)', kind: 'collect', run: async (c) => {
+// ---------------------------------------------------------------- the observatories' record datasets (Phase 3/4)
+// The job types this step works, waits for and counts, and the datasets it collects for: DERIVED from the Target Registry
+// (modules/targets/registry.ts). A hand-typed copy omitted ai_risk_collect_source and socioeconomic_collect_source
+// (technical backbone review of 1 Dec 2026, P1): their jobs were queued but neither worked, waited for nor counted here.
+export const OBS_COLLECT_TYPES: readonly string[] = jobTypesOfStep(OBSERVATORY_COLLECT_STEP);
+export const OBS_COLLECT_DATASETS: readonly string[] = targetsOfStep(OBSERVATORY_COLLECT_STEP).map((t) => t.id);
+const observatoryDatasetsStep: StepDef = { key: OBSERVATORY_COLLECT_STEP, phase: 1, dataset: null, datasets: [...OBS_COLLECT_DATASETS],
+  label: 'The observatories\' trackers (AI Models, Research Publications, Developments): link the sources of the six observatories, collect every collected source (candidates only)', kind: 'collect', run: async (c) => {
     if (!c.state.prepared) {
       try { c.state.prepare = await prepareObservatories(c.db); } catch (e) { c.state.prepare_error = errText(e); }
       c.state.prepared = true; await c.save();
@@ -218,15 +231,15 @@ const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', 
       Object.assign(c.state, { queued: true, sources: q.sources }); await c.save();
     }
     while (Date.now() < c.until && !(await c.cancelled())) {
-      const job = await claimNext(c.db, OBS_COLLECT_TYPES);
+      const job = await claimNext(c.db, [...OBS_COLLECT_TYPES]);
       if (!job) break;
       await runClaimed(c.db, c.deps, job);
     }
     const jobs = (await c.db.query<TaggedJob>(`SELECT j.id::int AS id, j.type, j.status, j.error, j.stats, j.payload->>'source_id' AS source_id, s.name, j.dead_at IS NOT NULL AS dead
-      FROM intel_jobs j LEFT JOIN src_sources s ON s.id = j.payload->>'source_id' WHERE j.type = ANY($1::text[]) AND j.idempotency_key LIKE $2 ORDER BY j.id`, [OBS_COLLECT_TYPES, `%:run-${c.runId}`])).rows;
+      FROM intel_jobs j LEFT JOIN src_sources s ON s.id = j.payload->>'source_id' WHERE j.type = ANY($1::text[]) AND j.idempotency_key LIKE $2 ORDER BY j.id`, [[...OBS_COLLECT_TYPES], `%:run-${c.runId}`])).rows;
     const sources = jobs.map(sourceOf), t = tallyOf(sources);
     const created = jobs.reduce((n, j) => n + (Number(j.stats?.created) || 0), 0);
-    const result: StepResult = { summary: `${sourcesLine(t)}; ${plural(created, 'new candidate')} for review. Nothing is published: both databases pass the owner's monthly approval.`,
+    const result: StepResult = { summary: `${sourcesLine(t)}; ${plural(created, 'new candidate')} for review. Nothing is published: every tracker item passes the owner's monthly approval.`,
       sources, tally: t, counts: { candidates_from_sources: created }, raw: { prepare: c.state.prepare ?? null }, errors: c.state.prepare_error ? [`Preparation failed: ${c.state.prepare_error}`] : [] };
     if (stillOpen(jobs) && !c.final) return { done: false, result, recheckMinutes: 5 };
     return done(result, !!c.state.prepare_error && !t.tried);
@@ -271,6 +284,13 @@ async function aiVerification(c: StepCtx): Promise<Outcome> {
 async function aiClassification(c: StepCtx): Promise<Outcome> {
   await cycleStage(c, 'processing');
   return done({ summary: 'No AI classification pipeline is wired to the cycle yet: the observatory and analysis summary tasks are switched off (Cost Control Centre). Nothing was run.' });
+}
+
+// The state-duties step works exactly the job type the Target Registry gives its target (as for the trackers above).
+{
+  const t = targetById('state-duties');
+  if (!t || t.collector.kind !== 'jobs' || t.collector.step !== 'state-duties-check' || t.collector.jobTypes.join() !== STATE_DUTIES_CHECK_UNIT.type)
+    throw new Error('monthly-update: step state-duties-check does not match the Target Registry entry of state-duties');
 }
 
 // ---------------------------------------------------------------- the steps, in order
@@ -396,6 +416,13 @@ export const STEPS: StepDef[] = [
     return done({ summary: `${plural(Number(lt.acts) || 0, 'official act')} considered (${read} read${lt.skipped ? `; ${lt.skipped}` : ''}); candidates from institution pages and Law & Standards; related records proposed.`,
       sources, tally: { tried: read + failed.length, ok: read, failed: failed.length, pending: 0 }, raw: r });
   } },
+  // Duties on the state (S3; migration 369; design §3.5): one job per tracked unit that is not done. Candidates for a person
+  // only; no AI. The step and its job are filled by package P8 (jobs/state-duties-check.ts).
+  { key: 'state-duties-check', phase: 1, dataset: 'state-duties', label: 'Duties on the state: read the declared official places of every tracked unit whose duty is due or passed (leads and "as of" renewals for a person; nothing is published)', kind: 'collect', run: async (c) => {
+    const r = await runStateDutiesCheck({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps), final: c.final, until: c.until });
+    const result: StepResult = { summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw };
+    return r.done || c.final ? done(result) : { done: false, result, recheckMinutes: r.recheckMinutes ?? 5 };
+  } },
   { key: 'registry-collect', phase: 1, dataset: null, label: 'Source registry: collect every source added in the registry through its connector (generic connectors)', kind: 'collect', run: async (c) => {
     if (!c.state.queued) {
       const rows = (await c.db.query<{ id: string }>(`SELECT id FROM src_sources WHERE origin = 'registry' AND enabled AND trusted AND collection = 'automatic'
@@ -448,6 +475,22 @@ export const STEPS: StepDef[] = [
     return done(result, j?.status === 'failed');
   } },
   { key: 'ai-verification', phase: 2, dataset: 'law-and-standards', label: 'AI assessment of verification re-checks (Verification centre)', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Source links and official pages are still re-read without it (above and in the Incident Map check).', run: aiVerification },
+  // The AI Law Provision Matrix re-check (owner decision of 1 Dec 2026; review P2b): the database flags cells whose Law &
+  // Standards record changed (migration 342). This step reports them, with the threshold values waiting, for a person.
+  simple('provision-matrix-recheck', 2, 'AI Law Provision Matrix: cells flagged for re-check since their law changed, and threshold values waiting for review (a person re-reads and decides each)', 'verify', async (db) => {
+    const r = (await db.query<{ law_id: string; cells: number; published: number }>(`SELECT law_id, count(*)::int AS cells, count(*) FILTER (WHERE state = 'published')::int AS published
+      FROM lpm_cells WHERE recheck GROUP BY law_id ORDER BY law_id`)).rows;
+    const t = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM lpm_threshold_values WHERE state = 'candidate'`)).rows[0]!.n;
+    const cells = r.reduce((n, x) => n + x.cells, 0);
+    return { summary: `${plural(cells, 'cell')} of ${plural(r.length, 'law')} flagged for re-check; ${plural(t, 'threshold value')} waiting for review. Nothing is changed or published here.`,
+      counts: { recheck_cells: cells, recheck_laws: r.length, threshold_values_waiting: t }, raw: r };
+  }, 'law-provision-matrix'),
+  // Changes over time (S2; migration 367; design §2.6): watch the exact text each law was coded on. Signals only; a person
+  // decides each re-code task. Filled by package P2 (jobs/provision-matrix-text-watch.ts).
+  { key: 'provision-matrix-text-watch', phase: 2, dataset: 'law-text-versions', label: 'AI Law Provision Matrix: compare the official text of every coded law with the saved text, and list changes already enacted and open amendment checks (signals only)', kind: 'verify', run: async (c) => {
+    const r = await runTextWatch({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps) });
+    return done({ summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw });
+  } },
   // Phase 3: shared layers
   simple('sources-sync', 3, 'Source registry: mirror every collector\'s sources and reconcile the counts', 'sync', async (db) => { const r: any = await runSourcesSync(db, 'monthly update'); return { summary: 'Source registry reconciled.', raw: r?.stats ?? r }; }),
   simple('evidence-sync', 3, 'Documents, passages and claims: copy the evidence retrieved into the shared tables', 'sync', async (db) => { const r = await runEvidenceSync(db, 'monthly update'); return { summary: `Evidence reconciled: ${r.totals.documents} documents, ${r.totals.claims} claims.`, raw: r.stats }; }),
@@ -457,6 +500,10 @@ export const STEPS: StepDef[] = [
     const r = await runChangeDetection(db);
     return { summary: `${r.scan.content_changes} changed documents, ${r.scan.unavailable} unavailable; ${plural(r.scan.suggestions, 'suggestion')} and ${plural(r.routed.proposed, 'proposal')} for review. Nothing is edited.`, counts: { suggestions: r.scan.suggestions, proposals: r.routed.proposed }, raw: r.scan };
   }),
+  { key: 'provision-matrix-text-queue', phase: 4, dataset: 'law-text-versions', label: 'AI Law Provision Matrix: changed documents of the coded texts become signals; every law with a new signal gets or keeps one re-code task (a person decides)', kind: 'detect', run: async (c) => {
+    const r = await runTextQueue({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps) });
+    return done({ summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw });
+  } },
   // Phase 5: verification of published records
   simple('verification-sync', 5, 'Verification dimensions: derive the separate checks of every published record', 'verify', async (db) => { const r = await runVerificationSync(db, 'monthly update'); return { summary: 'Verification dimensions derived for every published record.', raw: r.stats }; }),
   simple('legal-status-brief', 5, 'Law & Standards: derive the brief legal status of every record (ambiguous published ones become review tasks)', 'verify', async (db) => { const r = await syncStatusBriefs(db); return { summary: `${r.records} records; ${r.ambiguous} ambiguous (review tasks).`, raw: { created: r.created, updated: r.updated, ambiguous: r.ambiguous } }; }, 'law-and-standards'),
@@ -526,8 +573,7 @@ export const stepsOf = async (db: Db, id: number) => (await db.query<StepRow>(`S
 export const plan = () => STEPS.map((s, i) => ({ seq: i + 1, key: s.key, phase: s.phase, phase_label: PHASES[s.phase]!, dataset: s.dataset, label: s.label, kind: s.kind, ai: s.ai ?? null }));
 
 /** The databases an update can be started for on its own (the Bias Registry collects nothing). */
-export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation',
-  'ai-models', 'research-publications'] as const;   // aipolicy 2.0 Phase 4: the observatories' record datasets (docs/OBSERVATORIES.md §7)
+export const RUN_DATASETS = RUN_TARGET_IDS;   // derived from the Target Registry (modules/targets/registry.ts)
 /** Steps that collect for every database at once: not run by an update started for some databases only. */
 const ALL_DATASET_COLLECTORS = new Set(['registry-collect', 'discovery']);
 /** The databases of a run (null: all of them). */

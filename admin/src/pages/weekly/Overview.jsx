@@ -35,7 +35,7 @@ export default function WeeklyOverview({ me }) {
   const s = d.subscribers, cur = d.current;
   return (
     <div class="stack">
-      <PageHeader title="aipolicy Monthly" sub="Drafted automatically, published by you. Once a monthly update has finished and you have decided its databases, the edition is drafted from what was published — each database’s new and updated records and the month’s AI Policy News articles (fixed templates; AI is off) — and checked. You read it, edit it if needed and publish it: nothing is sent to subscribers until you do."
+      <PageHeader title="aipolicy Monthly" sub="Drafted automatically, published by you. Once a monthly update has finished and you have decided its databases, the edition is drafted from what was published — each database’s new and updated records and the month’s aipolicy News articles (fixed templates; AI is off) — and checked. You read it, edit it if needed and publish it: nothing is sent to subscribers until you do."
         actions={<><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button><Button onClick={() => setCreate(true)}><Icon name="plus" size={15} />New edition by hand</Button></>} />
       {d.draftReady ? <DraftReady r={d.draftReady} />
         : <div class="notice notice--info"><Icon name="info" size={18} /><span>No draft is waiting for you. {d.waitingForApprovals?.length

@@ -1,0 +1,6278 @@
+{
+ "generated_on": "2026-12-01",
+ "status": "DRAFT proposal for the lead and the owner. Nothing in the repo or the databases was changed.",
+ "read_from": {
+  "databases": "a private COPY of scratchpad/obs-sg/pg (PGlite), opened by one process, read-only, on 1 Dec 2026; the copy was deleted. This is a scratch database of the build, not the production database: counts may differ from the integrated platform.",
+  "code": [
+   "api/src/incidents/constants.ts",
+   "api/src/algorithms/constants.ts",
+   "api/src/modules/intelligence/sectors.ts",
+   "api/src/modules/datasets/{impact-assessments,evaluations,standards-implementation,accountability,socioeconomic,enforcement}/definition.ts",
+   "site/src/content/survey/report-instrument.json"
+  ],
+  "matrix": [
+   "api/data/law-provisions/release-1.json",
+   "api/data/law-provisions/release-2.json",
+   "checks: scratchpad/fable-verify-matrix/cells.json, fable-verify-matrix-b2/cells.json"
+  ]
+ },
+ "mapping_rule": {
+  "exact": "same concept, same scope",
+  "equivalent": "clearly the same concept under another name",
+  "narrower": "the source value falls wholly inside the target: safe to count under it",
+  "ambiguous": "NOT mapped: a person decides",
+  "no_sector": "other / not stated / not coded / general-purpose: counted under no sector"
+ },
+ "inventory": [
+  {
+   "dataset": "AI Incident Map",
+   "field": "affected_groups",
+   "kind": "free text list (no vocabulary)",
+   "stored": "239 distinct values on 185 cases (183 published); 234 values are used once"
+  },
+  {
+   "dataset": "AI Incident Map",
+   "field": "protected_grounds",
+   "kind": "controlled, 10 codes",
+   "stored": {
+    "none_stated": 98,
+    "age": 31,
+    "race_or_ethnicity": 28,
+    "sex_or_gender": 22,
+    "socioeconomic_status": 21,
+    "nationality_or_migration_status": 16,
+    "disability": 15,
+    "other": 7,
+    "religion": 3
+   }
+  },
+  {
+   "dataset": "AI Incident Map",
+   "field": "harm_types",
+   "kind": "controlled, 10 codes",
+   "stored": {
+    "privacy_or_data_protection_violation": 94,
+    "discrimination": 45,
+    "denial_of_due_process": 41,
+    "wrongful_denial_of_benefit_or_service": 35,
+    "financial_loss_or_wrongful_debt": 27,
+    "psychological_harm": 22,
+    "loss_of_employment_or_opportunity": 20,
+    "reputational_harm": 19,
+    "wrongful_arrest_or_detention": 15,
+    "physical_harm_or_death": 13
+   },
+   "note": "A vocabulary of harms, not of groups or sectors. Kept as it is; shown beside the lens, never mapped into it."
+  },
+  {
+   "dataset": "AI Incident Map",
+   "field": "sector",
+   "kind": "controlled, 15 codes",
+   "stored": {
+    "consumer_and_platforms": 39,
+    "policing_and_security": 31,
+    "social_benefits": 24,
+    "education": 16,
+    "employment": 15,
+    "finance_credit_insurance": 11,
+    "health": 10,
+    "transport_and_mobility": 10,
+    "migration_and_borders": 6,
+    "justice_and_courts": 6,
+    "public_services": 5,
+    "media_and_information": 4,
+    "housing_and_planning": 3,
+    "tax_and_revenue": 3,
+    "other": 2
+   }
+  },
+  {
+   "dataset": "AI Incident Map",
+   "field": "people_affected",
+   "kind": "free text (how many people)",
+   "stored": "94 distinct values, 83 cases empty",
+   "note": "Scale, not a group."
+  },
+  {
+   "dataset": "Impact Assessment Registry",
+   "field": "affected_groups_status / _text / _source",
+   "kind": "quoted free text or \"not stated\"",
+   "stored": "0 of 273 records carry a value (collectors never fill it; a person quotes the document)"
+  },
+  {
+   "dataset": "Impact Assessment Registry",
+   "field": "consultation_status / _text",
+   "kind": "quoted free text",
+   "stored": "0 of 273"
+  },
+  {
+   "dataset": "Impact Assessment Registry",
+   "field": "sector",
+   "kind": "controlled, 16 codes",
+   "stored": "0 of 273"
+  },
+  {
+   "dataset": "Algorithm Register",
+   "field": "policy_area (the register's \"domain\")",
+   "kind": "controlled, 20 codes, with basis",
+   "stored": {
+    "internal_administration": 2155,
+    "not_coded": 1404,
+    "health": 867,
+    "statistics_and_research": 836,
+    "policing_and_security": 788,
+    "environment_and_energy": 579,
+    "public_services_and_customer_contact": 468,
+    "transport_and_mobility": 457,
+    "education": 419,
+    "social_benefits": 394,
+    "economy_and_business": 345,
+    "justice_and_courts": 271,
+    "housing_and_planning": 256,
+    "tax_and_revenue": 256,
+    "culture_and_archives": 118,
+    "employment": 94,
+    "agriculture_and_food": 45,
+    "migration_and_borders": 44,
+    "defence": 25
+   }
+  },
+  {
+   "dataset": "Algorithm Register",
+   "field": "src_category",
+   "kind": "source registers' own category strings",
+   "stored": "648 distinct strings"
+  },
+  {
+   "dataset": "Algorithm Register",
+   "field": "(affected groups)",
+   "kind": "no field",
+   "stored": "none"
+  },
+  {
+   "dataset": "Enforcement & Litigation Tracker",
+   "field": "(sector, affected groups)",
+   "kind": "no field",
+   "stored": "none: 133 actions (75 published) have no sector and no group field. A sector can only come through links (respondent, AI system, legal framework)."
+  },
+  {
+   "dataset": "Law & Standards (hub sector profiles)",
+   "field": "sectors",
+   "kind": "controlled, 17 codes (intel_sectors)",
+   "stored": {
+    "public_administration": 21,
+    "elections": 19,
+    "defence": 12,
+    "healthcare": 8,
+    "employment": 6,
+    "education": 5,
+    "finance": 4,
+    "energy_climate": 4
+   },
+   "note": "70 of 366 records carry a sector."
+  },
+  {
+   "dataset": "Hub sector profiles",
+   "field": "crosswalk in modules/intelligence/sectors.ts",
+   "kind": "22 profile sectors",
+   "stored": "the existing, published table of correspondences; this proposal starts from it"
+  },
+  {
+   "dataset": "Evaluations & Audits",
+   "field": "groups_text, population_text, sector",
+   "kind": "quoted free text; sector controlled (17 codes)",
+   "stored": "0 of 16 records carry any of them"
+  },
+  {
+   "dataset": "Standards implementation",
+   "field": "sector",
+   "kind": "controlled, 17 codes",
+   "stored": "0 of 41"
+  },
+  {
+   "dataset": "Accountability & remedies",
+   "field": "sector_scope, sectors",
+   "kind": "controlled, 14 codes",
+   "stored": "33 records, all \"sectors not stated\""
+  },
+  {
+   "dataset": "Bias Registry (reports)",
+   "field": "sector, bias_basis, age_band, gender",
+   "kind": "controlled (form instrument v3.0.0)",
+   "stored": "0 reports"
+  },
+  {
+   "dataset": "Socioeconomic evidence studies",
+   "field": "sectors",
+   "kind": "free text list (\"as stated\")",
+   "stored": "0 rows in this database"
+  },
+  {
+   "dataset": "Research publications",
+   "field": "topics",
+   "kind": "controlled, 49 topic codes",
+   "stored": "topics such as education (30), employment (6), public_services (11), welfare_state (14)",
+   "note": "Topics of research, not sectors of use. Not mapped; a person decides whether the Evidence strand of the lens uses them."
+  },
+  {
+   "dataset": "AI Law Provision Matrix",
+   "field": "(no group or sector field)",
+   "kind": "text of cells",
+   "stored": "36 areas named in high_risk_categories cells; 48 cells whose text names a group"
+  }
+ ],
+ "proposed_group_vocabulary": [
+  {
+   "code": "children",
+   "label": "Children and young people under 18",
+   "definition": "People the source calls children, minors, teenagers, juveniles or girls/boys. Not \"students\" unless the source also says they are minors.",
+   "in_owner_list": true
+  },
+  {
+   "code": "students",
+   "label": "Students and learners",
+   "definition": "People in education or applying to it: school pupils, university and vocational students, exam candidates.",
+   "in_owner_list": true
+  },
+  {
+   "code": "workers",
+   "label": "Workers",
+   "definition": "Employees, platform workers, drivers and couriers working for a company, teachers and staff, as workers.",
+   "in_owner_list": true
+  },
+  {
+   "code": "jobseekers",
+   "label": "Job applicants and jobseekers",
+   "definition": "People applying for work or registered as unemployed. Kept apart from workers: they have no employer yet.",
+   "in_owner_list": false
+  },
+  {
+   "code": "migrants",
+   "label": "Migrants, refugees and non-citizens",
+   "definition": "Migrants, asylum seekers, refugees, visa applicants and holders, people described as non-citizens or foreign nationals.",
+   "in_owner_list": true
+  },
+  {
+   "code": "people_with_disabilities",
+   "label": "People with disabilities",
+   "definition": "People the source describes as having a disability.",
+   "in_owner_list": true
+  },
+  {
+   "code": "women_girls",
+   "label": "Women and girls",
+   "definition": "Women or girls named as the affected group.",
+   "in_owner_list": true
+  },
+  {
+   "code": "ethnic_minorities",
+   "label": "Ethnic and racial minorities",
+   "definition": "Groups the source names by race or ethnicity (for example Black, Hispanic, Asian, Roma, Uyghur).",
+   "in_owner_list": true
+  },
+  {
+   "code": "older_people",
+   "label": "Older people",
+   "definition": "People the source calls older, elderly or pensioners. An age threshold alone (40+, 55+) is not mapped without a person.",
+   "in_owner_list": true
+  },
+  {
+   "code": "patients",
+   "label": "Patients and people seeking care",
+   "definition": "Patients, transplant candidates, people seeking health care.",
+   "in_owner_list": true
+  },
+  {
+   "code": "benefit_claimants",
+   "label": "Benefit claimants and recipients",
+   "definition": "People applying for or receiving social benefits, social assistance or welfare.",
+   "in_owner_list": false
+  },
+  {
+   "code": "low_income",
+   "label": "People on low incomes",
+   "definition": "Households or people the source describes as low-income or financially vulnerable.",
+   "in_owner_list": false
+  },
+  {
+   "code": "consumers_users",
+   "label": "Consumers and service users",
+   "definition": "Customers, shoppers, passengers, app and platform users, credit and insurance applicants as customers.",
+   "in_owner_list": false
+  },
+  {
+   "code": "tenants",
+   "label": "Tenants and housing applicants",
+   "definition": "Renters, rental applicants, housing-voucher holders.",
+   "in_owner_list": false
+  },
+  {
+   "code": "justice_involved",
+   "label": "Suspects, defendants and prisoners",
+   "definition": "People named as suspects, defendants, people arrested, in custody, in prison or on parole.",
+   "in_owner_list": false
+  },
+  {
+   "code": "court_users",
+   "label": "Parties to court proceedings",
+   "definition": "Litigants, opposing parties, counsel and courts affected in a proceeding.",
+   "in_owner_list": false
+  },
+  {
+   "code": "families_parents",
+   "label": "Parents and families",
+   "definition": "Parents, families or couples named as the affected group.",
+   "in_owner_list": false
+  },
+  {
+   "code": "general_public",
+   "label": "General public",
+   "definition": "Residents, people in public spaces, people whose images or data were collected at large. Not a protected group; kept so that such cases are not forced into another code.",
+   "in_owner_list": false
+  },
+  {
+   "code": "businesses",
+   "label": "Small businesses and sellers",
+   "definition": "Small businesses, sellers and companies named as affected. Not a group of persons; kept for completeness.",
+   "in_owner_list": false
+  }
+ ],
+ "proposed_sector_vocabulary": [
+  {
+   "code": "health",
+   "label": "Health",
+   "owner_lens": "health",
+   "note": null
+  },
+  {
+   "code": "finance_insurance",
+   "label": "Financial services, credit and insurance",
+   "owner_lens": "finance",
+   "note": "Merges the hub's current \"finance\" and \"insurance\": the Incident Map stores them as one code and no observatory record carries a sector yet. Needs the lead's decision (it changes modules/intelligence/sectors.ts)."
+  },
+  {
+   "code": "employment",
+   "label": "Employment",
+   "owner_lens": "employment",
+   "note": null
+  },
+  {
+   "code": "education",
+   "label": "Education",
+   "owner_lens": "education",
+   "note": null
+  },
+  {
+   "code": "welfare",
+   "label": "Welfare and social protection",
+   "owner_lens": "public services",
+   "note": null
+  },
+  {
+   "code": "tax",
+   "label": "Tax, revenue and customs",
+   "owner_lens": "public services",
+   "note": "Whether tax belongs in the \"public services\" lens is for the owner."
+  },
+  {
+   "code": "housing_planning",
+   "label": "Housing and planning",
+   "owner_lens": "public services",
+   "note": "Named as the Incident Map and the Algorithm Register name it, so both map exactly. Whether housing belongs in the \"public services\" lens is for the owner."
+  },
+  {
+   "code": "public_administration",
+   "label": "Public administration and services",
+   "owner_lens": "public services",
+   "note": "The Algorithm Register's \"internal administration\" (back-office systems) maps here but should not be counted in a lens about people affected by public services without a person's decision."
+  },
+  {
+   "code": "policing_justice",
+   "label": "Policing and justice",
+   "owner_lens": "policing and justice",
+   "note": null
+  },
+  {
+   "code": "migration",
+   "label": "Migration and borders",
+   "owner_lens": "migration",
+   "note": null
+  },
+  {
+   "code": "media",
+   "label": "Media and information",
+   "owner_lens": "media",
+   "note": null
+  },
+  {
+   "code": "consumer_platforms",
+   "label": "Consumer services and online platforms",
+   "owner_lens": null,
+   "note": "Whether this joins the \"media\" lens is for the owner."
+  },
+  {
+   "code": "transport",
+   "label": "Transport and mobility",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "defence",
+   "label": "Defence",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "research",
+   "label": "Research and statistics",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "elections",
+   "label": "Elections and democracy",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "environment_energy",
+   "label": "Environment and energy",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "agriculture",
+   "label": "Agriculture and food",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "economy",
+   "label": "Economy and business",
+   "owner_lens": null,
+   "note": null
+  },
+  {
+   "code": "culture",
+   "label": "Culture and archives",
+   "owner_lens": null,
+   "note": null
+  }
+ ],
+ "sector_mappings": {
+  "incident-map.sector": {
+   "where": "im_cases.sector (api/src/incidents/constants.ts SECTORS)",
+   "records": "185 cases (183 published)",
+   "counts": {
+    "consumer_and_platforms": 39,
+    "policing_and_security": 31,
+    "social_benefits": 24,
+    "education": 16,
+    "employment": 15,
+    "finance_credit_insurance": 11,
+    "health": 10,
+    "transport_and_mobility": 10,
+    "migration_and_borders": 6,
+    "justice_and_courts": 6,
+    "public_services": 5,
+    "media_and_information": 4,
+    "housing_and_planning": 3,
+    "tax_and_revenue": 3,
+    "other": 2
+   },
+   "map": {
+    "social_benefits": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "tax_and_revenue": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "policing_and_security": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "justice_and_courts": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "migration_and_borders": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "transport_and_mobility": {
+     "target": "transport",
+     "relation": "exact",
+     "note": null
+    },
+    "housing_and_planning": {
+     "target": "housing_planning",
+     "relation": "exact",
+     "note": null
+    },
+    "finance_credit_insurance": {
+     "target": "finance_insurance",
+     "relation": "exact",
+     "note": null
+    },
+    "consumer_and_platforms": {
+     "target": "consumer_platforms",
+     "relation": "exact",
+     "note": null
+    },
+    "media_and_information": {
+     "target": "media",
+     "relation": "exact",
+     "note": null
+    },
+    "public_services": {
+     "target": "public_administration",
+     "relation": "narrower",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "algorithm-register.policy_area": {
+   "where": "algo_systems.policy_area (api/src/algorithms/constants.ts POLICY_AREAS); basis in policy_area_basis",
+   "records": "9,821 systems; 6,487 stated by the source register, 1,930 by keyword rule, 1,404 not coded",
+   "counts": {
+    "internal_administration": 2155,
+    "not_coded": 1404,
+    "health": 867,
+    "statistics_and_research": 836,
+    "policing_and_security": 788,
+    "environment_and_energy": 579,
+    "public_services_and_customer_contact": 468,
+    "transport_and_mobility": 457,
+    "education": 419,
+    "social_benefits": 394,
+    "economy_and_business": 345,
+    "justice_and_courts": 271,
+    "housing_and_planning": 256,
+    "tax_and_revenue": 256,
+    "culture_and_archives": 118,
+    "employment": 94,
+    "agriculture_and_food": 45,
+    "migration_and_borders": 44,
+    "defence": 25
+   },
+   "map": {
+    "social_benefits": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "tax_and_revenue": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "policing_and_security": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "justice_and_courts": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "migration_and_borders": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "transport_and_mobility": {
+     "target": "transport",
+     "relation": "exact",
+     "note": null
+    },
+    "environment_and_energy": {
+     "target": "environment_energy",
+     "relation": "exact",
+     "note": null
+    },
+    "housing_and_planning": {
+     "target": "housing_planning",
+     "relation": "exact",
+     "note": null
+    },
+    "public_services_and_customer_contact": {
+     "target": "public_administration",
+     "relation": "narrower",
+     "note": null
+    },
+    "internal_administration": {
+     "target": "public_administration",
+     "relation": "narrower",
+     "note": "Clear as a sector. FLAG for the lens: back-office systems (2,155) affect staff, not the public; a person decides whether the \"public services\" lens counts them."
+    },
+    "defence": {
+     "target": "defence",
+     "relation": "exact",
+     "note": null
+    },
+    "agriculture_and_food": {
+     "target": "agriculture",
+     "relation": "exact",
+     "note": null
+    },
+    "economy_and_business": {
+     "target": "economy",
+     "relation": "exact",
+     "note": null
+    },
+    "culture_and_archives": {
+     "target": "culture",
+     "relation": "exact",
+     "note": null
+    },
+    "statistics_and_research": {
+     "target": "research",
+     "relation": "equivalent",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "not_coded": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   },
+   "extra": "A sector from a keyword rule alone is not counted until a person confirms it (owner, 24 Nov 2026). src_category holds 648 distinct source-register category strings in several languages; they are the input of policy_area and are not mapped a second time."
+  },
+  "law-and-standards.sectors": {
+   "where": "intel_records.sectors (table intel_sectors, 17 codes)",
+   "records": "366 records, 70 with at least one sector; 8 of the 17 codes are in use",
+   "counts": {
+    "public_administration": 21,
+    "elections": 19,
+    "defence": 12,
+    "healthcare": 8,
+    "employment": 6,
+    "education": 5,
+    "finance": 4,
+    "energy_climate": 4
+   },
+   "map": {
+    "public_administration": {
+     "target": "public_administration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "social_protection": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "equivalent",
+     "note": null
+    },
+    "healthcare": {
+     "target": "health",
+     "relation": "equivalent",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "finance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "criminal_justice": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "policing": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "migration": {
+     "target": "migration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "defence": {
+     "target": "defence",
+     "relation": "equivalent",
+     "note": null
+    },
+    "agriculture": {
+     "target": "agriculture",
+     "relation": "equivalent",
+     "note": null
+    },
+    "energy_climate": {
+     "target": "environment_energy",
+     "relation": "equivalent",
+     "note": "Label is \"Energy and climate\"; the hub already counts it here."
+    },
+    "transport": {
+     "target": "transport",
+     "relation": "equivalent",
+     "note": null
+    },
+    "media": {
+     "target": "media",
+     "relation": "exact",
+     "note": null
+    },
+    "elections": {
+     "target": "elections",
+     "relation": "exact",
+     "note": null
+    },
+    "consumer": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "\"Consumer protection\" is a field of law, not an industry. The hub counts it under consumer services and online platforms today; a person should confirm."
+    },
+    "data_protection": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "\"Data protection and privacy\" is a field of law, not a sector. Proposed: no sector; a person decides (the hub keeps it as its own sector today)."
+    }
+   }
+  },
+  "impact-assessments.sector": {
+   "where": "ia_assessments.sector (definition.ts SECTOR, 16 codes)",
+   "records": "273 assessments (192 published); 0 carry a sector",
+   "counts": {},
+   "map": {
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "welfare": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "migration": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "policing_justice": {
+     "target": "policing_justice",
+     "relation": "exact",
+     "note": null
+    },
+    "finance": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "The label is \"Public finance\", which is not financial services. The hub counts it under \"finance\" today. Proposed: a person decides between public administration and tax; do not count under financial services."
+    },
+    "tax": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "insurance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "housing": {
+     "target": "housing_planning",
+     "relation": "narrower",
+     "note": null
+    },
+    "public_administration": {
+     "target": "public_administration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "transport": {
+     "target": "transport",
+     "relation": "equivalent",
+     "note": null
+    },
+    "defence": {
+     "target": "defence",
+     "relation": "exact",
+     "note": null
+    },
+    "research": {
+     "target": "research",
+     "relation": "equivalent",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "not_stated": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "evaluations.sector": {
+   "where": "evo_evaluations.sector (definition.ts SECTOR, 17 codes)",
+   "records": "16 evaluations; 0 carry a sector",
+   "counts": {},
+   "map": {
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "welfare": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "migration": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "policing_justice": {
+     "target": "policing_justice",
+     "relation": "exact",
+     "note": null
+    },
+    "finance": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "The label is \"Public finance\", which is not financial services. The hub counts it under \"finance\" today. Proposed: a person decides between public administration and tax; do not count under financial services."
+    },
+    "tax": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "insurance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "housing": {
+     "target": "housing_planning",
+     "relation": "narrower",
+     "note": null
+    },
+    "public_administration": {
+     "target": "public_administration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "transport": {
+     "target": "transport",
+     "relation": "equivalent",
+     "note": null
+    },
+    "defence": {
+     "target": "defence",
+     "relation": "exact",
+     "note": null
+    },
+    "research": {
+     "target": "research",
+     "relation": "equivalent",
+     "note": null
+    },
+    "general_purpose": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "not_stated": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "standards-implementation.sector": {
+   "where": "std_adoptions.sector (definition.ts SECTOR, 17 codes)",
+   "records": "41 records; 0 carry a sector",
+   "counts": {},
+   "map": {
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "welfare": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "migration": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "policing_justice": {
+     "target": "policing_justice",
+     "relation": "exact",
+     "note": null
+    },
+    "finance": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "The label is \"Public finance\", which is not financial services. The hub counts it under \"finance\" today. Proposed: a person decides between public administration and tax; do not count under financial services."
+    },
+    "tax": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "insurance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "housing": {
+     "target": "housing_planning",
+     "relation": "narrower",
+     "note": null
+    },
+    "public_administration": {
+     "target": "public_administration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "transport": {
+     "target": "transport",
+     "relation": "equivalent",
+     "note": null
+    },
+    "defence": {
+     "target": "defence",
+     "relation": "exact",
+     "note": null
+    },
+    "research": {
+     "target": "research",
+     "relation": "equivalent",
+     "note": null
+    },
+    "cross_sector": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    },
+    "not_stated": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "accountability.sectors": {
+   "where": "acc_mechanisms.sectors + sector_scope (definition.ts SECTOR, 14 codes)",
+   "records": "33 mechanisms; sector_scope = \"not_stated\" for all 33, no sector listed",
+   "counts": {},
+   "map": {
+    "health": {
+     "target": "health",
+     "relation": "exact",
+     "note": null
+    },
+    "welfare": {
+     "target": "welfare",
+     "relation": "equivalent",
+     "note": null
+    },
+    "employment": {
+     "target": "employment",
+     "relation": "exact",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "exact",
+     "note": null
+    },
+    "migration": {
+     "target": "migration",
+     "relation": "exact",
+     "note": null
+    },
+    "policing_justice": {
+     "target": "policing_justice",
+     "relation": "exact",
+     "note": null
+    },
+    "finance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": "Label here is \"Finance and credit\"."
+    },
+    "tax": {
+     "target": "tax",
+     "relation": "equivalent",
+     "note": null
+    },
+    "insurance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "housing": {
+     "target": "housing_planning",
+     "relation": "narrower",
+     "note": null
+    },
+    "public_administration": {
+     "target": "public_administration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "transport": {
+     "target": "transport",
+     "relation": "equivalent",
+     "note": null
+    },
+    "online_platforms": {
+     "target": "consumer_platforms",
+     "relation": "narrower",
+     "note": null
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "bias-registry.sector": {
+   "where": "reports.sector (site/src/content/survey/report-instrument.json, version 3.0.0, 15 options)",
+   "records": "0 reports stored",
+   "counts": {},
+   "map": {
+    "employment_recruitment": {
+     "target": "employment",
+     "relation": "narrower",
+     "note": null
+    },
+    "employment_management": {
+     "target": "employment",
+     "relation": "narrower",
+     "note": null
+    },
+    "credit": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "insurance": {
+     "target": "finance_insurance",
+     "relation": "narrower",
+     "note": null
+    },
+    "health": {
+     "target": "health",
+     "relation": "equivalent",
+     "note": null
+    },
+    "justice": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "law_enforcement": {
+     "target": "policing_justice",
+     "relation": "narrower",
+     "note": null
+    },
+    "migration_border": {
+     "target": "migration",
+     "relation": "equivalent",
+     "note": null
+    },
+    "education": {
+     "target": "education",
+     "relation": "equivalent",
+     "note": null
+    },
+    "housing": {
+     "target": "housing_planning",
+     "relation": "narrower",
+     "note": null
+    },
+    "public_services": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Label is \"Welfare / tax / public services\": three target sectors (welfare, tax, public administration). Cannot be split without the report text."
+    },
+    "biometrics": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "A technology, not a sector. Proposed: no sector; the Incident Map codes the same idea under system_type."
+    },
+    "advertising_moderation": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Could be consumer services and online platforms, or media. A person decides."
+    },
+    "generative_ai": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "A technology, not a sector. Proposed: no sector."
+    },
+    "other": {
+     "target": "none",
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  }
+ },
+ "matrix_high_risk_areas": [
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "biometrics",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "A technology, not a sector."
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "critical infrastructure",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Spans energy, transport and other utilities."
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "education and vocational training",
+   "target": "education",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "employment and workers management",
+   "target": "employment",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "essential private and public services",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Spans welfare, financial services, health and public administration."
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "law enforcement",
+   "target": "policing_justice",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "migration, asylum and border control",
+   "target": "migration",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "eu-ai-act/high_risk_categories",
+   "release": "release-1",
+   "law": "EU AI Act",
+   "articles": "Article 6(1), (2); Annex III; Annex I",
+   "area_as_coded": "administration of justice and democratic processes",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Two targets: policing and justice, and elections and democracy."
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "energy supply",
+   "target": "environment_energy",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "drinking water production",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Water supply has no target code (utilities)."
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "health care provision and systems",
+   "target": "health",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "medical devices and digital medical devices",
+   "target": "health",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "nuclear materials and facilities",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Energy or security; no clear target."
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "biometric analysis for criminal investigation or arrest",
+   "target": "policing_justice",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "judgements or evaluations with a significant effect on individual rights and duties, such as hiring and loan screening",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Names two sectors as examples (employment, credit) of a wider class."
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "operation of transport means, facilities and systems",
+   "target": "transport",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "decisions of public bodies affecting the public (eligibility for public services, charges)",
+   "target": "public_administration",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "student evaluation in early childhood, primary and secondary education",
+   "target": "education",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "kr-ai-basic-act/high_risk_categories",
+   "release": "release-1",
+   "law": "Korea AI Basic Act",
+   "articles": "Article 2(4)",
+   "area_as_coded": "other areas set by Presidential Decree",
+   "target": "none",
+   "relation": "no_sector",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "education",
+   "target": "education",
+   "relation": "exact",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "employment",
+   "target": "employment",
+   "relation": "exact",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "residential real estate",
+   "target": "housing_planning",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "financial or lending services",
+   "target": "finance_insurance",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "insurance",
+   "target": "finance_insurance",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "health-care services",
+   "target": "health",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "us-co-sb26-189/high_risk_categories",
+   "release": "release-1",
+   "law": "Colorado SB 26-189",
+   "articles": "C.R.S. § 6-1-1701(3)(a), (5), (6)",
+   "area_as_coded": "essential government services and public benefits",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Two targets: public administration and welfare."
+  },
+  {
+   "cell": "us-ut-aipa/high_risk_categories",
+   "release": "release-1",
+   "law": "Utah AI Policy Act",
+   "articles": "Utah Code § 13-77-101(5)",
+   "area_as_coded": "collection of health, financial or biometric data",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "A kind of data, not a sector."
+  },
+  {
+   "cell": "us-ut-aipa/high_risk_categories",
+   "release": "release-1",
+   "law": "Utah AI Policy Act",
+   "articles": "Utah Code § 13-77-101(5)",
+   "area_as_coded": "financial advice or services",
+   "target": "finance_insurance",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ut-aipa/high_risk_categories",
+   "release": "release-1",
+   "law": "Utah AI Policy Act",
+   "articles": "Utah Code § 13-77-101(5)",
+   "area_as_coded": "legal advice or services",
+   "target": null,
+   "relation": "ambiguous",
+   "note": "Legal services have no target code."
+  },
+  {
+   "cell": "us-ut-aipa/high_risk_categories",
+   "release": "release-1",
+   "law": "Utah AI Policy Act",
+   "articles": "Utah Code § 13-77-101(5)",
+   "area_as_coded": "medical advice or services",
+   "target": "health",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ut-aipa/high_risk_categories",
+   "release": "release-1",
+   "law": "Utah AI Policy Act",
+   "articles": "Utah Code § 13-77-101(5)",
+   "area_as_coded": "mental health advice or services",
+   "target": "health",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ca-ccpa-admt/high_risk_categories",
+   "release": "release-2",
+   "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+   "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+   "area_as_coded": "financial or lending services",
+   "target": "finance_insurance",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ca-ccpa-admt/high_risk_categories",
+   "release": "release-2",
+   "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+   "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+   "area_as_coded": "housing",
+   "target": "housing_planning",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ca-ccpa-admt/high_risk_categories",
+   "release": "release-2",
+   "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+   "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+   "area_as_coded": "education enrollment or opportunities",
+   "target": "education",
+   "relation": "narrower",
+   "note": null
+  },
+  {
+   "cell": "us-ca-ccpa-admt/high_risk_categories",
+   "release": "release-2",
+   "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+   "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+   "area_as_coded": "employment or independent contracting opportunities or compensation",
+   "target": "employment",
+   "relation": "equivalent",
+   "note": null
+  },
+  {
+   "cell": "us-ca-ccpa-admt/high_risk_categories",
+   "release": "release-2",
+   "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+   "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+   "area_as_coded": "healthcare services",
+   "target": "health",
+   "relation": "equivalent",
+   "note": null
+  }
+ ],
+ "group_mappings": {
+  "incident-map.affected_groups": {
+   "rules": [
+    {
+     "group": "children",
+     "reads": "minor(s), children, teenagers, juveniles, girls, schoolgirls",
+     "regex": "\\b(minors?|children|teenagers|juveniles|girls|schoolgirls)\\b"
+    },
+    {
+     "group": "students",
+     "reads": "student(s), school-leavers, applicants to higher education",
+     "regex": "\\b(students?|school-leavers|applicants to higher education)\\b"
+    },
+    {
+     "group": "workers",
+     "reads": "employee(s), workers, staff, riders, courier, teachers, named platform or taxi drivers",
+     "regex": "\\b(employees?|workers|staff|riders|courier|teachers|Uber drivers|Ola drivers|taxi drivers)\\b"
+    },
+    {
+     "group": "jobseekers",
+     "reads": "jobseekers, job applicants, unemployed, seeking/applying for jobs",
+     "regex": "\\b(job ?seekers?|jobseekers|job applicants|unemployed|applying for technical jobs|seeking jobs)\\b"
+    },
+    {
+     "group": "migrants",
+     "reads": "migrants, refugees, asylum seekers, visa applicants/holders, non-citizen applicants, non-UK nationals, visa overstayers",
+     "regex": "\\b(migrants|refugees|asylum seekers|visa applicants|visa holders|non-citizen applicants|non-UK nationals|overstayed visas)\\b"
+    },
+    {
+     "group": "people_with_disabilities",
+     "reads": "disability, disabilities",
+     "regex": "\\bdisabilit(y|ies)\\b"
+    },
+    {
+     "group": "women_girls",
+     "reads": "women, girls, schoolgirls, widows",
+     "regex": "\\b(women|girls|schoolgirls|widows)\\b"
+    },
+    {
+     "group": "ethnic_minorities",
+     "reads": "Black, Hispanic, Latino, Asian, Roma, Uyghurs",
+     "regex": "\\b(Black|Hispanic|Latino|Asian|Roma|Uyghurs)\\b"
+    },
+    {
+     "group": "older_people",
+     "reads": "elderly, older, pensioners",
+     "regex": "\\b(elderly|older|pensioners)\\b"
+    },
+    {
+     "group": "patients",
+     "reads": "patients, transplant candidates, seeking health care",
+     "regex": "\\b(patients|transplant candidates|seeking health care)\\b"
+    },
+    {
+     "group": "benefit_claimants",
+     "reads": "benefit(s), welfare, social assistance, Universal Credit, social security claimants, income support, subsidised food, cash assistance, social bonus, Social Relief of Distress grant",
+     "regex": "(\\bbenefits?\\b|\\bwelfare\\b|social assistance|Universal Credit|social security claimants|income support|subsidised food|cash assistance|social bonus|Social Relief of Distress)"
+    },
+    {
+     "group": "low_income",
+     "reads": "low-income, financially vulnerable",
+     "regex": "(low-income|financially vulnerable)"
+    },
+    {
+     "group": "consumers_users",
+     "reads": "customer(s), consumer(s), users, shopper(s), passengers, credit (card) applicant, annual-pass holders",
+     "regex": "\\b(customers?|consumers?|users|shoppers?|passengers|credit applicant|credit card applicant|annual-pass holders)\\b"
+    },
+    {
+     "group": "tenants",
+     "reads": "tenants, rental applicants, renters",
+     "regex": "\\b(tenants|rental applicants|renters)\\b"
+    },
+    {
+     "group": "justice_involved",
+     "reads": "defendants, suspects, prison(ers), parole, custody, offenders",
+     "regex": "\\b(defendants|suspects|prison|prisoners|parole|custody|Offenders|offenders)\\b"
+    },
+    {
+     "group": "court_users",
+     "reads": "litigant(s), opposing party/parties, parties to a proceeding, judges",
+     "regex": "\\b(litigants?|opposing part(y|ies)|parties to|judges)\\b"
+    },
+    {
+     "group": "families_parents",
+     "reads": "parents, families, couples",
+     "regex": "\\b(parents|families|couples)\\b"
+    },
+    {
+     "group": "general_public",
+     "reads": "residents, members of the public, people in public space, people whose images/photos appear online or were collected, pedestrian, bystanders, road users",
+     "regex": "\\b(residents|members of the public|people in public spaces|people moving through public space|whose (images|photos|photographs) (appear|were)|whose images were|pedestrian|bystanders|road users)\\b"
+    },
+    {
+     "group": "businesses",
+     "reads": "small business(es), sellers, a company",
+     "regex": "\\b(small business|small-business owners|sellers|company defrauded)\\b"
+    }
+   ],
+   "values": [
+    {
+     "value": "minors",
+     "cases": 3,
+     "case_ids": [
+      "IM-316839",
+      "IM-3A3D65",
+      "IM-D369EA"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"minors\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "food-delivery riders",
+     "cases": 3,
+     "case_ids": [
+      "IM-45D70C",
+      "IM-9E395E",
+      "IM-F0487C"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"riders\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "schoolgirls depicted in manipulated images",
+     "cases": 2,
+     "case_ids": [
+      "IM-7F30D8",
+      "IM-F707FA"
+     ],
+     "groups": [
+      "children",
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"schoolgirls\" → children",
+      "rule \"schoolgirls\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people with disabilities",
+     "cases": 2,
+     "case_ids": [
+      "IM-0042AA",
+      "IM-9C9A67"
+     ],
+     "groups": [
+      "people_with_disabilities"
+     ],
+     "basis": [
+      "rule \"disabilities\" → people_with_disabilities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women",
+     "cases": 2,
+     "case_ids": [
+      "IM-812AEE",
+      "IM-C9DCD1"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "leisure centre employees",
+     "cases": 1,
+     "case_ids": [
+      "IM-18C4CB"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employees\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "opposing party and counsel in family litigation",
+     "cases": 1,
+     "case_ids": [
+      "IM-6C3E1E"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"opposing party\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "residents of Hyderabad stopped and photographed by police",
+     "cases": 1,
+     "case_ids": [
+      "IM-0C5030"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a pedestrian in San Francisco",
+     "cases": 1,
+     "case_ids": [
+      "IM-38C4E8"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"pedestrian\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "residents of neighbourhoods selected for SyRI projects",
+     "cases": 1,
+     "case_ids": [
+      "IM-BE38FF"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "low-income households entitled to subsidised food",
+     "cases": 1,
+     "case_ids": [
+      "IM-4986CD"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "low_income"
+     ],
+     "basis": [
+      "rule \"subsidised food\" → benefit_claimants",
+      "rule \"low-income\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a woman at a street festival",
+     "cases": 1,
+     "case_ids": [
+      "IM-045CD9"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "One person described by sex: does the case count under women?"
+    },
+    {
+     "value": "Black defendants",
+     "cases": 1,
+     "case_ids": [
+      "IM-10DADC"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "rule \"defendants\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "social benefit recipients",
+     "cases": 1,
+     "case_ids": [
+      "IM-0042AA"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"benefit\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "recipients of social assistance in Rotterdam",
+     "cases": 1,
+     "case_ids": [
+      "IM-EF1C19"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"social assistance\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "unemployment insurance claimants",
+     "cases": 1,
+     "case_ids": [
+      "IM-49A0D8"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "jobseekers"
+     ],
+     "basis": [
+      "hand: unemployment insurance is a benefit paid to unemployed people."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "enrollees with disabilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-1A8AD5"
+     ],
+     "groups": [
+      "people_with_disabilities"
+     ],
+     "basis": [
+      "rule \"disabilities\" → people_with_disabilities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Roma",
+     "cases": 1,
+     "case_ids": [
+      "IM-9C9A67"
+     ],
+     "groups": [
+      "ethnic_minorities"
+     ],
+     "basis": [
+      "rule \"Roma\" → ethnic_minorities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "an employee deceived by impersonation",
+     "cases": 1,
+     "case_ids": [
+      "IM-B19BF3"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employee\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "non-citizen applicants",
+     "cases": 1,
+     "case_ids": [
+      "IM-B0D083"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"non-citizen applicants\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people identified as suspects in riot investigations",
+     "cases": 1,
+     "case_ids": [
+      "IM-32C811"
+     ],
+     "groups": [
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"suspects\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "newly tenured school teachers",
+     "cases": 1,
+     "case_ids": [
+      "IM-7E8387"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"teachers\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "job applicants: women aged 55 or older and men aged 60 or older",
+     "cases": 1,
+     "case_ids": [
+      "IM-02197F"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"job applicants\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [
+      "women_girls",
+      "older_people"
+     ],
+     "status": "for a person",
+     "flag": "An age threshold (55+/60+): older people? Women are only part of the group."
+    },
+    {
+     "value": "job seekers receiving income support",
+     "cases": 1,
+     "case_ids": [
+      "IM-F128BB"
+     ],
+     "groups": [
+      "jobseekers",
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"job seekers\" → jobseekers",
+      "rule \"income support\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "financially vulnerable fine debtors",
+     "cases": 1,
+     "case_ids": [
+      "IM-AF7C41"
+     ],
+     "groups": [
+      "low_income"
+     ],
+     "basis": [
+      "rule \"financially vulnerable\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Medicaid (TennCare) enrollees disenrolled since March 2019",
+     "cases": 1,
+     "case_ids": [
+      "IM-1A8AD5"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Medicaid is public health cover: benefit claimants or patients?"
+    },
+    {
+     "value": "depositors of rural banks in Henan",
+     "cases": 1,
+     "case_ids": [
+      "IM-3DB347"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "hand: depositors are bank customers."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "secondary school students",
+     "cases": 1,
+     "case_ids": [
+      "IM-D7278F"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "consumers searching for hotel rooms",
+     "cases": 1,
+     "case_ids": [
+      "IM-930152"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "applicants with non-Dutch or dual nationality",
+     "cases": 1,
+     "case_ids": [
+      "IM-D348E5"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Nationality, not migration: migrants or ethnic minorities?"
+    },
+    {
+     "value": "users of the Tim Hortons mobile app in Canada",
+     "cases": 1,
+     "case_ids": [
+      "IM-0664B8"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "residents of Xinjiang generally",
+     "cases": 1,
+     "case_ids": [
+      "IM-3782BE"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "couples giving notice of marriage where one partner is not a British or Irish citizen",
+     "cases": 1,
+     "case_ids": [
+      "IM-DDA5CA"
+     ],
+     "groups": [
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"couples\" → families_parents"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "One partner is a non-citizen: migrants? (families mapped)."
+    },
+    {
+     "value": "a pedestrian in Tempe",
+     "cases": 1,
+     "case_ids": [
+      "IM-8073C4"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"pedestrian\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a credit card applicant",
+     "cases": 1,
+     "case_ids": [
+      "IM-ACCBCA"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"credit card applicant\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "jobseekers with disabilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-C9DCD1"
+     ],
+     "groups": [
+      "jobseekers",
+      "people_with_disabilities"
+     ],
+     "basis": [
+      "rule \"jobseekers\" → jobseekers",
+      "rule \"disabilities\" → people_with_disabilities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a private individual in Norway",
+     "cases": 1,
+     "case_ids": [
+      "IM-0EF993"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated."
+    },
+    {
+     "value": "parents claiming childcare benefit",
+     "cases": 1,
+     "case_ids": [
+      "IM-D348E5"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"benefit\" → benefit_claimants",
+      "rule \"parents\" → families_parents"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people with unpaid fines",
+     "cases": 1,
+     "case_ids": [
+      "IM-AF7C41"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (debtors)."
+    },
+    {
+     "value": "staff of the facilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-06985B"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"staff\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "school-leavers applying to higher education",
+     "cases": 1,
+     "case_ids": [
+      "IM-AAC7E9"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"school-leavers\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "opposing parties and the court",
+     "cases": 1,
+     "case_ids": [
+      "IM-440B04"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"opposing parties\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "supermarket customers",
+     "cases": 1,
+     "case_ids": [
+      "IM-49CD7F"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a shopper wrongly flagged as a suspected shoplifter",
+     "cases": 1,
+     "case_ids": [
+      "IM-58C96D"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"shopper\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "low-income earners",
+     "cases": 1,
+     "case_ids": [
+      "IM-812AEE"
+     ],
+     "groups": [
+      "low_income"
+     ],
+     "basis": [
+      "rule \"low-income\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "university students seeking jobs",
+     "cases": 1,
+     "case_ids": [
+      "IM-FAE5B0"
+     ],
+     "groups": [
+      "students",
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"students\" → students",
+      "rule \"seeking jobs\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "elderly pensioners",
+     "cases": 1,
+     "case_ids": [
+      "IM-EF5459"
+     ],
+     "groups": [
+      "older_people"
+     ],
+     "basis": [
+      "rule \"elderly\" → older_people"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "supermarket shoppers",
+     "cases": 1,
+     "case_ids": [
+      "IM-1F661B"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"shoppers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a woman stopped in Copacabana",
+     "cases": 1,
+     "case_ids": [
+      "IM-E266E3"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "One person described by sex: does the case count under women?"
+    },
+    {
+     "value": "visitors to Cadillac Fairview shopping malls in Canada",
+     "cases": 1,
+     "case_ids": [
+      "IM-C16440"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "hand: mall visitors are shoppers."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "supermarket employees",
+     "cases": 1,
+     "case_ids": [
+      "IM-49CD7F"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employees\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "voters in New Hampshire who received the calls",
+     "cases": 1,
+     "case_ids": [
+      "IM-C28765"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Voters have no code."
+    },
+    {
+     "value": "TikTok users in the United States",
+     "cases": 1,
+     "case_ids": [
+      "IM-5955D6"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "International Baccalaureate diploma students in 2020",
+     "cases": 1,
+     "case_ids": [
+      "IM-8F886F"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "online sellers on competing marketplaces",
+     "cases": 1,
+     "case_ids": [
+      "IM-1259B9"
+     ],
+     "groups": [
+      "businesses"
+     ],
+     "basis": [
+      "rule \"sellers\" → businesses"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "employees on medical, pregnancy or family leave",
+     "cases": 1,
+     "case_ids": [
+      "IM-52C4FF"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employees\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "current and former welfare recipients",
+     "cases": 1,
+     "case_ids": [
+      "IM-DD9A26"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"welfare\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women and girls depicted in non-consensual images",
+     "cases": 1,
+     "case_ids": [
+      "IM-F37921"
+     ],
+     "groups": [
+      "children",
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"girls\" → children",
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Hello Digit app customers charged overdraft fees",
+     "cases": 1,
+     "case_ids": [
+      "IM-26E855"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a courier working for a food-delivery platform",
+     "cases": 1,
+     "case_ids": [
+      "IM-81A119"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"courier\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "children able to access the service",
+     "cases": 1,
+     "case_ids": [
+      "IM-BFE75E"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"children\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in federal prison custody",
+     "cases": 1,
+     "case_ids": [
+      "IM-ECA615"
+     ],
+     "groups": [
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"prison\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "apartment renters in the United States",
+     "cases": 1,
+     "case_ids": [
+      "IM-582414"
+     ],
+     "groups": [
+      "tenants"
+     ],
+     "basis": [
+      "rule \"renters\" → tenants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "recipients of financial social assistance",
+     "cases": 1,
+     "case_ids": [
+      "IM-9C9A67"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"social assistance\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "children and teenagers using Meta's platforms",
+     "cases": 1,
+     "case_ids": [
+      "IM-765EA2"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"children\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people designated 'Chronic Offenders' by the LAPD",
+     "cases": 1,
+     "case_ids": [
+      "IM-BD5C5D"
+     ],
+     "groups": [
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"Offenders\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Texans pictured in photos uploaded to Facebook",
+     "cases": 1,
+     "case_ids": [
+      "IM-0DFFE6"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "People pictured, users or not: consumers or general public?"
+    },
+    {
+     "value": "criminal defendants assessed with risk scores",
+     "cases": 1,
+     "case_ids": [
+      "IM-10DADC"
+     ],
+     "groups": [
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"defendants\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in Kenya who had their irises scanned",
+     "cases": 1,
+     "case_ids": [
+      "IM-450E2A"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (data subjects)."
+    },
+    {
+     "value": "families reported to child protective services",
+     "cases": 1,
+     "case_ids": [
+      "IM-2C5FCF"
+     ],
+     "groups": [
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"families\" → families_parents"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Children are involved but the source names families as the affected group."
+    },
+    {
+     "value": "children depicted in manipulated images",
+     "cases": 1,
+     "case_ids": [
+      "IM-17D8D8"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"children\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "jobseekers with care duties",
+     "cases": 1,
+     "case_ids": [
+      "IM-C9DCD1"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"jobseekers\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "non-UK nationals",
+     "cases": 1,
+     "case_ids": [
+      "IM-7044AF"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"non-UK nationals\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a small business and its officers",
+     "cases": 1,
+     "case_ids": [
+      "IM-B52230"
+     ],
+     "groups": [
+      "businesses"
+     ],
+     "basis": [
+      "rule \"small business\" → businesses"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people who overstayed visas",
+     "cases": 1,
+     "case_ids": [
+      "IM-E46215"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"overstayed visas\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Uber drivers",
+     "cases": 1,
+     "case_ids": [
+      "IM-986224"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"Uber drivers\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "international students and other visa holders who took the TOEIC test",
+     "cases": 1,
+     "case_ids": [
+      "IM-C27B78"
+     ],
+     "groups": [
+      "students",
+      "migrants"
+     ],
+     "basis": [
+      "rule \"students\" → students",
+      "rule \"visa holders\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a credit applicant",
+     "cases": 1,
+     "case_ids": [
+      "IM-7CDD24"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"credit applicant\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Kakao Pay users in South Korea",
+     "cases": 1,
+     "case_ids": [
+      "IM-B28A1C"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a company defrauded",
+     "cases": 1,
+     "case_ids": [
+      "IM-B19BF3"
+     ],
+     "groups": [
+      "businesses"
+     ],
+     "basis": [
+      "rule \"company defrauded\" → businesses"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people whose images were in the Clearview database searched by the RCMP",
+     "cases": 1,
+     "case_ids": [
+      "IM-2AE0EC"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose images were\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black and Hispanic student-loan applicants",
+     "cases": 1,
+     "case_ids": [
+      "IM-B0D083"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "hand: \"student\" belongs to \"student-loan\"; the people are credit applicants."
+     ],
+     "not_mapped_by_decision": [
+      "students"
+     ],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "litigants whose cases contained false authorities",
+     "cases": 1,
+     "case_ids": [
+      "IM-440B04"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"litigants\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women depicted in manipulated images",
+     "cases": 1,
+     "case_ids": [
+      "IM-17D8D8"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "tenants with housing vouchers",
+     "cases": 1,
+     "case_ids": [
+      "IM-823EB6"
+     ],
+     "groups": [
+      "tenants"
+     ],
+     "basis": [
+      "rule \"tenants\" → tenants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Housing vouchers are a benefit: also benefit claimants?"
+    },
+    {
+     "value": "recipients of unemployment (WW) benefit",
+     "cases": 1,
+     "case_ids": [
+      "IM-5928B7"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"benefit\" → benefit_claimants",
+      "hand: recipients of unemployment benefit are unemployed people."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women and girls in Iran",
+     "cases": 1,
+     "case_ids": [
+      "IM-1D2CA2"
+     ],
+     "groups": [
+      "children",
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"girls\" → children",
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "taxpayers and benefit applicants registered as possible fraudsters",
+     "cases": 1,
+     "case_ids": [
+      "IM-06A8EC"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"benefit\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Taxpayers have no code."
+    },
+    {
+     "value": "students and staff of the school",
+     "cases": 1,
+     "case_ids": [
+      "IM-204F0E"
+     ],
+     "groups": [
+      "students",
+      "workers"
+     ],
+     "basis": [
+      "rule \"students\" → students",
+      "rule \"staff\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black and Hispanic rental applicants",
+     "cases": 1,
+     "case_ids": [
+      "IM-65E0D0"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "tenants"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "rule \"rental applicants\" → tenants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people depicted in generated nude images",
+     "cases": 1,
+     "case_ids": [
+      "IM-D369EA"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (people depicted)."
+    },
+    {
+     "value": "low-income households entitled to subsidised food grain",
+     "cases": 1,
+     "case_ids": [
+      "IM-43DC3A"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "low_income"
+     ],
+     "basis": [
+      "rule \"subsidised food\" → benefit_claimants",
+      "rule \"low-income\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "applicants for the electricity social bonus",
+     "cases": 1,
+     "case_ids": [
+      "IM-FEEA0C"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"social bonus\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "students with a non-European migration background",
+     "cases": 1,
+     "case_ids": [
+      "IM-A8BB18"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Migration background is not the same as being a migrant (students mapped)."
+    },
+    {
+     "value": "consumers on the platform",
+     "cases": 1,
+     "case_ids": [
+      "IM-00846D"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people with or at risk of eating disorders",
+     "cases": 1,
+     "case_ids": [
+      "IM-187E18"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "A health condition: patients? No code for people with a health condition."
+    },
+    {
+     "value": "a man matched to a watchlist image of another person",
+     "cases": 1,
+     "case_ids": [
+      "IM-F732D2"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated."
+    },
+    {
+     "value": "registered unemployed people",
+     "cases": 1,
+     "case_ids": [
+      "IM-7A947F"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"unemployed\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "small-business owners relying on the advice",
+     "cases": 1,
+     "case_ids": [
+      "IM-823EB6"
+     ],
+     "groups": [
+      "businesses"
+     ],
+     "basis": [
+      "rule \"small-business owners\" → businesses"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "school students and staff",
+     "cases": 1,
+     "case_ids": [
+      "IM-056A34"
+     ],
+     "groups": [
+      "students",
+      "workers"
+     ],
+     "basis": [
+      "rule \"students\" → students",
+      "rule \"staff\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a minor user of a general-purpose chatbot and his family",
+     "cases": 1,
+     "case_ids": [
+      "IM-3AB20F"
+     ],
+     "groups": [
+      "children",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"minor\" → children",
+      "hand: \"his family\" is stated."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "UK residents whose images appear online",
+     "cases": 1,
+     "case_ids": [
+      "IM-337C3A"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people whose photographs were uploaded by police officers",
+     "cases": 1,
+     "case_ids": [
+      "IM-B0ABB6"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose photographs were\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Likely suspects or members of the public; not stated."
+    },
+    {
+     "value": "women depicted in non-consensual deepfake images",
+     "cases": 1,
+     "case_ids": [
+      "IM-3F94E7"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "call-centre employees",
+     "cases": 1,
+     "case_ids": [
+      "IM-9AEE1B"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employees\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "A level and GCSE students in England in 2020",
+     "cases": 1,
+     "case_ids": [
+      "IM-27D8F2"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "rental applicants using housing vouchers",
+     "cases": 1,
+     "case_ids": [
+      "IM-65E0D0"
+     ],
+     "groups": [
+      "tenants"
+     ],
+     "basis": [
+      "rule \"rental applicants\" → tenants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Housing vouchers are a benefit: also benefit claimants?"
+    },
+    {
+     "value": "customers entering 28 Kmart stores",
+     "cases": 1,
+     "case_ids": [
+      "IM-1A6F58"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "beneficiaries of Cigna-administered health plans",
+     "cases": 1,
+     "case_ids": [
+      "IM-19F8B9"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Insured persons: patients or consumers?"
+    },
+    {
+     "value": "people released from prison or on parole",
+     "cases": 1,
+     "case_ids": [
+      "IM-81BAA5"
+     ],
+     "groups": [
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"prison\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "two bystanders struck by the vehicle",
+     "cases": 1,
+     "case_ids": [
+      "IM-735DB6"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"bystanders\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "annual-pass holders of a wildlife park",
+     "cases": 1,
+     "case_ids": [
+      "IM-F5457B"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"annual-pass holders\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Replika users in Italy",
+     "cases": 1,
+     "case_ids": [
+      "IM-3A3D65"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "children depicted in abuse material",
+     "cases": 1,
+     "case_ids": [
+      "IM-E09629"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"children\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "applicants for and holders of the Public Services Card",
+     "cases": 1,
+     "case_ids": [
+      "IM-D5BAFF"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Users of a public service card: benefit claimants? general public?"
+    },
+    {
+     "value": "Ola drivers",
+     "cases": 1,
+     "case_ids": [
+      "IM-FE0D17"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"Ola drivers\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "recipients of social benefits",
+     "cases": 1,
+     "case_ids": [
+      "IM-BE38FF"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"benefits\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "consumers who subscribed to the service",
+     "cases": 1,
+     "case_ids": [
+      "IM-9305F1"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black patients",
+     "cases": 1,
+     "case_ids": [
+      "IM-1A2A14"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "patients"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "rule \"patients\" → patients"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a peaceful solo protester",
+     "cases": 1,
+     "case_ids": [
+      "IM-308154"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Protesters have no code."
+    },
+    {
+     "value": "applicants for temporary parental benefit",
+     "cases": 1,
+     "case_ids": [
+      "IM-812AEE"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"benefit\" → benefit_claimants",
+      "hand: parental benefit is claimed by parents."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "university students sitting remote exams",
+     "cases": 1,
+     "case_ids": [
+      "IM-DFC0D5"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "tipped workers",
+     "cases": 1,
+     "case_ids": [
+      "IM-823EB6"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"workers\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women depicted in fabricated sexual images, including university alumni",
+     "cases": 1,
+     "case_ids": [
+      "IM-8178AC"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "jobseekers registered with AMS",
+     "cases": 1,
+     "case_ids": [
+      "IM-C9DCD1"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"jobseekers\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "migrants and refugees",
+     "cases": 1,
+     "case_ids": [
+      "IM-0042AA"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"migrants\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a Black man from Paterson, New Jersey",
+     "cases": 1,
+     "case_ids": [
+      "IM-AA113A"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "ethnic_minorities"
+     ],
+     "status": "for a person",
+     "flag": "One person described by race: does the case count under ethnic minorities?"
+    },
+    {
+     "value": "people in Canada whose images were scraped from the internet",
+     "cases": 1,
+     "case_ids": [
+      "IM-AB1BAE"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose images were\" → general_public",
+      "hand: same wording family as \"people whose images appear online\"."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "asylum seekers and migrants living in reception facilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-06985B"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"asylum seekers\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "low-income households",
+     "cases": 1,
+     "case_ids": [
+      "IM-B9D3BF"
+     ],
+     "groups": [
+      "low_income"
+     ],
+     "basis": [
+      "rule \"low-income\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black homeowners insured by State Farm (putative class)",
+     "cases": 1,
+     "case_ids": [
+      "IM-AC9C23"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "hand: insured homeowners are insurance customers."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "girls and young women aged 10 to 19 in low-income areas of Salta",
+     "cases": 1,
+     "case_ids": [
+      "IM-72052B"
+     ],
+     "groups": [
+      "children",
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"girls\" → children",
+      "rule \"girls\" → women_girls"
+     ],
+     "not_mapped_by_decision": [
+      "low_income"
+     ],
+     "status": "for a person",
+     "flag": "Ages 10 to 19 straddle 18: \"children\" holds for part of the group only. Low-income describes the areas, not the persons."
+    },
+    {
+     "value": "residents of Chicago districts covered by ShotSpotter sensors",
+     "cases": 1,
+     "case_ids": [
+      "IM-6E9086"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "employees with disabilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-52C4FF"
+     ],
+     "groups": [
+      "workers",
+      "people_with_disabilities"
+     ],
+     "basis": [
+      "rule \"employees\" → workers",
+      "rule \"disabilities\" → people_with_disabilities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "users of the Ever photo app",
+     "cases": 1,
+     "case_ids": [
+      "IM-EAA864"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in the Netherlands whose photos appear online",
+     "cases": 1,
+     "case_ids": [
+      "IM-DDCA46"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose photos appear\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black kidney transplant candidates",
+     "cases": 1,
+     "case_ids": [
+      "IM-3CA095"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "patients"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "rule \"transplant candidates\" → patients"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "customers of a clothing store",
+     "cases": 1,
+     "case_ids": [
+      "IM-8630C9"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a consumer seeking a mobile phone contract",
+     "cases": 1,
+     "case_ids": [
+      "IM-BF7487"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumer\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "customers entering the stores",
+     "cases": 1,
+     "case_ids": [
+      "IM-6B0FD3"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "older claimants",
+     "cases": 1,
+     "case_ids": [
+      "IM-7044AF"
+     ],
+     "groups": [
+      "older_people"
+     ],
+     "basis": [
+      "rule \"older\" → older_people"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "\"claimants\" of what is not in the value: benefit claimants? Check the case (older people mapped)."
+    },
+    {
+     "value": "judges falsely named as authors of fake opinions",
+     "cases": 1,
+     "case_ids": [
+      "IM-7435FE"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"judges\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "warehouse employees",
+     "cases": 1,
+     "case_ids": [
+      "IM-9A804A"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"employees\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a university student with a disability accused of AI-assisted plagiarism",
+     "cases": 1,
+     "case_ids": [
+      "IM-95F080"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"student\" → students"
+     ],
+     "not_mapped_by_decision": [
+      "people_with_disabilities"
+     ],
+     "status": "for a person",
+     "flag": "One person described by disability: does the case count under people with disabilities? (students mapped)."
+    },
+    {
+     "value": "Rite Aid customers falsely matched to a watchlist",
+     "cases": 1,
+     "case_ids": [
+      "IM-CD85B5"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in Gaza",
+     "cases": 1,
+     "case_ids": [
+      "IM-9F6086"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code; a population in an armed conflict."
+    },
+    {
+     "value": "older Medicare Advantage members needing post-acute care",
+     "cases": 1,
+     "case_ids": [
+      "IM-18C926"
+     ],
+     "groups": [
+      "older_people",
+      "patients"
+     ],
+     "basis": [
+      "rule \"older\" → older_people",
+      "hand: \"needing post-acute care\" = people seeking care."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Facebook users in Illinois",
+     "cases": 1,
+     "case_ids": [
+      "IM-099966"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a minor user of a companion chatbot and his family",
+     "cases": 1,
+     "case_ids": [
+      "IM-6A31B5"
+     ],
+     "groups": [
+      "children",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"minor\" → children",
+      "hand: \"his family\" is stated."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "ChatGPT users in Italy",
+     "cases": 1,
+     "case_ids": [
+      "IM-316839"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "visa applicants to the United Kingdom",
+     "cases": 1,
+     "case_ids": [
+      "IM-20E35F"
+     ],
+     "groups": [
+      "migrants"
+     ],
+     "basis": [
+      "rule \"visa applicants\" → migrants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "non-affiliated taxi drivers",
+     "cases": 1,
+     "case_ids": [
+      "IM-52C67A"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "workers"
+     ],
+     "status": "for a person",
+     "flag": "Self-employed drivers in competition with a platform: workers or businesses?"
+    },
+    {
+     "value": "recipients of social assistance in Nissewaard",
+     "cases": 1,
+     "case_ids": [
+      "IM-B31E6E"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"social assistance\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Jordanian women married to non-Jordanian men",
+     "cases": 1,
+     "case_ids": [
+      "IM-E756AC"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Affected through the husband's nationality: migrants? (women mapped)."
+    },
+    {
+     "value": "people whose data are held in police databases",
+     "cases": 1,
+     "case_ids": [
+      "IM-442D2D"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (data subjects)."
+    },
+    {
+     "value": "people stopped after camera alerts in São Paulo",
+     "cases": 1,
+     "case_ids": [
+      "IM-59839B"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Stopped by police: general public or suspects?"
+    },
+    {
+     "value": "an airline customer",
+     "cases": 1,
+     "case_ids": [
+      "IM-91078E"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customer\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "hospital patients whose records were summarised",
+     "cases": 1,
+     "case_ids": [
+      "IM-104B1C"
+     ],
+     "groups": [
+      "patients"
+     ],
+     "basis": [
+      "rule \"patients\" → patients"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people without a national ID card",
+     "cases": 1,
+     "case_ids": [
+      "IM-16A03C"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code."
+    },
+    {
+     "value": "Apple Card applicants in New York (complainants alleged disadvantage to women)",
+     "cases": 1,
+     "case_ids": [
+      "IM-3D8E6F"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "women_girls"
+     ],
+     "status": "for a person",
+     "flag": "Disadvantage to women was alleged, not found."
+    },
+    {
+     "value": "people in public spaces in Trento",
+     "cases": 1,
+     "case_ids": [
+      "IM-E5E803"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"people in public spaces\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "drivers and other road users",
+     "cases": 1,
+     "case_ids": [
+      "IM-230D1E"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"road users\" → general_public",
+      "hand: \"users\" belongs to \"road users\"."
+     ],
+     "not_mapped_by_decision": [
+      "consumers_users"
+     ],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "hospitalised adult patients",
+     "cases": 1,
+     "case_ids": [
+      "IM-96A2D3"
+     ],
+     "groups": [
+      "patients"
+     ],
+     "basis": [
+      "rule \"patients\" → patients"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "residents designated 'prolific offenders', including juveniles, and their families",
+     "cases": 1,
+     "case_ids": [
+      "IM-256228"
+     ],
+     "groups": [
+      "children",
+      "justice_involved",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"juveniles\" → children",
+      "rule \"offenders\" → justice_involved",
+      "rule \"families\" → families_parents",
+      "hand: \"residents\" here are the people designated, not the public at large."
+     ],
+     "not_mapped_by_decision": [
+      "general_public"
+     ],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "travellers entering Canada using Apple devices",
+     "cases": 1,
+     "case_ids": [
+      "IM-11B956"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Travellers at a border: migrants is not stated; consumers?"
+    },
+    {
+     "value": "students receiving the away-from-home grant",
+     "cases": 1,
+     "case_ids": [
+      "IM-A8BB18"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "A student grant: also benefit claimants?"
+    },
+    {
+     "value": "third-party sellers",
+     "cases": 1,
+     "case_ids": [
+      "IM-00846D"
+     ],
+     "groups": [
+      "businesses"
+     ],
+     "basis": [
+      "rule \"sellers\" → businesses"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "women applying for technical jobs (potentially)",
+     "cases": 1,
+     "case_ids": [
+      "IM-B1DB69"
+     ],
+     "groups": [
+      "jobseekers",
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"applying for technical jobs\" → jobseekers",
+      "rule \"women\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "The source says \"potentially\"."
+    },
+    {
+     "value": "children and teenagers using companion chatbots",
+     "cases": 1,
+     "case_ids": [
+      "IM-E91C2A"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"children\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Medicare Advantage enrollees (putative class)",
+     "cases": 1,
+     "case_ids": [
+      "IM-46A274"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Insured persons, most aged 65+: patients, older people or consumers?"
+    },
+    {
+     "value": "parents with disabilities",
+     "cases": 1,
+     "case_ids": [
+      "IM-2C5FCF"
+     ],
+     "groups": [
+      "people_with_disabilities",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"disabilities\" → people_with_disabilities",
+      "rule \"parents\" → families_parents"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "TikTok users in Illinois",
+     "cases": 1,
+     "case_ids": [
+      "IM-5955D6"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in Australia whose photos were online",
+     "cases": 1,
+     "case_ids": [
+      "IM-612454"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose photos were\" → general_public",
+      "hand: same wording family as \"people whose photos appear online\"."
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a student sitting online exams",
+     "cases": 1,
+     "case_ids": [
+      "IM-6BB50B"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"student\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Universal Credit claimants requesting advances",
+     "cases": 1,
+     "case_ids": [
+      "IM-7044AF"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"Universal Credit\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "recipients of family and social benefits",
+     "cases": 1,
+     "case_ids": [
+      "IM-B9D3BF"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"benefits\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "US residents whose photos were included in Clearview's database",
+     "cases": 1,
+     "case_ids": [
+      "IM-904AD3"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people in non-traditional living arrangements",
+     "cases": 1,
+     "case_ids": [
+      "IM-0042AA"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code."
+    },
+    {
+     "value": "people in Italy whose images appear online",
+     "cases": 1,
+     "case_ids": [
+      "IM-2784A0"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose images appear\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "survivors of domestic violence and other vulnerable groups represented by the plaintiffs",
+     "cases": 1,
+     "case_ids": [
+      "IM-835FE1"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code for survivors of violence or \"vulnerable groups\"."
+    },
+    {
+     "value": "customers entering stores in Victoria and New South Wales",
+     "cases": 1,
+     "case_ids": [
+      "IM-D1E48D"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "social security claimants",
+     "cases": 1,
+     "case_ids": [
+      "IM-76A672"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"social security claimants\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "members of the public at events and in public places in South Wales",
+     "cases": 1,
+     "case_ids": [
+      "IM-4B2CA5"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"members of the public\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Black taxpayers",
+     "cases": 1,
+     "case_ids": [
+      "IM-7DBB13"
+     ],
+     "groups": [
+      "ethnic_minorities"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Taxpayers have no code (ethnic minorities mapped)."
+    },
+    {
+     "value": "widows receiving pensions",
+     "cases": 1,
+     "case_ids": [
+      "IM-EF5459"
+     ],
+     "groups": [
+      "women_girls"
+     ],
+     "basis": [
+      "rule \"widows\" → women_girls"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Pension recipients: benefit claimants and/or older people are likely but not stated."
+    },
+    {
+     "value": "people moving through public space in Buenos Aires",
+     "cases": 1,
+     "case_ids": [
+      "IM-84F9D6"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"people moving through public space\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a Black man wrongly arrested in Detroit",
+     "cases": 1,
+     "case_ids": [
+      "IM-8F7589"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "ethnic_minorities"
+     ],
+     "status": "for a person",
+     "flag": "One person described by race: does the case count under ethnic minorities? Arrested: suspects, defendants and prisoners?"
+    },
+    {
+     "value": "sub-postmasters and branch staff",
+     "cases": 1,
+     "case_ids": [
+      "IM-C54BEC"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"staff\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Sub-postmasters were self-employed contractors: workers? (staff mapped)."
+    },
+    {
+     "value": "Illinois residents whose photos were in the Clearview database",
+     "cases": 1,
+     "case_ids": [
+      "IM-835FE1"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "school districts that bought the scanners",
+     "cases": 1,
+     "case_ids": [
+      "IM-056A34"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Public bodies as buyers; no code."
+    },
+    {
+     "value": "job applicants aged 40 and over",
+     "cases": 1,
+     "case_ids": [
+      "IM-0900EF"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"job applicants\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Age threshold 40+: older people?"
+    },
+    {
+     "value": "people with foreign backgrounds",
+     "cases": 1,
+     "case_ids": [
+      "IM-812AEE"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Migration background is not the same as being a migrant."
+    },
+    {
+     "value": "metro passengers",
+     "cases": 1,
+     "case_ids": [
+      "IM-212F7C"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"passengers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "DeepSeek users in Italy",
+     "cases": 1,
+     "case_ids": [
+      "IM-75CEB7"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a woman in Detroit arrested while pregnant",
+     "cases": 1,
+     "case_ids": [
+      "IM-BDF619"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "One person described by sex: does the case count under women? Arrested: suspects, defendants and prisoners?"
+    },
+    {
+     "value": "a school principal falsely depicted",
+     "cases": 1,
+     "case_ids": [
+      "IM-204F0E"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (a worker depicted in a deepfake)."
+    },
+    {
+     "value": "people listed in a marketing address database",
+     "cases": 1,
+     "case_ids": [
+      "IM-567D74"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (data subjects)."
+    },
+    {
+     "value": "women seeking health care",
+     "cases": 1,
+     "case_ids": [
+      "IM-16A03C"
+     ],
+     "groups": [
+      "women_girls",
+      "patients"
+     ],
+     "basis": [
+      "rule \"women\" → women_girls",
+      "rule \"seeking health care\" → patients"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "low-income households applying for cash assistance",
+     "cases": 1,
+     "case_ids": [
+      "IM-E756AC"
+     ],
+     "groups": [
+      "benefit_claimants",
+      "low_income"
+     ],
+     "basis": [
+      "rule \"cash assistance\" → benefit_claimants",
+      "rule \"low-income\" → low_income"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "minors whose irises were scanned",
+     "cases": 1,
+     "case_ids": [
+      "IM-DA3775"
+     ],
+     "groups": [
+      "children"
+     ],
+     "basis": [
+      "rule \"minors\" → children"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "members of the public passing live facial recognition deployments",
+     "cases": 1,
+     "case_ids": [
+      "IM-F732D2"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"members of the public\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a Black man living in Georgia",
+     "cases": 1,
+     "case_ids": [
+      "IM-F53D4E"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "ethnic_minorities"
+     ],
+     "status": "for a person",
+     "flag": "One person described by race: does the case count under ethnic minorities?"
+    },
+    {
+     "value": "parties to a family-law proceeding",
+     "cases": 1,
+     "case_ids": [
+      "IM-04CE96"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"parties to\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "visitors to UWV websites",
+     "cases": 1,
+     "case_ids": [
+      "IM-5928B7"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "UWV is the Dutch benefits agency: benefit claimants or jobseekers likely, not stated."
+    },
+    {
+     "value": "Uyghurs and other Turkic Muslims in Xinjiang",
+     "cases": 1,
+     "case_ids": [
+      "IM-3782BE"
+     ],
+     "groups": [
+      "ethnic_minorities"
+     ],
+     "basis": [
+      "rule \"Uyghurs\" → ethnic_minorities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Also a religious group; religion has no group code."
+    },
+    {
+     "value": "applicants to higher education",
+     "cases": 1,
+     "case_ids": [
+      "IM-961F83"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"applicants to higher education\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "adults with developmental disabilities on Idaho's Medicaid DD waiver",
+     "cases": 1,
+     "case_ids": [
+      "IM-BAB40F"
+     ],
+     "groups": [
+      "people_with_disabilities"
+     ],
+     "basis": [
+      "rule \"disabilities\" → people_with_disabilities"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Also Medicaid recipients: benefit claimants?"
+    },
+    {
+     "value": "people depicted in generated images",
+     "cases": 1,
+     "case_ids": [
+      "IM-BFE75E"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated (people depicted)."
+    },
+    {
+     "value": "protesters",
+     "cases": 1,
+     "case_ids": [
+      "IM-32C811"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Protesters have no code."
+    },
+    {
+     "value": "other users and families in coordinated cases",
+     "cases": 1,
+     "case_ids": [
+      "IM-3AB20F"
+     ],
+     "groups": [
+      "consumers_users",
+      "families_parents"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users",
+      "rule \"families\" → families_parents"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "upper secondary school students",
+     "cases": 1,
+     "case_ids": [
+      "IM-11C5CF"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "a football supporter",
+     "cases": 1,
+     "case_ids": [
+      "IM-045CD9"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated."
+    },
+    {
+     "value": "older jobseekers",
+     "cases": 1,
+     "case_ids": [
+      "IM-C9DCD1"
+     ],
+     "groups": [
+      "jobseekers",
+      "older_people"
+     ],
+     "basis": [
+      "rule \"jobseekers\" → jobseekers",
+      "rule \"older\" → older_people"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "vocational (mbo) students",
+     "cases": 1,
+     "case_ids": [
+      "IM-A8BB18"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "public school teachers in Houston",
+     "cases": 1,
+     "case_ids": [
+      "IM-E0E534"
+     ],
+     "groups": [
+      "workers"
+     ],
+     "basis": [
+      "rule \"teachers\" → workers"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Palestinian residents of Hebron's H2 area and of East Jerusalem",
+     "cases": 1,
+     "case_ids": [
+      "IM-D8644D"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [
+      "general_public"
+     ],
+     "status": "for a person",
+     "flag": "A national or ethnic group under occupation: ethnic minorities? (general public mapped by \"residents\")."
+    },
+    {
+     "value": "a radio host named in false chatbot output",
+     "cases": 1,
+     "case_ids": [
+      "IM-DA17A4"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated."
+    },
+    {
+     "value": "Black, Hispanic and Asian prisoners",
+     "cases": 1,
+     "case_ids": [
+      "IM-ECA615"
+     ],
+     "groups": [
+      "ethnic_minorities",
+      "justice_involved"
+     ],
+     "basis": [
+      "rule \"Black\" → ethnic_minorities",
+      "rule \"prisoners\" → justice_involved"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "students taking remotely proctored exams",
+     "cases": 1,
+     "case_ids": [
+      "IM-775930"
+     ],
+     "groups": [
+      "students"
+     ],
+     "basis": [
+      "rule \"students\" → students"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "customers in neighbourhoods with large Black, Latino and Asian communities",
+     "cases": 1,
+     "case_ids": [
+      "IM-CD85B5"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [
+      "ethnic_minorities"
+     ],
+     "status": "for a person",
+     "flag": "The source describes neighbourhoods, not the customers themselves; ethnic minorities one step removed."
+    },
+    {
+     "value": "bank customers calling customer service",
+     "cases": 1,
+     "case_ids": [
+      "IM-9AEE1B"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "job applicants alleging race and disability discrimination",
+     "cases": 1,
+     "case_ids": [
+      "IM-0900EF"
+     ],
+     "groups": [
+      "jobseekers"
+     ],
+     "basis": [
+      "rule \"job applicants\" → jobseekers"
+     ],
+     "not_mapped_by_decision": [
+      "people_with_disabilities"
+     ],
+     "status": "for a person",
+     "flag": "Race and disability are the alleged grounds, not a stated description of the group."
+    },
+    {
+     "value": "a litigant whose lawyers filed fabricated authorities",
+     "cases": 1,
+     "case_ids": [
+      "IM-7435FE"
+     ],
+     "groups": [
+      "court_users"
+     ],
+     "basis": [
+      "rule \"litigant\" → court_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "passengers of São Paulo metro Line 4",
+     "cases": 1,
+     "case_ids": [
+      "IM-D038A6"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"passengers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "unemployed adults applying for the Social Relief of Distress grant",
+     "cases": 1,
+     "case_ids": [
+      "IM-EEE35F"
+     ],
+     "groups": [
+      "jobseekers",
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"unemployed\" → jobseekers",
+      "rule \"Social Relief of Distress\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "consumers using comparison shopping",
+     "cases": 1,
+     "case_ids": [
+      "IM-1259B9"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "consumers applying for credit",
+     "cases": 1,
+     "case_ids": [
+      "IM-0CD8B4"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"consumers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Earned Income Tax Credit claimants",
+     "cases": 1,
+     "case_ids": [
+      "IM-7DBB13"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "A tax credit for low earners: low income, benefit claimants or taxpayers?"
+    },
+    {
+     "value": "Medicaid home-care (ARChoices) beneficiaries with physical disabilities and frail elderly people",
+     "cases": 1,
+     "case_ids": [
+      "IM-BD870E"
+     ],
+     "groups": [
+      "people_with_disabilities",
+      "older_people"
+     ],
+     "basis": [
+      "rule \"disabilities\" → people_with_disabilities",
+      "rule \"elderly\" → older_people"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Also Medicaid recipients: benefit claimants or patients?"
+    },
+    {
+     "value": "people assigned a risk score by Chicago Police",
+     "cases": 1,
+     "case_ids": [
+      "IM-1A3F52"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "Scored by police, not necessarily suspects."
+    },
+    {
+     "value": "people in France whose photos appear online",
+     "cases": 1,
+     "case_ids": [
+      "IM-644A43"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose photos appear\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "Kenyan citizens and foreign residents registered in NIIMS",
+     "cases": 1,
+     "case_ids": [
+      "IM-D80630"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"residents\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "\"foreign residents\" are part of the group: migrants? (general public mapped by \"residents\")."
+    },
+    {
+     "value": "Facebook users excluded from seeing housing advertisements",
+     "cases": 1,
+     "case_ids": [
+      "IM-5BA76F"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"users\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "customers completing in-store surveys",
+     "cases": 1,
+     "case_ids": [
+      "IM-0CC12C"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"customers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "rail passengers",
+     "cases": 1,
+     "case_ids": [
+      "IM-81BAA5"
+     ],
+     "groups": [
+      "consumers_users"
+     ],
+     "basis": [
+      "rule \"passengers\" → consumers_users"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "applicants for Medicaid and other welfare benefits in Indiana",
+     "cases": 1,
+     "case_ids": [
+      "IM-7E15B0"
+     ],
+     "groups": [
+      "benefit_claimants"
+     ],
+     "basis": [
+      "rule \"welfare\" → benefit_claimants"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people located in Greece whose images appear online",
+     "cases": 1,
+     "case_ids": [
+      "IM-FC3A47"
+     ],
+     "groups": [
+      "general_public"
+     ],
+     "basis": [
+      "rule \"whose images appear\" → general_public"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    },
+    {
+     "value": "people wrongly matched to fugitive records",
+     "cases": 1,
+     "case_ids": [
+      "IM-84F9D6"
+     ],
+     "groups": [],
+     "basis": [],
+     "not_mapped_by_decision": [],
+     "status": "for a person",
+     "flag": "No code stated."
+    },
+    {
+     "value": "older persons",
+     "cases": 1,
+     "case_ids": [
+      "IM-16A03C"
+     ],
+     "groups": [
+      "older_people"
+     ],
+     "basis": [
+      "rule \"older\" → older_people"
+     ],
+     "not_mapped_by_decision": [],
+     "status": "mapped",
+     "flag": null
+    }
+   ]
+  },
+  "incident-map.protected_grounds": {
+   "where": "im_cases.protected_grounds (api/src/incidents/constants.ts PROTECTED_GROUNDS, 10 codes)",
+   "counts": {
+    "none_stated": 98,
+    "age": 31,
+    "race_or_ethnicity": 28,
+    "sex_or_gender": 22,
+    "socioeconomic_status": 21,
+    "nationality_or_migration_status": 16,
+    "disability": 15,
+    "other": 7,
+    "religion": 3
+   },
+   "note": "A protected ground is a characteristic, not a group: \"sex or gender\" covers cases about men, \"age\" covers children and older people. Only \"disability\" is clearly equivalent to a group. The others are related, never counted as the group without the case's own affected_groups.",
+   "map": {
+    "disability": {
+     "target": "people_with_disabilities",
+     "relation": "equivalent",
+     "note": "The ground protects people with disabilities."
+    },
+    "race_or_ethnicity": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Related to ethnic and racial minorities; the ground does not say which group."
+    },
+    "sex_or_gender": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Related to women and girls; covers any sex or gender."
+    },
+    "age": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Children or older people: the ground does not say which."
+    },
+    "nationality_or_migration_status": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Related to migrants; nationality alone is not migration."
+    },
+    "religion": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "No group code for religion."
+    },
+    "socioeconomic_status": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Related to people on low incomes and benefit claimants."
+    },
+    "sexual_orientation": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "No group code; 0 cases use it."
+    },
+    "other": {
+     "target": null,
+     "relation": "no_sector",
+     "note": null
+    },
+    "none_stated": {
+     "target": null,
+     "relation": "no_sector",
+     "note": null
+    }
+   }
+  },
+  "bias-registry": {
+   "where": "reports.bias_basis, age_band, gender, reporter_role (report-instrument.json v3.0.0)",
+   "records": "0 reports stored",
+   "note": "age and gender describe the person reporting; they describe the affected person only when role = \"self\". bias_basis is a ground, as in the Incident Map.",
+   "map": {
+    "bias_basis:disability": {
+     "target": "people_with_disabilities",
+     "relation": "equivalent",
+     "note": null
+    },
+    "bias_basis:race_ethnicity": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Ground, not group."
+    },
+    "bias_basis:gender_sex": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Ground, not group."
+    },
+    "bias_basis:age": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Children or older people."
+    },
+    "bias_basis:nationality_migration": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Ground, not group."
+    },
+    "bias_basis:religion_belief": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "No group code."
+    },
+    "bias_basis:socioeconomic": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Ground, not group."
+    },
+    "bias_basis:sexual_orientation": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "No group code."
+    },
+    "bias_basis:language_accent": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "No group code."
+    },
+    "bias_basis:health": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Health status is not \"patients\"."
+    },
+    "bias_basis:criminal_record": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Related to suspects, defendants and prisoners; not the same."
+    },
+    "bias_basis:dk": {
+     "target": null,
+     "relation": "no_sector",
+     "note": null
+    },
+    "age:u18 (with role=self)": {
+     "target": "children",
+     "relation": "exact",
+     "note": null
+    },
+    "age:65_plus (with role=self)": {
+     "target": null,
+     "relation": "ambiguous",
+     "note": "Maps to older people only if the vocabulary sets a threshold of 65; see decision 8. 55_64 is not mapped."
+    },
+    "gender:female (with role=self)": {
+     "target": "women_girls",
+     "relation": "equivalent",
+     "note": null
+    }
+   }
+  },
+  "matrix_cells_naming_groups": [
+   {
+    "cell": "eu-ai-act/prohibited_practices",
+    "release": "release-1",
+    "law": "EU AI Act",
+    "value": "present",
+    "articles": "Article 5(1), (1a), (1b) (as amended 2026)",
+    "group_word_found": "child",
+    "proposed_group": "children",
+    "snippet": "te or sexually explicit material of an identifiable person) and (bb) (child sexual abuse material), applying from 2 December 2026. The following",
+    "status": "for a person"
+   },
+   {
+    "cell": "eu-ai-act/prohibited_practices",
+    "release": "release-1",
+    "law": "EU AI Act",
+    "value": "present",
+    "articles": "Article 5(1), (1a), (1b) (as amended 2026)",
+    "group_word_found": "at work",
+    "proposed_group": "workers",
+    "snippet": "ed scraping for facial recognition databases (e)\", \"emotion inference at work and in education (f)\", \"biometric categorisation by sensitive charact",
+    "status": "for a person"
+   },
+   {
+    "cell": "eu-ai-act/prohibited_practices",
+    "release": "release-1",
+    "law": "EU AI Act",
+    "value": "present",
+    "articles": "Article 5(1), (1a), (1b) (as amended 2026)",
+    "group_word_found": "vulnerabilities",
+    "proposed_group": "vulnerable groups (no code)",
+    "snippet": "[\"subliminal, manipulative or deceptive techniques (a)\", \"exploiting vulnerabilities (b)\", \"non-consensual intimate or sexually explicit material (ba)\", \"",
+    "status": "for a person"
+   },
+   {
+    "cell": "eu-ai-act/high_risk_categories",
+    "release": "release-1",
+    "law": "EU AI Act",
+    "value": "present",
+    "articles": "Article 6(1), (2); Annex III; Annex I",
+    "group_word_found": "workers",
+    "proposed_group": "workers",
+    "snippet": "infrastructure\", \"education and vocational training\", \"employment and workers management\", \"essential private and public services\", \"law enforcemen",
+    "status": "for a person"
+   },
+   {
+    "cell": "eu-ai-act/high_risk_categories",
+    "release": "release-1",
+    "law": "EU AI Act",
+    "value": "present",
+    "articles": "Article 6(1), (2); Annex III; Annex I",
+    "group_word_found": "migration",
+    "proposed_group": "migrants",
+    "snippet": "gement\", \"essential private and public services\", \"law enforcement\", \"migration, asylum and border control\", \"administration of justice and democrati",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act/high_risk_categories",
+    "release": "release-1",
+    "law": "Korea AI Basic Act",
+    "value": "present",
+    "articles": "Article 2(4)",
+    "group_word_found": "hiring",
+    "proposed_group": "jobseekers",
+    "snippet": "significant effect on an individual’s rights and obligations, such as hiring and loan screening {\"term\": \"고영향 인공지능 (high-impact AI)\", \"areas\": [\"e",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act/high_risk_categories",
+    "release": "release-1",
+    "law": "Korea AI Basic Act",
+    "value": "present",
+    "articles": "Article 2(4)",
+    "group_word_found": "student",
+    "proposed_group": "students",
+    "snippet": "es affecting the public (eligibility for public services, charges)\", \"student evaluation in early childhood, primary and secondary education\", \"oth",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act/impact_assessment",
+    "release": "release-1",
+    "law": "Korea AI Basic Act",
+    "value": "partial",
+    "articles": "Article 35(1)",
+    "group_word_found": "vulnerable",
+    "proposed_group": "vulnerable groups (no code)",
+    "snippet": "amendment the assessment must take account of the characteristics of vulnerable groups. Public bodies are to give priority to products and services t",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act/application_dates",
+    "release": "release-1",
+    "law": "Korea AI Basic Act",
+    "value": "present",
+    "articles": "Addenda (Act No. 20676), Article 1 proviso; Addenda (Act No. 21311); Articles 15 and 15-2 (application-date marks)",
+    "group_word_found": "vulnerable",
+    "proposed_group": "vulnerable groups (no code)",
+    "snippet": "amended provisions (including the second sentence of Article 35(1) on vulnerable groups) taking effect six months after promulgation. A further amendm",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-algorithm-recommendation/prohibited_practices",
+    "release": "release-1",
+    "law": "China Algorithmic Recommendation Provisions",
+    "value": "present",
+    "articles": "Articles 8, 14, 15, 18(2), 21",
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "ly and unfair competition (Art. 15)\", \"pushing harmful information to minors or inducing minors’ internet addiction (Art. 18)\", \"unreasonable diff",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-algorithm-recommendation/prohibited_practices",
+    "release": "release-1",
+    "law": "China Algorithmic Recommendation Provisions",
+    "value": "present",
+    "articles": "Articles 8, 14, 15, 18(2), 21",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "differential treatment in prices and other transaction terms based on consumer characteristics (Art. 21)\"]}",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-sb53/complaint_mechanism",
+    "release": "release-1",
+    "law": "California SB 53",
+    "value": "partial",
+    "articles": "Bus. & Prof. Code § 22757.13(a)",
+    "group_word_found": "employees",
+    "proposed_group": "workers",
+    "snippet": "e public, rather than a complaint procedure about violations. Covered employees may also report to the Attorney General (Labor Code § 1107.1). The Of",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-sb53/redress",
+    "release": "release-1",
+    "law": "California SB 53",
+    "value": "partial",
+    "articles": "Labor Code § 1107.1(f), (h)",
+    "group_word_found": "employees",
+    "proposed_group": "workers",
+    "snippet": "Remedies exist only for covered employees (whistleblower protection: civil action, injunctive relief). No remed",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-co-sb26-189/territorial_scope",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "present",
+    "articles": "C.R.S. § 6-1-1701(4)(b), (7), (8)(a)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "the definitions (developer and deployer “doing business in Colorado”; consumers who are Colorado residents or whose opportunity in Colorado is evalua",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-co-sb26-189/data_governance",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "ning data to deployers (§ 6-1-1702(1)(b)), coded under documentation; consumers may ask for correction of personal data (§ 6-1-1705), coded under red",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-co-sb26-189/transparency_users",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "present",
+    "articles": "C.R.S. § 6-1-1704(1), (2)",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "May be met by a prominent public notice at points of consumer interaction (§ 6-1-1704(2)). Prior to a deployer using a covered ADMT",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-co-sb26-189/enforcement_authority",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "present",
+    "articles": "C.R.S. § 6-1-1706(1)",
+    "group_word_found": "Consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "The attorney general shall enforce this part 17 through the \"Colorado Consumer Protection Act\", this article 1.  {\"authority\": \"Attorney General of",
+    "status": "not a group mention (name of an Act or authority)"
+   },
+   {
+    "cell": "us-co-sb26-189/penalties",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "partial",
+    "articles": "C.R.S. § 6-1-1706(2)(a)",
+    "group_word_found": "Consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "The Act states no amount. Penalties follow from the Colorado Consumer Protection Act by cross-reference; that Act was not coded here. A vio",
+    "status": "not a group mention (name of an Act or authority)"
+   },
+   {
+    "cell": "us-co-sb26-189/application_dates",
+    "release": "release-1",
+    "law": "Colorado SB 26-189",
+    "value": "present",
+    "articles": "Section 5(2), (3) of the Act; C.R.S. § 6-1-1706(3)(f)",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "t\": \"Attorney general’s rules on post-adverse outcome disclosures and consumer rights\", \"date\": \"2027-01-01\"}, {\"what\": \"Applies to consequential de",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-tx-hb149/prohibited_practices",
+    "release": "release-1",
+    "law": "Texas TRAIGA (HB 149)",
+    "value": "present",
+    "articles": "Bus. & Com. Code §§ 552.052–552.057",
+    "group_word_found": "child",
+    "proposed_group": "children",
+    "snippet": "e against a protected class (§ 552.056)\", \"sexually explicit content, child pornography and unlawful deep fakes (§ 552.057)\"]}",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-tx-hb149/impact_assessment",
+    "release": "release-1",
+    "law": "Texas TRAIGA (HB 149)",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "ust include “a benefit assessment that addresses potential impacts on consumers, privacy, and public safety” (§ 553.052(b)(2)); that applies to sandb",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-tx-hb149/transparency_users",
+    "release": "release-1",
+    "law": "Texas TRAIGA (HB 149)",
+    "value": "partial",
+    "articles": "Bus. & Com. Code § 552.051(b), (f)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "available an artificial intelligence system intended to interact with consumers shall disclose to each consumer, before or at the time of interaction",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-tx-hb149/complaint_mechanism",
+    "release": "release-1",
+    "law": "Texas TRAIGA (HB 149)",
+    "value": "present",
+    "articles": "Bus. & Com. Code § 552.102",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "mechanism on the attorney general's Internet website through which a consumer may submit a complaint under this chapter to the attorney general.  \"",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ut-aipa/territorial_scope",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "state” (§ 13-72-401(1)); the disclosure duties attach to suppliers in consumer transactions and to regulated occupations without a territorial rule.",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ut-aipa/prohibited_practices",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "ed. § 13-77-102 provides that use of generative AI is no defence to a consumer protection violation.   \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ut-aipa/transparency_users",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "present",
+    "articles": "Utah Code § 13-77-103(1)(a), (2)",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "Two duties: on a clear request in consumer transactions; and up front, without a request, for regulated occupati",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ut-aipa/gpai_obligations",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "s such. Chapter 77 binds those who use generative AI to interact with consumers; that is coded under transparency to users.   \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ut-aipa/complaint_mechanism",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "Consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "e is set out in the chapters coded. Enforcement is by the Division of Consumer Protection under Title 13, Chapter 2, which was not coded.   \"\"",
+    "status": "not a group mention (name of an Act or authority)"
+   },
+   {
+    "cell": "us-ut-aipa/enforcement_authority",
+    "release": "release-1",
+    "law": "Utah AI Policy Act",
+    "value": "present",
+    "articles": "Utah Code § 13-77-105(2), (3)",
+    "group_word_found": "Consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "er and enforce this chapter in accordance with Chapter 2, Division of Consumer Protection.  {\"authority\": \"Utah Division of Consumer Protection\"}",
+    "status": "not a group mention (name of an Act or authority)"
+   },
+   {
+    "cell": "us-ca-sb243/risk_tiers",
+    "release": "release-2",
+    "law": "California SB 243 (companion chatbots)",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "minor",
+    "proposed_group": "children",
+    "snippet": "chatbots). Extra duties apply where the operator knows the user is a minor (§ 22602(c)); that is a class of user, not of AI. § 22602(c) is remov",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-sb243/prohibited_practices",
+    "release": "release-2",
+    "law": "California SB 243 (companion chatbots)",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "ires reasonable measures against sexually explicit material for known minors: conditions and safeguards, not bans. A ban on toys that include a co",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-sb243/transparency_users",
+    "release": "release-2",
+    "law": "California SB 243 (companion chatbots)",
+    "value": "present",
+    "articles": "Bus. & Prof. Code § 22602(a), (c)(1), (c)(2)",
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "For users the operator knows are minors: disclosure that they are interacting with AI and a reminder at least",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-sb243/accuracy_security",
+    "release": "release-2",
+    "law": "California SB 243 (companion chatbots)",
+    "value": "partial",
+    "articles": "Bus. & Prof. Code § 22602(b)(1), (c)(3); § 22603(d)",
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "d harms only (self-harm content; sexually explicit material for known minors), and “evidence-based methods for measuring suicidal ideation” (§ 226",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/territorial_scope",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "Not found in the regulations. Who is a “business” and which consumers are covered is set by the statute (Civil Code § 1798.140), which was",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/high_risk_categories",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7001(ddd); § 7200(a)",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "The term is “significant decision”. Advertising to a consumer is not a significant decision (§ 7001(ddd)(6)). “Significant decision",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/risk_management",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "partial",
+    "articles": "Cal. Code Regs. tit. 11, § 7155(a)(2), (3); § 7152(a)(5), (6)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "ars, update within 45 days of a material change), limited to risks to consumers’ privacy. Not a standing risk management system. The assessment itsel",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/impact_assessment",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7150(a), (b)(3); § 7152(a)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "Called a “risk assessment”: it weighs risks to consumers’ privacy against benefits. Using ADMT for a significant decision, and",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/data_governance",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "partial",
+    "articles": "Cal. Code Regs. tit. 11, § 7150(b)(6); § 7153(a)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "the quality of training data. Processing the personal information of consumers, which the business intends to use to train an ADMT for a significant",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/transparency_users",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7220(a), (b)(2)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "uses ADMT as set forth in section 7200, subsection (a), must provide consumers with a Pre-use Notice.  \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/accuracy_security",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "partial",
+    "articles": "Cal. Code Regs. tit. 11, § 7221(b)(2)(B), (b)(3)(B)",
+    "group_word_found": "hiring",
+    "proposed_group": "jobseekers",
+    "snippet": "ion for two exceptions to the opt-out right (admission, acceptance or hiring decisions; allocation of work and compensation). The cybersecurity au",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/right_explanation",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7222(a), (b)",
+    "group_word_found": "consumer",
+    "proposed_group": "consumers_users",
+    "snippet": "e the specific purpose, the logic of the ADMT and the outcome for the consumer, including how the output was used (§ 7222(b)). Trade secrets and sec",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/redress",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7221(a), (b)(1)",
+    "group_word_found": "hiring",
+    "proposed_group": "jobseekers",
+    "snippet": "overturn the decision (§ 7221(b)(1)); no opt-out is owed for certain hiring, admission and work-allocation uses (§ 7221(b)(2), (3)). No retaliati",
+    "status": "for a person"
+   },
+   {
+    "cell": "us-ca-ccpa-admt/redress",
+    "release": "release-2",
+    "law": "California CCPA regulations (ADMT, risk assessments, cybersecurity audits)",
+    "value": "present",
+    "articles": "Cal. Code Regs. tit. 11, § 7221(a), (b)(1)",
+    "group_word_found": "consumers",
+    "proposed_group": "consumers_users",
+    "snippet": "is required from 1 January 2027 (§ 7200(b)). A business must provide consumers with the ability to opt-out of the use of ADMT to make a significant",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act-decree/ai_definition",
+    "release": "release-2",
+    "law": "Korea AI Basic Act Enforcement Decree",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "vulnerable",
+    "proposed_group": "vulnerable groups (no code)",
+    "snippet": "ence; the definitions are in Article 2 of the Act. It defines the “AI-vulnerable groups” of Article 3(5) of the Act (Article 1-2).   \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "kr-ai-basic-act-decree/impact_assessment",
+    "release": "release-2",
+    "law": "Korea AI Basic Act Enforcement Decree",
+    "value": "partial",
+    "articles": "Article 28(1), (2)",
+    "group_word_found": "vulnerable",
+    "proposed_group": "vulnerable groups (no code)",
+    "snippet": "contain: the persons or groups likely to be affected (with regard to vulnerable groups), the fundamental rights concerned, social and economic effect",
+    "status": "for a person"
+   },
+   {
+    "cell": "it-l132-2025/transparency_users",
+    "release": "release-2",
+    "law": "Italy Law 132/2025 on AI",
+    "value": "present",
+    "articles": "Art. 11(2); Art. 7(3); Art. 13(2)",
+    "group_word_found": "employers",
+    "proposed_group": "workers",
+    "snippet": "Sector duties: employers towards workers (Article 11(2)); the patient’s right to be informed t",
+    "status": "for a person"
+   },
+   {
+    "cell": "it-l132-2025/transparency_users",
+    "release": "release-2",
+    "law": "Italy Law 132/2025 on AI",
+    "value": "present",
+    "articles": "Art. 11(2); Art. 7(3); Art. 13(2)",
+    "group_word_found": "patient",
+    "proposed_group": "patients",
+    "snippet": "Sector duties: employers towards workers (Article 11(2)); the patient’s right to be informed that AI technologies are used (Article 7(3));",
+    "status": "for a person"
+   },
+   {
+    "cell": "it-l132-2025/accuracy_security",
+    "release": "release-2",
+    "law": "Italy Law 132/2025 on AI",
+    "value": "partial",
+    "articles": "Art. 7(6); Art. 3(6)",
+    "group_word_found": "patient",
+    "proposed_group": "patients",
+    "snippet": "ified and updated in order to minimise the risk of errors and improve patient safety. \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-anthropomorphic-ai/prohibited_practices",
+    "release": "release-2",
+    "law": "China Interim Measures for Anthropomorphic AI Interaction Services",
+    "value": "present",
+    "articles": "Article 8; Article 14(1); Article 10(2)",
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "activities in providing the service, and a ban on certain services to minors. （五）过度迎合用户、诱导情感依赖或者沉迷，损害用户真实人际关系的； (5) excessively catering to users",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-anthropomorphic-ai/impact_assessment",
+    "release": "release-2",
+    "law": "China Interim Measures for Anthropomorphic AI Interaction Services",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "minors",
+    "proposed_group": "children",
+    "snippet": "which covers handling of users’ extreme situations and protection of minors and the elderly, is coded under conformity assessment.   \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-anthropomorphic-ai/impact_assessment",
+    "release": "release-2",
+    "law": "China Interim Measures for Anthropomorphic AI Interaction Services",
+    "value": "absent",
+    "articles": null,
+    "group_word_found": "elderly",
+    "proposed_group": "older_people",
+    "snippet": "andling of users’ extreme situations and protection of minors and the elderly, is coded under conformity assessment.   \"\"",
+    "status": "for a person"
+   },
+   {
+    "cell": "cn-anthropomorphic-ai/redress",
+    "release": "release-2",
+    "law": "China Interim Measures for Anthropomorphic AI Interaction Services",
+    "value": "partial",
+    "articles": "Article 21; Article 14(3); Article 16(3); Article 19",
+    "group_word_found": "minor",
+    "proposed_group": "children",
+    "snippet": "User appeals to the provider, including against being identified as a minor (Article 14(3)); options to copy and delete interaction data (Article",
+    "status": "for a person"
+   }
+  ]
+ },
+ "summary": {
+  "incident_affected_groups_values": {
+   "mapped": 173,
+   "for a person": 66
+  },
+  "incident_cases_by_group_clear_mappings_only": {
+   "children": 16,
+   "students": 14,
+   "workers": 18,
+   "jobseekers": 7,
+   "migrants": 7,
+   "people_with_disabilities": 6,
+   "women_girls": 10,
+   "ethnic_minorities": 8,
+   "older_people": 4,
+   "patients": 6,
+   "benefit_claimants": 20,
+   "low_income": 6,
+   "consumers_users": 38,
+   "tenants": 2,
+   "justice_involved": 6,
+   "court_users": 4,
+   "families_parents": 6,
+   "general_public": 22,
+   "businesses": 5
+  },
+  "sector_codes": {
+   "incident-map.sector": {
+    "equivalent": 2,
+    "exact": 9,
+    "narrower": 3,
+    "no_sector": 1
+   },
+   "algorithm-register.policy_area": {
+    "equivalent": 3,
+    "exact": 11,
+    "narrower": 4,
+    "no_sector": 2
+   },
+   "law-and-standards.sectors": {
+    "equivalent": 9,
+    "exact": 3,
+    "narrower": 3,
+    "ambiguous": 2
+   },
+   "impact-assessments.sector": {
+    "exact": 6,
+    "equivalent": 5,
+    "ambiguous": 1,
+    "narrower": 2,
+    "no_sector": 2
+   },
+   "evaluations.sector": {
+    "exact": 6,
+    "equivalent": 5,
+    "ambiguous": 1,
+    "narrower": 2,
+    "no_sector": 3
+   },
+   "standards-implementation.sector": {
+    "exact": 6,
+    "equivalent": 5,
+    "ambiguous": 1,
+    "narrower": 2,
+    "no_sector": 3
+   },
+   "accountability.sectors": {
+    "exact": 5,
+    "equivalent": 4,
+    "narrower": 4,
+    "no_sector": 1
+   },
+   "bias-registry.sector": {
+    "narrower": 7,
+    "equivalent": 3,
+    "ambiguous": 4,
+    "no_sector": 1
+   }
+  },
+  "matrix_areas": {
+   "ambiguous": 10,
+   "equivalent": 9,
+   "narrower": 14,
+   "no_sector": 1,
+   "exact": 2
+  },
+  "matrix_group_cells": {
+   "children": 10,
+   "workers": 5,
+   "vulnerable groups (no code)": 5,
+   "migrants": 1,
+   "jobseekers": 3,
+   "students": 1,
+   "consumers_users": 20,
+   "patients": 2,
+   "older_people": 1
+  }
+ }
+}

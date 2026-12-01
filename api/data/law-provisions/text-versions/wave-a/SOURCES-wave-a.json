@@ -1,0 +1,192 @@
+{
+ "file": "Sources of Wave A (text versions back-coded on 1 December 2026) and of the standing findings in seed.json. Same fields as texts/SOURCES-release-2.json and -3.json, plus the address each file was read from.",
+ "placement_note": "The new texts are saved under text-versions/texts/ because this work package may write only under text-versions/. The design (2.2, lpm_text_files) expects repo texts in api/data/law-provisions/texts/: moving them there is a rename; the sha256 values stay valid.",
+ "read_and_not_saved": [
+  {
+   "what": "Session Laws of Colorado 2026, Chapter 131 (SB 26-189), PDF",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/SB26-189/131/download",
+   "sha256": "cba54050dcbe4b4da65868b218ff1bdb264d08e5856e6919b6713562a730a973",
+   "note": "Fetched again on 1 December 2026: same file as the one coded in release 1 (texts/co-clean.txt). Section 5 read for the Colorado finding."
+  },
+  {
+   "what": "Colorado General Assembly bill pages for SB 24-205, SB 25B-004 and SB 26-189",
+   "source_url": "https://leg.colorado.gov/bills/sb24-205 ; /sb25b-004 ; /sb26-189",
+   "note": "Read for “EFFECTIVE May 17, 2024”, “EFFECTIVE November 25, 2025”, the bill history of SB 26-189 (signed 14 May 2026) and the session-law links. The site refuses a request without a browser-style Accept header (HTTP 406)."
+  },
+  {
+   "what": "New York State Assembly bill records S.6953 and S.8828 (actions)",
+   "source_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S06953&term=2025&Summary=Y&Actions=Y",
+   "note": "“12/09/2025 DELIVERED TO GOVERNOR”, “12/19/2025 SIGNED CHAP.699”, “12/19/2025 APPROVAL MEMO.76”; “03/20/2026 DELIVERED TO GOVERNOR”, “03/27/2026 SIGNED CHAP.96”. The approval memorandum No. 76 was not read."
+  },
+  {
+   "what": "California Legislature bulk data pubinfo_2023.zip: BILL_VERSION_TBL.dat and BILL_HISTORY_TBL.dat rows of bill 202320240SB1047",
+   "source_url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2023.zip",
+   "note": "Zip last modified 25 November 2024. Twelve versions of the bill; the enrolled one is 20230SB104788ENR."
+  },
+  {
+   "what": "Publications Office of the EU, SPARQL endpoint",
+   "source_url": "https://publications.europa.eu/webapi/rdf/sparql",
+   "note": "Query: relations from the work with CELEX 32024R1689 to a work whose CELEX starts with 52021PC0206. Result: cdm:resource_legal_adopts_resource_legal → cellar e0649735-a372-11eb-9585-01aa75ed71a1 (the proposal). A second query (list of consolidated versions) timed out; the amendment check of release 1 stands."
+  },
+  {
+   "what": "Regulation (EU) 2026/1744, Official Journal text",
+   "source_url": "https://publications.europa.eu/resource/celex/32026R1744",
+   "note": "Copy fetched for release 1 (not in the repository) read for its entry-into-force clause and date of publication."
+  }
+ ],
+ "not_reached": [
+  {
+   "what": "Council of Europe Treaty Office, CETS 225",
+   "result": "HTTP 403 through the page-fetch tool on 1 December 2026"
+  },
+  {
+   "what": "eur-lex.europa.eu",
+   "result": "HTTP 202 with an empty page for program requests; the Publications Office served the same documents"
+  },
+  {
+   "what": "leginfo.legislature.ca.gov bill pages",
+   "result": "HTTP 403; bulk data used"
+  },
+  {
+   "what": "ilga.gov and law.go.kr (decree page)",
+   "result": "no answer to a plain request on 1 December 2026; not re-opened"
+  }
+ ],
+ "texts": [
+  {
+   "file": "eu-ai-act-2024-oj.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 583267,
+   "sha256": "ff3bf38ae4d5b6c1287f0002283db180bbc219d1818b191d72e1912730a1b646",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "eu-ai-act@2024-oj",
+     "role": "coded"
+    }
+   ],
+   "header": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 (Artificial Intelligence Act), as published in the Official Journal of the European Union, OJ L, 2024/1689, 12.7.2024 (CELEX 32024R1689), English. Publications Office of the European Union, https://publications.europa.eu/resource/celex/32024R1689 (XHTML manifestation, cellar dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1; markup removed), because eur-lex.europa.eu answers automated requests with an empty HTTP 202. The Official Journal text is the authentic one. Retrieved 1 December 2026.",
+   "source_url": "https://publications.europa.eu/resource/celex/32024R1689",
+   "official_address": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "source_file_sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+   "source_file_note": "sha256 of the XHTML file as served (1,262,391 bytes), equal to the copy fetched for release 1 on the same day; the XHTML is not kept in the repository. Conversion: markup removed, one block per line (the tool used for eu-consol.txt)."
+  },
+  {
+   "file": "eu-ai-act-2021-proposal.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 306980,
+   "sha256": "f7247601a39c9845153263ba256fdb242e6e84e294958468fb69b5b245a62443",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "eu-ai-act@2021-proposal",
+     "role": "coded"
+    }
+   ],
+   "header": "Proposal for a Regulation of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act) and amending certain Union legislative acts, COM(2021) 206 final, 2021/0106 (COD), Brussels, 21.4.2021 (CELEX 52021PC0206), English: explanatory memorandum, recitals, Articles 1 to 85 and legislative financial statement. Publications Office of the European Union, https://publications.europa.eu/resource/celex/52021PC0206 (HTML manifestation, cellar e0649735-a372-11eb-9585-01aa75ed71a1.0001.03/DOC_1; markup removed). A Commission proposal: never law in this form. Retrieved 1 December 2026.",
+   "source_url": "https://publications.europa.eu/resource/cellar/e0649735-a372-11eb-9585-01aa75ed71a1.0001.03/DOC_1",
+   "official_address": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021PC0206",
+   "note": "The file holds the explanatory memorandum and the legislative financial statement as well; the span “Article 85” of the quotation check therefore runs to the end of the financial statement."
+  },
+  {
+   "file": "eu-ai-act-2021-proposal-annexes.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 32762,
+   "sha256": "0fb306c53c6cd596f628fc797e1a7685fa7497cc1e60346c47e82d9f4d695d78",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "eu-ai-act@2021-proposal",
+     "role": "coded"
+    }
+   ],
+   "header": "Annexes I to IX to the Proposal for a Regulation laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), COM(2021) 206 final, Brussels, 21.4.2021 (CELEX 52021PC0206), English. Publications Office of the European Union, https://publications.europa.eu/resource/celex/52021PC0206 (HTML manifestation, cellar e0649735-a372-11eb-9585-01aa75ed71a1.0001.03/DOC_3; markup removed). Retrieved 1 December 2026.",
+   "source_url": "https://publications.europa.eu/resource/cellar/e0649735-a372-11eb-9585-01aa75ed71a1.0001.03/DOC_3"
+  },
+  {
+   "file": "ny-raise-ch699.txt",
+   "dir": "api/data/law-provisions/texts",
+   "bytes": 14343,
+   "sha256": "793d7a09de59ad9639817fe9c0968da5755a4b7b8d31395f9b4e246dbc9f039b",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "us-ny-raise@2025-ch699",
+     "role": "coded"
+    },
+    {
+     "law": "us-ny-raise",
+     "role": "read, not coded (release 2)"
+    }
+   ],
+   "header": "New York Laws of 2025, Chapter 699 (Senate Bill S.6953-B, same as A.6453-B; the Responsible AI Safety and Education (RAISE) Act as first enacted; signed December 2025). Bill text as printed, from the New York State Assembly bill information page https://nyassembly.gov/leg/?bn=S06953&term=2025&Text=Y . Retrieved 1 December 2026. Superseded before taking effect by Chapter 96 of the Laws of 2026 (saved as ny-raise-ch96.txt).",
+   "header_correction": "Correction of 1 Dec 2026 (standing correction N3): the words \"Superseded before taking effect by Chapter 96 of the Laws of 2026\" in this header are not supported by the record. Correct reading: replaced by Chapter 96 of the Laws of 2026 (signed 27 March 2026, after the ninetieth day). Chapter 699 took effect by its own terms on 19 March 2026; whether it had effect after 27 March 2026 is not settled. The header of the saved text is left unchanged so that its sha256 stays valid (text-versions/wave-a-blind/STANDING.md part (b)).",
+   "source_url": "https://nyassembly.gov/leg/?bn=S06953&term=2025&Text=Y",
+   "note": "Saved in batch 2 and listed in SOURCES-release-2.json; not changed. One stray line of the print legend (“is old law to be omitted.”) stands inside § 1420(1)."
+  },
+  {
+   "file": "ca-sb1047-enr.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 47735,
+   "sha256": "b834436640494fd77d1dcb6b020a6253f5b15861869868cf6ebd54509ecdc4d4",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "us-ca-sb1047@2024-enrolled",
+     "role": "coded"
+    }
+   ],
+   "header": "California, Senate Bill 1047 (2023-2024 Regular Session), Safe and Secure Innovation for Frontier Artificial Intelligence Models Act, ENROLLED version of 3 September 2024: BILL_VERSION_TBL 20230SB104788ENR. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2023.zip; file dated 25 November 2024), because the bill pages block automated readers. The same data (BILL_HISTORY_TBL) records: 9 September 2024 'Enrolled and presented to the Governor at 3 p.m.'; 29 September 2024 'Vetoed by the Governor.' Vetoed: never law. Retrieved 1 December 2026.",
+   "source_url": "https://downloads.leginfo.legislature.ca.gov/pubinfo_2023.zip",
+   "official_address": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1047",
+   "note": "Read from the zip by byte ranges (BILL_VERSION_TBL_19202.lob, 68,938 bytes of XML; the 1.26 GB zip was not downloaded). Conversion as for the other California bills (markup removed); the XML breaks some sentences across lines."
+  },
+  {
+   "file": "ca-sb1047-veto-message.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 5627,
+   "sha256": "49b11f364c2e045168a01cf05a141fa0c68a9e92a2b2704b5eaf828448ae90cd",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "us-ca-sb1047@2024-enrolled",
+     "role": "source of the standing (veto); not coded"
+    }
+   ],
+   "header": "Governor of California, veto message for Senate Bill 1047, date stamp 29 September 2024 (the stamp is an image; the text layer reads 'SEP 2 9 2024'). https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf (PDF, 3 pages; text layer as extracted by pdftotext, recognition errors left as they are, e.g. 'Al' for 'AI'). Not a legal text: saved as the source of the bill's standing. Retrieved 1 December 2026.",
+   "source_url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+   "source_file_sha256": null,
+   "note": "PDF of 1,225,780 bytes, not kept. Its text layer comes from character recognition."
+  },
+  {
+   "file": "co-sb24-205-sl2024-ch198.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 44347,
+   "sha256": "d0d4eccae9f36234258aaf9b986c76c1c36f4d268d15a3f132bdd500944cc39a",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "us-co-sb24-205@2024-ch198",
+     "role": "saved for the standing; not coded in Wave A"
+    }
+   ],
+   "header": "Session Laws of Colorado 2024, Chapter 198 (Senate Bill 24-205, Consumer Protections for Artificial Intelligence), approved 17 May 2024: adds Part 17 to Article 1 of Title 6, Colorado Revised Statutes. Colorado General Assembly, https://leg.colorado.gov/laws/session-laws/SB24-205/198/download (PDF, 19 pages; pdftotext -layout, page breaks removed, nothing else changed). Saved for the standing of the earlier Colorado AI Act; not coded in Wave A. Retrieved 1 December 2026.",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/SB24-205/198/download"
+  },
+  {
+   "file": "co-sb25b-004-sl2025b-ch3.txt",
+   "dir": "api/data/law-provisions/text-versions/texts",
+   "bytes": 12851,
+   "sha256": "b5a67174ecccda770104ecbc6ec8976e347df68360011719cdfc28b2640efa29",
+   "retrieved_on": "2026-12-01",
+   "used_by": [
+    {
+     "text_version": "us-co-sb24-205@2025-ch3-sb25b-004",
+     "role": "saved for the standing; not coded in Wave A"
+    }
+   ],
+   "header": "Session Laws of Colorado 2025, First Extraordinary Session, Chapter 3 (Senate Bill 25B-004), approved 28 August 2025: replaces 'February 1, 2026' by 'June 30, 2026' in C.R.S. 6-1-1702, 6-1-1703 and 6-1-1704. In a session law, capitals are new text and the words before them are struck text that the text layer does not mark. Colorado General Assembly, https://leg.colorado.gov/laws/session-laws/SB25B-004/3/download (PDF, 4 pages; pdftotext -layout). Saved for the standing of the earlier Colorado AI Act; not coded in Wave A. Retrieved 1 December 2026.",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/SB25B-004/3/download"
+  }
+ ]
+}

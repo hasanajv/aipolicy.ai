@@ -1,0 +1,94 @@
+{
+  "_note": "Changes over time of the AI Law Provision Matrix (S2; docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.10, §7). ALL WORDING DRAFT, for the owner's approval (docs/WORDING-PACK-PROVISIONS.md, \"Changes over time (S2)\"). Whether the history is shown is decided by content/law-provisions-history-live.json (feature provisionHistory, onWhenData), written by the data-release step text-versions-import. No word of direction anywhere (test law-no-direction-words; scripts/check-direction-words.mjs).",
+  "wording": "draft",
+  "page": {
+    "path": "/ai-law-provisions/changes/",
+    "pageTitle": "What changed in the text · AI Law Provision Matrix · aipolicy",
+    "title": "What changed in the text",
+    "lede": "This page compares what two official texts of the same law say, question by question. It shows both answers and both quotations.",
+    "description": "Two official texts of the same law compared question by question, with both answers and both quotations. aipolicy records what each text says. It does not rate a change.",
+    "crumb": "What changed in the text",
+    "choose": "Choose a law",
+    "chooseIntro": "These laws have answers for more than one official text.",
+    "noLaw": "This law has no published history.",
+    "loading": "Loading the texts of this law…",
+    "error": "The comparison could not be loaded. Try again later.",
+    "one": "This law has one text with published answers. There is nothing to compare yet."
+  },
+  "standingSentence": "aipolicy records what each text says. It does not rate a change. Read both quotations to judge.",
+  "stages": {
+    "draft": "Proposal",
+    "adopted": "Adopted text",
+    "amended": "Amended text",
+    "consolidation": "Official consolidated version (a documentation tool; the official journal text is authentic)"
+  },
+  "standings": {
+    "draft_of_adopted_law": "Earlier draft of a law that was adopted later",
+    "vetoed": "Vetoed on {date}. Never law.",
+    "rejected": "Rejected on {date}. Never law.",
+    "lapsed": "Lapsed on {date}. Never law.",
+    "withdrawn": "Withdrawn on {date}. Never law.",
+    "enacted_never_applied": "Enacted on {date}; repealed before it applied.",
+    "pending_draft": "Bill under consideration. Not law."
+  },
+  "marks": {
+    "text_change": "New text",
+    "correction": "Corrected by aipolicy on {date}: {reason}",
+    "codebook_change": "Question redefined (codebook version {n})",
+    "current": "Current text",
+    "before": "Before the correction:"
+  },
+  "classes": {
+    "answer_differs": "The answer differs",
+    "recorded_values_differ": "The recorded dates, amounts or lists differ",
+    "same_answer_other_words": "Same answer, different article or words",
+    "unchanged": "No change found",
+    "not_comparable": "Cannot be compared"
+  },
+  "corrections": {
+    "title": "Corrections by aipolicy",
+    "text": "Corrections by aipolicy. These are changes to our reading of the same text. The law did not change.",
+    "none": "No correction has been made to the answers of this law.",
+    "log": "All corrections (corrections log)",
+    "correctedOn": "corrected on {date}"
+  },
+  "links": {
+    "stated": "This law replaced {law}.",
+    "grouping": "aipolicy shows these two together because they deal with the same subject in the same legislature. No official document links them."
+  },
+  "beingCoded": "A newer text of this law exists. It is being coded. The answers shown are for {text}.",
+  "methodSentence": "The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is approved by a person at aipolicy.",
+  "ui": {
+    "timeline": "The texts of this law",
+    "compare": "Compare",
+    "with": "with",
+    "show": "Show",
+    "official": "Official text",
+    "dated": "Text of {date}",
+    "inEffect": "In effect from {date}",
+    "coded": "Coded on {date}",
+    "approved": "Approved on {date}",
+    "basis_person_review": "Approved by a person at aipolicy",
+    "basis_first_release_ai_checked": "First answers for this text: checked by a program and by an independent AI reading",
+    "basis_owner_decision_batch": "Approved by a decision of aipolicy's owner",
+    "basis_migration_carry_over": "Approved before the history was kept; carried over",
+    "counts": "{n} of {total} questions",
+    "foldUnchanged": "Show the {n} questions with no change found",
+    "quote": "Words of the text",
+    "noAnswer": "No published answer for this text",
+    "downloadLaw": "This law with its history (CSV)",
+    "downloadAll": "All answers with history (CSV)",
+    "methodLink": "How changes over time are kept",
+    "matrixLink": "Back to the matrix",
+    "historyMark": "history",
+    "historyMarkLabel": "This answer has a history across texts"
+  },
+  "strip": {
+    "key": "Changes over time",
+    "title": "This answer across the texts of the law",
+    "expand": "Show the words",
+    "compareLink": "What changed in the text of this law",
+    "loading": "Loading the history…",
+    "listLabel": "The answer for each text, oldest first"
+  }
+}

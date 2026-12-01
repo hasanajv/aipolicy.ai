@@ -3,7 +3,7 @@
 self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || 'AI Policy News', { body: d.body || '', data: { url: d.url || '/news/' }, icon: '/apple-touch-icon.png', badge: '/favicon.svg', tag: d.storyId || undefined }));
+  e.waitUntil(self.registration.showNotification(d.title || 'aipolicy News', { body: d.body || '', data: { url: d.url || '/news/' }, icon: '/apple-touch-icon.png', badge: '/favicon.svg', tag: d.storyId || undefined }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();

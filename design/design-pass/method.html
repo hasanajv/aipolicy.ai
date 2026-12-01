@@ -1,0 +1,671 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aipolicy design pass: How we verify</title>
+<style>/* aipolicy design pass — shared design language (prototype). Tokens mirror site/src/styles/global.css; additions are marked NEW. */
+@font-face{font-family:Sora;font-weight:400;font-display:swap;src:url(fonts/sora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:600;font-display:swap;src:url(fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:800;font-display:swap;src:url(fonts/sora-latin-800-normal.woff2) format('woff2')}
+:root{
+  --paper:#F6F3EC;--paper-2:#EFEAE0;--paper-3:#EDE8DB;--ink:#161A22;--body:#3A3F4B;--muted:#4A4F5C;--rule:#DCD6C8;
+  --red:#B23B2E;--red-hover:#8E2E24;--red-on-dark:#E8785A;--teal:#2F5D62;--brown:#7A5C3E;
+  --mono:'SF Mono','Roboto Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  /* NEW: drawing surface, grid, rule-strong, hold colour, chart palette (validated, see design-system.html) */
+  --sheet:#FDFBF7;--grid:#E6E0D2;--rule-2:#BDB6A6;--amber:#8A5A0B;--amber-wash:#FBF3E0;--red-wash:#F6E4DF;--teal-wash:#E3EEEE;
+  --c1:#00707B;--c2:#B23B2E;--c3:#B47A12;--c4:#3B66B0;--c-other:#8C8577;--c1-light:#5FA8AE;
+  --e-out:cubic-bezier(.2,.7,.2,1);--t-fast:160ms;--t-med:320ms;--t-slow:600ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word;font-synthesis:none}
+h1,h2,h3,h4{text-wrap:balance;margin:0;letter-spacing:-.022em;line-height:1.12}
+p,li,dd{text-wrap:pretty}
+p{margin:0 0 12px}
+a{color:var(--red);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--red-hover)}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ai{color:var(--red);font-style:normal}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:12px 18px}
+.skip:focus{left:12px;top:12px;color:#fff}
+
+/* ---------- prototype chrome ---------- */
+.ribbon{background:var(--ink);color:#F6F3EC;font:700 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:8px 16px;text-align:center}
+.ribbon b{color:var(--red-on-dark)}
+.ribbon a{color:#F6F3EC;margin:0 6px}
+.site{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.site__bar{display:flex;align-items:center;gap:28px;max-width:1440px;margin:0 auto;padding:14px 32px}
+.logo{font-weight:800;font-size:27px;letter-spacing:-.045em;color:var(--ink);text-decoration:none;line-height:1}
+.site nav{display:flex;gap:22px;font-size:14.5px;margin-left:auto}
+.site nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site nav a[aria-current]{border-color:var(--red);font-weight:600}
+.site nav a:hover{border-color:var(--rule-2)}
+.site__act{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule-2);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.menu-btn{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 14.5px Sora;padding:13px 20px;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:2px;cursor:pointer;min-height:46px;transition:background var(--t-fast)}
+.btn:hover{background:var(--red-hover);color:#fff}
+.btn.k{background:var(--ink)}.btn.k:hover{background:#2A2F3A}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.btn.s{padding:9px 14px;min-height:38px;font-size:13px}
+.btn .arr{transition:transform var(--t-fast)}.btn:hover .arr{transform:translateX(3px)}
+button.tb{font:600 13px Sora;color:var(--ink);background:#fff;border:1px solid var(--rule-2);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+button.tb:hover{border-color:var(--ink)}
+button.tb[aria-pressed=true],button.tb[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+.wrap.r{max-width:1244px}
+section.band{padding:64px 0;border-top:1px solid var(--rule)}
+section.band.tint{background:var(--paper-2)}
+section.band.dark{background:var(--ink);color:#F6F3EC;border-top:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,2.9vw,36px);font-weight:800;letter-spacing:-.03em}
+.sec-head p{grid-column:1;max-width:680px;color:var(--body);margin:0}
+.sec-head .more{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px;white-space:nowrap}
+.draft{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px dashed var(--amber);border-radius:3px;padding:3px 5px;vertical-align:middle;white-space:nowrap;background:var(--amber-wash)}
+.sample{font:700 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dotted var(--muted);border-radius:3px;padding:3px 5px;white-space:nowrap}
+.footer{background:var(--paper-3);border-top:1px solid var(--rule);padding:44px 0 28px;font-size:13.5px;color:var(--body)}
+.footer__g{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.footer h3{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.footer ul{list-style:none;margin:0;padding:0}.footer li{margin:0}.footer li a{color:var(--body);text-decoration:none;display:inline-block;padding:4px 0}
+.footer li a:hover{color:var(--red)}
+.footer__base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- annotation components ---------- */
+/* eyebrow / key label */
+.key{font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.key.ink{color:var(--muted)}
+/* status chip: the only public status is Live */
+.chip-live{display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--teal);border:1.2px solid currentColor;border-radius:999px;padding:4px 9px 4px 7px;white-space:nowrap;background:transparent}
+.chip-live:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dark .chip-live,.chip-live.on-dark{color:#8FC7CC}
+.tag{display:inline-flex;align-items:center;font:600 11.5px/1 Sora;color:var(--ink);border:1px solid var(--rule-2);background:#fff;border-radius:3px;padding:5px 8px;white-space:nowrap}
+.tag.ev{border-color:var(--teal);color:var(--teal);background:var(--teal-wash);font-weight:700}
+/* numbered marker (the phone replacement for a leader line) */
+.num{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:700 11px/1 var(--mono);flex:none;padding:0 4px}
+.num.ink{background:var(--ink)}.num.o{background:var(--sheet);color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+/* callout: a note that belongs to a point in a drawing */
+.callout{position:relative;border-top:1.5px solid var(--ink);padding:10px 0 0}
+.callout__h{display:flex;gap:9px;align-items:center;margin-bottom:6px}
+.callout__h h3{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.callout p{font-size:13.5px;line-height:1.5;color:var(--body);margin:0 0 6px}
+.callout .mono{font-size:11.5px;color:var(--muted);word-break:break-word}
+.callout ul{list-style:none;margin:6px 0 0;padding:0;font-size:13.5px}
+.callout li{display:flex;gap:8px;align-items:flex-start;padding:3px 0;color:var(--body)}
+.tick{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--teal);position:relative}
+.tick:after{content:"";position:absolute;left:4.5px;top:4.5px;width:6px;height:3.5px;border-left:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(-45deg)}
+/* leader line overlay (drawn by ds.js) */
+.leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+.leaders path{fill:none;stroke:var(--ink);stroke-width:1}
+.leaders circle{fill:var(--red);stroke:var(--sheet);stroke-width:1.5}
+.leaders .hot path{stroke:var(--red);stroke-width:1.6}
+/* stamp */
+.stamp{display:inline-flex;flex-direction:column;gap:2px;align-items:center;font:700 10.5px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1.6px solid var(--red);outline:1px solid var(--red);outline-offset:2px;border-radius:4px;padding:8px 12px;transform:rotate(-4deg);background:rgba(253,251,247,.7);text-align:center}
+.stamp b{font-size:12.5px;letter-spacing:.14em}
+.stamp.teal{color:var(--teal);border-color:var(--teal);outline-color:var(--teal)}
+/* dimension line: a measured span with a label */
+.dim{position:relative;height:18px;margin:6px 0}
+.dim:before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--red)}
+.dim:after{content:"";position:absolute;left:0;right:0;top:4px;height:10px;border-left:1px solid var(--red);border-right:1px solid var(--red)}
+.dim span{position:relative;z-index:1;display:table;margin:0 auto;background:var(--paper);padding:0 10px;font:700 10.5px/18px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+/* drawing sheet: grid paper with a frame */
+.sheet{position:relative;background:var(--sheet);border:1.5px solid var(--ink)}
+.gridpaper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+/* title block */
+.titleblock{display:grid;grid-template-columns:1fr 1fr;border:1.4px solid var(--ink);background:var(--paper);font:700 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;max-width:330px}
+.titleblock>*{padding:7px 10px;border-top:1px solid var(--ink)}
+.titleblock>*:nth-child(even){border-left:1px solid var(--ink)}
+.titleblock>.tb-logo{grid-column:1/-1;border-top:0;display:flex;justify-content:space-between;align-items:baseline;font:800 16px Sora;letter-spacing:-.03em;text-transform:none}
+.titleblock>.tb-logo small{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+/* quote: the exact words of a source */
+.quote{position:relative;margin:0;padding:10px 14px 10px 16px;border-left:3px solid var(--red);background:#fff;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.quote mark{background:linear-gradient(transparent 55%,#F3C9BF 55%);color:inherit}
+.quote cite{display:block;font:500 11.5px var(--mono);font-style:normal;color:var(--muted);margin-top:6px}
+/* peel tabs + layers */
+.peel>span{white-space:nowrap}.peel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.layers{position:relative}
+.layer{transition:opacity var(--t-med) var(--e-out),transform var(--t-med) var(--e-out)}
+.layer[hidden]{display:none}
+.layer.enter{opacity:0;transform:translateY(10px)}
+/* follow-one-record stepper */
+.follow{border-left:2px solid var(--red);padding:2px 0 4px 20px}
+.follow .row{display:flex;align-items:baseline;gap:14px}
+.follow .n{font:700 13px var(--mono);color:var(--muted);white-space:nowrap}
+.follow h3{font-size:26px;letter-spacing:-.03em;font-weight:700}
+.follow p.t{font-size:15px;line-height:1.5;color:var(--body);margin:8px 0 14px;min-height:46px;max-width:540px}
+.scrub{display:flex;align-items:center;gap:12px;max-width:540px}
+.scrub input{flex:1;appearance:none;-webkit-appearance:none;height:44px;background:transparent;margin:0;cursor:pointer}
+.scrub input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+.scrub input::-moz-range-track{height:2px;background:var(--ink)}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red);margin-top:-10px}
+.scrub input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red)}
+.scrub button{font:700 17px Sora;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-2);background:#fff;cursor:pointer;color:var(--ink);flex:none}
+.scrub button:hover{border-color:var(--ink)}
+.steps-dots{display:flex;gap:0;max-width:540px;margin:2px 56px 0;justify-content:space-between;font:700 10.5px var(--mono);color:var(--muted)}
+/* list alternative */
+.alt{margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.alt[hidden]{display:none}
+.alt h3{font-size:17px;margin:0 0 10px}
+.alt ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 32px}
+.alt li{font-size:14px;line-height:1.5;color:var(--body)}
+.alt li b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.alt li span.m{font:700 11px var(--mono);color:var(--red);margin-right:6px}
+.alt ul{margin:4px 0 0;padding-left:16px}.alt ul li{display:list-item}
+.pill{font:700 10.5px var(--mono);letter-spacing:.08em;border-radius:999px;padding:3px 8px;border:1.2px solid currentColor;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;margin-right:6px}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.live{color:var(--teal)}.pill.off{color:var(--muted);border-style:dashed}
+
+/* ---------- figures (architecture drawings) ---------- */
+figure{margin:0}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig svg text{font-family:Sora,system-ui,sans-serif}
+.fig svg .m{font-family:var(--mono)}
+.note{font:500 11px/1.45 var(--mono);color:var(--muted);letter-spacing:.01em}
+svg [tabindex]:focus{outline:none}
+.lvi{transition:opacity .3s}
+svg[data-sel] .lvi{opacity:.16}
+svg[data-sel="1"] .lv[data-k="1"] .lvi,svg[data-sel="2"] .lv[data-k="2"] .lvi,svg[data-sel="3"] .lv[data-k="3"] .lvi,svg[data-sel="4"] .lv[data-k="4"] .lvi,svg[data-sel="5"] .lv[data-k="5"] .lvi{opacity:1}
+.lv,.tk,.ad,.bm,.fol{will-change:transform,opacity}
+.mg{cursor:pointer}
+
+/* ---------- charts ---------- */
+.figure{background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:20px 22px 16px;position:relative}
+.figure__no{font:700 10.5px var(--mono);letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.figure h3{font-size:19px;font-weight:700;margin-bottom:10px;max-width:640px}
+.figure .sub{font-size:13px;color:var(--muted);margin:0 0 12px;max-width:640px;line-height:1.5}
+.headline{display:flex;align-items:baseline;gap:10px;border-left:2px solid var(--red);padding-left:12px;margin:0 0 14px}
+.headline b{white-space:nowrap;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.headline span{font-size:13.5px;color:var(--body);line-height:1.4}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--body);margin:0 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:Sora,system-ui,sans-serif;fill:var(--body)}
+.chart .ax{font-size:11.5px;fill:var(--muted)}
+.chart .val{font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--ink)}
+.chart .ann{font-size:11.5px;fill:var(--ink)}
+.chart .ann-k{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;fill:var(--red)}
+.chart [data-tip]{cursor:default}
+.chart [data-tip]:hover,.chart [data-tip]:focus{filter:brightness(.88);outline:none}
+.tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:4px;max-width:260px;opacity:0;transform:translateY(4px);transition:opacity var(--t-fast),transform var(--t-fast)}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--mono)}
+.figure__foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px;font-size:12px;color:var(--muted);align-items:center}
+.ftabs{display:flex;gap:0;border:1px solid var(--rule-2);border-radius:999px;overflow:hidden;background:#fff}
+.ftabs button{font:600 12px Sora;border:0;background:transparent;padding:8px 13px;cursor:pointer;color:var(--ink);min-height:36px}
+.ftabs button[aria-selected=true]{background:var(--ink);color:#fff}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th,table.data td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.data thead th{font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--ink);white-space:nowrap}
+table.data td.n,table.data th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.method-sheet{background:repeating-linear-gradient(0deg,transparent 0 27px,var(--grid) 27px 28px),var(--paper);border:1px dashed var(--rule-2);padding:14px 16px}
+.method-sheet dl{display:grid;grid-template-columns:150px 1fr;gap:0 16px;margin:0;font-size:13.5px;line-height:28px}
+.method-sheet dt{font:700 10.5px/28px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.method-sheet dd{margin:0;color:var(--ink)}
+
+/* reveal on scroll: transform/opacity only; complete without JS and with reduced motion */
+.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity var(--t-slow) var(--e-out),transform var(--t-slow) var(--e-out)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+@media (max-width:1100px){.site nav{display:none}.menu-btn{display:grid}.site__act{margin-left:auto}}
+@media (max-width:760px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .site__bar{padding:10px 16px;gap:12px}.logo{font-size:23px}
+  .site__act .btn{display:none}
+  section.band{padding:40px 0}
+  .sec-head{grid-template-columns:1fr;margin-bottom:20px}
+  .footer__g{grid-template-columns:1fr 1fr}
+  .alt ol{grid-template-columns:1fr}
+  .follow{padding-left:14px}.follow h3{font-size:22px}.follow p.t{min-height:68px}
+  .figure{padding:16px 14px 12px}
+  .method-sheet dl{grid-template-columns:1fr}.method-sheet dt{margin-top:6px}
+  .ribbon{font-size:9.5px;letter-spacing:.04em}
+  p,li{hyphens:none;text-align:left}
+  button.tb{min-height:44px}.ftabs button{min-height:44px}
+  .sample{white-space:normal;line-height:1.4;display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+
+.mhead{padding:34px 0 40px}
+.mhead__g{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:56px;align-items:center;max-width:1300px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 14px}.crumb a{color:var(--muted);text-decoration:none}
+.mhead h1{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-bottom:18px}
+.lede{font-size:18px;color:var(--body);max-width:600px;margin-bottom:22px}
+.mhead__btns{display:flex;gap:12px;flex-wrap:wrap}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:0 0 12px;margin-bottom:22px}
+.legend2,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.a-wrap{position:relative;max-width:1260px;margin:0 auto}
+.a-wrap .follow{position:absolute;right:0;top:0;width:47%;max-width:570px;border-left:0;background:linear-gradient(var(--red),var(--red)) left top/2px 168px no-repeat}
+.artifact{margin-top:14px;margin-left:34%;background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:10px 14px;min-height:84px}
+.artifact .k{font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.artifact p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.artifact .mono{font-size:12px}
+.msteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.msteps li{counter-increment:s}
+.msteps button{display:flex;flex-direction:column;gap:6px;height:100%;width:100%;text-align:left;font-family:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:14px 16px;cursor:pointer;transition:transform var(--t-fast) var(--e-out),border-color var(--t-fast)}
+.msteps button:before{content:"0" counter(s);font:700 11px var(--mono);color:var(--red);letter-spacing:.08em}
+.msteps button:hover{transform:translateY(-2px);border-color:var(--ink)}
+.msteps button[aria-current=step]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),5px 5px 0 var(--paper-3)}
+.msteps b{font-size:16.5px;letter-spacing:-.015em}
+.msteps .d{font-size:13px;color:var(--body);line-height:1.45;flex:1}
+.msteps .by{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.msteps .fail{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:7px;line-height:1.4}
+.who{display:grid;grid-template-columns:1fr 120px 1fr;gap:20px;align-items:stretch}
+.who__c{padding:22px 24px}
+.who__c h3{font-size:22px;margin-bottom:10px}
+.who__c p{font-size:14.5px;color:var(--body)}
+.who__c ul{list-style:none;margin:10px 0 14px;padding:0;border-top:1px solid var(--rule)}
+.who__c li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.who__f{font-size:13px!important;color:var(--muted)!important;margin:0}
+.who__gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.who__gate svg{width:110px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.two h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin-bottom:10px}
+.two__l{color:var(--body);max-width:480px}
+.ladder{list-style:none;margin:16px 0 0;padding:0;counter-reset:l}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:34px 1fr;gap:0 10px;border:1.5px solid var(--ink);border-bottom:0;background:var(--sheet);padding:11px 14px}
+.ladder li:last-child{border-bottom:1.5px solid var(--ink)}
+.ladder li:before{content:counter(l,upper-alpha);font:700 12px var(--mono);color:var(--red);grid-row:1/3;padding-top:2px}
+.ladder b{font-size:15px}.ladder span{font-size:13px;color:var(--body);line-height:1.45}
+.loop{display:grid;grid-template-columns:auto 1fr;gap:12px 12px;margin:16px 0 22px;border-left:1.5px dashed var(--red);padding-left:16px;margin-left:10px}
+.loop .num{margin-left:-28px}
+.loop p{margin:0;font-size:14.5px;color:var(--body)}.loop b{color:var(--ink)}
+.nots{border-top:1.5px solid var(--ink);padding-top:12px}
+.nots ul{margin:0;padding-left:18px;font-size:14px;color:var(--body)}.nots li{margin:4px 0}
+@media (max-width:1100px){.mhead__g{grid-template-columns:1fr;gap:28px}.mhead__fig{max-width:520px}.msteps{grid-template-columns:repeat(2,1fr)}.who{grid-template-columns:1fr}.who__gate{flex-direction:row}.who__gate svg{width:70px}.two{grid-template-columns:1fr;gap:40px}
+ .a-wrap .follow{position:static;width:auto;max-width:none;margin-top:18px;background-size:2px 100%}.artifact{margin-left:0}}
+@media (max-width:760px){.mhead{padding:20px 0 28px}.lede{font-size:16px}.mhead__fig{display:none}.msteps{grid-template-columns:1fr;gap:10px}.mhead__btns .btn{flex:1;justify-content:center}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ribbon">Design pass prototype · <b>How we verify</b> · wording DRAFT · <a href="home.html">Home</a><a href="record.html">Record page</a><a href="observatory.html">Observatory</a><a href="matrix.html">Provision Matrix</a><a href="design-system.html">Design system</a></div>
+<header class="site"><div class="site__bar"><a class="logo" href="home.html" aria-label="aipolicy, home"><span class="ai">ai</span>policy</a>
+<nav aria-label="Main"><a href="record.html">Databases</a><a href="observatory.html">Observatories</a><a href="matrix.html">Research &amp; Analysis</a><a href="home.html#today">News &amp; Publications</a><a href="method.html" aria-current="page"><span class="ai">ai</span>policy ▾</a></nav>
+<div class="site__act"><button class="icon-btn" type="button" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M16 16l4.5 4.5"/></svg></button><a class="btn s" href="home.html#start">Start here</a><button class="icon-btn menu-btn" type="button" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main id="main"><section class="mhead"><div class="wrap mhead__g">
+ <div class="mhead__copy"><p class="crumb"><a href="home.html"><span class="ai">ai</span>policy</a> / How we verify</p>
+  <h1>How we verify</h1>
+  <p class="lede">Follow one record from an official source to the page you read. Every fact is traced to its official source, with the date it was checked. Changes are approved by a person before they are published. Corrections are public and dated. <span class="draft">Draft</span></p>
+  <div class="mhead__btns"><a class="btn" href="#assay">Follow one record <span class="arr">↓</span></a><a class="btn o" href="#who">Who checks what</a></div></div>
+ <figure class="mhead__fig" aria-label="The four layers, stacked"><div class="fig" id="compact"></div></figure>
+</div></section>
+
+<section class="band" id="assay"><div class="wrap">
+ <div class="bar"><div class="legend2"><span class="chip-live">Live</span><span class="pill off">AI OFF</span><span class="note">no AI in the monthly cycle</span></div>
+  <div class="tools"><button class="tb" data-play type="button">Pause the animation</button><button class="tb" data-list type="button" aria-expanded="false" aria-controls="alt">Show as a list</button></div></div>
+ <div class="a-wrap"><div class="fig" id="expanded"></div>
+ <aside class="follow" aria-label="Follow one record through the platform">
+  <p class="key">Follow one record</p>
+  <div class="row"><span class="n" id="fn">01 / 08</span><h3 id="ft">Collected</h3></div>
+  <p class="t" id="fx" aria-live="off"></p>
+  <div class="scrub"><button type="button" id="fprev" aria-label="Previous step">‹</button><input id="fr" type="range" min="1" max="8" step="1" value="1" aria-label="Step in the record's journey" aria-describedby="ft"><button type="button" id="fnext" aria-label="Next step">›</button></div>
+  <div class="artifact" id="artifact" aria-live="polite"></div>
+ </aside></div>
+ <p class="note" style="margin-top:14px">The record followed is real: EN-F500A251, a court judgment in the Enforcement &amp; litigation database. Counts in the drawing are sample figures in this prototype.</p>
+ <div class="alt" id="alt" hidden></div>
+</div></section>
+
+<section class="band tint" id="steps"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">The eight steps</p><h2>What is checked, by what, and what happens when it fails</h2></div><p>The same journey as a list. Select a step to move the drawing above.</p></div>
+ <ol class="msteps" id="msteps"></ol>
+</div></section>
+
+<section class="band" id="who"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Who checks what</p><h2>The first release and every update after it</h2></div><p>We say exactly how each check is done, so you know what “checked” means here. <span class="draft">Draft</span></p></div>
+ <div class="who">
+  <article class="sheet who__c"><p class="key">First release</p><h3>Checked by program, then re-checked by AI</h3>
+   <p>The first release of the AI Law Provision Matrix and of the observatory trackers was coded by an AI model from the official texts and re-checked in a second AI pass against the official source.</p>
+   <ul><li><span class="tick"></span>Source fetched from its official publisher</li><li><span class="tick"></span>Quotation found word for word inside the cited article, by program</li><li><span class="tick"></span>Date and facts confirmed in the second pass</li></ul>
+   <p class="who__f">Items that fail, or cannot be checked, stay in the review queue for a person. Approvals are recorded under a named account, “<span class="ai">ai</span>policy first release — AI-checked”, and can be reversed.</p></article>
+  <div class="who__gate" aria-hidden="true"><svg viewBox="0 0 120 150"><path d="M10 136h100" stroke="#161A22" stroke-width="2.4"/><path d="M36 136V44" stroke="#161A22" stroke-width="3"/><path d="M36 70h58" stroke="#B23B2E" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="42" r="7" fill="#3E8A91" stroke="#161A22" stroke-width="1.4"/><g fill="#161A22"><circle cx="82" cy="92" r="8"/><path d="M70 122v-10a12 12 0 0 1 24 0v10z"/><path d="M77 121v15M87 121v15" stroke="#161A22" stroke-width="6" stroke-linecap="round"/></g></svg><span class="mono">REVIEW GATE</span></div>
+  <article class="sheet who__c"><p class="key">Every monthly update</p><h3>Approved by a person</h3>
+   <p>Every change after the first release goes to the review queue in the admin and is approved by a person before it is published. There is no automatic approval.</p>
+   <ul><li><span class="tick"></span>The source is read again each month</li><li><span class="tick"></span>What changed is shown to the reviewer beside the source</li><li><span class="tick"></span>Every change is kept as a dated version on the record</li></ul>
+   <p class="who__f">AI is off in the monthly cycle. If that changes, this page will say so first.</p></article>
+ </div>
+</div></section>
+
+<section class="band tint"><div class="wrap r two">
+ <div><p class="key">Kinds of evidence</p><h2>How the source knows</h2>
+  <p class="two__l">Each record says what kind of evidence stands behind it. The class describes the evidence, not how important the record is.</p>
+  <ol class="ladder"><li><b>Official record</b><span>A court, regulator, legislature or public register says so in its own text.</span></li><li><b>Announced by the actor</b><span>The organisation that did it says so itself. Shown as announced, not confirmed by anyone else.</span></li><li><b>Reported by a third party</b><span>A named publisher reports it. Shown with the publisher.</span></li><li><b>Scheduled by its organiser</b><span>A date that has been announced and has not happened yet.</span></li></ol></div>
+ <div><p class="key">Corrections</p><h2>When we are wrong</h2>
+  <p class="two__l">Anyone can ask for a correction on any record. It goes back to checking, like a new document.</p>
+  <div class="loop"><span class="num">1</span><p><b>You report it</b> on the record, with the source if you have one.</p><span class="num">2</span><p><b>It is checked</b> against the official source, the same way as before.</p><span class="num">3</span><p><b>The record changes in public</b>, with the date and what changed, and the old version is kept.</p></div>
+  <div class="nots"><p class="key ink">What we do not claim</p><ul><li>Coverage is “100+ jurisdictions in scope”, not every country.</li><li>The method is built for peer review; it has not been externally peer-reviewed.</li><li>A record shows what a source says. It is not legal advice.</li></ul></div></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap r"><div class="footer__g"><div><a class="logo" href="home.html" aria-label="aipolicy, home"><span class="ai">ai</span>policy</a><p style="margin-top:12px;max-width:320px">Every record is checked against its source before publication. Bern, Switzerland.</p></div>
+<div><h3>The platform</h3><ul><li><a href="record.html">Databases</a></li><li><a href="observatory.html">Observatories</a></li><li><a href="matrix.html">Research &amp; Analysis</a></li><li><a href="home.html#today">News &amp; Publications</a></li></ul></div>
+<div><h3>Trust</h3><ul><li><a href="method.html">How we verify</a></li><li><a href="home.html#built">How aipolicy is built</a></li><li><a href="#">Standards &amp; independence</a></li><li><a href="#">Corrections</a></li></ul></div>
+<div><h3>Use it</h3><ul><li><a href="#">Data &amp; API</a></li><li><a href="#">Cite aipolicy</a></li><li><a href="#">Press kit</a></li><li><a href="design-system.html">Design system (prototype)</a></li></ul></div></div>
+<div class="footer__base"><span>© 2026 <span class="ai">ai</span>policy · Prototype footer: links shortened</span><span>Privacy · Imprint · Changelog</span></div></div></footer>
+<script>// aipolicy design pass — shared behaviour (prototype). Motion is transform/opacity only; everything is complete at rest.
+document.documentElement.classList.add('js');
+const DS=(()=>{
+ const q=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+ const rm=matchMedia('(prefers-reduced-motion: reduce)');
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ // ---- reveal on scroll
+ function reveal(){const els=qa('[data-reveal]');if(rm.matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
+ // ---- tooltip for chart marks (hover + keyboard focus)
+ let tip;
+ function tips(){tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.appendChild(tip);
+  const show=(t,x,y)=>{tip.innerHTML=t.dataset.tip;tip.classList.add('on');const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+12))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
+  document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t)show(t,e.clientX,e.clientY);else tip.classList.remove('on')});
+  document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();show(t,r.left+r.width/2,r.top)}});
+  document.addEventListener('focusout',()=>tip.classList.remove('on'))}
+ // ---- leader lines: connect [data-lead="id"] (the note) to [data-anchor="id"] (the point) inside a container
+ function leaders(box){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','leaders');svg.setAttribute('aria-hidden','true');box.appendChild(svg);
+  const draw=()=>{const b=box.getBoundingClientRect();let s='',nl=0,nr=0;if(getComputedStyle(box).getPropertyValue('--leaders').trim()=='off'){svg.innerHTML='';return}
+   qa('[data-lead]',box).forEach(n=>{const a=q('[data-anchor="'+n.dataset.lead+'"]',box);if(!a)return;const r=n.getBoundingClientRect(),t=a.getBoundingClientRect();if(!r.width||!t.width)return;
+    const left=r.left<t.left,x1=(left?r.right:r.left)-b.left,y1=r.top-b.top+11,x2=(left?t.left:t.right)-b.left+(left?-2:2),y2=t.top-b.top+Math.min(t.height/2,16);const k=left?nl++:nr++,gx=left?x1+16+k*11:x1-16-k*11;
+    s+=`<g data-for="${n.dataset.lead}"><path d="M${x1.toFixed(1)} ${y1.toFixed(1)}H${gx.toFixed(1)}V${y2.toFixed(1)}H${x2.toFixed(1)}"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.5"/></g>`});
+   svg.innerHTML=s};
+  draw();new ResizeObserver(draw).observe(box);addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);
+  // hover / focus a note: its leader and its anchor light up
+  qa('[data-lead]',box).forEach(n=>{const on=v=>{const g=q('g[data-for="'+n.dataset.lead+'"]',svg);g&&g.classList.toggle('hot',v);const a=q('[data-anchor="'+n.dataset.lead+'"]',box);a&&a.classList.toggle('hot',v)};
+   n.addEventListener('pointerenter',()=>on(1));n.addEventListener('pointerleave',()=>on(0));n.addEventListener('focusin',()=>on(1));n.addEventListener('focusout',()=>on(0))});
+  return draw}
+ // ---- figure tabs (Chart / Table / Method): the method is a layer under the chart
+ function ftabs(){qa('.ftabs').forEach(tl=>{const fig=tl.closest('.figure'),btns=qa('button',tl);
+  const sel=k=>{btns.forEach(b=>{const on=b.dataset.k==k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+   qa('.layer',fig).forEach(l=>{const on=l.dataset.k==k;if(on&&l.hidden){l.hidden=false;l.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>l.classList.remove('enter')))}else if(!on)l.hidden=true})};
+  btns.forEach((b,i)=>{b.addEventListener('click',()=>sel(b.dataset.k));b.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=btns[(i+(e.key=='ArrowRight'?1:btns.length-1))%btns.length];n.focus();sel(n.dataset.k)}})})})}
+ // ---- charts (SVG; text in text inks, colour on marks only; 4px rounded data-ends; 2px surface gaps)
+ const C={c1:'#00707B',c2:'#B23B2E',c3:'#B47A12',c4:'#3B66B0',other:'#8C8577',light:'#5FA8AE',grid:'#E6E0D2',ink:'#161A22',muted:'#4A4F5C',sheet:'#FDFBF7'};
+ const rbar=(x,y,w,h,r,fill,extra)=>{r=Math.min(r,w/2,h/2);return `<path d="M${x} ${y}h${w-r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 -${r} ${r}h${-(w-r)}z" fill="${fill}" ${extra||''}/>`};
+ const rcol=(x,y,w,h,r,fill,extra)=>{r=Math.min(r,w/2,h);return `<path d="M${x} ${y+h}v${-(h-r)}a${r} ${r} 0 0 1 ${r} ${-r}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-r}z" fill="${fill}" ${extra||''}/>`};
+ // stacked horizontal bars. rows:[{label,vals:[..]}], series:[{name,color}], opts:{W,labelW,max,ann:[{row,text,key}]}
+ function hbars(el,rows,series,o){o=o||{};const W=o.W||720,lw=o.labelW||150,bh=o.bh||16,gap=o.gap||12,top=o.top||6,rw=o.right||40,pw=W-lw-rw,max=o.max||Math.max(...rows.map(r=>r.vals.reduce((a,b)=>a+b,0))),H=top+rows.length*(bh+gap)+(o.axis===false?0:22);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Bar chart')}">`;
+  const ticks=o.ticks||[0,max];if(o.axis!==false)ticks.forEach(t=>{const x=lw+pw*t/max;s+=`<line x1="${x}" y1="${top-2}" x2="${x}" y2="${H-20}" stroke="${C.grid}"/><text class="ax" x="${x}" y="${H-5}" text-anchor="middle">${t}</text>`});
+  rows.forEach((r,i)=>{const y=top+i*(bh+gap);let x=lw,tot=r.vals.reduce((a,b)=>a+b,0);s+=`<text class="ax" x="${lw-10}" y="${y+bh/2+4}" text-anchor="end" style="font-size:${o.fs||12.5}px;fill:${C.ink}">${esc(r.label)}</text>`;
+   const last=r.vals.map((v,j)=>v>0?j:-1).filter(j=>j>=0).pop();
+   r.vals.forEach((v,j)=>{if(!v)return;const w=pw*v/max,ww=Math.max(2,w-(j==last?0:2));const t=`data-tip="${esc(r.label)} · ${esc(series[j].name)}: &lt;b&gt;${v}&lt;/b&gt;" tabindex="-1"`;s+=j==last?rbar(x,y,ww,bh,4,series[j].color,t):`<rect x="${x}" y="${y}" width="${ww}" height="${bh}" fill="${series[j].color}" ${t}/>`;x+=w});
+   if(o.values!==false)s+=`<text class="val" x="${x+7}" y="${y+bh/2+4}">${tot}${r.suffix||''}</text>`});
+  s+=`<line x1="${lw}" y1="${top-2}" x2="${lw}" y2="${top+rows.length*(bh+gap)-gap+2}" stroke="${C.ink}"/>`;
+  (o.ann||[]).forEach(a=>{const y=top+a.row*(bh+gap)+bh/2,x0=lw+pw*a.at/max+ (a.dx||34),x1=a.x||W-170;s+=`<path d="M${x0} ${y}H${x1-8}" stroke="${C.ink}" fill="none"/><circle cx="${x0}" cy="${y}" r="3" fill="${C.c2}"/><text class="ann-k" x="${x1}" y="${y-6}">${esc(a.key)}</text>`+a.text.map((t,k)=>`<text class="ann" x="${x1}" y="${y+8+k*14}">${esc(t)}</text>`).join('')});
+  el.innerHTML=s+'</svg>'}
+ // columns over time. data:[{label,v}], opts:{W,H,max,ticks,color,ann}
+ function cols(el,data,o){o=o||{};const W=o.W||720,H=o.H||220,l=34,r=12,t=14,b=26,pw=W-l-r,ph=H-t-b,max=o.max||Math.max(...data.map(d=>d.v)),bw=Math.min(24,pw/data.length-4);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Column chart')}">`;
+  (o.ticks||[0,max]).forEach(v=>{const y=t+ph*(1-v/max);s+=`<line x1="${l}" y1="${y}" x2="${W-r}" y2="${y}" stroke="${v?C.grid:C.ink}"/><text class="ax" x="${l-8}" y="${y+4}" text-anchor="end">${v}</text>`});
+  data.forEach((d,i)=>{const cx=l+pw*(i+.5)/data.length,h=ph*d.v/max;if(d.v)s+=rcol(cx-bw/2,t+ph-h,bw,h,4,o.color||C.c1,`data-tip="${esc(d.tip||d.label)}: &lt;b&gt;${d.v}&lt;/b&gt;" tabindex="-1"`);
+   if(d.v&&(o.labelAll||d.mark))s+=`<text class="val" x="${cx}" y="${t+ph-h-6}" text-anchor="middle">${d.v}</text>`;
+   if(!o.every||i%o.every==0||d.mark)s+=`<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${esc(d.label)}</text>`;
+   if(d.ann){const y=t+ph-h+10,x1=cx-bw/2-8,tx=o.annX||cx-250;s+=`<path d="M${x1} ${y}H${tx+ (o.annW||190)}" stroke="${C.ink}" fill="none"/><circle cx="${x1}" cy="${y}" r="3" fill="${C.c2}"/><text class="ann-k" x="${tx}" y="${y-22}">${esc(d.ann.key)}</text>`+d.ann.text.map((x,k)=>`<text class="ann" x="${tx}" y="${y-8+k*14}">${esc(x)}</text>`).join('')}});
+  el.innerHTML=s+'</svg>'}
+ // dot matrix: rows × cols, value 1 filled / 0 ring
+ function dots(el,rows,colsL,o){o=o||{};const W=o.W||720,lw=o.labelW||150,top=o.top||46,rh=o.rh||26,pw=W-lw-10,H=top+rows.length*rh+6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'Matrix')}">`;
+  colsL.forEach((c,j)=>{const x=lw+pw*(j+.5)/colsL.length;c.split('|').forEach((t,k,a)=>s+=`<text class="ax" x="${x}" y="${top-14-(a.length-1-k)*13}" text-anchor="middle" style="font-size:${o.hfs||11}px;font-weight:600;fill:${C.ink}">${esc(t)}</text>`)});
+  rows.forEach((r,i)=>{const y=top+i*rh+rh/2;s+=`<line x1="0" y1="${top+i*rh}" x2="${W}" y2="${top+i*rh}" stroke="${C.grid}"/><text class="ax" x="${lw-12}" y="${y+4}" text-anchor="end" style="font-size:12.5px;fill:${C.ink}">${esc(r.label)}</text>`;
+   r.vals.forEach((v,j)=>{const x=lw+pw*(j+.5)/colsL.length,t=`data-tip="${esc(r.label)} · ${esc(colsL[j].replace('|',' '))}: &lt;b&gt;${v?(o.yes||'named'):(o.no||'not found')}&lt;/b&gt;" tabindex="-1"`;s+=v?`<circle cx="${x}" cy="${y}" r="6" fill="${C.c1}" ${t}/>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="${C.sheet}" stroke="${C.other}" stroke-width="1.3" ${t}/>`})});
+  el.innerHTML=s+'</svg>'}
+ // contrast ratio (WCAG 2.x)
+ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ function init(){reveal();tips();ftabs();qa('[data-leaders]').forEach(leaders)}
+ if(document.readyState!='loading')setTimeout(init,0);else document.addEventListener('DOMContentLoaded',init);
+ return {q,qa,esc,rm,hbars,cols,dots,contrast,C,leaders}})();
+</script>
+<script>const RM=matchMedia('(prefers-reduced-motion: reduce)'),PHONE=matchMedia('(max-width: 760px)');
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const IC={doc:'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',bank:'M4 10l8-5 8 5 M5.5 10v8 M10 10v8 M14 10v8 M18.5 10v8 M3 20h18',table:'M4 5h16v14H4z M4 10h16 M4 15h16 M10 5v14',chip:'M8 8h8v8H8z M10 4v4 M14 4v4 M10 16v4 M14 16v4 M4 10h4 M4 14h4 M16 10h4 M16 14h4',book:'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M5 18a2 2 0 0 1 2-2h12 M9 8h6',search:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M16 16l4.5 4.5',download:'M12 4v11 M7 11l5 5 5-5 M5 20h14',quote:'M6 8h4v4c0 2-1 3.5-3 4 M14 8h4v4c0 2-1 3.5-3 4',bell:'M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z M10 21.5h4',chat:'M4 5h16v11H10l-4 4v-4H4z M8 9h8 M8 12h5',eye:'M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5z',bars:'M4 20h16 M7 20v-7 M12 20V6 M17 20V10',news:'M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4',db:'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6 M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6',person:'M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z M5 21c0-4 3-7 7-7s7 3 7 7',shield:'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2.2 2.2L15 10',case:'M4 8h16v11H4z M9 8V5h6v3 M4 13h16',check:'M5 12l4.5 4.5L19 7',lock:'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3'};
+function icon(n,x,y,s,c,w){return `<g transform="translate(${x} ${y}) scale(${s/24})" fill="none" stroke="${c}" stroke-width="${w||1.7}" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></g>`}
+IC.compare='M4 6h6v12H4z M14 6h6v12h-6z M10 10h4 M10 14h4';IC.globe='M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18';const ST={live:['LIVE','#2F5D62','#8FC7CC'],build:['IN BUILD','#8A5A0B','#E3B55E'],planned:['PLANNED','#4A4F5C','#B9BDC6']};
+// small status mark: dot (live = filled, build = ring, planned = dotted ring) + optional word
+function stat(x,y,s,dark,word){const c=ST[s][dark?2:1];const d=s=='live'?`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="2.7" fill="none" stroke="${c}" stroke-width="1.5" ${s=='planned'?'stroke-dasharray="1.5 1.5"':''}/>`;return d+(word?`<text class="m" x="${x+7}" y="${y+3.2}" font-size="9" font-weight="700" letter-spacing=".7" fill="${c}">${ST[s][0]}</text>`:'')}
+const D={
+ sources:[['doc','Gazettes & legislatures','Gazettes'],['bank','Regulators & courts','Regulators'],['table','Public registers','Registers'],['chip','AI developers','Developers'],['book','Research','Research']],
+ arms:[{id:'db',name:'Databases',c:'#8E2E24',cd:'#E8785A',st:'live',n:'10',u:'databases',ic:'db',t:'The record of how AI is governed: open, sourced, updated monthly.'},
+  {id:'obs',name:'Observatories',c:'#2F5D62',cd:'#8FC7CC',st:'live',n:'6',u:'observatories',ic:'eye',t:'Watching AI itself and its effects.'},
+  {id:'res',name:'Research & Analysis',c:'#7A5C3E',cd:'#D2B48C',st:'live',n:'4',u:'data tools',ic:'bars',t:'What the records show, counted by written rules.'},
+  {id:'news',name:'News & Publications',c:'#B23B2E',cd:'#F0A08A',st:'live',n:'Daily',u:'news',ic:'news',t:'What changes, in plain language, with the sources.'}],
+ uses:[['search','Search','live'],['download','Data & API','live'],['quote','Citations','live'],['compare','Compare laws','live'],['globe','Country pages','live']]
+};
+function altList(){const s=k=>`<span class="pill ${k}">${ST[k][0]}</span>`;return `<h3>The architecture as a list</h3><ol>
+<li><span class="m">01</span><b>Sources</b>Public and free sources only.<ul>${D.sources.map(x=>`<li>${x[1]}</li>`).join('')}</ul></li>
+<li><span class="m">02</span><b>Monthly cycle: collect, check, review</b>Every record is checked against its source before publication. <ul><li>Collect, once a month, from every listed source</li><li>Check against the source (quote and date)</li><li>An evidence class on every record</li><li>Review gate: a person approves; what fails stays in review</li><li>AI: off</li></ul></li>
+<li><span class="m">03</span><b>Knowledge Engine: one shared record system</b>One record, kept in one place; every other part links to it.<ul><li>Search index ${s('live')}</li><li>Records ${s('live')}</li><li>Versions: every change to a record is kept and dated ${s('live')}</li></ul></li>
+<li><span class="m">04</span><b>Four arms</b><ul>${D.arms.map(a=>`<li>${a.name} ${s(a.st)} · ${a.t}</li>`).join('')}</ul></li>
+<li><span class="m">05</span><b>What you can use</b><ul>${D.uses.map(u=>`<li>${u[1]} ${s(u[2])}</li>`).join('')}</ul></li>
+<li><span class="m">+</span><b>Outside the platform</b><ul><li>Corrections: readers report an error; it goes back to checking and is corrected in public, with the date ${s('live')}</li><li>Advisory: a separate paid service behind a firewall. It sees published records only ${s('live')}</li></ul></li></ol>`}
+// one clock for all diagrams on the page. T runs 0..1 over `period` seconds.
+const CLK={T:window.REST||.34,playing:false,subs:[],period:16,
+ draw(){this.subs.forEach(f=>f(this.T))},
+ seek(t){this.T=((t%1)+1)%1;this.draw()},
+ play(){if(this.playing)return;this.playing=true;let last=performance.now();const step=n=>{if(!this.playing)return;this.T=(this.T+(n-last)/1000/this.period)%1;last=n;this.draw();requestAnimationFrame(step)};requestAnimationFrame(step);this.sync()},
+ pause(){this.playing=false;this.sync()},
+ sync(){$$('[data-play]').forEach(b=>{b.textContent=this.playing?'Pause the animation':'Play the animation';b.setAttribute('aria-pressed',String(!this.playing))})}};
+window.__clk=CLK;
+function boot(build){
+ const go=()=>{CLK.subs=[];build(PHONE.matches);CLK.draw()};go();
+ let was=PHONE.matches;PHONE.addEventListener('change',()=>{if(PHONE.matches!=was){was=PHONE.matches;go()}});
+ $$('[data-play]').forEach(b=>b.onclick=()=>CLK.playing?CLK.pause():CLK.play());
+ $$('[data-list]').forEach(b=>b.onclick=()=>{const a=$('#alt');a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden));b.textContent=a.hidden?'Show as a list':'Hide the list'});
+ $('#alt').innerHTML=altList();
+ if(!RM.matches&&!/[?&]still/.test(location.search))CLK.play();else CLK.sync();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&CLK.playing){CLK.pause();CLK._auto=1}else if(CLK._auto){CLK._auto=0;CLK.play()}});
+}
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+
+// ---------- Concept A: The Assay ----------
+const STEPS=[[.10,'Collected','Once a month, every listed public source is read. A new document is picked up.'],
+[.31,'Quote matched','The words in the record are found in the source itself.'],
+[.37,'Date checked','The date in the record is checked against the source.'],
+[.425,'Evidence class','The record says what kind of evidence stands behind it.'],
+[.545,'A person approves','Changes are approved by a person before they are published. What fails stays in review.'],
+[.72,'One record','Stored once in the Knowledge Engine and linked to related laws, authorities and cases.'],
+[.86,'Four arms','The same record feeds Databases, Observatories, Research & Analysis and News.'],
+[.955,'Yours to use','Search it, download it, cite it. Found an error? It goes back to checking.']];
+const SB=[0,.21,.35,.39,.46,.60,.78,.92,1.01];
+function drawA(el,L){
+ const P=L.plates,W=L.W,H=L.H,big=L.big;
+ const pt=(k,u,v,dz)=>{const p=P[k];return [p.cx+u*p.U-v*p.V,p.cy+(u*p.U+v*p.V)/2-(dz||0)]};
+ const pp=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+ const poly=(a,at)=>`<polygon points="${pp(a)}" ${at}/>`;
+ const quad=(k,u0,v0,u1,v1,dz,at)=>poly([pt(k,u0,v0,dz),pt(k,u1,v0,dz),pt(k,u1,v1,dz),pt(k,u0,v1,dz)],at);
+ const slab=(k,u0,v0,u1,v1,th,top,l,r,st,dz)=>{dz=dz||0;return poly([pt(k,u0,v1,dz),pt(k,u1,v1,dz),pt(k,u1,v1,dz-th),pt(k,u0,v1,dz-th)],`fill="${l}"`)+poly([pt(k,u1,v1,dz),pt(k,u1,v0,dz),pt(k,u1,v0,dz-th),pt(k,u1,v1,dz-th)],`fill="${r}"`)+quad(k,u0,v0,u1,v1,dz,`fill="${top}" stroke="${st}" stroke-width="1" stroke-linejoin="round"`)};
+ const ln=(a,b,at)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${at}/>`;
+ const TH=L.th,w=L.way;
+ const shadow=k=>quad(k,-1,-1,1,1,-TH-16,'fill="#161A22" opacity=".07"')+quad(k,-.96,-.96,.96,.96,-TH-9,'fill="#161A22" opacity=".06"');
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Diagram: public sources are checked against the source, approved by a person, stored as one shared record and used by four arms. Advisory is separate, behind a firewall.">
+<defs><pattern id="hx${L.id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3DAD3"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B23B2E" stroke-width="2.2"/></pattern>
+<marker id="ah${L.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#8E2E24" stroke-width="1.6"/></marker>
+<marker id="ag${L.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#4A4F5C" stroke-width="1.6"/></marker></defs>`;
+ // chutes between plates (cascade only)
+ if(big)for(let k=0;k<3;k++){const a=pt(k,1,-.16,TH*.2),b=pt(k,1,.16,TH*.2),c=pt(k+1,-1,.16),d=pt(k+1,-1,-.16);s+=poly([a,b,c,d],'fill="#E9E3D5" stroke="#BDB5A2" stroke-width="1"')}
+ else s+=ln(pt(0,1,1),pt(3,-1,-1),'stroke="#BDB5A2" stroke-dasharray="2 5" stroke-width="1.2"');
+ // ---- plate 4 first? no: paint back to front = top plate first for cascade, but stack overlaps need lower plates first
+ const order=[3,2,1,0];
+ const plate=[];
+ // P1 sources
+ {let g=shadow(0)+slab(0,-1,-1,1,1,TH,'#FDFBF7','#E3DCCC','#D2CAB7','#B9B19E');
+  w.src.forEach((q,i)=>{for(let j=0;j<3;j++)g+=quad(0,q[1]-.17,q[2]-.13,q[1]+.17,q[2]+.13,j*2.2+1,`fill="${j==2?'#fff':'#F1EDE3'}" stroke="#7C8290" stroke-width=".9" stroke-linejoin="round"`);
+   g+=ln(pt(0,q[1]-.1,q[2]-.05,5.4),pt(0,q[1]+.1,q[2]-.05,5.4),'stroke="#9AA0AC" stroke-width="1"')+ln(pt(0,q[1]-.1,q[2]+.03,5.4),pt(0,q[1]+.04,q[2]+.03,5.4),'stroke="#9AA0AC" stroke-width="1"')});
+  plate[0]=g}
+ // P2 assay
+ {let g=shadow(1)+slab(1,-1,-1,1,1,TH,'#FFFFFF','#E6E0D2','#D6CEBC','#B9B19E');
+  const [sa,sb]=w.scanAB,[ga,gb]=w.gateAB,hs=L.hs;
+  g+=poly([pt(1,sa[0],sa[1]),pt(1,sb[0],sb[1]),pt(1,sb[0]+w.dir[0]*.2,sb[1]+w.dir[1]*.2),pt(1,sa[0]+w.dir[0]*.2,sa[1]+w.dir[1]*.2)],'fill="#E4EEEE" stroke="#2F5D62" stroke-width=".8" stroke-dasharray="2 3"');
+  g+=quad(1,w.trayR[0],w.trayR[1],w.trayR[2],w.trayR[3],0,'fill="#FBF3E0" stroke="#8A5A0B" stroke-width="1" stroke-dasharray="3 3"');
+  plate[1]=g;
+  // scanner + gate drawn above tokens (portals)
+  const A=pt(1,sa[0],sa[1]),B=pt(1,sb[0],sb[1]),A2=pt(1,sa[0],sa[1],hs),B2=pt(1,sb[0],sb[1],hs);
+  L.portal=ln(A,A2,'stroke="#2F5D62" stroke-width="2.4" stroke-linecap="round"')+ln(B,B2,'stroke="#2F5D62" stroke-width="2.4" stroke-linecap="round"')+ln(A2,B2,'stroke="#2F5D62" stroke-width="3.4" stroke-linecap="round"')+
+   `<g class="scanl" style="opacity:0">${poly([A,B,B2,A2],'fill="#2F5D62" opacity=".13"')}<g class="scanm">${ln(A2,B2,'stroke="#3E8A91" stroke-width="2"')}</g></g>`;
+  const G=pt(1,ga[0],ga[1]),Gb=pt(1,gb[0],gb[1]),G2=pt(1,ga[0],ga[1],hs*.8),Gb2=pt(1,gb[0],gb[1],hs*.8);
+  L.portal+=ln(G,G2,'stroke="#161A22" stroke-width="2.4" stroke-linecap="round"')+ln(Gb,Gb2,'stroke="#161A22" stroke-width="2.4" stroke-linecap="round"')+ln(G2,Gb2,'stroke="#B23B2E" stroke-width="4" stroke-linecap="round"')+
+   `<circle cx="${G2[0]}" cy="${G2[1]}" r="3.6" fill="#fff" stroke="#161A22" stroke-width="1.4"/><circle class="lampok" cx="${G2[0]}" cy="${G2[1]}" r="3.6" fill="#3E8A91" style="opacity:0"/><circle class="lampno" cx="${G2[0]}" cy="${G2[1]}" r="3.6" fill="#D49A1F" style="opacity:0"/>`;
+  const pe=pt(1,w.person[0],w.person[1]);L.pe=pe;
+  L.portal+=`<ellipse cx="${pe[0]}" cy="${pe[1]}" rx="9" ry="3.6" fill="#161A22" opacity=".14"/><g transform="translate(${pe[0]-9} ${pe[1]-24})"><circle cx="9" cy="5" r="4.2" fill="#161A22"/><path d="M1.5 24v-6a7.5 7.5 0 0 1 15 0v6z" fill="#161A22"/></g>`}
+ // P3 record
+ {let g=shadow(2)+slab(2,-1,-1,1,1,TH,'#161A22','#090B10','#262C3A','#090B10');
+  for(let i=-3;i<=3;i++){const c=i/4+.0;g+=ln(pt(2,c,-.94),pt(2,c,.94),'stroke="#fff" stroke-opacity=".07"')+ln(pt(2,-.94,c),pt(2,.94,c),'stroke="#fff" stroke-opacity=".07"')}
+  const cube=(u,v,c,l,r)=>slab(2,u-.085,v-.085,u+.085,v+.085,6,c,l,r,'none',6);
+  L.links.forEach(([a,b])=>{g+=ln(pt(2,...L.tiles[a],1),pt(2,...L.tiles[b],1),'stroke="#E8785A" stroke-width="1.3" stroke-opacity=".8"')});
+  L.tiles.forEach((t,i)=>{g+=i<L.nred?cube(t[0],t[1],'#E8785A','#8E2E24','#B94F36'):cube(t[0],t[1],'#59627A','#2B3040','#3D4458')});
+  plate[2]=g}
+ // P4 arms
+ {let g=shadow(3);const q=[[-1,-1,-.05,-.05],[.05,-1,1,-.05],[-1,.05,-.05,1],[.05,.05,1,1]];
+  const dk=(c,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+  D.arms.forEach((a,i)=>{const r=q[i];g+=slab(3,r[0],r[1],r[2],r[3],TH+2,a.c,dk(a.c,.55),dk(a.c,.75),dk(a.c,.55));
+   const c=pt(3,(r[0]+r[2])/2,(r[1]+r[3])/2),sc=P[3].U/150;
+   g+=`<g transform="matrix(${1.5*sc} ${.75*sc} ${-1.5*sc} ${.75*sc} ${c[0]} ${c[1]})"><g transform="translate(-12 -12)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[a.ic]}"/></g></g>`;
+   g+=quad(3,r[0],r[1],r[2],r[3],0,`class="qg" fill="#fff" style="opacity:0"`)});
+  plate[3]=g}
+ s+=L.pre||'';
+ // paint order: stack = bottom plate first; cascade also right-to-left is fine (no overlap)
+ const tokensHTML=()=>{let t='';const p1=P[1];const sh=[[-.15,-.11],[.15,-.11],[.15,.11],[-.15,.11]].map(([u,v])=>[u*p1.U-v*p1.V,(u*p1.U+v*p1.V)/2]);
+  const cu=(()=>{const a=.085,U=P[2].U,V=P[2].V,f=(u,v,z)=>[(u*U-v*V).toFixed(1),((u*U+v*V)/2-z).toFixed(1)].join(',');return `<polygon points="${f(-a,a,6)} ${f(a,a,6)} ${f(a,a,0)} ${f(-a,a,0)}" fill="#8E2E24"/><polygon points="${f(a,a,6)} ${f(a,-a,6)} ${f(a,-a,0)} ${f(a,a,0)}" fill="#B94F36"/><polygon points="${f(-a,-a,6)} ${f(a,-a,6)} ${f(a,a,6)} ${f(-a,a,6)}" fill="#E8785A"/>`})();
+  for(let i=0;i<5;i++){t+=`<g class="tk" data-i="${i}" style="opacity:0">${i==0?`<ellipse class="halo" rx="${p1.U*.34}" ry="${p1.U*.17}" fill="none" stroke="#B23B2E" stroke-width="1.6" stroke-dasharray="3 3"/>`:''}
+   <g class="sh"><polygon points="${pp(sh)}" fill="#fff" stroke="#161A22" stroke-width="1.2" stroke-linejoin="round"/><line x1="${sh[0][0]*.55}" y1="${sh[0][1]*.55-1}" x2="${sh[1][0]*.5}" y2="${sh[1][1]*.5+2}" stroke="#9AA0AC"/>
+   <circle class="t1" cx="${-p1.U*.07}" cy="1.5" r="2.6" fill="#3E8A91" style="opacity:0"/><circle class="t2" cx="0" cy="${p1.U*.035+1.5}" r="2.6" fill="#3E8A91" style="opacity:0"/><circle class="t3" cx="${p1.U*.07}" cy="1.5" r="2.6" fill="#D49A1F" style="opacity:0"/>
+   <g class="seal" style="opacity:0"><circle cy="-1" r="${p1.U*.085+2}" fill="#B23B2E"/><path d="M-3 -1l2 2.2 4-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+   <g class="hold" style="opacity:0"><polygon points="${pp(sh)}" fill="#FBF3E0" stroke="#8A5A0B" stroke-width="1.3" stroke-dasharray="3 2"/></g></g>
+   <g class="cu" style="opacity:0">${cu}</g></g>`}
+  D.arms.forEach((a,j)=>t+=`<circle class="bm" data-j="${j}" r="${big?4.2:3.6}" fill="${a.c}" stroke="#fff" stroke-width="1.3" style="opacity:0"/>`);return t};
+ // stack: paint 3,2,1,0 with tokens above everything except portals. For simplicity tokens are top layer; plates in order.
+ s+=plate[3]+plate[2]+plate[1]+plate[0]+`<g class="tks">${tokensHTML()}</g>`+L.portal+(L.post||'')+'</svg>';
+ el.innerHTML=s;
+ // ---- animation
+ const tk=$$('.tk',el),bm=$$('.bm',el),qg=$$('.qg',el),scanl=$('.scanl',el),scanm=$('.scanm',el),lok=$('.lampok',el),lno=$('.lampno',el),act=$$('.act',el);
+ const path=(arr,t)=>{const n=arr.length-1,x=clamp(t,0,.9999)*n,i=Math.floor(x),A=pt(arr[i][0],arr[i][1],arr[i][2],arr[i][0]==2?1:3),B=pt(arr[i+1][0],arr[i+1][1],arr[i+1][2],arr[i+1][0]==2?1:3),e=ease(x-i);return [lerp(A[0],B[0],e),lerp(A[1],B[1],e)]};
+ const o=(n,v)=>{n.style.opacity=v.toFixed(3)};
+ return T=>{let scan=0,ok=0,no=0;
+  tk.forEach((g,i)=>{const f=(T+i*.2)%1,held=i==3;let p;
+   if(f<.21)p=path([w.src[i],w.src[i],w.exit1,w.in2],seg(f,0,.21));
+   else if(f<.29)p=path([w.in2,w.scan],seg(f,.21,.29));
+   else if(f<.42)p=path([w.scan,w.scan],0);
+   else if(f<.50)p=path([w.scan,w.gate],seg(f,.42,.50));
+   else if(held)p=path([w.gate,w.gate,w.tray],seg(f,.50,.66));
+   else if(f<.57)p=path([w.gate,w.gate],0);
+   else if(f<.75)p=path([w.gate,w.exit2,w.in3,w.slot[i]],seg(f,.57,.75));
+   else p=path([w.slot[i],w.slot[i]],0);
+   g.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
+   o(g,Math.min(seg(f,0,.04),held?1-seg(f,.86,.96):1-seg(f,.975,1)));
+   const q=n=>$(n,g);o(q('.t1'),seg(f,.30,.32));o(q('.t2'),seg(f,.36,.38));o(q('.t3'),seg(f,.40,.42));
+   o(q('.seal'),held?0:seg(f,.53,.55));o(q('.hold'),held?seg(f,.52,.55):0);
+   o(q('.sh'),1-seg(f,.64,.68));o(q('.cu'),seg(f,.64,.68));
+   if(f>.29&&f<.42)scan=1;if(!held&&f>.53&&f<.60)ok=1;if(held&&f>.52&&f<.62)no=1;
+  });
+  o(scanl,scan);scanm.style.transform=`translateY(${(L.hs*(.5-.5*Math.cos(T*Math.PI*2*18))).toFixed(1)}px)`;o(lok,ok);o(lno,no);
+  const f=T%1,b=seg(f,.76,.92);
+  bm.forEach((c,j)=>{const p=path([w.slot[0],w.exit3,w.in4,w.quad[j]],b);c.style.transform=`translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;o(c,Math.min(seg(f,.76,.78),1-seg(f,.95,.99)))});
+  qg.forEach(c=>o(c,.32*Math.sin(Math.PI*seg(f,.9,.99))));
+  const layer=f<.21?0:f<.58?1:f<.76?2:f<.92?3:4;act.forEach(a=>o(a,+a.dataset.k==layer?1:0));
+  if(L.onT)L.onT(f)}
+}
+// callout: number, name, sub lines
+function co(x,y,n,name,subs,k,o){o=o||{};const an=o.end?'end':'start',fs=o.fs||14.5,ss=o.ss||11.5;
+ return `<circle class="act" data-k="${k}" cx="${o.end?x+9:x-9}" cy="${y-fs-7}" r="3" fill="#B23B2E" style="opacity:0"/><text class="m" x="${x}" y="${y-fs-3}" text-anchor="${an}" font-size="10.5" font-weight="700" fill="#B23B2E" letter-spacing=".5">${n}</text><text x="${x}" y="${y}" text-anchor="${an}" font-size="${fs}" font-weight="700" fill="#161A22" letter-spacing="-.2">${name}</text>`+subs.map((t,i)=>`<text x="${x}" y="${y+ss+5+i*(ss+3.5)}" text-anchor="${an}" font-size="${ss}" fill="#4A4F5C">${t}</text>`).join('')}
+const aiOff=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="50" height="17" rx="8.5" fill="none" stroke="#4A4F5C" stroke-dasharray="3 2"/><text class="m" x="25" y="12" text-anchor="middle" font-size="9" font-weight="700" fill="#4A4F5C" letter-spacing=".8">AI OFF</text></g>`;
+function stackLayout(W,phone,id){
+ const U=phone?54:62,cx=phone?114:160,sp=phone?112:130,y0=phone?62:74,lx=phone?238:330,fs=phone?13:14.5,ss=phone?10.5:11.5,H=phone?640:630;
+ const P=[0,1,2,3].map(i=>({cx,cy:y0+i*sp,U,V:U}));
+ const L={id,W,H,plates:P,th:phone?10:12,hs:phone?24:30,nred:5,
+  tiles:[[-.5,-.5],[0,-.5],[-.5,0],[.5,-.25],[0,.25],[-.75,.5],[.25,.75],[.75,.25],[-.25,-.75]],links:[[0,1],[0,2],[1,3],[2,4],[3,4]],
+  way:{src:[[0,-.55,-.5],[0,.15,-.6],[0,-.6,.15],[0,.55,-.1],[0,-.05,.3]],exit1:[0,.84,.84],in2:[1,-.55,-.55],scan:[1,-.1,-.1],gate:[1,.62,.62],tray:[1,.62,-.62],exit2:[1,.8,.8],in3:[2,-.55,-.55],
+   slot:[[2,.5,.5],[2,-.25,.5],[2,.25,-.25],[2,0,0],[2,.5,0]],exit3:[2,.84,.84],in4:[3,-.5,-.5],quad:[[3,-.52,-.52],[3,.52,-.52],[3,-.52,.52],[3,.52,.52]],
+   scanAB:[[.38,-.58],[-.58,.38]],gateAB:[[1,.24],[.24,1]],dir:[.14,.14],trayR:[.36,-.9,.9,-.36],person:[.98,-.1]}};
+ const c=i=>P[i].cy,lead=i=>`<line x1="${cx+2*U+3}" y1="${c(i)}" x2="${lx-14}" y2="${c(i)}" stroke="#161A22" stroke-width="1"/><circle cx="${cx+2*U+3}" cy="${c(i)}" r="2" fill="#161A22"/>`;
+ let s='';
+ s+=lead(0)+co(lx,c(0)+2,'01','Public sources',[phone?'free, official':'free and official only'],0,{fs,ss});
+ s+=lead(1)+co(lx,c(1)-8,'02','Checked',['against the source','a person approves'],1,{fs,ss})+aiOff(lx,c(1)+ss*2+10);
+ s+=lead(2)+co(lx,c(2)+2,'03',phone?'One record':'One shared record',['Knowledge Engine'],2,{fs,ss});
+ s+=lead(3)+co(lx,c(3)-22,'04','Four arms',[],3,{fs,ss});
+ D.arms.forEach((a,i)=>{const y=c(3)-6+i*(phone?16:17);s+=`<rect x="${lx}" y="${y-8}" width="9" height="9" rx="2" fill="${a.c}"/><text x="${lx+14}" y="${y}" font-size="${phone?11:11.5}" font-weight="600" fill="#161A22">${phone&&i>1?a.name.split(' ')[0]:a.name}</text>`+stat(phone?W-8:W-9,y-3.5,a.st)});
+ // use row
+ const uy=c(3)+U+(phone?28:34),cw=phone?(W-12)/5:63,ux=phone?6:14;
+ s+=`<text class="m" x="${ux+4}" y="${uy}" font-size="10.5" font-weight="700" fill="#B23B2E" letter-spacing=".5">05</text><text x="${ux+24}" y="${uy}" font-size="${phone?13:13.5}" font-weight="700" fill="#161A22">What you can use</text><circle class="act" data-k="4" cx="${ux-3}" cy="${uy-4}" r="3" fill="#B23B2E" style="opacity:0"/>`;
+ D.uses.forEach((u,i)=>{const x=ux+i*cw+cw/2;s+=icon(u[0],x-9,uy+10,18,'#161A22')+`<text x="${x}" y="${uy+43}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#161A22">${({'Compare laws':'Compare','Country pages':'Countries'}[u[1]]||u[1])}</text>`+stat(x+14,uy+12,u[2])});
+ // advisory + firewall
+ if(phone){const y=uy+76;s+=`<rect x="6" y="${y}" width="${W-12}" height="9" fill="url(#hx${id})" stroke="#B23B2E" stroke-width=".8"/><rect x="${W/2-40}" y="${y-5}" width="80" height="19" rx="3" fill="#F6F3EC" stroke="#B23B2E"/><text class="m" x="${W/2}" y="${y+8.5}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8E2E24" letter-spacing="1.4">FIREWALL</text>
+  <rect x="6" y="${y+24}" width="${W-12}" height="42" rx="6" fill="none" stroke="#7C8290" stroke-dasharray="4 3"/>${icon('case',18,y+35,20,'#161A22')}<text x="48" y="${y+43}" font-size="13" font-weight="700" fill="#161A22">Advisory</text><text x="48" y="${y+57}" font-size="10.5" fill="#4A4F5C">separate paid service · sees published records only</text>`}
+ else{const y=uy-14,x=ux+5*cw+26;s+=`<rect x="${x}" y="${y}" width="10" height="72" fill="url(#hx${id})" stroke="#B23B2E" stroke-width=".8"/><text class="m" transform="translate(${x-5} ${y+36}) rotate(-90)" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8E2E24" letter-spacing="1.4">FIREWALL</text>
+  <rect x="${x+22}" y="${y+4}" width="${W-x-24}" height="64" rx="6" fill="none" stroke="#7C8290" stroke-dasharray="4 3"/>${icon('case',x+32,y+13,18,'#161A22')}<text x="${x+32}" y="${y+47}" font-size="13" font-weight="700" fill="#161A22">Advisory</text><text x="${x+32}" y="${y+60}" font-size="10" fill="#4A4F5C">separate service</text>`}
+ // corrections loop
+ const D2=[cx-2*U,c(1)];
+ s+=`<path d="M${phone?5:9} ${uy+2} V${D2[1]+22} Q${phone?5:9} ${D2[1]+5} ${D2[0]-3} ${D2[1]+2}" fill="none" stroke="#8E2E24" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ah${id})"/>`+(phone?`<text class="m" x="14" y="${uy+60}" font-size="9.5" font-weight="700" fill="#8E2E24">↑ corrections from readers go back to checking</text>`:`<text class="m" transform="translate(20 ${c(2)+U+18}) rotate(-90)" font-size="9.5" font-weight="700" fill="#8E2E24" letter-spacing=".3">corrections from readers</text>`);
+ L.post=s;return L}
+function cascadeLayout(id){
+ const U=104,V=84,x0=200,y0=120,dx=278,dy=163,W=1260,H=782;
+ const P=[0,1,2,3].map(i=>({cx:x0+i*dx,cy:y0+i*dy,U,V}));
+ const L={id,W,H,big:1,plates:P,th:14,hs:38,nred:6,
+  tiles:[[-.5,-.5],[0,-.5],[-.5,0],[.5,-.25],[0,.25],[-.75,.5],[.25,.75],[.75,.5],[-.25,-.75],[.5,-.75],[-.75,-.25]],links:[[0,1],[0,2],[1,3],[2,4],[3,4],[4,5]],
+  way:{src:[[0,-.6,-.55],[0,-.05,-.6],[0,-.62,.1],[0,.35,-.1],[0,-.1,.5]],exit1:[0,1,0],in2:[1,-1,0],scan:[1,-.42,0],gate:[1,.5,0],tray:[1,.5,-.66],exit2:[1,1,0],in3:[2,-1,0],
+   slot:[[2,.5,.25],[2,-.25,.5],[2,.25,-.25],[2,0,0],[2,.5,0]],exit3:[2,1,0],in4:[3,-1,0],quad:[[3,-.52,-.52],[3,.52,-.52],[3,-.52,.52],[3,.52,.52]],
+   scanAB:[[-.52,-.6],[-.52,.6]],gateAB:[[.62,-.34],[.62,.34]],dir:[.2,0],trayR:[.2,-.94,.84,-.44],person:[.72,.66]}};
+ const pt=(k,u,v)=>[P[k].cx+u*U-v*V,P[k].cy+(u*U+v*V)/2];
+ const tag=(a,b,t,end)=>`<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]} h${end?-8:8}" fill="none" stroke="#161A22" stroke-width="1"/><circle cx="${a[0]}" cy="${a[1]}" r="2" fill="#161A22"/><text x="${b[0]+(end?-12:12)}" y="${b[1]+4}" text-anchor="${end?'end':'start'}" font-size="12" font-weight="600" fill="#161A22">${t}</text>`;
+ let s='';
+ // P1 callout (below-left... use upper right of plate edge)
+ const B=i=>pt(i,1,-1),A=i=>pt(i,-1,-1),Dp=i=>pt(i,-1,1),C=i=>pt(i,1,1);
+ s+=co(A(0)[0]+118,A(0)[1]+22,'01','Public sources',['free and official only'],0,{fs:17,ss:12.5});
+ D.sources.forEach((q,i)=>{const x=452,y=50+i*21;s+=icon(q[0],x,y-13,16,'#4A4F5C',1.6)+`<text x="${x+22}" y="${y}" font-size="12" fill="#3A3F4B">${q[1]}</text>`});
+ s+=`<text class="m" x="452" y="26" font-size="10" font-weight="700" fill="#4A4F5C" letter-spacing=".8">READ ONCE A MONTH</text>`;
+ s+=co(A(1)[0]+122,A(1)[1]+20,'02','Checked against the source',['quote matched · date checked · evidence class'],1,{fs:17,ss:12.5})+aiOff(A(1)[0]+122+250,A(1)[1]+5);
+ s+=tag(pt(1,.84,-.9),[pt(1,.84,-.9)[0]+34,pt(1,.84,-.9)[1]-8],'held in review');
+ {const q=pt(1,.72,.66);s+=`<path d="M${q[0]-2} ${q[1]+6} L${q[0]-14} ${q[1]+62}" fill="none" stroke="#161A22"/><circle cx="${q[0]-2}" cy="${q[1]+6}" r="2" fill="#161A22"/><text x="${q[0]-16}" y="${q[1]+78}" text-anchor="middle" font-size="12" font-weight="600" fill="#161A22">Review gate: a person approves</text>`}
+ s+=co(A(2)[0]+122,A(2)[1]+20,'03','One shared record',['the Knowledge Engine'],2,{fs:17,ss:12.5});
+ [['Search index','live'],['Records','live'],['Versions','live']].forEach((q,i)=>{const x=A(2)[0]+122+[0,106,184][i],y=A(2)[1]+58;s+=stat(x+4,y-4,q[1])+`<text x="${x+13}" y="${y}" font-size="11.5" font-weight="600" fill="#161A22">${q[0]}</text>`});
+ s+=co(1250,A(3)[1]-90,'04','Four arms',[],3,{fs:17,ss:12.5,end:1});
+ D.arms.forEach((a,i)=>{const y=A(3)[1]-68+i*19;s+=`<text x="1224" y="${y}" text-anchor="end" font-size="12.5" font-weight="600" fill="#161A22">${a.name} <tspan fill="#4A4F5C" font-weight="400">· ${a.n} ${a.u}</tspan></text><rect x="1230" y="${y-9}" width="10" height="10" rx="2" fill="${a.c}"/>`+stat(1250,y-4,a.st)});
+ // use row, below-left of P4
+ const uy=H-70,ux=600;
+ s+=`<circle class="act" data-k="4" cx="${ux-9}" cy="${uy-25}" r="3" fill="#B23B2E" style="opacity:0"/><text class="m" x="${ux}" y="${uy-21}" font-size="10.5" font-weight="700" fill="#B23B2E">05</text><text x="${ux+24}" y="${uy-20}" font-size="17" font-weight="700" fill="#161A22" letter-spacing="-.2">What you can use</text>`;
+ D.uses.forEach((u,i)=>{const x=ux+i*76;s+=`<rect x="${x}" y="${uy-6}" width="66" height="62" rx="8" fill="#fff" stroke="#CFC8B8"/>`+icon(u[0],x+23,uy+3,20,'#161A22')+`<text x="${x+33}" y="${uy+42}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#161A22">${({'Compare laws':'Compare','Country pages':'Countries'}[u[1]]||u[1])}</text>`+stat(x+56,uy+4,u[2])});
+ s+=`<path d="M900 644 L886 ${uy-12}" fill="none" stroke="#4A4F5C" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ag${id})"/>`;
+ // corrections
+ const e=pt(1,-.7,1);s+=`<path d="M${ux+16} ${uy-46} C${ux-120} ${uy-60} ${e[0]+6} ${e[1]+220} ${e[0]+2} ${e[1]+22}" fill="none" stroke="#8E2E24" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ah${id})"/><text class="m" x="${e[0]+110}" y="${e[1]+218}" font-size="10.5" font-weight="700" fill="#8E2E24">corrections from readers</text><text x="${e[0]+110}" y="${e[1]+233}" font-size="11" fill="#4A4F5C">made in public, with the date</text>`;
+ // firewall wall + advisory
+ const wx=250,wy=596,wl=230,wh=58;
+ let pre=`<polygon points="${wx},${wy} ${wx+wl},${wy+wl/2} ${wx+wl},${wy+wl/2-wh} ${wx},${wy-wh}" fill="url(#hx${id})" stroke="#B23B2E" stroke-width="1"/><polygon points="${wx},${wy-wh} ${wx+wl},${wy+wl/2-wh} ${wx+wl+12},${wy+wl/2-wh-6} ${wx+12},${wy-wh-6}" fill="#F3DAD3" stroke="#B23B2E" stroke-width="1"/><polygon points="${wx+wl},${wy+wl/2} ${wx+wl+12},${wy+wl/2-6} ${wx+wl+12},${wy+wl/2-wh-6} ${wx+wl},${wy+wl/2-wh}" fill="#D9A79D" stroke="#B23B2E" stroke-width="1"/>
+ <g transform="matrix(1 .5 0 1 ${wx+62} ${wy-wh+52})"><rect x="-8" y="-13" width="100" height="19" rx="3" fill="#F6F3EC" stroke="#B23B2E"/><text class="m" x="42" y="1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8E2E24" letter-spacing="1.8">FIREWALL</text></g>`;
+ const ap={cx:128,cy:676,U:60,V:50},aq=(u,v,z)=>[(ap.cx+u*ap.U-v*ap.V).toFixed(1),(ap.cy+(u*ap.U+v*ap.V)/2-(z||0)).toFixed(1)].join(',');
+ pre+=`<polygon points="${aq(-1,1)} ${aq(1,1)} ${aq(1,1,-10)} ${aq(-1,1,-10)}" fill="#E3DCCC"/><polygon points="${aq(1,1)} ${aq(1,-1)} ${aq(1,-1,-10)} ${aq(1,1,-10)}" fill="#D2CAB7"/><polygon points="${aq(-1,-1)} ${aq(1,-1)} ${aq(1,1)} ${aq(-1,1)}" fill="#FBF8F1" stroke="#7C8290" stroke-dasharray="5 3"/>`+icon('case',ap.cx-11,ap.cy-12,22,'#161A22');
+ s+=`<text x="24" y="${ap.cy-78}" font-size="17" font-weight="700" fill="#161A22" letter-spacing="-.2">Advisory</text><text x="24" y="${ap.cy-61}" font-size="12" fill="#4A4F5C">separate paid service</text>`+stat(110,ap.cy-83,'live',0,1);
+ s+=`<path d="M${ux-10} ${uy+34} C${ux-60} ${uy+48} ${wx+wl+30} ${uy+56} ${ap.cx+96} ${ap.cy+34}" fill="none" stroke="#4A4F5C" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ag${id})"/><text class="m" x="${wx+wl-6}" y="${H-6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4A4F5C">published records only</text>`;
+ L.pre=pre;L.post=s;return L}
+boot(phone=>{
+ const c=drawA($('#compact'),stackLayout(phone?358:520,phone,'c'));CLK.subs.push(c);
+ const L=phone?stackLayout(358,1,'e'):cascadeLayout('e');
+ const fn=$('#fn'),ft=$('#ft'),fx=$('#fx'),fr=$('#fr');let cur=-1;
+ L.onT=f=>{let i=0;while(f>=SB[i+1])i++;if(i!=cur){cur=i;fn.textContent=String(i+1).padStart(2,'0')+' / 08';ft.textContent=STEPS[i][1];fx.textContent=STEPS[i][2];if(document.activeElement!=fr)fr.value=i+1}};
+ CLK.subs.push(drawA($('#expanded'),L));
+ const go=i=>{i=clamp(i,1,8);CLK.pause();fx.setAttribute('aria-live','polite');fr.value=i;CLK.seek(STEPS[i-1][0])};
+ fr.oninput=()=>go(+fr.value);$('#fprev').onclick=()=>go(cur);$('#fnext').onclick=()=>go(cur+2);
+});
+</script>
+<script>(()=>{const {q,qa,esc}=DS;
+// the real record's own artefact at each step (EN-F500A251; fields from api/data/snapshot-2026-11)
+const ART=[['Source picked up','<span class="mono">https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RBDHA:2020:1878</span><br>Rechtbank Den Haag / de Rechtspraak · court judgment'],
+['Quotation, found word for word','“the legislation pertaining to the application of SyRI is insufficiently transparent and verifiable”'],
+['Date and what it is','<span class="mono">2020-02-05</span> · the date of the judgment, as printed on the decision'],
+['Evidence class','<span class="tag ev">Official source</span> a court\'s own text'],
+['Review gate','Published <span class="mono">24 Nov 2026</span>. Held items are not shown.'],
+['Stored once','<span class="mono">EN-F500A251</span> · 7 stored versions · linked to Incident Map case <span class="mono">IM-BE38FF</span>'],
+['Where it appears','Enforcement &amp; litigation database · the Netherlands country page · search'],
+['What you can do with it','Cite it (record, version, date accessed) · download it · ask for a correction']];
+const ST=[['Collected','Once a month, every listed public source is read.',['Program'],'A source that cannot be reached is flagged; nothing is guessed.'],
+['Quote matched','The quoted words are found in the source text itself.',['Program'],'No match, no publication: the record stays in review.'],
+['Date checked','The date in the record is checked against the source, with what the date is.',['Program','Second AI pass (first release)'],'An unclear date is recorded as unclear.'],
+['Evidence class','The record says what kind of evidence stands behind it.',['Written rule'],'A class is never raised without a source that supports it.'],
+['Review gate','Changes are approved by a person before they are published.',['Person'],'What fails stays in review and is not shown.'],
+['One record','Stored once in the Knowledge Engine. Every change is kept as a dated version.',['Program'],'Nothing is recorded twice; other pages link to the one record.'],
+['Four arms','The same record serves Databases, Observatories, Research & Analysis and News & Publications.',['Program'],'Observatories link to records; they never store them again.'],
+['Yours to use','Search it, download it, cite it.',['You'],'Found an error? It goes back to checking.']];
+const ms=q('#msteps');ms.innerHTML=ST.map((s,i)=>`<li><button type="button" data-i="${i+1}"><b>${s[0]}</b><span class="d">${s[1]}</span><span class="by">${s[2].map(b=>`<span class="tag">${b}</span>`).join('')}</span><span class="fail">${s[3]}</span></button></li>`).join('');
+const art=q('#artifact'),fn=q('#fn');
+const sync=()=>{const i=parseInt(fn.textContent)||1;art.innerHTML=`<p class="k">On the real record · ${ART[i-1][0]}</p><p>${ART[i-1][1]}</p>`;qa('button',ms).forEach(b=>b.dataset.i==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};
+new MutationObserver(sync).observe(fn,{childList:true,characterData:true,subtree:true});sync();
+ms.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=q('#fr');r.value=b.dataset.i;r.dispatchEvent(new Event('input'));q('#assay').scrollIntoView({behavior:DS.rm.matches?'auto':'smooth',block:'start'})});
+window.__step=i=>{const r=q('#fr');r.value=i;r.dispatchEvent(new Event('input'))};
+})();
+</script>
+</body></html>

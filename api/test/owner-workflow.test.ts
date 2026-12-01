@@ -17,6 +17,7 @@ import { addHold } from '../src/modules/publishing/holds.js';
 import { pendingMonthlyApproval } from '../src/modules/publishing/monthly-gate.js';
 import { approvalsOf } from '../src/jobs/monthly-update-approve.js';
 import { driveMonthlyUpdate, getRun, stepsOf, type MuDeps } from '../src/jobs/monthly-update.js';
+import { withJobStamp } from '../src/modules/jobs/context.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 async function person(ctx: Ctx, role: string, name = `Test ${role}`) {
@@ -84,13 +85,12 @@ describe('an update of one database, on demand', () => {
     expect(run.report.text.join(' ')).toMatch(/started for .* only/);
     expect((await approvalsOf(ctx.db, id)).map((a) => a.dataset)).toEqual(['enforcement']);
     expect((await owner.call('POST', `/monthly-update/runs/${id}/approvals/impact-assessments`, { decision: 'approve' })).body.error).toBe('not_in_run');
-    // the run's window holds an enforcement record, not an impact assessment created in the same minutes
-    const e = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-run-e', fields: FIELDS, sources: SOURCES }, SYSTEM);
+    // the run holds the enforcement record its job created (run stamp, migration 358), not an impact assessment a
+    // person created in the same minutes
+    const e = await withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: id } }, () => createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-run-e', fields: FIELDS, sources: SOURCES }, SYSTEM));
     const ia = await createRecord(ctx.db, IMPACT_ASSESSMENTS, { key: 'test:ow-run-ia', fields: { title: 'Sample impact assessment (test)', country: 'NL' }, sources: [] }, SYSTEM);
-    await ctx.db.query(`UPDATE obs_records SET created_at = $2::timestamptz + interval '1 second' WHERE id = ANY($1::text[])`, [[e.id, ia.id], run.requested_at]);
-    const at = (await ctx.db.query<{ c: string }>(`SELECT created_at AS c FROM obs_records WHERE id = $1`, [e.id])).rows[0]!.c;
-    expect(await pendingMonthlyApproval(ctx.db, 'enforcement', at, e.id)).toBe(id);
-    expect(await pendingMonthlyApproval(ctx.db, 'impact-assessments', at, ia.id)).toBeNull();
+    expect(await pendingMonthlyApproval(ctx.db, 'enforcement', e.id)).toBe(id);
+    expect(await pendingMonthlyApproval(ctx.db, 'impact-assessments', ia.id)).toBeNull();
     // the update tab of another database does not list it
     expect((await owner.call('GET', '/workspaces/incident-map/monthly')).body.runs.map((r: any) => r.id)).not.toContain(id);
     const listed = (await owner.call('GET', '/workspaces/enforcement/monthly')).body.runs[0];
@@ -104,8 +104,9 @@ describe('Approvals, and Rejected & withdrawn, per database', () => {
     const ctx = await setup();
     const owner = await person(ctx, 'super_admin', 'Test Owner'), editor = await person(ctx, 'editor', 'Test Editor'), reviewer = await person(ctx, 'reviewer');
     const run = (await ctx.db.query<{ id: number }>(`INSERT INTO mu_runs (status, requested_by, requested_at, started_at, ai_paused) VALUES ('running','Test Owner', now() - interval '1 minute', now(), true) RETURNING id::int AS id`)).rows[0]!.id;
-    const u1 = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-u1', fields: { ...FIELDS, title: 'Update item one (sample)' }, sources: SOURCES }, SYSTEM);
-    const u2 = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-u2', fields: { ...FIELDS, title: 'Update item two (sample)' }, sources: SOURCES }, SYSTEM);
+    const inRun = <T>(fn: () => Promise<T>) => withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: run } }, fn);
+    const u1 = await inRun(() => createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-u1', fields: { ...FIELDS, title: 'Update item one (sample)' }, sources: SOURCES }, SYSTEM));
+    const u2 = await inRun(() => createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-u2', fields: { ...FIELDS, title: 'Update item two (sample)' }, sources: SOURCES }, SYSTEM));
     await ctx.db.query(`UPDATE mu_runs SET status = 'completed', finished_at = now() WHERE id = $1`, [run]);
     const rv = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ow-rv', fields: { ...FIELDS, title: 'Record sent to review by hand (sample)' }, sources: SOURCES }, SYSTEM);
     await submitRecord(ctx.db, ENFORCEMENT, rv.id, { name: 'Test Editor', kind: 'person', staffId: editor.id });
@@ -182,7 +183,7 @@ describe('Home "Today", the platform map and the Research Assistant panel', () =
     expect(adv.body.monthly).toBeNull();
     const p = await owner.call('GET', '/dashboard/platform');
     expect(p.status).toBe(200);
-    for (const f of ['Bias Registry', 'AI Policy News', 'aipolicy Monthly', 'Research library', 'Public API', 'Corrections', 'Data requests', 'Reader accounts', 'aipolicy app', 'Downloads'])
+    for (const f of ['Bias Registry', 'aipolicy News', 'aipolicy Monthly', 'Research library', 'Public API', 'Corrections', 'Data requests', 'Reader accounts', 'aipolicy app', 'Downloads'])
       expect(p.body.features.some((x: any) => x.feature.includes(f)), f).toBe(true);
     expect(p.body.features.every((x: any) => x.admin.length || x.how === 'outside')).toBe(true);
 

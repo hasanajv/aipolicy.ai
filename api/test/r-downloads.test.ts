@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { setup, staffCaller, ticketFor, validReport } from './helpers.js';
+import { setup, staffCaller, ticketFor, validReport, codeReports } from './helpers.js';
 import { checkLoadR, parse, parseCsv, tokens } from './r-check.js';
 import { DOWNLOADS } from '../src/account/downloads.js';
 import { unzipStore } from '../src/core/zip.js';
@@ -167,10 +167,11 @@ async function reader(ctx: Ctx) {
 }
 
 describe('Download for R on every public dataset', () => {
-  it('has an R package for every dataset, each behind the reader gate, recorded as format "r"', async () => {
-    expect(R_PATHS).toEqual(['/v1/accountability/export.r.zip', '/v1/ai-models/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
+  it('has an R package for every dataset, each open without an account, recorded as format "r" for a signed-in reader', async () => {
+    // At least these (observatory datasets added on the scaffold since bring their own, derived from OBSERVATORY_DEFS).
+    expect(R_PATHS).toEqual(expect.arrayContaining(['/v1/accountability/export.r.zip', '/v1/ai-models/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
       '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip', '/v1/impact-assessments/export.r.zip', '/v1/incidents/export.r.zip',
-      '/v1/intel/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/research-publications/export.r.zip', '/v1/standards-implementation/export.r.zip']);   // + the observatories' record datasets (aipolicy 2.0)
+      '/v1/intel/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/research-publications/export.r.zip', '/v1/standards-implementation/export.r.zip']));   // + the observatories' record datasets (aipolicy 2.0)
     // CSV, JSON and Excel exist for every dataset too.
     const formats: Record<string, Set<string>> = {};
     for (const s of Object.values(DOWNLOADS)) {
@@ -178,13 +179,13 @@ describe('Download for R on every public dataset', () => {
       for (const f of fs_) (formats[s.database] ??= new Set()).add(f);
     }
     for (const [db, f] of Object.entries(formats)) expect([...f].sort(), db).toEqual(['csv', 'json', 'r', 'xlsx']);
-    expect(Object.keys(formats).sort()).toEqual(['accountability', 'ai-models', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'research-publications', 'standards-implementation']);
+    expect(Object.keys(formats)).toEqual(expect.arrayContaining(['accountability', 'ai-models', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'research-publications', 'standards-implementation']));
 
     const ctx = await setup();
     for (const p of R_PATHS) {
       const anon = await ctx.callAnon('GET', p);
-      expect(anon.status, p).toBe(401);
-      expect(anon.headers.get('content-disposition')).toBeNull();
+      expect([200, 404], p).toContain(anon.status);   // open without an account (owner, 1 Dec 2026)
+      expect(await anon.text(), p).not.toContain('sign_in_required');
     }
     const auth = await reader(ctx);
     const seen: string[] = [];
@@ -293,7 +294,7 @@ describe('Download for R on every public dataset', () => {
     const j = await ctx.call('GET', '/v1/intel/institutions/export.json?country=DE');
     expect(j.status).toBe(200);
     expect(await j.json()).toMatchObject({ dataset: 'law-and-standards', table: 'institutions', filters: { country: 'DE' }, total: 0, institutions: [] });
-    expect((await ctx.callAnon('GET', '/v1/intel/institutions/export.json')).status).toBe(401);
+    expect((await ctx.callAnon('GET', '/v1/intel/institutions/export.json')).status).toBe(200);   // open without an account
   });
 
   it('Bias Registry: only the published aggregate tables, only above the threshold, in all four formats', async () => {
@@ -301,6 +302,8 @@ describe('Download for R on every public dataset', () => {
     for (const f of ['csv', 'json', 'xlsx', 'r.zip']) expect((await ctx.call('GET', `/v1/registry/aggregates.${f}`)).status, f).toBe(404);
     expect((await ctx.call('POST', '/v2/reports', validReport())).status).toBeLessThan(300);
     await ctx.db.query(`UPDATE reports SET consent_publish = true`);
+    for (const f of ['csv', 'json']) expect((await ctx.call('GET', `/v1/registry/aggregates.${f}`)).status, `${f} before a reviewer coded the report`).toBe(404);
+    await codeReports(ctx.db);   // only reports a reviewer has coded are counted (migration 371)
     const stats = await (await ctx.call('GET', '/v1/registry/stats')).json() as any;
     expect(stats.live).toBe(true);
     const j = await (await ctx.call('GET', '/v1/registry/aggregates.json')).json() as any;

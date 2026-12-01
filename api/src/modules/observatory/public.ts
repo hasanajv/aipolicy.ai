@@ -45,6 +45,10 @@ export function invalidQuery(d: ObservatoryDef, q: Query): string | null {
   for (const k of ['year_from', 'year_to']) if (q[k] && !/^\d{4}$/.test(q[k]!)) return k;
   if (q.country && !q.country.split(',').every((x) => /^[A-Za-z]{2,3}$/.test(x.trim()))) return 'country';
   if (q.sort && !sortsOf(d)[q.sort.replace(/^-/, '')]) return 'sort';
+  for (const f of d.queryFilters ?? []) {
+    const vals = (q[f.name] ?? '').split(f.list ? ',' : '\u0000').map((x) => x.trim()).filter(Boolean);
+    if (vals.length > 30 || vals.some((v) => v.length > 200 || !f.pattern.test(v))) return f.name;
+  }
   return null;
 }
 export function sortsOf(d: ObservatoryDef): Record<string, string> {
@@ -67,6 +71,11 @@ export function buildWhere(d: ObservatoryDef, q: Query, skip?: string, v?: Visib
   }
   if (datePublic(d) && q.year_from && /^\d{4}$/.test(q.year_from)) where.push(`o.year >= ${p(Number(q.year_from))}`);
   if (datePublic(d) && q.year_to && /^\d{4}$/.test(q.year_to)) where.push(`o.year <= ${p(Number(q.year_to))}`);
+  for (const f of d.queryFilters ?? []) {
+    if (skip === f.name) continue;
+    const vals = (q[f.name] ?? '').split(f.list ? ',' : '\u0000').map((x) => x.trim()).filter((x) => x && x.length <= 200 && f.pattern.test(x)).slice(0, 30);
+    if (vals.length) where.push(`(${vals.map((x) => f.sql(p(x))).join(' OR ')})`);
+  }
   return { where: where.join(' AND '), params };
 }
 const FROM = (d: ObservatoryDef) => `obs_records o JOIN ${d.recordType} x ON x.id = o.id`;
@@ -103,6 +112,65 @@ export async function listPublic(db: Db, d: ObservatoryDef, q: Query) {
     .map((r) => ({ code: r.code, label: countryName(r.code) ?? r.code, n: r.n }));
   if (datePublic(d)) facets.year = (await db.query<any>(`SELECT o.year::text AS code, count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where} AND o.year IS NOT NULL GROUP BY 1 ORDER BY 1`, b.params)).rows.map((r) => ({ ...r, label: r.code }));
   return { total, page, pageSize, pages: Math.ceil(total / pageSize), items: rows.map((r) => listItem(d, r, v)), facets };
+}
+
+/**
+ * Aggregates for the database page's charts (GET /stats, Dec 2026): counts of PUBLISHED records only, with the same
+ * filters as /records (so the charts and the list always agree). Counts, never a score or a ranking:
+ *   * total, distinct jurisdictions (main or other: the country filter's rule; countries_main = main only), the span of
+ *     the public main date (when the date is public at all);
+ *   * per facet field (enum, shown by the completeness rule): every vocabulary value in its fixed order with its count;
+ *   * by_year: per year of the public main date, the count and the split by every facet field (no year when the
+ *     dataset's main date is a date of our own work — it is never counted by year, see datePublic);
+ *   * by_country: per country, the count and the split by every facet field;
+ *   * amounts (a number field with a currency field beside it, e.g. sanction_amount / sanction_currency): per year and
+ *     currency the number of records and the sum, currencies never converted or added together;
+ *   * cells: the grouped counts behind all of the above, so the page can cross two fields without another request.
+ */
+export async function statsPublic(db: Db, d: ObservatoryDef, q: Query) {
+  const v = await visibilityOf(db, d);
+  const b = buildWhere(d, q, undefined, v);
+  const ff = facetFields(d, v);
+  const dated = datePublic(d);
+  const cols = [`o.country AS country`, ...(dated ? [`o.year AS year`] : []), ...ff.map((f, i) => `${col(f)} AS f${i}`)];
+  const rows = (await db.query<any>(`SELECT ${cols.join(', ')}, count(*)::int AS n FROM ${FROM(d)} WHERE ${b.where} GROUP BY ${cols.map((_, i) => i + 1).join(', ')}`, b.params)).rows;
+  const span = dated ? (await db.query<any>(`SELECT min(o.date_key)::text AS lo, max(o.date_key)::text AS hi, count(*) FILTER (WHERE o.date_key IS NULL)::int AS undated FROM ${FROM(d)} WHERE ${b.where}`, b.params)).rows[0] : null;
+  const split = () => Object.fromEntries(ff.map((f) => [f.name, {} as Record<string, number>]));
+  const add = (o: Record<string, Record<string, number>>, r: any) => ff.forEach((f, i) => { const k = r[`f${i}`] ?? 'not_recorded'; o[f.name]![k] = (o[f.name]![k] ?? 0) + r.n; });
+  const years = new Map<number, { year: number; n: number; by: Record<string, Record<string, number>> }>();
+  const countries = new Map<string, { code: string; label: string; n: number; by: Record<string, Record<string, number>> }>();
+  const facetsOut: Record<string, Record<string, number>> = split();
+  let total = 0;
+  for (const r of rows) {
+    total += r.n; add(facetsOut, r);
+    if (dated && r.year != null) { const y = years.get(r.year) ?? years.set(r.year, { year: Number(r.year), n: 0, by: split() }).get(r.year)!; y.n += r.n; add(y.by, r); }
+    if (r.country) { const c = countries.get(r.country) ?? countries.set(r.country, { code: r.country, label: countryName(r.country) ?? r.country, n: 0, by: split() }).get(r.country)!; c.n += r.n; add(c.by, r); }
+  }
+  // Amounts: a public number field paired with a public currency field (the only pairing today: Enforcement's sanction).
+  const shown = shownFields(d, v);
+  const cur = shown.find((f) => f.kind === 'currency' && f.table === 'specific');
+  const amt = cur ? shown.find((f) => f.kind === 'number' && f.table === 'specific' && f.name.replace(/_amount$/, '') === cur.name.replace(/_currency$/, '')) : undefined;
+  const amounts = cur && amt ? (await db.query<any>(`SELECT ${dated ? 'o.year' : 'NULL::int'} AS year, x."${cur.name}" AS currency, count(*)::int AS n, sum(x."${amt.name}")::float8 AS sum, max(x."${amt.name}")::float8 AS max
+      FROM ${FROM(d)} WHERE ${b.where} AND x."${amt.name}" IS NOT NULL AND x."${cur.name}" IS NOT NULL GROUP BY 1, 2 ORDER BY 2, 1`, b.params)).rows
+    .map((r) => ({ year: r.year == null ? null : Number(r.year), currency: r.currency, n: r.n, sum: Number(r.sum), max: Number(r.max) })) : null;
+  // ONE RULE for "jurisdictions" (methodology audit C1, 1 Dec 2026): a record counts for its main jurisdiction AND for every
+  // other jurisdiction it names — the rule the country filter (buildWhere), Compare and Trends use. So every jurisdiction
+  // counted here returns at least one record when chosen in the filter. `countries_main` is the number of distinct main
+  // jurisdictions (what the map and by_country show: they place each record once, under its main jurisdiction).
+  const named = (await db.query<{ n: number }>(`SELECT count(DISTINCT c)::int AS n FROM (SELECT unnest(array_remove(ARRAY[o.country], NULL) || coalesce(o.other_countries, '{}')) AS c
+      FROM ${FROM(d)} WHERE ${b.where}) z WHERE c IS NOT NULL`, b.params)).rows[0]!.n;
+  return {
+    dataset: d.dataset, total, countries: named, countries_main: countries.size,
+    countries_rule: 'A record counts for its main jurisdiction and for every other jurisdiction it names (the rule of the country filter).',
+    date: dated ? { from: span?.lo ?? null, to: span?.hi ?? null, undated: span?.undated ?? 0 } : null,
+    fields: ff.map((f) => ({ name: f.name, label: f.label, values: Object.keys(f.vocab!).map((code) => ({ code, label: f.vocab![code]!.label, n: facetsOut[f.name]![code] ?? 0 })),
+      not_recorded: facetsOut[f.name]!.not_recorded ?? 0 })),
+    by_year: [...years.values()].sort((a, b) => a.year - b.year),
+    by_country: [...countries.values()].sort((a, b) => b.n - a.n || a.code.localeCompare(b.code)),
+    amounts: amounts ? { field: amt!.name, currency_field: cur!.name, label: amt!.label, items: amounts } : null,
+    // The grouped counts themselves (country, year, every facet field): any cross-tabulation the page draws is a sum of these.
+    cells: rows.map((r) => ({ country: r.country ?? null, ...(dated ? { year: r.year == null ? null : Number(r.year) } : {}), ...Object.fromEntries(ff.map((f, i) => [f.name, r[`f${i}`] ?? null])), n: r.n })),
+  };
 }
 
 /** One record exactly as the public gets it; null unless it is published (`preview`: the admin's "preview as public" only). */

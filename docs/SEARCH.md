@@ -141,8 +141,12 @@ So the **ten databases** are covered through the same public filters as the comm
 nine of them, because the **Bias Registry is never a source** (no Registry table is read; test with a unique word in a
 report). The observatory scaffold's adapter now also requires the dataset to be listed publicly (`ds_datasets.public`, as
 `ke_public_records` and `GET /v1/datasets` do); before, a dataset not yet listed was indexed once it was no longer
-"planned". The AI-models and research-publications datasets (another engineer's migrations 290–292) are registered but
-not listed publicly yet (owner approval of their wording), so none of their records is in the index until then. The six
+"planned". The AI-models dataset (another engineer's migrations 290–292) is registered but not listed publicly yet
+(owner approval of its wording), so none of its records is in the index until then. **Research Publications**
+(migration 365, methodology audit D4 of 1 Dec 2026) is the one exception: it stays out of the Databases index
+(`ds_datasets.public = false`; it is shown through the AI Research observatory's paper tracker and its own page), but
+its published records are in the index — the adapter admits `d.public OR d.id = 'research-publications'`. A hit opens
+`/research-publications/?q=<id>`. The adapter's status test is now "neither planned nor retired". The six
 intelligence observatories are lenses without records of their own (docs/OBSERVATORIES.md) and are not a source.
 
 **Graph entities** (282): canonical entities that are not merged or rejected and are the end of at least one public

@@ -1,0 +1,1537 @@
+{
+  "name": "observatory-frontier-ai",
+  "title": "Frontier AI & Model Intelligence Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-frontier-ai.md",
+  "stage": "active",
+  "tagline": "DRAFT — Which models are released, by whom, with what they are stated to do — and the compute behind them.",
+  "catalogue_id": "frontier-ai-observatory",
+  "datasets": [
+    "ai-models",
+    "observatory-developments"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Frontier AI & Model Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/frontier-ai/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "models",
+      "label": "Model tracker",
+      "description": "DRAFT — AI models as their developers announce and publish them: developer, date, open or closed weights, modalities, licence, and the capabilities and benchmark results the developer states. Never ranked.",
+      "dataset": "ai-models",
+      "table": "aim_models",
+      "view": "table",
+      "scopeText": "Every AI Models record: models announced in the developers' official newsrooms or published in their official Hugging Face organisations.",
+      "title": "coalesce(t.model_name, o.title)",
+      "date": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+      "dateBasis": "CASE WHEN t.announced_on IS NOT NULL THEN coalesce(t.announced_basis, 'announcement') WHEN (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1) IS NOT NULL THEN 'first_source' END",
+      "columns": [
+        "model",
+        "developer",
+        "date",
+        "weights",
+        "licence"
+      ],
+      "filters": [
+        {
+          "field": "developer",
+          "kind": "values"
+        },
+        {
+          "field": "weights",
+          "kind": "enum"
+        },
+        {
+          "field": "modalities",
+          "kind": "enum_list"
+        }
+      ],
+      "search": [
+        "coalesce(t.model_name, o.title)",
+        "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+        "t.licence_stated"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "dir": "desc"
+        },
+        "developer": {
+          "label": "Developer (A–Z)",
+          "sql": "lower(CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END)",
+          "dir": "asc"
+        },
+        "model": {
+          "label": "Model (A–Z)",
+          "sql": "lower(coalesce(t.model_name, o.title))",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Capabilities and benchmark results are shown as the developer states them, with the source; aipolicy does not test models.",
+        "DRAFT — Never ranked: the order is by date, developer or name. Results measured under different settings are not comparable."
+      ],
+      "feed": {
+        "kind": "model_release",
+        "label": "Model release",
+        "quote": "first_source_title"
+      },
+      "compare": {
+        "max": 4,
+        "fields": [
+          "developer",
+          "date",
+          "weights",
+          "modalities",
+          "licence",
+          "parameters",
+          "capabilities",
+          "benchmarks",
+          "benchmarks_by",
+          "model_card"
+        ],
+        "note": "DRAFT — Side by side as each developer states it. The table does not say which model is better: results under different settings are not comparable."
+      },
+      "inclusion": [
+        "DRAFT — A significant release: a new model, or a new version number, announced by its developer on its own newsroom, blog, release notes or model card, or published in its official Hugging Face organisation (a written list of accounts).",
+        "DRAFT — Not separate releases: fine-tunes and derivatives of another developer's or the developer's own earlier model (as the card or post says); size or format variants of a release already tracked; weights re-published for a model released before the window; availability, price or API changes; dated checkpoints, quantisations, adapters, drafts, rerankers and embedding models.",
+        "DRAFT — A preview or experimental version counts only as the first announcement of a new version with no later release of that version tracked (one entry, earliest date). A variant (Vision, Reasoning, Translate, Omni, Flash …) counts only when announced as a distinct new model in its own launch post.",
+        "DRAFT — The date is the developer's first public announcement; the creation date of the official repository is used only when no dated announcement exists, and is marked \"repository created\".",
+        "DRAFT — A newsroom post qualifies only when its title names a model family of the written list; a person decides and rejects anything else."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "int-huggingface-hub-models",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "meta-ai",
+          "microsoft-ai",
+          "mistral",
+          "qwen",
+          "deepseek",
+          "xai",
+          "cohere",
+          "aleph-alpha",
+          "nvidia",
+          "apple-ml",
+          "ibm",
+          "aws-ml"
+        ],
+        "load": {
+          "items": "about 10–25 candidates a month after the significant-release rule",
+          "minutes": 60
+        },
+        "onBreak": "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (review list) and Approvals"
+      },
+      "fields": [
+        {
+          "name": "model",
+          "title": "Model",
+          "kind": "text",
+          "sql": "coalesce(t.model_name, o.title)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "developer",
+          "title": "Developer",
+          "kind": "text",
+          "sql": "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "note": "The developer's first public announcement; where none could be found, the creation date of its official repository, marked \"repository created\".",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "weights",
+          "title": "Weights",
+          "kind": "enum",
+          "sql": "t.weights_access",
+          "note": null,
+          "codebook": "`ai-models`.`weights_access`",
+          "values": [
+            {
+              "code": "open_weights",
+              "label": "Open weights",
+              "definition": "The developer publishes the model weights for download (under the licence it states; access may require accepting the licence)."
+            },
+            {
+              "code": "closed_weights",
+              "label": "Closed weights",
+              "definition": "The developer states that the model is available only through its products or API; the weights are not published."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": "The sources consulted do not state whether the weights are published."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "modalities",
+          "title": "Modalities",
+          "kind": "enum_list",
+          "sql": "t.modalities",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "text",
+              "label": "Text",
+              "definition": null
+            },
+            {
+              "code": "code",
+              "label": "Code",
+              "definition": null
+            },
+            {
+              "code": "image",
+              "label": "Images",
+              "definition": null
+            },
+            {
+              "code": "audio",
+              "label": "Audio",
+              "definition": null
+            },
+            {
+              "code": "speech",
+              "label": "Speech",
+              "definition": null
+            },
+            {
+              "code": "video",
+              "label": "Video",
+              "definition": null
+            },
+            {
+              "code": "3d",
+              "label": "3D",
+              "definition": null
+            },
+            {
+              "code": "robotics_action",
+              "label": "Robot actions",
+              "definition": null
+            },
+            {
+              "code": "embedding",
+              "label": "Embeddings",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence",
+          "kind": "text",
+          "sql": "t.licence_stated",
+          "note": "As the developer names it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "parameters",
+          "title": "Parameters",
+          "kind": "text",
+          "sql": "t.parameters_stated",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "capabilities",
+          "title": "Stated capabilities",
+          "kind": "text",
+          "sql": "t.capabilities_stated",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "benchmarks",
+          "title": "Benchmark results",
+          "kind": "list",
+          "sql": "t.benchmark_results",
+          "note": "Benchmark — setting — result, exactly as stated; results under different settings are not comparable. Never combined into a score or ranked.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "benchmarks_by",
+          "title": "Results stated by",
+          "kind": "enum",
+          "sql": "t.benchmarks_stated_by",
+          "note": null,
+          "codebook": "`ai-models`.`benchmarks_stated_by`",
+          "values": [
+            {
+              "code": "developer",
+              "label": "Stated by the developer",
+              "definition": "The developer reports the result itself (model card, technical report, announcement). Not independently verified."
+            },
+            {
+              "code": "third_party",
+              "label": "Stated by a third party",
+              "definition": "An evaluator other than the developer reports the result; independence only as that source states it."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "model_card",
+          "title": "Model card",
+          "kind": "url",
+          "sql": "t.model_card_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "(SELECT x.url FROM obs_sources x WHERE x.record_id = o.id ORDER BY (x.role = 'establishes_status') DESC, x.position LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_title",
+          "title": "Source title",
+          "kind": "text",
+          "sql": "(SELECT x.title FROM obs_sources x WHERE x.record_id = o.id AND coalesce(x.source_type, '') <> 'model_repository' ORDER BY x.position LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the developer's words",
+          "kind": "text",
+          "sql": "(SELECT coalesce(x.quote, x.title) FROM obs_sources x WHERE x.record_id = o.id AND (x.quote IS NOT NULL OR coalesce(x.source_type, '') <> 'model_repository') ORDER BY x.position LIMIT 1)",
+          "note": "Quoted from the developer's own page or model card, word for word.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "disclosures",
+      "label": "Model disclosure",
+      "description": "DRAFT — For each major model release, what its developer published and where: a model or system card, the training compute, safety evaluation results, external or government testing, the safety framework it refers to, the licence and the legal regimes it names. Facts with their sources — no score, no ranking.",
+      "dataset": "ai-models",
+      "table": "aim_models",
+      "view": "table",
+      "scope": "t.disclosure_checked_on IS NOT NULL",
+      "scopeText": "AI Models items whose disclosure a person (or the verified backfill) has checked in the developer's own materials.",
+      "title": "coalesce(t.model_name, o.title)",
+      "date": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+      "columns": [
+        "model",
+        "developer",
+        "card",
+        "compute",
+        "evals",
+        "external",
+        "framework",
+        "licence",
+        "legal"
+      ],
+      "filters": [
+        {
+          "field": "developer",
+          "kind": "values"
+        },
+        {
+          "field": "disclosed",
+          "kind": "enum_list"
+        }
+      ],
+      "search": [
+        "coalesce(t.model_name, o.title)",
+        "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Released (newest first)",
+          "sql": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "dir": "desc"
+        },
+        "developer": {
+          "label": "Developer (A–Z)",
+          "sql": "lower(CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END)",
+          "dir": "asc"
+        },
+        "model": {
+          "label": "Model (A–Z)",
+          "sql": "lower(coalesce(t.model_name, o.title))",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Facts, each with its source and the developer's own words. No score, no ranking and no total: publishing an item says nothing about its quality.",
+        "DRAFT — \"Not found\" means not found in the developer's published materials we checked, as of the date shown; the materials read are listed in each row's details."
+      ],
+      "inclusion": [
+        "DRAFT — Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer's official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "the model tracker's sources (each new model candidate carries the disclosure checklist)",
+          "the developers' model cards, system cards and safety reports"
+        ],
+        "load": {
+          "items": "about 5–15 frontier releases a month",
+          "minutes": 120
+        },
+        "onBreak": "Nothing is collected for this tracker by itself: a model approved without the check simply does not appear here. The admin lists approved models whose disclosure is not yet checked (checklist item \"Disclosure items checked\").",
+        "maintainer": "Frontier AI reviewer — admin: AI Models record › Disclosure fields, filled while approving the model"
+      },
+      "fields": [
+        {
+          "name": "model",
+          "title": "Model",
+          "kind": "text",
+          "sql": "coalesce(t.model_name, o.title)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "card_url"
+        },
+        {
+          "name": "developer",
+          "title": "Developer",
+          "kind": "text",
+          "sql": "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Released",
+          "kind": "date",
+          "sql": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "card",
+          "title": "Model or system card",
+          "kind": "enum",
+          "sql": "CASE WHEN t.model_card_url IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "card_url",
+          "title": "Model or system card (link)",
+          "kind": "url",
+          "sql": "t.model_card_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "compute",
+          "title": "Training compute",
+          "kind": "enum",
+          "sql": "CASE WHEN t.compute_stated IS NOT NULL AND t.compute_detail = 'hardware_only' THEN 'partial' WHEN t.compute_stated IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "compute_text",
+          "title": "Training compute (as stated)",
+          "kind": "text",
+          "sql": "t.compute_stated",
+          "note": "The developer's words, quoted.",
+          "codebook": null,
+          "values": null,
+          "link": "compute_url"
+        },
+        {
+          "name": "compute_url",
+          "title": "Source of the training compute",
+          "kind": "url",
+          "sql": "t.compute_source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evals",
+          "title": "Safety evaluation results",
+          "kind": "enum",
+          "sql": "CASE WHEN t.evals_stated IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "eval_domains",
+          "title": "Evaluation domains (as stated)",
+          "kind": "enum_list",
+          "sql": "t.evals_domains",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "bio",
+              "label": "Biology and chemistry",
+              "definition": null
+            },
+            {
+              "code": "cyber",
+              "label": "Cybersecurity",
+              "definition": null
+            },
+            {
+              "code": "autonomy",
+              "label": "Autonomy and self-improvement",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "evals_text",
+          "title": "Safety evaluation results (as stated)",
+          "kind": "text",
+          "sql": "t.evals_stated",
+          "note": "The developer's words, quoted; results as the developer reports them, not independently verified.",
+          "codebook": null,
+          "values": null,
+          "link": "evals_url"
+        },
+        {
+          "name": "evals_url",
+          "title": "Source of the evaluation results",
+          "kind": "url",
+          "sql": "t.evals_source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "external",
+          "title": "External or government testing",
+          "kind": "enum",
+          "sql": "CASE WHEN t.external_testing_stated IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "external_text",
+          "title": "External or government testing (as stated)",
+          "kind": "text",
+          "sql": "t.external_testing_stated",
+          "note": "As the developer states it.",
+          "codebook": null,
+          "values": null,
+          "link": "external_url"
+        },
+        {
+          "name": "external_url",
+          "title": "Source of the external testing",
+          "kind": "url",
+          "sql": "t.external_testing_source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "framework",
+          "title": "Safety framework referenced",
+          "kind": "enum",
+          "sql": "CASE WHEN t.framework_stated IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "framework_text",
+          "title": "Safety framework (as stated)",
+          "kind": "text",
+          "sql": "t.framework_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "framework_url"
+        },
+        {
+          "name": "framework_url",
+          "title": "Source of the framework reference",
+          "kind": "url",
+          "sql": "t.framework_source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence",
+          "kind": "text",
+          "sql": "t.licence_stated",
+          "note": "As the developer names it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "legal",
+          "title": "Legal regimes named",
+          "kind": "enum",
+          "sql": "CASE WHEN t.legal_regimes_stated IS NOT NULL THEN 'stated' WHEN t.disclosure_checked_on IS NOT NULL THEN 'not_found' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "stated",
+              "label": "Published",
+              "definition": "Found in the developer's published materials, with the source's words."
+            },
+            {
+              "code": "partial",
+              "label": "Partly stated",
+              "definition": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
+            },
+            {
+              "code": "not_found",
+              "label": "Not found",
+              "definition": "Not found in the developer's published materials we checked, as of the date of the check (the materials are listed)."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "legal_text",
+          "title": "Legal regimes (as stated)",
+          "kind": "text",
+          "sql": "t.legal_regimes_stated",
+          "note": "As the developer states it; not a legal assessment by aipolicy.",
+          "codebook": null,
+          "values": null,
+          "link": "legal_url"
+        },
+        {
+          "name": "legal_url",
+          "title": "Source of the legal regimes",
+          "kind": "url",
+          "sql": "t.legal_regimes_source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "checked",
+          "title": "Checked on",
+          "kind": "date",
+          "sql": "t.disclosure_checked_on",
+          "note": "\"Not found\" means not found in the developer's published materials we checked, as of this date.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "materials",
+          "title": "Materials checked",
+          "kind": "list",
+          "sql": "t.disclosure_materials",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "unread",
+          "title": "Linked but not read",
+          "kind": "list",
+          "sql": "t.disclosure_unread",
+          "note": "For example a PDF larger than the collector's size limit: an item may be stated there.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "disclosed",
+          "title": "Items published",
+          "kind": "enum_list",
+          "sql": "array_remove(ARRAY[CASE WHEN t.model_card_url IS NOT NULL THEN 'model_card' END, CASE WHEN t.compute_stated IS NOT NULL AND coalesce(t.compute_detail, 'training_compute') = 'training_compute' THEN 'training_compute' END,\n  CASE WHEN t.evals_stated IS NOT NULL THEN 'safety_evaluations' END, CASE WHEN t.external_testing_stated IS NOT NULL THEN 'external_testing' END,\n  CASE WHEN t.framework_stated IS NOT NULL THEN 'safety_framework' END, CASE WHEN t.legal_regimes_stated IS NOT NULL THEN 'legal_regimes' END]::text[], NULL)",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "model_card",
+              "label": "Model or system card",
+              "definition": "The developer published a model card, system card or safety report for the model (link)."
+            },
+            {
+              "code": "training_compute",
+              "label": "Training compute",
+              "definition": "The developer states the compute used to train the model (as stated, e.g. in FLOP or GPU-hours)."
+            },
+            {
+              "code": "safety_evaluations",
+              "label": "Safety evaluation results",
+              "definition": "The developer publishes results of safety or dangerous-capability evaluations (biology, cybersecurity, autonomy …), as stated."
+            },
+            {
+              "code": "external_testing",
+              "label": "External or government testing",
+              "definition": "The developer states that external evaluators or a government body tested the model before deployment."
+            },
+            {
+              "code": "safety_framework",
+              "label": "Safety framework referenced",
+              "definition": "The developer refers to its own safety framework (e.g. a responsible scaling policy or preparedness framework) for this model."
+            },
+            {
+              "code": "legal_regimes",
+              "label": "Legal regimes named",
+              "definition": "The developer names the legal regimes it says apply (e.g. the EU AI Act, its Code of Practice), as stated."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "(SELECT x.url FROM obs_sources x WHERE x.record_id = o.id ORDER BY (x.role = 'establishes_status') DESC, x.position LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "compute",
+      "label": "Compute & infrastructure",
+      "description": "DRAFT — Announcements about chips, accelerators, data centres, supercomputers and compute capacity, from the companies' own newsrooms, each with the announcement's own words.",
+      "dataset": "observatory-developments",
+      "table": "obd_developments",
+      "view": "table",
+      "scope": "t.observatory = 'frontier-ai' AND t.kind = 'compute_infrastructure'",
+      "scopeText": "Developments of the Frontier AI observatory of the kind \"compute & infrastructure\".",
+      "title": "o.title",
+      "date": "t.event_date",
+      "columns": [
+        "quote",
+        "actor",
+        "date",
+        "evidence_status"
+      ],
+      "filters": [
+        {
+          "field": "actor",
+          "kind": "values"
+        },
+        {
+          "field": "evidence_status",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.source_quote",
+        "array_to_string(ARRAY(SELECT CASE a WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE a END FROM unnest(t.actors) a), ' ')",
+        "o.title"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "t.event_date",
+          "dir": "desc"
+        },
+        "actor": {
+          "label": "Company (A–Z)",
+          "sql": "lower(array_to_string(ARRAY(SELECT CASE a WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE a END FROM unnest(t.actors) a), ' '))",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — An announcement by the company itself: what it says it builds or buys, not independently verified."
+      ],
+      "inclusion": [
+        "DRAFT — An announcement by the company itself, on its own newsroom, of chips, accelerators, data centres, supercomputers or compute capacity (the post's title matches the written compute rule; a person decides).",
+        "DRAFT — Not included: explainers, opinion pieces, letters, sustainability features and customer stories."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "nvidia",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "microsoft-ai",
+          "meta-ai",
+          "aws-ml",
+          "ibm",
+          "mistral",
+          "apple-ml"
+        ],
+        "load": {
+          "items": "about 5–15 candidates a month",
+          "minutes": 30
+        },
+        "onBreak": "A newsroom that fails is shown in the admin's source health; the page states the date of the last successful collection. A missed announcement is added by hand from the company's page.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (Compute & infrastructure)"
+      },
+      "fields": [
+        {
+          "name": "actor",
+          "title": "Company",
+          "kind": "text",
+          "sql": "array_to_string(ARRAY(SELECT CASE a WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE a END FROM unnest(t.actors) a), '; ')",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the company's words",
+          "kind": "text",
+          "sql": "t.source_quote",
+          "note": "Quoted from the announcement.",
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "t.event_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "Evidence status",
+          "kind": "enum",
+          "sql": "t.evidence_status",
+          "note": null,
+          "codebook": "`observatory-developments`.`evidence_status`",
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "publisher",
+          "title": "Publisher",
+          "kind": "text",
+          "sql": "t.source_publisher",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "developers",
+      "label": "Developer profiles",
+      "description": "DRAFT — One profile per developer (its canonical entity in the aipolicy knowledge graph): its models in the tracker over time, with open or closed weights as stated. In alphabetical order.",
+      "dataset": "ai-models",
+      "table": "aim_models",
+      "view": "profiles",
+      "scopeText": "Every AI Models record: models announced in the developers' official newsrooms or published in their official Hugging Face organisations.",
+      "title": "coalesce(t.model_name, o.title)",
+      "date": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+      "dateBasis": "CASE WHEN t.announced_on IS NOT NULL THEN coalesce(t.announced_basis, 'announcement') WHEN (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1) IS NOT NULL THEN 'first_source' END",
+      "columns": [
+        "model",
+        "date",
+        "weights",
+        "modalities"
+      ],
+      "filters": [],
+      "search": [
+        "coalesce(t.model_name, o.title)",
+        "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+        "t.licence_stated"
+      ],
+      "sorts": {
+        "name": {
+          "label": "Developer (A–Z)",
+          "sql": "lower(CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "name",
+      "notes": [
+        "DRAFT — Developers in alphabetical order; never ranked by the number of models."
+      ],
+      "profile": {
+        "entity": "coalesce(t.developer_entity_id, 'name:' || lower(CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END))",
+        "name": "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+        "country": "o.country",
+        "identifier": "huggingface:org",
+        "itemsLabel": "models",
+        "note": "DRAFT — A profile lists what the tracker holds for the developer; it is not an assessment of the developer."
+      },
+      "inclusion": [
+        "DRAFT — A significant release: a new model, or a new version number, announced by its developer on its own newsroom, blog, release notes or model card, or published in its official Hugging Face organisation (a written list of accounts).",
+        "DRAFT — Not separate releases: fine-tunes and derivatives of another developer's or the developer's own earlier model (as the card or post says); size or format variants of a release already tracked; weights re-published for a model released before the window; availability, price or API changes; dated checkpoints, quantisations, adapters, drafts, rerankers and embedding models.",
+        "DRAFT — A preview or experimental version counts only as the first announcement of a new version with no later release of that version tracked (one entry, earliest date). A variant (Vision, Reasoning, Translate, Omni, Flash …) counts only when announced as a distinct new model in its own launch post.",
+        "DRAFT — The date is the developer's first public announcement; the creation date of the official repository is used only when no dated announcement exists, and is marked \"repository created\".",
+        "DRAFT — A newsroom post qualifies only when its title names a model family of the written list; a person decides and rejects anything else."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "int-huggingface-hub-models",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "meta-ai",
+          "microsoft-ai",
+          "mistral",
+          "qwen",
+          "deepseek",
+          "xai",
+          "cohere",
+          "aleph-alpha",
+          "nvidia",
+          "apple-ml",
+          "ibm",
+          "aws-ml"
+        ],
+        "load": {
+          "items": "about 10–25 candidates a month after the significant-release rule",
+          "minutes": 60
+        },
+        "onBreak": "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (review list) and Approvals"
+      },
+      "fields": [
+        {
+          "name": "model",
+          "title": "Model",
+          "kind": "text",
+          "sql": "coalesce(t.model_name, o.title)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "developer",
+          "title": "Developer",
+          "kind": "text",
+          "sql": "CASE t.developer_name WHEN 'Amazon Web Services' THEN 'Amazon' WHEN 'AWS' THEN 'Amazon' WHEN 'Google DeepMind' THEN 'Google' WHEN 'SpaceX Super Intelligence' THEN 'xAI' WHEN 'SpaceXSI' THEN 'xAI' WHEN 'SpaceX Super Intelligence LLC' THEN 'xAI' ELSE t.developer_name END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "note": "The developer's first public announcement; where none could be found, the creation date of its official repository, marked \"repository created\".",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "weights",
+          "title": "Weights",
+          "kind": "enum",
+          "sql": "t.weights_access",
+          "note": null,
+          "codebook": "`ai-models`.`weights_access`",
+          "values": [
+            {
+              "code": "open_weights",
+              "label": "Open weights",
+              "definition": "The developer publishes the model weights for download (under the licence it states; access may require accepting the licence)."
+            },
+            {
+              "code": "closed_weights",
+              "label": "Closed weights",
+              "definition": "The developer states that the model is available only through its products or API; the weights are not published."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": "The sources consulted do not state whether the weights are published."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "modalities",
+          "title": "Modalities",
+          "kind": "enum_list",
+          "sql": "t.modalities",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "text",
+              "label": "Text",
+              "definition": null
+            },
+            {
+              "code": "code",
+              "label": "Code",
+              "definition": null
+            },
+            {
+              "code": "image",
+              "label": "Images",
+              "definition": null
+            },
+            {
+              "code": "audio",
+              "label": "Audio",
+              "definition": null
+            },
+            {
+              "code": "speech",
+              "label": "Speech",
+              "definition": null
+            },
+            {
+              "code": "video",
+              "label": "Video",
+              "definition": null
+            },
+            {
+              "code": "3d",
+              "label": "3D",
+              "definition": null
+            },
+            {
+              "code": "robotics_action",
+              "label": "Robot actions",
+              "definition": null
+            },
+            {
+              "code": "embedding",
+              "label": "Embeddings",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence",
+          "kind": "text",
+          "sql": "t.licence_stated",
+          "note": "As the developer names it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "parameters",
+          "title": "Parameters",
+          "kind": "text",
+          "sql": "t.parameters_stated",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "capabilities",
+          "title": "Stated capabilities",
+          "kind": "text",
+          "sql": "t.capabilities_stated",
+          "note": "As stated by the developer or its official repository; not independently verified by aipolicy.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "benchmarks",
+          "title": "Benchmark results",
+          "kind": "list",
+          "sql": "t.benchmark_results",
+          "note": "Benchmark — setting — result, exactly as stated; results under different settings are not comparable. Never combined into a score or ranked.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "benchmarks_by",
+          "title": "Results stated by",
+          "kind": "enum",
+          "sql": "t.benchmarks_stated_by",
+          "note": null,
+          "codebook": "`ai-models`.`benchmarks_stated_by`",
+          "values": [
+            {
+              "code": "developer",
+              "label": "Stated by the developer",
+              "definition": "The developer reports the result itself (model card, technical report, announcement). Not independently verified."
+            },
+            {
+              "code": "third_party",
+              "label": "Stated by a third party",
+              "definition": "An evaluator other than the developer reports the result; independence only as that source states it."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "model_card",
+          "title": "Model card",
+          "kind": "url",
+          "sql": "t.model_card_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "(SELECT x.url FROM obs_sources x WHERE x.record_id = o.id ORDER BY (x.role = 'establishes_status') DESC, x.position LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_title",
+          "title": "Source title",
+          "kind": "text",
+          "sql": "(SELECT x.title FROM obs_sources x WHERE x.record_id = o.id AND coalesce(x.source_type, '') <> 'model_repository' ORDER BY x.position LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the developer's words",
+          "kind": "text",
+          "sql": "(SELECT coalesce(x.quote, x.title) FROM obs_sources x WHERE x.record_id = o.id AND (x.quote IS NOT NULL OR coalesce(x.source_type, '') <> 'model_repository') ORDER BY x.position LIMIT 1)",
+          "note": "Quoted from the developer's own page or model card, word for word.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "capability_timeline",
+      "label": "Model releases over time, by developer",
+      "kind": "dots",
+      "tracker": "models",
+      "group": "developer",
+      "series": "weights",
+      "months": 25,
+      "rule": "DRAFT — Each model release is one dot at its date (the developer's announcement, or the date of its official repository), on the row of its developer, coloured by whether the weights are published as stated. Open a dot for the model. Not a ranking."
+    },
+    {
+      "id": "models_by_month",
+      "label": "Openness over time: model releases per month, by weights",
+      "kind": "stacked",
+      "tracker": "models",
+      "series": "weights",
+      "months": 25,
+      "rule": "DRAFT — Number of model releases in the tracker per month of their date, split by whether the developer publishes the weights (as stated in the announcement or by the official repository). \"Not stated\" means no source we hold states that the weights are published. A count of what the tracker holds, not of all models released."
+    },
+    {
+      "id": "models_by_developer",
+      "label": "Model releases by developer and weights",
+      "kind": "bars",
+      "tracker": "models",
+      "group": "developer",
+      "series": "weights",
+      "top": 14,
+      "rule": "DRAFT — Number of model releases the tracker holds for each developer, split by whether the weights are published as stated. A count of what the registered sources announced — not a measure of a developer's importance and not a ranking of models."
+    },
+    {
+      "id": "disclosure_matrix",
+      "label": "What developers disclose: items published, by developer",
+      "kind": "matrix",
+      "tracker": "disclosures",
+      "group": "developer",
+      "column": "disclosed",
+      "rule": "DRAFT — For each developer, how many of its checked model releases have each item published (model card, training compute, safety evaluation results, external testing, safety framework, legal regimes), out of its releases checked. Counts per item — never added up into a score, never ranked."
+    },
+    {
+      "id": "eval_domains",
+      "label": "Safety evaluation results: the domains developers name",
+      "kind": "bars",
+      "tracker": "disclosures",
+      "group": "eval_domains",
+      "rule": "DRAFT — Number of checked model releases whose published safety evaluation results name each domain (biology and chemistry, cybersecurity, autonomy), as the developer states it. A release can name several domains."
+    },
+    {
+      "id": "open_licences",
+      "label": "Licences of the releases with open weights",
+      "kind": "bars",
+      "tracker": "models",
+      "group": "licence",
+      "top": 10,
+      "where": "t.weights_access = 'open_weights'",
+      "rule": "DRAFT — Number of model releases with published weights under each licence, as the developer or its repository names it (identifiers as written; \"other\" is the repository's own word for a custom licence)."
+    },
+    {
+      "id": "compute_by_month",
+      "label": "Compute & infrastructure announcements, by month",
+      "kind": "columns",
+      "tracker": "compute",
+      "months": 13,
+      "rule": "DRAFT — Number of compute and infrastructure announcements in the tracker per month of the announcement. The verified backfill covers January to November 2026; November also holds the first monthly collection (its 45-day window), which a person still filters."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "models",
+      "label": "Model releases tracked",
+      "tracker": "models",
+      "kind": "count",
+      "basis": "DRAFT — Significant releases announced on a developer's own newsroom or published in its official Hugging Face organisation (the written inclusion rule)."
+    },
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tracker": "models",
+      "kind": "distinct",
+      "field": "developer",
+      "basis": "DRAFT — Distinct developers among the releases tracked."
+    },
+    {
+      "id": "disclosures",
+      "label": "Releases with disclosure checked",
+      "tracker": "disclosures",
+      "kind": "count",
+      "basis": "DRAFT — Releases whose developer's published materials have been checked for the disclosure items. The releases of the first release were checked by an independent AI check against the developer's official materials, not read one by one by a person; later additions are checked by a person."
+    },
+    {
+      "id": "compute",
+      "label": "Compute & infrastructure announcements",
+      "tracker": "compute",
+      "kind": "count",
+      "basis": "DRAFT — Announcements of the companies' own newsrooms (the written compute rule)."
+    },
+    {
+      "id": "open",
+      "label": "With open weights",
+      "tracker": "models",
+      "kind": "share",
+      "where": "t.weights_access = 'open_weights'",
+      "basis": "DRAFT — Releases whose weights are published, as the developer's repository or announcement states."
+    },
+    {
+      "id": "open_recent",
+      "label": "Open weights, releases of the last 12 months",
+      "tracker": "models",
+      "kind": "share",
+      "where": "t.weights_access = 'open_weights'",
+      "tile": false,
+      "scope": "coalesce(t.announced_on, '') >= to_char(now() - interval '12 months', 'YYYY-MM-DD')",
+      "basis": "DRAFT — Of the releases dated in the last 12 months, those whose weights are published as stated."
+    },
+    {
+      "id": "open_before",
+      "label": "Open weights, releases of the 12 months before",
+      "tracker": "models",
+      "kind": "share",
+      "where": "t.weights_access = 'open_weights'",
+      "tile": false,
+      "scope": "coalesce(t.announced_on, '') >= to_char(now() - interval '24 months', 'YYYY-MM-DD') AND t.announced_on < to_char(now() - interval '12 months', 'YYYY-MM-DD')",
+      "basis": "DRAFT — Of the releases dated 13 to 24 months ago, those whose weights are published as stated."
+    },
+    {
+      "id": "open_developers",
+      "label": "Developers with at least one open-weight release",
+      "tracker": "models",
+      "kind": "distinct",
+      "field": "developer",
+      "where": "t.weights_access = 'open_weights'",
+      "tile": false,
+      "basis": "DRAFT — Distinct developers with at least one release whose weights are published, out of all developers tracked."
+    },
+    {
+      "id": "evals_published",
+      "label": "Checked releases with safety evaluation results published",
+      "tracker": "disclosures",
+      "kind": "share",
+      "where": "t.evals_stated IS NOT NULL",
+      "tile": false,
+      "basis": "DRAFT — Of the releases checked, those whose developer published safety or dangerous-capability evaluation results (as stated)."
+    },
+    {
+      "id": "external_tested",
+      "label": "Checked releases with external or government testing stated",
+      "tracker": "disclosures",
+      "kind": "share",
+      "where": "t.external_testing_stated IS NOT NULL",
+      "tile": false,
+      "basis": "DRAFT — Of the releases checked, those whose developer states external or government testing before deployment."
+    },
+    {
+      "id": "compute_actors",
+      "label": "Companies announcing compute & infrastructure",
+      "tracker": "compute",
+      "kind": "distinct",
+      "field": "actor",
+      "tile": false,
+      "basis": "DRAFT — Distinct companies among the announcements tracked."
+    }
+  ],
+  "questions": [
+    {
+      "id": "openness_over_time",
+      "question": "DRAFT — How has openness changed over time?",
+      "charts": [
+        "models_by_month"
+      ],
+      "headlines": [
+        "open_recent",
+        "open_before"
+      ],
+      "method": "DRAFT — Releases per month split by whether the developer publishes the weights, as stated. Counts of the releases tracked (the written inclusion rule), not of every model released."
+    },
+    {
+      "id": "openness_by_developer",
+      "question": "DRAFT — Which developers publish open weights, and which do not state it?",
+      "charts": [
+        "models_by_developer"
+      ],
+      "headlines": [
+        "open_developers"
+      ],
+      "method": "DRAFT — Releases per developer, split by weights as stated. \"Not stated\" is not \"closed\": no source we hold states that the weights are published."
+    },
+    {
+      "id": "compute_buildout",
+      "question": "DRAFT — Who is announcing compute and infrastructure, and when?",
+      "charts": [
+        "compute_by_month"
+      ],
+      "headlines": [
+        "compute_actors"
+      ],
+      "method": "DRAFT — Announcements of the companies' own newsrooms per month. What a company says it builds or buys, not independently verified."
+    },
+    {
+      "id": "who_discloses_what",
+      "question": "DRAFT — Which developers disclose what about their models?",
+      "charts": [
+        "disclosure_matrix"
+      ],
+      "headlines": [
+        "evals_published",
+        "external_tested"
+      ],
+      "method": "DRAFT — For the releases checked, each disclosure item as a fact with its source; the matrix counts per item and developer. No score, no ranking; \"not found\" is as of the date of the check."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "evaluations",
+      "label": "AI System Evaluation & Audit Database",
+      "href": "/evaluations/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "model_release",
+    "compute_infrastructure",
+    "research_milestone",
+    "framework_or_policy",
+    "evaluation"
+  ]
+}

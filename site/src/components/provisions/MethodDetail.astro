@@ -1,0 +1,66 @@
+---
+// One expandable part of the matrix methodology (content/law-provisions-method.json → sections[].details[]): a native
+// <details>, so it opens without JavaScript. `order` gives the order of its paragraphs, table, list and note; `dataRef`
+// says that the entries of "provisions" or "laws" follow.
+import M from '../../content/law-provisions-method.json';
+const { d } = Astro.props;
+const order: string[] = d.order ?? ['paragraphs', 'table', 'list', 'note'];
+const PL = M.provisionLabels, LL = M.lawLabels;
+const kind = (l: any) => (l.scopeType === 'general_law_ai_relevant' ? LL.kindGeneral : LL.kindAi);
+---
+<details class="mxm-d" id={d.id}>
+  <summary>{d.summary}</summary>
+  <div class="mxm-d__body">
+    {order.map((k) => (
+      k === 'paragraphs' ? (d.paragraphs ?? []).map((p: string) => <p>{p}</p>)
+      : k === 'list' ? <ul>{(d.list ?? []).map((x: string) => <li>{x}</li>)}</ul>
+      : k === 'note' ? (d.note && <p class="mxm-d__note">{d.note}</p>)
+      : k === 'table' && d.table ? (
+        <div class="ds-scroll" tabindex="0" role="region" aria-label={d.table.caption ?? d.summary}>
+          <table class="ds-table">
+            <caption class="ds-sr">{d.table.caption ?? d.summary}</caption>
+            <thead><tr>{d.table.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+            <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+          </table>
+        </div>
+      ) : null
+    ))}
+    {d.dataRef === 'provisions' && M.themes.map((t: any) => (
+      <>
+        <p class="mxm-entry__theme">{t.label}</p>
+        {M.provisions.filter((p: any) => p.theme === t.key).map((p: any) => (
+          <div class="mxm-entry">
+            <h4>{p.position}. {p.label} <code>{p.key}</code></h4>
+            <dl>
+              <dt>{PL.question}</dt><dd>{p.question}</dd>
+              <dt>{PL.definition}</dt><dd>{p.definition}</dd>
+              {p.codedPresentWhen?.length > 0 && <><dt>{PL.present}</dt><dd>{p.codedPresentWhen.join(' ')}</dd></>}
+              {p.codedPartlyWhen?.length > 0 && <><dt>{PL.partly}</dt><dd>{p.codedPartlyWhen.join(' ')}</dd></>}
+              {p.codedNotFoundWhen?.length > 0 && <><dt>{PL.notFound}</dt><dd>{p.codedNotFoundWhen.join(' ')}</dd></>}
+              {p.codedElsewhere?.length > 0 && <><dt>{PL.elsewhere}</dt><dd>{p.codedElsewhere.join(' ')}</dd></>}
+              {p.notApplicableWhen && <><dt>{PL.notApplicable}</dt><dd>{p.notApplicableWhen}</dd></>}
+              <dt>{PL.fields}</dt><dd>{p.recordedFields?.length ? p.recordedFields.map((f: any) => (typeof f === 'string' ? f : f.label ?? f.key)).join('; ') : PL.noFields}</dd>
+              {p.addedInV2 && <><dt>{PL.addedV2}</dt><dd>{p.addedInV2}</dd></>}
+              {p.addedInV3 && <><dt>{PL.addedV3}</dt><dd>{p.addedInV3}</dd></>}
+              {!p.codedPresentWhen?.length && !p.codedPartlyWhen?.length && !p.codedNotFoundWhen?.length && !p.codedElsewhere?.length && <><dt></dt><dd>{PL.generalRule}</dd></>}
+            </dl>
+          </div>
+        ))}
+      </>
+    ))}
+    {d.dataRef === 'laws' && M.laws.map((l: any) => (
+      <div class="mxm-entry">
+        <h4>{l.shortName} <code>{l.key}</code></h4>
+        <dl>
+          <dt>{LL.batch}</dt><dd>{l.batch} · {kind(l)}</dd>
+          <dt>{LL.language}</dt><dd>{l.languageNote || l.languageName}</dd>
+          <dt>{LL.source}</dt><dd><a href={l.sourceUrl} rel="noopener noreferrer">{l.sourceUrl}</a></dd>
+          {l.sourceNote && <><dt>{LL.sourceNote}</dt><dd>{l.sourceNote}</dd></>}
+        </dl>
+      </div>
+    ))}
+    {d.dataRef === 'laws[].amendmentCheck' && M.laws.filter((l: any) => l.amendmentCheck).map((l: any) => (
+      <div class="mxm-entry"><h4>{l.shortName}</h4><p>{l.amendmentCheck}</p></div>
+    ))}
+  </div>
+</details>
