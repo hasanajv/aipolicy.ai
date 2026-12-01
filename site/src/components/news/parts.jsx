@@ -1,5 +1,6 @@
 // Building blocks shared by every AIPolicy News view: responsive picture, typographic cover, meta line, story cards.
 import U from '../../content/news/ui.json';
+import X from '../../content/news/news-publications.json';
 import { pictureSources, articleHref, sectionHref, categoryName, when, placeLine } from '../../lib/news.js';
 
 /** An approved image: AVIF/WebP/JPEG in every stored width; space reserved by aspect ratio (no layout shift). */
@@ -110,8 +111,15 @@ export function Card({ item, variant = 'standard', now, eager = false }) {
   );
 }
 
-export const Empty = ({ title = U.empty, note = U.emptyNote }) => (
-  <div class="np-empty"><p class="np-empty__title">{title}</p>{note && <p class="np-empty__note">{note}</p>}</div>
+/** Where to go instead when there is nothing here yet (usability review, fix 10): the day's top AI stories and the
+ *  Intelligence Hub's global developments, both live pages. `only` limits the links (e.g. ['hub'] on the digest page). */
+export const EmptyNext = ({ only = ['digest', 'hub'] }) => {
+  const N = X.next;
+  const links = only.map((k) => [N[k], N[`${k}Href`]]).filter(([t, h]) => t && h);
+  return <p class="np-next">{N.title} {links.map(([t, h], i) => <>{i ? ' · ' : ''}<a href={h}>{t}</a></>)}</p>;
+};
+export const Empty = ({ title = U.empty, note = U.emptyNote, next = true }) => (
+  <div class="np-empty"><p class="np-empty__title">{title}</p>{note && <p class="np-empty__note">{note}</p>}{next && <EmptyNext />}</div>
 );
 export const Failed = ({ onRetry }) => (
   <div class="np-empty" role="alert"><p class="np-empty__title">{U.offline}</p>{onRetry && <button type="button" class="np-btn" onClick={onRetry}>{U.retry}</button>}</div>

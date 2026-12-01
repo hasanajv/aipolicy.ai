@@ -17,6 +17,16 @@
     "reportNone": "No report or brief has been published yet.",
     "all": "All publications"
   },
+  "next": {
+    "_note": "Empty states point somewhere that works (usability review, fix 10, 1 Dec 2026). DRAFT.",
+    "title": "Meanwhile:",
+    "digest": "the day’s top AI stories",
+    "digestHref": "/news/digest/",
+    "hub": "global AI developments in the Intelligence Hub",
+    "hubHref": "/intelligence-hub/developments/",
+    "news": "AI Policy News",
+    "newsHref": "/news/"
+  },
   "digest": {
     "title": "Today’s top AI stories",
     "titleDay": "Top AI stories",

@@ -218,9 +218,10 @@ export function YearColumns({ years, segs, height = 220, onPick, unit = C.record
                     : <rect x={cx - bw / 2} y={y1} width={bw} height={h} fill={s.color} />;
                 })}
                 {(i % every === 0 || i === ys.length - 1) && <text x={cx} y={height - 8} class="dv-axis" text-anchor="middle">{yy.year}</text>}
-                <rect x={cx - band / 2} y={padT} width={band} height={ih} fill="transparent" tabindex={t ? 0 : -1} class="dv-hit" aria-label={`${yy.year}: ${num(t)}`}
+                <rect x={cx - band / 2} y={padT} width={band} height={ih} fill="transparent" tabindex={t ? 0 : -1} class="dv-hit" role={t ? (onPick ? 'button' : 'img') : 'presentation'} aria-label={t ? `${yy.year}: ${num(t)}` : undefined}
                   onPointerMove={(e) => { setHot(i); tip.at(e, body); }} onFocus={(e) => { setHot(i); tip.at(e, body); }} onBlur={() => { setHot(null); tip.hide(); }}
-                  onClick={onPick && t ? () => onPick(yy.year) : undefined} />
+                  onClick={onPick && t ? () => onPick(yy.year) : undefined}
+                  onKeyDown={onPick && t ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(yy.year); } } : undefined} />
               </g>
             );
           })}

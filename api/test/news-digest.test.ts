@@ -100,6 +100,24 @@ describe('the selection rule (pure)', () => {
     expect(r.skipped).toMatchObject({ below_prescore: 1 });
   });
 
+  it('regression (crawl of 1 Dec 2026, real headlines): the reports of Anthropic’s encryption finding are one event, apart from its model delay and from Nvidia', () => {
+    const at = (hours: number) => new Date(Date.parse('2026-12-01T08:00:00Z') - hours * 3.6e6).toISOString();
+    const r = (id: string, source: string, title: string, summary: string | null, hoursAgo: number) => cand(id, item({ title, summary, source_id: id, source, url: `https://${id}.example/1`, published_at: at(hoursAgo) }));
+    const groups = mergeSameEvent([
+      r('rnz', 'RNZ', 'Anthropic’s AI finds theoretical ways to attack data-protecting encryption', null, 3),
+      r('aje', 'Al Jazeera', 'Anthropic unveils method to theoretically break post-quantum encryption', 'AI company says its discovery poses no practical threat to the security of encrypted information.', 4),
+      r('abc', 'ABC News (Australia) — Science', 'Anthropic says AI could crack encryption protecting the internet', null, 5),
+      r('tc', 'TechCrunch — AI', 'Anthropic delays its next AI model as Amodei calls for laws to slow the frontier', 'Anthropic has delayed pretraining its next model six weeks, but critics say the company\'s lobbying and leaked draft bill tell a different story.', 16),
+      r('nat', 'The National', 'Anthropic\'s Dario Amodei calls for AI guardrails and delays Claude update', null, 14),
+      r('cx', 'Caixin Global', 'CX Daily: Huang Is Back at Nvidia, but China’s AI Chip Crunch Deepens', null, 6),
+      r('tcn', 'TechCrunch — AI', 'Nvidia tightens chip controls with new hires and tracking requirements', null, 15),
+    ]);
+    const ids = groups.map((g) => g.items.map((i) => i.source_id).sort().join('+')).sort();
+    expect(ids).toEqual(['abc+aje+rnz', 'cx', 'nat+tc', 'tcn']);
+    // and the generic pages that the looser top5-v1 headline rule merged stay apart
+    expect(sameEvent(r('a', 'A', 'Should AI really be a matter of national security?', null, 2), r('b', 'B', 'Sakana AI’s CEO says its homegrown models are about more than Japan’s national security', null, 3))).toBe(false);
+  });
+
   it('a story below the minimum score is never used to fill a slot', () => {
     const r = selectDigest([cand('weak', item({ title: 'Startup raises money for AI chatbot', tier: 3 }))], none, { now: NOW + 30 * 3.6e6 });
     expect(r.picked).toHaveLength(0);

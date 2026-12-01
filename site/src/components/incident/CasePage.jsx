@@ -18,6 +18,7 @@ import '../../styles/hub-records.css';
 import { IncidentBrief, VerificationDimensions } from '../drafts/DraftFields.jsx';
 import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, safeUrl, contactHref, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
 import { brandify } from '../Brand.jsx';
+import { API_BASE, apiEnabled } from '../../lib/api.js';
 
 const P = T.case, C = T.common, BN = T.banner;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
@@ -44,6 +45,19 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
   const s = useIm(ok ? `/cases/${encodeURIComponent(id)}` : null, initial);
   const meta = useImMeta(initialMeta);
   const r = s.data?.case ?? s.data?.item ?? s.data;
+  // The same matter in the AI Enforcement & Litigation Tracker (usability review 1 Dec 2026, fix 17): a tracker record that
+  // states it was compiled from this case (its origin_ref, published as a DERIVED_FROM edge of the knowledge graph). Each
+  // fact stays in one place; this is only a link, and nothing is shown when no tracker record names this case.
+  const [enf, setEnf] = useState([]);
+  useEffect(() => {
+    if (!ok || !apiEnabled) return;
+    let live = true;
+    fetch(`${API_BASE}/v1/graph/records/im_cases/${encodeURIComponent(id)}?pageSize=100`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then((x) => (x.ok ? x.json() : null))
+      .then((g) => live && setEnf((g?.edges ?? []).filter((e) => e.relation === 'DERIVED_FROM' && e.direction === 'incoming' && e.other?.type === 'obs_records' && e.other?.dataset === 'enforcement' && ID.test(e.other.id ?? ''))))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [id]);
   const title = r?.title;
   useEffect(() => {
     if (!title) return;
@@ -107,7 +121,9 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
           {(extra || general) && <p class="rp-meaning im-top__note" data-status-note>{extra || general}</p>}
           <ul class="rp-facts">
             {r.status_as_of && <li class="rp-facts__strong" data-status-as-of>{fill(BN.asOf, { date: longDate(r.status_as_of) })}</li>}
-            <li>{groupLabel(meta, group)}</li>
+            {/* One status vocabulary (usability review 1 Dec 2026, fix 20): the map group is named only when the banner has no
+                kicker of its own, so a case never reads "Decided, not final" and "Alleged or pending" at once. */}
+            {!B.kicker && <li>{groupLabel(meta, group)}</li>}
             <li><a href={`${IM}/methodology/#status`}>{BN.definition}</a></li>
           </ul>
           {r.case_name && <p class="rp-orig" data-case-name><span>{P.caseName}: </span>{r.case_name}</p>}
@@ -148,7 +164,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
             <h2 class="hd-h" id="im-facts">{P.factsTitle}</h2>
             <p class="hd-note">{P.factsNote}</p>
             <IncidentBrief brief={r.brief} />{/* M2.2 draft: renders nothing until approved and switched on */}
-            <VerificationDimensions dims={r.verification_dimensions} />{/* M1.10 draft: idem */}
+            <VerificationDimensions dims={r.verification_dimensions} hideNotAttempted={!!r.evidence_grade} />{/* M1.10 draft: idem; a graded case hides "Not tried yet" lines (fix 20) */}
             <dl class="rp-kv" data-facts>
               <Row k={P.facts.where}>{flag(r.country) && <span aria-hidden="true">{flag(r.country)} </span>}{[r.place, cName].filter(Boolean).join(', ')}{others.length ? <span class="rp-links__m"> · {fill(P.alsoIn, { list: others.join(', ') })}</span> : null}</Row>
               <Row k={P.facts.when}>{when.length ? when.join(' · ') : null}</Row>
@@ -211,6 +227,12 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
               {r.updated_at && <div data-updated><dt>{P.record.updated}</dt><dd><time datetime={r.updated_at}>{longDate(r.updated_at)}</time></dd></div>}
             </dl>
           </section>
+
+          {!!enf.length && <section class="hd-panel" aria-labelledby="im-enf" data-enforcement>
+            <h2 class="hd-h" id="im-enf">{P.enforcementTitle}</h2>
+            <p class="rp-text rp-text--s">{P.enforcementNote}</p>
+            <ul class="rp-links">{enf.map((e) => <li><a href={`/enforcement/record/?id=${encodeURIComponent(e.other.id)}`}>{e.other.title ?? e.other.id}</a></li>)}</ul>
+          </section>}
 
           <section class="hd-panel im-request" aria-labelledby="im-req" data-request>
             <h2 class="hd-h" id="im-req">{P.requestTitle}</h2>

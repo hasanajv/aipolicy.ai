@@ -117,6 +117,12 @@ function NothingNew() {
   return <div class="obs-empty"><p>{O.feed.nothingNew} <a href="#trackers">{O.feed.seeTrackers} →</a></p></div>;
 }
 
+/** Where an empty state leads (usability hand-off, 1 Dec 2026): the trackers on this page and the related databases —
+ *  both always on the page, so the links always work. */
+function EmptyLinks() {
+  return <p class="obs-empty-links"><a href="#trackers">{O.feed.seeTrackers} →</a> <a href="#related">{O.empty.related} →</a></p>;
+}
+
 function Feed({ src }) {
   const [month, setMonth] = useState(null);
   const [all, setAll] = useState(false);
@@ -125,7 +131,7 @@ function Feed({ src }) {
   if (r.state === 'offline') return <p class="obs-small">{O.offline}</p>;
   if (r.state === 'failed') return <p class="obs-small" role="alert">{O.failed}</p>;
   if (!d) return <p class="obs-small" aria-busy="true">{O.loading}</p>;
-  if (!d.recent?.length) return <div class="obs-empty"><p>{O.feed.empty}</p></div>;
+  if (!d.recent?.length) return <div class="obs-empty"><p>{O.feed.empty}</p><EmptyLinks /></div>;
   const months = (d.months ?? []).filter((m) => m.month >= freshSince());
   const cur = month ?? d.month;
   const recent = fresh(d.recent);
@@ -164,9 +170,9 @@ function Summary({ src, overview, preview, o }) {
   if (src.mode === 'offline') return <p class="obs-small">{O.offline}</p>;
   if (overview && overview.stage !== 'active') return (
     <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><div><p class="obs-glance__lead">{O.summary.inBuild}</p>
-      <ul class="obs-glance__planned">{o.monitors.map((m) => <li>{m}</li>)}</ul><p class="obs-small">{O.trackers.inBuildNote}</p></div></div>);
+      <ul class="obs-glance__planned">{o.monitors.map((m) => <li>{m}</li>)}</ul><p class="obs-small">{O.trackers.inBuildNote}</p><EmptyLinks /></div></div>);
   if (!s.data) return <div class="obs-glance obs-glance--loading" aria-busy="true"><p class="obs-small">{s.state === 'failed' ? O.failed : O.loading}</p></div>;
-  if (nothing) return <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><p class="obs-glance__lead">{preview ? O.summary.emptyPreview : O.summary.empty}</p></div>;
+  if (nothing) return <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><div><p class="obs-glance__lead">{preview ? O.summary.emptyPreview : O.summary.empty}</p><EmptyLinks /></div></div>;
   return (
     <div class="obs-glance">
       <dl class="obs-heads" data-no-justify>
@@ -186,7 +192,7 @@ function Summary({ src, overview, preview, o }) {
       </dl>
       <div class="obs-glance__body">
         {overview?.lead_chart && <div class="obs-glance__chart">{lead ? <ChartCard chart={lead} O={O} preview={!!preview} lead /> : <p class="obs-small">{ind.state === 'failed' ? O.failed : O.loading}</p>}</div>}
-        <aside class="obs-glance__new" aria-labelledby="glance-new-h" data-no-justify>
+        <aside class="obs-glance__new is-dark" aria-labelledby="glance-new-h" data-no-justify>
           <h3 id="glance-new-h" class="obs-h4">{O.summary.whatsNew}</h3>
           {items.length ? <ol class="obs-glance__list">{items.slice(0, 4).map((it) => (
             <li><span class="obs-kind">{it.kind_label}</span><span class="obs-glance__date">{dateText(it.date)}</span>
@@ -249,7 +255,7 @@ function KeyQuestions({ src, overview, preview }) {
       {overview.questions.map((q, i) => empty(q) ? (
         <li class={`obs-question obs-question--empty${wide[i] ? ' obs-question--wide' : ''}`} id={`q-${q.id}`}>
           <div class="obs-question__head"><p class="obs-question__num" aria-hidden="true">Q{i + 1}</p><h3 class="obs-question__title">{strip(q.question)}</h3></div>
-          <p class="obs-empty-line">{preview ? O.summary.emptyPreview : O.questions.empty}</p>
+          <p class="obs-empty-line">{preview ? O.summary.emptyPreview : O.questions.empty} <a href="#related">{O.empty.related} →</a></p>
           <p class="obs-question__method"><strong>{O.questions.method}:</strong> {strip(q.method)}</p>
         </li>
       ) : (
@@ -285,7 +291,7 @@ function Indicators({ src, overview, preview }) {
 function Briefing({ overview }) {
   return (
     <div class="obs-briefing">
-      <p class="obs-briefing__badge">{O.briefing.badge}</p>
+      <p class="obs-briefing__badge is-dark">{O.briefing.badge}</p>
       <p class="obs-briefing__lead">{O.briefing.placeholder}</p>
       <p class="obs-briefing__text">{O.briefing.text}</p>
       {overview?.briefing?.month && <p class="obs-small">{monthText(overview.briefing.month)}</p>}

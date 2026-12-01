@@ -9,7 +9,7 @@ import U from '../../content/news/ui.json';
 import X from '../../content/news/news-publications.json';
 import { getJson, apiEnabled, longDate } from '../../lib/news.js';
 import { brandify } from '../Brand.jsx';
-import { Empty } from './parts.jsx';
+import { Empty, EmptyNext } from './parts.jsx';
 
 const D = X.digest;
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
@@ -83,7 +83,7 @@ export function DigestArchive() {
     <div class="nd-archive">
       {day && (one === undefined ? <div class="np-skeleton" aria-busy="true" /> : one ? <DigestDay d={one} heading={D.titleDay} archiveLink={false} /> : <p class="np-empty__title">{D.archiveNone}</p>)}
       {days === undefined ? (!day && <div class="np-skeleton" aria-busy="true" />)
-        : !days?.length ? (!day && <div class="np-empty"><p class="np-empty__title">{days === null && apiEnabled ? U.offline : D.archiveNone}</p></div>)
+        : !days?.length ? (!day && <div class="np-empty"><p class="np-empty__title">{days === null && apiEnabled ? U.offline : D.archiveNone}</p><EmptyNext only={['hub', 'news']} /></div>)
         : (
           <section class="nd-days" aria-label={D.archiveTitle}>
             <ol>{days.map((x) => (

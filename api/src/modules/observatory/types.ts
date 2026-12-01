@@ -108,6 +108,10 @@ export interface ObservatoryDef {
   methodology: { wording: 'draft' | 'approved'; rules: { id: string; text: string }[]; limitations?: string[] };
   /** Public sort keys → SQL over the aliases o (obs_records) and d (the observatory table). */
   sorts?: Record<string, string>;
+  /** Extra public filters beyond the enum fields (additive, 1 Dec 2026: the observatories' linking contract). Each value of
+   *  `name` (a comma list when `list`) must match `pattern` (else 400); `sql` returns the condition for one value's
+   *  placeholder, over the aliases o and x; several values of a list are joined with OR. */
+  queryFilters?: { name: string; label: string; pattern: RegExp; list?: boolean; sql: (ph: string) => string }[];
   /** Extra vocabularies for data quality (field → vocabulary) beyond those in `fields`. */
   extraVocab?: Record<string, Vocab>;
 }

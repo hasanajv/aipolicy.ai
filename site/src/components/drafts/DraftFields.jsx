@@ -16,10 +16,12 @@ function valueText(V, value) {
 }
 
 /** M1.10: one line per dimension; never an overall score. */
-export function VerificationDimensions({ dims }) {
+export function VerificationDimensions({ dims, hideNotAttempted = false }) {
   const C = D.verificationDimensions;
   if (!C.approved || !Array.isArray(dims) || !dims.length) return null;
-  const rows = dims.map((d) => [C.dimensions[d.dimension], valueText(C.values, d.value)]).filter(([l, v]) => l && v);
+  // hideNotAttempted (usability review 1 Dec 2026, fix 20): on a record that already carries an evidence grade, a line that
+  // only says "Not tried yet" adds nothing and reads as a gap in the check; it is left out.
+  const rows = dims.filter((d) => !(hideNotAttempted && d.value === 'not_attempted')).map((d) => [C.dimensions[d.dimension], valueText(C.values, d.value)]).filter(([l, v]) => l && v);
   if (!rows.length) return null;
   return <>
     <h3 class="rp-sub">{C.heading}</h3>

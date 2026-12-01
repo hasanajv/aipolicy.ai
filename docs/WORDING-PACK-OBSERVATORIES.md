@@ -310,6 +310,16 @@ Lead decisions (1 Dec 2026, for the owner's confirmation): 1 approved; 2 keep "N
 New DRAFT text: the compute chart's rule ends "The verified backfill covers January to November 2026; November also holds the
 first monthly collection (its 45-day window), which a person still filters."
 
+### 6.6 Databases vs observatories (owner decision of 1 Dec 2026, DRAFT wording)
+Site copy (`site/src/content/arms/observatories.json`):
+- new `armExplainer`: "Observatories watch how AI itself, and its effects, are changing." — shown under the hero of every observatory page with "Go to the databases →".
+- `difference.databases`: "Our databases are archives of verified records. They answer “what exists?”" → "Databases are the record of how AI is governed. They answer “what exists?”"
+- `difference.observatories`: "Our observatories follow a field month by month. They answer “what is happening, and what does it mean?”" → "Observatories watch how AI itself, and its effects, are changing. They answer “what is happening, and what does it mean?”"
+- new `trackers.linkCount` "papers in the {db} database match this observatory's topics. The observatory counts them; the database lists them." · `trackers.linkOpen` "Open in {db}" · `trackers.linkNote` "Each topic or type opens the database with that filter. Every count and chart on this page links to the same records." · `trackers.openData` "Open data" · `trackers.openDataNote` "every row with its source, under the licence and method on this page".
+Served by the API: the papers tracker is now "Research Publications (database)", a linked view (counts and facets only); every research chart carries "Open in Research Publications"; the headline "Papers counted (Research Publications)". The Research Publications inclusion rule (AI-policy relevance v2, English only) is stated in that database's own method.
+New DRAFT page `/research-publications/` — all copy in `site/src/content/research-publications.json` (title, lede, filters, empty state, methodology sections). New keys: `trackers.dataPackage` "Data package (licence, method, columns)"; `empty.related` "See the related databases"; search type labels for the twelve observatory record types (`site/src/content/search/ui.json`).
+Admin: model candidates can carry "Needs a person: …" (internal, the verifier's note; a warning, never decided by a collector).
+
 ## 6. Step 2 — AI Risk Intelligence and AI Socioeconomic Impact (DRAFT, 1 Dec 2026)
 
 CLAUDE.md content rules checked: in-build tense; no "peer-reviewed" claim (a preprint or working paper is "not peer-reviewed as
@@ -475,3 +485,13 @@ Decisions 1–4 of §5.4: approved by the owner (blanket approval via the lead, 
 - Codebook "Partly stated": "The developer states the hardware used (e.g. a number of GPUs) but not the training compute (FLOP or GPU-hours)."
 - Model tracker inclusion text (four DRAFT lines: significant release; not separate releases; previews and variants; the date rule) and the date note "The developer's first public announcement; where none could be found, the creation date of its official repository, marked \"repository created\"."
 - Admin: "Basis of the date" (Announcement / Repository created (no dated announcement found)); "Training compute: what is stated" (The compute (FLOP, GPU-hours) / Hardware only (partly stated)).
+
+#### 5.8 After the dividing rule (DRAFT, API-served)
+| Where | Old | New (DRAFT) |
+|---|---|---|
+| Thresholds tracker description | Thresholds written in law … with the value and unit as written, what it triggers, the article, and its status with the status's own source. | … with the value as written, what it triggers, the article and the status. A view of the Global AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument's record. |
+| Export controls tracker description | … each from the government's own official source and in its words. | … A view of the Global AI Law & Standards Database (record types "export-control rule or listing" and "chip subsidy or industrial-policy act"): each row links to its record. |
+| Field `ls_url` | In our Law & Standards Database | Record in the Law & Standards Database — "Where this threshold/measure is kept and reviewed; the observatory stores nothing of its own." |
+| Notes (new first line, both trackers) | — | A view of the Global AI Law & Standards Database … reviewed there. |
+| Law & Standards subtypes (taxonomy, admin and public filters) | — | Export-control rule or listing (AI chips, chip-making equipment, model weights) · Chip subsidy or industrial-policy act |
+| Admin: Provision Matrix | — | Threshold values · "A value attached to a Law & Standards candidate is approved once the candidate has become a record (verification queue)." |

@@ -44,7 +44,7 @@ const colPath = (x, y, w, h, round) => {
 
 function Tip({ tip }) {
   if (!tip) return null;
-  return <div class="obs-tip" role="status" style={`left:${tip.x}%; top:${tip.y}px`}><strong>{tip.title}</strong>{tip.lines.map((l) => <span>{l}</span>)}</div>;
+  return <div class="obs-tip is-dark" role="status" style={`left:${tip.x}%; top:${tip.y}px`}><strong>{tip.title}</strong>{tip.lines.map((l) => <span>{l}</span>)}</div>;
 }
 
 /** Monthly columns, stacked when there are several series. */
@@ -192,7 +192,7 @@ function Dots({ chart, lead }) {
         })}
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} class="obs-base" />
       </svg>
-      {tip && <div class="obs-tip" role="status" style={`left:${tip.x}%; top:${tip.y}%`}><strong>{tip.title}</strong>{tip.lines.map((l) => <span>{l}</span>)}</div>}
+      {tip && <div class="obs-tip is-dark" role="status" style={`left:${tip.x}%; top:${tip.y}%`}><strong>{tip.title}</strong>{tip.lines.map((l) => <span>{l}</span>)}</div>}
     </div>
   );
 }
@@ -248,7 +248,7 @@ function Bars({ chart }) {
                 </span>
                 <span class="obs-bars__n obs-num">{num(b.total)}</span>
               </span>
-              {tip?.key === b.key && tip.lines.length > 0 && <span class="obs-bars__tip" role="status">{tip.lines.join(' · ')}</span>}
+              {tip?.key === b.key && tip.lines.length > 0 && <span class="obs-bars__tip is-dark" role="status">{tip.lines.join(' · ')}</span>}
             </li>
           );
         })}

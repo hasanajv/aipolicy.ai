@@ -438,6 +438,8 @@ export default class ReportForm extends Component {
             </div>
             <h1 class="rs-h1">Report an AI bias or unfair treatment</h1>
             <p class="rs-lede">Something automated decided about you, and it felt wrong? Tell us. You can stay completely anonymous. Most people finish in about 3 minutes — fields marked * are the only ones you must answer.</p>
+            {/* Usability review 1 Dec 2026, fix 6: the form says plainly that the registry is in build (DRAFT, ui.inBuild). */}
+            <p class="rs-inbuild" role="note" style="margin:-4px 0 22px; padding:10px 14px; border-left:3px solid #B98A3E; background:#F6F3EC; font-size:14px; line-height:1.5; color:#3A3F4B;"><strong style="color:#8A5A12;">{UI.inBuild.split(':')[0]}:</strong>{brandify(UI.inBuild.slice(UI.inBuild.indexOf(':') + 1))}</p>
 
             {!s.submitted && (
               <Fragment>

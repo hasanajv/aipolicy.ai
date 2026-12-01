@@ -105,7 +105,19 @@
     "citeText": "aipolicy ({year}). {title}. {name}, record {id}. {url} (accessed {date}).",
     "onThisPage": "On this page",
     "official": "Official source",
-    "published": "Published"
+    "published": "Published",
+    "datasetNames": {
+      "incident-map": "AI Incident Map",
+      "enforcement": "AI Enforcement & Litigation Tracker",
+      "law-and-standards": "Global AI Law & Standards Database",
+      "algorithm-register": "Global Algorithm Register",
+      "impact-assessments": "AI Impact Assessment Registry",
+      "evaluations": "AI System Evaluation & Audit Database",
+      "accountability": "AI Accountability & Remedy Database",
+      "standards-implementation": "Standards Implementation Tracker",
+      "governance-implementation": "AI Governance Implementation Database"
+    },
+    "_usability": "1 Dec 2026 (usability wave A, fix 17): datasetNames are the databases' registered names (GET /v1/datasets), shown beside a related record instead of the internal dataset id (for example \"incident-map\")."
   },
   "enforcement": {
     "map": "Where the actions are",

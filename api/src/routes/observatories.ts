@@ -11,7 +11,7 @@
 //   GET /v1/observatories/{key}/trackers/{tracker}      a tracker's items: its filters, q, sort, page, pageSize ≤ 100, facets
 //                                                       (profiles: one per entity with its items; calendar: soonest first)
 //   GET /v1/observatories/{key}/trackers/{tracker}/compare?ids=…   up to 4 items side by side, as stated
-//   GET /v1/observatories/{key}/trackers/{tracker}/data?format=json|csv   open data of a table tracker, with licence and method
+//   GET /v1/observatories/{key}/trackers/{tracker}/data?format=json|csv|datapackage   open data of a table tracker (CSV header first; licence and method in Link, JSON and datapackage)
 //   (a 'link' tracker answers counts and facets only: its items are a database's records, opened there with the same filter)
 //   GET /v1/observatories/{key}/summary                 findings at a glance: headline figures, each with its written rule
 //   GET /v1/observatories/{key}/indicators              the charts' series, computed by written rules
@@ -24,7 +24,7 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { INTEL_OBSERVATORIES, intelObservatory } from '../modules/observatories/definitions.js';
 import { product } from '../modules/observatories/trackers/registry.js';
-import { feed, headlines, indicators, openDataCsv, trackerCompare, trackerLinkSummary, trackerOpenData, trackerProfiles, trackerRows, TrackerError } from '../modules/observatories/trackers/query.js';
+import { feed, headlines, indicators, openDataCsv, openDataPackage, trackerCompare, trackerLinkSummary, trackerOpenData, trackerProfiles, trackerRows, TrackerError } from '../modules/observatories/trackers/query.js';
 import { observatoryMethod, observatoryRelated, briefingStatus } from '../modules/observatories/trackers/method.js';
 import { dsRow, indexItem, liveCounts, overview, type Live } from '../modules/observatories/trackers/overview.js';
 /**
@@ -98,14 +98,22 @@ export function observatoriesRoutes(deps: Deps) {
     const t = x.p.trackers.find((y) => y.key === c.req.param('tracker'));
     if (!t || t.view !== 'table') return notFound(c);
     const d = await trackerOpenData(db, t);
-    const licence = x.ds.licence ? { id: x.ds.licence, name: x.ds.licence_name, url: x.ds.licence_url } : null;
+    const licence = x.ds.licence ? { id: x.ds.licence as string, name: (x.ds.licence_name ?? null) as string | null, url: (x.ds.licence_url ?? null) as string | null } : null;
+    const base = `/v1/observatories/${x.o.slug}/trackers/${t.key}/data`;
+    const method = `/v1/observatories/${x.o.slug}/method`;
+    const citation = (x.ds.citation ?? null) as string | null;
+    // licence and method in the Link header of every format (RFC 8288: rel="license", rel="describedby")
+    c.header('Link', [licence?.url ? `<${licence.url}>; rel="license"` : null, `<${method}>; rel="describedby"`, `<${base}?format=datapackage>; rel="describedby"; type="application/json"`].filter(Boolean).join(', '));
     cache(c, 300);
-    if (c.req.query('format') === 'csv') {
-      c.header('Content-Type', 'text/csv; charset=utf-8');
+    const format = c.req.query('format') ?? 'json';
+    if (format === 'csv') {
+      c.header('Content-Type', 'text/csv; charset=utf-8; header=present');
       c.header('Content-Disposition', `attachment; filename="aipolicy-${x.o.slug}-${t.key}.csv"`);
-      return c.body(openDataCsv(d, licence ? `${licence.name ?? licence.id} (${licence.url ?? ''})` : null, x.ds.citation ?? null));
+      return c.body(openDataCsv(d));
     }
-    return c.json({ ...d, licence, method: `/v1/observatories/${x.o.slug}/method`, citation: x.ds.citation ?? null, wording: 'draft' });
+    if (format === 'datapackage') return c.json(openDataPackage(d, { slug: x.o.slug, csvPath: `${base}?format=csv`, methodPath: method, licence, citation }));
+    if (format !== 'json') return c.json({ error: 'bad_request', message: 'format is json, csv or datapackage' }, 400);
+    return c.json({ ...d, licence, method, citation, datapackage: `${base}?format=datapackage`, wording: 'draft' });
   });
 
   app.get('/:key/trackers/:tracker/compare', async (c) => {

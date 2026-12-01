@@ -53,6 +53,22 @@ Files: `site/src/content/news/news-publications.json`, `site/src/content/arms/pu
 | method | How they are chosen: once a day, from the reports the aipolicy news crawler collected, by how many independent sources reported a story, the standing of those sources, its relevance to AI policy and governance, and how recent it is. Stories already listed in the last 60 days are not listed again. No AI is used; an editor approves every day before it is published. |
 | previewLabel (review preview builds only) | Review preview — selected by the rules, not yet approved or published. Not visible to the public. |
 
+## Empty states point to something that works (usability review, fix 10; `news-publications.json` next)
+
+Shown under "No articles have been published yet.", "No briefing has been published yet…", the empty aipolicy monthly
+archive and cover, and the empty list of days. Approved empty-state texts are unchanged; only this line is added.
+
+| Key | New |
+|---|---|
+| title | Meanwhile: |
+| digest | the day’s top AI stories (→ /news/digest/) |
+| hub | global AI developments in the Intelligence Hub (→ /intelligence-hub/developments/) |
+| news | AI Policy News (→ /news/; on the empty list of days) |
+
+## Admin label (not public)
+
+"general AI (filler)" and "AI policy" on each digest item, Daily runs page (rule top5-v2).
+
 ## Publications page (`arms/publications.json`, old → new)
 
 | Key | Old | New |

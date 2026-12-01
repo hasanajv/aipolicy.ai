@@ -3,7 +3,7 @@
   "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy monthly editions and public research outputs.",
   "kicker": "Search",
   "title": "Search aipolicy",
-  "intro": "One search across what has been published so far: Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy monthly editions and public research outputs. The platform is in build, so results cover only what is published today.",
+  "intro": "One search across what has been published so far: the records of every aipolicy database (AI law and standards, institutions and country profiles, enforcement and litigation, incidents, public-sector algorithms, impact assessments, evaluations and audits, standards and remedies), AI Policy News articles, aipolicy monthly editions and public research outputs. The platform is in build, so results cover only what is published today.",
   "label": "Search terms",
   "placeholder": "A country, a law, an institution or a topic",
   "button": "Search",
@@ -11,14 +11,120 @@
   "filterLabel": "Show",
   "all": "All",
   "types": {
-    "record": { "name": "Hub records", "one": "Hub record" },
-    "institution": { "name": "Institutions", "one": "Institution" },
-    "country": { "name": "Countries", "one": "Country profile" },
-    "news": { "name": "News articles", "one": "News article" },
-    "newsletter": { "name": "Newsletter editions", "one": "Newsletter edition" },
-    "research": { "name": "Research", "one": "Research output" },
-    "incident": { "name": "AI Incident Map" },
-    "algorithm": { "name": "Algorithm Register" }
+    "record": {
+      "name": "Hub records",
+      "one": "Hub record"
+    },
+    "institution": {
+      "name": "Institutions",
+      "one": "Institution"
+    },
+    "country": {
+      "name": "Countries",
+      "one": "Country profile"
+    },
+    "news": {
+      "name": "News articles",
+      "one": "News article"
+    },
+    "newsletter": {
+      "name": "Newsletter editions",
+      "one": "Newsletter edition"
+    },
+    "research": {
+      "name": "Research",
+      "one": "Research output"
+    },
+    "enforcement": {
+      "name": "AI Enforcement & Litigation Tracker",
+      "one": "Enforcement action"
+    },
+    "accountability": {
+      "name": "AI Accountability & Remedy Database",
+      "one": "Remedy mechanism"
+    },
+    "impact-assessments": {
+      "name": "AI Impact Assessment Registry",
+      "one": "Impact assessment"
+    },
+    "evaluations": {
+      "name": "AI System Evaluation & Audit Database",
+      "one": "Evaluation or audit"
+    },
+    "standards-implementation": {
+      "name": "Standards Implementation Tracker",
+      "one": "Standards record"
+    },
+    "governance-implementation": {
+      "name": "AI Governance Implementation Database",
+      "one": "Governance indicator"
+    },
+    "incident": {
+      "name": "AI Incident Map"
+    },
+    "algorithm": {
+      "name": "Algorithm Register"
+    },
+    "ai-models": {
+      "name": "AI Models (Frontier AI observatory)",
+      "one": "AI model",
+      "hideWhenEmpty": true
+    },
+    "research-publications": {
+      "name": "Research Publications",
+      "one": "Research publication",
+      "hideWhenEmpty": true
+    },
+    "safety-commitments": {
+      "name": "Safety Commitments (AI Safety observatory)",
+      "one": "Safety commitment",
+      "hideWhenEmpty": true
+    },
+    "safety-frameworks": {
+      "name": "Safety Frameworks (AI Safety observatory)",
+      "one": "Safety framework version",
+      "hideWhenEmpty": true
+    },
+    "strategic-measures": {
+      "name": "Strategic Measures (AI Geopolitics observatory)",
+      "one": "Strategic measure",
+      "hideWhenEmpty": true
+    },
+    "ai-risk-register": {
+      "name": "AI Risk Register (AI Risk observatory)",
+      "one": "Risk register statement",
+      "hideWhenEmpty": true
+    },
+    "ai-security-incidents": {
+      "name": "AI Security Incidents & Attacks (AI Risk observatory)",
+      "one": "Security incident report",
+      "hideWhenEmpty": true
+    },
+    "ai-risk-assessments": {
+      "name": "AI Risk Assessments by Governments (AI Risk observatory)",
+      "one": "Risk assessment",
+      "hideWhenEmpty": true
+    },
+    "socioeconomic-evidence": {
+      "name": "AI Socioeconomic Evidence (observatory)",
+      "one": "Study",
+      "hideWhenEmpty": true
+    },
+    "socioeconomic-indicators": {
+      "name": "AI Socioeconomic Indicators (observatory)",
+      "one": "Statistical series",
+      "hideWhenEmpty": true
+    },
+    "public-opinion-ai": {
+      "name": "Public Opinion on AI (observatory)",
+      "one": "Survey result",
+      "hideWhenEmpty": true
+    },
+    "observatory-developments": {
+      "name": "Field Developments (observatories)",
+      "one": "Field development",
+      "hideWhenEmpty": true
+    }
   },
   "sourceKinds": {
     "original_record": "Original record",
@@ -52,14 +158,34 @@
   "offline": "Search is not connected on this version of the site.",
   "databases": {
     "title": "In the databases",
-    "incidents": { "name": "AI Incident Map", "all": "See all results in the AI Incident Map" },
-    "systems": { "name": "Algorithm Register", "all": "See all results in the Algorithm Register" }
+    "incidents": {
+      "name": "AI Incident Map",
+      "all": "See all results in the AI Incident Map"
+    },
+    "systems": {
+      "name": "Algorithm Register",
+      "all": "See all results in the Algorithm Register"
+    }
   },
   "browseTitle": "Browse instead",
   "browse": [
-    { "label": "Intelligence Hub", "href": "/intelligence-hub/" },
-    { "label": "AI Policy News", "href": "/news/" },
-    { "label": "aipolicy monthly", "href": "/newsletter/" },
-    { "label": "Research", "href": "/research/" }
-  ]
+    {
+      "label": "Intelligence Hub",
+      "href": "/intelligence-hub/"
+    },
+    {
+      "label": "AI Policy News",
+      "href": "/news/"
+    },
+    {
+      "label": "aipolicy monthly",
+      "href": "/newsletter/"
+    },
+    {
+      "label": "Research",
+      "href": "/research/"
+    }
+  ],
+  "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 3): six database groups added to types (names are the databases' registered names from /v1/datasets; the singular labels are new) and intro reworded to list them. Not approved yet.",
+  "_observatoryTypes": "DRAFT (1 Dec 2026): labels of the observatories' record types (migration 338 registers them with site search; they are indexed only once a dataset is listed publicly). Wording pack §6.6."
 }

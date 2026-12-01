@@ -1,0 +1,754 @@
+{
+ "rule": "Frozen once merged: never edit or remove a listed file; corrections are new files numbered max+1 (docs/architecture/MIGRATIONS.md). Checked by npm run check:migrations.",
+ "allow_out_of_order": [],
+ "files": [
+  {
+   "file": "001_init.sql",
+   "sha256": "91406fc2cabcbc72edb905d00b600a8c15b3d18efc2d90346ef9584072199f47"
+  },
+  {
+   "file": "002_survey_v2.sql",
+   "sha256": "b9d73a71fd1c8757746c7d484e65495ac00d0cd4928e93577e2a433eea191ddc"
+  },
+  {
+   "file": "003_news.sql",
+   "sha256": "f4ce7143d0da6483ca988492e06bc9861d609fa5085f68bc5a139a5d38e6a8b7"
+  },
+  {
+   "file": "004_admin.sql",
+   "sha256": "4959a68e6e2b0765fe178ff4b732cabba3cec1b52a0299ef0495fde0146d819a"
+  },
+  {
+   "file": "005_arms.sql",
+   "sha256": "d13dc57310f482bd7ebb82d43292eba46a3dccb069f56c62c4fc4bd42ef10af0"
+  },
+  {
+   "file": "006_intelligence.sql",
+   "sha256": "ca47934b44e3ac5e0dcdc4c18697b0d985ac4b06ba546f07a28815f9d6f594d7"
+  },
+  {
+   "file": "007_schedule.sql",
+   "sha256": "19e3ff89bcd1093133d0ac56016de16264deea644204e0bb17f45bdf0f8ce0c8"
+  },
+  {
+   "file": "008_newsroom.sql",
+   "sha256": "b6fccf796f57e825a5def1683c3ad0abb41edadaa73deb4f3a5c198cc9988993"
+  },
+  {
+   "file": "009_articles.sql",
+   "sha256": "ba012e3d6209a75470b9b45d5d4c43ddf64618297aaa04f0b3ea0f04e230aae8"
+  },
+  {
+   "file": "010_audience.sql",
+   "sha256": "61e65295bcbbe88857f70fac2f8261302076eccf3234fc377d2103c19a7d9240"
+  },
+  {
+   "file": "011_five_a_day.sql",
+   "sha256": "ef0647f324aa62d4546db6d7326fc45708e97abbd4f67ee6b755a9c3adaafa0a"
+  },
+  {
+   "file": "012_indexes.sql",
+   "sha256": "4a197a41782dcecca628ba19de40d8500d1f4ca594ed02988eef5556763b77aa"
+  },
+  {
+   "file": "013_registry.sql",
+   "sha256": "9bd0a99c0a9bed80218085b9bfea6237503eb26fd1c3ff4af25ce295a7218437"
+  },
+  {
+   "file": "014_pulse.sql",
+   "sha256": "9e8a573f4ec67acbbf4533d6038c7e32e7c265abbfe9792f8f302e3fa8b019ef"
+  },
+  {
+   "file": "015_lab.sql",
+   "sha256": "860898ca8314773ca78b82257f584236765c162de23718bf3292e967e2ac72ec"
+  },
+  {
+   "file": "016_launch.sql",
+   "sha256": "a0b7cea9bc6cadec284892fc2068506be83f3d2ac6ef55a3d2bc4190bcafc5d6"
+  },
+  {
+   "file": "017_intelligence_hub.sql",
+   "sha256": "635c62ff389d8b4ec7e281027c464bc282b68cd213b2b973bfbe126730ddaefe"
+  },
+  {
+   "file": "018_hub_discovery.sql",
+   "sha256": "b2f21fe13ccaee4ff89d4b5fa67388dab5123b59dea79ca51d45ad6c789a88ff"
+  },
+  {
+   "file": "019_external_refs.sql",
+   "sha256": "f503f89ac0d076ccd626badabbe58ca38b555f826f952bb1f35846e9a0d0077a"
+  },
+  {
+   "file": "020_oecd_ai.sql",
+   "sha256": "c04a473ca51d3701e960165e2525d7b605d099c5cda23b1f156b3c2d10a4bbe6"
+  },
+  {
+   "file": "021_news_v2.sql",
+   "sha256": "370ed0527ecf2542c8c2e4c379b790be137d83fea3420748f1bf11b0c88793ba"
+  },
+  {
+   "file": "022_weekly.sql",
+   "sha256": "062c832656c06c322ecbbc45d70627fd2bccfb656b68d6e54667e9e0c0ea725f"
+  },
+  {
+   "file": "023_news_weekly_fixes.sql",
+   "sha256": "e5f60881d7bbe0965616b6edcb234813d4b8c540cea88b4ee82e6d26f54a1264"
+  },
+  {
+   "file": "024_auth_hardening.sql",
+   "sha256": "b6fbcdc15fd35351969f34d0628ad448c3f5cd284d96efbcb7a623bcfa03ad13"
+  },
+  {
+   "file": "025_drop_retired_tables.sql",
+   "sha256": "6e29fc0c5dddabc555a1c10077f400476a19a2757b1dc9bce4858b185fbc1a7a"
+  },
+  {
+   "file": "026_reader_accounts.sql",
+   "sha256": "b4425741d2718517aa98645c09900f72a3dc58ca526c5bc2414e45bc317953a7"
+  },
+  {
+   "file": "027_research_library.sql",
+   "sha256": "3839bb3e5d1a9b29be42ed851d0dda9d2f9aaf3b5424256fd5f4d59e255aa2ca"
+  },
+  {
+   "file": "028_verification.sql",
+   "sha256": "5922bd7a565806e0f1a17e29244aefb36771b6df47f986f1a7107d9f431b6f3a"
+  },
+  {
+   "file": "029_verification_extras.sql",
+   "sha256": "d6d1370ce5a2f312d991ee8656981c7731de6a8f5727d3c9a0d88dfd519e11d1"
+  },
+  {
+   "file": "030_study_plan.sql",
+   "sha256": "4ad124de61cd4b78960d8f9e6a57a925149bd3fbf81428f0de35724f5f8cb413"
+  },
+  {
+   "file": "031_study_languages.sql",
+   "sha256": "6fe92025e04c3e44eb226b85ecc170b5db7e80b15823b039b3298ab1fa28510c"
+  },
+  {
+   "file": "032_inbox_task.sql",
+   "sha256": "005eaa0adc6b332b5bd6a48ce27d25679e60d95cfd9c1c12913be9de2ef38d55"
+  },
+  {
+   "file": "033_report_event_text.sql",
+   "sha256": "671a82e550a73ed3f4aa87b1c9fbc0308ae01ae3fcc0b12eb49a909874a4dc5f"
+  },
+  {
+   "file": "034_algorithm_register.sql",
+   "sha256": "c88eef886c795e1435b295b61bcc683342f6cfa4afce565645c372fdf38eead2"
+  },
+  {
+   "file": "035_incident_map.sql",
+   "sha256": "c7ac47462327c478fbaed357d82dcf00bce217d4ae0b6aaf44936d31881bce7d"
+  },
+  {
+   "file": "036_incident_hold.sql",
+   "sha256": "228de24a944f814e00cedf478a6ccfa46c89560221caa909c5d1e24fa6adcdfc"
+  },
+  {
+   "file": "037_database_audit_fixes.sql",
+   "sha256": "024dd89933dc5fbbb8cd38489d6a6d45a082e8c266a5e9c41692777faebbedc7"
+  },
+  {
+   "file": "038_incident_not_upheld.sql",
+   "sha256": "cff6d8f49d246c928cec923adf37208d71320cd0f7994cd71e65d0e816c22ffb"
+  },
+  {
+   "file": "039_reader_downloads.sql",
+   "sha256": "af7e010c3ffec1926c69bacb8285b9facebbdb7fc238b95e78f7ccfded51c58e"
+  },
+  {
+   "file": "040_reader_phone.sql",
+   "sha256": "49822c2283c79ba6e239156d424ffae7fd45239b425e454f556cbb0c82de2951"
+  },
+  {
+   "file": "041_extensions.sql",
+   "sha256": "f6e4d00ed06bacaf04e50e77e14e6fda64a1c475d51e86994682b92f7af276b6"
+  },
+  {
+   "file": "042_datasets.sql",
+   "sha256": "c6f81e14d50bb7d8be2addf70fd45f231ef3f2d1a75fdf4c727ed6bab605c571"
+  },
+  {
+   "file": "043_source_registry.sql",
+   "sha256": "93f4be22667b59fc3a7872090579addaf60317ddfeb170251f6b21cd5d8f7f10"
+  },
+  {
+   "file": "044_staff_two_step.sql",
+   "sha256": "8c91abe01114adb063bc0078f0ffe7aababd96abc914cfd2471c7cc90c1c226d"
+  },
+  {
+   "file": "045_audit_chain.sql",
+   "sha256": "9c8281bdf484d188e3a006f39ee34da812b5fc3b220000f64bacd5212f259f3d"
+  },
+  {
+   "file": "046_entities.sql",
+   "sha256": "1f4b5c151ca7d77c944840f02be4aa4a6419171210175464a413a8ac4b1c19e9"
+  },
+  {
+   "file": "047_evidence.sql",
+   "sha256": "8c94766e9f81da1adddd27732edf2aeab372f14cd5d91faa7788202a32dfd8a3"
+  },
+  {
+   "file": "048_verification_dimensions.sql",
+   "sha256": "f8e5fee2afea43f8537be5a8e42af746fe0043c0c5995b50ea2c990e1d538359"
+  },
+  {
+   "file": "049_record_versions.sql",
+   "sha256": "8d375672fdfbd5fea14c3de467addd25be7b162c92b7f6c07b69809bbb781245"
+  },
+  {
+   "file": "050_advisory_lifecycle.sql",
+   "sha256": "ed39600b9c6f862a473681c48684a2bb75c1906d02a745a425932f73a4eb01f0"
+  },
+  {
+   "file": "051_lab_lifecycle_ethics.sql",
+   "sha256": "5a49564fc9565ccb25c25c361fdb688142d1e5c7628250f37b177a73c72ffba1"
+  },
+  {
+   "file": "052_lab_interface_translations.sql",
+   "sha256": "1ec32ffee323649f531e268482036f150dc5021364462be694b357bc86fe71a9"
+  },
+  {
+   "file": "053_review_tasks.sql",
+   "sha256": "a32c90ecffe2acb7ff68c67980486df761454dc476118fd7eff74b3f48d32133"
+  },
+  {
+   "file": "054_data_quality.sql",
+   "sha256": "a0642df7bec3682845685ce8e0af13cedfefb54f2ecc0b55fd1f7388abed8c41"
+  },
+  {
+   "file": "055_job_queue.sql",
+   "sha256": "d54d5ba59ecbaecedadf9cf4b67c985b6d750ea4f76ca3871810d321a1ba54c6"
+  },
+  {
+   "file": "056_automation_view.sql",
+   "sha256": "0c8327193d20d117f8ecdf48ef2c35fd171e99a73ebb7db04645b29cb45d5fac"
+  },
+  {
+   "file": "057_documents_storage.sql",
+   "sha256": "5db293e3992708a11d31f1ab1f56cb7f59e9a4370a2f8e698cba219498fbe544"
+  },
+  {
+   "file": "060_law_review.sql",
+   "sha256": "f62a4266afca6e601fb579fe14047d9ec01fffae303e4e70b69cd4cf0defd8e2"
+  },
+  {
+   "file": "061_search_documents.sql",
+   "sha256": "4f8c95c654f88740ef7a9232cddcddc41dd5bf944ad46c7990a0cc8361e5f434"
+  },
+  {
+   "file": "065_dataset_licence.sql",
+   "sha256": "9a4c4f2966a5bffc7a3e37bb8a582faf0cfd3a70e50882612a097624e9c697f4"
+  },
+  {
+   "file": "066_observatory_scaffold.sql",
+   "sha256": "a1b260e20128fda754932d78b714aadab33fa1e2db35cedda0d5524a00dd9f51"
+  },
+  {
+   "file": "067_enforcement.sql",
+   "sha256": "22d8b81e48577ff9ebbd2028626b226b194da2b3f89e3058a9e19ab0bbe3069c"
+  },
+  {
+   "file": "070_register_queue.sql",
+   "sha256": "ab2c3e491b0527f4a26b054da567ed7e049c465883befb7f635715f461dc7c85"
+  },
+  {
+   "file": "071_incident_queue.sql",
+   "sha256": "887ac3fcddc7270c408c663f73ca6a61f5cf11a5bab9b35468f8078e6c300a0e"
+  },
+  {
+   "file": "072_incident_review_fields.sql",
+   "sha256": "0e7247240556d2e25aeb463492379eb24ccf1bcebf191c41d75a0632a514b516"
+  },
+  {
+   "file": "073_incident_candidates.sql",
+   "sha256": "d6b10bc345b04cc562577e9aeb6f5d63bd447d03a25297ec36c5ab0a8265b066"
+  },
+  {
+   "file": "075_procurement.sql",
+   "sha256": "d951484e92dece4c7fba7b5e8fdfd37ad595bc2ea011436bd126ac8345d90d9a"
+  },
+  {
+   "file": "080_change_detection.sql",
+   "sha256": "0635bb77c8bb291b02213832629396148b313ecc5754e675750a479794698114"
+  },
+  {
+   "file": "085_source_suggestions.sql",
+   "sha256": "5af45cf98e7fbba78ad142fd8dfff65390573e9e94a765865bb93be026151539"
+  },
+  {
+   "file": "086_coverage.sql",
+   "sha256": "ae9c67d71d2d7e0f82c2003b39b3a0226db158f51f6e46585003c7a43f1e7f27"
+  },
+  {
+   "file": "090_seven_roles.sql",
+   "sha256": "287cfcb8cb3d170a0642bb4dd8b7f9014bd0e046b41efa960e65f18da9f8fcad"
+  },
+  {
+   "file": "091_config_centre.sql",
+   "sha256": "abb0e6f63fb8d3736dc8b3c07ec22001f3c1026675cbc2ff2d65b5409f0552c8"
+  },
+  {
+   "file": "095_dedup.sql",
+   "sha256": "03289d2bc5ed4d191e218906545f68ff842fbf7db10bf6ab1563d22204e05aab"
+  },
+  {
+   "file": "100_review_workspace.sql",
+   "sha256": "9634a15b0d055449cb413c7298a6119cdcd3dc196e6533339ffe013ba5c9e49a"
+  },
+  {
+   "file": "101_system_health.sql",
+   "sha256": "4280a30fce80026ed34d7bcff61e8d334be803ad00fcd839815cae8ac4d4d6f8"
+  },
+  {
+   "file": "105_impact_assessments.sql",
+   "sha256": "1ba63344aca5055792b63179e372a2a858424118b961810716a9339614483477"
+  },
+  {
+   "file": "110_observatories_listed.sql",
+   "sha256": "07ea4510fbfe917693551cf545758ebd7d469f702e8495bc611e7ea7a71ecfa4"
+  },
+  {
+   "file": "115_ethics_owner_approver.sql",
+   "sha256": "34aac06eb4344f298aeb9a5958bae5fe33f85d89a4f205e51a0eaa45208a8e2a"
+  },
+  {
+   "file": "120_evaluations.sql",
+   "sha256": "b397f981861060a9c162868214b81ce066a19f826251b1d1208ad9c531d0dd7e"
+  },
+  {
+   "file": "125_impact_assessments_listed.sql",
+   "sha256": "7283ef8128f7b1ae1ad8c4ad5d8c045b07a06f0f062f63ca9196aef93b72fb29"
+  },
+  {
+   "file": "130_evaluations_listed.sql",
+   "sha256": "937393ef20362aaa95bb245d5d6078008b3378882a099115bc131911e1ac5162"
+  },
+  {
+   "file": "135_standards_implementation.sql",
+   "sha256": "60818a483229e88ff5993716caff61abae2114bd24fe2ebd5f5025c15af8c8d1"
+  },
+  {
+   "file": "136_standards_implementation_listed.sql",
+   "sha256": "46682cef364736d2f22c498c90742cd1a8b766901bb780fbab8d56703a968696"
+  },
+  {
+   "file": "140_accountability.sql",
+   "sha256": "fb0c87928918915d2de4bb946378d775d0dd2953cbb0872d565f56faa6bb9d2a"
+  },
+  {
+   "file": "141_accountability_listed.sql",
+   "sha256": "c4b02921d84b4ce995a7e8f13bf1e7c56cc93be44e36956c032868bc5514ceb2"
+  },
+  {
+   "file": "142_accountability_short_quotations.sql",
+   "sha256": "34cb05e5bcd4bc29afb1d6a8849902060d95545a5058ce1f253d7708645cfc47"
+  },
+  {
+   "file": "145_governance_implementation.sql",
+   "sha256": "db299a3b6b9da3b97171230a5abd09feb1496bd1bc3c694d464405fe41bcd2c7"
+  },
+  {
+   "file": "146_governance_implementation_listed.sql",
+   "sha256": "2810bea45fbc012461f4c1fea630e9aa9cef4ed67f437b839e8543dc62037014"
+  },
+  {
+   "file": "150_admin_saved_searches.sql",
+   "sha256": "09318c8c654711fe80b808ac9cbafaee2c7be0c2c83e28786ffe05261852c6af"
+  },
+  {
+   "file": "160_source_licence_checks.sql",
+   "sha256": "ef0ef32e7e87080dee8755b203940258b543a2c9d3afc5bd50c301102467ff46"
+  },
+  {
+   "file": "161_research_output_links.sql",
+   "sha256": "32d22b7bc8f6bab679ac46b1c4ca0db212f7901e8a822ab5f15186c82286b54d"
+  },
+  {
+   "file": "165_performance_indexes.sql",
+   "sha256": "608b3659cb1748379b0444d024e3f6b6c7f992a22bcf8b1ecdb492b7205ce3ab"
+  },
+  {
+   "file": "170_api_keys_usage.sql",
+   "sha256": "7d25a0b16f7777cd8912cc0a2ce9611dd73152a697cf28360ada784141f929e6"
+  },
+  {
+   "file": "171_dataset_snapshots.sql",
+   "sha256": "294f1cfee01df54520c77435095c45759d6a326a55d8c09bb4f7d70d8ae737ca"
+  },
+  {
+   "file": "175_relationships.sql",
+   "sha256": "dec7e3b291127077175a05cb4058bae324e550bbc52fcd7dd4e54cc075ee192a"
+  },
+  {
+   "file": "176_register_canonical_systems.sql",
+   "sha256": "013172e319976d1a7d99fd60beca8cfaf2d238e7be5633a49bd5ce5b2b074716"
+  },
+  {
+   "file": "180_register_sort_keys.sql",
+   "sha256": "ca974afedd44ea39952890cf8f9adabbb67e196582305c4fbd9a9327b8deaf66"
+  },
+  {
+   "file": "185_corrections.sql",
+   "sha256": "86a667eff95943c54e11b0b48f4bc99f96770a330a70ebe603cbfebd3862ca53"
+  },
+  {
+   "file": "186_news_dataset_updates.sql",
+   "sha256": "3f79dccf4bf0747a528d5ec2018b7dd9edc11df02f290db40ff3807ddf013305"
+  },
+  {
+   "file": "187_weekly_datasets.sql",
+   "sha256": "981464e9d9fae94a11b1bd07ef018295b241fe1d1206490d1408d4539d13f49b"
+  },
+  {
+   "file": "190_legal_status_brief.sql",
+   "sha256": "93f9ba6339f0a2b3edcf17d2eb2e476d6bc345f533af428178d95fb72399c746"
+  },
+  {
+   "file": "191_incident_brief_fields.sql",
+   "sha256": "5ec370d03c651231fc2baf58a6ac5e0bbe965fc1c19c844a46c3d3a9fd168219"
+  },
+  {
+   "file": "192_ai_task_registry.sql",
+   "sha256": "55d58d29d04c249419e091f00438de740b4951047151383bce881020944fd24a"
+  },
+  {
+   "file": "193_register_provenance.sql",
+   "sha256": "4065452a221fe8a91da3815a5c1946543a3c927f045227ceb9f535dc1cf427a4"
+  },
+  {
+   "file": "194_search_synonyms.sql",
+   "sha256": "ff71ea81d487defd35d8901fc0c9ddc9c80038cefcfeb49c77d53d95ee8c2e45"
+  },
+  {
+   "file": "200_owner_approvals_publication.sql",
+   "sha256": "e916ec127a144ca86e816bc2b192fc73cf630a522a70b132dadddf4603a7caf2"
+  },
+  {
+   "file": "201_corrections_policy.sql",
+   "sha256": "f35baa0340b9bebb978fee7d4877bc6dcb36f84c0043973b67f162918e4d3ec0"
+  },
+  {
+   "file": "205_register_public_coding.sql",
+   "sha256": "b5b8a82b012a4a2dd75bdf673e13b0b69ad0985e5df21835e1cf4f2951f98944"
+  },
+  {
+   "file": "206_register_landing_pages.sql",
+   "sha256": "e20c75ff30b68cc4316664982c07e8a74c480d47b9193c398b13516ddb2f50ec"
+  },
+  {
+   "file": "207_register_dataset_limitations.sql",
+   "sha256": "000dd9e3a2dec5c2f32b477ec5fec10b6fedc72d156f25b0877a67441bd24cb6"
+  },
+  {
+   "file": "208_register_coding_proposals.sql",
+   "sha256": "e2293d6f7987c0db54b7d0a9644895681fca18966849c3a46e56da21ecdf5f63"
+  },
+  {
+   "file": "210_monthly_update.sql",
+   "sha256": "a2da0d6b810f5a4988f874029cf99387995d863e92d2b335cf7423e753891409"
+  },
+  {
+   "file": "215_reader_downloads_r.sql",
+   "sha256": "470b658cc085619b977126cfaf42e18469e82bffba3f6221f7b2d7b46fb5180a"
+  },
+  {
+   "file": "220_research_assistant.sql",
+   "sha256": "9b91712a3df5d0d4d405d84ae4ce9a9b9694c115e5ff0a4f7fe965b9855baf59"
+  },
+  {
+   "file": "221_ai_task_ask_aipolicy.sql",
+   "sha256": "9ef6ac19011ced7a31463022f871f1db3413ae1c3c1ab6732806fe68b2670651"
+  },
+  {
+   "file": "230_bias_registry_aggregate_licence.sql",
+   "sha256": "96088952c2a64361bfa0785f515bde3fcd4dd0f2252fe9d01c9c0282c6a76597"
+  },
+  {
+   "file": "240_seo_public_keys.sql",
+   "sha256": "b12d513d281a437e1d780de92157aa136ec623bc09f6991e3c85fbf2d26394f7"
+  },
+  {
+   "file": "241_seo_site_state.sql",
+   "sha256": "72f8492d4a049f7b6c56fe1b1c7dccbe9844405b99b2b9f0651ffc318d681a98"
+  },
+  {
+   "file": "245_newsletter_monthly.sql",
+   "sha256": "f1a1ac6ca6e60bbe5de3ebbc1188657ef87b9fb4437fb627115bfb1ec060a607"
+  },
+  {
+   "file": "255_living_database_label.sql",
+   "sha256": "23c1daf465ebe5dbf7ea9c139e8f9f37ae41da6f3126c1089c0c0d32da286309"
+  },
+  {
+   "file": "256_procurement_removed.sql",
+   "sha256": "8c5fd089cd1633cbc1e41bb960e6f3cd3136a8101711f9e5bad0145632fbbca3"
+  },
+  {
+   "file": "257_publication_owner_decision.sql",
+   "sha256": "41684ce46a0aa5747ae0033158aa3bf7a7643b60e0d8797fa3dad005de9c0f58"
+  },
+  {
+   "file": "258_monthly_dataset_approvals.sql",
+   "sha256": "157da854f381922f88d5c139842b385ac9793358222512141555ec6f680ebe5b"
+  },
+  {
+   "file": "260_scope_110.sql",
+   "sha256": "4e8dde85ce0186296c4293c05731401a5a37d4f40354c7f35ea8ec2f562d8264"
+  },
+  {
+   "file": "261_research_drafts.sql",
+   "sha256": "fb3c05d635b256a9728e1a368defc038582e1b0cd719d62869164cfb51da9581"
+  },
+  {
+   "file": "262_dataset_text_changes.sql",
+   "sha256": "c413533bf8e02fa6624e85fe4b57bd1802bafe3cc7e367413834e6ada03b303e"
+  },
+  {
+   "file": "263_hub_living_text.sql",
+   "sha256": "c8e7541ed6c69f8bb0060c5f194d8d3a0ef663826b45e9cbb383c96375e14987"
+  },
+  {
+   "file": "264_owner_item_approvals.sql",
+   "sha256": "3e6ae1917ca851fc18e03d951a45763c25b60de147fb853d1be8169ad1c60b30"
+  },
+  {
+   "file": "265_newsletter_draft_not_sent.sql",
+   "sha256": "5c92f1f5f9ec49947da348a785cf8f5e009d7fb35ef3b7bc486cd2a91bb8cbd7"
+  },
+  {
+   "file": "266_app_releases.sql",
+   "sha256": "861acc533a66ac4cc323f47f80b7554cbc474d62d8720a2bc2e2458b8169bc1b"
+  },
+  {
+   "file": "267_algo_sources_not_listed.sql",
+   "sha256": "32e06092ed85fd3ffa1e52b9415c968e938f8a2d65f138ea5dbbcacf9359d65b"
+  },
+  {
+   "file": "268_ai_task_modes.sql",
+   "sha256": "7e9d913306677dff51ded4f690466a10a3e6800898be7270bc3dd31d67981b17"
+  },
+  {
+   "file": "269_public_developments.sql",
+   "sha256": "aedeefa1a322502c794164c4730984b4eef4413786ecb0a38ed3de7620c64ad9"
+  },
+  {
+   "file": "273_procurement_tables_dropped.sql",
+   "sha256": "f55f1ce0b1da17931740f9b7fbcf7a82938780b45458023ae8ea285474f5073e"
+  },
+  {
+   "file": "274_ai_cost_ledgers.sql",
+   "sha256": "e581f9c708d608456efa4d544b83d571ed1e5d95f831659d212c737c60ba63bb"
+  },
+  {
+   "file": "275_entitlements.sql",
+   "sha256": "40ca32af9fbea443ba41d32757f4c8614f703f123532ddc22fd0453350b7be2b"
+  },
+  {
+   "file": "276_model_catalogue.sql",
+   "sha256": "b9e15e05ed79bedf2617c4e7effa854a44111d0dccbeb38e87ae1cb6bc4b1644"
+  },
+  {
+   "file": "277_ai_limits_platform_costs.sql",
+   "sha256": "82a74462a318cf9f65d5d4fd8390e86b8fdcb3de676694f86daff97ccb561a18"
+  },
+  {
+   "file": "278_finance_administrator.sql",
+   "sha256": "0f24e60526568b54c204928bcc640c71c30b79b0d0cd09e9a4be8b2c9ddd0b55"
+  },
+  {
+   "file": "279_one_operational_ledger.sql",
+   "sha256": "cfe7998abe84300611275627b50f858bac69c2db28b1bdbab714b0a3da15df5d"
+  },
+  {
+   "file": "280_claude_primary_routing.sql",
+   "sha256": "79e534bcac41eed7050301c716e75a9faf5c550e7f616470d17185e81e6837bc"
+  },
+  {
+   "file": "281_search_sources.sql",
+   "sha256": "27a2edf8bdf6df0d4e93c9b9a713eddf2d0f1c2479ed8eef601cc88d6ddcf289"
+  },
+  {
+   "file": "282_search_graph_entities.sql",
+   "sha256": "8fcd16aed1e97ddd05a18d9b02887c4d0392d440b6427e71212113bc31f5c4eb"
+  },
+  {
+   "file": "283_search_rebuild.sql",
+   "sha256": "8edeeec04e97587c1cc9950a6fedaf66e9514c1835fa7228ce043a9e2493270e"
+  },
+  {
+   "file": "286_ke_records.sql",
+   "sha256": "532378428be8f89cf2b1ee86d1ba8a687ec023846c45a3217ec0e61254674276"
+  },
+  {
+   "file": "287_ke_types.sql",
+   "sha256": "1b15bb1dbe7fb3405c7d0b61d5c45fd889093196f0759cc9f9cde84d7b4b323e"
+  },
+  {
+   "file": "288_ke_graph.sql",
+   "sha256": "4d79997003ef1ad0b8917081325836b76a36443938b3ee21d7955b872fc8abfd"
+  },
+  {
+   "file": "289_ke_cross_duplicates.sql",
+   "sha256": "715aa9b4996e29840e86f2d17265567108fbc3ab4742019a520f3e32dbd5658c"
+  },
+  {
+   "file": "290_observatory_records.sql",
+   "sha256": "3d6acf02a40780af037f8aff4106980242fa81e0806039bf63f34f363ee257bc"
+  },
+  {
+   "file": "291_observatory_risk_decisions.sql",
+   "sha256": "6561be704236311cc30209a557c27596b358cc28cb9707493e4b5ce4b2bb623a"
+  },
+  {
+   "file": "292_observatory_tasks.sql",
+   "sha256": "cb611d622f69eb506cd15132a693e29811292a12974fc833e126657518fdb6b8"
+  },
+  {
+   "file": "293_databases_renamed.sql",
+   "sha256": "83dbc8d6b8db091ba598d84058de313bf9b918630ae02531bd94437a4e9ac07e"
+  },
+  {
+   "file": "294_analysis_engine.sql",
+   "sha256": "bfdc9275308773bfd6b55aa76e3216b8be8af72b9d1ba5583667a5c2f84f56b0"
+  },
+  {
+   "file": "295_analysis_task.sql",
+   "sha256": "200ac36929bfdf198b1a0527762c81be210b8e0770fcc49288a86406b6258590"
+  },
+  {
+   "file": "296_automation_schedules.sql",
+   "sha256": "8dbe81b144fce7b67c8f626fbf0021cb9d321a2404d6d82afdd47c7bd822b814"
+  },
+  {
+   "file": "297_monthly_cycle.sql",
+   "sha256": "2a378471626b291c9f0b1d63029683ee677ab0f7389a42d00d87e589cffbacd4"
+  },
+  {
+   "file": "298_news_daily_runs.sql",
+   "sha256": "8deaac344733ff3ef53c34d011eb1034c32c46a88fe85f6fa5d33fa6a56c4b82"
+  },
+  {
+   "file": "299_ask_aipolicy_usage.sql",
+   "sha256": "27df6ee01febfde7963a687697b79b2faada0f6d680a0c6b917dbc507faf97bf"
+  },
+  {
+   "file": "300_ask_aipolicy_one_assistant.sql",
+   "sha256": "ebd6e849ffb41744ebfce8a9791e34755ecce5f772f036b95a18a16800f563ec"
+  },
+  {
+   "file": "301_commerce_products.sql",
+   "sha256": "95913187f7bac78d76d398c71cf7e0280b531bcf30b465598c9468e0eb6e7eed"
+  },
+  {
+   "file": "302_commerce_subscriptions.sql",
+   "sha256": "1f90873d078be64145f40d4a94df0bed94c1d454c208ea9c61685851b387432e"
+  },
+  {
+   "file": "303_commerce_crm.sql",
+   "sha256": "b2171b86be99dc04e1eee0ffac111b8664762c2ced2db6e8e1e32dda35da78d6"
+  },
+  {
+   "file": "304_commerce_licences.sql",
+   "sha256": "db26bb651885839c69d02cb0a69c79356ba5fc0edec9dbc5e68a314b57d5bb99"
+  },
+  {
+   "file": "305_commerce_invoices.sql",
+   "sha256": "a72305625a23ae0ea289f4079bb5ba6e7d4a4d0efce18bbcfeb885771b1224c2"
+  },
+  {
+   "file": "306_commerce_revenue.sql",
+   "sha256": "e127b017fdb174e56d194ea5897275f212c177645b109bd60776406658cc0a66"
+  },
+  {
+   "file": "307_agent_profiles.sql",
+   "sha256": "89fe7d6587c2528294685d71ed3146636cd16fb7cec4d3e354d0bdaba3fa5a52"
+  },
+  {
+   "file": "308_update_approval_batches.sql",
+   "sha256": "40f855aad24d7bc19d37f2f234c623f604c25d181af6a7a52ca0f0d487126766"
+  },
+  {
+   "file": "309_register_public_coding_narrow.sql",
+   "sha256": "38b327fe8a9a5ae3e1a58aebf27da1de89d19f83532436bf74051948b092b065"
+  },
+  {
+   "file": "310_observatory_developments.sql",
+   "sha256": "c1c42fb29a4939c1d569b504d8252cbdac48a7b259e84c72fc873d70e408df2b"
+  },
+  {
+   "file": "311_safety_commitments.sql",
+   "sha256": "a7019b9d7b4fd246155fae5c2872a8470a0a86401a91454afcf17d4ea4c2468a"
+  },
+  {
+   "file": "312_safety_frameworks.sql",
+   "sha256": "738133a9c4208cee519c0ea78dcb9d5ddc8d068be7a324fa0380a37ea4cba7e3"
+  },
+  {
+   "file": "313_strategic_measures.sql",
+   "sha256": "7c60fd70faed7ae98c469215cf17179d0743ce06dc0d6094e9533890bfb7b41a"
+  },
+  {
+   "file": "315_ai_risk_register.sql",
+   "sha256": "833ce8c6f38c05220dfe02660ebd347679cee9918720a3eded24c76dedf6dc17"
+  },
+  {
+   "file": "316_ai_security_incidents.sql",
+   "sha256": "30ac52d2ebf6a5829ce1a4d4e07501b3da9d7af09d5a62f15cbfa37712587bfb"
+  },
+  {
+   "file": "317_ai_risk_assessments.sql",
+   "sha256": "984ff3673de298e112715f4db9ab6b9d9ce7797bcea55c37b077f92fa6ffb8f7"
+  },
+  {
+   "file": "318_socioeconomic_evidence.sql",
+   "sha256": "77601eda7191498d56e491d9a80cb85002abfcd34aaf705511a33f52f3731102"
+  },
+  {
+   "file": "319_socioeconomic_indicators_opinion.sql",
+   "sha256": "b47ffe4e5d3cac73dfde500358a8fe4c0775dee19ba99c8bdc1aa8c2a2da4467"
+  },
+  {
+   "file": "335_model_disclosures.sql",
+   "sha256": "bd2b36c9f10aaf1d639b88659415a2b60166496f92e56148c1d7e8b91cccee7a"
+  },
+  {
+   "file": "336_model_date_basis.sql",
+   "sha256": "6e9372661be9d7f59025da99a5486bfd7890294d7f42c8651372e0729e400dd5"
+  },
+  {
+   "file": "337_model_needs_person.sql",
+   "sha256": "3e39608c49fefa2d73ad42662af728c73dacb374fc8daf8b8c0e19b426ed9a91"
+  },
+  {
+   "file": "338_observatory_search_sources.sql",
+   "sha256": "1d199c549a6a80526b81e0aee6d340c1ac014ea7d7658eff877c5608f13c464d"
+  },
+  {
+   "file": "340_news_daily_digest.sql",
+   "sha256": "2d5ea07ea593812fead65f808a52b77edd2c96b65c10afe9c3addc813daf9259"
+  },
+  {
+   "file": "341_law_provision_matrix.sql",
+   "sha256": "197dbf6468947337500389ac40071c390843f4ecf19ab1ccf4d97dcae243e44f"
+  },
+  {
+   "file": "342_law_provision_recheck.sql",
+   "sha256": "8d13eecb8b85419b2e6cd09d45a6991710cc1de004afa3055ea8fab7a3eb80b8"
+  },
+  {
+   "file": "345_monthly_update_frequency.sql",
+   "sha256": "ec1cc78c329124d6fa3f357a76fb24e6d3c99da821f693ad6af14be31f0cc53a"
+  },
+  {
+   "file": "350_search_plain_word_synonyms.sql",
+   "sha256": "2393c55fd80b9615c99e76c7991909d42f02fc0d6cf2e83fc0b0908036598522"
+  },
+  {
+   "file": "355_governance_instruments_to_law_and_standards.sql",
+   "sha256": "e044a1224dfb30738e3217ed6701a743250eb72f94d3d90b6c86fc09801a10ee"
+  }
+ ]
+}

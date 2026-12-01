@@ -1,6 +1,7 @@
 // Every observatory built on the shared scaffold (M3.0; docs/OBSERVATORY-SCAFFOLD.md). Importing this file defines
 // them, which wires each into the shared layers (record versions, review list). The API, the admin routes, the worker
 // and the sync jobs import it once. New observatories: one folder under modules/datasets/ and one line here.
+import { SCAFFOLD_DATASETS } from '../targets/registry.js';
 import { ENFORCEMENT } from './enforcement/definition.js';
 import './enforcement/collect.js';
 import { IMPACT_ASSESSMENTS } from './impact-assessments/definition.js';
@@ -37,6 +38,14 @@ import { fromOpenAlex } from './research-publications/connectors.js';
 import { candidatesFromItems as holdPublications } from './research-publications/collect.js';
 setPublicationPort({ fromOpenAlex, hold: (db, sourceId, items, stats) => holdPublications(db as any, sourceId, items as any, stats as any) });
 
-export const OBSERVATORY_DEFS = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, AI_MODELS, RESEARCH_PUBLICATIONS, OBSERVATORY_DEVELOPMENTS,
+const DEFINED = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, AI_MODELS, RESEARCH_PUBLICATIONS, OBSERVATORY_DEVELOPMENTS,
   SAFETY_COMMITMENTS, SAFETY_FRAMEWORKS, STRATEGIC_MEASURES,
   AI_RISK_REGISTER, AI_SECURITY_INCIDENTS, AI_RISK_ASSESSMENTS, SOCIOECONOMIC_EVIDENCE, SOCIOECONOMIC_INDICATORS, PUBLIC_OPINION_AI];
+/** Every scaffold dataset, in Target Registry order (modules/targets/registry.ts): a definition the registry does not list,
+ *  or a registry entry without a definition, stops the process at start-up. */
+export const OBSERVATORY_DEFS = SCAFFOLD_DATASETS.map((id) => {
+  const d = DEFINED.find((x) => x.dataset === id);
+  if (!d) throw new Error(`Target Registry lists ${id} on the observatory scaffold, but no definition exists (modules/datasets/index.ts).`);
+  return d;
+});
+for (const d of DEFINED) if (!SCAFFOLD_DATASETS.includes(d.dataset)) throw new Error(`Observatory definition ${d.dataset} is not in the Target Registry (modules/targets/registry.ts).`);

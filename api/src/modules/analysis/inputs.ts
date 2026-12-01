@@ -14,7 +14,10 @@ export interface LawRow { id: string; key: string; kind: string; subtype: string
   fulltext?: string;
   adopted_on: string | null; in_force_on: string | null; introduced_on: string | null; published_on: string | null; url: string | null;
   /** The recorded entry-into-force date alone (the explorer's year_in_force filter reads this column, not the application date). */
-  in_force_recorded?: string | null; announced_on?: string | null }
+  in_force_recorded?: string | null; announced_on?: string | null;
+  /** State, province or city law: the unit named in the record's scope field ("Subnational: <unit>. …"), "" when the
+   *  record is subnational but names none; null or absent for a national (federal) record. */
+  subnational?: string | null }
 export interface InstitutionRow { id: string; key: string; country: string | null; name: string; established_on: string | null; type?: string | null; url?: string | null }
 export interface EnforcementRow { id: string; key: string; country: string | null; title: string; procedural_status: string | null; decided_on: string | null; date_key: string | null; sanction_type: string | null; sanction_amount: number | null; sanction_currency: string | null; url: string | null;
   other_countries?: string[]; year?: number | null }
@@ -58,11 +61,12 @@ export async function loadInputs(db: Db): Promise<Inputs> {
   const q = async <T>(sql: string, map: (r: any) => T) => (await db.query<any>(sql)).rows.map(map);
   const law = await q(`SELECT r.id::text AS id, p.record_key AS key, r.kind, r.subtype, r.status, r.binding, r.country, r.title,
       lower(concat_ws(' ', r.title, r.original_title, r.summary)) AS text, concat_ws(' ', r.title, r.original_title, r.summary) AS fulltext, r.adopted_on, coalesce(r.in_force_on, r.applicable_on) AS in_force_on,
-      r.in_force_on AS in_force_recorded, r.announced_on, coalesce(r.introduced_on, r.announced_on) AS introduced_on, r.published_on, r.official_url AS url
+      r.in_force_on AS in_force_recorded, r.announced_on, coalesce(r.introduced_on, r.announced_on) AS introduced_on, r.published_on, r.official_url AS url,
+      CASE WHEN r.scope LIKE 'Subnational:%' THEN coalesce(nullif(btrim(substring(r.scope from '^Subnational: ([^.]*)')), 'unit not named'), '') END AS subnational
     FROM intel_records r JOIN ke_public_records p ON p.record_key = 'intel_records:' || r.id::text ORDER BY r.id`,
   (r): LawRow => ({ id: r.id, key: r.key, kind: r.kind, subtype: str(r.subtype), status: str(r.status), binding: r.binding, country: str(r.country), title: r.title, text: r.text ?? '', fulltext: r.fulltext ?? '',
     adopted_on: str(r.adopted_on), in_force_on: str(r.in_force_on), introduced_on: str(r.introduced_on), published_on: str(r.published_on), url: str(r.url),
-    in_force_recorded: str(r.in_force_recorded), announced_on: str(r.announced_on) }));
+    in_force_recorded: str(r.in_force_recorded), announced_on: str(r.announced_on), ...(r.subnational != null ? { subnational: String(r.subnational) } : {}) }));
   const institutions = await q(`SELECT i.id::text AS id, p.record_key AS key, i.country, i.name, i.established_on, i.type, i.website
     FROM intel_institutions i JOIN ke_public_records p ON p.record_key = 'intel_institutions:' || i.id::text ORDER BY i.id`,
   (r): InstitutionRow => ({ id: r.id, key: r.key, country: str(r.country), name: r.name, established_on: str(r.established_on), type: str(r.type), url: str(r.website) }));

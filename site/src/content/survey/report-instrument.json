@@ -1306,16 +1306,17 @@
     "helpLabel": "Would you like help from aipolicy?",
     "helpNo": "No — I just want to file the report",
     "helpYes": "Yes — point me to organisations that can help",
-    "helpNote": "We reply in your report's private message box. You open it with your reference ID — no e-mail or phone number needed.",
+    "helpNote": "When the registry opens, we will reply in your report's private message box. You open it with your reference ID — no e-mail or phone number needed.",
     "refNote": "On submit you'll receive a Reference ID. Save it — it is the only way to open your report again, read our replies or delete it.",
     "doneTitle": "Report received. Thank you.",
     "doneBody": "Save your reference ID now. We cannot recover it: it is the only key to your report, and nothing that identifies you is stored with it.",
     "doneNext": [
-      "We check every report by hand. You can follow its progress and read any message from us on the Check your report page.",
+      "When the registry opens, every report will be checked by hand. You can follow its progress and read any message from us on the Check your report page.",
       "You can delete your report at any time with the same ID."
     ],
     "statusLink": "Check your report",
-    "download": "Save as a text file"
+    "download": "Save as a text file",
+    "inBuild": "In build: the aipolicy Bias Registry is not open yet. Replies, help from support organisations and published statistics will start when it opens."
   },
   "stepIntros": {
     "2": "Answer what you can — \"Don't know\" is always a useful answer.",
@@ -1323,5 +1324,6 @@
     "4": "This tells us how serious the harm was and whether people can get decisions corrected.",
     "5": "The most valuable part. No technical knowledge needed — just tell the story.",
     "6": "All optional. These three questions are the only way we can see which groups are affected most by AI bias — they never appear in your public report."
-  }
+  },
+  "_usability_status": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 6): ui.inBuild is new; ui.helpNote and ui.doneNext[0] were reworded so that the form promises nothing that is not running yet (CLAUDE.md rule 1). Labels and codes are unchanged. Not approved yet."
 }

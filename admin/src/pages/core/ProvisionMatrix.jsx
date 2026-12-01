@@ -77,6 +77,8 @@ function Overview() {
         <p class="muted" style="font-size:12px; margin-top:10px">A re-check flag is set by the database when the law's record in Law & Standards changes (status, dates, official address, a linked amending act). It changes no value: a person reads the cell against the text again and confirms or corrects it.</p>
       </section>
 
+      <ThresholdValues />
+
       <section class="card card__pad">
         <h2 class="nr-h">Codebook, version {s.codebook.version} <span class="muted" style="font-weight:400">· released {s.codebook.released_on} · {s.codebook.provisions.length} provisions</span></h2>
         <p class="muted" style="font-size:13px">{s.codebook.notes}</p>
@@ -229,5 +231,47 @@ function LawReview({ id }) {
           <tbody>{hist.rows.map((h) => <tr><td>{fmtDateTime(h.at)}</td><td>{h.actor}{h.actor_kind === 'system' ? ' (system)' : ''}</td><td>{h.action.replace(/_/g, ' ')} · v{h.version}</td><td>{(h.fields ?? []).map((x) => x.field).join(', ') || '—'}</td><td>{h.note ?? '—'}</td></tr>)}</tbody></table></div>}
       </Dialog>
     </div>
+  );
+}
+
+/** Threshold values of the provision "Threshold for the most capable models" (migration 355): moved here from the AI
+ *  Geopolitics observatory by the dividing rule. A person approves each value once its instrument is a Law & Standards record;
+ *  the observatory shows the published ones as a view. */
+function ThresholdValues() {
+  const { data, loading, reload } = useLoad('/law-provisions/thresholds');
+  const [busy, setBusy] = useState(null);
+  const [rej, setRej] = useState(null);
+  const [why, setWhy] = useState('');
+  const decide = async (ids, decision, reason) => {
+    setBusy(ids.join(','));
+    try { const r = await api('/law-provisions/thresholds/decide', { method: 'POST', body: { ids, decision, reason } });
+      toast(r.refused?.length ? `Not done: ${r.refused.map((x) => x.reason).join('; ')}` : decision === 'approve' ? 'Published' : 'Done'); reload(); }
+    catch (e) { toast(errText(e)); } finally { setBusy(null); }
+  };
+  if (loading && !data) return <Loading />;
+  const items = data?.items ?? [];
+  return (
+    <section class="card card__pad">
+      <h2 class="nr-h">Threshold values <span class="muted" style="font-weight:400">· provision "Threshold for the most capable models" · {n(items.length)}</span></h2>
+      <p class="muted" style="font-size:13px">{data?.note} The AI Geopolitics observatory shows the published values as a view; nothing is kept there.</p>
+      {!items.length ? <Empty>No threshold values yet.</Empty> : (
+        <div class="table-wrap"><table class="t"><thead><tr><th>Threshold</th><th>Instrument</th><th>Article</th><th>Status</th><th>Check</th><th>State</th><th></th></tr></thead>
+          <tbody>{items.map((v) => (
+            <tr>
+              <td><strong>{v.value_text}</strong><div class="muted" style="font-size:12px">{v.jurisdiction} · 10^{v.value_log10} · {v.unit}</div><div class="muted" style="font-size:12px">“{String(v.quote).slice(0, 180)}”</div></td>
+              <td>{v.record_id ? <a href={`#/hub/records/${v.record_id}`}>{v.record_title}</a> : v.proposal_id ? <><a href={`#/hub/verify/${v.proposal_id}`}>Candidate</a> <Pill tone="work">{v.proposal_status}</Pill></> : '—'}</td>
+              <td>{v.article}</td>
+              <td>{v.status ?? '—'}{v.status_url && <div class="muted" style="font-size:12px"><a href={v.status_url} target="_blank" rel="noopener">source</a></div>}</td>
+              <td style="font-size:12px">{Object.entries(v.verification ?? {}).map(([k, x]) => <div class="muted">{k}: {String(x)}</div>)}</td>
+              <td><Pill tone={STATE[v.state]?.[1] ?? 'off'}>{STATE[v.state]?.[0] ?? v.state}</Pill></td>
+              <td style="white-space:nowrap">{v.state !== 'published' && <Button size="sm" disabled={!v.record_id || busy} onClick={() => decide([v.id], 'approve')}>Approve</Button>}
+                {v.state === 'candidate' && <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => { setRej(v); setWhy(''); }}>Reject</Button>}
+                {v.state === 'published' && <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => { setRej({ ...v, unpublish: true }); setWhy(''); }}>Unpublish</Button>}</td>
+            </tr>))}</tbody></table></div>)}
+      <Dialog open={!!rej} title={rej?.unpublish ? 'Unpublish a threshold value' : 'Reject a threshold value'} onClose={() => setRej(null)}>
+        <Field label="Reason (at least 3 characters)"><input value={why} onInput={(e) => setWhy(e.currentTarget.value)} /></Field>
+        <Button disabled={why.trim().length < 3} onClick={() => { decide([rej.id], rej.unpublish ? 'unpublish' : 'reject', why.trim()); setRej(null); }}>Confirm</Button>
+      </Dialog>
+    </section>
   );
 }

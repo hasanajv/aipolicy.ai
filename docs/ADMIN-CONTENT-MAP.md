@@ -72,6 +72,7 @@ Owner request of 1 Dec 2026: one arm, two front pages, one switch. The menu item
 | News page: the day's top AI stories (no AI) while no article is published; archive `/news/digest/` | `news_digests`, `news_digest_items` (approved days only); wording `news/news-publications.json` digest (DRAFT) | **AI Policy News → Daily runs** ("Approve today's five", per-item reject with a reason; auto-publish: Super Administrator only, off) |
 | News page: "From our publications" rail (latest issue, latest report or brief) | `GET /v1/newsletter/editions`, `GET /v1/research/outputs`; wording `news/news-publications.json` rail (DRAFT) | Issues: **aipolicy Monthly → Editions and sending**; reports: **Drafts & library** |
 | Publications page: latest-news strip, latest issue cover, earlier issues, reports and briefs | `arms/publications.json` (DRAFT); live data as above | Developer (wording); issues: **aipolicy Monthly**; reports: **Drafts & library** |
+| Empty states ("Meanwhile: the day's top AI stories · global AI developments in the Intelligence Hub") on the news page, Daily Briefing, aipolicy monthly archive and cover | `news/news-publications.json` next (DRAFT) | Developer |
 | "What changed this month" on the Publications page | Shown only once a `/what-changed/` page exists (`arms/publications.json` whatChanged) | Developer |
 
 ## Header, footer, app tabs

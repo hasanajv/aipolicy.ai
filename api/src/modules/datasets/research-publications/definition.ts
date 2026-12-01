@@ -84,6 +84,15 @@ export const RESEARCH_PUBLICATIONS = defineObservatory({
   keywords: ['artificial intelligence', 'machine learning', 'language model', 'AI'],
   staleAfterDays: 3650,
   sorts: { published: 'x.published_on', venue: 'lower(x.venue)' },
+  // The linking contract of the observatories (1 Dec 2026): every count of the AI Research and AI Safety observatories opens
+  // this database with the same filter — topics (any of a comma list), institution (its name, matched by ROR entity),
+  // from/to (months of publication, YYYY-MM; a year-only date is in no month, as in the observatory's monthly charts). type → publication_type is mapped by the page.
+  queryFilters: [
+    { name: 'topics', label: 'Topic', list: true, pattern: /^[a-z][a-z0-9_]{1,60}$/, sql: (ph) => `${ph} = ANY(x.topics)` },
+    { name: 'institution', label: 'Institution', pattern: /^[^\u0000-\u001f]{2,200}$/, sql: (ph) => `EXISTS (SELECT 1 FROM ent_entities e WHERE e.id = ANY(x.institution_entity_ids) AND e.status <> 'rejected' AND e.name = ${ph})` },
+    { name: 'from', label: 'From (month)', pattern: /^\d{4}-(0[1-9]|1[0-2])$/, sql: (ph) => `(length(x.published_on) >= 7 AND left(x.published_on, 7) >= ${ph})` },
+    { name: 'to', label: 'To (month)', pattern: /^\d{4}-(0[1-9]|1[0-2])$/, sql: (ph) => `(length(x.published_on) >= 7 AND left(x.published_on, 7) <= ${ph})` },
+  ],
   methodology: {
     wording: 'draft',
     rules: [

@@ -6,11 +6,10 @@
 // store.ts decideObservation (confirm), intel/records.ts applyProposal (publish). Reads mu_runs and mu_dataset_approvals
 // in SQL only (rule R4).
 import type { Db } from '../../db.js';
+import { GATED_TARGET_IDS } from '../targets/registry.js';
 
-/** The databases whose run items pass through the gate (the others publish nothing a run brought in by themselves). */
-export const GATED_DATASETS = ['law-and-standards', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation',
-  'ai-models', 'research-publications', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures',
-  'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'] as const;   // aipolicy 2.0 Phase 3: the observatories' record datasets (docs/OBSERVATORIES.md §7)
+/** The databases whose run items pass through the gate: derived from the Target Registry (modules/targets/registry.ts). */
+export const GATED_DATASETS = GATED_TARGET_IDS;
 
 export class MonthlyApprovalRequired extends Error {
   readonly code = 'monthly_approval_required';

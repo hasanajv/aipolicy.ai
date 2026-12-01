@@ -209,6 +209,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   const firstAt = history.find((h) => h.created)?.at ?? r.published_at ?? r.created_at;
   const withDocVersions = d.documents.some((x) => x.versions > 0);
   const jurisdiction = r.country_name ?? C.international;
+  const unit = ((r.subnational ?? (/^Subnational: ([^.]*)/.exec(r.scope ?? '') ?? [])[1]) ?? '').trim().replace(/^unit not named$/, '');
   // Citations always carry the public address of the site, whatever host this page happens to be served from.
   const pageUrl = () => `${String(import.meta.env.SITE || 'https://aipolicy.ai').replace(/\/$/, '')}/intelligence-hub/record/?id=${r.id}`;
   const citation = () => fill(P.cite.text, { title: r.title, jurisdiction, status: r.status_label ?? P.cite.noStatus, verification: vf.label, date: fmtLong(String(r.updated_at ?? vf.at ?? '').slice(0, 10)), url: pageUrl() });
@@ -226,6 +227,8 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
           {(st.meaning || !!st.notes.length) && <p class="rp-meaning">{st.meaning}{st.meaning && !!st.notes.length ? ' ' : ''}{st.notes.join(' ')}</p>}
           <ul class="rp-facts">
             <li>{r.country ? <a href={countryHref(r.country_slug)}>{flagOf(r.country) && <span aria-hidden="true">{flagOf(r.country)} </span>}{r.country_name}</a> : C.international}</li>
+            {/* A state, province or city law names its unit, as written in the record's own scope field (usability review 1 Dec 2026). */}
+            {unit && <li data-subnational>{unit}</li>}
             <li>{r.type_label}</li>
             {(r.binding != null || r.binding_if_adopted) && <li class={r.binding ? 'rp-facts__strong' : undefined}>{r.binding_if_adopted ? P.wouldBind : r.binding ? P.binding : P.nonBinding}</li>}
             {r.ai_relation && <li>{C.aiRelation[r.ai_relation]}</li>}

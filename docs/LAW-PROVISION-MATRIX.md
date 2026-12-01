@@ -293,3 +293,17 @@ nothing, the account cannot sign in, trail and activity log written).
 9. **Later tools**: Provision Library = `/provisions/{key}`; Deadlines Calendar = the `application_dates` and
    `entry_into_force` structured dates (e.g. EU: 2 Dec 2026, 2 Aug 2027, 2 Dec 2027, 2 Aug 2028); Compliance Navigator =
    filters over obligations by `high_risk_categories` areas (information, not legal advice).
+
+## 11. Threshold values (migration 355; the dividing rule of 1 Dec 2026)
+
+The provision **Threshold for the most capable models** (`systemic_risk_threshold`) keeps one cell per law; the figures behind
+it are now **threshold values** (`lpm_threshold_values`, `api/src/modules/datasets/law-provisions/thresholds.ts`): value as
+written, power of ten (`value_log10`), unit (training operations, operations per second, business users, revenue, other), what
+it triggers, article, the instrument's or its authority's exact words, status with the words and address that state it
+(revoked/rescinded must be quoted), dates, and the verification carried across. A value is attached to the instrument's Law &
+Standards record (and its matrix law where coded) — or, while the instrument is still a candidate in the Law & Standards
+intake, to that candidate; it follows the candidate to its record when a person approves it (`resolveProposals`). Values are
+reviewed in *Law & Standards → Provision Matrix → Threshold values* (`/admin/api/law-provisions/thresholds`): a person approves
+a value only once its instrument is a record. They came from the AI Geopolitics observatory (6 values: EU AI Act 10^25 FLOP
+and the Commission's 10^23 criterion; EO 14110's three reporting thresholds, revoked; the AI Diffusion rule's 10^26 licence
+threshold, rescinded), which now shows them as a view. A law with several thresholds keeps them all as values of its one cell.

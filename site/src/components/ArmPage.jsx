@@ -34,7 +34,7 @@ export default class ArmPage extends Component {
     }));
     return {
       ctaHrefResolved, ctaLabelResolved,
-      num: p.num, kicker: p.kicker, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
+      num: p.num, kicker: p.kicker, badge: p.badge, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
       capabilities, whoTagline: p.whoTagline, whoFor: p.whoFor || [],
       steps,
       workstreams, otherArms: (p.otherArms || []).map(function(oa){ return Object.assign({}, oa, { nameRest: (oa.name || '').replace(/^aipolicy/i, '') }); }),
@@ -94,7 +94,7 @@ export default class ArmPage extends Component {
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
-      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}</div>{" "}
+      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}{v.badge && <span class="arm-badge" style="margin-left:10px; vertical-align:1px;">{v.badge}</span>}</div>{" "}
     </div>{" "}
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.7vw,42px); line-height:1.05; margin:0 0 20px;"><span style="color:#B23B2E;">ai</span>policy{v.armNameRest}</h1>{" "}
     <p style="font-size:15px; line-height:1.6; color:#4A4F5C; max-width:600px; margin:0 0 32px; text-wrap:pretty;">{v.intro}</p>{" "}

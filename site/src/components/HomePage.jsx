@@ -86,7 +86,7 @@ export default class HomePage extends Component {
 
   {" "}
   <section class="hero-section" style="position:relative; overflow:hidden; padding:140px 32px 40px;">{" "}
-    <svg width="420" height="420" viewBox="0 0 420 420" style="position:absolute; top:-160px; left:-160px; opacity:0.5; pointer-events:none;">{" "}
+    <svg aria-hidden="true" focusable="false" width="420" height="420" viewBox="0 0 420 420" style="position:absolute; top:-160px; left:-160px; opacity:0.5; pointer-events:none;">{" "}
       <circle cx="210" cy="210" r="180" fill="none" stroke="#DCD6C8" stroke-width="1"></circle>{" "}
       <g style="animation:radarSpin 22s linear infinite; transform-origin:210px 210px;">{" "}
         <circle cx="210" cy="30" r="4" fill="#B23B2E"></circle>{" "}
@@ -130,7 +130,7 @@ export default class HomePage extends Component {
     </div>{" "}
 
     <div style="margin-top:26px; display:flex; justify-content:center; position:relative;">{" "}
-      <svg width="20" height="28" viewBox="0 0 20 28" style="animation:bounceDown 1.8s ease-in-out infinite;">{" "}
+      <svg aria-hidden="true" focusable="false" width="20" height="28" viewBox="0 0 20 28" style="animation:bounceDown 1.8s ease-in-out infinite;">{" "}
         <rect x="1" y="1" width="18" height="26" rx="9" fill="none" stroke="#8890A0" stroke-width="1.4"></rect>{" "}
         <circle cx="10" cy="9" r="2.2" fill="#B23B2E"></circle>{" "}
       </svg>{" "}
@@ -159,7 +159,7 @@ export default class HomePage extends Component {
               <span class="sector-num" style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#4A4F5C; transition:color 0.15s ease;">{s?.numLabel}</span>{" "}
               <span class="sector-arrow" style="font-size:15px; color:#B23B2E; transition:color 0.15s ease;">→</span>{" "}
             </span>{" "}
-            <span class="sector-icon" style={`flex-shrink:0; width:32px; height:32px; border-radius:50%; background:${s?.iconBg ?? ""}; box-shadow:${s?.iconGlow ?? ""}; display:flex; align-items:center; justify-content:center; color:#F6F3EC; transition:color 0.15s ease;`}>{" "}
+            <span class="sector-icon" aria-hidden="true" style={`flex-shrink:0; width:32px; height:32px; border-radius:50%; background:${s?.iconBg ?? ""}; box-shadow:${s?.iconGlow ?? ""}; display:flex; align-items:center; justify-content:center; color:#F6F3EC; transition:color 0.15s ease;`}>{" "}
               {(s?.isHiring) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="14" height="9" rx="1"></rect><path d="M7 7V5.5C7 4.7 7.7 4 8.5 4h3C12.3 4 13 4.7 13 5.5V7"></path><line x1="3" y1="11" x2="17" y2="11"></line></svg></Fragment>)}{" "}
               {(s?.isCredit) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7"></circle><path d="M7.5 12.5l5-5M8 8h.01M12 12h.01"></path></svg></Fragment>)}{" "}
               {(s?.isHealthcare) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 4v12M4 10h12"></path></svg></Fragment>)}{" "}

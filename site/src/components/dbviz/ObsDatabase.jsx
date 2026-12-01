@@ -19,18 +19,25 @@ const PAGE_SIZES = [25, 50, 100];
 /**
  * cfg: { dataset, api, base, T, filters: [{ name, label }], columns: [{ label, cell(r), when?(has) }], dated (bool),
  *        chips(r) → [{ label, tone, note }], facts(r) → [[label, value]], charts({ stats, pick, active, state }) → JSX,
- *        standingNote, tableNote, inScope }
+ *        standingNote, tableNote, inScope, linkFilters?: [{ name, label, show?(v) }], aliases?: { key: filter }, recordHref?(id), noSummary? (a dataset not yet listed in /v1/datasets) }
  */
 export default function ObsDatabase({ cfg }) {
-  const KEYS = ['q', 'country', ...cfg.filters.map((f) => f.name), ...(cfg.dated ? ['year_from', 'year_to'] : []), 'sort', 'page', 'pageSize'];
-  const [st, setSt] = useState(() => ({ page: 1, ...readState(KEYS) }));
+  // cfg.linkFilters (optional): address-only filters another page links in with (e.g. an observatory's topic or month), shown
+  // as removable chips; cfg.aliases (optional): an address key read as a filter of this page (e.g. type → publication_type).
+  const LINKED = cfg.linkFilters ?? [];
+  const KEYS = ['q', 'country', ...cfg.filters.map((f) => f.name), ...LINKED.map((f) => f.name), ...(cfg.dated ? ['year_from', 'year_to'] : []), 'sort', 'page', 'pageSize'];
+  const [st, setSt] = useState(() => {
+    const aliased = cfg.aliases ? readState(Object.keys(cfg.aliases)) : {};
+    return { page: 1, ...Object.fromEntries(Object.entries(aliased).map(([k, v]) => [cfg.aliases[k], v])), ...readState(KEYS) };
+  });
+  const recordHref = (id) => (cfg.recordHref ? cfg.recordHref(id) : `${cfg.base}record/?id=${id}`);
   const [q, setQ] = useState(st.q ?? '');
   const [open, setOpen] = useState(null);
   const [copied, setCopied] = useState(false);
   // The filter rail is open beside the list on wide screens and folded above it on phones (decided after the first render).
   const rail = useRef(null);
   useEffect(() => { if (rail.current && typeof matchMedia === 'function') rail.current.open = matchMedia('(min-width: 900px)').matches; }, []);
-  useEffect(() => { writeState(st, KEYS); }, [st]);
+  useEffect(() => { writeState(st, [...KEYS, ...Object.keys(cfg.aliases ?? {})]); }, [st]);
   // Search waits for a pause in typing (one request, not one per key).
   useEffect(() => { const t = setTimeout(() => { if ((st.q ?? '') !== q) setSt((s) => ({ ...s, q, page: 1 })); }, 280); return () => clearTimeout(t); }, [q]);
   const filterQs = toQs(st, ['page', 'pageSize', 'sort']);
@@ -50,9 +57,10 @@ export default function ObsDatabase({ cfg }) {
     const lab = f.name === 'country' ? data?.facets?.country?.find((x) => x.code === code)?.label ?? code : data?.facets?.[f.name]?.find((x) => x.code === code)?.label ?? code;
     chips.push({ name: f.name, code, text: `${f.label}: ${lab}` });
   }
+  for (const f of LINKED) if (st[f.name]) chips.push({ name: f.name, linked: true, text: `${f.label}: ${f.show ? f.show(st[f.name]) : st[f.name]}` });
   if (st.year_from || st.year_to) chips.push({ name: 'years', text: `${X.years}: ${st.year_from ?? '…'}–${st.year_to ?? '…'}` });
   if (st.q) chips.push({ name: 'q', text: `“${st.q}”` });
-  const clearChip = (c) => (c.name === 'years' ? set({ year_from: '', year_to: '' }) : c.name === 'q' ? (setQ(''), set({ q: '' })) : toggle(c.name, c.code));
+  const clearChip = (c) => (c.linked ? set({ [c.name]: '' }) : c.name === 'years' ? set({ year_from: '', year_to: '' }) : c.name === 'q' ? (setQ(''), set({ q: '' })) : toggle(c.name, c.code));
   const clearAll = () => { setQ(''); setSt({ page: 1, sort: st.sort, pageSize: st.pageSize }); };
   const has = (k) => !data?.items?.length || data.items.some((r) => k in r);
   const copy = async () => { try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* the address bar still has it */ } };
@@ -71,7 +79,7 @@ export default function ObsDatabase({ cfg }) {
 
   return (
     <div class="dv" data-db={cfg.dataset}>
-      <DbSummary id={cfg.dataset} total={all.data?.total} jurisdictions={all.data?.countries} span={cfg.dated ? all.data?.date ?? undefined : null} noDate={!cfg.dated} inScope={cfg.inScope} />
+      {!cfg.noSummary && <DbSummary id={cfg.dataset} total={all.data?.total} jurisdictions={all.data?.countries} span={cfg.dated ? all.data?.date ?? undefined : null} noDate={!cfg.dated} inScope={cfg.inScope} />}
       {cfg.standingNote && <p class="dv-standing" role="note">{cfg.standingNote}</p>}
       {s && s.total > 0 && (
         <div class={`dv-charts${stats.loading ? ' is-loading' : ''}`} aria-busy={stats.loading ? 'true' : 'false'}>
@@ -98,6 +106,8 @@ export default function ObsDatabase({ cfg }) {
         {chips.length > 0 && <ul class="dv-active" aria-label={X.active}>{chips.map((c) => <li><button type="button" class="dv-pill" onClick={() => clearChip(c)} aria-label={`${X.remove}: ${c.text}`}>{c.text} <span aria-hidden="true">×</span></button></li>)}
           <li><button type="button" class="dv-link" onClick={clearAll}>{X.clear}</button></li></ul>}
         <div class="dv-explorer__grid">
+          {/* Headings for screen-reader navigation (usability review 1 Dec 2026, fix 24): "Filters" and the results count. */}
+          <h3 class="visually-hidden">{X.filters}</h3>
           <details class="dv-rail" ref={rail}>
             <summary class="dv-rail__sum">{X.filters}{chips.length ? ` (${chips.length})` : ''}</summary>
             <div class="dv-rail__body">
@@ -108,12 +118,12 @@ export default function ObsDatabase({ cfg }) {
           <div class="dv-results" aria-live="polite" aria-busy={list.loading ? 'true' : 'false'}>
             {list.error && !data ? <p class="hb-empty" role="alert">{cfg.T.common.offline}</p> : !data ? <p aria-busy="true" class="dv-sub">{X.loading}</p> : !data.total ? <p class="hb-empty" data-empty>{cfg.T.common.empty}</p> : (
               <div class={list.loading ? 'is-loading' : ''}>
-                <p class="dv-count"><b>{fill(cfg.T.explorer.count ?? X.results, { n: num(data.total) })}</b></p>
+                <p class="dv-count" role="heading" aria-level="3"><b>{fill(cfg.T.explorer.count ?? X.results, { n: num(data.total) })}</b></p>
                 <div class="dv-tablewrap"><table class="dv-rows">
                   <thead><tr><th scope="col">{cfg.columns[0].label}</th>{cfg.columns.slice(1).filter((c) => !c.when || c.when(has)).map((c) => <th scope="col">{c.label}</th>)}<th scope="col"><span class="visually-hidden">{X.preview}</span></th></tr></thead>
                   <tbody>{data.items.map((r) => (
                     <tr>
-                      <th scope="row"><a href={`${cfg.base}record/?id=${r.id}`}>{r.title}</a>{cfg.columns[0].cell?.(r)}</th>
+                      <th scope="row"><a href={recordHref(r.id)}>{r.title}</a>{cfg.columns[0].cell?.(r)}</th>
                       {cfg.columns.slice(1).filter((c) => !c.when || c.when(has)).map((c) => <td data-label={c.label}>{c.cell(r)}</td>)}
                       <td class="dv-rows__act"><button type="button" class="dv-btn-s" onClick={() => setOpen(r.id)} aria-haspopup="dialog">{X.preview}</button></td>
                     </tr>))}</tbody>
@@ -131,7 +141,7 @@ export default function ObsDatabase({ cfg }) {
         </div>
       </section>
       <UseData T={cfg.T} api={cfg.api} base={cfg.base} qs={exportQs} />
-      <Drawer id={open} api={cfg.api} dataset={cfg.dataset} href={(id) => `${cfg.base}record/?id=${id}`} facts={cfg.facts} chips={cfg.chips} onClose={() => setOpen(null)} />
+      <Drawer id={open} api={cfg.api} dataset={cfg.dataset} href={recordHref} facts={cfg.facts} chips={cfg.chips} onClose={() => setOpen(null)} />
     </div>
   );
 }

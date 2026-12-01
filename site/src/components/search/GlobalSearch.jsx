@@ -170,7 +170,7 @@ export default function GlobalSearch() {
       {apiEnabled && state === 'done' && (
         <div class="gs-chips" role="group" aria-label={U.filterLabel}>
           <button type="button" class="gs-chip" aria-pressed={!f.type} onClick={() => apply({ q: f.q, type: '' })}>{U.all} <span class="gs-chip__n">{total}</span></button>
-          {TYPES.map((t) => (
+          {TYPES.filter((t) => !U.types[t].hideWhenEmpty || counts[t] || f.type === t).map((t) => (   // an observatory type shows once it has results
             <button type="button" class="gs-chip" aria-pressed={f.type === t} disabled={!counts[t] && f.type !== t} onClick={() => apply({ q: f.q, type: t })}>
               {U.types[t].name} <span class="gs-chip__n">{counts[t] ?? 0}</span>
             </button>

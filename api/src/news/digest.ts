@@ -23,9 +23,13 @@
 //                         other subject signals (research, society, investment) +1 each, at most +3
 //                         an AI term (classify.ts) in a headline itself, not only in a description: +4
 //   recency               newest report under 12 h +4, under 24 h +2, under 36 h 0
-// Before scoring, stories the crawler's clustering kept apart are merged when they report the same event without AI:
-// a shared address; headlines overlapping ≥ 0.4; or two shared headline words with ≥ 0.3 of all headline and description
-// words shared, at least four (mergeSameEvent). A merged story counts all its sources.
+// Before scoring, stories the crawler's clustering kept apart are merged when they report the same event without AI
+// (sameEvent, top5-v2): a shared address; a shared name and two shared key terms within 48 hours, one of them in both
+// headlines; headlines overlapping ≥ 0.6; or headline key terms with a Jaccard index ≥ 0.35 (at least three shared).
+// A merged story counts all its sources.
+//
+// The AI-policy gate (top5-v2, lead decision of 1 Dec 2026): AI-policy and governance stories (policyRelevant) fill the
+// five first; a general AI story only fills a slot that is left, and is marked filler ("general AI (filler)" in admin).
 // A candidate is set aside (with the reason counted) when: no independent source; not about AI (no AI term of
 // classify.ts in any headline or description); a routine administrative notice (information collections, meeting
 // notices, systems of records) or a protocol release (a minister attends, visits, congratulates); older than 36 h; fewer than MIN_SCORE points; it repeats a
@@ -120,20 +124,21 @@ export function scoreCandidate(c: Candidate, now = Date.now()): Scored | { skip:
 }
 
 const headsOf = (c: Candidate) => c.items.map((i) => tokens(i.title));
-const wordsOf = (c: Candidate) => { const w = new Set<string>(); for (const i of c.items) for (const t of tokens(`${i.title} ${String(i.summary ?? '').slice(0, 300)}`)) w.add(t); return w; };
 const shared = (a: Set<string>, b: Set<string>) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n; };
-/** Two candidates report the same event (no AI): a shared address; overlapping headlines (≥ 0.4); or two shared
- *  headline words and ≥ 0.3 of all headline and description words (at least four). */
+/** Two candidates report the same event (no AI, top5-v2): a shared address; a shared name and two shared key terms
+ *  within 48 hours (sameByEntities); headlines overlapping ≥ 0.6; or headline key terms with a Jaccard index ≥ 0.35
+ *  (at least three shared). */
 export function sameEvent(a: Candidate, b: Candidate) {
   if (a.items.some((i) => b.items.some((j) => i.url === j.url))) return true;
   if (sameByEntities(a, b)) return true;
+  // Headlines: the crawler's own rule (overlap ≥ 0.6, stages.ts), or a Jaccard index ≥ 0.35 over the headlines' key
+  // terms (stop words removed, crudely stemmed) with at least three shared. Descriptions alone never merge (feeds repeat
+  // boilerplate). Measured on the crawl of 1 Dec 2026: the looser top5-v1 headline rules (overlap ≥ 0.4; two shared
+  // headline words and 30 % of all words) made 15 false merges in 25; see docs/NEWS-DIGEST.md.
   const ha = headsOf(a), hb = headsOf(b);
-  if (ha.some((x) => hb.some((y) => similarity(x, y) >= 0.4))) return true;
-  // Two headline words in common (e.g. the organisation and the subject) and a third of all headline and description
-  // words: the same event. Descriptions alone never merge (feeds repeat boilerplate).
-  if (!ha.some((x) => hb.some((y) => shared(x, y) >= 2))) return false;
-  const wa = wordsOf(a), wb = wordsOf(b), n = shared(wa, wb);
-  return n >= 4 && n / Math.min(wa.size, wb.size) >= 0.3;
+  if (ha.some((x) => hb.some((y) => similarity(x, y) >= SAME))) return true;
+  const ta = a.items.map((i) => termsOf(i.title)), tb = b.items.map((i) => termsOf(i.title));
+  return ta.some((x) => tb.some((y) => { const n = shared(x, y); return n >= 3 && n / (x.size + y.size - n) >= 0.35; }));
 }
 // ---- top5-v2: named entities and key terms (no AI). Reports of one event name the same organisation, person or
 // product and the same subject, in words that differ ("finds ways to attack encryption" / "method to break encryption").
@@ -152,19 +157,20 @@ export function namesOf(text: string) {
 const stem = (w: string) => w.replace(/(ically|ally|ical|ly|ings|ing|ers|er|ed|es|s)$/, '');
 export function termsOf(text: string) { const out = new Set<string>(); for (const w of tokens(text)) if (w.length >= 5) out.add(stem(w)); return out; }
 const H48 = 48 * 3.6e6;
-/** Same event by names and terms, within 48 hours: two different names in both headlines; or one shared name and at
- *  least two shared key terms, one of them in both headlines (headline + description words; names never count as terms). */
+/** A Title Case Headline: most words of four letters or more start with a capital. */
+export const titleCase = (t: string) => { const w = String(t).split(/\s+/).filter((x) => x.replace(/[^\p{L}]/gu, '').length >= 4); return w.length >= 3 && w.filter((x) => /^\p{Lu}/u.test(x)).length / w.length >= 0.6; };
+/** Same event by names and terms, within 48 hours: at least one shared name, and at least two shared key terms, one of
+ *  them in both headlines (headline + description words; names never count as terms). Names are read from sentence-case
+ *  headlines and from descriptions, never from Title Case Headlines. */
 export function sameByEntities(a: Candidate, b: Candidate) {
   const t = (c: Candidate) => Math.max(...c.items.map((i) => ms(i.published_at)));
   if (Math.abs(t(a) - t(b)) > H48) return false;
   const text = (c: Candidate, withSummary: boolean) => c.items.map((i) => `${i.title}. ${withSummary ? String(i.summary ?? '').slice(0, 400) : ''}`).join(' ');
-  const na = namesOf(text(a, true)), nb = namesOf(text(b, true));
-  const sharedNames = [...na].filter((n) => nb.has(n));
-  if (!sharedNames.length) return false;
-  // Two different names in both headlines (a person and an organisation, say) within 48 hours: the same event.
-  const hna = namesOf(text(a, false)), hnb = namesOf(text(b, false));
-  const headNames = [...hna].filter((n) => hnb.has(n) && n.length >= 4);
-  if (headNames.length >= 2 && !headNames.some((x) => headNames.some((y) => x !== y && (x.includes(y) || y.includes(x))))) return true;
+  // Names come from headlines in sentence case and from descriptions; a Title Case Headline capitalises every word, so its
+  // capitals say nothing about names.
+  const nameText = (c: Candidate) => c.items.map((i) => `${titleCase(i.title) ? '' : i.title}. ${String(i.summary ?? '').slice(0, 400)}`).join(' ');
+  const na = namesOf(nameText(a)), nb = namesOf(nameText(b));
+  if (![...na].some((n) => nb.has(n))) return false;
   const names = new Set([...na, ...nb].map(stem));
   const ka = new Set([...termsOf(text(a, true))].filter((x) => !names.has(x))), kb = new Set([...termsOf(text(b, true))].filter((x) => !names.has(x)));
   const both = [...ka].filter((x) => kb.has(x));
@@ -175,13 +181,20 @@ export function sameByEntities(a: Candidate, b: Candidate) {
 
 /** Merge candidates the crawler's clustering kept apart that report the same event; the first story id is kept. Pure. */
 export function mergeSameEvent(cands: Candidate[]): Candidate[] {
-  const out: Candidate[] = [];
-  for (const c of [...cands].sort((a, b) => (a.id < b.id ? -1 : 1))) {
-    const hit = out.find((o) => sameEvent(o, c));
-    if (hit) { hit.items.push(...c.items); if (hit.weak && !c.weak) { hit.id = c.id; hit.weak = false; } }   // the story id kept is one that passed the pre-score
-    else out.push({ id: c.id, items: [...c.items], weak: !!c.weak });
-  }
-  return out;
+  // Pairwise over the original stories, then connected groups (A≈B and B≈C put A, B and C together), so the result does
+  // not depend on the order in which stories are read.
+  const list = [...cands].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const root = list.map((_, i) => i);
+  const find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i]!)));
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (find(i) !== find(j) && sameEvent(list[i]!, list[j]!)) root[find(j)] = find(i);
+  const groups = new Map<number, Candidate>();
+  list.forEach((c, i) => {
+    const g = groups.get(find(i));
+    if (!g) { groups.set(find(i), { id: c.id, items: [...c.items], weak: !!c.weak }); return; }
+    g.items.push(...c.items);
+    if (g.weak && !c.weak) { g.id = c.id; g.weak = false; }   // the story id kept is one that passed the pre-score
+  });
+  return [...groups.values()];
 }
 const sameAs = (c: Candidate, p: Prior) => c.items.some((i) => p.urls.has(i.url)) || headsOf(c).some((m) => p.heads.some((h) => similarity(m, h) >= SAME));
 

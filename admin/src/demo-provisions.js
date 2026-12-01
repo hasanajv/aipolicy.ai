@@ -37,6 +37,12 @@ export function provisionsDemo({ method, seg, body, me, can, ok, bad }) {
       totals: { laws: laws.length, provisions: PROVS.length, cells: sum('total'), candidate: sum('candidate'), published: sum('published'), rejected: sum('rejected'), unpublished: sum('unpublished'), recheck: sum('recheck'), stale: 0, quoted: sum('quoted'), expected: laws.length * PROVS.length },
       public_api: state.public_api, stale_after_days: 365, quote_max: 600, notice: 'Information, not legal advice.', can: { review: true, import: me.role === 'admin', switch: me.superAdmin === true }, sample: true });
   }
+  if (seg[1] === 'thresholds') {   // threshold values (migration 355): one invented sample, marked as such
+    if (method === 'POST') return ok({ done: (body.ids ?? []).length, refused: [] });
+    return ok({ items: [{ id: 1, title: 'Sample threshold (sample)', jurisdiction: 'EU', value_text: '10^25 operations (sample)', value_log10: 25, unit: 'training_operations', article: 'Article 1 (sample)',
+      quote: 'a threshold of 10^25 operations (sample)', source_url: 'https://example.org/sample', status: 'in_force', state: 'candidate', record_id: 'sample', record_title: 'Sample law (sample)', proposal_id: null, verification: { sample: true } }],
+      note: 'Sample threshold values for the demo build.' });
+  }
   if (method === 'GET' && seg[1] === 'laws') { const l = LAWS.find((x) => x[0] === seg[2]); return l ? ok({ law: lawOf(l), cells: state.cells.filter((c) => c.law_id === l[0]) }) : bad(404, 'not_found'); }
   if (method === 'GET' && seg[1] === 'cells' && seg[3] === 'history') { const c = state.cells.find((x) => x.id === seg[2]); return c ? ok({ history: [...c.history, { id: 0, version: 1, at: new Date(Date.now() - 864e5).toISOString(), actor: 'import sample (demo)', actor_kind: 'system', action: 'imported', fields: [], note: 'sample' }] }) : bad(404, 'not_found'); }
   if (method === 'PUT' && seg[1] === 'cells') {

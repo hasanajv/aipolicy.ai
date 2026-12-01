@@ -215,7 +215,8 @@ const inactiveStyle = 'font-weight:500;';
   .hdr-report--phone { font-size:13px; padding:8px 11px; }
   .hdr-phone__search { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; flex-shrink:0; }
   .hdr-phone__search:hover { border-color:#B23B2E; color:#B23B2E; }
-  .is-app .hdr-report, .is-app .hdr-phone { display:none !important; }
+  /* The app keeps its own header (back, logo, search, account); reporting is on its AI Bias tab. */
+  :global(.is-app) .hdr-report, :global(.is-app) .hdr-phone { display:none !important; }
 
   @media (max-width:1240px) {
     .site-nav, .site-header__actions { display:none !important; }

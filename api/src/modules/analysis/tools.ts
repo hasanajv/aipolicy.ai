@@ -46,14 +46,23 @@ const GOV_CODE: Record<string, string> = { yes: 'Yes', no: 'No', participating: 
 
 // ------------------------------------------------------------------ Compare jurisdictions (comparison@3)
 export interface CompareItem { key: string; title: string; date: string | null; href: string | null; source_url: string | null; note: string | null }
-export interface CompareCell { n: number; href: string | null; items: CompareItem[]; more: number }
+export interface CompareCell { n: number; href: string | null; items: CompareItem[]; more: number;
+  /** Law rows only, when any record of the cell is a state, province or city law (usability review 1 Dec 2026): how many
+   *  of the n are national (federal) and how many subnational. The two always add up to n. */
+  split?: { national: number; subnational: number } }
 const ITEMS = 5;
 const cellOf = (row: CompareRowDef, code: string, list: CompareItem[], n = list.length, cap = ITEMS): CompareCell => {
   const sorted = [...list].sort(byDateDesc);
   // "more" only where records are listed: a count without a list (the Algorithm Register) is the link itself.
   return { n, href: row.page ? row.page.replace(/\{code\}/g, code) : null, items: sorted.slice(0, cap), more: sorted.length ? Math.max(0, n - Math.min(cap, sorted.length)) : 0 };
 };
-const lawItem = (r: LawRow, date: string | null): CompareItem => ({ key: r.key, title: r.title, date: clean(date), href: hrefOf(r.key), source_url: r.url, note: human(r.status) });
+// A state law names its state beside the status (from the record's own scope field; nothing is inferred).
+const lawItem = (r: LawRow, date: string | null): CompareItem => ({ key: r.key, title: r.title, date: clean(date), href: hrefOf(r.key), source_url: r.url,
+  note: [human(r.status), r.subnational || null].filter(Boolean).join(' · ') || null });
+const withSplit = (cell: CompareCell, rows: LawRow[]): CompareCell => {
+  const sub = rows.filter((r) => r.subnational != null).length;
+  return sub ? { ...cell, split: { national: rows.length - sub, subnational: sub } } : cell;
+};
 /** The AI Geopolitics observatory's keyword rules (taxonomy v1) that the comparison shows as "export controls and chips". */
 export const GEO_TOPICS = ['export_controls', 'semiconductors_compute_policy'];
 export function geoMatches(r: LawRow) {
@@ -75,8 +84,10 @@ export function computeComparison(i: Inputs) {
     regByCode.set(r.jurisdiction, x);
   }
   const row = (id: string) => COMPARE_ROWS.find((r) => r.id === id)!;
-  const lawCell = (id: string, code: string, f: (r: LawRow) => boolean, date: (r: LawRow) => string | null) =>
-    cellOf(row(id), code, i.law.filter((r) => r.country === code && f(r)).map((r) => lawItem(r, date(r))));
+  const lawCell = (id: string, code: string, f: (r: LawRow) => boolean, date: (r: LawRow) => string | null) => {
+    const rows = i.law.filter((r) => r.country === code && f(r));
+    return withSplit(cellOf(row(id), code, rows.map((r) => lawItem(r, date(r)))), rows);
+  };
   const jurisdictions = i.countries.map((c) => {
     const code = c.code, eu = EU_MEMBERS.includes(code);
     const cells: Record<string, CompareCell | null> = {

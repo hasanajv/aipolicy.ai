@@ -163,6 +163,26 @@ describe('the observatories: views over published records only', () => {
     expect(pub).toMatchObject({ view: 'link', database: { dataset: 'research-publications', href: '/research-publications/' } });
     expect(pub.items).toBeUndefined();
     expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers/data')).status).toBe(404);
+    // the linking contract: the database answers the observatory's filters (topics, institution, from, to; type on the page)
+    const rec = (await db.query<{ topics: string[]; published_on: string }>(`SELECT topics, published_on FROM rp_publications WHERE id = $1`, [id])).rows[0]!;
+    const rp = async (q: string) => ((await (await ctx.call('GET', `/v1/research-publications/records?${q}`)).json()) as any).total;
+    const month = rec.published_on.slice(0, 7);
+    expect(await rp(`from=${month}&to=${month}`)).toBe(rec.published_on.length >= 7 ? 1 : 0);
+    expect(await rp('from=2999-01')).toBe(0);
+    expect(await rp('topics=no_such_topic')).toBe(0);
+    if (rec.topics.length) expect(await rp(`topics=no_such_topic,${rec.topics[0]}`)).toBe(1);   // any of the list
+    expect(await rp('institution=Nobody%20University')).toBe(0);
+    expect(await rp('publication_type=journal_article&open_access=' + 'yes'.replace('yes', ''))).toBe(1);
+    for (const bad of ['from=2026-13', 'to=26-01', 'topics=Bad-Topic!']) expect((await ctx.call('GET', `/v1/research-publications/records?${bad}`)).status, bad).toBe(400);
+    // open data of a table tracker: CSV header first; licence and method in the Link header, the JSON and the data package
+    const csvRes = await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=csv');
+    expect(csvRes.status).toBe(200);
+    expect((await csvRes.text()).split('\r\n')[0]).toMatch(/^id,title,/);
+    expect(csvRes.headers.get('link')).toMatch(/<\/v1\/observatories\/frontier-ai\/method>; rel="describedby"/);
+    const pkg = (await (await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=datapackage')).json()) as any;
+    expect(pkg).toMatchObject({ profile: 'tabular-data-package', resources: [{ format: 'csv', dialect: { header: true } }] });
+    expect(((await (await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data')).json()) as any)).toMatchObject({ method: '/v1/observatories/frontier-ai/method', datapackage: expect.stringContaining('format=datapackage') });
+    expect((await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=xml')).status).toBe(400);
     expect((await papers('?type=journal_article')).total).toBe(1);
     expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers?type=nonsense')).status).toBe(400);
     expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers?unknown=1')).status).toBe(400);

@@ -49,6 +49,7 @@
     "incidents:monthly": "tsx src/incidents/monthly.ts",
     "test:pg": "node scripts/test-pg.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check:migrations": "node scripts/check-migrations.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "load-test": "node scripts/load-test.mjs",
     "sources:sync": "tsx src/jobs/sources-sync.ts",

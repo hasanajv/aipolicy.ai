@@ -786,6 +786,15 @@ take the full width. Colours (validated with the dataviz validator, 1 Dec 2026):
 CVD ΔE 16.1, normal ΔE 23.2, contrast ≥ 3:1 (brand-teal chroma warning as in §22); evidence levels also differ by mark
 (solid · outlined · hatched), so a speculative scenario never looks like a documented event.
 
+### 31.x Databases vs observatories (owner decision of 1 Dec 2026; docs/architecture/DECISIONS.md)
+- **AI Research never lists papers.** The `papers` tracker is a linked view (`view: 'link'`, `database: RESEARCH_PUBLICATIONS_DB`): `GET /v1/observatories/ai-research/trackers/papers` returns `{ view: 'link', database, total, facets }`, no items. The `institutions` tracker is removed (the institutions × topics matrix stays). Every research chart has `link` (`href`, `param`, `columnParam`, `period`): bars, small multiples and matrix cells open `/research-publications/?topics=…&institution=…&from=…&to=…`. The Safety observatory's research view is a linked view too (`params.topics` = the safety topics). **The Research Publications database page must accept `topics` (comma list), `institution`, `type`, `open_access`, `from`, `to`** — owned by the database pages.
+- **Relevance rule v2 is the Research Publications inclusion rule**, stated in that dataset's methodology (`inclusion`).
+- **Open data**: every table tracker serves `GET /v1/observatories/<key>/trackers/<tracker>/data?format=json|csv|datapackage` — all rows (published only). The CSV's first line is the column header (each name once); licence and method travel in the `Link` header (`rel="license"`, `rel="describedby"`), the JSON envelope (`licence`, `method`, `citation`, `datapackage`) and a Frictionless Tabular Data Package (`?format=datapackage`: licences, sources, column schema). Cells starting `= + - @` are neutralised. Linked views have none (their records belong to the database).
+- **The linking contract is served** (coordinator, 1 Dec 2026): `/v1/research-publications/records|stats|export.*` accept `topics` (any of a comma list), `institution` (entity name), `from`/`to` (YYYY-MM; a year-only date is in no month), through the additive `queryFilters` of `ObservatoryDef` (modules/observatory/public.ts); `open_access` and `publication_type` were already filters. The new DRAFT page `/research-publications/` (dbviz `ObsDatabase`, noindex, outside the navigation; `site/src/components/observatory/ResearchPublicationsExplorer.jsx`) reads them, maps `type` → `publication_type`, shows each as a removable chip; its methodology page reads the rules from the API. `ObsDatabase` gained optional `linkFilters`, `aliases`, `recordHref`, `noSummary` (backward-compatible).
+- **Site search** (migration 338): the ten record types of the Safety, Risk, Geopolitics, Socioeconomic and field-development trackers are registered with `aip_search_register` (indexed only once a dataset is listed publicly); a hit on a Research Publications record opens `/research-publications/?q=<id>`, one on another observatory record its observatory's `#trackers`. Labels in `site/src/content/search/ui.json` (`hideWhenEmpty`: a chip only once the type has results).
+- **Usability hand-offs**: every dark surface of the observatory pages carries `is-dark` (the wordmark stays visible); empty states link to the page's trackers and related databases (Research Publications added to AI Research's related databases).
+- **Fable re-check follow-ups**: licences quoted from the page (`licenceQuote`, verified word for word like the weights statement) for the 6 of the 13 new open-weights rows whose page states one (Mistral Small 3, Devstral 2, Mistral Medium 3.5, QwQ-32B, Jamba Reasoning 3B, Jamba2); the DeepSeek (3) and Cohere (4) pages state none, so the licence stays empty. GitHub README date sources: a refused `github.com/<owner>/<repo>` page falls back to `raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md`. Migration 337 adds `aim_models.needs_person` (internal): Falcon-H1R, Granite 3.2 (keep/drop under rule 1), ERNIE 5.5 Flash Preview, GLM-4.5 (date), Command A+ and Kolibri 1.1 (model card) carry the verifier's note and show as a checklist warning; nothing is decided by the backfill.
+
 ## 31. Figures of the step-2 collection, Risk and Socioeconomic (1 Dec 2026, scratch copy `obs-step2rs/pg` of `obs-step1/pg`)
 
 Real requests through the platform's HTTP client (robots.txt honoured); every quote and value read by the collectors from the
@@ -897,3 +906,31 @@ Changed items, old → new with their sources: `scratchpad/obs-sg/fable-correcti
   "SpaceXSI" to xAI.
 - Scratch copy rebuilt (the earlier copy would no longer open in PGlite after an interrupted write; kept as
   `obs-step2/pg-broken-0736`): models 148 open (146 verified + 2 newsroom posts for a reviewer to reject), compute 36.
+
+## 29. The dividing rule applied (owner decision of 1 Dec 2026; migration 355)
+
+"Databases are the record of how AI is governed. Observatories watch how AI itself, and its effects, are changing."
+(`docs/architecture/DECISIONS.md`, "Databases vs observatories: the dividing rule".) What moved, and where it lives now:
+
+| Was (AI Geopolitics observatory, Strategic Measures) | Now (Global AI Law & Standards Database) | Reviewed in the admin |
+|---|---|---|
+| 6 compute thresholds in law (`ogm_measures`, track threshold) | **threshold values of the AI Law Provision Matrix** (`lpm_threshold_values`, provision `systemic_risk_threshold`): attached to the instrument's Law & Standards record (EU AI Act 2, EO 14110 3) or to its Law & Standards candidate (AI Diffusion rule 1) | Law & Standards → Provision Matrix → Threshold values (approve once the instrument is a record) |
+| 18 export controls & chip measures (track export_control) | **Law & Standards records** of the new subtypes `export_control` and `chip_policy` (kind legal; `intel/taxonomy.ts`): 17 candidates through the normal intake (`intel_proposals`, pending) and 1 linked to its existing record (BIS 2026-00789) | Law & Standards → Verification queue (`#/hub/verify/<id>`), like every new record |
+| Public AI investments (track investment) | **stay in the observatory** (not governance instruments); hidden until ≥ 10 items from ≥ 6 jurisdictions | Strategic Measures workspace |
+
+- **No data loss.** Backups before the change: `ogm_measures_backup_355`, `obs_records_backup_355` (and, for the scratch copy, a
+  compressed copy of the whole database, `scratchpad/obs-sg/pg-backup-before-355.tgz`). Nothing is deleted: the moved
+  observatory items are `archived` with a reason; `lsg_moves` lists every move (old id → record / candidate / threshold value).
+  Verification carried across: each value and candidate carries the fact-check verdict (`verification`, `checks`).
+- **Views, not copies.** The Geopolitics trackers "Compute & capability thresholds in law" and "Export controls & chip policy"
+  are view trackers (`TrackerDef.fromView`; `obsv_ls_thresholds`, `obsv_ls_export_controls`): their key questions and charts are
+  unchanged, every row links to its Law & Standards record, and a row is public only when the database published it.
+- **Collectors moved, rules kept.** `strategic-measures/governance-feed.ts` (job `law_standards_governance_feed`, dataset
+  law-and-standards): the Federal Register BIS rules (inclusion rule, abbreviation-aware quote, procedural-notice exclusion)
+  and the official pages of the curated thresholds and chip measures now create Law & Standards candidates and threshold
+  values — never twice (same Federal Register number, official address, or value/unit/article). Still queued by the monthly
+  cycle (`scheduleObservatoryCollection`, step `observatory-datasets-collect`); each source's own `frequency_hours` (30 days)
+  decides when it is due — configurable in the source registry.
+- **Guard.** `ogm_investments_only`: Strategic Measures accepts only investments from now on.
+- **Tests.** `observatory-safety-geopolitics.test.ts`: the observatory refuses governance items; the feed proposes a Federal
+  Register rule once; "no duplication: a governance instrument appears in exactly one store".

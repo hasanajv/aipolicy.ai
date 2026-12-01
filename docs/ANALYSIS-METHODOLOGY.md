@@ -243,12 +243,12 @@ A gap here is a gap in what the databases record: technology records (register e
 
 **The rule that matters most.** Every number of these tools is the number the database's own list shows for the same filter. Each comparison row is defined by that filter (the list page it links to and the public endpoint it is checked against), and the jurisdiction is matched as the database matches it:
 
-- Law & Standards: the jurisdiction recorded on the record (an EU instrument is the EU's; for a member state it is shown apart, "applies via the EU", never added to its own count).
+- Law & Standards: the jurisdiction recorded on the record (an EU instrument is the EU's; for a member state it is shown apart, "applies via the EU", never added to its own count); a state, province or city law counts under its country and is shown with the unit its record names, and the count says how many are national and how many subnational (comparison@4).
 - Institutions: the country recorded on the institution.
 - Global Algorithm Register: the jurisdiction of the source register (regional and city entries count under their country).
 - AI Incident Map, Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: the record's country or one of its other countries (the same rule as the database's own country filter).
 
-### 6.1 Country comparison data — "Compare jurisdictions" (comparison@3)
+### 6.1 Country comparison data — "Compare jurisdictions" (comparison@4)
 
 One to four jurisdictions side by side; rows grouped by topic; columns in the order the reader chose (never ranked). Each cell gives the count, a link to the database's list with the same filter, and up to five of the records behind it (newest first), each linked to its record page and its source. A cell with no record reads: "No published record (absence of records is not absence of activity)".
 

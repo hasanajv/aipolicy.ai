@@ -3,6 +3,7 @@
 // checked word for word, nothing invented), the Model Disclosure tracker on the model records, key questions, upkeep.
 // No network: a fake fetcher serves pages built from the backfill's own words. No AI.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { setup } from './helpers.js';
 import { createHttpClient, type Fetcher } from '../src/core/http.js';
 import { AI_MODELS, modelCandidatesFromItems } from '../src/modules/datasets/ai-models/index.js';
@@ -15,7 +16,7 @@ import { policyRelevant } from '../src/modules/datasets/research-publications/re
 import { runBackfill } from '../src/jobs/observatories-backfill.js';
 import { createRecord } from '../src/modules/observatory/store.js';
 import { OBSERVATORY_PRODUCTS } from '../src/modules/observatories/trackers/registry.js';
-import { chartData, headlines, trackerRows, trackerOpenData, openDataCsv, publicTracker, trackerLinkSummary } from '../src/modules/observatories/trackers/query.js';
+import { chartData, headlines, trackerRows, trackerOpenData, openDataCsv, openDataPackage, publicTracker, trackerLinkSummary } from '../src/modules/observatories/trackers/query.js';
 import { RESEARCH_PUBLICATIONS_DB } from '../src/modules/observatories/trackers/registry.js';
 
 process.env.CRAWL_HOST_GAP_MS = '0';
@@ -120,9 +121,11 @@ describe('verified backfill (official sources only, nothing from memory)', () =>
     for (const m of BACKFILL_MODELS) {
       const readme = `https://huggingface.co/${m.repo}/raw/main/README.md`;
       if (m.kind === 'repository') { add(readme, m.quote); pages.set(`https://huggingface.co/api/models/${m.repo}`, JSON.stringify({ createdAt: `${m.date}T00:00:00.000Z` })); }
-      else if (m.url !== missing) add(m.url, `${m.quote} ${m.weightsQuote ?? ''}`);
+      else if (m.url !== missing) add(m.url, `${m.quote} ${m.weightsQuote ?? ''} ${m.licenceQuote ?? ''}`);
       if (m.url === missing) continue;
-      if (m.dateBasis === 'announcement') add(m.dateSource ?? (m.kind === 'repository' ? readme : m.url), m.dateText);
+      // a GitHub repository page refuses the client (as it did the verifier): the date is read from its raw README
+      const gh = m.dateSource && /^https:\/\/github\.com\/([^/]+\/[^/]+)$/.exec(m.dateSource);
+      if (m.dateBasis === 'announcement') add(gh ? `https://raw.githubusercontent.com/${gh[1]}/HEAD/README.md` : m.dateSource ?? (m.kind === 'repository' ? readme : m.url), m.dateText);
       for (const x of m.extra ?? []) add(x.url, x.quote);
     }
     for (const d of BACKFILL_DISCLOSURES) for (const v of [d.compute, d.evals, d.external, d.framework, d.legal]) if (v) add(v.url, v.quote);
@@ -152,13 +155,23 @@ describe('verified backfill (official sources only, nothing from memory)', () =>
     const matrix: any = await chartData(db, 'frontier-ai', fr.charts.find((c) => c.id === 'disclosure_matrix')!, 'preview');
     expect(matrix.rows.length).toBeGreaterThan(5);
     expect(matrix.cells.find((c: any) => c.row === 'Aleph Alpha' && c.column === 'training_compute')).toMatchObject({ n: 1 });
+    // licences quoted from the page; the verifier's open questions left to a person (never decided by the backfill)
+    const field = async (model: string, col: string) => (await db.query<any>(`SELECT t.${col} AS v FROM aim_models t JOIN obs_records o ON o.id = t.id WHERE t.model_name = $1 AND o.state = 'candidate'`, [model])).rows[0]?.v;
+    if (BACKFILL_MODELS.find((m) => m.model === 'Jamba2')!.url !== missing) expect(await field('Jamba2', 'licence_stated')).toBe('Apache 2.0 — “We are proud to release both under the Apache 2.0 License”');
+    expect(BACKFILL_MODELS.filter((m) => m.needsPerson).map((m) => m.model).sort()).toEqual(['ERNIE 5.5 Flash Preview', 'Falcon-H1R', 'GLM-4.5', 'Granite 3.2']);
+    expect(await field('GLM-4.5', 'needs_person')).toMatch(/^Fable re-check .*2025-07-28/);
+    expect(await field('Command A+', 'needs_person')).toMatch(/Which model card\?/);
     // open data (owner decision of 1 Dec 2026): every row with the licence and the method, CSV safe for spreadsheets
     const od = await trackerOpenData(db, fr.trackers.find((t) => t.key === 'disclosures')!, 'preview');
     expect(od.items.length).toBe(BACKFILL_DISCLOSURES.length);
-    const csv = openDataCsv(od, 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)', null).split('\r\n');
-    expect(csv[0]).toMatch(/Licence: CC BY 4\.0.*Method: \/v1\/observatories\/frontier-ai\/method/);
-    expect(csv[1]!.split(',').slice(0, 4)).toEqual(['id', 'title', 'date', 'date_basis']);
-    expect(csv.length).toBe(BACKFILL_DISCLOSURES.length + 2);
+    const csv = openDataCsv(od).split('\r\n');
+    expect(csv[0]!.split(',').slice(0, 2)).toEqual(['id', 'title']);   // the header first: machine-readable
+    expect(new Set(csv[0]!.split(',')).size, 'every column name once').toBe(csv[0]!.split(',').length);
+    expect(csv.length).toBe(BACKFILL_DISCLOSURES.length + 2);   // header, rows, final line break
+    const pkg = openDataPackage(od, { slug: 'frontier-ai', csvPath: '/x.csv', methodPath: '/v1/observatories/frontier-ai/method', licence: { id: 'CC-BY-4.0', name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }, citation: null });
+    expect(pkg.resources[0]!.schema.fields.map((f) => f.name)).toEqual(csv[0]!.split(','));
+    expect(pkg.licenses[0]).toMatchObject({ name: 'CC-BY-4.0', path: 'https://creativecommons.org/licenses/by/4.0/' });
+    expect(openDataCsv({ ...od, items: [{ ...od.items[0], title: '=HYPERLINK("x")' }] }).split('\r\n')[1]).toContain(`"'=HYPERLINK(""x"")"`);
     // the same release is completed, never duplicated, when the backfill runs again
     const again = await runBackfill(db, { http: createHttpClient({ purpose: 'collector', fetcher, gapMs: 0 }) });
     expect(again.models.created).toBe(0);
@@ -175,11 +188,26 @@ describe('verified backfill (official sources only, nothing from memory)', () =>
     expect(r.trackers.some((t) => t.key === 'institutions')).toBe(false);
     for (const c of r.charts.filter((x) => x.tracker === 'papers')) expect(c.link?.href, c.id).toBe(RESEARCH_PUBLICATIONS_DB.href);
     for (const t of OBSERVATORY_PRODUCTS['frontier-ai'].trackers.filter((x) => x.view === 'table'))
-      expect(publicTracker(t).open_data, t.key).toMatchObject({ formats: ['json', 'csv'], path: `/v1/observatories/frontier-ai/trackers/${t.key}/data` });
+      expect(publicTracker(t).open_data, t.key).toMatchObject({ formats: ['json', 'csv', 'datapackage'], path: `/v1/observatories/frontier-ai/trackers/${t.key}/data` });
     const { db } = await setup();
     const sum = await trackerLinkSummary(db, papers, {}, 'preview');
     expect(sum).toMatchObject({ view: 'link', total: 0, database: RESEARCH_PUBLICATIONS_DB });
     expect((sum as any).items).toBeUndefined();
+  }, 120_000);
+
+  it('migration 338: site search knows every observatory record type; a hit opens a page that exists', async () => {
+    const { db } = await setup();
+    const types = ['ai-models', 'research-publications', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents',
+      'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai', 'observatory-developments'];
+    const reg = (await db.query<{ doc_type: string; arm: string }>(`SELECT doc_type, arm FROM search_sources WHERE doc_type = ANY($1::text[])`, [types])).rows;
+    expect(reg.map((r) => r.doc_type).sort()).toEqual([...types].sort());
+    expect(new Set(reg.map((r) => r.arm))).toEqual(new Set(['observatories']));
+    const ui = JSON.parse(readFileSync(new URL('../../site/src/content/search/ui.json', import.meta.url), 'utf8'));
+    for (const t of types) expect(ui.types[t]?.one, t).toBeTruthy();
+    // the address of a hit: Research Publications opens its database; another observatory record its observatory's trackers
+    const def = (await db.query<{ v: string }>(`SELECT pg_get_viewdef('obs_search_source'::regclass) AS v`)).rows[0]!.v;
+    expect(def).toContain('/research-publications/?q=');
+    expect(def).toContain('#trackers');
   }, 120_000);
 
   it('migration 335: a disclosure fact needs its source', async () => {

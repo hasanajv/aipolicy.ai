@@ -103,6 +103,18 @@ describe('Compare jurisdictions: each count is the database list with the same f
     expect(all.items.map((x) => x.key)).toEqual(['intel_records:n4', 'intel_records:n5']);   // dated first, the undated bill last
   });
 
+  it('federal and state laws apart (comparison@4): the split adds up to the count; a state law names its state; no split without one', () => {
+    const i = empty();
+    i.countries = [C('US', 'United States', 'country', 'Americas'), C('NL', 'Netherlands')];
+    i.law = [law({ id: 'f1', country: 'US' }), law({ id: 's1', country: 'US', subnational: 'California' }), law({ id: 's2', country: 'US', subnational: '' }), law({ id: 'n1' })];
+    const us = cellsOf(computeComparison(i), 'US').law_applies!;
+    expect(us.n).toBe(3);
+    expect(us.split).toEqual({ national: 1, subnational: 2 });
+    expect(us.items.find((x) => x.key === 'intel_records:s1')!.note).toBe('In force · California');
+    expect(us.items.find((x) => x.key === 'intel_records:s2')!.note).toBe('In force');      // no unit named: nothing is added
+    expect(cellsOf(computeComparison(i), 'NL').law_applies!.split).toBeUndefined();
+  });
+
   it('no record: a zero, the database link, and the standing sentence; never a gap filled by guesswork', () => {
     const us = cellsOf(computeComparison(fixture()), 'US');
     expect(us.accountability).toMatchObject({ n: 0, items: [], more: 0, href: '/accountability/?country=US' });

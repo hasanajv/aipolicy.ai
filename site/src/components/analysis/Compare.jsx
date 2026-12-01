@@ -17,10 +17,14 @@ function Cell({ cell, name, row }) {
     <td data-th={name} class={cell.n ? 'an-c' : 'an-c an-c--zero'} data-n={cell.n}>
       {cell.n ? <p class="an-c__n">{href ? <a href={href} title={K.openList}>{num(cell.n)}</a> : <strong>{num(cell.n)}</strong>}</p>
         : <p class="an-c__none">{C.noRecord}</p>}
+      {/* Federal and state laws apart (usability review 1 Dec 2026, fix 12): the two parts add up to the count above. */}
+      {cell.split && cell.n > 0 && <p class="an-c__note" data-split>{fill(K.split, { national: num(cell.split.national), subnational: num(cell.split.subnational) })}</p>}
       {row.id === 'law_via_eu' && cell.n > 0 && <p class="an-c__note">{K.viaEuNote}</p>}
       {!!cell.items.length && <ul class="an-c__items">{cell.items.map((x) => (
         <li>{safeHref(x.href) ? <a href={x.href}>{x.title}</a> : <span>{x.title}</span>}
-          <span class="an-c__meta">{[x.date ? fmtDate(x.date) : null, x.note].filter(Boolean).join(' · ')}{safeHref(x.source_url) && <> · <a href={x.source_url} rel="noopener nofollow" target="_blank">{C.source}<span class="visually-hidden"> ({x.title})</span></a></>}</span></li>))}
+          {/* Only the parts that exist are joined, so a record without a date or note never shows a stray separator. */}
+          {(() => { const meta = [x.date ? fmtDate(x.date) : null, x.note].filter((v) => v && v !== 'null').join(' · '); const src = safeHref(x.source_url);
+            return (meta || src) && <span class="an-c__meta">{meta}{src && <>{meta ? ' · ' : ''}<a href={src} rel="noopener nofollow" target="_blank">{C.source}<span class="visually-hidden"> ({x.title})</span></a></>}</span>; })()}</li>))}
       </ul>}
       {/* A phone shows two records per cell (styles/analysis.css), so it says how many more from there. */}
       {[[cell.more, ''], [cell.items.length ? cell.n - Math.min(2, cell.items.length) : 0, ' an-c__more--phone']].map(([m, cls]) => m > 0 && (
@@ -81,9 +85,13 @@ export default function Compare() {
               </tbody>))}
           </table>
         </div>
+        {/* How it is counted, folded under "Method" (usability review 1 Dec 2026, fix 12): the plain reading note first, the
+            computation details (query version, method status) inside. */}
         <p class="an-note">{K.noRanking}</p>
-        <p class="an-note">{K.observatoryNote}</p>
-        <Provenance d={d} />
+        <details class="an-rules an-method"><summary>{C.method}</summary>
+          <p class="an-note">{K.observatoryNote}</p>
+          <Provenance d={d} />
+        </details>
       </>}</Status>}
     </div>
   );

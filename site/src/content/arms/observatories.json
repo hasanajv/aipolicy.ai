@@ -122,7 +122,8 @@
     "openDataNote": "every row with its source, under the licence and method on this page",
     "linkCount": "papers in the {db} database match this observatory's topics. The observatory counts them; the database lists them.",
     "linkOpen": "Open in {db}",
-    "linkNote": "Each topic or type opens the database with that filter. Every count and chart on this page links to the same records."
+    "linkNote": "Each topic or type opens the database with that filter. Every count and chart on this page links to the same records.",
+    "dataPackage": "Data package (licence, method, columns)"
   },
   "indicators": {
     "title": "Indicators & timelines",
@@ -332,5 +333,8 @@
     "others": "{n} other countries",
     "linesHint": "Values exactly as Eurostat publishes them; a missing value is left as a gap. Hover a grey line to see a country, click it to follow it.",
     "pointsHint": "Results exactly as the survey published them. Hover or focus a dot for its value."
+  },
+  "empty": {
+    "related": "See the related databases"
   }
 }

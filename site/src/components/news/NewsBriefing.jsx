@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { getJson, apiEnabled, articleHref, longDate, categoryName } from '../../lib/news.js';
-import { Failed } from './parts.jsx';
+import { Failed, EmptyNext } from './parts.jsx';
 
 export default function NewsBriefing({ compact = false }) {
   const [b, setB] = useState(null);
@@ -25,7 +25,7 @@ export default function NewsBriefing({ compact = false }) {
     <div class="np-briefing">
       {state === 'loading' && <div class="np-skeleton" aria-busy="true"><span class="visually-hidden">{U.loading}</span></div>}
       {state === 'failed' && <Failed onRetry={() => load('')} />}
-      {state === 'none' && <p class="np-empty__title">{U.briefingNone}</p>}
+      {state === 'none' && <><p class="np-empty__title">{U.briefingNone}</p><EmptyNext /></>}
       {state === 'ok' && b && (
         <article class="np-briefing__doc" aria-labelledby="np-bh">
           <p class="np-briefing__date">{longDate(b.day)}</p>

@@ -58,7 +58,7 @@ export function publicTracker(def: TrackerDef) {
     badges: (def.badges ?? []).map((b) => ({ label: b.label, note: b.note })),
     compare: def.compare ? { max: def.compare.max, fields: def.compare.fields, note: def.compare.note } : null,
     database: def.database ?? null,
-    open_data: def.view === 'table' ? { formats: ['json', 'csv'], path: `/v1/observatories/${def.observatory}/trackers/${def.key}/data` } : null,
+    open_data: def.view === 'table' ? { formats: ['json', 'csv', 'datapackage'], path: `/v1/observatories/${def.observatory}/trackers/${def.key}/data` } : null,
     profile: def.profile ? { items_label: def.profile.itemsLabel, note: def.profile.note, identifier: def.profile.identifier ?? null } : null,
     evidence_classes: true, inclusion: def.inclusion ?? [], upkeep: def.upkeep ?? null, display: def.display ?? null };
 }
@@ -276,7 +276,7 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
     // version); `series` splits each cell by an enum (e.g. the evidence of delivery) — still counts, never a score.
     const scoped = `${baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''}${c.latest ? ` AND o.id IN (SELECT DISTINCT ON (${g.sql}) o.id ${baseSql(def, mode)} ORDER BY ${g.sql}, ${def.date} DESC NULLS LAST, o.id)` : ''}`;
     const pairs = (await db.query<{ r: string | null; k: string | null; n: number }>(`SELECT r, k, count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS r ${scoped}) a
-        LEFT JOIN LATERAL (SELECT ${cx} AS k FROM obs_records o JOIN ${def.table} t ON t.id = o.id WHERE o.id = a.id) b ON true GROUP BY 1, 2`)).rows;
+        LEFT JOIN LATERAL (SELECT ${cx} AS k FROM ${def.fromView ? def.table : 'obs_records'} o JOIN ${def.table} t ON t.id = o.id WHERE o.id = a.id) b ON true GROUP BY 1, 2`)).rows;
     const gcb = codebookOf(g) ?? {}, ccb = codebookOf(col) ?? {};
     const totals = new Map<string, number>();
     for (const r of (await db.query<{ r: string | null; n: number }>(`SELECT r, count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS r ${scoped}) a GROUP BY 1`)).rows) totals.set(r.r ?? 'not_stated', r.n);
@@ -296,7 +296,7 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
     const items = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${scoped}`)).rows[0]!.n;
     const sf = c.series ? fieldOf(def, c.series) : null, scb = sf ? codebookOf(sf) ?? {} : {};
     const triples = sf ? (await db.query<{ r: string | null; k: string | null; s: string | null; n: number }>(`SELECT r, k, s, count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS r, ${sf.sql} AS s ${scoped}) a
-        LEFT JOIN LATERAL (SELECT ${cx} AS k FROM obs_records o JOIN ${def.table} t ON t.id = o.id WHERE o.id = a.id) b ON true GROUP BY 1, 2, 3`)).rows : [];
+        LEFT JOIN LATERAL (SELECT ${cx} AS k FROM ${def.fromView ? def.table : 'obs_records'} o JOIN ${def.table} t ON t.id = o.id WHERE o.id = a.id) b ON true GROUP BY 1, 2, 3`)).rows : [];
     const sPresent = new Set(triples.map((x) => x.s ?? 'not_stated'));
     const sKeys = [...Object.keys(scb).filter((k) => sPresent.has(k)), ...[...sPresent].filter((k) => !(k in scb)).sort()];
     return { ...head, rows: keys.map((k) => ({ key: k, label: label(k), total: totals.get(k) ?? 0 })),
@@ -413,14 +413,45 @@ export async function trackerOpenData(db: Db, def: TrackerDef, mode: Mode = 'pub
   return { observatory: def.observatory, tracker: def.key, label: def.label, scope: def.scopeText, inclusion: def.inclusion ?? [], notes: def.notes,
     fields: def.fields.map((f) => ({ key: f.key, label: f.label, kind: f.kind, note: f.note ?? null })), generated_at: new Date().toISOString(), items };
 }
-export function openDataCsv(d: Awaited<ReturnType<typeof trackerOpenData>>, licence: string | null, citation: string | null) {
+/** CSV of a tracker's open data: the first line is the column header (machine-readable); the licence, method and citation
+ *  travel in the HTTP Link header, the JSON envelope and the data package (coordinator decision, 1 Dec 2026). A cell that
+ *  a spreadsheet would read as a formula (= + - @ tab CR) is prefixed with an apostrophe. */
+export function openDataCsv(d: Awaited<ReturnType<typeof trackerOpenData>>) {
   const cell = (v: unknown) => {
     let x = v == null ? '' : Array.isArray(v) ? v.join('; ') : String(v);
     if (/^[=+\-@\t\r]/.test(x)) x = `'${x}`;
     return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
   };
-  const head = ['id', 'title', 'date', 'date_basis', ...d.fields.map((f) => f.key), 'evidence_class'];
-  const lines = [`# ${d.label} — aipolicy observatory open data (${d.generated_at.slice(0, 10)}). Licence: ${licence ?? 'see method'}. Method: /v1/observatories/${d.observatory}/method${citation ? `. Cite: ${citation}` : ''}`, head.map(cell).join(',')];
-  for (const it of d.items) lines.push([it.id, it.title, it.date, it.date_basis, ...d.fields.map((f) => it.values[f.key]), it.evidence_class].map(cell).join(','));
-  return '\ufeff' + lines.join('\r\n');
+  const cols = openDataColumns(d);
+  const lines = [cols.map((c) => cell(c.name)).join(',')];
+  for (const it of d.items) lines.push(cols.map((c) => cell(c.value(it))).join(','));
+  return lines.join('\r\n') + '\r\n';
+}
+const FD_TYPE: Record<string, string> = { date: 'string', number: 'number', list: 'string', enum_list: 'string' };
+/** The columns of a tracker's open data, each name once: the record's own (id, title, date, date basis, evidence class),
+ *  then the tracker's fields; a field named like a record column (e.g. its date) is kept once, as the field. */
+function openDataColumns(d: Awaited<ReturnType<typeof trackerOpenData>>) {
+  const own = new Set(d.fields.map((f) => f.key));
+  const base = [
+    { name: 'id', type: 'string', description: 'The record\'s identifier.', value: (it: any) => it.id },
+    { name: 'title', type: 'string', description: 'Title.', value: (it: any) => it.title },
+    { name: 'date', type: 'string', description: 'The item\'s date (YYYY-MM-DD, or a shorter form when only the month or year is known).', value: (it: any) => it.date },
+    { name: 'date_basis', type: 'string', description: 'What the date is (e.g. announcement, repository_created), when stated.', value: (it: any) => it.date_basis },
+  ].filter((c) => !own.has(c.name));
+  return [
+    ...base,
+    ...d.fields.map((f) => ({ name: f.key, type: FD_TYPE[f.kind] ?? 'string', title: f.label, description: [f.note, f.kind === 'list' || f.kind === 'enum_list' ? 'Several values separated by "; ".' : null].filter(Boolean).join(' ') || f.label, value: (it: any) => it.values[f.key] })),
+    ...(own.has('evidence_class') ? [] : [{ name: 'evidence_class', type: 'string', description: 'The class of evidence of the item.', value: (it: any) => it.evidence_class }]),
+  ];
+}
+/** A Frictionless Data Package (datapackage.json) describing the CSV: licence, method, citation, columns. */
+export function openDataPackage(d: Awaited<ReturnType<typeof trackerOpenData>>, o: { slug: string; csvPath: string; methodPath: string; licence: { id: string; name: string | null; url: string | null } | null; citation: string | null }) {
+  return {
+    profile: 'tabular-data-package', name: `aipolicy-${o.slug}-${d.tracker}`.toLowerCase().replace(/[^a-z0-9._-]/g, '-'), title: `${d.label} — aipolicy observatory open data`,
+    description: [d.scope, ...d.inclusion].filter(Boolean).join(' '), created: d.generated_at,
+    licenses: o.licence ? [{ name: o.licence.id, title: o.licence.name ?? o.licence.id, ...(o.licence.url ? { path: o.licence.url } : {}) }] : [],
+    sources: [{ title: 'Method (sources, inclusion rules, review)', path: o.methodPath }], ...(o.citation ? { citation: o.citation } : {}),
+    resources: [{ name: d.tracker, path: o.csvPath, profile: 'tabular-data-resource', format: 'csv', mediatype: 'text/csv', encoding: 'utf-8',
+      dialect: { delimiter: ',', lineTerminator: '\r\n', header: true }, schema: { fields: openDataColumns(d).map(({ value: _v, ...f }) => f), primaryKey: ['id'] } }],
+  };
 }

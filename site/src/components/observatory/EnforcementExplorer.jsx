@@ -89,6 +89,9 @@ const CFG = {
     { label: E.columns.status, cell: (r) => <><span class={`dv-chip dv-chip--${NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain'}`}>{r.procedural_status_label}</span>
       {NOT_FINAL.includes(r.procedural_status) && <div class="dv-rows__note">{C.notAFinding}</div>}{r.procedural_status === 'settled' && <div class="dv-rows__note">{C.settledNote}</div>}</> },
     { label: E.columns.authority, when: (has) => has('authority_name'), cell: (r) => r.authority_name },
+    // Sanction column (usability review 1 Dec 2026, fix 16): the kind of sanction or measure and, where recorded, the amount
+    // in its own currency (never converted). Label: the record page's approved "Sanction or measure". Filter: sanction_type above.
+    { label: T.record.fields.sanction, when: (has) => has('sanction_type'), cell: (r) => (r.sanction_type_label || r.sanction_amount != null) && <>{r.sanction_type_label}{r.sanction_amount != null && <div class="dv-rows__sub">{sanction(r)}</div>}</> },
     { label: E.columns.country, cell: (r) => r.country_name },
     { label: E.columns.date, cell: (r) => (r.date ? fmtDate(r.date) : '—') },
   ],

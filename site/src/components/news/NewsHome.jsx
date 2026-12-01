@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate } from '../../lib/news.js';
-import { Card, Empty, Failed } from './parts.jsx';
+import { Card, Empty, EmptyNext, Failed } from './parts.jsx';
 import NewsSignup from './NewsSignup.jsx';
 import { DigestFeed } from './NewsDigest.jsx';
 import { PubRail } from '../arms/Publications.jsx';
@@ -117,7 +117,7 @@ function Rail({ front }) {
           <p class="np-brief__head">{b.headline}</p>
           <ol class="np-brief__items">{b.items.slice(0, 5).map((i) => <li><a href={articleHref(i.slug)}>{i.text}</a></li>)}</ol>
           <a class="np-more" href="/news/briefing/">{U.briefingRead}<span aria-hidden="true"> →</span></a>
-        </> : <p class="np-muted">{U.briefingNone}</p>}
+        </> : <><p class="np-muted">{U.briefingNone}</p><EmptyNext /></>}
       </section>
       {front?.mostRead && (
         <section class="np-mostread">

@@ -17,6 +17,10 @@ import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { isSignedIn, onAccountChange, readerToken } from '../../lib/account.js';
 
 const A = F.ask;
+// Usability review 1 Dec 2026, fix 8: while no plans are on sale (five-arms.json pricing.listed is false) nobody can
+// subscribe, so the box says Ask aipolicy is in build and offers the free guided page instead of "Subscribe to ask",
+// the sign-in line and a link to the unlisted /pricing/ page.
+const PLANS = F.pricing?.listed === true;
 const W = A.answer;
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? `{${k}}`));
 const usd = (n) => `US$${Number(n ?? 0).toFixed(2)}`;
@@ -165,13 +169,18 @@ export default function AskBox({ arm = 'research', id = 'ask' }) {
           ? <div class="ask__msg ask__msg--user"><p class="ask__bubble">{m.text}</p></div>
           : <div class={`ask__msg ask__msg--bot ask__msg--${m.kind}`}>
               {m.kind === 'gate' && <div class="ask__bubble ask__gate">
-                <p class="ask__gate-title">{C.gateTitle}</p>
-                <p>{brandify(C.gateText)}</p>
-                <div class="ask__actions">
-                  <a class="ask__submit" href={A.subscribeHref}>{A.submit}</a>
-                  {!access?.signed_in && <a class="ask__ghost" href={signInFor(m.text)}>{A.signIn}</a>}
-                </div>
-                <p class="ask__note">{C.gateFree} <a class="ask__link" href={A.href}>{A.guidedLink}</a></p>
+                <p class="ask__gate-title">{brandify(PLANS ? C.gateTitle : C.gateTitleInBuild)}</p>
+                <p>{brandify(PLANS ? C.gateText : C.gateTextInBuild)}</p>
+                {PLANS ? <>
+                  <div class="ask__actions">
+                    <a class="ask__submit" href={A.subscribeHref}>{A.submit}</a>
+                    {!access?.signed_in && <a class="ask__ghost" href={signInFor(m.text)}>{A.signIn}</a>}
+                  </div>
+                  <p class="ask__note">{C.gateFree} <a class="ask__link" href={A.href}>{A.guidedLink}</a></p>
+                </> : <>
+                  <p class="ask__note">{C.gateFreeInBuild}</p>
+                  <div class="ask__actions"><a class="ask__submit" href={A.href}>{A.guidedLink}</a></div>
+                </>}
               </div>}
               {m.kind === 'answer' && <div class="ask__bubble ask__bubble--wide">{m.text && <p class="ask__error" role="alert">{m.text}</p>}<Answer a={m.data} /></div>}
               {(m.kind === 'error' || m.kind === 'note') && <p class="ask__bubble">{m.text}</p>}
@@ -189,7 +198,7 @@ export default function AskBox({ arm = 'research', id = 'ask' }) {
       <div class="ask__foot">
         {entitled && access.allowance && <span>{fill(A.allowance, { used: usd(access.allowance.used_usd), total: usd(access.allowance.per_user_usd) })}</span>}
         {entitled && isChat && msgs.length > 0 && <button type="button" class="ask__link ask__linkbtn" onClick={() => { setHistory([]); setMsgs([]); setQ(''); }}>{A.newConversation}</button>}
-        {!entitled && !msgs.some((m) => m.kind === 'gate') && <span>{brandify(A.note)} <a class="ask__link" href={A.href}>{A.guidedLink}</a></span>}
+        {!entitled && !msgs.some((m) => m.kind === 'gate') && <span>{brandify(PLANS ? A.note : A.noteInBuild)} <a class="ask__link" href={A.href}>{A.guidedLink}</a></span>}
       </div>
     </section>
   );

@@ -116,6 +116,8 @@ export default function CaseList() {
 
   return (
     <div class="rx ix" data-view={cards ? 'cards' : 'table'}>
+      {/* A "Filters" heading for screen-reader navigation (usability review 1 Dec 2026, fix 24); "Results" follows below. */}
+      <h2 class="visually-hidden">{E.filters}</h2>
       <form class="rx-bar" role="search" onSubmit={(e) => { e.preventDefault(); set({ q: String(new FormData(e.currentTarget).get('q') ?? '').trim() }); }}>
         <Field label={E.search} cls="rx-q"><input type="search" name="q" value={f.q} placeholder={E.searchPlaceholder} onChange={(e) => set({ q: e.currentTarget.value.trim() })} /></Field>
         {sheet && <div class="rx-back" onClick={() => setSheet(false)} />}

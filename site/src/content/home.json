@@ -316,14 +316,14 @@
         {
           "num": "01",
           "name": "Databases",
-          "text": "Open, sourced records on AI bias, AI law and public-sector AI",
+          "text": "Databases are the record of how AI is governed.",
           "href": "/databases/",
           "color": "#8E2E24"
         },
         {
           "num": "02",
           "name": "Observatories",
-          "text": "Six monitors following how AI develops",
+          "text": "Observatories watch how AI itself, and its effects, are changing.",
           "href": "/observatories/",
           "color": "#2F5D62"
         },
@@ -384,5 +384,6 @@
       },
       "intro": "Twelve sectors where an AI decision can change a person's life. Open one for a short brief on how bias can arise there."
     }
-  }
+  },
+  "_usability": "DRAFT (owner decision 1 Dec 2026, databases vs observatories; docs/WORDING-PACK-USABILITY.md): page.hero.arms[Databases].text (was \"Open, sourced records on AI bias, AI law and public-sector AI\") and page.hero.arms[Observatories].text (was \"Six monitors following how AI develops\") are the one-line arm explainers. Not approved yet."
 }

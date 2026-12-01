@@ -108,6 +108,10 @@ export const SECTIONS = {
     .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
   aiModels: obs('ai-models', 'AI Models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`),
   developments: obs('observatory-developments', 'Developments', `Dated developments the observatories follow (compute announcements, conferences …), each with its source and the source's own words. ${OBS_ABOUT}`),
+  // step 2 (docs/OBSERVATORIES.md §25–§26): the AI Safety and AI Geopolitics trackers' own items (workspaces added 1 Dec 2026, review P2)
+  safetyCommitments: obs('safety-commitments', 'Safety Commitments', `Public safety commitments by AI developers, each in the commitment's own words with its official source; delivery is read from the developers' own frameworks. ${OBS_ABOUT}`),
+  safetyFrameworks: obs('safety-frameworks', 'Safety Frameworks', `Developers' published safety frameworks, one record per version, with the document's own words and date. ${OBS_ABOUT}`),
+  strategicMeasures: obs('strategic-measures', 'Strategic Measures', `Public AI investments announced by governments (the observatory's own track; thresholds and export controls live in Law & Standards). ${OBS_ABOUT}`),
   // step 2 (docs/OBSERVATORIES.md §29–§30): the AI Risk and AI Socioeconomic trackers' own items
   riskRegister: obs('ai-risk-register', 'AI Risk Register', `Statements of official assessments about each AI risk category, in their own words, with the evidence level a person confirms (documented events, potential risk, speculative scenario). ${OBS_ABOUT}`),
   securityIncidents: obs('ai-security-incidents', 'AI Security Incidents', `Reports of attacks on and misuse of AI systems (developers' threat reports, government advisories, MITRE ATLAS incidents): complete actor, technique and system from the report before publishing. ${OBS_ABOUT}`),
@@ -249,7 +253,7 @@ export const NAV = [
   { group: null, items: ['home', 'review', 'approvals', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
   { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
-  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications', 'developments', 'riskRegister', 'securityIncidents', 'riskAssessments', 'socioEvidence', 'socioIndicators', 'publicOpinion'] },
+  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications', 'developments', 'safetyCommitments', 'safetyFrameworks', 'strategicMeasures', 'riskRegister', 'securityIncidents', 'riskAssessments', 'socioEvidence', 'socioIndicators', 'publicOpinion'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },

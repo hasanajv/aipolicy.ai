@@ -8,11 +8,14 @@
 //   POST /cells/decide { ids, decision, reason? }    approve | reject | unpublish | reopen | recheck_done (one or many cells)
 //   POST /import                     administrators: load the coded release in api/data/law-provisions/ as candidates
 //   PUT  /public-api { on }          Super Administrator: the public API switch
+//   GET  /thresholds                 threshold values of the threshold provision (migration 355)
+//   POST /thresholds/decide { ids, decision, reason? }   approve | reject | unpublish (a person)
 import fs from 'node:fs';
 import { Hono } from 'hono';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, isAdminRole, type AdminEnv } from './auth.js';
+import { decideThresholdValues, thresholdValues } from '../modules/datasets/law-provisions/thresholds.js';
 import { LpmError, adminLaw, adminOverview, cellHistory, decideCells, importRelease, setPublicApi, updateCell, type Actor, type Decision, type Release } from '../modules/datasets/law-provisions/store.js';
 
 export const RELEASE_FILE = new URL('../../data/law-provisions/release-1.json', import.meta.url);
@@ -54,6 +57,18 @@ export function lawProvisionAdmin(deps: Deps) {
     try {
       const r = await decideCells(db, b.ids as (string | number)[], b.decision as Decision, actorOf(c), typeof b.reason === 'string' ? b.reason : undefined);
       await audit(deps, c.get('staff'), `AI Law Provision Matrix: ${b.decision} (${r.done} cell${r.done === 1 ? '' : 's'})`, 'law-provisions', { ids: (b.ids as unknown[]).slice(0, 200), reason: b.reason ?? null });
+      return c.json(r);
+    } catch (e) { return fail(c, e); }
+  });
+
+  app.get('/thresholds', async (c) => c.json(await thresholdValues(db, { state: c.req.query('state') || undefined })));
+
+  app.post('/thresholds/decide', async (c) => {
+    const b = (await readJson(c)) as { ids?: unknown; decision?: unknown; reason?: unknown } | undefined;
+    if (!b || !Array.isArray(b.ids) || !['approve', 'reject', 'unpublish'].includes(String(b.decision))) return c.json({ error: 'invalid', message: '{ ids: [...], decision: approve | reject | unpublish } is required' }, 400);
+    try {
+      const r = await decideThresholdValues(db, b.ids as (string | number)[], b.decision as 'approve', actorOf(c), typeof b.reason === 'string' ? b.reason : undefined);
+      await audit(deps, c.get('staff'), `AI Law Provision Matrix thresholds: ${b.decision} (${r.done})`, 'law-provisions', { ids: (b.ids as unknown[]).slice(0, 200), reason: b.reason ?? null });
       return c.json(r);
     } catch (e) { return fail(c, e); }
   });

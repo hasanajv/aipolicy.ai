@@ -192,7 +192,7 @@
       ]
     ],
     "topic": "Topic",
-    "onlyDiffer": "Only rows where they differ",
+    "onlyDiffer": "Only rows where the counts differ",
     "share": "Copy link",
     "copied": "Link copied",
     "csv": "Download CSV",
@@ -202,7 +202,9 @@
     "openList": "Open the list",
     "rule": "Rule",
     "noRanking": "Columns are in the order you chose. Every count is a count of published records; a larger number means more has been recorded so far, not better or stricter governance.",
-    "observatoryNote": "Observatory facts appear once a person has published them on the observatory pages; each shows the source that reports it."
+    "observatoryNote": "Observatory facts appear once a person has published them on the observatory pages; each shows the source that reports it.",
+    "split": "Of these: {national} national, {subnational} state, provincial or local",
+    "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 12): onlyDiffer (was \"Only rows where they differ\": the rows are compared by their counts, and two equal counts can hold different records) and the new split line under law counts. The notes and the computation line now sit under \"Method\" (common.method). Not approved yet."
   },
   "timeline": {
     "pageTitle": "AI governance timeline by jurisdiction — aipolicy Research & Analysis",

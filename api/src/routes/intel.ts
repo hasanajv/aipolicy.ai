@@ -84,9 +84,13 @@ const codes = (s?: string) => (s ? s.split(',').map((x) => x.trim().toUpperCase(
 const list = (s?: string, re = /^[a-z_]{2,40}$/) => (s ? s.split(',').map((x) => x.trim()).filter((x) => re.test(x)).slice(0, 20) : []);
 const isDate = (s?: string) => (s && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(s) ? s : undefined);
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+/** A state, province or city law (usability review 1 Dec 2026): the unit named in the record's own scope field, which the
+ *  import writes as "Subnational: <unit>. …" from the source snapshot's level and subnational_unit (intel/snapshot.ts).
+ *  Null for a national record; "" when the record is subnational but names no unit. Nothing is inferred from elsewhere. */
+const SUBNATIONAL = `CASE WHEN r.scope LIKE 'Subnational:%' THEN coalesce(nullif(btrim(substring(r.scope from '^Subnational: ([^.]*)')), 'unit not named'), '') END AS subnational`;
 const LIST_COLS = `r.id, r.kind, r.subtype, r.country, c.name AS country_name, c.slug AS country_slug, r.title, r.original_title, r.original_language, r.status, r.ai_relation, r.binding,
   r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on, r.summary, r.sectors, r.themes, r.evidence_grade, r.confidence, r.verification, r.last_verified_at, r.updated_at,
-  r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name`;
+  r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name, ${SUBNATIONAL}`;
 
 /** The live statistics of the landing page: one definition per figure, shown to readers next to the number. */
 const STAT_DEFS: Record<string, { label: string; definition: string; of: string }> = {
@@ -218,7 +222,8 @@ export function intelRoutes(deps: Deps) {
   app.use('*', async (_c, next) => { V = await lawVisibility(db); await next(); });
   const inst = (i: Record<string, any>) => omitHidden(V.institutions, i);
   const dev = (d: Record<string, any>) => omitHidden(V.developments, d);
-  const shape = (r: any): any => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype } as Record<string, any>);
+  // `subnational` is read from the scope field, so it is withheld wherever the scope field is hidden.
+  const shape = (r: any): any => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype, ...(V.records.shows('scope') ? {} : { subnational: undefined }) } as Record<string, any>);
 
   /** A source check as readers may see it: where, what kind of source, when, how, the result and the quoted passages
    *  that were found in the retrieved text. Reviewer notes, storage paths, engine details and proposal links stay internal. */

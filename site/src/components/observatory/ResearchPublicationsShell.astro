@@ -1,0 +1,28 @@
+---
+// Page frame of the Research Publications database (/research-publications/…), added 1 Dec 2026 for the owner's dividing
+// rule (docs/architecture/DECISIONS.md, "Databases vs observatories"): the observatories count papers, this database lists
+// them. DRAFT wording (content/research-publications.json); noindex and outside the navigation until approved. Drawn with
+// the Hub's classes, as the other database pages.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/research-publications.json';
+import '../../styles/hub.css';
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'methodology' }
+const { title, lede, pageTitle, description, section = '' } = Astro.props;
+const C = T.common;
+const trail = [{ name: C.crumb.label, href: C.crumb.href }, { name: C.name, href: '/research-publications/' }, ...(section === '' ? [] : [{ name: title }])];
+---
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="observatories" noindex breadcrumbs={trail}>
+  <div class="hb">
+    <header class="hb-head hb-head--sub" data-database="research-publications">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb"><a href={C.crumb.href}>{C.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/research-publications/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <h1 class="hb-title">{title}</h1>
+        {lede && <p class="hb-lede is-open">{lede}</p>}
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+      <p class="hb-devnote" data-no-print>{C.devNote} <a href="/research-publications/methodology/">{C.methodologyLink}</a> · <a href={C.observatoryHref}>{C.observatoryLink}</a></p>
+    </div>
+  </div>
+</BaseLayout>

@@ -478,3 +478,8 @@ tr.is-candidate > td:first-child, tr.is-in_review > td:first-child, .obs-feed__i
 .obs-bars__label a, .obs-multiples__label a { text-decoration:none; }
 .obs-matrix__a { color:inherit; text-decoration:none; display:block; }
 .obs-matrix__a:hover, .obs-matrix__a:focus-visible { text-decoration:underline; outline-offset:2px; }
+.obs-empty-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin:10px 0 0; font-size:14px; }
+.obs-empty-links a, .obs-empty-line a { color:#B23B2E; font-weight:700; text-decoration:none; }
+.obs-empty-links a:hover, .obs-empty-line a:hover { text-decoration:underline; }
+.obs-glance__new.is-dark .obs-empty-links a { color:#F6F3EC; }
+.obs-askcard .obs-askcard__link .brand-ai.brand-ai { color:inherit; }   /* the wordmark on the red button: one colour, readable */

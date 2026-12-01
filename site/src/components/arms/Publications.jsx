@@ -17,6 +17,7 @@ import { getJson, apiEnabled, articleHref, longDate } from '../../lib/news.js';
 import { API_BASE } from '../../lib/api.js';
 import { brandify } from '../Brand.jsx';
 import NewsSignup from '../news/NewsSignup.jsx';
+import { EmptyNext } from '../news/parts.jsx';
 
 function useGet(path) {
   const [r, set] = useState({ state: apiEnabled && path ? 'loading' : 'offline', data: null });
@@ -122,6 +123,7 @@ export function Issues() {
             : (<>
                 <p class="pc-issue__title">{W.archiveEmpty}</p>
                 <p class="pc-muted">{brandify(W.archiveEmptyNote)}</p>
+                <EmptyNext only={['digest', 'hub']} />
               </>)}
           <div class="pc-subscribe" id="subscribe">
             <p class="pc-subscribe__k">{brandify(P.issue.subscribe)}</p>
@@ -185,6 +187,7 @@ export function PubRail() {
           <div class="pc-rail__text">
             <p class="pc-rail__k">{brandify(R.issue)}</p>
             <p class="pc-muted">{s.state === 'loading' ? W.loading : s.state === 'ok' ? R.issueNone : s.state === 'failed' ? W.archiveFailed : W.archiveOffline}</p>
+            {s.state === 'ok' && <EmptyNext only={['hub']} />}
           </div>
         )}
       </div>

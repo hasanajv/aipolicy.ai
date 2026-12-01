@@ -10,7 +10,7 @@ import { createRecord, type Actor } from '../src/modules/observatory/store.js';
 import { quoteForm, quoteFound } from '../src/modules/observatories/quoted.js';
 import { SAFETY_FRAMEWORKS, FRAMEWORKS, domainsOf, collectFrameworks, linkFrameworkSources } from '../src/modules/datasets/safety-frameworks/index.js';
 import { SAFETY_COMMITMENTS, INSTRUMENTS, namedInList, deliveryProposal, canonicalDeveloper } from '../src/modules/datasets/safety-commitments/index.js';
-import { STRATEGIC_MEASURES, CURATED_MEASURES, FR_RELEVANT, FR_EXCLUDED, FR_PROCEDURAL, firstSentences, collectMeasures, linkMeasureSources } from '../src/modules/datasets/strategic-measures/index.js';
+import { STRATEGIC_MEASURES, CURATED_MEASURES, FR_RELEVANT, FR_EXCLUDED, FR_PROCEDURAL, firstSentences, collectGovernanceFeed, linkGovernanceFeedSources } from '../src/modules/datasets/strategic-measures/index.js';
 import { OBSERVATORY_PRODUCTS } from '../src/modules/observatories/trackers/registry.js';
 import { INVESTMENTS, INVESTMENTS_CHART, INVESTMENTS_PUBLIC_RULE } from '../src/modules/observatories/trackers/safety-geopolitics.js';
 import { chartData, trackerRows } from '../src/modules/observatories/trackers/query.js';
@@ -54,9 +54,12 @@ describe('migrations 311–313: three record types of the observatories, unliste
     await expect(createRecord(db, SAFETY_COMMITMENTS, promise('p3', { named_quote: null }), SYSTEM)).rejects.toThrow(/osc_quoted/);
     const measure = (key: string, f: Record<string, unknown> = {}) => ({ key, origin: 'collector:test', fields: { title: `Sample measure ${key} (sample)`, track: 'threshold', jurisdiction: 'EU', threshold_log10: 25,
       threshold_unit: 'training_operations', article: 'Article 1 (sample)', source_url: 'https://gov.example.org/act', source_quote: 'a threshold of 10^25 FLOP (sample)', evidence_status: 'official_record', ...f } });
-    expect((await createRecord(db, STRATEGIC_MEASURES, measure('m1'), SYSTEM)).created).toBe(true);
-    await expect(createRecord(db, STRATEGIC_MEASURES, measure('m2', { article: null }), SYSTEM)).rejects.toThrow(/ogm_track_fields/);
-    await expect(createRecord(db, STRATEGIC_MEASURES, measure('m3', { track: 'investment', amount_value: null, currency: null }), SYSTEM)).rejects.toThrow(/ogm_track_fields/);
+    // the dividing rule (migration 355): a threshold or an export control is a governance instrument — Law & Standards only
+    await expect(createRecord(db, STRATEGIC_MEASURES, measure('m1'), SYSTEM)).rejects.toThrow(/ogm_investments_only/);
+    await expect(createRecord(db, STRATEGIC_MEASURES, measure('m2', { track: 'export_control', measure_type: 'export_rule' }), SYSTEM)).rejects.toThrow(/ogm_investments_only/);
+    const inv = { track: 'investment', measure_type: 'public_investment', amount_text: '€1 billion (sample)', amount_value: 1e9, currency: 'EUR', threshold_log10: null, threshold_unit: null, article: null };
+    expect((await createRecord(db, STRATEGIC_MEASURES, measure('m3', inv), SYSTEM)).created).toBe(true);
+    await expect(createRecord(db, STRATEGIC_MEASURES, measure('m4', { ...inv, amount_value: null, currency: null }), SYSTEM)).rejects.toThrow(/ogm_track_fields/);
   });
 });
 
@@ -122,11 +125,11 @@ describe('collectors (candidates only)', () => {
     expect(await deliveryProposal(db, 'Nobody (sample)', '2025-02-10')).toBeNull();
   });
 
-  it('export controls: the Federal Register rule keeps AI-chip rules and drops procedural and unrelated documents', async () => {
+  it('export controls: the Federal Register rule feeds Law & Standards candidates (never twice), keeping AI-chip rules and dropping procedural ones', async () => {
     const { db } = await setup();
     await registerSource(db, 'us-federal-register-bis');
     await registerSource(db, 'int-obs-geopolitics-official-pages');
-    await linkMeasureSources(db);
+    await linkGovernanceFeedSources(db);
     expect(FR_RELEVANT.test('Revision to License Review Policy for Advanced Computing Commodities')).toBe(true);
     expect(FR_EXCLUDED.test('Public Briefing on Framework for Artificial Intelligence Diffusion')).toBe(true);
     const doc = (n: string, title: string, abstract: string) => ({ document_number: n, title, abstract, html_url: `https://www.federalregister.gov/documents/${n}`, pdf_url: null, publication_date: '2025-01-15', type: 'Rule' });
@@ -138,11 +141,12 @@ describe('collectors (candidates only)', () => {
         doc('2099-00003', 'Additions to the Entity List (sample)', 'BIS adds 7 sample entities to the Entity List.'),
       ] }), { headers: { 'content-type': 'application/json' } });
     };
-    const r = await collectMeasures(db, 'us-federal-register-bis', { fetcher: fetcher as any });
-    expect(r.ok).toBe(true);
-    const rows = (await db.query<any>(`SELECT o.state, m.fr_document_number, m.measure_type, m.evidence_status, m.source_quote FROM obs_records o JOIN ogm_measures m ON m.id = o.id`)).rows;
-    expect(rows).toEqual([{ state: 'candidate', fr_document_number: '2099-00001', measure_type: 'export_rule', evidence_status: 'official_record',
-      source_quote: 'In this rule, BIS revises controls on advanced computing items. A second sample sentence.' }]);
+    const r = await collectGovernanceFeed(db, 'us-federal-register-bis', { fetcher: fetcher as any });
+    expect(r).toMatchObject({ ok: true, proposals: 1 });
+    const rows = (await db.query<any>(`SELECT status, fields->>'subtype' AS subtype, extras->>'fr_document_number' AS fr, evidence->0->>'quote' AS quote FROM intel_proposals WHERE extras->>'feed' = 'governance-feed'`)).rows;
+    expect(rows).toEqual([{ status: 'pending', subtype: 'export_control', fr: '2099-00001', quote: 'In this rule, BIS revises controls on advanced computing items. A second sample sentence.' }]);
+    expect((await collectGovernanceFeed(db, 'us-federal-register-bis', { fetcher: fetcher as any })).proposals).toBe(0);   // never twice
+    expect((await db.query(`SELECT 1 FROM ogm_measures`)).rows).toEqual([]);   // nothing stored in the observatory
     expect(CURATED_MEASURES.every((m) => m.track !== 'investment' || (m.currency && m.amount_text))).toBe(true);
     // the quote is the abstract's first two sentences, never cut inside an abbreviation (fact-check of 1 Dec 2026)
     expect(firstSentences('BIS adds 140 entities. They act against the U.S. Government\'s interests (sample). A third sentence.')).toBe('BIS adds 140 entities. They act against the U.S. Government\'s interests (sample).');
@@ -223,8 +227,14 @@ describe('the two products: maintainable trackers, key questions, the new chart 
       promise_quote: 'to publish a sample framework by the sample summit (sample)', promise_url: 'https://gov.example.org/c', named_quote: 'The following organisations (sample):', made_on: today, delivery_status: 'not_assessed' } }, SYSTEM);
     const m = (key: string, f: Record<string, unknown>) => createRecord(db, STRATEGIC_MEASURES, { key, origin: 'collector:test', fields: { title: `Sample measure ${key} (sample)`, jurisdiction: 'US', event_date: today,
       source_url: 'https://gov.example.org/m', source_quote: 'a sample measure (sample)', evidence_status: 'official_record', ...f } }, SYSTEM);
-    await m('k3', { track: 'threshold', threshold_log10: 26, threshold_unit: 'training_operations', article: 'Sec. 1 (sample)', status: 'in_force' });
-    await m('k4', { track: 'export_control', measure_type: 'export_rule' });
+    // governance instruments are Law & Standards items, read by the observatory through its views
+    const rec = (await db.query<{ id: string }>(`INSERT INTO intel_records (kind, subtype, title, country, state, created_by) VALUES ('legal','executive_order','Sample executive order (sample)','US','published','test') RETURNING id::text AS id`)).rows[0]!.id;
+    await db.query(`INSERT INTO lpm_threshold_values (record_id, value_text, value_log10, unit, article, quote, source_url, status, event_date, jurisdiction, title, origin)
+      VALUES ($1,'10^26 operations (sample)',26,'training_operations','Sec. 1 (sample)','a threshold of 10^26 operations (sample)','https://gov.example.org/t','in_force',$2,'US','Sample threshold (sample)','manual')`, [rec, today]);
+    await db.query(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, status) VALUES ('record','create','US','legal','Sample export rule (sample)',
+      $1::jsonb, $2::jsonb, '[{"field":"title","quote":"a sample rule (sample)","url":"https://gov.example.org/e"}]'::jsonb, 'pending')`,
+      [JSON.stringify({ kind: 'legal', subtype: 'export_control', title: 'Sample export rule (sample)', official_url: 'https://gov.example.org/e' }), JSON.stringify({ measure_type: 'export_rule', event_date: today })]);
+    await m('k5', { track: 'investment', measure_type: 'public_investment', amount_text: '€1 billion (sample)', amount_value: 1e9, currency: 'EUR' });
     const hasData = (c: any) => (c.points?.length ?? 0) > 0 || (c.cells?.length ?? 0) > 0 || (c.bars ?? []).some((b: any) => b.total > 0) || (c.series ?? []).some((x: any) => (x.points ?? []).some((p: any) => p.n > 0));
     let checked = 0;
     for (const [key, p] of Object.entries(OBSERVATORY_PRODUCTS)) {
@@ -244,4 +254,18 @@ describe('the two products: maintainable trackers, key questions, the new chart 
     }
     expect(checked).toBeGreaterThanOrEqual(5);
   }, 240_000);
+
+  it('no duplication: a governance instrument appears in exactly one store, and the observatory only views it', async () => {
+    const { db } = await setup();
+    // the observatory store holds no live threshold or export control; every moved item is archived and traced
+    expect((await db.query(`SELECT 1 FROM ogm_measures m JOIN obs_records o ON o.id = m.id WHERE m.track <> 'investment' AND o.state <> 'archived'`)).rows).toEqual([]);
+    expect((await db.query(`SELECT 1 FROM lsg_moves l JOIN obs_records o ON o.id = l.obs_id WHERE o.state <> 'archived'`)).rows).toEqual([]);
+    // the views read Law & Standards; the trackers are views (nothing of their own)
+    const geo = OBSERVATORY_PRODUCTS['ai-geopolitics'];
+    for (const k of ['thresholds', 'export_controls']) expect(geo.trackers.find((t) => t.key === k)).toMatchObject({ fromView: true, dataset: 'law-and-standards' });
+    // a Federal Register rule is at most one Law & Standards proposal or record
+    expect((await db.query(`SELECT extras->>'fr_document_number' AS fr FROM intel_proposals WHERE extras->>'fr_document_number' IS NOT NULL AND status <> 'superseded' GROUP BY 1 HAVING count(*) > 1`)).rows).toEqual([]);
+    // a threshold value is attached to exactly one instrument (its record or its candidate)
+    expect((await db.query(`SELECT 1 FROM lpm_threshold_values WHERE (record_id IS NULL) = (proposal_id IS NULL)`)).rows).toEqual([]);
+  });
 });

@@ -45,6 +45,10 @@ export function invalidQuery(d: ObservatoryDef, q: Query): string | null {
   for (const k of ['year_from', 'year_to']) if (q[k] && !/^\d{4}$/.test(q[k]!)) return k;
   if (q.country && !q.country.split(',').every((x) => /^[A-Za-z]{2,3}$/.test(x.trim()))) return 'country';
   if (q.sort && !sortsOf(d)[q.sort.replace(/^-/, '')]) return 'sort';
+  for (const f of d.queryFilters ?? []) {
+    const vals = (q[f.name] ?? '').split(f.list ? ',' : '\u0000').map((x) => x.trim()).filter(Boolean);
+    if (vals.length > 30 || vals.some((v) => v.length > 200 || !f.pattern.test(v))) return f.name;
+  }
   return null;
 }
 export function sortsOf(d: ObservatoryDef): Record<string, string> {
@@ -67,6 +71,11 @@ export function buildWhere(d: ObservatoryDef, q: Query, skip?: string, v?: Visib
   }
   if (datePublic(d) && q.year_from && /^\d{4}$/.test(q.year_from)) where.push(`o.year >= ${p(Number(q.year_from))}`);
   if (datePublic(d) && q.year_to && /^\d{4}$/.test(q.year_to)) where.push(`o.year <= ${p(Number(q.year_to))}`);
+  for (const f of d.queryFilters ?? []) {
+    if (skip === f.name) continue;
+    const vals = (q[f.name] ?? '').split(f.list ? ',' : '\u0000').map((x) => x.trim()).filter((x) => x && x.length <= 200 && f.pattern.test(x)).slice(0, 30);
+    if (vals.length) where.push(`(${vals.map((x) => f.sql(p(x))).join(' OR ')})`);
+  }
   return { where: where.join(' AND '), params };
 }
 const FROM = (d: ObservatoryDef) => `obs_records o JOIN ${d.recordType} x ON x.id = o.id`;

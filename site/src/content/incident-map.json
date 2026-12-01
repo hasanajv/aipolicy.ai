@@ -445,7 +445,10 @@
     "moreCountry": "More cases in {name}",
     "moreSector": "More cases in this sector",
     "establishes": "Source for the legal status",
-    "linkDown": "This link did not answer when it was last checked."
+    "linkDown": "This link did not answer when it was last checked.",
+    "enforcementTitle": "In the AI Enforcement & Litigation Tracker",
+    "enforcementNote": "The court or regulator action on this matter is recorded there, with its procedural status and any sanction.",
+    "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fixes 17 and 20): enforcementTitle and enforcementNote are new (the cross-link to the tracker's record of the same matter, from the tracker record's own link to this case). The status line no longer repeats the map group (\"Alleged or pending\" …) when the banner already states the standing in other words. Not approved yet."
   },
   "sourceTypes": {
     "court_ruling": "Court ruling",

@@ -30,7 +30,7 @@ const snap = previewSnapshot();
       <ObservatoryCards client:load preview={snap ? snap.index : undefined} />
     </section>
     {!isApp && (
-      <aside class="obs-askcard" aria-label={F.ask.kicker}>
+      <aside class="obs-askcard is-dark" aria-label={F.ask.kicker}>
         <p class="obs-askcard__k">{F.ask.kicker} <span class="arm-badge">{F.ask.badge}</span></p>
         <p class="obs-askcard__t">{F.ask.text}</p>
         <a class="obs-askcard__link" href="/ask/">{F.ask.kicker} →</a>

@@ -1,0 +1,12 @@
+---
+// Research Publications — how the database is built (DRAFT, noindex). The written rules (inclusion: AI-policy relevance v2,
+// topics, review) are read from GET /v1/research-publications/methodology, never copied here.
+import Shell from '../../components/observatory/ResearchPublicationsShell.astro';
+import Rules from '../../components/observatory/ResearchPublicationsRules.jsx';
+import T from '../../content/research-publications.json';
+const M = T.methodology;
+---
+<Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle} section="methodology">
+  {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+  <section class="hb-card" style="margin-bottom:16px"><p>{M.rulesNote}</p><Rules client:load /></section>
+</Shell>

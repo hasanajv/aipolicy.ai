@@ -33,6 +33,7 @@ import { MEASURES_COLLECT, collectMeasures, measureSourcesToCollect, prepareMeas
 import { RISK_COLLECT, collectRisk, riskSourcesToCollect, prepareRisk } from '../modules/datasets/ai-risk/index.js';
 import { SOCIO_COLLECT, collectSocio, socioSourcesToCollect, prepareSocio } from '../modules/datasets/socioeconomic/index.js';
 import { linkObservatorySources } from '../modules/observatories/sources.js';
+import { OBSERVATORY_COLLECT_STEP, SCAFFOLD_DATASETS, OBSERVATORY_VIEWS, targetsOfStep } from '../modules/targets/registry.js';
 import './collect.js';   // registers the newsroom's connector (developers' newsrooms are news sources)
 import '../modules/datasets/index.js';   // every record type, and the Research Publications port of the evidence tracker (§30)
 
@@ -42,6 +43,11 @@ export async function prepareObservatories(db: Db) {
     'safety-frameworks': await prepareFrameworks(db), 'safety-commitments': await prepareCommitments(db), 'strategic-measures': await prepareMeasures(db),
     'ai-risk': await prepareRisk(db), 'ai-socioeconomic': await prepareSocio(db), observatories: await linkObservatorySources(db) };
 }
+
+/** The collector jobs scheduleObservatoryCollection queues (test/target-registry.test.ts: each is worked and counted by its step). */
+export const OBSERVATORY_COLLECT_JOBS = [MODELS_COLLECT, PUBLICATIONS_COLLECT, DEVELOPMENTS_COLLECT, FRAMEWORKS_COLLECT, COMMITMENTS_COLLECT, MEASURES_COLLECT, GOVERNANCE_FEED_COLLECT, RISK_COLLECT, SOCIO_COLLECT];
+/** The record datasets this collection fills and the observatories whose sources it links (Target Registry). */
+const STEP_DATASETS = () => targetsOfStep(OBSERVATORY_COLLECT_STEP).map((t) => t.id).filter((d) => SCAFFOLD_DATASETS.includes(d));
 
 /** Queue one collection job per collected source of the two datasets (the monthly cycle calls this once per run). */
 export async function scheduleObservatoryCollection(db: Db, o: { runId?: number | null } = {}) {
@@ -95,10 +101,9 @@ export async function collectNow(db: Db, o: { source?: string; fetcher?: Fetcher
 
 export async function observatoryStatus(db: Db) {
   return {
-    records: (await db.query(`SELECT dataset, state, count(*)::int AS n FROM obs_records WHERE dataset IN ('ai-models','research-publications','observatory-developments','safety-commitments','safety-frameworks','strategic-measures','ai-risk-register','ai-security-incidents','ai-risk-assessments','socioeconomic-evidence','socioeconomic-indicators','public-opinion-ai') GROUP BY 1, 2 ORDER BY 1, 2`)).rows,
+    records: (await db.query(`SELECT dataset, state, count(*)::int AS n FROM obs_records WHERE dataset = ANY($1::text[]) GROUP BY 1, 2 ORDER BY 1, 2`, [STEP_DATASETS()])).rows,
     sources: (await db.query(`SELECT l.dataset, count(*)::int AS linked, count(*) FILTER (WHERE l.collect)::int AS collected FROM obs_dataset_sources l
-      WHERE l.dataset IN ('ai-models','research-publications','observatory-developments','safety-commitments','safety-frameworks','strategic-measures','ai-risk-register','ai-security-incidents','ai-risk-assessments','socioeconomic-evidence','socioeconomic-indicators','public-opinion-ai','frontier-ai-observatory','ai-safety-observatory','ai-risk-observatory','ai-geopolitics-observatory','ai-socioeconomic-observatory','ai-research-observatory')
-      GROUP BY 1 ORDER BY 1`)).rows,
+      WHERE l.dataset = ANY($1::text[]) GROUP BY 1 ORDER BY 1`, [[...STEP_DATASETS(), ...OBSERVATORY_VIEWS.map((o) => o.id)]])).rows,
   };
 }
 

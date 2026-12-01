@@ -18,7 +18,7 @@ export type OutputId = (typeof OUTPUTS)[number];
 /** Query version per output: '<output>@<n>'. Raise n with every change of the output's rules or queries. */
 export const QUERY_VERSIONS: Record<OutputId, string> = {
   signals: 'signals@2', early_warning: 'early_warning@1', benchmark: 'benchmark@1', effectiveness: 'effectiveness@1',
-  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@3', timelines: 'timelines@2', trends: 'trends@3',
+  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@4', timelines: 'timelines@2', trends: 'trends@3',
 };
 
 /** Outputs whose result depends on the reference month (a moving window), so the month is part of their input hash. */
@@ -320,11 +320,13 @@ export const ENGINE_NOTES = [
   'Indicators are not predictions; relationships are not causal claims; no ranking is published.',
 ];
 
-// ------------------------------------------------------------------ 6. Research & Analysis tools (comparison@3, timelines@2, trends@3)
+// ------------------------------------------------------------------ 6. Research & Analysis tools (comparison@4, timelines@2, trends@3)
+// comparison@4 (1 Dec 2026, usability review fix 12): law cells split national and subnational records; law items name
+// the state, province or city from the record's scope field.
 /** Incident Map / scaffold rule: a record counts for a jurisdiction when it is its country OR one of its other countries
  *  (the databases' own list filter: routes/incidents.ts build(), modules/observatory/public.ts buildWhere()). */
 export const JURISDICTION_RULE = {
-  law: 'the jurisdiction recorded on the record (an EU instrument is the EU\'s; for a member state it is shown apart, "applies via the EU", never added to its own count)',
+  law: 'the jurisdiction recorded on the record (an EU instrument is the EU\'s; for a member state it is shown apart, "applies via the EU", never added to its own count); a state, province or city law counts under its country and is shown with the unit its record names, and the count says how many are national and how many subnational (comparison@4)',
   institutions: 'the country recorded on the institution',
   register: 'the jurisdiction of the source register (regional and city entries count under their country)',
   scaffold: 'the record\'s country or one of its other countries (the same rule as the database\'s own country filter)',

@@ -496,3 +496,7 @@ a.pc-cover:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 }
 .nd p, .pc-rail p, .pc-page p, .npx p { text-align: left; hyphens: manual; }
 .nd-foot .np-more { align-self: flex-start; }
+/* Empty states point somewhere that works (usability review, fix 10). */
+.np-next { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.np-next a { color: var(--ink) !important; font-weight: 700; text-decoration: underline !important; text-decoration-color: var(--rule) !important; text-underline-offset: 3px; }
+.pc-rail .np-next { font-size: 13px; margin-top: 4px; }

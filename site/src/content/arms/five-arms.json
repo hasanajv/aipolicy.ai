@@ -138,15 +138,20 @@
       "gateText": "Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. Your question has not been sent anywhere.",
       "gateFree": "Without a subscription, the guided research page searches the same published records without AI.",
       "redirect": "Opening your question in Ask aipolicy…",
-      "placeholder": "Ask about AI laws, cases, enforcement or public-sector algorithms"
-    }
+      "placeholder": "Ask about AI laws, cases, enforcement or public-sector algorithms",
+      "gateTitleInBuild": "Ask aipolicy is in build",
+      "gateTextInBuild": "When it opens, Ask aipolicy will answer questions like this one for paying subscribers, with a source for every statement. Subscriptions are not open yet. Your question has not been sent anywhere.",
+      "gateFreeInBuild": "Free now: the guided research page searches the same published records, without AI."
+    },
+    "noteInBuild": "Ask aipolicy is in build and subscriptions are not open yet. The guided research page is free and works from the same published records without AI.",
+    "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 8): while pricing.listed is false (no plans on sale) the box shows chat.gateTitleInBuild / gateTextInBuild / gateFreeInBuild and noteInBuild instead of \"Subscribe to ask\", the sign-in line and the link to /pricing/. Not approved yet."
   },
   "databases": {
     "pageTitle": "AI Policy Databases: AI Bias and Intelligence Hub — aipolicy",
     "description": "Ten open aipolicy databases in two groups: AI Bias (reports, documented cases, evaluations, remedies) and the Intelligence Hub (AI law, enforcement, public-sector AI). Updated monthly.",
     "kicker": "Databases",
     "title": "Ten open databases, in two groups.",
-    "lede": "The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly. Every record is checked against its source before publication.",
+    "lede": "Databases are the record of how AI is governed. The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly. Every record is checked against its source before publication.",
     "appTitle": "Databases",
     "groups": {
       "bias": {
@@ -161,7 +166,8 @@
         "open": "Open the Intelligence Hub",
         "href": "/intelligence-hub/"
       }
-    }
+    },
+    "_usability": "DRAFT (owner decision 1 Dec 2026, databases vs observatories; docs/WORDING-PACK-USABILITY.md): the one-line arm explainer \"Databases are the record of how AI is governed.\" opens the lede. Not approved yet."
   },
   "research": {
     "labEyebrow": "Research Lab"

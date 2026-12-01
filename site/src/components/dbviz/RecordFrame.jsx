@@ -63,8 +63,8 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
           <section class="dv-rec__sec" id="rec-related" aria-labelledby="rec-related-h">
             <h2 id="rec-related-h">{R.related}</h2>
             <ul class="dv-rel-list">
-              {related.map((x) => <li><small>{x.relation_label ?? x.relation}{x.dataset ? ` · ${x.dataset}` : ''}</small>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}
-              {stated.map((e) => <li><small>{e.label}{e.other.dataset ? ` · ${e.other.dataset}` : ''}</small><a href={pageOf(e.other)}>{e.other.title}</a></li>)}
+              {related.map((x) => <li><small>{x.relation_label ?? x.relation}{x.dataset ? ` · ${RW.datasetNames?.[x.dataset] ?? x.dataset}` : ''}</small>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</li>)}
+              {stated.map((e) => <li><small>{e.label}{e.other.dataset ? ` · ${RW.datasetNames?.[e.other.dataset] ?? e.other.dataset}` : ''}</small><a href={pageOf(e.other)}>{e.other.title}</a></li>)}
             </ul>
           </section>
         )}

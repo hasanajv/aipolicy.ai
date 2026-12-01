@@ -191,7 +191,7 @@ const PAPERS: TrackerDef = {
   observatory: 'ai-research', key: 'papers', label: 'Research Publications (database)', evidence: true, database: RESEARCH_PUBLICATIONS_DB,
   description: 'DRAFT — The papers are records of the Research Publications database. The observatory counts them by topic, institution and month and opens the database with the same filter; it does not list them.',
   dataset: 'research-publications', table: 'rp_publications', scopeText: 'Every Research Publications record (found through OpenAlex and the arXiv listings by written topic queries and keyword rules).',
-  view: 'table', title: `o.title`, date: rpDateSql(),   // a year-only date shows as the year (dates.ts)
+  view: 'link', title: `o.title`, date: rpDateSql(),   // a year-only date shows as the year (dates.ts)
   fields: [
     { key: 'title', label: 'Title', sql: `o.title`, kind: 'text', link: 'url' },
     { key: 'authors', label: 'Authors', sql: `t.authors`, kind: 'list' },
@@ -334,7 +334,7 @@ export const OBSERVATORY_PRODUCTS: Record<ObservatoryKey, ObservatoryProduct> = 
     related: RELATED([['evaluations', 'AI System Evaluation & Audit Database', '/evaluations/']]) },
   'ai-research': { key: 'ai-research', stage: 'active', tagline: 'DRAFT — What AI research is being published, where, by whom and on which topics — and when the field meets.',
     trackers: [PAPERS, CONFERENCES], charts: RESEARCH_CHARTS, headlines: RESEARCH_HEADLINES, leadChart: 'papers_by_topic', questions: RESEARCH_QUESTIONS, planned: [], feedKinds: ['conference', 'research_milestone'],
-    related: RELATED([['evaluations', 'AI System Evaluation & Audit Database', '/evaluations/'], ['law-and-standards', 'Global AI Law & Standards Database', '/intelligence-hub/law-and-standards/']]) },
+    related: RELATED([['research-publications', 'Research Publications', RESEARCH_PUBLICATIONS_DB.href], ['evaluations', 'AI System Evaluation & Audit Database', '/evaluations/'], ['law-and-standards', 'Global AI Law & Standards Database', '/intelligence-hub/law-and-standards/']]) },
   'ai-safety': safetyProduct(PAPERS),   // step 2 (docs/OBSERVATORIES.md §25): trackers in safety-geopolitics.ts
   'ai-risk': riskProduct(RELATED([['incident-map', 'AI Incident Map', '/registry/incident-map/'], ['enforcement', 'AI Enforcement & Litigation Tracker', '/enforcement/'], ['accountability', 'AI Accountability & Remedy Database', '/accountability/']])),   // step 2 (docs/OBSERVATORIES.md §29): trackers in risk-socioeconomic.ts
   'ai-geopolitics': geopoliticsProduct(),   // step 2 (docs/OBSERVATORIES.md §26): trackers in safety-geopolitics.ts

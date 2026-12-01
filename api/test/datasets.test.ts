@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
+import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
 // Database are listed like the existing databases; migrations 125, 130, 136, 141 and 146 list the Impact Assessment Registry,
@@ -188,7 +189,9 @@ describe('admin: dataset registry (read-only)', () => {
     // the two record datasets of the observatories (ai-models, research-publications, migration 290; not listed publicly).
     // The six intelligence observatories are views over the databases, not datasets: listed apart (`observatories`;
     // GET /v1/observatories), never in `items`, and never in GET /v1/datasets while they are not public.
-    expect(items).toHaveLength(16);   // + Field Developments (migration 310, owner decision of 1 Dec 2026: the observatories' developments; not listed publicly)
+    // the 13 databases and publications + every record type of the observatories, unlisted by design (Field Developments, migration
+    // 310; the step-2 record types of 1 Dec 2026, migrations 311–319): one list, routes/dictionary.ts UNLISTED_BY_DESIGN
+    expect(items).toHaveLength(13 + UNLISTED_BY_DESIGN.length);
     expect(items.some((x) => x.kind === 'intelligence_observatory')).toBe(false);
     expect(items.filter((x) => ['ai-models', 'research-publications'].includes(x.id)).map((x) => [x.id, x.status, x.public])).toEqual([['ai-models', 'in_development', false], ['research-publications', 'in_development', false]]);
     expect(body.observatories.map((x: any) => x.id)).toEqual(['frontier-ai-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory', 'ai-socioeconomic-observatory', 'ai-research-observatory']);

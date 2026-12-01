@@ -172,7 +172,7 @@ function TablePanel({ src, def, O, preview }) {
   const filtered = Object.keys(p).some((k) => !['sort', 'page'].includes(k) && p[k]);
   const toggle = (id) => setCmp((xs) => (xs.includes(id) ? xs.filter((x) => x !== id) : xs.length >= def.compare.max ? xs : [...xs, id]));
   if (r.state === 'failed') return <p class="obs-small" role="alert">{O.failed}</p>;
-  if (r.state === 'ok' && d && d.total === 0 && !filtered) return <p class="obs-empty-line">{O.trackers.empty}</p>;
+  if (r.state === 'ok' && d && d.total === 0 && !filtered) return <p class="obs-empty-line">{O.trackers.empty} <a href="#related">{O.empty.related} →</a></p>;
   return (
     <div class="obs-tracker">
       <div class="obs-controls" role="search">
@@ -197,7 +197,7 @@ function TablePanel({ src, def, O, preview }) {
           <button type="button" class="obs-tool obs-tool--dark" disabled={busyCsv || !d?.total} onClick={exportCsv}>{busyCsv ? O.loading : O.trackers.csv}</button>
         </div>
       </div>
-      {def.open_data && src.mode === 'api' && <p class="obs-small obs-opendata">{O.trackers.openData}: <a href={`${API_BASE}${def.open_data.path}?format=json`}>JSON</a> · <a href={`${API_BASE}${def.open_data.path}?format=csv`}>CSV</a> — {O.trackers.openDataNote}</p>}
+      {def.open_data && src.mode === 'api' && <p class="obs-small obs-opendata">{O.trackers.openData}: <a href={`${API_BASE}${def.open_data.path}?format=json`}>JSON</a> · <a href={`${API_BASE}${def.open_data.path}?format=csv`}>CSV</a> · <a href={`${API_BASE}${def.open_data.path}?format=datapackage`}>{O.trackers.dataPackage}</a> — {O.trackers.openDataNote}</p>}
       {def.compare && <p class="obs-small obs-compare-hint">{fill(O.trackers.compareHint, { max: def.compare.max })}{cmp.length > 0 && <> · <strong>{cmp.length}</strong> <button type="button" class="obs-linkbtn" onClick={() => setCmp([])}>{O.trackers.compareClear}</button></>}</p>}
       {def.compare && <Compare src={src} def={def} ids={cmp} O={O} onRemove={(id) => setCmp((xs) => xs.filter((x) => x !== id))} />}
       {!d ? <p class="obs-small" aria-busy="true">{O.loading}</p> : (
@@ -244,7 +244,7 @@ function ProfilesPanel({ src, def, O }) {
   const d = r.data;
   const cols = def.columns.map((c) => def.fields.find((f) => f.key === (c.key ?? c))).filter(Boolean);
   if (r.state === 'failed') return <p class="obs-small" role="alert">{O.failed}</p>;
-  if (d && d.total === 0 && !p.q) return <p class="obs-empty-line">{O.trackers.empty}</p>;
+  if (d && d.total === 0 && !p.q) return <p class="obs-empty-line">{O.trackers.empty} <a href="#related">{O.empty.related} →</a></p>;
   return (
     <div class="obs-tracker">
       <div class="obs-controls" role="search"><label class="obs-field obs-field--search"><span class="obs-field__label">{O.trackers.search}</span>
@@ -310,14 +310,14 @@ function CalendarPanel({ src, def, O }) {
   const d = r.data;
   if (r.state === 'failed') return <p class="obs-small" role="alert">{O.failed}</p>;
   if (!d) return <p class="obs-small">{O.loading}</p>;
-  if (!d.total) return <p class="obs-empty-line">{O.trackers.empty}</p>;
+  if (!d.total) return <p class="obs-empty-line">{O.trackers.empty} <a href="#related">{O.empty.related} →</a></p>;
   const t = today();
   const up = d.items.filter((it) => (it.values.end_date ?? it.date ?? '') >= t), past = d.items.filter((it) => (it.values.end_date ?? it.date ?? '') < t).reverse();
   const row = (it) => {
     const [y, m, dd] = String(it.date ?? '').split('-');
     return (
       <li class={`obs-cal__item${it.review_state ? ` is-${it.review_state}` : ''}`}>
-        <div class="obs-cal__date" aria-hidden="true"><span class="obs-cal__day">{dd ? Number(dd) : '—'}</span><span class="obs-cal__mon">{m ? new Date(`${y}-${m}-01T00:00:00Z`).toLocaleString('en', { month: 'short', timeZone: 'UTC' }) : ''} {y}</span></div>
+        <div class="obs-cal__date is-dark" aria-hidden="true"><span class="obs-cal__day">{dd ? Number(dd) : '—'}</span><span class="obs-cal__mon">{m ? new Date(`${y}-${m}-01T00:00:00Z`).toLocaleString('en', { month: 'short', timeZone: 'UTC' }) : ''} {y}</span></div>
         <div class="obs-cal__body">
           <p class="obs-item__title"><a href={it.values.official_url} target="_blank" rel="noopener noreferrer">{it.title}</a></p>
           <p class="obs-small"><strong>{rangeText(it.date, it.values.end_date)}</strong>{it.values.location && ` · ${it.values.location}`}{it.values.organiser && ` · ${it.values.organiser}`}</p>

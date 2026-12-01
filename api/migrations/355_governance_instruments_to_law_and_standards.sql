@@ -153,7 +153,8 @@ WHERE o.id IN (SELECT obs_id FROM lsg_moves) AND o.state <> 'archived';
 -- ------------------------------------------------------------------ 4. Strategic Measures: the observatory's own track only
 CREATE OR REPLACE FUNCTION ogm_investments_only() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-  IF NEW.track IS DISTINCT FROM 'investment' AND NOT EXISTS (SELECT 1 FROM ogm_measures_backup_355 b WHERE b.id = NEW.id) THEN
+  -- read the row as it stands at commit (the scaffold inserts the id first and fills the columns in the same transaction)
+  IF EXISTS (SELECT 1 FROM ogm_measures m WHERE m.id = NEW.id AND m.track IS DISTINCT FROM 'investment') AND NOT EXISTS (SELECT 1 FROM ogm_measures_backup_355 b WHERE b.id = NEW.id) THEN
     RAISE EXCEPTION 'Thresholds and export controls are governance instruments: they live in the Global AI Law & Standards Database (migration 355). Strategic Measures holds public AI investments only. (ogm_investments_only)'
       USING ERRCODE = '23514', CONSTRAINT = 'ogm_investments_only';
   END IF;
