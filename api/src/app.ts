@@ -122,7 +122,10 @@ export function createApp(deps: Deps) {
       allowHeaders: ['Content-Type', 'Idempotency-Key', 'X-Captcha-Token', 'Authorization'],
       maxAge: 600,
     }));
-    app.use(prefix, bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) }));
+    // Stripe webhook events can exceed 64 KB (large invoices); give that one signed path 512 KB so a big event is not lost to retries.
+    const small = bodyLimit({ maxSize: 64 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
+    const webhook = bodyLimit({ maxSize: 512 * 1024, onError: (c) => c.json({ error: 'payload_too_large' }, 413) });
+    app.use(prefix, (c, next) => (c.req.path === '/v1/commerce/webhooks/stripe' ? webhook(c, next) : small(c, next)));
 
     app.use(prefix, async (c, next) => { c.set('clientKey', clientKey(c)); await next(); });
     // M8.4 (docs/API.md §4–§5): usage counted per route pattern and key (no address); optional API keys.
