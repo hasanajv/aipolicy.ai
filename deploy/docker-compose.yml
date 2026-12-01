@@ -1,7 +1,9 @@
-# aipolicy on a Hetzner server with the database on Supabase.
-#   API + admin panel, automation worker, HTTPS (Caddy, automatic certificates) and a nightly backup of the database.
+# aipolicy on one Hetzner server: PostgreSQL database, API + admin panel, automation worker, HTTPS (Caddy, automatic
+# certificates) and a nightly encrypted off-server backup. Owner decision of 30 Nov 2026 (option b,
+# docs/architecture/DECISIONS.md): the database runs on this server, in the `db` service below; no Supabase.
 # Set up with: bash deploy/setup.sh     Update with: bash deploy/update.sh
-# Settings live in deploy/.env (written by setup.sh, never committed).
+# Settings live in deploy/.env (written by setup.sh, never committed). Docker Compose also reads it for the ${...} values
+# in this file (POSTGRES_PASSWORD).
 name: aipolicy
 # M8.3: the API and worker write one JSON line per request / event (docs/OPERATIONS.md §2). Docker keeps them with
 # rotation, so the logs cannot fill the disk: at most 5 files of 20 MB per service (`docker compose logs api`).
@@ -9,15 +11,81 @@ x-logging: &logging
   driver: json-file
   options: { max-size: "20m", max-file: "5" }
 services:
+  db:       # PostgreSQL 17 (the same major version as the backup container's pg_dump/pg_restore, deploy/backup/Dockerfile)
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      # The database owner "aipolicy" (MIGRATION_DATABASE_URL: migrations, backups, restore). The server itself connects
+      # as the separate role aipolicy_app (DATABASE_URL; deploy/runtime-role.sh). The password is used by the image only
+      # when the volume is first created; deploy/setup.sh and update.sh keep the role's password equal to this value.
+      POSTGRES_USER: aipolicy
+      POSTGRES_DB: aipolicy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is missing in deploy/.env - run bash deploy/setup.sh}
+      POSTGRES_INITDB_ARGS: --data-checksums --encoding=UTF8 --locale=C.UTF-8
+    # Sized for the small shared server (2 vCPU, 4 GB memory, shared with the API, the worker with its browser, and Caddy).
+    # jit=off: the JIT compiler made short web queries 50x slower (docs/OPERATIONS.md §9.8); set here for every
+    # connection, including migrations and backups. Slow statements (over 1 s) are logged without their values.
+    command:
+      - postgres
+      - -c
+      - max_connections=60
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1GB
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - max_parallel_workers_per_gather=1
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
+      - -c
+      - jit=off
+      - -c
+      - log_min_duration_statement=1000
+      - -c
+      - log_parameter_max_length=0
+      - -c
+      - log_parameter_max_length_on_error=0
+    shm_size: 256mb                      # parallel queries use /dev/shm; Docker's default 64 MB is too small
+    stop_grace_period: 60s               # time for a clean shutdown (no recovery at the next start)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [db]                       # no "ports": never reachable from the internet, nor from the host's network
+    healthcheck:
+      # Over TCP: during the very first start the image runs a temporary server on a socket only, so this waits for
+      # the real one.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aipolicy -d aipolicy"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
   api:
     build: { context: .., dockerfile: api/Dockerfile }
     restart: unless-stopped
     logging: *logging
     env_file: .env
-    environment: { HUB_STORAGE_DIR: /app/storage }
-    volumes: [hub_storage:/app/storage]   # Intelligence Hub files: monthly archive, verification evidence (same volume as the worker)
+    environment: &app-env
+      HUB_STORAGE_DIR: /app/storage
+      # WP7.2 load test: PostgreSQL's JIT compiler made the Knowledge Engine's summary view take 10–25 s instead of 0.2 s
+      # (docs/OPERATIONS.md §9.8). The `db` service switches it off for everyone; this also covers a managed database
+      # (deploy/README.md, "Optional: a managed database"). Set PGOPTIONS= (empty) in deploy/.env only if a database
+      # host refuses connection options.
+      PGOPTIONS: ${PGOPTIONS--c jit=off}
+      # WP7.2: the backup container's status file (System health page, alert e-mails; docs/OPERATIONS.md §9).
+      BACKUP_STATUS_FILE: /app/backup-status/backup-status.json
+    volumes:
+      - hub_storage:/app/storage   # Intelligence Hub files: monthly archive, verification evidence (same volume as the worker)
+      - backup_status:/app/backup-status:ro
     shm_size: 256mb
     expose: ["8787"]                     # reachable only through Caddy, never directly from the internet
+    networks: [default, db]
+    depends_on: { db: { condition: service_healthy } }
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
@@ -30,9 +98,12 @@ services:
     logging: *logging
     command: ["node", "dist/worker.js"]
     env_file: .env
-    environment: { HUB_STORAGE_DIR: /app/storage }
-    volumes: [hub_storage:/app/storage]   # the worker writes the monthly archive here; the API reads it for downloads
+    environment: *app-env                 # the alert job (system-health) runs here and reads the backup status too
+    volumes:
+      - hub_storage:/app/storage          # the worker writes the monthly archive here; the API reads it for downloads
+      - backup_status:/app/backup-status:ro
     shm_size: 256mb                       # room for Chromium (aipolicy Monthly PDF, the Hub verifier's browser); Docker's default 64 MB is tight
+    networks: [default, db]
     depends_on: { api: { condition: service_healthy } }
   caddy:    # HTTPS for the API domain (and the optional admin domain); certificates renew by themselves
     image: caddy:2.8
@@ -44,36 +115,35 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     depends_on: [api]
-  backup:   # nightly at 01:30 UTC into the backups volume: the aipolicy tables (kept 30 days; Supabase keeps its own too)
-            # and the Intelligence Hub files (kept 7 days). Copy both off the server as well: deploy/README.md, Backups.
-    image: postgres:17
+  backup:   # WP7.2 (docs/OPERATIONS.md §9): every night at BACKUP_TIME (01:30 UTC) the database (pg_dump, one snapshot with
+            # row counts) and the stored files, encrypted with age to the owner's PUBLIC key (BACKUP_AGE_RECIPIENTS), copied
+            # off the server (BACKUP_REMOTE via rclone, configured only by RCLONE_CONFIG_* variables in deploy/.env) and
+            # checked there; retention 7 daily / 4 weekly / 12 monthly off the server, the newest 2 on the server. Also run by
+            # deploy/update.sh before every update (pre-migration; the update stops if it fails) and by deploy/restore.sh.
+            # Without BACKUP_AGE_RECIPIENTS/BACKUP_REMOTE: unencrypted on this server only, and System health warns.
+    build: { context: ./backup }
     restart: unless-stopped
     logging: *logging
     env_file: .env
+    environment:
+      BACKUP_DIR: /backups
+      BACKUP_STORAGE_DIR: /hub
+      BACKUP_STATUS_FILE: /status/backup-status.json
     volumes:
       - backups:/backups
       - hub_storage:/hub:ro
+      - backup_status:/status
       - ../api/certs:/certs:ro
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        cat /certs/supabase-root-2021.crt /etc/ssl/certs/ca-certificates.crt > /tmp/ca.pem
-        export PGSSLROOTCERT=/tmp/ca.pem
-        while true; do
-          if [ "$$(date -u +%H%M)" = "0130" ]; then
-            f=/backups/aipolicy-$$(date -u +%Y-%m-%d).dump
-            # As the owner (MIGRATION_DATABASE_URL) when the server runs as a separate role: the owner reads every row.
-            if pg_dump --no-owner --no-privileges -n public -Fc -f "$$f.tmp" "$${MIGRATION_DATABASE_URL:-$$DATABASE_URL}"; then mv "$$f.tmp" "$$f" && echo "backup written: $$f"; else rm -f "$$f.tmp"; echo "backup FAILED"; fi
-            find /backups -maxdepth 1 -name 'aipolicy-*.dump' -mtime +30 -delete
-            h=/backups/hub-storage-$$(date -u +%Y-%m-%d).tar.gz
-            if tar czf "$$h.tmp" -C /hub .; then mv "$$h.tmp" "$$h" && echo "hub files copied: $$h"; else echo "hub files copy FAILED"; fi
-            find /backups -maxdepth 1 -name 'hub-storage-*.tar.gz' -mtime +7 -delete
-            sleep 60
-          fi
-          sleep 30
-        done
+    networks: [default, db]
+    depends_on: { db: { condition: service_healthy } }
+networks:
+  default:       # api, worker, caddy, backup: Caddy reaches the API here; the worker and the backup reach the internet
+  db:            # the database's own network: only api, worker and backup are on it
+    internal: true   # no route to or from the internet
 volumes:
+  pgdata:        # the database files (PostgreSQL 17). In every backup bundle as db.dump; never delete this volume
   caddy_data:
   caddy_config:
   backups:
-  hub_storage:   # Intelligence Hub files; the backup service copies them nightly next to the database dumps
+  hub_storage:   # stored files (uploaded documents, Hub archive, evidence, exports); in every backup bundle
+  backup_status: # backup-status.json, written by the backup container, read by the API and the worker (System health)

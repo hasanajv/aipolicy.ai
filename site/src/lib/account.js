@@ -22,11 +22,14 @@ export function onAccountChange(f) {
 }
 
 /** Request to /v1/account{path}. Resolves to { ok, status, data }; never throws. A refused session signs this device out. */
-export async function accountFetch(path, { method = 'GET', body } = {}) {
+export const accountFetch = (path, opts) => readerFetch('/v1/account', path, opts);
+/** The same for the reader's plan, licence seat and API keys: /v1/commerce{path} (docs/COMMERCE.md §12). */
+export const commerceFetch = (path, opts) => readerFetch('/v1/commerce', path, opts);
+async function readerFetch(base, path, { method = 'GET', body } = {}) {
   if (!apiEnabled) return { ok: false, status: 0, data: null };
   const token = getToken();
   try {
-    const res = await fetch(`${API_BASE}/v1/account${path}`, {
+    const res = await fetch(`${API_BASE}${base}${path}`, {
       method,
       headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),

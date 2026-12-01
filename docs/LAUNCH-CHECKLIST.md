@@ -20,9 +20,8 @@ Never paste a password, key or connection line into a chat or an e-mail. Type th
 
 ## Phase 1: accounts (about 1 hour)
 
-- [ ] **1.1 You: Supabase** (supabase.com), the database. Create an account and a project.
-  - Region **Central EU (Frankfurt)**.
-  - Click "Generate a password" and save it in the password manager.
+- [ ] **1.1 (nothing to do) The database** runs on the Hetzner server itself (your decision of 30 November 2026): no
+  Supabase account. The setup in step 3.4 creates it and its passwords.
 - [ ] **1.2 You: Hetzner** (hetzner.com/cloud), the server. Create an account; Hetzner may ask for an ID check.
   - Create a server: **Ubuntu 24.04**, the small shared type with **2 vCPU and 4 GB memory** (named CX22 or CX23), location **Falkenstein or Nuremberg**.
   - Set a root password, save it, and note the server's **IP address**.
@@ -35,19 +34,16 @@ Never paste a password, key or connection line into a chat or an e-mail. Type th
   - Access to **hasanajv/aipolicy.ai** only, **Contents: Read-only**. Save it: the server asks for it at every update.
 - [ ] **1.6 You:** find the login for **where you bought aipolicy.ai** (the domain registrar). You will add DNS records there.
 - [ ] **1.7 You:** an e-mail sending service and a mailbox (details in phase 7; the accounts can wait until then).
+- [ ] **1.8 You: off-server backup storage**, needed before real data goes in (step 3.8): either a **Hetzner Storage Box**
+  (Hetzner Console → Storage Boxes → the smallest size, about €4 a month) or any S3-compatible bucket. `docs/OPERATIONS.md` §9.2.
 
 **What to give the engineer:** nothing secret. Only the server's IP address and the domain name. You type the secrets yourself in step 3.4.
 
-## Phase 2: database (10 minutes)
+## Phase 2: database (nothing to do)
 
-- [ ] **2.1 You:** in Supabase, open your project, click **Connect**, then **Session pooler** (not "Transaction pooler").
-  - Copy the line `postgresql://postgres.…:5432/postgres`.
-  - Replace `[YOUR-PASSWORD]` with your database password.
-  - Keep it ready for step 3.4.
-- [ ] **2.2 You (recommended):** Supabase → Project Settings → Data API → switch it off. aipolicy does not use it.
-- [ ] **2.3 You (recommended before the public launch):** the Supabase **Pro** plan ($25 a month). It adds Supabase's own daily backups and stops the project from being paused when idle.
-
-The tables are created by the server itself the first time it starts. There is nothing to set up inside Supabase.
+The database (PostgreSQL 17) is part of the server: `setup.sh` in step 3.4 starts it, makes its passwords and keeps
+them only in `deploy/.env`, and the server creates the tables itself the first time it starts. It has no open port on
+the internet. Its backups are copied off the server, encrypted, every night (step 3.8).
 
 ## Phase 3: server (about 45 minutes, together) — first real test
 
@@ -57,12 +53,11 @@ The tables are created by the server itself the first time it starts. There is n
 - [ ] **3.3 Together:** download the code: `git clone https://github.com/hasanajv/aipolicy.ai.git`. When asked for a password, paste the token from 1.5.
 - [ ] **3.4 Together:** run the setup: `cd aipolicy.ai && bash deploy/setup.sh`. It asks for:
   - the website domain (press Enter for aipolicy.ai);
-  - the connection line from 2.1;
   - the OpenAI key from 1.4;
   - your e-mail address and name.
 
   It then builds the server, which takes 5 to 10 minutes the first time, and prints a **temporary admin password**. This build has never run on a real server: if it stops with an error, copy the last 30 lines to the engineer.
-  - Along the way it creates a second database user, `aipolicy_app`, which the server uses from then on (it can read and write entries but cannot change tables; your Supabase connection line is used only for database updates and backups). You should see a few `ok` lines after "Runtime role aipolicy_app: created". A `FAIL` line: copy it to the engineer. **First real test** (`docs/OPERATIONS.md` §5.6).
+  - Along the way it creates a second database user, `aipolicy_app`, which the server uses from then on (it can read and write entries but cannot change tables; the database owner is used only for database updates, backups and restores). You should see a few `ok` lines after "Runtime role aipolicy_app: created". A `FAIL` line: copy it to the engineer. **First real test** (`docs/OPERATIONS.md` §5.6).
 - [ ] **3.5 You:** open **https://api.aipolicy.ai/v1/health**. It should show `{"ok":true}`. A minute later open **https://api.aipolicy.ai/v1/ready**: it should show `"status":"ready"` (database, migrations and the automation worker all `ok`; `docs/OPERATIONS.md` §3 says what a `fail` means).
 - [ ] **3.6 You:** open **https://api.aipolicy.ai/admin**.
   - Sign in with the temporary password, then choose your own.
@@ -71,7 +66,13 @@ The tables are created by the server itself the first time it starts. There is n
     Authy), type the 6-digit code, and **save the ten recovery codes** it shows in your password manager. Each one
     signs you in once if you lose your phone; they are shown only this once.
   - Your account is the **Super Administrator** (setup creates it with that role). Check it under My account.
-- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports and the staff two-step secrets (`STAFF_TOTP_KEYS`), and both database connection lines (`MIGRATION_DATABASE_URL`, the owner, and `DATABASE_URL`, the `aipolicy_app` user). Copy it again whenever `update.sh` says `deploy/.env` changed. If the server is lost and you do not have this text, the reports in every backup are unreadable for good, and every staff member has to set up two-step sign-in again.
+- [ ] **3.7 You: save the server's secrets.** Run `cat deploy/.env` on the server and copy the whole text into your password manager. It holds the keys that encrypt the bias reports and the staff two-step secrets (`STAFF_TOTP_KEYS`), the database password (`POSTGRES_PASSWORD`) and both database connection lines (`MIGRATION_DATABASE_URL`, the owner, and `DATABASE_URL`, the `aipolicy_app` user). Copy it again whenever `update.sh` says `deploy/.env` changed. If the server is lost and you do not have this text, the reports in every backup are unreadable for good, and every staff member has to set up two-step sign-in again.
+- [ ] **3.8 Together: off-server backups** (about 20 minutes; `docs/OPERATIONS.md` §9.2). On **your own computer**, make
+  the backup key pair with `age-keygen` and save the private key (`AGE-SECRET-KEY-1…`) in the password manager and on a
+  USB stick: **without it no backup can ever be opened**. Then, on the server, put the **public** key (`age1…`) and the
+  storage account from 1.8 into `deploy/.env` (`deploy/backup.env.example` shows the lines), run `bash deploy/update.sh`
+  (its last backup line says `off-site: ok`) and copy `deploy/.env` to the password manager again. Admin → Settings →
+  System health → Backups then shows "Off the server". **First real test.**
 
 ## Phase 4: first data (15 minutes, together) — first real test
 
@@ -194,7 +195,7 @@ Meta charges for these messages; check current prices.
 ## Phase 9: checks before you announce
 
 - [ ] **9.1 Engineer:** full check of the live site: every page type on a phone and a computer, no blocked scripts, forms reach the server. (This was done on a test copy on 17 November 2026 with no errors; it must be repeated on the real address.)
-- [ ] **9.2 Together:** run one backup by hand and look at the file (command in `deploy/README.md`, "Backups and restoring"). **First real test.**
+- [ ] **9.2 Together:** run one backup by hand, then the first **restore drill**: `bash deploy/restore.sh drill` (paste the private key from 3.8; it restores the newest backup into a scratch copy, checks every table and deletes the copy; the live site is not touched; `docs/OPERATIONS.md` §9.4). It must end with "Restore drill passed". **First real test.**
 - [ ] **9.3 Together:** Admin → News & Newsletter → aipolicy Monthly → open an edition's PDF. **First real test** of the PDF maker on the server.
 - [ ] **9.4 You: Google Search Console (Domain property, DNS check).** Search Console → **Add property → Domain** →
   `aipolicy.ai`. Google shows a **TXT record** (`google-site-verification=…`). Add it at your domain registrar (DNS,
@@ -246,7 +247,7 @@ All of this is done by the server's "worker". Admin → Settings → **AI & auto
 | Hub sources are re-read | every Sunday | review proposed changes | Admin → Intelligence Hub |
 | Old data is deleted on schedule | every night | nothing | Admin → Settings → AI & automation |
 | Activity log chain is checked and anchored | every night, 01:50 UTC | nothing; if it says "broken", tell the engineer | Admin → Settings → Activity log |
-| Backup of the database and the Hub files | every night | copy them off the server once a month | see "Backups" below |
+| Backup of the database and the stored files, encrypted and copied off the server | every night, 01:30 UTC (and before every update) | the restore drill once a month (about 5 minutes) | Admin → Settings → System health → Backups; see "Backups" below |
 | HTTPS certificates | renewed automatically | nothing | — |
 | Server logs (one line per request, nothing personal) | always; Docker keeps about 100 MB per service and deletes older lines | nothing; the engineer reads them when something fails (`docs/OPERATIONS.md` §2) | `docker compose -f deploy/docker-compose.yml logs api` |
 | Availability check | every 5 minutes, by the uptime service you chose (step 9.6) | read its e-mail when it says "down" | the uptime service |
@@ -288,25 +289,36 @@ access all sign that person out at once.
 entry is chained to the one before by a fingerprint (hash); Settings → Activity log → **Verify the chain now** shows
 whether the chain is intact and, if not, the first broken entry. Every night at 01:50 UTC the worker checks the chain
 and writes its latest fingerprint to the archive storage (`audit-anchors/` in the Hub files). **Honest limit:** someone
-with full control of the database (the database owner or a superuser, e.g. Supabase's own admin) could switch the
+with full control of the database (the database owner, or whoever controls the server) could switch the
 protection off and rewrite the log consistently; the anchors are what reveal that, **if copies of them are kept off
-the server**. The monthly off-server copy of the Hub files (see "Backups") carries them: keep those copies. The log is
+the server**. The nightly off-server backups (see "Backups") carry them: keep that storage account. The log is
 kept without a time limit (your decision, 18 Nov 2026).
 
 ## Backups, and how to get data back
 
-- **Where they are:** on the server, one file per night for the database (kept 30 days) and one for the Hub files (kept 7 days). With the Supabase Pro plan, Supabase also keeps daily backups.
-- **Your part:** once a month, with the engineer, copy the backup files to another place (the command is in `deploy/README.md`). A backup that lives only on the server is lost with the server.
-- **The keys:** the text you saved in step 3.7 is part of the backup. Without it the bias reports cannot be read.
-- **To restore:** three commands, in `deploy/README.md` under "Backups and restoring". Do it with the engineer.
-- **Honest note:** no backup has been restored with this project yet. Rehearse it once into a spare Supabase project before you depend on it.
+Full instructions: `docs/OPERATIONS.md` §9.
+
+- **What and when:** every night at 01:30 UTC, and before every `bash deploy/update.sh`, one backup of the whole database
+  and the stored files. It is **encrypted with your public key** and **copied off the server** to your storage account
+  (step 3.8), and the copy is checked. Kept: one per day for 7 days, one per week for 4 weeks, one per month for 12 months.
+- **If something goes wrong:** Admin → Settings → System health shows a red alert (and e-mails you, if alert e-mails
+  are on) when a backup failed or none was made for 26 hours. A warning means backups stay on the server only: do step 3.8.
+- **Your part, once a month:** the restore drill, `bash deploy/restore.sh drill` (with the engineer the first time; step
+  9.2). Write the date and the result in a drill log.
+- **The keys:** two things are needed to restore and neither is in the backup: the backup **private key** (3.8) and the
+  text of `deploy/.env` (3.7; without it the bias reports cannot be read). Keep both in the password manager.
+- **To restore:** `bash deploy/restore.sh live <backup name>` (`docs/OPERATIONS.md` §9.5, also for a lost server). Do it
+  with the engineer.
+- **Honest note:** the backup and restore were rehearsed on a copy of the real data on 1 December 2026 (all tables and
+  files came back exactly), but not yet on the real server: steps 3.8 and 9.2 are the first real test.
 
 ## What costs money
 
 | Item | Cost | Notes |
 |---|---|---|
 | Hetzner server | about €5–8 a month | fixed |
-| Supabase | free, or $25 a month on Pro | Pro recommended from the public launch |
+| Database | included in the Hetzner server | no separate service (your decision of 30 November 2026) |
+| Off-server backup storage | about €4 a month (Hetzner Storage Box, 1 TB) | or any S3-compatible bucket; a few GB are enough today |
 | Netlify | free | 300 build minutes a month; one build is about 5 |
 | OpenAI | by use | news: capped at $3 a day / $60 a month by default (Admin → AIPolicy News → Settings); each Hub verification run: capped at $5 by default; "Ask Intelligence Hub" answers and aipolicy Monthly also use AI. Set a hard monthly limit in your OpenAI account as well. Spending is shown in Admin → Intelligence Hub → AI & costs |
 | The AI-only benchmark of the inbox study | by use | only when someone starts it on purpose; it makes many AI calls |

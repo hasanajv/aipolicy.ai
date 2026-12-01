@@ -1,5 +1,5 @@
 // M6.8 — system health (brief §14.10; docs/ADMIN-CONTROL-CENTRE.md §3). Every figure is read from the real tables (or
-// the storage folder) at the moment of asking; where the platform does not record something (backups), the report says
+// the storage folder) at the moment of asking; where the platform does not record something (backups without BACKUP_STATUS_FILE), the report says
 // "not known" instead of guessing. Also the checks behind the Home security alerts (M6.1) and the alert e-mails
 // (job "system-health", migration 101): each check names the capability a person needs to see it.
 import fs from 'node:fs';
@@ -11,6 +11,7 @@ import { NETWORK_BREAKER_SHARE, NETWORK_BREAKER_MIN_HOSTS } from '../../net-heal
 import { storageRoot } from '../../core/storage.js';
 import { diskUsage } from '../documents/store.js';
 import { secretStatus } from '../config/store.js';
+import { backupChecks, backupHealth } from './backup-status.js';
 
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
 const ageS = (d: unknown) => (d == null ? null : Math.max(0, Math.round((Date.now() - new Date(d as string).getTime()) / 1000)));
@@ -179,6 +180,7 @@ export async function platformChecks(db: Db): Promise<Check[]> {
   const n = await networkHealth(db);
   for (const r of n.runs) if (r.tripped_last_run) out.push({ key: `network:${r.table}`, category: 'platform', severity: 'warning', title: `Network outage stopped the last run: ${r.label}`,
     detail: r.error, link: '#/system-health', capability: 'health:view' });
+  out.push(...backupChecks());   // WP7.2: the status file of the backup container (none without BACKUP_STATUS_FILE)
   return out;
 }
 
@@ -197,7 +199,7 @@ export async function healthReport(db: Db, cfg: Config) {
     overall: checks.some((c) => c.severity === 'critical') ? 'critical' : checks.length ? 'warning' : 'ok',
     database, worker, queue, jobs, storage, network, audit, ai,
     email: { configured: !!cfg.mail?.smtpUrl, note: cfg.mail?.smtpUrl ? 'An e-mail service is configured (SMTP_URL).' : 'No e-mail service is configured: mail (including alerts) is logged, not sent. The owner has not chosen a provider yet.' },
-    backups: { status: 'not_known', note: 'Backups are made outside the application (the nightly backup container, and Supabase on the Pro plan) and are not recorded in the database, so this panel cannot tell whether the last one succeeded. Check them on the server (deploy/README.md “Backups and restoring”). A restore has not been rehearsed yet.' },
+    backups: backupHealth(),   // WP7.2 (backup-status.ts): 'not_known' without BACKUP_STATUS_FILE
     review_sync: reviewSync, search_index: search ? { documents: search.documents, last_indexed_at: iso(search.last) } : null,
     checks, open_alerts: alerts, last_alert_check_at: iso(lastCheck),
   };

@@ -1,0 +1,54 @@
+{
+  "_status": "DRAFT (aipolicy 2.0 Phase 6, 1 Dec 2026) — not approved. Every string below is new wording for the /pricing/ page, listed old → new in docs/WORDING-PACK-COMMERCE.md §E, and reuses the backend's draft lines (§C, §D) where one exists. No price, plan name or plan content is written here: they come only from GET /v1/commerce/products (the owner sets and publishes them in Commerce → Catalogue). The page is built but not listed: it stays out of the menu, the sitemap and search engines (noindex) until content/arms/five-arms.json pricing.listed is true (owner decision). Ask aipolicy keeps \"in build\" (CLAUDE.md rule 4); Intelligence Hub real-time alerts are not part of any plan and are not mentioned.",
+  "pageTitle": "Pricing — aipolicy",
+  "metaDescription": "Plans and licences for aipolicy: individual plans, institutional licences, data licences and API access. Prices are shown here once they are published.",
+  "eyebrow": "Pricing",
+  "title": "Plans and licences",
+  "lede": "Paid plans for individual readers, licences for institutions and API access. What each plan includes and what it costs is shown here once it is published.",
+  "loading": "Loading the plans…",
+  "notOpen": "Subscriptions are not open yet. Plans and prices have not been published.",
+  "unavailable": "The plans could not be loaded. Check your connection and try again.",
+  "retry": "Try again",
+  "paymentsNotSetUp": "Payments are not set up yet. Plans cannot be bought online for now.",
+  "checkoutCancelled": "Checkout was cancelled. Nothing was charged.",
+  "pricesNote": "Prices in US dollars.",
+  "includes": "Includes",
+  "interval": {
+    "month": "per month",
+    "year": "per year",
+    "one_time": "one payment",
+    "invoice": "by contract"
+  },
+  "allowances": {
+    "seats": "{n} seats",
+    "access_days": "{n} days of access"
+  },
+  "trial": "{n}-day trial (Ask aipolicy is not included in a trial)",
+  "subscribe": "Subscribe",
+  "opening": "Opening the payment page…",
+  "signInToSubscribe": "Sign in to subscribe",
+  "signInHref": "/auth/?next=%2Fpricing%2F",
+  "contact": "Contact us",
+  "contactHref": "/contact/",
+  "notOnline": "Not available online yet",
+  "alreadySubscribed": "You already have this plan.",
+  "toAccount": "Go to your account",
+  "checkoutFailed": "The payment page could not be opened. Please try again later.",
+  "ask": {
+    "kicker": "Ask aipolicy",
+    "badge": "In build",
+    "text": "Ask aipolicy is available to paying subscribers. It is in build."
+  },
+  "institutions": {
+    "title": "Institutions and data licences",
+    "text": "Institutions: contact us for a licence with seats and an invoice. Data licences cover the published data of selected databases: aipolicy's own work is under CC BY 4.0, third-party content keeps its own terms, and the Bias Registry is licensed only as its published aggregate tables.",
+    "link": "Contact us about a licence"
+  },
+  "notesTitle": "Good to know",
+  "notes": [
+    "Cancel any time: your plan runs until the end of the period you paid for.",
+    "Payments are handled by Stripe; aipolicy never sees your card details.",
+    "The aipolicy Monthly newsletter stays free.",
+    "Prices in US dollars."
+  ]
+}

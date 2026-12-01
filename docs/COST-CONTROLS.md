@@ -15,7 +15,7 @@ the owner says "switch AI on" *and* a Super Administrator types those words in S
 | Your decision | How the platform enforces it |
 |---|---|
 | Operational AI (daily news, monthly update, newsletter, extraction, verification, everything except the chat) at most **US$40 a month** | One ledger of US$40. Before every AI request the expected cost is *reserved*; if it does not fit, the request is refused before anything is sent. After the request the real cost is booked and the rest released. |
-| Ask aipolicy chat for **paying subscribers only** | The server checks for an active, paid subscription before every question (nobody has one yet: payments come in Phase 6). |
+| Ask aipolicy chat for **paying subscribers only** | The server checks for an active, paid subscription before every question (Phase 6 commerce is built — docs/COMMERCE.md — but nothing is for sale yet: no product is published and payments are in Stripe test mode only, so in practice nobody holds one today). |
 | At most **US$3 of AI per paying account a month**, paid from real revenue | A second, separate ledger: US$3 per account per month (no carry-over, no transfer, no reset by changing plans) **and** a total funded by collected subscription money (a share you set, after a reserve for fees and taxes). |
 | Whole platform at most **US$70 a month** | Ledger C in the Cost Control Centre: your fixed costs (Claude subscription share, Hetzner server, mailbox, domain, e-mail service — lines prepared, amounts for you to enter) plus operational AI, against US$70. A budget change that would not fit is refused. |
 | Claude is the main AI provider | Routine work goes to the cheapest Claude model (Haiku), work marked complex to Sonnet, Opus only if an administrator assigns it to a task by name. No price is guessed: every Claude price is "to be confirmed" and the model is refused until an administrator enters the current price. |
@@ -111,8 +111,10 @@ depends on a provider package.
 
 * **Entitlement** (migration 275, `api/src/account/entitlements.ts`): `hasEntitlement(account, 'ask_aipolicy')` is true
   only for an `active` subscription inside its period whose plan includes the feature, with a `paid`, not refunded
-  payment for that period. Tables `account_subscriptions`, `subscription_payments` are empty until Phase 6 (Stripe), so
-  nobody is entitled now — correct.
+  payment for that period, or for an active seat on a paid institutional licence that includes it (Phase 6,
+  docs/COMMERCE.md §5; never in a trial, a grace period or before an institution's invoice is paid). Since Phase 6 the
+  Stripe webhook and the licences write these tables; while the owner has published no product and payments are in test
+  mode only, nobody is entitled in practice — correct.
 * **Routes**: `POST /v1/research-assistant/answer` and `POST /v1/intel/ask` (both AI chats) answer 401 when signed out,
   403 `{error:'subscription_required'}` without entitlement, 429 over the per-account / per-address hourly limits
   (`ratelimit.ts`, limits from `ai.limits`), 503 while AI is paused or the task is off, 409 for a repeated

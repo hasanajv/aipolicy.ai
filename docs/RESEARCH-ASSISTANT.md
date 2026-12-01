@@ -148,8 +148,9 @@ check, limits, retrieval, AI task (`ask_aipolicy`) and ledger; its answers carry
 called any more (migration 300 keeps it switched off and relabels it). The Hub's Ask page shows the same box.
 
 **Access, on the server, for every request.** Signed out → 401 `unauthorized`; no paid, current subscription with the
-feature → 403 `subscription_required` (`hasEntitlement`, account/entitlements.ts; nobody is entitled until Phase 6
-writes subscriptions and payments). One account per subscription seat: a subscription row belongs to one reader account,
+feature → 403 `subscription_required` (`hasEntitlement`, account/entitlements.ts: a paid, current subscription or
+a seat on a paid institutional licence, written since Phase 6 by the Stripe webhook and the licences — docs/COMMERCE.md;
+while no product is published and payments are in test mode only, nobody is entitled in practice). One account per subscription seat: a subscription row belongs to one reader account,
 and the ledger, the limits and the allowance are keyed by that account, so a second session or address shares them.
 `GET /access` tells the page what to show (cosmetic only).
 
@@ -188,8 +189,9 @@ text exists to show (`ask_requests` stores counts only), so staff never read any
 
 **Site placement** (wording DRAFT: docs/WORDING-PACK-ASK.md). `AskBox.jsx` with `arm="research"` on `/research/` is the
 chat; on `/databases/`, `/observatories/`, `/analysis/` and the Hub's Ask page the same box sends the question to
-`/research/?ask=…#ask`. Non-subscribers see the box, examples, "Subscribe to ask" (→ `/pricing/`, not built until
-Phase 6: the link 404s until then — owner decision needed) and a link to the free guided page. "In build" stays.
+`/research/?ask=…#ask`. Non-subscribers see the box, examples, "Subscribe to ask" (→ `/pricing/`, built in Phase 6
+and reachable; it lists only published plans — "Subscriptions are not open yet" until the owner publishes one — and
+stays unlisted/noindex until `five-arms.json` `pricing.listed` is true) and a link to the free guided page. "In build" stays.
 
 **What the app must render (hand-off to the app engineer).** The app is the same site built with `PUBLIC_APP=1`; its
 Research tab opens `/research/`, which already contains `<AskBox client:load arm="research" />` directly under the hero

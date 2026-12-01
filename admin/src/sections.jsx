@@ -10,6 +10,7 @@
 //   ADVISORY           Engagements (and the independence register), Enquiries
 //   READERS & API      Audience, Reader accounts, Public API
 //   aipolicy APP       App versions
+//   COMMERCE           Revenue, catalogue, subscriptions, customers & deals, licences, invoices, API keys (Phase 6)
 //   SETTINGS           Team, Configuration, AI & automation, AI agents (WP4.4), Cost Control Centre, Monthly update schedule, Sources & data, System health,
 //                      Activity log
 // Each menu item is one SECTION: a header with breadcrumbs, a plain-language "what is this", and its tabs. Every database
@@ -203,6 +204,13 @@ export const SECTIONS = {
     about: 'What AI and the platform cost against the owner\'s limits: US$40 a month for operational AI, US$3 per paying account for Ask aipolicy (funded by collected revenue), US$70 a month for the whole platform. Budgets, shares, thresholds, the model catalogue and the global AI switches; every change is in the activity log.',
     tabs: [t('#/cost-control', 'Cost Control Centre', 'finance'), t('#/ask-usage', 'Ask aipolicy usage', 'finance')], prefixes: ['cost-control', 'ask-usage'],
   },
+  commerce: {
+    label: 'Commerce', icon: 'chart', href: '#/commerce',
+    about: 'Plans and prices, subscriptions, customers and deals, institutional licences, invoices, customer API keys and revenue — actual, invoiced, contracted and projected kept apart. Prices, publishing and trials are the owner’s decisions; payments run in Stripe test mode until the owner decides otherwise. Finance Administrators and the Super Administrator.',
+    tabs: [t('#/commerce', 'Revenue', 'commerce'), t('#/commerce/catalogue', 'Catalogue', 'commerce'), t('#/commerce/subscriptions', 'Subscriptions', 'commerce'), t('#/commerce/customers', 'Customers & deals', 'commerce'),
+      t('#/commerce/licences', 'Licences', 'commerce'), t('#/commerce/invoices', 'Invoices', 'commerce'), t('#/commerce/api-keys', 'API keys', 'commerce')],
+    prefixes: ['commerce'],
+  },
   monthly: {
     label: 'Monthly update schedule', icon: 'calendar', href: '#/monthly-update',
     about: 'The monthly update of all databases: one button that reads every source, checks for changes, duplicates and coverage, and puts what is new into each database’s Approvals. It publishes nothing by itself. Each database can also be updated on its own (its Updates tab).',
@@ -239,6 +247,7 @@ export const NAV = [
   { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
   { group: 'aipolicy App', items: ['app'] },
+  { group: 'Commerce', items: ['commerce'] },   // aipolicy 2.0 Phase 6 (Finance and Super Administrators)
   { group: 'Settings', items: ['team', 'config', 'automation', 'agents', 'finance', 'monthly', 'data', 'health', 'activity'] },
 ];
 /** The menu group a section sits in (for the breadcrumbs). */

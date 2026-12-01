@@ -26,7 +26,10 @@
 import type { Db } from './db.js';
 
 /** Tables whose rows are never changed or deleted (each also has a refusing trigger): the runtime role gets SELECT, INSERT only. */
-export const APPEND_ONLY_TABLES = ['admin_audit', 'cfg_history', 'rev_decisions', 'gov_indicator_approvals', 'rel_decisions', 'algo_canonical_history', 'ds_snapshots', 'ai_task_history', 'search_synonym_history'];
+export const APPEND_ONLY_TABLES = ['admin_audit', 'cfg_history', 'rev_decisions', 'gov_indicator_approvals', 'rel_decisions', 'algo_canonical_history', 'ds_snapshots', 'ai_task_history', 'search_synonym_history',
+  // Commerce history (aipolicy 2.0 Phase 6, docs/COMMERCE.md; each also has the aip_commerce_append_only trigger).
+  'subscription_events', 'commerce_product_events', 'commerce_settings_history', 'commerce_deal_events', 'commerce_notes',
+  'commerce_licence_events', 'commerce_invoice_events', 'commerce_refunds', 'commerce_revenue_snapshots'];
 /** Tables the runtime role may only read. */
 export const READ_ONLY_TABLES = ['schema_migrations'];
 const ROLE_NAME = /^[a-z_][a-z0-9_]{0,62}$/;

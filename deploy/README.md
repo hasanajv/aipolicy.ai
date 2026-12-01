@@ -1,29 +1,29 @@
-# Going live: Hetzner server + Supabase database
+# Going live: one Hetzner server, database included
 
-The server (API, admin panel, automation worker, HTTPS, nightly backup) runs on a Hetzner server. The database runs on Supabase. The website runs on Netlify and calls `https://api.aipolicy.ai`.
+Everything except the website runs on one Hetzner server: the database (PostgreSQL 17), the API and admin panel, the automation worker, HTTPS and the nightly backup. The website runs on Netlify and calls `https://api.aipolicy.ai`. Owner decision of 30 November 2026 (`docs/architecture/DECISIONS.md`, option b): no Supabase; the backups are copied off the server, encrypted.
 
 ```
-aipolicy.ai (Netlify) ──► api.aipolicy.ai (Hetzner: API + admin + worker + HTTPS) ──► Supabase (database)
+aipolicy.ai (Netlify) ──► api.aipolicy.ai (Hetzner: API + admin + worker + HTTPS + database + backup) ──► encrypted backups off the server
 the app (the same website in app mode, installed from /get-app/) ─┘
 ```
 
 The owner's step-by-step list is [`docs/LAUNCH-CHECKLIST.md`](../docs/LAUNCH-CHECKLIST.md). This page is the engineer's reference.
 
-**Honest status (written 17 November 2026; still true on 26 November 2026):** nothing here has run on a real server yet. `setup.sh`, `update.sh` and `first-data.sh` were checked with `bash -n` and shellcheck and run end to end against stand-in `docker`, `ufw` and `git` commands; the server image was not built (no Docker where this was prepared), but its file layout was reproduced by hand and the server, the worker and every command on this page were run from it. The first real `docker build` is therefore the first real test: see "First-day checks" below.
+**Honest status (written 17 November 2026; database part rewritten 1 December 2026):** nothing here has run on a real server yet. `setup.sh`, `update.sh`, `restore.sh` and `first-data.sh` were checked with `bash -n` and shellcheck, and `docker-compose.yml` with `docker compose config`; the server image was not built and the database container was not started (no Docker where this was prepared). The first real `docker compose up` is therefore the first real test: see "First-day checks" below.
 
-## 1. Supabase (about 10 minutes)
+## 1. The database (nothing to do)
 
-1. Go to supabase.com and create a project:
-   - Region **Central EU (Frankfurt)**, close to the Hetzner server.
-   - Database password: use the **Generate a password** button and keep it safe.
-2. Copy the connection string the server will use:
-   - Open the project and click **Connect**.
-   - Choose **Session pooler**, not "Transaction pooler" and not "Direct connection".
-   - Copy the string that starts with `postgresql://postgres.…:5432/postgres`.
-   - Replace `[YOUR-PASSWORD]` in it with your database password.
-3. Optional extra safety: under **Project Settings → Data API**, switch the Data API off. aipolicy never uses it, and the server already locks every table against it.
+The database is the `db` service in `deploy/docker-compose.yml`: the official PostgreSQL 17 image, the same version the backup container uses. You do not create an account or copy a connection line: `setup.sh` does everything.
 
-**Plan:** the free plan works for testing. For the real launch, the Pro plan ($25 a month) adds daily backups and keeps the project from ever being paused.
+- **Passwords:** `setup.sh` makes two long random passwords on the server and writes them only into `deploy/.env` (never on the screen): one for the database owner `aipolicy` (`POSTGRES_PASSWORD`, also inside `MIGRATION_DATABASE_URL`), used for database updates, backups and restores; one for `aipolicy_app` (inside `DATABASE_URL`), the user the server works as. Do not change them by hand; if you ever do, change `POSTGRES_PASSWORD` and the one in `MIGRATION_DATABASE_URL` together, then run `bash deploy/update.sh` (it sets the owner's password to `POSTGRES_PASSWORD` on every run).
+- **Not reachable from the internet:** the database has no open port. Only the `api`, `worker` and `backup` containers reach it, over a private Docker network with no route outside.
+- **Where the data lives:** the Docker volume `aipolicy_pgdata`. Never delete it (`docker compose down -v` would). It is in every nightly backup (`db.dump` in the bundle, "Backups and restoring" below).
+- **Sized for the small server** (2 vCPU, 4 GB, shared with everything else): 512 MB of shared buffers, at most 60 connections, the JIT compiler off (it made some pages 50 times slower), queries slower than 1 s written to its log without their values (`docker compose -f deploy/docker-compose.yml logs db --tail=50`). Data checksums are on, so damaged disk blocks are reported instead of read silently.
+- **A database prompt, when the engineer needs one:** `docker compose -f deploy/docker-compose.yml exec db psql -U aipolicy -d aipolicy`.
+- **Extensions:** the migrations add `pg_trgm` and `unaccent` themselves (both in the official image). Semantic search uses its built-in fallback (`real[]` embeddings ranked in the application) because the official image has no `pgvector`; that is fine up to tens of thousands of text pieces. To add it later, replace the image with `pgvector/pgvector:pg17` (the same PostgreSQL 17 with the extension; existing data stay) and run `bash deploy/update.sh`.
+- **Upgrading PostgreSQL** to a new major version (18 and later) is not automatic: make a backup, then restore it into the new version (`docs/OPERATIONS.md` §9). Minor updates (17.x) come with `docker compose -f deploy/docker-compose.yml pull db` followed by `bash deploy/update.sh`.
+
+**Optional: a managed database instead.** If the database should one day move to a hosted PostgreSQL service (Supabase or another provider), put its owner address into `MIGRATION_DATABASE_URL` and the `aipolicy_app` address into `DATABASE_URL` in `deploy/.env`, restore the newest backup there (`bash deploy/restore.sh live …` works with any address), and run `bash deploy/update.sh`. The server checks a hosted database's TLS certificate (`DATABASE_SSL_CA`; Supabase's root is bundled in `api/certs/`). The local `db` container then still runs, idle and empty.
 
 ## 2. Hetzner (about 15 minutes)
 
@@ -45,11 +45,10 @@ The owner's step-by-step list is [`docs/LAUNCH-CHECKLIST.md`](../docs/LAUNCH-CHE
 
 The setup asks for:
 - the website domain;
-- the Supabase connection string;
 - the OpenAI key (optional at this point);
 - your e-mail address and name, for the admin account.
 
-It generates every other secret itself, writes `deploy/.env` and `deploy/Caddyfile`, opens only the web ports, builds and starts everything, waits until the server answers, and prints a temporary admin password. Open `https://api.aipolicy.ai/admin`, sign in, choose your own password, and turn on two-step login under **My account**.
+It generates every secret itself (the database passwords too), writes `deploy/.env` and `deploy/Caddyfile`, opens only the web ports, builds and starts the database and then everything else, waits until the server answers, and prints a temporary admin password. Open `https://api.aipolicy.ai/admin`, sign in, choose your own password, and turn on two-step login under **My account**.
 
 Both the API and the worker bring the database up to date when they start (the migrations in `api/migrations`, applied once each, under a database lock so the two never run them at the same time). There is no separate "migrate" step.
 
@@ -85,12 +84,13 @@ The AI-only benchmark of the inbox study costs AI money and is started deliberat
 | Install the latest code from GitHub | `bash deploy/update.sh` |
 | Change a setting (OpenAI key, e-mail service…) | `nano deploy/.env`, then `bash deploy/update.sh` |
 | See what the server is doing | `docker compose -f deploy/docker-compose.yml logs -f --tail=50` |
-| See whether all four parts run | `docker compose -f deploy/docker-compose.yml ps` (api, worker, caddy, backup) |
+| See whether all five parts run | `docker compose -f deploy/docker-compose.yml ps` (db, api, worker, caddy, backup) |
 | Reset an admin password | `docker compose -f deploy/docker-compose.yml exec api node dist/admin/create-admin.js you@example.org "Your Name"` |
 | Run one automation job now | `docker compose -f deploy/docker-compose.yml exec worker node dist/worker.js <job>` (names: `api/README.md`) |
 
-Settings that `setup.sh` writes to `deploy/.env`: the database addresses (`MIGRATION_DATABASE_URL`, the owner you pasted, used
-only for migrations and backups; `DATABASE_URL`, the runtime role `aipolicy_app` the server connects as), the domains, the allowed website origins, the generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
+Settings that `setup.sh` writes to `deploy/.env`: the database password and addresses (`POSTGRES_PASSWORD`, the owner's
+password in the `db` container; `MIGRATION_DATABASE_URL`, the owner, used only for migrations, backups and restores;
+`DATABASE_URL`, the runtime role `aipolicy_app` the server connects as), the domains, the allowed website origins, the generated secrets, `CAPTCHA_PROVIDER=none`, the e-mail sender, the AI keys and `OPENAI_MODEL`. Everything else has a default in the code; `api/.env.example` lists every setting with an explanation. Add a line to `deploy/.env` to change one.
 
 ## What runs by itself (the `worker` container)
 
@@ -123,13 +123,12 @@ Once a month the Hub goes through every jurisdiction (sources, records, verifica
 
 ## What protects the data
 
-- **Database connection:** always encrypted. The server checks Supabase's certificate (bundled in `api/certs/`, valid until 2031), so it cannot be tricked into talking to a fake database.
-- **Supabase's public "Data API":** on every start the server switches on row-level security for every table and removes all rights from Supabase's `anon` and `authenticated` roles. Nobody can read or change aipolicy data through Supabase's web API, even with Supabase's public key.
+- **The database never leaves the server:** it has no open port and sits on a private Docker network that only the API, the worker and the backup can reach (no encryption is needed on that internal link). Its owner password and the server's own password are random, 64 characters, and only in `deploy/.env`. (With a managed database instead, the connection is encrypted and its certificate checked; on Supabase the server also locks Supabase's automatic web API on every start.)
 - **Server firewall:** only SSH and HTTPS are open. The API is reachable only through HTTPS (Caddy, with automatic certificates).
 - **Two database users:** the server, the worker and every command connect as `aipolicy_app`, which may read and write
   rows but cannot create, change or drop a table, a trigger or a function, cannot switch the activity log's protection off
-  and cannot change or delete activity-log rows. Only migrations (applied automatically at start) and the nightly backup use
-  the owner (`MIGRATION_DATABASE_URL`). `setup.sh` creates the role; `update.sh` moves an older server over once (and keeps
+  and cannot change or delete activity-log rows. Only migrations (applied automatically at start), the nightly backup and
+  a restore use the owner (`MIGRATION_DATABASE_URL`, the database's administrator `aipolicy`). `setup.sh` creates the role; `update.sh` moves an older server over once (and keeps
   the previous `deploy/.env` as `deploy/.env.before-runtime-role`; if the role cannot be set up it puts the old file back).
   Check it at any time: `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js check`
   (only `ok` / `FAIL` lines). Details: `docs/OPERATIONS.md` §5.4.
@@ -142,29 +141,29 @@ Once a month the Hub goes through every jurisdiction (sources, records, verifica
 
 ## Backups and restoring
 
-What is saved, every night at 01:30 UTC, by the `backup` container into the `backups` volume on the server:
+Full description and the owner's step-by-step instructions: [`docs/OPERATIONS.md` §9](../docs/OPERATIONS.md) (WP7.2,
+1 December 2026). In short:
 
-- `aipolicy-YYYY-MM-DD.dump`: the whole aipolicy database (kept 30 days);
-- `hub-storage-YYYY-MM-DD.tar.gz`: the Intelligence Hub files (kept 7 days).
+- **Every night at 01:30 UTC** (`BACKUP_TIME`) the `backup` container (`deploy/backup/`) dumps the database (one
+  snapshot, with the row count of every table in a manifest) and archives the stored files (`hub_storage`), encrypts the
+  bundle with **age** to the owner's public key (`BACKUP_AGE_RECIPIENTS`; the private key is never on the server),
+  copies it **off the server** with rclone (`BACKUP_REMOTE` + `RCLONE_CONFIG_*`, e.g. a Hetzner Storage Box or any
+  S3-compatible bucket), checks the copy and applies the retention policy (7 daily, 4 weekly, 12 monthly; the newest 2
+  stay on the server). Settings: `deploy/backup.env.example`; values only in `deploy/.env`.
+- **`update.sh` makes a backup before every update** and stops, with nothing changed, if it fails.
+- **Alerts:** after every attempt the container writes `backup-status.json` (volume `backup_status`); Admin → System
+  health shows it and the alert job e-mails a failed backup, no backup for 26 hours, or backups kept on the server only.
+- **See it:** `docker compose -f deploy/docker-compose.yml logs backup --tail=20`; `bash deploy/restore.sh list`.
+- **Run one now:** `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T backup backup.sh manual`.
+- **Monthly restore drill** (scratch copy, every table's row count checked, a temporary API asked public questions, then
+  deleted; the live site is not touched): `bash deploy/restore.sh drill`.
+- **Disaster recovery:** `bash deploy/restore.sh live <backup name>` (asks for the private key and for `RESTORE`).
+- **Rehearsed** on 1 December 2026 on a copy of the real data (293 tables, 288,548 rows, 610 files: all equal after the
+  restore; backup 8 s, restore 42 s; `docs/OPERATIONS.md` §9.7). The Docker parts have not run on a real server yet.
 
-In addition Supabase keeps its own daily backups on the Pro plan.
-
-- **See that it ran:** `docker compose -f deploy/docker-compose.yml logs backup --tail=5` shows "backup written" and "hub files copied"; `docker compose -f deploy/docker-compose.yml exec backup ls -lh /backups` lists the files.
-- **Run one now** (do this on the first day):
-  `docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_dump --no-owner --no-privileges -n public -Fc -f /backups/aipolicy-manual.dump "${MIGRATION_DATABASE_URL:-$DATABASE_URL}" && ls -lh /backups'`
-  If it stops with "server version mismatch", Supabase runs a newer PostgreSQL than the backup container: change `image: postgres:17` in `deploy/docker-compose.yml` to that version and run `bash deploy/update.sh`.
-- **Copy them off the server.** A backup on the same server does not survive losing the server:
-  `docker cp aipolicy-backup-1:/backups ./aipolicy-backups` puts them in a folder you can download with `scp`, or sync to object storage.
-- **Restore the database** (stop the server first, so nothing writes during the restore):
-  ```bash
-  docker compose -f deploy/docker-compose.yml stop api worker
-  docker compose -f deploy/docker-compose.yml exec backup sh -c 'pg_restore --clean --if-exists --no-owner --no-privileges -d "${MIGRATION_DATABASE_URL:-$DATABASE_URL}" /backups/aipolicy-YYYY-MM-DD.dump'
-  docker compose -f deploy/docker-compose.yml run --rm --no-deps -T api node dist/db-roles-cli.js setup   # the runtime role's rights again (a restore recreates the tables)
-  docker compose -f deploy/docker-compose.yml start api worker
-  ```
-- **Restore the Hub files:**
-  `docker run --rm -v aipolicy_hub_storage:/data -v aipolicy_backups:/backups:ro alpine sh -c 'tar xzf /backups/hub-storage-YYYY-MM-DD.tar.gz -C /data'`
-- **Never tested on a real server:** neither the nightly backup nor a restore has run against Supabase yet. Run a backup by hand on day one, and rehearse a restore into a second (free) Supabase project before relying on it.
+Files of the older nightly backup (`aipolicy-YYYY-MM-DD.dump`, `hub-storage-YYYY-MM-DD.tar.gz`) are still deleted after
+30 and 7 days; they can be restored by hand with `pg_restore` (see §9.7 for the three pitfalls the new restore script
+handles).
 
 ## Limits at the edge (Caddy)
 
@@ -208,12 +207,8 @@ Not switched on by default: it adds a build step and a third-party module to the
 
 1. `bash deploy/setup.sh` finishes with "Server running and database ready". If the build fails, the lines above the error name the step.
 2. `https://api.aipolicy.ai/v1/health` shows `{"ok":true}`; `https://api.aipolicy.ai/admin` shows the sign-in page.
-3. `docker compose -f deploy/docker-compose.yml ps` shows api, worker, caddy and backup as running.
+3. `docker compose -f deploy/docker-compose.yml ps` shows db (healthy), api, worker, caddy and backup as running. `docker compose -f deploy/docker-compose.yml logs db --tail=30` ends with "database system is ready to accept connections" and shows no error.
 4. Admin → Settings → AI & automation shows OpenAI as configured. If it says the model is not available on your account, change `OPENAI_MODEL` in `deploy/.env` and run `bash deploy/update.sh`.
 5. `bash deploy/first-data.sh`, then open the website's Intelligence Hub: countries show entries.
 6. The aipolicy Monthly PDF: Admin → News & Newsletter → aipolicy Monthly → open any edition's PDF. It needs the Chromium that the server image installs; if the panel says "No browser is available", tell the engineer (the edition itself still works without the PDF).
-7. A manual backup (above).
-
-## Without Supabase
-
-`api/docker-compose.yml` still runs everything, database included, on one server (see `api/README.md`).
+7. A manual backup and the first restore drill ("Backups and restoring" above).

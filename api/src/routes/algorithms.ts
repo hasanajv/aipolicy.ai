@@ -41,6 +41,13 @@ const PAGE = 25, PAGE_MAX = 100;
 const VISIBLE = 's.hidden_at IS NULL';
 /** The systems with their public coded values (pc.policy_area, pc.function, pc.automation_level and their bases). */
 const SYS = `algo_systems s ${PUBLIC_JOIN}`;
+/**
+ * WP7.2 load test (docs/OPERATIONS.md §9.8): the view algo_public_coding reads algo_systems a second time, with every
+ * text column (its confirmation check hashes them), so joining it to all 9,821 entries cost ~15 ms per statement. The
+ * view has exactly ONE row per entry (the unique index algo_coding_confirmations_current allows at most one current
+ * confirmation per entry and field), so a statement whose SQL does not read `pc.` gives the same rows without it.
+ */
+const sysFor = (...sql: string[]) => (sql.some((x) => x.includes('pc.')) ? SYS : 'algo_systems s');
 const LIVE = `s.withdrawn_at IS NULL AND ${VISIBLE}`;
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
 const pct = (n: number, d: number) => (d ? Math.round((1000 * n) / d) / 10 : 0);
@@ -343,17 +350,22 @@ export function algorithmRoutes(deps: Deps) {
     const official = async (d: string) => `${KIND_ORDER} ${d} NULLS LAST, ${await byCountryName()}, ${NAME_KEY}, s.id`;
     const order = sort === 'official' ? await official(dir) : sort ? `${SORTS[sort] === COUNTRY_ORDER ? await byCountryName() : SORTS[sort]} ${dir} NULLS LAST, ${NAME_KEY}, s.id`
       : b.ts ? `${rank} DESC, ${NAME_KEY}, s.id` : await official(dir);
-    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${SYS} WHERE ${b.where}`, b.params)).rows[0]!.n;
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${sysFor(b.where)} WHERE ${b.where}`, b.params)).rows[0]!.n;
     // A page beyond the last one is answered with the last page (the totals stay right), never with an empty list at an impossible offset.
     const page = Math.min(Math.max(1, Number(q.page) || 1), Math.max(1, Math.ceil(total / pageSize)));
-    const items = (await db.query<any>(`SELECT ${LIST_COLS} FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`, listParams)).rows;
+    // When neither the filters nor the order read the public coding (pc) or the source (src), the page is chosen from
+    // algo_systems alone and only its rows are joined (the same rows in the same order; 55 → 25 ms for the first page).
+    const items = (await db.query<any>(sysFor(b.where, order) === SYS || order.includes('src.')
+      ? `SELECT ${LIST_COLS} FROM ${SYS} JOIN algo_sources src ON src.id = s.source_id WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`
+      : `SELECT ${LIST_COLS} FROM (SELECT s.* FROM algo_systems s WHERE ${b.where} ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}) s ${PUBLIC_JOIN}
+          JOIN algo_sources src ON src.id = s.source_id ORDER BY ${order}`, listParams)).rows;
     const facets: Record<string, { code: string; label: string; n: number }[]> = {};
     if (q.facets !== '0') {
       const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM algo_sources WHERE ingested`)).rows.map((r) => [r.id, r.name]));
       for (const [name, f] of Object.entries(FACETS)) {
         if (!shows(v, name)) continue;
         const fb = build(q, name, v);
-        const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM ${SYS} WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
+        const rows = (await db.query<{ code: string; n: number }>(`SELECT ${f.col} AS code, count(*)::int AS n FROM ${sysFor(f.col, fb.where)} WHERE ${fb.where} GROUP BY 1 ORDER BY 2 DESC, 1`, fb.params)).rows;
         // A withheld keyword-rule value counts under code null ("not yet checked"); it cannot be chosen as a filter.
         facets[name] = rows.map((r) => ({ code: r.code, n: r.n, label: r.code == null ? WITHHELD_LABEL : name === 'country' ? countryName(r.code) : name === 'kind' ? kindLabel(r.code) ?? r.code : name === 'source' ? names.get(r.code) ?? r.code : labelOf(f.labels!, r.code) ?? r.code }));
       }

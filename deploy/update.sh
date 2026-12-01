@@ -22,10 +22,32 @@ fi
 # MIGRATION_DATABASE_URL (migrations and backups only) and the server connects as aipolicy_app from now on. If setting
 # the role up fails, the previous deploy/.env comes back and the server keeps running as before.
 ENV_FILE="$(pwd)/.env"; COMPOSE="docker compose -f docker-compose.yml"
+ok()   { echo "✓ $*"; }
+warn() { echo "! $*"; }
 . ./runtime-role.sh
 CONVERTED=n
 if [ -f .env ] && convert_env_to_runtime_role; then CONVERTED=y; echo "! deploy/.env now has a separate database role (aipolicy_app). Copy deploy/.env to your password manager again."; fi
+# The database on this server (owner decision of 30 Nov 2026): an older deploy/.env gets the db container's password.
+if [ -f .env ] && ensure_db_password; then echo "! Added POSTGRES_PASSWORD (the database container) to deploy/.env. Copy deploy/.env to your password manager again."; fi
 docker compose -f docker-compose.yml build || true
+# The database must answer before the backup below. It also sets the owner's password to POSTGRES_PASSWORD, so a
+# deploy/.env put back from the password manager onto a new server works with the new server's database (§9.5).
+if ! start_local_db; then
+  echo "✗ The database did not start (lines above). Nothing else was started or changed."; exit 1
+fi
+# WP7.2: a backup of the database and the stored files BEFORE anything can change the database (the runtime-role step
+# below and the API/worker apply new migrations). If it fails, nothing is started: the server keeps running the previous
+# version on the unchanged database. Details and the emergency override: docs/OPERATIONS.md §9.6.
+if [ "${UPDATE_WITHOUT_BACKUP:-}" = "I accept the risk" ]; then
+  echo "! UPDATE_WITHOUT_BACKUP is set: updating WITHOUT a backup first."
+else
+  echo "Backup before the update (database and files; usually under a few minutes)…"
+  if ! docker compose -f docker-compose.yml run --rm --no-deps -T backup backup.sh pre-migration; then
+    echo "✗ The backup before the update failed (lines above). Nothing was started or migrated: the server still runs the"
+    echo "  previous version on the unchanged database. Fix the backup (docs/OPERATIONS.md §9.6), then run bash deploy/update.sh again."
+    exit 1
+  fi
+fi
 if ! setup_runtime_role; then
   if [ "$CONVERTED" = y ]; then mv .env.before-runtime-role .env; echo "! The separate database role could not be set up (lines above): kept the single database user. Nothing else changed.";
   else echo "! The database role check failed (lines above). The server starts anyway; see docs/OPERATIONS.md §5.4."; fi

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { setup } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { fakeAi } from '../src/ai/llm.js';
-import { JOBS, runJob, tick } from '../src/worker.js';
+import { JOBS, JOB_META, jobMode, runJob, tick } from '../src/worker.js';
 
 const W = { 'x-admin-request': '1' };
 const ai = fakeAi(() => ({ title: 'Quiet week', summary: [{ text: 'No new published items.', cites: [] }], sections: [], watch: [] }));
@@ -38,5 +38,16 @@ describe('worker', () => {
     expect(view.jobs.find((j: any) => j.name === 'retention').last.ok).toBe(true);
     expect(view.prompts.map((p: any) => p.name).sort()).toEqual(['ask-aipolicy', 'intel-assistant', 'intel-briefing', 'intel-extractor', 'intel-verify', 'news-assessor', 'news-daily', 'news-verifier', 'news-writer', 'results-writer', 'weekly-editor', 'weekly-selector']);
     
+  });
+
+  it('commerce-sweep: a daily housekeeping job (no AI) that runs the expiry sweep and the deletion-cancellation retry', async () => {
+    const ctx = await setup({}, { ai });
+    const d = { db: ctx.db, cfg: ctx.cfg, ai: null, mail: async () => {} };
+    expect(jobMode('commerce-sweep')).toBe('housekeeping');
+    expect(JOB_META['commerce-sweep']).toEqual({ area: 'automation', dataset: null });
+    expect(JOBS['commerce-sweep']!.due(new Date('2026-12-01T03:49:00Z'), new Date('2026-11-30T03:50:00Z'))).toBe(false);
+    expect(JOBS['commerce-sweep']!.due(new Date('2026-12-01T03:50:00Z'), new Date('2026-11-30T03:50:00Z'))).toBe(true);
+    const run = await runJob(d, 'commerce-sweep');
+    expect(run!.ok).toBe(true);
   });
 });

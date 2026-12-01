@@ -34,13 +34,13 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
   editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, research outputs, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
-  finance_admin: { label: 'Finance Administrator', brief: 'Finance Administrator', help: 'The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). System health, read-only. No records, cases or reader data.' },
+  finance_admin: { label: 'Finance Administrator', brief: 'Finance Administrator', help: 'The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). Commerce: catalogue drafts, subscriptions, customers and deals, licences, invoices, customer API keys and revenue (prices and publishing stay with the Super Administrator). System health, read-only. No records or cases; subscribers appear under a pseudonym.' },
   reviewer: { label: 'Read-only reviewer', brief: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything; no Registry cases, research data, Advisory, subscribers or enquiries.' },
 };
 
 /** Areas of the admin panel. Each has a `view` and an `edit` capability (`<area>:view`, `<area>:edit`). */
 export const AREA_KEYS = ['dashboard', 'audience', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'hub', 'news', 'advisory', 'enquiries',
-  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'health', 'activity', 'security', 'config', 'finance'] as const;
+  'newsletter', 'subscribers', 'datasets', 'observatories', 'sources', 'coverage', 'team', 'automation', 'jobs', 'health', 'activity', 'security', 'config', 'finance', 'commerce'] as const;
 export type Area = (typeof AREA_KEYS)[number];
 
 export const AREA_LABEL: Record<Area, string> = {
@@ -52,6 +52,7 @@ export const AREA_LABEL: Record<Area, string> = {
   team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', health: 'System health and alerts (M6.8)', activity: 'Activity log (read, verify the chain)',
   security: 'Security tools (every session, sign everyone out, anchor)', config: 'Configuration centre (typed settings)',
   finance: 'Cost Control Centre (AI cost ledgers, budgets, model catalogue, fixed costs, global AI switches)',
+  commerce: 'Commerce (catalogue, subscriptions, customers and deals, licences, invoices, customer API keys, revenue)',
 };
 
 /** Capabilities that are not a plain area view/edit. */
@@ -62,6 +63,7 @@ export const SPECIAL = {
   'observatories:approve_indicators': 'Approve or withdraw a Governance Implementation indicator (researchers): the decision is recorded with person, date and methodology reference',
   'ai:switch_on': 'Switch AI on (unpause), typing "switch AI on" as confirmation; every Administrator can pause (owner, 30 Nov 2026)',
   'automation:confirm_cost_increase': 'Confirm a schedule change that runs something more often or costs more, and turn the monthly cycle schedule on (aipolicy 2.0 Phase 4; Administrators propose)',
+  'commerce:publish': 'The owner’s commercial decisions: set a price, publish or retire a product, authorise a trial, the grace period and premium API endpoints, licence access before payment (aipolicy 2.0 Phase 6)',
 } as const;
 export type Capability = `${Area}:view` | `${Area}:edit` | keyof typeof SPECIAL;
 
@@ -79,7 +81,9 @@ const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents'
 
 /** THE permission table: role → capabilities. */
 export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
-  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets', 'observatories:approve_indicators', 'ai:switch_on', 'automation:confirm_cost_increase'],
+  // aipolicy 2.0 Phase 6: commerce (revenue, customers, payments) is the Super Administrator's and the Finance
+  // Administrator's only (task brief: "Finance Administrator + Super Administrator access"); prices and publishing are the owner's.
+  super_admin: [...ADMIN, ...both('security', 'commerce'), 'team:assign_roles', 'config:restricted', 'config:secrets', 'observatories:approve_indicators', 'ai:switch_on', 'automation:confirm_cost_increase', 'commerce:publish'],
   admin: ADMIN,
   analyst: [...both('dashboard', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'enquiries', 'datasets', 'observatories', 'sources'), ...view('jobs')],
   editor: [...both('dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'subscribers', 'datasets', 'observatories', 'sources'), ...view('jobs')],
@@ -88,7 +92,7 @@ export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
   // Read-only: view only; the review list too (it is filtered to these areas). No write capability at all.
   reviewer: view('dashboard', 'incidents', 'hub', 'news', 'newsletter', 'datasets', 'observatories', 'sources', 'jobs'),
   // Financial settings only (brief 7.8): Super Administrators and Administrators (Platform Administrator) hold finance too.
-  finance_admin: [...both('dashboard', 'finance'), ...view('health')],
+  finance_admin: [...both('dashboard', 'finance', 'commerce'), ...view('health')],
 };
 
 export const ALL_CAPABILITIES: Capability[] = [...AREA_KEYS.flatMap((a) => [`${a}:view`, `${a}:edit`] as Capability[]), ...(Object.keys(SPECIAL) as Capability[])];
@@ -135,6 +139,7 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/monthly-update(\/|$)/, rw('automation')],          // the owner's "Run monthly update": Super Administrators and Administrators (start/cancel = automation:edit)
   [/^\/agents(\/|$)/, rw('automation')],                 // aipolicy 2.0 WP4.4 Agent Management centre: switching an agent on and model changes need ai:switch_on (Super Administrator, checked in the route); switching off = automation:edit
   [/^\/update-approvals(\/|$)/, rw('dashboard')],        // aipolicy 2.0 WP4.4 Update Approval Centre: each list and each decision goes through the queue's own route and capability
+  [/^\/commerce(\/|$)/, rw('commerce')],                  // aipolicy 2.0 Phase 6 commerce: Finance and Super Administrators; prices, publishing, trials, settings: commerce:publish (checked in the route)
   [/^\/cost-control(\/|$)/, rw('finance')],                // aipolicy 2.0 Cost Control Centre: changes = finance:edit (Super, Platform and Finance Administrators)
   [/^\/jobs(\/|$)/, rw('jobs')],                        // M4.2 automation control centre: controls = jobs:edit
   [/^\/audience$/, rw('audience')],

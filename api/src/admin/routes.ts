@@ -28,6 +28,7 @@ import { automationAdmin } from './automation.js';
 import { automationSchedulesAdmin } from './automation-schedules.js';
 import { aiTasksAdmin } from './ai-tasks.js';
 import { costControlAdmin } from './cost-control.js';
+import { commerceAdmin } from './commerce.js';
 import { askUsageAdmin } from './ask-usage.js';
 import { researchAssistantAdmin } from './research-assistant.js';
 import { legalStatusAdmin } from './legal-status.js';
@@ -211,6 +212,7 @@ export function adminApi(deps: Deps) {
   app.use('/monthly-update/*', requireArea('automation'));
   app.route('/cost-control/ask-usage', askUsageAdmin(deps));   // aipolicy 2.0 Phase 5: Ask aipolicy usage (same finance guard; read-only)
   app.route('/cost-control', costControlAdmin(deps));   // aipolicy 2.0 Cost Control Centre (finance area: Super, Platform and Finance Administrators)
+  app.route('/commerce', commerceAdmin(deps));   // aipolicy 2.0 Phase 6 commerce (commerce area: Finance and Super Administrators; owner decisions: commerce:publish)
   app.route('/monthly-update', monthlyUpdateAdmin(deps));   // the owner's "Run monthly update" (Super Administrators and Administrators)
   app.use('/jobs', requireArea('jobs'));
   app.use('/jobs/*', requireArea('jobs'));

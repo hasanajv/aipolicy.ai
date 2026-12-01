@@ -44,6 +44,9 @@ import { researchAssistantRoutes } from './routes/research-assistant.js';
 import { seoRoutes } from './routes/seo.js';
 import { publicApiRoutes } from './routes/public-api.js';
 import { apiKeys, usage } from './modules/api/middleware.js';
+import { commerceRoutes } from './routes/commerce.js';
+import { premiumGate } from './commerce/api-access.js';
+import type { CommerceConfig } from './commerce/stripe.js';
 import { UsageRecorder } from './modules/api/usage.js';
 import { OBSERVATORY_DEFS } from './modules/datasets/index.js';
 import { adminApi } from './admin/routes.js';
@@ -56,7 +59,9 @@ export interface Deps { cfg: Config; db: Db; mail: Mailer; captcha: CaptchaVerif
   /** WhatsApp code sender for reader sign-in. Left out: made from the configuration (null = not switched on). */
   whatsapp?: WhatsAppSender | null;
   /** M8.4 API usage counter (modules/api/usage.ts); made by createApp when left out. */
-  usage?: UsageRecorder }
+  usage?: UsageRecorder;
+  /** aipolicy 2.0 Phase 6 payments (commerce/stripe.ts): Stripe keys from the environment when left out; tests inject a fake provider. */
+  commerce?: CommerceConfig }
 export type Env = { Variables: { clientKey: string; requestId: string; apiKeyId?: string } };
 
 export function createApp(deps: Deps) {
@@ -123,6 +128,7 @@ export function createApp(deps: Deps) {
     // M8.4 (docs/API.md §4–§5): usage counted per route pattern and key (no address); optional API keys.
     app.use(prefix, usage(deps.usage!));
     app.use(prefix, apiKeys(deps));
+    app.use(prefix, premiumGate(deps));   // Phase 6: premium endpoints need a paid API key (none of the existing ones by default; commerce/api-access.ts)
     if (limiter) app.use(prefix, limiter.keyedMiddleware);   // global ceiling for all API-key traffic together
   }
 
@@ -168,6 +174,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/algorithms', algorithmRoutes(deps));   // the Hub's second database: the Global Algorithm Register
   app.route('/v1/incidents', incidentRoutes(deps));     // the Bias Registry's database: the AI Incident Map (published cases only)
   app.route('/v1/account', accountRoutes(deps));
+  app.route('/v1/commerce', commerceRoutes(deps));   // aipolicy 2.0 Phase 6: products, checkout (Stripe, test mode), the reader's subscription, webhook (docs/COMMERCE.md)
   app.route('/v1/search', searchRoutes(deps));
   app.route('/v1/datasets', datasetRoutes(deps));     // dataset metadata (M1.4)
   app.route('/v1/sources', sourceRoutes(deps));       // central source registry, public fields only (M1.5)

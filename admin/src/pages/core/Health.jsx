@@ -1,6 +1,6 @@
 // Settings → System health (M6.8): read from the real tables each time the page opens — database, worker, job queue
 // (depth and lag), last successful run of every job, storage, the network circuit breaker, the activity-log chain,
-// backups (not recorded by the application: shown as not known), AI (paused), e-mail — and the checks behind the alerts.
+// backups (the backup container's status file, WP7.2; "not known" without it), AI (paused), e-mail — and the checks behind the alerts.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Button, Icon, toast, errText, ago, fmtDateTime } from '../../ui.jsx';
 import { num } from '../intel/common.jsx';
@@ -64,7 +64,14 @@ export default function Health() {
           <p class="muted" style="font-size:12.5px; margin:0 0 8px">{h.network.rule}</p>
           <dl class="kv">{h.network.runs.map((r) => <Row k={r.label}>{r.last_run_at ? `last run ${ago(r.last_run_at)} (${r.last_status})` : 'never ran'}{r.tripped_last_run ? ' · stopped by the breaker' : ''}{r.trips_30d ? ` · ${r.trips_30d} trip(s) in 30 days` : ''}</Row>)}</dl>
         </Card>
-        <Card title="Backups" tone="off" label="Not known"><p style="margin:0; font-size:13.5px">{h.backups.note}</p></Card>
+        {/* WP7.2: the status file of the backup container (docs/OPERATIONS.md §9); "not known" without BACKUP_STATUS_FILE */}
+        {h.backups.note ? <Card title="Backups" tone={h.backups.status === 'none' ? 'new' : 'off'} label={h.backups.status === 'none' ? 'None recorded' : 'Not known'}><p style="margin:0; font-size:13.5px">{h.backups.note}</p></Card> :
+          <Card title="Backups" tone={h.backups.status === 'ok' ? (h.backups.offsite === 'ok' ? 'ok' : 'work') : 'new'} label={h.backups.status === 'ok' ? (h.backups.offsite === 'ok' ? 'Off the server' : 'On the server only') : h.backups.status === 'failed' ? 'Last backup failed' : 'Too old'}>
+            <dl class="kv"><Row k="Last successful">{h.backups.last_success_at ? `${ago(h.backups.last_success_at)} (${h.backups.last_success_kind}, ${bytes(h.backups.last_success_bytes)}${h.backups.encrypted ? ', encrypted' : ', not encrypted'})` : 'never'}</Row>
+              <Row k="Last attempt">{h.backups.last_attempt_at ? `${ago(h.backups.last_attempt_at)}${h.backups.last_error ? ` — ${h.backups.last_error}` : ''}` : '—'}</Row>
+              <Row k="Off the server">{h.backups.offsite === 'ok' ? `${h.backups.target}${h.backups.offsite_kept != null ? `, ${num(h.backups.offsite_kept)} kept` : ''}` : 'not configured'}</Row>
+              <Row k="Kept">{h.backups.retention ?? '—'}</Row>
+              <Row k="Rule">No successful backup for {h.backups.max_age_h} hours = alert.</Row></dl></Card>}
         <Card title="AI" tone={h.ai.paused ? 'off' : 'info'} label={h.ai.paused ? 'Paused' : 'On'}>
           <p style="margin:0 0 8px; font-size:13.5px">{h.ai.note}</p>
           <dl class="kv"><Row k="Spent today">${h.ai.spent_today_usd}</Row><Row k="Spent this month">${h.ai.spent_month_usd}</Row></dl>

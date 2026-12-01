@@ -48,13 +48,13 @@
     }
   ],
   "pricing": {
-    "_note": "Placeholder for Phase 6 (pricing is not built). The \"Pricing\" link in the aipolicy menu appears only when listed is true and the page exists.",
+    "_note": "Phase 6 (1 Dec 2026): the page /pricing/ is built (plans read from the API; DRAFT wording in content/pricing.json). It stays unlisted — out of the aipolicy menu, the app's More page and the sitemap, and noindex — until the owner sets listed to true.",
     "listed": false,
     "label": "Pricing",
     "href": "/pricing/"
   },
   "ask": {
-    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/, which is not built yet: Phase 6). Every new or changed string here awaits the owner's approval.",
+    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval.",
     "kicker": "Ask aipolicy",
     "badge": "In build",
     "title": "Ask a question of the aipolicy databases.",
