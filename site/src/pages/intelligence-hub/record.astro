@@ -2,7 +2,9 @@
 import HubShell from '../../components/hub/HubShell.astro';
 import RecordPage from '../../components/hub/RecordPage.jsx';
 import RelatedFromQuery from '../../components/hub/profiles/RelatedFromQuery.jsx';   // Phase 5: confirmed cross-database links (wording approved 24 Nov 2026, A1.3)
-import ProvisionsBox from '../../components/provisions/ProvisionsBox.jsx';   // "Provisions coded": shown only when the law is coded in the AI Law Provision Matrix (DRAFT wording)
+import ProvisionsBox from '../../components/provisions/ProvisionsBox.jsx';
+import StateDutiesStrip from '../../components/state-duties/StateDutiesStrip.jsx';   // S3: "Duties on the state under this law", only for a law with published duties while the feature operates (DRAFT)
+import { on } from '../../lib/features.js';   // "Provisions coded": shown only when the law is coded in the AI Law Provision Matrix (DRAFT wording)
 import '../../styles/provisions.css';
 import T from '../../content/hub/ui.json';
 // The record's id is in the query string, so its kind is not known when the page is built: `section` stays empty here
@@ -13,6 +15,7 @@ import CorrectionRoute from '../../components/CorrectionRoute.astro';   // corre
   <div class="rp-root">
     <RecordPage client:load />
     <ProvisionsBox client:idle />
+    {on('stateDuties') && <StateDutiesStrip client:idle fromRecord />}
     <RelatedFromQuery client:load type="intel_records" />
   </div>
   <CorrectionRoute dataset="law-and-standards" />

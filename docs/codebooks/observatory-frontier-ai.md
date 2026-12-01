@@ -125,7 +125,7 @@ SQL (over `o` = `obs_records`, `t` = the item table): `t.disclosure_checked_on I
 
 **Inclusion criteria (verbatim from code):**
 
-- DRAFT — Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them.
+- DRAFT — Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer's official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked.
 
 **Item title:** `coalesce(t.model_name, o.title)` · **Item date:** `coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))`
 
@@ -436,7 +436,7 @@ Method: DRAFT — For the releases checked, each disclosure item as a fact with 
 |---|---|---|---|---|
 | `models` | Model releases tracked | count | models | DRAFT — Significant releases announced on a developer's own newsroom or published in its official Hugging Face organisation (the written inclusion rule). |
 | `developers` | Developers | distinct | models | DRAFT — Distinct developers among the releases tracked. |
-| `disclosures` | Releases with disclosure checked | count | disclosures | DRAFT — Releases whose developer's published materials a person has checked for the disclosure items. |
+| `disclosures` | Releases with disclosure checked | count | disclosures | DRAFT — Releases whose developer's published materials have been checked for the disclosure items. The releases of the first release were checked by an independent AI check against the developer's official materials, not read one by one by a person; later additions are checked by a person. |
 | `compute` | Compute & infrastructure announcements | count | compute | DRAFT — Announcements of the companies' own newsrooms (the written compute rule). |
 | `open` | With open weights | share | models | DRAFT — Releases whose weights are published, as the developer's repository or announcement states. |
 | `open_recent` | Open weights, releases of the last 12 months | share | models | DRAFT — Of the releases dated in the last 12 months, those whose weights are published as stated. |

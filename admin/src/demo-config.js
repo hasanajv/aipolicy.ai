@@ -42,7 +42,7 @@ const SECRETS = [
 ].map(([name, group, label, envVar]) => ({ name, group, label, envVar, usedBy: 'Sample: in the real panel this says which part of the platform reads it.', stored: false, setBy: null, setAt: null, rotatedAt: null, keyVersion: null, needsRotation: false, envSet: false, effective: 'none' }));
 const ELSEWHERE = [
   { what: 'AI on/off (paused) and the daily/monthly AI ceilings', where: 'Settings → AI & automation', key: 'settings: ai.control', changedBy: 'Administrators', note: 'Stays paused: the owner decides when AI is switched on. Not changeable here; ceilings unchanged by M6.7.' },
-  { what: 'Law & Standards AI limits, model prices, automatic publication rules', where: 'Intelligence Hub → AI & costs; AI Policy News → AI costs', key: 'settings: intel.limits, ai.prices, intel.rules', changedBy: 'Administrators' },
+  { what: 'Law & Standards AI limits, model prices, automatic publication rules', where: 'Intelligence Hub → AI & costs; aipolicy News → AI costs', key: 'settings: intel.limits, ai.prices, intel.rules', changedBy: 'Administrators' },
   { what: 'Database, keys and secrets for bootstrapping', where: 'Server environment (deploy/.env, root only)', key: 'env: DATABASE_URL, HASH_SECRET, REPORT_ENCRYPTION_KEYS, STAFF_TOTP_KEYS, CONFIG_SECRETS_KEY', changedBy: 'Server administrator', note: 'Never in the database or the panel.' },
 ];
 const values = new Map();

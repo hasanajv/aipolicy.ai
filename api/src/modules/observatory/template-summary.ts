@@ -32,7 +32,8 @@ export const DECISION_RELAXED_ITEMS: Record<string, string[]> = {
 };
 
 const label = (d: ObservatoryDef, field: string, v: unknown) => (v == null || v === '' ? null : d.fields.find((f) => f.name === field)?.vocab?.[String(v)]?.label ?? null);
-const q = (s: unknown) => `“${String(s).trim()}”`;
+// A name that carries its own quotation marks keeps them as SINGLE marks inside ours (never “"Party affinity" …”).
+const q = (s: unknown) => `“${String(s).trim().replace(/["“”„«»]([^"“”„«»]*)["“”„«»]/g, '‘$1’')}”`;
 const n = (r: FullRecord) => `${r.sources.length} cited source${r.sources.length === 1 ? '' : 's'}`;
 const where = (r: FullRecord) => (r.country ? ` (${countryName(r.country)})` : '');
 const lc = (s: string | null) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);

@@ -231,7 +231,8 @@
     "role": "read, not coded"
    }
   ],
-  "header": "New York Laws of 2025, Chapter 699 (Senate Bill S.6953-B, same as A.6453-B; the Responsible AI Safety and Education (RAISE) Act as first enacted; signed December 2025). Bill text as printed, from the New York State Assembly bill information page https://nyassembly.gov/leg/?bn=S06953&term=2025&Text=Y . Retrieved 1 December 2026. Superseded before taking effect by Chapter 96 of the Laws of 2026 (saved as ny-raise-ch96.txt)."
+  "header": "New York Laws of 2025, Chapter 699 (Senate Bill S.6953-B, same as A.6453-B; the Responsible AI Safety and Education (RAISE) Act as first enacted; signed December 2025). Bill text as printed, from the New York State Assembly bill information page https://nyassembly.gov/leg/?bn=S06953&term=2025&Text=Y . Retrieved 1 December 2026. Superseded before taking effect by Chapter 96 of the Laws of 2026 (saved as ny-raise-ch96.txt).",
+  "header_correction": "Correction of 1 Dec 2026 (standing correction N3): the words \"Superseded before taking effect by Chapter 96 of the Laws of 2026\" in this header are not supported by the record. Correct reading: replaced by Chapter 96 of the Laws of 2026 (signed 27 March 2026, after the ninetieth day). Chapter 699 took effect by its own terms on 19 March 2026; whether it had effect after 27 March 2026 is not settled. The header of the saved text is left unchanged so that its sha256 stays valid (text-versions/wave-a-blind/STANDING.md part (b))."
  },
  {
   "file": "ny-raise-ch96.txt",

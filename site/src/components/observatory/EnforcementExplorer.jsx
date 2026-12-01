@@ -2,9 +2,9 @@
 // are, decisions by kind of authority and procedural status, actions over time, sanctions with an amount per currency,
 // kinds of sanction) and the explorer (dbviz/ObsDatabase.jsx). Reads /v1/enforcement/stats and /records, published only.
 // Every row and preview shows its procedural status in words; a matter that is not decided carries "not a finding of
-// wrongdoing", a settlement "not a finding of wrongdoing". Currencies are never converted or added together.
+// wrongdoing", a decision under appeal "decided, under appeal", a settlement "not a finding of wrongdoing". Currencies are never converted or added together.
 import T from '../../content/enforcement.json';
-import { NOT_FINAL } from './lib.js';
+import { NOT_FINAL, statusNote } from './lib.js';
 import ObsDatabase, { fieldOf, cross, countryItems, yearsOf } from '../dbviz/ObsDatabase.jsx';
 import { Panel, Bars, StackRows, YearColumns, CountMap, Amounts } from '../dbviz/Charts.jsx';
 import { W, CAT, NEUTRAL, num, fill, fmtDate } from '../dbviz/lib.js';
@@ -14,7 +14,7 @@ const E = T.explorer, C = T.common, V = W.enforcement, CH = W.chart;
 const GROUPS = [
   { code: 'pending', codes: ['investigation', 'complaint', 'preliminary_finding'], label: V.notFinal, color: CAT[1], note: C.notAFinding },
   { code: 'final_decision', codes: ['final_decision'], color: CAT[0] },
-  { code: 'under_appeal', codes: ['under_appeal'], color: CAT[2], note: C.notAFinding },
+  { code: 'under_appeal', codes: ['under_appeal'], color: CAT[2], note: C.underAppealNote },
   { code: 'settled', codes: ['settled'], color: CAT[4], note: C.settledNote },
   { code: 'overturned', codes: ['overturned'], color: CAT[3] },
   { code: 'closed_without_finding', codes: ['closed_without_finding'], color: NEUTRAL },
@@ -23,7 +23,7 @@ const ACTION_COL = { regulatory: CAT[0], litigation: CAT[2], other: NEUTRAL };
 const sanction = (r) => (r.sanction_amount != null ? `${new Intl.NumberFormat('en', { maximumFractionDigits: 0 }).format(r.sanction_amount)} ${r.sanction_currency ?? ''}`.trim() : null);
 const statusChips = (r) => {
   const label = r.procedural_status_label ?? r.labels?.procedural_status;
-  const out = [{ label, tone: NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain', note: NOT_FINAL.includes(r.procedural_status) ? C.notAFinding : r.procedural_status === 'settled' ? C.settledNote : null }];
+  const out = [{ label, tone: NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain', note: statusNote(C, r.procedural_status) }];
   const type = r.action_type_label ?? r.labels?.action_type;
   if (type) out.push({ label: type });
   return out;
@@ -87,7 +87,7 @@ const CFG = {
   columns: [
     { label: E.columns.action, cell: (r) => r.respondent_name && <div class="dv-rows__sub">{r.respondent_name}</div> },
     { label: E.columns.status, cell: (r) => <><span class={`dv-chip dv-chip--${NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain'}`}>{r.procedural_status_label}</span>
-      {NOT_FINAL.includes(r.procedural_status) && <div class="dv-rows__note">{C.notAFinding}</div>}{r.procedural_status === 'settled' && <div class="dv-rows__note">{C.settledNote}</div>}</> },
+      {statusNote(C, r.procedural_status) && <div class="dv-rows__note">{statusNote(C, r.procedural_status)}</div>}</> },
     { label: E.columns.authority, when: (has) => has('authority_name'), cell: (r) => r.authority_name },
     // Sanction column (usability review 1 Dec 2026, fix 16): the kind of sanction or measure and, where recorded, the amount
     // in its own currency (never converted). Label: the record page's approved "Sanction or measure". Filter: sanction_type above.

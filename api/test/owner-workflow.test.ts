@@ -183,7 +183,7 @@ describe('Home "Today", the platform map and the Research Assistant panel', () =
     expect(adv.body.monthly).toBeNull();
     const p = await owner.call('GET', '/dashboard/platform');
     expect(p.status).toBe(200);
-    for (const f of ['Bias Registry', 'AI Policy News', 'aipolicy Monthly', 'Research library', 'Public API', 'Corrections', 'Data requests', 'Reader accounts', 'aipolicy app', 'Downloads'])
+    for (const f of ['Bias Registry', 'aipolicy News', 'aipolicy Monthly', 'Research library', 'Public API', 'Corrections', 'Data requests', 'Reader accounts', 'aipolicy app', 'Downloads'])
       expect(p.body.features.some((x: any) => x.feature.includes(f)), f).toBe(true);
     expect(p.body.features.every((x: any) => x.admin.length || x.how === 'outside')).toBe(true);
 

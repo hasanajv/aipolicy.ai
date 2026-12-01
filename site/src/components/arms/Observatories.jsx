@@ -380,6 +380,7 @@ export function ObservatoryView({ slug, preview, method }) {
         ]} />
         {!preview && <StatusChip live={stage === 'active' && (ov?.published_items ?? 0) > 0} />}
       </div>
+      <p class="obs-status__note">{O.status.schedule}</p>
       {r.state === 'offline' && <p class="obs-offline">{O.offline}</p>}
       {r.state === 'empty' && <p class="obs-offline">{O.failed}</p>}
       <div class="obs-layout">

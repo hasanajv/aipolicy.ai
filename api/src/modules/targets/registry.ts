@@ -128,6 +128,19 @@ export const TARGETS: readonly TargetDef[] = [
   // Compute & capability thresholds in law (migration 355): values of the matrix's threshold provision, fed by the governance feed.
   { id: 'law-thresholds', label: 'Thresholds in law (Provision Matrix values)', kind: 'matrix', dsDataset: false, recordTables: ['lpm_threshold_values'], collector: jobs('law_standards_governance_feed'), run: true, gated: true,
     defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: true, admin: null },
+  // Changes over time (S2; migration 367; docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.6): the text versions of
+  // the coded laws and the ledger of every published answer. The matrix keeps "no collector of its own": the watch step
+  // reads what Law & Standards and change detection already produce, and compares the exact text that was coded.
+  // The first release is per TEXT VERSION (lpm_text_versions.first_release_open, owner decision D1), not per target.
+  { id: 'law-text-versions', label: 'AI Law Provision Matrix (text versions and answer history)', kind: 'matrix', dsDataset: false, recordTables: ['lpm_text_versions', 'lpm_cell_versions'],
+    collector: { kind: 'step', step: 'provision-matrix-text-watch' }, run: true, gated: true,
+    defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: true, admin: null },
+  // Duties on the state (S3; migration 369; design §3.5): a part of the Provision Matrix (lead decision D4: no catalogue
+  // entry of its own). One job per tracked unit that is not done; every outcome is a candidate for a person.
+  // The first release is per LAW (sd_law_scope.first_release_open). expectedItemsPerRun: measured after the first two runs.
+  { id: 'state-duties', label: 'Duties on the state (deadlines and delivery)', kind: 'matrix', dsDataset: false, recordTables: ['sd_duties', 'sd_delivery'],
+    collector: { kind: 'jobs', step: 'state-duties-check', jobTypes: ['state_duties_check_unit'] }, run: true, gated: true,
+    defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: true, admin: null },
   // ------------------------------------------------------------------ the observatories' trackers (watch AI itself and its effects)
   scaffold('ai-models', 'AI Models', 'aim_models', jobs('ai_models_collect_source'), { adminExtra: { corrections: false } }),
   scaffold('research-publications', 'Research Publications', 'rp_publications', jobs('research_publications_collect_source'), { adminExtra: { corrections: false } }),
@@ -157,7 +170,7 @@ export const TARGETS: readonly TargetDef[] = [
   lens('ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'ai-socioeconomic', ['socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai']),
   lens('ai-research-observatory', 'AI Research Intelligence Observatory', 'ai-research', ['research-publications', 'observatory-developments']),
   // ------------------------------------------------------------------ publications and retired entries of the catalogue
-  { id: 'news', label: 'AI Policy News', kind: 'publication', dsDataset: true, recordTables: ['news_stories'], collector: { kind: 'none' }, run: false, gated: false, defaultFrequency: 'daily',
+  { id: 'news', label: 'aipolicy News', kind: 'publication', dsDataset: true, recordTables: ['news_stories'], collector: { kind: 'none' }, run: false, gated: false, defaultFrequency: 'daily',
     labelFollowsSchedule: false, labelNote: 'Mode A: the daily news window is set on the News pages.', slaDays: 3, expectedItemsPerRun: null, minPrecision: null, firstReleaseOpen: false, admin: null },
   { id: 'weekly', label: 'aipolicy Monthly', kind: 'publication', dsDataset: true, recordTables: ['newsletter_editions'], collector: { kind: 'none' }, run: false, gated: false, defaultFrequency: 'monthly',
     labelFollowsSchedule: false, labelNote: 'Drafted in the monthly cycle and published by the owner.', slaDays: 40, expectedItemsPerRun: null, minPrecision: null, firstReleaseOpen: false, admin: null },

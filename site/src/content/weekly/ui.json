@@ -3,12 +3,12 @@
   "name": "aipolicy MONTHLY",
   "tagline": "Your Monthly Briefing on Global Artificial Intelligence",
   "archiveTitle": "aipolicy monthly",
-  "archiveIntro": "Every edition sent to subscribers, from the first. Each monthly edition lists what aipolicy published in its databases during the month and the month’s AI Policy News articles.",
+  "archiveIntro": "Every edition sent to subscribers, from the first. Each monthly edition lists what aipolicy published in its databases during the month and the month’s aipolicy News articles.",
   "archiveWeeklyNote": "The earlier editions of aipolicy Weekly each covered a week.",
-  "archiveEmpty": "No editions published yet.",
-  "archiveEmptyNote": "The first edition will appear here once it has been sent to subscribers.",
+  "archiveEmpty": "No edition is in the archive at the moment.",
+  "archiveEmptyNote": "Each edition appears here once it has been sent to subscribers.",
   "archiveFailed": "The archive could not be loaded. Please try again later.",
-  "archiveOffline": "The archive is not connected yet on this version of the site.",
+  "archiveOffline": "The archive is not available at the moment. Please try again later.",
   "edition": "No.",
   "period": "Reporting period",
   "pages": "pages",
@@ -65,5 +65,6 @@
   "prefsInvalid": "This link is not valid or has expired. Use the link in your most recent edition.",
   "prefsFailed": "Your preferences could not be saved. Please try again later.",
   "prefsUnsubscribe": "Stop receiving aipolicy monthly",
-  "prefsUnsubscribeNote": "Unsubscribing removes your address; we keep only a scrambled fingerprint so it is never e-mailed again."
+  "prefsUnsubscribeNote": "Unsubscribing removes your address; we keep only a scrambled fingerprint so it is never e-mailed again.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

@@ -45,7 +45,7 @@ export const SCOPES = {
   tasks: { label: 'Review tasks', caps: ['dashboard:view'] },
   changes: { label: 'Change suggestions', caps: ['sources:view'] },
   documents: { label: 'Documents (title and metadata)', caps: ['sources:view'] },
-  news: { label: 'AI Policy News articles (every state)', caps: ['news:view'] },
+  news: { label: 'aipolicy News articles (every state)', caps: ['news:view'] },
 } as const satisfies Record<string, { label: string; caps: Capability[] }>;
 export type ScopeId = keyof typeof SCOPES;
 

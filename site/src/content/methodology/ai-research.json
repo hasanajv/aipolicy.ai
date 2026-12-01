@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-research",
   "kind": "observatory",
   "name": "AI Research Intelligence Observatory",
@@ -79,10 +80,10 @@
           "h": "Conference calendar: scope and inclusion (verbatim)",
           "list": [
             "Developments of the AI Research observatory of the kind \"conference\" (the curated list).",
-            "A curated list of major AI and AI-policy conferences (conferences.ts); a conference is listed when its official page states its dates."
+            "A curated list of major AI and AI-policy conferences; a conference is listed when its official page states its dates."
           ],
           "code": "t.observatory = 'ai-research' AND t.kind = 'conference'",
-          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"conferences\": scopeText, inclusion, scope)"
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"conferences\": scopeText, inclusion, scope); the curated list: conferences.ts"
         }
       ]
     },
@@ -120,12 +121,12 @@
                 "Conference calendar",
                 "A collector re-checks or proposes; a person adds or updates items.",
                 "int-observatory-conference-pages (each conference's official page)",
-                "When the dates line is no longer on the official page word for word, the collection notes it and a person updates the entry (conferences.ts); nothing is guessed.",
+                "When the dates line is no longer on the official page word for word, the collection notes it and a person updates the entry in the curated list; nothing is guessed.",
                 "about 1–3 a month"
               ]
             ]
           },
-          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep)"
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep); the curated list: conferences.ts"
         },
         {
           "h": "How a source is labelled on the page",
@@ -149,7 +150,8 @@
       "details": [
         {
           "h": "Codebooks",
-          "text": "Observatory: docs/codebooks/observatory-ai-research.md and docs/codebooks/json/observatory-ai-research.json. Record types: docs/codebooks/observatory-developments.md, docs/codebooks/research-publications.md. Shared conventions: docs/codebooks/COMMON.md."
+          "text": "Observatory: its own codebook, which also exists in machine-readable form. Record types: the codebooks of observatory developments and Research Publications. Shared conventions: the conventions that apply to every database.",
+          "source": "docs/codebooks/observatory-ai-research.md; docs/codebooks/json/observatory-ai-research.json; docs/codebooks/observatory-developments.md; docs/codebooks/research-publications.md; docs/codebooks/COMMON.md"
         },
         {
           "h": "Research Publications (database): fields",
@@ -402,7 +404,7 @@
         },
         {
           "h": "What the public API serves",
-          "text": "The public API serves published items only. The owner's review preview also counts candidates and items in review; it is never served publicly.",
+          "text": "The public API serves published items only. An admin-only preview also counts candidates and items in review; it is never served publicly.",
           "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
         },
         {
@@ -675,7 +677,7 @@
           "list": [
             "Keyword rules are written in English and work on titles, abstracts or listing text.",
             "Date basis is stored only for some record types.",
-            "Tracker items are shown under every catalogue status of their record type except \"planned\" and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+            "Tracker items are shown under every catalogue status of their record type except \"not yet started\" (not shown publicly) and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
           ],
           "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
         }

@@ -268,7 +268,7 @@ them"), §2 ("codebook version 2"), §3 `/meta` `method`, §4 (nine law names), 
 | `sections.which-laws.law-list.table.caption` | Instruments coded as of 1 December 2026 |
 | `sections.which-laws.law-list.table.columns` | Law · Jurisdiction · Kind · Language read · Text version read · Read on · Batch |
 | `sections.which-laws.not-coded.summary` | Texts that were looked at and not coded |
-| `sections.which-laws.not-coded.list[0]` | Colorado SB 24-205 (the Colorado AI Act): its record is "repealed". SB 26-189 repealed and re-enacted its provisions before they applied, and SB 26-189 is coded instead. |
+| `sections.which-laws.not-coded.list[0]` | Colorado SB 24-205 (the Colorado AI Act): SB 26-189 repeals and re-enacts its provisions from 1 January 2027, and SB 26-189 is coded instead. The 2024 provisions stay in the statute until 31 December 2026; their duties applied from 30 June 2026. *(corrected 1 Dec 2026, C2; see "Standing corrections")* |
 | `sections.which-laws.not-coded.list[1]` | Brazil Bill 2338/2023 and Canada's AIDA: a bill and a lapsed bill. Neither is law. |
 | `sections.which-laws.not-coded.list[2]` | Peru's Law 31814: read and saved, and not coded on its own. It is a short promotion law; its Regulation states the duties and is coded. |
 | `sections.which-laws.not-coded.list[3]` | Implementing rules, guidance and other laws of the same jurisdiction are outside an answer unless they are coded as their own column. Three implementing instruments are coded this way: Korea's Enforcement Decree, New York City's rules on automated employment decision tools, and Peru's Regulation. |
@@ -572,3 +572,98 @@ The data and the API now support these; the page strings were not changed (CLAUD
 | `whenBuilt.scopeColumn` | (hidden) | Can be shown: the CSV now has the `scope_type` column and the API accepts `scope_type=`. | R2 operates. |
 | `whenBuilt.scopeFilter` | (hidden) | Stays hidden until the page has the filter and divider (R3, site work). | CLAUDE.md rule 1. |
 | `/meta` `method` (API string) | … every cell was coded again by an independent AI check, and only cells on which both agreed were approved … | Each answer was coded from the official text named for its law. First release of each law: every quotation was checked by program to sit inside the article cited, every answer was coded again by a separate run of the same AI model, and only answers confirmed by that check, unchanged since, were approved on that basis; every later change is approved by a person. "Not found" means not found in that text on the coding date. | Audit A17. |
+
+---
+
+## Standing corrections (1 Dec 2026)
+
+*DRAFT, for the owner's approval (CLAUDE.md: no copy change without the owner; rule 7: Changelog v1.16.4, DRAFT). Source of every correction: `api/data/law-provisions/text-versions/wave-a-blind/STANDING.md` (official texts and records read on 1 Dec 2026), adopted by the matrix lead on 1 Dec 2026. The sealed release files keep their wording; the database is corrected by the data-release step `standing-corrections` (`api/data/releases/2026-12-01/standing-corrections/corrections.json`, sha256 in the manifest). Nothing is deleted.*
+
+| # | Where | Old | New (DRAFT) | Source |
+|---|---|---|---|---|
+| C1 | Source note of `us-co-sb26-189`: method page `laws[us-co-sb26-189].sourceNote` (`site/src/content/law-provisions-method.json`); `docs/LAW-PROVISION-MATRIX-METHOD.md`; text-versions `seed.json`; database `lpm_laws.source_note` (release step) | The earlier Colorado AI Act (SB 24-205) is not coded: this Act repealed and re-enacted its provisions before they applied. | The earlier Colorado AI Act (SB 24-205) is not coded: this Act repeals and re-enacts its provisions with effect from 1 January 2027 (Section 5(1)). Until then the 2024 provisions remain the text of the statute. Their duties applied by their terms from 30 June 2026 (SB 25B-004). | SB 26-189, Section 5; SB 25B-004, Section 1 |
+| C1 (answer) | Note of the answer "entry into force" of `us-co-sb26-189` (database, release step; recorded as a correction) | Not yet in force on the coding date. | Not in force on the coding date: the Act takes effect on 1 January 2027 (Section 5(1)). Until then the 2024 Part 17 (SB 24-205) remains the text of the statute; its duties applied by their terms from 30 June 2026 (SB 25B-004). | as C1 |
+| Court order | Note of the answer "enforcement authority" of `us-co-sb26-189` (database, release step; recorded as a correction) | … where the attorney general considers a cure possible (§ 6-1-1706(3)). | … where the attorney general considers a cure possible (§ 6-1-1706(3)). Not in the Act: the Final Fiscal Note of this Act (Legislative Council Staff, 8 September 2026) reports a federal court order: "On April 27, 2026, the Attorney General was ordered by U.S. District Court to not initiate enforcement of SB 24-205 or any legislation amending SB 24-205 until the Attorney General completes rulemaking for AI enforcement and the court issues a ruling on "X. AI LLC v. Weiser."" As reported there; the order itself was not read. | Final Fiscal Note of SB 26-189, "Legal Proceedings" (fetched again 1 Dec 2026, sha256 596d3807…7723) |
+| C2 | `sections.which-laws.not-coded.list[0]` (method page); `docs/LAW-PROVISION-MATRIX-METHOD.md` | Colorado SB 24-205 (the Colorado AI Act): its record is "repealed". SB 26-189 repealed and re-enacted its provisions before they applied, and SB 26-189 is coded instead. | Colorado SB 24-205 (the Colorado AI Act): SB 26-189 repeals and re-enacts its provisions from 1 January 2027, and SB 26-189 is coded instead. The 2024 provisions stay in the statute until 31 December 2026; their duties applied from 30 June 2026. | SB 26-189, Section 5; SB 25B-004 |
+| C3 | Law & Standards record "Colorado Artificial Intelligence Act (SB 24-205)": summary (public record page) | First comprehensive US state law on high-risk AI and algorithmic discrimination (developer and deployer duties of care). Delayed to 30 June 2026 by SB 25B-004, then repealed and re-enacted in narrower form by SB 26-189 before applying. | First comprehensive US state law on high-risk AI and algorithmic discrimination (developer and deployer duties of care). In force since 17 May 2024; its duties, first due from 1 February 2026, were moved to 30 June 2026 by SB 25B-004 and applied by their terms from that date. SB 26-189 (signed 14 May 2026) repeals and re-enacts it with effect from 1 January 2027, so this text is in force until 31 December 2026. A U.S. District Court order of 27 April 2026 (X.AI LLC v. Weiser) bars the Attorney General from starting enforcement of SB 24-205, as reported in the Legislative Council Staff's Final Fiscal Note of SB 26-189 (8 September 2026); the order itself was not read. | SB 26-189, Section 5; Final Fiscal Note of 8 September 2026 |
+| C3 (snapshot) | November snapshot `application_milestones` (admin intake view only; the snapshot file is kept as read) | Original effective date 2026-02-01; delayed to 2026-06-30 (SB 25B-004, signed 2025-08-28); repealed and replaced by SB 26-189 (signed 2026-05-14). Never became operative. | Superseded by the corrected record above (wording in `corrections.json`, `replaces_snapshot_text`). | as C3 |
+| C4 | Same record: status and dates | Status "Repealed"; in force: not recorded | Status "In force" since 17 May 2024; applicable 30 June 2026; ends 31 December 2026 (page: "In force since 17 May 2024", dates "Ends 31 December 2026"). From 1 January 2027: "Repealed". Two sources added with their quotations: the Final Fiscal Note and Section 5(1) of the session law. | Bill page SB 24-205 ("EFFECTIVE May 17, 2024"); SB 26-189, Section 5 |
+| C5 | `docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md`, A3 | `enacted_never_applied` (to confirm) | `law`, effective 2024-05-17 (duties from 2026-06-30), effective_to 2026-12-31 | as C1 |
+| N1 | Text version of `us-ny-raise`: method page (`sections.which-laws` table and `laws[us-ny-raise].textVersion`); `docs/LAW-PROVISION-MATRIX-METHOD.md` (two places); database `lpm_laws.text_version` (release step) | … (S.6953-B/A.6453-B, signed 19 December 2025) before that article took effect, adds a new Article 44-B, and sets the effective date at 1 January 2027. | … (S.6953-B/A.6453-B, signed 19 December 2025), adds a new Article 44-B, and sets the effective date at 1 January 2027. By its own terms Chapter 699 took effect on the ninetieth day after it became a law (19 March 2026), eight days before Chapter 96 was signed. Whether the 2025 article had effect after 27 March 2026 was not settled from the texts read. | Ch. 699 § 3; ch. 96 §§ 2, 3, 5; Assembly bill records |
+| N1 (answer) | Note of the answer "entry into force" of `us-ny-raise` (database, release step; recorded as a correction) | The 2025 chapter would have taken effect on the ninetieth day after becoming law; the chapter amendment replaced that with 1 January 2027. | The 2025 chapter took effect by its own terms on the ninetieth day after it became a law (19 March 2026); the chapter amendment, signed on 27 March 2026, replaced that date with 1 January 2027. | as N1; General Construction Law § 20 |
+| N2 | Note of the answer "prohibited practices" of `us-ny-raise` (database, release step; recorded as a correction) | (The 2025 text, replaced before it took effect, forbade … | (The 2025 text, replaced by Chapter 96 of 2026, forbade … | as N1 |
+| N3 | Header of `api/data/law-provisions/texts/ny-raise-ch699.txt` and the two source lists | Superseded before taking effect by Chapter 96 of the Laws of 2026 | Header left unchanged so that its sha256 stays valid; each source list carries `header_correction`: replaced by Chapter 96 of the Laws of 2026 (signed 27 March 2026, after the ninetieth day). | as N1 |
+| N4 | `docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md`, A4 | `enacted_never_applied` | `law`, effective_from 2026-03-19, effective_to open (needs a lawyer) | as N1 |
+| N5 | Wave A answer "entry into force" of `us-ny-raise@2025-ch699` (`wave-a-final/`) and the seed | date empty | 2026-03-19 (computed from Section 3 and the date of signing) | Ch. 699 § 3; General Construction Law § 20; Assembly bill record |
+
+Not changed (outside this pack, for the lead): `docs/caidp-coverage-2026-12/coverage.md` line 72 still says "REPEALED before applying"; `design/design-pass/src/matrix.json` (a design prototype) copies the old release wording.
+
+## Changes over time (S2) — DRAFT (1 Dec 2026)
+
+Packages P5 and P13 (S2 part) of `docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md`. Every string below is DRAFT, for
+the owner's approval (working rule in CLAUDE.md: no site copy changes without the owner). The wording of section 7 of the
+design is used as written; the strings marked **new** are not in section 7 and were written for the screens.
+
+Where it is shown: only while the feature `provisionHistory` is on (`site/src/content/features.json`, onWhenData
+`law-provisions-history-live.json`, written by the data-release step `text-versions-import` from the database while
+`lpm_settings.public_api_history` is on). Content rule 1: while it is off, no strip, no mark, no page, no method section.
+
+**Files.** `site/src/content/law-provisions-changes.json` (all labels), `site/src/content/law-provisions-method.json`
+(section 11 "Changes over time", `liveWhen: provisionHistory`), components `HistoryStrip.jsx`, `TextChanges.jsx`, page
+`/ai-law-provisions/changes/`. A word of direction fails the site build (`site/scripts/check-direction-words.mjs`) and the
+API tests (`api/test/law-no-direction-words.test.ts`).
+
+### From design section 7 (as written)
+
+- Stage labels: "Proposal" · "Adopted text" · "Amended text" · "Official consolidated version (a documentation tool; the official journal text is authentic)".
+- Standing labels: "Earlier draft of a law that was adopted later" · "Vetoed on [date]. Never law." · "Rejected on [date]. Never law." · "Lapsed on [date]. Never law." · "Withdrawn on [date]. Never law." · "Enacted on [date]; repealed before it applied." · "Bill under consideration. Not law." (No published text uses a "Never law" or "repealed before it applied" label today; Colorado SB 24-205 is standing `law`, decision of 1 Dec 2026.)
+- Change marks: "New text" · "Corrected by aipolicy on [date]: [reason]" · "Question redefined (codebook version [n])".
+- Page title "What changed in the text"; lead "This page compares what two official texts of the same law say, question by question. It shows both answers and both quotations."
+- Under every comparison and under the strip: "aipolicy records what each text says. It does not rate a change. Read both quotations to judge." (The API carries the shorter note "aipolicy shows what each text says. It does not rate a change.")
+- Classes: "The answer differs" · "The recorded dates, amounts or lists differ" · "Same answer, different article or words" · "No change found" · "Cannot be compared".
+- Corrections block: "Corrections by aipolicy. These are changes to our reading of the same text. The law did not change."
+- Linked laws: "This law replaced [law]." / "aipolicy shows these two together because they deal with the same subject in the same legislature. No official document links them." (No link is published yet.)
+- While a new text is coded: "A newer text of this law exists. It is being coded. The answers shown are for [text version]." (in the wording file; not drawn yet, see open points)
+- Method sentence on approval: "The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is approved by a person at aipolicy." True on 1 Dec 2026 for the published texts: Wave A earlier texts approved `first_release_ai_checked` (D1, blind verdicts), the current texts under the per-law first release; every later change is a person's (database guard).
+
+### New strings (screens)
+
+- Strip: key "Changes over time"; title "This answer across the texts of the law"; "Show the words"; "What changed in the text of this law →"; "Current text"; "Before the correction:"; list label "The answer for each text, oldest first".
+- Matrix: the mark's label "This answer has a history across texts" (legend line, cell tooltip and the cell's spoken label).
+- Page: "Choose a law" / "These laws have answers for more than one official text." / "This law has one text with published answers. There is nothing to compare yet." / "This law has no published history." / "The texts of this law" / "Compare … with …" / "Text of [date]" / "In effect from [date]" / "Official text ↗" / "Show the [n] questions with no change found" / "No published answer for this text" / "[n] of [total] questions" / "corrected on [date]" / "No correction has been made to the answers of this law." / "All corrections (corrections log)" / "This law with its history (CSV)" / "All answers with history (CSV)" / "How changes over time are kept →" / "Back to the matrix".
+- Approval basis, per answer (basis and date only, decision D5): "Approved by a person at aipolicy" · "First answers for this text: checked by a program and by an independent AI reading" · "Approved by a decision of aipolicy's owner" · "Approved before the history was kept; carried over".
+
+### Method page, section 11 "Changes over time" (new, P13)
+
+Plain words (four paragraphs): what a text version is; that answers for an old text are kept; the three reasons an answer
+changes and that a correction is never shown as a change of the law; the standing sentence. Expandable parts: "Text
+versions" (stage, standing, one current text, only the current text counted, the saved copy with its sha256); "The three
+kinds of change" (table, and the database rule); "How the monthly update creates new versions" (the six steps of the
+monthly text watch and review, as built in `signals.ts`, `law-text-version-import.ts`, `versions.ts`; the review screen's
+five answers drawn at random; the method sentence on approval); "How to read and use the history" (the ring mark, the
+strip, the five classes, "no names", how to cite: law, text version, question, version number; the history files and
+`?as_of=`). Every sentence was checked against the code of 1 Dec 2026.
+
+## Duties on the state (S3) — DRAFT (1 Dec 2026)
+
+New public wording of the duties on the state (design `docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md` §3.7, §3.10,
+§7; lead decisions in `api/data/state-duties/release-1/LEAD-DECISIONS.md`). Nothing here is approved; the pages are shown
+only while the public API of the duties on the state is on (`site/src/content/features.json` `stateDuties`, switch file
+`site/src/content/state-duties-live.json`, written by the data-release step `state-duties-first-release`).
+
+| Where | Text (DRAFT) |
+|---|---|
+| Page `/ai-law-provisions/state-duties/` | Title "Deadlines for governments". Lead "What AI laws require the government itself to do, by when, and what official sources show. Each row has the law's words, the deadline and the official source or the list of places searched." Tabs "Due in the next 90 days" · "Deadline passed" · "Done"; counts "Units by status" with the note on units, no scores, no rankings |
+| Page `/ai-law-provisions/state-duties/law/?law=` | Title "Duties on the state". Lead "What this law requires the government itself to do, by when, and what official sources show." |
+| Status sentences (one builder: `site/src/components/state-duties/StatusLine.jsx`) | "Done on [date]" · "Done (date not established)" · "Done on [date], after the deadline of [date]" · "Partly done: [which part]" · "As reported by the European Commission on [date]" (or "(page read on [date])" when the Commission's page has no date) · "No official notice found as of [date]." · "The deadline of [date] has passed. No official notice found as of [date]." · "Not yet due ([deadline])" · "Every year; no due date stated" · "No due date stated in the text" · "Not yet checked by aipolicy." · "This status was last established on [date]; it may have changed since." |
+| Deadlines | "[rule as written]. Date computed by aipolicy: [date]." · "[date], then every [period]" · "No deadline stated" |
+| Places searched | "Places searched: [n] — show list"; per place "nothing found" · "a passage to read, not a notice of the act" · "could not be read" |
+| Correction route | "Are you the responsible authority? Send us the official notice." and "An official address is a lead: the status changes once a person at aipolicy has read the official source. We read every submission within the next monthly update, usually sooner." The corrections form gains the subject "Duties on the state (AI Law Provision Matrix)" (only while public) and opens with "Send my organisation's response" chosen when the link carries `kind=organisation_response`. |
+| Strip (matrix law view; Law & Standards record page) | "Duties on the state under this law" · "[n] duties the law places on the government itself." · "Units: [n] done · [n] deadline passed · [n] due in the next 90 days · [n] not yet checked by aipolicy." · "See each duty, its deadline and its source →" |
+| Databases page, matrix card | Extra link "Deadlines for governments →" (a part of the matrix, lead decision D4; no catalogue entry of its own) |
+| Calendar (`/v1/state-duties/deadlines.ics`) | Every event "Duty on the government: [what] ([body])"; category "Duty on the government" |
+| Method page `/ai-law-provisions/state-duties/methodology/` | `site/src/content/state-duties-method.json`, the same text as the reviewer copy `docs/STATE-DUTIES-METHOD.md`, in the Assay method-page design of the matrix's method page. Changes from the note as first drafted: (1) the statuses table gains "Done (date not established)" and "As reported by the European Commission on [date]" (lead decisions 1–3); (2) the sentence that listed the judging words is now "aipolicy never uses a word that judges a government …" (the words themselves are not written on a public page); (3) the journalists' line ends "a stronger word would claim more than aipolicy knows"; (4) limit 1 reads "\"No official notice found as of [date]\" means …" (the phrase is always dated); (5) a section "Approval" states the first-release basis truthfully; (6) section 10 gives the counts of release 1 as published: 6 laws, 91 duties coded, 87 published, 2 excluded, 2 waiting for a person; 399 units (129 checked by aipolicy); units by status: done 31, done after the deadline 8, partly 13, as reported by the European Commission 14, no official notice found 8, not yet due 12, not yet checked 313. |
+| API text | Notice "Information, not legal advice. aipolicy records what the text of a law requires of a government and what official sources show; it does not judge." The ten limits (as on the method page). |
+
+Never written (test `api/test/state-duties-wording.test.ts`): the words that judge a government listed in design §3.11,
+on any page, component, content file or in the API's own text; "No official notice found" without its date.

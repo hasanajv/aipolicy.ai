@@ -48,6 +48,8 @@ export const SHORT_ADDRESSES = [
   { from: '/intelligence-hub/compare/', to: '/research/compare/' },
   // The Alignment page is retired (owner request of 1 Dec 2026): About has one paragraph on alignment, at #alignment.
   { from: '/alignment/', to: '/about/#alignment' },
+  // The regulation calendar is deleted (owner decision of 1 Dec 2026): its old address leads to the Hub's front page.
+  { from: '/intelligence-hub/calendar/', to: '/intelligence-hub/' },
 ];
 /** Rules that carry a query (Netlify matches the named parameter; written before the plain rule of the same address).
  *  `from` may be a page of the build: the rule applies only when the parameter is present (the page keeps its other use). */

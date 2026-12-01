@@ -653,24 +653,6 @@
         "fkGrade": 4.7
       }
     },
-    "hub-calendar": {
-      "route": "/intelligence-hub/calendar/",
-      "name": "Calendar",
-      "kind": "tool",
-      "what": "Coming dates from the published records: deadlines, dates when laws start, consultations, votes and reviews.",
-      "do": "Look ahead by date and open the record behind each date.",
-      "notTell": "Only recorded dates appear, and dates can change. Check the official source before you rely on one.",
-      "terms": [
-        "entry-into-force",
-        "application-date"
-      ],
-      "basis": "hub/ui.json calendar.lede",
-      "_check": {
-        "sentences": 4,
-        "words": 43,
-        "fkGrade": 5.6
-      }
-    },
     "hub-coverage": {
       "route": "/intelligence-hub/coverage/",
       "name": "Coverage",

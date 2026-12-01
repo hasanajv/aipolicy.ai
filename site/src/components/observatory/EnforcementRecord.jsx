@@ -3,7 +3,7 @@
 // the official sources, the procedural steps, related records, the dated changes and the correction route.
 import RecordFrame from '../dbviz/RecordFrame.jsx';
 import T from '../../content/enforcement.json';
-import { useApi, pageParam, safeUrl, NOT_FINAL } from './lib.js';
+import { useApi, pageParam, safeUrl, NOT_FINAL, statusNote } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
@@ -17,7 +17,7 @@ export default function EnforcementRecord({ id: given, initial } = {}) {
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const sanction = r.sanction_amount != null ? `${r.labels.sanction_type ?? ''} ${new Intl.NumberFormat('en', { maximumFractionDigits: 0 }).format(r.sanction_amount)} ${r.sanction_currency ?? ''}`.trim() : r.labels.sanction_type;
   return (
-    <RecordFrame r={r} T={T} dataset="enforcement" base="/enforcement/" chips={[{ label: r.labels.procedural_status, tone: NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain' }, { label: r.labels.action_type }, r.country_name && { label: r.country_name }]} notes={[NOT_FINAL.includes(r.procedural_status) && C.notAFinding, r.procedural_status === 'settled' && C.settledNote]}>
+    <RecordFrame r={r} T={T} dataset="enforcement" base="/enforcement/" chips={[{ label: r.labels.procedural_status, tone: NOT_FINAL.includes(r.procedural_status) ? 'pending' : r.procedural_status === 'final_decision' ? 'ok' : 'plain' }, { label: r.labels.action_type }, r.country_name && { label: r.country_name }]} notes={[statusNote(C, r.procedural_status)]}>
       <dl class="hb-kv">
         <Row k={F.authority} v={r.authority_name} /><Row k={F.respondent} v={r.respondent_name} /><Row k={F.system} v={r.ai_system_name} /><Row k={F.framework} v={r.legal_frameworks} />
         <Row k={F.alleged} v={r.alleged_violation} /><Row k={F.status} v={r.labels.procedural_status} /><Row k={F.statusAsOf} v={r.status_as_of} a="date" /><Row k={F.finding} v={r.labels.finding} />

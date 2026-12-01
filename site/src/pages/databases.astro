@@ -11,14 +11,15 @@ import F from '../content/arms/five-arms.json';
 import DB from '../content/arms/databases.json';
 import { isApp } from '../lib/app-mode.js';
 import { on } from '../lib/features.js';
+import { dbText } from '../lib/database-count.js';   // persona review 2, D1: the count of databases and groups has one source
 import DsRuntime from '../components/ds/DsRuntime.astro';
 import { PlainWords } from '../components/ds/PlainWords.jsx';   // usability review fix 21: the "In plain words" box (content/plain-words.json, DRAFT)
 import '../styles/arms.css';
 const D = F.databases, arm = F.arms[0];
 ---
-<BaseLayout title={D.pageTitle} description={D.description} active="databases">
+<BaseLayout title={D.pageTitle} description={dbText(D.description)} active="databases">
   <div class="arm-wrap">
-    <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : D.title} lede={D.lede} app={isApp}
+    <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : dbText(D.title)} lede={dbText(D.lede)} app={isApp}
       actions={on('biasReporting') ? [{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }] : []} />
     {!isApp && <DsRuntime />}
     {!isApp && <div class="db-plain"><PlainWords page="databases" /></div>}

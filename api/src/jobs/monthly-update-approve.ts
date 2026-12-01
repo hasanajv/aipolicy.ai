@@ -49,10 +49,24 @@ export async function runItems(db: Db, runId: number, dataset: string): Promise<
     return (await db.query<{ id: string }>(`SELECT id::text AS id FROM lpm_cells WHERE $1 = $1 AND run_id = $2 AND state = 'candidate' AND ${ND('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
   if (dataset === 'law-thresholds')
     return (await db.query<{ id: string }>(`SELECT id::text AS id FROM lpm_threshold_values WHERE $1 = $1 AND run_id = $2 AND state = 'candidate' AND ${ND('id::text')} ORDER BY id`, p)).rows.map((r) => r.id);
+  // S2 (migration 367): candidate answer versions the run brought in.
+  if (dataset === 'law-text-versions')
+    // and candidate links between two laws, as 'link:<id>' (their own item ids under the gate, migration 372)
+    return (await db.query<{ id: string }>(`SELECT x.id FROM (SELECT id::text AS id, 0 AS o, id AS n FROM lpm_cell_versions WHERE run_id = $2 AND state = 'candidate'
+        UNION ALL SELECT 'link:' || id, 1, id FROM lpm_law_links WHERE run_id = $2 AND state = 'candidate') x WHERE $1 = $1 AND ${ND('x.id')} ORDER BY x.o, x.n`, p)).rows.map((r) => r.id);
+  // S3 (migration 369): delivery records the run created, and published records for which it wrote a candidate version;
+  if (dataset === 'state-duties')
+    // and duties the run brought in (a moved deadline: a candidate duty version), under the duty's id 'SD-…' (the id the
+    // triggers of sd_duties and sd_duty_versions pass to the gate)
+    return (await db.query<{ id: string }>(`SELECT x.id FROM (SELECT d.id::text AS id, 0 AS o, d.id::text AS k FROM sd_delivery d WHERE d.run_id = $2 AND d.state = 'candidate'
+        UNION SELECT v.delivery_id::text, 0, v.delivery_id::text FROM sd_delivery_versions v WHERE v.run_id = $2 AND v.state = 'candidate'
+        UNION SELECT s.id, 1, s.id FROM sd_duties s WHERE s.run_id = $2 AND s.state = 'candidate'
+        UNION SELECT w.duty_id, 1, w.duty_id FROM sd_duty_versions w WHERE w.run_id = $2 AND w.state = 'candidate') x
+      WHERE $1 = $1 AND ${ND('x.id')} ORDER BY x.o, lpad(x.k, 24, '0')`, p)).rows.map((r) => r.id);
   return (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE dataset = $1 AND run_id = $2 AND state IN ('candidate','in_review') AND ${ND('id')} ORDER BY id`, p)).rows.map((r) => r.id);
 }
 /** Datasets whose items are released by an approval but still decided one by one by a person in their own review. */
-const RELEASE_ONLY = new Set(['law-and-standards', 'law-provision-matrix', 'law-thresholds']);
+const RELEASE_ONLY = new Set(['law-and-standards', 'law-provision-matrix', 'law-thresholds', 'law-text-versions', 'state-duties']);
 
 /** Per gated database: how many items the run brought in that wait, and the owner's decision if there is one. */
 export async function approvalsOf(db: Db, runId: number) {

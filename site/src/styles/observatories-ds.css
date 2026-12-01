@@ -96,3 +96,4 @@ html:not(.ds-js) .obs-strata__g { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .obs-strata .ds-peel .ds-tb { transition: none; } }
 @media print { .obs-strata__g { grid-template-columns: 1fr; } }
+.obs-status--ds + .obs-status__note { margin: 10px 0 0; font-size: 13.5px; max-width: 720px; }

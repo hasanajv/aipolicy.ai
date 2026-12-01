@@ -153,7 +153,7 @@ const DISCLOSURES: TrackerDef = {
   defaultSort: 'date',
   notes: ['DRAFT — Facts, each with its source and the developer\'s own words. No score, no ranking and no total: publishing an item says nothing about its quality.',
     'DRAFT — "Not found" means not found in the developer\'s published materials we checked, as of the date shown; the materials read are listed in each row\'s details.'],
-  inclusion: ['DRAFT — Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them.'],
+  inclusion: ['DRAFT — Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer\'s official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked.'],
   upkeep: { path: 'collector_and_manual', sources: ['the model tracker\'s sources (each new model candidate carries the disclosure checklist)', 'the developers\' model cards, system cards and safety reports'],
     load: { items: 'about 5–15 frontier releases a month', minutes: 120 },
     onBreak: 'Nothing is collected for this tracker by itself: a model approved without the check simply does not appear here. The admin lists approved models whose disclosure is not yet checked (checklist item "Disclosure items checked").',
@@ -278,7 +278,7 @@ const RESEARCH_CHARTS: ChartSpec[] = [
 const FRONTIER_HEADLINES: HeadlineSpec[] = [
   { id: 'models', label: 'Model releases tracked', tracker: 'models', kind: 'count', basis: 'DRAFT — Significant releases announced on a developer\'s own newsroom or published in its official Hugging Face organisation (the written inclusion rule).' },
   { id: 'developers', label: 'Developers', tracker: 'models', kind: 'distinct', field: 'developer', basis: 'DRAFT — Distinct developers among the releases tracked.' },
-  { id: 'disclosures', label: 'Releases with disclosure checked', tracker: 'disclosures', kind: 'count', basis: 'DRAFT — Releases whose developer\'s published materials a person has checked for the disclosure items.' },
+  { id: 'disclosures', label: 'Releases with disclosure checked', tracker: 'disclosures', kind: 'count', basis: 'DRAFT — Releases whose developer\'s published materials have been checked for the disclosure items. The releases of the first release were checked by an independent AI check against the developer\'s official materials, not read one by one by a person; later additions are checked by a person.' },
   { id: 'compute', label: 'Compute & infrastructure announcements', tracker: 'compute', kind: 'count', basis: 'DRAFT — Announcements of the companies\' own newsrooms (the written compute rule).' },
   // the figures that answer the key questions (not repeated as tiles)
   { id: 'open', label: 'With open weights', tracker: 'models', kind: 'share', where: `t.weights_access = 'open_weights'`, basis: 'DRAFT — Releases whose weights are published, as the developer\'s repository or announcement states.' },

@@ -3,7 +3,7 @@
 // A part: { h, text?, list?, table?: { head, rows }, code? }. Its `source` (the code behind it) is for reviewers.
 import O from '../../../content/arms/observatories.json';
 const { list = [] } = Astro.props;
-const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '').replace(/[^.]*\b(review preview|planned)\b[^.]*(\.\s*|$)/gi, '');
+const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '');
 const shown = list.filter((d: any) => !/^Existing text/i.test(d.h ?? '') && (clean(d.text) || d.list?.length || d.table || d.code));
 ---
 {shown.length > 0 && (

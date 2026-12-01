@@ -17,9 +17,9 @@
       ]
     },
     {
-      "title": "Audit & methodology",
+      "title": "Evaluation & methodology",
       "items": [
-        "Independent audits of high-risk AI",
+        "Published evaluations and audits of AI systems",
         "Bias measurement methodology",
         "Model & dataset documentation"
       ]
@@ -32,5 +32,6 @@
         "Corporate transparency reports"
       ]
     }
-  ]
+  ],
+  "_status": "DRAFT (1 Dec 2026, design pass part 4 follow-up; docs/WORDING-PACK-DESIGN-PASS.md): the third topic no longer reads as an audit service."
 }

@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "enforcement",
   "kind": "database",
   "name": "AI Enforcement & Litigation Tracker",
@@ -225,7 +226,8 @@
       "details": [
         {
           "h": "Codebook",
-          "text": "docs/codebooks/enforcement.md (version 1.0.0); machine-readable: docs/codebooks/json/enforcement.json. Shared conventions: docs/codebooks/COMMON.md."
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form, and in the shared conventions that apply to every database.",
+          "source": "docs/codebooks/enforcement.md; docs/codebooks/json/enforcement.json; docs/codebooks/COMMON.md"
         },
         {
           "h": "Classifications, dates and amounts (of 31 public fields; every field and every value of every list is defined in the codebook)",
@@ -487,6 +489,11 @@
                 "not_a_finding",
                 "note",
                 "Shown publicly with the note: \"Not decided. An investigation or a complaint is not a finding of wrongdoing.\""
+              ],
+              [
+                "under_appeal",
+                "note",
+                "Shown publicly with the note: \"Decided, under appeal. The decision is not final.\""
               ]
             ]
           },

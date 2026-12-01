@@ -245,3 +245,48 @@ and keys are delegated from the document and need nothing.
 - The quote note exists only when the record has a quotation.
 - One DOM, two views: "Plain page" shows the existing layout unchanged; the choice is kept on the device.
 - Under 1100 px, in print and without JavaScript there are no leader lines: the numbers on note and point carry the link.
+
+### Design pass, part 3 (1 Dec 2026): matrix and observatory template
+
+No ds component was changed. Page-level files that use them:
+
+| File | What |
+|---|---|
+| `site/src/components/provisions/ProvisionMatrix.jsx`, `marks.jsx`, `site/src/styles/provisions-ds.css` | The AI Law Provision Matrix: marks (shape carries the value), Compare drawn on the matrix, comparison sheet, cell detail (bottom sheet on phones), "Compare definitions", general laws as their own labelled group with a filter |
+| `site/src/pages/ai-law-provisions/methodology.astro`, `components/provisions/MethodDetail.astro`, `MethodFigures.jsx` | The matrix methodology page (ten sections, native `<details>`), with three worked examples as ds `Figure`s counted from the live data |
+| `site/src/components/arms/obs/Figures.jsx` | A key question of an observatory as a ds `Figure`: headline number, chart with annotations from the data, Chart / Table / Method layers. `bars` and single-series `columns` charts use `charts.js`; other kinds keep their own drawing inside the frame |
+| `site/src/components/arms/obs/MethodLayers.astro`, `Details.astro`, `site/src/styles/observatories-ds.css` | The method of an observatory as five peelable layers (ds `PeelLayers`), from `content/methodology/<key>.json`; passed to the island as the `method` slot, so it is static HTML |
+
+Patterns worth reusing: a chart inside an island is drawn at the measured width of its container (`useWidth` in
+`Figures.jsx`), so the 12 / 13 px label floor holds at every width; a grid that holds a `Figure` needs
+`grid-template-columns: minmax(0, 1fr)`; an arrow-key grid keeps one cell in the tab order by setting `tabindex` in the DOM.
+
+### Design pass, part 4 (1 Dec 2026): Research & Analysis, News & Publications, About, Advisory, Press, admin
+
+No ds component and no line of `ds.css` was changed. Page-level files that use them:
+
+| File | What |
+|---|---|
+| `site/src/components/analysis/AnalysisShell.astro` (`tool`, `methodology`), `site/src/styles/analysis-ds.css` | The frame of a Research & Analysis tool: "In plain words" (`plain-words.json` `research-<tool>`), the tool, then its `MethodologyBlock` "one layer down"; slots `before` and `after`; the label floor for the tools' own small text |
+| `site/src/components/analysis/{Compare,Trends,Timeline,Signals}.jsx`, `lib.jsx` (`FG`, `useWidth`) | Each result is a ds `Figure` with a headline number and Chart / Table / Method layers. Trends and Signals charts are drawn at the measured width; Signals uses `charts.js` `cols` |
+| `site/src/pages/research.astro`, `research/method.astro` | The arm page (plain words, the "how the tools read the record" strip, Live chips, the link to the matrix); the method page (nine rules on one sheet, `PeelLayers` over the four tools' methodologies) |
+| `site/src/components/news/NewsDigest.jsx`, `site/src/styles/news-ds.css` | The daily top five as an annotated front page: `TitleBlock` (day, sources read, published, rule version: all from the API), notes A and B (`Callout`, `NumberMarker`), sources per story, "Also reported by" shown. Rendered at build time when `NEWS_BUILD_API` is set |
+| `site/src/components/about/Firewall.astro`, `site/src/styles/firewall.css` | The firewall as a plan drawn in HTML (two rooms, the wall, what may cross), optional `rules` as numbered notes. Used on /advisory/, /services/ and About section 09 |
+| `site/src/components/about/HowBuilt.astro` | About: the expanded `Blueprint` (static), a title block, the ds Live chip instead of the page's own |
+| `site/src/components/ds-pages/BrandBlock.jsx` | `TitleBlock` with the wordmark as its title, for `.astro` pages |
+| `site/src/pages/press.astro`, `publications.astro`, `advisory.astro`, `services.astro` | "aipolicy in brief" sheet; plain line and Live chips; title block, Live chips and the firewall; the firewall |
+| `admin/src/ui.jsx` (`SheetBlock`, `FigFrame`, `PageHeader` `eyebrow` / `block`), `admin/src/styles.css` (`dx-` classes) | The admin's own light version: title block, mono eyebrow, counts in a figure frame, "Update due" / "Up to date" chips. Presentation only |
+
+Things learned, worth knowing before the next page:
+
+- **An element passed as a prop from an `.astro` file does not reach a Preact component as an element.**
+  `<TitleBlock title={<Brand />} />` written in `.astro` renders an empty title (and `brandify()` prints
+  `[object Object]`). Use `BrandBlock`, or build the element inside a `.jsx` component. `MethodologyBlock.astro` has
+  this fault today: its title block shows no wordmark (part 2's file; reported, not changed here).
+- **A chart inside an island that draws after its data has loaded needs a callback ref** to measure its width
+  (`useWidth` in `analysis/lib.jsx`): with a plain ref the element does not exist when the effect runs.
+- **A drawing that must stay readable on a phone can be HTML.** The firewall and the "how the tools read the record"
+  strip are grids with CSS lines: every label is real text at the label floor, and they need no second drawing.
+- A wide ds drawing in a narrow column (About's 1180 px column) must be let out to the width it was drawn for, or its
+  labels fall under 12 px (`.hb__draw` in `HowBuilt.astro`).
+

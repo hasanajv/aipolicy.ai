@@ -11,10 +11,10 @@
   "rail": {
     "title": "From our publications",
     "issue": "aipolicy monthly",
-    "issueNone": "No issue has been published yet.",
+    "issueNone": "No issue is published at the moment.",
     "read": "Read",
     "report": "Latest report or brief",
-    "reportNone": "No report or brief has been published yet.",
+    "reportNone": "No report or brief is published at the moment.",
     "all": "All publications"
   },
   "next": {
@@ -24,7 +24,7 @@
     "digestHref": "/news/digest/",
     "hub": "global AI developments in the Intelligence Hub",
     "hubHref": "/intelligence-hub/developments/",
-    "news": "AI Policy News",
+    "news": "aipolicy News",
     "newsHref": "/news/"
   },
   "digest": {
@@ -41,5 +41,6 @@
     "archiveNone": "No day’s top stories have been published yet.",
     "method": "How they are chosen: once a day, from the reports the aipolicy news crawler collected, by how many independent sources reported a story, the standing of those sources, its relevance to AI policy and governance, and how recent it is. Stories already listed in the last 60 days are not listed again. No AI is used; an editor approves every day before it is published.",
     "previewLabel": "Review preview — selected by the rules, not yet approved or published. Not visible to the public."
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

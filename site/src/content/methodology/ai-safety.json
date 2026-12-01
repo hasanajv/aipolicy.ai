@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-safety",
   "kind": "observatory",
   "name": "AI Safety & Alignment Observatory",
@@ -138,7 +139,7 @@
                 "Safety frameworks",
                 "A collector re-checks or proposes; a person adds or updates items.",
                 "int-obs-safety-framework-documents",
-                "A document that cannot be read, or whose words changed (usually a new version), is noted in the collection run and the admin's source health; a person adds the new version to frameworks.ts. The page states when the sources were last checked.",
+                "A document that cannot be read, or whose words changed (usually a new version), is noted in the collection run and the admin's source health; a person adds the new version to the list of frameworks. The page states when the sources were last checked.",
                 "1–3 new versions a month"
               ],
               [
@@ -150,7 +151,7 @@
               ]
             ]
           },
-          "source": "api/src/modules/observatories/trackers/safety-geopolitics.ts (upkeep)"
+          "source": "api/src/modules/observatories/trackers/safety-geopolitics.ts (upkeep); the list of frameworks: frameworks.ts"
         },
         {
           "h": "How a source is labelled on the page",
@@ -174,7 +175,8 @@
       "details": [
         {
           "h": "Codebooks",
-          "text": "Observatory: docs/codebooks/observatory-ai-safety.md and docs/codebooks/json/observatory-ai-safety.json. Record types: docs/codebooks/research-publications.md, docs/codebooks/safety-commitments.md, docs/codebooks/safety-frameworks.md. Shared conventions: docs/codebooks/COMMON.md."
+          "text": "Observatory: its own codebook, which also exists in machine-readable form. Record types: the codebooks of Research Publications, safety commitments and safety frameworks. Shared conventions: the conventions that apply to every database.",
+          "source": "docs/codebooks/observatory-ai-safety.md; docs/codebooks/json/observatory-ai-safety.json; docs/codebooks/research-publications.md; docs/codebooks/safety-commitments.md; docs/codebooks/safety-frameworks.md; docs/codebooks/COMMON.md"
         },
         {
           "h": "Commitments vs delivery: fields",
@@ -589,7 +591,7 @@
         },
         {
           "h": "What the public API serves",
-          "text": "The public API serves published items only. The owner's review preview also counts candidates and items in review; it is never served publicly.",
+          "text": "The public API serves published items only. An admin-only preview also counts candidates and items in review; it is never served publicly.",
           "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
         },
         {
@@ -845,7 +847,7 @@
           "list": [
             "Keyword rules are written in English and work on titles, abstracts or listing text.",
             "Date basis is stored only for some record types.",
-            "Tracker items are shown under every catalogue status of their record type except \"planned\" and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+            "Tracker items are shown under every catalogue status of their record type except \"not yet started\" (not shown publicly) and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
           ],
           "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
         }

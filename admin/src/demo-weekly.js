@@ -22,7 +22,7 @@ const content = (headline) => ({
     { id: 'research', title: 'Research, technology and innovation', intro: null, items: [{ heading: 'Sample: an open dataset of incident reports', what: 'Sample: the institute released a dataset (not peer-reviewed).', where: null, who: 'Sample institute', why: 'Sample: researchers can compare incidents across sectors.', next: null, kind: 'research', cites: ['R1'] }] },
   ],
   watch_next: [{ date: day(-10), text: 'Sample: the consultation closes.', cites: ['H1'] }, { date: null, text: 'Sample: a parliamentary committee hearing.', cites: ['H2'] }],
-  platform: [{ text: 'Sample: read the AI Policy News coverage of the consultation.', cites: ['N1'] }],
+  platform: [{ text: 'Sample: read the aipolicy News coverage of the consultation.', cites: ['N1'] }],
 });
 const checksFor = (ok = true) => ({ ok, words: 640, estimatedPages: 1.4, at: ago(1), items: [
   { id: 'citations', group: 'quality', ok: true, severity: 'block', label: 'Every citation refers to supplied material' },

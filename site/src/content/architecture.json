@@ -116,7 +116,7 @@
           "liveWhen": "ask"
         },
         {
-          "label": "Real-time alerts",
+          "label": "E-mail alerts (daily or weekly)",
           "status": "live",
           "liveWhen": "alerts"
         }
@@ -132,7 +132,7 @@
       "color": "#8E2E24",
       "status": "live",
       "text": "Open, sourced records, updated monthly.",
-      "fallback": "Ten databases in four subject groups",
+      "fallback": "Databases in subject groups",
       "count": "{n} databases · {entries} published entries",
       "groups": [
         {
@@ -219,7 +219,7 @@
           "label": "Monthly research reports",
           "status": "live",
           "href": "/research/",
-          "liveWhen": "aiWriting"
+          "liveWhen": "researchReports"
         }
       ]
     },
@@ -298,8 +298,8 @@
       "arms": "Four arms",
       "use": "What you can use"
     },
-    "aiOff": "AI off",
-    "aiOffTip": "AI is used only inside the monthly cycle, and it is switched off today.",
+    "aiOff": {"when": "aiWriting", "on": "AI", "off": "AI off"},
+    "aiOffTip": {"when": "aiWriting", "on": "AI is used only in the marked steps. Every AI draft is read and approved by a person before it is published.", "off": "AI is used only inside the monthly cycle, and it is switched off today."},
     "firewall": "Firewall",
     "publishedOnly": "published only",
     "nodes": {
@@ -397,7 +397,7 @@
       },
       "use-alerts": {
         "label": "Alerts",
-        "tip": "Real-time alerts on what changed in the records.",
+        "tip": "E-mail alerts, daily or weekly, on what was newly published for the countries and topics you follow.",
         "status": "live",
         "liveWhen": "alerts"
       },
@@ -425,7 +425,7 @@
       }
     },
     "armTips": {
-      "databases": "Ten open, sourced databases in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy.",
+      "databases": "Open, sourced databases in subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy.",
       "observatories": "Six monitoring products on how AI develops, each with its own trackers.",
       "research": "Comparisons, timelines, trends and signals counted from the records, and studies built for peer review.",
       "publications": "The day's top AI-policy stories, with the sources."
@@ -456,7 +456,7 @@
     },
     "fallback": {
       "databases": [
-        "10 databases",
+        "Databases",
         ""
       ],
       "observatories": [
@@ -550,7 +550,7 @@
           },
           {
             "label": "aipolicy monthly",
-            "text": "Drafts the monthly briefing. It is never sent automatically.",
+            "text": {"when": "aiWriting", "on": "Drafts the monthly briefing with AI from records and articles the platform has published or approved for public communication; while AI is paused, it is drafted from fixed templates without AI-written text, and each edition says which. An editor reads and approves it; it is never sent automatically.", "off": "Drafts the monthly briefing from fixed templates and the published records and articles, without AI-written text. An editor reads and approves it; it is never sent automatically."},
             "ai": true
           },
           {
@@ -562,8 +562,8 @@
             "text": "Closes the cycle and schedules the next one."
           }
         ],
-        "aiNote": "AI is used only inside this cycle, in the stages marked AI, and it is switched off today. Those stages then run by written rules or wait; nothing else depends on AI.",
-        "aiLabel": "AI step · switched off"
+        "aiNote": {"when": "aiWriting", "on": "AI is used inside this cycle only in the stages marked AI: it proposes, and a person decides what is published. Outside the cycle, AI drafts aipolicy News articles and briefings, which a person approves before publication, and writes the answers of Ask aipolicy from the published records.", "off": "AI is used only inside this cycle, in the stages marked AI, and it is switched off today. Those stages then run by written rules or wait; nothing else depends on AI."},
+        "aiLabel": {"when": "aiWriting", "on": "AI step", "off": "AI step · switched off"}
       },
       {
         "id": "checking",
@@ -707,7 +707,7 @@
           {
             "label": "Monthly research reports",
             "status": "live",
-            "liveWhen": "aiWriting"
+            "liveWhen": "researchReports"
           }
         ],
         "publications": [
@@ -756,7 +756,7 @@
           },
           {
             "label": "Alerts",
-            "text": "Real-time alerts on what changed in the records.",
+            "text": "E-mail alerts, daily or weekly, on what was newly published for the countries and topics you follow.",
             "status": "live",
             "liveWhen": "alerts"
           },
@@ -798,8 +798,8 @@
         "lede": "In plain words.",
         "points": [
           {
-            "label": "AI is off until it is switched on",
-            "text": "AI is switched off today. It can be switched on only by the owner, and then only for the marked steps of the monthly cycle."
+            "label": {"when": "aiWriting", "on": "AI only in marked steps", "off": "AI is off until it is switched on"},
+            "text": {"when": "aiWriting", "on": "AI is switched on only by the owner, and only for the marked steps of the monthly cycle, news drafts and briefings, and Ask aipolicy. The owner can pause it at any time.", "off": "AI is switched off today. It can be switched on only by the owner, and then only for the marked steps of the monthly cycle."}
           },
           {
             "label": "A monthly cap",
@@ -825,7 +825,7 @@
               "href": "/registry/incident-map/"
             },
             {
-              "label": "AI Policy News",
+              "label": "aipolicy News",
               "href": "/news/"
             },
             {
@@ -839,7 +839,7 @@
           "who": "Journalists",
           "links": [
             {
-              "label": "AI Policy News",
+              "label": "aipolicy News",
               "href": "/news/"
             },
             {
@@ -945,5 +945,7 @@
       ]
     }
   },
-  "_status_live": "1 Dec 2026, owner decision \"Everything visible is Live\": only Live is shown; items that need a feature that is not operating carry liveWhen (content/features.json) and are left out until it is on. Statuses of the Knowledge Engine's record and link layers are not shown (no chip). Changed wording (legend note, Advisory tip) is DRAFT, listed in docs/WORDING-PACK-FRAMING.md."
+  "_status_live": "1 Dec 2026, owner decision \"Everything visible is Live\": only Live is shown; items that need a feature that is not operating carry liveWhen (content/features.json) and are left out until it is on. Statuses of the Knowledge Engine's record and link layers are not shown (no chip). Changed wording (legend note, Advisory tip) is DRAFT, listed in docs/WORDING-PACK-FRAMING.md.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): the label \"Real-time alerts\" is now \"E-mail alerts (daily or weekly)\" (feature key `alerts` unchanged; what operates is a daily or weekly e-mail update), the two alert descriptions say \"daily or weekly\", and the cycle stage \"aipolicy monthly\" has two wordings by `aiWriting` (with AI: written with AI; AI off or paused: fixed templates, no AI-written text — api/src/weekly/monthly.ts). Old → new in the pack. Not approved yet."
 }

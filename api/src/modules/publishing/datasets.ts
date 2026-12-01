@@ -52,8 +52,8 @@ const COUNTERS: Record<string, Counter> = {
     return { counts: { systems: r.systems, jurisdictions: r.jurisdictions, sources_listed: s.listed, sources_ingested: s.ingested }, version: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) };
   },
   'bias-registry': async (db, o) => {
-    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM reports r LEFT JOIN report_coding c ON c.report_id = r.id
-      WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND coalesce(c.verification, '') <> 'not_credible'`)).rows[0]!.n;
+    // reviewed reports only: the one definition is the view registry_public_reports (migration 371)
+    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM registry_public_reports`)).rows[0]!.n;
     const live = n >= o.registryPublicMin;
     return { counts: { reports_in_public_statistics: live ? n : null }, version: null, data_as_of: null,
       note: live ? undefined : `below_publication_threshold:${o.registryPublicMin}` };

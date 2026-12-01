@@ -22,7 +22,7 @@ Prepared 1 Dec 2026 with the port of the design pass (part 1: foundation and hom
 | hero.seeBuilt | See how aipolicy is built | prototype |
 | hero.figure (screen readers) | How aipolicy is built, as a drawing of a building | new |
 | film.label | Watch: aipolicy in 2 minutes | prototype |
-| film.meta | 2:00 · text and music · captions | prototype |
+| film.meta | 2:29 · text and music · captions | prototype; the length is the v3 launch film's (2 min 29 s) |
 | film.title | aipolicy in 2 minutes | new |
 | film.poster | Title card of the film “aipolicy in 2 minutes” | new |
 | film.close | Close the film | new |
@@ -653,7 +653,6 @@ Prepared 1 Dec 2026 with the port of the design pass, part 2. **Nothing here is 
 | `toc` | The ten sections |
 | `details` | Technical detail |
 | `detailsCount` | {n} parts |
-| `from` | Written from |
 | `sheet` | Method |
 | `sections` | Sections |
 | `plainFirst` | Plain text first, technical detail one tap below |
@@ -662,3 +661,262 @@ Prepared 1 Dec 2026 with the port of the design pass, part 2. **Nothing here is 
 | `kind.observatory` | Observatory |
 | `kind.tool` | Tool |
 
+
+### Follow-up, 1 Dec 2026 (lead decisions)
+
+Part 3 decisions 6 and 9 are settled: the matrix methodology text now matches the page, and `status.schedule` is reworded and shown under the observatory title block. The page no longer filters any sentence of the method text; the rewording is listed old → new in `docs/WORDING-PACK-METHODOLOGY.md`.
+
+## Part 2, follow-up (lead decisions, 1 Dec 2026) — DRAFT
+
+| Where | Key | Text (DRAFT) | Why |
+|---|---|---|---|
+| `site/src/content/navigation.json` | `servicesMenu` (after About) and `footer.columns[Initiative]` (before "Methodology & independence") | How we verify → `/how-we-verify/` | Lead decision: the page is in the "aipolicy" menu and the footer. The footer has no Trust column; the link sits in Initiative, beside the methodology link |
+| `site/src/content/record-sheet.json` | `law.classLine` | Evidence class: {label} | Law & Standards record page: shown in place of "Verified against a primary source" when the common record layer does not agree (evidence class is not Verified and no source check supports the record). The same text goes into the citation's "Verification:" part |
+| `site/src/content/record-sheet.json` | `law.pending` | Source check recorded | The same place, while the record layer has not answered (first paint, no JavaScript) |
+| `site/src/content/record-sheet.json` | `observation.lineDerived` | Proposed by a written rule from the platform's published data, then confirmed | Governance pages: replaces "Proposed from the platform's published data and confirmed by a person" (`governance-implementation.json` `jurisdiction.derived`, left in the file). Who confirmed is the stored basis, shown under "What is recorded about this value" |
+| `site/src/content/record-sheet.json` | `observation.lineCoded` | Coded from the source, then confirmed | Governance pages: replaces "Coded by a person" (`jurisdiction.coded`, left in the file) |
+| `site/src/content/methodology-ui.json` | `from` | (removed) | Each detail's `source` (the file it was written from) is editor-only and no longer shown |
+
+## Part 4 (1 Dec 2026): Research & Analysis, News & Publications, About, Services and Advisory, Press — DRAFT
+
+Design pass, part 4. All new wording is in one file, `site/src/content/design-pass-4.json` (`_status` DRAFT). Existing
+wording was not changed, with one exception listed under "Reworded": eight sentences in the tool methodology blocks
+(`docs/WORDING-PACK-METHODOLOGY.md`, last section). Nothing here is approved.
+
+### Decisions needed from the owner (part 4)
+
+1. **Press, "aipolicy in brief".** The framing lines of `docs/WORDING-PACK-FRAMING.md` are used in their truthful form
+   (DECISIONS.md, 1 Dec 2026, "Truthful verification wording"): "with every fact **linked** to its official source"
+   (pack: "traced"), "each record **linked** to its official source" (pack: "checked against"), and the trust line is
+   "Every record links to its official source. Every change is dated. Corrections are public." (pack: "A person
+   approves every update", which is not yet true of every record). The News arm line is "the day's top AI-policy
+   stories" (pack adds "and the aipolicy monthly", which is hidden until e-mail operates). Approve, or give other lines.
+2. **Press: existing texts left as they are** (not changed, flagged): the page description and the boilerplate still
+   say "AI bias auditing"; the "Brand assets" box says files "will be published here shortly". Under "Everything
+   visible is Live" the owner may want both revised.
+3. **Advisory title block**: "Offered: On request · Before any work: Independence check · Fees: Quoted per enquiry ·
+   Certification: None". Each restates a sentence already on the page.
+4. **News: the rule note moved up.** The paragraph "How they are chosen: …" (unchanged wording) is now note A beside the
+   day's title block instead of small print under the list; the foot links to the detailed methodology
+   (`/news/digest/#method`).
+5. **News: "N sources report this"** is 1 + the number of "also reported by" sources the API returns for the story.
+6. **Tool methodology sentence**: "The method of the tool is DRAFT and is approved by the owner part by part." →
+   "Every change to this method is dated in the changelog." (and two similar). Approve, or remove the sentence.
+7. **Advisory / methodology wording not changed, flagged**: the four firewall rules on /advisory/ still say "Registry
+   findings" and "open registry investigation" (Services already says "findings"); the tool methodology says "The Bias
+   Registry's confidential reports are never read" while the Bias Registry is hidden.
+
+### New strings (`site/src/content/design-pass-4.json`)
+
+| Key | Text (DRAFT) | Shown on |
+|---|---|---|
+| `research.flow.key` | How the tools read the record | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.title` | From the published records to a number you can open | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[0].k` | Published records | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[0].v` | Only what the databases and observatories have published. | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[1].k` | A written rule | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[1].v` | Each count follows a rule stated in words. No AI. | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[2].k` | A figure | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[2].v` | A count, never a score or a ranking. | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[3].k` | Back to the records | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.steps[3].v` | Every number opens the records behind it. | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.flow.span` | The same records, read four ways | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.laws.key` | Comparing what the laws say? | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.laws.title` | Compare laws, clause by clause | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.laws.text` | Compare jurisdictions counts published records. To compare what AI laws actually say, article by article, use the AI Law Provision Matrix. | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.laws.link` | Compare laws in the matrix | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.laws.href` | /ai-law-provisions/ | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.methodLayer` | Method, one layer down | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `research.methodOpen` | The full method of this tool | /research/ (arm page), /research/compare/ (the link to the matrix), every tool page ("Method, one layer down") |
+| `figure.tabs.chart` | Chart | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.tabs.table` | Table | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.tabs.method` | Method | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.tabs.comparison` | Comparison | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.tabs.list` | List | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.no` | Fig. {n} | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.compare.headline` | {n} of {m} | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.compare.headlineText` | rows where the counts differ | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.compare.foot` | {n} jurisdictions side by side · counts of published records | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.headlineText` | published records with a year, {from}–{to} | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.headlineOne` | published records with a year, {from} | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.yearUsed` | Year used | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.notInChart` | Not in the chart | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.none` | None | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.readWith` | Read with care | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.trends.computed` | Computed | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.timeline.title` | Dated events per year | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.timeline.headlineText` | dated events in this selection | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.timeline.rules` | The date each kind of event uses | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.timeline.undated` | Not placed | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.title` | Signals per month | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.headlineText` | signals in this selection | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.chartLabel` | Signals per month, newest months | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.month` | Month | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.signals` | Signals | Figure frames of Compare, Trends, Timeline, Signals |
+| `figure.signals.notJudgement` | What a signal says | Figure frames of Compare, Trends, Timeline, Signals |
+| `methodPage.peel` | Method of one tool: | /research/method/ |
+| `methodPage.peelGroup` | Show the method of one tool | /research/method/ |
+| `methodPage.whole` | All four | /research/method/ |
+| `methodPage.wholeKey` | Research & Analysis | /research/method/ |
+| `methodPage.wholeTitle` | One set of rules, four tools | /research/method/ |
+| `methodPage.wholeText` | Each tool has its own detailed methodology on its own page: what it reads, the written rule behind every number, its limits and how to cite it. | /research/method/ |
+| `methodPage.open` | Open the detailed methodology | /research/method/ |
+| `news.sheet` | Daily top five | /news/ and /news/digest/ (the daily top five) |
+| `news.day` | Day | /news/ and /news/digest/ (the daily top five) |
+| `news.sources` | Sources read | /news/ and /news/digest/ (the daily top five) |
+| `news.rule` | Rule | /news/ and /news/digest/ (the daily top five) |
+| `news.published` | Published | /news/ and /news/digest/ (the daily top five) |
+| `news.stories` | Stories | /news/ and /news/digest/ (the daily top five) |
+| `news.ruleKey` | Selected by written rules, without AI | /news/ and /news/digest/ (the daily top five) |
+| `news.wordsKey` | The publishers’ own words | /news/ and /news/digest/ (the daily top five) |
+| `news.wordsText` | Headlines and summaries are quoted from the publisher. Nothing here is written by aipolicy. | /news/ and /news/digest/ (the daily top five) |
+| `news.alsoKey` | Also reported by | /news/ and /news/digest/ (the daily top five) |
+| `news.sourcesOne` | 1 source reports this | /news/ and /news/digest/ (the daily top five) |
+| `news.sourcesMany` | {n} sources report this | /news/ and /news/digest/ (the daily top five) |
+| `news.methodLink` | How the five are chosen, in detail | /news/ and /news/digest/ (the daily top five) |
+| `news.methodHref` | /news/digest/#method | /news/ and /news/digest/ (the daily top five) |
+| `news.archiveSheet` | Archive | /news/ and /news/digest/ (the daily top five) |
+| `news.days` | Days published | /news/ and /news/digest/ (the daily top five) |
+| `news.latest` | Latest day | /news/ and /news/digest/ (the daily top five) |
+| `publications.plain` | This page lists what aipolicy has published to read at length. Each entry opens the page where the material itself is kept. | /publications/ |
+| `publications.methodLink` | How the day’s top five stories are chosen | /publications/ |
+| `publications.methodHref` | /news/digest/#method | /publications/ |
+| `about.drawingKey` | The building, in one drawing | /about/ → "How aipolicy is built" |
+| `about.drawingNote` | The same drawing as on the home page. There you can peel it layer by layer and follow one record through it. | /about/ → "How aipolicy is built" |
+| `about.sheet` | How it is built | /about/ → "How aipolicy is built" |
+| `about.cells.layers` | Layers | /about/ → "How aipolicy is built" |
+| `about.cells.steps` | Sections | /about/ → "How aipolicy is built" |
+| `about.cells.status` | Shown | /about/ → "How aipolicy is built" |
+| `about.cells.statusValue` | Only what operates | /about/ → "How aipolicy is built" |
+| `firewall.key` | The firewall, drawn | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.title` | Public work on one side, paid work on the other | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.public` | Public work | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.publicNote` | The four arms: open records, methods and corrections. | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.paid` | Paid work | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.paidNote` | Advisory: analysis, reports and briefings on request. | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.wall` | Firewall | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.flowYes` | Published material only | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.flowYesNote` | Advisory works from what is already public. | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.flowNo` | No advance findings | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.flowNoNote` | Nothing unpublished crosses, in either direction. | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.label` | Drawing of the firewall between aipolicy’s public work and Advisory: only published material crosses to Advisory; unpublished findings and advance notice never cross. | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `firewall.rules` | The four rules | The firewall drawing: /advisory/, /services/, /about/ (section 09) |
+| `advisory.sheet` | Advisory | /advisory/ (title block) |
+| `advisory.cells.offer` | Offered | /advisory/ (title block) |
+| `advisory.cells.offerValue` | On request | /advisory/ (title block) |
+| `advisory.cells.check` | Before any work | /advisory/ (title block) |
+| `advisory.cells.checkValue` | Independence check | /advisory/ (title block) |
+| `advisory.cells.fees` | Fees | /advisory/ (title block) |
+| `advisory.cells.feesValue` | Quoted per enquiry | /advisory/ (title block) |
+| `advisory.cells.cert` | Certification | /advisory/ (title block) |
+| `advisory.cells.certValue` | None | /advisory/ (title block) |
+| `press.key` | aipolicy in brief | /press/ ("aipolicy in brief") |
+| `press.oneLine` | aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its official source. | /press/ ("aipolicy in brief") |
+| `press.twoKey` | In two sentences | /press/ ("aipolicy in brief") |
+| `press.two` | aipolicy brings together the world’s AI laws, enforcement cases, incidents and government uses of AI in one place, each record linked to its official source. Alongside that record it watches how AI itself is developing — frontier models, safety commitments, risks and economic effects — so anyone can see what exists, what is changing and where the gaps are. | /press/ ("aipolicy in brief") |
+| `press.differKey` | What is different | /press/ ("aipolicy in brief") |
+| `press.differ` | Most trackers tell you a law exists. aipolicy shows what it actually says, article by article, and compares it across countries. | /press/ ("aipolicy in brief") |
+| `press.trustKey` | What you can check | /press/ ("aipolicy in brief") |
+| `press.trust[0]` | Every record links to its official source. | /press/ ("aipolicy in brief") |
+| `press.trust[1]` | Every change is dated. | /press/ ("aipolicy in brief") |
+| `press.trust[2]` | Corrections are public. | /press/ ("aipolicy in brief") |
+| `press.armsKey` | The four arms | /press/ ("aipolicy in brief") |
+| `press.arms[0].name` | Databases | /press/ ("aipolicy in brief") |
+| `press.arms[0].text` | the record of how AI is governed. | /press/ ("aipolicy in brief") |
+| `press.arms[0].href` | /databases/ | /press/ ("aipolicy in brief") |
+| `press.arms[1].name` | Observatories | /press/ ("aipolicy in brief") |
+| `press.arms[1].text` | watch how AI itself, and its effects, are changing. | /press/ ("aipolicy in brief") |
+| `press.arms[1].href` | /observatories/ | /press/ ("aipolicy in brief") |
+| `press.arms[2].name` | Research & Analysis | /press/ ("aipolicy in brief") |
+| `press.arms[2].text` | compare, follow trends, find the evidence. | /press/ ("aipolicy in brief") |
+| `press.arms[2].href` | /research/ | /press/ ("aipolicy in brief") |
+| `press.arms[3].name` | News & Publications | /press/ ("aipolicy in brief") |
+| `press.arms[3].text` | the day’s top AI-policy stories. | /press/ ("aipolicy in brief") |
+| `press.arms[3].href` | /news/ | /press/ ("aipolicy in brief") |
+| `press.sheet` | Press kit | /press/ ("aipolicy in brief") |
+| `press.cells.contact` | Contact | /press/ ("aipolicy in brief") |
+| `press.cells.based` | Based in | /press/ ("aipolicy in brief") |
+| `press.cells.basedValue` | Bern, Switzerland | /press/ ("aipolicy in brief") |
+| `press.cells.verify` | Method | /press/ ("aipolicy in brief") |
+| `press.cells.verifyValue` | How we verify | /press/ ("aipolicy in brief") |
+| `press.verifyHref` | /how-we-verify/ | /press/ ("aipolicy in brief") |
+| `press.filmKey` | Film | /press/ ("aipolicy in brief") |
+
+### Existing wording now shown in new places (unchanged)
+
+| Wording | From | Now also shown |
+|---|---|---|
+| "In plain words" boxes `research`, `research-compare`, `research-timeline`, `research-trends`, `research-signals`, `research-method` | `content/plain-words.json` (DRAFT) | Under the title of /research/ and of each tool page |
+| The detailed methodology of Compare, Trends, Timeline, Signals | `content/methodology/{compare,trends,timeline,signals}.json` (DRAFT) | Under each tool ("Method, one layer down"); summaries and section links on /research/method/ |
+| The detailed methodology of the daily top five | `content/methodology/news-top5.json` (DRAFT) | /news/digest/#method (replaces the one-paragraph note at the foot of that page; the paragraph itself is note A of each day) |
+| Chart / Table / Method labels of a figure | this file (`figure.tabs`), same words as part 3 | Figure frames of the tools |
+| The rules of each kind of event (Timeline) and of each signal (Signals), from the API | `GET /v1/analysis/timelines`, `/signals` | The Method layer of the figure (they were a folded list under the results) |
+| The four arms' names | `content/architecture.json` `arms` | The firewall drawing |
+
+### Left out, by rule
+
+- The news page's "From our publications" rail no longer shows "No report or brief has been
+  published yet." while none is published: the block is left out until there is one (rule 1). The string stays in
+  `content/news/news-publications.json`.
+
+### Part 4 follow-up (1 Dec 2026, lead decisions) — DRAFT, applied
+
+| Where | Old | New (DRAFT) |
+|---|---|---|
+| `/research/method/`, rule 1 (`content/arms/analysis.json` `method.sections[0].text`) | … Each record was checked against its sources before publication. … The Bias Registry's confidential reports are never read. | … Each record links to its official source; how each database checks its records is on its methodology page. … (the Bias Registry sentence is now `more[0]` with `liveWhen: biasReporting`: shown once the intake operates) |
+| Tool methodology, section 3 (`content/methodology/{compare,trends,timeline,signals}.json`) | "… never counted. The Bias Registry's confidential reports are never read." (one paragraph) | The paragraph ends at "never counted."; "The Bias Registry's confidential reports are never read." is its own entry `{ text, liveWhen: "biasReporting" }`, shown once the intake operates. Same in `search.json` section 1 ("Reports sent to the Bias Registry are never in the index."; that block is not shown on a page yet). Wording unchanged. |
+| Advisory, firewall rule 1 (`content/arms/advisory.json` `firewall[0].text`) | Registry findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of an investigation touching its clients. | Findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of work that touches its clients. |
+| Advisory, firewall rule 2, Recusal (`firewall[1].text`) | We decline advisory engagements from any organisation that is the subject of an open registry investigation, for the duration of that investigation. | We decline advisory engagements from any organisation whose systems aipolicy is examining, for as long as that work is open. |
+| Press, page description (`design-pass-4.json` `press.description`; was typed in `press.astro`) | Press contact, boilerplate and brand assets for journalists covering AI bias and accountability. | Press contact, boilerplate and brand assets for journalists covering AI governance and policy. |
+| Press, organisation boilerplate (`press.boilerplate`; was typed in the page) | aipolicy — a Swiss-based research project on AI accountability and policy intelligence — is an initiative for AI bias auditing, research built for peer review and regulatory intelligence. Based in Bern, Switzerland, aipolicy is designed to serve private companies, public institutions, European universities and individuals affected by algorithmic decisions. | aipolicy is an independent, evidence-based platform for AI governance and policy, based in Bern, Switzerland. It keeps open, sourced databases on how AI is governed, runs observatories on how AI itself is changing, publishes research and analysis built for peer review, and selects the day's top AI-policy stories by written rules. |
+| Press, brand assets (`press.assets`; was typed in the page) | Logo files and screenshots will be published here shortly. Email info@aipolicy.ai for brand assets in the meantime. | For logo files and screenshots, write to info@aipolicy.ai. |
+
+Not changed, same wording elsewhere (for the owner): `/methodology/` (Methodology & independence) still carries the two
+old firewall sentences ("Registry findings …", "open registry investigation"); `/in-the-news/` still says "AI bias
+auditing"; the Press founder line and "Topics we comment on" still name audits. Once approved, the Advisory and Press
+changes need a dated Changelog entry (CLAUDE.md rule 7).
+
+### Part 4 follow-up 2 (1 Dec 2026, lead decisions) — DRAFT, applied
+
+| Where | Old | New (DRAFT) |
+|---|---|---|
+| `/methodology/` (Methodology & independence), "The firewall" and "Recusal" | The two sentences typed in the page ("Registry findings are never shared …", "… subject of an open registry investigation …") | The page now reads `content/arms/advisory.json` `firewall[0]` and `[1]`: the same two sentences as on /advisory/ (table above), written once |
+| `/in-the-news/`, description and intro | … aipolicy's work on AI bias auditing and accountability. | … aipolicy's work on AI governance and policy. |
+| Press, founder line (`design-pass-4.json` `press.founder`; was typed in the page) | Founder. Research and advisory work on algorithmic fairness, EU AI Act compliance, and audit methodologies. | Founder. Research on algorithmic fairness, AI governance and the EU AI Act. |
+| Press, "Topics we comment on", third topic (`content/press.json`) | Audit & methodology: Independent audits of high-risk AI · Bias measurement methodology · Model & dataset documentation | Evaluation & methodology: Published evaluations and audits of AI systems · Bias measurement methodology · Model & dataset documentation |
+| Search methodology, "Never in the index" (`content/methodology/search.json`; not shown on a page yet) | One sentence: "Bias Registry reports; internal notes of any dataset; …" | A list of the same six items; "Bias Registry reports" carries `liveWhen: biasReporting` |
+| Meta description of a record of Enforcement, Evaluations, Impact Assessments, Accountability, Standards Implementation (`site/src/lib/seo/pages.js` `observatoryDescription`) | "<status>. <first sentence of the summary>" | The same, closed by "Record <ID>." (e.g. "… Record EN-359E0F36."), so that no two records share a description. Generated text, shown by search engines only |
+
+Still for the owner, not changed: the heading of `/methodology/` section 01 says "We also run a registry of
+algorithmic harm"; `/in-the-news/` shows an empty state ("No coverage published yet.").
+
+### Proposed Changelog entry (CLAUDE.md rule 7) — DRAFT, not published; for the owner's approval
+
+- **Version:** next patch version · **Date:** 2026-12-01 · **Tag:** policy · wording
+- **Title:** Advisory, Press and methodology wording brought in line with what operates today
+- **Description:** A claims pass over Advisory, the Press kit and the method pages. Several sentences described
+  services that do not operate (an incident registry's investigations, audits) or said more about checking than is true
+  of every record.
+- **Bullets:**
+  - Advisory and Methodology & independence, firewall rule: "Registry findings are never shared …" now reads "Findings
+    are never shared with Advisory clients before publication, and Advisory is never given advance notice of work that
+    touches its clients."
+  - Advisory and Methodology & independence, recusal rule: "… the subject of an open registry investigation …" now
+    reads "We decline advisory engagements from any organisation whose systems aipolicy is examining, for as long as
+    that work is open."
+  - Press kit: the boilerplate, the page description and the founder line no longer name "AI bias auditing" or audit
+    work; the third comment topic is "Evaluation & methodology"; the brand-assets note no longer promises files
+    "shortly" and gives the address to write to. In the News: the same description change.
+  - Research & Analysis method, rule 1: "Each record was checked against its sources before publication" now reads
+    "Each record links to its official source; how each database checks its records is on its methodology page."
+  - Tool methodologies (Compare, Trends, Timeline, Signals): the sentence on the wording's approval status is replaced
+    by "Every change to this method is dated in the changelog."; sentences about the Bias Registry are shown only
+    while its intake operates.
+
+### Part 4 follow-up 3 (1 Dec 2026, lead decisions) — DRAFT, applied
+
+| Where | Old | New (DRAFT) |
+|---|---|---|
+| `/methodology/`, section 01 heading (`design-pass-4.json` `independence`) | We are building a paid advisory service. We also run a registry of algorithmic harm. Those two facts have to be separated by structure, not by good intentions. | While the Bias Registry intake is off (`biasReporting`): "We are building a paid advisory service next to our public work. The two have to be separated by structure, not by good intentions." The old heading is kept (`withRegistry`) and returns by itself when the intake is switched on. |
+| `/in-the-news/` | An empty page ("No coverage published yet.") | Hidden, with its footer link, while `site/src/content/press-coverage.json` has no entry; the address forwards to `/press/`. It appears by itself at the first build after an entry is added (`content/features.json` `pressCoverage`, `onWhenData`). No wording change. |
+| Meta description of a record (first sentence of its summary) | Cut at the first full stop, also inside "N.D.", "Inc.", "No.", "Art.", "U.S.", "e.g." | Abbreviations no longer end the sentence (`site/src/lib/seo/pages.js` `firstSentence`). Generated text. |

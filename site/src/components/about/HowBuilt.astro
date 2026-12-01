@@ -11,24 +11,43 @@ import A from '../../content/architecture.json';
 import DB from '../../content/arms/databases.json';
 import OBS from '../../content/arms/observatories.json';
 import '../../styles/status.css';
-import { on, shown, hiddenHref } from '../../lib/features.js';
+import { on, shown, hiddenHref, pick } from '../../lib/features.js';
+// Design pass, part 4 (1 Dec 2026): the building itself is drawn here too (the Blueprint, SVG at build time; the home
+// page has it with "peel a layer" and "follow one record"), the page has a title block, the status is the one ds Live
+// chip, and the firewall is drawn in section 09. New labels: content/design-pass-4.json `about` (DRAFT).
+import { Blueprint } from '../ds/blueprint/Blueprint.jsx';
+import { BrandBlock } from '../ds-pages/BrandBlock.jsx';
+import { Brand } from '../Brand.jsx';
+import Firewall from './Firewall.astro';
+import D4 from '../../content/design-pass-4.json';
+import '../../styles/ds.css';
+const X = D4.about;
 
 const B = A.about;
 const S = Object.fromEntries(B.sections.map((s) => [s.id, s]));
 // Everything visible is Live (owner, 1 Dec 2026): only the Live chip is shown; items of a feature that is off are left out.
-const st = (s?: string | null) => (s === 'live' ? { cls: `arch-st arch-st--${s}`, word: (A.status as Record<string, string>)[s] } : null);
+const st = (s?: string | null) => (s === 'live' ? { cls: 'ds-live hb-live', word: (A.status as Record<string, string>)[s] } : null);
 const dbStatus = (id: string) => (A.databaseStatus as Record<string, string>)[id] ?? A.databaseStatus.default;
 const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => id !== 'bias-registry' || on('biasReporting')).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
 const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
 ---
 <section id={B.id} class="hb" aria-labelledby="hb-title" data-no-justify>
   <div class="hb__in">
+    <div class="hb__top">
     <header class="hb__head">
       <p class="hb__k">{B.kicker}</p>
       <h2 class="hb__title" id="hb-title">{B.title}</h2>
       <p class="hb__intro">{B.intro}</p>
-      <a class="hb__diagram" href={B.diagramHref}>{B.diagramLink} <span aria-hidden="true">→</span></a>
     </header>
+    <BrandBlock class="hb__tb" tag={X.sheet} cells={[{ k: X.cells.steps, v: B.sections.length }, { k: X.cells.status, v: X.cells.statusValue }]} />
+    </div>
+    <figure class="hb__draw ds-sheet" aria-labelledby="hb-draw-k">
+      <Blueprint variant="expanded" id="bp-about" />
+      <figcaption>
+        <p class="ds-key" id="hb-draw-k">{X.drawingKey}</p>
+        <p class="hb__draw-note">{X.drawingNote} <a class="hb__diagram" href={B.diagramHref}>{B.diagramLink} <span aria-hidden="true">→</span></a></p>
+      </figcaption>
+    </figure>
 
     <div class="hb__grid">
       <nav class="hb__toc" aria-label={B.toc}>
@@ -58,11 +77,11 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.cycle.stages.map((g: any, i: number) => (
               <li class={g.ai ? 'is-ai' : ''}>
                 <span class="hb-stages__i" aria-hidden="true">{i + 1}</span>
-                <span class="hb-stages__b"><strong>{g.label}</strong>{g.ai && <span class="hb-ai">{S.cycle.aiLabel}</span>}<span class="hb-stages__t">{g.text}</span></span>
+                <span class="hb-stages__b"><strong>{g.label}</strong>{g.ai && <span class="hb-ai">{pick(S.cycle.aiLabel)}</span>}<span class="hb-stages__t">{pick(g.text)}</span></span>
               </li>
             ))}
           </ol>
-          <p class="hb-note"><strong>AI.</strong> {S.cycle.aiNote}</p>
+          <p class="hb-note"><strong>AI.</strong> {pick(S.cycle.aiNote)}</p>
         </section>
 
         {/* 03 checking */}
@@ -163,6 +182,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.advisory.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><span>{it.label}</span>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
           </ul>
           <p class="hb-wall"><strong>{A.advisory.firewall}.</strong> {S.advisory.text}</p>
+          <div class="hb-fw"><Firewall as="h4" id="hb-fw" /></div>
           <p class="hb-links"><a href={S.advisory.link.href}>{S.advisory.link.label} <span aria-hidden="true">→</span></a></p>
         </section>
 
@@ -172,7 +192,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <h3 class="hb-s__h" id="hb-controls-h">{S.controls.title}</h3>
           <p class="hb-s__lede">{S.controls.lede}</p>
           <ul class="hb-steps hb-steps--plain">
-            {S.controls.points.filter(shown).map((x: any) => <li><strong>{x.label}</strong><span>{x.text}</span></li>)}
+            {S.controls.points.filter(shown).map((x: any) => <li><strong>{pick(x.label)}</strong><span>{pick(x.text)}</span></li>)}
           </ul>
         </section>
 
@@ -197,6 +217,19 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
 </section>
 
 <style>
+  .hb__top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 48px; align-items:end; margin:0 0 28px; }
+  .hb__top .hb__head { margin:0; }
+  .hb__tb { min-width:300px; }
+  /* the drawing keeps the width it was drawn for (label floor 12 / 13 px): full bleed on wide screens, edge to edge on phones */
+  .hb__draw { margin:0 0 52px; padding:16px 0 14px; }
+  .hb__draw figcaption { border-top:1px solid #DCD6C8; margin:12px 18px 0; padding-top:12px; }
+  .hb__draw-note { margin:0; font-size:14.5px; line-height:1.55; color:#4A4F5C; }
+  @media (min-width:1280px) { .hb__draw { --w:min(1376px, calc(100vw - 64px)); width:var(--w); margin-left:calc((100% - var(--w)) / 2); box-sizing:border-box; border-left:0; border-right:0; } }
+  .hb-fw { margin:18px 0 0; }
+  .hb :global(.ds-live.hb-live) i { display:none; }
+  .hb-paths__grid :global(.ds-live.hb-live) { color:#8FC7CC; }
+  .hb__toc a span, .hb-s__n { font-size:var(--ds-label) !important; }
+  @media (max-width:900px) { .hb__top { grid-template-columns:1fr; } .hb__tb { min-width:0; }  .hb__draw { border-left:0; border-right:0; } .hb__draw figcaption { margin:12px 0 0; } }
   .hb { background:#FBFAF6; border-top:1px solid #DCD6C8; padding:84px 32px 88px; scroll-margin-top:72px; }
   .hb__in { max-width:1180px; margin:0 auto; }
   .hb__head { max-width:760px; margin:0 0 44px; }

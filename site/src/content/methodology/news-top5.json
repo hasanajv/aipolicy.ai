@@ -2,7 +2,7 @@
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
   "key": "news-top5",
   "kind": "tool",
-  "name": "AI Policy News: the daily top five",
+  "name": "aipolicy News: the daily top five",
   "title": "How the daily top five AI stories are chosen",
   "lede": "The written rule that picks up to five stories a day, without AI, and who approves the list.",
   "page": "/news/",
@@ -12,7 +12,7 @@
       "id": "what",
       "h": "1. What it is, and what it is not",
       "plain": [
-        "Each day, AI Policy News lists up to five AI stories, chosen by a written rule. Five is a ceiling: on a day when fewer stories qualify, fewer are shown.",
+        "Each day, aipolicy News lists up to five AI stories, chosen by a written rule. Five is a ceiling: on a day when fewer stories qualify, fewer are shown.",
         "Each story shows the publisher's own headline, the publisher's own short description where its feed gives one, the source, the date, the link to the original, and the other sources that reported it.",
         "aipolicy writes none of these texts, and no AI writes or chooses them.",
         "It is not a ranking of importance in any deeper sense. The points only decide which stories of the day are listed, and in what order."
@@ -24,8 +24,15 @@
         },
         {
           "h": "What is not operating",
-          "text": "AI-written news articles, the daily briefing and AI summaries are switched off and hidden (site/src/content/features.json, feature \"aiWriting\"). This method covers only the daily selection of stories with the publishers' own words.",
-          "source": "site/src/content/features.json"
+          "text": "AI-written news articles, the daily briefing and AI summaries are switched off and hidden. This method covers only the daily selection of stories with the publishers' own words.",
+          "source": "site/src/content/features.json (feature \"aiWriting\")",
+          "hideWhen": "aiWriting"
+        },
+        {
+          "h": "AI-written articles are separate",
+          "text": "AI-written news articles, the daily briefing and AI summaries are a separate part of aipolicy News: each is drafted with AI and approved by a person before it is published. This method covers only the daily selection of stories with the publishers' own words.",
+          "source": "site/src/content/features.json",
+          "liveWhen": "aiWriting"
         }
       ]
     },
@@ -81,7 +88,7 @@
             "rows": [
               [
                 "Target",
-                "news (AI Policy News), kind: publication"
+                "news (aipolicy News), kind: publication"
               ],
               [
                 "Default frequency",
@@ -115,8 +122,8 @@
       "details": [
         {
           "h": "Where the lists are",
-          "text": "Governance signal and pre-score: api/src/news/stages.ts. Policy topics and AI terms: api/src/news/classify.ts. Policy terms of the gate: api/src/news/digest.ts. There is no separate codebook for the news selection; AI Policy News is a publication, not a dataset.",
-          "source": "docs/codebooks/README.md (\"Not covered\")"
+          "text": "The word lists for the governance signal, the policy topics, the AI terms and the policy terms of the gate are written in the program code. There is no separate codebook for the news selection; aipolicy News is a publication, not a dataset.",
+          "source": "Governance signal and pre-score: api/src/news/stages.ts. Policy topics and AI terms: api/src/news/classify.ts. Policy terms of the gate: api/src/news/digest.ts. docs/codebooks/README.md (\"Not covered\")"
         }
       ]
     },
@@ -156,7 +163,7 @@
       "details": [
         {
           "h": "Approval",
-          "text": "Admin: AI Policy News → Daily runs (\"Approve today's five\"). Auto-publish: off.",
+          "text": "Admin: aipolicy News → Daily runs (\"Approve today's five\"). Auto-publish: off.",
           "source": "docs/NEWS-DIGEST.md; api/src/news/digest.ts"
         }
       ]
@@ -240,8 +247,9 @@
       ],
       "details": [
         {
-          "h": "Source",
-          "text": "docs/NEWS-DIGEST.md (\"Merge measurement\", \"Real runs\")."
+          "h": "How these limits were found",
+          "text": "The rule was run on real collected items on 1 Dec 2026, and every merge of two reports into one story was checked by hand. The rule misses some stories that describe the same event in different words.",
+          "source": "docs/NEWS-DIGEST.md (\"Merge measurement\", \"Real runs\")"
         }
       ]
     },
@@ -261,5 +269,7 @@
         }
       ]
     }
-  ]
+  ],
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): three public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet."
 }

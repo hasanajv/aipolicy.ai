@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "signals",
   "kind": "tool",
   "name": "Signals",
@@ -99,7 +100,8 @@
       "id": "sources",
       "h": "3. Sources and how they are collected",
       "plain": [
-        "The tool reads published records only. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read.",
+        "The tool reads published records only. Drafts, candidates and hidden entries are never counted.",
+        { "text": "The Bias Registry's confidential reports are never read.", "liveWhen": "biasReporting" },
         "\"Published\" includes records published in bulk by a recorded owner decision and items of a first release approved after an independent AI check. Not every published record was reviewed one by one by a person; each record's evidence class says which.",
         "Nothing is collected for this tool."
       ],
@@ -145,7 +147,7 @@
       "h": "6. How records are checked and approved",
       "plain": [
         "The tool adds no check of its own to the records. It relies on each database's publication rule.",
-        "The rules and the thresholds are DRAFT and are approved by the owner part by part."
+        "Every change to a rule or a threshold is dated in the changelog."
       ],
       "shared": [
         "verificationDimensions"
@@ -208,7 +210,8 @@
       "details": [
         {
           "h": "Source",
-          "text": "docs/ANALYSIS-METHODOLOGY.md §1."
+          "text": "aipolicy's analysis methodology, section 1.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §1"
         }
       ]
     },
@@ -218,7 +221,7 @@
       "plain": [
         "The rules of this tool carry a version: signals@2. A change of a rule is a new version.",
         "The full technical method is published by the API and is generated from the code, so it cannot drift from what the tool does.",
-        "It is DRAFT and awaits the owner's approval part by part."
+        "Every change to it is dated in the changelog."
       ],
       "shared": [
         "citation"
@@ -226,8 +229,8 @@
       "details": [
         {
           "h": "Where the technical method lives",
-          "text": "GET /v1/analysis/methodology; docs/ANALYSIS-METHODOLOGY.md; public data: /v1/analysis/signals.",
-          "source": "api/src/routes/analysis.ts"
+          "text": "GET /v1/analysis/methodology (aipolicy's analysis methodology); public data: /v1/analysis/signals.",
+          "source": "api/src/routes/analysis.ts; docs/ANALYSIS-METHODOLOGY.md"
         },
         {
           "h": "Citing a figure",

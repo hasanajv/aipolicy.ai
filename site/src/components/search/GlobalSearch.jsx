@@ -204,7 +204,7 @@ export default function GlobalSearch() {
                 {f.type && g.count > g.items.length && <p class="gs-group__note">{fill(U.showingFirst, { shown: g.items.length, n: g.count })}</p>}
               </section>
             ))}
-            <p class="gs-legend">{U.legend}</p>
+            <p class="gs-legend">{brandify(U.legend)}</p>
           </>
         )}
         {state === 'done' && !!dbHits.length && (
@@ -217,7 +217,7 @@ export default function GlobalSearch() {
         {(!apiEnabled || state === 'failed' || state === 'rate' || (state === 'done' && total === 0)) && (
           <nav class="gs-browse" aria-label={U.browseTitle}>
             <h2 class="gs-browse__title">{U.browseTitle}</h2>
-            <ul>{U.browse.map((b) => <li><a href={b.href}>{b.label}</a></li>)}</ul>
+            <ul>{U.browse.map((b) => <li><a href={b.href}>{brandify(b.label)}</a></li>)}</ul>
           </nav>
         )}
       </div>

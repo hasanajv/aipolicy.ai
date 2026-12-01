@@ -6,15 +6,19 @@ import NewsLayout from '../../layouts/NewsLayout.astro';
 import { DigestArchive } from '../../components/news/NewsDigest.jsx';
 import U from '../../content/news/ui.json';
 import X from '../../content/news/news-publications.json';
+// Design pass, part 4: the detailed methodology of the daily top five (content/methodology/news-top5.json, DRAFT).
+import MethodologyBlock from '../../components/ds/method/MethodologyBlock.astro';
+import DsRuntime from '../../components/ds/DsRuntime.astro';
 ---
 <NewsLayout title={`${X.digest.archiveTitle} — ${U.name}`} description={X.digest.archiveIntro} active="digest" compact npxExact={false}>
   <div class="np-wrap np-wrap--narrow">
     <header class="np-pagehead">
-      <p class="np-kicker">{U.name}</p>
+      <p class="np-kicker np-kicker--pub">{U.name}</p>
       <h1 class="np-pagehead__title">{X.digest.archiveTitle}</h1>
       <p class="np-pagehead__dek">{X.digest.archiveIntro}</p>
     </header>
     <DigestArchive client:load />
-    <p class="np-note" style="margin-top:28px">{X.digest.method}</p>
+    <div class="nd-method"><MethodologyBlock block="news-top5" /></div>
   </div>
+  <DsRuntime />
 </NewsLayout>

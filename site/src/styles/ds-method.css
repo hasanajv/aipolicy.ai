@@ -149,8 +149,7 @@ html:not(.ds-js) .hv-steps button { cursor: default; }
 .mt-d__b .ds-table td { overflow-wrap: anywhere; min-width: 7em; }
 .mt-d__b .ds-table td:first-child { font-family: var(--ds-mono); font-size: 13px; color: var(--ink); }
 .mt-code { font: 500 13px/1.55 var(--ds-mono); background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 12px 14px; margin: 0 0 8px; overflow-x: auto; white-space: pre; color: var(--ink); }
-.mt-d__b .mt-src { font: 500 var(--ds-label)/1.5 var(--ds-mono); color: var(--muted); margin: 6px 0 0; }
-.mt-src span { font-weight: 700; }
+.mt-d__b code { font: 500 13px/1.5 var(--ds-mono); color: var(--ink); overflow-wrap: anywhere; }
 /* the "In plain words" box on a database page */
 .ds-plain-slot { margin: 0 0 24px; }
 @media (max-width: 900px) {

@@ -15,6 +15,7 @@
     "devNote": "A living database: it is updated every month, and new actions are added only after they have been checked against their official sources. It is not a complete list.",
     "methodologyLink": "How the tracker is built",
     "notAFinding": "Not decided. An investigation or a complaint is not a finding of wrongdoing.",
+    "underAppealNote": "Decided, under appeal. The decision is not final.",
     "settledNote": "Settled. A settlement is not a finding of wrongdoing.",
     "offline": "The tracker could not be loaded. Please try again later.",
     "missing": "No record was requested, or it is no longer public. Choose a record from the list.",

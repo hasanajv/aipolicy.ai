@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-risk",
   "kind": "observatory",
   "name": "AI Risk Intelligence Observatory",
@@ -172,7 +173,8 @@
       "details": [
         {
           "h": "Codebooks",
-          "text": "Observatory: docs/codebooks/observatory-ai-risk.md and docs/codebooks/json/observatory-ai-risk.json. Record types: docs/codebooks/ai-risk-assessments.md, docs/codebooks/ai-risk-register.md, docs/codebooks/ai-security-incidents.md. Shared conventions: docs/codebooks/COMMON.md."
+          "text": "Observatory: its own codebook, which also exists in machine-readable form. Record types: the codebooks of AI risk assessments, the AI risk register and AI security incidents. Shared conventions: the conventions that apply to every database.",
+          "source": "docs/codebooks/observatory-ai-risk.md; docs/codebooks/json/observatory-ai-risk.json; docs/codebooks/ai-risk-assessments.md; docs/codebooks/ai-risk-register.md; docs/codebooks/ai-security-incidents.md; docs/codebooks/COMMON.md"
         },
         {
           "h": "Risk register: fields",
@@ -578,7 +580,7 @@
         },
         {
           "h": "What the public API serves",
-          "text": "The public API serves published items only. The owner's review preview also counts candidates and items in review; it is never served publicly.",
+          "text": "The public API serves published items only. An admin-only preview also counts candidates and items in review; it is never served publicly.",
           "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
         },
         {
@@ -836,7 +838,7 @@
           "list": [
             "Keyword rules are written in English and work on titles, abstracts or listing text.",
             "Date basis is stored only for some record types.",
-            "Tracker items are shown under every catalogue status of their record type except \"planned\" and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+            "Tracker items are shown under every catalogue status of their record type except \"not yet started\" (not shown publicly) and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
           ],
           "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
         }

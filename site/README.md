@@ -8,12 +8,26 @@ Search-engine rules, sitemaps, redirects and the build checks: `../docs/SEO-ARCH
 ```bash
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # the production chain Netlify runs: website → dist/ (pages, thin-page guard, sitemaps, redirects,
+npm run build     # needs PUBLIC_FEATURE_PROFILE (below). The production chain Netlify runs: website → dist/ (pages, thin-page guard, sitemaps, redirects,
                   # sharing images, security headers, internal-leak check, SEO check), then the app build → app-dist/
 npm run build:app # the app build alone (PUBLIC_APP=1): the same pages in app mode with a tab bar, icons and a web app
                   # manifest — the installable web app offered from /get-app/ (no store versions)
 npm run preview   # serve dist/
 ```
+
+**Feature profiles.** `PUBLIC_FEATURE_PROFILE=launch|prelaunch` decides which built features the build shows
+(`src/content/features.json` → `profiles`). `launch` shows Ask aipolicy, the Bias Registry intake,
+AI-written content, subscriptions, the monthly sign-up, accounts, alerts, Advisory reviews and the Research Lab as
+operating; `prelaunch` hides them. Single overrides: `PUBLIC_FEATURES_ON=key,key`, `PUBLIC_FEATURES_OFF=key,key`.
+**A build must name its profile:** `npm run build` and `npm run build:app` stop without the setting
+(`scripts/require-feature-profile.mjs`), so a deployment never falls back to the default (`launch`, used only by
+`npm run dev`). Both profiles pass the same build checks. Details and the launch-day steps: `../docs/ACTIVATION-CHECKLIST.md`.
+
+```bash
+PUBLIC_FEATURE_PROFILE=prelaunch npm run build   # a deployment before the launch day
+PUBLIC_FEATURE_PROFILE=launch npm run build      # the launch build (launch day and after)
+```
+
 
 ## Layout
 
@@ -40,7 +54,7 @@ The site talks to the API named in `PUBLIC_API_BASE`. Production builds read it 
 (`https://api.aipolicy.ai`); a value on the command line overrides the file:
 
 ```bash
-PUBLIC_API_BASE=http://localhost:8787 npm run build
+PUBLIC_API_BASE=http://localhost:8787 PUBLIC_FEATURE_PROFILE=prelaunch npm run build
 ```
 
 `npm run dev` has no API unless you set the variable; the forms then stay front-end only.

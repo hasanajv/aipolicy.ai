@@ -16,7 +16,7 @@ import '../../styles/hub-country.css';
     <header class="hb-head hb-head--sub" data-database="research-assistant">
       <div class="hb-wrap hb-head__top">
         <p class="hb-eyebrow hb-crumb"><span>{T.eyebrow}</span></p>
-        <h1 class="hb-title">{T.title}<span class="hb-badge">{T.badge}</span></h1>
+        <h1 class="hb-title">{T.title}{T.badge && <span class="hb-badge">{T.badge}</span>}</h1>
         <p class="hb-lede ra-lede">{T.lede}</p>
       </div>
     </header>

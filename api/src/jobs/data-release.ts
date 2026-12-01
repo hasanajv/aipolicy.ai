@@ -4,7 +4,9 @@
 // manifest that first-data.sh replays"). A manifest (api/data/releases/<date>.json) lists the data steps of a release in
 // order; this job performs them on a migrated database:
 //   migrate · provisions-import · intake-candidates · sources-sync · observatories-collect · observatories-backfill · news-digest ·
-//   verification-import · first-release-matrix · first-release-trackers · close-first-release · checks · preview-exports
+//   verification-import · first-release-matrix · first-release-trackers · close-first-release · accuracy-corrections ·
+//   standing-corrections · text-versions-backfill · text-versions-import · text-versions-history-export · state-duties-import · state-duties-search-places · state-duties-first-release ·
+//   checks · preview-exports
 // Rules (owner decisions of 1 Dec 2026, docs/architecture/DECISIONS.md):
 //   * every step is idempotent (imports never overwrite, collectors never create a key twice, verdict files are imported
 //     once, approvals only touch candidates that pass every condition), so replaying a release changes nothing;
@@ -229,6 +231,24 @@ async function closeFirstReleases(db: Db, step: Step, o: RunOptions) {
   return out;
 }
 
+// ------------------------------------------------------------------ duties on the state (S3)
+/** A step's file, checked against the manifest's sha256 when one is given. */
+function checkedFile(f: { file: string; sha256?: string }) {
+  const file = dataPath(f.file);
+  if (f.sha256 && sha256(file) !== f.sha256) throw new Error(`${f.file} differs from the manifest (sha256); update the manifest after a checked change`);
+  return file;
+}
+async function stateDutiesImportStep(db: Db, step: Step, release: string) {
+  const { stateDutiesImport } = await import('./state-duties-release.js');
+  return stateDutiesImport(db, { duties: checkedFile(step.duties), delivery: checkedFile(step.delivery), places: checkedFile(step.places) }, `data release ${release}`);
+}
+async function stateDutiesFirstReleaseStep(db: Db, step: Step, o: RunOptions, release: string) {
+  const { stateDutiesFirstRelease } = await import('./state-duties-release.js');
+  const verdicts = checkedFile(step.verdicts);
+  return stateDutiesFirstRelease(db, { verdicts, verdicts_rel: path.relative(API_DIR, verdicts), sha256: sha256(verdicts), delivery: checkedFile(step.delivery),
+    site_file: step.site_file ? path.resolve(API_DIR, step.site_file) : null }, { confirm: o.confirmApprovals, by: `data release ${release}` });
+}
+
 // ------------------------------------------------------------------ checks
 const PERSONAL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 export async function releaseChecks(db: Db, step: Step) {
@@ -248,6 +268,11 @@ export async function releaseChecks(db: Db, step: Step) {
     news_digest_items_without_confirmed_verdict: (await q(`SELECT count(*)::int AS n FROM news_digest_items i WHERE i.reviewed_by IN (SELECT name FROM staff_users WHERE account_kind = 'ai_check')
       AND NOT EXISTS (SELECT 1 FROM aip_verdicts v JOIN aip_verify_campaigns c ON c.id = v.campaign_id WHERE c.target_id = 'news' AND v.pid = 'news-digest:' || i.day::text || '/' || i.id::text AND v.verdict = 'confirmed')`))[0].n,
     intel_proposals: (await q(`SELECT count(*)::int AS n FROM intel_proposals WHERE reviewer IN (SELECT name FROM staff_users WHERE account_kind = 'ai_check')`))[0].n,
+    // duties on the state (S3): the AI-check account approves first-release rows only, never a run item
+    sd_rows: (await q(`SELECT (SELECT count(*) FROM sd_duties WHERE approved_by_staff IN (${ai}) AND (approval_basis <> 'first_release_ai_checked' OR run_id IS NOT NULL))
+      + (SELECT count(*) FROM sd_delivery WHERE approved_by_staff IN (${ai}) AND (approval_basis <> 'first_release_ai_checked' OR run_id IS NOT NULL))
+      + (SELECT count(*) FROM sd_duty_versions WHERE approved_by_staff IN (${ai}) AND change_kind <> 'first_coding')
+      + (SELECT count(*) FROM sd_delivery_versions WHERE approved_by_staff IN (${ai}) AND change_kind <> 'first_record') AS n`))[0].n,
   };
   // 2. every AI-checked approval names verdicts that exist, are confirmed and are about that item
   const refs = async (table: string, pidExpr: string) => {
@@ -261,15 +286,24 @@ export async function releaseChecks(db: Db, step: Step) {
     }
     return { approved: rows.length, without_verdict_ref: missing, ref_not_confirmed_or_other_item: bad };
   };
-  checks.verdict_refs = { obs_records: await refs('obs_records', 'id'), lpm_cells: await refs('lpm_cells', `'lpm:' || law_id || '/' || provision_key`) };
+  checks.verdict_refs = { obs_records: await refs('obs_records', 'id'), lpm_cells: await refs('lpm_cells', `'lpm:' || law_id || '/' || provision_key`),
+    sd_duties: await refs('sd_duties', `'sd:' || id`), sd_delivery: await refs('sd_delivery', `'sd_delivery:' || id`) };
   // 3. first releases closed after they happened
   checks.first_release = await q(`SELECT t.id, t.first_release_open, t.first_release_closed_at IS NOT NULL AS closed,
       CASE WHEN t.id = 'law-provision-matrix' THEN (SELECT count(*) FROM lpm_cells WHERE approval_basis = 'first_release_ai_checked')
            WHEN t.id = 'news' THEN (SELECT count(*) FROM news_digest_items WHERE reviewed_by IN (SELECT name FROM staff_users WHERE account_kind = 'ai_check'))
+           WHEN t.id = 'state-duties' THEN (SELECT count(*) FROM sd_duties WHERE approval_basis = 'first_release_ai_checked') + (SELECT count(*) FROM sd_delivery WHERE approval_basis = 'first_release_ai_checked')
            ELSE (SELECT count(*) FROM obs_records o WHERE o.dataset = t.id AND o.approval_basis = 'first_release_ai_checked') END::int AS ai_checked
     FROM aip_targets t WHERE t.first_release_open OR t.first_release_closed_at IS NOT NULL ORDER BY t.id`);
   // 3b. the Provision Matrix's first release is per law (migration 363): closed after the law's approval run; an AI-checked
   //     cell of a law must have been approved while the law was open (before its closing)
+  // 3c. S2: every published answer is in the ledger (the mirror), and the AI-check account approved first codings only
+  if ((await q(`SELECT to_regclass('lpm_cell_versions') IS NOT NULL AS ok`))[0].ok) checks.ledger = (await q(`SELECT
+      (SELECT count(*)::int FROM lpm_cells WHERE state = 'published') AS published_cells, (SELECT count(*)::int FROM lpm_cells_unmirrored()) AS published_cells_not_in_ledger,
+      (SELECT ledger_mirror FROM lpm_settings WHERE id) AS mirror_on, (SELECT public_api_history FROM lpm_settings WHERE id) AS public_history_on,
+      (SELECT count(*)::int FROM lpm_cell_versions WHERE state = 'published') AS published_versions,
+      (SELECT count(*)::int FROM lpm_cell_versions WHERE approval_basis = 'first_release_ai_checked' AND change_kind <> 'first_coding') AS ai_checked_not_first_coding,
+      (SELECT count(*)::int FROM lpm_cell_versions WHERE approved_by_staff IN (${ai}) AND approval_basis <> 'first_release_ai_checked') AS ai_check_outside_first_release`))[0];
   checks.law_first_release = await q(`SELECT l.id, l.scope_type, l.first_release_open, l.first_release_closed_by,
       (SELECT count(*)::int FROM lpm_cells c WHERE c.law_id = l.id AND c.approval_basis = 'first_release_ai_checked') AS ai_checked,
       (SELECT count(*)::int FROM lpm_cells c WHERE c.law_id = l.id AND c.approval_basis = 'first_release_ai_checked' AND c.approved_at > l.first_release_closed_at) AS ai_checked_after_closing,
@@ -296,7 +330,10 @@ export async function publicExportScan(db: Db, cfg?: import('../config.js').Conf
   let n = 0;
   const get = async (p: string) => { const r = await app.request(p, { headers: { 'x-forwarded-for': `203.0.113.${(n++ % 250) + 1}` } }); return { status: r.status, body: await r.text() }; };
   const staff = (await db.query<{ name: string }>(`SELECT DISTINCT name FROM staff_users WHERE coalesce(account_kind,'person') <> 'ai_check' AND name ~ '\\s'`)).rows.map((r) => r.name).filter((n) => n.length >= 6);
-  const paths = ['/v1/law-provisions/matrix', '/v1/law-provisions/matrix.csv', '/v1/news/digest', '/v1/news/digests', '/v1/observatories'];
+  const paths = ['/v1/law-provisions/matrix', '/v1/law-provisions/matrix.csv', '/v1/law-provisions/history.csv', '/v1/law-provisions/history.json', '/v1/law-provisions/text-versions.csv', '/v1/law-provisions/law-links.csv',
+    '/v1/news/digest', '/v1/news/digests', '/v1/observatories',
+    // duties on the state (S3): the open downloads and the deadline list (404 while switched off)
+    '/v1/state-duties/duties.csv', '/v1/state-duties/delivery.csv', '/v1/state-duties/delivery-history.csv', '/v1/state-duties/searches.csv', '/v1/state-duties/deadlines', '/v1/state-duties/deadlines.ics'];
   const obs = JSON.parse((await get('/v1/observatories')).body || '{}');
   for (const o of obs.items ?? obs.observatories ?? obs ?? []) for (const t of o.trackers ?? []) if (t.view === 'table') for (const f of ['json', 'csv', 'datapackage']) paths.push(`/v1/observatories/${o.key}/trackers/${t.key}/data?format=${f}`);
   // every database download (CC BY; open without an account by the owner's decision of 1 Dec 2026)
@@ -317,6 +354,21 @@ export async function publicExportScan(db: Db, cfg?: import('../config.js').Conf
     for (const k of ['review_note', 'editor_notes', 'reviewer', 'approved_by_staff', 'password', 'totp']) if (r.body.includes(`"${k}"`) || new RegExp(`(^|,)${k}(,|$)`, 'm').test(r.body)) found.push({ path: p, status: r.status, problem: `internal field ${k}` });
   }
   return { paths: paths.length, read_200: read, not_read: notRead, problems: found };
+}
+
+// ------------------------------------------------------------------ S2: the history files of the release (package P3)
+/** history.csv, text-versions.csv and law-links.csv exactly as the public API serves them (public laws, published
+ *  versions, no names), with their sha256; nothing when the public history is off (content rule 1). */
+async function historyExport(db: Db, dir: string) {
+  const H = await import('../routes/law-provisions-history.js');
+  if (!(await H.publicHistoryOn(db))) return { skipped: 'the public history is off (lpm_settings.public_api_history): no history file is released' };
+  fs.mkdirSync(dir, { recursive: true });
+  const rows = await H.publicHistory(db), tvs = await H.publicTextVersions(db), links = await H.publicLawLinks(db);
+  const files = [['ai-law-provisions-history.csv', H.historyCsv(rows)], ['ai-law-provisions-text-versions.csv', H.textVersionsCsv(tvs)], ['ai-law-provisions-law-links.csv', H.lawLinksCsv(links)]] as const;
+  const staff = (await db.query<{ name: string }>(`SELECT name FROM staff_users WHERE coalesce(account_kind,'person') <> 'ai_check' AND name ~ '\\s'`)).rows.map((r) => r.name).filter((n) => n.length >= 6);
+  return { dir, versions: rows.length, text_versions: tvs.length, links: links.length, by_kind: rows.reduce((m: Record<string, number>, r: any) => ({ ...m, [r.change_kind]: (m[r.change_kind] ?? 0) + 1 }), {}),
+    files: files.map(([name, body]) => { const f = path.join(dir, name); fs.writeFileSync(f, body);
+      return { file: name, bytes: Buffer.byteLength(body), sha256: sha256(f), staff_names: staff.filter((n) => body.includes(n)), emails: [...new Set(body.match(PERSONAL) ?? [])].slice(0, 5) }; }) };
 }
 
 // ------------------------------------------------------------------ review-preview files (never production)
@@ -368,13 +420,28 @@ export async function applyRelease(db: Db, manifest: Manifest, o: RunOptions) {
         case 'first-release-trackers': result = await firstReleaseTrackers(db, step, o); break;
         case 'close-first-release': result = await closeFirstReleases(db, step, o); break;
         case 'news-first-release': { const { newsFirstRelease } = await import('./news-first-release.js'); result = await newsFirstRelease(db, { confirm: o.confirmApprovals }); break; }
+        case 'accuracy-corrections': { const { applyAccuracyCorrections } = await import('./accuracy-corrections.js'); result = await applyAccuracyCorrections(db, step as any, { file: dataPath(step.file) }); break; }
+        // corrections of a law's legal standing (released matrix texts and notes, Law & Standards records); before text-versions-backfill
+        case 'standing-corrections': { const { applyStandingCorrections } = await import('./standing-corrections.js'); result = await applyStandingCorrections(db, step as any, { file: dataPath(step.file) }); break; }
+        // S2 (migration 368) and S3 (migration 370): the hand-checked seed files are read here, at data-release time, never in SQL.
+        case 'text-versions-backfill': {
+          if (step.file && step.sha256 && sha256(dataPath(step.file)) !== step.sha256) throw new Error(`${step.file} differs from the manifest (sha256)`);
+          const { backfillTextVersions } = await import('./law-text-versions-backfill.js'); result = await backfillTextVersions(db, { seedFile: step.file ? dataPath(step.file) : undefined, by: `data release ${manifest.release}` }); break; }
+        // S2 (package P1): back-coded earlier texts as candidates; with --confirm-approvals approved on the AI-checked basis (decision D1), then the public history switch
+        case 'text-versions-import': { const { runTextVersionsImport } = await import('./law-text-version-import.js'); result = await runTextVersionsImport(db, step as any, { confirm: o.confirmApprovals, resolve: dataPath, release: manifest.release }); break; }
+        // S2 (package P3): the history files of the release (history.csv, text-versions.csv, law-links.csv), as the public API serves them
+        case 'text-versions-history-export': result = await historyExport(db, o.previewDir ?? path.resolve(step.dir ?? 'preview')); break;
+        case 'state-duties-search-places': { const { seedSearchPlaces } = await import('./state-duties-seed.js'); result = await seedSearchPlaces(db, { file: step.file ? dataPath(step.file) : undefined, by: `data release ${manifest.release}` }); break; }
+        // S3 duties on the state (package P7): the coded release, then its first release (api/src/jobs/state-duties-release.ts)
+        case 'state-duties-import': result = await stateDutiesImportStep(db, step, manifest.release); break;
+        case 'state-duties-first-release': result = await stateDutiesFirstReleaseStep(db, step, o, manifest.release); break;
         case 'checks': result = await releaseChecks(db, step); break;
         case 'preview-exports': result = await previewExports(db, o.previewDir ?? path.resolve(step.dir ?? 'preview')); break;
         default: throw new Error(`unknown step kind ${step.kind}`);
       }
       results.push({ id: step.id, kind: step.kind, status: 'done', ms: Date.now() - t0, result });
       await db.query(`INSERT INTO admin_audit (actor_id, actor_name, action, target, detail) VALUES (NULL, $1, $2, $3, $4::jsonb)`,
-        [`data release ${manifest.release}`, `Data release ${manifest.release}: step ${step.id}${['first-release-matrix', 'first-release-trackers', 'close-first-release', 'news-first-release'].includes(step.kind) && !o.confirmApprovals ? ' (dry run)' : ''}`, step.kind,
+        [`data release ${manifest.release}`, `Data release ${manifest.release}: step ${step.id}${['first-release-matrix', 'first-release-trackers', 'close-first-release', 'news-first-release', 'state-duties-first-release', 'text-versions-import'].includes(step.kind) && !o.confirmApprovals ? ' (dry run)' : ''}`, step.kind,
           JSON.stringify({ manifest_version: manifest.manifest_version, live: o.live, confirm_approvals: o.confirmApprovals, ms: Date.now() - t0, summary: JSON.stringify(result).slice(0, 4000) })]);
     } catch (e) {
       results.push({ id: step.id, kind: step.kind, status: 'failed', ms: Date.now() - t0, error: (e as Error).stack?.slice(0, 2000) ?? String(e) });

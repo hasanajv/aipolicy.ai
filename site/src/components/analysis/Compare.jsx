@@ -5,7 +5,8 @@
 // same filter) linking to that list, and the records behind it, each linked to its page and its source. On a phone the
 // table becomes one card per row. The address holds the selection (shareable); CSV export from the API.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { A, C, fill, num, fmtDate, flagOf, safeHref, apiHref, NAME, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
+import { Figure, MethodSheet } from '../ds/Figure.jsx';
+import { A, C, FG, fill, num, fmtDate, flagOf, safeHref, apiHref, NAME, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
 
 const K = A.compare;
 const PRESETS = K.presetList.filter(([, cs]) => cs.every((c) => NAME[c]));
@@ -48,6 +49,12 @@ export default function Compare() {
     const differs = (r) => new Set(js.map((j) => (j.cells[r.id] ? j.cells[r.id].n : 'na'))).size > 1;
     return Object.entries(d.sections).map(([id, label]) => ({ id, label, rows: d.rows.filter((r) => r.section === id && (!r.eu_only || js.some((j) => j.eu_member)) && (!differ || differs(r))) })).filter((g) => g.rows.length);
   }, [d, differ]);
+  // The headline of the figure: in how many rows the counts differ (the rule of "Only rows where the counts differ").
+  const diff = useMemo(() => {
+    if (!d) return null;
+    const rows = d.rows.filter((r) => !r.eu_only || js.some((j) => j.eu_member));
+    return { n: rows.filter((r) => new Set(js.map((j) => (j.cells[r.id] ? j.cells[r.id].n : 'na'))).size > 1).length, m: rows.length };
+  }, [d]);
   const copy = async () => { try { await navigator.clipboard.writeText(location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   return (
     <div class="an" data-compare>
@@ -68,7 +75,11 @@ export default function Compare() {
           <button type="button" class="an-btn an-btn--ghost" onClick={copy}>{copied ? K.copied : K.share}</button>
           <a class="an-btn an-btn--ghost" href={apiHref(`/comparison.csv?j=${list.join(',')}`)} download>{K.csv}</a>
         </div>
-        <nav class="an-topics" aria-label={K.topic}>{groups.map((g) => <a href={`#an-s-${g.id}`}>{g.label}</a>)}</nav>
+        <Figure class="an-fig an-fig--cmp" no={fill(FG.no, { n: 1 })} kicker={K.title} title={js.map((j) => j.name).join(' · ')}
+          headline={diff ? { value: fill(FG.compare.headline, { n: num(diff.n), m: num(diff.m) }), text: FG.compare.headlineText } : undefined}
+          tabs={{ chart: FG.tabs.comparison, method: FG.tabs.method }} foot={fill(FG.compare.foot, { n: js.length })}
+          chart={<>
+            <nav class="an-topics" aria-label={K.topic}>{groups.map((g) => <a href={`#an-s-${g.id}`}>{g.label}</a>)}</nav>
         <div class="an-cmp-wrap">
           <table class="an-cmp" style={`--cols:${js.length}`}>
             <caption class="visually-hidden">{A.compare.title}: {js.map((j) => j.name).join(', ')}</caption>
@@ -85,13 +96,11 @@ export default function Compare() {
               </tbody>))}
           </table>
         </div>
-        {/* How it is counted, folded under "Method" (usability review 1 Dec 2026, fix 12): the plain reading note first, the
-            computation details (query version, method status) inside. */}
-        <p class="an-note">{K.noRanking}</p>
-        <details class="an-rules an-method"><summary>{C.method}</summary>
-          <p class="an-note">{K.observatoryNote}</p>
-          <Provenance d={d} />
-        </details>
+          </>}
+          method={<>
+            <MethodSheet rows={[{ k: C.method, v: K.observatoryNote }, { k: FG.trends.computed, v: <Provenance d={d} /> }]} />
+          </>} />
+        <p class="an-note an-fig__after">{K.noRanking}</p>
       </>}</Status>}
     </div>
   );

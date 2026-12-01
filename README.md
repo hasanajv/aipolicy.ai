@@ -76,9 +76,11 @@ worker and the admin panel together.
 ## Build
 
 ```bash
-cd site  && npm run build        # website → site/dist (pages, sitemaps, redirects, sharing images, security headers,
+# The website build needs its feature profile named: PUBLIC_FEATURE_PROFILE=prelaunch (before the launch day) or
+# launch. Without it the build stops (docs/ACTIVATION-CHECKLIST.md, "Feature profiles").
+cd site  && PUBLIC_FEATURE_PROFILE=prelaunch npm run build        # website → site/dist (pages, sitemaps, redirects, sharing images, security headers,
                                  # checks), then the app build → site/app-dist
-cd site  && npm run build:app    # the app build alone
+cd site  && PUBLIC_FEATURE_PROFILE=prelaunch npm run build:app    # the app build alone
 cd admin && npm run build        # → admin/dist (served by the API when ADMIN_UI_DIR points to it)
 cd admin && npm run build:demo   # → admin/demo-dist (sample data only; never deploy it as the real panel)
 cd api   && npm run build        # → api/dist (the server image is built by api/Dockerfile from the repository root)
@@ -108,7 +110,9 @@ scan, the API type checks, boundary check, tests and dependency audit, both admi
 
 ## Deploy
 
-- **Website:** Netlify builds `site/` (`netlify.toml`: `npm run build`, publish `dist`).
+- **Website:** Netlify builds `site/` (`netlify.toml`: `npm run build`, publish `dist`). The build stops unless
+  `PUBLIC_FEATURE_PROFILE` (`prelaunch` or `launch`) is set in Netlify's environment variables: no deployment can show
+  the launch features by default (docs/ACTIVATION-CHECKLIST.md).
 - **Server:** one Linux server with Docker runs the API, the worker, Caddy (HTTPS) and the nightly backup; the database
   is a hosted PostgreSQL. `bash deploy/setup.sh` installs and starts everything and prints a temporary admin password;
   `bash deploy/first-data.sh` loads the seed data once; `bash deploy/update.sh` installs a new version. Migrations are

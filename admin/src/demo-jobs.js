@@ -5,7 +5,7 @@
 
 const ago = (min) => new Date(Date.now() - min * 60_000).toISOString();
 const ahead = (min) => new Date(Date.now() + min * 60_000).toISOString();
-const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'AI Policy News', weekly: 'aipolicy Monthly' };
+const DATASET = { 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', 'incident-map': 'AI Incident Map', 'bias-registry': 'Bias Registry', news: 'aipolicy News', weekly: 'aipolicy Monthly' };
 const CODE_NOTE = 'This schedule is defined in the code (api/src/worker.ts) and changes only with a release. It can be paused here.';
 const QUEUE_NOTE = 'Jobs of this type are added to the queue by other jobs or by hand; there is no schedule of its own.';
 
@@ -16,8 +16,8 @@ const run = (table, o) => ({ source_table: table, run_id: String(o.run_id ?? seq
 
 // [kind, name, label, dataset, area, schedule, scheduleSource, nextMin, runs(table, …)]
 const JOBS = [
-  ['worker', 'news', 'AI Policy News: crawl, assess, select and write', 'news', 'news', 'Every 10 minutes (each source at its own frequency)', 'code', 6, 'B', [run('job_runs', { at: ago(4), dur: 212, p: 31, c: 9 })]],
-  ['worker', 'news-publish', 'AI Policy News: publish scheduled articles', 'news', 'news', 'Every minute', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 1, p: 0 })]],
+  ['worker', 'news', 'aipolicy News: crawl, assess, select and write', 'news', 'news', 'Every 10 minutes (each source at its own frequency)', 'code', 6, 'B', [run('job_runs', { at: ago(4), dur: 212, p: 31, c: 9 })]],
+  ['worker', 'news-publish', 'aipolicy News: publish scheduled articles', 'news', 'news', 'Every minute', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 1, p: 0 })]],
   ['worker', 'hub', 'Intelligence Hub: crawl and process', 'law-and-standards', 'hub', 'Every 5 minutes (works the job queue for up to 4 minutes)', 'code', 3, 'B', [run('job_runs', { at: ago(2), dur: 240, p: 18 })]],
   ['worker', 'hub-schedule', 'Intelligence Hub: schedule source crawls', 'law-and-standards', 'hub', 'Every 30 minutes (each source at its own frequency)', 'code', 22, 'A', [run('job_runs', { at: ago(8), dur: 3, c: 12 })]],
   ['worker', 'hub-monthly', 'Intelligence Hub: monthly monitoring run', 'law-and-standards', 'hub', 'Every minute (starts the run for the previous month once, on the configured day and hour)', 'setting', 60 * 24 * 12, 'B',
@@ -34,7 +34,7 @@ const JOBS = [
   ['worker', 'queue', 'Shared job queue: run queued jobs (Run now, registered job types)', null, 'automation', 'Every minute (works the queue for up to 4 minutes)', 'code', 1, 'A', [run('job_runs', { at: ago(1), dur: 2, p: 0 })]],
   ['queue', 'crawl_source', 'Intelligence Hub: crawl one source', 'law-and-standards', 'hub', 'Queued by hub-schedule, the monthly run or the Crawler page', 'queue', 2, 'A',
     [run('intel_jobs', { at: ago(5), dur: 9, p: 24, c: 2, retries: 0, by: 'scheduler' })]],
-  ['queue', 'news_cycle', 'AI Policy News: news cycle (normalise, dedupe, assess, select)', 'news', 'news', 'Queued by news', 'queue', 14, 'B',
+  ['queue', 'news_cycle', 'aipolicy News: news cycle (normalise, dedupe, assess, select)', 'news', 'news', 'Queued by news', 'queue', 14, 'B',
     [run('intel_jobs', { at: ago(12), dur: 75, p: 140, c: 11, r: 96, retries: 0, by: 'scheduler' })]],
   ['queue', 'worker_run', 'Run a scheduled job now (automation centre)', null, 'automation', 'Queued by other jobs or by hand', 'queue', null, 'A', []],
   ['manual', 'lab-benchmark', 'Research Lab: AI benchmark runs', null, 'experiments', 'Started by hand on a study page (Research Lab)', 'manual', null, 'B', []],

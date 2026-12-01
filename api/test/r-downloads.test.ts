@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { setup, staffCaller, ticketFor, validReport } from './helpers.js';
+import { setup, staffCaller, ticketFor, validReport, codeReports } from './helpers.js';
 import { checkLoadR, parse, parseCsv, tokens } from './r-check.js';
 import { DOWNLOADS } from '../src/account/downloads.js';
 import { unzipStore } from '../src/core/zip.js';
@@ -302,6 +302,8 @@ describe('Download for R on every public dataset', () => {
     for (const f of ['csv', 'json', 'xlsx', 'r.zip']) expect((await ctx.call('GET', `/v1/registry/aggregates.${f}`)).status, f).toBe(404);
     expect((await ctx.call('POST', '/v2/reports', validReport())).status).toBeLessThan(300);
     await ctx.db.query(`UPDATE reports SET consent_publish = true`);
+    for (const f of ['csv', 'json']) expect((await ctx.call('GET', `/v1/registry/aggregates.${f}`)).status, `${f} before a reviewer coded the report`).toBe(404);
+    await codeReports(ctx.db);   // only reports a reviewer has coded are counted (migration 371)
     const stats = await (await ctx.call('GET', '/v1/registry/stats')).json() as any;
     expect(stats.live).toBe(true);
     const j = await (await ctx.call('GET', '/v1/registry/aggregates.json')).json() as any;

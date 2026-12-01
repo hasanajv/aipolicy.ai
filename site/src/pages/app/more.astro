@@ -9,11 +9,11 @@ import nav from '../../content/navigation.json';
 import app from '../../content/app.json';
 import F from '../../content/arms/five-arms.json';
 import apiDocs from '../../content/api-docs.json';
-import { on, hiddenHref } from '../../lib/features.js';
+import { on, hiddenHref, pricingListed } from '../../lib/features.js';
 const M = app.more;
 // A link with "when" appears only under the website's own condition (Header.astro / Footer.astro): Pricing once
 // five-arms.json pricing.listed is true, the Public API once api-docs.json listing.listed is true.
-const shown = (w?: string) => !w || (w === 'pricingListed' && (F as any).pricing?.listed === true) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
+const shown = (w?: string) => !w || (w === 'pricingListed' && pricingListed((F as any).pricing?.listed)) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
 // Everything visible is Live (owner, 1 Dec 2026): links to pages of a feature that is off are left out (content/features.json).
 const groups = M.groups.map((g) => ({ ...g, links: g.links.filter((l) => shown(l[3]) && !hiddenHref(l[1])) })).filter((g) => g.links.length);
 const showAccount = on('accounts');

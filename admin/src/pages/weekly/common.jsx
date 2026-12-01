@@ -17,7 +17,7 @@ export const ED_STATUS = {
 export const CLASS = {
   public: ['ok', 'Public'], public_with_approval: ['work', 'Public with approval'], internal: ['off', 'Internal'], confidential: ['bad', 'Confidential'], restricted: ['bad', 'Restricted'], unknown: ['off', 'Uncertain'],
 };
-export const MODULE = { news: 'AI Policy News', hub: 'Intelligence Hub', research: 'Research', registry: 'Bias Registry', datasets: 'Databases' };
+export const MODULE = { news: 'aipolicy News', hub: 'Intelligence Hub', research: 'Research', registry: 'Bias Registry', datasets: 'Databases' };
 export const SECTION = { policy: 'Global AI policy and regulation', research: 'Research, technology and innovation', society: 'AI and society', watch: 'What to watch and platform intelligence', platform: 'Platform intelligence' };
 export const DIMS = { global: 'Global significance', policy: 'Policy and regulatory importance', research: 'Research significance', society: 'Societal and economic implications', novelty: 'Novelty', international: 'International relevance', evidence: 'Evidence quality' };
 export const SEGMENT = { all: 'All confirmed subscribers', test: 'Test group only', topics: 'Subscribers whose topics match this edition' };

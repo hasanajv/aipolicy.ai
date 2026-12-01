@@ -18,7 +18,7 @@ import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { brandify } from '../Brand.jsx';
 import DB from '../../content/arms/databases.json';
 import { Status, databaseStatus } from '../home/Status.jsx';   // one status scale: Live only (owner, 1 Dec 2026)
-import { on } from '../../lib/features.js';
+import { on, shown } from '../../lib/features.js';
 import '../../styles/databases.css';
 
 const C = DB.cards, L = C.labels, O = C.overview;
@@ -141,6 +141,7 @@ function Card({ ds, color, series, juris }) {
       <p class="dbc__actions">
         {ds.page_url && <a class="dbc__btn" href={ds.page_url}>{aggregate ? L.viewStats : L.browse} <span aria-hidden="true">→</span></a>}
         {ds.methodology_url && <a class="dbc__btn dbc__btn--ghost" href={ds.methodology_url}>{L.method}</a>}
+        {(w.parts ?? []).filter(shown).map((p) => <a class="dbc__btn dbc__btn--ghost" href={p.href}>{p.label} <span aria-hidden="true">→</span></a>)}
       </p>
     </li>
   );

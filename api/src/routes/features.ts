@@ -3,6 +3,9 @@
 // The website and the app decide at build time what they show (site/src/content/features.json). This endpoint says, at
 // run time, whether each feature's prerequisites exist on THIS server, so that the owner (docs/ACTIVATION-CHECKLIST.md),
 // the admin panel and the app can see what may be switched on. It never switches anything on by itself.
+// Feature profiles (owner decision 1 Dec 2026, "Launch configuration"): the launch build shows the launch features in
+// present tense; on the launch day their prerequisites are switched on here, on the server, the same day. Where one is
+// missing at run time the page shows the feature's own operational message (docs/ACTIVATION-CHECKLIST.md).
 //
 // Prerequisites read from the running configuration: AI (a provider configured, AI_ENABLED, not paused in the admin
 // panel), payments (a usable Stripe key, commerce/stripe.ts), e-mail (SMTP_URL). Prerequisites only a person can declare
@@ -26,11 +29,20 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   advisoryReviews: ['reviewMethod', 'responsiblePerson'],
   researchLab: ['ethicsApproval', 'launchedStudy'],
   researchReports: ['firstReport'],
+  // data-driven on the site: shown by itself once site/src/content/press-coverage.json has an entry ("onWhenData")
+  pressCoverage: ['firstCoverage'],
+  // data-driven on the site (site/src/content/law-provisions-history-live.json, written by the data-release step
+  // text-versions-import); the API's own switch lpm_settings.public_api_history decides whether its routes answer
+  provisionHistory: [],
+  // data-driven on the site (site/src/content/state-duties-live.json, written by the data-release step
+  // state-duties-first-release once a first release is approved); the API's own switch sd_settings.public_api decides
+  // whether its routes answer
+  stateDuties: [],
 };
-export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport';
+export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {
   registryOperator: 'FEATURE_REGISTRY_OPERATOR', hosting: 'FEATURE_HOSTING', alertsOperator: 'FEATURE_ALERTS_OPERATOR',
-  reviewMethod: 'FEATURE_REVIEW_METHOD', responsiblePerson: 'FEATURE_RESPONSIBLE_PERSON', ethicsApproval: 'FEATURE_ETHICS_APPROVAL', launchedStudy: 'FEATURE_LAUNCHED_STUDY', firstReport: 'FEATURE_FIRST_REPORT',
+  reviewMethod: 'FEATURE_REVIEW_METHOD', responsiblePerson: 'FEATURE_RESPONSIBLE_PERSON', ethicsApproval: 'FEATURE_ETHICS_APPROVAL', launchedStudy: 'FEATURE_LAUNCHED_STUDY', firstReport: 'FEATURE_FIRST_REPORT', firstCoverage: 'FEATURE_FIRST_COVERAGE',
 };
 
 export async function prerequisites(deps: Deps, env: NodeJS.ProcessEnv = process.env): Promise<Record<Prerequisite, boolean>> {
@@ -47,7 +59,7 @@ export function featureRoutes(deps: Deps) {
     const have = await prerequisites(deps);
     const features = Object.fromEntries(Object.entries(FEATURE_NEEDS).map(([k, needs]) => [k, { ready: needs.every((n) => have[n]), needs: Object.fromEntries(needs.map((n) => [n, have[n]])) }]));
     c.header('Cache-Control', 'public, max-age=60');
-    return c.json({ note: 'ready = every prerequisite exists on this server. A feature is shown publicly only once it is also switched on in the site build (site/src/content/features.json).', prerequisites: have, features });
+    return c.json({ note: 'ready = every prerequisite exists on this server. A feature is shown publicly only once it is also switched on in the site build (site/src/content/features.json: feature profile launch or prelaunch, PUBLIC_FEATURE_PROFILE). A launch build shows its features; this endpoint is the runtime truth of whether each can operate.', prerequisites: have, features });
   });
   return app;
 }

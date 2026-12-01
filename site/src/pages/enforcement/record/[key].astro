@@ -9,14 +9,14 @@ import RecordPage from '../../../components/observatory/EnforcementRecord.jsx';
 import CorrectionRoute from '../../../components/CorrectionRoute.astro';
 import T from '../../../content/enforcement.json';
 import { recordPaths, recordSeo, observatoryDescription } from '../../../lib/seo/pages.js';
-import { NOT_FINAL } from '../../../components/observatory/lib.js';
+import { NOT_FINAL, statusNote } from '../../../components/observatory/lib.js';
 
 export async function getStaticPaths() { return recordPaths('enforcement'); }
 const { item } = Astro.props;
 const r = item.record;
 const seo = recordSeo('observatory', item, Astro.url.pathname, 'observatories');
 // Meta description (SEO approval pack S28): the record's status label, then the first sentence of its summary.
-const description = observatoryDescription(r, 'procedural_status', NOT_FINAL.includes(r.procedural_status) ? T.common.notAFinding : null) || undefined;
+const description = observatoryDescription(r, 'procedural_status', NOT_FINAL.includes(r.procedural_status) ? statusNote(T.common, r.procedural_status) : null) || undefined;
 ---
 <Shell title={T.record.title} lede={T.record.lede} section="record" pageTitle={`${r.title} — ${T.common.titleSuffix}`} description={description}
   robots={seo.robots} jsonLd={seo.jsonLd} sitemapGroup={seo.sitemapGroup} lastmod={seo.lastmod}>

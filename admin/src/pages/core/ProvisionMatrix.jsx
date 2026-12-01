@@ -44,6 +44,8 @@ function Overview() {
     <div class="stack">
       <PageHeader title="Provision Matrix" sub="AI laws coded provision by provision from their official texts. Each cell attaches to a Law & Standards record; nothing is public until a person approves it. Information, not legal advice."
         actions={<>{s.can.import && <Button loading={busy === 'import'} onClick={doImport}>Load the coded release</Button>}{s.can.switch && <Button variant="ghost" onClick={() => setSw(true)}>{s.public_api ? 'Public API: on' : 'Public API: off'}</Button>}</>} />
+      {/* S2 (package P4): the text versions and the history of the answers are their own screen (ProvisionHistory.jsx) */}
+      <Tabs tabs={[{ id: 'laws', label: 'Laws and review' }, { id: 'history', label: 'Text versions and history' }]} value="laws" onChange={(id) => { if (id === 'history') location.hash = '#/provision-history'; }} />
       {s.sample && <p class="note">Sample data for the demo build: invented cells, not the coded release.</p>}
       {!s.public_api && <p class="note">The public API of the matrix is switched off: the public page shows "not published".</p>}
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px">
@@ -130,7 +132,8 @@ function CellEditor({ cell, provision, quoteMax, onClose, onSaved }) {
         </div>
         <Field label="Coder note" hint='Required for "absent", "not applicable" and "unclear": what was looked for and not found.'><textarea rows={3} value={f.note} onInput={set('note')} /></Field>
         <Field label="Structured values (JSON)" hint={`Fields of this provision: ${(provision?.structured ?? []).map((x) => x.key).join(', ') || 'none'}`}><textarea rows={4} style="font-family:monospace; font-size:12px" value={f.structured} onInput={set('structured')} /></Field>
-        <Field label="Why this correction (kept in the trail)"><input value={f.reason} onInput={set('reason')} /></Field>
+        <Field label={cell.state === 'published' ? 'Why this correction (required; published in the corrections log)' : 'Why this correction (kept in the trail)'}><input value={f.reason} onInput={set('reason')} /></Field>
+        {cell.state === 'published' && <p class="note">This will be published as a correction by aipolicy, with an entry in the corrections log.</p>}
       </div>
     </Dialog>
   );

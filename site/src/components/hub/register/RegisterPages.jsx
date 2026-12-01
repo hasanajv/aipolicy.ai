@@ -73,7 +73,7 @@ function Country({ code: given = null, initial = null, initialMeta = null } = {}
     const rows = (items ?? []).filter((r) => !r.withheld && !isBlank(r.code)).sort((a, b) => b.n - a.n).slice(0, 8);
     const blank = (items ?? []).filter((r) => !r.withheld && isBlank(r.code)).reduce((n, r) => n + r.n, 0);
     const withheld = (items ?? []).filter((r) => r.withheld).reduce((n, r) => n + r.n, 0);   // keyword-rule codes not yet checked by a person: not shown
-    return <>{rows.length ? <Bars of={N} color={color} items={rows.map((r) => ({ label: enumLabel(meta, field, r.code), n: r.n, href: systemsHref({ country: code, [filter]: r.code }) }))} /> : null}
+    return <>{rows.length ? <Bars of={N} color={color} field={field === 'status' ? 'status' : undefined} items={rows.map((r) => ({ label: enumLabel(meta, field, r.code), n: r.n, href: systemsHref({ country: code, [filter]: r.code }) }))} /> : null}
       {blank > 0 && <p class="ar-rest">{fill(field === 'policy_area' || field === 'function' ? U.dash.notCodedLine : U.dash.notStatedLine, { n: num(blank), total: num(N), pct: pctText(blank, N) })}</p>}
       {withheld > 0 && <p class="ar-rest" data-not-checked>{fill(U.dash.notCheckedLine, { n: num(withheld), total: num(N), pct: pctText(withheld, N) })}</p>}</>;
   };

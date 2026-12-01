@@ -125,7 +125,9 @@ function checklist(r: FullRecord): CheckItem[] {
   if (s && DECIDED.includes(s) && !r.official_decision_url) items.push({ id: 'official_decision', ok: false, warn: true, text: 'The address of the official decision is not recorded', hint: 'Add it when the decision is published; otherwise say in the outcome where it can be found.' });
   if (s && NOT_FINAL.includes(s) && s !== 'under_appeal' && FINDING_WORDS.test(`${r.title} ${r.summary}`) && !/\balleg/i.test(`${r.title} ${r.summary}`))
     items.push({ id: 'wording', ok: false, warn: true, text: 'The title or summary uses words that state a finding (e.g. "fined", "violated") although nothing has been decided', hint: 'Write the allegation as an allegation.' });
-  if (s && NOT_FINAL.includes(s)) items.push({ id: 'not_a_finding', ok: true, text: 'Shown publicly with the note: "Not decided. An investigation or a complaint is not a finding of wrongdoing."' });
+  // A decision under appeal has been decided and is not final: its public note says so (persona review 2, D2, 1 Dec 2026).
+  if (s === 'under_appeal') items.push({ id: 'under_appeal', ok: true, text: 'Shown publicly with the note: "Decided, under appeal. The decision is not final."' });
+  else if (s && NOT_FINAL.includes(s)) items.push({ id: 'not_a_finding', ok: true, text: 'Shown publicly with the note: "Not decided. An investigation or a complaint is not a finding of wrongdoing."' });
   return items;
 }
 

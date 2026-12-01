@@ -5,7 +5,8 @@
 // shared blocks of content/methodology/_shared.json. Static: with JavaScript one layer is shown at a time (ds
 // PeelLayers); without it, and in print, every layer is shown, one under the other. The sections that are not one of
 // the five layers (what it is, fields, figures, limits, versions) follow under "The rest of the method".
-// Reviewer notes are not shown: a part's `source` (the code behind it), "Existing text…" parts and DRAFT markers.
+// Editor notes are not shown: a part's `source` (the code behind it), "Existing text…" parts and DRAFT markers.
+// No sentence of the method text is filtered here: wording that may not be public is changed in the content files.
 import { PeelLayers } from '../../ds/PeelLayers.jsx';
 import O from '../../../content/arms/observatories.json';
 import Details from './Details.astro';
@@ -13,7 +14,7 @@ import SHARED from '../../../content/methodology/_shared.json';
 interface Props { m: any; id?: string }
 const { m, id = 'obs-strata' } = Astro.props;
 const S = O.strata;
-const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '').replace(/[^.]*\b(review preview|planned)\b[^.]*(\.\s*|$)/gi, '');
+const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '');
 const title = (h: string) => clean(h).replace(/^\d+\.\s*/, '');
 const hidden = (d: any) => /^Existing text/i.test(d.h ?? '');
 const sec = (sid: string) => m.sections.find((s: any) => s.id === sid);

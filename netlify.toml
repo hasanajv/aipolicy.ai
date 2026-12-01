@@ -7,6 +7,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # PUBLIC_FEATURE_PROFILE is deliberately NOT set here. It must be set by a person in Netlify (Site configuration →
+  # Environment variables): "prelaunch" for any deployment before the launch day, "launch" on the launch day
+  # (docs/ACTIVATION-CHECKLIST.md). Without it the build stops (site/scripts/require-feature-profile.mjs), so a
+  # deployment can never fall back to the default profile and show features that do not operate yet.
 
 # SEO (docs/SEO-ARCHITECTURE.md, WP-1). One host only: the Netlify address and www answer with a single 301 to
 # https://aipolicy.ai (the rest of the path kept). If the Netlify site is renamed, change the first rule's host.

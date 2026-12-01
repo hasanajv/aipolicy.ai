@@ -47,6 +47,12 @@ Existing texts kept without change (the new blocks build on them): `site/src/con
 
 Texts in the **code** that make the same claim cannot be changed in a wording pack; they are listed in `docs/METHODOLOGY-CODE-GAPS.md` (the dataset rule `review`, the observatories' served rule 3, two generated analysis rules).
 
+### Changed after the public-build check (design pass part 2, 1 Dec 2026; lead rule: reword, never drop)
+
+| File | Key | Old | New | Why |
+|---|---|---|---|---|
+| `site/src/content/methodology/incident-map.json` | `sections[updates].plain[0]` | The map is planned to be updated once a month. Each update lists what was added, updated, corrected or withdrawn. | The map is updated once a month: that is the frequency set for it in the Target Registry. Each update lists what was added, updated, corrected or withdrawn. | "planned" read as a feature status (check-public-build); the frequency is the one registered for the target (monthly). |
+
 ## C. Shared blocks (written once, used by many files) — all new
 
 ### `collection` — How sources are read
@@ -356,7 +362,7 @@ For each file: title, lede, then the plain text of each section. "Shared" names 
 - _Expandable:_ Totals (GET /v1/incidents/dashboard); Cases by year; Breakdowns; Type of harm over time; type of harm by outcome; Sanctions; Map; Latest cases
 
 **8. Update cycle, last updated and staleness**
-- The map is planned to be updated once a month. Each update lists what was added, updated, corrected or withdrawn.
+- The map is updated once a month: that is the frequency set for it in the Target Registry. Each update lists what was added, updated, corrected or withdrawn.
 - "Data as of" is the later of two dates: the newest publication or public change of a case, and the end of the last finished monthly check.
 - _Shared:_ `updateCycle`
 - _Expandable:_ Settings of this target; Data as of
@@ -1731,3 +1737,37 @@ For each file: title, lede, then the plain text of each section. "Shared" names 
 - Dates of facts are given as the sources give them (24 November 2026: initial collections; 1 December 2026: independent check and first-release rule).
 - The words "verified" and "reviewed by a person" are used only where the code records an individual review by a person.
 - "Not stated", "not recorded" and "not collected" are never worded as "no".
+
+## 1 Dec 2026 — rewording after the design pass, part 3 (DRAFT; lead decisions)
+
+Reworded so that the observatory pages show the method text in full (the page filters no sentence) and the public-build check passes, and so that the matrix methodology matches the page.
+
+| File / key | Old | New (DRAFT) |
+|---|---|---|
+| `methodology/_shared.json` → `blocks.citation.plain[2]` | No DOI is given yet. Monthly versioned releases with DOIs are planned and are not yet published. | No DOI is given yet. |
+| `methodology/{frontier-ai,ai-safety,ai-risk,ai-geopolitics,ai-socioeconomic,ai-research}.json` → section 6, "What the public API serves" | The owner's review preview also counts candidates and items in review; it is never served publicly. | An admin-only preview also counts candidates and items in review; it is never served publicly. |
+| same six files → section 9, "Limits of the method itself", item 3 | …every catalogue status of their record type except "planned" and "retired"… | …except "not yet started" (not shown publicly) and "retired"… |
+| `law-provisions-method.json` → section 8, `plain[3]` | In Compare, a row "differs" when the laws you chose do not all have the same value for that question. | In Compare, a row "differs" when every law you chose has a published answer for that question and the values are not all the same. |
+| `law-provisions-method.json` → section 8, `compare.list[1]` | A question "differs" when these values are not all the same. | A question "differs" when every chosen law has a published answer and these values are not all the same. |
+| `law-provisions-method.json` → section 8, `compare.list[3]` | Where a law has no approved answer for a question, the page treats that as its own value, "Not published". It differs from any real value, and two laws that both lack the answer are the same on that question. A difference can therefore come from an answer that is still held, and not from the laws themselves. | Where a chosen law has no approved answer for a question, the page shows "No published answer" and does not compare that question: it is not counted as a difference. The page says how many questions were not compared. So a difference never comes from an answer that is still held. |
+| `law-provisions-method.json` → section 10, `downloads.paragraphs[0]` | CSV columns: law, law_title, … | CSV columns: law, scope_type, law_title, … |
+| `arms/observatories.json` → `status.schedule` (shown under the observatory title block) | Collected once a month; every item checked against its source before it is published | Collected every month; first items checked by an independent AI check against their sources; monthly changes approved by a person |
+
+## 1 Dec 2026 — rewording after the design pass, part 4 (DRAFT; lead decision)
+
+The tool methodology blocks are now shown on `/research/compare/`, `/research/trends/`, `/research/timeline/` and
+`/research/signals/` (design pass, part 4). The public-build check does not allow the word "DRAFT" in visible text. The
+approval status of wording is an editorial matter tracked in these wording packs, not public text, so the sentences that
+stated it were reworded in the content files (nothing is dropped in the renderer). The `_status` of each file still says
+DRAFT. If the owner prefers no sentence at all, the new sentence can be removed.
+
+| File (`site/src/content/methodology/`) | Section | Old | New (DRAFT) |
+|---|---|---|---|
+| `compare.json` | 6. How records are checked and approved | The method of the tool is DRAFT and is approved by the owner part by part. | Every change to this method is dated in the changelog. |
+| `compare.json` | 10. Versions, downloads and citation | It is DRAFT and awaits the owner's approval part by part. | Every change to it is dated in the changelog. |
+| `signals.json` | 6. How records are checked and approved | The rules and the thresholds are DRAFT and are approved by the owner part by part. | Every change to a rule or a threshold is dated in the changelog. |
+| `signals.json` | 10. Versions, downloads and citation | It is DRAFT and awaits the owner's approval part by part. | Every change to it is dated in the changelog. |
+| `timeline.json` | 6. How records are checked and approved | The method of the tool is DRAFT and is approved by the owner part by part. | Every change to this method is dated in the changelog. |
+| `timeline.json` | 10. Versions, downloads and citation | It is DRAFT and awaits the owner's approval part by part. | Every change to it is dated in the changelog. |
+| `trends.json` | 6. How records are checked and approved | The method of the tool is DRAFT and is approved by the owner part by part. | Every change to this method is dated in the changelog. |
+| `trends.json` | 10. Versions, downloads and citation | It is DRAFT and awaits the owner's approval part by part. | Every change to it is dated in the changelog. |

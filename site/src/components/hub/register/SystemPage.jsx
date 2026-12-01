@@ -84,7 +84,7 @@ export default function SystemPage() {
     <RecordSheet dataset="algorithm-register" id={r.id} title={name} {...sheet} lastChecked={r.retrieved_at}
       cite={citation()} page={systemHref(r.id)} api={`/v1/algorithms/systems/${encodeURIComponent(r.id)}`} corrections="algorithm-register">
     <article class="rp ar-sys" aria-label={`${P.articleLabel}: ${name}`} data-id={r.id} data-kind={r.kind} data-status={status} data-language={r.language ?? ''}>
-      <p class="rp-printtitle" aria-hidden="true">{name}</p>
+      <p class="rp-printtitle" aria-hidden="true" data-record-field="title">{name}</p>
 
       <section class={`rp-top rp-top--${withdrawn ? 'ended' : TONE[status] ?? 'adopted'}`} aria-label={P.statusLabel}>
         <div class="rp-top__status" data-status-line>

@@ -11,7 +11,7 @@
       "verb": "Records what happens.",
       "cta": "Explore the databases →",
       "name": "Databases",
-      "desc": "Ten open databases in four subject groups — laws and rules, AI in government, oversight and enforcement, harm and remedy. Living databases, updated monthly.",
+      "desc": "{Count} open databases in {groups} groups — {groupList}. Living databases, updated monthly.",
       "href": "/databases/",
       "highlights": [
         "Sourced records",

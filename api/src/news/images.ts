@@ -114,6 +114,6 @@ export async function publicImageOf(db: Db, assetId: number | null): Promise<Pub
   if (!assetId) return null;
   const a = (await db.query<any>(`SELECT a.*, (SELECT array_agg(DISTINCT v.width ORDER BY v.width) FROM news_image_variants v WHERE v.sha256 = a.sha256) AS widths FROM news_image_assets a WHERE a.id = $1 AND a.status = 'approved'`, [assetId])).rows[0];
   if (!a?.sha256 || !a.widths?.length) return null;
-  const credit = a.kind === 'generated' ? 'Illustration: AI-generated for AI Policy News' : a.attribution;
+  const credit = a.kind === 'generated' ? 'Illustration: AI-generated for aipolicy News' : a.attribution;
   return { src: `/v1/news/images/${a.sha256}`, width: a.width, height: a.height, widths: a.widths, alt: a.alt ?? '', credit, licence: a.licence, licenceUrl: a.licence_url, sourceUrl: a.page_url, kind: a.kind };
 }

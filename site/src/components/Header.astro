@@ -19,7 +19,7 @@ import nav from '../content/navigation.json';
 import app from '../content/app.json';
 import { isApp } from '../lib/app-mode.js';
 import F from '../content/arms/five-arms.json';
-import { on, hiddenHref } from '../lib/features.js';   // Everything visible is Live (content/features.json)
+import { on, hiddenHref, pricingListed } from '../lib/features.js';   // Everything visible is Live (content/features.json)
 
 interface Props {
   /** id of the active main-nav item (home | services | about | contact) */
@@ -34,7 +34,7 @@ const { active: activeProp, variant = 'default', hideCta = false } = Astro.props
 // Analysis arm merged into Research) holds /research/ with its analysis tools, Ask aipolicy and the Hub's analysis pages
 // (content/arms/analysis.json `more`); the Hub's databases and every other database page sit under Databases.
 const ANALYSIS = ['/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
-  '/intelligence-hub/implementation/', '/intelligence-hub/calendar/', '/intelligence-hub/countries/'];
+  '/intelligence-hub/implementation/', '/intelligence-hub/countries/'];
 const armOf = (p: string) =>
   p.startsWith('/observatories/') ? 'observatories'
   : ANALYSIS.some((r) => p.startsWith(r)) ? 'research'
@@ -44,7 +44,7 @@ const armOf = (p: string) =>
      '/standards-implementation/', '/governance-implementation/'].some((r) => p.startsWith(r)) ? 'databases'
   : ['/about/', '/advisory/', '/contact/', '/services/'].some((r) => p.startsWith(r)) ? 'services'
   : undefined;
-const shownMenu = (l: { when?: string; href: string }) => (!l.when || (l.when === 'pricingListed' && F.pricing.listed === true)) && !hiddenHref(l.href);
+const shownMenu = (l: { when?: string; href: string }) => (!l.when || (l.when === 'pricingListed' && pricingListed(F.pricing.listed))) && !hiddenHref(l.href);
 // Only what operates is shown (owner, 1 Dec 2026): Report AI bias while the Bias Registry intake is open, Ask aipolicy
 // once AI and subscriptions are on, the account icon once sign-in e-mails can be sent (content/features.json).
 const showReport = on('biasReporting');

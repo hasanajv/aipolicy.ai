@@ -4,13 +4,14 @@
 // tooltip on hover and focus, and in the table view. Filters: jurisdictions (up to four), a group of countries, kinds of
 // event, years, words; for an EU member state, the EU's own instruments marked "EU". The address holds the view.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { A, C, fill, num, fmtDate, flagOf, safeHref, NAME, EU_MEMBERS, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
+import { Figure, DataTable, MethodSheet } from '../ds/Figure.jsx';
+import { A, C, FG, fill, num, fmtDate, flagOf, safeHref, NAME, EU_MEMBERS, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
 
 const K = A.timeline;
 const PAGE = 60;
 const GROUP_ORDER = ['law', 'institutions', 'enforcement', 'incidents', 'oversight', 'observatories'];
 
-function Histogram({ years, from, to, onYear }) {
+function Histogram({ years, from, to, onYear, d, types }) {
   const ys = Object.keys(years).map(Number).sort((a, b) => a - b);
   if (!ys.length) return null;
   const first = ys[0], last = ys[ys.length - 1];
@@ -19,21 +20,27 @@ function Histogram({ years, from, to, onYear }) {
   const max = Math.max(1, ...all.map(tot));
   const zoomed = from && from === to ? Number(from) : null;
   return (
-    <figure class="an-hist" aria-labelledby="an-hist-cap">
-      <figcaption id="an-hist-cap" class="an-field"><span>{K.histogram}</span></figcaption>
-      <div class="an-hist__plot" role="group" aria-label={K.histogram}>
-        {all.map((y) => {
-          const n = tot(y), h = n ? Math.max(3, (n / max) * 100) : 0;
-          return <button type="button" class={`an-hist__col${zoomed === y ? ' is-on' : ''}${zoomed && zoomed !== y ? ' is-off' : ''}`} disabled={!n} aria-pressed={zoomed === y ? 'true' : 'false'}
-            aria-label={`${y}: ${n === 1 ? K.count1 : fill(K.count, { n: num(n) })}`} data-tip={`${y} · ${num(n)}`} onClick={() => onYear(zoomed === y ? null : y)}>
-            <span class="an-hist__bar" style={`height:${h}%`} /></button>;
-        })}
-      </div>
-      <div class="an-hist__axis" aria-hidden="true"><span>{first}</span>{last !== first && <span>{last}</span>}</div>
-      {zoomed && <button type="button" class="an-linkbtn" onClick={() => onYear(null)}>{K.allYears}</button>}
-      <details class="an-table"><summary>{C.table}</summary><table><thead><tr><th scope="col">{C.year}</th><th scope="col" class="n">{C.records}</th></tr></thead>
-        <tbody>{all.filter(tot).map((y) => <tr><th scope="row">{y}</th><td class="n">{num(tot(y))}</td></tr>)}</tbody></table></details>
-    </figure>
+    <Figure class="an-fig an-hist" no={fill(FG.no, { n: 1 })} kicker={K.title} title={FG.timeline.title} sub={K.histogram}
+      headline={{ value: num(d.total), text: FG.timeline.headlineText }}
+      tabs={{ chart: FG.tabs.chart, table: FG.tabs.table, method: FG.tabs.method }}
+      chart={<>
+        <div class="an-hist__plot" role="group" aria-label={K.histogram}>
+          {all.map((y) => {
+            const n = tot(y), h = n ? Math.max(3, (n / max) * 100) : 0;
+            return <button type="button" class={`an-hist__col${zoomed === y ? ' is-on' : ''}${zoomed && zoomed !== y ? ' is-off' : ''}`} disabled={!n} aria-pressed={zoomed === y ? 'true' : 'false'}
+              aria-label={`${y}: ${n === 1 ? K.count1 : fill(K.count, { n: num(n) })}`} data-tip={`${y} · ${num(n)}`} onClick={() => onYear(zoomed === y ? null : y)}>
+              <span class="an-hist__bar" style={`height:${h}%`} /></button>;
+          })}
+        </div>
+        <div class="an-hist__axis" aria-hidden="true"><span>{first}</span>{last !== first && <span>{last}</span>}</div>
+        {zoomed && <button type="button" class="an-linkbtn" onClick={() => onYear(null)}>{K.allYears}</button>}
+      </>}
+      table={<DataTable caption={FG.timeline.title} head={[C.year, { label: C.records, n: true }]} rows={all.filter(tot).map((y) => [String(y), num(tot(y))])} />}
+      method={<>
+        <p class="an-fig__k">{FG.timeline.rules}</p>
+        <MethodSheet rows={[...Object.values(types).map((t) => ({ k: t.label, v: t.rule })),
+          ...(Object.keys(d.undated ?? {}).length ? [{ k: FG.timeline.undated, v: `${fill(K.undated, { n: num(Object.values(d.undated).reduce((a, b) => a + b, 0)) })} ${Object.entries(d.undated).map(([k, n]) => `${types[k]?.label ?? k}: ${num(n)}`).join(' · ')}` }] : [])]} />
+      </>} />
   );
 }
 
@@ -87,7 +94,7 @@ export default function Timeline() {
         </fieldset>
       </section>
       <Status s={s}>{d && <>
-        <Histogram years={d.years} from={f.from} to={f.to} onYear={(y) => set({ from: y ? String(y) : '', to: y ? String(y) : '' })} />
+        <Histogram years={d.years} d={d} types={types} from={f.from} to={f.to} onYear={(y) => set({ from: y ? String(y) : '', to: y ? String(y) : '' })} />
         <p class="an-count" role="status">{d.total === 1 ? K.count1 : fill(K.count, { n: num(d.total) })}</p>
         {!d.total ? <p class="an-empty">{K.none}</p> : <ol class="an-tl">{blocks.map((b) => (
           <li class="an-tl__block"><h3 class="an-tl__h">{b.label}</h3>
@@ -103,7 +110,6 @@ export default function Timeline() {
               </li>))}</ul></li>))}</ol>}
         {items.length < d.total && <p><button type="button" class="an-btn" onClick={() => setPage(page + 1)} disabled={s.loading}>{K.moreBtn}</button></p>}
         {!!Object.keys(d.undated).length && <p class="an-note">{fill(K.undated, { n: num(Object.values(d.undated).reduce((a, b) => a + b, 0)) })} {Object.entries(d.undated).map(([k, n]) => `${types[k]?.label ?? k}: ${num(n)}`).join(' · ')}</p>}
-        <details class="an-rules"><summary>{C.method}</summary><dl>{Object.values(types).map((t) => <><dt>{t.label}</dt><dd>{t.rule}</dd></>)}</dl></details>
         <Provenance d={d} />
       </>}</Status>
     </div>

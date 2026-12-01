@@ -1,14 +1,14 @@
 ---
 // Ask aipolicy: its own page (owner, 1 Dec 2026: the chat opens as a page only when someone clicks "Ask aipolicy";
 // it is not embedded on the Home page). The header button and every "Ask aipolicy" link lead here.
-// Paying subscribers only, checked on the server; in build (CLAUDE.md rule 4). Wording DRAFT: content/arms/five-arms.json `ask`.
+// Paying subscribers only, checked on the server; shown only while Ask operates (content/features.json; CLAUDE.md rule 4). Wording DRAFT: content/arms/five-arms.json `ask`.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AskBox from '../components/arms/AskBox.jsx';
 import F from '../content/arms/five-arms.json';
 import '../styles/arms.css';
 const A = F.ask;
 ---
-<BaseLayout title={"Ask aipolicy — research assistant for subscribers"} description={"Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. In build; for paying subscribers."} active="ask">
+<BaseLayout title={"Ask aipolicy — research assistant for subscribers"} description={"Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. For paying subscribers."} active="ask">
   <section class="ask-page">
     <h1 class="ask-page__h1">Ask aipolicy</h1>
     <AskBox client:load arm="research" id="ask" />

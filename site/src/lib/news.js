@@ -7,10 +7,10 @@ import U from '../content/news/ui.json';
 
 export { apiEnabled };
 
-/** Build-time API address: NEWS_BUILD_API (e.g. http://localhost:8787) or an absolute PUBLIC_API_BASE. */
+/** Build-time API address: NEWS_BUILD_API (e.g. http://localhost:8787), else SEO_BUILD_API (the same API; lib/seo/build-data.js), or an absolute PUBLIC_API_BASE. */
 function buildApi() {
   const env = typeof process !== 'undefined' ? process.env : {};
-  const raw = env.NEWS_BUILD_API || (import.meta.env.PUBLIC_API_BASE && import.meta.env.PUBLIC_API_BASE !== 'same-origin' ? import.meta.env.PUBLIC_API_BASE : '');
+  const raw = env.NEWS_BUILD_API || env.SEO_BUILD_API || (import.meta.env.PUBLIC_API_BASE && import.meta.env.PUBLIC_API_BASE !== 'same-origin' ? import.meta.env.PUBLIC_API_BASE : '');
   return raw ? raw.replace(/\/$/, '') : '';
 }
 /** Fetch JSON at build time; null when the API is not reachable (the page then fills itself in the browser). */
@@ -18,7 +18,12 @@ function buildApi() {
 // are not shown until AI-written content operates (content/features.json aiWriting). Until then every request for
 // articles answers as if none were published, so each page falls back to its own no-article state (the daily top
 // stories, chosen by rules without AI, on /news/). The digest (/v1/news/digest, /digests) is not affected.
-export const articlesShown = on('aiWriting');
+// Design preview (lib/news-design-preview.js; PUBLIC_NEWS_DESIGN_PREVIEW=1, preview builds only, never production):
+// the article pages and their navigation are built so the layout can be seen with the labelled sample articles.
+export const designPreview = import.meta.env.PUBLIC_NEWS_DESIGN_PREVIEW === '1';
+export const articlesShown = on('aiWriting') || designPreview;
+/** True when a live answer has no article: a design-preview page then keeps its labelled samples (real articles replace them). */
+export const noArticles = (d) => !d || d.none === true || ('lead' in d ? !d.lead : Array.isArray(d.items) ? !d.items.length : !d.headline);
 const ARTICLE_PATH = /^\/v1\/news(\/?$|\?|\/(front|all|meta|briefing|briefings|article\/|[0-9a-f-]{36}$))/;
 const NO_ARTICLES = (path) => {
   const p = path.split('?')[0];

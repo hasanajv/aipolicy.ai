@@ -1,5 +1,5 @@
 {
- "_note": "DRAFT wording for the owner's approval (docs/WORDING-PACK-PROVISIONS.md, section \"Methodology page\"; reviewer copy: docs/LAW-PROVISION-MATRIX-METHOD.md). Written 1 Dec 2026 from the code and the release files; nothing here goes beyond them. The keys \"provisions\" and \"laws\" are copied by program from api/src/modules/datasets/law-provisions/codebook.ts and api/data/law-provisions/release-*.json: do not edit them by hand; when the codebook or a release changes, copy them again from those files. The key \"whenBuilt\" holds wording for features that the public API and page do not have yet (scope filter, scope column): it must stay hidden until they operate (CLAUDE.md rule 1). In each expandable part, \"order\" gives the order in which its paragraphs, table, list and note are to be shown; \"dataRef\" says that the part is followed by the entries of \"provisions\" or \"laws\". The key \"_basis\" in each section names the code behind it and is for reviewers, not for display. No visible string carries a draft or in-development marker.",
+ "_note": "DRAFT wording for the owner's approval (docs/WORDING-PACK-PROVISIONS.md, section \"Methodology page\"; reviewer copy: docs/LAW-PROVISION-MATRIX-METHOD.md). Written 1 Dec 2026 from the code and the release files; nothing here goes beyond them. The keys \"provisions\" and \"laws\" are copied by program from api/src/modules/datasets/law-provisions/codebook.ts and api/data/law-provisions/release-*.json: do not edit them by hand; when the codebook or a release changes, copy them again from those files. The key \"whenBuilt\" holds wording for features that the public API and page do not have yet (scope filter, scope column): it must stay hidden until they operate (CLAUDE.md rule 1). In each expandable part, \"order\" gives the order in which its paragraphs, table, list and note are to be shown; \"dataRef\" says that the part is followed by the entries of \"provisions\" or \"laws\". The key \"_basis\" in each section names the code behind it and is for reviewers, not for display. No visible string carries a draft or in-development marker. Standing corrections of 1 Dec 2026 (DRAFT; docs/WORDING-PACK-PROVISIONS.md, \"Standing corrections (1 Dec 2026)\"; Changelog v1.16.4): the source note of us-co-sb26-189, the text version of us-ny-raise and the Colorado line of \"which-laws.not-coded\" are corrected here by hand; the sealed release files keep the old words and the database is corrected by the data-release step standing-corrections, so a re-copy of \"laws\" from the release files must keep these corrections.",
  "page": {
   "path": "/ai-law-provisions/methodology/",
   "pageTitle": "How the AI Law Provision Matrix is made — aipolicy",
@@ -246,7 +246,7 @@
         "United States — New York",
         "AI-specific",
         "English",
-        "General Business Law, Article 44-B (Responsible AI Safety and Education (RAISE) Act), §§ 1420–1429, as enacted by Laws of 2026, Chapter 96 (S.8828/A.9449, signed 27 March 2026). Chapter 96 is the chapter amendment: it repeals the Article 44-B added by Laws of 2025, Chapter 699 (S.6953-B/A.6453-B, signed 19 December 2025) before that article took effect, adds a new Article 44-B, and sets the effective date at 1 January 2027. Not yet in force on the coding date.",
+        "General Business Law, Article 44-B (Responsible AI Safety and Education (RAISE) Act), §§ 1420–1429, as enacted by Laws of 2026, Chapter 96 (S.8828/A.9449, signed 27 March 2026). Chapter 96 is the chapter amendment: it repeals the Article 44-B added by Laws of 2025, Chapter 699 (S.6953-B/A.6453-B, signed 19 December 2025), adds a new Article 44-B, and sets the effective date at 1 January 2027. By its own terms Chapter 699 took effect on the ninetieth day after it became a law (19 March 2026), eight days before Chapter 96 was signed. Whether the 2025 article had effect after 27 March 2026 was not settled from the texts read. Not yet in force on the coding date.",
         "1 December 2026",
         "2"
        ],
@@ -415,7 +415,7 @@
      "id": "not-coded",
      "summary": "Texts that were looked at and not coded",
      "list": [
-      "Colorado SB 24-205 (the Colorado AI Act): its record is \"repealed\". SB 26-189 repealed and re-enacted its provisions before they applied, and SB 26-189 is coded instead.",
+      "Colorado SB 24-205 (the Colorado AI Act): SB 26-189 repeals and re-enacts its provisions from 1 January 2027, and SB 26-189 is coded instead. The 2024 provisions stay in the statute until 31 December 2026; their duties applied from 30 June 2026.",
       "Brazil Bill 2338/2023 and Canada's AIDA: a bill and a lapsed bill. Neither is law.",
       "Peru's Law 31814: read and saved, and not coded on its own. It is a short promotion law; its Regulation states the duties and is coded.",
       "Implementing rules, guidance and other laws of the same jurisdiction are outside an answer unless they are coded as their own column. Three implementing instruments are coded this way: Korea's Enforcement Decree, New York City's rules on automated employment decision tools, and Peru's Regulation.",
@@ -1103,7 +1103,7 @@
     "Every number on the matrix page is a plain count of approved answers. There are no scores, no weights and no percentages.",
     "An answer counts only if it is approved and its law's record is public. Answers that wait for a person, rejected answers and unpublished answers are left out of every figure. So are laws that have been coded but are not yet shown.",
     "\"Partly\" is always counted as \"Partly\". It is never added to \"Present\", and never counted as half.",
-    "In Compare, a row \"differs\" when the laws you chose do not all have the same value for that question. Only the value is compared, not the article, the words or the amounts.",
+    "In Compare, a row \"differs\" when every law you chose has a published answer for that question and the values are not all the same. Only the value is compared, not the article, the words or the amounts.",
     "The figures are worked out from the live data each time. They can trail a new approval by up to five minutes."
    ],
    "details": [
@@ -1179,9 +1179,9 @@
      "summary": "How Compare counts differences",
      "list": [
       "You choose two to four laws. If you choose none, the first three laws in the page order are shown.",
-      "For each question, the page takes the value of each chosen law. A question \"differs\" when these values are not all the same.",
+      "For each question, the page takes the value of each chosen law. A question \"differs\" when every chosen law has a published answer and these values are not all the same.",
       "\"Present\" against \"Partly\" is a difference. So is \"Not found\" against \"Not applicable\".",
-      "Where a law has no approved answer for a question, the page treats that as its own value, \"Not published\". It differs from any real value, and two laws that both lack the answer are the same on that question. A difference can therefore come from an answer that is still held, and not from the laws themselves.",
+      "Where a chosen law has no approved answer for a question, the page shows \"No published answer\" and does not compare that question: it is not counted as a difference. The page says how many questions were not compared. So a difference never comes from an answer that is still held.",
       "Only the value is compared. Two laws that are both \"Present\" count as the same, even if their articles, amounts or dates are far apart.",
       "In \"{n} of {total} provisions differ\", the total is the number of questions in view: 31, or the number in the theme you picked.",
       "\"Show differences only\" hides the questions on which the chosen laws have the same value. It does not change the count."
@@ -1312,7 +1312,7 @@
       ]
      },
      "paragraphs": [
-      "CSV columns: law, law_title, jurisdiction, theme, provision, provision_label, value, articles, quote, quote_language, working_translation_not_official, structured_values, coder_note, source_url, text_version, coded_on, codebook_version, under_recheck.",
+      "CSV columns: law, scope_type, law_title, jurisdiction, theme, provision, provision_label, value, articles, quote, quote_language, working_translation_not_official, structured_values, coder_note, source_url, text_version, coded_on, codebook_version, under_recheck.",
       "In the data the values are written present, partial, absent, not_applicable and unclear. \"partial\" is shown as \"Partly\" and \"absent\" as \"Not found\".",
       "The CSV is in UTF-8. A field that starts with =, +, - or @ is given a leading apostrophe, so that a spreadsheet does not run it as a formula.",
       "The CSV gives the codebook version of each answer. The JSON gives the current codebook version once, at the top.",
@@ -1389,6 +1389,126 @@
     }
    ],
    "_basis": "routes/law-provisions.ts (routes, CSV header and csv(), rate limit hit(…, 240, 10), Cache-Control); docs/architecture/DECISIONS.md (1 Dec 2026: open downloads without login); docs/codebooks/law-provision-matrix.md §8 (CC BY 4.0; quotations under the source's terms) and §10 (no catalogue citation template: the citation lines here are a new DRAFT proposal); codebook.ts CODEBOOKS; release files; CLAUDE.md rule 7."
+  },
+  {
+   "id": "changes-over-time",
+   "n": 11,
+   "liveWhen": "provisionHistory",
+   "wording": "draft",
+   "title": "Changes over time",
+   "plain": [
+    "A law can have more than one official text: the proposal, the text as adopted, and the text after a later act amended it. The matrix calls each of these a text version.",
+    "Every answer belongs to one text version. When a law gets a new text, the answers for the old text are kept. You can see what each text said, question by question, with the words of each text.",
+    "An answer can change for three reasons, and the page always says which: the law got a new text; aipolicy corrected its reading of the same text; or the question itself was redefined. A correction is never shown as a change of the law.",
+    "aipolicy records what each text says. It does not rate a change. Read both quotations to judge."
+   ],
+   "details": [
+    {
+     "id": "text-versions",
+     "summary": "Text versions",
+     "paragraphs": [
+      "Each text version has a stage: \"Proposal\" (a bill or proposal as introduced), \"Adopted text\" (as enacted or published) or \"Amended text\" (the text after a named amending act). An official consolidated version is labelled as such: it is a documentation tool, and the official journal text is authentic.",
+      "Each text version also has a standing. Most are the text of a law. An earlier draft of a law that was adopted later is labelled \"Earlier draft of a law that was adopted later\". A bill that was vetoed, rejected, lapsed or withdrawn would be labelled \"Never law\" with its date; this label needs the official words that show it, quoted and linked.",
+      "Exactly one text version of each law is its current text. Only the answers for the current text are counted in the figures of the matrix. Earlier texts, drafts and texts that never became law are never counted.",
+      "Every text version records its official reference, the date of the text, the dates from which it applied where they are established, the official address, and the copy of the text that was read, with its fingerprint (sha256), so the quotation check can be repeated."
+     ]
+    },
+    {
+     "id": "three-kinds",
+     "summary": "The three kinds of change",
+     "table": {
+      "caption": "The three kinds of change and how each is shown",
+      "columns": [
+       "Kind",
+       "When",
+       "How it is shown"
+      ],
+      "rows": [
+       [
+        "New text",
+        "The law has a new official text, and the new text was coded.",
+        "\"New text\" in the history of the answer, and on the page \"What changed in the text\"."
+       ],
+       [
+        "Correction by aipolicy",
+        "The text is the same; aipolicy's reading of it was wrong.",
+        "\"Corrected by aipolicy on [date]: [reason]\", set apart under the text it belongs to, and in the public corrections log. Never on the page \"What changed in the text\" as a change of the law."
+       ],
+       [
+        "Question redefined",
+        "The text is the same; the definition of the question changed in a new codebook version.",
+        "\"Question redefined (codebook version [n])\", set apart under the text it belongs to."
+       ]
+      ]
+     },
+     "note": "The database refuses a correction that moves to another text, and a new text that does not. Answers coded under two codebook versions whose definition of the question differs are shown as \"Cannot be compared\", never as a change."
+    },
+    {
+     "id": "monthly-versions",
+     "summary": "How the monthly update creates new versions",
+     "paragraphs": [
+      "Every month, for the current text of each law:"
+     ],
+     "list": [
+      "A program reads the official address again and compares the words with the saved copy. A difference is a signal, not a conclusion: pages change their layout.",
+      "A change of the text that was already enacted for a later date becomes a signal on that date. So does an open check for amending acts, and a change of the law's record in Law & Standards.",
+      "Every law with a new signal gets one task. A person decides it: \"No text change\", with the reason, or a new text version, which is then registered with its official reference, dates and saved copy.",
+      "The new text is coded question by question. The answers come in as candidates. Nothing is public yet.",
+      "Where an answer is the same as before and its quotation is found again by a program inside the cited article of the new text, it is marked \"carried forward\". The review screen shows a person five of these, drawn at random, to read before they are approved together; every answer that differs is shown one by one, beside the answer for the old text.",
+      "When the last answer is approved, the new text becomes the current text. The answers for the old text stay in the history."
+     ],
+     "note": "Until then the matrix shows the answers for the old text. The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is approved by a person at aipolicy."
+    },
+    {
+     "id": "reading-history",
+     "summary": "How to read and use the history",
+     "paragraphs": [
+      "In the matrix, an answer with a history has a small ring in its corner. Its detail shows the answer for each text, oldest first, with the stage and date of the text. Corrections and redefined questions are drawn as their own lines, indented under the text they belong to, with their reason.",
+      "The page \"What changed in the text\" compares two texts of one law, question by question, in five groups: \"The answer differs\", \"The recorded dates, amounts or lists differ\", \"Same answer, different article or words\", \"No change found\" and \"Cannot be compared\". The groups say what differs. They do not say whether a change is good or bad, or in which direction. Corrections by aipolicy are listed below, apart.",
+      "The public record shows how each answer was approved and when. The names of the people who approved it are not shown.",
+      "When you cite an answer from the history, give the law, the text version, the question and the version number of the answer."
+     ],
+     "table": {
+      "caption": "History files and addresses",
+      "columns": [
+       "What",
+       "Address",
+       "Notes"
+      ],
+      "rows": [
+       [
+        "CSV, every version of every answer",
+        "/v1/law-provisions/history.csv",
+        "One row per published version, with its text version, kind of change, approval basis and dates. Add ?laws= for some laws. Also as JSON: /v1/law-provisions/history.json."
+       ],
+       [
+        "CSV, the text versions",
+        "/v1/law-provisions/text-versions.csv",
+        "Stage, form, standing, official reference and dates of each text shown."
+       ],
+       [
+        "JSON, one answer over time",
+        "/v1/law-provisions/laws/{id}/provisions/{key}/history",
+        "Every published version of one answer, oldest first."
+       ],
+       [
+        "JSON, what changed in the text",
+        "/v1/law-provisions/laws/{id}/changes",
+        "Two texts compared; ?from= and ?to= choose them."
+       ],
+       [
+        "The matrix on a past day",
+        "/v1/law-provisions/matrix?as_of=YYYY-MM-DD",
+        "The answers as aipolicy published them on that day."
+       ]
+      ]
+     },
+     "order": [
+      "paragraphs",
+      "table"
+     ]
+    }
+   ]
   }
  ],
  "themes": [
@@ -2351,7 +2471,7 @@
    "languageNote": "English (official). The session law prints new text in capitals; quotations are given in ordinary case, wording unchanged.",
    "textVersion": "Session Laws of Colorado 2026, Chapter 131 (Senate Bill 26-189, approved 14 May 2026), which repeals and re-enacts Part 17 of Article 1 of Title 6, Colorado Revised Statutes. Takes effect 1 January 2027: not yet in force on the coding date.",
    "sourceUrl": "https://leg.colorado.gov/bills/sb26-189",
-   "sourceNote": "Colorado General Assembly bill page; text coded from the Session Laws PDF linked there (Chapter 131). The earlier Colorado AI Act (SB 24-205) is not coded: this Act repealed and re-enacted its provisions before they applied. Amendment check, 1 December 2026: the session list of the General Assembly shows no 2026 extraordinary session after the Act; later bills amending Part 17 were not otherwise searched.",
+   "sourceNote": "Colorado General Assembly bill page; text coded from the Session Laws PDF linked there (Chapter 131). The earlier Colorado AI Act (SB 24-205) is not coded: this Act repeals and re-enacts its provisions with effect from 1 January 2027 (Section 5(1)). Until then the 2024 provisions remain the text of the statute. Their duties applied by their terms from 30 June 2026 (SB 25B-004). Amendment check, 1 December 2026: the session list of the General Assembly shows no 2026 extraordinary session after the Act; later bills amending Part 17 were not otherwise searched.",
    "amendmentCheck": "the session list of the General Assembly shows no 2026 extraordinary session after the Act; later bills amending Part 17 were not otherwise searched.",
    "cellsCoded": 31,
    "cellsWithQuotation": 12,
@@ -2463,7 +2583,7 @@
    "language": "en",
    "languageName": "English",
    "languageNote": "English (official). Words split by a line-end hyphen in the printed bill are joined in the quotations.",
-   "textVersion": "General Business Law, Article 44-B (Responsible AI Safety and Education (RAISE) Act), §§ 1420–1429, as enacted by Laws of 2026, Chapter 96 (S.8828/A.9449, signed 27 March 2026). Chapter 96 is the chapter amendment: it repeals the Article 44-B added by Laws of 2025, Chapter 699 (S.6953-B/A.6453-B, signed 19 December 2025) before that article took effect, adds a new Article 44-B, and sets the effective date at 1 January 2027. Not yet in force on the coding date.",
+   "textVersion": "General Business Law, Article 44-B (Responsible AI Safety and Education (RAISE) Act), §§ 1420–1429, as enacted by Laws of 2026, Chapter 96 (S.8828/A.9449, signed 27 March 2026). Chapter 96 is the chapter amendment: it repeals the Article 44-B added by Laws of 2025, Chapter 699 (S.6953-B/A.6453-B, signed 19 December 2025), adds a new Article 44-B, and sets the effective date at 1 January 2027. By its own terms Chapter 699 took effect on the ninetieth day after it became a law (19 March 2026), eight days before Chapter 96 was signed. Whether the 2025 article had effect after 27 March 2026 was not settled from the texts read. Not yet in force on the coding date.",
    "sourceUrl": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S08828&term=2025&Summary=Y&Actions=Y&Text=Y",
    "sourceNote": "New York State Assembly, bill information system: text of S.8828 as printed (signed as Chapter 96 of 2026 without a later print), with its actions; the 2025 bill S.6953-B (Chapter 699) is saved beside it and is not coded. Print line numbers and page headers were removed; words hyphenated at a line end are left as printed, and the exponent in “10^26” is printed as a character the page does not render. The New York State Senate site (nysenate.gov, legislation.nysenate.gov) refused automated access or asked for a key, so the consolidated law page was not read. Amendment check, 1 December 2026: not completed beyond the two chapters; a search of 2026 chapters amending Article 44-B needs a person.",
    "amendmentCheck": "not completed beyond the two chapters; a search of 2026 chapters amending Article 44-B needs a person.",

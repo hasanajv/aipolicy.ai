@@ -1,0 +1,41 @@
+{
+ "_note": "Written by the data-release step state-duties-first-release (api/src/jobs/state-duties-release.ts) from the database: the laws whose duties on the state are public while the public API is switched on (sd_settings.public_api); empty while it is off. features.json \"stateDuties\" is on exactly while this list has an entry (onWhenData). Do not edit by hand.",
+ "laws": [
+  {
+   "law_id": "eu-ai-act",
+   "short_name": "EU AI Act",
+   "jurisdiction": "European Union",
+   "duties": 54
+  },
+  {
+   "law_id": "kr-ai-basic-act",
+   "short_name": "Korea AI Basic Act",
+   "jurisdiction": "Republic of Korea",
+   "duties": 6
+  },
+  {
+   "law_id": "us-ca-sb53",
+   "short_name": "California SB 53",
+   "jurisdiction": "United States — California",
+   "duties": 4
+  },
+  {
+   "law_id": "us-co-sb26-189",
+   "short_name": "Colorado SB 26-189",
+   "jurisdiction": "United States — Colorado",
+   "duties": 3
+  },
+  {
+   "law_id": "us-tx-hb149",
+   "short_name": "Texas TRAIGA (HB 149)",
+   "jurisdiction": "United States — Texas",
+   "duties": 5
+  },
+  {
+   "law_id": "it-l132-2025",
+   "short_name": "Italy Law 132/2025 on AI",
+   "jurisdiction": "Italy",
+   "duties": 15
+  }
+ ]
+}

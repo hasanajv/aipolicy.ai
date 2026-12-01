@@ -46,6 +46,7 @@
       "supported": "A source check found that the source supports the record",
       "partly": "A source check found that the source supports part of the record",
       "checkedOn": "Last source check recorded: {date}",
+      "sourcesRead": "Sources last read: {date}",
       "statedBySource": "Classifications are taken as the source states them",
       "notDone": "Not recorded",
       "noClaimCheck": "A claim-by-claim check against the source",
@@ -90,6 +91,7 @@
     "record": "Record",
     "published": "Published",
     "lastChecked": "Last checked",
+    "sourcesLastRead": "Sources last read",
     "version": "Version {n}",
     "changed": "Changed {date}",
     "class": "Evidence class"
@@ -131,7 +133,14 @@
     "note": "No account is needed. aipolicy's own work is under CC BY 4.0; quoted source text keeps its own terms.",
     "versionSuffix": "version {n}"
   },
+  "law": {
+    "_note": "Law & Standards record page: the line \"Verified against a primary source\" is shown only when the common record layer agrees (evidence class Verified, or a source check that supports the record). Otherwise the evidence class is shown; `pending` stands while the record layer has not answered.",
+    "pending": "Source check recorded",
+    "classLine": "Evidence class: {label}"
+  },
   "observation": {
+    "lineDerived": "Proposed by a written rule from the platform's published data, then confirmed",
+    "lineCoded": "Coded from the source, then confirmed",
     "summary": "What is recorded about this value",
     "source": "Source",
     "sourceText": "The source this value rests on.",

@@ -116,9 +116,15 @@ describe('gate by run stamp', () => {
     walk(root);
     const allowed: Record<string, string[]> = {
       obs_records: ['modules/observatory/store.ts'],
-      lpm_cells: ['modules/datasets/law-provisions/store.ts'],
+      // S2 (package P1): a published answer is written through the ledger; the cell mirrors it (versions.ts publishVersion,
+      // text-versions.ts when a new text becomes current). Both run inside the gate of lpm_cell_versions (law-text-versions).
+      lpm_cells: ['modules/datasets/law-provisions/store.ts', 'modules/datasets/law-provisions/versions.ts', 'modules/datasets/law-provisions/text-versions.ts'],
+      lpm_cell_versions: ['modules/datasets/law-provisions/versions.ts'],
       lpm_threshold_values: ['modules/datasets/law-provisions/thresholds.ts'],
       gov_observations: ['modules/datasets/governance-implementation/store.ts', 'jobs/initial-collections-2026-11.ts'],
+      // S3 (packages P7, P9): duties and delivery records are published only through their store (PUBLISH_PATHS of monthly-gate.ts)
+      sd_duties: ['modules/datasets/state-duties/store.ts'], sd_duty_versions: ['modules/datasets/state-duties/store.ts'],
+      sd_delivery: ['modules/datasets/state-duties/delivery.ts'], sd_delivery_versions: ['modules/datasets/state-duties/delivery.ts'],
     };
     const writers: Record<string, Set<string>> = {};
     for (const f of files) {

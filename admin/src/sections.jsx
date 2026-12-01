@@ -76,12 +76,12 @@ export const SECTIONS = {
   law: db('law-and-standards', {
     icon: 'book', count: 'policy',
     about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
-    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Provision Matrix', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
+    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Provision Matrix', 'hub'), t('#/state-duties', 'Duties on the state', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
       t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
-    prefixes: ['hub', 'provision-matrix'],
+    prefixes: ['hub', 'provision-matrix', 'provision-history', 'state-duties'],   // the last two: S2/S3 screens (packages P4, P9)
   }),
   enforcement: obs('enforcement', 'Enforcement', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {
@@ -123,7 +123,7 @@ export const SECTIONS = {
 
   // ------------------------------------------------------------------ News & Newsletter
   news: {
-    label: 'AI Policy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
+    label: 'aipolicy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
     about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; stories wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically.',
     tabs: [['dashboard', 'Dashboard'], ['daily-runs', 'Daily runs'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
       .map(([k, label]) => t(`#/aipolicy-news/${k}`, label, 'news')),
@@ -131,7 +131,7 @@ export const SECTIONS = {
   },
   newsletter: {
     label: 'aipolicy Monthly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
-    about: 'The monthly newsletter, drafted by itself and published by you: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s AI Policy News articles — and checked. You read it, edit it if needed and publish it; nothing is sent to subscribers until you do.',
+    about: 'The monthly newsletter, drafted by itself and published by you: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s aipolicy News articles — and checked. You read it, edit it if needed and publish it; nothing is sent to subscribers until you do.',
     tabs: [t('#/newsletter/dashboard', 'Editions and sending', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings', 'newsletter'), t('#/newsletter/deliverability', 'E-mail delivery', 'newsletter')],
     prefixes: ['newsletter', 'briefings'],
   },

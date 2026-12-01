@@ -119,7 +119,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
     <RecordSheet dataset="incident-map" id={r.id} title={title} {...sheet} publishedAt={r.published_at} updatedAt={r.updated_at}
       cite={citation()} page={caseHref(r.id)} api={`/v1/incidents/cases/${encodeURIComponent(r.id)}`} corrections="incident-map">
     <article class="rp im-case" aria-label={`${P.articleLabel}: ${title}`} data-id={r.id} data-status={status} data-group={group} data-tone={tone}>
-      <p class="rp-printtitle" aria-hidden="true">{title}</p>
+      <p class="rp-printtitle" aria-hidden="true" data-record-field="title">{title}</p>
 
       <section class={`rp-top im-top im-top--${tone}`} aria-label={BN.label} data-banner>
         <div class="rp-top__status" data-status-line>
@@ -158,7 +158,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
             <p class="hd-note">{brandify(P.summaryNote)}</p>
             {!established && !notUpheld && tone !== 'appeal' && tone !== 'reported' && <p class="im-allegnote" data-summary-alleged>{P.summaryAlleged}</p>}
             {notUpheld && <p class="im-allegnote im-allegnote--not_upheld" data-summary-not-upheld>{P.summaryNotUpheld[status] ?? P.summaryNotUpheld.other}</p>}
-            <p class="rp-text" data-summary>{r.summary}</p>
+            <p class="rp-text" data-summary data-record-field="summary">{r.summary}</p>
           </section>
 
           {(position || positionRequired) && <section class={`hd-panel im-position ${position ? '' : 'im-position--none'}`} aria-labelledby="im-pos" data-position={position ? 'stated' : 'none'}>
@@ -174,7 +174,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
             <p class="hd-note">{P.factsNote}</p>
             <IncidentBrief brief={r.brief} />{/* M2.2 draft: renders nothing until approved and switched on */}
             <VerificationDimensions dims={r.verification_dimensions} hideNotAttempted={!!r.evidence_grade} />{/* M1.10 draft: idem; a graded case hides "Not tried yet" lines (fix 20) */}
-            <dl class="rp-kv" data-facts>
+            <dl class="rp-kv" data-facts data-record-field="facts">
               <Row k={P.facts.where}>{flag(r.country) && <span aria-hidden="true">{flag(r.country)} </span>}{[r.place, cName].filter(Boolean).join(', ')}{others.length ? <span class="rp-links__m"> · {fill(P.alsoIn, { list: others.join(', ') })}</span> : null}</Row>
               <Row k={P.facts.when}>{when.length ? when.join(' · ') : null}</Row>
               <Row k={P.facts.sector}><a href={casesHref({ sector: r.sector })}>{enumLabel(meta, 'sector', r.sector)}</a></Row>
@@ -196,7 +196,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
             <h2 class="hd-h" id="im-tl">{P.timelineTitle}</h2>
             <p class="hd-note">{P.timelineNote}</p>
             {timeline.length ? (
-              <ol class="rp-log im-tl" data-timeline>{timeline.map((e) => {
+              <ol class="rp-log im-tl" data-timeline data-record-field="timeline">{timeline.map((e) => {
                 const n = srcNo(e.source);
                 return <li><time datetime={e.date ?? undefined}>{e.date ? longDate(e.date) : ''}</time><div><p class="rp-log__what im-tl__e">{e.event}</p>{n && <p class="rp-log__why"><a href={`#src-${n}`} data-src-ref={n}>{fill(P.sourceRef, { n })}</a>{sources[n - 1]?.publisher ? ` · ${sources[n - 1].publisher}` : ''}</p>}</div></li>;
               })}</ol>
@@ -206,7 +206,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
           <section class="hd-panel" aria-labelledby="sources">
             <h2 class="hd-h" id="sources">{P.sourcesTitle} <span class="rp-ai">{fill(P.sourcesCount, { n: sources.length })}</span></h2>
             <p class="hd-note">{P.sourcesNote}</p>
-            <ol class="rp-srcs im-srcs" data-sources>{sources.map((x, i) => (
+            <ol class="rp-srcs im-srcs" data-sources data-record-field="sources">{sources.map((x, i) => (
               <li class={`rp-srcitem ${OFFICIAL.has(x.type) ? 'rp-srcitem--t1' : ''}`} id={`src-${i + 1}`} data-type={x.type}>
                 <p class="rp-srcitem__top"><span class="im-srcno" aria-hidden="true">{i + 1}</span><span class="rp-tier" data-source-type>{x.type_label ?? T.sourceTypes[x.type] ?? enumLabel(meta, 'source_type', x.type)}</span>{isUrl(x.url) ? <Ext href={x.url}>{x.title || hostOf(x.url)}</Ext> : <span>{x.title}</span>}</p>
                 <p class="rp-srcitem__meta">

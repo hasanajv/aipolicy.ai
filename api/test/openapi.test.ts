@@ -34,6 +34,8 @@ async function staffCookie(ctx: Ctx, role: string) {
 }
 const admin = (ctx: Ctx, cookie: string) => (method: string, path: string, body?: unknown) => ctx.app.request(`/admin/api${path}`, {
   method, headers: { 'content-type': 'application/json', 'x-admin-request': '1', cookie }, body: body === undefined ? undefined : JSON.stringify(body) });
+/** The described S2 (changes over time) routes without a path parameter. */
+const S2_PLAIN = ['/v1/law-provisions/changes', '/v1/law-provisions/history.csv', '/v1/law-provisions/history.json', '/v1/law-provisions/text-versions.csv', '/v1/law-provisions/law-links.csv'];
 const sha256 = (s: string) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 
 describe('OpenAPI description (M8.4)', () => {
@@ -125,10 +127,38 @@ describe('OpenAPI description (M8.4)', () => {
       if (o.method !== 'get' || o.path.includes('{') || DOWNLOADS[o.path] || o.path === '/v1/ready') continue;
       const res = await ctx.call('GET', o.path);
       // Two answers depend on data an empty database does not have: the public monthly workbook and the Registry pulse.
+      // Duties on the state answer 404 not_published while their own switch is off (sd_settings.public_api; content rule 1).
+      // So do the changes over time of the matrix while lpm_settings.public_api_history is off (S2; checked switched on below).
+      if (res.status === 404 && (o.path.startsWith('/v1/state-duties/') || S2_PLAIN.includes(o.path)) && (await res.clone().json()).error === 'not_published') continue;
       if (res.status >= 500 || (res.status === 404 && !['/v1/intel/dataset', '/v1/registry/pulse', '/v1/news/briefing'].includes(o.path))) bad.push(`${o.path} → ${res.status}`);
     }
     expect(bad).toEqual([]);
   }, 180_000);
+
+  it('the changes over time of the matrix answer on an empty database once switched on, and say not_published while off', async () => {
+    const S2 = operations().filter((o) => o.method === 'get' && S2_PLAIN.includes(o.path));
+    expect(S2.map((o) => o.path).sort()).toEqual([...S2_PLAIN].sort());
+    const prev = (await ctx.db.query<{ a: boolean; h: boolean }>(`SELECT public_api AS a, public_api_history AS h FROM lpm_settings WHERE id`)).rows[0]!;
+    try {
+      await ctx.db.query(`UPDATE lpm_settings SET public_api = true, public_api_history = false WHERE id`);
+      for (const o of S2) {
+        const res = await ctx.call('GET', o.path);
+        expect([res.status, (await res.json() as any).error], o.path).toEqual([404, 'not_published']);
+      }
+      await ctx.db.query(`UPDATE lpm_settings SET public_api = true, public_api_history = true WHERE id`);
+      for (const o of S2) {
+        const res = await ctx.call('GET', o.path === '/v1/law-provisions/changes' ? `${o.path}?since=2026-01-01` : o.path);
+        expect(res.status, o.path).toBe(200);
+        const body = await res.text();
+        if (o.produces === 'text/csv') expect(body.split('\r\n').filter(Boolean).length, o.path).toBe(2); // the notice and the header, no rows
+        else expect(JSON.parse(body), o.path).toMatchObject({ wording: 'draft', ...(o.path.endsWith('changes') ? { changes: [] } : { rows: [] }) });
+      }
+      // `since` is required (described so): without it the answer is 400, never 404 or 5xx.
+      expect((await ctx.call('GET', '/v1/law-provisions/changes')).status).toBe(400);
+    } finally {
+      await ctx.db.query(`UPDATE lpm_settings SET public_api = $1, public_api_history = $2 WHERE id`, [prev.a, prev.h]);
+    }
+  });
 });
 
 describe('API keys and usage analytics (M8.4)', () => {
@@ -210,7 +240,7 @@ describe('API keys and usage analytics (M8.4)', () => {
     await ctx.call('GET', '/v1/enforcement/records/EN-00000000?secret=xyz', undefined, { 'x-forwarded-for': '198.51.100.9' });
     await ctx.call('GET', '/v1/enforcement/records/EN-00000001', undefined, { 'x-api-key': key });
     await ctx.call('GET', '/v1/health');
-    await ctx.call('GET', '/v1/no-such-route/abc');
+    await ctx.call('GET', '/v1/no-such-route/qzprobe');
     const r = await (await as('GET', '/api-access/usage?days=7')).json() as any;
     const rec = r.by_endpoint.find((e: any) => e.route === '/v1/enforcement/records/:id');
     expect(rec).toMatchObject({ method: 'GET', requests: 2, client_errors: 2 });
@@ -225,7 +255,7 @@ describe('API keys and usage analytics (M8.4)', () => {
     const cols = (await ctx.db.query<{ column_name: string }>(`SELECT column_name FROM information_schema.columns WHERE table_name = 'api_usage_daily' ORDER BY ordinal_position`)).rows.map((x) => x.column_name);
     expect(cols).toEqual(['day', 'method', 'route', 'key_id', 'requests', 'client_errors', 'rate_limited', 'server_errors']);
     const dump = JSON.stringify((await ctx.db.query('SELECT * FROM api_usage_daily')).rows);
-    for (const s of ['198.51.100.9', '203.0.113.7', 'secret', 'xyz', 'EN-0000000', 'abc']) expect(dump).not.toContain(s);
+    for (const s of ['198.51.100.9', '203.0.113.7', 'secret', 'xyz', 'EN-0000000', 'qzprobe']) expect(dump).not.toContain(s);
     expect((await as('GET', '/api-access/usage?days=0')).status).toBe(400);
     expect((await as('GET', '/api-access/usage?key=x')).status).toBe(400);
     const ov = await (await as('GET', '/api-access/overview')).json() as any;

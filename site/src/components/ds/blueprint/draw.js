@@ -82,9 +82,9 @@ export function drawBlueprint(kind, D, o = {}) {
     // the dimension line: one monthly cycle
     const dy = y3 + (big ? 54 : 51), de = gx + (big ? 44 : 32), cw = monoW(H2.cycle, m, big ? 0.8 : 0.3) + 14;
     g += ln(xs[0], dy, de, dy, { c: RED }) + ln(xs[0], dy - 4, xs[0], dy + 4, { c: RED }) + ln(de, dy - 4, de, dy + 4, { c: RED }) + `<rect x="${(xs[0] + de) / 2 - cw / 2}" y="${dy - 8}" width="${cw}" height="16" fill="${SHEET}"/>` + T((xs[0] + de) / 2, dy + m * 0.35, H2.cycle, { m: 1, a: 'middle', f: RED, ls: big ? 0.8 : 0.3 });
-    // the AI switch, set to off
+    // the AI switch: set to off, or to on once AI operates (H2.aiOn, blueprint/data.js)
     const ax = fx(0.87), ay = y3 + (big ? 40 : 46);
-    g += `<rect x="${ax - (big ? 26 : 22)}" y="${ay}" width="${big ? 52 : 44}" height="${big ? 40 : 34}" rx="3" fill="#fff" stroke="${INK}"/><circle cx="${ax - (big ? 12 : 10)}" cy="${ay + (big ? 14 : 12)}" r="${big ? 4 : 3.2}" fill="none" stroke="${INK}"/>` + ln(ax - (big ? 12 : 10), ay + (big ? 14 : 12), ax - (big ? 4 : 3), ay + (big ? 26 : 22), { w: 2.2 }) + T(ax + (big ? 10 : 9), ay + (big ? 17 : 14.5), H2.ai, { m: 1, a: 'middle', ls: 0 }) + T(ax + (big ? 10 : 9), ay + (big ? 31 : 28), H2.aiOff, { m: 1, a: 'middle', ls: 0, f: MUTED });
+    g += `<rect x="${ax - (big ? 26 : 22)}" y="${ay}" width="${big ? 52 : 44}" height="${big ? 40 : 34}" rx="3" fill="#fff" stroke="${INK}"/><circle cx="${ax - (big ? 12 : 10)}" cy="${ay + (big ? 14 : 12)}" r="${big ? 4 : 3.2}" fill="none" stroke="${INK}"/>` + ln(ax - (big ? 12 : 10), ay + (big ? 14 : 12), ax - (big ? 4 : 3), ay + (H2.aiOn ? (big ? 3 : 3) : (big ? 26 : 22)), { w: 2.2 }) + T(ax + (big ? 10 : 9), ay + (big ? 17 : 14.5), H2.ai, { m: 1, a: 'middle', ls: 0 }) + T(ax + (big ? 10 : 9), ay + (big ? 31 : 28), H2.aiOff, { m: 1, a: 'middle', ls: 0, f: MUTED });
     g += head(2, bx + sw + 6, y3 + 18);
     s += lv(2, g);
   }

@@ -110,10 +110,6 @@
         "Implementation"
       ],
       [
-        "calendar",
-        "Calendar"
-      ],
-      [
         "international",
         "International"
       ],
@@ -188,10 +184,6 @@
       [
         "implementation",
         "Implementation tracker"
-      ],
-      [
-        "calendar",
-        "Calendar of dates"
       ]
     ],
     "moreLabel": "More",
@@ -240,7 +232,6 @@
     "highlightsEmpty": "No highlights yet: they appear as records accumulate.",
     "stagesTitle": "Development stage of AI-specific legislation",
     "allDevelopments": "All developments",
-    "calendar": "Calendar",
     "totals": "{records} published records · {institutions} institutions · {sources} monitored sources",
     "lastVerified": "Last editorial approval",
     "ofCountries": "of {n} countries",
@@ -330,12 +321,13 @@
     "targets": "Targets and progress",
     "findingsNote": "When no record exists, researchers record what the search found. These findings are different and are never merged:",
     "news": "Latest news",
-    "newsNote": "Recent AI Policy News articles about {name}. News articles are journalism, not Hub records.",
+    "newsNote": "Recent aipolicy News articles about {name}. News articles are journalism, not Hub records.",
     "notFound": "This country is not in the database.",
     "euNationalNote": "What {name} itself has done in relation to EU AI law: national implementing laws, the authorities it designated, national sandboxes, guidance and parliamentary debate. Recorded under {name}, separately from the EU regulation.",
     "followAccount": "Follow {name}",
     "followingAccount": "Following",
     "followSignIn": "Sign in to follow {name}",
+    "followDone": "You now follow {name}.",
     "followNote": "Following adds this country to the e-mail update of your free reader account.",
     "followLimit": "You have reached the limit of followed countries and topics.",
     "followFailed": "This could not be saved. Please try again.",
@@ -725,34 +717,6 @@
     "shareUnit": "Each cell reads “countries meeting the definition of all member countries”.",
     "regionDefs": "Which countries each group contains"
   },
-  "calendar": {
-    "title": "AI regulation calendar",
-    "lede": "Upcoming compliance deadlines, entry-into-force and application dates, consultation deadlines, votes and reviews, from the published records.",
-    "from": "From",
-    "to": "To",
-    "empty": "No milestones are recorded in this period.",
-    "kinds": {
-      "entry_into_force": "Entry into force",
-      "applicability": "Application date",
-      "compliance_deadline": "Compliance deadline",
-      "implementation_deadline": "Implementation deadline",
-      "consultation_close": "Consultation closes",
-      "review": "Review",
-      "vote": "Vote",
-      "reporting": "Reporting",
-      "event": "Event",
-      "other": "Milestone"
-    },
-    "thin": {
-      "title": "No dates are recorded yet",
-      "facts": "None of the {n} published records has a dated milestone recorded yet, so there is no calendar to show.",
-      "factsPlain": "No dated milestone is recorded in the published records yet, so there is no calendar to show.",
-      "what": "Upcoming entry-into-force and application dates, compliance and implementation deadlines, consultation closing dates, votes and scheduled reviews, month by month, each linked to its record.",
-      "why": "A date is added only when a published record states it and it has been checked against the source. The records published so far were recorded with their status and their past dates (adoption, entry into force), which are shown on each record page; forward-looking milestones have not been recorded yet. This is a gap in the Hub, a living database updated monthly, not a finding that no deadlines exist.",
-      "linkLaws": "Laws in force, with their dates",
-      "linkDevelopments": "Latest developments"
-    }
-  },
   "atlas": {
     "title": "World map",
     "lede": "One metric at a time, from the published records: national AI strategy, AI-specific law status, records, primary-source verification or monitoring coverage. No composite score, no ranking.",
@@ -800,10 +764,10 @@
   },
   "ask": {
     "title": "Ask aipolicy: research assistant",
-    "pageTitle": "Ask aipolicy: research assistant (in build) — aipolicy Intelligence Hub",
-    "badge": "In build",
-    "lede": "A research assistant, in build, designed to answer questions from the published records and the official documents behind them, with a citation for every factual statement.",
-    "notice": "Ask aipolicy is in build and available only to paying subscribers. Check every answer against the sources it cites.",
+    "pageTitle": "Ask aipolicy: research assistant — aipolicy Intelligence Hub",
+    "badge": "",
+    "lede": "A research assistant that answers questions from the published records and the official documents behind them, with a citation for every factual statement.",
+    "notice": "Ask aipolicy is available only to paying subscribers. Check every answer against the sources it cites.",
     "label": "Your question",
     "placeholder": "For example: Which countries in the Western Balkans have a national AI strategy?",
     "ask": "Ask",
@@ -948,7 +912,7 @@
     ],
     "monthlyNote": "A monitoring cycle publishes nothing by itself: candidates stay in the review queue. The automatic schedule is built and tested but has not yet run on the live service; the front page shows the date of the latest completed monitoring run and says so when there is none. That date is different from the \"last verified\" date of a single record.",
     "aiParas": [
-      "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.",
+      {"when": "aiWriting", "on": "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.", "off": "The Hub is built to use AI to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. AI tasks on the platform are switched off at present, so these steps do not run now; summaries published earlier keep their label. Program code, not the model, checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed."},
       "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative."
     ],
     "indicatorsText": "The dashboard and the comparison pages use the country-level indicators and groupings below. They are folded here to keep the page readable.",
@@ -1024,8 +988,8 @@
     "lede": "An open database of AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. A living database, updated monthly, built to cover 110+ jurisdictions in scope.",
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
-    "inBuildTitle": "In build.",
-    "inBuild": "Real-time alerts and Ask aipolicy: research assistant are in build. Real-time alerts are not available as a service and are not part of any subscription. Ask aipolicy will be available only to paying subscribers."
+    "inBuildTitle": "",
+    "inBuild": "E-mail alerts (daily or weekly) and Ask aipolicy: research assistant are available. Ask aipolicy is for paying subscribers only."
   },
   "explorer": {
     "tabsLabel": "Record kinds",
@@ -1206,5 +1170,7 @@
     "unpublished": "Records taken out of publication during the update: {n}. They are no longer shown.",
     "capNote": "Each list shows at most {n} records, the most recent first, with the full count above it.",
     "how": "How the monthly update works"
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): methodology.aiParas[0] has two wordings by `aiWriting` (pick() in components/hub/Tools.jsx): the approved sentence is the `on` wording, unchanged; the `off` wording is new. landing.inBuild (not rendered) names \"E-mail alerts (daily or weekly)\". Old → new in the pack. Not approved yet."
 }

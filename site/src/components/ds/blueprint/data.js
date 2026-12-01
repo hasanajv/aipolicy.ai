@@ -2,7 +2,7 @@
 // content/architecture.json, hidden features left out (content/features.json). Build time and browser.
 import B from '../../../content/blueprint.json';
 import A from '../../../content/architecture.json';
-import { shown, hiddenHref } from '../../../lib/features.js';
+import { shown, hiddenHref, pick, on } from '../../../lib/features.js';
 
 const recordLayer = A.layers.find((l) => l.id === 'record');
 /** Whether item `i` of the shared-record layer is live (architecture.json is the one source of statuses). */
@@ -25,5 +25,7 @@ export function blueprintData() {
     if (l.k === 5) items = uses.map((u) => ({ label: u.label, live: true }));
     return { ...l, items };
   });
-  return { ...B, arms, uses, cabinets, levels };
+  // The AI switch of the checking hall: drawn off, or on once AI-written content operates (two wordings, lib/features.js pick).
+  const hall = { ...B.hall, aiOff: pick(B.hall.aiOff), aiOn: on('aiWriting') };
+  return { ...B, hall, arms, uses, cabinets, levels };
 }

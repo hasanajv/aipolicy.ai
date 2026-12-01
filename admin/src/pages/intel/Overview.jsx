@@ -1,5 +1,5 @@
 // Intelligence Hub → Overview: the real state of the system (counts from the database, never estimates).
-import { useLoad, PageHeader, Loading, Empty, Icon, ago, fmtDateTime } from '../../ui.jsx';
+import { useLoad, PageHeader, Loading, Empty, Icon, ago, fmtDateTime, SheetBlock, FigFrame } from '../../ui.jsx';
 import { DayBars, Meter, JOB_TYPE, num } from './common.jsx';
 
 const Stat = ({ label, value, sub, href, warn }) => {
@@ -13,8 +13,11 @@ export default function IntelOverview() {
   if (!d) return <div class="card"><Empty title="Could not load the Intelligence Hub" /></div>;
   return (
     <div class="stack">
-      <PageHeader title="Overview" sub="What the crawler and the processing pipeline are doing, and what waits for a person. Every number is counted from the database now." />
+      <PageHeader title="Overview" eyebrow="Intelligence Hub · overview"
+        block={<SheetBlock tag="Crawler" cells={[{ k: 'State', v: d.paused ? <span class="pill pill--stale">Paused</span> : <span class="pill pill--live">Running</span> }, { k: 'Last successful crawl', v: d.last_success ? ago(d.last_success) : 'none yet' }]} />}
+        sub="What the crawler and the processing pipeline are doing, and what waits for a person. Every number is counted from the database now." />
       {d.paused && <div class="notice notice--warn" role="status"><Icon name="alert" size={18} /><span><strong>The crawler is paused.</strong> Queued jobs wait until an admin resumes it on the Crawler page.</span></div>}
+      <FigFrame label="Counts" note="counted from the database now">
       <div class="grid grid--4">
         <Stat label="Waiting for verification" value={d.awaiting_verification} sub={`${num(d.awaiting_high)} high-impact (legal status, new laws)`} href="#/hub/verify" warn={d.awaiting_high > 0} />
         <Stat label="Published records" value={d.published} href="#/hub/records" />
@@ -25,6 +28,7 @@ export default function IntelOverview() {
         <Stat label="Sources monitored" value={d.sources_active} sub={`${num(d.sources)} in the registry · ${num(d.countries)} countries`} href="#/hub/sources" />
         <Stat label="Duplicates detected" value={d.duplicates} sub={`${num(d.processing_errors)} processing errors`} href="#/hub/documents" />
       </div>
+      </FigFrame>
       <p class="muted" style="margin:0; font-size:13px">Last successful crawl: {d.last_success ? `${ago(d.last_success)} (${fmtDateTime(d.last_success)})` : 'none yet — the worker crawls sources on their schedule, or start one on the Crawler page.'}</p>
       <div class="grid grid--2">
         <section class="card card__pad"><h2 class="nr-h">Documents per day</h2>

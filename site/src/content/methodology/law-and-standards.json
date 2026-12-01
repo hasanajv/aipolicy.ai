@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "law-and-standards",
   "kind": "database",
   "name": "Global AI Law & Standards Database",
@@ -53,12 +54,12 @@
           "h": "Inclusion steps (from the code)",
           "list": [
             "Pre-filter without AI: AI terms of one of the languages in the taxonomy (LANGUAGES).",
-            "Extraction step (prompt api/prompts/intel-extractor.md): \"relevant\" and \"relevance\" (0–1), and \"ai_relation\" with the codes ai_specific, ai_provisions, indirect.",
+            "Extraction step (the written extraction prompt): \"relevant\" and \"relevance\" (0–1), and \"ai_relation\" with the codes ai_specific, ai_provisions, indirect.",
             "Every factual field needs a verbatim quote found in the document (extraction prompt, rule 28); values that fail the code checks are removed and listed.",
             "A person approves each proposal in the verification queue.",
             "Grade E sources never establish legal status."
           ],
-          "source": "docs/codebooks/law-and-standards.md §1; api/src/intel/taxonomy.ts; api/src/intel/process.ts"
+          "source": "docs/codebooks/law-and-standards.md §1; api/src/intel/taxonomy.ts; api/src/intel/process.ts; extraction prompt: api/prompts/intel-extractor.md"
         },
         {
           "h": "The eight classes of record (kind)",
@@ -172,7 +173,8 @@
       "details": [
         {
           "h": "Codebook",
-          "text": "docs/codebooks/law-and-standards.md (version 1.0.0); machine-readable: docs/codebooks/json/law-and-standards.json. The AI Law Provision Matrix has its own codebook and methodology (docs/codebooks/law-provision-matrix.md)."
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form. The AI Law Provision Matrix has its own codebook and methodology.",
+          "source": "docs/codebooks/law-and-standards.md; docs/codebooks/json/law-and-standards.json; docs/codebooks/law-provision-matrix.md"
         },
         {
           "h": "Lists of values",
@@ -221,7 +223,8 @@
         "Institution records are partly AI-researched and not individually reviewed.",
         "New proposals are decided one by one by a person: approve, approve without publishing, reject with a reason, send back, or link to an existing record. New legal instruments, status changes, legal dates and anything uncertain always go to a person.",
         "Every change writes a version of the record.",
-        "The pipeline is built to use an AI model to read documents and propose values, with a quote for every value. AI tasks on the platform are switched off at present, so this step does not run until the owner switches AI on."
+        { "text": "The pipeline is built to use an AI model to read documents and propose values, with a quote for every value. AI tasks on the platform are switched off at present, so this step does not run until the owner switches AI on.", "hideWhen": "aiWriting" },
+        { "text": "An AI model reads the documents and proposes values, with a quote for every value. It only proposes: every proposal is decided by a person, as described above.", "liveWhen": "aiWriting" }
       ],
       "shared": [
         "approval",
@@ -240,8 +243,9 @@
         },
         {
           "h": "AI status",
-          "text": "Owner, 1 Dec 2026: AI stays off until the owner says \"switch AI on\". Whether the extraction step is running on the live service cannot be read from the code alone; see docs/METHODOLOGY-CODE-GAPS.md.",
-          "source": "docs/NEWS-DIGEST.md; site/src/content/features.json (aiWriting: off)"
+          "text": "Owner, 1 Dec 2026: AI stays off until the owner says \"switch AI on\". Whether the extraction step is running on the live service cannot be read from the code alone.",
+          "source": "docs/NEWS-DIGEST.md; site/src/content/features.json (aiWriting: off); docs/METHODOLOGY-CODE-GAPS.md",
+          "hideWhen": "aiWriting"
         }
       ]
     },
@@ -512,5 +516,6 @@
         }
       ]
     }
-  ]
+  ],
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

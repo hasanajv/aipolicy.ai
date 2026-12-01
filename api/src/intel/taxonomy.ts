@@ -53,6 +53,11 @@ export const LEGAL_STATUSES: Record<string, { label: string; definition: string;
   repealed:             { order: 12, group: 'ended',   label: 'Repealed', definition: 'No longer in force because it was repealed.' },
   withdrawn:            { order: 13, group: 'ended',   label: 'Withdrawn', definition: 'Withdrawn before adoption.' },
   superseded:           { order: 14, group: 'ended',   label: 'Superseded', definition: 'Replaced by another instrument (see relationships).' },
+  // Never law (lead decision D7 of 1 Dec 2026, docs/architecture/DECISIONS.md "Over-time and state-duties design decisions"):
+  // until now a vetoed, rejected or lapsed bill could only be recorded as "withdrawn", which says something else.
+  vetoed:               { order: 15, group: 'ended',   label: 'Vetoed', definition: 'Passed by the legislature and refused by the head of state or government; it did not become law.' },
+  rejected:             { order: 16, group: 'ended',   label: 'Rejected', definition: 'Voted down or refused by the competent body; it did not become law.' },
+  lapsed:               { order: 17, group: 'ended',   label: 'Lapsed', definition: 'Not adopted before the session or term ended; it did not become law.' },
 };
 export const POLICY_STATUSES: Record<string, string> = {
   announced: 'Announced', in_preparation: 'In preparation', under_consultation: 'Under consultation', adopted: 'Adopted or published',

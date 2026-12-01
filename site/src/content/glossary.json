@@ -51,7 +51,6 @@
     "hub-countries": "/intelligence-hub/countries/",
     "hub-profiles": "/intelligence-hub/profiles/",
     "hub-atlas": "/intelligence-hub/atlas/",
-    "hub-calendar": "/intelligence-hub/calendar/",
     "hub-coverage": "/intelligence-hub/coverage/",
     "hub-developments": "/intelligence-hub/developments/",
     "hub-implementation": "/intelligence-hub/implementation/",
@@ -400,8 +399,7 @@
         "in-force"
       ],
       "appearsOn": [
-        "ai-law-provisions",
-        "hub-calendar"
+        "ai-law-provisions"
       ],
       "basis": "law-provisions/codebook.ts application_dates",
       "_check": {
@@ -1114,8 +1112,7 @@
         "application-date"
       ],
       "appearsOn": [
-        "ai-law-provisions",
-        "hub-calendar"
+        "ai-law-provisions"
       ],
       "basis": "law-provisions/codebook.ts entry_into_force",
       "_check": {

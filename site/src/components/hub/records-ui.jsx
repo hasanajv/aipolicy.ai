@@ -9,7 +9,7 @@ export { L };
 /** Legal statuses by stage. A "pre" status is a proposal: never law, never shown with in-force wording. */
 const STATUS_GROUP = { announced: 'pre', under_consultation: 'pre', drafted: 'pre', introduced: 'pre', under_review: 'pre', in_preparation: 'pre', adopted: 'adopted', published: 'adopted',
   in_force: 'applies', partially_applicable: 'applies', fully_applicable: 'applies', amended: 'applies', being_implemented: 'adopted', completed: 'adopted',
-  repealed: 'ended', withdrawn: 'ended', superseded: 'ended', expired: 'ended' };
+  repealed: 'ended', withdrawn: 'ended', superseded: 'ended', expired: 'ended', vetoed: 'ended', rejected: 'ended', lapsed: 'ended' };
 export const IN_FORCE_STATUSES = ['in_force', 'partially_applicable', 'fully_applicable', 'amended'];
 export const DRAFT_STATUSES = ['announced', 'under_consultation', 'drafted', 'introduced', 'under_review'];
 export const statusGroup = (status) => (status ? STATUS_GROUP[status] ?? 'other' : 'none');

@@ -66,6 +66,8 @@ import { prepareAccountability } from '../modules/datasets/accountability/index.
 import { prepareGovernance } from '../modules/datasets/governance-implementation/index.js';
 import { buildReport, sendNotice, takeBaseline } from './monthly-update-report.js';
 import { prepareObservatories, scheduleObservatoryCollection } from './observatories-collect.js';
+import { runTextWatch, runTextQueue } from './provision-matrix-text-watch.js';
+import { runStateDutiesCheck, STATE_DUTIES_CHECK_UNIT } from './state-duties-check.js';
 import { runWaitingVerification } from '../intel/verify.js';
 import { verifierFetcher } from '../intel/verify-fetch.js';
 import { manualTargets } from '../modules/automation/schedules.js';
@@ -284,6 +286,13 @@ async function aiClassification(c: StepCtx): Promise<Outcome> {
   return done({ summary: 'No AI classification pipeline is wired to the cycle yet: the observatory and analysis summary tasks are switched off (Cost Control Centre). Nothing was run.' });
 }
 
+// The state-duties step works exactly the job type the Target Registry gives its target (as for the trackers above).
+{
+  const t = targetById('state-duties');
+  if (!t || t.collector.kind !== 'jobs' || t.collector.step !== 'state-duties-check' || t.collector.jobTypes.join() !== STATE_DUTIES_CHECK_UNIT.type)
+    throw new Error('monthly-update: step state-duties-check does not match the Target Registry entry of state-duties');
+}
+
 // ---------------------------------------------------------------- the steps, in order
 export const STEPS: StepDef[] = [
   // Phase 1: collection
@@ -407,6 +416,13 @@ export const STEPS: StepDef[] = [
     return done({ summary: `${plural(Number(lt.acts) || 0, 'official act')} considered (${read} read${lt.skipped ? `; ${lt.skipped}` : ''}); candidates from institution pages and Law & Standards; related records proposed.`,
       sources, tally: { tried: read + failed.length, ok: read, failed: failed.length, pending: 0 }, raw: r });
   } },
+  // Duties on the state (S3; migration 369; design §3.5): one job per tracked unit that is not done. Candidates for a person
+  // only; no AI. The step and its job are filled by package P8 (jobs/state-duties-check.ts).
+  { key: 'state-duties-check', phase: 1, dataset: 'state-duties', label: 'Duties on the state: read the declared official places of every tracked unit whose duty is due or passed (leads and "as of" renewals for a person; nothing is published)', kind: 'collect', run: async (c) => {
+    const r = await runStateDutiesCheck({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps), final: c.final, until: c.until });
+    const result: StepResult = { summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw };
+    return r.done || c.final ? done(result) : { done: false, result, recheckMinutes: r.recheckMinutes ?? 5 };
+  } },
   { key: 'registry-collect', phase: 1, dataset: null, label: 'Source registry: collect every source added in the registry through its connector (generic connectors)', kind: 'collect', run: async (c) => {
     if (!c.state.queued) {
       const rows = (await c.db.query<{ id: string }>(`SELECT id FROM src_sources WHERE origin = 'registry' AND enabled AND trusted AND collection = 'automatic'
@@ -469,6 +485,12 @@ export const STEPS: StepDef[] = [
     return { summary: `${plural(cells, 'cell')} of ${plural(r.length, 'law')} flagged for re-check; ${plural(t, 'threshold value')} waiting for review. Nothing is changed or published here.`,
       counts: { recheck_cells: cells, recheck_laws: r.length, threshold_values_waiting: t }, raw: r };
   }, 'law-provision-matrix'),
+  // Changes over time (S2; migration 367; design §2.6): watch the exact text each law was coded on. Signals only; a person
+  // decides each re-code task. Filled by package P2 (jobs/provision-matrix-text-watch.ts).
+  { key: 'provision-matrix-text-watch', phase: 2, dataset: 'law-text-versions', label: 'AI Law Provision Matrix: compare the official text of every coded law with the saved text, and list changes already enacted and open amendment checks (signals only)', kind: 'verify', run: async (c) => {
+    const r = await runTextWatch({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps) });
+    return done({ summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw });
+  } },
   // Phase 3: shared layers
   simple('sources-sync', 3, 'Source registry: mirror every collector\'s sources and reconcile the counts', 'sync', async (db) => { const r: any = await runSourcesSync(db, 'monthly update'); return { summary: 'Source registry reconciled.', raw: r?.stats ?? r }; }),
   simple('evidence-sync', 3, 'Documents, passages and claims: copy the evidence retrieved into the shared tables', 'sync', async (db) => { const r = await runEvidenceSync(db, 'monthly update'); return { summary: `Evidence reconciled: ${r.totals.documents} documents, ${r.totals.claims} claims.`, raw: r.stats }; }),
@@ -478,6 +500,10 @@ export const STEPS: StepDef[] = [
     const r = await runChangeDetection(db);
     return { summary: `${r.scan.content_changes} changed documents, ${r.scan.unavailable} unavailable; ${plural(r.scan.suggestions, 'suggestion')} and ${plural(r.routed.proposed, 'proposal')} for review. Nothing is edited.`, counts: { suggestions: r.scan.suggestions, proposals: r.routed.proposed }, raw: r.scan };
   }),
+  { key: 'provision-matrix-text-queue', phase: 4, dataset: 'law-text-versions', label: 'AI Law Provision Matrix: changed documents of the coded texts become signals; every law with a new signal gets or keeps one re-code task (a person decides)', kind: 'detect', run: async (c) => {
+    const r = await runTextQueue({ db: c.db, runId: c.runId, fetcher: c.deps.fetcher, now: nowOf(c.deps) });
+    return done({ summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw });
+  } },
   // Phase 5: verification of published records
   simple('verification-sync', 5, 'Verification dimensions: derive the separate checks of every published record', 'verify', async (db) => { const r = await runVerificationSync(db, 'monthly update'); return { summary: 'Verification dimensions derived for every published record.', raw: r.stats }; }),
   simple('legal-status-brief', 5, 'Law & Standards: derive the brief legal status of every record (ambiguous published ones become review tasks)', 'verify', async (db) => { const r = await syncStatusBriefs(db); return { summary: `${r.records} records; ${r.ambiguous} ambiguous (review tasks).`, raw: { created: r.created, updated: r.updated, ambiguous: r.ambiguous } }; }, 'law-and-standards'),

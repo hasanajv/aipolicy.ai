@@ -8,12 +8,22 @@ import ArmHero from '../components/arms/ArmHero.astro';
 import A from '../content/arms/advisory.json';
 import '../styles/arms.css';
 import { shown } from '../lib/features.js';
+// Design pass, part 4 (1 Dec 2026): a title block with the facts of the service (all from the page's own text), the Live
+// chip on what is offered, and the firewall as a drawing with its four rules as numbered notes. New labels:
+// content/design-pass-4.json `advisory`, `firewall` (DRAFT); the rules keep their wording.
+import Firewall from '../components/about/Firewall.astro';
+import { BrandBlock } from '../components/ds-pages/BrandBlock.jsx';
+import { StatusChip } from '../components/ds/StatusChip.jsx';
+import { Brand } from '../components/Brand.jsx';
+import D4 from '../content/design-pass-4.json';
+const TB = D4.advisory;
 const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
 ---
 <BaseLayout title={A.pageTitle} description={A.description} active="services">
   <div class="arm-wrap adv">
     <ArmHero kicker={A.kicker} title={A.title} lede={A.lede} actions={[{ label: A.cta.label, href: A.cta.href }]}>
       <p class="adv-status">{A.status}</p>
+      <BrandBlock class="adv-tb" tag={TB.sheet} cells={[{ k: TB.cells.offer, v: TB.cells.offerValue }, { k: TB.cells.check, v: TB.cells.checkValue }, { k: TB.cells.fees, v: TB.cells.feesValue }, { k: TB.cells.cert, v: TB.cells.certValue }]} />
     </ArmHero>
 
     <section class="arm-section" aria-labelledby="adv-services">
@@ -22,7 +32,7 @@ const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
       <ul class="adv-services">
         {A.services.filter(shown).map((s) => (
           <li class:list={['adv-service', { 'adv-service--dev': s.status === 'development' }]}>
-            <p class="adv-service__tag">{tag(s.status)}</p>
+            <p class="adv-service__tag"><span>{tag(s.status)}</span><StatusChip /></p>
             <h3 class="adv-service__name">{s.name}</h3>
             <p class="adv-service__text">{s.text}</p>
             <p class="adv-service__basis"><span>{A.basisLabel}</span> {s.basis}</p>
@@ -46,15 +56,12 @@ const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
       </div>
     </section>
 
-    <section class="adv-firewall" aria-labelledby="adv-firewall">
+    <section class="adv-fw" aria-labelledby="adv-firewall">
       <h2 class="arm-h2" id="adv-firewall">{A.firewallTitle}</h2>
-      <p class="adv-firewall__note">{A.firewallNote}</p>
-      <div class="adv-firewall__grid">
-        {A.firewall.map((f) => (
-          <div><p class="adv-firewall__label">{f.label}</p><p class="adv-firewall__text">{f.text}</p></div>
-        ))}
-      </div>
-      <p class="adv-firewall__more"><a href={A.firewallLink.href}>{A.firewallLink.label} <span aria-hidden="true">→</span></a></p>
+      <p class="arm-note">{A.firewallNote}</p>
+      <Firewall rules={A.firewall} id="adv-fw">
+        <p class="fw__more"><a href={A.firewallLink.href}>{A.firewallLink.label} <span aria-hidden="true">→</span></a></p>
+      </Firewall>
     </section>
 
     <section class="adv-close" aria-labelledby="adv-close">
@@ -68,6 +75,10 @@ const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
 </BaseLayout>
 
 <style>
+  .adv-tb { margin-top:22px; max-width:440px; }
+  .adv-fw { margin:56px 0 0; }
+  .adv .adv-service__basis, .adv .adv-steps__n { font-size:max(12.5px, var(--ds-label)); }
+  .adv-service .adv-service__tag { display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:var(--ds-label); }
   .adv-status { margin:18px 0 0; max-width:780px; font-size:14px; line-height:1.55; color:#4A4F5C; border-left:3px solid #B23B2E; padding:4px 0 4px 12px; }
   .adv-services { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap:14px; }
   .adv-service { display:flex; flex-direction:column; gap:8px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid #B23B2E; }

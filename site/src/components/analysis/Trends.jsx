@@ -6,7 +6,8 @@
 // Each chart has its own scale: charts are never compared by height. The coverage caveat comes first and repeats under
 // every chart. The address holds the selection.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { A, C, fill, num, NAME, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
+import { Figure, DataTable, MethodSheet } from '../ds/Figure.jsx';
+import { A, C, FG, useWidth, fmtDate, fill, num, NAME, useAnalysis, useJurisdictions, Status, Provenance, readQuery, writeQuery, codesFrom, Picker, Chips } from './lib.jsx';
 
 const K = A.trends;
 const INK = '#008C99';
@@ -17,12 +18,13 @@ function Chart({ s, years }) {
   const [tip, setTip] = useState(null);
   const by = new Map(s.points.map((p) => [p.year, p]));
   const max = niceMax(Math.max(0, ...s.points.map((p) => p.n)));
-  const W = 560, H = 170, L = 34, R = 8, T = 12, B = 22;
+  // Drawn at the width it is shown at, so the axis labels keep the label floor (12 px; 13 px on phones).
+  const [ref, W] = useWidth(), H = W < 420 ? 160 : 180, L = 38, R = 8, T = 14, B = 26;
   const band = (W - L - R) / Math.max(1, years.length), bw = Math.min(24, Math.max(3, band - 4));
   const x = (i) => L + i * band + (band - bw) / 2, y = (n) => T + (H - T - B) * (1 - n / max);
-  const labelEvery = Math.ceil(years.length / 8);
+  const labelEvery = Math.ceil(years.length / Math.max(2, Math.floor((W - L - R) / 62)));
   return (
-    <div class="an-chart">
+    <div class="an-chart" ref={ref}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${s.label}: ${s.points.map((p) => `${p.year} ${p.n}${p.partial ? ` (${C.partial})` : ''}`).join(', ')}`} onPointerLeave={() => setTip(null)}>
         <defs><pattern id={`hatch-${s.id}`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke={INK} stroke-width="1.5" /></pattern></defs>
         <line x1={L} x2={W - R} y1={y(max)} y2={y(max)} stroke="#E4DED0" stroke-width="1" />
@@ -88,15 +90,19 @@ export default function Trends() {
         </fieldset>}
       </section>
       <Status s={s}>{d && <>
-        <div class="an-multiples">{shown.map((x) => (
-          <section class="an-panel an-series" aria-labelledby={`an-ts-${x.id}`} data-series={x.id}>
-            <h3 class="an-h3" id={`an-ts-${x.id}`}>{x.label}</h3>
-            <p class="an-small">{fill(K.yearRule, { rule: x.year })}</p>
-            {x.points.length ? <Chart s={x} years={years} /> : <p class="an-empty">{K.empty}</p>}
-            <p class="an-small">{[x.records_without_year ? fill(K.withoutYear, { n: num(x.records_without_year) }) : null, x.records_after_reference_year ? fill(K.afterRef, { n: num(x.records_after_reference_year) }) : null].filter(Boolean).join(' ')}</p>
-            {!!x.points.length && <details class="an-table"><summary>{C.table}</summary><table><thead><tr><th scope="col">{C.year}</th><th scope="col" class="n">{C.records}</th></tr></thead>
-              <tbody>{x.points.map((p) => <tr><th scope="row">{p.year}{p.partial ? ` (${C.partial})` : ''}</th><td class="n">{num(p.n)}</td></tr>)}</tbody></table></details>}
-          </section>))}</div>
+        <div class="an-multiples">{shown.map((x, i) => {
+          const tot = x.points.reduce((a, p) => a + p.n, 0), ys = x.points.map((p) => p.year), y0 = Math.min(...ys), y1 = Math.max(...ys);
+          const out = [x.records_without_year ? fill(K.withoutYear, { n: num(x.records_without_year) }) : null, x.records_after_reference_year ? fill(K.afterRef, { n: num(x.records_after_reference_year) }) : null].filter(Boolean).join(' ');
+          return (
+            <Figure class="an-fig an-series" as="h3" data-series={x.id} no={fill(FG.no, { n: i + 1 })} kicker={K.title} title={x.label} sub={fill(K.yearRule, { rule: x.year })}
+              headline={x.points.length ? { value: num(tot), text: y0 === y1 ? fill(FG.trends.headlineOne, { from: y0 }) : fill(FG.trends.headlineText, { from: y0, to: y1 }) } : undefined}
+              tabs={x.points.length ? { chart: FG.tabs.chart, table: FG.tabs.table, method: FG.tabs.method } : undefined}
+              chart={<>{x.points.length ? <Chart s={x} years={years} /> : <p class="an-empty">{K.empty}</p>}{out && <p class="an-small">{out}</p>}</>}
+              table={x.points.length ? <DataTable caption={x.label} head={[C.year, { label: C.records, n: true }]} rows={x.points.map((p) => [`${p.year}${p.partial ? ` (${C.partial})` : ''}`, num(p.n)])} /> : undefined}
+              method={x.points.length ? <MethodSheet rows={[{ k: FG.trends.yearUsed, v: x.year }, { k: FG.trends.notInChart, v: out || FG.trends.none }, { k: FG.trends.readWith, v: K.caveat },
+                { k: FG.trends.computed, v: fill(C.computed, { date: fmtDate(String(d.computed_at ?? '').slice(0, 10)), version: d.query_version }) }]} /> : undefined} />
+          );
+        })}</div>
         <p class="an-note">{d.statement}</p>
         <Provenance d={d} />
       </>}</Status>

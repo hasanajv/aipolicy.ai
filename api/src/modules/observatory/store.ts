@@ -189,6 +189,8 @@ const openWarnings = (items: CheckItem[]) => items.filter((x) => !x.ok && x.warn
 // ------------------------------------------------------------------ writing the parts
 async function writeSources(db: Db, d: ObservatoryDef, id: string, list: ObsSource[], actor: Actor) {
   const old = new Map((await sourcesOf(db, id)).map((s) => [s.url, s]));
+  // who first added a source, and when, stays with the source when the list is rewritten (no provenance is lost by an edit)
+  const first = new Map((await db.query<{ url: string; added_by: string; created_at: unknown }>(`SELECT url, added_by, created_at FROM obs_sources WHERE record_id = $1`, [id])).rows.map((s) => [s.url, s]));
   const seen = new Set<string>();
   await db.query(`DELETE FROM obs_sources WHERE record_id = $1`, [id]);
   let position = 0;
@@ -203,11 +205,11 @@ async function writeSources(db: Db, d: ObservatoryDef, id: string, list: ObsSour
     const sourceId = raw.source_id ?? o?.source_id ?? (await sourceOfUrl(db, url));
     const docId = await ensureDocument(db, url, { title: cleanText(raw.title), publisher: cleanText(raw.publisher), sourceId, method: actor.kind === 'system' && raw.origin?.startsWith('collector') ? 'connector' : 'manual' });
     const date = raw.date ? partialDate(raw.date) : null;
-    await db.query(`INSERT INTO obs_sources (record_id, position, url, document_id, source_id, title, publisher, source_type, role, date, language, quote, supports, http_status, ok, last_checked, origin, added_by)
-      VALUES ($1,$2,$3,$4,(SELECT id FROM src_sources WHERE id = $5),$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
+    await db.query(`INSERT INTO obs_sources (record_id, position, url, document_id, source_id, title, publisher, source_type, role, date, language, quote, supports, http_status, ok, last_checked, origin, added_by, created_at)
+      VALUES ($1,$2,$3,$4,(SELECT id FROM src_sources WHERE id = $5),$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,coalesce($19::timestamptz, now()))`,
       [id, position++, url, docId, sourceId, cleanText(raw.title)?.slice(0, 600) ?? null, cleanText(raw.publisher)?.slice(0, 300) ?? null, type, role, date, cleanText(raw.language)?.slice(0, 12) ?? null,
         cleanText(raw.quote)?.slice(0, 4000) ?? null, cleanText(raw.supports)?.slice(0, 2000) ?? null, o?.http_status ?? raw.http_status ?? null, o?.last_checked ? o.ok : raw.ok ?? o?.ok ?? null,
-        o?.last_checked ?? raw.last_checked ?? null, o?.origin ?? raw.origin ?? (actor.kind === 'person' ? 'person' : 'system'), actor.name]);
+        o?.last_checked ?? raw.last_checked ?? null, o?.origin ?? raw.origin ?? (actor.kind === 'person' ? 'person' : 'system'), first.get(url)?.added_by ?? actor.name, first.get(url)?.created_at ?? null]);
   }
 }
 async function writeEvents(db: Db, d: ObservatoryDef, id: string, list: ObsEvent[]) {

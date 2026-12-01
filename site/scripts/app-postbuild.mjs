@@ -11,6 +11,10 @@ import satori from 'satori';
 
 const out = path.resolve(new URL('..', import.meta.url).pathname, process.argv[2] || 'app-dist');
 
+// The intro film is a website feature (Home, About, Press); the app shows no film button, so its files (about 32 MB)
+// are not shipped in the app build.
+fs.rmSync(path.join(out, 'video'), { recursive: true, force: true });
+
 // Icons: the favicon mark (Sora "a" + red diamond) on ink, drawn with satori so the letter is real Sora.
 // pad > 0 shrinks the mark into the maskable safe zone.
 const sora800 = fs.readFileSync(new URL('../node_modules/@fontsource/sora/files/sora-latin-800-normal.woff', import.meta.url));

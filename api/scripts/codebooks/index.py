@@ -43,7 +43,7 @@ def run():
         nm = DS.get(f'{okey}-observatory', {}).get('name', okey)
         rows.append((f'[{nm}](observatory-{okey}.md)', ', '.join(t['label'] for t in p['trackers']), f'[json/observatory-{okey}.json](json/observatory-{okey}.json)'))
     w(table(['Codebook', 'Trackers', 'Data dictionary'], rows))
-    w('Not covered: AI Policy News and aipolicy Monthly (publications, not datasets); the AI Procurement & Vendor Database (retired, removed from the public platform).\n')
+    w('Not covered: aipolicy News and aipolicy Monthly (publications, not datasets); the AI Procurement & Vendor Database (retired, removed from the public platform).\n')
     w('## How these codebooks are made and versioned\n')
     w(bullets([
         '**From the code, not the prose.** Fields, labels, vocabularies, required rules, checklists and derived values are read from the dataset definitions (`api/src/modules/datasets/*/definition.ts`, `api/src/incidents/constants.ts`, `api/src/algorithms/constants.ts`, `api/src/intel/taxonomy.ts`, `api/src/modules/datasets/*/codebook.ts`); column types and database rules from the migrations applied to an empty database; upkeep from the Target Registry; inclusion criteria and tracker definitions from `api/src/modules/observatories/trackers/`. Catalogue texts (description, coverage, limitations, licence scope, citation) are the `ds_datasets` rows the migrations write.',

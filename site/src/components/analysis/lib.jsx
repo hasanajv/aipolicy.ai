@@ -6,7 +6,22 @@ import { API_BASE, apiEnabled } from '../../lib/api.js';
 import A from '../../content/arms/analysis.json';
 import COUNTRIES from '../../data/hub-countries.json';
 
+import D4 from '../../content/design-pass-4.json';
 export { A };
+/** Wording of the figure frames (design pass, part 4; content/design-pass-4.json, DRAFT). */
+export const FG = D4.figure;
+/** The width a chart is shown at, so that its labels keep the 12 / 13 px floor (the pattern of arms/obs/Figures.jsx). */
+export function useWidth(initial = 560) {
+  // a callback ref: the element may appear after the first render (a tool draws once its data has loaded)
+  const [el, ref] = useState(null);
+  const [w, setW] = useState(initial);
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e.contentRect.width))));
+    ro.observe(el); return () => ro.disconnect();
+  }, [el]);
+  return [ref, w];
+}
 export const C = A.common;
 /** The jurisdictions a reader can choose (countries and the EU; not the "international" bucket), by name. */
 export const JURIS = COUNTRIES.filter((c) => c.kind !== 'international').sort((a, b) => a.name.localeCompare(b.name, 'en'));

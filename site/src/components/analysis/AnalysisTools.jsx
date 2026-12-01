@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { A, apiHref } from './lib.jsx';
 import { apiEnabled } from '../../lib/api.js';
+import { StatusChip } from '../ds/StatusChip.jsx';   // the one public status (design pass, part 4)
 
 export default function AnalysisTools() {
   const [on, setOn] = useState(null);
@@ -16,6 +17,7 @@ export default function AnalysisTools() {
     <ul class="arm-cards" data-tools>
       {tools.map((t) => (
         <li class="arm-card" style="--c:#7A5C3E" data-tool={t.id}>
+          <p class="an-toolcard__st"><StatusChip /></p>
           <h3 class="arm-card__name"><a href={t.href}>{t.name}</a></h3>
           <p class="arm-card__text">{t.text}</p>
           <p class="arm-card__foot"><span>{A.page.analysis.open}</span><span aria-hidden="true">→</span></p>

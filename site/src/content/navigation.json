@@ -34,6 +34,10 @@
       "href": "/about/"
     },
     {
+      "label": "How we verify",
+      "href": "/how-we-verify/"
+    },
+    {
       "label": "Advisory",
       "href": "/advisory/"
     },
@@ -81,6 +85,10 @@
             "href": "/about/#how-aipolicy-is-built"
           },
           {
+            "label": "How we verify",
+            "href": "/how-we-verify/"
+          },
+          {
             "label": "Methodology & independence",
             "href": "/methodology/"
           },
@@ -118,7 +126,7 @@
             "href": "/report-bias/"
           },
           {
-            "label": "AI Policy News",
+            "label": "aipolicy News",
             "href": "/news/"
           },
           {

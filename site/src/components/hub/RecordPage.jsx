@@ -8,6 +8,8 @@ import { L, statusGroup, fmtLong, firstDay, hostOf, Tick, ExtIcon } from './reco
 import ChangesOverTime from './ChangesOverTime.jsx';
 import { VerificationDimensions, LegalStatusBrief } from '../drafts/DraftFields.jsx';
 import { brandify } from '../Brand.jsx';
+import { useJson, W as DV } from '../dbviz/lib.js';
+import SH from '../../content/record-sheet.json';
 import { RecordSheet } from '../ds/record/RecordSheet.jsx';   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this layout as it was
 
 const R = T.record, C = T.common, V = T.verify, P = L.record;
@@ -149,6 +151,8 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   useEffect(() => { if (!given) setId(new URLSearchParams(location.search).get('id')); }, []);
   const s = useApi(id && /^[0-9a-f-]{36}$/.test(id) ? `/records/${id}` : null, initial);
   const meta = useMeta(initialMeta);
+  // The common record layer's answer for this record (the same request the annotated sheet makes; cached).
+  const keJ = useJson(/^[0-9a-f-]{36}$/.test(id ?? '') ? `/v1/records/law-and-standards/${id}/meta` : null);
   const { w, toggle } = useWatch();
   const kind = s.data?.record?.kind;
   useEffect(() => {
@@ -175,6 +179,14 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   if (!r) return <State s={s}>{null}</State>;
 
   const vf = d.verification;
+  // Truthful verification wording (DECISIONS.md, 1 Dec 2026): a label that claims verification ("Verified against a
+  // primary source") is shown only when the record layer agrees: evidence class Verified, or a source check that
+  // supports the record. Otherwise the stored evidence class is shown instead.
+  const ke = keJ.data?.record ?? null;
+  const claims = vf.group === 'verified';
+  const agreed = !!ke && (ke.evidence_class === 'verified' || ['supported', 'partly_supported'].includes(ke.verification?.claim_support));
+  const vShown = !claims || agreed;
+  const vLabel = vShown ? vf.label : ke ? fill(SH.law.classLine, { label: DV.evidenceClasses[ke.evidence_class ?? 'not_classified'] ?? ke.evidence_class }) : SH.law.pending;
   const saved = w.records.some((x) => x.id === r.id);
   const st = statusLine(r, meta);
   const proposal = st.tone === 'pre';
@@ -213,7 +225,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   const unit = ((r.subnational ?? (/^Subnational: ([^.]*)/.exec(r.scope ?? '') ?? [])[1]) ?? '').trim().replace(/^unit not named$/, '');
   // Citations always carry the public address of the site, whatever host this page happens to be served from.
   const pageUrl = () => `${String(import.meta.env.SITE || 'https://aipolicy.ai').replace(/\/$/, '')}/intelligence-hub/record/?id=${r.id}`;
-  const citation = () => fill(P.cite.text, { title: r.title, jurisdiction, status: r.status_label ?? P.cite.noStatus, verification: vf.label, date: fmtLong(String(r.updated_at ?? vf.at ?? '').slice(0, 10)), url: pageUrl() });
+  const citation = () => fill(P.cite.text, { title: r.title, jurisdiction, status: r.status_label ?? P.cite.noStatus, verification: vLabel, date: fmtLong(String(r.updated_at ?? vf.at ?? '').slice(0, 10)), url: pageUrl() });
   const firstQuoteId = {};
   const quoteId = (field) => { if (firstQuoteId[field]) return undefined; firstQuoteId[field] = true; return `rp-q-${field}`; };
 
@@ -232,7 +244,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
     <RecordSheet dataset="law-and-standards" id={r.id} title={r.title} {...sheet} version={r.version ?? history[0]?.version ?? null} publishedAt={r.published_at} updatedAt={r.updated_at} lastChecked={vf.at}
       cite={citation()} page={`/intelligence-hub/record/?id=${r.id}`} api={`/v1/intel/records/${r.id}`} corrections="law-and-standards">
     <article class="rp" aria-label={`${P.articleLabel}: ${r.title}`} data-kind={r.kind} data-status={r.status ?? ''} data-outcome={vf.outcome ?? 'not_verified'}>
-      <p class="rp-printtitle" aria-hidden="true">{r.title}</p>
+      <p class="rp-printtitle" aria-hidden="true" data-record-field="title">{r.title}</p>
 
       <section class={`rp-top rp-top--${st.tone}`} aria-label={R.status}>
         <div class="rp-top__status" data-status-line>
@@ -264,10 +276,10 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
             </> : <p class="rp-host">{P.official.noSource}</p>}
           </>}
         </div>
-        <div class={`rp-evid rp-evid--${vf.group}`} data-evidence-line>
+        <div class={`rp-evid rp-evid--${vShown ? vf.group : 'none'}`} data-evidence-line>
           <p class="rp-evid__line">
             <span class="rp-evid__k">{P.evidence.label}</span>
-            <VerifyBadge meta={meta} outcome={vf.outcome} label={vf.label} />
+            <VerifyBadge meta={meta} outcome={vShown ? vf.outcome : undefined} label={vLabel} />
             <span class="rp-evid__when">{vf.at ? <>{fill(P.evidence.checked, { date: '' })}<time datetime={vf.at}>{fmtLong(vf.at.slice(0, 10))}</time></> : P.evidence.notChecked}</span>
           </p>
           <p class="rp-evid__s" data-status-evidence={statusCheck?.source_tier === 1 ? 'official' : supported.has('status') ? 'supported' : 'recorded'}>{evidenceSentence} <a href="#rp-sources">{P.evidence.see}</a></p>
@@ -330,7 +342,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
               <ol class="rp-log" data-history>
                 {history.map((h) => <li>
                   <time datetime={h.at}>{fmtDate(h.at)}</time>
-                  <div><p class="rp-log__what">{h.created ? P.changes.first : h.fields.length ? fill(P.changes.changed, { fields: h.fields.map(fieldName).join(', ') }) : P.changes.updated}</p>{h.reason && <p class="rp-log__why">{h.reason}</p>}</div>
+                  <div><p class="rp-log__what">{h.created ? P.changes.first : h.fields.length ? fill(P.changes.changed, { fields: h.fields.map(fieldName).join(', ') }) : P.changes.updated}</p>{h.reason && <p class="rp-log__why" data-record-field="change-note">{h.reason}</p>}</div>
                 </li>)}
               </ol>
             ) : <p class="rp-quiet" data-no-changes>{firstAt ? fill(P.changes.none, { date: fmtLong(String(firstAt).slice(0, 10)) }) : P.changes.noneNoDate}</p>} />
@@ -343,7 +355,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
           {!!analysis.length && <section class="hd-panel rp-summary" aria-labelledby="rp-sum">
             <h2 class="hd-h" id="rp-sum">{P.summary.title} <span class="rp-ai" data-ai-label>{originLabel}</span></h2>
             <p class="hd-note">{V.summaryNote}</p>
-            {analysis.map((k) => <>{k !== 'summary' && <h3 class="rp-sub">{R.analysis[k]}</h3>}<p class="rp-text">{r[k]}</p></>)}
+            {analysis.map((k) => <>{k !== 'summary' && <h3 class="rp-sub">{R.analysis[k]}</h3>}<p class="rp-text" data-record-field="summary">{r[k]}</p></>)}
           </section>}
 
           <section class="hd-panel" aria-labelledby="rp-det">
@@ -354,7 +366,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
               {r.ai_relation && <><dt>{P.details.relation}</dt><dd>{C.aiRelation[r.ai_relation]}</dd></>}
               {r.institution_name && <><dt>{R.institution}</dt><dd>{r.institution_ref ? <a href={`${HUB}/institution/?id=${r.institution_ref}`}>{r.institution_name}</a> : r.institution_name}</dd></>}
               {facts.map((k) => <><dt>{R.facts[k]}</dt><dd>{show(r[k])}</dd></>)}
-              <dt>{V.implPrefix}</dt><dd>{implLabel(meta, r.implementation_state ?? 'not_assessed')}</dd>
+              <dt>{V.implPrefix}</dt><dd data-record-field="implementation">{implLabel(meta, r.implementation_state ?? 'not_assessed')}</dd>
               {(!!r.sectors?.length || !!r.themes?.length) && <><dt>{P.details.topics}</dt><dd>{(r.sectors ?? []).map((x) => <a class="rp-tag" href={`${HUB}/sector/?code=${x}`}>{sectorLabel(meta, x)}</a>)}{(r.themes ?? []).map((x) => <span class="rp-tag">{themeLabel(meta, x)}</span>)}</dd></>}
             </dl>
           </section>

@@ -5,13 +5,13 @@
 // the approved daily top AI stories (NewsDigest.jsx, no AI) are the page's main daily feed; otherwise the empty state.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
-import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate, articlesShown } from '../../lib/news.js';
-import { Card, Empty, EmptyNext, Failed } from './parts.jsx';
+import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate, articlesShown, noArticles } from '../../lib/news.js';
+import { Card, Empty, EmptyNext, Failed, SampleBanner } from './parts.jsx';
 import NewsSignup from './NewsSignup.jsx';
 import { DigestFeed } from './NewsDigest.jsx';
 import { PubRail } from '../arms/Publications.jsx';
 
-export default function NewsHome({ initial = null, digestPreview = null }) {
+export default function NewsHome({ initial = null, digestPreview = null, digest = null }) {
   const [front, setFront] = useState(initial);
   const [failed, setFailed] = useState(false);
   const [more, setMore] = useState([]);
@@ -22,6 +22,8 @@ export default function NewsHome({ initial = null, digestPreview = null }) {
   const load = async () => {
     setFailed(false);
     const r = await getJson('/v1/news/front');
+    // A design-preview page keeps its labelled samples until the live front page has an article of its own.
+    if (r.ok && initial?.designPreview && noArticles(r.data)) return;
     if (r.ok) { setFront(r.data); setNow(Date.now()); setMore([]); setNext(null); } else if (!front) setFailed(true);
   };
   useEffect(() => { if (apiEnabled) load(); }, []);
@@ -38,12 +40,14 @@ export default function NewsHome({ initial = null, digestPreview = null }) {
   };
 
   if (digestPreview && !front?.lead) return <div class="np-columns np-columns--digest"><DigestFeed preview={digestPreview} /><PubRail /><Rail front={front} /></div>;
+  if (!front && digest) return <div class="np-columns np-columns--digest"><DigestFeed initial={digest} /><PubRail /><Rail front={front} /></div>;
   if (!front) return apiEnabled ? (failed ? <Failed onRetry={load} /> : <div class="np-skeleton" aria-busy="true"><span class="visually-hidden">{U.loading}</span></div>) : <Empty />;
-  if (!front.lead) return <div class="np-columns np-columns--digest"><DigestFeed /><PubRail /><Rail front={front} /></div>;
+  if (!front.lead) return <div class="np-columns np-columns--digest"><DigestFeed initial={digest} /><PubRail /><Rail front={front} /></div>;
   const top = front.top ?? [];
 
   return (
     <div class="np-home">
+      {front.designPreview && <SampleBanner text={front.banner} />}
       {front.breaking?.filter((b) => b.id !== front.lead?.id).length > 0 && (
         <section class="np-breaking" aria-label={U.breaking}>
           <span class="np-breaking__label">{U.breaking}</span>

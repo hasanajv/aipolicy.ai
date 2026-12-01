@@ -2,9 +2,20 @@
 // Recreated from design reference pages/Press.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
 import press from '../content/press.json';
+import Film from '../components/Film.astro';   // the intro film (owner, 1 Dec 2026): shown once the film files are in public/video/
+// Design pass, part 4 (1 Dec 2026): "aipolicy in brief" as a sheet a journalist can quote from: the framing lines of
+// docs/WORDING-PACK-FRAMING.md in their truthful form (DECISIONS.md, 1 Dec 2026: "linked to its official source"), the
+// four arms, and a title block with the contact. Wording: content/design-pass-4.json `press` (DRAFT).
+import { BrandBlock } from '../components/ds-pages/BrandBlock.jsx';
+import { Tick } from '../components/ds/Callout.jsx';
+import { Brand } from '../components/Brand.jsx';
+import { hiddenHref } from '../lib/features.js';
+import D4 from '../content/design-pass-4.json';
+import '../styles/ds.css';
+const K = D4.press;
 const v = { topics: press.topics };
 ---
-<BaseLayout title={"Press & Media Kit — aipolicy"} description={"Press contact, boilerplate and brand assets for journalists covering AI bias and accountability."}>
+<BaseLayout title={"Press & Media Kit — aipolicy"} description={K.description}>
 <div>
   
 
@@ -13,22 +24,42 @@ const v = { topics: press.topics };
   <section style="max-width:1000px; margin:0 auto; padding:88px 32px 64px;">
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Press</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(28px,3.8vw,42px); line-height:1.08; margin:0 0 24px;">Press &amp; Media Kit</h1>
-    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 56px; text-wrap:pretty;">For interviews, briefings or comment on AI bias incidents and regulation, contact <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 24px; text-wrap:pretty;">For interviews, briefings or comment on AI bias incidents and regulation, contact <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+    <div style="margin:0 0 40px;"><Film /></div>
+
+    <section class="pk ds-sheet" aria-labelledby="pk-h" data-no-justify>
+      <header class="pk__head">
+        <div>
+          <p class="ds-key" id="pk-h">{K.key}</p>
+          <p class="pk__one">{K.oneLine}</p>
+        </div>
+        <BrandBlock tag={K.sheet} cells={[{ k: K.cells.contact, v: 'info@aipolicy.ai' }, { k: K.cells.based, v: K.cells.basedValue }]} />
+      </header>
+      <div class="pk__grid">
+        <div class="ds-callout"><div class="ds-callout__h"><span class="ds-num" aria-hidden="true">1</span><h2>{K.twoKey}</h2></div><p>{K.two}</p></div>
+        <div class="ds-callout"><div class="ds-callout__h"><span class="ds-num" aria-hidden="true">2</span><h2>{K.differKey}</h2></div><p>{K.differ}</p></div>
+        <div class="ds-callout"><div class="ds-callout__h"><span class="ds-num" aria-hidden="true">3</span><h2>{K.trustKey}</h2></div>
+          <ul>{K.trust.map((t) => <Tick>{t}</Tick>)}</ul>
+          <p class="pk__more"><a href={K.verifyHref}>{K.cells.verifyValue} <span aria-hidden="true">→</span></a></p></div>
+        <div class="ds-callout"><div class="ds-callout__h"><span class="ds-num" aria-hidden="true">4</span><h2>{K.armsKey}</h2></div>
+          <ul class="pk__arms">{K.arms.filter((a) => !hiddenHref(a.href)).map((a) => <li><span><a href={a.href}>{a.name}</a> — {a.text}</span></li>)}</ul></div>
+      </div>
+    </section>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:48px; margin-bottom:64px; border-top:1px solid #DCD6C8; padding-top:40px;">
       <div>
         <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Organisation boilerplate</div>
-        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;">aipolicy — a Swiss-based research project on AI accountability and policy intelligence — is an initiative for AI bias auditing, research built for peer review and regulatory intelligence. Based in Bern, Switzerland, aipolicy is designed to serve private companies, public institutions, European universities and individuals affected by algorithmic decisions.</p>
+        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;">{K.boilerplate}</p>
       </div>
       <div>
         <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Founder</div>
-        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">Dr. Valon Hasanaj</strong> — Founder. Research and advisory work on algorithmic fairness, EU AI Act compliance, and audit methodologies.</p>
+        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">Dr. Valon Hasanaj</strong> — {K.founder}</p>
       </div>
     </div>
 
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Brand assets</div>
     <div style="border:1px dashed #DCD6C8; padding:40px 32px; margin-bottom:64px; text-align:center;">
-      <p style="font-size:15px; color:#4A4F5C; margin:0;">Logo files and screenshots will be published here shortly. Email <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a> for brand assets in the meantime.</p>
+      <p style="font-size:15px; color:#4A4F5C; margin:0;">{K.assets} <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
     </div>
 
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Topics we comment on</div>
@@ -50,3 +81,17 @@ const v = { topics: press.topics };
 </div>
 
 </BaseLayout>
+<style>
+  .pk { padding:22px 24px 20px; margin:0 0 56px; }
+  .pk__head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px 36px; align-items:start; margin-bottom:22px; }
+  .pk__one { font-family:'Sora',sans-serif; font-weight:700; font-size:clamp(19px,2.3vw,25px); line-height:1.28; letter-spacing:-.015em; color:#161A22; margin:0; text-wrap:balance; }
+  .pk__head :global(.ds-titleblock) { min-width:280px; }
+  .pk__head :global(.ds-titleblock dd) { text-transform:none; letter-spacing:.02em; overflow-wrap:anywhere; }
+  .pk__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 36px; }
+  .pk__grid h2 { font:700 15px/1.3 Sora,sans-serif; margin:0; }
+  .pk__grid p, .pk__grid li { font-size:14.5px; line-height:1.6; text-align:left; }
+  .pk__arms li span { display:block; }
+  .pk__arms a, .pk__more a { color:#161A22; font-weight:700; text-underline-offset:3px; text-decoration-color:#B23B2E; }
+  .pk__more { margin-top:8px !important; }
+  @media (max-width:760px) { .pk { padding:16px 14px; } .pk__head, .pk__grid { grid-template-columns:1fr; } .pk__head :global(.ds-titleblock) { min-width:0; grid-template-columns:1fr; max-width:none; } .pk__head :global(.ds-titleblock > *) { border-left:0; } }
+</style>

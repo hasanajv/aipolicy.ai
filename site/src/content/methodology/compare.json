@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "compare",
   "kind": "tool",
   "name": "Compare jurisdictions",
@@ -53,7 +54,8 @@
       "id": "sources",
       "h": "3. Sources and how they are collected",
       "plain": [
-        "The tool reads published records only. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read.",
+        "The tool reads published records only. Drafts, candidates and hidden entries are never counted.",
+        { "text": "The Bias Registry's confidential reports are never read.", "liveWhen": "biasReporting" },
         "\"Published\" includes records published in bulk by a recorded owner decision and items of a first release approved after an independent AI check. Not every published record was reviewed one by one by a person; each record's evidence class says which.",
         "Nothing is collected for this tool. It reads the databases and the observatories' published developments."
       ],
@@ -75,7 +77,8 @@
       "details": [
         {
           "h": "Codebooks",
-          "text": "docs/codebooks/law-and-standards.md, enforcement.md, incident-map.md, algorithm-register.md, impact-assessments.md, evaluations.md, standards-implementation.md, accountability.md, governance-implementation.md, observatory-developments.md."
+          "text": "The codebooks of Law & Standards, Enforcement, Incident Map, Algorithm Register, Impact Assessments, Evaluations, Standards Implementation, Accountability, Governance Implementation and observatory developments.",
+          "source": "docs/codebooks/law-and-standards.md, enforcement.md, incident-map.md, algorithm-register.md, impact-assessments.md, evaluations.md, standards-implementation.md, accountability.md, governance-implementation.md, observatory-developments.md"
         }
       ]
     },
@@ -100,7 +103,7 @@
       "plain": [
         "The tool adds no check of its own to the records. It relies on each database's publication rule.",
         "What is checked here is the arithmetic: each count must equal the database's own list for the same filter.",
-        "The method of the tool is DRAFT and is approved by the owner part by part."
+        "Every change to this method is dated in the changelog."
       ],
       "shared": [
         "verificationDimensions"
@@ -292,7 +295,8 @@
       "details": [
         {
           "h": "Source",
-          "text": "docs/ANALYSIS-METHODOLOGY.md (header and §6)."
+          "text": "aipolicy's analysis methodology (its header and section 6).",
+          "source": "docs/ANALYSIS-METHODOLOGY.md (header and §6)"
         }
       ]
     },
@@ -302,7 +306,7 @@
       "plain": [
         "The rules of this tool carry a version: comparison@5. A change of a rule is a new version.",
         "The full technical method is published by the API and is generated from the code, so it cannot drift from what the tool does.",
-        "It is DRAFT and awaits the owner's approval part by part."
+        "Every change to it is dated in the changelog."
       ],
       "shared": [
         "citation"
@@ -310,8 +314,8 @@
       "details": [
         {
           "h": "Where the technical method lives",
-          "text": "GET /v1/analysis/methodology; docs/ANALYSIS-METHODOLOGY.md; public data: /v1/analysis/comparison, /v1/analysis/comparison.csv, /v1/analysis/jurisdictions.",
-          "source": "api/src/routes/analysis.ts"
+          "text": "GET /v1/analysis/methodology (aipolicy's analysis methodology); public data: /v1/analysis/comparison, /v1/analysis/comparison.csv, /v1/analysis/jurisdictions.",
+          "source": "api/src/routes/analysis.ts; docs/ANALYSIS-METHODOLOGY.md"
         },
         {
           "h": "Citing a figure",

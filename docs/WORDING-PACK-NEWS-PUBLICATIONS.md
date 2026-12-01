@@ -63,7 +63,7 @@ archive and cover, and the empty list of days. Approved empty-state texts are un
 | title | Meanwhile: |
 | digest | the day’s top AI stories (→ /news/digest/) |
 | hub | global AI developments in the Intelligence Hub (→ /intelligence-hub/developments/) |
-| news | AI Policy News (→ /news/; on the empty list of days) |
+| news | aipolicy News (→ /news/; on the empty list of days; renamed by the owner, 1 Dec 2026, see below) |
 
 ## Admin label (not public)
 
@@ -90,6 +90,27 @@ archive and cover, and the empty list of days. Approved empty-state texts are un
 | — | — | whatChanged.title "What changed this month"; whatChanged.text "The month’s changes to aipolicy’s records, in one place." (shown only once the page /what-changed/ exists; not shown today) |
 | reports.title | Reports and briefs | Reports and briefs (unchanged) |
 
-Approved labels reused unchanged: AI Policy News empty and offline texts (news/ui.json), the archive's "No editions
+Approved labels reused unchanged: aipolicy News empty and offline texts (news/ui.json), the archive's "No editions
 published yet." / "The first edition will appear here once it has been sent to subscribers." / "All editions" / "No."
 (weekly/ui.json), the one sign-up box (monthly.json), Research library and Research reports titles and ledes.
+
+## Publication name: "aipolicy News" (APPROVED — owner, 1 Dec 2026; not DRAFT)
+
+Owner instruction of 1 Dec 2026: the news publication's name becomes "aipolicy News", written with the aipolicy
+wordmark ("ai" in red), so it reads as the platform's own news, like the strip "aipolicy News & Publications". Owner
+addition the same day ("also that title"): the label on article cover cards and the browser, Open Graph and Twitter
+titles of the news pages. Decision: docs/architecture/DECISIONS.md, "News publication named 'aipolicy News'".
+
+| Where | Old | New |
+|---|---|---|
+| /news/ masthead (`news/ui.json` name; brand span via src/middleware.js) | AI Policy News | aipolicy News ("ai" red, masthead size; tagline unchanged) |
+| Cover card label (no-image cover, front page and article pages; `parts.jsx`, brandify) | AI POLICY NEWS (muted caps) | aipolicy News (ink, "ai" red, not capitalised) |
+| Page kicker on briefing, section and digest pages | AI POLICY NEWS (red caps) | aipolicy News (ink, "ai" red) |
+| Page titles, og:title, twitter:title | "… — AI Policy News"; /news/ "AI Policy News — aipolicy" | "… — aipolicy News"; /news/ "aipolicy News" |
+| OG image of a page whose title starts with the name | AI Policy News | aipolicy News ("ai" red) |
+| Every other public use of the name: news/ui.json (search label, description, empty note, back link, byline, disclosures, search intro, redirect), news-publications.json next.news, navigation, app More page, search, hub country note, account topic group, corrections labels, monthly archive intro, architecture paths, news top-five methodology, push notification fallback title | AI Policy News | aipolicy News |
+| API: RSS feed title, Google News sitemap publication name, alert e-mail section, monthly edition intro and news-section kicker (e-mail HTML with the red "ai"), image credit, OpenAPI dataset name, admin labels, default AI prompts | AI Policy News | aipolicy News |
+
+Not changed: changelog entries, corrections history, past newsletter editions, database migrations (historical); the
+generic phrase "AI policy news" where it names the topic.
+

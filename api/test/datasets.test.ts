@@ -1,7 +1,7 @@
 // M1.4 — dataset metadata registry and GET /v1/datasets.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { setup, staffCaller } from './helpers.js';
+import { setup, staffCaller, codeReports } from './helpers.js';
 import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
 import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
@@ -85,6 +85,8 @@ describe('GET /v1/datasets', () => {
     await insert('R-2', false);   // no consent to publication: never counted
     expect((await get()).records.reports_in_public_statistics).toBeNull();
     await insert('R-3', true);
+    expect((await get()).records.reports_in_public_statistics).toBeNull();   // received, not yet coded by a reviewer: not counted (migration 371)
+    await codeReports(ctx.db);
     d = await get();
     expect(d.records).toEqual({ reports_in_public_statistics: 2 });
     expect(d).not.toHaveProperty('records_withheld');
@@ -256,7 +258,7 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     expect(nav.main.map((x: any) => x.id)).toEqual([...arms.map((a) => a.id), 'services']);
     for (const a of arms) expect(nav.main.find((x: any) => x.id === a.id).href).toBe(a.href);
     expect(nav).not.toHaveProperty('exploreMenu');
-    expect(nav.servicesMenu.filter((x: any) => !x.when).map((x: any) => [x.label, x.href])).toEqual([['About', '/about/'], ['Advisory', '/advisory/'], ['Contact', '/contact/']]);
+    expect(nav.servicesMenu.filter((x: any) => !x.when).map((x: any) => [x.label, x.href])).toEqual([['About', '/about/'], ['How we verify', '/how-we-verify/'], ['Advisory', '/advisory/'], ['Contact', '/contact/']]);   // + How we verify (design pass part 2, 1 Dec 2026)
     expect(nav.servicesMenu.filter((x: any) => x.when).map((x: any) => [x.href, x.when])).toEqual([['/pricing/', 'pricingListed']]);
     const header = fs.readFileSync(new URL('../../site/src/components/Header.astro', import.meta.url), 'utf8');
     expect(header).not.toMatch(/exploreMenu|explore-menu/);

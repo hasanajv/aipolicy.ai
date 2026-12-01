@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "incident-map",
   "kind": "database",
   "name": "AI Incident Map",
@@ -185,7 +186,8 @@
       "details": [
         {
           "h": "Codebook",
-          "text": "docs/codebooks/incident-map.md (version 1.0.0); machine-readable: docs/codebooks/json/incident-map.json."
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form.",
+          "source": "docs/codebooks/incident-map.md; docs/codebooks/json/incident-map.json"
         },
         {
           "h": "Evidence grades",
@@ -445,7 +447,7 @@
       "id": "updates",
       "h": "8. Update cycle, last updated and staleness",
       "plain": [
-        "The map is planned to be updated once a month. Each update lists what was added, updated, corrected or withdrawn.",
+        "The map is updated once a month: that is the frequency set for it in the Target Registry. Each update lists what was added, updated, corrected or withdrawn.",
         "\"Data as of\" is the later of two dates: the newest publication or public change of a case, and the end of the last finished monthly check."
       ],
       "shared": [

@@ -143,7 +143,8 @@ import { maybeRebuildSite } from './modules/publishing/rebuild.js';
 import { manifestHash } from './modules/seo/eligibility.js';
 import { notifyIndexNow } from './modules/seo/indexnow.js';
 import { seoContext } from './seo-context.js';
-import { tickCycle, CYCLE_JOB } from './jobs/monthly-update-cycle.js';
+import { tickCycle } from './jobs/monthly-update-cycle.js';
+import { CYCLE_JOB } from './modules/automation/settings.js';
 import { COLLECTOR_JOB_NAMES, intervalDays } from './modules/automation/targets.js';
 import { frequencyOf } from './modules/automation/schedules.js';
 import { openWindow } from './modules/automation/window.js';
@@ -181,7 +182,7 @@ const dailyAt = (h: number, m: number, dow?: number, minGapDays = 0): Due => Obj
 
 export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; /** Keep the lock alive while the run works (a run that can take longer than `minutes`). */ heartbeat?: boolean; run: (d: WorkerDeps) => Promise<unknown> }> = {
   news: {
-    label: 'AI Policy News: crawl, rules and clustering (no AI outside the daily window)', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
+    label: 'aipolicy News: crawl, rules and clustering (no AI outside the daily window)', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
     run: async ({ db, ai, fetcher }) => {
       await syncSources(db, loadSources());
       const scheduled = await scheduleNews(db);
@@ -189,18 +190,18 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     },
   },
   'news-publish': {
-    label: 'AI Policy News: publish scheduled articles', schedule: 'Every minute', due: every(1), minutes: 2,
+    label: 'aipolicy News: publish scheduled articles', schedule: 'Every minute', due: every(1), minutes: 2,
     run: ({ db }) => publishDue(db),
   },
   // Mode A (WP4.3, docs/NEWS-DAILY.md §5): the only daily AI job. The window reads its own time from news.window.
   'news-daily': {
-    label: 'AI Policy News: the daily AI window (Mode A: up to five articles, one window a day)',
+    label: 'aipolicy News: the daily AI window (Mode A: up to five articles, one window a day)',
     schedule: 'Checked every 10 minutes; runs once a UTC day at the configured time (default 05:41 UTC; Newsroom → Daily runs)',
     due: every(10), minutes: 30, heartbeat: true,
     run: ({ db, ai, fetcher, cfg }) => runDailyNewsWindow(db, ai, { fetcher, startPaused: cfg.ai.startPaused ?? true }),
   },
   'news-discover': {
-    label: 'AI Policy News: suggest new sources', schedule: 'Daily, 04:20 UTC', due: dailyAt(4, 20), minutes: 5,
+    label: 'aipolicy News: suggest new sources', schedule: 'Daily, 04:20 UTC', due: dailyAt(4, 20), minutes: 5,
     run: async ({ db }) => ({ queued: !!(await enqueue(db, { type: 'news_discover', priority: 7 })) }),
   },
   hub: {

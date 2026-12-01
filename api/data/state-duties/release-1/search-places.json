@@ -1,0 +1,1927 @@
+{
+ "release": "state-duties-release-1",
+ "as_of": "2026-12-01",
+ "note": "Declared search places per unit (sd_search_places). \"duty_ids\" is an extra field that scopes a place to one duty where a unit has several tracked duties; \"required\" is read within that scope. unit_code \"each Member State\" means the place serves all 27 Member-State units.",
+ "places": [
+  {
+   "id": "P-EU-SD-RES",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "AI Act Service Desk: Resources (guidelines, templates, legislation, policy documents)",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/resources",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "guidelines",
+    "template",
+    "implementing act"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Four listing pages were read on the search date (page=0 to page=3).",
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-RF",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "Shaping Europe's digital future: AI Act policy page",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "AI Act"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-SD-HOME",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "AI Act Service Desk and Single Information Platform: home",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "Single Information Platform"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-BOARD",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "European Artificial Intelligence Board page",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "rules of procedure",
+    "sub-group",
+    "recommendation"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-OFFICE",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "European AI Office page",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "AI Office"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-ENF",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "The enforcement framework of the AI Act",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "enforcement"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-SD-NAT",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "AI Act Service Desk: National resources",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/national-resources",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "Market surveillance authorities",
+    "AI Regulatory sandboxes"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Three listing pages were read on the search date. Also read for the Member-State units of Article 70.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-EURLEX",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "Publications Office of the European Union",
+   "name": "EUR-Lex (Official Journal; implementing and delegated acts based on Regulation (EU) 2024/1689)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727",
+   "kind": "official_gazette",
+   "language": "en",
+   "search_terms": [
+    "implementing regulation",
+    "delegated regulation",
+    "2024/1689"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "On the search date EUR-Lex answered program requests with HTTP 202 and an empty page, so this place could not be read. Treated as required only for duties of type implementing_rules; for those duties no \"no official notice found\" status is given in release 1.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-EDPS",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Data Protection Supervisor",
+   "name": "EDPS: Artificial Intelligence Act pages",
+   "url": "https://www.edps.europa.eu/artificial-intelligence/artificial-intelligence-act_en",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "administrative fines",
+    "annual"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; not read in release 1.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-NANDO",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "Single Market Compliance Space: notified bodies (NANDO)",
+   "url": "https://webgate.ec.europa.eu/single-market-compliance-space/notified-bodies",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "2024/1689",
+    "Artificial Intelligence"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; not read in release 1 (the page is built by script).",
+   "duty_ids": null
+  },
+  {
+   "id": "P-EU-MSA",
+   "jurisdiction": "European Union",
+   "unit_code": "each Member State",
+   "body": "European Commission",
+   "name": "Market Surveillance Authorities under the AI Act (list of single points of contact per Member State)",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "<Member State name>",
+    "Single Point of Contact"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Required for every Member State unit of Article 70. The page states \"Last update 25 November 2026\".",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-EU-FRA77",
+   "jurisdiction": "European Union",
+   "unit_code": "each Member State",
+   "body": "European Commission",
+   "name": "Fundamental rights protection authorities with special powers under the AI Act (consolidated list)",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/fundamental-rights-protection-authorities-ai-act",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "<Member State name>"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Required for every Member State unit of Article 77. On the search date the page was served (HTTP 200) with its introduction only; the consolidated list itself was not in the HTML sent to a program, so the place counts as not readable.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-AT-NAT70",
+   "jurisdiction": "Austria",
+   "unit_code": "AT",
+   "body": "national authority",
+   "name": "Austria: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.rtr.at/rtr/service/ki-servicestelle/KI-Servicestelle.en.html",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "No single point of contact is listed by the Commission; the national AI Service Desk at RTR, listed on the Commission's national resources page, is the declared national place. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-AT-NAT77",
+   "jurisdiction": "Austria",
+   "unit_code": "AT",
+   "body": "national authority",
+   "name": "Austria: national place for the Article 77 list",
+   "url": "https://www.digitalaustria.gv.at/Themen/KI/Artikel-77-AI-Act.html",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Digital Austria (Federal Chancellery) page with the list.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-BE-NAT70",
+   "jurisdiction": "Belgium",
+   "unit_code": "BE",
+   "body": "national authority",
+   "name": "Belgium: national place for the AI Act authorities (Article 70)",
+   "url": "https://economie.fgov.be/nl/themas/online/artificiele-intelligentie",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "No single point of contact is listed by the Commission; the Federal Public Service Economy AI Act page, listed on the Commission's national resources page, is the declared national place. The page is built by script and could not be read by program on the search date. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-BE-NAT77",
+   "jurisdiction": "Belgium",
+   "unit_code": "BE",
+   "body": "national authority",
+   "name": "Belgium: national place for the Article 77 list",
+   "url": "https://economie.fgov.be/nl/themas/online/artificiele-intelligentie",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "FPS Economy AI Act page; built by script, not readable by program on the search date.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-BG-NAT70",
+   "jurisdiction": "Bulgaria",
+   "unit_code": "BG",
+   "body": "national authority",
+   "name": "Bulgaria: national place for the AI Act authorities (Article 70)",
+   "url": "https://crc.bg/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-BG-NAT77",
+   "jurisdiction": "Bulgaria",
+   "unit_code": "BG",
+   "body": "Council of Ministers of the Republic of Bulgaria",
+   "name": "Bulgaria: legal information system of the Council of Ministers (PRIS)",
+   "url": "https://pris.government.bg/",
+   "kind": "government_site",
+   "language": "bg",
+   "search_terms": [
+    "член 77",
+    "2024/1689"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-HR-NAT70",
+   "jurisdiction": "Croatia",
+   "unit_code": "HR",
+   "body": "national authority",
+   "name": "Croatia: national place for the AI Act authorities (Article 70)",
+   "url": "https://rdd.gov.hr/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "No single point of contact is listed by the Commission; the site of the Central State Office for the Development of the Digital Society is declared as the national place (home page only was read in release 1). Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-HR-NAT77",
+   "jurisdiction": "Croatia",
+   "unit_code": "HR",
+   "body": "Republic of Croatia, Ministry of Justice, Public Administration and Digital Transformation",
+   "name": "Croatia: Ministry of Justice, Public Administration and Digital Transformation, notice on the Article 77 list",
+   "url": "https://mpudt.gov.hr/news-25399/list-of-competent-authorities-under-artificial-inteligence-act-notified/29658",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "Article 77",
+    "competent authorities"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-CY-NAT70",
+   "jurisdiction": "Cyprus",
+   "unit_code": "CY",
+   "body": "national authority",
+   "name": "Cyprus: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.gov.cy/dmrid/mi-katigoriopoiimeno/ethnikes-armodies-arches-gia-tin-epopteia-toy-kanonismoy-gia-tin-techniti-noimosyni-ai-act/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Deputy Ministry of Research, Innovation and Digital Policy announcement.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-CY-NAT77",
+   "jurisdiction": "Cyprus",
+   "unit_code": "CY",
+   "body": "national authority",
+   "name": "Cyprus: national place for the Article 77 list",
+   "url": null,
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "To be set by a person: the official page where the Member State publishes its Article 77 list. Not known for release 1 unless an address is given in the delivery row.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-CZ-NAT70",
+   "jurisdiction": "Czech Republic",
+   "unit_code": "CZ",
+   "body": "Office of the Government of the Czech Republic (ODok portal)",
+   "name": "Czech Republic: government bill implementing the AI Regulation",
+   "url": "https://odok.gov.cz/portal/veklep/material/KORNDLSJSEUC/",
+   "kind": "government_site",
+   "language": "cs",
+   "search_terms": [
+    "umělé inteligence"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://ctu.gov.cz/en/ctu)."
+  },
+  {
+   "id": "P-CZ-NAT77",
+   "jurisdiction": "Czech Republic",
+   "unit_code": "CZ",
+   "body": "Czech Republic, Ministry of Industry and Trade (Ministerstvo průmyslu a obchodu)",
+   "name": "Czech Republic: Ministry of Industry and Trade, artificial intelligence page",
+   "url": "https://mpo.gov.cz/cz/podnikani/digitalni-ekonomika/umela-inteligence/",
+   "kind": "government_site",
+   "language": "cs",
+   "search_terms": [
+    "čl. 77",
+    "AI Akt"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-DK-NAT70",
+   "jurisdiction": "Denmark",
+   "unit_code": "DK",
+   "body": "Retsinformation (Danish official legal information system)",
+   "name": "Denmark: Act No 467 of 14 May 2025 supplementing the AI Regulation",
+   "url": "https://www.retsinformation.dk/api/pdf/249582",
+   "kind": "official_gazette",
+   "language": "da",
+   "search_terms": [
+    "kunstig intelligens",
+    "artikel 70"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://digst.dk/tilsyn/ai-forordningen/)."
+  },
+  {
+   "id": "P-DK-NAT77",
+   "jurisdiction": "Denmark",
+   "unit_code": "DK",
+   "body": "Kingdom of Denmark, Agency for Digital Government (Digitaliseringsstyrelsen)",
+   "name": "Denmark: Agency for Digital Government, supervision of fundamental rights (Article 77 list)",
+   "url": "https://digst.dk/tilsyn/ai-forordningen/eu-s-rolle-i-implementeringen/tilsyn-med-grundlaeggende-rettigheder/",
+   "kind": "government_site",
+   "language": "da",
+   "search_terms": [
+    "artikel 77",
+    "grundlæggende rettigheder"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-EE-NAT70",
+   "jurisdiction": "Estonia",
+   "unit_code": "EE",
+   "body": "national authority",
+   "name": "Estonia: national place for the AI Act authorities (Article 70)",
+   "url": "https://ttja.ee/ariklient/ohutus/tooted-teenused/tehisintellektisusteemid",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-EE-NAT77",
+   "jurisdiction": "Estonia",
+   "unit_code": "EE",
+   "body": "national authority",
+   "name": "Estonia: national place for the Article 77 list",
+   "url": null,
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "To be set by a person: the official page where the Member State publishes its Article 77 list. Not known for release 1 unless an address is given in the delivery row.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-FI-NAT70",
+   "jurisdiction": "Finland",
+   "unit_code": "FI",
+   "body": "national authority",
+   "name": "Finland: national place for the AI Act authorities (Article 70)",
+   "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute/2025/1377/fin@",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Finlex open data: Act 1377/2025 (reading address for people: https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377).",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-FI-NAT77",
+   "jurisdiction": "Finland",
+   "unit_code": "FI",
+   "body": "Republic of Finland, Finnish Transport and Communications Agency (Traficom)",
+   "name": "Finland: Traficom (single point of contact), news item listing the supervising authorities",
+   "url": "https://traficom.fi/fi/uutiset/uudet-saannot-vahvistavat-luottamusta-tekoalyyn-euroopassa",
+   "kind": "regulator_site",
+   "language": "fi",
+   "search_terms": [
+    "Perusoikeuksia valvovat viranomaiset"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://tem.fi/en/ai-regulation)."
+  },
+  {
+   "id": "P-FR-NAT70",
+   "jurisdiction": "France",
+   "unit_code": "FR",
+   "body": "Direction générale des Entreprises (Ministry of the Economy)",
+   "name": "France: competent authorities for the AI Regulation (planned scheme)",
+   "url": "https://www.entreprises.gouv.fr/priorites-et-actions/transition-numerique/soutenir-le-developpement-de-lia-au-service-de-0",
+   "kind": "government_site",
+   "language": "fr",
+   "search_terms": [
+    "autorités compétentes",
+    "règlement IA"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.economie.gouv.fr/dgccrf)."
+  },
+  {
+   "id": "P-FR-NAT77",
+   "jurisdiction": "France",
+   "unit_code": "FR",
+   "body": "Défenseur des droits (news item republished by the European Network of Ombudsmen, European Ombudsman)",
+   "name": "France: Défenseur des droits statement on the Digital Omnibus (ENO news)",
+   "url": "https://eno.ombudsman.europa.eu/home/news/maincontent/paquet-digital-omnibus-la-defens.html",
+   "kind": "eu_institution",
+   "language": "fr",
+   "search_terms": [
+    "article 77",
+    "identifié par la France"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-DE-NAT70",
+   "jurisdiction": "Germany",
+   "unit_code": "DE",
+   "body": "Federal Ministry of Justice and Federal Office of Justice (gesetze-im-internet.de)",
+   "name": "Germany: KI-Marktüberwachungs- und Innovationsförderungs-Gesetz (KI-MIG) of 22 July 2026",
+   "url": "https://www.gesetze-im-internet.de/ki-mig/KI-MIG.pdf",
+   "kind": "official_gazette",
+   "language": "de",
+   "search_terms": [
+    "Marktüberwachungsbehörde",
+    "Zentrale Anlaufstelle"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/KI/start_ki.html)."
+  },
+  {
+   "id": "P-DE-NAT77",
+   "jurisdiction": "Germany",
+   "unit_code": "DE",
+   "body": "national authority",
+   "name": "Germany: national place for the Article 77 list",
+   "url": null,
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "To be set by a person: the official page where the Member State publishes its Article 77 list. Not known for release 1 unless an address is given in the delivery row.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-GR-NAT70",
+   "jurisdiction": "Greece",
+   "unit_code": "GR",
+   "body": "Hellenic Data Protection Authority",
+   "name": "Greece: Hellenic Data Protection Authority, legal framework page (Law 5321/2026)",
+   "url": "https://www.dpa.gr/en/enimerwtiko/legal_framework/personal_data",
+   "kind": "regulator_site",
+   "language": "en",
+   "search_terms": [
+    "Law 5321/2026",
+    "market surveillance authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.dpa.gr/en)."
+  },
+  {
+   "id": "P-GR-NAT77",
+   "jurisdiction": "Greece",
+   "unit_code": "GR",
+   "body": "Hellenic Republic, Ministry of Digital Governance (digi.gov.gr)",
+   "name": "Greece: digi.gov.gr (Ministry of Digital Governance), notice on the Article 77 list",
+   "url": "https://digi.gov.gr/themeliodi-dikaiomata-kai-xrisi-ai-stin-ellada/",
+   "kind": "government_site",
+   "language": "el",
+   "search_terms": [
+    "κατάλογο",
+    "θεμελιωδών δικαιωμάτων"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-HU-NAT70",
+   "jurisdiction": "Hungary",
+   "unit_code": "HU",
+   "body": "national authority",
+   "name": "Hungary: national place for the AI Act authorities (Article 70)",
+   "url": "https://njt.jog.gov.hu/jogszabaly/2025-344-20-22",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Nemzeti Jogszabálytár: Government Decree 344/2025. (X. 31.).",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-HU-NAT77",
+   "jurisdiction": "Hungary",
+   "unit_code": "HU",
+   "body": "national authority",
+   "name": "Hungary: national place for the Article 77 list",
+   "url": null,
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "To be set by a person: the official page where the Member State publishes its Article 77 list. Not known for release 1 unless an address is given in the delivery row.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-IE-NAT70",
+   "jurisdiction": "Ireland",
+   "unit_code": "IE",
+   "body": "national authority",
+   "name": "Ireland: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.irishstatutebook.ie/eli/2025/si/366/made/en/print",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "electronic Irish Statute Book: S.I. No. 366/2025.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-IE-NAT77",
+   "jurisdiction": "Ireland",
+   "unit_code": "IE",
+   "body": "national authority",
+   "name": "Ireland: national place for the Article 77 list",
+   "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2024/october/31102024.html",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Department of Enterprise, Trade and Employment news item publishing the list.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-IT-NAT70",
+   "jurisdiction": "Italy",
+   "unit_code": "IT",
+   "body": "national authority",
+   "name": "Italy: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Normattiva: Law 132/2025, Article 20. The page is built by script; the saved official text in the repository was used.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-IT-NAT77",
+   "jurisdiction": "Italy",
+   "unit_code": "IT",
+   "body": "Italian Republic, Presidency of the Council of Ministers, Department for Digital Transformation",
+   "name": "Italy: Department for Digital Transformation, fundamental-rights protection authorities under the AI Act",
+   "url": "https://innovazione.gov.it/dipartimento/focus/autorita-di-protezione-dei-diritti-fondamentali-ai-sensi-dell-ai-act/",
+   "kind": "government_site",
+   "language": "it",
+   "search_terms": [
+    "articolo 77",
+    "diritti fondamentali"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-LV-NAT70",
+   "jurisdiction": "Latvia",
+   "unit_code": "LV",
+   "body": "Ministry of Smart Administration and Regional Development (VARAM)",
+   "name": "Latvia: VARAM news item on the AI Act implementation report",
+   "url": "https://www.varam.gov.lv/en/article/latvia-takes-step-towards-safe-and-responsible-artificial-intelligence-government-examines-implementation-plan-ai-act",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "market surveillance",
+    "notifying authority"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.ptac.gov.lv/lv)."
+  },
+  {
+   "id": "P-LV-NAT77",
+   "jurisdiction": "Latvia",
+   "unit_code": "LV",
+   "body": "Ministry of Smart Administration and Regional Development (VARAM)",
+   "name": "Latvia: VARAM, news item on the AI Act implementation report",
+   "url": "https://www.varam.gov.lv/en/article/latvia-takes-step-towards-safe-and-responsible-artificial-intelligence-government-examines-implementation-plan-ai-act",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "Ombudsman",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-LT-NAT70",
+   "jurisdiction": "Lithuania",
+   "unit_code": "LT",
+   "body": "national authority",
+   "name": "Lithuania: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.rrt.lt/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-LT-NAT77",
+   "jurisdiction": "Lithuania",
+   "unit_code": "LT",
+   "body": "Ministry of the Economy and Innovation of the Republic of Lithuania",
+   "name": "Lithuania: Ministry of the Economy and Innovation, human-rights bodies under the AI Act",
+   "url": "https://eimin.lrv.lt/lt/veiklos-sritys/skaitmenine-politika/dirbtinis-intelektas/di-akto-igyvendinimas/zmogaus-teises-ginancios-istaigos/",
+   "kind": "government_site",
+   "language": "lt",
+   "search_terms": [
+    "77 straipsnis"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-LU-NAT70",
+   "jurisdiction": "Luxembourg",
+   "unit_code": "LU",
+   "body": "Chambre des Députés du Grand-Duché de Luxembourg",
+   "name": "Luxembourg: parliamentary file of bill No 8476 implementing the AI Regulation",
+   "url": "https://www.chd.lu/fr/dossier/8476",
+   "kind": "parliament_record",
+   "language": "fr",
+   "search_terms": [
+    "8476"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://cnpd.public.lu/fr.html)."
+  },
+  {
+   "id": "P-LU-NAT77",
+   "jurisdiction": "Luxembourg",
+   "unit_code": "LU",
+   "body": "Grand Duchy of Luxembourg, Ministry of State, Service des médias, de la connectivité et de la politique numérique (smc.gouvernement.lu)",
+   "name": "Luxembourg: Service des médias, de la connectivité et de la politique numérique, Article 77 list (PDF)",
+   "url": "https://smc.gouvernement.lu/dam-assets/art77-aia-liste-web.pdf",
+   "kind": "government_site",
+   "language": "fr",
+   "search_terms": [
+    "article 77",
+    "droits fondamentaux"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-MT-NAT70",
+   "jurisdiction": "Malta",
+   "unit_code": "MT",
+   "body": "Government of Malta (legislation.mt)",
+   "name": "Malta: Subsidiary Legislation 591.05, Artificial Intelligence Regulations (L.N. 226 of 2025)",
+   "url": "https://legislation.mt/eli/sl/591.5/eng/pdf",
+   "kind": "official_gazette",
+   "language": "en",
+   "search_terms": [
+    "market surveillance authority",
+    "single point of contact",
+    "Notifying Authority"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://mdia.gov.mt/services/artificial-intelligence/)."
+  },
+  {
+   "id": "P-MT-NAT77",
+   "jurisdiction": "Malta",
+   "unit_code": "MT",
+   "body": "Information and Data Protection Commissioner (IDPC)",
+   "name": "Malta: IDPC, \"IDPC as FRA and MSA under the AI Act\"",
+   "url": "https://idpc.org.mt/idpc-publications/idpc-as-fra-and-msa-under-the-ai-act/",
+   "kind": "regulator_site",
+   "language": "en",
+   "search_terms": [
+    "Fundamental Rights Authority",
+    "Article 77"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-NL-NAT70",
+   "jurisdiction": "Netherlands",
+   "unit_code": "NL",
+   "body": "Government of the Netherlands (Overheid.nl, internet consultations)",
+   "name": "Netherlands: consultation on the AI Regulation implementing act",
+   "url": "https://www.internetconsultatie.nl/uaiv/b1",
+   "kind": "government_site",
+   "language": "nl",
+   "search_terms": [
+    "Uitvoeringswet AI-verordening"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.rdi.nl/)."
+  },
+  {
+   "id": "P-NL-NAT77",
+   "jurisdiction": "Netherlands",
+   "unit_code": "NL",
+   "body": "national authority",
+   "name": "Netherlands: national place for the Article 77 list",
+   "url": "https://www.rijksoverheid.nl/documenten/2024/11/19/lijst-met-vastgestelde-autoriteiten-ter-bescherming-van-de-grondrechten-op-grond-van-artikel-77-ai-verordening",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Rijksoverheid document page of the list.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-PL-NAT70",
+   "jurisdiction": "Poland",
+   "unit_code": "PL",
+   "body": "Sejm of the Republic of Poland (ELI service of the Journal of Laws)",
+   "name": "Poland: Act of 3 July 2026 on artificial intelligence systems (Dz.U. 2026 item 1003)",
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1003/text.pdf",
+   "kind": "official_gazette",
+   "language": "pl",
+   "search_terms": [
+    "art. 70",
+    "organ nadzoru rynku"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.gov.pl/web/cyfryzacja/ustawa-o-systemach-ai--bezpieczny-rozwoj-sztucznej-inteligencji-w-polsce)."
+  },
+  {
+   "id": "P-PL-NAT77",
+   "jurisdiction": "Poland",
+   "unit_code": "PL",
+   "body": "Republic of Poland, Ministry of Digital Affairs (Ministerstwo Cyfryzacji)",
+   "name": "Poland: Ministry of Digital Affairs, list of fundamental-rights bodies under Regulation 2024/1689",
+   "url": "https://www.gov.pl/web/cyfryzacja/wykaz-organow-i-instytucji-publicznych-w-polsce-z-obszaru-ochrony-praw-podstawowych-w-rozumieniu-rozporzadzenia-20241689-akt-o-sztucznej-inteligencji",
+   "kind": "government_site",
+   "language": "pl",
+   "search_terms": [
+    "art. 77",
+    "wykaz"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-PT-NAT70",
+   "jurisdiction": "Portugal",
+   "unit_code": "PT",
+   "body": "national authority",
+   "name": "Portugal: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.anacom.pt/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-PT-NAT77",
+   "jurisdiction": "Portugal",
+   "unit_code": "PT",
+   "body": "ANACOM (Autoridade Nacional de Comunicações)",
+   "name": "Portugal: ANACOM, list of entities under Article 77 of the AI Regulation",
+   "url": "https://www.anacom.pt/render.jsp?contentId=1800891",
+   "kind": "regulator_site",
+   "language": "pt",
+   "search_terms": [
+    "artigo 77"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-RO-NAT70",
+   "jurisdiction": "Romania",
+   "unit_code": "RO",
+   "body": "national authority",
+   "name": "Romania: national place for the AI Act authorities (Article 70)",
+   "url": "https://www.ancom.ro/category/ai/",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-RO-NAT77",
+   "jurisdiction": "Romania",
+   "unit_code": "RO",
+   "body": "Romania, Authority for the Digitalisation of Romania (Autoritatea pentru Digitalizarea României)",
+   "name": "Romania: Authority for the Digitalisation of Romania, Article 77 list",
+   "url": "https://www.adr.gov.ro/en/articole/lista-autoritatilor-publice-nationale-care-supravegheaza-sau-asigura-respectarea-obligatiilor-in-temeiul-dreptului-uniunii-care-protejeaza-drepturile-fundamentale-in-conformitate-cu-art-77-al-regulamentului-privind-inteligenta-artificiala",
+   "kind": "government_site",
+   "language": "ro",
+   "search_terms": [
+    "art. 77",
+    "drepturile fundamentale"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-SK-NAT70",
+   "jurisdiction": "Slovakia",
+   "unit_code": "SK",
+   "body": "Ministry of Investment, Regional Development and Informatics of the Slovak Republic",
+   "name": "Slovakia: MIRRI artificial intelligence page",
+   "url": "https://mirri.gov.sk/sekcie/investicie/digitalne-inovacie/umela-inteligencia/",
+   "kind": "government_site",
+   "language": "sk",
+   "search_terms": [
+    "orgán dohľadu",
+    "2024/1689"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://mirri.gov.sk/)."
+  },
+  {
+   "id": "P-SK-NAT77",
+   "jurisdiction": "Slovakia",
+   "unit_code": "SK",
+   "body": "Public Defender of Rights of the Slovak Republic",
+   "name": "Slovakia: Public Defender of Rights, comments on the draft AI act (PDF)",
+   "url": "https://vop.gov.sk/wp-content/uploads/2026/02/Pripomienky-do-MPK-zakon-o-umelej-inteligencii.pdf",
+   "kind": "government_site",
+   "language": "sk",
+   "search_terms": [
+    "čl. 77",
+    "notifikovaní"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-SI-NAT70",
+   "jurisdiction": "Slovenia",
+   "unit_code": "SI",
+   "body": "Government of the Republic of Slovenia (gov.si), Ministry of Digital Transformation",
+   "name": "Slovenia: gov.si news item on the adoption of the AI Regulation implementing act",
+   "url": "https://www.gov.si/novice/2025-10-24-slovenija-med-vodilnimi-pri-uvajanju-evropske-uredbe-o-umetni-inteligenci/",
+   "kind": "government_site",
+   "language": "sl",
+   "search_terms": [
+    "pristojne organe",
+    "umetni inteligenci"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://www.akos-rs.si/)."
+  },
+  {
+   "id": "P-SI-NAT77",
+   "jurisdiction": "Slovenia",
+   "unit_code": "SI",
+   "body": "national authority",
+   "name": "Slovenia: national place for the Article 77 list",
+   "url": null,
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "Article 77",
+    "fundamental rights"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "To be set by a person: the official page where the Member State publishes its Article 77 list. Not known for release 1 unless an address is given in the delivery row.",
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ]
+  },
+  {
+   "id": "P-ES-NAT70",
+   "jurisdiction": "Spain",
+   "unit_code": "ES",
+   "body": "national authority",
+   "name": "Spain: national place for the AI Act authorities (Article 70)",
+   "url": "https://aesia.digital.gob.es/en/es",
+   "kind": "government_site",
+   "language": null,
+   "search_terms": [
+    "2024/1689",
+    "market surveillance authority",
+    "notifying authority",
+    "single point of contact"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Site of the single point of contact as linked on the European Commission page. Declared for the monthly check; not a required place in release 1.",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ]
+  },
+  {
+   "id": "P-ES-NAT77",
+   "jurisdiction": "Spain",
+   "unit_code": "ES",
+   "body": "Agencia Estatal Boletín Oficial del Estado",
+   "name": "Spain: Boletín Oficial del Estado, Real Decreto 634/2026 (statutes of the Instituto de las Mujeres)",
+   "url": "https://www.boe.es/eli/es/rd/2026/07/29/634/dof/spa/pdf",
+   "kind": "official_gazette",
+   "language": "es",
+   "search_terms": [
+    "artículo 77",
+    "Reglamento (UE) 2024/1689"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-SE-NAT70",
+   "jurisdiction": "Sweden",
+   "unit_code": "SE",
+   "body": "Government Offices of Sweden (regeringen.se)",
+   "name": "Sweden: regeringen.se search for the AI Regulation bill",
+   "url": "https://www.regeringen.se/sokresultat/?query=AI-f%C3%B6rordningen+proposition",
+   "kind": "government_site",
+   "language": "sv",
+   "search_terms": [
+    "AI-förordningen",
+    "proposition"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: https://pts.se/ai/ai-forordningen/)."
+  },
+  {
+   "id": "P-SE-NAT77",
+   "jurisdiction": "Sweden",
+   "unit_code": "SE",
+   "body": "Government Offices of Sweden",
+   "name": "Sweden: Government inquiry report SOU 2025:101 on adapting Swedish law to the AI Regulation (PDF on regeringen.se)",
+   "url": "https://www.regeringen.se/contentassets/759c2d42b55843c587bfbc93540f4daa/anpassningar-till-ai-forordningen-sou-2025101.pdf",
+   "kind": "government_site",
+   "language": "sv",
+   "search_terms": [
+    "artikel 77",
+    "förteckning"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-036"
+   ],
+   "research_note": "Follow-up research 2026-12-01: address and terms updated (earlier address: none)."
+  },
+  {
+   "id": "P-IT-GU",
+   "jurisdiction": "Italy",
+   "unit_code": "self",
+   "body": "Istituto Poligrafico e Zecca dello Stato",
+   "name": "Gazzetta Ufficiale della Repubblica Italiana",
+   "url": "https://www.gazzettaufficiale.it/",
+   "kind": "official_gazette",
+   "language": "it",
+   "search_terms": [
+    "legge 23 settembre 2025, n. 132",
+    "intelligenza artificiale"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Could not be searched by program on the search date (the search needs a form session; the ELI address of the law timed out).",
+   "duty_ids": null
+  },
+  {
+   "id": "P-IT-NORM",
+   "jurisdiction": "Italy",
+   "unit_code": "self",
+   "body": "Presidenza del Consiglio dei ministri / IPZS",
+   "name": "Normattiva",
+   "url": "https://www.normattiva.it/",
+   "kind": "official_gazette",
+   "language": "it",
+   "search_terms": [
+    "legge 132/2025",
+    "decreto legislativo",
+    "intelligenza artificiale"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Pages are built by script; not readable by program on the search date.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-IT-CAMERA",
+   "jurisdiction": "Italy",
+   "unit_code": "self",
+   "body": "Camera dei deputati",
+   "name": "Atti del Governo sottoposti a parere (XIX legislatura)",
+   "url": "https://www.camera.it/leg19/682",
+   "kind": "parliament_record",
+   "language": "it",
+   "search_terms": [
+    "legge 23 settembre 2025, n. 132"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-IT-LAVORO",
+   "jurisdiction": "Italy",
+   "unit_code": "self",
+   "body": "Ministero del Lavoro e delle Politiche Sociali",
+   "name": "Normativa: decreti ministeriali",
+   "url": "https://www.lavoro.gov.it/documenti-e-norme/normative/",
+   "kind": "government_site",
+   "language": "it",
+   "search_terms": [
+    "Osservatorio",
+    "intelligenza artificiale"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-IT-SALUTE",
+   "jurisdiction": "Italy",
+   "unit_code": "self",
+   "body": "Ministero della Salute",
+   "name": "Ministry of Health site",
+   "url": "https://www.salute.gov.it/",
+   "kind": "government_site",
+   "language": "it",
+   "search_terms": [
+    "intelligenza artificiale",
+    "decreto"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; the address tried in release 1 answered HTTP 404.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-KR-LAW",
+   "jurisdiction": "Republic of Korea",
+   "unit_code": "self",
+   "body": "Ministry of Government Legislation",
+   "name": "Korea Law Information Center (국가법령정보센터): statutes, decrees and administrative rules",
+   "url": "https://www.law.go.kr/",
+   "kind": "official_gazette",
+   "language": "ko",
+   "search_terms": [
+    "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법",
+    "고시"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Pages are built by script; in release 1 the saved official texts in the repository were used, and the administrative-rule search could not be read by program.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-KR-MSIT",
+   "jurisdiction": "Republic of Korea",
+   "unit_code": "self",
+   "body": "Ministry of Science and ICT",
+   "name": "MSIT press releases and notices",
+   "url": "https://www.msit.go.kr/",
+   "kind": "government_site",
+   "language": "ko",
+   "search_terms": [
+    "인공지능 기본계획",
+    "국가인공지능전략위원회",
+    "고시"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "The search result lists could not be read by program on the search date.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-CO-AG",
+   "jurisdiction": "Colorado",
+   "unit_code": "self",
+   "body": "Colorado Attorney General (Department of Law)",
+   "name": "ADMT and Chatbot Safety rulemaking page",
+   "url": "https://coag.gov/ai/",
+   "kind": "regulator_site",
+   "language": "en",
+   "search_terms": [
+    "adopted",
+    "rules",
+    "SMART Act"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-CO-SOS",
+   "jurisdiction": "Colorado",
+   "unit_code": "self",
+   "body": "Colorado Secretary of State",
+   "name": "Code of Colorado Regulations and rulemaking filings",
+   "url": "https://www.sos.state.co.us/CCR/",
+   "kind": "official_gazette",
+   "language": "en",
+   "search_terms": [
+    "Department of Law",
+    "automated decision-making"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; not read in release 1.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-CA-OES",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California Governor's Office of Emergency Services",
+   "name": "Cal OES site",
+   "url": "https://www.caloes.ca.gov/",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "critical safety incident",
+    "frontier"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Home page only was read in release 1; the term search of the whole site could not be run by program.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-CA-CDT",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California Department of Technology",
+   "name": "CDT reports",
+   "url": "https://www.cdt.ca.gov/",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "Transparency in Frontier Artificial Intelligence Act",
+    "SB 53"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-CA-AG",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California Department of Justice, Office of the Attorney General",
+   "name": "Attorney General site",
+   "url": "https://oag.ca.gov/",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "SB 53",
+    "frontier",
+    "whistleblower"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; not read in release 1 (first report due 1 January 2027).",
+   "duty_ids": null
+  },
+  {
+   "id": "P-CA-GOVOPS",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California Government Operations Agency",
+   "name": "GovOps site",
+   "url": "https://www.govops.ca.gov/",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "CalCompute"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "The address tried in release 1 answered HTTP 404.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-CA-LEG",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California State Assembly, Committee on Privacy and Consumer Protection",
+   "name": "Committee hearing papers",
+   "url": "https://apcp.assembly.ca.gov/",
+   "kind": "parliament_record",
+   "language": "en",
+   "search_terms": [
+    "SB 53",
+    "CalCompute"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-TX-AG",
+   "jurisdiction": "Texas",
+   "unit_code": "self",
+   "body": "Office of the Attorney General of Texas",
+   "name": "Consumer protection: file a complaint; Consumer AI Rights",
+   "url": "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-ai-rights",
+   "kind": "regulator_site",
+   "language": "en",
+   "search_terms": [
+    "AI Complaint",
+    "artificial intelligence"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null
+  },
+  {
+   "id": "P-TX-DIR",
+   "jurisdiction": "Texas",
+   "unit_code": "self",
+   "body": "Texas Department of Information Resources",
+   "name": "DIR artificial intelligence pages",
+   "url": "https://dir.texas.gov/artificial-intelligence",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "sandbox",
+    "Artificial Intelligence Council"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Answered HTTP 403 to a program on the search date.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-TX-GOV",
+   "jurisdiction": "Texas",
+   "unit_code": "self",
+   "body": "Office of the Texas Governor",
+   "name": "Appointments",
+   "url": "https://gov.texas.gov/news/category/appointment",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "Artificial Intelligence Council"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Declared for the monthly check; not read in release 1.",
+   "duty_ids": null
+  },
+  {
+   "id": "P-SI-GAZ",
+   "jurisdiction": "Slovenia",
+   "unit_code": "SI",
+   "body": "Uradni list Republike Slovenije",
+   "name": "Slovenia: Official Gazette (Uradni list RS)",
+   "url": "https://www.uradni-list.si/",
+   "kind": "official_gazette",
+   "language": "sl",
+   "search_terms": [
+    "umetni inteligenci",
+    "2024/1689"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-ES-BOE",
+   "jurisdiction": "Spain",
+   "unit_code": "ES",
+   "body": "Agencia Estatal Boletín Oficial del Estado",
+   "name": "Spain: Boletín Oficial del Estado, Real Decreto 729/2023 (AESIA statute), consolidated text",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-18911",
+   "kind": "official_gazette",
+   "language": "es",
+   "search_terms": [
+    "vigilancia del mercado",
+    "punto de contacto",
+    "autoridad notificante"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-AT-GAZ",
+   "jurisdiction": "Austria",
+   "unit_code": "AT",
+   "body": "Federal Chancellery of Austria (Rechtsinformationssystem des Bundes, RIS)",
+   "name": "Austria: Bundesgesetzblatt authentisch ab 2004 (RIS), full-text search from 1 August 2024",
+   "url": "https://www.ris.bka.gv.at/Bgbl-Auth/",
+   "kind": "official_gazette",
+   "language": "de",
+   "search_terms": [
+    "2024/1689",
+    "KI-Verordnung",
+    "Marktüberwachungsbehörde KI",
+    "Künstliche Intelligenz"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "Searched with the date range 01.08.2024 to 01.12.2026, all parts and document types. Required place for Article 70 (lead decision 1 Dec 2026, independent check).",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-HR-GAZ",
+   "jurisdiction": "Croatia",
+   "unit_code": "HR",
+   "body": "Narodne novine d.d.",
+   "name": "Croatia: Narodne novine (Official Gazette), search of the official part",
+   "url": "https://narodne-novine.nn.hr/search.aspx",
+   "kind": "official_gazette",
+   "language": "hr",
+   "search_terms": [
+    "umjetna inteligencija",
+    "umjetnoj inteligenciji",
+    "umjetne inteligencije",
+    "2024/1689"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": " Required place for Article 70 (lead decision 1 Dec 2026, independent check).",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-BE-GAZ",
+   "jurisdiction": "Belgium",
+   "unit_code": "BE",
+   "body": "Federal Public Service Justice (Belgian Official Gazette / Moniteur belge)",
+   "name": "Belgium: Moniteur belge / Belgisch Staatsblad search (ejustice.just.fgov.be)",
+   "url": "https://www.ejustice.just.fgov.be/cgi/welcome.pl",
+   "kind": "official_gazette",
+   "language": "fr",
+   "search_terms": [
+    "intelligence artificielle",
+    "2024/1689"
+   ],
+   "required": true,
+   "src_source_id": null,
+   "active": true,
+   "note": "The site answered a program with a script challenge and no content on 1 December 2026. Required place for Article 70 (lead decision 1 Dec 2026, independent check).",
+   "duty_ids": [
+    "SD-eu-ai-act-029"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-EU-NEWS",
+   "jurisdiction": "European Union",
+   "unit_code": "self",
+   "body": "European Commission",
+   "name": "Shaping Europe's digital future: news items",
+   "url": "https://digital-strategy.ec.europa.eu/en/news",
+   "kind": "eu_institution",
+   "language": "en",
+   "search_terms": [
+    "AI Act"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": null,
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-KR-AIC",
+   "jurisdiction": "Republic of Korea",
+   "unit_code": "self",
+   "body": "National Artificial Intelligence Strategy Committee (국가인공지능전략위원회)",
+   "name": "National AI Strategy Committee: press releases and notices (aikorea.go.kr)",
+   "url": "https://aikorea.go.kr/",
+   "kind": "government_site",
+   "language": "ko",
+   "search_terms": [
+    "인공지능 기본계획",
+    "전체회의"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": "The site serves its board items as data; the item address returns the text of the press release.",
+   "duty_ids": null,
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  },
+  {
+   "id": "P-CA-OES-TFAIA",
+   "jurisdiction": "California",
+   "unit_code": "self",
+   "body": "California Governor's Office of Emergency Services (Cal OES)",
+   "name": "Cal OES: Transparency in Frontier AI Act Reporting",
+   "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
+   "kind": "government_site",
+   "language": "en",
+   "search_terms": [
+    "TFAIA Portal",
+    "Critical safety incidents"
+   ],
+   "required": false,
+   "src_source_id": null,
+   "active": true,
+   "note": null,
+   "duty_ids": [
+    "SD-us-ca-sb53-001",
+    "SD-us-ca-sb53-002"
+   ],
+   "research_note": "Added in the follow-up research of 2026-12-01."
+  }
+ ]
+}

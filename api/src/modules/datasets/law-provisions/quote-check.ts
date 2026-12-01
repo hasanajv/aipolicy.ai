@@ -225,7 +225,13 @@ export interface LawTexts { key: string; style: TextStyle; files: string[] }
 /** Checks every quoted cell of one law against the saved texts in `dir`. */
 export function checkLawQuotes(law: LawTexts, cells: { provision: string; articles?: string | null; quote?: string | null }[], dir: URL | string): QuoteProblem[] {
   const base = typeof dir === 'string' ? dir : dir.pathname;
-  const spans = law.files.flatMap((f) => segment(law.style, fs.readFileSync(`${base.replace(/\/$/, '')}/${f}`, 'utf8'), f));
+  return checkQuotesInTexts({ key: law.key, style: law.style }, law.files.map((f) => ({ name: f, text: fs.readFileSync(`${base.replace(/\/$/, '')}/${f}`, 'utf8') })), cells);
+}
+
+/** The same check over texts already read (S2: the saved texts of a text version, from the resolver
+ *  text-versions.ts textFiles, which reads the repository or the evidence storage and checks each file's sha256). */
+export function checkQuotesInTexts(law: { key: string; style: TextStyle }, files: { name: string; text: string }[], cells: { provision: string; articles?: string | null; quote?: string | null }[]): QuoteProblem[] {
+  const spans = files.flatMap((f) => segment(law.style, f.text, f.name));
   const order = spans.map((s) => s.id);
   const byId = new Map<string, string>();
   for (const s of spans) byId.set(s.id, (byId.get(s.id) ?? '') + norm(s.text));

@@ -29,13 +29,13 @@ function Kpi({ value, label, sub, href }) {
 }
 
 /** Horizontal bars, value at the end of each bar; the label is always text. `share` adds the percentage of `of`. */
-export function Bars({ items, color = INK, of, wide = false }) {
+export function Bars({ items, color = INK, of, wide = false, field }) {   // `field`: the labels are values of this record field (data-record-field; scripts/check-public-build.mjs)
   const top = Math.max(1, ...items.map((x) => x.n));
   return (
     <ul class={`hd-bars${wide ? ' hd-bars--wide' : ''}${of ? ' ar-bars--pct' : ''}`}>
       {items.map((x) => (
         <li title={x.title}>
-          <span class="hd-bars__l">{x.href ? <a href={x.href}>{x.label}</a> : x.label}</span>
+          <span class="hd-bars__l" data-record-field={field}>{x.href ? <a href={x.href}>{x.label}</a> : x.label}</span>
           <span class="hd-bars__t"><i style={`width:${Math.max(1.5, (x.n / top) * 100)}%;background:${color}`} /></span>
           <span class="hd-bars__v">{num(x.n)}{of ? <small> {pctText(x.n, of)}%</small> : null}</span>
         </li>
@@ -55,7 +55,7 @@ function Breakdown({ items, field, meta, total, color, filter, kind, limit, blan
   const src = coded.reduce((n, r) => n + (r.from_source ?? 0), 0), rule = coded.reduce((n, r) => n + (r.by_rule ?? 0), 0), person = coded.reduce((n, r) => n + (r.by_person ?? 0), 0);
   return (
     <>
-      <Bars items={shown.map((r) => ({ label: r.label, n: r.n, href: systemsHref({ [filter]: r.code, kind }) }))} color={color} of={total} />
+      <Bars items={shown.map((r) => ({ label: r.label, n: r.n, href: systemsHref({ [filter]: r.code, kind }) }))} color={color} of={total} field={field === 'status' ? 'status' : undefined} />
       {blank > 0 && <p class="ar-rest">{fill(blankLine, { n: num(blank), total: num(total), pct: pctText(blank, total) })}</p>}
       {withheld > 0 && <p class="ar-rest" data-not-checked>{fill(D.notCheckedLine, { n: num(withheld), total: num(total), pct: pctText(withheld, total) })}</p>}
       {basis && rule > 0 && <p class="ar-rest">{fill(D.basisLine, { source: num(src), rule: num(rule) })}</p>}

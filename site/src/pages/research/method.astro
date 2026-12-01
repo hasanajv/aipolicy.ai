@@ -5,16 +5,38 @@
 import Shell from '../../components/analysis/AnalysisShell.astro';
 import A from '../../content/arms/analysis.json';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
-const M = A.method;
+// Design pass, part 4: the nine rules as numbered notes on one sheet, and the detailed methodology of each tool
+// (content/methodology/<tool>.json, DRAFT) one layer down: "peel" shows one tool's method summary and links to its page.
+import { PeelLayers, PeelPanels } from '../../components/ds/PeelLayers.jsx';
+import { BrandBlock } from '../../components/ds-pages/BrandBlock.jsx';
+import { Brand } from '../../components/Brand.jsx';
+import { methodology } from '../../components/ds/method/pages.js';
+import U from '../../content/methodology-ui.json';
+import D4 from '../../content/design-pass-4.json';
+import { shown } from '../../lib/features.js';
+const M = A.method, X = D4.methodPage;
+const tools = A.tools.map((t: any) => ({ ...t, m: methodology(t.id) })).filter((t: any) => t.m);
+const layers = tools.map((t: any, i: number) => ({ key: String(i + 1), label: t.name }));
+const panels = [
+  { key: '0', kicker: X.wholeKey, title: X.wholeTitle, text: X.wholeText, items: tools.map((t: any) => ({ label: t.m.title, href: `${t.href}#method` })) },
+  ...tools.map((t: any, i: number) => ({ key: String(i + 1), kicker: `${U.kind.tool} · ${t.name}`, title: t.m.title, text: t.m.lede, items: [...t.m.sections.map((s: any) => ({ label: String(s.h).replace(/^\d+\.\s*/, ''), href: `${t.href}#m-${s.id}` }))] })),
+];
 ---
-<Shell pageTitle={M.pageTitle} description={M.lede} title={M.title} lede={M.lede}>
-  <div class="an">
-    {M.sections.map((s) => (
-      <section class="an-panel">
-        <h2 class="an-h">{s.title}</h2>
-        <p class="an-note" style="margin:0">{s.text}</p>
-      </section>
-    ))}
+<Shell pageTitle={M.pageTitle} description={M.lede} title={M.title} lede={M.lede} tool="method" methodology={false}>
+  <div class="an an-method-page">
+    <div class="an-mp__bar">
+      <PeelLayers id="an-mp-peel" panels="an-mp-read" label={X.peel} groupLabel={X.peelGroup} layers={layers} whole={{ label: X.whole }} />
+      <BrandBlock tag={U.sheet} cells={[A.page.kicker, `${M.sections.length} ${U.sections.toLowerCase()}`]} />
+    </div>
+    <PeelPanels id="an-mp-read" layers={panels} as="h2" class="an-mp__read" />
+    <ol class="an-mp__rules ds-sheet">
+      {M.sections.map((s, i) => (
+        <li class="an-mp__rule">
+          <span class="ds-num" aria-hidden="true">{i + 1}</span>
+          <div><h2 class="an-h">{s.title}</h2><p class="an-note" style="margin:0">{s.text}{((s as any).more ?? []).filter(shown).map((m: any) => ` ${m.text}`)}</p></div>
+        </li>
+      ))}
+    </ol>
     {apiEnabled && <section class="an-panel">
       <h2 class="an-h">{M.apiTitle}</h2>
       <p class="an-note" style="margin:0">{M.apiText} <a href={`${API_BASE}/v1/analysis/methodology`}>{M.apiLink}</a></p>

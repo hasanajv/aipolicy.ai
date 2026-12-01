@@ -21,7 +21,7 @@
     },
     "datasetLabel": "Database",
     "recordLabel": "Record id or address",
-    "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for AI Policy News.",
+    "recordHint": "The id shown on the record page (for example IM-3FA9C2), or the article's address for aipolicy News.",
     "partLabel": "Which part is wrong? (optional)",
     "messageLabel": "What should be changed, and why?",
     "messageHint": "Between 10 and 5,000 characters. Please do not include personal details of other people.",
@@ -53,8 +53,8 @@
     "evaluations": "AI System Evaluation & Audit Database",
     "standards-implementation": "Standards Implementation Tracker",
     "accountability": "AI Accountability & Remedy Database",
-    "governance-implementation": "AI Governance Implementation Database",
-    "news": "AI Policy News"
+    "governance-implementation": "AI Governance Implementation Database", "state-duties": "Duties on the state (AI Law Provision Matrix)",
+    "news": "aipolicy News"
   },
   "history": {
     "pageTitle": "Correction history — aipolicy",

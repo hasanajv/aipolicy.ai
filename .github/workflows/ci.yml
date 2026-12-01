@@ -88,6 +88,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults: { run: { working-directory: site } }
+    # Both feature profiles must pass the same build checks (docs/ACTIVATION-CHECKLIST.md). The profile is always set
+    # explicitly: the build stops without it (site/scripts/require-feature-profile.mjs).
+    strategy:
+      fail-fast: false
+      matrix: { profile: [prelaunch, launch] }
+    env:
+      PUBLIC_FEATURE_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

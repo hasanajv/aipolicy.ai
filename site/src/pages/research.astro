@@ -21,6 +21,15 @@ import { on } from '../lib/features.js';
 import '../styles/arms.css';
 import '../styles/arm-visuals.css';
 import '../styles/analysis.css';
+// Design pass, part 4 (1 Dec 2026): "In plain words", the drawing of how the tools read the record, and the link to
+// the AI Law Provision Matrix for comparing what laws say. Wording: content/design-pass-4.json (DRAFT).
+import { PlainWords } from '../components/ds/PlainWords.jsx';
+import { DimensionLine } from '../components/ds/DimensionLine.jsx';
+import DsRuntime from '../components/ds/DsRuntime.astro';
+import D4 from '../content/design-pass-4.json';
+import { hiddenHref } from '../lib/features.js';
+import '../styles/analysis-ds.css';
+const FL = D4.research.flow, LAWS = D4.research.laws;
 const v = { monthlyReports: arm.monthlyReports };
 const P = A.page;
 const num = F.arms.find((a) => a.id === 'research')?.num;
@@ -39,6 +48,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
     <ArmHero num={num} kicker={P.kicker} title={P.title} lede={P.lede}>
       <nav class="an-jump" aria-label={P.jump.label}>{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
     </ArmHero>
+    <div class="an-plain"><PlainWords page="research" /></div>
     <!-- Ask aipolicy: a compact entry to its own page /ask/ (owner, 1 Dec 2026: the chat is never embedded). -->
     {on('ask') && <a class="an-askcard" id="ask-entry" href={P.ask.href} data-ask-entry>
       <span class="an-askcard__k">{F.ask.kicker}</span>
@@ -103,7 +113,20 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
     <div class="arm-section" style="border-top:1px solid #DCD6C8">
       <div class="arm-section__head"><h2 class="arm-h2" id="da-h">{P.analysis.title}</h2><a class="arm-more" href={P.analysis.methodHref}>{P.analysis.method} →</a></div>
       <p class="arm-note">{P.analysis.note}</p>
+      <figure class="an-flow ds-sheet" aria-labelledby="an-flow-h" data-no-justify>
+        <figcaption><p class="ds-key">{FL.key}</p><h3 class="an-flow__h" id="an-flow-h">{FL.title}</h3></figcaption>
+        <ol class="an-flow__steps">
+          {FL.steps.map((st, i) => <li><span class="ds-num" aria-hidden="true">{i + 1}</span><b>{st.k}</b><span>{st.v}</span></li>)}
+        </ol>
+        <DimensionLine bg="var(--sheet)">{FL.span}</DimensionLine>
+      </figure>
       <AnalysisTools client:load />
+      {!hiddenHref(LAWS.href) && <a class="an-laws" href={LAWS.href}>
+        <span class="an-laws__k ds-key">{LAWS.key}</span>
+        <span class="an-laws__t">{LAWS.title}</span>
+        <span class="an-laws__p">{LAWS.text}</span>
+        <span class="an-laws__go">{LAWS.link} <span aria-hidden="true">→</span></span>
+      </a>}
     </div>
     <div class="arm-section">
       <h3 class="arm-h2" style="font-size:20px">{P.analysis.moreTitle}</h3>
@@ -120,6 +143,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   </section>
 </div>
 
+<DsRuntime />
 </BaseLayout>
 <script is:inline>
   // Old links to the chat on this page (/research/#ask, /research/?ask=…) go to Ask aipolicy's own page, with the question.

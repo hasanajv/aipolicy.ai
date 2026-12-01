@@ -1,0 +1,3859 @@
+{
+ "release": "state-duties-release-1",
+ "checked_on": "2026-12-01",
+ "checker": "Independent AI verification run (Claude Opus 5.5), separate from the coding run",
+ "method": "Every duty quotation was compared with the saved official text (whitespace normalised) and the file hash checked; each duty was read against the inclusion rule, type list and deadline rules, and every computed date recomputed. Every evidence address of the 133 tracked delivery rows was fetched again by program into a fresh scratch folder and the quotation looked for (exact after whitespace normalisation; then letters and digits only). Absence rows were checked against search-places.json and their sd_searches records, and the required Commission and EU places were re-read and searched. Banned words were searched in every string field of the four JSON files.",
+ "verdict_meaning": {
+  "confirmed": "the row stands as written",
+  "corrected": "the row had an error that this check corrected in delivery.json or duties.json (see corrections)",
+  "not_confirmed": "the check could not confirm it; it waits for a person (see reason)"
+ },
+ "duties": [
+  {
+   "row": "SD-eu-ai-act-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-08-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-002",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-003",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-004",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-005",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-006",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2026-02-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-007",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-008",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-009",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-010",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-011",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-012",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-013",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-014",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-015",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2025-05-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-016",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-08-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-017",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-018",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-019",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-020",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-021",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-022",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-023",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-024",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-025",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-026",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-027",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-028",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-029",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2025-08-02",
+    "recurrence": null
+   },
+   "remark": "Deadline: the 2 August 2025 date is attached in Article 70(2) to publishing contact information; using it for the designation too is the coder's stated reading (Article 113(b)), accepted."
+  },
+  {
+   "row": "SD-eu-ai-act-030",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-031",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2025-08-02",
+    "recurrence": "P2Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-032",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-033",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-09-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-034",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2025-08-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-035",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-036",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2024-11-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-037",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-038",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-039",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-040",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-08-01",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-041",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2028-11-01",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: five years from 1 August 2024 ends 1 August 2029; nine months earlier is 1 November 2028. Article 97(2) also gives a second five-year period from 27 July 2026 (rule gives 27 October 2030), stated in the computation."
+  },
+  {
+   "row": "SD-eu-ai-act-042",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2025-08-02",
+    "recurrence": null
+   },
+   "remark": "Computed date checked against Article 113(b) (Chapter XII applies from 2 August 2025); the other reading (2 August 2026) is stated, as lead decision 5 requires."
+  },
+  {
+   "row": "SD-eu-ai-act-043",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-044",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-045",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   },
+   "remark": "Inclusion accepted with caution: a notification to the Commission may not be public (the coder says so); the design lists 'a report sent' as a discrete act."
+  },
+  {
+   "row": "SD-eu-ai-act-046",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-047",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-048",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2028-08-02",
+    "recurrence": "P4Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-049",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2029-08-02",
+    "recurrence": "P4Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-050",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2028-08-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-051",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2028-08-02",
+    "recurrence": "P4Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-052",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2028-08-02",
+    "recurrence": "P3Y"
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-053",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-eu-ai-act-054",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in eu-consol.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2031-08-02",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-002",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-003",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2026-02-07",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: 10 October 2025 + 120 days = 7 February 2026."
+  },
+  {
+   "row": "SD-it-l132-2025-004",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-005",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-006",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-007",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2026-01-08",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: 10 October 2025 + 90 days = 8 January 2026."
+  },
+  {
+   "row": "SD-it-l132-2025-008",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-009",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2026-10-10",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: 10 October 2025 + 12 months = 10 October 2026 (Article 16(2) extension not applied, stated)."
+  },
+  {
+   "row": "SD-it-l132-2025-010",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P2Y"
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-011",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-012",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-013",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-it-l132-2025-014",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2026-10-10",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: 10 October 2025 + 12 months = 10 October 2026."
+  },
+  {
+   "row": "SD-it-l132-2025-015",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in it-l132-2025.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "relative",
+    "on": "2026-10-10",
+    "recurrence": null
+   },
+   "remark": "Computed date checked: 10 October 2025 + 12 months = 10 October 2026."
+  },
+  {
+   "row": "SD-kr-ai-basic-act-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P3Y"
+   }
+  },
+  {
+   "row": "SD-kr-ai-basic-act-002",
+   "kind": "duty",
+   "verdict": "not_confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "not_confirmed",
+    "duty_type": "confirmed",
+    "addressee": "not_confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   },
+   "reason": "Independent check 2026-12-01: inclusion not confirmed. The quotation (Article 7(1), \"대통령 소속으로 국가인공지능전략위원회를 둔다\") creates the committee by the law itself and places no act on a named body; coder decision 3 excludes such passages (as for the Texas council and the EU Board). A person should either re-quote the duty to the act placed on the President (Article 7(4), point 4: members appointed by the President) or reject it."
+  },
+  {
+   "row": "SD-kr-ai-basic-act-003",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-kr-ai-basic-act-004",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-kr-ai-basic-act-005",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-kr-ai-basic-act-006",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-kr-ai-basic-act-007",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in kr-b2.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   },
+   "remark": "Inclusion accepted: a delegation to Presidential Decree with no period; criteria 1 to 3 are met."
+  },
+  {
+   "row": "SD-us-co-sb26-189-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in co-clean.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-01-01",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-co-sb26-189-002",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in co-clean.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-01-01",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-co-sb26-189-003",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in co-clean.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2028-01",
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-us-ca-sb53-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-ca-sb53-002",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-ca-sb53-003",
+   "kind": "duty",
+   "verdict": "not_confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "not_confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2027-01-01",
+    "recurrence": "P1Y"
+   },
+   "reason": "Independent check 2026-12-01: deadline not confirmed. \"Beginning January 1, 2027, and annually thereafter, ... shall produce a report\" sets when the yearly duty starts, not a date by which the first report is due (contrast § 22757.14(a), \"On or before January 1, 2027\"). Read as a deadline, the row would show \"deadline passed\" from 2 January 2027. A person should decide between recurring with first due date 2027-01-01 and none_stated with recurrence P1Y."
+  },
+  {
+   "row": "SD-us-ca-sb53-004",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2027-01-01",
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-us-ca-sb53-005",
+   "kind": "duty",
+   "verdict": "not_confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "not_confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "recurring",
+    "on": "2027-01-01",
+    "recurrence": "P1Y"
+   },
+   "reason": "Independent check 2026-12-01: deadline not confirmed. \"Beginning January 1, 2027, and annually thereafter, the Attorney General shall produce a report\" sets when the yearly duty starts, not a date by which the first report is due. A person should decide between recurring with first due date 2027-01-01 and none_stated with recurrence P1Y."
+  },
+  {
+   "row": "SD-us-ca-sb53-006",
+   "kind": "duty",
+   "verdict": "not_confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "not_confirmed",
+    "duty_type": "confirmed",
+    "addressee": "not_confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   },
+   "reason": "Independent check 2026-12-01: inclusion not confirmed. The quotation (\"There is hereby established within the Government Operations Agency a consortium ...\") creates the consortium by the statute itself; no act of setting it up is placed on a named body (coder decision 3). The framework duty is already coded as SD-us-ca-sb53-007. A person should reject or re-quote."
+  },
+  {
+   "row": "SD-us-ca-sb53-007",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in ca-sb53.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2027-01-01",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-tx-hb149-001",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in tx-flat.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "absolute",
+    "on": "2026-09-01",
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-tx-hb149-002",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in tx-flat.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-tx-hb149-003",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in tx-flat.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  },
+  {
+   "row": "SD-us-tx-hb149-004",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in tx-flat.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": "P1Y"
+   }
+  },
+  {
+   "row": "SD-us-tx-hb149-005",
+   "kind": "duty",
+   "verdict": "confirmed",
+   "fields": {
+    "quote": "confirmed",
+    "inclusion": "confirmed",
+    "duty_type": "confirmed",
+    "addressee": "confirmed",
+    "deadline": "confirmed"
+   },
+   "quote_check": "verbatim in tx-flat.txt (whitespace-normalised), file sha256 matches",
+   "deadline_checked": {
+    "kind": "none_stated",
+    "on": null,
+    "recurrence": null
+   }
+  }
+ ],
+ "delivery": [
+  {
+   "row": "SDD-0001",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-001",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0002",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-002",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0003",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-003",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0004",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-004",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0005",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-005",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0006",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-006",
+   "unit_code": "self",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/guidelines-classification-high-risk-ai-systems",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "'partly' rests on published draft guidelines; reading accepted with the part_note.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0007",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-007",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0008",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-009",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0009",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-011",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0010",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-012",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Year read from the C(2025) document number; the request itself was not opened. Accepted at year precision.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0011",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-013",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0012",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-014",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-board",
+    "http": "200",
+    "match": "exact"
+   },
+   "updates_applied": [
+    {
+     "id": "SDD-0012",
+     "field": "delivered_on_basis",
+     "old": "The page says \"On 1 August\" without a year; the year 2025 is inferred by aipolicy from the publication of the code on 10 July 2025 (same site).",
+     "new": "Date of Commission Opinion C(2025) 5361 final of 1.8.2025 on the assessment of the General-Purpose AI Code of Practice (Brussels, 1.8.2025), linked from the AI Board page as \"Commission Opinion on the assessment of the GPAI Code of Practice\" (https://ec.europa.eu/newsroom/dae/redirection/document/118688); read by the independent check on 1 December 2026. The AI Board page itself says \"On 1 August\" without a year.",
+     "why": "The year was inferred by aipolicy; the independent check opened the linked Commission Opinion, which prints the full date."
+    }
+   ],
+   "remark": "Status and date confirmed; the year, inferred by the coder, is now evidenced by Commission Opinion C(2025) 5361 of 1.8.2025 (basis updated).",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0013",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-015",
+   "unit_code": "self",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0014",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-017",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0015",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-019",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0016",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-020",
+   "unit_code": "self",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/consultations/commission-seeks-feedback-draft-implementing-act-establish-ai-regulatory-sandboxes-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "'partly' rests on a published draft implementing act; reading accepted with the part_note.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0017",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-021",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "corrections": [
+    {
+     "id": "SDD-0017",
+     "field": "note",
+     "old": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. Nothing on the real-world testing plan was found on the Service Desk resources pages.",
+     "new": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. No statement about delivery is made for this unit.",
+     "reason": "A not_assessed row must make no claim; the old note stated that nothing was found (or that a page does not name the act), which is an absence statement without the absence rule's record."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0018",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-038",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "corrections": [
+    {
+     "id": "SDD-0018",
+     "field": "note",
+     "old": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. Nothing on the evaluations of general-purpose AI models was found on the Service Desk resources pages.",
+     "new": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. No statement about delivery is made for this unit.",
+     "reason": "A not_assessed row must make no claim; the old note stated that nothing was found (or that a page does not name the act), which is an absence statement without the absence rule's record."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0019",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-046",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "corrections": [
+    {
+     "id": "SDD-0019",
+     "field": "note",
+     "old": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. Nothing on the proceedings on fines for providers of general-purpose AI models was found on the Service Desk resources pages.",
+     "new": "Not checked in release 1: implementing acts are published in the Official Journal, and EUR-Lex could not be read by program on the search date. No statement about delivery is made for this unit.",
+     "reason": "A not_assessed row must make no claim; the old note stated that nothing was found (or that a page does not name the act), which is an absence statement without the absence rule's record."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0020",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-022",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/news/commission-launches-ai-act-service-desk-and-single-information-platform-support-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0021",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-023",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0022",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-025",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0023",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-026",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "corrections": [
+    {
+     "id": "SDD-0023",
+     "field": "note",
+     "old": "Lead for a person: the Board page says \"There are sub-groups that serve as platforms for collaboration for national authorities and subgroups that will focus on AI policy topics\", and names a sub-group on Standards. It does not name the two standing sub-groups for market surveillance and for notifying authorities.",
+     "new": "Lead for a person: the Board page says \"There are sub-groups that serve as platforms for collaboration for national authorities and subgroups that will focus on AI policy topics\", and names a sub-group on Standards. Whether the two standing sub-groups of Article 65(6) exist was not decided. No statement about delivery is made for this unit.",
+     "reason": "A not_assessed row must make no claim; the old note stated that nothing was found (or that a page does not name the act), which is an absence statement without the absence rule's record."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0024",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-027",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/news/ai-act-enforcement-gets-independent-expert-support",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0025",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-028",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-scientific-panel",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0026",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-030",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0027",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-032",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0028",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-033",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0029",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-034",
+   "unit_code": "self",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/consultations/ai-act-commission-issues-draft-guidance-and-reporting-template-serious-ai-incidents-and-seeks",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "'partly' rests on published draft guidance; reading accepted with the part_note.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0030",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-037",
+   "unit_code": "self",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: both required places (Service Desk resources pages 0-3 and the regulatory-framework page) were read on the as_of date with HTTP 200, and no listed place was unreachable; the independent check re-read them and found no notice of the act. EUR-Lex (unreadable) is required only for implementing_rules duties, and this duty is not of that type.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0031",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-039",
+   "unit_code": "self",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/resources",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0032",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-040",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0033",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-041",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0034",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-045",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0035",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-047",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/library/report-review-prohibitions-and-high-risk-ai",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0036",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-048",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0037",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-049",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0038",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-050",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0039",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-051",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0040",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-052",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0041",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-054",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0042",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-053",
+   "unit_code": "self",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/library/report-review-prohibitions-and-high-risk-ai",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The Commission page says the 2026 review 'applied the objective and participatory methodology'; 'partly' accepted.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0313",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "AT",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: the required Commission place was read (entry '-', re-read by the independent check); the declared national gazette (RIS) was searched with a working control search and no declared place was unreachable.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0314",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "BE",
+   "claimed_status": "no_official_notice_found",
+   "corrections": [
+    {
+     "id": "SDD-0314",
+     "field": "status",
+     "old": "no_official_notice_found",
+     "new": "not_assessed",
+     "reason": "Absence rule (design 3.3, sd_searches): an unreachable required place blocks 'no official notice found'. For an Article 70 Member-State unit the national official gazette is where a designating act is published, and it is a declared place for this unit (P-BE-GAZ); it and the declared national place (P-BE-NAT70) answered only with a script challenge on 1 December 2026 (re-tested by the independent check, same result). The 'required: false' flag on these places was set during the follow-up research and is not a ground for exempting the gazette. The status rests on the two Commission places alone, which cannot establish that no national notice exists."
+    },
+    {
+     "id": "SDD-0314",
+     "field": "note",
+     "old": "The European Commission's list of single points of contact (last update 25 November 2026) shows \"-\" for Belgium, and its Service Desk national resources pages list no Belgian market surveillance authority. In the follow-up research the Belgian Official Gazette search (ejustice.just.fgov.be) and the Federal Public Service Economy pages answered a program with a script challenge and no content, so the national gazette could not be searched. The status rests on the two required European Commission places only; a person should search the Moniteur belge before publication.",
+     "new": "Not yet checked by aipolicy. The Belgian Official Gazette (Moniteur belge / Belgisch Staatsblad) and the Federal Public Service Economy AI pages could not be read by program on 1 December 2026, so the places that must be read for this unit were not all read. No statement about delivery is made for this unit. For a person: search the Moniteur belge for the designation of the authorities under Regulation (EU) 2024/1689.",
+     "reason": "Note rewritten to make no claim, as required for not_assessed."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "status": "corrected",
+    "absence_rule": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0315",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "BG",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0316",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "HR",
+   "claimed_status": "no_official_notice_found",
+   "remark": "Absence rule checked: the required Commission place was read (entry '-', re-read by the independent check); Narodne novine searched five ways; no declared place was unreachable.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "absence_rule": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0317",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "CY",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.gov.cy/dmrid/mi-katigoriopoiimeno/ethnikes-armodies-arches-gia-tin-epopteia-toy-kanonismoy-gia-tin-techniti-noimosyni-ai-act/",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Quotation confirmed at the Cypriot source; the Commission list marks Cyprus '*'. Kept for a person as flagged.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0318",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "CZ",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0319",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "DK",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.retsinformation.dk/api/pdf/249582",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0320",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "EE",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0321",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "FI",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://opendata.finlex.fi/finlex/avoindata/v1/akn/fi/act/statute/2025/1377/fin@",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0322",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "FR",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0323",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "DE",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://www.gesetze-im-internet.de/ki-mig/KI-MIG.pdf",
+    "http": "000",
+    "match": "none"
+   },
+   "remark": "First fetch reset by the server; a later fetch succeeded (same sha256 as recorded) and the quotation was found exactly. Ausfertigung 22.07.2026 > 2025-08-02.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0324",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "GR",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://www.dpa.gr/en/enimerwtiko/legal_framework/personal_data",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0325",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "HU",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://njt.jog.gov.hu/jogszabaly/2025-344-20-22",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0326",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "IE",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.irishstatutebook.ie/eli/2025/si/366/made/en/print",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "S.I. 366/2025 made 25 July 2025, notice in Iris Oifigiúil 29 July 2025: both before 2 August 2025.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0327",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "IT",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+    "http": "200",
+    "match": "none"
+   },
+   "remark": "Confirmed on the live Normattiva article page (urn ...;132~art20): same words; the page prints accented letters (è, à) where the stored quotation uses the saved text's apostrophe form (e', a').",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0328",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "LV",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0329",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "LT",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/national-resources",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0330",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "LU",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0331",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "MT",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://legislation.mt/eli/sl/591.5/eng/pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Legal Notice 226 of 2025, 10 October 2025 > 2025-08-02; some regulations in force only from 2 August 2026 (noted in the row).",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0332",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "NL",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0333",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "PL",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1003/text.pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0334",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "PT",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0335",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "RO",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0336",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "SK",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0337",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "SI",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://www.gov.si/novice/2025-10-24-slovenija-med-vodilnimi-pri-uvajanju-evropske-uredbe-o-umetni-inteligenci/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0338",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "ES",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0339",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-029",
+   "unit_code": "SE",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0340",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "AT",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.digitalaustria.gv.at/Themen/KI/Artikel-77-AI-Act.html",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0341",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "BE",
+   "claimed_status": "as_reported_by_commission",
+   "fetch": {
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/national-resources",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "The evidence is the European Commission's own page; quotation (with or without the '*' mark) confirmed; lead decision 3 applied correctly.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0342",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "BG",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0343",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "HR",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://mpudt.gov.hr/news-25399/list-of-competent-authorities-under-artificial-inteligence-act-notified/29658",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0344",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "CY",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0345",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "CZ",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://mpo.gov.cz/cz/podnikani/digitalni-ekonomika/umela-inteligence/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0346",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "DK",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digst.dk/tilsyn/ai-forordningen/eu-s-rolle-i-implementeringen/tilsyn-med-grundlaeggende-rettigheder/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0347",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "EE",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0348",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "FI",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://traficom.fi/fi/uutiset/uudet-saannot-vahvistavat-luottamusta-tekoalyyn-euroopassa",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0349",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "FR",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://eno.ombudsman.europa.eu/home/news/maincontent/paquet-digital-omnibus-la-defens.html",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Quotation confirmed. The source is a Défenseur des droits statement republished on the European Ombudsman's network site; accepted for 'partly' only, kept for a person.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0350",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "DE",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0351",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "GR",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://digi.gov.gr/themeliodi-dikaiomata-kai-xrisi-ai-stin-ellada/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0352",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "HU",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0353",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "IE",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2024/october/31102024.html",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0354",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "IT",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://innovazione.gov.it/dipartimento/focus/autorita-di-protezione-dei-diritti-fondamentali-ai-sensi-dell-ai-act/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0355",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "LV",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://www.varam.gov.lv/en/article/latvia-takes-step-towards-safe-and-responsible-artificial-intelligence-government-examines-implementation-plan-ai-act",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0356",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "LT",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0357",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "LU",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://smc.gouvernement.lu/dam-assets/art77-aia-liste-web.pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0358",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "MT",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://idpc.org.mt/idpc-publications/idpc-as-fra-and-msa-under-the-ai-act/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0359",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "NL",
+   "claimed_status": "done_after_deadline",
+   "fetch": {
+    "url": "https://www.rijksoverheid.nl/documenten/2024/11/19/lijst-met-vastgestelde-autoriteiten-ter-bescherming-van-de-grondrechten-op-grond-van-artikel-77-ai-verordening",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Document date 19-11-2024 is the date of the list itself (annex to a letter to Parliament), compared at day precision with 2024-11-02. Kept for a person: an earlier publication by another route was not searched.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0360",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "PL",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.gov.pl/web/cyfryzacja/wykaz-organow-i-instytucji-publicznych-w-polsce-z-obszaru-ochrony-praw-podstawowych-w-rozumieniu-rozporzadzenia-20241689-akt-o-sztucznej-inteligencji",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0361",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "PT",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0362",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "RO",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.adr.gov.ro/en/articole/lista-autoritatilor-publice-nationale-care-supravegheaza-sau-asigura-respectarea-obligatiilor-in-temeiul-dreptului-uniunii-care-protejeaza-drepturile-fundamentale-in-conformitate-cu-art-77-al-regulamentului-privind-inteligenta-artificiala",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0363",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "SK",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://vop.gov.sk/wp-content/uploads/2026/02/Pripomienky-do-MPK-zakon-o-umelej-inteligencii.pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0364",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "SI",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0365",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "ES",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://www.boe.es/eli/es/rd/2026/07/29/634/dof/spa/pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "corrections": [
+    {
+     "id": "SDD-0365",
+     "field": "note",
+     "old": "Not yet checked by aipolicy. The European Commission says it keeps a consolidated list of the authorities identified by all Member States, but on the search date the list was not in the page as served to a program, and no national official page for Spain was read. No statement about delivery is made for this unit.",
+     "new": "The official gazette (BOE No 185 of 30 July 2026, Real Decreto 634/2026) states that the Instituto de las Mujeres is one of the national public bodies referred to in Article 77(2). The Spanish list itself, said to be a PDF on the AESIA site, returned the site's page shell at both addresses tried, so the list, its publication and its date were not read.",
+     "reason": "The note still carried the release-1 'Not yet checked by aipolicy ... No statement about delivery is made' text, which contradicts the row's status 'partly' and its evidence."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "note": "corrected"
+   }
+  },
+  {
+   "row": "SDD-0366",
+   "kind": "delivery",
+   "duty_id": "SD-eu-ai-act-036",
+   "unit_code": "SE",
+   "claimed_status": "partly",
+   "fetch": {
+    "url": "https://www.regeringen.se/contentassets/759c2d42b55843c587bfbc93540f4daa/anpassningar-till-ai-forordningen-sou-2025101.pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0367",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-001",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0368",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-002",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0369",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-003",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0370",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-004",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0371",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-005",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0372",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-006",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0373",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-007",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.lavoro.gov.it/documenti-e-norme/normative/pagine/decreto-ministeriale-n.-173-del-15-dicembre-2025",
+    "http": "200",
+    "match": "exact"
+   },
+   "updates_applied": [
+    {
+     "id": "SDD-0373",
+     "field": "note",
+     "old": "The text of the decree was not opened; that it sets the members, working methods and further tasks is read from its title and from Article 12 of the law.",
+     "new": "The decree text (https://www.lavoro.gov.it/documenti-e-norme/dm-173-del-15122025, PDF) was opened by the independent check on 1 December 2026: it sets the Observatory's tasks (\"compiti\"), its bodies and their composition, and their functioning (\"Funzionamento del Comitato di Indirizzo\").",
+     "why": "The coder had not opened the decree; the independent check did."
+    }
+   ],
+   "remark": "Decree PDF opened: it sets tasks, composition and functioning. 2025-12-15 < 2026-01-08.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0374",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-008",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0375",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-009",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0376",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-010",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0377",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-011",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0378",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-012",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0379",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-013",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0380",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-014",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-10-07;179",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0381",
+   "kind": "delivery",
+   "duty_id": "SD-it-l132-2025-015",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-09-09;160",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0382",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-001",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://aikorea.go.kr/web/board/brdDetail.do?currentPage=1&menu_cd=000012&num=325&searchData=&searchText=",
+    "http": "200",
+    "match": "alnum"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0383",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-002",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://aikorea.go.kr/web/board/brdDetail.do?currentPage=1&menu_cd=000012&num=325&searchData=&searchText=",
+    "http": "200",
+    "match": "alnum"
+   },
+   "remark": "Delivery evidence confirmed; the duty itself (SD-kr-ai-basic-act-002) is not confirmed for inclusion and waits for a person.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0384",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-003",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0385",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-004",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0386",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-005",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0387",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-006",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0388",
+   "kind": "delivery",
+   "duty_id": "SD-kr-ai-basic-act-007",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령",
+    "http": "200",
+    "match": "none"
+   },
+   "corrections": [
+    {
+     "id": "SDD-0388",
+     "field": "status (and evidence fields)",
+     "old": {
+      "status": "done",
+      "delivered_on": "2026-01-21",
+      "delivered_on_precision": "day",
+      "delivered_on_basis": "Promulgation date of Presidential Decree No. 36053 as printed in the addenda of the official current text; it entered into force on 22 January 2026, the day the Act did.",
+      "evidence_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령",
+      "evidence_title": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 시행령 (Enforcement Decree of the AI Basic Act), addenda",
+      "evidence_publisher": "Korea Ministry of Government Legislation (국가법령정보센터)",
+      "evidence_kind": "official_gazette",
+      "evidence_quote": "<대통령령 제36053호, 2026. 1. 21.> 제1조(시행일) 이 영은 2026년 1월 22일부터 시행한다.",
+      "evidence_language": "ko",
+      "evidence_translation": "Addenda <Presidential Decree No. 36053, 21 January 2026>. Article 1 (Date of entry into force): This Decree enters into force on 22 January 2026. (aipolicy working translation, not official)",
+      "evidence_date": "2026-01-21",
+      "evidence_retrieved_at": "2026-12-01",
+      "evidence_sha256": "44434bd1a1465615fe36a24564c7be0edc774de940bddc846de3dfa22097b3c9",
+      "part_note": null,
+      "note": "The evidence is the official text of the Enforcement Decree saved in the repository on 1 December 2026 (the live page is built by script)."
+     },
+     "new": {
+      "status": "not_assessed",
+      "note": "Not yet checked by aipolicy. The official current-law page on law.go.kr is built by script; on 1 December 2026 the independent check could not read the words of the evidence there by program, so delivery is not stated. No statement about delivery is made for this unit. For a person: open the Enforcement Decree on law.go.kr and read its addenda (the withdrawn evidence is listed in independent-check/verdicts.json)."
+     },
+     "reason": "Owner's first-release rule (design 3.4): the independent check must fetch the official source and find the words; 'not_found' or 'unreachable' stays for a person, and a row whose evidence cannot be confirmed does not stay as claimed. law.go.kr was fetched three ways (current-law page, lsInfoP, lsInfoR) and the addenda line of Presidential Decree No. 36053 was not in any response; the only match is in the repository's saved copy."
+    }
+   ],
+   "verdict": "corrected",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "not_confirmed",
+    "status": "corrected",
+    "delivered_on": "not_confirmed"
+   }
+  },
+  {
+   "row": "SDD-0389",
+   "kind": "delivery",
+   "duty_id": "SD-us-co-sb26-189-001",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://coag.gov/ai/",
+    "http": "200",
+    "match": "exact"
+   },
+   "updates_applied": [
+    {
+     "id": "SDD-0389",
+     "field": "note",
+     "old": "The Attorney General's page says the Department of Law adopted the rules on 19 November 2026, has asked for the formal Attorney General opinion, and that the rules \"will become final twenty days after publication\". The adopted rule text (a .docx file) could not be opened by program, so aipolicy did not confirm that the adopted rules cover this subsection; the page says the rules \"clarify and implement Senate Bill 26-189\".",
+     "new": "The Attorney General's page says the Department of Law adopted the rules on 19 November 2026, has asked for the formal Attorney General opinion, and that the rules \"will become final twenty days after publication\". The adopted rule text (a .docx file) could not be opened by program, so aipolicy did not confirm that the adopted rules cover this subsection; the page says the rules \"clarify and implement Senate Bill 26-189\". Independent check 2026-12-01: the adopted rule text linked from the page (November_18_Final_Double_Redline.docx on coag.gov) was opened; its statement of basis cites C.R.S. § 6-1-1704(4) (rules on the post-adverse outcome disclosure requirements) and § 6-1-1705(3) (rules on the consumer rights requirements), as amended by SB26-189. The rules are not yet final.",
+     "why": "Coverage of the subsection was not confirmed by the coder; the independent check opened the adopted text."
+    }
+   ],
+   "remark": "Adopted rule text opened: it cites § 6-1-1704(4) as amended by SB26-189. Adoption 2026-11-19 < 2027-01-01.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0390",
+   "kind": "delivery",
+   "duty_id": "SD-us-co-sb26-189-002",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://coag.gov/ai/",
+    "http": "200",
+    "match": "exact"
+   },
+   "updates_applied": [
+    {
+     "id": "SDD-0390",
+     "field": "note",
+     "old": "The Attorney General's page says the Department of Law adopted the rules on 19 November 2026, has asked for the formal Attorney General opinion, and that the rules \"will become final twenty days after publication\". The adopted rule text (a .docx file) could not be opened by program, so aipolicy did not confirm that the adopted rules cover this subsection; the page says the rules \"clarify and implement Senate Bill 26-189\".",
+     "new": "The Attorney General's page says the Department of Law adopted the rules on 19 November 2026, has asked for the formal Attorney General opinion, and that the rules \"will become final twenty days after publication\". The adopted rule text (a .docx file) could not be opened by program, so aipolicy did not confirm that the adopted rules cover this subsection; the page says the rules \"clarify and implement Senate Bill 26-189\". Independent check 2026-12-01: the adopted rule text linked from the page (November_18_Final_Double_Redline.docx on coag.gov) was opened; its statement of basis cites C.R.S. § 6-1-1704(4) (rules on the post-adverse outcome disclosure requirements) and § 6-1-1705(3) (rules on the consumer rights requirements), as amended by SB26-189. The rules are not yet final.",
+     "why": "Coverage of the subsection was not confirmed by the coder; the independent check opened the adopted text."
+    }
+   ],
+   "remark": "Adopted rule text opened: it cites § 6-1-1705(3) as amended by SB26-189. Adoption 2026-11-19 < 2027-01-01.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0391",
+   "kind": "delivery",
+   "duty_id": "SD-us-co-sb26-189-003",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0392",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-001",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0393",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-002",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0394",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-003",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "remark": "Status not_yet_due holds under both readings of the deadline on 1 December 2026; the duty's deadline reading waits for a person.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0395",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-004",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.cdt.ca.gov/wp-content/uploads/2026/11/CDT-TFAIA-Annual-Report-2027.pdf",
+    "http": "200",
+    "match": "exact"
+   },
+   "remark": "Month 2026-11 compared at month precision with 2027-01-01: before.",
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed",
+    "delivered_on": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0396",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-005",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "remark": "Status not_yet_due holds under both readings of the deadline on 1 December 2026; the duty's deadline reading waits for a person.",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0397",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-006",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0398",
+   "kind": "delivery",
+   "duty_id": "SD-us-ca-sb53-007",
+   "unit_code": "self",
+   "claimed_status": "not_yet_due",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0399",
+   "kind": "delivery",
+   "duty_id": "SD-us-tx-hb149-001",
+   "unit_code": "self",
+   "claimed_status": "done",
+   "fetch": {
+    "url": "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-ai-rights",
+    "http": "200",
+    "match": "exact"
+   },
+   "verdict": "confirmed",
+   "fields": {
+    "evidence_url_official": "confirmed",
+    "evidence_quote": "confirmed",
+    "status": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0400",
+   "kind": "delivery",
+   "duty_id": "SD-us-tx-hb149-002",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0401",
+   "kind": "delivery",
+   "duty_id": "SD-us-tx-hb149-003",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0402",
+   "kind": "delivery",
+   "duty_id": "SD-us-tx-hb149-004",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  },
+  {
+   "row": "SDD-0403",
+   "kind": "delivery",
+   "duty_id": "SD-us-tx-hb149-005",
+   "unit_code": "self",
+   "claimed_status": "not_assessed",
+   "verdict": "confirmed",
+   "fields": {
+    "status": "confirmed",
+    "no_claim": "confirmed"
+   }
+  }
+ ]
+}

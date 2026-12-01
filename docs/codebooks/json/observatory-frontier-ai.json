@@ -416,7 +416,7 @@
         "DRAFT — \"Not found\" means not found in the developer's published materials we checked, as of the date shown; the materials read are listed in each row's details."
       ],
       "inclusion": [
-        "DRAFT — Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them."
+        "DRAFT — Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer's official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked."
       ],
       "upkeep": {
         "path": "collector_and_manual",
@@ -1396,7 +1396,7 @@
       "label": "Releases with disclosure checked",
       "tracker": "disclosures",
       "kind": "count",
-      "basis": "DRAFT — Releases whose developer's published materials a person has checked for the disclosure items."
+      "basis": "DRAFT — Releases whose developer's published materials have been checked for the disclosure items. The releases of the first release were checked by an independent AI check against the developer's official materials, not read one by one by a person; later additions are checked by a person."
     },
     {
       "id": "compute",

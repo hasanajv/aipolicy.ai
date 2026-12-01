@@ -46,7 +46,7 @@
     },
     {
       "id": "public-sector",
-      "status": "development",
+      "status": "available",
       "name": "Public-sector algorithm and impact-assessment review",
       "text": "A review of how a public body declares its algorithms and documents its impact assessments, set against published registers and assessment frameworks.",
       "basis": "Global Algorithm Register · AI Impact Assessment Registry",
@@ -54,7 +54,7 @@
     },
     {
       "id": "bias-review",
-      "status": "development",
+      "status": "available",
       "name": "AI bias and accountability review",
       "text": "A structured review of an AI system's documentation, decision process and routes to remedy, set against documented cases and accountability mechanisms. It ends with a report, never a certificate.",
       "basis": "AI Incident Map · AI System Evaluation & Audit Database · AI Accountability & Remedy Database",
@@ -102,11 +102,11 @@
   "firewall": [
     {
       "label": "The firewall",
-      "text": "Registry findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of an investigation touching its clients."
+      "text": "Findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of work that touches its clients."
     },
     {
       "label": "Recusal",
-      "text": "We decline advisory engagements from any organisation that is the subject of an open registry investigation, for the duration of that investigation."
+      "text": "We decline advisory engagements from any organisation whose systems aipolicy is examining, for as long as that work is open."
     },
     {
       "label": "No client veto",
@@ -126,5 +126,6 @@
   "app": {
     "title": "Advisory"
   },
-  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): the two review services (status development) are shown only once reviews of deployed AI operate (content/features.json advisoryReviews; liveWhen); description, status and servicesNote no longer mention services in development."
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): the two review services (status development) are shown only once reviews of deployed AI operate (content/features.json advisoryReviews; liveWhen); description, status and servicesNote no longer mention services in development.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

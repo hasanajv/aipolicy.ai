@@ -116,3 +116,10 @@ Approx. 10–14 hours of human review per month at current scope (matrix re-chec
 - Wave 2: soft-law layer — separate principle-level codebook (~18 questions: 6 instrument facts, 11 content principles with quotations, "strength of language"), `instrument_class` attribute; pilot OECD, UNESCO, Hiroshima, Bletchley, Seoul, Paris, UNGA 78/265, ASEAN.
 - Later: reference reports of international bodies (e.g. UN advisory body "Governing AI for Humanity") in Research Publications; organisation profiles; per-jurisdiction "commitments" (who endorsed which instrument).
 - Status corrections to apply: EO 14141 revoked (EO 14318 s.4); NSM-25 rescinded by NSPM-11; CoE Convention not in force (21 signatories, 2 ratifications as of 28 Oct 2026; person to confirm on the Treaty Office page).
+
+## Additions from the 9.5 strategy (owner, 1 Dec 2026; docs/STRATEGY-9.5-2026-12-01.md)
+- S1 Accuracy study: blind check of ~200 matrix answers by two named outside legal scholars, per-question agreement and kappa published, disagreements and corrections listed; then one named editor per jurisdiction. Build now: sample, reviewer instructions, admin review screen, results page (hidden until results exist). Owner recruits reviewers.
+- S2 Changes over time (standing mechanism): versioned matrix answers (every monthly change = new dated version with quote and text version), back-coding of earlier texts, per-law "What changed in the text" view; no "weakened/strengthened" labels; failed bills marked never law.
+- S3 Duties on the state: new codebook questions for duties on government with deadlines; delivery status with dated official evidence or "No official notice found as of [date]" plus where we looked; monthly check; correction route for governments.
+- S4 Test the matrix: open test set of human-checked answers only; credited challenges; agreement with an outside human-coded source (licence permitting).
+- Signature: AI Regulation Panel — jurisdiction × quarter (since 2016) × questions, starting with 15–20 jurisdictions with a published instrument list each; yearly DOI release and data paper.

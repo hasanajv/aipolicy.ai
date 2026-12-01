@@ -2,14 +2,14 @@
 // docs/ADMIN-CONTROL-CENTRE.md §13). Three cards — what needs you (counts linking straight to each queue), what is
 // scheduled next (the monthly update, aipolicy Monthly's next edition: drafted by itself, published by you), what changed
 // in 7 days — then the full prioritised list (GET /dashboard/actions) and each arm at a glance. GET /dashboard/today is filtered by role.
-import { useLoad, Loading, Icon, ago, fmtDate, fmtDateTime, Countdown, Pill } from '../ui.jsx';
+import { useLoad, Loading, Icon, ago, fmtDate, fmtDateTime, Countdown, Pill, SheetBlock } from '../ui.jsx';
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 
 function Arm({ n, name, href, link, children }) {
   return (
-    <section class="card">
-      <div class="card__head"><h2>{name}</h2><a href={href} class="btn btn--ghost btn--sm">{link} <Icon name="go" size={16} /></a></div>
+    <section class="card card--fig">
+      <div class="card__head"><h2>{n && <small>{n}</small>}{name}</h2><a href={href} class="btn btn--ghost btn--sm">{link} <Icon name="go" size={16} /></a></div>
       <div class="card__pad">{children}</div>
     </section>
   );
@@ -36,7 +36,8 @@ export default function Dashboard({ me }) {
 
   return (
     <div class="stack" style="gap:24px">
-      <div class="ph" style="margin:0"><div><h1>Today</h1><p>{greet()}, {first}. {needs.length ? `${needs.reduce((a, x) => a + x.n, 0)} item${needs.reduce((a, x) => a + x.n, 0) === 1 ? '' : 's'} in ${needs.length} place${needs.length === 1 ? '' : 's'} wait for you.` : waiting ? 'A few things wait for you below.' : 'Nothing is waiting for you right now.'} Everything else runs by itself.</p></div>
+      <div class="ph" style="margin:0"><div><p class="dx-key">Admin · overview</p><h1>Today</h1><p>{greet()}, {first}. {needs.length ? `${needs.reduce((a, x) => a + x.n, 0)} item${needs.reduce((a, x) => a + x.n, 0) === 1 ? '' : 's'} in ${needs.length} place${needs.length === 1 ? '' : 's'} wait for you.` : waiting ? 'A few things wait for you below.' : 'Nothing is waiting for you right now.'} Everything else runs by itself.</p>
+        <SheetBlock tag="Today" cells={[{ k: 'Date', v: fmtDate(new Date().toISOString()) }, { k: 'Waiting for you', v: today ? `${needs.reduce((a, x) => a + x.n, 0)} in ${needs.length} place${needs.length === 1 ? '' : 's'}` : '…' }]} /></div>
         {me.areas?.includes('automation') && <div class="ph__actions"><a href="#/monthly-update" class="btn btn--secondary" title="Updates every database for review; nothing is published by it">Update all databases <Icon name="go" size={16} /></a></div>}</div>
 
       {!today ? <div class="card"><Loading rows={4} /></div> : <div class="today">
@@ -73,7 +74,7 @@ export default function Dashboard({ me }) {
 
       <h2 style="font-size:17px; margin:0">At a glance</h2>
       <div class="grid grid--2">
-        {r && <Arm n="" name="Bias Registry reports" href="#/db/bias-registry/incoming" link="Incoming reports">
+        {r && <Arm n="Counts" name="Bias Registry reports" href="#/db/bias-registry/incoming" link="Incoming reports">
           <div class="stack">
             <Stats items={[[r.last7, 'reports in the last 7 days'], [r.in_progress, 'being worked on'], [r.held, 'on hold'], [r.want_help, 'asked for help']]} />
             <div>
@@ -84,16 +85,16 @@ export default function Dashboard({ me }) {
             </div>
           </div>
         </Arm>}
-        {x && <Arm n="" name="Research Lab" href="#/experiments" link="Studies">
+        {x && <Arm n="Counts" name="Research Lab" href="#/experiments" link="Studies">
           <Stats items={[[x.live, 'studies live'], [x.responses7, 'responses this week'], [x.review, 'in review'], [x.drafts, 'drafts'], ...(data.firewallOpen != null ? [[data.firewallOpen, 'on the independence register']] : [])]} />
         </Arm>}
-        {h && <Arm n="" name="Intelligence Hub" href="#/db/law-and-standards" link="Law & Standards">
+        {h && <Arm n="Counts" name="Intelligence Hub" href="#/db/law-and-standards" link="Law & Standards">
           <Stats items={[[h.published, 'records published'], [q.policy ?? 0, 'proposals to verify'], [h.no_summary, 'documents being processed'], [h.last_crawl ? ago(h.last_crawl) : '—', 'last crawl']]} />
         </Arm>}
-        {a && <Arm n="" name="Advisory" href="#/engagements" link="Engagements">
+        {a && <Arm n="Counts" name="Advisory" href="#/engagements" link="Engagements">
           <Stats items={[[a.pipeline, 'in the pipeline'], [a.active, 'in progress'], [a.due_soon, 'due in 14 days']]} />
         </Arm>}
-        {nl && <Arm n="" name="aipolicy Monthly" href="#/newsletter" link="Subscribers">
+        {nl && <Arm n="Counts" name="aipolicy Monthly" href="#/newsletter" link="Subscribers">
           <Stats items={[[nl.confirmed, 'confirmed subscribers'], [`+${nl.new30}`, 'new in 30 days'], [nl.pending, 'waiting to confirm']]} />
         </Arm>}
         {data.activity && <section class="card">

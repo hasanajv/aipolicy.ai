@@ -115,6 +115,13 @@ own page and "Start now"; with the switch on, its scheduled start is held like t
 Written by the last step into `mu_runs.report` (shown on the page; `GET …/runs/:id/report.xlsx` downloads it; for a
 run still in progress the download is a provisional report). Per dataset (the eleven, in the order of the arms):
 
+**Every target a run works is in the report (1 Dec 2026, release verification).** After the databases, the report lists
+every other run target of the Target Registry (`REGISTRY_REPORT_TARGETS` in `jobs/monthly-update-report.ts`, derived from
+`modules/targets/registry.ts`, never typed again): the observatories' trackers and the two Provision Matrix targets,
+each with the outcome of its own collector jobs of the run, its new candidates, its review queue and its published
+count. A collector job type that feeds several trackers is listed under each of them (the note says so); the totals
+count every job once. Before this change the report listed ten databases while the run worked twenty-five targets.
+
 | Figure | Read from |
 |---|---|
 | Sources tried / read / failed (with reasons) / still waiting | the steps' results (each collector job's outcome; the crawler's "page not readable" counts as failed; watched addresses that answered 404/410 or could not be judged) |

@@ -140,7 +140,7 @@ export default function HubDashboard({ app = false }) {
       <div class="hd-top">
         <p class="hd-status" role="status">
           <span class="hd-dot" aria-hidden="true" />
-          {d && <span>{fill(D.asOf, { date: day(d.generated_at) })}</span>}
+          {d?.data_as_of && <span>{fill(D.asOf, { date: day(d.data_as_of) })}</span>}
           <span>{D.cadence}</span>
           {x?.schedule?.next_run_at && <span>{fill(D.next, { date: day(x.schedule.next_run_at) })}</span>}
         </p>
@@ -291,7 +291,7 @@ export default function HubDashboard({ app = false }) {
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{brandify(fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) }))}</p>
+            <p class="hd-cite">{brandify(fill(D.citation, { date: d?.data_as_of ? day(d.data_as_of) : '', ...citationParts(d?.data_as_of, day) }))}</p>
           </div>
         </div>
       </section>

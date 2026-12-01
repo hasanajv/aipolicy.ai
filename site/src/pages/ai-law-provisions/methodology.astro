@@ -9,7 +9,10 @@ import MethodDetail from '../../components/provisions/MethodDetail.astro';
 import MethodFigures from '../../components/provisions/MethodFigures.jsx';
 import T from '../../content/law-provisions.json';
 import M from '../../content/law-provisions-method.json';
+import { shown } from '../../lib/features.js';
 const P = M.page;
+// a section with "liveWhen" (Changes over time: feature provisionHistory) is drawn only while its feature operates (content rule 1)
+const sections = M.sections.filter((s: any) => shown(s));
 const crumbs = [{ name: P.crumbs[0], href: '/databases/' }, { name: P.crumbs[1], href: '/ai-law-provisions/' }, { name: P.crumbs[2], href: P.path }];
 const pad = (n: number) => String(n).padStart(2, '0');
 // the rules the worked examples show, by their row in "Each figure and its rule" and the Compare list
@@ -25,7 +28,7 @@ const extra: Record<string, string[]> = { figures: [M.whenBuilt.scopeFilter], ve
   <div class="ds-wrap ds-wrap--r mxm-layout" data-no-justify>
     <nav class="mxm-toc" aria-label={P.tocLabel}>
       <p class="ds-key ds-key--ink">{P.tocLabel}</p>
-      <ol>{M.sections.map((s: any) => <li><a href={`#${s.id}`}><span>{pad(s.n)}</span>{s.title}</a></li>)}</ol>
+      <ol>{sections.map((s: any) => <li><a href={`#${s.id}`}><span>{pad(s.n)}</span>{s.title}</a></li>)}</ol>
       <a class="mxm-toc__back" href="/ai-law-provisions/">← {P.backLink}</a>
     </nav>
     <div class="mxm-main">
@@ -35,7 +38,7 @@ const extra: Record<string, string[]> = { figures: [M.whenBuilt.scopeFilter], ve
         <h2 class="ds-plain__h" id="mxm-words-h">{M.words.title}</h2>
         <dl>{M.words.items.map((w: any) => <div><dt>{w.term}</dt><dd>{w.text}</dd></div>)}</dl>
       </aside>
-      {M.sections.map((s: any) => (
+      {sections.map((s: any) => (
         <section class="mxm-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
           <div class="mxm-sec__h"><span class="mxm-sec__n" aria-hidden="true">{pad(s.n)}</span><h2 id={`${s.id}-h`}>{s.title}</h2></div>
           <div class="mxm-plain">

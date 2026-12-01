@@ -4,7 +4,7 @@
 // Rendered on the server only (no client directive in pages/index.astro): every section, the drawings included, is in
 // the HTML and complete without JavaScript. What moves is added by small scripts: components/ds/enhance.js (peel,
 // stepper, reveals, tap-to-define), components/ds/blueprint/client.js (the drawing's motion) and the film slot's
-// script in pages/index.astro. The one island on the page is "What is new" (components/home/HomeLive.jsx), which
+// script (components/Film.astro). The one island on the page is "What is new" (components/home/HomeLive.jsx), which
 // reads published data from the API in the browser.
 //
 // Sections: hero (name, one line, two buttons, film slot, compact Blueprint) · In plain words · Start here (six
@@ -33,55 +33,6 @@ const ARM_LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === '
 const open = (l) => l && l.href && !hiddenHref(l.href);
 const Arrow = () => <span class="ds-btn__arr" aria-hidden="true">→</span>;
 
-// The film's title card as a drawing: the poster until the film's own poster image is in public/video/.
-function PosterDrawing({ play }) {
-  return (
-    <svg viewBox="0 0 160 90" aria-hidden="true" focusable="false">
-      <rect width="160" height="90" fill="#161A22" />
-      <path d="M0 70h160M20 70V38h70v32M90 50h34v20M20 54h70M38 38v-10h34v10" fill="none" stroke="#F6F3EC" stroke-opacity=".5" stroke-width="1" />
-      <rect x="128" y="24" width="5" height="50" fill="#E8785A" opacity=".8" />
-      {play && <><circle cx="80" cy="45" r="17" fill="#B23B2E" /><path d="M75 37l14 8-14 8z" fill="#fff" /></>}
-    </svg>
-  );
-}
-
-/**
- * The film slot. `film`: { available, poster, short } decided at build time from the files in public/video/
- * (pages/index.astro). With the film: a button-like link that opens the player in a dialog; the video is not requested
- * before that (preload="none", sources set on open), it never plays by itself, and it starts with sound only because
- * the reader pressed Watch. Without JavaScript the link opens the film file. Without the film files nothing is
- * rendered (lead decision, 1 Dec 2026): no poster and no promise to watch.
- */
-function FilmSlot({ film }) {
-  const F = H.film, poster = film.poster ? <img src={F.files.poster} alt="" width="160" height="90" loading="lazy" decoding="async" /> : <PosterDrawing play />;
-  if (!film.available) return null;
-  return (
-    <>
-      <a class="hm-film" href={F.files.mp4} data-film-open aria-haspopup="dialog" aria-controls="hm-film">
-        <span class="hm-film__poster">{poster}{film.poster && <span class="hm-film__play" aria-hidden="true"></span>}</span>
-        <span class="hm-film__t"><b>{F.label}</b><small>{F.meta}</small></span>
-      </a>
-      <dialog class="hm-filmd" id="hm-film" aria-labelledby="hm-film-h">
-        <div class="hm-filmd__in">
-          <div class="hm-filmd__top"><h2 id="hm-film-h">{F.title}</h2><button class="hm-filmd__x" type="button" data-film-close aria-label={F.close}>×</button></div>
-          <video class="hm-filmd__v" controls playsinline preload="none" poster={film.poster ? F.files.poster : undefined} data-film
-            data-full={JSON.stringify({ mp4: F.files.mp4, webm: film.webm ? F.files.webm : null, vtt: film.captions ? F.files.captions : null })}
-            data-short={film.short ? JSON.stringify({ mp4: F.files.shortMp4, webm: null, vtt: film.shortCaptions ? F.files.shortCaptions : null }) : undefined}
-            data-captions-label={F.captionsLabel}>
-            <p>{F.fallback} <a href={F.files.mp4}>{F.open}</a></p>
-          </video>
-          {film.short && (
-            <div class="hm-filmd__cuts" role="group" aria-label={F.title}>
-              <button class="ds-tb" type="button" data-film-cut="full" aria-pressed="true">{F.full}</button>
-              <button class="ds-tb" type="button" data-film-cut="short" aria-pressed="false">{F.short}</button>
-            </div>
-          )}
-        </div>
-      </dialog>
-    </>
-  );
-}
-
 // The four small drawings of "Why aipolicy" (decorative; the heading and text carry the meaning).
 const GLYPH = {
   text: <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="6" y="5" width="34" height="38" fill="#FDFBF7" stroke="#161A22" stroke-width="1.4" /><path d="M11 13h24M11 19h24M11 31h18M11 37h12" stroke="#9AA0AC" /><rect x="10" y="22.5" width="26" height="5" fill="#F3C9BF" /><path d="M40 25h12" stroke="#161A22" /><circle cx="40" cy="25" r="2.6" fill="#B23B2E" /><circle cx="56" cy="25" r="4.5" fill="none" stroke="#B23B2E" stroke-width="1.6" /></svg>,
@@ -98,7 +49,7 @@ const PANELS = [
 ];
 const Live = ({ on }) => (on ? <> <StatusChip /></> : null);
 
-export default function HomePage({ film = { available: false }, live }) {
+export default function HomePage({ film, live }) {
   const doors = H.start.doors.filter(open);
   const level = (k) => B.levels.find((l) => l.k === k);
   return (
@@ -114,7 +65,8 @@ export default function HomePage({ film = { available: false }, live }) {
               {open(P.hero.primary) && <a class="ds-btn" href={P.hero.primary.href}>{P.hero.primary.label} <Arrow /></a>}
               {open(P.hero.secondary) && <a class="ds-btn ds-btn--ink" href={P.hero.secondary.href}>{P.hero.secondary.label} <Arrow /></a>}
             </div>
-            <FilmSlot film={film} />
+            {/* the film slot (components/Film.astro): nothing until the film files are in public/video/ */}
+            {film}
           </div>
           <figure class="hm-hero__fig" aria-label={H.hero.figure}>
             <Blueprint variant="compact" id="bp-hero" />

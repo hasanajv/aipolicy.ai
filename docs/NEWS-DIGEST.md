@@ -80,6 +80,24 @@ cd site && PUBLIC_NEWS_DIGEST_REVIEW_PREVIEW=1 NEWS_DIGEST_REVIEW_PREVIEW_FILE=/
 The news page then shows the day's selection before approval, labelled "Review preview — selected by the rules, not yet
 approved or published" (and the page is noindex). The public API never serves an unapproved day.
 
+## Design preview of the article pages (never production)
+
+Owner, 1 Dec 2026: "produce 5–6 news just for the sake of design; when the AI API is activated I will generate 5 a day."
+
+```
+cd site && PUBLIC_FEATURE_PROFILE=launch PUBLIC_NEWS_DESIGN_PREVIEW=1 npx astro build --outDir /scratch/news-design-preview
+node scripts/check-public-build.mjs /scratch/news-design-preview --design-preview
+```
+
+The news front page, section and region pages, the article pages and the Daily Briefing are then built with six sample
+articles (`site/src/content/news-design-preview.json`, read only by `site/src/lib/news-design-preview.js`): real stories of
+30 Nov – 1 Dec 2026, written from the publishers' own pages (robots.txt respected, quotations verbatim, no publisher
+image). Every sample carries the banner "Design preview — sample article written from the source for layout; aipolicy's own
+articles start when AI writing is switched on" (DRAFT wording) and is noindex. The samples are in no database and no API
+answer; a page uses them only where the API has no article, so real articles replace them. Without the flag the file is
+not read, and `check-public-build.mjs` fails any build that carries a sample or was made with the flag (unless it is
+declared with `--design-preview`).
+
 ## Real runs (scratch copies of the database, 1 Dec 2026)
 
 Crawl: 157 active news sources read (robots.txt honoured): 117 answered, 36 errors, 3 refused by robots.txt, 1 too large;

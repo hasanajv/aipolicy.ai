@@ -198,7 +198,7 @@ export function RecordSheet({ dataset, id, title, datasetName, sources = [], quo
           <footer class="rs-foot" aria-label={S.sheet.record} data-no-justify>
             {publishedAt && <span class="rs-foot__s" data-anchor="approval"><Stamp title={S.sheet.published} lines={[day(publishedAt)]} /></span>}
             <TitleBlock title={<Brand />} tag={S.sheet.record} cells={[id, version != null ? fillIn(S.sheet.version, { n: version }) : '—', name, changed ? fillIn(S.sheet.changed, { date: day(changed) }) : '—']} />
-            {(ke?.verification?.last_verified_at ?? lastChecked) && <span class="rs-foot__s" data-anchor="checks"><Stamp tone="teal" title={S.sheet.lastChecked} lines={[day(ke?.verification?.last_verified_at ?? lastChecked)]} /></span>}
+            {(ke?.verification?.last_verified_at ?? lastChecked) && <span class="rs-foot__s" data-anchor="checks"><Stamp tone="teal" title={ke?.verification?.last_verified_at && ke.verification.last_verified_basis === 'sources_last_read' ? S.sheet.sourcesLastRead ?? 'Sources last read' : S.sheet.lastChecked} lines={[day(ke?.verification?.last_verified_at ?? lastChecked)]} /></span>}
           </footer>
         </div>
         <div class="rs-col rs-col--r" data-no-justify>{col('r')}</div>

@@ -1,0 +1,22 @@
+/* The film slot (components/Film.astro, components/FilmSlot.jsx): the "Watch: aipolicy in 2 minutes" button and its
+   player dialog. Used on Home, About and Press. Tokens: styles/ds.css. */
+.hm-film { display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--rule-2); border-radius: 4px; padding: 8px 18px 8px 8px; text-align: left; color: var(--ink); text-decoration: none; transition: border-color var(--t-fast), transform var(--t-fast); max-width: 100%; }
+a.hm-film:hover { border-color: var(--ink); transform: translateY(-1px); color: var(--ink); }
+.hm-film__poster { position: relative; width: 112px; flex: none; border-radius: 2px; overflow: hidden; display: block; background: var(--ink); }
+.hm-film__poster svg, .hm-film__poster img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hm-film__play { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--red); }
+.hm-film__play::after { content: ""; position: absolute; left: 13px; top: 9px; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.hm-film__t b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.hm-film__t small { font-size: 13px; color: var(--muted); }
+.hm-filmd { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; }
+.hm-filmd::backdrop { background: rgba(22,26,34,.78); }
+.hm-filmd__in { background: var(--paper); border: 1.5px solid var(--ink); padding: 16px; }
+.hm-filmd__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.hm-filmd__top h2 { font-size: 20px; margin: 0; }
+.hm-filmd__x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-2); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); flex: none; }
+.hm-filmd__x:hover { border-color: var(--ink); }
+.hm-filmd__v { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink); }
+.hm-filmd__cuts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+@media (max-width: 760px) { .hm-film { display: flex; } .hm-film__poster { width: 88px; } .hm-filmd__in { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .hm-film { transition: none; } a.hm-film:hover { transform: none; } }

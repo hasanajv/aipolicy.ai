@@ -5,15 +5,16 @@
 // blocks (content/methodology/_shared.json) follow its own text, so no rule is typed twice.
 //   <MethodologyBlock block="enforcement" />        put it under the page's existing method text; add <DsRuntime /> once
 // The page's glossary words (content/plain-words.json `terms`, by `words`) are tap-to-define on their first use.
-// Editorial notes of the content files ("Existing text this block builds on") are not shown.
+// Editorial parts of the content files are not shown: "Existing text this block builds on", each detail's `source`
+// (the file it was written from) and DRAFT markers inside a text.
 // Wording: DRAFT (docs/WORDING-PACK-METHODOLOGY.md); labels: content/methodology-ui.json (DRAFT).
 import { methodology } from './pages.js';
 import SH from '../../../content/methodology/_shared.json';
 import U from '../../../content/methodology-ui.json';
 import P from '../../../content/plain-words.json';
 import { Defined } from '../Term.jsx';
-import { TitleBlock } from '../TitleBlock.jsx';
-import { Brand } from '../../Brand.jsx';
+import { BrandBlock } from '../../ds-pages/BrandBlock.jsx';   // the wordmark is built inside a .jsx component: an element passed as a prop from .astro does not arrive
+import { shown as live } from '../../../lib/features.js';
 import '../../../styles/ds.css';
 import '../../../styles/ds-method.css';
 
@@ -25,10 +26,18 @@ const terms = P.pages[words ?? key]?.terms ?? [], used = new Set();
 const shown = (d: any) => !/^Existing (approved or draft )?text/i.test(d.h ?? '');
 const clean = (h: string) => String(h).replace(/^\d+\.\s*/, '');
 // Editorial status notes inside a text ("(labels are DRAFT wording)") are for the owner, like `_status`: not shown.
+// Values of the record vocabularies and rules quoted from the code are data, not text about the site: a cell that is
+// one code ("planned", "stated_planned") and a database constraint or code quoted verbatim are marked data-record-field,
+// which scripts/check-public-build.mjs leaves out of the status-word check.
+const code = (c: any) => /^[a-z][a-z0-9_]*$/.test(String(c ?? ''));
+const rule = (x: any) => /^[a-z][a-z0-9_]*: (CHECK|UNIQUE|FOREIGN KEY|EXCLUDE)\b/.test(String(x ?? ''));
 const tidy = (t: any) => String(t ?? '').replace(/\s*\((?:[^()]*\W)?DRAFT\b[^()]*\)/g, '');
+// A plain paragraph is a string, or { text, liveWhen } for a sentence about a feature that is switched off
+// (content/features.json): it is shown once that feature operates (lib/features.js `shown`), never dropped from the file.
+const paras = (list: any[]) => (list ?? []).filter(live).map((p) => (typeof p === 'string' ? p : p.text));
 const secs = (M?.sections ?? []).map((s: any, i: number) => {
   const shared = (s.shared ?? []).map((k: string) => SH.blocks[k]).filter(Boolean);
-  const details = [...(s.details ?? []), ...shared.flatMap((b: any) => b.details ?? [])].filter(shown);
+  const details = [...(s.details ?? []), ...shared.flatMap((b: any) => b.details ?? [])].filter(shown).filter(live);
   return { ...s, n: i + 1, title: clean(s.h), shared, details };
 });
 ---
@@ -41,7 +50,7 @@ const secs = (M?.sections ?? []).map((s: any, i: number) => {
         <p class="mt-lede">{M.lede}</p>
         <p class="mt-more"><a href="/how-we-verify/">{U.verify} →</a></p>
       </div>
-      <TitleBlock title={<Brand />} tag={U.sheet} cells={[M.name, U.kind[M.kind] ?? M.kind, `${secs.length} ${U.sections.toLowerCase()}`, U.plainFirst]} />
+      <BrandBlock tag={U.sheet} cells={[M.name, U.kind[M.kind] ?? M.kind, `${secs.length} ${U.sections.toLowerCase()}`, U.plainFirst]} />
     </header>
     <nav class="mt-toc" aria-label={U.toc}>
       <ol>{secs.map((s) => <li><a href={`#m-${s.id}`}><span class="mt-toc__n" aria-hidden="true">{String(s.n).padStart(2, '0')}</span>{s.title}</a></li>)}</ol>
@@ -51,11 +60,11 @@ const secs = (M?.sections ?? []).map((s: any, i: number) => {
         <section class="mt-sec" id={`m-${s.id}`} aria-labelledby={`m-${s.id}-h`}>
           <Sub class="mt-sec__h" id={`m-${s.id}-h`}><span class="ds-num" aria-hidden="true">{s.n}</span><span>{s.title}</span></Sub>
           <div class="mt-sec__b">
-            {s.plain.map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
+            {paras(s.plain).map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
             {s.shared.map((b: any) => (
               <div class="mt-shared">
                 <p class="mt-shared__h">{tidy(b.h)}</p>
-                {b.plain.map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
+                {paras(b.plain).map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
               </div>))}
             {s.details.length > 0 && (
               <div class="mt-details">
@@ -65,11 +74,10 @@ const secs = (M?.sections ?? []).map((s: any, i: number) => {
                     <summary><span>{tidy(d.h)}</span></summary>
                     <div class="mt-d__b">
                       {d.text && <p>{tidy(d.text)}</p>}
-                      {d.list && <ul>{d.list.map((x: string) => <li>{tidy(x)}</li>)}</ul>}
+                      {d.list && <ul>{paras(d.list).map((x: string) => (rule(x) ? <li><code data-record-field="rule">{x}</code></li> : <li>{tidy(x)}</li>))}</ul>}
                       {d.table && <div class="ds-scroll" tabindex="0" role="region" aria-label={tidy(d.h)}><table class="ds-table"><thead><tr>{d.table.head.map((h: string) => <th scope="col">{tidy(h)}</th>)}</tr></thead>
-                        <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c) => <td>{tidy(c)}</td>)}</tr>)}</tbody></table></div>}
-                      {d.code && <pre class="mt-code" tabindex="0"><code>{d.code}</code></pre>}
-                      {d.source && <p class="mt-src"><span>{U.from}: </span>{tidy(d.source)}</p>}
+                        <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c) => (code(c) ? <td><code data-record-field="code">{c}</code></td> : <td>{tidy(c)}</td>))}</tr>)}</tbody></table></div>}
+                      {d.code && <pre class="mt-code" tabindex="0"><code data-record-field="rule">{d.code}</code></pre>}
                     </div>
                   </details>))}
               </div>)}

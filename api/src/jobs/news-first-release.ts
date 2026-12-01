@@ -38,7 +38,7 @@ export async function newsFirstReleaseOpen(db: Pick<Db, 'query'>) {
 export async function newsFirstRelease(db: Db, o: { day?: string | null; confirm: boolean; http?: HttpClient }) {
   const day = o.day ?? (await db.query<{ d: string | null }>(`SELECT max(day)::text AS d FROM news_digests`)).rows[0]?.d;
   if (!day) return { refused: 'No digest has been built yet.' };
-  if (!(await newsFirstReleaseOpen(db))) return { day, refused: 'The first release of the news digest is closed: every day is approved by the owner (AI Policy News → Daily runs).' };
+  if (!(await newsFirstReleaseOpen(db))) return { day, refused: 'The first release of the news digest is closed: every day is approved by the owner (aipolicy News → Daily runs).' };
   const d = (await db.query<{ status: string; built_at: string }>(`SELECT status, built_at FROM news_digests WHERE day = $1`, [day])).rows[0];
   if (!d) return { day, refused: 'No digest for this day.' };
   const items = (await db.query<{ id: string; rank: number; headline: string; url: string; source_id: string | null; source_name: string; published_at: string | null; status: string }>(

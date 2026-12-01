@@ -4,11 +4,12 @@
 import NewsLayout from '../../layouts/NewsLayout.astro';
 import NewsArticle from '../../components/news/NewsArticle.jsx';
 import U from '../../content/news/ui.json';
-import { buildFetch, pictureSources } from '../../lib/news.js';
+import { pictureSources } from '../../lib/news.js';
+import { newsFetch } from '../../lib/news-design-preview.js';   // samples only in a design-preview build (never production)
 import { newsPublisher, ldJson } from '../../lib/seo/schema.js';
 
 export async function getStaticPaths() {
-  const all = await buildFetch('/v1/news/all');
+  const all = await newsFetch('/v1/news/all');
   return (all?.items ?? []).filter((a) => /^[a-z0-9-]+$/.test(a.slug)).map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
 const { a } = Astro.props;
@@ -17,7 +18,7 @@ const site = (Astro.site ?? Astro.url).origin;
 const largest = a.image ? pictureSources(a.image, '').largest : null;
 const absImage = largest ? (/^https?:/.test(largest) ? largest : `${api || site}${largest}`) : undefined;
 const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-const ld = {
+const ld = a.designPreview ? null : {
   '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.headline.slice(0, 110), description: a.subtitle ?? undefined,
   datePublished: a.publishedAt, dateModified: a.updatedAt ?? a.publishedAt, mainEntityOfPage: url, url,
   articleSection: a.category?.name, keywords: (a.tags ?? []).map((t) => t.name).join(', ') || undefined, wordCount: a.words ?? undefined,
@@ -25,17 +26,17 @@ const ld = {
   author: { '@type': 'Organization', name: U.name, url: `${site}/news/` },
   publisher: newsPublisher(),   // sized logo (WP-4); the author stays the publication (no invented people)
   isBasedOn: a.sources.map((s) => s.url), contentLocation: a.countries.map((c) => ({ '@type': 'Place', name: c.name })),
-};
+};   // a design-preview sample carries no NewsArticle data and is noindex
 import CorrectionRoute from '../../components/CorrectionRoute.astro';   // correction route of a record page (owner approval of 24 Nov 2026, A4.1)
 ---
-<NewsLayout title={`${a.headline} — ${U.name}`} description={a.subtitle ?? undefined} ogType="article" image={absImage} active={a.category?.slug} twitterTitle={a.headline} lastmod={a.updatedAt ?? a.publishedAt}
+<NewsLayout title={`${a.headline} — ${U.name}`} description={a.subtitle ?? undefined} ogType="article" image={absImage} active={a.category?.slug} twitterTitle={a.headline} lastmod={a.updatedAt ?? a.publishedAt} noindex={!!a.designPreview}
   breadcrumbs={[{ name: U.name, href: '/news/' }, ...(a.category ? [{ name: a.category.name, href: `/news/section/${a.category.slug}/` }] : []), { name: a.headline }]}>
   <Fragment slot="head">
     <meta property="article:published_time" content={a.publishedAt} />
     {a.updatedAt && <meta property="article:modified_time" content={a.updatedAt} />}
     {a.category && <meta property="article:section" content={a.category.name} />}
     {(a.tags ?? []).map((t) => <meta property="article:tag" content={t.name} />)}
-    <script type="application/ld+json" set:html={ldJson(ld)} />
+    {ld && <script type="application/ld+json" set:html={ldJson(ld)} />}
   </Fragment>
   <div class="np-wrap np-wrap--article">
     <NewsArticle client:idle initial={a} />

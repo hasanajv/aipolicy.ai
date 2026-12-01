@@ -34,7 +34,10 @@ afterAll(async () => {
     for (const o of all) if (o.name) await admin.query(`DROP DATABASE IF EXISTS "${o.name}"`).catch(() => {});
     await admin.close();
   }
-});
+  // 180 s, not the default 30 s: a file with many contexts (incidents, api, seo-eligibility: 30–60 databases) drops them
+  // one by one, and on a busy machine that took longer than the default hook time-out — the file was then reported as
+  // failed although every test had passed (release verification, 1 Dec 2026).
+}, 180_000);
 
 /** A fresh, migrated database for one test context. `pg` keeps the query/exec shape tests use for direct reads. */
 async function freshDb(): Promise<{ db: Db; pg: Pick<Db, 'query' | 'exec'> }> {
@@ -172,4 +175,14 @@ export async function reader(ctx: { callAnon: (m: string, p: string, b?: unknown
   const id = (await findReader(ctx, `Bearer ${session}`))!.id;
   if (subscribe) await entitle(ctx.db, id);
   return { id, token: session, auth: { authorization: `Bearer ${session}` } };
+}
+
+/**
+ * A reviewer codes every report that has no saved coding yet (what PUT /admin/api/reports/:id/coding records). Since
+ * migration 371 the public Bias Registry statistics count only reports a reviewer has coded (view registry_public_reports).
+ */
+export async function codeReports(db: Pick<Db, 'query'>, o: { verification?: 'unverified' | 'plausible' | 'corroborated' | 'verified' | 'not_credible'; by?: string; where?: string } = {}) {
+  await db.query(`INSERT INTO report_coding (report_id, verification, updated_by, coded_at, coded_by) SELECT r.id, $1, $2, now(), $2 FROM reports r WHERE ${o.where ?? 'true'}
+    ON CONFLICT (report_id) DO UPDATE SET verification = EXCLUDED.verification, updated_by = EXCLUDED.updated_by, updated_at = now(),
+      coded_at = coalesce(report_coding.coded_at, now()), coded_by = coalesce(report_coding.coded_by, EXCLUDED.coded_by)`, [o.verification ?? 'unverified', o.by ?? 'Test Reviewer']);
 }

@@ -94,7 +94,9 @@ export function seedRegistry(reports, { team, uuid, refCode, day, daysAgo, rnd }
       coding: { verification: status === 'published' ? 'verified' : status === 'verifying' ? 'corroborated' : status === 'in_review' ? 'plausible' : status === 'rejected' ? 'not_credible' : 'unverified',
         aiRole: status === 'published' ? 'confirmed' : 'unknown', frameworks: status === 'published' ? ['eu_ai_act', 'gdpr_art22'] : [], tags: status === 'published' ? ['credit scoring'] : [],
         duplicateOf: null, summary: status === 'published' ? 'Sample text. Automated loan refusal with no reasons; lender confirmed scoring; two similar reports.' : '', updatedBy: status === 'published' ? 'Demo analyst A' : null,
-        updatedAt: status === 'published' ? daysAgo(2).toISOString() : null },
+        updatedAt: status === 'published' ? daysAgo(2).toISOString() : null,
+        // sample: a report that reached a reviewer's status was coded by that reviewer; one still "received" or "held" was not
+        codedAt: ['published', 'verifying', 'in_review', 'rejected'].includes(status) ? daysAgo(Math.max(0, ago - 1), 12).toISOString() : null },
       meta: { channel: i % 3 ? 'web' : 'app', minutes: 3 + (i % 5) },
       events: [
         { actor: 'system', action: 'received', from_status: null, to_status: 'received', rationale: null, occurred_at: daysAgo(ago, 9).toISOString() },
@@ -121,6 +123,11 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
     review: (r) => ['screening', 'triage', 'in_review', 'verifying'].includes(r.status), approved: (r) => r.status === 'published', declined: (r) => ['held', 'merged', 'rejected'].includes(r.status),
   };
   const verif = (r) => r.coding.verification;
+  // The rule of the server's view registry_public_reports (migration 371; owner decision of 1 Dec 2026): a report is in the
+  // public statistics only when its author agreed, it is not declined or merged, A REVIEWER HAS SAVED A CODING for it
+  // (codedAt), and that coding is not "Not credible". A reviewer's "Unverified" counts; the default "unverified" of a
+  // report nobody coded does not.
+  const inPublicStatistics = (r) => r.consents.publish && !['rejected', 'merged'].includes(r.status) && !!r.coding.codedAt && verif(r) !== 'not_credible';
   const filter = (list) => {
     list = list.filter(VIEWS[q.view] ?? open);
     if (q.status) list = list.filter((r) => r.status === q.status);
@@ -162,15 +169,16 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
   }
   if (p === '/reports/public-preview') {
     const K = 3, MIN = 50, hide = (n) => (n < K ? null : n);
-    const elig = reports.filter((r) => r.consents.publish && !['rejected', 'merged'].includes(r.status) && verif(r) !== 'not_credible');
+    const elig = reports.filter(inPublicStatistics);
     const cells = (id) => (byId[id].options ?? []).filter((o) => !['pnts', 'other'].includes(o.code)).map((o) => ({ code: o.code, label: o.label, n: hide(elig.filter((r) => [].concat(r.answers[id] ?? []).includes(o.code)).length) })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
     const regions = count(elig.map((r) => byId.country.options.find((o) => o.code === r.answers.country)?.region).filter(Boolean)).map((x) => ({ label: x.k, n: hide(x.n) }));
     const months = Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - (11 - i)); const m = d.toISOString().slice(0, 7); return { month: m, n: hide(elig.filter((r) => r.submitted_on.startsWith(m)).length) }; });
     return ok({ live: false, threshold: MIN, cellMin: K, asOf: new Date().toISOString().slice(0, 10), total: elig.length, reportsTotal: reports.length, reportsConsented: reports.filter((r) => r.consents.publish).length,
+      inPublicStatistics: elig.length, receivedNotYetCoded: reports.filter((r) => r.consents.publish && !['rejected', 'merged'].includes(r.status) && !r.coding.codedAt).length,
       breakdowns: { sector: cells('sector'), decision_outcome: cells('decision_outcome'), bias_basis: cells('bias_basis'), harm_types: cells('harm_types'), system_type: cells('system_type'), severity: cells('severity') }, regions, monthly: months, rights: {} });
   }
   if (p === '/reports/pulse') {
-    const elig = reports.filter((r) => r.consents.publish && !['rejected', 'merged'].includes(r.status) && verif(r) !== 'not_credible');
+    const elig = reports.filter(inPublicStatistics);
     const pct = (n, d) => Math.round((n / d) * 100);
     const top = count(elig.map((r) => r.answers.sector)).slice(0, 3).map((x) => ({ label: labelOf('sector', x.k), pct: pct(x.n, elig.length) }));
     const g = count(elig.flatMap((r) => r.answers.bias_basis).filter((c) => c !== 'dk'))[0];
@@ -215,6 +223,7 @@ export function demoRegistry({ method, p, seg, q, body, ok, bad, log, reports, t
     if (!VERIFICATION.includes(body.verification)) return bad(400, 'invalid');
     const before = r.coding.verification;
     Object.assign(r.coding, { verification: body.verification, aiRole: body.aiRole, frameworks: body.frameworks, tags: body.tags.map((t) => t.toLowerCase()), summary: body.summary, updatedBy: me.name, updatedAt: now() });
+    r.coding.codedAt ??= now();   // the first coding a reviewer saves (the duplicate action below does not set it)
     r.events.push({ actor: me.name, action: 'coded', rationale: before !== body.verification ? `verification: ${before} → ${body.verification}` : 'coding updated', occurred_at: now() });
     log('updated the coding of a report', r.ref); return ok({ ok: true });
   }

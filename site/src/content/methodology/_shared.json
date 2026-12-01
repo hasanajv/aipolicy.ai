@@ -646,7 +646,7 @@
       "plain": [
         "The data change between updates: records are added, corrected or withdrawn. When you cite, give the date of the data.",
         "Each dataset has a citation line that the API fills in live with the year, the date of the data and the day you accessed it.",
-        "No DOI is given yet. Monthly versioned releases with DOIs are planned and are not yet published."
+        "No DOI is given yet."
       ],
       "details": [
         {

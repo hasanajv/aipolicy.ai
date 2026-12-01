@@ -1,15 +1,15 @@
 {
   "_status": "DRAFT (aipolicy 2.0 Phase 6, 1 Dec 2026) — not approved. Every string below is new wording for the /pricing/ page, listed old → new in docs/WORDING-PACK-COMMERCE.md §E, and reuses the backend's draft lines (§C, §D) where one exists. No price, plan name or plan content is written here: they come only from GET /v1/commerce/products (the owner sets and publishes them in Commerce → Catalogue). The page is built but not listed: it stays out of the menu, the sitemap and search engines (noindex) until content/arms/five-arms.json pricing.listed is true (owner decision). Ask aipolicy keeps \"in build\" (CLAUDE.md rule 4); Intelligence Hub real-time alerts are not part of any plan and are not mentioned.",
   "pageTitle": "Pricing — aipolicy",
-  "metaDescription": "Plans and licences for aipolicy: individual plans, institutional licences, data licences and API access. Prices are shown here once they are published.",
+  "metaDescription": "Plans and licences for aipolicy: individual plans, institutional licences, data licences and API access, with what each plan includes and what it costs.",
   "eyebrow": "Pricing",
   "title": "Plans and licences",
-  "lede": "Paid plans for individual readers, licences for institutions and API access. What each plan includes and what it costs is shown here once it is published.",
+  "lede": "Paid plans for individual readers, licences for institutions and API access: what each plan includes and what it costs.",
   "loading": "Loading the plans…",
-  "notOpen": "Subscriptions are not open yet. Plans and prices have not been published.",
+  "notOpen": "No plan is on sale at the moment. Please come back later, or contact us about a licence.",
   "unavailable": "The plans could not be loaded. Check your connection and try again.",
   "retry": "Try again",
-  "paymentsNotSetUp": "Payments are not set up yet. Plans cannot be bought online for now.",
+  "paymentsNotSetUp": "Online payment is not available at the moment. Please try again later, or contact us.",
   "checkoutCancelled": "Checkout was cancelled. Nothing was charged.",
   "pricesNote": "Prices in US dollars.",
   "includes": "Includes",
@@ -30,14 +30,14 @@
   "signInHref": "/auth/?next=%2Fpricing%2F",
   "contact": "Contact us",
   "contactHref": "/contact/",
-  "notOnline": "Not available online yet",
+  "notOnline": "Not sold online: contact us",
   "alreadySubscribed": "You already have this plan.",
   "toAccount": "Go to your account",
   "checkoutFailed": "The payment page could not be opened. Please try again later.",
   "ask": {
     "kicker": "Ask aipolicy",
-    "badge": "In build",
-    "text": "Ask aipolicy is available to paying subscribers. It is in build."
+    "badge": "",
+    "text": "Ask aipolicy, the research assistant, is available to paying subscribers. It answers from the published records, with a source for every statement."
   },
   "institutions": {
     "title": "Institutions and data licences",
@@ -50,5 +50,6 @@
     "Payments are handled by Stripe; aipolicy never sees your card details.",
     "The aipolicy monthly newsletter stays free.",
     "Prices in US dollars."
-  ]
+  ],
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

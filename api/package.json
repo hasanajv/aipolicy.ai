@@ -80,6 +80,11 @@
     "analysis:refresh": "tsx src/jobs/analysis-refresh.ts",
     "provisions:import": "tsx src/jobs/law-provisions-import.ts",
     "provisions:approve-first-release": "tsx src/jobs/law-provisions-approve-first-release.ts",
+    "provisions:backfill-versions": "tsx src/jobs/law-text-versions-backfill.ts",
+    "provisions:import-text-version": "tsx src/jobs/law-text-version-import.ts",
+    "provisions:history-site-switch": "tsx src/jobs/law-text-version-import.ts --site-switch",
+    "state-duties:seed-places": "tsx src/jobs/state-duties-seed.ts",
+    "state-duties:site-switch": "tsx src/jobs/state-duties-release.ts",
     "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts",
     "data:release": "tsx src/jobs/data-release.ts",
     "news:first-release": "tsx src/jobs/news-first-release.ts"

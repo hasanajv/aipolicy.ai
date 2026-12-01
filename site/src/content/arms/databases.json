@@ -100,7 +100,7 @@
     "_note": "\"What reports show\": the Bias Registry's public summaries template (owner, 24 Nov 2026, finishing package item 2). Filled only from GET /v1/registry/stats (aggregate only, small counts withheld, never a report); the downloads appear only once the statistics are published. Verbatim reuse: lede (registry-stats.json lede), rule (hub/intelligence.json method note, without its \"Bias Registry:\" prefix), method (registry-pulse.json method), use title (\"Use the data\"), format labels (account/ui.json download.formats, incident-map.json dash.use.csv), table labels (the API's aggregate tables). New: title, empty, useNote, licence (the dataset's licence scope, migration 230).",
     "title": "What reports show",
     "lede": "Totals and trends from reports whose authors agreed to an anonymised summary. Individual reports are never shown.",
-    "empty": "No aggregate statistics are published yet.",
+    "empty": "No aggregate statistics are published at the moment.",
     "rule": "Reports are never published individually; counts appear only in aggregate, once enough reports allow it, and small counts are withheld.",
     "method": "Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.",
     "use": {
@@ -329,7 +329,15 @@
         "name": "AI Law Provision Matrix",
         "n": null,
         "page": "/ai-law-provisions/",
-        "method": "/ai-law-provisions/#method"
+        "method": "/ai-law-provisions/#method",
+        "parts": [
+          {
+            "label": "Deadlines for governments",
+            "href": "/ai-law-provisions/state-duties/",
+            "liveWhen": "stateDuties",
+            "_note": "DRAFT (docs/WORDING-PACK-PROVISIONS.md, \"Duties on the state\"): a part of the matrix (lead decision D4), shown next to it only while it operates."
+          }
+        ]
       }
     },
     "labels": {
@@ -341,7 +349,7 @@
       "lastUpdate": "Date of the data",
       "nextUpdate": "next update {date}",
       "notDated": "not dated yet",
-      "withheld": "Not published yet: statistics appear once {k} reports may be published.",
+      "withheld": "Statistics appear once {k} reports may be published.",
       "licence": "Open licence:",
       "licenceAggregates": "aggregate statistics only",
       "browse": "Browse records",
@@ -392,5 +400,6 @@
       "liveWhen": "ask"
     },
     "_groups_note": "DRAFT (IA review change 1, 1 Dec 2026; docs/architecture/IA-REVIEW-2026-12-01.md §2.2, §4.3): four subject groups replace the \"AI Bias\" and \"Intelligence Hub\" groupings. Group titles and notes are DRAFT, listed in docs/WORDING-PACK-DATABASES.md (\"Subject groups\"). The Bias Registry is shown only once its intake operates (content/features.json biasReporting). The AI Law Provision Matrix is listed under Laws and rules. Databases the API lists that no group names (the AI Governance Implementation Database, which the review moves to Research & Analysis as indicators) appear under otherTitle."
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old \u2192 new in the pack. Not approved yet."
 }

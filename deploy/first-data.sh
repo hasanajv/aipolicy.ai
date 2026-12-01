@@ -55,4 +55,4 @@ echo "  Incident Map: admin panel → Bias Reports → Incident Map. Every case 
 echo "  Observatories: the published records are on the website; the held ones are in the admin panel → Review (Records held by a source check)."
 echo "  Studies: admin panel → Research → Experiments. Both are drafts: they need your texts confirmed, a review and a launch."
 echo "  Data release: admin panel → Law & Standards → Provision Matrix (cells left in review), → Verification queue (the two candidate records),"
-echo "    each observatory's Approvals tab (tracker items left in review), AI Policy News → Daily runs (today's five wait for your one-click approval)."
+echo "    each observatory's Approvals tab (tracker items left in review), aipolicy News → Daily runs (today's five wait for your one-click approval)."

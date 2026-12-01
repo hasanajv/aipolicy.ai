@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "search",
   "kind": "tool",
   "name": "Search",
@@ -14,7 +15,8 @@
       "plain": [
         "Search looks through one index of the platform's public content: database records, institutions, country profiles and more.",
         "It matches words and the beginnings of words. It is not a question-answering tool and it uses no AI.",
-        "It never searches confidential content. Reports sent to the Bias Registry are never in the index."
+        "It never searches confidential content.",
+        { "text": "Reports sent to the Bias Registry are never in the index.", "liveWhen": "biasReporting" }
       ],
       "details": [
         {
@@ -89,7 +91,14 @@
         },
         {
           "h": "Never in the index",
-          "text": "Bias Registry reports; internal notes of any dataset; unpublished, held or rejected cases; hidden or withdrawn register entries; unsent editions; non-public research.",
+          "list": [
+            { "text": "Bias Registry reports", "liveWhen": "biasReporting" },
+            "Internal notes of any dataset",
+            "Unpublished, held or rejected cases",
+            "Hidden or withdrawn register entries",
+            "Unsent editions",
+            "Non-public research"
+          ],
           "source": "docs/SEARCH.md"
         }
       ]
@@ -153,8 +162,8 @@
       "details": [
         {
           "h": "Tests",
-          "text": "api/test/search-index.test.ts, api/test/global-search.test.ts.",
-          "source": "docs/SEARCH.md"
+          "text": "Two automated tests check the search index and the global search.",
+          "source": "docs/SEARCH.md; api/test/search-index.test.ts; api/test/global-search.test.ts"
         }
       ]
     },
@@ -217,7 +226,8 @@
       "details": [
         {
           "h": "Source",
-          "text": "docs/SEARCH.md §9.1, §9.3. Semantic re-ranking exists only behind an administrator switch that is off."
+          "text": "aipolicy's technical search documentation, sections 9.1 and 9.3. Semantic re-ranking exists only behind an administrator switch that is off.",
+          "source": "docs/SEARCH.md §9.1, §9.3"
         }
       ]
     },

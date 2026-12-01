@@ -49,6 +49,13 @@ async function listed(db: Db) {
 const facts = (db: Db, row: DatasetRow) => liveFacts(db, row, { registryPublicMin: Number.MAX_SAFE_INTEGER, registryCellMin: Number.MAX_SAFE_INTEGER });
 
 /** Per database: what it holds, the filters it can take, its missing data, its limits and method notes. */
+/**
+ * Address of a dataset's data dictionary: <dataset API>/dictionary.json (routes/dictionary.ts DICTIONARY_DATASETS). The
+ * Bias Registry's catalogue address is its statistics endpoint (/v1/registry/stats); its dictionary is served one
+ * level up, at /v1/registry/dictionary.json.
+ */
+const dictionaryUrl = (apiUrl: string | null | undefined) => (apiUrl ? `${apiUrl.replace(/^\/v1\/registry\/stats$/, '/v1/registry')}/dictionary.json` : null);
+
 export async function catalogue(db: Db, o: { dictionaries: string[]; registryCellMin: number }) {
   const at = new Date().toISOString();
   const out = [];
@@ -69,7 +76,7 @@ export async function catalogue(db: Db, o: { dictionaries: string[]; registryCel
     const f = await facts(db, row);
     out.push({
       id: d.id, number: d.number, name: d.name, short_name: d.short_name, record_unit: d.record_unit, page_url: d.page_url, methodology_url: d.methodology_url,
-      api_url: row.api_url, dictionary_url: o.dictionaries.includes(d.id) && row.api_url ? `${row.api_url}/dictionary.json` : null,
+      api_url: row.api_url, dictionary_url: o.dictionaries.includes(d.id) ? dictionaryUrl(row.api_url) : null,
       description: row.description, coverage: row.coverage, limitations: (row.limitations ?? []).map((t) => t.replace('{k}', String(o.registryCellMin))),
       licence: licenceOf(row), citation: citationOf(row.citation, f),
       can: { list_records: !!a, jurisdiction: !!a, year: !!a, sector: !!a?.sectorExpr, words: !!a },
@@ -166,7 +173,7 @@ export async function results(db: Db, q: Query, o: ResultOptions) {
   for (const { d, row } of chosen) {
     const a = await publicAdapterOf(db, d.id);   // the completeness rule: no hidden sector or year field
     const base = { dataset: d.id, name: d.name, short_name: d.short_name, record_unit: d.record_unit, page_url: d.page_url, methodology_url: d.methodology_url,
-      licence: licenceOf(row), dictionary_url: row.api_url ? `${row.api_url}/dictionary.json` : null };
+      licence: licenceOf(row), dictionary_url: dictionaryUrl(row.api_url) };
     if (!a) {
       blocks.push({ ...base, applicable: false, limits: [row.aggregate_only ? 'aggregate_only' : 'not_record_based'] as Limit[], published: null, records: [], by_jurisdiction: null, by_year: null, provenance: null });
       continue;

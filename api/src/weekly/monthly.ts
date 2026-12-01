@@ -157,7 +157,7 @@ export async function templateEdition(db: Db, editionId: string): Promise<{ cont
   const total = datasets.reduce((a, d) => a + d.items.length, 0);
   const content: Edition = {
     headline: `What was published: ${label}`,
-    intro: `This edition lists what aipolicy published from ${fmtDay(start)} to ${fmtDay(end)}: new and updated records in each database, corrections, coverage figures, and the AI Policy News articles of the period. Every item links to its record or article.`,
+    intro: `This edition lists what aipolicy published from ${fmtDay(start)} to ${fmtDay(end)}: new and updated records in each database, corrections, coverage figures, and the aipolicy News articles of the period. Every item links to its record or article.`,
     editorial_note: '',
     key_developments: [],
     at_a_glance: glance.slice(0, 8),

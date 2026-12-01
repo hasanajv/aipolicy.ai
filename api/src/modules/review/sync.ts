@@ -149,7 +149,7 @@ export const QUEUES: QueueDef[] = [
     select: `SELECT x.id::text, NULL::text, NULL::text, 'approval', x.title, 1, 'C', 3, 'normal', array_remove(ARRAY['Second-person approval of the pre-registered plan', CASE WHEN x.submitted_by IS NOT NULL THEN 'submitted by ' || x.submitted_by END], NULL),
       'open', x.status, NULL::text, '#/experiments/' || x.id, x.updated_at, false FROM experiments x WHERE x.status = 'review'`,
     native: `SELECT count(*)::int AS n FROM experiments WHERE status = 'review'` },
-  { queue: 'news_draft', label: 'AI Policy News drafts awaiting the editor', dataset: 'news', area: 'news', legacy_table: 'news_stories',
+  { queue: 'news_draft', label: 'aipolicy News drafts awaiting the editor', dataset: 'news', area: 'news', legacy_table: 'news_stories',
     select: `SELECT s.id::text, NULL::text, NULL::text, 'editorial_review', coalesce(s.headline, 'Untitled draft'), 1, 'B', CASE WHEN s.breaking THEN 2 ELSE 5 END,
       CASE WHEN coalesce(array_length(s.review_reasons, 1), 0) > 0 THEN 'high' ELSE 'normal' END, coalesce(s.review_reasons, '{}'), 'open', s.status, NULL::text,
       '#/aipolicy-news/articles/' || s.id, coalesce(s.generated_at, s.drafted_at, s.first_seen_at), false FROM news_stories s WHERE s.status = 'awaiting_verification'`,

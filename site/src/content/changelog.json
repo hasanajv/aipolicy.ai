@@ -1,6 +1,37 @@
 {
-  "_status": "Entries v1.15.0, v1.16.0 and v1.16.1 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published.",
+  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published.",
   "entries": [
+    {
+      "_status": "DRAFT — not approved (standing corrections C1–C5 and N1–N5 of 1 Dec 2026, api/data/law-provisions/text-versions/wave-a-blind/STANDING.md; lead decisions of 1 Dec 2026). Wording listed in docs/WORDING-PACK-PROVISIONS.md, \"Standing corrections (1 Dec 2026)\". Set the version and date when the owner approves.",
+      "version": "v1.16.4",
+      "date": "2026-12-01",
+      "tag": "data · AI Law Provision Matrix · Law & Standards",
+      "title": "Corrections: when two US state AI laws took effect",
+      "desc": "A check of the official records found that aipolicy said two earlier laws were replaced before they took effect. The records do not show that. The statements were corrected; nothing was deleted.",
+      "bullets": [
+        "Colorado AI Act (SB 24-205): the Provision Matrix and its methodology said SB 26-189 \"repealed and re-enacted its provisions before they applied\", and the Law & Standards record showed the Act as repealed. By Section 5(1) of SB 26-189 the repeal and re-enactment take effect on 1 January 2027; the 2024 duties applied by their terms from 30 June 2026 (SB 25B-004). The record now shows the Act in force since 17 May 2024, until 31 December 2026.",
+        "Colorado AI Act (SB 24-205): the record and the matrix now name a federal court order of 27 April 2026 that bars the Attorney General from starting enforcement of SB 24-205, as reported in the Final Fiscal Note of SB 26-189 (Legislative Council Staff, 8 September 2026). The order itself was not read.",
+        "New York RAISE Act: the matrix said Chapter 96 of 2026 repealed the 2025 article \"before that article took effect\". Chapter 699 of 2025 took effect by its own terms on 19 March 2026, the ninetieth day after it was signed; Chapter 96 was signed on 27 March 2026. Whether the 2025 article had effect after 27 March 2026 is not settled from the texts read, and the matrix says so.",
+        "The two corrected notes of New York answers and the two of Colorado answers are recorded in each answer's history as corrections, with their reason."
+      ]
+    },
+    {
+      "_status": "DRAFT — not approved (persona usability review 2 of 1 Dec 2026, docs/USABILITY-REVIEW-2-2026-12-01.md D1–D6; owner decision of 1 Dec 2026 on the regulation calendar). Wording listed in docs/WORDING-PACK-LAUNCH.md, \"Persona review fixes\". Set the version and date when the owner approves.",
+      "version": "v1.16.3",
+      "date": "2026-12-01",
+      "tag": "site · app · API · data",
+      "title": "Corrections after a second usability review",
+      "desc": "Six statements that contradicted the page they stood on, or its sources, were corrected, and a page without data was removed.",
+      "bullets": [
+        "Databases: the heading said \"Ten open databases, in four subject groups\" above a list of eleven databases in five groups. The count of databases and groups is now taken from the list itself, on the Databases page and the aipolicy overview page.",
+        "AI Enforcement & Litigation Tracker: a decision under appeal carried the note \"Not decided. An investigation or a complaint is not a finding of wrongdoing.\" It now reads \"Decided, under appeal. The decision is not final.\"",
+        "Enforcement record EN-ECC1A6EF (Garante / OpenAI): the status \"Overturned or annulled\" was shown with only the Garante's 2024 press release as its source. The record now quotes the notice the Garante itself placed on that press release (Tribunale di Roma, judgment n. 4153/2026, published 18 March 2026, opposition upheld). The status is unchanged. The judgment itself was not read.",
+        "Enforcement record EN-E602BCA1 (European Commission / X, Grok): filed under Ireland; now under the European Union, the jurisdiction of the authority, as the tracker's own rule says.",
+        "Scope figure: How we verify said \"100+ jurisdictions in scope\" while every other page said \"110+\". It now says \"110+ jurisdictions in scope\" (the scope of the programme, not a count of coverage).",
+        "Frontier AI observatory: the figure \"Releases with disclosure checked\" said a person had checked the releases. The releases of the first release were checked by an independent AI check against the developer's official materials, not read one by one by a person; the text now says so.",
+        "The AI regulation calendar page in the Intelligence Hub was removed: none of the published records held a dated milestone, so the page was empty. Its old address leads to the Hub's front page. No record or date was deleted."
+      ]
+    },
     {
       "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026: \"Everything visible is Live\", \"Open downloads without login\"; IA review change 1). Wording listed in docs/WORDING-PACK-FRAMING.md and docs/WORDING-PACK-DATABASES.md. Set the version and date when the owner approves.",
       "version": "v1.16.2",

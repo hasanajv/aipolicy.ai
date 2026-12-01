@@ -25,7 +25,7 @@
       "method": "How the analysis works",
       "methodHref": "/research/method/",
       "moreTitle": "More analysis in the Intelligence Hub",
-      "moreNote": "Country profiles, the world map, the calendar of dates, coverage and governance indicators keep their pages in the Intelligence Hub."
+      "moreNote": "Country profiles, the world map, coverage and governance indicators keep their pages in the Intelligence Hub."
     },
     "ask": {
       "text": "Ask a research question of the published records, with a source for every statement. For paying subscribers.",
@@ -75,10 +75,6 @@
     {
       "from": "hub-ui#atlas",
       "href": "/intelligence-hub/atlas/"
-    },
-    {
-      "from": "hub-ui#calendar",
-      "href": "/intelligence-hub/calendar/"
     },
     {
       "from": "coverage#",
@@ -265,7 +261,8 @@
     "sections": [
       {
         "title": "Published records only",
-        "text": "Every tool reads only published records of an aipolicy database or observatory. Each record was checked against its sources before publication. Not every record was reviewed one by one by a person: each record's evidence class says how it was checked. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read."
+        "text": "Every tool reads only published records of an aipolicy database or observatory. Each record links to its official source; how each database checks its records is on its methodology page. Not every record was reviewed one by one by a person: each record's evidence class says how it was checked. Drafts, candidates and hidden entries are never counted.",
+        "more": [{ "text": "The Bias Registry's confidential reports are never read.", "liveWhen": "biasReporting" }]
       },
       {
         "title": "The same number as the database",

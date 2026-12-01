@@ -22,6 +22,11 @@ import '@fontsource/source-serif-4/600.css';
 import '@fontsource/source-serif-4/700.css';
 import '../styles/arms.css';
 import '../styles/news.css';
+// Design pass, part 4 (1 Dec 2026): a plain line on what the page holds, the Live chip on what operates, and the link
+// to the method of the daily top five. Wording: content/design-pass-4.json `publications` (DRAFT).
+import { StatusChip } from '../components/ds/StatusChip.jsx';
+import D4 from '../content/design-pass-4.json';
+import '../styles/news-ds.css';
 const reports = [
   { title: LIB.library.title, text: LIB.library.lede, href: '/research/library/' },
   { title: HUB.reports.title, text: HUB.reports.lede, href: '/intelligence-hub/reports/' },
@@ -40,6 +45,7 @@ const whatChanged = Object.keys(pages).length + Object.keys(pagesDir).length > 0
         <h1 class="pc-pagehead__title">{P.title}</h1>
         <p class="pc-pagehead__dek">{P.lede}</p>
       </header>
+      <p class="pc-ds-plain" data-no-justify>{D4.publications.plain} <a href={D4.publications.methodHref}>{D4.publications.methodLink} →</a></p>
 
       <Issues client:load />
 
@@ -55,6 +61,7 @@ const whatChanged = Object.keys(pages).length + Object.keys(pagesDir).length > 0
         <ul class="arm-cards">
           {reports.map((r) => (
             <li class="arm-card" style="--c:#B23B2E">
+              <p class="pc-ds-st"><StatusChip /></p>
               <h3 class="arm-card__name"><a href={r.href}>{r.title}</a></h3>
               <p class="arm-card__text">{r.text}</p>
               <p class="arm-card__foot"><span></span><span aria-hidden="true">→</span></p>

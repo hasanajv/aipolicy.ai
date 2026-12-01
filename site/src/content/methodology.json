@@ -68,11 +68,87 @@
     },
     {
       "title": "We do not certify systems.",
-      "desc": "Advisory reviews, once they leave development, will be opinions on evidence available at a point in time, under a stated method. They are not certifications, not guarantees of legal compliance, and not transferable to a modified model. Where a formal certification is required, that is the role of an accredited body."
+      "desc": { "when": "advisoryReviews", "on": "Advisory reviews are opinions on evidence available at a point in time, under a stated method. They are not certifications, not guarantees of legal compliance, and not transferable to a modified model. Where a formal certification is required, that is the role of an accredited body.", "off": "Advisory reviews, once they leave development, will be opinions on evidence available at a point in time, under a stated method. They are not certifications, not guarantees of legal compliance, and not transferable to a modified model. Where a formal certification is required, that is the role of an accredited body." }
     },
     {
       "title": "A single report is not proof of discrimination.",
       "desc": "One account establishes that something happened to someone. Establishing that a system treats a protected group differently requires many observations, a defined comparison group, and a stated method. We separate testimony from finding in every publication."
     }
-  ]
+  ],
+  "registryAsBuilt": {
+    "_note": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"). Replacement for sections 02–03 of /methodology/, written from the registry as built (docs/REGISTRY.md; api/src/admin/registry.ts, api/src/routes/registry.ts, api/src/registry/triage.ts). The page draws this block instead of the approved `stages` / `levels` above, which describe a process that does not exist (a second reviewer, published single entries, four published levels, an escalation threshold) and are kept unchanged as the approved record until the owner decides. The figures 50 and 10 are the server defaults REGISTRY_PUBLIC_MIN and REGISTRY_CELL_MIN. Not approved yet. Stage 06, the intro of section 03 and code 1 were changed again on 1 Dec 2026 for the owner decision \"Bias Registry statistics count reviewed reports only\" (migration 371, view registry_public_reports): old and new wording in docs/WORDING-PACK-LAUNCH.md, \"Bias Registry: statistics count reviewed reports only\". DRAFT.",
+    "metaDescription": "How aipolicy handles a report: the firewall between published and paid work, six stages from a report to published statistics, five verification codes, and what we will not claim.",
+    "introClause": "how a report is handled, ",
+    "stagesKicker": "02 — From report to published statistics",
+    "stagesTitle": "Six stages, and a person behind every decision.",
+    "stagesIntro": "A project that criticises automated decision-making cannot let an automated decision discard someone's account of harm. The automatic step ranks, flags and groups reports; it never rejects one. Every dismissal is made by a person and recorded with a reason. Reports are never published one by one: the only public output is aggregate statistics.",
+    "stages": [
+      {
+        "num": "01",
+        "title": "Received",
+        "desc": "The report is stored and the reporter is given a reference ID. No account, no e-mail address and no phone number are asked for. The reference ID is the only handle: for checking progress, for reading and answering messages, and for deleting the report."
+      },
+      {
+        "num": "02",
+        "title": "Sorted automatically",
+        "desc": "When a report arrives, the server computes a priority from 0 to 10 and warning flags from the coded answers, and groups reports that name the same organisation or have the same wording, without decrypting them. This orders the reviewers' queue. It never rejects a report and never decides a case."
+      },
+      {
+        "num": "03",
+        "title": "Reviewed",
+        "desc": "A reviewer reads the report, most urgent first, and checks it for internal consistency and completeness. If something is unclear, the reviewer asks in the report's private message box, which the reporter opens with the reference ID. Every opening of a case file is written to the activity log."
+      },
+      {
+        "num": "04",
+        "title": "Coded",
+        "desc": "The reviewer records how far the report is verified (one of five codes, section 03), the role AI played, the rules that may apply, and a summary without identifying details. One reviewer codes a report; who coded it, and when, is kept in the report's history."
+      },
+      {
+        "num": "05",
+        "title": "Decided",
+        "desc": "A reviewer includes the report in the Registry, puts it on hold, combines it with another report about the same case, or declines it. Putting on hold, combining and declining need a written reason, which is kept in the report's history. The reporter sees the outcome with the reference ID, and any explanation in the message box."
+      },
+      {
+        "num": "06",
+        "title": "Counted",
+        "desc": "Only aggregate statistics are published: never a single report, its text or the name of an organisation. A report is counted only after a reviewer has coded it, and not if the reviewer coded it \"Not credible\". Its author must have agreed to an anonymised, aggregated summary. Reports that are declined or combined with another report are not counted. Nothing is published until 50 reports qualify, and any count below 10 is withheld."
+      }
+    ],
+    "levelsKicker": "03 — Verification codes",
+    "levelsIntro": "For each report a reviewer records how far it is verified, with one of five codes. Reports are never published one by one, so no code is shown beside a report. A code has two effects on what is published: a report is counted only once a reviewer has recorded a code for it, and reports coded \"Not credible\" are left out of the statistics. A code is one reviewer's judgement on one account, and a figure in the statistics counts reports; it is not a finding that each event happened as described.",
+    "levelLabel": "CODE",
+    "levels": [
+      {
+        "num": "1",
+        "name": "Not verified",
+        "color": "#8A8F9A",
+        "desc": "Every report starts here. Until a reviewer records a code, the report is not counted. A reviewer who has read the report can also leave it at this code; it is then counted."
+      },
+      {
+        "num": "2",
+        "name": "Plausible",
+        "color": "#C98A2E",
+        "desc": "A reviewer has read the report and judged the account internally consistent and plausible."
+      },
+      {
+        "num": "3",
+        "name": "Corroborated",
+        "color": "#7A5C3E",
+        "desc": "A reviewer judged that the account is supported by more than the account itself, for example by evidence the reporter describes or by other reports about the same organisation."
+      },
+      {
+        "num": "4",
+        "name": "Verified",
+        "color": "#2F5D62",
+        "desc": "The strongest code: a reviewer judged the account confirmed."
+      },
+      {
+        "num": "5",
+        "name": "Not credible",
+        "color": "#B23B2E",
+        "desc": "A reviewer judged that the account cannot be relied on. The report is left out of the published statistics."
+      }
+    ]
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): limits[2].desc has two wordings, by whether Advisory reviews of deployed AI operate (content/features.json advisoryReviews; lib/features.js pick). The pre-launch wording is the approved one, unchanged. Not approved yet."
 }

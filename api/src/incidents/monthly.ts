@@ -58,6 +58,12 @@ export interface RunResult {
 }
 const nowOf = (d: IncidentDeps) => (d.now ?? (() => new Date()))();
 
+/** What the link check sends with every request: the Accept headers of a browser. Some official servers negotiate the
+ *  document by them and refuse a request without them (the EU Publications Office answers HTTP 400 for
+ *  publications.europa.eu/resource/celex/… without an Accept header: accuracy recheck of 1 Dec 2026, code-fixes §9), so a
+ *  check without them would mark good official sources as dead. */
+export const LINK_CHECK_HEADERS: Record<string, string> = { Accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8', 'Accept-Language': 'en;q=0.9,*;q=0.5' };
+
 // ---------------------------------------------------------------- polite reading
 /** One reader per run: robots.txt per origin (agent "aipolicy-research", else "*"), a pause between requests to the same
  *  host. Since M4.3 a thin wrapper over the shared client (core/http.ts: SSRF guard with DNS pinning, robots.txt with
@@ -67,7 +73,6 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
   // Which hosts this run reached and which it could not reach at all (DNS, connection, time-out): the circuit breaker.
   const network = new NetworkTracker();
   const client = createHttpClient({ purpose: 'incidents', userAgent: INCIDENTS_UA, fetcher: o.fetcher, gapMs: gap, network, robotsOnRedirect: false });
-  const headers = (accept: string) => ({ Accept: accept });
   const fetchTracked = (url: string, init: RequestInit) => client.raw(url, init);
   const allowed = async (u: URL) => (await client.robots(u.toString())).allowed;
   return {
@@ -94,7 +99,7 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
     },
     /**
      * Does this address still open? HEAD first, GET when the server does not answer HEAD properly.
-     * ok = true (2xx/3xx), false (a 4xx such as 404 or 410), or null when it cannot be judged from here: 401/403/429
+     * ok = true (2xx/3xx; not 202, which is a waiting page for programs and cannot be judged), false (a 4xx such as 404 or 410), or null when it cannot be judged from here: 401/403/429
      * (the site refuses automated readers), robots.txt does not allow the check, a server error (5xx), and every
      * network-level failure (the name could not be looked up, the connection failed, no answer in time; `network` says
      * which). Server errors and network failures are tried a second time first: a site that is down for an hour, or a
@@ -107,15 +112,16 @@ export function politeClient(o: { fetcher?: Fetcher; gapMs?: number } = {}) {
       try { if (!(await allowed(u))) return { ok: null, status: null, note: 'robots.txt does not allow an automatic check' }; }
       catch { return { ok: null, status: null, note: 'robots.txt could not be read' }; }
       type Verdict = { ok: boolean | null; status: number | null; note: string | null; again?: boolean; network?: NetworkKind };
-      const judge = (status: number): Verdict => (status >= 200 && status < 400 ? { ok: true, status, note: null }
+      const judge = (status: number): Verdict => (status === 202 ? { ok: null, status, note: 'HTTP 202: the site answers a program with a waiting page (a script challenge), not the document; check by hand' }
+        : status >= 200 && status < 400 ? { ok: true, status, note: null }
         : [401, 403, 429].includes(status) ? { ok: null, status, note: `HTTP ${status}: the site refuses automatic readers; check by hand` }
         : status >= 500 ? { ok: null, status, note: `HTTP ${status}: the server answered with an error; check by hand`, again: true }
         : { ok: false, status, note: `HTTP ${status}` });
       const once = async (): Promise<Verdict> => {
         try {
-          let res = await fetchTracked(u.toString(), { method: 'HEAD', headers: headers('*/*'), signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
+          let res = await fetchTracked(u.toString(), { method: 'HEAD', headers: LINK_CHECK_HEADERS, signal: AbortSignal.timeout(o.quick ? 8_000 : 25_000) });
           if (res.status >= 400) {   // many servers answer HEAD with 403, 404 or 405 although the page is there
-            res = await fetchTracked(u.toString(), { method: 'GET', headers: { ...headers('*/*'), Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
+            res = await fetchTracked(u.toString(), { method: 'GET', headers: { ...LINK_CHECK_HEADERS, Range: 'bytes=0-2047' }, signal: AbortSignal.timeout(o.quick ? 10_000 : 30_000) });
             try { await res.body?.cancel(); } catch { /* nothing to release */ }
           }
           return judge(res.status);

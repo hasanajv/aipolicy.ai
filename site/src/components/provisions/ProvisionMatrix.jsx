@@ -15,11 +15,18 @@
 //     without a published answer shows "No published answer" and the row is not counted as a difference.
 // Defensive against an older API: a law without scope_type is AI-specific; cells_published is counted from the cells.
 // Wording: content/law-provisions.json (DRAFT; new strings under "design", docs/WORDING-PACK-DESIGN-PASS.md).
+// Changes over time (S2, package P5): while the history is public (feature provisionHistory, and the API serves
+// `history_count`), a cell with more than one published version carries a small "history" mark and its detail draws
+// the history strip (HistoryStrip.jsx; content/law-provisions-changes.json, DRAFT).
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { API_BASE } from '../../lib/api.js';
 import { apiEnabled, fill, fmtDate, readState, useJson, writeState } from '../dbviz/lib.js';
 import T from '../../content/law-provisions.json';
 import { Mark, Value, VALUE_KEYS, valueLabel } from './marks.jsx';
+import HistoryStrip from './HistoryStrip.jsx';
+import StateDutiesStrip from '../state-duties/StateDutiesStrip.jsx';   // S3: "Duties on the state under this law" (a link; shown only while the feature operates)
+import HC from '../../content/law-provisions-changes.json';
+import { on as featureOn } from '../../lib/features.js';
 import '../../styles/ds.css';
 import '../../styles/provisions-ds.css';
 
@@ -107,6 +114,7 @@ function CellZoom({ law, provision, cell, L, onClose }) {
       <Words cell={cell} law={law} />
       {rows.length > 0 && <dl class="mx-kv"><dt class="mx-kv__h">{C.structured}</dt>{rows.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
       {cell?.note && <p class="mx-zoom__n"><b>{C.note}.</b> {cell.note}</p>}
+      {featureOn('provisionHistory') && cell?.history_count > 1 && <HistoryStrip lawId={law.id} provisionKey={provision.key} />}
       {cell?.value === 'absent' && <p class="mx-zoom__n mx-zoom__n--muted">{C.absentNote}</p>}
       {cell && (
         <>
@@ -252,7 +260,7 @@ export default function ProvisionMatrix({ labels }) {
     e.currentTarget.querySelectorAll('.mx-cell[tabindex="0"]').forEach((x) => { if (x !== b) x.setAttribute('tabindex', '-1'); });
     b.setAttribute('tabindex', '0');
   };
-  const cellLabel = (l, p, c) => fill(c?.articles ? D.grid.cellArticle : D.grid.cell, { law: l.short_name, provision: p.label, value: valueLabel(c?.value), article: c?.articles });
+  const cellLabel = (l, p, c) => fill(c?.articles ? D.grid.cellArticle : D.grid.cell, { law: l.short_name, provision: p.label, value: valueLabel(c?.value), article: c?.articles }) + (c?.history_count > 1 && featureOn('provisionHistory') ? ` ${HC.ui.historyMarkLabel}.` : '');
   const colCls = (i) => { const c = cols[i]; const sel = selIdx.includes(i); return `${c.l && isGeneral(c.l) ? ' is-gen' : ''}${sel ? ' is-sel' : on && !c.gap ? ' is-off' : ''}`; };
 
   const figs = (ls) => { const cs = cellsOf(ls); return { laws: ls.length, cells: cs.length, quoted: cs.filter((c) => c.quote).length, recheck: cs.filter((c) => c.under_recheck).length }; };
@@ -315,6 +323,7 @@ export default function ProvisionMatrix({ labels }) {
                 {(data.values?.map((v) => v.key) ?? VALUE_KEYS).map((k) => <li><Value v={k} /></li>)}
                 <li><Value v={null} /></li>
                 {(main.recheck > 0 || genF.recheck > 0) && <li><span class="mx-re" aria-hidden="true">↻</span>{T.legend.recheck}</li>}
+                {featureOn('provisionHistory') && Object.values(data.cells ?? {}).some((r) => Object.values(r).some((c) => c?.history_count > 1)) && <li><span class="mx-hist mx-hist--legend" aria-hidden="true"></span>{HC.ui.historyMarkLabel} · <a href="/ai-law-provisions/changes/">{HC.page.title}</a></li>}
                 <li class="ds-note">{D.legend.shape}</li>
               </ul>
               <p class="ds-note mx-hint">{C.hint} {C.keys}</p>
@@ -356,7 +365,7 @@ export default function ProvisionMatrix({ labels }) {
                                 return (
                                   <td class={`${colCls(i)}${ln}${p.key === lastRow ? ' is-last' : ''}`}>
                                     <button type="button" class={`mx-cell${open && open.law === c.l.id && open.p === p.key ? ' is-open' : ''}`} tabIndex={-1} data-l={c.l.id} data-p={p.key} aria-label={cellLabel(c.l, p, cell)} title={`${valueLabel(cell?.value)}${cell?.articles ? ` · ${cell.articles}` : ''}`}
-                                      onClick={(e) => openCell(c.l, p, e.currentTarget)}><Mark v={cell?.value} />{cell?.under_recheck && <span class="mx-re" aria-hidden="true">↻</span>}</button>
+                                      onClick={(e) => openCell(c.l, p, e.currentTarget)}><Mark v={cell?.value} />{cell?.under_recheck && <span class="mx-re" aria-hidden="true">↻</span>}{cell?.history_count > 1 && featureOn('provisionHistory') && <span class="mx-hist" aria-hidden="true" title={HC.ui.historyMarkLabel}></span>}</button>
                                   </td>); })}
                             </tr>); })}
                         </tbody>); })}
@@ -379,6 +388,7 @@ export default function ProvisionMatrix({ labels }) {
                   <h2 id="mx-sheet-h">{on ? fill(D.sheet.titleLaws, { laws: joinNames(chosen.map((l) => headName(l, 40))) }) : chosen.length === 1 ? fill(D.sheet.oneTitle, { law: chosen[0].short_name }) : D.sheet.title}</h2></div>
                   <p>{chosen.length === 1 ? D.sheet.oneIntro : D.sheet.intro}</p></div>
                 {chosen.length === 0 && <p class="ds-note">{D.sheet.choose}</p>}
+                {chosen.length === 1 && featureOn('stateDuties') && <StateDutiesStrip law={chosen[0].id} />}
                 {on && nDiff === 0 && <p class="ds-note">{nNone ? fill(C.notCompared, { n: nNone }) : T.compare.same}</p>}
                 {(all ? sheetRows : sheetRows.slice(0, 4)).map((p) => (
                   <article class="mx-dcard">

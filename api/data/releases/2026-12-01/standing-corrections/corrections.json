@@ -1,0 +1,110 @@
+{
+ "generated_at": "2026-12-01T15:00:00Z",
+ "origin": "Standing corrections C1 to C5 and N1 to N5 of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (c)), adopted by the matrix lead editor under the owner's delegation of 1 Dec 2026. Public record: Changelog v1.16.4 (DRAFT) and docs/WORDING-PACK-PROVISIONS.md, \"Standing corrections (1 Dec 2026)\".",
+ "method": "Every quotation below was found word for word in the official source named with it: the Final Fiscal Note of SB 26-189 (Legislative Council Staff, 8 September 2026) was fetched again on 1 Dec 2026 (sha256 596d3807379250f1ae19cbee0f148b2f6127f8515d3221f0c5d2aba5d2297723, the same file STANDING.md read); Section 5(1) of Session Laws of Colorado 2026, ch. 131 is the quotation already checked in the text-versions seed. The court order itself was not read: it is stated only as reported in the fiscal note. Nothing is deleted: a text is replaced only while it still holds the words the check read; a replay changes nothing.",
+ "released_files_not_edited": "The sealed release files (release-1-v3.json, release-2-v31.json; sha256 in the manifest) and the base releases they are built from keep their wording; this file corrects the database when the release runs. The November snapshot (snapshot-2026-11/americas.json) keeps its row as read in November: the record built from it is corrected here.",
+ "law_texts": [
+  {
+   "item": "C1",
+   "law": "us-co-sb26-189",
+   "field": "source_note",
+   "from": "The earlier Colorado AI Act (SB 24-205) is not coded: this Act repealed and re-enacted its provisions before they applied.",
+   "to": "The earlier Colorado AI Act (SB 24-205) is not coded: this Act repeals and re-enacts its provisions with effect from 1 January 2027 (Section 5(1)). Until then the 2024 provisions remain the text of the statute. Their duties applied by their terms from 30 June 2026 (SB 25B-004).",
+   "source_url": "https://leg.colorado.gov/laws/session-laws/SB26-189/131/download",
+   "quote": "Except as otherwise provided in subsection (2) of this section, this act takes effect January 1, 2027.",
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (a)): SB 26-189 repeals and re-enacts the 2024 Part 17 with effect from 1 January 2027 (Section 5(1)); the 2024 duties applied by their terms from 30 June 2026 (SB 25B-004). The earlier wording said the repeal came before they applied."
+  },
+  {
+   "item": "N1",
+   "law": "us-ny-raise",
+   "field": "text_version",
+   "from": "(S.6953-B/A.6453-B, signed 19 December 2025) before that article took effect, adds a new Article 44-B, and sets the effective date at 1 January 2027.",
+   "to": "(S.6953-B/A.6453-B, signed 19 December 2025), adds a new Article 44-B, and sets the effective date at 1 January 2027. By its own terms Chapter 699 took effect on the ninetieth day after it became a law (19 March 2026), eight days before Chapter 96 was signed. Whether the 2025 article had effect after 27 March 2026 was not settled from the texts read.",
+   "source_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S06953&term=2025&Summary=Y&Actions=Y",
+   "quote": "This act shall take effect on the ninetieth day after it shall have become a law.",
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (b)): Chapter 699 took effect by its own terms on 19 March 2026 (the ninetieth day after signing, General Construction Law § 20); Chapter 96 was signed on 27 March 2026 and is not retroactive. The earlier wording said the 2025 article was replaced before it took effect."
+  }
+ ],
+ "cell_notes": [
+  {
+   "item": "N2",
+   "law": "us-ny-raise",
+   "provision": "prohibited_practices",
+   "from": "(The 2025 text, replaced before it took effect, forbade",
+   "to": "(The 2025 text, replaced by Chapter 96 of 2026, forbade",
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (b)): Chapter 699 took effect by its own terms on 19 March 2026 (the ninetieth day after signing, General Construction Law § 20); Chapter 96 was signed on 27 March 2026 and is not retroactive. The earlier wording said the 2025 article was replaced before it took effect."
+  },
+  {
+   "item": "N1 (entry into force)",
+   "law": "us-ny-raise",
+   "provision": "entry_into_force",
+   "from": "The 2025 chapter would have taken effect on the ninetieth day after becoming law; the chapter amendment replaced that with 1 January 2027.",
+   "to": "The 2025 chapter took effect by its own terms on the ninetieth day after it became a law (19 March 2026); the chapter amendment, signed on 27 March 2026, replaced that date with 1 January 2027.",
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (b)): Chapter 699 took effect by its own terms on 19 March 2026 (the ninetieth day after signing, General Construction Law § 20); Chapter 96 was signed on 27 March 2026 and is not retroactive. The earlier wording said the 2025 article was replaced before it took effect."
+  },
+  {
+   "item": "C1 (entry into force)",
+   "law": "us-co-sb26-189",
+   "provision": "entry_into_force",
+   "from": "Not yet in force on the coding date.",
+   "to": "Not in force on the coding date: the Act takes effect on 1 January 2027 (Section 5(1)). Until then the 2024 Part 17 (SB 24-205) remains the text of the statute; its duties applied by their terms from 30 June 2026 (SB 25B-004).",
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (a)): SB 26-189 repeals and re-enacts the 2024 Part 17 with effect from 1 January 2027 (Section 5(1)); the 2024 duties applied by their terms from 30 June 2026 (SB 25B-004). The earlier wording said the repeal came before they applied."
+  },
+  {
+   "item": "Court order (lead decision)",
+   "law": "us-co-sb26-189",
+   "provision": "enforcement_authority",
+   "from": "a cure possible (§ 6-1-1706(3)).",
+   "to": "a cure possible (§ 6-1-1706(3)). Not in the Act: the Final Fiscal Note of this Act (Legislative Council Staff, 8 September 2026) reports a federal court order: “On April 27, 2026, the Attorney General was ordered by U.S. District Court to not initiate enforcement of SB 24-205 or any legislation amending SB 24-205 until the Attorney General completes rulemaking for AI enforcement and the court issues a ruling on “X. AI LLC v. Weiser.”” As reported there; the order itself was not read.",
+   "source_url": "https://leg.colorado.gov/bill_files/117715/download",
+   "quote": "On April 27, 2026, the Attorney General was ordered by U.S. District Court to not initiate enforcement of SB 24-205 or any legislation amending SB 24-205 until the Attorney General completes rulemaking for AI enforcement and the court issues a ruling on “X. AI LLC v. Weiser.”",
+   "reason": "Lead decision of 1 Dec 2026: the U.S. District Court order of 27 April 2026 barring the Attorney General from enforcing SB 24-205 or legislation amending it is added, quoted from the Legislative Council Staff's Final Fiscal Note of SB 26-189 and marked as reported there (STANDING.md, part (a), finding 4)."
+  }
+ ],
+ "records": [
+  {
+   "item": "C3, C4",
+   "dataset": "law-and-standards",
+   "key": "2026-11/instrument/US/colorado/colorado-artificial-intelligence-act-sb-24-205",
+   "title": "Colorado Artificial Intelligence Act (SB 24-205)",
+   "expect": {
+    "status": "repealed",
+    "in_force_on": null,
+    "ends_on": null,
+    "summary": "First comprehensive US state law on high-risk AI and algorithmic discrimination (developer and deployer duties of care). Delayed to 30 June 2026 by SB 25B-004, then repealed and re-enacted in narrower form by SB 26-189 before applying."
+   },
+   "set": {
+    "status": "in_force",
+    "in_force_on": "2024-05-17",
+    "applicable_on": "2026-06-30",
+    "ends_on": "2026-12-31",
+    "summary": "First comprehensive US state law on high-risk AI and algorithmic discrimination (developer and deployer duties of care). In force since 17 May 2024; its duties, first due from 1 February 2026, were moved to 30 June 2026 by SB 25B-004 and applied by their terms from that date. SB 26-189 (signed 14 May 2026) repeals and re-enacts it with effect from 1 January 2027, so this text is in force until 31 December 2026. A U.S. District Court order of 27 April 2026 (X.AI LLC v. Weiser) bars the Attorney General from starting enforcement of SB 24-205, as reported in the Legislative Council Staff's Final Fiscal Note of SB 26-189 (8 September 2026); the order itself was not read."
+   },
+   "status_note": "Status \"in force until 31 Dec 2026\": status in_force with ends_on 2026-12-31 (the day before SB 26-189 takes effect). From 1 January 2027 the status is repealed (a person or the monthly cycle records it then).",
+   "replaces_snapshot_text": {
+    "field": "application_milestones (November snapshot; shown only in the admin's intake view)",
+    "old": "Original effective date 2026-02-01; delayed to 2026-06-30 (SB 25B-004, signed 2025-08-28); repealed and replaced by SB 26-189 (signed 2026-05-14). Never became operative.",
+    "new": "Duties originally due from 2026-02-01; moved to 2026-06-30 (SB 25B-004, signed 2025-08-28), and applicable by their terms from that date. Repealed and re-enacted by SB 26-189 (signed 2026-05-14) with effect from 2027-01-01. A U.S. District Court order of 2026-04-27 (X.AI LLC v. Weiser) bars the Attorney General from starting enforcement, as reported in the Final Fiscal Note of SB 26-189 (8 September 2026)."
+   },
+   "add_evidence": [
+    {
+     "url": "https://leg.colorado.gov/bill_files/117715/download",
+     "field": "status",
+     "source_title": "SB 26-189, Final Fiscal Note (Legislative Council Staff, 8 September 2026), \"Legal Proceedings\"",
+     "publisher": "Colorado General Assembly, Legislative Council Staff",
+     "grade": "A",
+     "quote": "On April 27, 2026, the Attorney General was ordered by U.S. District Court to not initiate enforcement of SB 24-205 or any legislation amending SB 24-205 until the Attorney General completes rulemaking for AI enforcement and the court issues a ruling on “X. AI LLC v. Weiser.”"
+    },
+    {
+     "url": "https://leg.colorado.gov/laws/session-laws/SB26-189/131/download",
+     "field": "ends_on",
+     "source_title": "Session Laws of Colorado 2026, Chapter 131 (SB 26-189), Section 5(1)",
+     "publisher": "Colorado General Assembly",
+     "grade": "A",
+     "quote": "Except as otherwise provided in subsection (2) of this section, this act takes effect January 1, 2027."
+    }
+   ],
+   "reason": "Standing check of 1 Dec 2026 (api/data/law-provisions/text-versions/wave-a-blind/STANDING.md, part (a)): SB 26-189 repeals and re-enacts the 2024 Part 17 with effect from 1 January 2027 (Section 5(1)); the 2024 duties applied by their terms from 30 June 2026 (SB 25B-004). The earlier wording said the repeal came before they applied. Lead decision of 1 Dec 2026: status law in force until 31 December 2026; the court order of 27 April 2026 is added as reported in the fiscal note."
+  }
+ ]
+}

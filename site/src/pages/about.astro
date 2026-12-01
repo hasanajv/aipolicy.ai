@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import about from '../content/about.json';
+import Film from '../components/Film.astro';   // the intro film (owner, 1 Dec 2026): shown once the film files are in public/video/
 import HowBuilt from '../components/about/HowBuilt.astro';   // "How aipolicy is built" (owner, 1 Dec 2026): #how-aipolicy-is-built
 import { organization } from '../lib/seo/schema.js';   // WP-4: the publisher, as /imprint/ states it
 // Wording: content/about.json (DRAFT since the owner's request of 1 Dec 2026: the four arms, kept simple).
@@ -22,7 +23,8 @@ const v = {
       <div style="border-left:2px solid #B23B2E; padding-left:24px; display:flex; flex-direction:column; height:100%;">
         <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
         <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
-        <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 auto; max-width:440px;">{about.hero.intro}</p>
+        <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 22px; max-width:440px;">{about.hero.intro}</p>
+        <div style="margin:0 0 auto;"><Film /></div>
         <div style="display:flex; gap:32px; flex-wrap:wrap; padding-top:24px; margin-top:36px; border-top:1px solid #DCD6C8;">
           {about.figures.map((fg) => (
             <div>

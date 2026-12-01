@@ -1,6 +1,6 @@
 {
   "pageTitle": "Search — aipolicy",
-  "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy monthly editions and public research outputs.",
+  "description": "Search the published Intelligence Hub records, institutions and country profiles, aipolicy News articles, aipolicy monthly editions and public research outputs.",
   "kicker": "Search",
   "title": "Search aipolicy",
   "intro": "One search across what has been published so far: the records of every aipolicy database (AI law and standards, institutions and country profiles, enforcement and litigation, incidents, public-sector algorithms, impact assessments, evaluations and audits, standards and remedies), the observatories' trackers and public research outputs. Results cover only what is published today.",
@@ -140,7 +140,7 @@
     "newsletter": "Editions of aipolicy monthly (and of aipolicy Weekly before it) that have been sent to subscribers.",
     "research": "Research outputs aipolicy has made public."
   },
-  "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks AI Policy News articles, which are drafted with AI assistance and approved by an editor.",
+  "legend": "“Original record” marks entries in the Intelligence Hub. “AI-assisted article” marks aipolicy News articles, which are drafted with AI assistance and approved by an editor.",
   "summaryOne": "1 result for “{q}”",
   "summaryMany": "{n} results for “{q}”",
   "showAll": "Show all {n}",
@@ -174,7 +174,7 @@
       "href": "/intelligence-hub/"
     },
     {
-      "label": "AI Policy News",
+      "label": "aipolicy News",
       "href": "/news/"
     },
     {

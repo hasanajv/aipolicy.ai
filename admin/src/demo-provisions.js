@@ -4,11 +4,11 @@
 const THEMES = [['scope', 'Scope and definitions'], ['risk', 'Risk approach'], ['obligations', 'Obligations'], ['gpai', 'General-purpose and frontier models'], ['rights', 'Rights and remedies'], ['governance', 'Governance and enforcement']].map(([key, label]) => ({ key, label }));
 const VALUES = [['present', 'Present', 'The text contains the provision as defined.'], ['partial', 'Partly', 'The text addresses the subject only in part; the note says which.'], ['absent', 'Not found', 'Not found in the text as coded on the coding date.'],
   ['not_applicable', 'Not applicable', 'Depends on a provision the text does not contain.'], ['unclear', 'Unclear', 'The text is ambiguous; the coder did not choose.']].map(([key, label, definition]) => ({ key, label, definition }));
-const PROVS = [['ai_definition', 'scope', 'Definition of AI'], ['territorial_scope', 'scope', 'Territorial scope'], ['prohibited_practices', 'risk', 'Prohibited practices'], ['high_risk_categories', 'risk', 'High-risk categories'],
+export const PROVS = [['ai_definition', 'scope', 'Definition of AI'], ['territorial_scope', 'scope', 'Territorial scope'], ['prohibited_practices', 'risk', 'Prohibited practices'], ['high_risk_categories', 'risk', 'High-risk categories'],
   ['transparency_users', 'obligations', 'Transparency to users'], ['incident_reporting', 'obligations', 'Serious-incident reporting'], ['gpai_obligations', 'gpai', 'Obligations for general-purpose models'],
   ['right_explanation', 'rights', 'Right to an explanation'], ['penalties', 'governance', 'Penalties'], ['entry_into_force', 'governance', 'Entry into force']]
   .map(([key, theme, label]) => ({ key, theme, label, question: `Does the text contain: ${label.toLowerCase()}? (sample)`, definition: 'Sample definition for the demo build.', structured: key === 'penalties' ? [{ key: 'max_amount', label: 'Highest amount', kind: 'number' }, { key: 'currency', label: 'Currency', kind: 'text' }] : [] }));
-const LAWS = [['sample-act-a', 'Sample AI Act A (demo)', 'Sampleland'], ['sample-act-b', 'Sample AI Act B (demo)', 'Demoria']];
+export const LAWS = [['sample-act-a', 'Sample AI Act A (demo)', 'Sampleland'], ['sample-act-b', 'Sample AI Act B (demo)', 'Demoria']];
 let seq = 0;
 const state = { public_api: true, cells: LAWS.flatMap(([law], li) => PROVS.map((p, i) => {
   const value = ['present', 'partial', 'absent'][(i + li) % 3];
@@ -35,7 +35,7 @@ export function provisionsDemo({ method, seg, body, me, can, ok, bad }) {
     const sum = (k) => laws.reduce((a, l) => a + l.cells[k], 0);
     return ok({ codebook: { version: 1, title: 'AI Law Provision Matrix codebook (sample)', released_on: '2026-12-01', notes: 'Sample codebook for the demo build: 10 of the provisions.', provisions: PROVS, themes: THEMES, values: VALUES, problems: [] }, laws,
       totals: { laws: laws.length, provisions: PROVS.length, cells: sum('total'), candidate: sum('candidate'), published: sum('published'), rejected: sum('rejected'), unpublished: sum('unpublished'), recheck: sum('recheck'), stale: 0, quoted: sum('quoted'), expected: laws.length * PROVS.length },
-      public_api: state.public_api, stale_after_days: 365, quote_max: 600, notice: 'Information, not legal advice.', can: { review: true, import: me.role === 'admin', switch: me.superAdmin === true }, sample: true });
+      public_api: state.public_api, stale_after_days: 365, quote_max: 600, notice: 'Information, not legal advice.', can: { review: true, import: me.role === 'admin', switch: me.superAdmin === true || me.accountRole === 'super_admin' }, sample: true });
   }
   if (seg[1] === 'thresholds') {   // threshold values (migration 355): one invented sample, marked as such
     if (method === 'POST') return ok({ done: (body.ids ?? []).length, refused: [] });
@@ -69,6 +69,6 @@ export function provisionsDemo({ method, seg, body, me, can, ok, bad }) {
     return ok({ done, skipped: (body.ids ?? []).length - done });
   }
   if (method === 'POST' && seg[1] === 'import') return ok({ laws_added: 0, laws_existing: LAWS.length, laws_skipped: [], cells_added: 0, cells_existing: state.cells.length, cells_refused: [] });
-  if (method === 'PUT' && seg[1] === 'public-api') { if (!me.superAdmin) return bad(403, 'super_admin_only', { message: 'Only a Super Administrator (the owner) switches the public API of the matrix.' }); state.public_api = body.on === true; return ok({ public_api: state.public_api }); }
+  if (method === 'PUT' && seg[1] === 'public-api') { if (!(me.superAdmin || me.accountRole === 'super_admin')) return bad(403, 'super_admin_only', { message: 'Only a Super Administrator (the owner) switches the public API of the matrix.' }); state.public_api = body.on === true; return ok({ public_api: state.public_api }); }
   return bad(404, 'not_found');
 }

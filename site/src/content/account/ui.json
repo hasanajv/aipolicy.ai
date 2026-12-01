@@ -5,7 +5,7 @@
   "privacyLink": "Privacy policy",
   "auth": {
     "title": "Sign in",
-    "intro": "A reader account is free. It lets you download the data files of the databases, save items and get an e-mail update about the countries and topics you follow.",
+    "intro": "A reader account is free. It lets you save items, follow countries and topics, and get an e-mail update, daily or weekly, about what you follow. Data files can be downloaded without an account.",
     "how": "There is no password. Enter your e-mail address and we send you a link; opening it signs you in. If you have no account yet, opening the link creates one.",
     "emailLabel": "E-mail address",
     "button": "E-mail me a sign-in link",
@@ -26,7 +26,7 @@
     "chooseLabel": "How do you want to sign in?",
     "chooseEmail": "Continue with e-mail",
     "chooseWhatsApp": "Continue with WhatsApp",
-    "whatsappOff": "WhatsApp sign-in is not switched on yet",
+    "whatsappOff": "WhatsApp sign-in is not available",
     "howWhatsApp": "There is no password. Enter your mobile number and we send you a 6-digit code by WhatsApp; entering it signs you in. If you have no account yet, this creates one.",
     "countryLabel": "Country code",
     "countryChoose": "Choose…",
@@ -80,7 +80,7 @@
     "countryLabel": "Add a country",
     "topicLabel": "Add a topic",
     "choose": "Choose…",
-    "topicGroupNews": "AI Policy News sections",
+    "topicGroupNews": "aipolicy News sections",
     "topicGroupHub": "Intelligence Hub themes",
     "add": "Follow",
     "unfollow": "Stop following",
@@ -130,9 +130,6 @@
     "failed": "Could not save. Try again."
   },
   "download": {
-    "lock": "Free account",
-    "dialogTitle": "Downloads are free with an account",
-    "dialogText": "The database stays open to read and search. To download its data files, sign in to a free reader account or create one. There is no password.",
     "close": "Close",
     "preparing": "Preparing your download…",
     "started": "Your download has started.",
@@ -140,5 +137,7 @@
     "ready": "You are signed in. Download now",
     "readyTitle": "You are signed in",
     "formats": { "r": "Download for R", "json": "Download as JSON", "xlsx": "Download as Excel" }
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): auth.intro no longer says an account lets you download data files (downloads need no account, owner 1 Dec 2026). The approved text is recorded in the pack. The keys download.lock / dialogTitle / dialogText, read by no component and still describing the former account-only downloads, were removed in the code audit of 1 Dec 2026 (docs/CODE-AUDIT-2026-12-01.md). Old → new in the pack. Not approved yet."
 }

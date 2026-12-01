@@ -2,8 +2,8 @@
 // (?q=&category=&region=&country=&from=&to=&sort=&page=) so a search can be shared and bookmarked.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
-import { getJson, apiEnabled, countryName } from '../../lib/news.js';
-import { Card, Empty, Failed } from './parts.jsx';
+import { getJson, apiEnabled, countryName, noArticles } from '../../lib/news.js';
+import { Card, Empty, Failed, SampleBanner } from './parts.jsx';
 
 const KEYS = ['q', 'category', 'region', 'country', 'from', 'to', 'sort', 'page'];
 const readParams = () => { const u = new URLSearchParams(location.search); return Object.fromEntries(KEYS.map((k) => [k, u.get(k) ?? ''])); };
@@ -22,7 +22,9 @@ export default function NewsList({ category = '', region = '', search = false, i
     if (x.sort === 'relevance' && !x.q) p.delete('sort');
     const r = await getJson(`/v1/news?${p}`);
     setBusy(false);
-    if (r.ok) setData(r.data); else setFailed(true);
+    // A design-preview page keeps its labelled samples until the live list has an article of its own.
+    if (r.ok && initial?.designPreview && noArticles(r.data)) return;
+    if (r.ok) setData(r.data); else if (!initial?.designPreview) setFailed(true);
   };
   useEffect(() => {
     const fromUrl = readParams();
@@ -68,6 +70,7 @@ export default function NewsList({ category = '', region = '', search = false, i
         : !data.items.length ? <Empty title={search ? U.search.none : (emptyText ?? U.empty)} note={search ? null : undefined} />
         : <>
           {search && <p class="np-count" role="status">{data.total} {data.total === 1 ? U.search.result : U.search.results}</p>}
+          {data.designPreview && <SampleBanner text={data.banner} />}
           <div class={busy ? 'np-rows is-busy' : 'np-rows'}>{data.items.map((it) => <Card item={it} variant="row" />)}</div>
           {pages > 1 && (
             <nav class="np-pager" aria-label={U.pages}>

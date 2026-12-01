@@ -2,7 +2,9 @@
 // (GET /v1/analysis/signals). Each item names its rule (and version), links to its record and to its source; the rules
 // are listed in words below. Not a judgement of importance. The address holds the view.
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { A, C, fill, num, fmtDate, flagOf, safeHref, NAME, JURIS, useAnalysis, Status, Provenance, readQuery, writeQuery } from './lib.jsx';
+import { Figure, Chart, DataTable, MethodSheet } from '../ds/Figure.jsx';
+import { cols } from '../ds/charts.js';
+import { A, C, FG, useWidth, fill, num, fmtDate, flagOf, safeHref, NAME, JURIS, useAnalysis, Status, Provenance, readQuery, writeQuery } from './lib.jsx';
 
 const K = A.signals;
 const money = (d) => (d?.sanction_amount != null ? `${d.sanction_currency ?? ''} ${Number(d.sanction_amount).toLocaleString('en-GB')}`.trim() : null);
@@ -24,7 +26,11 @@ export default function Signals() {
     }
     return out;
   }, [d]);
+  const [ref, W] = useWidth(720);
   if (!f) return null;
+  // Signals per month: the newest months that fit the width, oldest on the left (every month is in the table).
+  const months = [...(d?.months ?? [])].sort((a, b) => a.month.localeCompare(b.month)), fit = Math.max(4, Math.floor((W - 48) / 34)), drawn = months.slice(-fit);
+  const short = (m) => { const [y, mo] = m.split('-'); return mo ? `${mo}/${y.slice(2)}` : y; };
   const pages = d ? Math.max(1, Math.ceil(d.total / d.pageSize)) : 1;
   return (
     <div class="an" data-signals>
@@ -41,6 +47,17 @@ export default function Signals() {
         </div>
       </section>
       <Status s={s}>{d && <>
+        <div ref={ref}>
+          <Figure class="an-fig" no={fill(FG.no, { n: 1 })} kicker={K.title} title={FG.signals.title}
+            headline={{ value: num(d.total), text: FG.signals.headlineText }}
+            tabs={{ chart: FG.tabs.chart, table: FG.tabs.table, method: FG.tabs.method }}
+            chart={drawn.length ? <Chart class="an-sigchart" svg={cols(drawn.map((m) => ({ label: short(m.month), tip: fmtDate(m.month), v: m.n, mark: m.month === f.month })), { W: Math.max(260, W - 46), H: 190, fs: W < 520 ? 13 : 12.5, every: Math.ceil(drawn.length / Math.max(2, Math.floor((W - 90) / 64))), label: FG.signals.chartLabel })} /> : <p class="an-empty">{K.none}</p>}
+            table={<DataTable caption={FG.signals.title} head={[FG.signals.month, { label: FG.signals.signals, n: true }]} rows={[...months].reverse().map((m) => [fmtDate(m.month), num(m.n)])} />}
+            method={<>
+              <p class="an-fig__k">{K.rulesTitle}</p>
+              <MethodSheet rows={[...d.rules.map((r) => ({ k: `${r.label} (${r.id}, v${r.version})`, v: `${r.rule} Date: ${r.date}. ${r.source}.` })), { k: FG.signals.notJudgement, v: K.notJudgement }]} />
+            </>} />
+        </div>
         <p class="an-count" role="status">{d.total === 1 ? K.count1 : fill(K.count, { n: num(d.total) })}</p>
         {!d.total ? <p class="an-empty">{K.none}</p> : <ol class="an-tl">{blocks.map((b) => (
           <li class="an-tl__block"><h3 class="an-tl__h">{fmtDate(b.key)}</h3>
@@ -59,7 +76,6 @@ export default function Signals() {
           <span>{f.page} / {pages}</span><button type="button" class="an-btn an-btn--ghost" disabled={f.page >= pages} onClick={() => setF({ ...f, page: f.page + 1 })}>→</button></p>}
         <p class="an-note">{K.notJudgement}</p>
         {d.not_assessed?.length > 0 && <p class="an-small">{fill(K.notAssessed, { n: num(d.not_assessed.length) })}</p>}
-        <details class="an-rules" open={false}><summary>{K.rulesTitle}</summary><dl>{d.rules.map((r) => <><dt>{r.label} <span class="an-muted">({r.id}, v{r.version})</span></dt><dd>{r.rule} <span class="an-muted">Date: {r.date}. {r.source}.</span></dd></>)}</dl></details>
         <Provenance d={d} />
       </>}</Status>
     </div>

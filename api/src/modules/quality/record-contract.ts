@@ -63,10 +63,13 @@ export async function recordContract(db: Q): Promise<ContractCheck[]> {
 
   // 5–6. enforced by the database (migrations 358–359)
   const trig = new Set((await rows<{ t: string }>(db, `SELECT tgname AS t FROM pg_trigger WHERE NOT tgisinternal`)).map((r) => r.t));
-  const need5 = ['obs_records_first_release_guard', 'lpm_cells_first_release_guard', 'lpm_threshold_values_first_release_guard', 'mu_dataset_approvals_person_only', 'mu_item_approvals_person_only'];
+  const need5 = ['obs_records_first_release_guard', 'lpm_cells_first_release_guard', 'lpm_threshold_values_first_release_guard', 'mu_dataset_approvals_person_only', 'mu_item_approvals_person_only',
+    // S2 / S3 (migrations 367, 369): the first-release guard is part of each table's guard trigger
+    'lpm_cell_versions_guard', 'lpm_law_links_guard', 'sd_duties_guard', 'sd_duty_versions_guard', 'sd_delivery_guard', 'sd_delivery_versions_guard'];
   out.push({ id: 5, title: 'An AI approval is refused for a run item, an already-published item and after first_release_open = false', status: need5.every((t) => trig.has(t)) ? 'enforced' : 'warn',
     violations: need5.filter((t) => !trig.has(t)).map((t) => `missing trigger ${t}`), note: 'test/first-release-guard.test.ts' });
-  const need6 = ['obs_records_run_gate', 'gov_observations_run_gate', 'lpm_cells_run_gate', 'lpm_threshold_values_run_gate'];
+  const need6 = ['obs_records_run_gate', 'gov_observations_run_gate', 'lpm_cells_run_gate', 'lpm_threshold_values_run_gate',
+    'lpm_cell_versions_guard', 'lpm_law_links_guard', 'sd_duties_guard', 'sd_duty_versions_guard', 'sd_delivery_guard', 'sd_delivery_versions_guard'];
   out.push({ id: 6, title: 'The gate works by run_id; every publish path is gated', status: need6.every((t) => trig.has(t)) ? 'enforced' : 'warn',
     violations: [...need6.filter((t) => !trig.has(t)).map((t) => `missing trigger ${t}`), 'intel_proposals → intel_records: gated in applyProposal (TypeScript), no database trigger yet'], note: 'test/gate-by-stamp.test.ts' });
 

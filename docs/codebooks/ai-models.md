@@ -52,7 +52,7 @@ Scope of that tracker, in words: Every AI Models record: models announced in the
 
 Inclusion criteria of the tracker **Model disclosure** (frontier-ai observatory; `trackers/*.ts` `inclusion`):
 
-- DRAFT — Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them.
+- DRAFT — Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer's official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked.
 
 Scope of that tracker, in words: AI Models items whose disclosure a person (or the verified backfill) has checked in the developer's own materials. (SQL: `t.disclosure_checked_on IS NOT NULL`)
 

@@ -50,7 +50,8 @@ export function checksOf({ sources = [], quote = null, lastChecked = null }, ke)
     else open.push(C.noClaimCheck);
     if (v.classification_confidence === 'stated_by_source') done.push(C.statedBySource);
     const at = v.last_verified_at ?? lastChecked;
-    if (at) done.push(fillIn(C.checkedOn, { date: day(at) }));
+    // an Incident Map date that is only the retrieval date of the sources is labelled as that, never as a check or a verification
+    if (at) done.push(fillIn(v.last_verified_at && v.last_verified_basis === 'sources_last_read' ? C.sourcesRead ?? 'Sources last read: {date}' : C.checkedOn, { date: day(at) }));
     if (v.human_review !== 'individually_reviewed') open.push(C.noPerson);
   } else if (lastChecked) done.push(fillIn(C.checkedOn, { date: day(lastChecked) }));
   return { done, open };

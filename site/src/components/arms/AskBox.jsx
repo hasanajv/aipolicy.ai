@@ -15,12 +15,14 @@ import F from '../../content/arms/five-arms.json';
 import { brandify } from '../Brand.jsx';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { isSignedIn, onAccountChange, readerToken } from '../../lib/account.js';
+import { pricingListed } from '../../lib/features.js';
 
 const A = F.ask;
-// Usability review 1 Dec 2026, fix 8: while no plans are on sale (five-arms.json pricing.listed is false) nobody can
-// subscribe, so the box says Ask aipolicy is in build and offers the free guided page instead of "Subscribe to ask",
+// Usability review 1 Dec 2026, fix 8: while no plans are on sale (lib/features.js pricingListed: subscriptions off, or
+// a pre-launch build with five-arms.json pricing.listed false) nobody can subscribe, so the box says that no plan is
+// on sale and offers the free guided page instead of "Subscribe to ask",
 // the sign-in line and a link to the unlisted /pricing/ page.
-const PLANS = F.pricing?.listed === true;
+const PLANS = pricingListed(F.pricing?.listed);
 const W = A.answer;
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? `{${k}}`));
 const usd = (n) => `US$${Number(n ?? 0).toFixed(2)}`;

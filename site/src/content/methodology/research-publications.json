@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "research-publications",
   "kind": "database",
   "name": "Research Publications",
@@ -74,7 +75,7 @@
               ],
               [
                 "inclusion",
-                "Inclusion rule (AI-policy relevance v2, relevance.ts): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person."
+                "Inclusion rule (AI-policy relevance v2): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person."
               ],
               [
                 "not_quality",
@@ -86,7 +87,7 @@
               ]
             ]
           },
-          "source": "api/src/modules/datasets/research-publications/definition.ts"
+          "source": "api/src/modules/datasets/research-publications/definition.ts; relevance rule: relevance.ts"
         },
         {
           "h": "First keyword filter of the collector",
@@ -148,7 +149,8 @@
       "details": [
         {
           "h": "Codebook",
-          "text": "docs/codebooks/research-publications.md (version 1.0.0); machine-readable: docs/codebooks/json/research-publications.json. Topic taxonomy: api/src/modules/observatories/taxonomy.ts."
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form. The topic taxonomy is written in the program code.",
+          "source": "docs/codebooks/research-publications.md; docs/codebooks/json/research-publications.json; topic taxonomy: api/src/modules/observatories/taxonomy.ts"
         },
         {
           "h": "Classifications and dates (every field and value is defined in the codebook)",

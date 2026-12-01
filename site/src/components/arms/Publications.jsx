@@ -198,15 +198,16 @@ export function PubRail() {
           </div>
         )}
       </div>}
-      <div class="pc-rail__report">
+      {/* Only what exists is shown (design pass, part 4): without a published report or brief the block is left out. */}
+      {rep !== null && <div class="pc-rail__report">
         <p class="pc-rail__k">{R.report}</p>
         {rep === undefined ? <p class="pc-muted" aria-busy="true">{NU.loading}</p>
           : rep ? (<>
               <p class="pc-rail__t"><a href={`/research/output/?slug=${encodeURIComponent(rep.slug)}`}>{rep.title}</a></p>
               <p class="pc-muted">{[LIB.common?.kinds?.[rep.kind] ?? rep.kind, rep.institution ?? rep.publisher, rep.publishedOn ? longDate(rep.publishedOn) : null].filter(Boolean).join(' · ')}</p>
             </>)
-          : <p class="pc-muted">{R.reportNone}</p>}
-      </div>
+          : null}
+      </div>}
       <a class="pc-rail__all" href="/publications/">{R.all} <span aria-hidden="true">→</span></a>
     </aside>
   );

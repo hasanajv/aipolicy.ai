@@ -44,6 +44,22 @@ The technical backbone work used **356–362**:
 | 361_target_status.sql | `aip_target_status` (last updated, stale, public frequency from the schedule) |
 | 362_record_contract_warn.sql | `aip_record_types`, `aip_date_basis` (record contract in warn mode) |
 
+The over-time and state-duties design (`DESIGN-OVER-TIME-AND-STATE-DUTIES.md`, package P0) used **367–372**:
+
+| File | Purpose |
+|---|---|
+| 367_law_text_versions.sql | S2 schema: `lpm_text_versions`, `lpm_text_files`, the ledger `lpm_cell_versions` with its guard, `lpm_law_links`, `lpm_text_signals`, `lpm_recode_tasks`, the pointer columns of `lpm_cells`, the mirror check (off until the store writes the ledger), the shared `aip_partial_date` domain |
+| 368_law_text_versions_backfill.sql | S2 data move: backups and move ledger in `archive`, and the function `lpm_versions_backfill(seed, by)`. The function is called by the release step `text-versions-backfill` with the hand-checked seed file, not by the migration |
+| 369_state_duties.sql | S3 schema: the `sd_*` tables with their evidence, absence, first-release and gate rules |
+| 370_state_duties_search_places_seed.sql | S3: the loader `sd_search_places_seed(places, by)`, called by the release step `state-duties-search-places` |
+| 371_registry_public_reports.sql | Bias Registry: `report_coding.coded_at / coded_by` (backfilled from the event log, backup in `archive`) and the view `registry_public_reports` |
+| 372_over_time_state_duties_fixes.sql | S2/S3 second pass of P0: date basis `not_established` (one fact with `sd_delivery*.delivered_on_not_established`), `lpm_law_links.intel_relationship_id` (the uuid column was mistyped; kept, refused), law links gated as `link:<id>`, RESTRICT on `lpm_cell_versions.reconstructed_from`, `superseded_by` of the same answer/duty/record, `lpm_text_files` frozen, `sd_search_places.duty_ids` must exist, the view `aip_public_deadlines` |
+| 373_law_ledger_mirror_on.sql | S2 package P1: switches `lpm_settings.ledger_mirror` on where it already holds (text versions exist and every published cell has its ledger row); otherwise the release step `text-versions-backfill` switches it on right after the move. Data only (one setting); store.ts writes every published answer through the ledger from P1 on |
+
+A data migration whose data is a hand-checked file creates its backups and a function in the migration, and a release
+step (`api/src/jobs/data-release.ts`) reads the file and calls the function: SQL never holds content that a person checked
+in a file, and the schema does not wait for the content.
+
 ## PGlite folders
 
 A PGlite folder has one owner: opening it takes `<dir>/.aipolicy.lock` (pid, host, start time). A second process is

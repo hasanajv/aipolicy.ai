@@ -31,3 +31,4 @@ deploy/Caddyfile
 /site/coverage/
 /admin/coverage/
 *.bak
+*.whl

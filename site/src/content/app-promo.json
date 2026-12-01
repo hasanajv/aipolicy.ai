@@ -12,6 +12,7 @@
   "screenAlt": "The aipolicy app, showing a preview of the app",
   "newsletter": "Subscribe to aipolicy",
   "newsletterPath": "/newsletter/#subscribe",
-  "noRelease": "The first version of the aipolicy app is being prepared. The download will appear here as soon as it is released.",
-  "newsletterAria": "Subscribe to aipolicy monthly, the free newsletter"
+  "noRelease": "No version of the aipolicy app is available at the moment. The app is an installable web app that you add to your home screen from your browser; it is not in the App Store or on Google Play.",
+  "newsletterAria": "Subscribe to aipolicy monthly, the free newsletter",
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): noRelease rewritten as a statement about now (no version is available; the app is an installable web app, not a store app). /get-app/ shows the install steps only once a current version exists. Old → new in the pack. Not approved yet."
 }

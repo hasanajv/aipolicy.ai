@@ -1,0 +1,21 @@
+---
+// Deadlines for governments (/ai-law-provisions/state-duties/): the cross-law view of the duties on the state, a part of the
+// AI Law Provision Matrix (design docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §3.7; lead decision D4: no
+// catalogue entry of its own). Data: GET /v1/state-duties/* (published rows only), read in the browser. Shown only while
+// the public API is on (content/features.json stateDuties; scripts/drop-hidden-pages.mjs removes the page otherwise).
+// Wording DRAFT: content/state-duties.json.
+import Shell from '../../../components/provisions/ProvisionsShell.astro';
+import Board from '../../../components/state-duties/DeadlinesBoard.jsx';
+import { API_BASE, apiEnabled } from '../../../lib/api.js';
+import T from '../../../content/state-duties.json';
+import '../../../styles/state-duties.css';
+const B = T.board, C = T.common;
+const crumbs = [{ name: C.crumbDatabases, href: '/databases/' }, { name: C.crumbMatrix, href: '/ai-law-provisions/' }, { name: B.title, href: '/ai-law-provisions/state-duties/' }];
+---
+<Shell title={B.title} lede={B.lede} pageTitle={B.pageTitle} description={B.description} crumbs={crumbs}>
+  <div class="ds-wrap ds-wrap--r sd-page">
+    <p class="sd-top"><b>{C.notice}</b> <a href="/ai-law-provisions/state-duties/methodology/">{C.methodLink} →</a></p>
+    <Board client:load />
+    <noscript><p class="sd-state">{apiEnabled && <a href={`${API_BASE}/v1/state-duties/delivery.csv`}>{B.downloads.delivery}</a>} · <a href="/ai-law-provisions/state-duties/methodology/">{C.methodLink}</a></p></noscript>
+  </div>
+</Shell>

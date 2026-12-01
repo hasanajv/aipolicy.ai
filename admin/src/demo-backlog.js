@@ -1,7 +1,7 @@
 // Demo backend for the pages built on 23 Nov 2026 (AI tasks M4.7, Legal status M2.5, Search synonyms M5.7).
 // Sample data only, marked "(sample)"; nothing is sent anywhere; AI stays paused in the demo too.
 const tasks = [
-  ['news.write', 'news', 'AI Policy News: draft an article (always to the editor)'], ['news.verify', 'news', 'AI Policy News: grounding check of a draft'],
+  ['news.write', 'news', 'aipolicy News: draft an article (always to the editor)'], ['news.verify', 'news', 'aipolicy News: grounding check of a draft'],
   ['intel.extract', 'hub', 'Law & Standards: extract a proposal from a document (always reviewed)'], ['weekly.write', 'newsletter', 'aipolicy Monthly: draft the edition'],
 ].map(([task, area, label]) => ({ task, area, label, automation_class: 'B', enabled: true, openai_model: null, max_output_tokens: null, daily_usd: null, monthly_usd: null, max_calls_per_day: null, note: null,
   updated_by: 'migration 192', updated_at: new Date().toISOString(), usage: { dayUsd: 0, monthUsd: 0, dayCalls: 0 } }));

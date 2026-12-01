@@ -52,7 +52,7 @@ Start with [COMMON.md](COMMON.md): record states, sources, links, the publicatio
 | [AI Geopolitics & Strategic Intelligence Observatory](observatory-ai-geopolitics.md) | Compute & capability thresholds in law, Export controls & chip policy | [json/observatory-ai-geopolitics.json](json/observatory-ai-geopolitics.json) |
 | [AI Socioeconomic Impact Observatory](observatory-ai-socioeconomic.md) | Evidence tracker, Official indicators, Public opinion | [json/observatory-ai-socioeconomic.json](json/observatory-ai-socioeconomic.json) |
 
-Not covered: AI Policy News and aipolicy Monthly (publications, not datasets); the AI Procurement & Vendor Database (retired, removed from the public platform).
+Not covered: aipolicy News and aipolicy Monthly (publications, not datasets); the AI Procurement & Vendor Database (retired, removed from the public platform).
 
 ## How these codebooks are made and versioned
 

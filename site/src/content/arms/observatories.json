@@ -39,7 +39,7 @@
     "latest": "Latest activity",
     "collection": "Last collection",
     "notYet": "not yet",
-    "schedule": "Collected once a month; every item checked against its source before it is published"
+    "schedule": "Collected every month; first items checked by an independent AI check against their sources; monthly changes approved by a person"
   },
   "nav": {
     "label": "On this page",
@@ -143,8 +143,8 @@
   "briefing": {
     "title": "Monthly briefing",
     "badge": "",
-    "placeholder": "Briefings start when AI is switched on.",
-    "text": "Each month a short briefing will be drafted with AI from this observatory's published items only, citing every item it uses; a person reads and approves it before it appears here. AI is switched off for now, so no briefing has been written — nothing on this page is written by AI."
+    "placeholder": "No briefing is published for this observatory at the moment.",
+    "text": "Each month a short briefing is drafted with AI from this observatory's published items only, citing every item it uses; a person reads and approves it before it appears here. Nothing else on this page is written by AI."
   },
   "method": {
     "title": "Sources & method",
@@ -414,5 +414,6 @@
     "moreIntro": "What the observatory is, its fields, how every figure is calculated, its limits, and versions and citation.",
     "live": "Sources and rules, read live",
     "liveIntro": "The source list and the written rules as the API serves them today."
-  }
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

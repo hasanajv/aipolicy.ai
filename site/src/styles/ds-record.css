@@ -50,6 +50,9 @@ html:not(.ds-js) .rs-switch { display: none; }
   .rs-howto { display: none; }
   .rs-col:empty { display: none; }
   .rs.is-annotated [data-rs-n]::after { display: grid; }
+  /* the evidence-class tag is one short line: its number sits before the tag, not on its first letters (usability review 2) */
+  .rs.is-annotated .rs-head [data-rs-n] { margin-left: 36px; }
+  .rs.is-annotated .rs-head [data-rs-n]::after { left: -36px; top: 50%; transform: translateY(-50%); }
 }
 @media (max-width: 760px) {
   .rs-col { grid-template-columns: minmax(0, 1fr); }
@@ -116,6 +119,8 @@ html:not(.ds-js) .rs-use__btns button { display: none; }
   .rs-col { display: block; }
   .rs-note { break-inside: avoid; margin: 10pt 0 0 !important; }
   .rs.is-annotated [data-rs-n]::after { display: grid; }
+  .rs.is-annotated .rs-head [data-rs-n] { margin-left: 36px; }
+  .rs.is-annotated .rs-head [data-rs-n]::after { left: -36px; top: 50%; transform: translateY(-50%); }
   .rs-tl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rs-tl__i, .rs-use { break-inside: avoid; }
 }

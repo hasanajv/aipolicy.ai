@@ -9,6 +9,8 @@ import { checkLawQuotes, type TextStyle } from './quote-check.js';
 import { CODEBOOKS, CURRENT_CODEBOOK, QUOTE_MAX, STALE_AFTER_DAYS, THEMES, VALUES, VALUE_KEYS, codebook, type CellValue, type Codebook } from './codebook.js';
 import { jobStamp } from '../../jobs/context.js';
 import { gateVerdict } from '../../publishing/monthly-gate.js';
+import { proposeVersionTx, publishVersionsTx } from './versions.js';
+import { ensureDefaultTextVersionTx } from './text-versions.js';
 
 export class LpmError extends Error {
   constructor(public code: string, message: string, public status: 400 | 403 | 404 | 409 = 400) { super(message); }
@@ -135,6 +137,7 @@ export async function importRelease(db: Db, rel: Release, actor: Actor = { kind:
   const byKey = new Map(cb.provisions.map((p) => [p.key, p]));
   const report = { laws_added: 0, laws_existing: 0, laws_skipped: [] as { law: string; reason: string }[], cells_added: 0, cells_existing: 0, cells_refused: [] as { law: string; provision: string; problems: string[] }[] };
   const misplaced = new Map(releaseQuoteProblems(rel).map((x) => [`${x.law}/${x.provision}`, x.problem]));
+  const hasTv = await hasLedger(db);
   for (const L of rel.laws) {
     const l = L.law;
     const rec = (await db.query<{ id: string }>(
@@ -152,6 +155,8 @@ export async function importRelease(db: Db, rel: Release, actor: Actor = { kind:
         await tx.query(`INSERT INTO lpm_laws (id, record_id, short_name, jurisdiction, text_version, language, language_note, source_url, source_note, codebook_version, coded_on, coder, position, record_fingerprint, scope_type, text_style, texts)
           SELECT $1, r.id, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, (SELECT coalesce(max(position), 0) + 10 FROM lpm_laws), ${FINGERPRINT}, $13, $14, $15::text[] FROM intel_records r WHERE r.id = $2::uuid`,
           [l.key, rec[0]!.id, l.short, l.jurisdiction, l.text_version, l.language, l.language_note ?? null, l.source_url, l.source_note ?? null, cb.version, rel.coded_on, rel.coder, scope, l.text_style ?? null, l.texts ?? null]);
+        // once answers are written through the ledger (S2), a new law starts with its text version (completed by a person)
+        if (await ledgerOn(tx)) await ensureDefaultTextVersionTx(tx, l.key, actor.name);
         report.laws_added++;
       } else {
         report.laws_existing++;
@@ -167,8 +172,8 @@ export async function importRelease(db: Db, rel: Release, actor: Actor = { kind:
         const problems = p ? cellProblems(input, p) : ['unknown provision'];
         if (misplaced.has(`${l.key}/${c.provision}`)) problems.push(`Quotation check: ${misplaced.get(`${l.key}/${c.provision}`)}.`);
         if (problems.length) { report.cells_refused.push({ law: l.key, provision: c.provision, problems }); continue; }
-        const ins = await tx.query<{ id: string }>(`INSERT INTO lpm_cells (law_id, codebook_version, provision_key, value, structured, articles, quote, quote_language, quote_translation, source_url, coded_on, coder, note, second_pass, created_by_kind, run_id, collector_job_id)
-          VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) ON CONFLICT (law_id, provision_key) DO NOTHING RETURNING id`,
+        const ins = await tx.query<{ id: string }>(`INSERT INTO lpm_cells (law_id, codebook_version, provision_key, value, structured, articles, quote, quote_language, quote_translation, source_url, coded_on, coder, note, second_pass, created_by_kind, run_id, collector_job_id${hasTv ? ', text_version_id' : ''})
+          VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17${hasTv ? `, (SELECT id FROM lpm_text_versions WHERE law_id = $1 AND is_current)` : ''}) ON CONFLICT (law_id, provision_key) DO NOTHING RETURNING id`,
           [l.key, ccb.version, c.provision, input.value, JSON.stringify(input.structured ?? {}), input.articles, input.quote, input.quote_language, input.quote_translation, input.source_url, input.coded_on, input.coder, input.note,
             input.second_pass, actor.kind, jobStamp().runId, jobStamp().jobId]);
         if (!ins.rows.length) { report.cells_existing++; continue; }
@@ -189,6 +194,22 @@ async function trail(db: Db, cellId: string | number, actor: Actor, action: stri
   await db.query(`INSERT INTO lpm_cell_history (cell_id, version, actor, actor_kind, action, fields, snapshot, note)
     SELECT c.id, c.version, $2, $3, $4, $5::jsonb, ${CELL_SNAP}, $6 FROM lpm_cells c WHERE c.id = $1`, [cellId, actor.name, actor.kind, action, JSON.stringify(fields), note ?? null]);
 }
+
+// ---------- the ledger (S2, package P1): every published state of an answer is a row of lpm_cell_versions ----------
+
+/** Are the S2 tables there (migration 367)? A database before it keeps the old single-row behaviour. */
+const hasLedger = async (db: Pick<Db, 'query'>) => (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'lpm_cells' AND column_name = 'current_version_id'`)).rows.length > 0;
+/** Is the mirror check on (every published answer written through the ledger)? */
+const ledgerOn = async (db: Pick<Db, 'query'>) => (await hasLedger(db)) && (await db.query<{ on: boolean }>(`SELECT ledger_mirror AS on FROM lpm_settings WHERE id`)).rows[0]?.on === true;
+/** The text an answer of this cell is written on: the cell's own, or its law's current text (null: the data move has not run). */
+async function cellText(db: Pick<Db, 'query'>, cell: { law_id: string; text_version_id?: string | null }): Promise<string | null> {
+  if (cell.text_version_id) return cell.text_version_id;
+  if (!(await hasLedger(db))) return null;
+  return (await db.query<{ id: string }>(`SELECT id FROM lpm_text_versions WHERE law_id = $1 AND is_current`, [cell.law_id])).rows[0]?.id ?? null;
+}
+
+/** A line in a cell's trail with the cell as it stands (versions.ts and text-versions.ts write 'version_published'). */
+export const cellTrail = (db: Db, cellId: string | number, actor: Actor, action: string, fields: { field: string; from: unknown; to: unknown }[], note?: string | null) => trail(db, cellId, actor, action, fields, note);
 
 export async function cellHistory(db: Db, cellId: string) {
   return (await db.query(`SELECT id, version, at, actor, actor_kind, action, fields, note FROM lpm_cell_history WHERE cell_id = $1 ORDER BY id DESC LIMIT 200`, [cellId])).rows;
@@ -238,8 +259,9 @@ const EDITABLE = ['value', 'structured', 'articles', 'quote', 'quote_language', 
 /** A person corrects a cell. A published cell stays published under the editor's own name (the editor approves what they wrote). */
 export async function updateCell(db: Db, cellId: string, patch: Record<string, unknown>, actor: Actor, reason?: string) {
   if (actor.kind !== 'person' || !actor.staffId) throw new LpmError('person_required', 'Only a signed-in person may change a cell.', 403);
+  const ledger = await hasLedger(db);
   return db.transaction(async (tx) => {
-    const cur = (await tx.query<any>(`SELECT ${ADMIN_CELL} FROM lpm_cells c WHERE c.id = $1 FOR UPDATE`, [cellId])).rows[0];
+    const cur = (await tx.query<any>(`SELECT ${ADMIN_CELL}${ledger ? ', c.text_version_id, c.current_version_id::text AS current_version_id' : ''} FROM lpm_cells c WHERE c.id = $1 FOR UPDATE`, [cellId])).rows[0];
     if (!cur) throw new LpmError('not_found', 'No such cell.', 404);
     const cb = codebook(cur.codebook_version)!;
     const p = cb.provisions.find((x) => x.key === cur.provision_key)!;
@@ -257,6 +279,21 @@ export async function updateCell(db: Db, cellId: string, patch: Record<string, u
     if (problems.length) throw new LpmError('invalid', problems.join(' '));
     const fields = EDITABLE.filter((k) => JSON.stringify(next[k] ?? null) !== JSON.stringify(cur[k] ?? null)).map((k) => ({ field: k, from: cur[k] ?? null, to: next[k] ?? null }));
     if (!fields.length) return { changed: false, cell: cur };
+    // S2: a PUBLISHED answer that is in the ledger is never overwritten: the change is a new version of kind "correction"
+    // (same text, same codebook), approved by the editor, with its public corrections-log entry (content rule 7).
+    if (cur.state === 'published' && cur.current_version_id) {
+      const why = (reason ?? '').trim();
+      if (why.length < 5) throw new LpmError('reason_required', 'A change to a published answer is published as a correction by aipolicy, with an entry in the corrections log: give its reason (what was wrong).');
+      const tv = (await cellText(tx, cur))!;
+      const v = await proposeVersionTx(tx, { law_id: cur.law_id, provision_key: cur.provision_key, codebook_version: cur.codebook_version, text_version_id: tv, change_kind: 'correction', prev_version_id: cur.current_version_id,
+        change_reason: why, value: next.value as CellValue, structured: next.structured as Record<string, unknown>, articles: next.articles as string | null, quote: next.quote as string | null,
+        quote_language: next.quote_language as string | null, quote_translation: next.quote_translation as string | null, source_url: next.source_url as string, note: next.note as string | null,
+        coded_on: next.coded_on as string, coder: actor.name, run_id: null }, actor);
+      const r = await publishVersionsTx(tx, [v.id], actor, { correction: { summary: why }, trail: false });
+      if (!r.published.length) throw new LpmError('refused', `The correction was not published: ${r.refused.map((x) => x.reason).join('; ')}.`, 409);
+      await trail(tx, cellId, actor, 'edited', fields, reason);
+      return { changed: true, correction: true, version_id: v.id, cell: (await tx.query<any>(`SELECT ${ADMIN_CELL} FROM lpm_cells c WHERE c.id = $1`, [cellId])).rows[0] };
+    }
     await tx.query(`UPDATE lpm_cells SET value = $2, structured = $3::jsonb, articles = $4, quote = $5, quote_language = $6, quote_translation = $7, source_url = $8, coded_on = $9, note = $10, coder = $11,
         second_pass = NULL, version = version + 1, updated_at = now(),
         approved_by_staff = CASE WHEN state = 'published' THEN $12::uuid ELSE approved_by_staff END, approved_by_name = CASE WHEN state = 'published' THEN $11 ELSE approved_by_name END,
@@ -264,6 +301,71 @@ export async function updateCell(db: Db, cellId: string, patch: Record<string, u
       WHERE id = $1`, [cellId, next.value, JSON.stringify(next.structured), next.articles, next.quote, next.quote_language, next.quote_translation, next.source_url, next.coded_on, next.note, actor.name, actor.staffId]);
     await trail(tx, cellId, actor, 'edited', fields, reason);
     return { changed: true, cell: (await tx.query<any>(`SELECT ${ADMIN_CELL} FROM lpm_cells c WHERE c.id = $1`, [cellId])).rows[0] };
+  });
+}
+
+// ---------- corrections applied by a data release (step `standing-corrections`) ----------
+
+/** One replacement inside a text: the words as they stand (`from`) and the words that take their place (`to`). */
+export interface TextFix { from: string; to: string }
+export type FixOutcome = 'applied' | 'already_applied' | 'conflict' | 'not_found' | 'not_published' | 'needs_person';
+const LAW_TEXT_FIELDS = ['text_version', 'source_note', 'language_note'] as const;
+
+/**
+ * A data release corrects a statement in a law's own description (text version, source note): the words `from` are
+ * replaced by `to`, and nothing else is touched. Idempotent: a text that already holds `to` is left alone (so `to` may
+ * keep the words of `from`, e.g. a sentence added after them); a text that holds neither is a conflict and is left alone. The trail is a line in the activity log
+ * (admin_audit) with the text before and after; the laws table has no history of its own.
+ */
+export async function correctLawText(db: Db, lawId: string, field: string, fix: TextFix, o: { by: string; reason: string }): Promise<{ outcome: FixOutcome; reason?: string }> {
+  if (!(LAW_TEXT_FIELDS as readonly string[]).includes(field)) throw new LpmError('invalid', `A release may correct only ${LAW_TEXT_FIELDS.join(', ')} of a law.`);
+  if (!o.reason?.trim()) throw new LpmError('reason_required', 'A correction needs its reason.');
+  if (!fix.from || !fix.to || fix.from === fix.to) throw new LpmError('invalid', 'A correction names the words as they stand and the words that replace them.');
+  return db.transaction(async (tx) => {
+    const cur = (await tx.query<Record<string, string | null>>(`SELECT ${field} AS v FROM lpm_laws WHERE id = $1 FOR UPDATE`, [lawId])).rows[0];
+    if (!cur) return { outcome: 'not_found' as const, reason: 'the law is not in the matrix' };
+    const v = cur.v ?? '';
+    // the corrected words are checked first: a correction may keep the old words inside the new ones (an added sentence)
+    if (v.includes(fix.to)) return { outcome: 'already_applied' as const };
+    if (!v.includes(fix.from)) return { outcome: 'conflict' as const, reason: 'the text holds neither the words the check read nor the corrected words' };
+    const next = v.split(fix.from).join(fix.to);
+    await tx.query(`UPDATE lpm_laws SET ${field} = $2, updated_at = now() WHERE id = $1`, [lawId, next]);
+    await tx.query(`INSERT INTO admin_audit (actor_id, actor_name, action, target, detail) VALUES (NULL, $1, $2, $3, $4::jsonb)`,
+      [o.by, `Provision Matrix: correction of ${field} of ${lawId}`, `lpm_laws:${lawId}`, JSON.stringify({ field, from: v, to: next, reason: o.reason })]);
+    return { outcome: 'applied' as const };
+  });
+}
+
+/**
+ * A data release corrects the NOTE of a published answer (never its value, article or quotation: those are what the
+ * independent check confirmed, and a change to them is a person's "Correct"). The words `from` are replaced by `to`.
+ * The answer stays published; its trail gets an `edited` line, actor kind "system", whose note starts "Correction:"
+ * and gives the reason. The data move of migration 368 rebuilds exactly such a line as a `correction` version of the
+ * answer with that reason, so this step runs BEFORE the move. Once the answer has its ledger row
+ * (lpm_cells.current_version_id), a published correction needs a person and a corrections-log entry (migration 367):
+ * the release then leaves the answer alone and says so.
+ * An answer that is not published is left alone too (`not_published`): a first-release approval needs the cell as it
+ * was checked; the correction is applied by the replay that follows the approval.
+ */
+export async function correctPublishedCellNote(db: Db, lawId: string, provision: string, fix: TextFix, o: { by: string; reason: string }): Promise<{ outcome: FixOutcome; reason?: string; cell_id?: string }> {
+  if (!o.reason?.trim()) throw new LpmError('reason_required', 'A correction needs its reason.');
+  if (!fix.from || !fix.to || fix.from === fix.to) throw new LpmError('invalid', 'A correction names the words as they stand and the words that replace them.');
+  const hasLedger = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'lpm_cells' AND column_name = 'current_version_id'`)).rows.length > 0;
+  return db.transaction(async (tx) => {
+    const cur = (await tx.query<any>(`SELECT c.id::text AS id, c.state, c.value, c.note, c.codebook_version${hasLedger ? ', c.current_version_id' : ''} FROM lpm_cells c WHERE c.law_id = $1 AND c.provision_key = $2 FOR UPDATE`, [lawId, provision])).rows[0];
+    if (!cur) return { outcome: 'not_found' as const, reason: 'the answer is not in the matrix' };
+    const v: string = cur.note ?? '';
+    if (v.includes(fix.to)) return { outcome: 'already_applied' as const, cell_id: cur.id };
+    if (!v.includes(fix.from)) return { outcome: 'conflict' as const, cell_id: cur.id, reason: 'the note holds neither the words the check read nor the corrected words' };
+    if (cur.state !== 'published') return { outcome: 'not_published' as const, cell_id: cur.id, reason: `the answer is ${cur.state}: it is corrected by the replay that follows its approval` };
+    if (hasLedger && cur.current_version_id != null) return { outcome: 'needs_person' as const, cell_id: cur.id, reason: 'the answer already has its ledger row: a person applies this correction with "Correct" in the admin, with its corrections-log entry' };
+    const next = v.split(fix.from).join(fix.to);
+    const p = codebook(cur.codebook_version)?.provisions.find((x) => x.key === provision);
+    if (!EVIDENCE.includes(cur.value) && blank(next)) return { outcome: 'conflict' as const, cell_id: cur.id, reason: 'this value needs a note' };
+    if (!p) return { outcome: 'conflict' as const, cell_id: cur.id, reason: 'unknown provision' };
+    await tx.query(`UPDATE lpm_cells SET note = $2, version = version + 1, updated_at = now() WHERE id = $1`, [cur.id, next]);
+    await trail(tx, cur.id, { kind: 'system', name: o.by }, 'edited', [{ field: 'note', from: v, to: next }], `Correction: ${o.reason.trim()}`);
+    return { outcome: 'applied' as const, cell_id: cur.id };
   });
 }
 
@@ -285,17 +387,35 @@ export async function decideCells(db: Db, ids: (string | number)[], decision: De
   if ((decision === 'reject' || decision === 'unpublish') && !why) throw new LpmError('reason_required', 'A reason is required.');
   const list = [...new Set(ids.map(String))].filter((x) => /^\d+$/.test(x));
   if (!list.length) throw new LpmError('invalid', 'No cells given.');
+  const ledger = await hasLedger(db);
   return db.transaction(async (tx) => {
-    const rows = (await tx.query<{ id: string; state: string; recheck: boolean; law_id: string }>(`SELECT id::text, state, recheck, law_id FROM lpm_cells WHERE id = ANY($1::bigint[]) FOR UPDATE`, [list])).rows;
+    const rows = (await tx.query<any>(`SELECT ${ADMIN_CELL}, c.id::text AS id, c.law_id, c.run_id${ledger ? ', c.text_version_id, c.current_version_id::text AS current_version_id' : ''} FROM lpm_cells c WHERE c.id = ANY($1::bigint[]) FOR UPDATE`, [list])).rows;
     let ok = rows.filter((r) => FROM[decision].includes(r.state) && (decision !== 'recheck_done' || r.recheck));
     // A cell stamped with a monthly run waits for the owner's approval of that run (migration 358; the trigger enforces it too).
     if (decision === 'approve') { const free = []; for (const r of ok) if (!(await gateVerdict(tx, 'law-provision-matrix', r.id))) free.push(r); ok = free; }
     const skipped = list.length - ok.length;
     for (const r of ok) {
-      if (decision === 'approve') await tx.query(`UPDATE lpm_cells SET state = 'published', approved_by_staff = $2::uuid, approved_by_name = $3, approved_at = now(), review_note = NULLIF($4, ''), updated_at = now(),
+      const tv = decision === 'approve' || decision === 'unpublish' ? await cellText(tx, r) : null;
+      if (decision === 'approve' && tv) {
+        // S2: the approval is a ledger row first (a first coding, or a correction when the answer was published before on
+        // this text), then the cell mirrors it, in this transaction (versions.ts publishVersionsTx). The cell's run stamp
+        // was checked above; the ledger row carries none (one gate per approval).
+        const prev = (await tx.query<{ id: string }>(`SELECT id::text AS id FROM lpm_cell_versions WHERE law_id = $1 AND provision_key = $2 AND text_version_id = $3 AND state IN ('published','withdrawn') ORDER BY version_no DESC LIMIT 1`,
+          [r.law_id, r.provision_key, tv])).rows[0]?.id ?? null;
+        if (prev && !why) throw new LpmError('reason_required', `${r.law_id}/${r.provision_key} was published before: publishing it again is a correction by aipolicy; give the reason.`);
+        const v = await proposeVersionTx(tx, { law_id: r.law_id, provision_key: r.provision_key, codebook_version: r.codebook_version, text_version_id: tv, change_kind: prev ? 'correction' : 'first_coding', prev_version_id: prev,
+          change_reason: prev ? why : null, value: r.value, structured: r.structured ?? {}, articles: r.articles, quote: r.quote, quote_language: r.quote_language, quote_translation: r.quote_translation,
+          source_url: r.source_url, note: r.note, coded_on: r.coded_on, coder: r.coder, second_pass: r.second_pass, run_id: null }, actor);
+        const p = await publishVersionsTx(tx, [v.id], actor, { approvalRef: aiCheck ? o.approvalRef : undefined, reviewNote: why, trail: false, ...(prev ? { correction: { summary: why } } : {}) });
+        if (!p.published.length) throw new LpmError('refused', `${r.law_id}/${r.provision_key}: ${p.refused.map((x) => x.reason).join('; ')}.`, 409);
+      } else if (decision === 'approve') await tx.query(`UPDATE lpm_cells SET state = 'published', approved_by_staff = $2::uuid, approved_by_name = $3, approved_at = now(), review_note = NULLIF($4, ''), updated_at = now(),
           approval_basis = $5, approval_ref = $6 WHERE id = $1`, [r.id, actor.staffId, actor.name, why, aiCheck ? 'first_release_ai_checked' : 'person_review', aiCheck ? o.approvalRef : null]);
       else if (decision === 'reject') await tx.query(`UPDATE lpm_cells SET state = 'rejected', review_note = $2, updated_at = now() WHERE id = $1`, [r.id, why]);
-      else if (decision === 'unpublish') await tx.query(`UPDATE lpm_cells SET state = 'unpublished', review_note = $2, updated_at = now() WHERE id = $1`, [r.id, why]);
+      else if (decision === 'unpublish') {
+        await tx.query(`UPDATE lpm_cells SET state = 'unpublished', review_note = $2, updated_at = now() WHERE id = $1`, [r.id, why]);
+        // its ledger row is withdrawn with the same reason (the public history no longer shows it as an answer)
+        if (r.current_version_id) await tx.query(`UPDATE lpm_cell_versions SET state = 'withdrawn', review_note = $2 WHERE id = $1::bigint AND state IN ('published')`, [r.current_version_id, why]);
+      }
       else if (decision === 'reopen') await tx.query(`UPDATE lpm_cells SET state = 'candidate', approved_by_staff = NULL, approved_by_name = NULL, approved_at = NULL, updated_at = now() WHERE id = $1`, [r.id]);
       else await tx.query(`UPDATE lpm_cells SET recheck = false, recheck_reason = NULL, recheck_at = NULL, last_checked_on = current_date, updated_at = now() WHERE id = $1`, [r.id]);
       await trail(tx, r.id, actor, { approve: 'approved', reject: 'rejected', unpublish: 'unpublished', reopen: 'reopened', recheck_done: 'recheck_cleared' }[decision], [], why || null);
@@ -324,13 +444,13 @@ const PUBLIC_CELL = `c.law_id, c.provision_key, c.value, c.structured, c.article
 export async function publicLaws(db: Db, f: { scope_type?: ScopeType } = {}) {
   return (await db.query<any>(`SELECT ${LAW_COLS}, (SELECT count(*)::int FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') AS cells_published
     FROM lpm_laws l JOIN intel_records r ON r.id = l.record_id
-    WHERE ${RECORD_PUBLIC} AND EXISTS (SELECT 1 FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') ${f.scope_type ? 'AND l.scope_type = $1' : ''}
+    WHERE ${RECORD_PUBLIC} AND l.matrix_role = 'current' AND EXISTS (SELECT 1 FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') ${f.scope_type ? 'AND l.scope_type = $1' : ''}
     ORDER BY (l.scope_type <> 'ai_specific'), l.position, l.id`, f.scope_type ? [f.scope_type] : [])).rows;
 }
 
 export async function publicCells(db: Db, f: { laws?: string[]; provisions?: string[]; scope_type?: ScopeType } = {}) {
   const params: unknown[] = [];
-  let where = `c.state = 'published' AND ${RECORD_PUBLIC}`;
+  let where = `c.state = 'published' AND ${RECORD_PUBLIC} AND l.matrix_role = 'current'`;
   if (f.scope_type) { params.push(f.scope_type); where += ` AND l.scope_type = $${params.length}`; }
   if (f.laws) { params.push(f.laws); where += ` AND c.law_id = ANY($${params.length}::text[])`; }
   if (f.provisions) { params.push(f.provisions); where += ` AND c.provision_key = ANY($${params.length}::text[])`; }

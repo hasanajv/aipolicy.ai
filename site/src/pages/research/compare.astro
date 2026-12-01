@@ -5,8 +5,17 @@
 import Shell from '../../components/analysis/AnalysisShell.astro';
 import Tool from '../../components/analysis/Compare.jsx';
 import A from '../../content/arms/analysis.json';
-const T = A.compare;
+import D4 from '../../content/design-pass-4.json';
+import { hiddenHref } from '../../lib/features.js';
+const T = A.compare, L = D4.research.laws;
 ---
-<Shell pageTitle={T.pageTitle} description={T.lede} title={T.title} lede={T.lede}>
+<Shell pageTitle={T.pageTitle} description={T.lede} title={T.title} lede={T.lede} tool="compare">
+  {/* Compare laws (design pass, part 4): the AI Law Provision Matrix is the comparison of what laws say; this tool counts records. */}
+  {!hiddenHref(L.href) && <a slot="before" class="an-laws" href={L.href}>
+    <span class="an-laws__k ds-key">{L.key}</span>
+    <span class="an-laws__t">{L.title}</span>
+    <span class="an-laws__p">{L.text}</span>
+    <span class="an-laws__go">{L.link} <span aria-hidden="true">→</span></span>
+  </a>}
   <Tool client:load />
 </Shell>

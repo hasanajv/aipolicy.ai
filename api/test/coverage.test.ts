@@ -3,11 +3,12 @@
 // where a dataset has no such stage; "no records collected yet", never "no activity"; Bias Registry small counts
 // withheld; sub-national units present in the data; administrators only; CSV and Excel exports; editable limitations.
 import { describe, it, expect } from 'vitest';
-import { setup, staffCaller } from './helpers.js';
+import { setup, staffCaller, codeReports } from './helpers.js';
 import { runSourcesSync } from '../src/jobs/sources-sync.js';
 import { runQualityReport } from '../src/jobs/quality-report.js';
 import { computeCoverage } from '../src/modules/coverage/compute.js';
 import { exportRows, NO_RECORDS } from '../src/modules/coverage/report.js';
+import { TARGETS } from '../src/modules/targets/registry.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 
@@ -59,7 +60,10 @@ describe('coverage matrix and population report', () => {
     const datasets = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ds_datasets WHERE id NOT IN ('news','weekly') AND kind <> 'intelligence_observatory'`)).rows[0]!.n;
     // the existing three, the Bias Registry aggregate, every database on the scaffold (planned ones too) and the two record
     // datasets of the observatories (migration 290); the six intelligence observatories are views, not in the matrix
-    expect(datasets).toBe(13);
+    // derived from the Target Registry (1 Dec 2026: 23): the listed databases with a catalogue row, without the two publications
+    const expected = TARGETS.filter((t) => t.dsDataset && ['database', 'tracker'].includes(t.kind)).length;
+    expect(datasets).toBe(expected);
+    expect(datasets).toBeGreaterThanOrEqual(13);
     expect((await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM cov_cells c JOIN cov_jurisdictions j ON j.code = c.jurisdiction WHERE j.kind <> 'subnational' AND j.kind <> 'unrecorded'`)).rows[0]!.n).toBe(countries * datasets);
     expect(r.ms).toBeGreaterThanOrEqual(0);
 
@@ -196,6 +200,7 @@ describe('public coverage view (/v1/coverage)', () => {
       const ctx = await setup({ REGISTRY_PUBLIC_MIN: min, REGISTRY_CELL_MIN: cellMin });
       await seed(ctx);
       await ctx.db.query(`UPDATE reports SET consent_publish = true`);
+      await codeReports(ctx.db);   // only reports a reviewer has coded are counted (migration 371, view registry_public_reports)
       await computeCoverage(ctx.db, 'test');
       const d = await (await ctx.callAnon('GET', '/v1/coverage')).json() as any;
       expect(d.rows.find((r: any) => r.code === 'AT').cells['bias-registry']).toEqual(at);

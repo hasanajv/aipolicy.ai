@@ -122,6 +122,7 @@ const SWEEP = 8; // seconds per revolution
         meta.textContent = [`${v.version}`, v.platform, size(v.size)].filter(Boolean).join(' · ');
         meta.hidden = false;
         box.querySelector<HTMLElement>('[data-app-none]')!.hidden = true;
+        document.querySelector<HTMLElement>('[data-app-steps]')?.removeAttribute('hidden');   // the install steps (/get-app/)
         if (v.notes) { const n = box.querySelector<HTMLElement>('[data-app-notes]')!; n.textContent = v.notes; n.hidden = false; }
       }).catch(() => {});
     }

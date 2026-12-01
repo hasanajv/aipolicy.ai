@@ -1,5 +1,26 @@
 {
-  "_note": "Feature availability (owner decision 1 Dec 2026, \"Everything visible is Live\"; CLAUDE.md content rule 1). The ONE place that decides which built features are shown on the public website and app. A feature with \"on\": false is hidden everywhere public: its pages are removed from the build (scripts/drop-hidden-pages.mjs; the old address forwards to `fallback` with a temporary 302), every link, button and mention keyed to it is left out (src/lib/features.js), and scripts/check-public-build.mjs fails the build if any built page still links to one of its routes. The admin panel is not affected. To switch a feature on: meet its prerequisite (docs/ACTIVATION-CHECKLIST.md), set \"on\": true here, rebuild site and app. The API's runtime view of the same prerequisites is GET /v1/features (api/src/routes/features.ts). Review-preview builds may set PUBLIC_FEATURES_ALL=1 to show everything (never production). Not shown publicly; wording of `label` is internal.",
+  "_note": "Feature availability (owner decision 1 Dec 2026, \"Everything visible is Live\"; CLAUDE.md content rule 1). The ONE place that decides which built features are shown on the public website and app. A feature that is off is hidden everywhere public: its pages are removed from the build (scripts/drop-hidden-pages.mjs; the old address forwards to `fallback` with a temporary 302), every link, button and mention keyed to it is left out (src/lib/features.js), and scripts/check-public-build.mjs fails the build if any built page still links to one of its routes. The admin panel is not affected. PROFILES (owner decision 1 Dec 2026, \"Launch configuration\"): one build-time setting, PUBLIC_FEATURE_PROFILE=launch|prelaunch, sets every switch. \"prelaunch\" = each feature's own \"on\" value below (what operates before the launch day). \"launch\" = those plus every feature listed in profiles.launch.on (the public launch happens together with switching on AI, the Bias Registry intake, payments and e-mail sending, so the launch build shows them as operating). Without the setting, `defaultProfile` applies. Single features can still be overridden for one build: PUBLIC_FEATURES_ON=key,key and PUBLIC_FEATURES_OFF=key,key (OFF wins). Set these in the build environment (the post-build scripts read the process environment and site/.env.production, .env). To switch a feature on for good, before or after launch: meet its prerequisite (docs/ACTIVATION-CHECKLIST.md), set \"on\": true here, rebuild site and app. The API's runtime view of the same prerequisites is GET /v1/features (api/src/routes/features.ts). Review-preview builds may set PUBLIC_FEATURES_ALL=1 to show everything (never production). Not shown publicly; wording of `label` is internal. A feature may instead carry \"onWhenData\": { \"file\": \"<file in src/content>\", \"list\": \"<key>\" }: it is on exactly while that list has at least one entry (data-driven; no switch to flip), e.g. pressCoverage.",
+  "defaultProfile": "launch",
+  "profiles": {
+    "prelaunch": {
+      "label": "Before the launch day: only what operates without AI, payments, e-mail sending and the registry operator. Each feature's own \"on\" value.",
+      "on": []
+    },
+    "launch": {
+      "label": "Launch day and after: the server prerequisites of these features are switched on the same day (docs/ACTIVATION-CHECKLIST.md, \"Launch day\").",
+      "on": [
+        "ask",
+        "biasReporting",
+        "aiWriting",
+        "subscriptions",
+        "monthlySignup",
+        "accounts",
+        "alerts",
+        "advisoryReviews",
+        "researchLab"
+      ]
+    }
+  },
   "features": {
     "ask": {
       "on": false,
@@ -88,7 +109,7 @@
     },
     "alerts": {
       "on": false,
-      "label": "Real-time alerts (Intelligence Hub)",
+      "label": "E-mail alerts, daily or weekly (reader accounts; formerly \"real-time alerts\")",
       "needs": [
         "email",
         "alertsOperator"
@@ -130,6 +151,29 @@
       ],
       "routes": [],
       "fallback": "/research/"
-    }
+    },
+    "provisionHistory": {
+      "on": false,
+      "onWhenData": { "file": "law-provisions-history-live.json", "list": "laws" },
+      "label": "AI Law Provision Matrix: changes over time (the history strip in the cell detail, \"What changed in the text\", the method section). On exactly while content/law-provisions-history-live.json lists a law: that file is written by the data-release step text-versions-import from the database (the laws with published answers of an earlier text while lpm_settings.public_api_history is on; empty while it is off).",
+      "routes": ["/ai-law-provisions/changes/"],
+      "fallback": "/ai-law-provisions/"
+    },
+    "pressCoverage": {
+      "on": false,
+      "onWhenData": {
+        "file": "press-coverage.json",
+        "list": "items"
+      },
+      "label": "In the news: press coverage and citations (shown by itself once content/press-coverage.json has an entry)",
+      "needs": [
+        "firstCoverage"
+      ],
+      "routes": [
+        "/in-the-news/"
+      ],
+      "fallback": "/press/"
+    },
+    "stateDuties": {"on": false, "onWhenData": {"file": "state-duties-live.json", "list": "laws"}, "label": "Duties on the state: Deadlines for governments, the per-law pages, the method page, the strips on the matrix and on Law & Standards record pages (shown by itself while the public API of the duties on the state is on: content/state-duties-live.json, written by the data release)", "needs": ["firstRelease"], "routes": ["/ai-law-provisions/state-duties/", "/ai-law-provisions/state-duties/law/", "/ai-law-provisions/state-duties/methodology/"], "fallback": "/ai-law-provisions/"}
   }
 }

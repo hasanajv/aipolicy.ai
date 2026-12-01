@@ -1,5 +1,6 @@
 {
   "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "frontier-ai",
   "kind": "observatory",
   "name": "Frontier AI & Model Intelligence Observatory",
@@ -92,7 +93,7 @@
           "h": "Model disclosure: scope and inclusion (verbatim)",
           "list": [
             "AI Models items whose disclosure a person (or the verified backfill) has checked in the developer's own materials.",
-            "Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them."
+            "Major model releases of the model tracker whose disclosure has been checked (first release: by an independent AI check against the developer's official materials; later additions: by a person): at least the latest flagship release of each developer in the tracker; more as they are checked."
           ],
           "code": "t.disclosure_checked_on IS NOT NULL",
           "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"disclosures\": scopeText, inclusion, scope)"
@@ -186,7 +187,8 @@
       "details": [
         {
           "h": "Codebooks",
-          "text": "Observatory: docs/codebooks/observatory-frontier-ai.md and docs/codebooks/json/observatory-frontier-ai.json. Record types: docs/codebooks/ai-models.md, docs/codebooks/observatory-developments.md. Shared conventions: docs/codebooks/COMMON.md."
+          "text": "Observatory: its own codebook, which also exists in machine-readable form. Record types: the codebooks of AI models and observatory developments. Shared conventions: the conventions that apply to every database.",
+          "source": "docs/codebooks/observatory-frontier-ai.md; docs/codebooks/json/observatory-frontier-ai.json; docs/codebooks/ai-models.md; docs/codebooks/observatory-developments.md; docs/codebooks/COMMON.md"
         },
         {
           "h": "Model tracker: fields",
@@ -599,7 +601,7 @@
         },
         {
           "h": "What the public API serves",
-          "text": "The public API serves published items only. The owner's review preview also counts candidates and items in review; it is never served publicly.",
+          "text": "The public API serves published items only. An admin-only preview also counts candidates and items in review; it is never served publicly.",
           "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
         },
         {
@@ -660,7 +662,7 @@
                 "count",
                 "The number of published items of the tracker \"Model disclosure\".",
                 "",
-                "Releases whose developer's published materials a person has checked for the disclosure items."
+                "Releases whose developer's published materials have been checked for the disclosure items. The releases of the first release were checked by an independent AI check against the developer's official materials, not read one by one by a person; later additions are checked by a person."
               ],
               [
                 "Compute & infrastructure announcements",
@@ -916,7 +918,7 @@
           "list": [
             "Keyword rules are written in English and work on titles, abstracts or listing text.",
             "Date basis is stored only for some record types.",
-            "Tracker items are shown under every catalogue status of their record type except \"planned\" and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+            "Tracker items are shown under every catalogue status of their record type except \"not yet started\" (not shown publicly) and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
           ],
           "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
         }

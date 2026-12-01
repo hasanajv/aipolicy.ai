@@ -10,12 +10,18 @@
 //   GET /matrix.csv                the same as a CSV file (one row per cell)
 //   GET /laws/{id}/provisions      one law (matrix key, Law & Standards record id or public key) with its cells
 //   GET /provisions/{key}          one provision across every coded law (the future Provision Library)
+// Changes over time (S2, package P3; routes/law-provisions-history.ts): while the history is public
+// (lpm_settings.public_api_history), /matrix, /matrix.csv and /laws/{id}/provisions accept `as_of=YYYY-MM-DD` — the
+// answers as aipolicy published them on that day (answer-date axis) — and every cell gains `text_version`,
+// `history_count` and `last_change_kind` (additive). While it is off, `as_of` answers 404 not_published.
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { CURRENT_CODEBOOK, THEMES, VALUES } from '../modules/datasets/law-provisions/codebook.js';
 import { NOTICE, SCOPE_TYPES, publicApiOn, publicCells, publicCodebook, publicLaws, resolveLaw, type ScopeType } from '../modules/datasets/law-provisions/store.js';
 import { codebook } from '../modules/datasets/law-provisions/codebook.js';
+import { asOf } from '../modules/datasets/law-provisions/versions.js';
+import { historyCounts, publicHistoryOn } from './law-provisions-history.js';
 
 // Every law and every cell carries its law's `scope_type` (ai_specific | general_law_ai_relevant; release 3 R2/R4): a
 // penalty figure of a general law (the GDPR's EUR 20 000 000 / 4 %) never appears unlabelled beside AI-law penalties, and
@@ -36,7 +42,9 @@ const lawOut = (l: any) => ({ id: l.id, scope_type: l.scope_type, record_id: l.r
   record_page: `/intelligence-hub/record/?id=${encodeURIComponent(l.record_id)}` });
 const cellOut = (c: any) => ({ law: c.law_id, scope_type: c.scope_type, codebook_version: versionLabel(c.codebook_version), provision: c.provision_key, value: c.value, structured: c.structured ?? {}, articles: c.articles, quote: c.quote, quote_language: c.quote_language,
   quote_translation: c.quote_translation, translation_status: c.quote_translation ? 'aipolicy working translation, not official' : null, source_url: c.source_url, coded_on: c.coded_on, note: c.note,
-  version: c.version, approved_on: c.approved_on, under_recheck: c.under_recheck === true });
+  version: c.version, approved_on: c.approved_on, under_recheck: c.under_recheck === true,
+  ...(c.history_count != null ? { text_version: c.text_version ?? null, history_count: c.history_count, last_change_kind: c.last_change_kind ?? null } : {}) });
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export function lawProvisionRoutes(deps: Deps) {
   const { db } = deps;
@@ -75,7 +83,25 @@ export function lawProvisionRoutes(deps: Deps) {
 
   app.get('/codebook', (c) => c.json({ wording: 'draft', notice: NOTICE, ...publicCodebook() }));
 
-  const matrix = async (q: { laws?: string; provisions?: string; theme?: string; scope_type?: string }) => {
+  /** S2: the history fields of each cell (while the history is public), and the cells as published on a day (`as_of`). */
+  const withHistory = async <T extends { law_id: string; provision_key: string }>(cells: T[]) => {
+    if (!cells.length || !(await publicHistoryOn(db))) return cells;
+    const counts = await historyCounts(db, [...new Set(cells.map((x) => x.law_id))]);
+    const tv = new Map((await db.query<{ law_id: string; provision_key: string; id: string; stage: string; text_date: string | null }>(`SELECT c.law_id, c.provision_key, t.id, t.stage, t.text_date
+      FROM lpm_cells c JOIN lpm_text_versions t ON t.id = c.text_version_id WHERE c.law_id = ANY($1::text[])`, [[...new Set(cells.map((x) => x.law_id))]])).rows.map((r) => [`${r.law_id}/${r.provision_key}`, r]));
+    return cells.map((x) => { const k = `${x.law_id}/${x.provision_key}`, t = tv.get(k) as any;
+      return { ...x, history_count: counts.get(k)?.history_count ?? 0, last_change_kind: counts.get(k)?.last_change_kind ?? null, text_version: (x as any).text_version ?? (t ? { id: t.id, stage: t.stage, text_date: t.text_date } : null) }; });
+  };
+  const cellsAsOf = async (date: string, laws: any[], provisions?: string[]) => {
+    const scope = new Map(laws.map((l) => [l.id, l.scope_type]));
+    const rows = await asOf(db, date, 'answer_date', { laws: laws.map((l) => l.id), ...(provisions ? { provisions } : {}) });
+    const tvs = new Map((await db.query<{ id: string; stage: string; text_date: string | null }>(`SELECT id, stage, text_date FROM lpm_text_versions WHERE law_id = ANY($1::text[])`, [laws.map((l) => l.id)])).rows.map((t) => [t.id, t]));
+    return rows.map((v: any) => ({ law_id: v.law_id, provision_key: v.provision_key, value: v.value, structured: v.structured, articles: v.articles, quote: v.quote, quote_language: v.quote_language, quote_translation: v.quote_translation,
+      source_url: v.source_url, coded_on: v.coded_on, note: v.note, version: v.version_no, under_recheck: false, approved_on: v.approved_at ? new Date(v.approved_at).toISOString().slice(0, 10) : null, codebook_version: v.codebook_version,
+      scope_type: scope.get(v.law_id), text_version: tvs.get(v.text_version_id) ? { id: v.text_version_id, stage: tvs.get(v.text_version_id)!.stage, text_date: tvs.get(v.text_version_id)!.text_date } : null }));
+  };
+
+  const matrix = async (q: { laws?: string; provisions?: string; theme?: string; scope_type?: string; as_of?: string }) => {
     const laws = listOf(q.laws), provs = listOf(q.provisions);
     const scope = scopeOf(q.scope_type);
     if (scope === null) return SCOPE_INVALID;
@@ -85,23 +111,32 @@ export function lawProvisionRoutes(deps: Deps) {
     if (provs.some((x) => !known.has(x))) return { error: 'invalid', message: 'unknown provision' } as const;
     let keys: Set<string> | undefined = provs.length ? new Set(provs) : undefined;
     if (q.theme) keys = new Set(CURRENT_CODEBOOK.provisions.filter((p) => p.theme === q.theme && (!keys || keys.has(p.key))).map((p) => p.key));
+    if (q.as_of != null && q.as_of !== '') {
+      if (!(await publicHistoryOn(db))) return { error: 'not_published', message: 'as_of is answered once the history of the matrix is public' } as const;
+      if (!DAY.test(q.as_of) || Number.isNaN(Date.parse(q.as_of))) return { error: 'invalid', message: 'as_of is a date YYYY-MM-DD' } as const;
+    }
     const all = await publicLaws(db, { scope_type: scope });
     const chosen = laws.length ? all.filter((l) => laws.includes(l.id)) : all;
-    const cells = await publicCells(db, { laws: chosen.map((l) => l.id), scope_type: scope, ...(keys ? { provisions: [...keys] } : {}) });
+    if (q.as_of) {
+      const cells = await withHistory(await cellsAsOf(q.as_of, chosen, keys ? [...keys] : undefined));
+      return { laws: chosen.filter((l) => cells.some((x) => x.law_id === l.id)), cells, keys, as_of: q.as_of };
+    }
+    const cells = await withHistory(await publicCells(db, { laws: chosen.map((l) => l.id), scope_type: scope, ...(keys ? { provisions: [...keys] } : {}) }));
     return { laws: chosen, cells, keys };
   };
 
+  const bad = (c: any, m: { error: string }) => c.json(m, m.error === 'not_published' ? 404 : 400);
   app.get('/matrix', async (c) => {
     const m = await matrix(c.req.query());
-    if ('error' in m) return c.json(m, 400);
+    if ('error' in m && m.error) return bad(c, m as { error: string });
     const out: Record<string, Record<string, unknown>> = Object.fromEntries(m.laws.map((l) => [l.id, {}]));
     for (const x of m.cells) out[x.law_id]![x.provision_key] = cellOut(x);
-    return c.json({ ...head(m.cells), themes: THEMES, values: VALUES.map((v) => ({ key: v.key, label: v.label, definition: v.definition })), laws: m.laws.map(lawOut), provisions: provisionsOut(m.keys), cells: out });
+    return c.json({ ...head(m.cells), ...('as_of' in m ? { as_of: m.as_of, as_of_axis: 'answer_date' } : {}), themes: THEMES, values: VALUES.map((v) => ({ key: v.key, label: v.label, definition: v.definition })), laws: m.laws.map(lawOut), provisions: provisionsOut(m.keys), cells: out });
   });
 
   app.get('/matrix.csv', async (c) => {
     const m = await matrix(c.req.query());
-    if ('error' in m) return c.json(m, 400);
+    if ('error' in m && m.error) return bad(c, m as { error: string });
     const labels = new Map(CURRENT_CODEBOOK.provisions.map((p) => [p.key, p]));
     const laws = new Map(m.laws.map((l) => [l.id, l]));
     const head2 = ['law', 'scope_type', 'law_title', 'jurisdiction', 'theme', 'provision', 'provision_label', 'value', 'articles', 'quote', 'quote_language', 'working_translation_not_official', 'structured_values', 'coder_note', 'source_url', 'text_version', 'coded_on', 'codebook_version', 'under_recheck'];
@@ -115,7 +150,14 @@ export function lawProvisionRoutes(deps: Deps) {
     const id = await resolveLaw(db, c.req.param('id'));
     const law = id ? (await publicLaws(db)).find((l) => l.id === id) : null;
     if (!law) return c.json({ error: 'not_found' }, 404);
-    const cells = await publicCells(db, { laws: [law.id] });
+    const asOfDay = c.req.query('as_of');
+    if (asOfDay) {
+      if (!(await publicHistoryOn(db))) return c.json({ error: 'not_published' }, 404);
+      if (!DAY.test(asOfDay) || Number.isNaN(Date.parse(asOfDay))) return c.json({ error: 'invalid', message: 'as_of is a date YYYY-MM-DD' }, 400);
+      const cells = await withHistory(await cellsAsOf(asOfDay, [law]));
+      return c.json({ ...head(cells), as_of: asOfDay, as_of_axis: 'answer_date', law: lawOut(law), themes: THEMES, provisions: provisionsOut(), cells: cells.map(cellOut) });
+    }
+    const cells = await withHistory(await publicCells(db, { laws: [law.id] }));
     return c.json({ ...head(cells), law: lawOut(law), themes: THEMES, provisions: provisionsOut(), cells: cells.map(cellOut) });
   });
 

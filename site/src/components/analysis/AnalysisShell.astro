@@ -7,13 +7,31 @@ import ArmHero from '../arms/ArmHero.astro';
 import A from '../../content/arms/analysis.json';
 import '../../styles/arms.css';
 import '../../styles/analysis.css';
-interface Props { pageTitle: string; description: string; title: string; lede: string }
-const { pageTitle, description, title, lede } = Astro.props;
+// Design pass, part 4 (1 Dec 2026): the "In plain words" box of the tool (content/plain-words.json `research-<tool>`),
+// and under the tool its detailed methodology, one layer down (content/methodology/<tool>.json, DRAFT). `tool` is the
+// key of both. A slot named "before" sits between the box and the tool.
+import { PlainWords } from '../ds/PlainWords.jsx';
+import MethodologyBlock from '../ds/method/MethodologyBlock.astro';
+import DsRuntime from '../ds/DsRuntime.astro';
+import D4 from '../../content/design-pass-4.json';
+import '../../styles/analysis-ds.css';
+interface Props { pageTitle: string; description: string; title: string; lede: string; tool?: string; methodology?: boolean }
+const { pageTitle, description, title, lede, tool, methodology = true } = Astro.props;
 ---
 <BaseLayout title={pageTitle} description={description} active="research">
   <div class="arm-wrap an-wrap">
     <ArmHero kicker={A.page.kicker} title={title} lede={lede} crumb={{ label: A.common.crumb, href: '/research/' }} />
+    {tool && <div class="ds-plain-slot an-plain"><PlainWords page={`research-${tool}`} /></div>}
+    <slot name="before" />
     <slot />
+    {tool && methodology && (
+      <section class="an-methodlayer" aria-label={D4.research.methodOpen}>
+        <p class="ds-dim an-methodlayer__dim"><span>{D4.research.methodLayer}</span></p>
+        <MethodologyBlock block={tool} words={`research-${tool}`} />
+      </section>
+    )}
+    <slot name="after" />
     <div style="height:56px"></div>
   </div>
+  <DsRuntime />
 </BaseLayout>

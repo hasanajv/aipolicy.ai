@@ -15,6 +15,14 @@ export interface Subject {
   version_source: 'rec_versions' | 'news_story_versions' | 'gov_indicator_versions' | null;
 }
 interface Def { dataset: string; subject_type: string; label: string; id: RegExp; sql: string; page: (id: string, r: any) => string; version_source: Subject['version_source'] }
+/** Datasets that are not in the catalogue (ds_datasets) and take requests while their own public switch is on (SQL → one boolean). */
+const OWN_SWITCH: Record<string, string> = {
+  // The matrix takes correction requests once its history is public: a correction is then published as a `correction`
+  // version of the answer with its log entry (migration 367; store work: package P1).
+  'law-provision-matrix': `SELECT (public_api AND public_api_history) AS open FROM lpm_settings WHERE id`,
+  // Duties on the state: off until the first release is approved (migration 369; package P9).
+  'state-duties': `SELECT public_api AS open FROM sd_settings WHERE id`,
+};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const fromAdapter = (dataset: string, id: RegExp, label: string): Def => {
@@ -38,9 +46,26 @@ export const SUBJECTS: Def[] = [
   { dataset: 'governance-implementation', subject_type: 'gov_indicators', label: 'Governance indicator', id: /^GOV-[A-Z]{3}-[0-9]{2}$/, version_source: 'gov_indicator_versions',
     page: (id) => `/governance-implementation/indicator/?id=${encodeURIComponent(id)}`,
     sql: `SELECT i.id, i.name AS title, NULL::text AS country FROM gov_indicators i WHERE i.status = 'approved' AND i.id = $1` },
-  { dataset: 'news', subject_type: 'news_stories', label: 'AI Policy News article', id: /^[a-z0-9][a-z0-9-]{0,119}$|^[0-9a-f-]{36}$/, version_source: 'news_story_versions',
+  { dataset: 'news', subject_type: 'news_stories', label: 'aipolicy News article', id: /^[a-z0-9][a-z0-9-]{0,119}$|^[0-9a-f-]{36}$/, version_source: 'news_story_versions',
     page: (_id, r) => `/news/${r.slug}/`,
     sql: `SELECT s.id::text AS id, s.headline AS title, s.jurisdictions[1] AS country, s.slug FROM news_stories s WHERE s.status = 'published' AND s.slug IS NOT NULL AND (s.slug = $1 OR s.id::text = $1)` },
+  // AI Law Provision Matrix: one answer, "<law>/<provision>" (design §3.4; its versions are lpm_cell_versions, so no version_source here).
+  { dataset: 'law-provision-matrix', subject_type: 'lpm_cell', label: 'Provision Matrix answer', id: /^[a-z0-9][a-z0-9-]{2,59}\/[a-z][a-z0-9_]{2,40}$/, version_source: null,
+    page: (id) => `/ai-law-provisions/?law=${encodeURIComponent(id.split('/')[0]!)}&provision=${encodeURIComponent(id.split('/')[1] ?? '')}`,
+    sql: `SELECT c.law_id || '/' || c.provision_key AS id, l.short_name || ': ' || p.label AS title, r.country AS country
+            FROM lpm_cells c JOIN lpm_laws l ON l.id = c.law_id JOIN lpm_provisions p ON p.codebook_version = c.codebook_version AND p.key = c.provision_key
+            JOIN intel_records r ON r.id = l.record_id
+           WHERE c.state = 'published' AND r.state = 'published' AND r.deleted_at IS NULL AND c.law_id || '/' || c.provision_key = $1` },
+  // Duties on the state: a duty (SD-<law>-<nnn>) and a delivery record (its number). An organisation response about a
+  // delivery record is a lead only: the status changes when a reviewer has read an official source (design §3.6).
+  { dataset: 'state-duties', subject_type: 'sd_duty', label: 'Duty on the state', id: /^SD-[a-z0-9][a-z0-9-]{2,59}-[0-9]{3}$/, version_source: null,
+    page: (_id, r) => `/ai-law-provisions/state-duties/law/?law=${encodeURIComponent(r.law_id)}`,
+    sql: `SELECT d.id, left(d.what, 300) AS title, NULL::text AS country, d.law_id FROM sd_duties d WHERE d.state = 'published' AND d.id = $1` },
+  { dataset: 'state-duties', subject_type: 'sd_delivery', label: 'Delivery record of a duty on the state', id: /^[0-9]{1,12}$/, version_source: null,
+    page: (_id, r) => `/ai-law-provisions/state-duties/law/?law=${encodeURIComponent(r.law_id)}`,
+    sql: `SELECT x.id::text AS id, left(d.what, 260) || ' — ' || u.unit_name AS title, u.country AS country, d.law_id
+            FROM sd_delivery x JOIN sd_duties d ON d.id = x.duty_id JOIN sd_units u ON u.duty_id = x.duty_id AND u.unit_code = x.unit_code
+           WHERE x.state = 'published' AND d.state = 'published' AND x.id::text = $1` },
 ];
 
 export const CORRECTABLE_DATASETS = [...new Set(SUBJECTS.map((s) => s.dataset))];
@@ -48,7 +73,9 @@ export const CORRECTABLE_DATASETS = [...new Set(SUBJECTS.map((s) => s.dataset))]
 /** Datasets that take requests now: listed publicly (news: a publication, not planned). */
 export async function openDatasets(db: Db): Promise<string[]> {
   const rows = (await db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE id = ANY($1::text[]) AND status <> 'planned' AND (public OR kind = 'publication')`, [CORRECTABLE_DATASETS])).rows;
-  return CORRECTABLE_DATASETS.filter((d) => rows.some((r) => r.id === d));
+  const open = new Set(rows.map((r) => r.id));
+  for (const [d, sql] of Object.entries(OWN_SWITCH)) if ((await db.query<{ open: boolean }>(sql)).rows[0]?.open === true) open.add(d);
+  return CORRECTABLE_DATASETS.filter((d) => open.has(d));
 }
 
 /** The public record a request concerns, or null (unknown, not public, dataset not listed: one answer). */
@@ -77,4 +104,4 @@ export async function organisationsNamed(db: Db, subjectType: string, subjectId:
 }
 
 /** Areas of the admin panel whose people review requests about a dataset. */
-export const areaOf = (dataset: string) => (dataset === 'law-and-standards' || dataset === 'algorithm-register' ? 'hub' : dataset === 'incident-map' ? 'incidents' : dataset === 'news' ? 'news' : 'observatories');
+export const areaOf = (dataset: string) => (['law-and-standards', 'algorithm-register', 'law-provision-matrix', 'state-duties'].includes(dataset) ? 'hub' : dataset === 'incident-map' ? 'incidents' : dataset === 'news' ? 'news' : 'observatories');

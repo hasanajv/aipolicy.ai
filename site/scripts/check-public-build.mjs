@@ -1,5 +1,5 @@
 // Public-build check (owner decisions of 1 Dec 2026: "Everything visible is Live"; IA review §4.4 item 4).
-//   node scripts/check-public-build.mjs [distDir] [--review-preview] [--all]   (--all: list every problem, not the first 200)
+//   node scripts/check-public-build.mjs [distDir] [--review-preview] [--design-preview] [--all]   (--all: list every problem, not the first 200)
 // Fails when a built page
 //   1. shows a review or status marker in its visible text: "Review preview", "DRAFT", "Draft page", "(draft)",
 //      "In build", "Planned" as a status, "in development", "coming soon" (record vocabularies such as an algorithm's
@@ -17,6 +17,21 @@ const args = process.argv.slice(2);
 const dist = path.resolve(new URL('..', import.meta.url).pathname, args.find((a) => !a.startsWith('--')) || 'dist');
 const preview = args.includes('--review-preview') || ['PUBLIC_OBS_REVIEW_PREVIEW', 'PUBLIC_NEWS_DIGEST_REVIEW_PREVIEW', 'PUBLIC_FEATURES_ALL'].some((k) => process.env[k] === '1');
 if (!fs.existsSync(dist)) { console.error(`${dist} not found — run astro build first`); process.exit(1); }
+// News design preview (src/lib/news-design-preview.js, PUBLIC_NEWS_DESIGN_PREVIEW=1): sample articles for layout, never
+// production. Checked BEFORE the review-preview exemption and failed unless the build is declared with --design-preview:
+// a build that carries a sample (its marker, its banner or a /news/sample-… page), or that was made with the flag set.
+if (!args.includes('--design-preview')) {
+  const found = [];
+  if (process.env.PUBLIC_NEWS_DESIGN_PREVIEW === '1') found.push('PUBLIC_NEWS_DESIGN_PREVIEW=1 is set');
+  const scan = (dir) => { for (const name of fs.readdirSync(dir)) { const p = path.join(dir, name);
+    if (fs.statSync(p).isDirectory()) { if (/^sample-/.test(name) && path.basename(dir) === 'news') found.push(`${path.relative(dist, p)}/ (a sample article page)`); scan(p); continue; }
+    if (!/\.(html|json|xml|txt)$/.test(name)) continue;
+    const t = fs.readFileSync(p, 'utf8');
+    if (/data-news-design-preview|Design preview — sample article|"mode":\s*"design_preview"|\/news\/sample-[a-z0-9-]+/.test(t)) found.push(path.relative(dist, p));
+  } };
+  scan(dist);
+  if (found.length) { console.error(`✗ ${path.basename(dist)}/ carries the news DESIGN-PREVIEW samples (never production; a preview build is checked with --design-preview):\n  ${found.slice(0, 20).join('\n  ')}${found.length > 20 ? `\n  … and ${found.length - 20} more` : ''}`); process.exit(1); }
+} else { console.log(`✓ ${path.basename(dist)}/ is a news design-preview build: never publish it`); process.exit(0); }
 if (preview) { console.log(`✓ ${path.basename(dist)}/ is a review-preview build: public-build markers not checked`); process.exit(0); }
 
 const BANNED = [
@@ -34,12 +49,33 @@ const BANNED = [
 const ALLOW = [
   /in use,? in development,? pilot,? planned/i,           // Global Algorithm Register: a system's own declared status
   /In use In development Pilot Planned/,                   // the same as a filter
-  /planned or required assessment/i, /Planned is not completed/i, /\bplanned (assessment|review|start|date|application)/i,   // Impact assessments
+  /planned or (required|ongoing) assessment/i, /Planned is not completed/i, /\bplanned (assessment|review|start|date|application)/i,   // Impact assessments
   /status:? (in development|planned)/i,
 ];
 // Historical records keep their words: the changelog and the corrections history quote what the site said then.
 const EXEMPT_PAGES = ['changelog/index.html', 'corrections/index.html'];
 
+// Record data is not a statement about the site (lead decision, 1 Dec 2026): a system's own declared status "Planned",
+// a law titled "… Strategy (draft)", a case text that says a roll-out was "planned". The pages mark such text where they
+// render it, with data-record-field (the record title, a status or implementation value, a record's own free text or
+// change note, a vocabulary code or a rule quoted on a methodology page). Only that marked text is left out:
+//   1. the content of an element that carries data-record-field (up to its own closing tag);
+//   2. a record TITLE marked data-record-field="title", wherever the same page repeats it (the page title, the
+//      heading, the breadcrumb, the citation), and a sentence of a record SUMMARY marked data-record-field="summary"
+//      where the same page repeats it (the meta description of a record page is cut from its summary).
+// Nothing else is allowed by this: text beside the marked element is still checked.
+const RECORD_DATA = /<([a-z][a-z0-9]*)\b[^>]*\bdata-record-field(?:="([^"]*)")?[^>]*>([\s\S]*?)<\/\1>/gi;
+function withoutRecordData(html) {
+  const titles = new Set();
+  const stripped = html.replace(RECORD_DATA, (_, tag, field, inner) => { const t = visible(inner).trim();
+    if (field === 'title' && t.length >= 8) titles.add(t);
+    if (field === 'summary') for (const s of t.split(/(?<=[.!?])\s+/)) if (s.length >= 20) titles.add(s);
+    return ' ';
+  });
+  let text = visible(stripped);
+  for (const t of titles) text = text.split(t).join(' ');
+  return text;
+}
 const visible = (html) => html
   .replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ')
@@ -60,7 +96,7 @@ const walk = (dir) => {
     if (name.endsWith('.html')) {
       const html = fs.readFileSync(p, 'utf8');
       if (!EXEMPT_PAGES.includes(rel)) {
-        const text = visible(html);
+        const text = withoutRecordData(html);
         for (const [re, label] of BANNED) {
           const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
           for (const m of text.matchAll(g)) {

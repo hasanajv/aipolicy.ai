@@ -28,7 +28,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.16.0';
+export const API_DESCRIPTION_VERSION = '1.19.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -103,7 +103,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 // ------------------------------------------------------------------ the operations
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
-    al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
+    al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'aipolicy News',
     weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account', ops: 'Operations',
     ke: 'Knowledge Engine (common records and graph)', obsv: 'Observatories (Pillar 2: six intelligence observatories)',
     an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)', com: 'Plans and API access (Pillar 7; draft wording)',
@@ -185,12 +185,39 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/law-provisions/meta', tag: T.lpm, summary: 'What is published: the coded laws (each linked to its Law & Standards record), counts per coding value, the coding dates, the codebook version and the notice "Information, not legal advice".' },
     { method: 'get', path: '/v1/law-provisions/codebook', tag: T.lpm, summary: 'The codebook: themes, the coding values with their definitions ("not found" means not found in the text on the coding date), and each provision with its question, definition and structured fields.' },
     { method: 'get', path: '/v1/law-provisions/matrix', tag: T.lpm, summary: 'Laws × provisions: every published cell with its value, article, exact quotation from the official text (and a working translation where the text is not in English), structured values (thresholds, amounts in the currency of the text, dates), coder note, address and coding date.',
-      query: [q('laws', 'Matrix law keys, separated by commas (default: every coded law).'), q('provisions', 'Provision keys, separated by commas (default: all).'), q('theme', 'One theme of the codebook.', { type: 'string', enum: ['scope', 'risk', 'obligations', 'gpai', 'rights', 'governance'] })],
-      description: 'A cell that is not published is simply absent from the answer. `under_recheck: true` marks a cell whose law record changed since it was coded and is being read again. An unknown provision or theme is answered with 400.' },
+      query: [q('laws', 'Matrix law keys, separated by commas (default: every coded law).'), q('provisions', 'Provision keys, separated by commas (default: all).'), q('theme', 'One theme of the codebook.', { type: 'string', enum: ['scope', 'risk', 'obligations', 'gpai', 'rights', 'governance'] }),
+        q('as_of', 'Changes over time: the answers as aipolicy published them on that day (YYYY-MM-DD; 404 while the history is not public).', { type: 'string', format: 'date' })],
+      description: 'A cell that is not published is simply absent from the answer. `under_recheck: true` marks a cell whose law record changed since it was coded and is being read again. While the history is public, each cell also has `text_version`, `history_count` and `last_change_kind`. An unknown provision or theme is answered with 400.' },
     { method: 'get', path: '/v1/law-provisions/matrix.csv', tag: T.lpm, summary: 'The same cells as a CSV file, one row per cell (the notice on the first line).', produces: 'text/csv',
-      query: [q('laws', 'Matrix law keys, separated by commas.'), q('provisions', 'Provision keys, separated by commas.'), q('theme', 'One theme of the codebook.')] },
+      query: [q('laws', 'Matrix law keys, separated by commas.'), q('provisions', 'Provision keys, separated by commas.'), q('theme', 'One theme of the codebook.'), q('as_of', 'The answers as published on that day (YYYY-MM-DD; 404 while the history is not public).', { type: 'string', format: 'date' })] },
     { method: 'get', path: '/v1/law-provisions/laws/{id}/provisions', tag: T.lpm, summary: 'One coded law with its published cells. `id` is the matrix key, the id of the Law & Standards record, or that record\'s public key.' },
     { method: 'get', path: '/v1/law-provisions/provisions/{key}', tag: T.lpm, summary: 'One provision across every coded law: the codebook entry and each law\'s published cell (null where none is published).' },
+    // Changes over time (S2; draft wording): every published version of an answer, tied to a text version of its law; 404 while lpm_settings.public_api_history is off.
+    // Approval basis and date only, never a name (owner decision D5). Every answer carries the note "aipolicy shows what each text says. It does not rate a change."
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/text-versions', tag: T.lpm, summary: 'Changes over time: the law\'s text versions in order (the current one and every one with published answers): stage, text form, standing with the official words that show it, official reference, dates of the text and of its application (each with its precision), coding date, whether current; and the published links to other laws with their basis.' },
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/provisions/{key}/history', tag: T.lpm, summary: 'Changes over time: every published version of one answer across the law\'s text versions, oldest first: value, article, quotation (and working translation), text version, source, coding date, approval basis and date, the kind of change (first_coding, text_change, correction, codebook_change), the reason of a correction or redefinition, and when it was superseded.' },
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/changes', tag: T.lpm, summary: 'What changed in the text: two text versions of the law compared question by question (default: the one before the current text, and the current text). Each question has its class (answer_differs, recorded_values_differ, same_answer_other_words, unchanged, not_comparable) and both answers side by side; counts per class; corrections by aipolicy listed apart (`corrections`), never as a change of the law. The classes name what differs; there is no class for a direction.',
+      query: [q('from', 'The earlier text version (id or slug).'), q('to', 'The later text version (id or slug).')] },
+    { method: 'get', path: '/v1/law-provisions/changes', tag: T.lpm, summary: 'Published text changes and corrections since a date, across the laws, each with its kind (a new text of the law, or a correction of aipolicy\'s reading of the same text).', query: [{ ...q('since', 'Published on or after (YYYY-MM-DD); required (400 without it).', { type: 'string', format: 'date' }), required: true }] },
+    { method: 'get', path: '/v1/law-provisions/history.csv', tag: T.lpm, summary: 'Every published version of every answer, one row each (long format: law, text version with stage, form, standing and dates, question, version number, kind of change, value, article, quotation, approval basis and dates, whether it is the current answer, the reason of a correction). The notice on the first line; cells that a spreadsheet would read as a formula are neutralised.', produces: 'text/csv',
+      query: [q('laws', 'Matrix law keys, separated by commas (default: every law).')] },
+    { method: 'get', path: '/v1/law-provisions/history.json', tag: T.lpm, summary: 'The same rows as history.csv, as JSON (`columns` and `rows`).', query: [q('laws', 'Matrix law keys, separated by commas (default: every law).')] },
+    { method: 'get', path: '/v1/law-provisions/text-versions.csv', tag: T.lpm, summary: 'Every shown text version of every law, one row each, as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/law-provisions/law-links.csv', tag: T.lpm, summary: 'The published links between laws of the matrix (repealed and re-enacted, replaced, same subject) with their basis and quotation, as a CSV file.', produces: 'text/csv' },
+    // Duties on the state (S3, part of the AI Law Provision Matrix; draft wording): published duties and delivery records only, 404 while switched off
+    { method: 'get', path: '/v1/state-duties/meta', tag: T.lpm, summary: 'Duties on the state: the laws covered, duties per type and per deadline kind, units per delivery status (units, not duties; "not yet checked by aipolicy" counted apart), the deadline groups of today, the "as of" range, the codebook version and the ten limits of the method.' },
+    { method: 'get', path: '/v1/state-duties/codebook', tag: T.lpm, summary: 'The codebook of duties on the state: the inclusion rule, the duty types, the deadline kinds and anchors, the delivery statuses with what each needs, the kinds of official source and the evidence rule.' },
+    { method: 'get', path: '/v1/state-duties/laws/{id}', tag: T.lpm, summary: 'One law\'s published duties: type, addressee as written, article, exact quotation (with a working translation where the text is not in English), the deadline (as written, or the rule and the date computed by aipolicy), and per unit the delivery status with the official source and its words, or the places searched and the date. `id` is the matrix key.' },
+    { method: 'get', path: '/v1/state-duties/duties/{id}', tag: T.lpm, summary: 'One published duty (SD-<law>-<nnn>) with its units and their delivery status.' },
+    { method: 'get', path: '/v1/state-duties/duties/{id}/history', tag: T.lpm, summary: 'The time series of one duty: every published version of the duty (first coding, text change, correction, codebook change) and every published version of each delivery record (status, evidence, "as of"), with the public corrections. Approval basis and date only; no names.' },
+    { method: 'get', path: '/v1/state-duties/deadlines', tag: T.lpm, summary: 'Deadlines for governments: one row per duty × unit × period with a stated or computed due date (kind "duty_on_government" of the Deadlines Calendar), its delivery status, "as of" date and the groups of today (due in the next 90 days, deadline passed, done, not yet checked).',
+      query: [q('from', 'Due on or after (YYYY, YYYY-MM or YYYY-MM-DD; compared at the precision of both dates).'), q('to', 'Due on or before.'), q('status', 'Delivery status codes, separated by commas.'), q('jurisdiction', 'The law\'s or the unit\'s jurisdiction as named on the page.'), q('type', 'Duty types, separated by commas.'), q('law', 'A matrix law key.')] },
+    { method: 'get', path: '/v1/state-duties/deadlines.ics', tag: T.lpm, summary: 'The same due dates as an iCal calendar (dates given to the day only), each event labelled "Duty on the government" and linked to its law\'s page.', produces: 'text/calendar',
+      query: [q('from', 'Due on or after.'), q('to', 'Due on or before.'), q('status', 'Delivery status codes.'), q('jurisdiction', 'Jurisdiction.'), q('type', 'Duty types.'), q('law', 'A matrix law key.')] },
+    { method: 'get', path: '/v1/state-duties/duties.csv', tag: T.lpm, summary: 'Every published duty as a CSV file (the notice on the first line; cells that a spreadsheet would read as a formula are neutralised).', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/delivery.csv', tag: T.lpm, summary: 'Every unit of every published duty with its published delivery status and evidence (a unit without a record is a row "not_assessed"), as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/delivery-history.csv', tag: T.lpm, summary: 'Every published version of every delivery record (the time series), as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/searches.csv', tag: T.lpm, summary: 'Every search of a declared official place behind a published delivery record: place, address, date, terms and result, as a CSV file.', produces: 'text/csv' },
     // Incident Map
     { method: 'get', path: '/v1/incidents/meta', tag: T.im, summary: 'Vocabularies, status groups, field labels, counts and date of the data.' },
     { method: 'get', path: '/v1/incidents/dashboard', tag: T.im, summary: 'Figures of the map page (published cases only).' },
@@ -321,6 +348,8 @@ export function operations(): Op[] {
 
 /** Routes of /v1 and /v2 that are deliberately NOT part of the open research API, with the reason (checked by the test). */
 export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
+  // STUBS of the over-time and state-duties design (docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.8, §3.7). Each route is
+  // described above (tag "AI Law Provision Matrix") by its package when it operates, and its row here is then removed.
   { route: /^GET \/v1\/analysis\/(early-warning|benchmark|benchmark\/ranking|effectiveness|policy-technology-gap)$/, reason: 'Analyses switched off by the owner (1 Dec 2026): not public; they answer 404 not_published until the owner publishes them (docs/ANALYSIS-METHODOLOGY.md §0).' },
   { route: /^(POST|DELETE) \/v1\/reports(\/|$)|^POST \/v2\/reports$/, reason: 'Bias Registry intake: confidential reports from the site\'s form, never data of the API.' },
   { route: /^POST \/v1\/(subscriptions|contact)(\/|$)/, reason: 'Site forms (subscriptions, contact).' },

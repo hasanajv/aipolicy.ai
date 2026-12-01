@@ -151,7 +151,7 @@ export async function demoLab({ method, p, seg, q, body, upload, ok, bad, log, e
   const sum = (xs) => xs.reduce((a, x) => a + x.n, 0);
   const now = () => new Date().toISOString();
   const event = (action, note) => e.events.unshift({ actor: me.name, action, note, at: now() });
-  const ANN = (a) => ['Listed on the Research page', a.email && 'study invitation e-mailed to subscribers', a.banner && 'pop-up on the website and in the app', a.news && 'item in AI Policy News'].filter(Boolean).join('; ');
+  const ANN = (a) => ['Listed on the Research page', a.email && 'study invitation e-mailed to subscribers', a.banner && 'pop-up on the website and in the app', a.news && 'item in aipolicy News'].filter(Boolean).join('; ');
   const goFull = (announce) => {
     Object.assign(e, { status: 'live', phase: 'full', announce, launched_at: e.launched_at || now(), full_launched_at: now(), updated_at: now() });
     if (announce.email && !e.invitation) e.invitation = { status: 'sent', recipients: AUDIENCE, failures: 0, created_by: me.name, created_at: now(), finished_at: now() };

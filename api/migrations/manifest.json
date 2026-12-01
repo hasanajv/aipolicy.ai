@@ -792,6 +792,38 @@
   {
    "file": "365_methodology_audit_catalogue.sql",
    "sha256": "b7fa00b82028f227b94583eb726b04ae13fdb850430c3df53c064938f8e03db2"
+  },
+  {
+   "file": "366_ke_last_checked_and_official_address.sql",
+   "sha256": "e1a578e5f23f1b5863eda64826f9d487f3d6f783e8551536df907959ed40d6dc"
+  },
+  {
+   "file": "367_law_text_versions.sql",
+   "sha256": "bfa66804054d43ae078207e3c8066365b57340ac3464166e2321a2bcb922f585"
+  },
+  {
+   "file": "368_law_text_versions_backfill.sql",
+   "sha256": "f402ce9ea522edccb6bbf2eefd987df98e020c184bc0b44f297875aa428fa886"
+  },
+  {
+   "file": "369_state_duties.sql",
+   "sha256": "81cd73222d1b560474a7dac5f2111f895be6348a2ac4af95f2ef7419d5f1be93"
+  },
+  {
+   "file": "370_state_duties_search_places_seed.sql",
+   "sha256": "6f85cea0cfd0055728ae93254eb39fd626f6b2fe99502fd4d5b333325d689b58"
+  },
+  {
+   "file": "371_registry_public_reports.sql",
+   "sha256": "bf303a04e7484a7cfef1253dab1ec3904d2d49eaf28932388c613479be73bfc8"
+  },
+  {
+   "file": "372_over_time_state_duties_fixes.sql",
+   "sha256": "2b642622ed68c96ce9df0061768078ce973ae9c8c0666d37dc7e3a76b1c367e2"
+  },
+  {
+   "file": "373_law_ledger_mirror_on.sql",
+   "sha256": "a8dce16834a89548bccb05829ec7e28537daa82820dcd80c74bd8b3bdcde9fc7"
   }
  ]
 }
