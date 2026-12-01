@@ -90,7 +90,9 @@ export default function GlobalSearch() {
     if (x.q.trim().length < 2) { setData(null); setState(x.q.trim() ? 'short' : 'idle'); return; }
     if (!apiEnabled) return;
     setState('loading');
-    const p = new URLSearchParams({ q: x.q.trim() });
+    // The grouped layout, limited to the groups this page has labels for (other registered sources of /v1/search, such as
+    // the databases on the shared scaffold or graph entities, need approved labels before the page lists them).
+    const p = new URLSearchParams({ q: x.q.trim(), layout: 'groups', groups: TYPES.join(',') });
     if (x.type) { p.set('type', x.type); p.set('limit', '20'); }
     const r = await getJson(`/v1/search?${p}`);
     if (n !== seq.current) return;                       // a newer search has started

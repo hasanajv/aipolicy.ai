@@ -36,14 +36,19 @@ describe('M4.7 AI task registry', () => {
     clearAiTaskCache(); clearAiControlCache();
     const tasks = await readAiTasks(db, true);
     expect(tasks.length).toBeGreaterThanOrEqual(17);
-    // ask_aipolicy (migration 221, "Ask aipolicy" AI answering mode) is the one task seeded switched off; no task has a limit.
-    for (const t of tasks) expect([t.enabled, t.openai_model, t.max_output_tokens, t.daily_usd, t.monthly_usd, t.max_calls_per_day], t.task).toEqual([t.task !== 'ask_aipolicy', null, null, null, null, null]);
+    // No task has a limit. Since migration 268 only daily news (mode A) and the monthly cycle (mode B) start switched on;
+    // Ask (C), manual tasks, the Daily Briefing and the two unbuilt tasks start off (aipolicy 2.0, brief 7.5).
+    const on = ['news.assess', 'news.write', 'news.verify', 'news.embed', 'intel.extract', 'intel.verify', 'intel.embed', 'weekly.select', 'weekly.write'];
+    for (const t of tasks) expect([t.enabled, t.openai_model, t.max_output_tokens, t.daily_usd, t.monthly_usd, t.max_calls_per_day], t.task).toEqual([on.includes(t.task), null, null, null, null, null]);
+    expect(Object.fromEntries(tasks.map((t) => [t.task, t.mode]))).toMatchObject({ 'news.write': 'A', 'news.daily': 'A', 'intel.extract': 'B', 'weekly.write': 'B', ask_aipolicy: 'C', 'intel.ask': 'C',
+      'intel.search': 'manual', 'experiments.arm2': 'manual', 'news.image': 'manual' });
+    for (const off of ['intel.ask', 'intel.search', 'news.daily']) expect(tasks.find((t) => t.task === off)?.enabled, off).toBe(false);
     // prefix matching at a dot only
     expect(taskFor(tasks, 'intel.embed.records')?.task).toBe('intel.embed');
     expect(taskFor(tasks, 'intel.embedding')).toBeNull();
     expect(taskFor(tasks, 'unknown.task')).toBeNull();
     // the master control is not touched by the registry: a new server starts paused with the default ceilings
-    expect(await readAiControl(db, true, true)).toEqual({ paused: true, dailyUsd: 1.5, monthlyUsd: 45, askPerDay: null });
+    expect(await readAiControl(db, true, true)).toEqual({ paused: true, dailyUsd: 1.5, monthlyUsd: 40, askPerDay: null });
   });
 
   it('a task switched off or at its own limit is refused (ai_unavailable) while other tasks continue; model and token cap apply', async () => {
@@ -54,6 +59,8 @@ describe('M4.7 AI task registry', () => {
       clearAiTaskCache(); clearAiControlCache();
       // The test switches AI on in its own throw-away database to reach the task gate.
       await writeAiControl(db, { paused: false, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
+      await db.query(`UPDATE ai_tasks SET enabled = true WHERE task = 'intel.briefing'`);   // manual task, off by default (migration 268)
+      await db.query(`UPDATE ai_models SET price_confirmed = true WHERE model = 'gpt-5-mini'`);  // an August 2025 list price, confirmed for this test
       const ai = createAi(cfg(p.base), db);
       await writeAiTask(db, 'news.write', { enabled: false }, 'test: switch off', 'Test Admin');
       await expect(ai.json(ask('news.write'))).rejects.toBeInstanceOf(AiUnavailable);
@@ -64,6 +71,7 @@ describe('M4.7 AI task registry', () => {
 
       await writeAiTask(db, 'news.verify', { max_calls_per_day: 1 }, 'test: one call a day', 'Test Admin');
       await expect(ai.json(ask('news.verify'))).rejects.toThrow(/daily call limit of the AI task news.verify/);
+      await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
       await writeAiTask(db, 'intel.extract', { daily_usd: 0.001 }, 'test: tiny budget', 'Test Admin');
       await ai.json(ask('intel.extract'));                      // US$0.002 spent: now over the task budget
       await expect(ai.json(ask('intel.extract'))).rejects.toThrow(/daily limit of the AI task intel.extract/);
@@ -80,7 +88,7 @@ describe('M4.7 AI task registry', () => {
       expect(p.bodies.at(-1).model).toBe('gpt-5-mini');
       expect(p.bodies.at(-1).max_output_tokens).toBe(1200);
       // history is append-only, the master control unchanged
-      expect((await db.query(`SELECT 1 FROM ai_task_history`)).rows.length).toBe(6);
+      expect((await db.query(`SELECT 1 FROM ai_task_history WHERE changed_by = 'Test Admin'`)).rows.length).toBe(6);
       await expect(db.query(`DELETE FROM ai_task_history`)).rejects.toThrow(/append-only/);
       expect((await readAiControl(db, true, true)).monthlyUsd).toBeNull();
     } finally { p.close(); clearAiControlCache(); clearAiTaskCache(); }

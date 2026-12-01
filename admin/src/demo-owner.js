@@ -7,7 +7,9 @@ import { draftReady } from './demo-weekly.js';
 
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments',
-  evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy', 'governance-implementation': 'Governance Implementation', 'bias-registry': 'Bias Registry' };
+  evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy', 'governance-implementation': 'Governance Implementation', 'bias-registry': 'Bias Registry',
+  'ai-models': 'AI Models', 'research-publications': 'Research Publications', 'frontier-ai-observatory': 'Frontier AI & Models', 'ai-safety-observatory': 'AI Safety & Alignment', 'ai-risk-observatory': 'AI Risk Intelligence',
+  'ai-geopolitics-observatory': 'AI Geopolitics & Strategy', 'ai-socioeconomic-observatory': 'AI Socioeconomic Impact', 'ai-research-observatory': 'AI Research Intelligence' };
 const AREA = { 'incident-map': 'incidents', 'law-and-standards': 'hub', 'algorithm-register': 'hub', 'bias-registry': 'reports' };
 const areaOf = (id) => AREA[id] ?? 'observatories';
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];

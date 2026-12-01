@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.8.0';
+export const API_DESCRIPTION_VERSION = '1.12.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -101,8 +101,10 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 // ------------------------------------------------------------------ the operations
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
-    al: 'Algorithm Register', gov: 'AI Governance Implementation Observatory', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
-    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations' };
+    al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
+    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations',
+    ke: 'Knowledge Engine (common records and graph)', obsv: 'Observatories (Pillar 2: six intelligence observatories)',
+    an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -120,7 +122,8 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/coverage', tag: T.cov, summary: 'Public coverage view: published counts and primary-source coverage per jurisdiction and dataset.' },
     { method: 'get', path: '/v1/sources', tag: T.cov, summary: 'The central source registry, public fields only (sources of listed datasets).', query: [TEXT, q('dataset', 'Dataset id.'), COUNTRY_LIST, q('category', 'Source category.'), q('access', 'Access kind.'), PAGE] },
     { method: 'get', path: '/v1/sources/{id}', tag: T.cov, summary: 'One source: publisher, licence and terms, datasets it feeds.' },
-    { method: 'get', path: '/v1/search', tag: T.search, summary: 'Search across the published records of every listed dataset (exact, partial, near spelling), grouped by type.', query: searchParams() },
+    { method: 'get', path: '/v1/search', tag: T.search, summary: 'Search across everything published (the databases, news, newsletter editions, research outputs, knowledge-graph entities): exact, partial, near spelling; grouped by type (layout=groups) or one ranked, paginated list (layout=list); filters by arm, database, type, country, region, evidence class and date; facets with counts; highlighted titles and passages; related records from the knowledge graph. No AI.', query: searchParams() },
+    { method: 'get', path: '/v1/search/sources', tag: T.search, summary: 'The registered search sources: document type, dataset, arm and number of documents; the evidence class codes. Never the Bias Registry.' },
     { method: 'get', path: '/v1/search/suggest', tag: T.search, summary: 'Suggestions while typing.', query: [q('q', 'The text typed so far.', { type: 'string', maxLength: 120 })] },
     // intelligence layer
     { method: 'get', path: '/v1/intelligence/meta', tag: T.intel, summary: 'Method notes; per database whether and how it is counted (provenance rules).' },
@@ -134,6 +137,42 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/intelligence/organisations', tag: T.intel, summary: 'Organisations named by published records, by name.', query: [TEXT, q('type', 'Kind of organisation.'), COUNTRY_LIST, q('role', 'Role in the records.'), q('dataset', 'Dataset id.'), PAGE, PAGE_SIZE(100)] },
     { method: 'get', path: '/v1/intelligence/organisations/{id}', tag: T.intel, summary: 'One organisation: names used, records per database with roles, confirmed links (404 `merged` with `moved_to`).' },
     { method: 'get', path: '/v1/intelligence/related/{type}/{id}', tag: T.intel, summary: 'Confirmed cross-database links of one public record (both directions).', description: '`type` is one of im_cases, intel_records, algo_systems, obs_records.' },
+    // aipolicy 2.0 Knowledge Engine (draft wording): the common record layer and the knowledge graph, published data only
+    { method: 'get', path: '/v1/records/meta', tag: T.ke, summary: 'The six evidence classes (definitions and the rule of each), where each common field comes from in every database, and published records per database and evidence class (counts only).' },
+    { method: 'get', path: '/v1/records/{dataset}/{id}/meta', tag: T.ke, summary: 'One published record in the common shape: title, description, country and jurisdiction, responsible institution, organisation, dates, source address, type and authority, verification, evidence class with its basis, provenance, history (stored versions) and its graph node.',
+      description: '`dataset` is a dataset id (law-and-standards, incident-map, algorithm-register, an observatory, governance-implementation); never the Bias Registry. `id` is the record\'s identifier.' },
+    { method: 'get', path: '/v1/graph/meta', tag: T.ke, summary: 'Node categories and relation types with counts of public nodes and edges; the fixed rules that state an edge (no AI).' },
+    { method: 'get', path: '/v1/graph/entities', tag: T.ke, summary: 'Public entity nodes (countries, governments, regulators, organisations, companies, laws, risks, technologies …) by name.',
+      query: [q('category', 'Node category (see /v1/graph/meta).'), q('q', 'Text in the name (at least 2 characters).', { type: 'string', minLength: 2, maxLength: 120 }), q('country', 'ISO 3166-1 alpha-2 code.'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/graph/entities/{id}', tag: T.ke, summary: 'An entity and its public neighbours; every edge with its provenance (the record and field that state it, or the person\'s confirmation). 404 `merged` with `moved_to`.',
+      query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
+    { method: 'get', path: '/v1/graph/records/{type}/{id}', tag: T.ke, summary: 'A published record and its public neighbours, every edge with its provenance.',
+      description: '`type` is one of intel_records, intel_institutions, im_cases, algo_systems, obs_records, gov_observations.', query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
+    // aipolicy 2.0 Pillar 2 (draft wording): the six intelligence observatories, views over published records (docs/OBSERVATORIES.md)
+    { method: 'get', path: '/v1/observatories', tag: T.obsv, summary: 'The six observatories (frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic, ai-research) with their published records and the date of the latest. Draft wording.' },
+    { method: 'get', path: '/v1/observatories/{key}', tag: T.obsv, summary: 'One observatory: what it monitors, its inclusion rules, topic taxonomy, the records it draws from each database (rules in words), its outputs, the monthly AI task (switched off), collection status, published records and the latest 20.',
+      description: '`key` is frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic or ai-research. 404 while an observatory is withdrawn.' },
+    { method: 'get', path: '/v1/observatories/{key}/records', tag: T.obsv, summary: 'Its published records, newest first: each with its database, topics, evidence class and source; for ai-risk also the kind of evidence (documented event, potential risk, speculative scenario, not classified) with its basis.',
+      query: [q('topic', 'Topic code of the taxonomy.'), q('dataset', 'Dataset id.'), q('country', 'ISO 3166-1 alpha-2 code, EU or INT.'), q('year_from', 'From this year.', { type: 'string', pattern: '^\\d{4}$' }), q('year_to', 'Up to this year.', { type: 'string', pattern: '^\\d{4}$' }),
+        q('q', 'Text in the title (2–120 characters).'), q('evidence', 'ai-risk only: documented_event, potential_risk, speculative_scenario or not_classified.'), q('category', 'ai-risk only: risk category.'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/observatories/{key}/outputs/{output}', tag: T.obsv, summary: 'One output of the observatory as a deterministic query (model comparison table, developer and institution profiles, timelines, trends, topic counts, cross-country comparison, country profile, risk classifications and indicators, evaluation comparison, research database). Never a ranking. A summary output answers `not_generated` (a monthly AI task, switched off).',
+      query: [q('topic', 'Topic code.'), q('countries', 'Up to six codes, comma-separated (countries).'), q('country', 'Country (country_profile).'), q('developer', 'Developer (models).'), q('weights_access', 'open_weights, closed_weights or not_stated (models).'),
+        q('type', 'Publication type (bibliography).'), q('evidence', 'ai-risk classifications.'), q('category', 'ai-risk classifications.'), PAGE, PAGE_SIZE(100)] },
+    // aipolicy 2.0 Pillar 4 (draft wording): the Analysis engine — deterministic, published records only, no AI (docs/ANALYSIS-METHODOLOGY.md)
+    { method: 'get', path: '/v1/analysis/meta', tag: T.an, summary: 'The outputs of the Analysis engine with their query version, the content hash of their inputs, when they were computed and their coverage; the status of each methodology part (draft until the owner approves it); whether a benchmark ranking is published (it is not).' },
+    { method: 'get', path: '/v1/analysis/signals', tag: T.an, summary: 'AIPolicy Signals: significant developments flagged by written rules (binding AI instrument adopted or in force, major enforcement decision above a per-currency threshold, incident with a court or regulator outcome, new AI model, new evaluation), each with the record that triggered it, the rule and its version, the event date and the source address.',
+      query: [q('rule', 'Signal rule id (SIG-…).'), q('area', 'Area of the rule.'), q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.'), q('since', 'Event date on or after (YYYY, YYYY-MM or YYYY-MM-DD).'), q('until', 'Event date on or before.'), q('recent', '`1`: only signals of the last complete months (setting).'), PAGE, PAGE_SIZE(200)] },
+    { method: 'get', path: '/v1/analysis/early-warning', tag: T.an, summary: 'Early-warning indicators across safety, governance, technology, geopolitics, socioeconomic impact, regulation and incidents: counts of published records in a window against the window before, with explicit thresholds. Indicators, never predictions; the record keys behind each count.', query: [q('area', 'Area.')] },
+    { method: 'get', path: '/v1/analysis/benchmark', tag: T.an, summary: 'Global AI Governance Benchmark: per jurisdiction and dimension the value (share of recorded components), its coverage and the evidence of each component, only where coverage reaches the configured minimum. Never a score total or a rank.', query: [q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.')] },
+    { method: 'get', path: '/v1/analysis/benchmark/ranking', tag: T.an, summary: '`published: false` unless the owner has approved the benchmark methodology and switched the ranking on (it is off).' },
+    { method: 'get', path: '/v1/analysis/effectiveness', tag: T.an, summary: 'Governance effectiveness: descriptive two-by-two tables (jurisdictions with and without a recorded governance element, and how many have a recorded outcome), with the jurisdiction codes in every cell. Correlation, not causation.' },
+    { method: 'get', path: '/v1/analysis/policy-technology-gap', tag: T.an, summary: 'Policy–technology gap: per jurisdiction and technology topic, the technology records (register entries, incidents, models) and the recorded instruments on the topic, with a status by written rules. A gap in what the databases record, not a finding that no rules exist.',
+      query: [q('topic', 'Topic id.'), q('jurisdiction', 'ISO 3166-1 alpha-2 code.'), q('status', 'Gap status.')] },
+    { method: 'get', path: '/v1/analysis/comparison', tag: T.an, summary: 'Country comparison data: published records per jurisdiction and kind across the databases, with record keys. In code order or as requested; never ranked.', query: [q('jurisdictions', 'Two to six codes, separated by commas.')] },
+    { method: 'get', path: '/v1/analysis/timelines', tag: T.an, summary: 'Regulatory and enforcement timelines: dated adoption and entry-into-force events of Law & Standards records and enforcement decisions, newest first, each with its record and source.',
+      query: [q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.'), q('event', 'adopted, in_force or enforcement_decision.', { type: 'string', enum: ['adopted', 'in_force', 'enforcement_decision'] }), PAGE, PAGE_SIZE(500)] },
+    { method: 'get', path: '/v1/analysis/trends', tag: T.an, summary: 'Trend series: published records per year of the event for ten series (records held, not events; the reference year is partial).' },
+    { method: 'get', path: '/v1/analysis/methodology', tag: T.an, summary: 'The methodology and indicator definitions, generated from the rules the engine applies (Markdown), with each part\'s version, content hash and approval status.' },
     // Incident Map
     { method: 'get', path: '/v1/incidents/meta', tag: T.im, summary: 'Vocabularies, status groups, field labels, counts and date of the data.' },
     { method: 'get', path: '/v1/incidents/dashboard', tag: T.im, summary: 'Figures of the map page (published cases only).' },

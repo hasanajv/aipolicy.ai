@@ -65,7 +65,7 @@ export function cleanValue(f: Pick<FieldDef, 'name' | 'kind' | 'vocab' | 'max'>,
     case 'enum': { const s = String(v); if (!f.vocab || !(s in f.vocab)) bad(f.name, `"${s.slice(0, 40)}" is not one of the values of this field`); return s; }
     case 'currency': { const s = String(v).trim().toUpperCase(); if (!/^[A-Z]{3}$/.test(s)) bad(f.name, 'a three-letter currency code (ISO 4217) is expected'); return s; }
     case 'url': { const u = httpUrl(v, { max: 2000 }); if (!u) bad(f.name, 'a web address (http or https) is expected'); return u; }
-    case 'entity': { const s = String(v).trim(); if (!/^E-[A-Z]{2,4}-[0-9A-F]{10}$/.test(s)) bad(f.name, 'an entity id (E-…) is expected'); return s; }
+    case 'entity': { const s = String(v).trim(); if (!/^E-[A-Z]{2,6}-[0-9A-F]{10}$/.test(s)) bad(f.name, 'an entity id (E-…) is expected'); return s; }
     case 'country': { const s = String(v).trim().toUpperCase(); if (!isJurisdiction(s)) bad(f.name, 'a country code (ISO 3166-1), EU or INT is expected'); return s; }
     default: { const s = cleanText(v); if (s && s.length > max) bad(f.name, `at most ${max} characters`); return s; }
   }

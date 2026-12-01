@@ -289,6 +289,25 @@ const DATASETS = {
       { source_id: 'sample-authority-pages', name: 'Sample authority: complaint page (sample)', category: 'regulator', country: 'NL', collect: false, connector: 'manual', access: 'public' },
       { source_id: 'sample-legal-database', name: 'Sample legal database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:institution-page', n: 1 }, { origin: 'seed:legal-text', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, institution_pages: { created: 0, existing: 1 }, law_and_standards: { created: 0 }, legal_texts: { created: 0, existing: 1 }, links: { laws: { proposed: 0 }, enforcement: { proposed: 0 }, incidents: { proposed: 0 } } } },
+  // aipolicy 2.0 Pillar 2: the two record datasets of the observatories (docs/OBSERVATORIES.md). Sample definitions and NO
+  // sample records: the real ones are candidates from the monthly collection (OpenAlex, arXiv listings, developers' sources).
+  'ai-models': { records: [], fields: [F('title', 'Title', 'text', 'common', { required: true }), F('model_name', 'Model name', 'text', 'specific', { required: true }), F('developer_name', 'Developer', 'text', 'specific', { required: true }),
+      F('announced_on', 'Announced', 'date', 'specific', { required: true }), F('weights_access', 'Weights', 'enum', 'specific', { vocab: { open_weights: { label: 'Open weights' }, closed_weights: { label: 'Closed weights' }, not_stated: { label: 'Not stated' } }, required: true, filter: true }),
+      F('benchmark_results', 'Benchmark results (as stated)', 'list', 'specific', { help: 'One per line: "benchmark — setting — result", exactly as the source states it.' })],
+    check: () => [], label: 'AI model', plural: 'AI Models', prefix: 'MD', name: 'AI Models (sample definition, no sample records)', enums: {}, sourceTypes: { model_card: { label: 'Model card' }, developer_announcement: { label: 'Announcement by the developer' } }, eventTypes: [],
+    rules: [{ id: 'stated', text: 'DRAFT — Capabilities, benchmark results and risks only as a source states them, each with that source; never ranked.' }],
+    official: ['model_card', 'developer_announcement', 'technical_report', 'model_repository', 'official_evaluation'], prepareLabel: 'Link the sources (collection runs inside the monthly update)',
+    sources: [{ source_id: 'sample-developer-newsroom', name: 'Sample developer newsroom (sample)', category: 'company', country: 'US', collect: true, connector: 'rss', access: 'public' },
+      { source_id: 'sample-model-tracker', name: 'Sample paid model tracker (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
+    origins: [], prepared: { sources: { total: 2 } } },
+  'research-publications': { records: [], fields: [F('title', 'Title (as published)', 'text', 'common', { required: true }), F('authors', 'Authors (in the published order)', 'list', 'specific', { required: true }),
+      F('publication_type', 'Type of publication', 'enum', 'specific', { vocab: { preprint: { label: 'Preprint' }, journal_article: { label: 'Journal article' }, conference_paper: { label: 'Conference paper' } }, required: true, filter: true }),
+      F('published_on', 'Published', 'date', 'specific', { required: true }), F('doi', 'DOI', 'text', 'specific'), F('arxiv_id', 'arXiv identifier', 'text', 'specific'), F('topics', 'Topics (observatories)', 'list', 'specific')],
+    check: () => [], label: 'Research publication', plural: 'Research Publications', prefix: 'RP', name: 'Research Publications (sample definition, no sample records)', enums: {}, sourceTypes: { repository_record: { label: 'Repository record' }, publisher_record: { label: 'Publisher record (DOI)' } }, eventTypes: [],
+    rules: [{ id: 'as_published', text: 'DRAFT — Bibliographic metadata as published; the abstract only where its licence allows; topics by written rules or a person.' }],
+    official: ['repository_record', 'publisher_record', 'institution_page'], prepareLabel: 'Link the sources (collection runs inside the monthly update)',
+    sources: [{ source_id: 'sample-bibliographic-index', name: 'Sample free bibliographic index (sample)', category: 'research', country: null, collect: true, connector: 'api_json', access: 'public' }],
+    origins: [], prepared: { sources: { total: 1 } } },
 };
 const fullOf = (ds, r) => ({ ...full(r), checklist: ds.check(r) });
 

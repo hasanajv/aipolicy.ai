@@ -6,7 +6,8 @@
 //
 // Rules, in this order:
 //   1. Short addresses (owner decision D7, 24 Nov 2026), permanent: /ai-bias/, /ai-regulation/, /ai-incidents/ and
-//      /countries/<x>/; and the addresses of removed pages (/procurement/*, /newsroom/, /intelligence-hub/sectors/). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
+//      /countries/<x>/; and the addresses of removed pages (/procurement/*, /newsroom/, /intelligence-hub/sectors/);
+//      /news-and-publications/ → /publications/ (five arms, 30 Nov 2026). /ai-governance/ is added only once that page exists AND is indexable (it is a DRAFT today).
 //   2. The address of the sitemap that @astrojs/sitemap wrote (/sitemap-0.xml) → /sitemap-index.xml.
 //   3. From the API's SEO manifest (GET /v1/seo/manifest, WP-2), when it can be read:
 //        * a record merged into another (merged_into) → the record that survives;
@@ -35,6 +36,9 @@ export const SHORT_ADDRESSES = [
   // (/newsroom/story/?id=… keeps its own page: it asks the API for the article's new address, which a rule cannot do.)
   { from: '/newsroom/', to: '/news/' },
   { from: '/intelligence-hub/sectors/', to: '/intelligence-hub/profiles/sectors/' },
+  // Five arms (owner decision of 30 Nov 2026; WP3.4): arm 5 "News & Publications" lives at /publications/; the long form
+  // of its name forwards there. No existing page moves: records and pages keep their addresses.
+  { from: '/news-and-publications/', to: '/publications/' },
 ];
 
 const lines = ['# Written by scripts/seo-redirects.mjs at build time. Do not edit: change the script.'];

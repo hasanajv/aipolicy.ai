@@ -25,6 +25,7 @@ import { saveVersion, type Edition } from './generate.js';
 import { createEdition, monthlyPeriod, prepare, renderPdfFor } from './editions.js';
 import { weeklySettings } from './settings.js';
 import { approvalsOf } from '../jobs/monthly-update-approve.js';
+import { openWindow } from '../modules/automation/window.js';
 
 /** Whether the owner has decided every database of a run that brought something in (migration 258/264). */
 export async function approvalsDone(db: Db, runId: number) {
@@ -64,10 +65,34 @@ const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-
 const fmtMonth = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const clip = (s: string | null | undefined, n: number) => (s ? (s.length > n ? `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : s) : null);
 
-/** Is AI available for drafting right now? (A provider is configured and the owner's AI switch is on.) */
+/** Is AI available for drafting right now? (A provider is configured, the owner's AI switch is on and — since aipolicy
+ *  2.0 Phase 4 — a monthly cycle has its AI window open: the newsletter tasks are mode B and the gateway refuses them
+ *  between cycles, so outside a cycle the edition is drafted from the template.) */
 export async function aiDrafting(db: Db, ai: Ai | null, cfg: Config) {
   if (!ai) return false;
-  return !(await readAiControl(db, !!cfg.ai?.startPaused, true)).paused;
+  if ((await readAiControl(db, !!cfg.ai?.startPaused, true)).paused) return false;
+  return !!(await openWindow(db));
+}
+
+/**
+ * Stage 8 of the monthly cycle (docs/AUTOMATION.md §3): draft aipolicy Monthly for the cycle's monthly update run NOW,
+ * while the cycle's AI window is open (AI path when AI is on; the template otherwise). The owner's rules stay: the
+ * draft waits until every database of the run has been decided (25 Nov 2026) — then the newsletter job drafts it later
+ * (from the template, since AI is refused between cycles) — and nothing is ever sent from here (migration 265).
+ */
+export async function draftForCycle(db: Db, ai: Ai | null, cfg: Config, runId: number | null, by: string) {
+  if (!runId) return { status: 'skipped' as const, note: 'No monthly update run in this cycle.' };
+  const run = (await db.query<{ status: string; scoped: boolean }>(`SELECT status, options->'datasets' IS NOT NULL AS scoped FROM mu_runs WHERE id = $1`, [runId])).rows[0];
+  if (!run || run.scoped) return { status: 'skipped' as const, note: 'An update of some databases only: it feeds the next edition through what it published.' };
+  if (!['completed', 'partial'].includes(run.status)) return { status: 'skipped' as const, note: `The monthly update run is ${run.status}: no draft.` };
+  if (!(await weeklySettings(db)).schedule.afterMonthlyUpdate) return { status: 'off' as const, note: 'Drafting after a monthly update is switched off (aipolicy Monthly settings).' };
+  if (!(await approvalsDone(db, runId))) return { status: 'waiting_for_approvals' as const, note: 'The draft waits until the owner has decided every database of the run; the newsletter job then drafts it (from the template outside a cycle).' };
+  const auto = await autoDraftAfterRuns(db);
+  const edition = auto && 'edition' in auto ? auto.edition as string : null;
+  if (!edition) return { status: 'skipped' as const, note: auto && 'skipped' in auto ? 'The open monthly edition is already approved or sending: it was not changed.' : 'This run already has its draft.' };
+  await db.query(`UPDATE newsletter_editions SET request = NULL WHERE id = $1`, [edition]);
+  const r = await draftMonthly(db, ai, edition, cfg, by);
+  return { status: 'drafted' as const, edition, mode: r.mode, note: 'Drafted. The owner reads, edits and publishes it from the admin; nothing is sent automatically.' };
 }
 
 /** Which database a candidate belongs to (null: not a database item). */

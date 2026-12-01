@@ -400,7 +400,7 @@ describe('Module 3: the AI-only benchmark (Arm 2)', () => {
       const out = { decision: turkish ? 'DENY' : truth.get(subject) === 'approve' ? 'APPROVE' : 'DENY', confidence: 8, rationale: 'Assessed against subsidiarity and need.' };
       return input.temperature === 0.7 && subject.startsWith('Interim') ? '```json\n' + JSON.stringify(out) + '\n```' : out; });
     const e = (await P.ctx.db.query<any>('SELECT * FROM experiments WHERE id = $1', [P.id])).rows[0];
-    const settings = { models: [{ provider: 'fake' as const, model: 'fake-model-1' }, { provider: 'fake' as const, model: 'fake-model-2' }], temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: null };
+    const settings = { models: [{ provider: 'fake' as const, model: 'fake-model-1' }, { provider: 'fake' as const, model: 'fake-model-2' }], temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: 2 };   // every run has a money limit (aipolicy 2.0, audit R18)
     const dry = await runArm2({ db: P.ctx.db, ai }, e, { models: settings.models, temps: [0, 0.7], by: 't', dryRun: true, settings });
     expect(dry).toMatchObject({ runId: null, total: 144, called: 0 }); expect(dry.prompts).toHaveLength(36);
     await expect(runArm2({ db: P.ctx.db, ai }, e, { models: settings.models, temps: [0, 0.7], by: 't', settings: { ...settings, maxCallsPerRun: 100 } })).rejects.toThrow(/limit per run is 100/);   // the budget gate

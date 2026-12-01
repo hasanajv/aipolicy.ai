@@ -14,6 +14,10 @@ import type { Db } from '../db.js';
 export interface AiTask {
   task: string; area: string; label: string; automation_class: string; enabled: boolean; openai_model: string | null; max_output_tokens: number | null;
   daily_usd: number | null; monthly_usd: number | null; max_calls_per_day: number | null; note: string | null; updated_by: string | null; updated_at: string | null;
+  /** Migration 274 (docs/COST-CONTROLS.md): the cost ledger, attribution and the budget policy of the task. */
+  /** Migration 280: a model assigned by name (any provider; NULL = routing default) and the task's complexity. */
+  model: string | null; complexity: 'routine' | 'complex';
+  mode: 'A' | 'B' | 'C' | 'manual'; ledger: 'operational' | 'ask'; workflow: string | null; agent: string | null; pillar: string | null; essential: boolean; essential_authorised: boolean; approved_until: string | null;
 }
 export type AiTaskLimits = Pick<AiTask, 'enabled' | 'openai_model' | 'max_output_tokens' | 'daily_usd' | 'monthly_usd' | 'max_calls_per_day' | 'note'>;
 export const TASK_LIMIT_FIELDS = ['enabled', 'openai_model', 'max_output_tokens', 'daily_usd', 'monthly_usd', 'max_calls_per_day', 'note'] as const;
@@ -21,7 +25,9 @@ export const TASK_LIMIT_FIELDS = ['enabled', 'openai_model', 'max_output_tokens'
 const num = (v: unknown) => (v == null ? null : Number(v));
 const row = (r: any): AiTask => ({ task: r.task, area: r.area, label: r.label, automation_class: r.automation_class, enabled: r.enabled, openai_model: r.openai_model ?? null,
   max_output_tokens: num(r.max_output_tokens), daily_usd: num(r.daily_usd), monthly_usd: num(r.monthly_usd), max_calls_per_day: num(r.max_calls_per_day), note: r.note ?? null,
-  updated_by: r.updated_by ?? null, updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : null });
+  updated_by: r.updated_by ?? null, updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : null,
+  model: r.model ?? null, complexity: r.complexity === 'complex' ? 'complex' : 'routine', mode: r.mode ?? 'manual', ledger: r.ledger === 'ask' ? 'ask' : 'operational', workflow: r.workflow ?? null, agent: r.agent ?? null, pillar: r.pillar ?? null, essential: !!r.essential,
+  essential_authorised: !!r.essential_authorised, approved_until: r.approved_until ? new Date(r.approved_until).toISOString() : null });
 
 let cache: { at: number; db: Db; tasks: AiTask[] } | null = null;
 export const clearAiTaskCache = () => { cache = null; };

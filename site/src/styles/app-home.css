@@ -123,3 +123,6 @@
 /* AI Bias tab = the Bias Registry page (/registry/); this block follows the AI Incident Map panel. */
 .ah--registry { padding-top:16px; }
 .ah-row { gap:12px; min-height:48px; box-sizing:border-box; line-height:1.35; }
+/* Five arms (WP3.4): the fifth tile spans the row instead of standing alone. */
+.ah-quad li:last-child:nth-child(odd) { grid-column:1 / -1; }
+.ah-quad li:last-child:nth-child(odd) .ah-quad__tile { aspect-ratio:auto; min-height:104px; }

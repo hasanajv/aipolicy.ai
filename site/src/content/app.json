@@ -1,5 +1,5 @@
 {
-  "_status": "APPROVED — app-only wording, owner approval pack of 24 November 2026, items A3.7 and B1 (\"All recommended\"): tab names and More menu groups approved; the More group keeps the name \"Explore\". Labels marked verbatim reuse approved site copy. Database placement of 24 Nov 2026 (owner, finishing package items 1 and 5): the Explore group is removed from More; the databases are on the AI Bias tab (1–4) and the AI Hub tab (5–11, two groups), as on the website (content/arms/databases.json). Two links added to More so that every website page is reachable in the app (24 Nov 2026): \"Daily Briefing\" (Read; AIPolicy News' own label) and \"Corrections and responses\" (Help and legal; the footer's label).",
+  "_status": "DRAFT (WP3.4, 30 Nov 2026) for the tab set and the first More group; the rest APPROVED as below. Proposal for the owner (docs/WORDING-PACK-5-ARMS.md): tabs Home · Databases · AI News (centre) · Research · More, following the five arms; the AI Bias and AI Hub tabs become one Databases tab that shows the ten databases only (/databases/; owner's earlier instruction: database tabs show datasets only); Ask aipolicy and the studies are on Research; Observatories, Analysis and Advisory are in More (\"The five arms\"). Earlier status: APPROVED — app-only wording, owner approval pack of 24 November 2026, items A3.7 and B1 (\"All recommended\"): tab names and More menu groups approved; the More group keeps the name \"Explore\". Labels marked verbatim reuse approved site copy. Database placement of 24 Nov 2026 (owner, finishing package items 1 and 5): the Explore group is removed from More; the databases are on the AI Bias tab (1–4) and the AI Hub tab (5–11, two groups), as on the website (content/arms/databases.json). Two links added to More so that every website page is reachable in the app (24 Nov 2026): \"Daily Briefing\" (Read; AIPolicy News' own label) and \"Corrections and responses\" (Help and legal; the footer's label).",
   "tabs": [
     {
       "id": "home",
@@ -8,9 +8,9 @@
       "verbatim": true
     },
     {
-      "id": "bias",
-      "label": "AI Bias",
-      "href": "/registry/"
+      "id": "databases",
+      "label": "Databases",
+      "href": "/databases/"
     },
     {
       "id": "news",
@@ -19,9 +19,9 @@
       "center": true
     },
     {
-      "id": "hub",
-      "label": "AI Hub",
-      "href": "/intelligence-hub/"
+      "id": "research",
+      "label": "Research",
+      "href": "/research/"
     },
     {
       "id": "more",
@@ -39,12 +39,22 @@
     "version": "App version",
     "groups": [
       {
-        "title": "The four arms",
+        "title": "The five arms",
         "links": [
           [
-            "Bias Registry",
-            "/registry/",
-            "shield"
+            "Databases",
+            "/databases/",
+            "table"
+          ],
+          [
+            "Observatories",
+            "/observatories/",
+            "globe"
+          ],
+          [
+            "Analysis",
+            "/analysis/",
+            "grid"
           ],
           [
             "Research",
@@ -52,9 +62,9 @@
             "flask"
           ],
           [
-            "Intelligence Hub",
-            "/intelligence-hub/",
-            "globe"
+            "News & Publications",
+            "/publications/",
+            "news"
           ],
           [
             "Advisory",

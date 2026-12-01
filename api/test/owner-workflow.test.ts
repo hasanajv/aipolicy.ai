@@ -60,7 +60,7 @@ describe('an update of one database, on demand', () => {
     const planned = await stepsOf(ctx.db, id);
     for (const s of planned) {
       if (s.kind === 'ai') expect(s.status).toBe('waiting_for_ai');
-      else if ((s.dataset && s.dataset !== 'enforcement') || ['registry-collect', 'discovery'].includes(s.key)) {
+      else if ((s.dataset && s.dataset !== 'enforcement') || ['registry-collect', 'discovery', 'observatory-datasets-collect'].includes(s.key)) {
         expect(s.status, s.key).toBe('skipped');
         expect((s.result as any).summary, s.key).toMatch(/Not part of this update/);
       } else expect(s.status, s.key).toBe('pending');

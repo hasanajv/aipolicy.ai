@@ -1,15 +1,16 @@
 // The admin menu, by arm and owner-first (owner, 25 Nov 2026: "this has to be fully reshuffled … super intuitive and user
 // friendly UX because I will be working in the admin a lot"; docs/ADMIN-CONTROL-CENTRE.md §13). Groups, in order:
-//   Home (Today), Everything to review, Platform map
+//   Home (Today), Everything to review, Update approvals (aipolicy 2.0 WP4.4), Platform map
 //   AI BIAS            Bias Registry reports, AI Incident Map, Evaluations, Accountability
 //   INTELLIGENCE HUB   Law & Standards, Enforcement, Algorithm Register, Impact Assessments, Standards Implementation,
 //                      Governance Implementation
+//   OBSERVATORIES      the six intelligence observatories (views), AI Models, Research Publications (aipolicy 2.0)
 //   NEWS & NEWSLETTER  AI Policy News, aipolicy Monthly
 //   RESEARCH           Research Lab studies, Research drafts & library, Research Assistant
 //   ADVISORY           Engagements (and the independence register), Enquiries
 //   READERS & API      Audience, Reader accounts, Public API
 //   aipolicy APP       App versions
-//   SETTINGS           Team, Configuration, AI & automation, Monthly update schedule, Sources & data, System health,
+//   SETTINGS           Team, Configuration, AI & automation, AI agents (WP4.4), Cost Control Centre, Monthly update schedule, Sources & data, System health,
 //                      Activity log
 // Each menu item is one SECTION: a header with breadcrumbs, a plain-language "what is this", and its tabs. Every database
 // has the SAME tabs in the same order (databases.js). Every address (hash route) that existed before still opens its
@@ -42,6 +43,11 @@ export const SECTIONS = {
       t('#/entity-review', 'Duplicate names', 'sources'), t('#/relationships', 'Links between records', 'sources'), t('#/changes', 'Changed documents', 'sources'),
       t('#/source-suggestions', 'Suggested sources', 'sources')],
     prefixes: ['review', 'corrections', 'duplicates', 'entity-review', 'relationships', 'changes', 'source-suggestions'],
+  },
+  approvals: {
+    label: 'Update approvals', icon: 'check', href: '#/update-approvals',
+    about: 'Everything a monthly update and the other pipelines bring in that waits for a person — every database, the observatories (decided in the database each points to), the owner’s decision per database, news articles, aipolicy Monthly drafts, possible duplicates across databases and AI outputs — grouped by update and by database, with ages. A batch decision needs a reason and goes through each database’s own approval and checks. Nothing is published without a person.',
+    tabs: [t('#/update-approvals', 'Update approvals', 'dashboard')], prefixes: ['update-approvals'],
   },
   platform: {
     label: 'Platform map', icon: 'globe', href: '#/platform',
@@ -91,11 +97,22 @@ export const SECTIONS = {
     prefixes: ['governance'],
   }),
 
+  // ------------------------------------------------------------------ Observatories (aipolicy 2.0 Pillar 2; docs/OBSERVATORIES.md)
+  ...Object.fromEntries([['obsvFrontier', 'frontier-ai-observatory', 'Frontier AI & model releases, capabilities and benchmarks as stated, developers, compute.'],
+    ['obsvSafety', 'ai-safety-observatory', 'Alignment and safety research, interpretability, evaluations, safety frameworks.'],
+    ['obsvRisk', 'ai-risk-observatory', 'AI risks and incidents; every record is a documented event, a potential risk or a speculative scenario — by written rules or your decision, never AI.'],
+    ['obsvGeo', 'ai-geopolitics-observatory', 'National AI strategies, international cooperation, export controls, compute and industrial policy.'],
+    ['obsvSocio', 'ai-socioeconomic-observatory', 'AI in employment, welfare, public administration and services; socioeconomic research.'],
+    ['obsvResearch', 'ai-research-observatory', 'Research publications with their bibliographic metadata, topics and institutions.']]
+    .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A view over the databases: its records are published by their own databases; new ones (AI models, publications) wait in AI Models and Research Publications. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
+  aiModels: obs('ai-models', 'AI Models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`),
+  publications: obs('research-publications', 'Research Publications', `Research publications with their bibliographic metadata as published and a topic classification by written rules or a person. ${OBS_ABOUT}`),
+
   // ------------------------------------------------------------------ News & Newsletter
   news: {
     label: 'AI Policy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
     about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; stories wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically.',
-    tabs: [['dashboard', 'Dashboard'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
+    tabs: [['dashboard', 'Dashboard'], ['daily-runs', 'Daily runs'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
       .map(([k, label]) => t(`#/aipolicy-news/${k}`, label, 'news')),
     prefixes: ['aipolicy-news', 'newsroom', 'desk'],
   },
@@ -173,8 +190,18 @@ export const SECTIONS = {
   automation: {
     label: 'AI & automation', icon: 'refresh', count: 'failingJobs', href: '#/automation',
     about: 'AI is paused: nothing is written, scored or translated by AI until the Super Administrator switches it on. Here are the AI switch and models, the AI tasks (each off until switched on), every automated job with its runs and failures, and the database refresh schedules.',
-    tabs: [t('#/automation', 'AI & schedule', 'automation'), t('#/ai-tasks', 'AI tasks', 'automation'), t('#/jobs', 'Jobs', 'jobs'), t('#/databases', 'Database refreshes', 'automation')],
+    tabs: [t('#/automation', 'AI & schedule', 'automation'), t('#/automation/cycle', 'Monthly cycle', 'automation'), t('#/automation/schedules', 'Schedules & modes', 'automation'), t('#/ai-tasks', 'AI tasks', 'automation'), t('#/jobs', 'Jobs', 'jobs'), t('#/databases', 'Database refreshes', 'automation')],
     prefixes: ['automation', 'ai-tasks', 'jobs', 'databases'],
+  },
+  agents: {
+    label: 'AI agents', icon: 'gear', href: '#/agents',
+    about: 'Every AI agent of the platform: what it does, when it runs (Mode A daily news, Mode B monthly cycle, Mode C Ask aipolicy, manual), its model, prompt version, cost this month against its share, success rate and errors. AI is off until the owner switches it on; switching an agent on or changing its model is the Super Administrator’s, after a cost estimate.',
+    tabs: [t('#/agents', 'AI agents', 'automation')], prefixes: ['agents'],
+  },
+  finance: {
+    label: 'Cost Control Centre', icon: 'chart', href: '#/cost-control',
+    about: 'What AI and the platform cost against the owner\'s limits: US$40 a month for operational AI, US$3 per paying account for Ask aipolicy (funded by collected revenue), US$70 a month for the whole platform. Budgets, shares, thresholds, the model catalogue and the global AI switches; every change is in the activity log.',
+    tabs: [t('#/cost-control', 'Cost Control Centre', 'finance')], prefixes: ['cost-control'],
   },
   monthly: {
     label: 'Monthly update schedule', icon: 'calendar', href: '#/monthly-update',
@@ -185,9 +212,9 @@ export const SECTIONS = {
     label: 'Sources & data quality', icon: 'list', href: '#/workspaces',
     about: 'What the databases are built from and how healthy they are: all databases side by side, every source the platform reads, source health, the people, organisations and laws named across the databases, evidence, data quality, coverage per country, dataset snapshots and search synonyms.',
     tabs: [t('#/workspaces', 'All databases', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
-      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/coverage', 'Coverage', 'coverage'),
+      t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/knowledge-engine', 'Knowledge Engine', 'sources'), t('#/analysis-engine', 'Analysis engine', 'sources'), t('#/coverage', 'Coverage', 'coverage'),
       t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
-    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
+    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'analysis-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
   },
   health: {
     label: 'System health', icon: 'pulse', href: '#/system-health',
@@ -203,15 +230,16 @@ export const SECTIONS = {
 
 /** The menu groups, in order. `null` = no heading. */
 export const NAV = [
-  { group: null, items: ['home', 'review', 'platform'] },
+  { group: null, items: ['home', 'review', 'approvals', 'platform'] },
   { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
   { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
+  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
   { group: 'aipolicy App', items: ['app'] },
-  { group: 'Settings', items: ['team', 'config', 'automation', 'monthly', 'data', 'health', 'activity'] },
+  { group: 'Settings', items: ['team', 'config', 'automation', 'agents', 'finance', 'monthly', 'data', 'health', 'activity'] },
 ];
 /** The menu group a section sits in (for the breadcrumbs). */
 export const groupOf = (key) => NAV.find((g) => g.items.includes(key))?.group ?? null;

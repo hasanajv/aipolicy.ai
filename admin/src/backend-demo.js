@@ -19,6 +19,9 @@ import { lawReviewDemo } from './demo-law-review.js';
 import { changesDemo } from './demo-changes.js';
 import { duplicatesDemo } from './demo-duplicates.js';
 import { relationshipsDemo } from './demo-relationships.js';
+import { knowledgeDemo } from './demo-knowledge.js';
+import { analysisDemo } from './demo-analysis.js';
+import { intelObservatoriesDemo } from './demo-intel-observatories.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { governanceDemo } from './demo-governance.js';
@@ -30,6 +33,9 @@ import { configDemo } from './demo-config.js';
 import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
+import { costControlDemo } from './demo-cost.js';
+import { automationDemo } from './demo-automation.js';   // aipolicy 2.0 WP4.1/4.2 schedules and the monthly cycle (sample data, labelled)
+import { agentsDemo } from './demo-agents.js';   // aipolicy 2.0 WP4.4 AI agents and Update approvals (sample data, labelled)
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
 import { ownerDemo } from './demo-owner.js';
 
@@ -59,6 +65,7 @@ const team = [
   { id: uuid(), email: 'advisory@example.org', name: 'Demo advisor', role: 'advisor', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(30).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
   { id: uuid(), email: 'researcher@example.org', name: 'Demo researcher', role: 'researcher', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(20).toISOString(), last_login_at: daysAgo(4).toISOString(), locked: false },
   { id: uuid(), email: 'reviewer@example.org', name: 'Demo read-only reviewer', role: 'reviewer', active: true, totp_enabled: false, must_change_password: false, created_at: daysAgo(10).toISOString(), last_login_at: daysAgo(6).toISOString(), locked: false },
+  { id: uuid(), email: 'finance@example.org', name: 'Demo finance administrator', role: 'finance_admin', active: true, totp_enabled: true, must_change_password: false, created_at: daysAgo(5).toISOString(), last_login_at: daysAgo(1).toISOString(), locked: false },
   { id: uuid(), email: 'former@example.org', name: 'Former team member (demo)', role: 'editor', active: false, totp_enabled: false, must_change_password: false, created_at: daysAgo(200).toISOString(), last_login_at: daysAgo(95).toISOString(), locked: false },
 ];
 // The signed-in person: `role` is the permission level the demo modules compare with ('admin' for a super admin, as in
@@ -262,6 +269,12 @@ export async function request(method, path, body, { file = false, text = false, 
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
+  const auOut = automationDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Automation: Monthly cycle, Schedules & modes (sample data, labelled)
+  if (auOut) return auOut;
+  const agOut = agentsDemo({ method, seg, q, body, me, can, ok, bad, log });   // AI agents and Update approvals (sample data, labelled)
+  if (agOut) return agOut;
+  const ccOut = costControlDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Cost Control Centre (sample data, labelled)
+  if (ccOut) return ccOut;
   const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body });   // Settings → Monthly update (sample run and report)
   if (muOut) return muOut;
   // Records held by the independent source check (admin/held.ts): none in the demo (sample data only).
@@ -317,6 +330,12 @@ export async function request(method, path, body, { file = false, text = false, 
   if (dup) return dup;
   const rel = relationshipsDemo({ method, seg, q, body, me, can, ok, bad, log });   // relationships and canonical Register systems (sample data)
   if (rel) return rel;
+  const io = intelObservatoriesDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0: the six intelligence observatories (sample figures)
+  if (io) return io;
+  const ke = knowledgeDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Knowledge Engine page (sample figures and pairs)
+  if (ke) return ke;
+  const an = analysisDemo({ method, seg, q, body, me, can, ok, bad, log });   // aipolicy 2.0 Analysis engine page (sample figures only)
+  if (an) return an;
   const lrv = lawReviewDemo({ method, seg, q, body, me, can, ok, bad, log });   // primary-source review (sample data)
   if (lrv) return lrv;
   const jb = jobsDemo({ method, seg, body, me, can, ok, bad, log });

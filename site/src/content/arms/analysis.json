@@ -1,0 +1,54 @@
+{
+  "_status": "DRAFT — not approved. Wording for the Analysis arm landing page (/analysis/; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md. The cards reuse the approved titles and ledes of the existing pages verbatim (`from`: file#key, resolved by the page); only pageTitle, description, kicker, title, lede, the section titles and the `planned` block are new. No figures are shown here: every number lives on the linked page and is counted from published records.",
+  "pageTitle": "AI Governance Analysis: comparisons, trends, profiles — aipolicy",
+  "description": "Comparisons between jurisdictions, records over time, country profiles and governance indicators, counted from the published records of the aipolicy databases. Not scores or rankings.",
+  "kicker": "Analysis",
+  "title": "What the records show, side by side.",
+  "lede": "Analysis brings together the tools that compare and chart the published records of the aipolicy databases: comparisons between jurisdictions, records over time, country profiles and governance indicators. Every figure is counted from published records and links back to them; none is a score or a ranking.",
+  "sections": [
+    {
+      "id": "compare",
+      "title": "Comparisons",
+      "items": [
+        { "from": "hub-ui#compare", "href": "/intelligence-hub/compare/" },
+        { "from": "intelligence#compare", "href": "/intelligence-hub/profiles/compare/" }
+      ]
+    },
+    {
+      "id": "trends",
+      "title": "Trends and timelines",
+      "items": [
+        { "from": "intelligence#trends", "href": "/intelligence-hub/profiles/trends/" },
+        { "from": "hub-ui#atlas", "href": "/intelligence-hub/atlas/" },
+        { "from": "hub-ui#calendar", "href": "/intelligence-hub/calendar/" }
+      ]
+    },
+    {
+      "id": "profiles",
+      "title": "Country profiles",
+      "items": [
+        { "from": "hub-ui#countries", "href": "/intelligence-hub/countries/" },
+        { "from": "intelligence#index", "href": "/intelligence-hub/profiles/" },
+        { "from": "coverage#", "href": "/intelligence-hub/coverage/" }
+      ]
+    },
+    {
+      "id": "indicators",
+      "title": "Governance indicators",
+      "items": [
+        { "from": "hub-ui#implementation", "href": "/intelligence-hub/implementation/" },
+        { "from": "governance#home", "href": "/governance-implementation/" }
+      ]
+    }
+  ],
+  "planned": {
+    "title": "Planned",
+    "note": "These analyses are planned. Each method will be published before any result, and no result is shown here until then.",
+    "items": [
+      { "name": "Signals", "text": "Significant developments across the databases and observatories, each traceable to its evidence." },
+      { "name": "Early warning", "text": "Developments that may become important, marked as possibilities and never as established facts." },
+      { "name": "Global AI Governance Benchmark", "text": "A comparative framework across jurisdictions, with its indicators and method published first." },
+      { "name": "Policy–technology gap", "text": "Where technical developments and regulatory or institutional responses diverge." }
+    ]
+  }
+}

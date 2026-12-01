@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import { describe, expect, it } from 'vitest';
-import { setup, staffCaller } from './helpers.js';
+import { setup, staffCaller, reader as newReader } from './helpers.js';
 import { createApp } from '../src/app.js';
 import { createAi, ensureAiPrices } from '../src/ai/llm.js';
 import { writeAiControl, readAiControl, clearAiControlCache } from '../src/ai/control.js';
@@ -265,7 +265,7 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
     clearAiTaskCache(); clearAiControlCache();
     const t = taskFor(await readAiTasks(db, true), 'ask_aipolicy');
     expect(t).toMatchObject({ task: 'ask_aipolicy', enabled: false, openai_model: null, max_output_tokens: null, daily_usd: null, monthly_usd: null, max_calls_per_day: null });
-    expect(await readAiControl(db, true, true)).toEqual({ paused: true, dailyUsd: 1.5, monthlyUsd: 45, askPerDay: null });
+    expect(await readAiControl(db, true, true)).toEqual({ paused: true, dailyUsd: 1.5, monthlyUsd: 40, askPerDay: null });
   });
 
   it('cannot run while AI is paused, nor while the task is off; when both allow it, it answers from published records only and every statement cites one', async () => {
@@ -278,7 +278,14 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
       clearAiTaskCache(); clearAiControlCache();
       const ai = createAi(aiCfg(p.base), ctx.db);
       const app = createApp({ cfg: ctx.cfg, db: ctx.db, mail: async () => {}, captcha: async () => true, ai });
-      const ask = () => app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body: JSON.stringify({ question: 'Welfare benefits algorithm discrimination?' }) });
+      // The Ask aipolicy chat is for paying subscribers only (owner, 30 Nov 2026): signed out → 401, not entitled → 403.
+      const q = JSON.stringify({ question: 'Welfare benefits algorithm discrimination?' });
+      expect((await app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body: q })).status).toBe(401);
+      const free = await newReader(ctx, undefined, false);
+      const r0 = await app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...free.auth }, body: q });
+      expect([r0.status, await r0.json()]).toEqual([403, { error: 'subscription_required' }]);
+      const sub = await newReader(ctx);
+      const ask = () => app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...sub.auth }, body: q });
       const meta = async () => (await (await app.request('/v1/research-assistant/meta')).json() as any).ai_mode;
       // 1. AI paused (the default): refused, the provider is never called, the guided mode still works
       expect(await meta()).toEqual({ available: false, state: 'paused' });
@@ -306,7 +313,7 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
       expect(a.checks.dropped).toBe(2);
       expect(a.sources).toHaveLength(1);
       expect(a.sources[0].url).toMatch(/^https:\/\/aipolicy\.ai\//);
-      expect((await ctx.db.query<any>(`SELECT task FROM ai_runs ORDER BY id DESC LIMIT 1`)).rows[0].task).toBe('ask_aipolicy');
+      expect((await ctx.db.query<any>(`SELECT task, ledger, account_id::text AS account FROM ai_runs ORDER BY id DESC LIMIT 1`)).rows[0]).toEqual({ task: 'ask_aipolicy', ledger: 'ask', account: sub.id });
       // 4. paused again: refused at once
       await writeAiControl(ctx.db, { paused: true, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
       clearAiControlCache();

@@ -12,10 +12,19 @@ const DBS = [
   ['algorithm-register', 'Global Algorithm Register', 'hub', 'native', 900, 0, 0, 0, 0, 0],
   ['enforcement', 'AI Enforcement & Litigation Tracker', 'observatories', 'observatory', 4, 3, 12, 6, 21, 1],
   ['impact-assessments', 'AI Impact Assessment Registry', 'observatories', 'observatory', 9, 4, 5, 4, 18, 0],
-  ['evaluations', 'AI System Evaluation & Audit Observatory', 'observatories', 'observatory', 3, 1, 2, 1, 6, 0],
+  ['evaluations', 'AI System Evaluation & Audit Database', 'observatories', 'observatory', 3, 1, 2, 1, 6, 0],
   ['standards-implementation', 'Standards Implementation Tracker', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],
-  ['accountability', 'AI Accountability & Remedy Observatory', 'observatories', 'observatory', 5, 1, 2, 1, 8, 0],
-  ['governance-implementation', 'AI Governance Implementation Observatory', 'observatories', 'governance', 6, 2, 4, 0, 4, 0],
+  ['accountability', 'AI Accountability & Remedy Database', 'observatories', 'observatory', 5, 1, 2, 1, 8, 0],
+  ['governance-implementation', 'AI Governance Implementation Database', 'observatories', 'governance', 6, 2, 4, 0, 4, 0],
+  // aipolicy 2.0 Pillar 2: the observatories' two record datasets and the six observatories (views; sample counts)
+  ['ai-models', 'AI Models', 'observatories', 'observatory', 0, 0, 3, 0, 3, 0],
+  ['research-publications', 'Research Publications', 'observatories', 'observatory', 0, 0, 5, 0, 5, 0],
+  ['frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory', 'observatories', 'lens', 0, 0, 3, 0, 0, 0],
+  ['ai-safety-observatory', 'AI Safety & Alignment Observatory', 'observatories', 'lens', 6, 0, 2, 0, 0, 0],
+  ['ai-risk-observatory', 'AI Risk Intelligence Observatory', 'observatories', 'lens', 12, 0, 1, 0, 0, 0],
+  ['ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory', 'observatories', 'lens', 9, 0, 1, 0, 0, 0],
+  ['ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'observatories', 'lens', 30, 0, 1, 0, 0, 0],
+  ['ai-research-observatory', 'AI Research Intelligence Observatory', 'observatories', 'lens', 0, 0, 5, 0, 0, 0],
 ].map(([id, name, area, kind, published, held, candidates, in_review, tasks, corrections]) => ({ id, name: `${name} (demo)`, area, kind, published, held, candidates, in_review, tasks, corrections }));
 const LABEL = { description: 'Description', coverage: 'Coverage note', update_policy: 'How it is updated', limitations: 'Limitations (one per line)', citation: 'How to cite' };
 const texts = Object.fromEntries(DBS.map((d) => [d.id, {

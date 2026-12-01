@@ -36,14 +36,19 @@ import { GATED_DATASETS } from '../modules/publishing/monthly-gate.js';
 import { approvalsOf, runItems } from '../jobs/monthly-update-approve.js';
 import { collectorsGated, openRun } from '../jobs/monthly-update.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
+import { INTEL_OBSERVATORIES, intelObservatory } from '../modules/observatories/definitions.js';
+import { drawCounts, ownRecordStates } from '../modules/observatories/outputs.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 
-/** A database with a workspace: the M6.3 datasets, and the Bias Registry (counts only). */
-interface DbDef { id: string; area: string; kind: WorkspaceDef['kind'] | 'registry'; ws: WorkspaceDef | null }
+/** A database with a workspace: the M6.3 datasets, the Bias Registry (counts only) and the six intelligence observatories
+ *  (kind 'lens', aipolicy 2.0 Phase 3: views over the databases; their own new records live in AI Models and Research
+ *  Publications, which have their own workspaces). */
+interface DbDef { id: string; area: string; kind: WorkspaceDef['kind'] | 'registry' | 'lens'; ws: WorkspaceDef | null }
 export function databaseDefs(): DbDef[] {
-  return [...workspaceDefs().map((w) => ({ id: w.id, area: w.area, kind: w.kind, ws: w })), { id: 'bias-registry', area: 'reports', kind: 'registry' as const, ws: null }];
+  return [...workspaceDefs().map((w) => ({ id: w.id, area: w.area, kind: w.kind, ws: w })), { id: 'bias-registry', area: 'reports', kind: 'registry' as const, ws: null },
+    ...INTEL_OBSERVATORIES.map((o) => ({ id: o.id, area: 'observatories', kind: 'lens' as const, ws: null }))];
 }
 /** The public texts of a dataset that live in the database (ds_datasets) and may be edited from its workspace. */
 export const EDITABLE_TEXTS = ['description', 'coverage', 'update_policy', 'limitations', 'citation'] as const;
@@ -62,6 +67,16 @@ async function counts(db: Db, d: DbDef) {
     return { total: Object.values(by).reduce((a: number, n) => a + (n as number), 0), published: by.published ?? 0, held: by.held ?? 0, candidates: by.received ?? 0, in_review: open - (by.received ?? 0),
       corrections_open: corr, extra: [{ label: 'Cases waiting for a person', n: open, href: '#/reports' }],
       note: 'Bias Registry cases are confidential: only counts are shown here, and only aggregate figures are ever published.' };
+  }
+  if (d.kind === 'lens') {
+    const o = intelObservatory(d.id)!;
+    const draws = await drawCounts(db, o.slug);
+    const own = await ownRecordStates(db, o.slug);
+    const st = (s: string[]) => own.filter((x) => s.includes(x.state)).reduce((a, x) => a + x.n, 0);
+    return { total: draws.reduce((a, x) => a + x.all, 0), published: draws.reduce((a, x) => a + x.public, 0), held: 0, candidates: st(['candidate']), in_review: st(['in_review']), corrections_open: corr,
+      extra: [...draws.map((x) => ({ label: `${x.label}: public records drawn (all: ${x.all})`, n: x.public, href: `#/intel-observatory/${o.slug}?draw=${x.draw}` })),
+        ...[...new Set(own.map((x) => x.dataset))].map((ds) => ({ label: `New records waiting in ${ds === 'ai-models' ? 'AI Models' : 'Research Publications'} (candidates and in review)`, n: own.filter((x) => x.dataset === ds && ['candidate', 'in_review'].includes(x.state)).reduce((a, x) => a + x.n, 0), href: `#/db/${ds}/approvals` }))],
+      note: 'An observatory is a view over the databases: its records are published by their own databases. Counts are per draw (a record drawn twice counts twice).' };
   }
   if (d.kind === 'observatory') {
     const by = Object.fromEntries((await db.query<{ state: string; n: number }>(`SELECT state, count(*)::int AS n FROM obs_records WHERE dataset = $1 GROUP BY 1`, [d.id])).rows.map((r) => [r.state, r.n]));
@@ -109,7 +124,8 @@ async function monthly(db: Db, id: string) {
       ? 'New items a monthly update finds in this database can be published only after you approve this database for that update (Monthly updates tab).'
       : id === 'algorithm-register' ? 'The update compares the official registers; you apply the refresh yourself (Settings → AI & automation → Database updates).'
         : id === 'incident-map' ? 'The update reads the official feeds; candidate cases become public only when a person publishes each one.'
-          : id === 'bias-registry' ? 'The Bias Registry collects nothing: cases come from people who report them.' : 'Not part of the monthly approval.' };
+          : id === 'bias-registry' ? 'The Bias Registry collects nothing: cases come from people who report them.'
+            : intelObservatory(id) ? 'An observatory collects nothing itself: its new records are collected inside the monthly update by AI Models and Research Publications, and approved there.' : 'Not part of the monthly approval.' };
 }
 
 export function databaseWorkspaceAdmin(deps: Deps) {
@@ -132,6 +148,7 @@ export function databaseWorkspaceAdmin(deps: Deps) {
     const q = (await queueSummary(db, v)).filter((x: any) => x.dataset === d.id);
     const lastChange = d.kind === 'registry'
       ? iso((await db.query<any>(`SELECT max(submitted_on) AS at FROM reports`)).rows[0]?.at)
+      : d.kind === 'lens' ? iso((await db.query<any>(`SELECT max(updated_at) AS at FROM obs_records WHERE dataset = ANY($1::text[])`, [intelObservatory(d.id)!.own])).rows[0]?.at)
       : (await activity(db, d.ws!, 1))[0]?.at ?? null;
     const site = cfg.publicSiteUrl.replace(/\/$/, '');
     return c.json({ dataset: dsOut(r), counts: { ...k, review_tasks: q.reduce((a: number, x: any) => a + x.tasks, 0), review_high: q.reduce((a: number, x: any) => a + x.high, 0) },
@@ -235,7 +252,9 @@ export function databaseWorkspaceAdmin(deps: Deps) {
     const d = defOf(c);
     const r = d && await rowOf(d.id);
     if (!d || !r) return c.json({ error: 'not_found' }, 404);
-    const exports = d.ws?.exports ?? (d.id === 'bias-registry' ? (['csv', 'xlsx', 'json'] as const).map((f) => ({ label: `Published aggregate tables (${f.toUpperCase()}, reader account)`, href: `/v1/registry/aggregates.${f}`, kind: 'public' as const })) : []);
+    const lens = intelObservatory(d.id);
+    const exports = d.ws?.exports ?? (lens ? [{ label: 'Published records (JSON, public API)', href: `/v1/observatories/${lens.slug}/records`, kind: 'public' as const },
+      ...lens.outputs.filter((x) => x.kind !== 'summary').map((x) => ({ label: `${x.label} (JSON, public API)`, href: `/v1/observatories/${lens.slug}/outputs/${x.id}`, kind: 'public' as const }))] : null) ?? (d.id === 'bias-registry' ? (['csv', 'xlsx', 'json'] as const).map((f) => ({ label: `Published aggregate tables (${f.toUpperCase()}, reader account)`, href: `/v1/registry/aggregates.${f}`, kind: 'public' as const })) : []);
     const snapshots = (await db.query<any>(`SELECT version, created_at, row_counts, checksum, created_by FROM ds_snapshots WHERE dataset = $1 ORDER BY created_at DESC LIMIT 24`, [d.id])).rows.map((s) => ({ ...s, created_at: iso(s.created_at) }));
     const key = DOWNLOAD_KEY[d.id] ?? d.id;
     const dl = (await db.query<any>(`SELECT format, count(*)::int AS n, count(DISTINCT user_id)::int AS readers FROM reader_downloads WHERE database = $1 AND downloaded_at > now() - interval '30 days' GROUP BY 1 ORDER BY 2 DESC`, [key])).rows;

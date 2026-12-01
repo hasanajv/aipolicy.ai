@@ -65,6 +65,10 @@ import { prepareStandards, STANDARDS_COLLECT } from '../modules/datasets/standar
 import { prepareAccountability } from '../modules/datasets/accountability/index.js';
 import { prepareGovernance } from '../modules/datasets/governance-implementation/index.js';
 import { buildReport, sendNotice, takeBaseline } from './monthly-update-report.js';
+import { prepareObservatories, scheduleObservatoryCollection } from './observatories-collect.js';
+import { runWaitingVerification } from '../intel/verify.js';
+import { verifierFetcher } from '../intel/verify-fetch.js';
+import { manualTargets } from '../modules/automation/schedules.js';
 
 export const MU_JOB = 'monthly-update';
 export const MU_STEP_TYPE = 'monthly_update_step';
@@ -98,11 +102,15 @@ export interface StepResult {
 type Outcome = { done: true; result: StepResult; failed?: boolean; timedOut?: boolean } | { done: false; result: StepResult; recheckMinutes?: number; waitHours?: number };
 interface StepCtx {
   db: Db; deps: MuDeps; runId: number; tag: string; who: string; startedAt: Date; state: Record<string, any>;
+  /** The run's options (datasets, and since Phase 4 the monthly cycle it belongs to: cycle_id, ai). */
+  options: Record<string, any>;
   /** Past the step's waiting deadline: the step must return done (what is still missing is reported). */
   final: boolean; until: number;
   save: () => Promise<void>; cancelled: () => Promise<boolean>;
 }
-interface StepDef { key: string; phase: number; dataset: string | null; label: string; kind: StepKind; ai?: string; run?: (c: StepCtx) => Promise<Outcome> }
+interface StepDef { key: string; phase: number; dataset: string | null; label: string; kind: StepKind; ai?: string; run?: (c: StepCtx) => Promise<Outcome>;
+  /** A step that collects for several databases: out of an update's scope only when none of them is in it. */
+  datasets?: string[] }
 export const PHASES: Record<number, string> = {
   1: 'Collection from the sources', 2: 'Verification re-checks', 3: 'Shared layers (sources, evidence, entities)', 4: 'Document change detection',
   5: 'Verification of published records', 6: 'Deduplication', 7: 'Relationships and derived proposals', 8: 'Data-quality report', 9: 'Coverage',
@@ -195,6 +203,74 @@ function observatoryStep(o: ObsCollector): StepDef {
     if (stillOpen(jobs) && !c.final) return { done: false, result, recheckMinutes: stillOpen(jobs) === jobs.filter((j) => j.status === 'queued').length ? 5 : 1 };
     return done(result, !!c.state.prepare_error && !t.tried);
   } };
+}
+
+// ---------------------------------------------------------------- the observatories' two record datasets (Phase 3/4)
+const OBS_COLLECT_TYPES = ['ai_models_collect_source', 'research_publications_collect_source'];
+const observatoryDatasetsStep: StepDef = { key: 'observatory-datasets-collect', phase: 1, dataset: null, datasets: ['ai-models', 'research-publications'],
+  label: 'AI Models and Research Publications (the observatories\' record datasets): link the sources of the six observatories, collect every collected source (candidates only)', kind: 'collect', run: async (c) => {
+    if (!c.state.prepared) {
+      try { c.state.prepare = await prepareObservatories(c.db); } catch (e) { c.state.prepare_error = errText(e); }
+      c.state.prepared = true; await c.save();
+    }
+    if (!c.state.queued) {
+      const q = await scheduleObservatoryCollection(c.db, { runId: c.runId });
+      Object.assign(c.state, { queued: true, sources: q.sources }); await c.save();
+    }
+    while (Date.now() < c.until && !(await c.cancelled())) {
+      const job = await claimNext(c.db, OBS_COLLECT_TYPES);
+      if (!job) break;
+      await runClaimed(c.db, c.deps, job);
+    }
+    const jobs = (await c.db.query<TaggedJob>(`SELECT j.id::int AS id, j.type, j.status, j.error, j.stats, j.payload->>'source_id' AS source_id, s.name, j.dead_at IS NOT NULL AS dead
+      FROM intel_jobs j LEFT JOIN src_sources s ON s.id = j.payload->>'source_id' WHERE j.type = ANY($1::text[]) AND j.idempotency_key LIKE $2 ORDER BY j.id`, [OBS_COLLECT_TYPES, `%:run-${c.runId}`])).rows;
+    const sources = jobs.map(sourceOf), t = tallyOf(sources);
+    const created = jobs.reduce((n, j) => n + (Number(j.stats?.created) || 0), 0);
+    const result: StepResult = { summary: `${sourcesLine(t)}; ${plural(created, 'new candidate')} for review. Nothing is published: both databases pass the owner's monthly approval.`,
+      sources, tally: t, counts: { candidates_from_sources: created }, raw: { prepare: c.state.prepare ?? null }, errors: c.state.prepare_error ? [`Preparation failed: ${c.state.prepare_error}`] : [] };
+    if (stillOpen(jobs) && !c.final) return { done: false, result, recheckMinutes: 5 };
+    return done(result, !!c.state.prepare_error && !t.tried);
+  } };
+
+// ---------------------------------------------------------------- AI steps (only inside a monthly cycle with its AI window open)
+/** Tell the cycle which of its stages is working (AI costs are attributed to it, docs/AUTOMATION.md §3). */
+async function cycleStage(c: StepCtx, stage: string) {
+  if (c.options?.cycle_id) await c.db.query(`UPDATE mb_cycles SET current_stage = $2 WHERE id = $1 AND status = 'running'`, [c.options.cycle_id, stage]).catch(() => {});
+}
+const REFUSED = /no AI call was made|runs only while a cycle|AI is paused|not configured/;
+/** AI extraction: the Hub's queued document processing, with AI, while the cycle's window is open. */
+async function aiExtraction(c: StepCtx): Promise<Outcome> {
+  await cycleStage(c, 'processing');
+  if (!c.deps.ai) return done({ summary: 'No AI provider is available to the worker: nothing was extracted.' });
+  const since = new Date();
+  let worked = 0, refused: string | null = null;
+  while (Date.now() < c.until && !(await c.cancelled())) {
+    const r = await runQueue(c.db, c.deps.ai, c.deps.fetcher ?? fetch, { types: ['process_document', 'embed'], maxJobs: 5, minutes: Math.max(0.05, (c.until - Date.now()) / 60_000) });
+    worked += r.jobs;
+    // A refusal by the gateway (hold used up, budget, window closed) leaves the job queued for a retry or failed: stop.
+    const f = (await c.db.query<{ error: string }>(`SELECT error FROM intel_jobs WHERE type IN ('process_document','embed') AND error IS NOT NULL AND attempts > 0
+      AND ((status = 'failed' AND finished_at >= $1) OR status = 'queued') ORDER BY id DESC LIMIT 1`, [since])).rows[0];
+    if (f && REFUSED.test(f.error)) { refused = f.error; break; }
+    if (!r.jobs) break;
+  }
+  const n = (await c.db.query<{ proposals: number; failed: number; waiting: number }>(`SELECT (SELECT count(*)::int FROM intel_proposals WHERE created_at >= $1) AS proposals,
+      (SELECT count(*)::int FROM intel_jobs WHERE type IN ('process_document','embed') AND status = 'failed' AND finished_at >= $1) AS failed,
+      (SELECT count(*)::int FROM intel_jobs WHERE type IN ('process_document','embed') AND status = 'queued') AS waiting`, [since])).rows[0]!;
+  return done({ summary: `${plural(worked, 'document job')} worked with AI; ${plural(n.proposals, 'proposal')} for review (low confidence always goes to a person); ${n.failed} failed; ${n.waiting} still waiting${refused ? ' (stopped: the AI gateway refused further requests)' : ''}.`,
+    counts: { jobs: worked, proposals: n.proposals, failed: n.failed, waiting: n.waiting }, notes: refused ? [`Stopped: ${refused.slice(0, 300)}`] : [] });
+}
+/** AI verification: the waiting verification re-checks (Verification centre), while the window is open. */
+async function aiVerification(c: StepCtx): Promise<Outcome> {
+  await cycleStage(c, 'verification');
+  if (!c.deps.ai) return done({ summary: 'No AI provider is available to the worker: no re-check was assessed.' });
+  try {
+    const r: any = await runWaitingVerification(c.db, c.deps.ai, { minutes: Math.max(0.05, Math.min(20, (c.until - Date.now()) / 60_000)), fetcher: verifierFetcher(c.deps.fetcher ?? fetch), browser: null });
+    return done({ summary: r?.waiting === 0 ? 'No verification re-check was waiting.' : 'Verification re-checks assessed; every finding waits in the Verification centre for a person.', raw: r });
+  } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
+}
+async function aiClassification(c: StepCtx): Promise<Outcome> {
+  await cycleStage(c, 'processing');
+  return done({ summary: 'No AI classification pipeline is wired to the cycle yet: the observatory and analysis summary tasks are switched off (Cost Control Centre). Nothing was run.' });
 }
 
 // ---------------------------------------------------------------- the steps, in order
@@ -308,6 +384,7 @@ export const STEPS: StepDef[] = [
       notes: c.state.adopted ? [`A check that was already waiting or running (run ${row.id}) was used.`] : [], errors: row.error ? [row.error] : [] }, row.status === 'failed');
   } },
   ...OBSERVATORIES.map(observatoryStep),
+  observatoryDatasetsStep,
   { key: 'accountability-collect', phase: 1, dataset: 'accountability', label: 'AI Accountability & Remedy Observatory: link sources, candidates from official institution pages, Law & Standards and the official legal texts, propose related records', kind: 'collect', run: async (c) => {
     let r: any;
     try { r = await prepareAccountability(c.db, { fetcher: c.deps.fetcher, legalTexts: true, now: nowOf(c.deps) }); }
@@ -322,7 +399,8 @@ export const STEPS: StepDef[] = [
   { key: 'registry-collect', phase: 1, dataset: null, label: 'Source registry: collect every source added in the registry through its connector (generic connectors)', kind: 'collect', run: async (c) => {
     if (!c.state.queued) {
       const rows = (await c.db.query<{ id: string }>(`SELECT id FROM src_sources WHERE origin = 'registry' AND enabled AND trusted AND collection = 'automatic'
-          AND access IN ('public','free_registration') AND auth_secret_name IS NULL AND connector = ANY($1::text[]) ORDER BY priority, id`, [configurableMethods()])).rows;
+          AND access IN ('public','free_registration') AND auth_secret_name IS NULL AND connector = ANY($1::text[]) AND NOT (id = ANY($2::text[])) ORDER BY priority, id`,
+        [configurableMethods(), await manualTargets(c.db, 'source')])).rows;   // a source set to "manual" (Schedules) is not collected by the cycle
       for (const s of rows) await enqueueTagged(c, COLLECT_SOURCE, { source_id: s.id, actor: c.who.slice(0, 120) }, s.id, s.id);
       c.state.queued = true; await c.save();
     }
@@ -350,7 +428,7 @@ export const STEPS: StepDef[] = [
     if (stillOpen(jobs) && !c.final) return { done: false, result, recheckMinutes: 5, waitHours: 24 };
     return done(result);
   } },
-  { key: 'ai-extraction', phase: 1, dataset: 'law-and-standards', label: 'AI extraction of new and changed documents into proposed records', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Without it, new and changed documents are versioned and compared by fixed rules (change detection), not extracted.' },
+  { key: 'ai-extraction', phase: 1, dataset: 'law-and-standards', label: 'AI extraction of new and changed documents into proposed records', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Without it, new and changed documents are versioned and compared by fixed rules (change detection), not extracted.', run: aiExtraction },
   // Phase 2: verification re-checks
   { key: 'law-recheck', phase: 2, dataset: 'law-and-standards', label: 'Law & Standards: re-read the official page of every published record (a changed text becomes a new document version)', kind: 'verify', run: async (c) => {
     if (!c.state.job) {
@@ -369,7 +447,7 @@ export const STEPS: StepDef[] = [
     if (pages.waiting && !c.final) return { done: false, result, recheckMinutes: 5, waitHours: 12 };
     return done(result, j?.status === 'failed');
   } },
-  { key: 'ai-verification', phase: 2, dataset: 'law-and-standards', label: 'AI assessment of verification re-checks (Verification centre)', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Source links and official pages are still re-read without it (above and in the Incident Map check).' },
+  { key: 'ai-verification', phase: 2, dataset: 'law-and-standards', label: 'AI assessment of verification re-checks (Verification centre)', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Source links and official pages are still re-read without it (above and in the Incident Map check).', run: aiVerification },
   // Phase 3: shared layers
   simple('sources-sync', 3, 'Source registry: mirror every collector\'s sources and reconcile the counts', 'sync', async (db) => { const r: any = await runSourcesSync(db, 'monthly update'); return { summary: 'Source registry reconciled.', raw: r?.stats ?? r }; }),
   simple('evidence-sync', 3, 'Documents, passages and claims: copy the evidence retrieved into the shared tables', 'sync', async (db) => { const r = await runEvidenceSync(db, 'monthly update'); return { summary: `Evidence reconciled: ${r.totals.documents} documents, ${r.totals.claims} claims.`, raw: r.stats }; }),
@@ -398,7 +476,7 @@ export const STEPS: StepDef[] = [
     const r: any = await prepareGovernance(db, 'monthly update');
     return { summary: 'Codebook kept in step; values proposed from published data (proposals only).', raw: r };
   }, 'governance-implementation'),
-  { key: 'ai-classification', phase: 7, dataset: null, label: 'AI classification, summaries and suggestions (AI task registry)', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Every rule-based step of this run has run without it.' },
+  { key: 'ai-classification', phase: 7, dataset: null, label: 'AI classification, summaries and suggestions (AI task registry)', kind: 'ai', ai: 'Uses AI: waits for the owner\'s "switch AI on". Every rule-based step of this run has run without it.', run: aiClassification },
   // Phase 8–11
   simple('quality-report', 8, 'Data-quality report: missing fields, invalid values, outdated records, records without sources (nothing is corrected)', 'quality', async (db) => { const r = await runQualityReport(db, 'monthly update'); return { summary: `${plural(r.stats.issues_listed, 'issue')} listed in the data-quality report.`, counts: { issues: r.stats.issues_listed }, raw: { run_id: r.run_id } }; }),
   simple('coverage', 9, 'Coverage matrix and population report: sources, records and verification per jurisdiction and dataset', 'coverage', async (db) => {
@@ -448,7 +526,8 @@ export const stepsOf = async (db: Db, id: number) => (await db.query<StepRow>(`S
 export const plan = () => STEPS.map((s, i) => ({ seq: i + 1, key: s.key, phase: s.phase, phase_label: PHASES[s.phase]!, dataset: s.dataset, label: s.label, kind: s.kind, ai: s.ai ?? null }));
 
 /** The databases an update can be started for on its own (the Bias Registry collects nothing). */
-export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
+export const RUN_DATASETS = ['law-and-standards', 'algorithm-register', 'incident-map', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation',
+  'ai-models', 'research-publications'] as const;   // aipolicy 2.0 Phase 4: the observatories' record datasets (docs/OBSERVATORIES.md §7)
 /** Steps that collect for every database at once: not run by an update started for some databases only. */
 const ALL_DATASET_COLLECTORS = new Set(['registry-collect', 'discovery']);
 /** The databases of a run (null: all of them). */
@@ -461,18 +540,23 @@ export const scopeOf = (run: Pick<RunRow, 'options'> | null | undefined): string
  * other databases' steps and the steps that collect for every database are skipped with the reason; the shared,
  * rule-based steps (reconciliations, change detection, duplicates, quality, coverage, snapshots, report) still run.
  */
-export async function startRun(db: Db, o: { by: string; byId?: string | null; startPaused?: boolean; datasets?: string[] | null }): Promise<{ run: RunRow; created: boolean }> {
+export async function startRun(db: Db, o: { by: string; byId?: string | null; startPaused?: boolean; datasets?: string[] | null;
+  /** Phase 4: the monthly cycle this run belongs to. `ai`: the cycle's AI window is open, so the AI steps run (each
+   *  except those in `skipAi`, step key → reason, e.g. an agent set to "manual"). `exclude`: databases set to manual. */
+  cycle?: { id: number; ai: boolean; skipAi?: Record<string, string>; exclude?: string[] } }): Promise<{ run: RunRow; created: boolean }> {
   const existing = await openRun(db);
   if (existing) return { run: existing, created: false };
   const scope = o.datasets?.length ? [...new Set(o.datasets)].filter((d) => (RUN_DATASETS as readonly string[]).includes(d)) : null;
   if (o.datasets?.length && !scope?.length) throw Object.assign(new Error('no database of this list can be updated'), { code: 'invalid' });
   const aiPaused = (await readAiControl(db, o.startPaused ?? true, true)).paused;
+  const cycleAi = !!o.cycle?.ai && !aiPaused;
+  const exclude = new Set(o.cycle?.exclude ?? []);
   const baseline = await takeBaseline(db);
   const names = new Map((await db.query<{ id: string; name: string }>(`SELECT id, name FROM ds_datasets`)).rows.map((x) => [x.id, x.name]));
   const scopeLabel = scope?.map((d) => names.get(d) ?? d).join(', ');
   const created = await db.transaction(async (tx) => {
     const r = (await tx.query<{ id: number }>(`INSERT INTO mu_runs (requested_by, requested_by_id, ai_paused, baseline, options) VALUES ($1, $2, $3, $4::jsonb, $5::jsonb) ON CONFLICT DO NOTHING RETURNING id::int AS id`,
-      [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline), JSON.stringify(scope ? { datasets: scope } : {})])).rows[0];
+      [o.by.slice(0, 200), o.byId ?? null, aiPaused, JSON.stringify(baseline), JSON.stringify({ ...(scope ? { datasets: scope } : {}), ...(o.cycle ? { cycle_id: o.cycle.id, ai: cycleAi, ...(exclude.size ? { exclude: [...exclude] } : {}) } : {}) })])).rows[0];
     if (!r) return null;
     let seq = 0;
     // A retired dataset is not collected: its step is skipped.
@@ -480,11 +564,16 @@ export async function startRun(db: Db, o: { by: string; byId?: string | null; st
     for (const s of STEPS) {
       seq++;
       const off = s.kind !== 'ai' && !!s.dataset && retired.has(s.dataset);
-      const outOfScope = !!scope && s.kind !== 'ai' && ((!!s.dataset && !scope.includes(s.dataset)) || ALL_DATASET_COLLECTORS.has(s.key));
-      const status: StepStatus = s.kind === 'ai' ? (aiPaused ? 'waiting_for_ai' : 'skipped') : off || outOfScope ? 'skipped' : 'pending';
-      const result: StepResult | Record<string, never> = s.kind === 'ai' ? { summary: aiPaused ? 'Waiting for the AI switch (AI is paused).' : 'AI is on, but a monthly update never runs AI steps: start them from their own screens.', notes: [s.ai!] }
+      const outOfScope = !!scope && s.kind !== 'ai' && ((!!s.dataset && !scope.includes(s.dataset)) || (!!s.datasets && !s.datasets.some((d) => scope.includes(d))) || ALL_DATASET_COLLECTORS.has(s.key));
+      const manual = s.kind !== 'ai' && ((!!s.dataset && exclude.has(s.dataset)) || (!!s.datasets && s.datasets.every((d) => exclude.has(d))));
+      const aiSkip = s.kind === 'ai' && cycleAi ? o.cycle?.skipAi?.[s.key] ?? null : null;
+      // AI steps run only inside a monthly cycle whose AI window is open (Phase 4); otherwise they wait for the AI switch.
+      const status: StepStatus = s.kind === 'ai' ? (cycleAi ? (aiSkip ? 'skipped' : 'pending') : aiPaused ? 'waiting_for_ai' : 'skipped') : off || outOfScope || manual ? 'skipped' : 'pending';
+      const result: StepResult | Record<string, never> = s.kind === 'ai' ? (cycleAi ? (aiSkip ? { summary: aiSkip } : {})
+        : { summary: aiPaused ? 'Waiting for the AI switch (AI is paused).' : o.cycle ? 'Not run: the monthly cycle\'s AI stages are postponed or unavailable (see the cycle report).' : 'AI is on, but AI steps run only inside the monthly cycle (Settings → Automation → Monthly cycle).', notes: [s.ai!] })
         : off ? { summary: 'Skipped: this database is retired (removed from the public platform); nothing is collected.' }
-          : outOfScope ? { summary: `Not part of this update: it was started for ${scopeLabel} only.` } : {};
+          : outOfScope ? { summary: `Not part of this update: it was started for ${scopeLabel} only.` }
+            : manual ? { summary: 'Skipped: this database is set to "manual" (Settings → Automation → Schedules); it is not collected by the cycle.' } : {};
       await tx.query(`INSERT INTO mu_steps (run_id, key, seq, phase, phase_label, dataset, label, kind, status, result, finished_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb, CASE WHEN $9 = 'pending' THEN NULL ELSE now() END)`,
         [r.id, s.key, seq, s.phase, PHASES[s.phase], s.dataset, s.label, s.kind, status, JSON.stringify(result)]);
     }
@@ -530,7 +619,7 @@ async function runStep(db: Db, deps: MuDeps, runId: number, key: string) {
   const startedAt = (await db.query<{ at: Date }>(`UPDATE mu_steps SET status = 'running', started_at = coalesce(started_at, now()) WHERE run_id = $1 AND key = $2 RETURNING started_at AS at`, [runId, key])).rows[0]!.at;
   const state = step.state ?? {};
   const final = !!step.wait_until && now.getTime() >= new Date(step.wait_until).getTime();
-  const c: StepCtx = { db, deps, runId, tag: tagOf(runId), who: `monthly update #${runId} (${run.requested_by})`, startedAt: new Date(startedAt), state, final,
+  const c: StepCtx = { db, deps, runId, tag: tagOf(runId), who: `monthly update #${runId} (${run.requested_by})`, startedAt: new Date(startedAt), state, final, options: run.options ?? {},
     until: Date.now() + (deps.stepBudgetMs ?? 20 * 60_000),
     save: async () => { await db.query(`UPDATE mu_steps SET state = $3::jsonb WHERE run_id = $1 AND key = $2`, [runId, key, JSON.stringify(state)]); },
     cancelled: async () => (await db.query<{ status: string }>(`SELECT status FROM mu_runs WHERE id = $1`, [runId])).rows[0]?.status !== 'running' };

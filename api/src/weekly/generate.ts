@@ -103,7 +103,7 @@ export async function generateEdition(db: Db, ai: Ai, editionId: string, by: str
   const editorial = await getPrompt(db, 'weekly-editor');
   const t0 = Date.now();
   const r = await ai.json({ task: 'weekly.write', prompt: { ...editorial, text: editorial.text + CONTRACT }, schema: editionSchema, model, effort: complex ? 'medium' : 'low', maxTokens: s.models.maxOutputTokens,
-    providers: s.models.fallback ? undefined : ['openai'], ref: editionId, timeoutMs: 240_000,
+    ref: editionId, timeoutMs: 240_000,
     input: { period: { start: ed.period_start, end: ed.period_end }, target_pages: ed.target_pages, sections: ed.categories, editor_note: ed.editorial_note, material: mat.map((m) => ({ ...minimal(m), section: m.section, why_selected: m.reason })) } });
   const gen = { model: r.model, input: r.usage?.input, output: r.usage?.output, cost: r.usage?.costUsd ?? null, ms: r.usage?.ms ?? Date.now() - t0, prompt_version: r.promptVersion };
   return saveVersion(db, editionId, { ...r.data, drafting: 'ai' }, 'ai', by, 'Generated', gen);
@@ -118,7 +118,7 @@ export async function regenerateSection(db: Db, ai: Ai, editionId: string, secti
   await weeklyGate(db, s, editionId, s.models.write);
   const editorial = await getPrompt(db, 'weekly-editor');
   const r = await ai.json({ task: 'weekly.section', prompt: { ...editorial, text: editorial.text + CONTRACT + `\n- Return only the "${sectionId}" section.` }, schema: sectionSchema, model: s.models.write ?? undefined, effort: 'low', maxTokens: 6000,
-    providers: s.models.fallback ? undefined : ['openai'], ref: editionId,
+    ref: editionId,
     input: { instruction, section: sectionId, rest_of_edition: { headline: cur.headline, sections: cur.sections.filter((x) => x.id !== sectionId).map((x) => ({ id: x.id, headings: x.items.map((i) => i.heading) })) }, material: mat.map((m) => ({ ...minimal(m), why_selected: m.reason })) } });
   const next: Edition = { ...cur, sections: [...cur.sections.filter((x) => x.id !== sectionId), { ...r.data.section, id: sectionId }].sort((a, b) => SECTION_IDS.indexOf(a.id) - SECTION_IDS.indexOf(b.id)) };
   return saveVersion(db, editionId, next, 'ai_section', by, `Section ${sectionId} regenerated: ${instruction}`.slice(0, 300), { model: r.model, input: r.usage?.input, output: r.usage?.output, cost: r.usage?.costUsd ?? null });

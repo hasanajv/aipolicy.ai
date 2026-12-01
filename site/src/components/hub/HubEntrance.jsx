@@ -87,22 +87,29 @@ const HubPanel = ({ dataset, level, law, reg }) => (dataset === 'law-and-standar
 /** The research assistant, one small line (the page's own title and "in build"; CLAUDE.md rule 4). Also on the AI Bias arm page. */
 export const ResearchAssistantLink = ({ class: cls }) => <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a> {DB.researchAssistant.inBuild}</p>;
 
+/** The Hub's six databases in their three headed groups (content/arms/databases.json `hub`). Also on the Databases arm
+ *  page (/databases/, WP3.4), one heading level lower. */
+export function HubGroups({ headLevel = 'h2', panelLevel = 'h3', idPrefix = 'he-group' }) {
+  const law = useApi('/stats'), reg = useAr('/dashboard'), H = headLevel;
+  return DB.hub.groups.map((g) => (
+    <section class="he-group" data-group={g.id} aria-labelledby={`${idPrefix}-${g.id}`}>
+      <H class="he-group__h" id={`${idPrefix}-${g.id}`}>{g.title}</H>
+      <div class="he-panels" role="group" aria-labelledby={`${idPrefix}-${g.id}`}>
+        {g.items.map((x) => <HubPanel dataset={x.dataset} level={panelLevel} law={law} reg={reg} />)}
+      </div>
+    </section>
+  ));
+}
+
 export default function HubEntrance({ app = false }) {
-  const law = useApi('/stats'), reg = useAr('/dashboard'), ds = useObs('/v1/datasets');
+  const ds = useObs('/v1/datasets');
   // The living-database table: the six Hub databases in the order of the entrance (content/arms/databases.json), each
   // with its date of the data and its next update as GET /v1/datasets publishes them (next_update null: not scheduled).
   const byId = Object.fromEntries((ds.data?.items ?? []).map((d) => [d.id, d]));
   const rows = DB.hub.groups.flatMap((g) => g.items);
   return (
     <div class={app ? 'he he--app' : 'he'}>
-      {DB.hub.groups.map((g) => (
-        <section class="he-group" data-group={g.id} aria-labelledby={`he-group-${g.id}`}>
-          <h2 class="he-group__h" id={`he-group-${g.id}`}>{g.title}</h2>
-          <div class="he-panels" role="group" aria-labelledby={`he-group-${g.id}`}>
-            {g.items.map((x) => <HubPanel dataset={x.dataset} level="h3" law={law} reg={reg} />)}
-          </div>
-        </section>
-      ))}
+      <HubGroups />
 
       <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">

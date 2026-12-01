@@ -4,6 +4,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OpenStudies from '../components/OpenStudies.jsx';
 import ArmPage from '../components/ArmPage.jsx';
 import arm from '../content/arms/research.json';
+import AskBox from '../components/arms/AskBox.jsx';   // Ask aipolicy, high on the page (owner, 30 Nov 2026; WP3.4)
+import F from '../content/arms/five-arms.json';
+import '../styles/arms.css';
 import '../styles/arm-visuals.css';
 const v = { monthlyReports: arm.monthlyReports };
 ---
@@ -16,7 +19,10 @@ const v = { monthlyReports: arm.monthlyReports };
   <ArmPage client:load compact {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
     <!-- Experiments, directly under the (compact) hero: studies open now, each with "Participate" to its own page, and
          studies announced as upcoming. Filled from the admin panel through the API; one calm line when there are none. -->
+    <!-- Ask aipolicy (in build; paying subscribers only), directly under the hero; then the Research Lab: the studies. -->
+    <div class="arm-wrap"><AskBox client:load arm="research" /></div>
     <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:26px 32px 8px;">
+      <p class="arm-hero__kicker" style="margin-bottom:10px">{F.research.labEyebrow}</p>
       <OpenStudies client:load />
     </section>
   </ArmPage>

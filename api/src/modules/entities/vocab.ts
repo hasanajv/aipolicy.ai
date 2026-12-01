@@ -5,6 +5,9 @@ export const TYPES = {
   CTRY: 'Country', JUR: 'Jurisdiction (sub-national, supranational or international)', AUTH: 'Public authority', DEPT: 'Department or unit of an authority',
   INST: 'Institution (public-authority status not coded)', ORG: 'Organisation (legal form not established)', CO: 'Company',
   SYS: 'AI system', MOD: 'AI model', LAW: 'Law or regulation', STD: 'Standard', CASE: 'Legal case', PUB: 'Research publication',
+  // aipolicy 2.0 knowledge graph (migration 287, table ent_types): the node kinds of Pillar 3 that had no type
+  GOV: 'Government', REG: 'Regulator', IO: 'International organisation', RINST: 'Research institution', PERS: 'Researcher or named person',
+  RISK: 'Risk or type of harm (coding vocabulary)', POL: 'Policy', TECH: 'Technology (coding vocabulary)',
 } as const;
 export type EntityType = keyof typeof TYPES;
 export const isType = (t: unknown): t is EntityType => typeof t === 'string' && t in TYPES;
@@ -17,7 +20,8 @@ export const MATCH = { dataset_ref: 'Is the dataset record itself', same_name: '
 export const ROLES = { public_body: 'Public body (Register entry)', developer: 'Developer', deployer: 'Deployer', issuing_institution: 'Issuing institution', subnational_unit: 'Sub-national unit' } as const;
 
 /** Types that are matched against each other. Names fold-equal within one group and one scope are one entity. */
-export const GROUP: Record<EntityType, string> = { CTRY: 'place', JUR: 'place', AUTH: 'public', INST: 'public', DEPT: 'dept', ORG: 'org', CO: 'org', SYS: 'system', MOD: 'model', LAW: 'law', STD: 'law', CASE: 'case', PUB: 'pub' };
+export const GROUP: Record<EntityType, string> = { CTRY: 'place', JUR: 'place', AUTH: 'public', INST: 'public', DEPT: 'dept', ORG: 'org', CO: 'org', SYS: 'system', MOD: 'model', LAW: 'law', STD: 'law', CASE: 'case', PUB: 'pub',
+  GOV: 'public', REG: 'public', IO: 'public', RINST: 'org', PERS: 'person', RISK: 'concept', POL: 'law', TECH: 'concept' };
 
 export const newEntityId = (type: EntityType) => `E-${type}-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
 

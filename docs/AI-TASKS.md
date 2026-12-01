@@ -47,3 +47,9 @@ admin page access, validation and audit. The tests switch AI on only inside thei
 The "Ask aipolicy" AI answering mode (`docs/RESEARCH-ASSISTANT.md` §5) has its own row, area `assistant`, **seeded switched off**
 (`enabled = false`) with every limit unset. It is the only seeded task that is off. Switching it on needs AI unpaused by the
 owner first and then this row switched on (reason required). The gate and the master control are unchanged.
+
+## aipolicy 2.0 (30 Nov 2026)
+
+Every task now also has a mode (A daily news, B monthly cycle, C Ask aipolicy, manual; migration 268), a cost ledger,
+workflow, agent and pillar (274), a model assignment and complexity for routing (280). Only modes A and B start switched
+on. Budgets, the model catalogue, limits and the global switches: docs/COST-CONTROLS.md (Cost Control Centre).

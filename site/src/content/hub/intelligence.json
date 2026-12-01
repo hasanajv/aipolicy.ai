@@ -1,5 +1,5 @@
 {
-  "_status": "APPROVED — owner approval pack of 24 November 2026, items A1.1–A1.3 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026). The wording is the draft unchanged; the draft banner was removed. Listed: the index, organisations, sectors, compare and over-time pages are indexed and in the sitemap; the pages of one jurisdiction, organisation or sector (their address carries the id) stay noindex, like every record page. Linked from the Coverage page and the Intelligence Hub entrance (links.*: the index page's own title and description, verbatim). related.showOnListedPages: true (Law & Standards record, Register entry and Incident Map case pages). The API answers wording: approved. Changelog v1.14.0. Rules: CLAUDE.md (pre-launch tense, \"jurisdictions in scope\", no ranking, absence of records is not absence of activity, a change in coverage is not a change in prevalence).",
+  "_status": "DRAFT (WP3.4, 30 Nov 2026): the naming decision of 30 Nov 2026 (\"Observatory\" only for the six new observatories; the existing databases called \"…Observatory\" become \"… Database\" in public wording; addresses unchanged) changed 16 text(s) in this file: country.governanceLink, sectors.noSectorField, api.rules.impact-assessments.published, api.rules.impact-assessments.year, api.rules.impact-assessments.sector, api.rules.evaluations.published, api.rules.evaluations.year, api.rules.evaluations.sector, api.rules.enforcement.published, api.rules.enforcement.year, api.rules.accountability.published, api.rules.accountability.year, api.rules.accountability.sector, api.rules.standards-implementation.published, api.rules.standards-implementation.year, api.rules.standards-implementation.sector. Listed old → new in docs/WORDING-PACK-5-ARMS.md; not published before the owner approves. Earlier status: APPROVED — owner approval pack of 24 November 2026, items A1.1–A1.3 (\"All recommended\"; docs/architecture/DECISIONS.md, 24 November 2026). The wording is the draft unchanged; the draft banner was removed. Listed: the index, organisations, sectors, compare and over-time pages are indexed and in the sitemap; the pages of one jurisdiction, organisation or sector (their address carries the id) stay noindex, like every record page. Linked from the Coverage page and the Intelligence Hub entrance (links.*: the index page's own title and description, verbatim). related.showOnListedPages: true (Law & Standards record, Register entry and Incident Map case pages). The API answers wording: approved. Changelog v1.14.0. Rules: CLAUDE.md (pre-launch tense, \"jurisdictions in scope\", no ranking, absence of records is not absence of activity, a change in coverage is not a change in prevalence).",
   "common": {
     "titleSuffix": "aipolicy Intelligence Hub",
     "crumb": "Profiles",
@@ -85,7 +85,7 @@
     "governanceTitle": "Governance indicators",
     "governanceNone": "No indicator has been approved by a researcher yet, so no governance values are shown.",
     "governanceNote": "Only indicators approved by a researcher, each shown on its own with its confirmed observation and source. There is no overall score.",
-    "governanceLink": "This jurisdiction in the AI Governance Implementation Observatory",
+    "governanceLink": "This jurisdiction in the AI Governance Implementation Database",
     "missingTitle": "Missing coverage",
     "missingIntro": "What is not yet in our databases for {name}:",
     "missingDatasets": "No records published yet in: {list}.",
@@ -152,7 +152,7 @@
     "rule": "{n} by keyword rule",
     "person": "{n} confirmed by a person",
     "notCounted": "No code for this sector",
-    "noSectorField": "Databases without a sector field are not shown here: the AI Enforcement & Litigation Tracker, the Bias Registry and the AI Governance Implementation Observatory."
+    "noSectorField": "Databases without a sector field are not shown here: the AI Enforcement & Litigation Tracker, the Bias Registry and the AI Governance Implementation Database."
   },
   "sector": {
     "pageTitle": "{name} — sector — aipolicy Intelligence Hub",
@@ -300,39 +300,39 @@
         "sector": "the entry's policy area where the source register states it or a person has confirmed it (counted separately); a policy area assigned only by a keyword rule is not counted until a person checks it"
       },
       "impact-assessments": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
+        "published": "records of this database that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
+        "year": "the year of the record's main date as the database defines it",
         "latest_update": "the latest publication or public update of a record",
-        "sector": "the record's sector field, as coded by the observatory"
+        "sector": "the record's sector field, as coded by the database"
       },
       "evaluations": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
+        "published": "records of this database that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
+        "year": "the year of the record's main date as the database defines it",
         "latest_update": "the latest publication or public update of a record",
-        "sector": "the record's sector field, as coded by the observatory"
+        "sector": "the record's sector field, as coded by the database"
       },
       "enforcement": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
+        "published": "records of this database that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
+        "year": "the year of the record's main date as the database defines it",
         "latest_update": "the latest publication or public update of a record",
         "sector": null
       },
       "accountability": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
+        "published": "records of this database that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
+        "year": "the year of the record's main date as the database defines it",
         "latest_update": "the latest publication or public update of a record",
-        "sector": "the record's sector field, as coded by the observatory"
+        "sector": "the record's sector field, as coded by the database"
       },
       "standards-implementation": {
-        "published": "records of this observatory that have been checked against their sources and published (obs_records.state = published)",
+        "published": "records of this database that have been checked against their sources and published (obs_records.state = published)",
         "jurisdiction": "the country recorded on the record",
-        "year": "the year of the record's main date as the observatory defines it",
+        "year": "the year of the record's main date as the database defines it",
         "latest_update": "the latest publication or public update of a record",
-        "sector": "the record's sector field, as coded by the observatory"
+        "sector": "the record's sector field, as coded by the database"
       }
     },
     "sectors": {

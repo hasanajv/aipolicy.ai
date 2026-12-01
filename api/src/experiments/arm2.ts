@@ -14,13 +14,16 @@ import { wilson } from './stats.js';
 
 const arm2Defaults = (ai?: Ai): Arm2Settings => ({
   models: (ai?.status().providers ?? []).filter((p) => p.configured && p.model && (p.name === 'openai' || p.name === 'anthropic')).map((p) => ({ provider: p.name as 'openai' | 'anthropic', model: p.model! })),
-  temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: null });
+  // A money limit per run (aipolicy 2.0 Phase 1, audit R18): charged to the operational ledger, manual share.
+  temperatures: [0, 0.7], maxCallsPerRun: 432, maxUsdPerRun: ARM2_DEFAULT_MAX_USD });
+export const ARM2_DEFAULT_MAX_USD = 2;
 export const arm2SettingsSchema = z.object({
   models: z.array(z.object({ provider: z.enum(['openai', 'anthropic', 'fake']), model: z.string().trim().min(1).max(80) }).strict()).max(8),
-  temperatures: z.array(z.number().min(0).max(2)).min(1).max(4), maxCallsPerRun: z.number().int().min(1).max(5000), maxUsdPerRun: z.number().min(0).max(1000).nullable() }).strict();
+  temperatures: z.array(z.number().min(0).max(2)).min(1).max(4), maxCallsPerRun: z.number().int().min(1).max(5000), maxUsdPerRun: z.number().min(0).max(40) }).strict();
 export async function arm2Settings(db: Db, ai?: Ai): Promise<Arm2Settings> {
   const v = (await db.query<{ value: unknown }>(`SELECT value FROM settings WHERE key = 'lab.arm2'`).catch(() => ({ rows: [] as { value: unknown }[] }))).rows[0]?.value;
-  const p = arm2SettingsSchema.safeParse(v);
+  // A stored setting without a money limit (before migration 279) reads with the default limit, never without one.
+  const p = arm2SettingsSchema.safeParse(v && typeof v === 'object' && (v as any).maxUsdPerRun == null ? { ...(v as object), maxUsdPerRun: ARM2_DEFAULT_MAX_USD } : v);
   return p.success ? p.data : arm2Defaults(ai);
 }
 
@@ -42,7 +45,7 @@ export async function runArm2(deps: { db: Db; ai?: Ai }, e: { id: string; design
   arm2Progress.set(runId, st); opts.onStart?.(runId, total);
   let spent = 0, parsed = 0;
   outer: for (const m of opts.models) for (const temperature of opts.temps) for (const p of prompts) {
-    if (s.maxUsdPerRun != null && spent >= s.maxUsdPerRun) { st.stopped = `stopped at the cost limit of $${s.maxUsdPerRun}`; break outer; }
+    if (spent >= (s.maxUsdPerRun ?? ARM2_DEFAULT_MAX_USD)) { st.stopped = `stopped at the cost limit of $${s.maxUsdPerRun}`; break outer; }
     const row: Record<string, unknown> = { decision: null, confidence: null, rationale: null, raw: null, parse_ok: false, error: null, model: null, input_tokens: null, output_tokens: null, cost_usd: null };
     try {
       const r = await deps.ai.raw({ task: 'experiments.arm2', provider: m.provider, model: m.model, system: p.system, user: p.user, temperature, maxTokens: 600, ref: `${e.id}:${runId}` });

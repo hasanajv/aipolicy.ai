@@ -39,7 +39,7 @@ export async function selectForEdition(db: Db, ai: Ai | null, editionId: string)
   if (ai && pool.length) {
     await weeklyGate(db, s, editionId, s.models.select);
     const r = await ai.json({ task: 'weekly.select', prompt: await getPrompt(db, 'weekly-selector'), schema: scoreSchema, model: s.models.select ?? undefined, effort: 'low', maxTokens: 800 + pool.length * 140,
-      providers: s.models.fallback ? undefined : ['openai'], ref: editionId, input: { period: { start: ed.period_start, end: ed.period_end }, candidates: pool.map((p) => minimal(p)) } });
+      ref: editionId, input: { period: { start: ed.period_start, end: ed.period_end }, candidates: pool.map((p) => minimal(p)) } });
     scored = new Map(r.data.scores.filter((x) => pool.some((p) => p.cite === x.id)).map((x) => [x.id, { dims: x.dims, section: x.section, confidence: x.confidence, why: x.why }]));
     gen = { model: r.model, usage: r.usage };
   }

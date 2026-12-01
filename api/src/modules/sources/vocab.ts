@@ -58,7 +58,10 @@ export const COLLECTION = { automatic: 'Collected automatically', manual: 'Carri
 
 /** Dataset ids (ds_datasets) a source can feed. */
 export const SOURCE_DATASETS = ['news', 'law-and-standards', 'algorithm-register', 'incident-map', 'bias-registry', 'impact-assessments',
-  'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'] as const;
+  'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation',
+  // aipolicy 2.0 Phase 3: the two record datasets of the observatories and the six intelligence observatories (migration 290)
+  'ai-models', 'research-publications', 'frontier-ai-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory',
+  'ai-socioeconomic-observatory', 'ai-research-observatory'] as const;
 
 // ------------------------------------------------------------------ mappings from the native scales
 

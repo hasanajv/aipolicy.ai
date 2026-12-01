@@ -1,6 +1,6 @@
 // Intelligence Hub v2: crawler, processing checks, verification workflow, versions, public API, rules, queue, permissions.
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, reader as newReader } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { fakeAi } from '../src/ai/llm.js';
 import { GROUPS, mentionsAi, guessLanguage } from '../src/intel/taxonomy.js';
@@ -233,7 +233,9 @@ describe('intelligence hub pipeline', () => {
     expect((await get(ctx, '/v1/intel/compare?countries=RS')).data.countries[0].dims.ai_law.value).toBe('none_identified');
 
     // Ask: only cited facts survive; an invented citation is removed.
-    const askRes = await ctx.call('POST', '/v1/intel/ask', { question: 'Which countries in the Western Balkans adopted an AI Act?' });
+    // (Ask Intelligence Hub is an Ask aipolicy chat: paying subscribers only since aipolicy 2.0 Phase 1.)
+    const subscriber = await newReader(ctx);
+    const askRes = await ctx.call('POST', '/v1/intel/ask', { question: 'Which countries in the Western Balkans adopted an AI Act?' }, subscriber.auth);
     const answer = await askRes.json() as any;
     expect(answer.paragraphs.map((p: any) => p.text)).toEqual(['Ruritania adopted an AI Act in 2026.', 'It resembles the EU approach.']);
     expect(answer.paragraphs[0].cites).toEqual(['R1']);

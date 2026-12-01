@@ -238,7 +238,7 @@ describe('collection from institutes’ publication lists (generic connectors, s
     expect(src.filter((x) => x.collect).map((x) => x.id)).toEqual(['gb-aisi-evaluations', 'us-nist-caissi-evaluations']);
     expect(src.find((x) => x.id === 'int-commercial-ai-evaluation-services')).toMatchObject({ access: 'not_collected_paid', collect: false, enabled: false });
     expect(src.find((x) => x.id === 'us-gao-reports')).toMatchObject({ access: 'not_collected_robots', collect: false, enabled: false });
-    expect(src.find((x) => x.id === 'int-openalex-api')).toMatchObject({ access: 'free_registration', collect: false, enabled: false });
+    expect(src.find((x) => x.id === 'int-openalex-api')).toMatchObject({ access: 'public', collect: false });   // free without a key since 30 Nov 2026; collected by Research Publications (monthly), not by Evaluations
     await expect(collectForEvaluations(db, 'int-commercial-ai-evaluation-services', { fetcher: fetcherFor() })).rejects.toThrow();
     await expect(collectForEvaluations(db, 'uk-ico-audits', { fetcher: fetcherFor() })).rejects.toThrow(/collection is off/);
     const log: string[] = [];

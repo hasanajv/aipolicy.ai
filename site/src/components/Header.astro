@@ -1,16 +1,21 @@
 ---
 /**
  * Global site header. One component for every public page.
- * - Desktop: logo · nav (the "aipolicy" item, formerly "Services", opens /services/ and has a hover/focus dropdown listing the four arms; AI Policy News carries a live dot) ·
+ * - Five arms (owner decision of 30 Nov 2026; WP3.4): the menu shows Databases · Observatories · Analysis · Research ·
+ *   News & Publications, then "aipolicy" (opens /services/) with a hover/focus dropdown: About, Advisory, Contact and,
+ *   from Phase 6, Pricing (only when content/arms/five-arms.json pricing.listed). The logo leads home. The arm of the
+ *   current page is derived from its address (armOf), so existing pages need no change. Labels: content/navigation.json.
+ * - Desktop: logo · nav ·
  *   account icon. The Explore menu (M8.6) was removed with the owner's database placement of 24 Nov 2026: the databases
  *   are reached from their arms (AI Bias: /registry/, Intelligence Hub: /intelligence-hub/; content/arms/databases.json).
- * - ≤ 860px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav), the breakpoint
- *   it had before the Explore item was added.
+ * - ≤ 1120px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav); the five arms
+ *   need more room than the old four items (was ≤ 860px).
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 import app from '../content/app.json';
 import { isApp } from '../lib/app-mode.js';
+import F from '../content/arms/five-arms.json';
 
 interface Props {
   /** id of the active main-nav item (home | services | alignment | about | contact) */
@@ -20,32 +25,51 @@ interface Props {
   /** Hide the "Report AI Bias" CTA (used on the report form itself) */
   hideCta?: boolean;
 }
-const { active, variant = 'default', hideCta = false } = Astro.props;
+const { active: activeProp, variant = 'default', hideCta = false } = Astro.props;
+// Which arm a page belongs to (the menu item it marks), from its address. Analysis tools of the Hub sit under Analysis;
+// the Hub's databases and every other database page under Databases (content/arms/analysis.json lists the tools).
+const ANALYSIS = ['/analysis/', '/intelligence-hub/compare/', '/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
+  '/intelligence-hub/implementation/', '/intelligence-hub/calendar/', '/intelligence-hub/countries/'];
+const armOf = (p: string) =>
+  p.startsWith('/observatories/') ? 'observatories'
+  : ANALYSIS.some((r) => p.startsWith(r)) ? 'analysis'
+  : ['/publications/', '/news/', '/newsletter/', '/newsroom/', '/intelligence-hub/reports/'].some((r) => p.startsWith(r)) ? 'publications'
+  : ['/research/', '/research-assistant/', '/experiments/'].some((r) => p.startsWith(r)) ? 'research'
+  : ['/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/intelligence-hub/', '/enforcement/', '/impact-assessments/',
+     '/standards-implementation/', '/governance-implementation/'].some((r) => p.startsWith(r)) ? 'databases'
+  : ['/about/', '/advisory/', '/contact/', '/services/'].some((r) => p.startsWith(r)) ? 'services'
+  : undefined;
+const shownMenu = (l: { when?: string }) => !l.when || (l.when === 'pricingListed' && F.pricing.listed === true);
 const isHome = variant === 'home';
 // App only: a back button on every page that is not the first page of a tab (the app shows no browser back button).
 // It goes one step back in the app's own history; opened directly (a shared link, a fresh start), it goes to the page
 // one level up.
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-const TAB_ROOTS = ['/', '/registry/', '/intelligence-hub/', '/app/news/', '/app/more/'];
+// App tabs follow the five arms (WP3.4, proposal for the owner; content/app.json): Home · Databases · AI News · Research · More.
+const TAB_ROOTS = ['/', '/databases/', '/research/', '/app/news/', '/app/more/'];
 // The databases outside /registry/ and /intelligence-hub/ sit under their arm's tab (content/arms/databases.json): a
 // database's own page goes up to its tab, its other pages to the database's own page.
 const BIAS_DBS = ['/evaluations/', '/accountability/'];
 const HUB_DBS = ['/enforcement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/'];
 const dbOf = (p: string) => [...BIAS_DBS, ...HUB_DBS].find((r) => p.startsWith(r));
 const upOf = (p: string) =>
-  dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/registry/' : '/intelligence-hub/') : dbOf(p)!)
-  : p === '/research-assistant/' ? '/intelligence-hub/'
+  p === '/registry/' || p === '/intelligence-hub/' ? '/databases/'
+  : p.startsWith('/observatories/') && p !== '/observatories/' ? '/observatories/'
+  : p === '/publications/' ? '/app/news/'
+  : dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/registry/' : '/intelligence-hub/') : dbOf(p)!)
+  : p === '/research-assistant/' || p === '/app/experiments/' ? '/research/'
   : p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/registry/' : '/registry/incident-map/')
   : p === '/report-bias/status/' ? '/report-bias/'
   : p.startsWith('/registry/') || p.startsWith('/report-bias/') ? '/registry/'
   : p.startsWith('/intelligence-hub/algorithm-register/') ? (p === '/intelligence-hub/algorithm-register/' ? '/intelligence-hub/' : '/intelligence-hub/algorithm-register/')
   : p.startsWith('/intelligence-hub/') ? (p === '/intelligence-hub/law-and-standards/' ? '/intelligence-hub/' : '/intelligence-hub/law-and-standards/')
   : p.startsWith('/experiments/') ? '/app/experiments/'
-  : p.startsWith('/news/') || p.startsWith('/newsroom/') || p === '/newsletter/' || p === '/app/experiments/' ? '/app/news/'
+  : p.startsWith('/news/') || p.startsWith('/newsroom/') || p === '/newsletter/' ? '/app/news/'
   : p.startsWith('/newsletter/') ? '/newsletter/'
   : p.startsWith('/research/') && p !== '/research/' ? '/research/'
   : '/app/more/';
 const backHref = isApp && !TAB_ROOTS.includes(path) ? upOf(path) : null;
+const active = activeProp === 'home' ? 'home' : armOf(path) ?? activeProp;
 const linkBase = 'text-decoration:none; color:#161A22; font-size:15px;';
 const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-bottom:2px;';
 const inactiveStyle = 'font-weight:500;';
@@ -61,8 +85,8 @@ const inactiveStyle = 'font-weight:500;';
           <div class="services-menu" style="position:relative;">
             <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:9px; color:#4A4F5C;">▾</span></a>
             <div class="services-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
-              {nav.servicesMenu.map((arm) => (
-                <a href={arm.href} style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8;"><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a>
+              {nav.servicesMenu.filter(shownMenu).map((l) => (
+                <a href={l.href} aria-current={path === l.href ? 'page' : undefined} style="display:block; text-decoration:none; color:#161A22; font-size:13.5px; padding:11px 16px; border-bottom:1px solid #DCD6C8;">{l.label}</a>
               ))}
             </div>
           </div>
@@ -92,8 +116,8 @@ const inactiveStyle = 'font-weight:500;';
             <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
             {item.id === 'services' && (
               <ul class="mobile-menu__sub">
-                {nav.servicesMenu.map((arm) => (
-                  <li><a href={arm.href}><span style="color:#B23B2E;">ai</span>policy{arm.nameRest}</a></li>
+                {nav.servicesMenu.filter(shownMenu).map((l) => (
+                  <li><a href={l.href}>{l.label}</a></li>
                 ))}
               </ul>
             )}
@@ -114,7 +138,8 @@ const inactiveStyle = 'font-weight:500;';
 <style>
   .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
   .site-header[data-scrolled] { box-shadow: 0 1px 0 #DCD6C8, 0 8px 24px rgba(22,26,34,0.06); background: rgba(246,243,236,0.96) !important; }
-  .nav-link { position: relative; }
+  .nav-link { position: relative; white-space: nowrap; }
+  .btn-primary { white-space: nowrap; }
   .nav-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#B23B2E; margin-right:8px; vertical-align:middle; box-shadow:0 0 0 0 rgba(178,59,46,.5); animation:navPulse 2.2s infinite; }
   .site-nav .nav-dot { margin-right:0; }
   @keyframes navPulse { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 7px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
@@ -159,12 +184,12 @@ const inactiveStyle = 'font-weight:500;';
   .mobile-menu__cta { display:block; text-align:center; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 20px; border-radius:2px; }
   .mobile-menu__cta:hover { background:#8E2E24; }
 
-  @media (max-width:860px) {
+  @media (max-width:1120px) {
     .site-nav, .site-header__actions { display:none !important; }
     .menu-toggle { display:flex; }
     .site-header__bar { padding:14px 20px !important; }
   }
-  @media (min-width:861px) {
+  @media (min-width:1121px) {
     .mobile-menu { display:none !important; }
   }
 </style>
@@ -221,6 +246,6 @@ const inactiveStyle = 'font-weight:500;';
     });
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     // Close if the viewport grows past the breakpoint while open.
-    matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 </script>

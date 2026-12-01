@@ -13,6 +13,7 @@ export default function NewsDashboard() {
     <div class="stack">
       <PageHeader title="Newsroom dashboard" sub="What the crawler, the editorial engine and the writers did today, and what waits for a person. Counted from the database now; refreshes every 30 seconds."
         actions={<Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button>} />
+      <div class="notice" role="note"><Icon name="info" size={18} /><span>The newsroom makes its AI calls once a day, in one window, and writes up to five articles for review. <a href={href('daily-runs')}>Daily runs</a> shows each day’s articles, cost and why fewer than five.</span></div>
       {d.paused && <div class="notice notice--warn" role="status"><Icon name="alert" size={18} /><span><strong>The newsroom is paused.</strong> Queued crawls and writing wait until it is resumed in the control centre.</span></div>}
       <div class="grid grid--4">
         <Stat label="Articles awaiting review" value={n.awaiting_review} href={href('articles', { status: 'awaiting_verification' })} warn={n.awaiting_review > 0} sub={`${num(n.scheduled)} scheduled`} />

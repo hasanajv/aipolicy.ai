@@ -46,7 +46,7 @@ const SPLIT: Record<string, string> = { incidents: 'reports', subscribers: 'news
 
 describe('M6.6 permission matrix', () => {
   it('seven roles; the table is the only source; existing roles keep exactly their access', () => {
-    expect(ROLES).toHaveLength(7);
+    expect(ROLES).toHaveLength(8);   // the seven of M6.6 plus the Finance Administrator (aipolicy 2.0 Phase 1, migration 278; tested in cost-controls.test.ts)
     for (const r of ROLES) for (const cap of ROLE_CAPABILITIES[r]) expect(ALL_CAPABILITIES).toContain(cap);
     for (const [role, before] of Object.entries(BEFORE)) {
       // Only the areas that existed before M6.6 (and the two split out of them); later areas have their own tests.
@@ -110,7 +110,7 @@ describe('M6.6 permission matrix', () => {
     // The matrix, read-only.
     const m = await adm.call('GET', '/roles');
     expect(m.status).toBe(200);
-    expect(m.body.roles.map((r: any) => r.label)).toEqual(['Super Administrator', 'Administrator', 'Research Analyst', 'Editor', 'Researcher', 'Advisor', 'Read-only reviewer']);
+    expect(m.body.roles.map((r: any) => r.label)).toEqual(['Super Administrator', 'Administrator', 'Research Analyst', 'Editor', 'Researcher', 'Advisor', 'Read-only reviewer', 'Finance Administrator']);
     expect(m.body.canAssign).toBe(false);
     expect((await owner.call('GET', '/roles')).body.canAssign).toBe(true);
     expect((await ed.call('GET', '/roles')).status).toBe(403);

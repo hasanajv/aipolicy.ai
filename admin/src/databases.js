@@ -19,6 +19,14 @@ export const DATABASES = [
   obs('impact-assessments', 'impact', 'Impact Assessments'),
   obs('standards-implementation', 'standards', 'Standards Implementation'),
   { id: 'governance-implementation', key: 'governance', label: 'Governance Implementation', area: 'observatories', records: '#/governance', recordsLabel: 'Indicators and values', kind: 'governance', held: true, monthly: true, fields: true, corrections: true },
+  // aipolicy 2.0 Pillar 2 (docs/OBSERVATORIES.md): the two record datasets of the observatories, on the shared scaffold …
+  obs('ai-models', 'ai-models', 'AI Models', { corrections: false }),
+  obs('research-publications', 'research-publications', 'Research Publications', { corrections: false }),
+  // … and the six intelligence observatories: views over the databases (kind "lens"; their records are published by their
+  // own databases, so they have no held records, no fields of their own and no monthly approval of their own)
+  ...[['frontier-ai-observatory', 'frontier-ai', 'Frontier AI & Models'], ['ai-safety-observatory', 'ai-safety', 'AI Safety & Alignment'], ['ai-risk-observatory', 'ai-risk', 'AI Risk Intelligence'],
+    ['ai-geopolitics-observatory', 'ai-geopolitics', 'AI Geopolitics & Strategy'], ['ai-socioeconomic-observatory', 'ai-socioeconomic', 'AI Socioeconomic Impact'], ['ai-research-observatory', 'ai-research', 'AI Research Intelligence']]
+    .map(([id, slug, label]) => ({ id, key: slug, slug, label, area: 'observatories', records: `#/intel-observatory/${slug}`, recordsLabel: 'Records', kind: 'lens', held: false, monthly: false, fields: false, corrections: false })),
 ];
 export const databaseById = (id) => DATABASES.find((d) => d.id === id) ?? null;
 

@@ -1,0 +1,19 @@
+---
+/** The header of an arm's landing page (WP3.4): the arm's number and name, an optional "In build" badge, the headline
+ *  and the lede, and optional buttons. Wording comes from content/arms/*.json (DRAFT). */
+interface Props { num?: string; kicker: string; badge?: string; title: string; lede?: string; app?: boolean;
+  actions?: { label: string; href: string; ink?: boolean; data?: string }[]; crumb?: { label: string; href: string } }
+const { num, kicker, badge, title, lede, app = false, actions = [], crumb } = Astro.props;
+---
+<header class:list={['arm-hero', { 'arm-hero--app': app }]}>
+  {crumb && <p class="arm-crumb"><a href={crumb.href}>{crumb.label}</a> /</p>}
+  {!app && <p class="arm-hero__kicker">{num && <span class="arm-hero__num">{num}</span>}{kicker}{badge && <span class="arm-badge">{badge}</span>}</p>}
+  <h1 class="arm-hero__title">{title}</h1>
+  {lede && !app && <p class="arm-hero__lede">{lede}</p>}
+  {actions.length > 0 && (
+    <div class="arm-hero__actions">
+      {actions.map((a) => <a href={a.href} class:list={['arm-btn', { 'arm-btn--ink': a.ink }]} data-action={a.data}>{a.label} <span aria-hidden="true">→</span></a>)}
+    </div>
+  )}
+  <slot />
+</header>

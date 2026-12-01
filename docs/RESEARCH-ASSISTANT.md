@@ -2,7 +2,9 @@
 
 Built 24 November 2026 (owner, finishing package item 9, `docs/architecture/DECISIONS.md`; brief §10). Migrations
 `220_research_assistant.sql` and `221_ai_task_ask_aipolicy.sql` (222–224 unused). CLAUDE.md rule 4: always labelled
-"in build", never sold or described as part of a subscription.
+"in build". **Changed 30 Nov 2026 (owner):** the Ask aipolicy chat (the AI answering mode, `POST /answer`, and
+`POST /v1/intel/ask`) is for **paying subscribers only**, checked on the server, with its own cost ledger (US$3 per
+account a month, revenue-backed): docs/COST-CONTROLS.md §4. The guided (non-AI) research below stays public.
 
 ## 1. In plain words (for the owner)
 
@@ -89,6 +91,9 @@ Saved sessions (`GET|POST /sessions`, `GET|DELETE /sessions/:id`): a signed-in r
 404); title, the text and the choices; at most 50; deleted with the account (cascade).
 
 ## 5. AI answering mode (built, off)
+
+Since aipolicy 2.0 Phase 1: signed-out → 401; no paid subscription with Ask aipolicy → 403 `subscription_required`;
+per-account and per-address hourly limits; the cost is reserved in the Ask ledger (docs/COST-CONTROLS.md).
 
 `POST /v1/research-assistant/answer {question, datasets?, jurisdictions?}`:
 retrieval over `search_documents` (record databases that are listed; never news, Weekly, research outputs, Registry

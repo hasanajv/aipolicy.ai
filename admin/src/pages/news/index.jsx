@@ -10,6 +10,7 @@ import Calendar from './Calendar.jsx';
 import Costs from './Costs.jsx';
 import NewsSettings from './Settings.jsx';
 import DatasetUpdates from './DatasetUpdates.jsx';
+import DailyRuns from './DailyRuns.jsx';
 
 export default function NewsArea({ sub, item, me }) {
   switch (sub) {
@@ -21,6 +22,7 @@ export default function NewsArea({ sub, item, me }) {
     case 'prompts': return <Prompts />;
     case 'images': return <Images />;
     case 'calendar': return <Calendar />;
+    case 'daily-runs': return <DailyRuns me={me} />;   // aipolicy 2.0 Mode A: one AI window a day
     case 'costs': return <Costs me={me} />;
     case 'settings': return <NewsSettings me={me} />;
     default: return <NewsDashboard />;

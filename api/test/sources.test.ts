@@ -149,7 +149,8 @@ describe('source registry: backfill and sync', () => {
     expect(STIP_CSV_URL).toBe(STIP_URL);
     const { ctx } = await synced();
     const paid = (await ctx.db.query<any>(`SELECT id, enabled, collection, access_note FROM src_sources WHERE access = 'not_collected_paid' ORDER BY id`)).rows;
-    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-ai-evaluation-services', 'int-commercial-legal-databases', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.10 (Impact Assessments), M3.14 (Evaluations)
+    expect(paid.map((p) => p.id)).toEqual(['eu-cen-cenelec-standards-texts', 'int-commercial-ai-assessment-databases', 'int-commercial-ai-evaluation-services', 'int-commercial-citation-indexes', 'int-commercial-legal-databases',
+      'int-commercial-model-intelligence', 'int-iec-standards-texts', 'int-iso-standards-texts']);   // + M3.2 (Enforcement), M3.10 (Impact Assessments), M3.14 (Evaluations), aipolicy 2.0 WP3.2 (observatories: model trackers, citation indexes)
     for (const p of paid) { expect(p.enabled).toBe(false); expect(p.collection).toBe('none'); expect(p.access_note).toMatch(/^not collected: paid access/); }
   });
 });
@@ -282,7 +283,7 @@ describe('admin: source registry', () => {
     expect(all.total).toBeGreaterThan(200);
     expect(all.items).toHaveLength(50);
     expect(all.facets.origin).toMatchObject({ news_sources: expect.any(Number), algo_sources: 6, im_feeds: FEED_SEEDS.length, code: CODE_SOURCES.length });
-    expect(all.summary.paid).toBe(6);   // + commercial evaluation services (M3.14); the tender aggregators left with the Procurement database
+    expect(all.summary.paid).toBe(8);   // + the observatories' paid model trackers and citation indexes (WP3.2)   // + commercial evaluation services (M3.14); the tender aggregators left with the Procurement database
     const q = await (await editor('GET', '/sources?q=algoritme')).json() as any;
     expect(q.items.map((s: any) => s.id)).toEqual(['nl-algoritmeregister', 'nl-rekenkamer-algoritmes']);   // + Netherlands Court of Audit (M3.14)
     const accent = await (await editor('GET', '/sources?q=sao%20jose')).json() as any;   // folded search: "San José"

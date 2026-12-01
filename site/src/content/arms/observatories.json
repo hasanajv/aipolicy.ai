@@ -1,0 +1,165 @@
+{
+  "_status": "DRAFT — not approved. Wording for the Observatories arm (/observatories/ and the six /observatories/<slug>/ pages; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. \"Observatory\" is reserved for these six (owner, 30 Nov 2026). The pages read only published records from the API and show the empty state until a person has published one. `slug` (the page address) and `api` are the observatory's key as WP3.1 defines it (api/src/modules/observatories/taxonomy.ts ObservatoryKey: frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic, ai-research); the page reads GET /v1/observatories and GET /v1/observatories/<key> — to be confirmed against docs/OBSERVATORIES.md when WP3.1 publishes its routes.",
+  "pageTitle": "AI Observatories: frontier AI, safety, risk, geopolitics — aipolicy",
+  "description": "Six aipolicy observatories, in build, on frontier AI and models, safety and alignment, AI risk, geopolitics, socioeconomic impact and AI research, from sourced and approved records.",
+  "kicker": "Observatories",
+  "badge": "In build",
+  "title": "Six observatories, built on the same records.",
+  "lede": "Each observatory is a view across the aipolicy databases, the daily news and two new kinds of record, AI models and research publications. Records are collected from free and official sources, and a person approves each one before it is published. Collection starts with the first monthly update.",
+  "listTitle": "The six observatories",
+  "open": "Open",
+  "recordsLabel": "Records published",
+  "empty": {
+    "title": "Nothing published yet",
+    "text": "Collection starts with the first monthly update. Records will appear here once a person has checked each one against its source and approved it."
+  },
+  "loading": "Loading the observatory…",
+  "offline": "The observatory is not connected yet on this version of the site.",
+  "failed": "The observatory could not be loaded. Please try again later.",
+  "monitorsTitle": "What it is built to follow",
+  "relatedTitle": "Related databases",
+  "latestTitle": "Latest published records",
+  "back": "All observatories",
+  "pageTitleSuffix": "aipolicy Observatories",
+  "items": [
+    {
+      "slug": "frontier-ai",
+      "api": "frontier-ai",
+      "num": "2.1",
+      "name": "Frontier AI & Models Observatory",
+      "short": "Model releases, developers, documented capabilities and benchmarks, open-source releases and compute.",
+      "monitors": [
+        "Frontier model releases and their developers",
+        "Documented capabilities and benchmark results, with their source",
+        "Open-source and multimodal systems",
+        "AI infrastructure and compute"
+      ],
+      "related": [
+        [
+          "AI System Evaluation & Audit Database",
+          "/evaluations/"
+        ]
+      ]
+    },
+    {
+      "slug": "ai-safety",
+      "api": "ai-safety",
+      "num": "2.2",
+      "name": "AI Safety & Alignment Observatory",
+      "short": "Safety and alignment research, evaluation methods, oversight and published safety frameworks.",
+      "monitors": [
+        "Alignment, interpretability and robustness research",
+        "Evaluation methods and model evaluations",
+        "Human oversight and control",
+        "Safety frameworks published by developers and public bodies"
+      ],
+      "related": [
+        [
+          "AI System Evaluation & Audit Database",
+          "/evaluations/"
+        ],
+        [
+          "Standards Implementation Tracker",
+          "/standards-implementation/"
+        ]
+      ]
+    },
+    {
+      "slug": "ai-risk",
+      "api": "ai-risk",
+      "num": "2.3",
+      "name": "AI Risk Intelligence Observatory",
+      "short": "AI incidents and failures, misuse, discrimination and systemic risks, each marked as documented or potential.",
+      "monitors": [
+        "AI incidents and failures",
+        "Misuse, misinformation and manipulation",
+        "Algorithmic discrimination",
+        "Systemic and critical-infrastructure risks"
+      ],
+      "note": "Documented events are kept apart from potential risks and speculative scenarios.",
+      "related": [
+        [
+          "AI Incident Map",
+          "/registry/incident-map/"
+        ],
+        [
+          "AI Enforcement & Litigation Tracker",
+          "/enforcement/"
+        ],
+        [
+          "AI Accountability & Remedy Database",
+          "/accountability/"
+        ]
+      ]
+    },
+    {
+      "slug": "ai-geopolitics",
+      "api": "ai-geopolitics",
+      "num": "2.4",
+      "name": "AI Geopolitics & Strategy Observatory",
+      "short": "National AI strategies, international cooperation, export controls and semiconductor and compute policy.",
+      "monitors": [
+        "National AI strategies and industrial policy",
+        "International AI diplomacy and cooperation",
+        "Export controls, semiconductor and compute policy",
+        "Strategic public investment in AI"
+      ],
+      "related": [
+        [
+          "Global AI Law & Standards Database",
+          "/intelligence-hub/law-and-standards/"
+        ],
+        [
+          "Profiles and comparisons",
+          "/intelligence-hub/profiles/"
+        ]
+      ]
+    },
+    {
+      "slug": "ai-socioeconomic",
+      "api": "ai-socioeconomic",
+      "num": "2.5",
+      "name": "AI Socioeconomic Impact Observatory",
+      "short": "Evidence on AI and work, productivity, inequality, education, public services and social protection.",
+      "monitors": [
+        "Employment, labour markets and productivity",
+        "Inequality, education and social protection",
+        "AI in public administration and public services",
+        "Political and societal consequences"
+      ],
+      "related": [
+        [
+          "Global Algorithm Register",
+          "/intelligence-hub/algorithm-register/"
+        ],
+        [
+          "AI Impact Assessment Registry",
+          "/impact-assessments/"
+        ],
+        [
+          "AI Governance Implementation Database",
+          "/governance-implementation/"
+        ]
+      ]
+    },
+    {
+      "slug": "ai-research",
+      "api": "ai-research",
+      "num": "2.6",
+      "name": "AI Research Intelligence Observatory",
+      "short": "Academic publications, working papers and research reports, with their original bibliographic details.",
+      "monitors": [
+        "Academic publications and working papers",
+        "Research reports from institutes",
+        "Scientific conferences and new methods",
+        "Emerging topics and research debates"
+      ],
+      "related": [
+        [
+          "Research library",
+          "/research/library/"
+        ]
+      ]
+    }
+  ]
+}

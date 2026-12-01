@@ -8,7 +8,8 @@
 import type { Db } from '../../db.js';
 
 /** The databases whose run items pass through the gate (the others publish nothing a run brought in by themselves). */
-export const GATED_DATASETS = ['law-and-standards', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation'] as const;
+export const GATED_DATASETS = ['law-and-standards', 'enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability', 'governance-implementation',
+  'ai-models', 'research-publications'] as const;   // aipolicy 2.0 Phase 3: the observatories' record datasets (docs/OBSERVATORIES.md §7)
 
 export class MonthlyApprovalRequired extends Error {
   readonly code = 'monthly_approval_required';

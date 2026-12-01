@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import http from 'node:http';
 import { z } from 'zod';
-import { setup } from './helpers.js';
+import { setup, reader } from './helpers.js';
 import { createAi, AiUnavailable, loadPrompt, ensureAiPrices, LIST_PRICES_2026_11_18 } from '../src/ai/llm.js';
 import { readAiControl, writeAiControl, clearAiControlCache, ensureAiControl, aiSpentThisMonth, DEFAULT_DAILY_USD, DEFAULT_MONTHLY_USD } from '../src/ai/control.js';
+import { catalogPrices } from '../src/ai/catalogue.js';
 import { loadConfig, type AiConfig } from '../src/config.js';
 
 /** Counts every request that reaches the "provider", so a paused system can be shown to make none. Answers the
@@ -55,14 +56,14 @@ describe('AI master control', () => {
     } finally { p.close(); clearAiControlCache(); }
   });
 
-  it('stops at the daily ceiling for all AI spending, and defaults are the recommended ones (US$1.50 a day, US$45 a month)', async () => {
+  it('stops at the daily ceiling for operational AI spending; defaults US$1.50 a day and the owner\'s US$40 a month (was 45)', async () => {
     const { db } = await setup();
     await ensureAiPrices(db);
     const p = await provider();
     try {
       clearAiControlCache();
-      expect(await readAiControl(db, false, true)).toEqual({ paused: false, dailyUsd: 1.5, monthlyUsd: 45, askPerDay: null });
-      expect([DEFAULT_DAILY_USD, DEFAULT_MONTHLY_USD]).toEqual([1.5, 45]);
+      expect(await readAiControl(db, false, true)).toEqual({ paused: false, dailyUsd: 1.5, monthlyUsd: 40, askPerDay: null });
+      expect([DEFAULT_DAILY_USD, DEFAULT_MONTHLY_USD]).toEqual([1.5, 40]);
       expect((await readAiControl(db, true, true)).paused).toBe(true);
       const ai = createAi(cfg(p.base, false), db);
       await on(db, { dailyUsd: 0 });
@@ -80,9 +81,11 @@ describe('AI master control', () => {
     try {
       clearAiControlCache();
       await on(db);
-      // Before the list prices are added (as on a server set up before this change): gpt-6-luna has no price.
+      // Before the list prices are added (as on a server set up before this change): gpt-6-luna is not in the catalogue.
+      await db.query(`DELETE FROM ai_models WHERE model IN ('gpt-6-luna', 'gpt-image-2')`);
+      await db.query(`UPDATE ai_tasks SET enabled = true WHERE task = 'news.image'`);
       const luna = createAi(cfg(p.base, false), db);
-      await expect(luna.json(ask)).rejects.toThrow('no price set for model gpt-6-luna: add its price in the admin');
+      await expect(luna.json(ask)).rejects.toThrow('no price set for model gpt-6-luna: add its price in the model catalogue');
       expect(p.calls()).toBe(0);
       const other = createAi(cfg(p.base, false, 'some-new-model'), db);
       await expect(other.json({ ...ask })).rejects.toThrow(/no price set for model some-new-model/);
@@ -90,14 +93,15 @@ describe('AI master control', () => {
       await expect(luna.image!({ task: 'news.image', prompt: 'x' })).rejects.toThrow(/no price set for model gpt-image-2/);
       expect(p.calls()).toBe(0);
       expect((await db.query(`SELECT 1 FROM ai_runs`)).rows.length).toBe(0);
-      // Start-up adds the two list prices; an admin's own price is never overwritten.
-      await db.query(`UPDATE settings SET value = value || '{"gpt-image-2": {"input": 6, "output": 31}}'::jsonb WHERE key = 'ai.prices'`);
+      // Start-up adds the two list prices to the model catalogue; an admin's own price is never overwritten.
+      await db.query(`INSERT INTO ai_models (model, provider, input_usd_per_mtok, output_usd_per_mtok, updated_by) VALUES ('gpt-image-2', 'openai', 6, 31, 'Test Admin')`);
       await ensureAiPrices(db);
-      const table = (await db.query<any>(`SELECT value FROM settings WHERE key = 'ai.prices'`)).rows[0].value;
+      const table = await catalogPrices(db);
       expect(table['gpt-6-luna']).toEqual(LIST_PRICES_2026_11_18['gpt-6-luna']);
       expect(table['gpt-6-luna']).toEqual({ input: 0.10, cached: 0.01, output: 0.50 });
       expect(table['gpt-image-2']).toEqual({ input: 6, output: 31 });
-      expect(table['gpt-5-mini']).toBeTruthy();                                              // the earlier table is kept
+      expect(table['gpt-5-mini']).toBeTruthy();                                              // the prices of settings ai.prices were copied (migration 276)
+      expect((await db.query<any>(`SELECT price_checked_on::text AS d FROM ai_models WHERE model = 'gpt-6-luna'`)).rows[0].d).toBe('2026-11-18');
     } finally { p.close(); clearAiControlCache(); }
   });
 
@@ -107,6 +111,10 @@ describe('AI master control', () => {
     const p = await provider();
     try {
       clearAiControlCache();
+      // Operational tasks switched on in this throw-away database (migration 268 starts manual ones switched off).
+      await db.query(`UPDATE ai_tasks SET enabled = true WHERE ledger = 'operational'`);
+      // The embeddings list price of August 2025 is unconfirmed since migration 280 (refused); confirmed here for the test.
+      await db.query(`UPDATE ai_models SET price_confirmed = true WHERE model = 'text-embedding-3-small'`);
       const ai = createAi(cfg(p.base, false), db);
       // Paused: all four ways refuse before any request.
       await writeAiControl(db, { paused: true, dailyUsd: null }, 'Test Admin');
@@ -115,8 +123,9 @@ describe('AI master control', () => {
       expect(p.calls()).toBe(0);
       // On: each call is logged with a cost.
       await on(db);
+      await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
       await ai.json({ ...ask, task: 'intel.extract' });
-      await ai.json({ ...ask, task: 'intel.ask' });
+      await ai.json({ ...ask, task: 'intel.verify' });
       await ai.json({ ...ask, task: 'news.write' });
       await ai.json({ ...ask, task: 'weekly.edit' });
       await ai.json({ ...ask, task: 'experiments.summary' });
@@ -124,7 +133,7 @@ describe('AI master control', () => {
       await ai.embed!({ task: 'intel.search', texts: ['a', 'b'] });
       await ai.image!({ task: 'news.image', prompt: 'x' });
       const rows = (await db.query<any>(`SELECT task, model, cost_usd::float AS usd FROM ai_runs ORDER BY id`)).rows;
-      expect(rows.map((r) => r.task)).toEqual(['intel.extract', 'intel.ask', 'news.write', 'weekly.edit', 'experiments.summary', 'lab.benchmark', 'intel.search', 'news.image']);
+      expect(rows.map((r) => r.task)).toEqual(['intel.extract', 'intel.verify', 'news.write', 'weekly.edit', 'experiments.summary', 'lab.benchmark', 'intel.search', 'news.image']);
       for (const r of rows) expect(r.usd, r.task).toBeGreaterThan(0);
       // 10,000 in and 2,000 out at 0.10 / 0.50 per million = US$0.002
       expect(rows[0].usd).toBeCloseTo(0.002, 6);
@@ -148,12 +157,13 @@ describe('AI master control', () => {
       await on(db, { monthlyUsd: 30 });
       await expect(ai.json(ask)).rejects.toThrow(/monthly AI limit of \$30 is reached/);
       expect(p.calls()).toBe(0);
-      await on(db, { monthlyUsd: 45 });
+      await on(db, { monthlyUsd: 45 });                                               // above the owner's cap: stored as 40
+      expect((await readAiControl(db, true, true)).monthlyUsd).toBe(40);
       await ai.json(ask);
       expect(p.calls()).toBe(1);
       // Saving only the daily limit (an older admin page) keeps the monthly one.
       await writeAiControl(db, { paused: false, dailyUsd: 2 }, 'Test Admin');
-      expect((await readAiControl(db, true, true)).monthlyUsd).toBe(45);
+      expect((await readAiControl(db, true, true)).monthlyUsd).toBe(40);
     } finally { p.close(); clearAiControlCache(); }
   });
 
@@ -169,15 +179,18 @@ describe('AI master control', () => {
       clearAiControlCache();
       await ctx.db.query(`INSERT INTO ai_runs (task, provider, model, ok, input_tokens, output_tokens, ms, prompt_version, cost_usd) VALUES ('news.write','openai','gpt-6-luna',true,0,0,1,'v',0.25)`);
       const view = await admin('GET', '/automation');
-      expect(view.data.control).toMatchObject({ paused: true, monthlyUsd: 45, dailyUsd: 1.5, spentMonthUsd: 0.25, spentTodayUsd: 0.25 });
+      expect(view.data.control).toMatchObject({ paused: true, monthlyUsd: 40, dailyUsd: 1.5, spentMonthUsd: 0.25, spentTodayUsd: 0.25 });
       const saved = await admin('PUT', '/automation/ai-control', { paused: true, dailyUsd: 1.5, monthlyUsd: 20, askPerDay: 50 });
       expect(saved.status).toBe(200);
       expect(saved.data).toMatchObject({ paused: true, monthlyUsd: 20, askPerDay: 50, spentMonthUsd: 0.25 });
       expect((await admin('PUT', '/automation/ai-control', { paused: true, dailyUsd: 1, monthlyUsd: -1 })).status).toBe(400);
+      expect((await admin('PUT', '/automation/ai-control', { paused: true, dailyUsd: 1, monthlyUsd: 45 })).status).toBe(400);   // above the owner's US$40
       // The Ask limit applies: 50 questions today already → refused before any AI is asked.
       for (let i = 0; i < 50; i++) await ctx.db.query(`INSERT INTO ai_runs (task, provider, model, ok, input_tokens, output_tokens, ms, prompt_version, cost_usd) VALUES ('intel.ask','openai','gpt-6-luna',true,0,0,1,'v',0)`);
       clearAiControlCache();
-      const r = await ctx.call('POST', '/v1/intel/ask', { question: 'What does the AI Act require?' });
+      // (Ask Intelligence Hub is for paying subscribers only: the question comes from one.)
+      const sub = await reader(ctx);
+      const r = await ctx.call('POST', '/v1/intel/ask', { question: 'What does the AI Act require?' }, sub.auth);
       expect(r.status).toBe(429);
     } finally { clearAiControlCache(); }
   });

@@ -248,7 +248,7 @@ export default class HomePage extends Component {
             <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[0].label}</div>{" "}
           </div>{" "}
           <div>{" "}
-            <div data-count-to="4" style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">4</div>{" "}
+            <div data-count-to={P.hero.stats[1].countTo} style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:26px; font-weight:700; color:#161A22;">{P.hero.stats[1].value}</div>{" "}
             <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px; letter-spacing:0.03em;">{P.hero.stats[1].label}</div>{" "}
           </div>{" "}
           <div>{" "}
@@ -279,7 +279,7 @@ export default class HomePage extends Component {
     </div>{" "}
 
     <div style="position:relative; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap:0; align-items:start;">{" "}
-      <div class="arms-line" aria-hidden="true" style="position:absolute; top:38px; left:12.5%; width:75%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
+      <div class="arms-line" aria-hidden="true" style="position:absolute; top:38px; left:10%; width:80%; height:2px; background:repeating-linear-gradient(90deg, #C9C2B2 0 8px, transparent 8px 14px); z-index:0;"></div>{" "}
       <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#8E2E24; box-shadow:0 0 10px 2px rgba(142,46,36,0.5); z-index:0; animation:travelDotA 9s linear infinite; animation-fill-mode:backwards;"></div>{" "}
       <div class="arms-dot" aria-hidden="true" style="position:absolute; top:34px; left:0; width:9px; height:9px; border-radius:50%; background:#2F5D62; box-shadow:0 0 10px 2px rgba(47,93,98,0.5); z-index:0; animation:travelDotB 9s linear infinite; animation-delay:4.5s; animation-fill-mode:backwards;"></div>{" "}
       {(v.workCycle ?? []).map((wc, $index) => (<Fragment key={$index}>{" "}

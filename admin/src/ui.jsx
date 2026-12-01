@@ -107,6 +107,7 @@ export const ROLE = {
   editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', help: 'Research Lab studies and their data, research outputs, and the independence register. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
+  finance_admin: { label: 'Finance Administrator', help: 'The Cost Control Centre: AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches. System health, read-only.' },
   reviewer: { label: 'Read-only reviewer', help: 'Reads published and queued work in Law & Standards, the Incident Map, News, aipolicy Monthly, observatories, sources, datasets and jobs. Cannot change anything.' },
 };
 export const StatusPill = ({ s }) => <span class={`pill pill--${STATUS[s]?.tone ?? 'off'}`} title={STATUS[s]?.help}>{STATUS[s]?.label ?? s}</span>;

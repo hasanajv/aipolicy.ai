@@ -110,12 +110,30 @@ let jobs = JT.map((type, i) => { const s = type === 'news_crawl' ? src(i * 3) : 
     requested_by: i === 4 ? 'Demo editor' : 'scheduler', last_log: status === 'succeeded' ? 'Sample log line' : null, created_at: ago(i * 0.2 + 0.1), run_after: ago(i * 0.2), started_at: status === 'queued' ? null : ago(i * 0.2),
     finished_at: ['running', 'queued'].includes(status) ? null : ago(i * 0.2 - 0.01), duration_ms: status === 'queued' ? null : 2000 + i * 900 }; });
 
+// ---------------------------------------------------------------- daily runs (Mode A: one AI window a day) — all sample
+const REASONS = { ai_off: 'AI switched off', budget: 'the daily-news budget ran short', not_enough_verified: 'not enough stories passed the checks', duplicates: 'candidates repeated stories already published or rejected', source_failures: 'sources could not be read' };
+let dailyWindow = { hour: 5, minute: 41, maxArticles: 5, lookbackDays: 60 };
+const wlabel = (w) => `${String(w.hour).padStart(2, '0')}:${String(w.minute).padStart(2, '0')} UTC`;
+const RUNS = [[5, [], 0.142], [4, ['budget'], 0.118], [5, [], 0.151], [3, ['not_enough_verified', 'duplicates'], 0.097], [5, [], 0.139], [2, ['source_failures', 'not_enough_verified'], 0.071], [0, ['ai_off'], 0]];
+const dailyRuns = RUNS.map(([produced, shortfall, cost], i) => {
+  const d = day(i + 1), off = shortfall.includes('ai_off');
+  return { day: d, status: off ? 'skipped' : 'completed', window_label: '05:41 UTC', started_at: `${d}T05:41:00.000Z`, finished_at: `${d}T05:${off ? '41' : '49'}:30.000Z`, triggered_by: 'scheduler',
+    target: 5, produced, held: off ? 0 : (5 - produced > 0 ? 1 : 0), selected: off ? 0 : Math.min(5, produced + (5 - produced > 0 ? 1 : 0)), assessed: off ? 0 : 38 + i, candidates: off ? 0 : 21 + i, duplicates: shortfall.includes('duplicates') ? 3 : i % 2,
+    source_failures: shortfall.includes('source_failures') ? 14 : 0, shortfall, reason: !shortfall.length ? null : `Sample: ${off ? 'AI switched off: paused until the owner switches AI on. No articles were written.' : `${produced} of 5: ${shortfall.map((k) => REASONS[k]).join('; ')}.`}`,
+    ai_calls: off ? 0 : 4 + produced * 2, cost_usd: cost, budget_usd: off ? null : 0.7, stories: [], detail: { sample: true } };
+});
+
 const series = (k, f) => Array.from({ length: k }, (_, i) => ({ day: day(k - 1 - i), ...f(i) }));
 export function newsDemo({ method, p, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] !== 'news') return null;
   if (!can('news')) return bad(403, 'not_allowed');
   const admin = me.role === 'admin';
   const part = seg[1];
+  // -------------------------------------------------------------- daily runs (sample)
+  if (part === 'daily-runs' && !seg[2]) return ok({ window: { ...dailyWindow, label: wlabel(dailyWindow), dailyMax: 5 }, aiOff: 'Sample: AI switched off: paused until the owner switches AI on', briefing: { enabled: false },
+    reasons: REASONS, today: null, runs: dailyRuns, totals: { days: dailyRuns.length, produced: dailyRuns.reduce((a, r) => a + r.produced, 0), costUsd: dailyRuns.reduce((a, r) => a + r.cost_usd, 0) } });
+  if (part === 'daily-runs' && seg[2] === 'window') { if (!admin) return bad(403, 'forbidden'); dailyWindow = { ...dailyWindow, ...body, maxArticles: Math.min(5, body.maxArticles ?? dailyWindow.maxArticles) }; log('changed the daily news window (demo)'); return ok({ ok: true, window: { ...dailyWindow, label: wlabel(dailyWindow) } }); }
+  if (part === 'daily-runs' && seg[2] === 'run') { if (!admin) return bad(403, 'forbidden'); log('started the daily news window (demo)'); return ok({ status: 'skipped', demo: 'Demo: no AI call was made' }); }
   // -------------------------------------------------------------- dashboard
   if (part === 'overview') return ok({
     sources: { total: sources.length, active: sources.filter((s) => s.active).length, errors: sources.filter((s) => s.last_error).length, never: 0 },

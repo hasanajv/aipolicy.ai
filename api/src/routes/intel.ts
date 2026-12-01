@@ -12,7 +12,11 @@ import { overview, countryFeatures, coverage, compareCountries, compareRegions, 
 import { searchAll, type Filters } from '../intel/search.js';
 import { monthlySettings, nextScheduled } from '../intel/monthly.js';
 import { ask, buildReport, reportDocx } from '../intel/assist.js';
-import { AiUnavailable } from '../ai/llm.js';
+import { AiUnavailable, BudgetRefused, forAccount } from '../ai/llm.js';
+import { readAiLimits } from '../ai/limits.js';
+import { readBudget } from '../ai/budget.js';
+import { hasEntitlement } from '../account/entitlements.js';
+import { findReader } from '../account/downloads.js';
 import { readAiControl } from '../ai/control.js';
 import { publicReviewState } from '../intel/review.js';
 import { publicStatusBrief } from '../intel/status-brief.js';
@@ -902,25 +906,36 @@ export function intelRoutes(deps: Deps) {
     if (!(await hit(db, deps.cfg.hashSecret, 'intel-search', c.get('clientKey'), 120, 10))) return c.json({ error: 'rate_limited' }, 429);
     const f: Filters = { country: codes(c.req.query('country')), kind: list(c.req.query('kind')), sector: c.req.query('sector') || undefined };
     cache(c, 60);
-    return c.json(await searchAll(db, deps.ai ?? null, q, f));
+    // Public search is keyword/index only: no AI call per anonymous query. Semantic re-ranking runs only when an
+    // administrator switches it on (Cost Control Centre, OFF by default), through the gateway, on the operational
+    // ledger (task intel.search, itself seeded off by migration 268).
+    const semantic = (await readBudget(db)).controls.publicSemanticSearch;
+    return c.json(await searchAll(db, semantic ? deps.ai ?? null : null, q, f));
   });
 
   const askSchema = z.object({ question: z.string().trim().min(8).max(500), filters: z.object({ country: z.array(z.string()).max(20).optional(), kind: z.array(z.string()).max(8).optional(), sector: z.string().max(40).optional(), since: z.string().max(10).optional(), until: z.string().max(10).optional() }).strict().optional() }).strict();
+  // Ask Intelligence Hub: an AI question-and-answer chat, so an Ask aipolicy chat for paying subscribers only (owner,
+  // 30 Nov 2026), checked here and again by the AI gateway (Ask ledger, US$3 per account a month, revenue-backed).
   app.post('/ask', async (c) => {
     const body = askSchema.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return c.json({ error: 'invalid' }, 400);
+    const reader = await findReader(deps, c.req.header('authorization'));
+    if (!reader) return c.json({ error: 'unauthorized', subscription_required: true }, 401);
+    if (!(await hasEntitlement(db, reader.id, 'ask_aipolicy'))) return c.json({ error: 'subscription_required' }, 403);
     if (!(await hit(db, deps.cfg.hashSecret, 'intel-ask', c.get('clientKey'), 20, 60))) return c.json({ error: 'rate_limited' }, 429);
+    if (!(await hit(db, deps.cfg.hashSecret, 'intel-ask-account', `reader:${reader.id}`, (await readAiLimits(db)).askRequestsPerUserPerHour, 60))) return c.json({ error: 'rate_limited' }, 429);
     // A ceiling for everyone together (the per-visitor limit alone can be spread over many addresses): AI calls cost money.
     const today = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ai_runs WHERE task = 'intel.ask' AND at >= date_trunc('day', now())`)).rows[0]!.n;
     // The limit is set in the admin panel (AI & automation, "Ask questions per day"); without one, INTEL_ASK_DAILY_MAX (300).
     const askMax = (await readAiControl(db, !!deps.cfg.ai.startPaused)).askPerDay ?? Number(process.env.INTEL_ASK_DAILY_MAX ?? 300);
     if (today >= askMax) return c.json({ error: 'rate_limited' }, 429);
     const f = body.data.filters ?? {};
-    const r = await ask(db, deps.ai ?? null, body.data.question, { country: codes(f.country?.join(',')), kind: (f.kind ?? []).filter((k) => (KINDS as readonly string[]).includes(k)), sector: f.sector, since: isDate(f.since), until: isDate(f.until) })
+    const r = await ask(db, deps.ai ? forAccount(deps.ai, reader.id) : null, body.data.question, { country: codes(f.country?.join(',')), kind: (f.kind ?? []).filter((k) => (KINDS as readonly string[]).includes(k)), sector: f.sector, since: isDate(f.since), until: isDate(f.until) })
       // AI paused, over its daily limit or not configured: "unavailable" (503) with the reason, not a failure (QA F12).
-      .catch((e) => (e instanceof AiUnavailable ? { error: 'unavailable' as const, reason: /paused/i.test((e as Error).message) ? 'ai_paused' : /limit/i.test((e as Error).message) ? 'ai_limit' : 'ai_unavailable' }
+      .catch((e) => (e instanceof BudgetRefused && ['ask_user_allowance', 'user_requests', 'user_concurrency'].includes(e.code) ? { error: 'allowance_exhausted' as const, reason: e.code }
+        : e instanceof AiUnavailable ? { error: 'unavailable' as const, reason: /paused/i.test((e as Error).message) ? 'ai_paused' : /limit|budget|allocation/i.test((e as Error).message) ? 'ai_limit' : 'ai_unavailable' }
         : { error: 'failed' as const, message: (e as Error).message }));
-    if ('error' in r) return c.json({ error: r.error, ...('reason' in r ? { reason: r.reason } : {}) }, r.error === 'unavailable' ? 503 : 502);
+    if ('error' in r) return c.json({ error: r.error, ...('reason' in r ? { reason: r.reason } : {}) }, r.error === 'unavailable' ? 503 : r.error === 'allowance_exhausted' ? 429 : 502);
     return c.json(r);
   });
 

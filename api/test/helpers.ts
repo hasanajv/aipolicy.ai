@@ -120,7 +120,7 @@ export const validReport = (text: Record<string, string> = {}) => ({
 });
 
 /** A signed-in staff caller for /admin/api (the session row is written directly; sign-in itself is tested in admin.test.ts). */
-export async function staffCaller(ctx: { db: Db; cfg: ReturnType<typeof loadConfig>; app: ReturnType<typeof createApp> }, role: 'admin' | 'analyst' | 'editor' | 'advisor', name = `Test ${role}`) {
+export async function staffCaller(ctx: { db: Db; cfg: ReturnType<typeof loadConfig>; app: ReturnType<typeof createApp> }, role: 'admin' | 'analyst' | 'editor' | 'advisor' | 'super_admin' | 'finance_admin' | 'reviewer' | 'researcher', name = `Test ${role}`) {
   const id = (await ctx.db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,$2,$3,'x',false) RETURNING id`,
     [`${role}-${crypto.randomBytes(4).toString('hex')}@staff.test`, name, role])).rows[0]!.id;
   const token = crypto.randomBytes(24).toString('base64url');
@@ -144,4 +144,32 @@ export function ran<T extends object>(r: T): Exclude<T, { skipped: string }> {
   const skipped = (r as { skipped?: unknown }).skipped;
   if (typeof skipped === 'string') throw new Error(`the job was skipped: ${skipped}`);
   return r as Exclude<T, { skipped: string }>;
+}
+
+/**
+ * aipolicy 2.0 Phase 1: makes a reader account a paying Ask aipolicy subscriber (an active subscription including the
+ * feature, with a paid payment for the current period) — what Phase 6 (Stripe) will write. `status` and `payment` let a
+ * test build the unpaid, expired, cancelled and refunded cases. Returns the subscription id.
+ */
+export async function entitle(db: Db, accountId: string, o: { status?: string; payment?: 'paid' | 'failed' | 'refunded' | 'pending' | null; amountUsd?: number; expired?: boolean; plan?: string; features?: string[] } = {}) {
+  const [from, to] = o.expired ? [`now() - interval '40 days'`, `now() - interval '10 days'`] : [`now() - interval '1 day'`, `now() + interval '29 days'`];
+  const sub = (await db.query<{ id: string }>(`INSERT INTO account_subscriptions (account_id, plan, features, status, current_period_start, current_period_end, provider)
+    VALUES ($1, $2, $3::text[], $4, ${from}, ${to}, 'test') RETURNING id`, [accountId, o.plan ?? 'professional', o.features ?? ['ask_aipolicy'], o.status ?? 'active'])).rows[0]!.id;
+  const pay = o.payment === undefined ? 'paid' : o.payment;
+  if (pay) await db.query(`INSERT INTO subscription_payments (subscription_id, account_id, amount_usd, status, period_start, period_end, paid_at, refunded_at)
+    VALUES ($1, $2, $3, $4, ${from}, ${to}, CASE WHEN $4 IN ('paid','refunded') THEN now() END, CASE WHEN $4 = 'refunded' THEN now() END)`, [sub, accountId, o.amountUsd ?? 20, pay]);
+  return Number(sub);
+}
+
+/** A signed-in reader (a new account with its own session), optionally a paying subscriber: { id, token, auth }. */
+export async function reader(ctx: { callAnon: (m: string, p: string, b?: unknown, h?: Record<string, string>) => Response | Promise<Response>; sent: Mail[]; db: Db; cfg: ReturnType<typeof loadConfig> }, email = `reader-${crypto.randomBytes(4).toString('hex')}@example.org`, subscribe = true) {
+  const before = ctx.sent.length;
+  await ctx.callAnon('POST', '/v1/account/login', { email });
+  const token = /token=([A-Za-z0-9_-]+)/.exec(ctx.sent[before]!.text)![1]!;
+  ctx.sent.splice(before, 1);
+  const session = (await (await ctx.callAnon('POST', '/v1/account/session', { token })).json() as { token: string }).token;
+  const { findReader } = await import('../src/account/downloads.js');
+  const id = (await findReader(ctx, `Bearer ${session}`))!.id;
+  if (subscribe) await entitle(ctx.db, id);
+  return { id, token: session, auth: { authorization: `Bearer ${session}` } };
 }

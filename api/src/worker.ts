@@ -3,7 +3,7 @@
 //   news       every 10 min   AIPolicy News: queue due source crawls and a cycle, then work the news queue (crawl →
 //                             normalise → dedupe → filter → assess → select → write → check → verification queue)
 //   news-publish  every minute   publish scheduled articles that are due
-//   news-daily    daily 19:40   the Daily Briefing from the day's published articles
+//   news-daily    every 10 min  Mode A: the daily AI news window (news/window.ts; once a UTC day at the time set in news.window)
 //   news-discover daily 04:20   suggest new sources from domains that keep reporting assessed stories
 //   hub           every 5 min    Intelligence Hub job queue: crawl sources, process documents (AI extraction → verification queue), embeddings
 //   hub-schedule  every 30 min   queue crawls for sources that are due (each at its own frequency) and bring in AI-policy news
@@ -58,9 +58,19 @@
 //   standards-collect  daily 06:15  Standards Implementation Tracker: queue its collected sources that are due (monthly each; candidates only; M3.19)
 //   seo-rebuild  every 15 min  website rebuild after publication: the deploy hook at most every 6 h, only if the SEO manifest changed (D3)
 //   indexnow     every 30 min  IndexNow: added, changed and removed addresses of the live sitemaps (D6; off without INDEXNOW_KEY)
+//   monthly-cycle every minute   Mode B (aipolicy 2.0 Phase 4; jobs/monthly-update-cycle.ts, docs/AUTOMATION.md): starts the monthly
+//                                cycle on the day and hour of settings "automation.cycle" (OFF by default), starts interim runs of
+//                                targets a Super Administrator scheduled more often than monthly, and advances the running cycle
+//                                (stages 1–10; the AI window is open only inside a cycle, the AI gateway refuses mode-B tasks otherwise)
 //   monthly-update every minute  the owner's "Run monthly update" (Settings → Monthly update; jobs/monthly-update.ts): advances a run a
 //                                person started and works its steps (every collector, change detection, verification, dedup,
 //                                relationships, quality, coverage, reconciliations, snapshots, report). Nothing to do without a run
+//
+// aipolicy 2.0 Phase 4 (docs/AUTOMATION.md): every job has a mode (JOB_MODE: A daily news, B monthly cycle, manual,
+// housekeeping). The collectors (COLLECTOR_JOBS) are stages of the monthly cycle; with the switch below on (the default) a
+// collector runs on its own only at a frequency set in Settings → Automation → Schedules and confirmed by a Super
+// Administrator (never more often by itself). The Hub queue job works AI document processing only while a cycle has its
+// AI window open.
 //
 // Configuration-centre switch "Run collectors only through the monthly update" (automation.collectors_only_via_monthly_update,
 // default ON, owner 24 Nov 2026): the jobs in COLLECTOR_JOBS do not start on their schedule, and hub-monthly, register-monthly
@@ -80,7 +90,7 @@ import type { Fetcher } from './news/ingest.js';
 import { loadSources, syncSources } from './news/ingest.js';
 import { scheduleNews, NEWS_JOBS } from './news/jobs.js';
 import { publishDue } from './news/publish.js';
-import { makeDailyBriefing } from './news/daily.js';
+import { runDailyNewsWindow } from './news/window.js';
 import { withJobLock } from './job-lock.js';
 import { runQueue, scheduleTick } from './intel/runner.js';
 import { enqueue } from './intel/queue.js';
@@ -130,6 +140,10 @@ import { maybeRebuildSite } from './modules/publishing/rebuild.js';
 import { manifestHash } from './modules/seo/eligibility.js';
 import { notifyIndexNow } from './modules/seo/indexnow.js';
 import { seoContext } from './seo-context.js';
+import { tickCycle, CYCLE_JOB } from './jobs/monthly-update-cycle.js';
+import { COLLECTOR_JOB_NAMES, intervalDays } from './modules/automation/targets.js';
+import { frequencyOf } from './modules/automation/schedules.js';
+import { openWindow } from './modules/automation/window.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -161,7 +175,7 @@ const dailyAt = (h: number, m: number, dow?: number, minGapDays = 0): Due => Obj
 
 export const JOBS: Record<string, { label: string; schedule: string; due: Due; minutes: number; /** Keep the lock alive while the run works (a run that can take longer than `minutes`). */ heartbeat?: boolean; run: (d: WorkerDeps) => Promise<unknown> }> = {
   news: {
-    label: 'AI Policy News: crawl, assess, select and write', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
+    label: 'AI Policy News: crawl, rules and clustering (no AI outside the daily window)', schedule: 'Every 10 minutes (each source at its own frequency; a cycle at most every 20 minutes)', due: every(10), minutes: 12,
     run: async ({ db, ai, fetcher }) => {
       await syncSources(db, loadSources());
       const scheduled = await scheduleNews(db);
@@ -172,17 +186,23 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'AI Policy News: publish scheduled articles', schedule: 'Every minute', due: every(1), minutes: 2,
     run: ({ db }) => publishDue(db),
   },
+  // Mode A (WP4.3, docs/NEWS-DAILY.md §5): the only daily AI job. The window reads its own time from news.window.
   'news-daily': {
-    label: 'AI Policy News: Daily Briefing', schedule: 'Daily, 19:40 UTC (from the day’s published articles)', due: dailyAt(19, 40), minutes: 5,
-    run: async ({ db, ai }) => (ai ? makeDailyBriefing(db, ai) : { skipped: 'no AI provider' }),
+    label: 'AI Policy News: the daily AI window (Mode A: up to five articles, one window a day)',
+    schedule: 'Checked every 10 minutes; runs once a UTC day at the configured time (default 05:41 UTC; Newsroom → Daily runs)',
+    due: every(10), minutes: 30, heartbeat: true,
+    run: ({ db, ai, fetcher, cfg }) => runDailyNewsWindow(db, ai, { fetcher, startPaused: cfg.ai.startPaused ?? true }),
   },
   'news-discover': {
     label: 'AI Policy News: suggest new sources', schedule: 'Daily, 04:20 UTC', due: dailyAt(4, 20), minutes: 5,
     run: async ({ db }) => ({ queued: !!(await enqueue(db, { type: 'news_discover', priority: 7 })) }),
   },
   hub: {
-    label: 'Intelligence Hub: crawl and process', schedule: 'Every 5 minutes (works the job queue for up to 4 minutes)', due: every(5), minutes: 6,
-    run: ({ db, ai, fetcher }) => runQueue(db, ai, fetcher, { minutes: 4, types: ['crawl_source', 'process_document', 'discover', 'discover_sources', 'import_external', 'recheck', 'embed', 'coverage', 'briefing'] }),
+    label: 'Intelligence Hub: crawl and process (AI document processing only inside the monthly cycle)', schedule: 'Every 5 minutes (works the job queue for up to 4 minutes)', due: every(5), minutes: 6,
+    // Phase 4: document processing and embeddings use mode-B AI tasks: they are worked only while a monthly cycle has its
+    // AI window open (otherwise they wait in the queue instead of failing on the gateway's refusal). Briefings are manual.
+    run: async ({ db, ai, fetcher }) => runQueue(db, ai, fetcher, { minutes: 4, types: ['crawl_source', 'discover', 'discover_sources', 'import_external', 'recheck', 'coverage', 'briefing',
+      ...((await openWindow(db)) ? ['process_document', 'embed'] as const : [])] }),
   },
   'hub-schedule': {
     label: 'Intelligence Hub: schedule source crawls', schedule: 'Every 30 minutes (each source at its own frequency)', due: every(30), minutes: 5,
@@ -335,6 +355,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'Standards Implementation Tracker: queue the collection of its sources that are due (candidates in review only)', schedule: 'Daily, 06:15 UTC (each source monthly; free public sources only; no AI; nothing is published)', due: dailyAt(6, 15), minutes: 5,
     run: ({ db }) => scheduleStandardsCollection(db),
   },
+  [CYCLE_JOB]: {
+    label: 'Monthly cycle (Mode B): start it on its day, start interim runs, advance the running cycle (Settings → Automation → Monthly cycle)', schedule: 'Every minute (starts a cycle only on the configured day and hour, off by default; AI only inside a cycle)', due: every(1), minutes: 30, heartbeat: true,
+    run: (d) => tickCycle(d.db, d, { budgetMs: 25 * 60_000 }),
+  },
   'monthly-update': {
     label: 'Monthly update: advance a run started by a person (Settings → Monthly update) and work its steps', schedule: 'Every minute (nothing to do unless a person started a monthly update; never starts one by itself)', due: every(1), minutes: 30, heartbeat: true,
     run: (d) => tickMonthlyUpdate(d.db, d, { budgetMs: 25 * 60_000 }),
@@ -403,7 +427,7 @@ export const JOB_META: Record<string, Meta> = {
   'evaluations-collect': { area: 'observatories', dataset: 'evaluations' },
   'standards-collect': { area: 'observatories', dataset: 'standards-implementation' },
   'system-health': { area: 'health', dataset: null },
-  'monthly-update': { area: 'automation', dataset: null },
+  'monthly-update': { area: 'automation', dataset: null }, [CYCLE_JOB]: { area: 'automation', dataset: null, class: 'B' },
   'seo-rebuild': { area: 'automation', dataset: null }, indexnow: { area: 'automation', dataset: null },
 };
 
@@ -412,8 +436,27 @@ export const JOB_META: Record<string, Meta> = {
  * monthly trio (hub-monthly, register-monthly, incidents-monthly) is not in the list: it keeps running to carry out
  * requested runs and only skips its scheduled start (WorkerDeps.collectorsGated).
  */
-export const COLLECTOR_JOBS = new Set(['hub-schedule', 'hub-recheck', 'hub-oecd', 'hub-discovery', 'law-monitor', 'collect-sources', 'source-discovery',
-  'enforcement-collect', 'impact-assessments-collect', 'evaluations-collect', 'standards-collect']);
+export const COLLECTOR_JOBS = new Set<string>(COLLECTOR_JOB_NAMES);
+
+/** The operating mode of every scheduled job (docs/AUTOMATION.md §1): A daily news, B monthly cycle, housekeeping (no AI,
+ *  no paid service: reconciliations, retention, health). Manual work (Lab benchmark, briefings) is started on its screen. */
+export type JobMode = 'A' | 'B' | 'manual' | 'housekeeping';
+export const JOB_MODE: Record<string, JobMode> = {
+  news: 'A', 'news-publish': 'A', 'news-daily': 'A', 'news-discover': 'A',
+  hub: 'B', 'hub-verify': 'B', 'hub-monthly': 'B', 'register-monthly': 'B', 'incidents-monthly': 'B', weekly: 'B', 'monthly-update': 'B', [CYCLE_JOB]: 'B',
+  ...Object.fromEntries(COLLECTOR_JOB_NAMES.map((j) => [j, 'B' as const])),
+};
+export const jobMode = (name: string): JobMode => JOB_MODE[name] ?? 'housekeeping';
+
+/**
+ * A held collector (switch on) runs by itself only at a frequency more often than monthly that a Super Administrator
+ * confirmed (Settings → Automation → Schedules); "monthly" means: inside the monthly cycle.
+ */
+async function scheduledCollectorDue(db: Db, name: string, now: Date, last: Date | null): Promise<boolean> {
+  const f = await frequencyOf(db, 'job', name);
+  const days = intervalDays(f.frequency, f.customDays);
+  return days != null && (!last || now.getTime() - last.getTime() >= days * 864e5 - 5 * 60_000);
+}
 
 /** "Run now" from the automation centre: the job is queued and the worker runs it (never in the web request). */
 export const WORKER_RUN = defineJob<z.ZodObject<{ job: z.ZodString }>, WorkerDeps>({
@@ -444,7 +487,7 @@ export async function jobCatalog(db: Db): Promise<(CatalogEntry & { runnable: bo
   const workers = Object.entries(JOBS).map(([name, j]) => {
     const m = JOB_META[name] ?? { area: 'automation', dataset: null };
     return { kind: 'worker' as const, name, label: j.label, dataset: m.dataset, area: m.area, schedule: j.schedule, scheduleSource: m.scheduleSetting ? 'setting' as const : 'code' as const,
-      runTables: m.runTables ?? ['job_runs'], class: m.class ?? 'A', runnable: name !== 'queue' };
+      runTables: m.runTables ?? ['job_runs'], class: m.class ?? 'A', mode: jobMode(name), runnable: name !== 'queue' };
   });
   const types = (await db.query<{ type: string; dataset: string | null; label: string; class: 'A' | 'B' | 'C'; origin: string }>(`SELECT type, dataset, label, class, origin FROM job_types ORDER BY type`)).rows;
   const queue = types.map((t) => ({ kind: 'queue' as const, name: t.type, label: t.label, dataset: t.dataset,
@@ -466,7 +509,13 @@ export async function syncJobCatalog(db: Db, force = false) {
 /** When a scheduled job is next due (null: paused or no schedule). */
 export async function nextRunOf(db: Db, name: string, last: Date | null, now = new Date()): Promise<Date | null> {
   const meta = JOB_META[name];
-  if ((COLLECTOR_JOBS.has(name) || meta?.scheduleSetting === 'monthly') && await collectorsGated(db)) return null;   // held: runs through the monthly update
+  if (COLLECTOR_JOBS.has(name) && await collectorsGated(db)) {
+    // held: runs inside the monthly cycle, or at a more frequent schedule a Super Administrator confirmed
+    const f = await frequencyOf(db, 'job', name);
+    const days = intervalDays(f.frequency, f.customDays);
+    return days == null ? null : new Date(Math.max(now.getTime(), last ? last.getTime() + days * 864e5 : 0));
+  }
+  if (meta?.scheduleSetting === 'monthly' && await collectorsGated(db)) return null;   // held: runs through the monthly update
   if (meta?.scheduleSetting === 'monthly') return nextScheduled(now, await monthlySettings(db));
   if (meta?.scheduleSetting === 'newsletter') {
     // aipolicy Monthly: drafted after each monthly update; a calendar preparation only when a day of the month is set.
@@ -507,7 +556,9 @@ export async function tick(d: WorkerDeps, now = new Date()) {
   const started: string[] = [];
   const held = await collectorsGated(d.db);
   for (const [name, def] of Object.entries(JOBS)) {
-    if (paused.has(name) || (held && COLLECTOR_JOBS.has(name)) || !def.due(now, last.get(name) ?? null)) continue;
+    if (paused.has(name)) continue;
+    if (held && COLLECTOR_JOBS.has(name)) { if (!(await scheduledCollectorDue(d.db, name, now, last.get(name) ?? null))) continue; }
+    else if (!def.due(now, last.get(name) ?? null)) continue;
     started.push(name);
     void runJob({ ...d, collectorsGated: held }, name).catch((e) => log('error', 'job failed', { job: name, error: (e as Error).name, detail: redact((e as Error).message, 200) }));
   }

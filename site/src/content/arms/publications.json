@@ -1,0 +1,21 @@
+{
+  "_status": "DRAFT — not approved. Wording for the News & Publications arm landing page (/publications/; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md. Approved labels reused verbatim where they exist: AI Policy News (news/ui.json name, description, briefing), aipolicy Monthly (weekly/ui.json archiveTitle, tagline, allEditions, archiveEmpty, archiveEmptyNote), the sign-up box (news/ui.json newsletter*), Research library and Research reports (their own pages' titles and ledes). The newsletter e-mail stays free (owner, 30 Nov 2026).",
+  "pageTitle": "AI Policy News and Publications — aipolicy",
+  "description": "Daily AI policy news, aipolicy Monthly with its archive and free e-mail sign-up, and aipolicy's reports and briefs, in one place.",
+  "kicker": "News & Publications",
+  "title": "News, the monthly briefing and reports.",
+  "lede": "What aipolicy publishes to read, in three places: daily AI policy news, aipolicy Monthly, and reports and briefs.",
+  "news": {
+    "title": "Daily AI news",
+    "open": "Open AI Policy News",
+    "latest": "Latest articles"
+  },
+  "monthly": {
+    "title": "aipolicy Monthly",
+    "latest": "Latest edition",
+    "free": "Free by e-mail, once a month."
+  },
+  "reports": {
+    "title": "Reports and briefs"
+  }
+}

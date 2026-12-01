@@ -44,7 +44,7 @@ export async function ask(db: Db, ai: Ai | null, question: string, filters: Filt
     ...passages.map((p, i) => ({ id: `P${i + 1}`, type: 'passage', record_id: p.record_id, title: p.title, text: p.text.slice(0, 1600) })),
   ];
   if (!recs.length) return { paragraphs: [], gaps: ['No verified records match this question yet. The Hub only answers from verified records; coverage is still being built.'], followups: [], sources: [], checks: { dropped: 0, unknownNumbers: [] } };
-  const res = await ai.json({ task: 'intel.ask', prompt: loadPrompt('intel-assistant'), schema: answerSchema, maxTokens: 3000, effort: 'medium', providers: ['openai'], input: { question, filters, sources } });
+  const res = await ai.json({ task: 'intel.ask', prompt: loadPrompt('intel-assistant'), schema: answerSchema, maxTokens: 3000, effort: 'medium', input: { question, filters, sources } });
   const known = new Set(sources.map((s) => s.id));
   const sourceText = sources.map((s) => JSON.stringify(s)).join(' ');
   const srcNums = new Set(numbersOf(sourceText));

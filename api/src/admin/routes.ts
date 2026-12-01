@@ -25,7 +25,9 @@ import { researchOutputsAdmin } from './research-outputs.js';
 import { researchDraftsAdmin } from './research-drafts.js';
 import { monthlyUpdateAdmin } from './monthly-update.js';
 import { automationAdmin } from './automation.js';
+import { automationSchedulesAdmin } from './automation-schedules.js';
 import { aiTasksAdmin } from './ai-tasks.js';
+import { costControlAdmin } from './cost-control.js';
 import { researchAssistantAdmin } from './research-assistant.js';
 import { legalStatusAdmin } from './legal-status.js';
 import { registerCodingAdmin } from './register-coding.js';
@@ -40,8 +42,13 @@ import { coverageAdmin } from './coverage.js';
 import { entitiesAdmin, evidenceAdmin } from './entities.js';
 import { dedupAdmin } from './dedup.js';
 import { relationshipsAdmin, registerSystemsAdmin } from './relationships.js';
+import { knowledgeAdmin } from './knowledge.js';
+import { analysisAdmin } from './analysis.js';
+import { intelObservatoriesAdmin } from './intel-observatories.js';
 import { recordInfoAdmin, qualityAdmin } from './records.js';
 import { reviewAdmin } from './review.js';
+import { agentsAdmin } from './agents.js';
+import { updateApprovalsAdmin } from './update-approvals.js';
 import { actionQueue, healthAdmin } from './control.js';
 import { registryAdmin, STATUSES, NEEDS_REASON } from './registry.js';
 import { authRoutes, csrfGuard, requireStaff, requireArea, audit, areasFor, AREAS, MIN_PASSWORD, isAdminRole, listSessions, revokeSessions, sessionHashOf, type AdminEnv, type Role } from './auth.js';
@@ -61,6 +68,7 @@ import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
 import { correctionsAdmin } from './corrections.js';
 import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
+import { newsDailyAdmin } from '../news/daily-admin.js';
 import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
 /** Moving a report to one of these needs a written reason (methodology: every dismissal is recorded with a reason). */
@@ -196,9 +204,11 @@ export function adminApi(deps: Deps) {
   app.use('/automation', requireArea('automation'));
   app.route('/automation/ai', aiTasksAdmin(deps));   // M4.7 AI task registry and AI operations (same automation guard)
   app.route('/automation/research-assistant', researchAssistantAdmin(deps));   // "Ask aipolicy" (in build): usage counts and the page switch (same automation guard)
+  app.route('/automation', automationSchedulesAdmin(deps));   // aipolicy 2.0 Phase 4: modes, schedules, the monthly cycle (same automation guard; docs/AUTOMATION.md)
   app.route('/automation', automationAdmin(deps));
   app.use('/monthly-update', requireArea('automation'));
   app.use('/monthly-update/*', requireArea('automation'));
+  app.route('/cost-control', costControlAdmin(deps));   // aipolicy 2.0 Cost Control Centre (finance area: Super, Platform and Finance Administrators)
   app.route('/monthly-update', monthlyUpdateAdmin(deps));   // the owner's "Run monthly update" (Super Administrators and Administrators)
   app.use('/jobs', requireArea('jobs'));
   app.use('/jobs/*', requireArea('jobs'));
@@ -209,6 +219,7 @@ export function adminApi(deps: Deps) {
   app.route('/readers', readersAdmin(deps));   // reader accounts, counts only (finishing package item 6)
   app.use('/news/*', requireArea('news'));
   app.route('/news/dataset-updates', newsDatasetUpdatesAdmin(deps));   // M7.6 newly published records offered to the newsroom (news area)
+  app.route('/news/daily-runs', newsDailyAdmin(deps));   // aipolicy 2.0 WP4.3 Mode A: the daily AI window's runs (news area; changes: administrators)
   app.route('/news', newsAdmin(deps));
   app.use('/newsletter/*', requireArea('newsletter'));
   app.route('/newsletter', weeklyAdmin(deps));
@@ -230,6 +241,9 @@ export function adminApi(deps: Deps) {
   app.use('/observatories', requireArea('observatories'));
   app.use('/observatories/*', requireArea('observatories'));
   app.route('/observatories', observatoryAdmin(deps));   // M3.0 observatory workspaces (Enforcement & Litigation, …)
+  app.use('/intel-observatories', requireArea('observatories'));
+  app.use('/intel-observatories/*', requireArea('observatories'));
+  app.route('/intel-observatories', intelObservatoriesAdmin(deps));   // aipolicy 2.0 Pillar 2: the six intelligence observatories (views; risk-evidence decisions)
   app.route('/governance', governanceAdmin(deps));
   app.use('/held', requireArea('observatories'));
   app.use('/held/*', requireArea('observatories'));
@@ -252,6 +266,10 @@ export function adminApi(deps: Deps) {
   app.use('/review', requireArea('dashboard'));
   app.use('/review/*', requireArea('dashboard'));
   app.route('/review', reviewAdmin(deps, (path, init) => app.request(path, init)));   // M6.2 decisions go to each dataset's own route
+  // aipolicy 2.0 WP4.4 Update Approval Centre: lists and batch decisions go through each queue's own route with the person's session
+  app.route('/update-approvals', updateApprovalsAdmin(deps, (path, init) => app.request(path, init)));
+  // aipolicy 2.0 WP4.4 AI Agent Management centre (automation area; switching on and model changes: Super Administrator, checked inside)
+  app.route('/agents', agentsAdmin(deps));
   // M1.7/M1.8 canonical entities and documents/claims: the same evidence-core area as the source registry (advisors excluded)
   app.use('/entities', requireArea('sources'));
   app.use('/entities/*', requireArea('sources'));
@@ -264,6 +282,14 @@ export function adminApi(deps: Deps) {
   app.use('/relationships', requireArea('sources'));
   app.use('/relationships/*', requireArea('sources'));
   app.route('/relationships', relationshipsAdmin(deps));
+  // aipolicy 2.0 Knowledge Engine (Phase 2): common record layer figures, graph, cross-database duplicate review
+  app.use('/knowledge', requireArea('sources'));
+  app.use('/knowledge/*', requireArea('sources'));
+  app.route('/knowledge', knowledgeAdmin(deps));
+  // aipolicy 2.0 Analysis engine (Phase 3, WP3.3): outputs, input hashes, coverage, switches, methodology approvals
+  app.use('/analysis', requireArea('sources'));
+  app.use('/analysis/*', requireArea('sources'));
+  app.route('/analysis', analysisAdmin(deps));
   app.use('/register-systems', requireArea('hub'));
   app.use('/register-systems/*', requireArea('hub'));
   app.route('/register-systems', registerSystemsAdmin(deps));

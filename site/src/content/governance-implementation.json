@@ -1,5 +1,5 @@
 {
-  "_status": "APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Accountability & Remedy Observatory, the Standards Implementation Tracker, the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, home and codebook indexed; migration 146). Changelog v1.13.7. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the \"Use the data\" labels added. The standing note (not a ranking, no overall score or index) stays on every page and on the panel. The indicator texts themselves come from the codebook (API) and are drafts until a researcher approves them.",
+  "_status": "DRAFT (WP3.4, 30 Nov 2026): the naming decision of 30 Nov 2026 (\"Observatory\" only for the six new observatories; the existing databases called \"…Observatory\" become \"… Database\" in public wording; addresses unchanged) changed 7 text(s) in this file: common.titleSuffix, common.name, common.standingNote, common.offline, home.pageTitle, home.title, codebook.pageTitle. Listed old → new in docs/WORDING-PACK-5-ARMS.md; not published before the owner approves. Earlier status: APPROVED — the owner's instruction of 18 November 2026, evening (docs/architecture/DECISIONS.md, Procurement decisions, item 1: observatory databases listed like the existing databases): listed like the AI Accountability & Remedy Observatory, the Standards Implementation Tracker, the AI System Evaluation & Audit Observatory, the AI Impact Assessment Registry, the AI Enforcement & Litigation Tracker and the AI Procurement & Vendor Database (Intelligence Hub panel, Explore menu, sitemap, home and codebook indexed; migration 146). Changelog v1.13.7. The texts are the drafts unchanged; only the draft banner was removed and the panel labels and the \"Use the data\" labels added. The standing note (not a ranking, no overall score or index) stays on every page and on the panel. The indicator texts themselves come from the codebook (API) and are drafts until a researcher approves them.",
   "panel": {
     "tag": "G",
     "kicker": "Living database · Updated monthly",
@@ -9,13 +9,13 @@
     }
   },
   "common": {
-    "titleSuffix": "AI Governance Implementation Observatory — aipolicy",
-    "name": "AI Governance Implementation Observatory",
+    "titleSuffix": "AI Governance Implementation Database — aipolicy",
+    "name": "AI Governance Implementation Database",
     "inDevelopment": "Living database · Updated monthly",
-    "standingNote": "This observatory is a framework of indicators defined and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.",
+    "standingNote": "This database is a framework of indicators defined and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.",
     "devNote": "A living database: it is updated every month, and new values are added only for indicators a researcher has approved, and only after they have been checked against their sources. Jurisdictions in scope are not all covered.",
     "codebookLink": "The indicator codebook",
-    "offline": "The observatory could not be loaded. Please try again later.",
+    "offline": "The database could not be loaded. Please try again later.",
     "missingIndicator": "No indicator was requested, or it is no longer public. Choose an indicator from the codebook.",
     "missingJurisdiction": "No jurisdiction was requested, or it has no public values. Choose a jurisdiction from the list.",
     "toList": "All jurisdictions",
@@ -24,8 +24,8 @@
     "missingNote": "A missing value is shown as its state — not collected, not applicable, or no evidence found — never as 0 or \"no\"."
   },
   "home": {
-    "pageTitle": "AI Governance Implementation Observatory — aipolicy",
-    "title": "AI Governance Implementation Observatory",
+    "pageTitle": "AI Governance Implementation Database — aipolicy",
+    "title": "AI Governance Implementation Database",
     "lede": "How AI governance is put into practice — in law, in institutions and in what public bodies actually do — observed indicator by indicator, per jurisdiction, each value with its source.",
     "description": "Indicators of how AI governance is implemented in each jurisdiction, each observation with its source. Not a ranking. A living database, updated monthly.",
     "layersTitle": "Three layers",
@@ -37,7 +37,7 @@
     "counts": "{approved} indicators approved · {draft} indicators awaiting a researcher's approval · {obs} observations published"
   },
   "codebook": {
-    "pageTitle": "Indicator codebook — AI Governance Implementation Observatory — aipolicy",
+    "pageTitle": "Indicator codebook — AI Governance Implementation Database — aipolicy",
     "title": "Indicator codebook",
     "lede": "Every indicator with its concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency and limitations. Indicators are drafts until a researcher approves them.",
     "filters": {
