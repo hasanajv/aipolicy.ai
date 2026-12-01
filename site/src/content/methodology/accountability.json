@@ -1,0 +1,797 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "accountability",
+  "kind": "database",
+  "name": "AI Accountability & Remedy Database",
+  "title": "How the AI Accountability & Remedy Database is made, and how every figure is calculated",
+  "lede": "What one record is, which mechanisms are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
+  "page": "/accountability/",
+  "codebook": {
+    "page": "docs/codebooks/accountability.md",
+    "data": "docs/codebooks/json/accountability.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/accountability.json › methodology (DRAFT, WP3.4)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The database records the ways people affected by AI or automated decisions can get an explanation or a human review, object, complain, appeal or seek a remedy.",
+        "One record is one mechanism, as its sources state it.",
+        "It is not legal advice. It never says what a person is entitled to or should do.",
+        "It does not test whether a mechanism works. A right in law is not evidence that it is available or effective in practice; the two are shown apart."
+      ],
+      "details": [
+        {
+          "h": "Existing approved or draft text this block builds on",
+          "text": "site/src/content/accountability.json › methodology (DRAFT, WP3.4). The sections \"What it is\" and \"What it is not\" there stay as they are; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Rights to explanation and human review, complaint routes and remedies for automated decisions, each with its legal basis and source. A living database, updated monthly. A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
+          "source": "ds_datasets (GET /v1/datasets/accountability)"
+        },
+        {
+          "h": "Database or observatory?",
+          "text": "This is a database: part of \"the record of how AI is governed\". A legal or official governance instrument is stored in a database once; an observatory may only link to it.",
+          "source": "docs/architecture/DECISIONS.md, 1 Dec 2026 (the dividing rule)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An item is collected as a candidate when a registered source publishes it and its text matches the written keyword rule below. Inclusion is decided at review.",
+        "The legal basis (the provision quoted from the official text) and the practical availability (a procedure the institution itself documents, or evidence of use) are recorded separately, each with its own source.",
+        "Numbers of complaints, requests or decisions are shown only with their source and the period they cover."
+      ],
+      "details": [
+        {
+          "h": "Methodology rules served with the dataset (verbatim from the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "law_not_practice",
+                "A mechanism that exists in law is not evidence that it is available or effective in practice. Every record keeps the legal basis (the formal right) and the practical availability (a procedure documented by the institution, or evidence of use) apart, each with its own source. The source of the practical availability is never the legal text itself."
+              ],
+              [
+                "as_stated",
+                "Who may use a mechanism, the procedure, time limits, costs, human review, appeal rights, possible outcomes, languages and accessibility are shown only as a source states them, quoted with that source, or marked \"not stated\". They are never inferred."
+              ],
+              [
+                "use",
+                "Evidence of use — numbers of complaints, requests or decisions — is shown only with its source and the period it covers."
+              ],
+              [
+                "not_advice",
+                "The database describes mechanisms; it is not legal advice. It never says what any person is entitled to or should do. For a specific situation, the official body named on the record is the place to ask."
+              ],
+              [
+                "legal_basis",
+                "A legal basis is quoted from the official text, with its provision and address, or recorded as named by a source and not yet quoted. A record of the Law & Standards Database is never the legal basis itself."
+              ],
+              [
+                "links",
+                "Links to Law & Standards records, Enforcement records and Incident Map cases are proposed by written rules that need two signals (for example the same institution and a document on its official site) and are shown only after a person confirms them."
+              ],
+              [
+                "selection",
+                "Candidates come from free public sources only — the official texts of laws, the complaint and guidance pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the Law & Standards Database — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+              ],
+              [
+                "review_basis (DRAFT entry beside the approved rule)",
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/accountability/definition.ts (methodology.rules)"
+        },
+        {
+          "h": "Keyword rule for collected items (verbatim)",
+          "text": "Words: \"complaint\"; \"complain\"; \"appeal\"; \"redress\"; \"remedy\"; \"explanation\"; \"human review\"; \"ombudsman\"; \"contest\"; \"object\". A registered source may override the list for itself.",
+          "source": "api/src/modules/datasets/accountability/definition.ts (keywords); obs_dataset_sources.keywords"
+        },
+        {
+          "h": "Unit of observation",
+          "text": "One row = one mechanism. The id is permanent: it is derived from the record's origin key and never changes. Pattern: ^AM-[0-9A-F]{8,12}$.",
+          "source": "docs/codebooks/accountability.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Records come from free public sources.",
+        "These are the official texts of laws. For EU law we use the texts of the Publications Office of the European Union.",
+        "We also read the complaint and help pages of data protection authorities, ombuds institutions and equality bodies.",
+        "Some records start from laws already described in the Global AI Law & Standards Database.",
+        "The collection runs once a month by default."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "The monthly-run step \"accountability-collect\"."
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "A monthly run can be started",
+                "yes"
+              ],
+              [
+                "Run items wait for the owner's approval (gated)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Source types of a record",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Counts as official"
+            ],
+            "rows": [
+              [
+                "official_legal_text",
+                "Official text of a law or treaty",
+                "yes"
+              ],
+              [
+                "official_gazette",
+                "Official journal or gazette",
+                "yes"
+              ],
+              [
+                "institution_page",
+                "Official page of the institution (complaint or guidance page)",
+                "yes"
+              ],
+              [
+                "official_guidance",
+                "Official guidance of a public body",
+                "yes"
+              ],
+              [
+                "annual_report",
+                "Annual report or statistics of the institution",
+                "yes"
+              ],
+              [
+                "decision",
+                "Decision of an authority, ombuds or court",
+                "yes"
+              ],
+              [
+                "law_database_record",
+                "Record of the Law & Standards Database",
+                ""
+              ],
+              [
+                "research",
+                "Research or civil-society report",
+                ""
+              ],
+              [
+                "press",
+                "Press",
+                ""
+              ],
+              [
+                "other",
+                "Other",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/accountability/definition.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Every field has a fixed name, a plain label and, where it is a classification, a closed list of values. The full list with every definition is in the codebook.",
+        "Legal basis status says whether the record quotes the official text, names it, or it has not been checked yet (default \"not checked\").",
+        "Practical availability defaults to \"not assessed\". Institution, formal status, sector and use default to \"not stated\".",
+        "Who may use a mechanism, procedure, time limits, costs, human review, appeal rights, outcomes, languages and accessibility are shown only as a source states them, or marked not stated."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form, and in the shared conventions that apply to every database.",
+          "source": "docs/codebooks/accountability.md; docs/codebooks/json/accountability.json; docs/codebooks/COMMON.md"
+        },
+        {
+          "h": "Classifications, dates and amounts (of 66 public fields; every field and every value of every list is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                "yes",
+                "The institution or law, and the mechanism, e.g. \"Sample authority — complaint route (sample)\". Never addresses the reader."
+              ],
+              [
+                "summary",
+                "Summary",
+                "longtext",
+                "yes",
+                "In our own words: what the mechanism is, who handles it and what the sources state. Never \"you can/should …\", never what a person is entitled to, never that it works or is available in practice unless a source with its date shows it."
+              ],
+              [
+                "country",
+                "Country or jurisdiction",
+                "country",
+                "yes",
+                "The country (EU for an EU instrument, INT for a treaty). (schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "mechanism_type",
+                "Kind of mechanism",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "type_basis",
+                "Kind: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "institution_status",
+                "Institution",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "institution_kind",
+                "Kind of institution",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "legal_basis_status",
+                "Legal basis",
+                "enum",
+                "yes",
+                "A right in law is the FORMAL side only. It is never evidence that the mechanism is available in practice."
+              ],
+              [
+                "formal_status",
+                "Status of the legal basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "practical_status",
+                "Practical availability",
+                "enum",
+                "yes",
+                "Its own source, never the legal text: an official page that documents the procedure, or evidence of use with its period."
+              ],
+              [
+                "practical_checked_on",
+                "Practical availability: checked on",
+                "date",
+                "yes",
+                "(schema note: YYYY-MM-DD: when a person (or the address check) last saw it)"
+              ],
+              [
+                "sector_scope",
+                "Sectors",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "eligibility_status",
+                "Who may use it (eligible persons)",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "procedure_status",
+                "Procedure",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "time_limits_status",
+                "Time limits",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "costs_status",
+                "Costs",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "human_review_status",
+                "Human review",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "appeal_status",
+                "Appeal rights",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "remedies_status",
+                "Remedies and possible outcomes",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "languages_status",
+                "Languages",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "accessibility_status",
+                "Accessibility",
+                "enum",
+                "yes",
+                "Stated by the source (quote it) or not stated in the sources consulted. Never inferred."
+              ],
+              [
+                "use_status",
+                "Evidence of use",
+                "enum",
+                "yes",
+                "Only with its source and the period it covers."
+              ],
+              [
+                "use_count",
+                "Number (as stated)",
+                "number",
+                "",
+                ""
+              ],
+              [
+                "use_period_from",
+                "Period from",
+                "date",
+                "yes",
+                "(schema note: YYYY, YYYY-MM or YYYY-MM-DD)"
+              ],
+              [
+                "use_period_to",
+                "Period until",
+                "date",
+                "",
+                ""
+              ],
+              [
+                "status_as_of",
+                "Last verified",
+                "date",
+                "yes",
+                "The date on which a source last confirmed the mechanism."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/accountability.json (schema)"
+        },
+        {
+          "h": "Event types of a record's timeline",
+          "table": {
+            "head": [
+              "Code",
+              "Label"
+            ],
+            "rows": [
+              [
+                "adopted",
+                "Adopted"
+              ],
+              [
+                "entered_into_force",
+                "Entered into force"
+              ],
+              [
+                "applicable",
+                "Applicable from"
+              ],
+              [
+                "amended",
+                "Amended"
+              ],
+              [
+                "procedure_changed",
+                "Procedure changed"
+              ],
+              [
+                "repealed",
+                "Repealed"
+              ],
+              [
+                "other",
+                "Other step"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Values set by rule (verbatim code)",
+          "code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  // (the status date is the day the entry was last checked, not the date of the instrument: it is never the record's main date; accuracy audit 26 Nov 2026)\n  for (const [k, v] of [['institution_status', 'not_stated'], ['legal_basis_status', 'not_checked'], ['formal_status', 'not_stated'], ['practical_status', 'not_assessed'], ['sector_scope', 'not_stated'], ['use_status', 'not_stated']] as const)\n    if (!r[k]) out[k] = v;\n  return out;\n}",
+          "source": "api/src/modules/datasets/accountability/definition.ts (normalise)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record lists its sources. At least one must be of an official type for this database.",
+        "This database shows no date of its own for its entries. The stored main date is the date of the instrument or mechanism when a source gives it; it is internal and is never the day the entry was checked. So there is no year filter, no timeline and no date span.",
+        "17 published records had no quoted source in the record-contract report of 1 Dec 2026. Those records cite their sources but hold no word-for-word quotation."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The main-date rule (verbatim code)",
+          "code": "date_key: public = false (the status date is the day the entry was last checked, not the date of the instrument: it is never the record's main date)",
+          "source": "api/src/modules/datasets/accountability/definition.ts"
+        },
+        {
+          "h": "Open findings of the record-contract report",
+          "text": "No separate precision or basis column exists for this dataset's dates. 17 published records had no quoted source in the record-contract report of 1 Dec 2026.",
+          "source": "docs/codebooks/accountability.md §9; docs/architecture/RECORD-CONTRACT-STATUS.md (1 Dec 2026, warn mode)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 30 records were published and 3 were held back for a person.",
+        "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
+        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this database",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text (passing / failing)"
+            ],
+            "rows": [
+              [
+                "not_advice",
+                "blocking",
+                "The title and summary describe the mechanism; they do not address the reader or advise / Our own words address the reader or say what a person is entitled to or should do"
+              ],
+              [
+                "law_not_practice",
+                "blocking",
+                "Our own words do not say that the mechanism works or is available in practice / Our own words describe practice; a source on practice is recorded / Our own words say the mechanism works or is available in practice, but its practical availability is not assessed"
+              ],
+              [
+                "legal_basis_checked",
+                "blocking",
+                "The legal basis is recorded (quoted, named by a source, or none stated) / The legal basis has not been checked: quote the provision from the official text, or record that the source names none"
+              ],
+              [
+                "legal_basis_source",
+                "blocking",
+                "No legal basis recorded yet / The legal basis has its source on the record / The legal basis needs its source (the official text), cited on the record"
+              ],
+              [
+                "practice_source",
+                "blocking",
+                "Practical availability not assessed (shown as such; never assumed from the law) / The law is not evidence of practice: the practical availability needs its own source / The practical availability has its own source / The practical availability needs its source, cited on the record"
+              ],
+              [
+                "use_source",
+                "blocking",
+                "No evidence of use recorded (none is inferred) / The evidence of use has its source and period / The evidence of use needs its source, cited on the record"
+              ],
+              [
+                "institution_source",
+                "blocking",
+                "No institution named (never assumed) / The institution has its source / The institution needs a source, cited on the record, that names it"
+              ],
+              [
+                "formal_status_source",
+                "blocking",
+                "Status of the legal basis not stated / The status of the legal basis has its source / The status of the legal basis needs its source, cited on the record"
+              ],
+              [
+                "status_source",
+                "blocking",
+                "The mechanism has its primary source / No official text, institution page or report is marked as establishing the mechanism"
+              ],
+              [
+                "codes",
+                "blocking",
+                "Kinds, remedy types and sectors are codes from the lists / Not a code: …"
+              ],
+              [
+                "type_rule",
+                "warning",
+                "The kind of mechanism was assigned by a written rule"
+              ],
+              [
+                "legal_basis_named",
+                "warning",
+                "The legal basis is named but its provision is not quoted"
+              ],
+              [
+                "effect_words",
+                "warning",
+                "Our own words describe how well the mechanism works"
+              ],
+              [
+                "law_db_not_law",
+                "warning",
+                "A Law & Standards Database record is marked as establishing the mechanism"
+              ],
+              [
+                "contents_open",
+                "warning",
+                "Not yet answered (stated or not stated): …"
+              ],
+              [
+                "notes",
+                "note",
+                "Shown publicly with the note: \"…\""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/accountability/definition.ts"
+        },
+        {
+          "h": "Rules the database itself enforces",
+          "list": [
+            "acc_codes_only_when_stated: CHECK ((((cardinality(remedy_types) = 0) OR (NOT (remedies_status IS DISTINCT FROM 'stated'::text))) AND ((cardinality(language_codes) = 0) OR (NOT (languages_status IS DISTINCT FROM 'stated'::text)))))",
+            "acc_formal_status_has_its_source: CHECK (((formal_status = 'not_stated'::text) OR (formal_status_source IS NOT NULL)))",
+            "acc_guidance_with_address: CHECK (((practical_status <> 'documented_procedure'::text) OR (guidance_url IS NOT NULL)))",
+            "acc_institution_has_its_source: CHECK ((((institution_status = 'named'::text) AND (institution_name IS NOT NULL) AND (institution_source IS NOT NULL)) OR ((institution_status = 'kind_only'::text) AND (institution_name IS NULL) AND (institution_kind IS NOT NULL) AND (institution_kind <> 'not_named'::text)) OR ((institution_status = 'not_stated'::text) AND (institution_name IS NULL) AND (institution_entity_id IS NULL))))",
+            "acc_legal_basis_has_its_source: CHECK ((((legal_basis_status = 'quoted'::text) AND (legal_basis_instrument IS NOT NULL) AND (legal_basis_provision IS NOT NULL) AND (legal_basis_text IS NOT NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'named'::text) AND (legal_basis_instrument IS NOT NULL) AND (legal_basis_text IS NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'none_stated'::text) AND (legal_basis_instrument IS NULL) AND (legal_basis_provision IS NULL) AND (legal_basis_text IS NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'not_checked'::text) AND (legal_basis_text IS NULL))))",
+            "acc_mechanisms_accessibility_status_check: CHECK ((accessibility_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_appeal_status_check: CHECK ((appeal_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_costs_status_check: CHECK ((costs_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_eligibility_status_check: CHECK ((eligibility_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_formal_status_check: CHECK ((formal_status = ANY (ARRAY['in_force'::text, 'adopted_not_yet_applicable'::text, 'proposed'::text, 'repealed'::text, 'not_stated'::text])))",
+            "acc_mechanisms_human_review_status_check: CHECK ((human_review_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_institution_kind_check: CHECK ((institution_kind = ANY (ARRAY['data_protection_authority'::text, 'ombuds'::text, 'equality_body'::text, 'human_rights_institution'::text, 'ai_or_market_surveillance_authority'::text, 'sector_regulator'::text, 'court_or_tribunal'::text, 'deploying_organisation'::text, 'other_public_body'::text, 'not_named'::text])))",
+            "acc_mechanisms_institution_status_check: CHECK ((institution_status = ANY (ARRAY['named'::text, 'kind_only'::text, 'not_stated'::text])))",
+            "acc_mechanisms_languages_status_check: CHECK ((languages_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_legal_basis_status_check: CHECK ((legal_basis_status = ANY (ARRAY['quoted'::text, 'named'::text, 'none_stated'::text, 'not_checked'::text])))",
+            "acc_mechanisms_mechanism_type_check: CHECK ((mechanism_type = ANY (ARRAY['right_to_explanation'::text, 'human_review'::text, 'contest_or_object'::text, 'information_notice'::text, 'access_to_information'::text, 'transparency_obligation'::text, 'administrative_complaint'::text, 'administrative_appeal'::text, 'judicial_remedy'::text, 'ombuds_complaint'::text, 'equality_body_complaint'::text, 'compensation'::text, 'public_reporting'::text, 'opt_out'::text, 'other'::text, 'not_stated'::text])))",
+            "acc_mechanisms_practical_status_check: CHECK ((practical_status = ANY (ARRAY['documented_procedure'::text, 'observed_in_use'::text, 'reported_unavailable'::text, 'not_assessed'::text])))",
+            "acc_mechanisms_procedure_status_check: CHECK ((procedure_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_remedies_status_check: CHECK ((remedies_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_sector_scope_check: CHECK ((sector_scope = ANY (ARRAY['all_sectors'::text, 'specific_sectors'::text, 'not_stated'::text])))",
+            "acc_mechanisms_time_limits_status_check: CHECK ((time_limits_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_mechanisms_type_basis_check: CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'page_title'::text, 'person'::text])))",
+            "acc_mechanisms_use_count_check: CHECK (((use_count IS NULL) OR (use_count >= (0)::numeric)))",
+            "acc_mechanisms_use_status_check: CHECK ((use_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "acc_practice_separate_from_law: CHECK ((((practical_status = 'not_assessed'::text) AND (practical_text IS NULL) AND (practical_source IS NULL)) OR ((practical_status <> 'not_assessed'::text) AND (practical_source IS NOT NULL) AND (practical_checked_on IS NOT NULL) AND (practical_source IS DISTINCT FROM legal_basis_source) AND ((practical_status <> 'observed_in_use'::text) OR (use_status = 'stated'::text)))))",
+            "acc_sectors_as_stated: CHECK ((((sector_scope = 'not_stated'::text) AND (cardinality(sectors) = 0)) OR ((sector_scope = 'all_sectors'::text) AND (cardinality(sectors) = 0) AND (sector_source IS NOT NULL)) OR ((sector_scope = 'specific_sectors'::text) AND (cardinality(sectors) > 0) AND (sector_source IS NOT NULL))))",
+            "acc_stated_never_inferred: CHECK (((((eligibility_status IS DISTINCT FROM 'stated'::text) AND (eligibility_text IS NULL)) OR ((NOT (eligibility_status IS DISTINCT FROM 'stated'::text)) AND (eligibility_text IS NOT NULL) AND (eligibility_source IS NOT NULL))) AND (((procedure_status IS DISTINCT FROM 'stated'::text) AND (procedure_text IS NULL)) OR ((NOT (procedure_status IS DISTINCT FROM 'stated'::text)) AND (procedure_text IS NOT NULL) AND (procedure_source IS NOT NULL))) AND (((time_limits_status IS DISTINCT FROM 'stated'::text) AND (time_limits_text IS NULL)) OR ((NOT (time_limits_status IS DISTINCT FROM 'stated'::text)) AND (time_limits_text IS NOT NULL) AND (time_limits_source IS NOT NULL))) AND (((costs_status IS DISTINCT FROM 'stated'::text) AND (costs_text IS NULL)) OR ((NOT (costs_status IS DISTINCT FROM 'stated'::text)) AND (costs_text IS NOT NULL) AND (costs_source IS NOT NULL))) AND (((human_review_status IS DISTINCT FROM 'stated'::text) AND (human_review_text IS NULL)) OR ((NOT (human_review_status IS DISTINCT FROM 'stated'::text)) AND (human_review_text IS NOT NULL) AND (human_review_source IS NOT NULL))) AND (((appeal_status IS DISTINCT FROM 'stated'::text) AND (appeal_text IS NULL)) OR ((NOT (appeal_status IS DISTINCT FROM 'stated'::text)) AND (appeal_text IS NOT NULL) AND (appeal_source IS NOT NULL))) AND (((remedies_status IS DISTINCT FROM 'stated'::text) AND (remedies_text IS NULL)) OR ((NOT (remedies_status IS DISTINCT FROM 'stated'::text)) AND (remedies_text IS NOT NULL) AND (remedies_source IS NOT NULL))) AND (((languages_status IS DISTINCT FROM 'stated'::text) AND (languages_text IS NULL)) OR ((NOT (languages_status IS DISTINCT FROM 'stated'::text)) AND (languages_text IS NOT NULL) AND (languages_source IS NOT NULL))) AND (((accessibility_status IS DISTINCT FROM 'stated'::text) AND (accessibility_text IS NULL)) OR ((NOT (accessibility_status IS DISTINCT FROM 'stated'::text)) AND (accessibility_text IS NOT NULL) AND (accessibility_source IS NOT NULL)))))",
+            "acc_use_with_source_and_period: CHECK ((((use_status = 'not_stated'::text) AND (use_text IS NULL) AND (use_count IS NULL) AND (use_unit IS NULL) AND (use_period_from IS NULL) AND (use_period_to IS NULL) AND (use_source IS NULL)) OR ((use_status = 'stated'::text) AND (use_text IS NOT NULL) AND (use_source IS NOT NULL) AND (COALESCE(use_period_from, use_period_to) IS NOT NULL) AND ((use_count IS NULL) OR (use_unit IS NOT NULL)))))"
+          ],
+          "source": "docs/codebooks/json/accountability.json (database_rules)"
+        },
+        {
+          "h": "The initial collection",
+          "text": "Owner decision of 24 Nov 2026, \"Publish the initial collections after checking\". Recorded as the decision, never as a person's review: approval basis owner_decision, approver \"Owner decision of 24 Nov 2026\", no staff account; human review \"bulk-published, not individually reviewed\".",
+          "source": "docs/architecture/DECISIONS.md, 24 Nov 2026; migration 257"
+        },
+        {
+          "h": "Minimum precision of a verification campaign",
+          "text": "0.95",
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure on the page is read live from the public API. The charts below are the ones the page draws."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Where the mechanisms are recorded (map)",
+                "Published mechanisms per main jurisdiction; the European Union is listed on its own."
+              ],
+              [
+                "Kinds of mechanism",
+                "Each published mechanism counted once under its kind; the 14 kinds with most records are shown."
+              ],
+              [
+                "Who handles it",
+                "Each published mechanism counted once under the kind of institution the source names."
+              ],
+              [
+                "Legal basis and practical availability",
+                "Each published mechanism counted once by legal-basis status and once by practical-availability status. The two are never combined."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/*Explorer.jsx (charts); site/src/content/dbviz.json; GET /v1/accountability/stats"
+        },
+        {
+          "h": "Filter counts beside the list",
+          "text": "Each filter value shows how many published records it would give. A filter is counted without its own choice applied, so the other values stay visible. Country counts are ordered by count, then code. Year counts are shown only when the main date is public.",
+          "source": "api/src/modules/observatory/public.ts (listPublic, facets)"
+        },
+        {
+          "h": "Date span",
+          "text": "Not shown: this database records no public date of its own for its entries. Nothing is counted by year.",
+          "source": "api/src/modules/observatory/public.ts (datePublic)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is updated once a month by default.",
+        "A published record is marked as possibly outdated when its last check is older than 365 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days (so a monthly target is stale 41 days after its last run)"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly"
+              ],
+              [
+                "Record \"outdated\" after",
+                "365 days without a check"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/accountability.md §7"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a complete list of accountability mechanisms. It starts with a small number of jurisdictions and institutions.",
+        "A country with more records does not necessarily offer more or better remedies: it may publish more, or publish in the places and languages we read.",
+        "The database does not test whether a mechanism works, how long it takes or whether it succeeds. It shows what the sources state, with their dates.",
+        "A jurisdiction without records has nothing collected yet. Absence of records is not absence of activity."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The initial collection was not reviewed record by record by a person (see section 6).",
+            "Date precision and date basis are not stored as separate fields.",
+            "Quotations cannot yet be re-proved against a stored copy of the source text.",
+            "17 published records had no quoted source in the record-contract report of 1 Dec 2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, Excel and JSON, and a package for R. Each row carries two licence columns: aipolicy's own work, and the licence of the source content."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). AI Accountability & Remedy Database, {edition}. A Swiss-based research project. https://aipolicy.ai/accountability/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "Licence",
+          "text": "aipolicy's own work in this observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Laws, official pages, guidance and reports remain their authors' and keep their own terms; see Sources.",
+          "source": "ds_datasets"
+        },
+        {
+          "h": "API",
+          "text": "/v1/accountability/records, /v1/accountability/stats, /v1/accountability/export.csv | .json | .xlsx; data dictionary at /v1/accountability/dictionary.json.",
+          "source": "docs/API.md"
+        }
+      ]
+    }
+  ]
+}

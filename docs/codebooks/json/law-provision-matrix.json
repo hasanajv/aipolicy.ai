@@ -1,0 +1,1073 @@
+{
+  "profile": "data-package",
+  "name": "law-provision-matrix",
+  "title": "AI Law Provision Matrix",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../law-provision-matrix.md",
+  "api": "/v1/law-provisions",
+  "coding_codebook": {
+    "source": "api/src/modules/datasets/law-provisions/codebook.ts",
+    "versions": [
+      {
+        "version": 1,
+        "title": "AI Law Provision Matrix codebook",
+        "released_on": "2026-12-01",
+        "notes": "First version: 31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise."
+      },
+      {
+        "version": 2,
+        "title": "AI Law Provision Matrix codebook",
+        "released_on": "2026-12-01",
+        "notes": "31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise. Version 2 adds eight boundary sentences after the independent check of the first release (risk management, human oversight, conformity assessment, right to an explanation, redress, penalties, sandboxes, retention periods)."
+      },
+      {
+        "version": 3,
+        "title": "AI Law Provision Matrix codebook",
+        "released_on": "2026-12-01",
+        "notes": "31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise. Version 2 added eight boundary sentences after the independent check of the first release. Version 3 (after the independent check of the second release) adds two general rules, six boundary sentences (prohibited practices, threshold, accuracy and security, risk management, impact assessment, penalties) and a users field for thresholds. Who is bound. A duty addressed only to the State or government is coded \"partly\" with the note \"binds the State, not operators\"; where the State is bound as a deployer of AI systems, code the duty as for any deployer and note \"applies to public bodies as deployers\". Implementing instruments. For a decree, regulation or other instrument made under a parent act, a provision is \"present\" only where the instrument itself states the duty; where it sets only criteria, methods or procedure for a duty created by the parent act, it is coded \"partly\" with the note \"duty in the parent act\"."
+      }
+    ],
+    "current_provisions": [
+      {
+        "key": "ai_definition",
+        "theme": "scope",
+        "label": "Definition of AI",
+        "question": "Does the text define artificial intelligence, an AI system or the technology it regulates?",
+        "structured": [
+          {
+            "key": "term",
+            "label": "Term defined",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "territorial_scope",
+        "theme": "scope",
+        "label": "Territorial scope",
+        "question": "Does the text say where, or to whom by place, it applies?",
+        "structured": [
+          {
+            "key": "extraterritorial",
+            "label": "Reaches actors outside the jurisdiction",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "exempt_defence",
+        "theme": "scope",
+        "label": "Exemption: military, defence, national security",
+        "question": "Does the text exclude military, defence or national security uses?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "exempt_research",
+        "theme": "scope",
+        "label": "Exemption: research and development",
+        "question": "Does the text exclude research, development or testing?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "exempt_open_source",
+        "theme": "scope",
+        "label": "Exemption: open source",
+        "question": "Does the text exclude or treat more lightly open-source AI?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "risk_tiers",
+        "theme": "risk",
+        "label": "Risk classification",
+        "question": "Does the text sort AI into classes with different legal consequences?",
+        "structured": [
+          {
+            "key": "tiers",
+            "label": "Classes",
+            "kind": "list"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "prohibited_practices",
+        "theme": "risk",
+        "label": "Prohibited practices",
+        "question": "Does the text ban specified AI uses or practices outright?",
+        "structured": [
+          {
+            "key": "practices",
+            "label": "Practices banned",
+            "kind": "list"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "high_risk_categories",
+        "theme": "risk",
+        "label": "High-risk categories",
+        "question": "Does the text define a class of high-risk or high-impact AI by listed areas?",
+        "structured": [
+          {
+            "key": "term",
+            "label": "Term used",
+            "kind": "text"
+          },
+          {
+            "key": "areas",
+            "label": "Areas listed",
+            "kind": "list"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "risk_management",
+        "theme": "obligations",
+        "label": "Risk management",
+        "question": "Must regulated persons run a process to identify, assess and reduce risks?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "impact_assessment",
+        "theme": "obligations",
+        "label": "Impact assessment",
+        "question": "Must the effect on people or their rights be assessed?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "data_governance",
+        "theme": "obligations",
+        "label": "Data governance",
+        "question": "Does the text set requirements for training or input data?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "transparency_users",
+        "theme": "obligations",
+        "label": "Transparency to users",
+        "question": "Must people be told that they are dealing with AI?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "content_labelling",
+        "theme": "obligations",
+        "label": "Labelling of AI-generated content",
+        "question": "Must AI-generated or manipulated content be marked?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "human_oversight",
+        "theme": "obligations",
+        "label": "Human oversight",
+        "question": "Must a human be able to oversee or intervene in the operation of AI?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "accuracy_security",
+        "theme": "obligations",
+        "label": "Accuracy, robustness and cybersecurity",
+        "question": "Does the text set requirements for accuracy, robustness, safety or cybersecurity?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "documentation_logging",
+        "theme": "obligations",
+        "label": "Documentation and record-keeping",
+        "question": "Must documentation be drawn up, or records or logs kept?",
+        "structured": [
+          {
+            "key": "retention",
+            "label": "Retention periods",
+            "kind": "list"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "conformity_assessment",
+        "theme": "obligations",
+        "label": "Conformity or prior assessment",
+        "question": "Must the AI be assessed against the requirements before it is offered or used?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "registration",
+        "theme": "obligations",
+        "label": "Registration or filing",
+        "question": "Must the AI, its provider or its algorithm be registered or filed with an authority?",
+        "structured": [
+          {
+            "key": "deadline",
+            "label": "Deadline",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "post_market_monitoring",
+        "theme": "obligations",
+        "label": "Monitoring after deployment",
+        "question": "Must the AI be monitored or reviewed after it is in use?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "incident_reporting",
+        "theme": "obligations",
+        "label": "Serious-incident reporting",
+        "question": "Must serious incidents be reported to an authority?",
+        "structured": [
+          {
+            "key": "deadline",
+            "label": "Deadline",
+            "kind": "text"
+          },
+          {
+            "key": "recipient",
+            "label": "Reported to",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "local_representative",
+        "theme": "obligations",
+        "label": "Local representative",
+        "question": "Must operators from abroad appoint a representative in the jurisdiction?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "gpai_obligations",
+        "theme": "gpai",
+        "label": "Obligations for general-purpose models",
+        "question": "Does the text place duties on developers or providers of general-purpose, foundation, frontier or generative models as such?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "systemic_risk_threshold",
+        "theme": "gpai",
+        "label": "Threshold for the most capable models",
+        "question": "Is there a threshold that triggers further duties for the most capable models or the largest developers?",
+        "structured": [
+          {
+            "key": "compute",
+            "label": "Compute",
+            "kind": "text"
+          },
+          {
+            "key": "revenue",
+            "label": "Revenue",
+            "kind": "text"
+          },
+          {
+            "key": "users",
+            "label": "Users",
+            "kind": "text"
+          }
+        ],
+        "depends_on": "gpai_obligations"
+      },
+      {
+        "key": "right_explanation",
+        "theme": "rights",
+        "label": "Right to an explanation",
+        "question": "Can a person obtain an explanation of, or information about, a decision made with AI?",
+        "structured": [
+          {
+            "key": "deadline",
+            "label": "Deadline",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "complaint_mechanism",
+        "theme": "rights",
+        "label": "Complaint mechanism",
+        "question": "Is there a route to complain about a breach?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "redress",
+        "theme": "rights",
+        "label": "Redress",
+        "question": "What can an affected person obtain: review of a decision, a right of action, compensation?",
+        "structured": [
+          {
+            "key": "private_right_of_action",
+            "label": "Private right of action",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "enforcement_authority",
+        "theme": "governance",
+        "label": "Enforcement authority",
+        "question": "Which body supervises and enforces the text?",
+        "structured": [
+          {
+            "key": "authority",
+            "label": "Authority",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "penalties",
+        "theme": "governance",
+        "label": "Penalties",
+        "question": "What sanctions does the text state?",
+        "structured": [
+          {
+            "key": "max_amount",
+            "label": "Highest amount",
+            "kind": "number"
+          },
+          {
+            "key": "min_amount",
+            "label": "Lowest amount",
+            "kind": "number"
+          },
+          {
+            "key": "currency",
+            "label": "Currency",
+            "kind": "text"
+          },
+          {
+            "key": "turnover_percent",
+            "label": "Share of turnover (%)",
+            "kind": "number"
+          },
+          {
+            "key": "basis",
+            "label": "Basis",
+            "kind": "text"
+          },
+          {
+            "key": "type",
+            "label": "Kind of sanction",
+            "kind": "text"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "sandboxes",
+        "theme": "governance",
+        "label": "Regulatory sandbox",
+        "question": "Does the text provide for a regulatory sandbox or a comparable controlled regime?",
+        "structured": null,
+        "depends_on": null
+      },
+      {
+        "key": "entry_into_force",
+        "theme": "governance",
+        "label": "Entry into force",
+        "question": "When does the text enter into force?",
+        "structured": [
+          {
+            "key": "date",
+            "label": "Date",
+            "kind": "date"
+          }
+        ],
+        "depends_on": null
+      },
+      {
+        "key": "application_dates",
+        "theme": "governance",
+        "label": "Application dates by provision",
+        "question": "Do parts of the text apply on other dates?",
+        "structured": [
+          {
+            "key": "dates",
+            "label": "Dates",
+            "kind": "dates"
+          }
+        ],
+        "depends_on": null
+      }
+    ],
+    "rules_v3": [
+      "Who is bound. A duty addressed only to the State or government is coded \"partly\" with the note \"binds the State, not operators\"; where the State is bound as a deployer of AI systems, code the duty as for any deployer and note \"applies to public bodies as deployers\".",
+      "Implementing instruments. For a decree, regulation or other instrument made under a parent act, a provision is \"present\" only where the instrument itself states the duty; where it sets only criteria, methods or procedure for a duty created by the parent act, it is coded \"partly\" with the note \"duty in the parent act\"."
+    ],
+    "themes": [
+      {
+        "key": "scope",
+        "label": "Scope and definitions"
+      },
+      {
+        "key": "risk",
+        "label": "Risk approach"
+      },
+      {
+        "key": "obligations",
+        "label": "Obligations"
+      },
+      {
+        "key": "gpai",
+        "label": "General-purpose and frontier models"
+      },
+      {
+        "key": "rights",
+        "label": "Rights and remedies"
+      },
+      {
+        "key": "governance",
+        "label": "Governance and enforcement"
+      }
+    ],
+    "values": [
+      {
+        "key": "present",
+        "label": "Present",
+        "definition": "The text contains the provision as defined, for the persons it regulates. The cell gives the article and a quotation."
+      },
+      {
+        "key": "partial",
+        "label": "Partly",
+        "definition": "The text addresses the subject only in part: as a duty to endeavour or a principle, for a narrow group of actors only, by cross-reference to another act, or with the detail left to later rules. The note says which."
+      },
+      {
+        "key": "absent",
+        "label": "Not found",
+        "definition": "Not found in the text as coded on the coding date. A statement about the text that was read, not an interpretation: other laws of the same jurisdiction may cover the subject."
+      },
+      {
+        "key": "not_applicable",
+        "label": "Not applicable",
+        "definition": "The provision cannot arise because it depends on another provision that the text does not contain (see the codebook entry)."
+      },
+      {
+        "key": "unclear",
+        "label": "Unclear",
+        "definition": "The text is ambiguous on the point and the coder did not choose. The note explains the ambiguity."
+      }
+    ]
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy coding; quotations under the official source's terms"
+    }
+  ],
+  "quote_max": 600,
+  "stale_after_days": 365,
+  "resources": [
+    {
+      "name": "lpm_laws",
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "description": "stable key, e.g. 'eu-ai-act'"
+        },
+        {
+          "name": "record_id",
+          "type": "uuid",
+          "description": "the Law & Standards record"
+        },
+        {
+          "name": "short_name",
+          "type": "text",
+          "description": "column heading only"
+        },
+        {
+          "name": "jurisdiction",
+          "type": "text",
+          "description": "as shown in the matrix (a US state law names its state)"
+        },
+        {
+          "name": "text_version",
+          "type": "text",
+          "description": "which version of the text was read"
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "description": "language of the text coded"
+        },
+        {
+          "name": "language_note",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "source_note",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "codebook_version",
+          "type": "integer",
+          "description": null
+        },
+        {
+          "name": "coded_on",
+          "type": "date",
+          "description": null
+        },
+        {
+          "name": "coder",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "description": null
+        },
+        {
+          "name": "record_fingerprint",
+          "type": "text",
+          "description": "the record's legal fields when coded or last re-checked"
+        },
+        {
+          "name": "recheck_reason",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "recheck_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "lpm_cells",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "law_id",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "codebook_version",
+          "type": "integer",
+          "description": null
+        },
+        {
+          "name": "provision_key",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "structured",
+          "type": "jsonb",
+          "description": null
+        },
+        {
+          "name": "articles",
+          "type": "text",
+          "description": "article or section numbers as cited"
+        },
+        {
+          "name": "quote",
+          "type": "text",
+          "description": "the exact words of the official text"
+        },
+        {
+          "name": "quote_language",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "quote_translation",
+          "type": "text",
+          "description": "aipolicy working translation of a non-English quotation (never official)"
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "coded_on",
+          "type": "date",
+          "description": null
+        },
+        {
+          "name": "coder",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "second_pass",
+          "type": "text",
+          "description": "result of the coder's second reading of the cell against its quotation"
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "review_note",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approved_by_staff",
+          "type": "uuid",
+          "description": null
+        },
+        {
+          "name": "approved_by_name",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approved_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "recheck",
+          "type": "boolean",
+          "description": null
+        },
+        {
+          "name": "recheck_reason",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "recheck_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "description": null
+        },
+        {
+          "name": "created_by_kind",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "run_id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "collector_job_id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "approval_basis",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approval_ref",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "first_published_at",
+          "type": "timestamptz",
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "lpm_threshold_values",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "record_id",
+          "type": "uuid",
+          "description": "the instrument's Law & Standards record"
+        },
+        {
+          "name": "proposal_id",
+          "type": "uuid",
+          "description": "… or its pending Law & Standards candidate"
+        },
+        {
+          "name": "law_id",
+          "type": "text",
+          "description": "the matrix law, where the instrument is coded"
+        },
+        {
+          "name": "provision_key",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "value_text",
+          "type": "text",
+          "description": "as written (\"10^25 floating-point operations …\")"
+        },
+        {
+          "name": "value_log10",
+          "type": "double precision",
+          "description": "10^25 → 25 (one log scale for every threshold)"
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "triggers",
+          "type": "text",
+          "description": "what it triggers (our short words; the quote is the source's)"
+        },
+        {
+          "name": "article",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "quote",
+          "type": "text",
+          "description": "the instrument's or its authority's exact words"
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "source_publisher",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "status_quote",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "status_url",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "event_date",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "effective_date",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "date_basis",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "jurisdiction",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "description": "our neutral words (\"EU AI Act — training-compute threshold …\")"
+        },
+        {
+          "name": "verification",
+          "type": "jsonb",
+          "description": "e.g. {\"fable_5_2\": \"confirmed\", \"checked_on\": \"2026-12-01\"}"
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "review_note",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approved_by_staff",
+          "type": "uuid",
+          "description": null
+        },
+        {
+          "name": "approved_by_name",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approved_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "origin",
+          "type": "text",
+          "description": "'migration 355' | 'collector:<source id>' | 'manual'"
+        },
+        {
+          "name": "origin_key",
+          "type": "text",
+          "description": "stable key of a collected value (curated entry key)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "description": null
+        },
+        {
+          "name": "run_id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "collector_job_id",
+          "type": "bigint",
+          "description": null
+        },
+        {
+          "name": "approval_basis",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "approval_ref",
+          "type": "text",
+          "description": null
+        },
+        {
+          "name": "first_published_at",
+          "type": "timestamptz",
+          "description": null
+        }
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_approval_basis_check",
+      "check": "CHECK ((approval_basis = ANY (ARRAY['person_review'::text, 'owner_decision_batch'::text, 'first_release_ai_checked'::text, 'migration_carry_over'::text])))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_created_by_kind_check",
+      "check": "CHECK ((created_by_kind = ANY (ARRAY['person'::text, 'system'::text])))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_quote_language_check",
+      "check": "CHECK (((quote_language IS NULL) OR (quote_language ~ '^[a-z]{2,3}$'::text)))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_second_pass_check",
+      "check": "CHECK ((second_pass = ANY (ARRAY['agree'::text, 'changed'::text])))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_source_url_check",
+      "check": "CHECK ((source_url ~ '^https://'::text))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_state_check",
+      "check": "CHECK ((state = ANY (ARRAY['candidate'::text, 'published'::text, 'rejected'::text, 'unpublished'::text])))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_cells_value_check",
+      "check": "CHECK ((value = ANY (ARRAY['present'::text, 'partial'::text, 'absent'::text, 'not_applicable'::text, 'unclear'::text])))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_evidence_required",
+      "check": "CHECK (((value <> ALL (ARRAY['present'::text, 'partial'::text])) OR ((COALESCE(btrim(articles), ''::text) <> ''::text) AND (COALESCE(btrim(quote), ''::text) <> ''::text))))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_note_required",
+      "check": "CHECK (((value = ANY (ARRAY['present'::text, 'partial'::text])) OR (COALESCE(btrim(note), ''::text) <> ''::text)))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_published_by_a_person",
+      "check": "CHECK (((state <> 'published'::text) OR ((approved_by_staff IS NOT NULL) AND (approved_at IS NOT NULL))))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_quote_has_article",
+      "check": "CHECK (((COALESCE(btrim(quote), ''::text) = ''::text) OR (COALESCE(btrim(articles), ''::text) <> ''::text)))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_quote_short",
+      "check": "CHECK (((quote IS NULL) OR (length(quote) <= 600)))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_rejected_with_reason",
+      "check": "CHECK (((state <> ALL (ARRAY['rejected'::text, 'unpublished'::text])) OR (COALESCE(btrim(review_note), ''::text) <> ''::text)))"
+    },
+    {
+      "table": "lpm_cells",
+      "name": "lpm_translation_marked",
+      "check": "CHECK (((COALESCE(btrim(quote), ''::text) = ''::text) OR (COALESCE(quote_language, 'en'::text) = 'en'::text) OR (COALESCE(btrim(quote_translation), ''::text) <> ''::text)))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_attached",
+      "check": "CHECK (((record_id IS NOT NULL) OR (proposal_id IS NOT NULL)))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_published_by_a_person",
+      "check": "CHECK (((state <> 'published'::text) OR ((approved_by_staff IS NOT NULL) AND (approved_at IS NOT NULL) AND (record_id IS NOT NULL))))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_rejected_with_reason",
+      "check": "CHECK (((state <> ALL (ARRAY['rejected'::text, 'unpublished'::text])) OR (COALESCE(btrim(review_note), ''::text) <> ''::text)))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_status_quoted",
+      "check": "CHECK (((status IS NULL) OR (status <> ALL (ARRAY['revoked'::text, 'rescinded'::text])) OR ((COALESCE(btrim(status_quote), ''::text) <> ''::text) AND (COALESCE(btrim(status_url), ''::text) <> ''::text))))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_approval_basis_check",
+      "check": "CHECK ((approval_basis = ANY (ARRAY['person_review'::text, 'owner_decision_batch'::text, 'first_release_ai_checked'::text, 'migration_carry_over'::text])))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_effective_date_check",
+      "check": "CHECK (((effective_date IS NULL) OR (effective_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_event_date_check",
+      "check": "CHECK (((event_date IS NULL) OR (event_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_source_url_check",
+      "check": "CHECK ((source_url ~ '^https://'::text))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_state_check",
+      "check": "CHECK ((state = ANY (ARRAY['candidate'::text, 'published'::text, 'rejected'::text, 'unpublished'::text])))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_status_check",
+      "check": "CHECK (((status IS NULL) OR (status = ANY (ARRAY['in_force'::text, 'applies_from'::text, 'adopted'::text, 'announced'::text, 'guidance'::text, 'revoked'::text, 'rescinded'::text]))))"
+    },
+    {
+      "table": "lpm_threshold_values",
+      "name": "lpm_threshold_values_unit_check",
+      "check": "CHECK ((unit = ANY (ARRAY['training_operations'::text, 'operations_per_second'::text, 'business_users'::text, 'revenue'::text, 'other'::text])))"
+    },
+    {
+      "table": "lpm_laws",
+      "name": "lpm_laws_id_check",
+      "check": "CHECK ((id ~ '^[a-z0-9][a-z0-9-]{2,59}$'::text))"
+    },
+    {
+      "table": "lpm_laws",
+      "name": "lpm_laws_language_check",
+      "check": "CHECK ((language ~ '^[a-z]{2,3}$'::text))"
+    },
+    {
+      "table": "lpm_laws",
+      "name": "lpm_laws_source_url_check",
+      "check": "CHECK ((source_url ~ '^https://'::text))"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-// /intelligence-hub/profiles/trends/[?d=&j=&s=] (DRAFT, unlisted): published records per database and year (the record's
+// /intelligence-hub/profiles/trends/?s=…[&d=&j=] (DRAFT, unlisted): a sector's published records per database and year;
+// without a sector it forwards to the canonical /research/trends/ (owner, 1 Dec 2026). Published records per database and year (the record's
 // own year), from GET /v1/intelligence/trends, with the standing caveat that a change in coverage is not a change in
 // prevalence above every chart. One neutral colour (the ink), each database on its own scale and its own row: no chart
 // compares databases, and no colour scale implies more or less.
@@ -21,7 +22,12 @@ export default function Trends() {
   const [path, setPath] = useState(null);
   const meta = useIntel('/sectors');
   const dbs = useIntel('/meta');
-  useEffect(() => { if (!q) return; const x = { d: q.get('d') ?? '', j: q.get('j') ?? '', s: q.get('s') ?? '' }; setF(x); go(x); }, [q]);
+  useEffect(() => {
+    if (!q) return;
+    // Without a sector this is the canonical Trends of Research & Analysis (owner, 1 Dec 2026): forward there.
+    if (!q.get('s')) { location.replace(`/research/trends/${/^[A-Za-z]{2,3}$/.test(q.get('j') ?? '') ? `?j=${q.get('j').toUpperCase()}` : ''}`); return; }
+    const x = { d: q.get('d') ?? '', j: q.get('j') ?? '', s: q.get('s') ?? '' }; setF(x); go(x);
+  }, [q]);
   function go(x) {
     const u = new URLSearchParams(), a = new URLSearchParams();
     if (x.d) { u.set('dataset', x.d); a.set('d', x.d); }

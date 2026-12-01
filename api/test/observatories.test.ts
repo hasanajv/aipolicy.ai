@@ -102,9 +102,9 @@ describe('collection (monthly cycle only): OpenAlex and arXiv listings into cand
     const ent = (await db.query<any>(`SELECT e.type, e.status, i.value FROM ent_entities e JOIN ent_identifiers i ON i.entity_id = e.id AND i.scheme = 'ror'`)).rows;
     expect(ent).toEqual([{ type: 'RINST', status: 'candidate', value: '0sample01' }]);   // by its identifier only, once
     expect(await collectPublications(db, 'int-openalex-api', { fetcher: fetcher as any })).toMatchObject({ created: 0, existing: 2 });
-    // arXiv listing: replacements skipped; admitted only by a specific topic rule
+    // arXiv listing: replacements skipped; admitted only by the AI-policy relevance rule v2 (an AI term and a policy term)
     const feed = `<?xml version='1.0'?><rss xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0"><channel>
-      <item><title>Interpretability of reward models (sample)</title><link>https://arxiv.org/abs/2611.00001</link><description>arXiv:2611.00001v1 Announce Type: new
+      <item><title>Mechanistic interpretability of reward models in large language models (sample)</title><link>https://arxiv.org/abs/2611.00001</link><description>arXiv:2611.00001v1 Announce Type: new
 Abstract: We study mechanistic interpretability (sample).</description><category>cs.AI</category><pubDate>Mon, 30 Nov 2026 00:00:00 -0500</pubDate><arxiv:announce_type>new</arxiv:announce_type><dc:creator>Sample One, Sample Two</dc:creator></item>
       <item><title>A faster sorting network (sample)</title><link>https://arxiv.org/abs/2611.00002</link><description>Abstract: Sorting (sample).</description><arxiv:announce_type>new</arxiv:announce_type><dc:creator>Sample Three</dc:creator></item>
       <item><title>Old paper, new version (sample)</title><link>https://arxiv.org/abs/2601.00003</link><description>Abstract: AI alignment (sample).</description><arxiv:announce_type>replace</arxiv:announce_type><dc:creator>Sample Four</dc:creator></item>
@@ -133,39 +133,67 @@ Abstract: We study mechanistic interpretability (sample).</description><category
 });
 
 describe('the observatories: views over published records only', () => {
-  it('public API: six observatories; records and outputs published only; a person publishes; summaries are not generated', async () => {
+  it('public API: six observatories as products; tracker items published only; a person publishes; never database records', async () => {
     const ctx = await setup();
     const { db } = ctx;
     const list = (await (await ctx.call('GET', '/v1/observatories')).json()) as any;
     expect(list.items.map((x: any) => x.id)).toEqual(KEYS);
-    for (const x of list.items) expect(x).toMatchObject({ records: expect.any(Number), wording: 'draft' });
+    for (const x of list.items) expect(x).toMatchObject({ published_items: expect.any(Number), wording: 'draft', stage: expect.stringMatching(/^(active|in_build)$/) });
+    expect(list.items.find((x: any) => x.id === 'ai-research').trackers.map((t: any) => t.key)).toEqual(['papers', 'conferences']);   // papers: a linked view of the Research Publications database (1 Dec 2026)
     expect((await ctx.call('GET', '/v1/observatories/nope')).status).toBe(404);
-    // a candidate publication is never in an observatory's public records
+    // the database draws are gone from the public API
+    expect((await ctx.call('GET', '/v1/observatories/ai-research/records')).status).toBe(404);
+    expect((await ctx.call('GET', '/v1/observatories/ai-research/outputs/bibliography')).status).toBe(404);
+    // a candidate publication is never in a tracker
     await registerResearchSources(db);
     const body = JSON.stringify({ results: [work(1)] });
     const fetcher = async (url: string) => (url.endsWith('/robots.txt') ? new Response('User-agent: *\nAllow: /') : new Response(body, { headers: { 'content-type': 'application/json' } }));
     await collectPublications(db, 'int-openalex-api', { fetcher: fetcher as any });
     const id = (await db.query<{ id: string }>(`SELECT id FROM rp_publications`)).rows[0]!.id;
-    const pubCount = async () => ((await (await ctx.call('GET', '/v1/observatories/ai-research/records')).json()) as any).total;
-    expect(await pubCount()).toBe(0);
+    const papers = async (q = '') => ((await (await ctx.call('GET', `/v1/observatories/ai-research/trackers/papers${q}`)).json()) as any);
+    expect((await papers()).total).toBe(0);
     await expect(publishRecord(db, RESEARCH_PUBLICATIONS, id, SYSTEM)).rejects.toMatchObject({ code: 'person_required' });
     const p = await person(db);
     await submitRecord(db, RESEARCH_PUBLICATIONS, id, p);
     await publishRecord(db, RESEARCH_PUBLICATIONS, id, p, { acknowledge: true });
-    expect(await pubCount()).toBe(0);   // published, but the dataset is not listed publicly yet: still not public
-    await db.query(`UPDATE ds_datasets SET public = true WHERE id = 'research-publications'`);
-    expect(await pubCount()).toBe(1);
+    // published by a person: on the observatory page (the record type is never listed as a database)
+    const pub = await papers();
+    expect(pub.total).toBe(1);
+    // the observatory counts, the database lists (owner decision of 1 Dec 2026): no paper list here
+    expect(pub).toMatchObject({ view: 'link', database: { dataset: 'research-publications', href: '/research-publications/' } });
+    expect(pub.items).toBeUndefined();
+    expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers/data')).status).toBe(404);
+    // the linking contract: the database answers the observatory's filters (topics, institution, from, to; type on the page)
+    const rec = (await db.query<{ topics: string[]; published_on: string }>(`SELECT topics, published_on FROM rp_publications WHERE id = $1`, [id])).rows[0]!;
+    const rp = async (q: string) => ((await (await ctx.call('GET', `/v1/research-publications/records?${q}`)).json()) as any).total;
+    const month = rec.published_on.slice(0, 7);
+    expect(await rp(`from=${month}&to=${month}`)).toBe(rec.published_on.length >= 7 ? 1 : 0);
+    expect(await rp('from=2999-01')).toBe(0);
+    expect(await rp('topics=no_such_topic')).toBe(0);
+    if (rec.topics.length) expect(await rp(`topics=no_such_topic,${rec.topics[0]}`)).toBe(1);   // any of the list
+    expect(await rp('institution=Nobody%20University')).toBe(0);
+    expect(await rp('publication_type=journal_article&open_access=' + 'yes'.replace('yes', ''))).toBe(1);
+    for (const bad of ['from=2026-13', 'to=26-01', 'topics=Bad-Topic!']) expect((await ctx.call('GET', `/v1/research-publications/records?${bad}`)).status, bad).toBe(400);
+    // open data of a table tracker: CSV header first; licence and method in the Link header, the JSON and the data package
+    const csvRes = await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=csv');
+    expect(csvRes.status).toBe(200);
+    expect((await csvRes.text()).split('\r\n')[0]).toMatch(/^id,title,/);
+    expect(csvRes.headers.get('link')).toMatch(/<\/v1\/observatories\/frontier-ai\/method>; rel="describedby"/);
+    const pkg = (await (await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=datapackage')).json()) as any;
+    expect(pkg).toMatchObject({ profile: 'tabular-data-package', resources: [{ format: 'csv', dialect: { header: true } }] });
+    expect(((await (await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data')).json()) as any)).toMatchObject({ method: '/v1/observatories/frontier-ai/method', datapackage: expect.stringContaining('format=datapackage') });
+    expect((await ctx.call('GET', '/v1/observatories/frontier-ai/trackers/disclosures/data?format=xml')).status).toBe(400);
+    expect((await papers('?type=journal_article')).total).toBe(1);
+    expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers?type=nonsense')).status).toBe(400);
+    expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers?unknown=1')).status).toBe(400);
     const one = (await (await ctx.call('GET', '/v1/observatories/ai-research')).json()) as any;
-    expect(one).toMatchObject({ id: 'ai-research', records: 1, wording: 'draft', monthly_ai_task: { enabled: false } });
-    expect(one.items[0]).toMatchObject({ dataset: 'research-publications', source_name: 'Research Publications', url: expect.stringMatching(/^https:\/\//) });
-    const bib = (await (await ctx.call('GET', '/v1/observatories/ai-research/outputs/bibliography')).json()) as any;
-    expect(bib.publications[0]).toMatchObject({ doi: '10.5555/sample.1', authors: ['Sample Author A', 'Sample Author B'] });
-    expect((await (await ctx.call('GET', '/v1/observatories/ai-safety/outputs/summary')).json() as any)).toMatchObject({ status: 'not_generated', task_enabled: false });
-    expect((await ctx.call('GET', '/v1/observatories/ai-safety/outputs/topics')).status).toBe(200);
-    expect((await ctx.call('GET', '/v1/observatories/ai-safety/records?topic=unknown')).status).toBe(400);
-    expect((await ctx.call('GET', '/v1/observatories/ai-safety/records?evidence=potential_risk')).status).toBe(400);   // a risk filter only for ai-risk
-    for (const k of KEYS) for (const o of INTEL_OBSERVATORIES.find((x) => x.slug === k)!.outputs)
-      expect((await ctx.call('GET', `/v1/observatories/${k}/outputs/${o.id}${o.id === 'country_profile' ? '?country=FR' : ''}`)).status, `${k}/${o.id}`).toBe(200);
+    expect(one).toMatchObject({ id: 'ai-research', stage: 'active', published_items: 1, wording: 'draft', briefing: { status: 'not_generated', task_enabled: false } });
+    expect(one.draws).toBeUndefined();
+    expect((await (await ctx.call('GET', '/v1/observatories/ai-safety/briefing')).json() as any)).toMatchObject({ status: 'not_generated', ai: 'off', text: null });
+    for (const k of KEYS) for (const path of ['', '/feed', '/indicators', '/method', '/related', '/briefing'])
+      expect((await ctx.call('GET', `/v1/observatories/${k}${path}`)).status, `${k}${path}`).toBe(200);
+    const rel = (await (await ctx.call('GET', '/v1/observatories/ai-risk/related')).json()) as any;
+    for (const x of rel.items) { expect(Object.keys(x).sort()).toEqual(['dataset', 'href', 'label', 'published_records']); }
   }, 180_000);
 
   it('every public record of an observatory is a public record of the Knowledge Engine (counts reconcile)', async () => {
@@ -207,12 +235,18 @@ describe('the observatories: views over published records only', () => {
       expect(s.dataset.id, o.id).toBe(o.id);
       expect(s.counts).toMatchObject({ held: 0 });
       expect((await editor('GET', `/workspaces/${o.id}/texts`)).status).toBe(200);
-      expect(((await (await editor('GET', `/workspaces/${o.id}/downloads`)).json()) as any).exports[0].href).toBe(`/v1/observatories/${o.slug}/records`);
+      expect(((await (await editor('GET', `/workspaces/${o.id}/downloads`)).json()) as any).exports[0].href).toBe(`/v1/observatories/${o.slug}/feed`);
     }
     await createRecord(ctx.db, AI_MODELS, { key: 'test:m', fields: { title: 'Sample Model 2 (Sample Developer)', model_name: 'Sample Model 2', developer_name: 'Sample Developer' } }, SYSTEM);
     const ap = (await (await editor('GET', '/workspaces/frontier-ai-observatory/approvals')).json()) as any;
-    expect(ap.items).toEqual([expect.objectContaining({ kind: 'review', approve_in: 'screen', link: expect.stringMatching(/^#\/observatory\/ai-models\/record\/MD-/) })]);
-    expect((await editor('POST', '/workspaces/frontier-ai-observatory/approvals/decide', { decision: 'approve', items: [{ kind: 'review', id: ap.items[0].id }] })).status).toBe(400);
+    expect(ap.items).toEqual([expect.objectContaining({ kind: 'review', dataset: 'ai-models', tracker: 'models', link: expect.stringMatching(/^#\/observatory\/ai-models\/record\/MD-/) })]);
+    // decided here, through the record type's own path: an item of another observatory's trackers is refused
+    const d = (await (await editor('POST', '/workspaces/ai-research-observatory/approvals/decide', { decision: 'reject', reason: 'not this observatory (sample)', items: [{ kind: 'review', id: ap.items[0].id, dataset: 'ai-models' }] })).json()) as any;
+    expect(d.refused).toHaveLength(1);
+    expect((await editor('POST', '/workspaces/frontier-ai-observatory/approvals/decide', { decision: 'reject', items: [{ kind: 'review', id: ap.items[0].id, dataset: 'ai-models' }] })).status).toBe(400);   // a reason is required
+    const r = (await (await editor('POST', '/workspaces/frontier-ai-observatory/approvals/decide', { decision: 'reject', reason: 'not a model release (sample)', items: [{ kind: 'review', id: ap.items[0].id, dataset: 'ai-models' }] })).json()) as any;
+    expect(r.rejected).toEqual([ap.items[0].id]);
+    expect((await ctx.db.query<any>(`SELECT state, state_reason FROM obs_records WHERE id = $1`, [ap.items[0].id])).rows[0]).toMatchObject({ state: 'rejected', state_reason: 'not a model release (sample)' });
     expect(((await (await editor('GET', '/datasets')).json()) as any).observatories).toHaveLength(6);
   });
 

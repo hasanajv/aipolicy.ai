@@ -43,7 +43,7 @@ const topicLabel = (c: string) => TOPIC_INDEX.get(c)?.label ?? c;
 /** The databases' short names (as the dataset registry gives them; DRAFT for the two new ones). */
 const DATASET_LABEL: Record<string, string> = { 'law-and-standards': 'Law & Standards', 'incident-map': 'AI Incident Map', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation',
   'impact-assessments': 'Impact Assessments', evaluations: 'Evaluation & Audit', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy',
-  'governance-implementation': 'Governance Implementation', 'ai-models': 'AI Models', 'research-publications': 'Research Publications', news: 'AI Policy News' };
+  'governance-implementation': 'Governance Implementation', 'ai-models': 'AI Models', 'research-publications': 'Research Publications', news: 'aipolicy News' };
 
 /** Public form of one row. */
 function rowOut(o: IntelObservatory, r: any) {

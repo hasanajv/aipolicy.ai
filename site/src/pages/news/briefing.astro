@@ -3,15 +3,19 @@ import NewsLayout from '../../layouts/NewsLayout.astro';
 import NewsBriefing from '../../components/news/NewsBriefing.jsx';
 import NewsSignup from '../../components/news/NewsSignup.jsx';
 import U from '../../content/news/ui.json';
+import { newsFetch, designPreview } from '../../lib/news-design-preview.js';
+// Design-preview builds only (never production): the labelled sample briefing while no real one exists.
+const sample = designPreview ? await newsFetch('/v1/news/briefing') : null;
+const initial = sample?.designPreview ? sample : null;
 ---
-<NewsLayout title={`${U.briefing} — ${U.name}`} description={U.briefingIntro} active="briefing" compact>
+<NewsLayout title={`${U.briefing} — ${U.name}`} description={U.briefingIntro} active="briefing" compact noindex={!!initial}>
   <div class="np-wrap np-wrap--narrow">
     <header class="np-pagehead">
-      <p class="np-kicker">{U.name}</p>
+      <p class="np-kicker np-kicker--pub">{U.name}</p>
       <h1 class="np-pagehead__title">{U.briefing}</h1>
       <p class="np-pagehead__dek">{U.briefingIntro}</p>
     </header>
-    <NewsBriefing client:load />
+    <NewsBriefing client:load initial={initial} />
     <div class="np-gap"><NewsSignup client:visible /></div>
   </div>
 </NewsLayout>

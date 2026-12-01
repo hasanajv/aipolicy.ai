@@ -15,7 +15,7 @@
 // Old tab addresses (held, monthly, corrections) redirect (main.jsx, databases.js OLD_TABS). Every change goes through the
 // existing publication paths; this page adds no way round them.
 import { useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, toast, errText, ago, fmtDate, fmtDateTime } from '../../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, Icon, toast, errText, ago, fmtDate, fmtDateTime, SheetBlock, FigFrame } from '../../ui.jsx';
 import { num } from '../intel/common.jsx';
 import { databaseById } from '../../databases.js';
 import { Workspace as Health } from './Workspaces.jsx';
@@ -71,9 +71,16 @@ function Overview({ d, me }) {
   const newRec = (NEW_RECORD[d.kind] ?? NEW_RECORD[d.id])?.(d);
   return (
     <div class="stack">
-      <PageHeader title={s.dataset.name}
+      <PageHeader title={s.dataset.name} eyebrow={`Database · ${TITLES.overview}`}
+        block={<SheetBlock tag="Overview" cells={[
+          { k: 'Public listing', v: s.dataset.public ? 'Listed' : 'Not listed' },
+          { k: 'Last change', v: s.last_change_at ? ago(s.last_change_at) : 'not recorded' },
+          { k: 'Last update', v: m.last_run ? <>#{m.last_run.id} · {m.last_run.finished_at ? fmtDate(m.last_run.finished_at) : m.last_run.status}</> : 'none yet' },
+          { k: 'Update', v: m.open_run ? <span class="pill pill--work">Running</span> : m.due_after && new Date(m.due_after).getTime() < Date.now() ? <span class="pill pill--stale" title={`A month after the last update was ${fmtDate(m.due_after)}`}>Update due</span> : <span class="pill pill--live">Up to date</span> },
+        ]} />}
         sub={<><Pill tone={s.dataset.public ? 'ok' : 'off'}>{s.dataset.public ? 'Listed publicly' : 'Not listed publicly'}</Pill>{s.dataset.status === 'retired' && <> <Pill tone="off">Retired</Pill></>} Last change {s.last_change_at ? ago(s.last_change_at) : 'not recorded'}. Counted from the database {ago(s.generated_at)}.</>}
         actions={<>{d.kind !== 'registry' && <a class="btn btn--primary" href={`#/db/${d.id}/approvals`}>Approvals</a>}<a class="btn btn--secondary" href={d.kind === 'registry' ? `#/db/${d.id}/incoming` : d.records}>Open the {d.kind === 'registry' ? 'incoming reports' : d.recordsLabel.toLowerCase()}</a>{newRec && <a class="btn btn--secondary" href={newRec}><Icon name="plus" size={15} />Add a record</a>}</>} />
+      <FigFrame label="Counts" note={`counted from the database ${ago(s.generated_at)}`}>
       <div class="grid grid--4">
         <Stat label={d.kind === 'registry' ? 'Approved for public statistics' : 'Published'} value={num(k.published)} href={d.kind === 'observatory' ? `${d.records}?state=published` : d.kind === 'registry' ? `#/db/${d.id}/approved` : d.records} hint={`${num(k.total)} records in all`} />
         {d.held && <Stat label="Held for review" value={num(k.held)} href={`#/db/${d.id}/approvals?kind=held`} hint="held by the independent source check" red={k.held > 0} />}
@@ -82,6 +89,7 @@ function Overview({ d, me }) {
         <Stat label="Review tasks" value={num(k.review_tasks)} href={s.links.review} hint={`${num(k.review_high)} high risk`} />
         {d.corrections && <Stat label="Open corrections" value={num(k.corrections_open)} href={`#/db/${d.id}/approvals?kind=correction`} hint="requests from the public and organisations" />}
       </div>
+      </FigFrame>
       {k.note && <p class="muted" style="margin:0; font-size:13px">{k.note}</p>}
       {k.extra?.length > 0 && <section class="card"><div class="card__pad"><ul class="activity">{k.extra.map((x) => <li><span><a href={x.href}><strong>{x.label}</strong></a></span><strong>{num(x.n)}</strong></li>)}</ul></div></section>}
 

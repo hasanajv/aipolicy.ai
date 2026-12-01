@@ -6,7 +6,12 @@ import U from '../../../content/hub/ui-register.json';
 import { datasetNode } from '../../../lib/seo/pages.js';
 // Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
 const datasetLd = await datasetNode('algorithm-register', Astro.url.pathname, U.dash.lede);
+import { PlainWords } from '../../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
+import DsRuntime from '../../../components/ds/DsRuntime.astro';
+import '../../../styles/ds-method.css';
 ---
 <HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description} jsonLd={[datasetLd]}>
+  <div class="ds-plain-slot"><PlainWords page="algorithm-register" /></div>
+  <DsRuntime />
   <RegisterDashboard client:load />
 </HubShell>

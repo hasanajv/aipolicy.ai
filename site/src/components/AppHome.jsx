@@ -1,9 +1,10 @@
-// App home — minimal: title, a stat strip, the live engine and the four arms.
+// App home — minimal: title, a stat strip and the four arms. The animated "engine" ticker (illustrative scan rows and
+// counters) was removed on 1 Dec 2026 (usability review, fix 5): on the app's first screen it read as live activity.
+// The /get-app/ page keeps it inside the phone mock-up, labelled as an illustrative preview (owner, 1 Dec 2026).
 // All wording comes from content/home.json, shared with the website home. Cases and sectors live on the
 // AI Bias tab; news on AI News; the Intelligence Hub on AI Hub.
 import { Component } from 'preact';
 import home from '../content/home.json';
-import ScanFeed from './ScanFeed.jsx';
 import '../styles/app-home.css';
 import { brandify } from './Brand.jsx';
 
@@ -29,10 +30,6 @@ export default class AppHome extends Component {
           <dl class="ah-strip">
             {P.hero.stats.map((st) => <div><dt>{st.value}</dt><dd>{st.label}</dd></div>)}
           </dl>
-        </section>
-
-        <section class="ah-section ah-section--tight">
-          <ScanFeed cycle cycleEvery={5} />
         </section>
 
         <section class="ah-section">

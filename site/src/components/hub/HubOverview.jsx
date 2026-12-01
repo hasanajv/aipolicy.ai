@@ -9,7 +9,7 @@ const O = T.overview;
 const BARS = ['strategy', 'proposals', 'ai_law', 'framework', 'enforcement', 'guidelines', 'eu_law', 'sandbox', 'institution'];
 const STAGES = ['ai_law_applicable', 'ai_law_adopted', 'legislation_in_preparation', 'strategy_or_guidance', 'no_verified_information'];
 const STAGE_FILL = { no_verified_information: 'var(--s0)', strategy_or_guidance: 'var(--s1)', legislation_in_preparation: 'var(--s2)', ai_law_adopted: 'var(--s3)', ai_law_applicable: 'var(--s4)' };
-const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+import { pct, pctText } from '../dbviz/lib.js';   // the platform's one rounding rule for shares (methodology audit C6)
 
 function TableToggle({ caption, head, rows }) {
   return (
@@ -38,15 +38,15 @@ export default function HubOverview() {
 
           <section class="hd-panel" aria-labelledby="ov-ind" data-chart="indicators">
             <h2 class="hd-h" id="ov-ind">{O.indicatorsTitle}</h2>
-            <p class="hd-insight" data-finding>{bars.length && bars[0].n > 0 ? fill(O.indicatorsFinding, { top: bars[0].label, n: num(bars[0].n), total: num(total), pct: pct(bars[0].n, total), info: num(o.indicators.with_information?.value ?? 0) }) : O.noneYet}</p>
+            <p class="hd-insight" data-finding>{bars.length && bars[0].n > 0 ? fill(O.indicatorsFinding, { top: bars[0].label, n: num(bars[0].n), total: num(total), pct: pctText(bars[0].n, total), info: num(o.indicators.with_information?.value ?? 0) }) : O.noneYet}</p>
             <p class="hd-note">{O.indicatorsNote}</p>
             <ul class="hd-legend"><li><i style="background:#008C99" aria-hidden="true" />{O.legendCountries}</li><li><i style="background:#F1EEE6;outline:1px solid #DCD6C8" aria-hidden="true" />{fill(O.legendAll, { n: num(total) })}</li></ul>
             <ul class="hd-bars hd-bars--wide" aria-label={O.indicatorsTitle}>{bars.map((b) => (
               <li><span class="hd-bars__l"><a href={`${HUB}/methodology/#ind-${b.k}`} title={T.common.seeMethodology}>{b.label}</a></span>
                 <span class="hd-bars__t" title={`${b.label}: ${b.n} ${fill(O.ofCountries, { n: total })}`}><i style={`width:${b.n ? Math.max(1, (b.n / Math.max(1, total)) * 100) : 0}%;background:#008C99`} /></span>
-                <span class="hd-bars__v">{num(b.n)}<small> {pct(b.n, total)}%</small></span></li>))}
+                <span class="hd-bars__v">{num(b.n)}<small> {pctText(b.n, total)}%</small></span></li>))}
             </ul>
-            <TableToggle caption={O.indicatorsTitle} head={[O.indicator, O.countriesCol, fill(O.shareCol, { n: num(total) })]} rows={[...(o.indicators.with_information ? [[o.indicators.with_information.label, num(o.indicators.with_information.value), `${pct(o.indicators.with_information.value, total)}%`]] : []), ...bars.map((b) => [b.label, num(b.n), `${pct(b.n, total)}%`])]} />
+            <TableToggle caption={O.indicatorsTitle} head={[O.indicator, O.countriesCol, fill(O.shareCol, { n: num(total) })]} rows={[...(o.indicators.with_information ? [[o.indicators.with_information.label, num(o.indicators.with_information.value), `${pctText(o.indicators.with_information.value, total)}%`]] : []), ...bars.map((b) => [b.label, num(b.n), `${pctText(b.n, total)}%`])]} />
           </section>
 
           <section class="hd-panel" aria-labelledby="ov-st" data-chart="stages">
@@ -56,8 +56,8 @@ export default function HubOverview() {
             <div class="hd-split hd-split--tall" role="img" aria-label={stages.map((x) => `${x.label}: ${x.count}`).join('; ')}>
               {stages.filter((x) => x.count > 0).map((x) => <i style={`flex:${x.count} 0 0;background:${STAGE_FILL[x.code]}`} title={`${x.label}: ${x.count}`} />)}
             </div>
-            <ul class="hd-legend hd-legend--rows">{stages.map((x) => <li><i style={`background:${STAGE_FILL[x.code]}`} aria-hidden="true" /><span>{x.label}</span><b>{num(x.count)}</b><small>{pct(x.count, total)}%</small></li>)}</ul>
-            <TableToggle caption={O.stagesTitle} head={[O.stage, O.countriesCol, fill(O.shareCol, { n: num(total) })]} rows={stages.map((x) => [x.label, num(x.count), `${pct(x.count, total)}%`])} />
+            <ul class="hd-legend hd-legend--rows">{stages.map((x) => <li><i style={`background:${STAGE_FILL[x.code]}`} aria-hidden="true" /><span>{x.label}</span><b>{num(x.count)}</b><small>{pctText(x.count, total)}%</small></li>)}</ul>
+            <TableToggle caption={O.stagesTitle} head={[O.stage, O.countriesCol, fill(O.shareCol, { n: num(total) })]} rows={stages.map((x) => [x.label, num(x.count), `${pctText(x.count, total)}%`])} />
           </section>
 
           <section class="hd-panel" aria-labelledby="ov-dev" data-chart="developments">

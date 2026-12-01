@@ -46,6 +46,9 @@ import { dedupAdmin } from './dedup.js';
 import { relationshipsAdmin, registerSystemsAdmin } from './relationships.js';
 import { knowledgeAdmin } from './knowledge.js';
 import { analysisAdmin } from './analysis.js';
+import { lawProvisionAdmin } from './law-provisions.js';
+import { lawProvisionVersionsAdmin } from './law-provisions-versions.js';
+import { stateDutiesAdmin } from './state-duties.js';
 import { intelObservatoriesAdmin } from './intel-observatories.js';
 import { recordInfoAdmin, qualityAdmin } from './records.js';
 import { reviewAdmin } from './review.js';
@@ -294,6 +297,15 @@ export function adminApi(deps: Deps) {
   app.use('/analysis', requireArea('sources'));
   app.use('/analysis/*', requireArea('sources'));
   app.route('/analysis', analysisAdmin(deps));
+  // AI Law Provision Matrix (1 Dec 2026): codebook, coded laws, cell review, re-check flags (docs/LAW-PROVISION-MATRIX.md)
+  app.use('/law-provisions', requireArea('hub'));
+  app.use('/law-provisions/*', requireArea('hub'));
+  app.route('/law-provisions/versions', lawProvisionVersionsAdmin(deps));   // S2: text versions, text watch, review of answer versions (stub until package P4)
+  app.route('/law-provisions', lawProvisionAdmin(deps));
+  // Duties on the state (S3; migration 369): duties, delivery review, search places, government responses (stub until package P9)
+  app.use('/state-duties', requireArea('hub'));
+  app.use('/state-duties/*', requireArea('hub'));
+  app.route('/state-duties', stateDutiesAdmin(deps));
   app.use('/register-systems', requireArea('hub'));
   app.use('/register-systems/*', requireArea('hub'));
   app.route('/register-systems', registerSystemsAdmin(deps));

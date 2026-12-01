@@ -126,3 +126,9 @@
 /* Five arms (WP3.4): the fifth tile spans the row instead of standing alone. */
 .ah-quad li:last-child:nth-child(odd) { grid-column:1 / -1; }
 .ah-quad li:last-child:nth-child(odd) .ah-quad__tile { aspect-ratio:auto; min-height:104px; }
+/* Tablet and desktop: the square phone tiles became large empty cards; the four arms sit in one row at a fixed height. */
+@media (min-width: 700px) {
+  .ah-quad { grid-template-columns:repeat(4, minmax(0,1fr)); }
+  .ah-quad li:last-child:nth-child(odd) { grid-column:auto; }
+  .ah-quad__tile, .ah-quad li:last-child:nth-child(odd) .ah-quad__tile { aspect-ratio:auto; min-height:132px; }
+}

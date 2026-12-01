@@ -1,0 +1,10 @@
+import { writeFileSync } from 'node:fs';
+const R='/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/src/modules/';
+const m = await import(R+'datasets/index.ts');
+const t = await import(R+'observatories/trackers/registry.ts');
+const tg = await import(R+'targets/registry.ts');
+const fn = (f:any)=> typeof f==='function' ? {conditional: f.toString()} : f;
+const ser = (o:any):any => JSON.parse(JSON.stringify(o, (k,v)=> typeof v==='function' ? 'FN:'+v.toString() : v instanceof RegExp ? 'RE:'+v.source : v));
+writeFileSync(process.argv[2]+'/defs.json', JSON.stringify(ser(m.OBSERVATORY_DEFS),null,1));
+writeFileSync(process.argv[2]+'/trackers.json', JSON.stringify(ser(t.OBSERVATORY_PRODUCTS),null,1));
+writeFileSync(process.argv[2]+'/targets.json', JSON.stringify(ser(tg.TARGETS),null,1));

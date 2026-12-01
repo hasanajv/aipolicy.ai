@@ -1,0 +1,26 @@
+---
+// Page frame of the AI Law Provision Matrix (/ai-law-provisions/ and its methodology page), in the design system's
+// language (design pass, 1 Dec 2026; docs/DESIGN-SYSTEM.md "Design pass"). The head is static: crumb, one headline, one
+// supporting line (the hero rule); everything counted is read live by the island below it.
+// Wording: content/law-provisions.json and content/law-provisions-method.json (DRAFT).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DsRuntime from '../ds/DsRuntime.astro';
+import T from '../../content/law-provisions.json';
+import '../../styles/ds.css';
+import '../../styles/provisions-ds.css';
+interface Props { title?: string; lede?: string; pageTitle?: string; description?: string; crumbs?: { name: string; href: string }[] }
+const C = T.common, P = T.page;
+const { title = P.title, lede = P.lede, pageTitle = P.pageTitle, description = P.description, crumbs } = Astro.props;
+const trail = crumbs ?? [{ name: C.crumb, href: '/databases/' }, { name: C.name, href: '/ai-law-provisions/' }];
+---
+<BaseLayout title={pageTitle} description={description} active="databases" noindex={!T.listing.listed} breadcrumbs={trail}>
+  <DsRuntime />
+  <div class="mx-page">
+    <header class="ds-wrap ds-wrap--r mx-head" data-hero data-database="law-provisions" data-no-justify>
+      <p class="mx-crumb">{trail.slice(0, -1).map((c) => <><a href={c.href}>{c.name}</a> / </>)}<span>{trail.at(-1)!.name}</span></p>
+      <h1>{title}</h1>
+      <p class="mx-lede">{lede}</p>
+    </header>
+    <slot />
+  </div>
+</BaseLayout>

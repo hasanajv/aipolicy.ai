@@ -6,6 +6,9 @@ import { VerifyBadge } from './ui.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
 import { State, VerifyBreakdown, VerifyLegend } from './ui.jsx';
 import WorldMap from './WorldMap.jsx';
+import DbSummary from '../dbviz/Summary.jsx';
+import { StackRows } from '../dbviz/Charts.jsx';
+import { W as DV } from '../dbviz/lib.js';
 import Changes from './Changes.jsx';
 import DownloadLink from '../account/DownloadLink.jsx';
 import AU from '../../content/account/ui.json';
@@ -16,7 +19,7 @@ const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
 const STAGE_COLOR = { pre: '#B8801F', adopted: '#5A68B0', applies: '#008C99', ended: '#8A8F98' };
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
-const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+import { pct, pctText } from '../dbviz/lib.js';   // the platform's one rounding rule for shares (methodology audit C6)
 
 function Kpi({ value, of, label, sub, href }) {
   return (
@@ -70,7 +73,7 @@ function YearChart({ data }) {
         })}
       </svg>
       <figcaption>
-        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(all), pct: pct(recent, all), from: recentFrom })}</p>
+        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(all), pct: pctText(recent, all), from: recentFrom })}</p>
         <p class="hb-small hb-muted">* {fill(D.yearToDate, { year: now })}. {fill(D.yearLeftOut, { before: num(data.before), from: data.from, undated: num(data.undated) })} {data.definition}</p>
         <details class="hd-table"><summary>{D.table}</summary>
           <div class="hd-scroll"><table><thead><tr><th>{D.year}</th>{SERIES.map(([k]) => <th>{data.series[k]}</th>)}<th>{D.total}</th></tr></thead>
@@ -137,7 +140,7 @@ export default function HubDashboard({ app = false }) {
       <div class="hd-top">
         <p class="hd-status" role="status">
           <span class="hd-dot" aria-hidden="true" />
-          {d && <span>{fill(D.asOf, { date: day(d.generated_at) })}</span>}
+          {d?.data_as_of && <span>{fill(D.asOf, { date: day(d.data_as_of) })}</span>}
           <span>{D.cadence}</span>
           {x?.schedule?.next_run_at && <span>{fill(D.next, { date: day(x.schedule.next_run_at) })}</span>}
         </p>
@@ -159,6 +162,11 @@ export default function HubDashboard({ app = false }) {
           </>
         )}
       </State>
+
+      {/* The databases' common header (Dec 2026): the span of the records' dates, the date of the data and the evidence
+          class of the published records (Knowledge Engine); the counts above are this dashboard's own. */}
+      <DbSummary id="law-and-standards" compact span={x ? { from: x.by_year.items[0] ? String(x.by_year.from) : null, to: x.by_year.items.at(-1)?.year ?? null, undated: x.by_year.undated, earlier: x.by_year.before } : undefined}
+        evidenceNote={DV.lawAndStandards.evidenceNote} />
 
       <div class="hd-row hd-row--32">
         <section class="hd-panel" aria-labelledby="hd-map">
@@ -194,7 +202,7 @@ export default function HubDashboard({ app = false }) {
               <div class="hd-split" role="img" aria-label={`${D.binding}: ${x.binding.binding}; ${D.nonBinding}: ${x.binding.non_binding}`}>
                 <i style={`flex:${x.binding.binding} 0 0;background:#161A22`} /><i style={`flex:${x.binding.non_binding} 0 0;background:#C9C2B2`} />
               </div>
-              <p class="hd-split__k"><span><b>{num(x.binding.binding)}</b> {D.binding} ({pct(x.binding.binding, x.binding.total)}%)</span><span><b>{num(x.binding.non_binding)}</b> {D.nonBinding} ({pct(x.binding.non_binding, x.binding.total)}%)</span></p>
+              <p class="hd-split__k"><span><b>{num(x.binding.binding)}</b> {D.binding} ({pctText(x.binding.binding, x.binding.total)}%)</span><span><b>{num(x.binding.non_binding)}</b> {D.nonBinding} ({pctText(x.binding.non_binding, x.binding.total)}%)</span></p>
             </>}</State>
           </section>
         </div>
@@ -219,7 +227,12 @@ export default function HubDashboard({ app = false }) {
       <section class="hd-panel" aria-labelledby="hd-region">
         <h2 class="hd-h" id="hd-region">{D.regionTitle}</h2>
         <p class="hd-note">{D.regionNote}</p>
-        <State s={t}>{x && (
+        <State s={t}>{x && (<>
+          <p class="hd-note" style="margin-top:-8px">{DV.lawAndStandards.byRegionSub}</p>
+          <StackRows rows={x.by_region.filter((r) => r.jurisdictions > 1).map((r) => ({ code: r.region, label: r.region, parts: { law: r.laws_in_force, draft: r.drafts, policy: r.policies } }))}
+            segs={[{ code: 'law', label: D.lawsInForce, color: '#008C99' }, { code: 'draft', label: D.drafts, color: '#B23B2E' }, { code: 'policy', label: D.policies, color: '#B8801F' }]}
+            onPick={(region) => { location.href = `${HUB}/regulations/?region=${encodeURIComponent(region)}`; }} />
+          <p class="hd-note" style="margin:14px 0 6px">{DV.lawAndStandards.byRegionMethod}</p>
           <div class="hd-scroll"><table class="hd-grid">
             <thead><tr><th>{D.region}</th><th>{D.coverage}</th><th class="n">{D.lawsInForce}</th><th class="n">{D.drafts}</th><th class="n">{D.policies}</th><th class="n">{D.records}</th></tr></thead>
             <tbody>{x.by_region.filter((r) => r.jurisdictions > 1).map((r) => (
@@ -229,7 +242,7 @@ export default function HubDashboard({ app = false }) {
                 <td class="n">{num(r.laws_in_force)}</td><td class="n">{num(r.drafts)}</td><td class="n">{num(r.policies)}</td><td class="n"><b>{num(r.records)}</b></td>
               </tr>))}</tbody>
           </table></div>
-        )}</State>
+        </>)}</State>
       </section>
 
       <div class="hd-row hd-row--2">
@@ -278,8 +291,7 @@ export default function HubDashboard({ app = false }) {
           </div>
           <div>
             <p class="hd-cite__l">{D.cite}</p>
-            <p class="hd-cite">{brandify(fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) }))}</p>
-            <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {brandify(L.inBuild)}</p>
+            <p class="hd-cite">{brandify(fill(D.citation, { date: d?.data_as_of ? day(d.data_as_of) : '', ...citationParts(d?.data_as_of, day) }))}</p>
           </div>
         </div>
       </section>

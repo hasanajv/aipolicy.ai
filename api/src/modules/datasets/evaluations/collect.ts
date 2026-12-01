@@ -115,7 +115,7 @@ export const EVALUATION_COLLECT = defineJob<z.ZodObject<{ source_id: z.ZodString
 
 /**
  * Queue the observatory's collected sources that are due (worker job evaluations-collect, daily): a source is due when
- * its last collection attempt is older than its frequency (default weekly). `all` queues every collected source now (the
+ * its last collection attempt is older than its frequency (the frequency set for the source, monthly by default). `all` queues every collected source now (the
  * admin's "Queue collection"). Sources that need a key are left out.
  */
 export async function scheduleEvaluationCollection(db: Db, o: { all?: boolean } = {}) {

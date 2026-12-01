@@ -1,0 +1,328 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "compare",
+  "kind": "tool",
+  "name": "Compare jurisdictions",
+  "title": "How Compare jurisdictions works, and how every number is calculated",
+  "lede": "What the tool reads, which jurisdiction a record counts for, and the written rule of every row.",
+  "page": "/research/compare/",
+  "existingText": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "Compare jurisdictions puts one to four jurisdictions side by side. For each, it shows how many published records each database holds on a list of topics, with links to those records.",
+        "It is not a ranking and not a judgement of which jurisdiction governs AI better. Columns are in the order you chose.",
+        "It uses no AI. Every number is computed by written rules from published records.",
+        "Nothing is a score or a ranking."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT). This block restates the rules for this one tool in the ten-part order; it adds no rule."
+        },
+        {
+          "h": "On/off switch",
+          "text": "Each public feature of the analysis engine has a switch the owner controls. A feature that is off is not on the website and its public endpoint answers 404 \"not_published\". Compare, Timeline, Trends and Signals are on by default. Early-warning indicators, the policy–technology gap, the governance benchmark and the effectiveness tables are off and are not published.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §0; api/src/modules/analysis/definitions.ts (FEATURES, SWITCHES)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "Every number in a cell is the number the database's own list shows for the same filter. Each row is defined by that filter and links to the filtered list.",
+        "This equality is checked automatically against every database list."
+      ],
+      "details": [
+        {
+          "h": "Which jurisdiction a record belongs to",
+          "list": [
+            "Law & Standards: the jurisdiction recorded on the record. An EU instrument is the EU's; for a member state it is shown apart (\"applies via the EU\") and never added to its own count. A state, province or city law counts under its country and is shown with the unit its record names.",
+            "Institutions: the country recorded on the institution.",
+            "Global Algorithm Register: the jurisdiction of the source register (regional and city entries count under their country).",
+            "Incident Map, Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: the record's country or one of its other countries (the same rule as the database's own country filter)."
+          ],
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "The tool reads published records only. Drafts, candidates and hidden entries are never counted.",
+        { "text": "The Bias Registry's confidential reports are never read.", "liveWhen": "biasReporting" },
+        "\"Published\" includes records published in bulk by a recorded owner decision and items of a first release approved after an independent AI check. Not every published record was reviewed one by one by a person; each record's evidence class says which.",
+        "Nothing is collected for this tool. It reads the databases and the observatories' published developments."
+      ],
+      "details": [
+        {
+          "h": "Inputs",
+          "text": "Every database input joins the Knowledge Engine's public filter (ke_public_records). Observatory developments are used exactly when they are public on the observatory pages. Research Publications is not listed in the Databases index, so it is not in that filter; its published records are read by the same public rule as its own list, and the row \"Research publications\" is part of the comparison only while at least one record is published. Tracker items of AI Models are read through the public filter: nothing is counted until the owner lists that dataset.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.4, §6.5; api/src/modules/analysis/inputs.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Rows are grouped by topic: laws, strategies and policies; institutions; enforcement and cases; public-sector algorithms; assessments, evaluations and standards; governance indicators; and items from the observatories.",
+        "The classifications used (for example \"in force\" or \"decision or settlement\") are the databases' own. Their definitions are in each database's codebook."
+      ],
+      "details": [
+        {
+          "h": "Codebooks",
+          "text": "The codebooks of Law & Standards, Enforcement, Incident Map, Algorithm Register, Impact Assessments, Evaluations, Standards Implementation, Accountability, Governance Implementation and observatory developments.",
+          "source": "docs/codebooks/law-and-standards.md, enforcement.md, incident-map.md, algorithm-register.md, impact-assessments.md, evaluations.md, standards-implementation.md, accountability.md, governance-implementation.md, observatory-developments.md"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each cell gives the count, a link to the database's list with the same filter, and up to five of the records behind it, newest first. Each record links to its page and its source.",
+        "A cell with no record reads: \"No published record (absence of records is not absence of activity)\"."
+      ],
+      "details": [
+        {
+          "h": "Reproducibility",
+          "text": "Each output is stored with its query version, the configuration it used, the reference month, the SHA-256 content hash of exactly the inputs it read, and the record keys or counts behind every number. A refresh whose inputs hash to a stored result reuses it; the same inputs always give the same output.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.5; api/src/modules/analysis/engine.ts"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The tool adds no check of its own to the records. It relies on each database's publication rule.",
+        "What is checked here is the arithmetic: each count must equal the database's own list for the same filter.",
+        "Every change to this method is dated in the changelog."
+      ],
+      "shared": [
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Approval of the method",
+          "text": "The admin page \"Analysis engine\" lists every part of the method with its version and content hash; a Super Administrator approves a part with a note.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §7"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Each row has one written rule. The rules are listed below, word for word from the generated method.",
+        "Counts are whole numbers. Nothing is rounded, weighted or added across rows."
+      ],
+      "details": [
+        {
+          "h": "The rows and their rules (comparison@5; every row is version 1)",
+          "table": {
+            "head": [
+              "Group",
+              "Row",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Laws, strategies and policies",
+                "AI laws and regulations that apply",
+                "Law & Standards records of kind \"legal\" of the jurisdiction with a status of the explorer's \"in force\" group (in_force, partially_applicable, fully_applicable, amended)."
+              ],
+              [
+                "Laws, strategies and policies",
+                "Adopted, not yet applying",
+                "Law & Standards records of kind \"legal\" of the jurisdiction with status adopted or published."
+              ],
+              [
+                "Laws, strategies and policies",
+                "In the pipeline (announced, drafts, bills)",
+                "Law & Standards records of kind \"legal\" of the jurisdiction with a status of the explorer's \"draft\" group (announced, under_consultation, drafted, introduced, under_review)."
+              ],
+              [
+                "Laws, strategies and policies",
+                "EU laws and regulations that apply (via the EU)",
+                "For an EU member state only: the EU's own records counted in \"AI laws and regulations that apply\". Shown apart and never added to the member state's own count."
+              ],
+              [
+                "Laws, strategies and policies",
+                "National AI strategy adopted",
+                "Law & Standards records of kind \"policy\", type national AI strategy, status adopted."
+              ],
+              [
+                "Laws, strategies and policies",
+                "Strategies and policies (all)",
+                "Law & Standards records of kind \"policy\" of the jurisdiction, any type and status (strategies, action plans, guidelines, policy statements)."
+              ],
+              [
+                "Institutions",
+                "Institutions with an AI mandate",
+                "Published Law & Standards institutions (regulators, AI offices, ministries, committees …) of the country."
+              ],
+              [
+                "Enforcement and cases",
+                "Enforcement and litigation actions",
+                "Published Enforcement & Litigation records; jurisdiction: the record's country or one of its other countries."
+              ],
+              [
+                "Enforcement and cases",
+                "Decisions and settlements",
+                "Of those, records whose procedural status records a decision or settlement (final_decision, settled, under_appeal, overturned). The latest is shown by its decision date."
+              ],
+              [
+                "Enforcement and cases",
+                "Documented AI incidents",
+                "Published AI Incident Map cases; jurisdiction: the case's country or one of its other countries."
+              ],
+              [
+                "Enforcement and cases",
+                "Incidents with a court or regulator outcome",
+                "Of those, cases whose legal status records an outcome by a court or regulator (final_court_ruling, regulator_decision, court_ruling_under_appeal, regulator_decision_under_appeal, claim_rejected_or_no_violation_found, decision_annulled)."
+              ],
+              [
+                "Public-sector algorithms",
+                "Algorithms in official public registers",
+                "Global Algorithm Register entries of kind \"official register\" (published by a government's own register), not withdrawn; jurisdiction of the source register."
+              ],
+              [
+                "Public-sector algorithms",
+                "Public-sector algorithms recorded (all sources)",
+                "All Global Algorithm Register entries of the jurisdiction (official registers, disclosures, inventories …), not withdrawn."
+              ],
+              [
+                "Assessments, evaluations and standards",
+                "Published impact assessments",
+                "Published AI Impact Assessments records; jurisdiction: the record's country or one of its other countries."
+              ],
+              [
+                "Assessments, evaluations and standards",
+                "Published evaluations and audits",
+                "Published AI System Evaluation & Audit records; jurisdiction: the record's country or one of its other countries."
+              ],
+              [
+                "Assessments, evaluations and standards",
+                "Standards implementation records",
+                "Published Standards Implementation records (adoptions, certifications, recognitions); jurisdiction: the record's country or one of its other countries."
+              ],
+              [
+                "Assessments, evaluations and standards",
+                "Accountability and remedy mechanisms",
+                "Published AI Accountability & Remedy records; jurisdiction: the record's country or one of its other countries."
+              ],
+              [
+                "Governance indicators",
+                "Governance indicator values confirmed",
+                "Governance Implementation observations with a value that are confirmed — by a named reviewer, or by the owner's decision for the initial collection — for approved indicators (the latest period of each indicator is shown)."
+              ],
+              [
+                "From the observatories",
+                "Export-control and chip-policy records",
+                "Law & Standards records of the jurisdiction whose title or summary matches the AI Geopolitics observatory's written keyword rules for \"AI export controls\" or \"semiconductor and compute policy\" (taxonomy version 1). The words that matched are shown."
+              ],
+              [
+                "From the observatories",
+                "Observatory developments",
+                "Dated developments the observatories follow (strategies, frameworks, investments, compute announcements, evaluations …), published, of the jurisdiction (country or other countries), with the source that reports them."
+              ],
+              [
+                "From the observatories",
+                "Research publications (first affiliation in the jurisdiction)",
+                "Published Research Publications records; jurisdiction: the country of the first stated affiliation (the record's country) or one of its other countries. A count of what the written topic queries found — not a measure of a country's research. Shown only when the database has published records."
+              ]
+            ]
+          },
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.1; api/src/modules/analysis/definitions.ts"
+        },
+        {
+          "h": "\"By a person\" in two of these rules",
+          "text": "The rules count every confirmed or published item. \"Confirmed\" and \"published\" are states with a recorded approval: they include the first collections confirmed by the owner's decision and first-release items approved after the independent AI check, not only items a person reviewed one by one. The generated rules now say so.",
+          "source": "api/src/modules/analysis/definitions.ts; api/src/modules/analysis/inputs.ts"
+        },
+        {
+          "h": "EU instruments",
+          "text": "For an EU member state, the EU's own records are shown in a separate row, \"applies via the EU\". They are never added to the member state's own count.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        },
+        {
+          "h": "Subnational law",
+          "text": "A state, province or city law counts under its country; the count says how many are national and how many subnational.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6 (comparison@5)"
+        },
+        {
+          "h": "Download",
+          "text": "The comparison can be downloaded as CSV.",
+          "source": "api/src/routes/analysis.ts (/comparison.csv)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The analysis outputs are refreshed in the monthly cycle. A refresh recomputes only what changed.",
+        "The reference month of a refresh is the current month (UTC)."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Refresh",
+          "text": "Workflow \"analysis-refresh\": monthly, no AI. Reference month = the current month in UTC unless another is given.",
+          "source": "api/src/jobs/analysis-refresh.ts; api/src/modules/automation/targets.ts"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "These are counts of records aipolicy holds. They are not measures of how often something happens.",
+        "A change can be a change in coverage, not in reality. Collection of the databases started in 2025–2026 and reaches back unevenly.",
+        "Absence of records is not absence of activity.",
+        "A jurisdiction with more records has more published and collected records. It does not necessarily do more.",
+        "Record counts of different rows are not comparable with each other."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "aipolicy's analysis methodology (its header and section 6).",
+          "source": "docs/ANALYSIS-METHODOLOGY.md (header and §6)"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "The rules of this tool carry a version: comparison@5. A change of a rule is a new version.",
+        "The full technical method is published by the API and is generated from the code, so it cannot drift from what the tool does.",
+        "Every change to it is dated in the changelog."
+      ],
+      "shared": [
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Where the technical method lives",
+          "text": "GET /v1/analysis/methodology (aipolicy's analysis methodology); public data: /v1/analysis/comparison, /v1/analysis/comparison.csv, /v1/analysis/jurisdictions.",
+          "source": "api/src/routes/analysis.ts; docs/ANALYSIS-METHODOLOGY.md"
+        },
+        {
+          "h": "Citing a figure",
+          "text": "Cite the database the figure comes from, with the date of the data, and name the tool and its version. Each number links to the database list it equals.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        }
+      ]
+    }
+  ]
+}

@@ -11,11 +11,12 @@ const path = Astro.url.pathname;
 const under = (...roots: string[]) => roots.some((r) => path === r || path === r.replace(/\/$/, '') || path.startsWith(r));
 // Five-arm tabs (WP3.4, proposal for the owner; content/app.json): Databases (the ten databases, datasets only: the
 // AI Bias and Intelligence Hub group pages and every database page), AI News (news, the newsletter, News & Publications),
-// Research (Ask aipolicy, the Research Lab and studies, the library), More (Observatories, Analysis and the rest).
+// Research & Analysis (Ask aipolicy at /ask/, the Research Lab and studies, the library, the analysis tools under
+// /research/; owner, 1 Dec 2026), More (Observatories and the rest).
 const tabOf = path === '/' ? 'home'
   : under('/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/enforcement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/', '/intelligence-hub/law-and-standards/', '/intelligence-hub/algorithm-register/') || path === '/intelligence-hub/' ? 'databases'
   : under('/app/news/', '/news/', '/newsletter/', '/newsroom/', '/publications/') ? 'news'
-  : under('/research/', '/research-assistant/', '/app/experiments/', '/experiments/') ? 'research'
+  : under('/research/', '/research-assistant/', '/app/experiments/', '/experiments/', '/ask/') ? 'research'
   : 'more';
 const current = (id: string, _href: string) => id === tabOf;
 void active;

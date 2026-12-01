@@ -8,6 +8,7 @@
 //   side     how to cite, provenance (source, owner, licence, dates), possible duplicates.
 // Nothing on this page is written by us except the four classification codes, and those are marked as ours.
 import { useEffect, useState } from 'preact/hooks';
+import { RecordSheet } from '../../ds/record/RecordSheet.jsx';   // the entry as an annotated sheet (design pass, part 2); "Plain page" shows this layout as it was
 import { setDescription } from '../lib.js';
 import '../../../styles/hub-records.css';
 // M2.10 provenance labels (approved by the owner on 24 Nov 2026, A5.1); used only when the API returns coding_provenance.
@@ -74,9 +75,16 @@ export default function SystemPage() {
   const citation = () => fill(P.citeText, { name, body: r.public_body, country: cName, id: r.id, date: dataDate, source: srcName ?? '', url: pageUrl() });
   const sinceBits = [r.start_date && fill(P.since, { date: sourceDate(r.start_date) }), r.end_date && fill(P.ended, { date: sourceDate(r.end_date) })].filter(Boolean);
 
+  // The annotated sheet (design pass, part 2): the notes are built from what this page already shows. An entry is shown
+  // as its source declares it; it carries no quotation, so no quote note is made.
+  const sheet = { sources: entryUrl ? [{ url: entryUrl, publisher: srcName ?? hostOf(entryUrl), type_label: kindLabel(meta, r.kind), official: r.kind === 'official_register', last_checked: r.retrieved_at }] : [],
+    date: r.retrieved_at ? { label: P.prov.retrieved, value: r.retrieved_at } : null,
+    changes: history.filter((h) => h.snapshot).map((h) => ({ date: h.snapshot, title: P.change[h.change] ?? undefined, kind: h.change })) };
   return (
+    <RecordSheet dataset="algorithm-register" id={r.id} title={name} {...sheet} lastChecked={r.retrieved_at}
+      cite={citation()} page={systemHref(r.id)} api={`/v1/algorithms/systems/${encodeURIComponent(r.id)}`} corrections="algorithm-register">
     <article class="rp ar-sys" aria-label={`${P.articleLabel}: ${name}`} data-id={r.id} data-kind={r.kind} data-status={status} data-language={r.language ?? ''}>
-      <p class="rp-printtitle" aria-hidden="true">{name}</p>
+      <p class="rp-printtitle" aria-hidden="true" data-record-field="title">{name}</p>
 
       <section class={`rp-top rp-top--${withdrawn ? 'ended' : TONE[status] ?? 'adopted'}`} aria-label={P.statusLabel}>
         <div class="rp-top__status" data-status-line>
@@ -90,7 +98,7 @@ export default function SystemPage() {
           </ul>
           {r.name_en && r.name_en !== name && <p class="rp-orig" data-name-en><span>{P.nameEn}: </span><span lang="en">{r.name_en}</span></p>}
         </div>
-        <div class="rp-top__src" data-official>
+        <div class="rp-top__src" data-official data-anchor={entryUrl ? 'source' : undefined}>
           {entryUrl ? <>
             <a class="rp-official" data-official-link href={entryUrl} target="_blank" rel="noopener noreferrer"><span>{P.official}</span><ExtIcon /><span class="visually-hidden"> {C.opensNew}</span></a>
             <p class="rp-host">{hostOf(entryUrl)}</p>
@@ -174,7 +182,7 @@ export default function SystemPage() {
               <div><dt>{P.prov.owner}</dt><dd>{src.owner ?? <Blank />}</dd></div>
               <div><dt>{P.prov.licence}</dt><dd>{src.licence ? <Linked text={src.licence} /> : <Blank />}</dd></div>
               <div><dt>{P.prov.entry}</dt><dd>{entryUrl ? <Ext href={entryUrl}>{hostOf(entryUrl)}</Ext> : <Blank />}{r.source_record_id && <span class="ar-prov__a">{P.prov.sourceId}: <code>{r.source_record_id}</code></span>}</dd></div>
-              <div><dt>{P.prov.retrieved}</dt><dd>{r.retrieved_at ? <time datetime={r.retrieved_at}>{longDate(r.retrieved_at)}</time> : <Blank />}</dd></div>
+              <div data-anchor="date"><dt>{P.prov.retrieved}</dt><dd>{r.retrieved_at ? <time datetime={r.retrieved_at}>{longDate(r.retrieved_at)}</time> : <Blank />}</dd></div>
               <div><dt>{P.prov.sourceUpdated}</dt><dd>{r.source_updated ? sourceDate(r.source_updated) : <Blank />}</dd></div>
               {r.first_seen && <div><dt>{P.prov.firstSeen}</dt><dd>{longDate(r.first_seen)}</dd></div>}
               {r.last_seen && <div><dt>{P.prov.lastSeen}</dt><dd>{longDate(r.last_seen)}</dd></div>}
@@ -188,7 +196,7 @@ export default function SystemPage() {
             <ul class="rp-links">{dups.map((x) => <li><a href={systemHref(x.id)}>{x.name ?? x.id}</a>{(x.source_name || x.kind) && <span class="rp-links__m"> · {x.source_name ?? kindLabel(meta, x.kind)}</span>}</li>)}</ul>
           </section>}
 
-          <section class="hd-panel rp-citebox" aria-labelledby="ar-cite">
+          <section class="hd-panel rp-citebox" aria-labelledby="ar-cite" data-rs-plain>
             <h2 class="hd-h" id="ar-cite">{P.citeTitle}</h2>
             <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.citeNote}</p>
@@ -209,5 +217,6 @@ export default function SystemPage() {
         </div>
       </div>
     </article>
+    </RecordSheet>
   );
 }

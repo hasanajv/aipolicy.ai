@@ -124,7 +124,7 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
     if (can('datasets') && can('hub')) add({ key: 'db:law-and-standards', group: 'Intelligence Hub', label: 'Law & Standards: proposals to verify', n: seed('law-and-standards').items.length, link: '#/db/law-and-standards/approvals' });
     if (can('datasets') && can('incidents')) add({ key: 'db:incident-map', group: 'AI Bias', label: 'Incident Map: new candidates and cases in review', n: 2, link: '#/db/incident-map/approvals' });
     if (can('reports')) { add({ key: 'registry:new', group: 'AI Bias', label: 'Bias Registry: new reports to look at', n: 3, link: '#/db/bias-registry/incoming', urgent: true }); add({ key: 'registry:messages', group: 'AI Bias', label: 'Bias Registry: unread messages from reporters', n: 1, link: '#/db/bias-registry/messages', urgent: true }); }
-    if (can('news')) add({ key: 'news', group: 'News & Newsletter', label: 'AI Policy News: articles waiting for an editor', n: 2, link: '#/aipolicy-news/articles' });
+    if (can('news')) add({ key: 'news', group: 'News & Newsletter', label: 'aipolicy News: articles waiting for an editor', n: 2, link: '#/aipolicy-news/articles' });
     if (can('automation') && owner) add({ key: 'monthly', group: 'Updates', label: 'Update #2: databases waiting for your decision', n: 7, link: '#/monthly-update/2', urgent: true });
     // aipolicy Monthly: drafted by itself, published by the owner (25 Nov 2026). The sample draft waits for "read, edit and publish".
     const draft = can('newsletter') ? draftReady() : null;
@@ -137,7 +137,7 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
       monthly: can('automation') ? { open: ownRun && !ownRun.finished_at ? { id: ownRun.id, status: 'running', datasets: [ownRun.dataset], done: ownRun.done, total: ownRun.total, link: '#/monthly-update' } : null, last: { id: 2, status: 'partial', finished_at: ago(5), datasets: null, link: '#/monthly-update/2' }, decisions: [], next_due: null } : null,
       newsletter: can('newsletter') ? { draft, waiting_for_approvals: [] } : null,
       changed: [...(can('observatories') ? [{ label: 'Enforcement & Litigation: published', n: 4, link: '#/db/enforcement' }, { label: 'Impact Assessments: published', n: 2, link: '#/db/impact-assessments' }] : []),
-        ...(can('news') ? [{ label: 'AI Policy News: articles published', n: 9, link: '#/aipolicy-news/articles' }] : []), ...(can('reports') ? [{ label: 'Bias Registry: reports received', n: 5, link: '#/db/bias-registry/incoming' }] : [])],
+        ...(can('news') ? [{ label: 'aipolicy News: articles published', n: 9, link: '#/aipolicy-news/articles' }] : []), ...(can('reports') ? [{ label: 'Bias Registry: reports received', n: 5, link: '#/db/bias-registry/incoming' }] : [])],
       activity: can('activity') ? [{ actor_name: 'Valon Hasanaj', action: 'approved items in the Approvals list (demo)', target: 'enforcement', at: ago(2) }, { actor_name: 'Demo editor', action: 'published an article (demo)', target: null, at: ago(6) }] : [],
       scheduled });
   }
@@ -154,7 +154,7 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
       F('Intelligence Hub', 'Impact Assessments', '/impact-assessments/, /v1/impact-assessments', [['#/db/impact-assessments', 'Intelligence Hub → Impact Assessments', 'observatories']], 9, 'records published'),
       F('Intelligence Hub', 'Standards Implementation', '/standards-implementation/', [['#/db/standards-implementation', 'Intelligence Hub → Standards Implementation', 'observatories']], 2, 'records published'),
       F('Intelligence Hub', 'Governance Implementation', '/governance-implementation/', [['#/db/governance-implementation', 'Intelligence Hub → Governance Implementation', 'observatories']], 6, 'values public'),
-      F('News & Newsletter', 'AI Policy News', '/news/…, /v1/news', [['#/aipolicy-news/dashboard', 'News & Newsletter → AI Policy News', 'news']], 42, 'articles published'),
+      F('News & Newsletter', 'aipolicy News', '/news/…, /v1/news', [['#/aipolicy-news/dashboard', 'News & Newsletter → aipolicy News', 'news']], 42, 'articles published'),
       F('News & Newsletter', 'aipolicy Monthly (sign-up, preferences, archive)', '/newsletter/…, /v1/subscriptions, /v1/newsletter', [['#/newsletter/dashboard', 'News & Newsletter → aipolicy Monthly', 'newsletter']], 41, 'confirmed subscribers'),
       F('Research', 'Research Lab studies', '/experiments/, /v1/experiments', [['#/experiments', 'Research → Research Lab studies', 'experiments']], 1, 'studies live'),
       F('Research', 'Research library', '/research/library/, /v1/research', [['#/research-outputs', 'Research → Drafts & library', 'experiments']], 4, 'outputs in the library'),

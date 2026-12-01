@@ -29,6 +29,7 @@ import type { Db } from '../db.js';
 import type { Fetcher } from '../news/ingest.js';
 import { monthlySettings, periodOf, openTrigger, type MonthlySettings } from '../intel/monthly.js';
 import { withJobLock } from '../job-lock.js';
+import { scrubContactText, CONTACT_REMOVED } from '../core/contact-scrub.js';
 import { DIFF_FIELDS, kindOf } from './constants.js';
 import { validateEntry, dedupeWithinSource, stableId, norm, type RegisterRow, type Problem } from './merge.js';
 import { insertSystems, updateSystems, refreshDuplicateFlags } from './store.js';
@@ -72,6 +73,7 @@ export interface RefreshResult {
 
 const nowOf = (d: RefreshDeps) => (d.now ?? (() => new Date()))();
 const nul = (v: unknown) => (v === undefined || v === '' ? null : (v as string | null));
+const shown = (v: unknown) => { const x = nul(v); return typeof x === 'string' ? scrubContactText(x).replace(/\[personal address removed\]/g, CONTACT_REMOVED) : x; };
 const short = (v: string | null) => (v == null ? null : v.length > 2000 ? `${v.slice(0, 2000)} […]` : v);
 
 const sameEntryKey = (r: { public_body?: string | null; name_original?: string | null }) => `${norm(r.public_body)}\u001f${norm(r.name_original)}`;
@@ -125,7 +127,9 @@ export function diffSource(sourceId: string, incoming: Record<string, unknown>[]
     if (!old.withdrawn_at) matched++;
     for (const f of byKey.get(e.source_record_id)!.keep) (row as any)[f] = old[f] ?? null;
     const fields: FieldDiff[] = [];
-    for (const f of DIFF_FIELDS) if (nul(old[f]) !== nul((row as any)[f])) fields.push({ field: f, from: short(nul(old[f])), to: short(nul((row as any)[f])) });
+    // A stored text compared as it is shown (contact data scrubbed, core/contact-scrub.ts): the one-time scrub of addresses
+    // in rows stored before 1 Dec 2026 is not a change of the entry (the public answer already shows "[contact removed]").
+    for (const f of DIFF_FIELDS) if (shown(old[f]) !== shown((row as any)[f])) fields.push({ field: f, from: short(nul(old[f])), to: short(nul((row as any)[f])) });
     if (old.withdrawn_at) { fields.push({ field: 'withdrawn_at', from: new Date(old.withdrawn_at).toISOString().slice(0, 10), to: null }); restored.push(id); }
     if (fields.length) { updates.push(row); changes.push({ system_id: id, change: 'changed', fields, name: e.name_original! }); }
     else if (old.source_record_id !== e.source_record_id) updates.push(row);   // only the source's own id moved: stored, but not a change of the entry

@@ -1,0 +1,194 @@
+{
+  "profile": "data-package",
+  "name": "bias-registry",
+  "title": "aipolicy Bias Registry",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../bias-registry.md",
+  "intake_open": false,
+  "aggregate_only": true,
+  "instrument_dictionary": "api/docs/RESEARCH-DATA.md",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's published aggregate statistics of the Bias Registry (counts and shares, never a single report) are available under CC BY 4.0 — reuse with credit to aipolicy. Individual reports are never published, under any licence."
+    }
+  ],
+  "resources": [
+    {
+      "name": "counts",
+      "title": "Reports by answer",
+      "schema": {
+        "fields": [
+          {
+            "name": "breakdown",
+            "title": "Breakdown",
+            "type": "string",
+            "description": "The question the reports are counted by, or region.",
+            "constraints": {
+              "enum": [
+                "sector",
+                "decision_outcome",
+                "bias_basis",
+                "harm_types",
+                "system_type",
+                "severity",
+                "region"
+              ]
+            },
+            "x-aipolicy": {
+              "values": [
+                {
+                  "code": "sector",
+                  "label": "Which sector did this happen in?",
+                  "definition": null
+                },
+                {
+                  "code": "decision_outcome",
+                  "label": "What happened as a result?",
+                  "definition": null
+                },
+                {
+                  "code": "bias_basis",
+                  "label": "What do you think this was about?",
+                  "definition": null
+                },
+                {
+                  "code": "harm_types",
+                  "label": "What kind of harm was it?",
+                  "definition": null
+                },
+                {
+                  "code": "system_type",
+                  "label": "What did the system do, as far as you can tell?",
+                  "definition": null
+                },
+                {
+                  "code": "severity",
+                  "label": "How severe was the impact on you?",
+                  "definition": null
+                },
+                {
+                  "code": "region",
+                  "label": "Region",
+                  "definition": null
+                }
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "title": "Answer code",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "label",
+            "title": "Answer",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "reports",
+            "title": "Reports",
+            "type": "integer",
+            "description": "Reports that qualify for the public statistics with this answer. Empty where fewer than 10."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "title": "Reports by month",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "title": "Month",
+            "type": "string",
+            "description": "Month of submission (YYYY-MM), the last twelve months.",
+            "format": "year-month"
+          },
+          {
+            "name": "reports",
+            "title": "Reports",
+            "type": "integer",
+            "description": "Reports that qualify for the public statistics submitted in the month. Empty where fewer than 10."
+          }
+        ]
+      }
+    },
+    {
+      "name": "rights",
+      "title": "Rights questions: shares of answers",
+      "schema": {
+        "fields": [
+          {
+            "name": "question",
+            "title": "Question",
+            "type": "string",
+            "description": null,
+            "constraints": {
+              "enum": [
+                "disclosure",
+                "explanation",
+                "human_review",
+                "challenge"
+              ]
+            },
+            "x-aipolicy": {
+              "values": [
+                {
+                  "code": "disclosure",
+                  "label": "Were you told that an automated system was used?",
+                  "definition": null
+                },
+                {
+                  "code": "explanation",
+                  "label": "Were you given reasons for the decision?",
+                  "definition": null
+                },
+                {
+                  "code": "human_review",
+                  "label": "Was human review available?",
+                  "definition": null
+                },
+                {
+                  "code": "challenge",
+                  "label": "Did you challenge or appeal the decision?",
+                  "definition": null
+                }
+              ]
+            }
+          },
+          {
+            "name": "answered",
+            "title": "Answers",
+            "type": "integer",
+            "description": "Answers to the question, \"don't know\" left out. Empty where fewer than 10."
+          },
+          {
+            "name": "code",
+            "title": "Answer code",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "label",
+            "title": "Answer",
+            "type": "string",
+            "description": null
+          },
+          {
+            "name": "percent",
+            "title": "Share of answers (%)",
+            "type": "integer",
+            "description": "Rounded to whole per cent. Empty where fewer than 10."
+          }
+        ]
+      }
+    }
+  ]
+}

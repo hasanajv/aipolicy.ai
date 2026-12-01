@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Labelling of AI-generated content: instruments coded, by jurisdiction</title>
+<desc id="d">China: 5 with a duty, 0 partly, 0 not found; Republic of Korea: 2 with a duty, 0 partly, 0 not found; European Union: 1 with a duty, 0 partly, 0 not found; United States (state laws and rules): 1 with a duty, 0 partly, 7 not found; Council of Europe (treaty): 0 with a duty, 1 partly, 0 not found; Taiwan: 0 with a duty, 1 partly, 0 not found; Italy: 0 with a duty, 0 partly, 1 not found; Japan: 0 with a duty, 0 partly, 1 not found</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#cfcfcf"/><rect width="2.5" height="6" fill="#8a8a8a"/></pattern></defs>
+<rect width="720" height="456" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" fill="#191919" font-weight="600" text-anchor="start" >Labelling duties: 5 of 5 Chinese texts, 1 of 8 US state texts</text>
+<text x="24" y="56" font-size="13" fill="#666666" font-weight="400" text-anchor="start" >One mark per instrument coded · the 20 texts in the Matrix, not all law of each jurisdiction</text>
+<circle cx="31" cy="80" r="7" fill="#1b64be"/><text x="44" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Labelling duty found</text>
+<circle cx="221" cy="80" r="7" fill="#84b9f3"/><text x="234" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Partly: binds the State only, no labelling rule</text>
+<circle cx="541" cy="80" r="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="554" y="84" font-size="12" fill="#191919" font-weight="400" text-anchor="start" >Not found in the text</text>
+<text x="24" y="130" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >China</text>
+<circle cx="290" cy="126" r="8" fill="#1b64be"/><circle cx="312" cy="126" r="8" fill="#1b64be"/><circle cx="334" cy="126" r="8" fill="#1b64be"/><circle cx="356" cy="126" r="8" fill="#1b64be"/><circle cx="378" cy="126" r="8" fill="#1b64be"/><text x="408" y="130" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >5 of 5 with a duty</text>
+<line x1="24" y1="143" x2="696" y2="143" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="164" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Republic of Korea</text>
+<circle cx="290" cy="160" r="8" fill="#1b64be"/><circle cx="312" cy="160" r="8" fill="#1b64be"/><text x="342" y="164" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >2 of 2</text>
+<line x1="24" y1="177" x2="696" y2="177" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="198" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >European Union</text>
+<circle cx="290" cy="194" r="8" fill="#1b64be"/><text x="320" y="198" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >1 of 1</text>
+<line x1="24" y1="211" x2="696" y2="211" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="232" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >United States (state laws and rules)</text>
+<circle cx="290" cy="228" r="8" fill="#1b64be"/><circle cx="312" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="334" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="356" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="378" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="400" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="422" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><circle cx="444" cy="228" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="474" y="232" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >1 of 8</text>
+<line x1="24" y1="245" x2="696" y2="245" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="266" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Council of Europe (treaty)</text>
+<circle cx="290" cy="262" r="8" fill="#84b9f3"/><text x="320" y="266" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >partly</text>
+<line x1="24" y1="279" x2="696" y2="279" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="300" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Taiwan</text>
+<circle cx="290" cy="296" r="8" fill="#84b9f3"/><text x="320" y="300" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >partly</text>
+<line x1="24" y1="313" x2="696" y2="313" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="334" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Italy</text>
+<circle cx="290" cy="330" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="320" y="334" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >0 of 1</text>
+<line x1="24" y1="347" x2="696" y2="347" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="368" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Japan</text>
+<circle cx="290" cy="364" r="7" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5"/><text x="320" y="368" font-size="12" fill="#666666" font-weight="400" text-anchor="start" >0 of 1</text>
+<line x1="24" y1="381" x2="696" y2="381" stroke="#e3e3e3" stroke-width="1"/><text x="24" y="410" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >The Matrix codes selected instruments. The eight US texts are state statutes or rules (California, Colorado,</text>
+<text x="24" y="426" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >New York, Texas, Utah); no US federal text is coded.</text>
+<text x="24" y="442" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >Source: aipolicy AI Law Provision Matrix, releases 1 and 2; cells confirmed by the independent check, 1 Dec 2026. DRAFT.</text>
+</svg>

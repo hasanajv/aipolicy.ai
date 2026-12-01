@@ -1,21 +1,33 @@
 {
-  "_status": "DRAFT — not approved. Wording for the News & Publications arm landing page (/publications/; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md. Approved labels reused verbatim where they exist: AI Policy News (news/ui.json name, description, briefing), aipolicy Monthly (weekly/ui.json archiveTitle, tagline, allEditions, archiveEmpty, archiveEmptyNote), the sign-up box (news/ui.json newsletter*), Research library and Research reports (their own pages' titles and ledes). The newsletter e-mail stays free (owner, 30 Nov 2026).",
-  "pageTitle": "AI Policy News and Publications — aipolicy",
-  "description": "Daily AI policy news, aipolicy Monthly with its archive and free e-mail sign-up, and aipolicy's reports and briefs, in one place.",
-  "kicker": "News & Publications",
-  "title": "News, the monthly briefing and reports.",
-  "lede": "What aipolicy publishes to read, in three places: daily AI policy news, aipolicy Monthly, and reports and briefs.",
-  "news": {
-    "title": "Daily AI news",
-    "open": "Open AI Policy News",
-    "latest": "Latest articles"
+  "_status": "DRAFT — not approved. Wording for the Publications front page (/publications/), one of the two front pages of the News & Publications arm (owner request of 1 Dec 2026: the menu opens the news page /news/ again; the switch in the shared masthead leads here). Listed in docs/WORDING-PACK-NEWS-PUBLICATIONS.md (old → new; earlier version in docs/WORDING-PACK-5-ARMS.md). Approved labels reused verbatim where they exist: aipolicy Monthly archive labels (weekly/ui.json edition, allEditions, archiveEmpty, archiveEmptyNote, readOnline), the one sign-up box (content/monthly.json), Research library and Research reports (their own pages' titles and ledes). The newsletter e-mail stays free (owner, 30 Nov 2026).",
+  "pageTitle": "Publications — aipolicy News & Publications",
+  "description": "aipolicy’s reports and briefs, built from the published records. The daily AI policy news is on the news page.",
+  "title": "Publications",
+  "lede": "What aipolicy publishes to read at length: reports and briefs built from the published records.",
+  "latestNews": {
+    "title": "Latest news",
+    "all": "All news"
   },
-  "monthly": {
-    "title": "aipolicy Monthly",
-    "latest": "Latest edition",
-    "free": "Free by e-mail, once a month."
+  "issue": {
+    "kicker": "Latest issue",
+    "mark": "monthly",
+    "contents": "In this issue",
+    "read": "Read this issue",
+    "subscribe": "Subscribe to aipolicy",
+    "free": "Free by e-mail, once a month.",
+    "pdf": "PDF"
+  },
+  "whatChanged": {
+    "title": "What changed this month",
+    "text": "The month’s changes to aipolicy’s records, in one place.",
+    "href": "/what-changed/"
+  },
+  "archive": {
+    "title": "Earlier issues",
+    "label": "Issues of aipolicy monthly by month"
   },
   "reports": {
     "title": "Reports and briefs"
-  }
+  },
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): lede and description no longer name aipolicy monthly while its issues are hidden (content/features.json monthlySignup)."
 }

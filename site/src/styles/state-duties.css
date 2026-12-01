@@ -1,0 +1,110 @@
+/* Duties on the state (/ai-law-provisions/state-duties/*, the strips on the matrix and on record pages). The platform's
+   design language (styles/ds.css: ink on paper, red annotations, the label floor); every class is prefixed `sd-`.
+   Status colours never carry a judgement: done is ink, an absence or a passed deadline is the annotation red's wash, not
+   checked is grey; each chip carries its words, so colour is never the only sign. */
+.sd-page { padding-bottom: 72px; }
+.sd-top { font-size: 14px; color: var(--body); margin: 0 0 28px; }
+.sd-top a { color: var(--ink); }
+.sd-state { font-size: 15px; color: var(--muted); padding: 24px 0; }
+
+/* counts per status */
+.sd-counts { border-top: 1.5px solid var(--ink); padding-top: 12px; margin-bottom: 28px; }
+.sd-counts__list { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
+.sd-count { background: var(--sheet); border: 1px solid var(--grid); padding: 10px 12px; display: grid; gap: 2px; }
+.sd-count b { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.sd-count span { font-size: 13px; color: var(--body); line-height: 1.35; }
+.sd-count--not_assessed { background: var(--paper-2); }
+
+/* tabs and filters */
+.sd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.sd-tabs__n { opacity: .75; margin-left: 4px; }
+.sd-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin: 0 0 18px; }
+.sd-filters label { display: grid; gap: 4px; font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sd-filters select { font: 500 14px Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); padding: 8px 10px; min-width: 170px; max-width: 100%; text-transform: none; letter-spacing: 0; }
+.sd-tabnote { font-size: 14px; color: var(--body); margin: 0 0 12px; }
+.sd-tabnote .ds-mono { color: var(--muted); font-size: var(--ds-label); margin-left: 6px; }
+
+/* the rows of a tab */
+.sd-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.sd-row { display: grid; grid-template-columns: 150px minmax(0, 1.4fr) minmax(0, .7fr) minmax(0, 1.3fr); gap: 14px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.sd-row p { margin: 0; }
+.sd-row .ds-key { display: none; }
+.sd-row__due b { font: 700 15px Sora, sans-serif; color: var(--ink); display: block; }
+.sd-row__comp { display: block; font: 500 var(--ds-label)/1.4 var(--ds-mono); color: var(--muted); }
+.sd-row__law { font-size: 13px; color: var(--muted); }
+.sd-row__law a { color: var(--ink); font-weight: 600; }
+.sd-row__what { font-size: 15px; line-height: 1.45; color: var(--ink); margin-top: 3px !important; }
+.sd-row__who { font-size: 14.5px; color: var(--ink); }
+.sd-row__st { font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.sd-more { margin-top: 14px; }
+@media (max-width: 900px) {
+  .sd-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .sd-row .ds-key { display: block; margin: 0 0 2px; }
+}
+
+/* chips: words first, colour second */
+.sd-chip { display: inline-block; font: 700 var(--ds-label)/1.25 var(--ds-mono); letter-spacing: .04em; padding: 3px 7px; border: 1px solid var(--rule-2); background: #fff; color: var(--ink); vertical-align: 1px; }
+.sd-chip--done, .sd-chip--done_after_deadline { border-color: var(--teal); color: var(--teal); background: var(--teal-wash); }
+.sd-chip--partly, .sd-chip--as_reported_by_commission { border-color: var(--amber); color: var(--amber); background: var(--amber-wash); }
+.sd-chip--no_official_notice_found { border-color: var(--red); color: var(--red); background: var(--red-wash); }
+.sd-chip--not_assessed { color: var(--muted); background: var(--paper-2); }
+.sd-status__m { color: var(--muted); font-size: .92em; }
+.sd-status a { color: var(--ink); }
+
+/* laws and downloads */
+.sd-laws, .sd-dl { margin-top: 40px; border-top: 1.5px solid var(--ink); padding-top: 12px; }
+.sd-laws h2, .sd-dl h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 10px; }
+.sd-laws ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.sd-laws li { background: var(--sheet); border: 1px solid var(--grid); padding: 10px 12px; display: grid; gap: 2px; }
+.sd-laws li a { color: var(--ink); }
+.sd-laws li span { font-size: 13px; color: var(--muted); }
+.sd-dl p { font-size: 14px; line-height: 1.8; margin: 0 0 6px; overflow-wrap: anywhere; }
+
+/* one law */
+.sd-law__h { border-top: 1.5px solid var(--ink); padding-top: 12px; margin-bottom: 24px; }
+.sd-law__h h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.03em; margin: 0 0 6px; }
+.sd-law__sum { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.sd-law__tv, .sd-law__links { font-size: 14px; line-height: 1.55; color: var(--body); margin: 0 0 6px; max-width: 860px; }
+.sd-law__links a { color: var(--ink); }
+.sd-duty { border: 1px solid var(--grid); background: var(--sheet); padding: 18px 20px; margin: 0 0 16px; }
+.sd-duty__h h3 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; margin: 0 0 10px; }
+.sd-duty__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 24px; margin: 0 0 12px; }
+.sd-duty__facts dt { font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sd-duty__facts dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink); }
+.sd-duty__dq { color: var(--body); }
+.sd-duty__words, .sd-ev { border-left: 3px solid var(--red); background: #fff; padding: 10px 14px; margin: 0 0 12px; }
+.sd-duty__art { font: 700 var(--ds-label)/1.3 var(--ds-mono); color: var(--red); margin: 0 0 4px; letter-spacing: .06em; }
+.sd-duty__words blockquote, .sd-ev blockquote { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.sd-ev { border-left-color: var(--teal); margin: 8px 0; }
+.sd-ev__tr, .sd-ev__src, .sd-ev__note { font-size: 13.5px; line-height: 1.5; color: var(--body); margin: 6px 0 0; overflow-wrap: anywhere; }
+.sd-ev__tr .ds-key, .sd-ev__note .ds-key, .sd-duty__note .ds-key { display: block; margin: 0 0 2px; }
+.sd-ev__src a { color: var(--ink); }
+.sd-duty__note { font-size: 14px; line-height: 1.55; color: var(--body); margin: 0 0 12px; }
+.sd-unit { padding: 6px 0; }
+.sd-unit__s { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.sd-places { margin: 6px 0; font-size: 13.5px; }
+.sd-places summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.sd-places ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; color: var(--body); }
+.sd-places__b { color: var(--muted); }
+.sd-corr { margin: 4px 0 0; font-size: 13px; }
+.sd-corr a { color: var(--muted); }
+.sd-group summary, .sd-hist summary { cursor: pointer; font: 700 14px Sora, sans-serif; color: var(--ink); margin: 6px 0; }
+.sd-group__t td { vertical-align: top; }
+.sd-group__t th[scope="row"] { white-space: nowrap; vertical-align: top; }
+.sd-hist { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.sd-hist ol { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--body); }
+.sd-corrnote { margin: 20px 0; }
+.sd-pick { margin-top: 32px; }
+.sd-pick ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; }
+.sd-pick a { display: inline-block; font: 600 13.5px Sora, sans-serif; color: var(--ink); border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 14px; background: #fff; text-decoration: none; }
+.sd-pick a[aria-current="page"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-width: 760px) {
+  .sd-duty { padding: 14px; }
+  .sd-group__t th[scope="row"] { white-space: normal; }
+}
+
+/* the strip on the matrix and on a Law & Standards record page */
+.sd-strip { margin: 24px 0 0; padding: 14px 18px; background: var(--sheet, #FDFBF7); border: 1px solid #DCD6C8; border-left: 4px solid #B23B2E; font-family: 'Sora', sans-serif; max-width: 760px; }
+.sd-strip h2 { margin: 0 0 4px; font: 700 15px 'Sora', sans-serif; color: #161A22; }
+.sd-strip p { margin: 0 0 4px; font-size: 14px; line-height: 1.55; color: #3A3F4B; }
+.sd-strip a { color: #161A22; font-weight: 600; }

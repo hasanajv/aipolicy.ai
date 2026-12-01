@@ -1,0 +1,34 @@
+{
+ "about": "The lead decisions of 1 December 2026 on open matrix questions (LEAD-DECISIONS-2026-12-01.md), as cell changes applied when an integrated release is built (scripts/law-provisions-integrate.mjs). The release files themselves are never edited. Every cell changed here is listed as changed since the independent check: it is not approved on the AI-checked basis unless a re-check confirmed it; on a database that already holds the cell, a person applies the change with \"Correct\" in the admin.",
+ "decided_on": "2026-12-01",
+ "decisions": [
+  {
+   "cell": "cn-anthropomorphic-ai/systemic_risk_threshold",
+   "set": {
+    "value": "partial"
+   },
+   "reason": "Lead decision: when the only threshold in the text is a user-number threshold, the cell is \"partly\" with users filled (the same rule as India and California SB 942). The users field is kept."
+  },
+  {
+   "cell": "us-ca-sb942/penalties",
+   "unset_structured": [
+    "min_amount"
+   ],
+   "reason": "Lead decision: USD 5,000 is a fixed ordinary penalty, not a statutory minimum; penalties.min_amount is recorded only for a statutory minimum (codebook v3.1 note)."
+  }
+ ],
+ "laws": [
+  {
+   "law": "eu-gdpr",
+   "append_source_note": "Amendment status resolved on 1 December 2026 from the EU Publications Office data (CELLAR SPARQL): no act is recorded as amending Regulation (EU) 2016/679 and the only consolidated version is 02016R0679-20160504; queries and results saved in texts/eu-gdpr-amendments-cellar-2026-12-01.txt.",
+   "reason": "Methodology audit A14: the first batch-3 check asked to hold the GDPR until the amendment status was confirmed; the Publications Office records none (control query finds the AI Act's amending Regulation (EU) 2026/1744)."
+  }
+ ],
+ "not_cell_changes": [
+  {
+   "subject": "India IT Rules amendment (in-it-rules-sgi-2026): rule 4(4) applies from 2021-02-25",
+   "where": "the timeline of release 3 (scratchpad/provmatrix-b3/timeline.json → Deadlines Calendar), where the human_oversight and post_market_monitoring entries carry applies_from 2026-02-20 although the provisos date from the 2021 Rules (blind check report, 'Still to fix')",
+   "note": "Not a change of any cell: the cells were re-checked and confirmed as coded (blind check, task A). An earlier build of release-3-v31.json appended a sentence to the two notes; that was a misreading and is withdrawn (1 Dec 2026)."
+  }
+ ]
+}

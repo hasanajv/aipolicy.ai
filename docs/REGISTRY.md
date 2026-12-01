@@ -68,7 +68,7 @@ and team notes; *Mark as duplicate* (closes it as merged and links it to the rep
 
 `GET /v1/registry/stats` (cached for an hour) is the only public view: totals and trends, never a single report.
 
-- Counted: reports whose author agreed to an aggregated summary, except declined, duplicates and reports coded *not credible*.
+- Counted (owner decision of 1 Dec 2026; migration 371, view `registry_public_reports`): only reports a reviewer has coded, whose author agreed to an aggregated summary, except declined and merged reports and reports coded *not credible*. A report a reviewer coded *not verified* ("Unverified") counts; a report nobody has coded yet does not, and neither does a duplicate row without a reviewer's coding.
 - Nothing is published until `REGISTRY_PUBLIC_MIN` (default 50) reports qualify. Until then the Registry page keeps its labelled sample shapes and the app shows nothing.
 - Any count below `REGISTRY_CELL_MIN` (default 10) is hidden; shares are shown only when enough people answered.
 - Only coded answers are used. Free text is never read for public figures.

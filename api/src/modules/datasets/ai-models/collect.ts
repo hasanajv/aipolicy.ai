@@ -20,8 +20,10 @@ import { PermanentJobError } from '../../jobs/queue.js';
 import { collectable } from '../../sources/vocab.js';
 import { createRecord } from '../../observatory/store.js';
 import { newEntityId } from '../../entities/vocab.js';
+import { cleanTitle, listingTitle } from '../../observatory/listing-title.js';
 import { AI_MODELS } from './definition.js';
-import { DEVELOPER_ORGS, MODEL_SOURCES, NOT_A_RELEASE, type DeveloperOrg } from './sources.js';
+import { DEVELOPER_ORGS, MODEL_SOURCES, NOT_A_RELEASE, significantRepository, releaseKey, MODEL_FAMILY, type DeveloperOrg } from './sources.js';
+import { DISCLOSURE_CHECKLIST } from './disclosure.js';
 
 export const COLLECTOR = (sourceId: string) => ({ name: `ai-models collection (${sourceId})`, kind: 'system' as const });
 
@@ -37,7 +39,9 @@ export const WINDOW_DAYS = 45;
 const inWindow = (d: string | null | undefined, now: Date) => { const t = d ? new Date(d).getTime() : NaN; return !Number.isNaN(t) && t >= now.getTime() - WINDOW_DAYS * 864e5; };
 /** A newsroom title that may announce a model (written rule; a person decides). */
 export const ANNOUNCEMENT = /\b(introducing|announcing|meet|launch(es|ing)?|releas(e|es|ing)|now available|open[- ]weights?|model card|system card)\b/i;
-const MODELISH = /\b(model|models|LLM|weights|system card|model card|GPT|Claude|Gemini|Gemma|Llama|Mistral|Qwen|DeepSeek|Grok|Command|Phi|Granite|Nemotron|Pharia)\b/i;
+/** Significant-release rule for newsrooms (v2, 1 Dec 2026): the title must also name a model family of the written list
+ *  MODEL_FAMILY (sources.ts) — a generic "model" no longer qualifies ("Introducing Confidential Computing on … Model Vault"). */
+const MODELISH = MODEL_FAMILY;
 
 export const hfConnector: Connector = {
   id: 'huggingface-developer-models', label: 'Hugging Face Hub: models of official developer organisations', family: 'api', methods: ['api_json'], rowGuard: false,
@@ -51,9 +55,13 @@ export const hfConnector: Connector = {
       if (!res.ok) { notes.push(`${o.org}: HTTP ${res.status}`); if (res.status >= 500 || res.status === 429) throw Object.assign(new Error(`HTTP ${res.status} from ${url}`), { status: res.status, errorClass: 'http_5xx' }); continue; }
       documents.push({ url, retrieval: res, role: 'response' });
       let n = 0;
+      const releases = new Set<string>();
       for (const m of JSON.parse(res.body.toString('utf8')) as any[]) {
         const id = String(m?.id ?? '');
-        if (!id.startsWith(`${o.org}/`) || m.private || NOT_A_RELEASE.test(id) || (m.tags ?? []).some((t: string) => /^base_model:(quantized|adapter):/.test(t))) continue;
+        if (!id.startsWith(`${o.org}/`) || m.private || NOT_A_RELEASE.test(id) || (m.tags ?? []).some((t: string) => /^base_model:(quantized|adapter|finetune|merge):/.test(t))) continue;
+        if (!significantRepository(o, id)) continue;   // significant-release rule v2 (sources.ts)
+        if (releases.has(releaseKey(id))) continue;     // one candidate per release, not per size variant
+        releases.add(releaseKey(id));
         if (n >= per) break;
         n++;
         const licence = ((m.tags ?? []) as string[]).find((t) => t.startsWith('license:'))?.slice(8) ?? null;
@@ -84,22 +92,28 @@ export type ModelStats = { source_id: string; ok: boolean; error: string | null;
 
 export async function candidatesFromItems(db: Db, sourceId: string, items: CollectedItem[], stats: ModelStats, newsroom: { developer: string | null; name: string; country: string | null } | null, now = new Date()) {
   const by = COLLECTOR(sourceId).name;
-  for (const it of items) {
-    if (!it.url || !it.title) continue;
+  for (const raw of items) {
+    if (!raw.url || !raw.title) continue;
+    // A listing that prints the post's date in the link text: that date, and the title without it (listing-title.ts).
+    const lt = sourceId === 'int-huggingface-hub-models' ? null : listingTitle(raw.title);
+    const fetched = raw.title.replace(/\s+/g, ' ').trim();   // the link text as fetched: kept word for word as the source's quote
+    const it = { ...raw, title: cleanTitle(lt?.date ? lt.title : raw.title), ...(lt?.date ? { published: lt.date } : {}) } as typeof raw & { url: string; title: string };
     if (!inWindow(it.published, now)) { stats.outside_window = (stats.outside_window ?? 0) + 1; continue; }
     if (sourceId === 'int-huggingface-hub-models') {
       const f = it.fields as any;
       const o = DEVELOPER_ORGS.find((x) => x.org === f.org);
       if (!o) continue;
       stats.matched++;
+      // A release already held (another size variant collected in an earlier month) is not proposed again.
+      if ((await db.query(`SELECT 1 FROM aim_models WHERE developer_name = $1 AND selection_basis LIKE $2 LIMIT 1`, [o.developer, `%release ${releaseKey(f.repo)};%`])).rows.length) { stats.existing++; continue; }
       const dev = await developerEntity(db, o, by);
       const mods = HF_TASKS[f.pipeline_tag ?? ''] ?? [];
       const res = await createRecord(db, AI_MODELS, {
         key: `collected:${it.key}`, origin: `collector:${sourceId}`, origin_ref: it.url,
         fields: { title: `${it.title} (${o.developer})`, country: o.country, model_name: it.title, developer_name: o.developer, developer_entity_id: dev,
           modalities: mods, modalities_source_url: mods.length ? it.url : null, weights_access: 'open_weights', weights_source_url: it.url, licence_stated: f.licence,
-          model_card_url: it.url, selection_basis: `Hugging Face organisation ${o.org} (official account in the written list); task ${f.pipeline_tag ?? 'not stated'}`,
-          review_note: `Repository ${f.repo} of ${o.developer}'s official Hugging Face organisation, created ${String(f.created_at ?? '').slice(0, 10) || 'on a date not given'}${f.gated ? ' (access gated: the licence must be accepted)' : ''}. Check that it is a model release (not a copy or a variant you do not track), set the announcement date from the model card or the developer's announcement, and record stated capabilities and benchmark results only with their quotation.` },
+          model_card_url: it.url, selection_basis: `Hugging Face organisation ${o.org} (official account in the written list); release ${releaseKey(f.repo)}; task ${f.pipeline_tag ?? 'not stated'}`,
+          review_note: `Repository ${f.repo} of ${o.developer}'s official Hugging Face organisation, created ${String(f.created_at ?? '').slice(0, 10) || 'on a date not given'}${f.gated ? ' (access gated: the licence must be accepted)' : ''}. Check that it is a model release (not a copy or a variant you do not track), set the announcement date from the model card or the developer's announcement, and record stated capabilities and benchmark results only with their quotation. ${DISCLOSURE_CHECKLIST}` },
         seedMatch: { developer_entity_id: 'created' },
         sources: [{ url: it.url, title: `${f.repo} (Hugging Face)`, publisher: o.developer, source_type: 'model_repository', role: 'establishes_status', date: String(f.created_at ?? '').slice(0, 10) || null, source_id: sourceId, origin: `collector:${sourceId}` }],
       }, COLLECTOR(sourceId));
@@ -116,8 +130,8 @@ export async function candidatesFromItems(db: Db, sourceId: string, items: Colle
       key: `collected:${it.url}`, origin: `collector:${sourceId}`, origin_ref: it.url,
       fields: { title, country: newsroom?.country && /^[A-Z]{2}$/.test(newsroom.country) ? newsroom.country : null, model_name: null, developer_name: newsroom?.developer ?? null,
         selection_basis: `newsroom title matched the written announcement rule`,
-        review_note: `Post "${it.title.slice(0, 200)}" of ${newsroom?.name ?? sourceId} (${it.published?.slice(0, 10) ?? 'date not given'}). Decide whether it announces a model — reject it otherwise — then fill in the model from the post and the model card.` },
-      sources: [{ url: it.url, title: it.title, publisher: newsroom?.developer ?? newsroom?.name ?? null, source_type: 'developer_announcement', role: 'establishes_status', date: it.published?.slice(0, 10) ?? null, source_id: sourceId, origin: `collector:${sourceId}` }],
+        review_note: `Post "${it.title.slice(0, 200)}" of ${newsroom?.name ?? sourceId} (${it.published?.slice(0, 10) ?? 'date not given'}). Decide whether it announces a model — reject it otherwise — then fill in the model from the post and the model card. ${DISCLOSURE_CHECKLIST}` },
+      sources: [{ url: it.url, title: it.title, publisher: newsroom?.developer ?? newsroom?.name ?? null, source_type: 'developer_announcement', role: 'establishes_status', date: it.published?.slice(0, 10) ?? null, source_id: sourceId, origin: `collector:${sourceId}`, quote: fetched.slice(0, 1200), supports: 'the listing text as fetched' }],
     }, COLLECTOR(sourceId)); }
     catch (e) { stats.refused = (stats.refused ?? 0) + 1; stats.notes.push(`refused ${it.url}: ${(e as Error).message.slice(0, 160)}`); continue; }
     if (res.created) stats.created++; else stats.existing++;

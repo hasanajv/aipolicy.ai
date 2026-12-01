@@ -1,0 +1,258 @@
+{
+ "blind": true,
+ "coder": "Claude Fable 5.2 (AI model), independent blind coding from the official text alone; wave-a files not opened before this file was written",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "law": {
+  "key": "us-ca-sb1047",
+  "text_version": "Senate Bill 1047 (2023-2024), enrolled 3 September 2024; vetoed 29 September 2024, never law",
+  "text_style": "us-ca-code",
+  "texts": [
+   "ca-sb1047-enr.txt"
+  ]
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22602(b)",
+   "quote": "“Artificial intelligence” means an engineered or machine-based system that varies in its level of autonomy and that can, for explicit or implicit objectives, infer from the input it receives how to generate outputs that can influence physical or virtual environments.",
+   "note": "Also defines \"covered model\" (§ 22602(e)).",
+   "structured": {
+    "term": "artificial intelligence"
+   }
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "absent",
+   "note": "No statement of where, or to whom by place, the chapter applies. \"Developer\" and \"covered model\" are defined without a place; § 22609 only says the chapter does not apply to the extent preempted by federal law. Extraterritorial reach: not stated."
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(j)",
+   "quote": "This section shall not apply to products or services to the extent that the requirements would strictly conflict with the terms of a contract with a federal government entity and a developer of a covered model.",
+   "note": "A narrow carve-out for federal government contracts, not an exclusion of military, defence or national security uses as such."
+  },
+  {
+   "provision": "exempt_research",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22603(b)",
+   "quote": "Before using a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model or compliance with state or federal law",
+   "note": "The duties of § 22603(b), (c) and (h) attach only on use beyond training and evaluation or on release; the duties of § 22603(a) apply before initial training. So research and development are not excluded: some duties are delayed until deployment."
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No express exclusion or lighter treatment of open-source models. Duties such as full shutdown reach only models and derivatives \"controlled by\" the developer, and one seat on the Board of Frontier Models is for the open-source community, but the text does not treat open-source release as such."
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "absent",
+   "note": "One regulated class only (covered models and their derivatives); no scheme of classes."
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(c)",
+   "quote": "if there is an unreasonable risk that the covered model or covered model derivative will cause or materially enable a critical harm",
+   "note": "Boundary: a ban on using or releasing one kind of model (one with an unreasonable risk of critical harm), not a list of banned uses. It can also be read as a condition for lawful release; coded as a ban because use and release are forbidden outright when the risk exists.",
+   "structured": {
+    "practices": [
+     "using a covered model beyond training or evaluation, or making it available, where there is an unreasonable risk that it will cause or materially enable a critical harm"
+    ]
+   }
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "absent",
+   "note": "No class of high-risk uses by areas. The regulated class (covered model) is defined by compute and cost and is coded under the threshold."
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)",
+   "quote": "Implement a written and separate safety and security protocol that does all of the following:",
+   "note": "Protocol to manage the risks of covered models across their life cycle (§ 22602(o)); annual review (§ 22603(a)(6))."
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "absent",
+   "note": "No assessment of effects on individuals or rights. The assessment of § 22603(b)(1) concerns the capability to cause critical harm (safety), coded under risk management and prior assessment."
+  },
+  {
+   "provision": "data_governance",
+   "value": "absent",
+   "note": "No requirements on training or input data."
+  },
+  {
+   "provision": "transparency_users",
+   "value": "absent",
+   "note": "No duty to tell people they are dealing with AI."
+  },
+  {
+   "provision": "content_labelling",
+   "value": "absent",
+   "note": "No duty to mark AI-generated content. § 22603(b)(4) asks that a model’s actions can be attributed to it, which is not labelling of content."
+  },
+  {
+   "provision": "human_oversight",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)",
+   "quote": "Implement the capability to promptly enact a full shutdown.",
+   "note": "A duty to keep the ability to stop the model (training, the model and derivatives controlled by the developer). Shutdown only; no wider oversight duty."
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)",
+   "quote": "Implement reasonable administrative, technical, and physical cybersecurity protections to prevent unauthorized access to, misuse of, or unsafe post-training modifications of, the covered model and all covered model derivatives controlled by the developer",
+   "note": "Cybersecurity and safety (safeguards against critical harm, § 22603(b)(3)). Not accuracy."
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a), (b), (e); § 22604(a); § 22607(e)",
+   "quote": "Retain an unredacted copy of the safety and security protocol for as long as the covered model is made available for commercial, public, or foreseeably public use plus five years, including records and dates of any updates or revisions.",
+   "structured": {
+    "retention": [
+     "as long as the covered model is made available plus five years: unredacted safety and security protocol (§ 22603(a)(5))",
+     "as long as the covered model is made available plus five years: information on tests and test results (§ 22603(b)(2))",
+     "as long as the covered model is made available plus five years: unredacted audit report (§ 22603(e)(5))",
+     "seven years: records of computing-cluster operators (§ 22604(a)(5))",
+     "a minimum of seven years: disclosures and responses of the internal disclosure process (§ 22607(e)(2))"
+    ]
+   }
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(b)",
+   "quote": "Assess whether the covered model is reasonably capable of causing or materially enabling a critical harm.",
+   "note": "Assessment by the developer before use beyond training or before release. The third-party audit (§ 22603(e)) is annual, not prior, and starts 1 January 2026."
+  },
+  {
+   "provision": "registration",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(h)",
+   "quote": "A developer shall submit to the Attorney General a statement described by subdivision (f) no more than 30 days after using a covered model or covered model derivative for a purpose not exclusively related to the training or reasonable evaluation of the covered model",
+   "note": "A filing with the Attorney General for each covered model: statement of compliance within 30 days of first use or release, then annually (§ 22603(f)); the redacted protocol is also sent to the Attorney General (§ 22603(a)(7)). No register or database.",
+   "structured": {
+    "deadline": "no more than 30 days after first use beyond training or evaluation, or first release; annually afterwards"
+   }
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(d), (e), (f)",
+   "quote": "A developer of a covered model shall annually reevaluate the procedures, policies, protections, capabilities, and safeguards implemented pursuant to this section.",
+   "note": "Annual re-evaluation, annual independent audit and annual statement of compliance while the model remains in use."
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(g)",
+   "quote": "within 72 hours of the developer learning of the artificial intelligence safety incident",
+   "structured": {
+    "deadline": "within 72 hours of learning of the incident, or of learning facts sufficient to establish a reasonable belief that one occurred",
+    "recipient": "Attorney General"
+   }
+  },
+  {
+   "provision": "local_representative",
+   "value": "absent",
+   "note": "No duty to appoint a representative in the State."
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(a)",
+   "quote": "Before beginning to initially train a covered model, the developer shall do all of the following:"
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22602(e)",
+   "quote": "An artificial intelligence model trained using a quantity of computing power greater than 10^26 integer or floating-point operations, the cost of which exceeds one hundred million dollars ($100,000,000) when calculated using the average market prices of cloud compute at the start of training as reasonably assessed by the developer.",
+   "note": "Fine-tuned models: three times 10^25 operations and a cost above USD 10,000,000. From 1 January 2027 the compute figure is to be set by the Government Operations Agency. The dollar figures are compute costs, not revenue.",
+   "structured": {
+    "compute": "greater than 10^26 integer or floating-point operations and cost above USD 100,000,000 (fine-tuning: at least 3 x 10^25 operations and cost above USD 10,000,000)"
+   }
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No right to an explanation of a decision."
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22607(e)",
+   "quote": "A developer shall provide a reasonable internal process through which an employee may anonymously disclose information to the developer",
+   "note": "Narrow group only: employees (and contractors’ employees) may disclose to the developer, the Attorney General or the Labor Commissioner (§ 22607(a), (e)). No route for the public."
+  },
+  {
+   "provision": "redress",
+   "value": "partial",
+   "articles": "Bus. & Prof. Code § 22607(b)",
+   "quote": "An employee harmed by a violation of this subdivision may petition a court for appropriate temporary or preliminary injunctive relief as provided in Sections 1102.61 and 1102.62 of the Labor Code.",
+   "note": "Narrow group only: employees. Monetary and punitive damages are recovered by the Attorney General in a civil action (§ 22606(a)(5)); the text gives no action to a person harmed, and keeps rights under other law (§ 22608).",
+   "structured": {
+    "private_right_of_action": "not stated for persons harmed; employees may petition for injunctive relief (§ 22607(b))"
+   }
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22606(a)",
+   "quote": "The Attorney General may bring a civil action for a violation of this chapter and to recover all of the following:",
+   "note": "The Government Operations Agency and the Board of Frontier Models make regulations and guidance (Gov. Code § 11547.6); the Labor Commissioner receives employee disclosures.",
+   "structured": {
+    "authority": "California Attorney General"
+   }
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22606(a)",
+   "quote": "a civil penalty in an amount not exceeding fifty thousand dollars ($50,000) for a first violation of Section 22604, not exceeding one hundred thousand dollars ($100,000) for any subsequent violation, and not exceeding ten million dollars ($10,000,000) in the aggregate for related violations",
+   "note": "For developers the penalty is a share of the cost of the computing power used to train the model: up to 10 percent for a first violation and 30 percent for a later one (§ 22606(a)(1)); this is not a share of turnover and has no stated figure. Also injunctive relief, monetary and punitive damages, attorney’s fees.",
+   "structured": {
+    "max_amount": 10000000,
+    "currency": "USD",
+    "basis": "aggregate ceiling for related violations by a computing-cluster operator or an auditor; developers: up to 10 percent (first violation) or 30 percent (subsequent) of the cost of the computing power used to train the model",
+    "type": "civil penalty"
+   }
+  },
+  {
+   "provision": "sandboxes",
+   "value": "absent",
+   "note": "No sandbox. CalCompute (Gov. Code § 11547.6.1) is a public computing cluster without regulatory relief."
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "absent",
+   "note": "The bill has no effective-date clause and no urgency clause; the general rule for California statutes is outside the text. The bill was vetoed on 29 September 2024 and never entered into force."
+  },
+  {
+   "provision": "application_dates",
+   "value": "present",
+   "articles": "Bus. & Prof. Code § 22603(e); § 22602(e); § 22606(a); Gov. Code § 11547.6; § 11547.6.1",
+   "quote": "Beginning January 1, 2026, a developer of a covered model shall annually retain a third-party auditor",
+   "note": "Dates written in the bill; none took effect because the bill was vetoed.",
+   "structured": {
+    "dates": [
+     {
+      "what": "Annual third-party audit (§ 22603(e)); civil penalty for violations causing harm occurring on or after this date (§ 22606(a)(1)); Board of Frontier Models composed (Gov. Code § 11547.6(c)); inflation adjustment of dollar amounts (§ 22602(e)(2), (g)(3)); CalCompute report due (Gov. Code § 11547.6.1(f))",
+      "date": "2026-01-01"
+     },
+     {
+      "what": "Covered-model compute thresholds set by regulation of the Government Operations Agency (§ 22602(e)(1)(B)); regulations and guidance due, then annually (Gov. Code § 11547.6(d)–(f))",
+      "date": "2027-01-01"
+     }
+    ]
+   }
+  }
+ ]
+}

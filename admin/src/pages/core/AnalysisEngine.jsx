@@ -1,4 +1,5 @@
-// Settings → Sources & data quality → Analysis engine (aipolicy 2.0 Phase 3, WP3.3; docs/ANALYSIS-METHODOLOGY.md). Every
+// Settings → Sources & data quality → Analysis engine (aipolicy 2.0 Phase 3, WP3.3; docs/ANALYSIS-METHODOLOGY.md). The public
+// features of Research & Analysis, each switched on or off by the owner (owner decisions of 1 Dec 2026). Every
 // output of the engine (signals, early-warning indicators, benchmark dimension values, effectiveness tables, the
 // policy–technology gap, comparison data, timelines, trends) with its last computation, the content hash of its inputs,
 // its query version and coverage; the switches (benchmark ranking OFF); the methodology parts awaiting the owner's
@@ -46,6 +47,7 @@ function Overview() {
   const [read, setRead] = useState(null);
   const [approve, setApprove] = useState(null);
   const [toggle, setToggle] = useState(false);
+  const [feature, setFeature] = useState(null);
   const [cfg, setCfg] = useState(null);
   const [preview, setPreview] = useState(null);
   const recompute = async (force) => {
@@ -69,6 +71,12 @@ function Overview() {
     if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad');
     toast(r.data.switches.benchmark_ranking ? 'Benchmark ranking switched on' : 'Benchmark ranking switched off'); reload();
   };
+  const doFeature = async () => {
+    const r = await api('PUT', `/analysis/features/${feature.id}`, { on: !feature.on });
+    setFeature(null);
+    if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad');
+    toast(`${feature.label}: ${feature.on ? 'withdrawn from the website' : 'published on the website'}`); reload();
+  };
   const saveCfg = async () => {
     const r = await api('PUT', '/analysis/config', cfg);
     if (!r.ok) return toast(r.data?.message ?? errText(r), 'bad');
@@ -81,6 +89,15 @@ function Overview() {
         actions={s?.can_recompute && <><Button loading={busy === 'run'} onClick={() => recompute(false)}><Icon name="refresh" size={15} />Recompute</Button><Button variant="ghost" loading={busy === 'force'} onClick={() => recompute(true)}>Force</Button></>} />
       {s?.sample && <div class="card card__pad" role="note"><Pill tone="work">Sample data</Pill> Demo build: every figure, hash and name on this page is invented (sample shapes, not live data).</div>}
       {loading && !s ? <div class="card"><Loading /></div> : s && <>
+        <section class="card card__pad" data-features>
+          <h2 class="nr-h">Public features (Research &amp; Analysis)</h2>
+          <p class="muted" style="font-size:13px; margin:0 0 8px">What the website and the public API show. A feature that is off disappears from the Research &amp; Analysis page and its API answers "not published". Only a Super Administrator (the owner) switches a feature. Default: on only where the data is real and the method is shown (DRAFT until approved).</p>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Feature</th><th>On the website</th><th>Default</th><th>Outputs</th><th></th></tr></thead>
+            <tbody>{(s.features ?? []).map((f) => <tr data-feature={f.id}><td><strong>{f.label}</strong></td>
+              <td>{f.on ? <Pill tone="ok">published</Pill> : <Pill tone="off">off</Pill>}</td><td class="muted">{f.default ? 'on' : 'off'}</td>
+              <td class="muted" style="font-size:12px">{f.outputs.join(', ')}</td>
+              <td>{s.can_approve && <Button size="sm" variant={f.on ? 'ghost' : 'secondary'} onClick={() => setFeature(f)}>{f.on ? 'Switch off' : 'Switch on'}</Button>}</td></tr>)}</tbody></table></div>
+        </section>
         <section class="card card__pad">
           <h2 class="nr-h">Outputs</h2>
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Analysis outputs"><table class="t"><thead><tr><th>Output</th><th>Query version</th><th>Last computation</th><th>Last checked</th><th>Input hash</th><th>Coverage</th><th>Stored</th></tr></thead>
@@ -134,6 +151,10 @@ function Overview() {
       </Confirm>
       <Confirm open={toggle} title={s?.switches?.benchmark_ranking ? 'Switch the benchmark ranking off' : 'Switch the benchmark ranking on'} danger={!s?.switches?.benchmark_ranking} confirmLabel="Confirm" onConfirm={doToggle} onClose={() => setToggle(false)}>
         <p>{s?.switches?.benchmark_ranking ? 'The public API stops publishing the ordering at once.' : 'The public API will publish an ordering of jurisdictions by the mean of their dimension values. This is refused unless the benchmark methodology is approved.'}</p>
+      </Confirm>
+      <Confirm open={!!feature} title={feature ? `${feature.on ? 'Withdraw' : 'Publish'} "${feature.label}"` : ''} danger={!!feature && !feature.on && !feature.default} confirmLabel="Confirm" onConfirm={doFeature} onClose={() => setFeature(null)}>
+        <p>{feature?.on ? 'The feature leaves the website and its public API answers "not published" at once. Nothing is deleted; it can be switched on again.'
+          : feature?.default ? 'The feature returns to the website with its published method.' : 'This feature is off by default because the data held today does not support it (see the methodology, section 0). Publish it only after reading its method and its output below.'}</p>
       </Confirm>
       <Dialog open={!!preview} title="Internal preview — not published" onClose={() => setPreview(null)} wide>
         {preview && <><p class="muted">{preview.note}</p>{!preview.ranking.length ? <p>No jurisdiction has values in enough dimensions.</p>

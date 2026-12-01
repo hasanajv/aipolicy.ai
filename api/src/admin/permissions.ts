@@ -31,7 +31,7 @@ export const ROLE_INFO: Record<Role, { label: string; brief: string; help: strin
   super_admin: { label: 'Super Administrator', brief: 'Super Administrator', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
   admin: { label: 'Administrator', brief: 'Platform Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
   analyst: { label: 'Research Analyst', brief: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries.' },
-  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', brief: 'Editor', help: 'Law & Standards (Intelligence Hub), aipolicy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', brief: 'Researcher', help: 'Research Lab studies and their data, research outputs, the independence register, and the approval of Governance Implementation indicators. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', brief: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
   finance_admin: { label: 'Finance Administrator', brief: 'Finance Administrator', help: 'The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). Commerce: catalogue drafts, subscriptions, customers and deals, licences, invoices, customer API keys and revenue (prices and publishing stay with the Super Administrator). System health, read-only. No records or cases; subscribers appear under a pseudonym.' },
@@ -46,7 +46,7 @@ export type Area = (typeof AREA_KEYS)[number];
 export const AREA_LABEL: Record<Area, string> = {
   dashboard: 'Home and the review list', audience: 'Audience', reports: 'Bias Registry cases (decrypted text, messages, coding)', incidents: 'AI Incident Map',
   experiments: 'Research Lab and research outputs', research: 'Registry research exports (k-anonymous)', firewall: 'Independence register (firewall)', hub: 'Law & Standards, Algorithm Register (Intelligence Hub)',
-  news: 'AI Policy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'aipolicy Monthly editions', subscribers: 'aipolicy Monthly subscribers (e-mail addresses)',
+  news: 'aipolicy News', advisory: 'Advisory engagements', enquiries: 'Contact enquiries', newsletter: 'aipolicy Monthly editions', subscribers: 'aipolicy Monthly subscribers (e-mail addresses)',
   datasets: 'Dataset metadata and data quality', observatories: 'Observatories (Enforcement & Litigation, …)', sources: 'Source registry, entities, evidence',
   coverage: 'Coverage matrix and population report (M4.11)',
   team: 'Team (accounts, resets, sessions)', automation: 'AI & automation settings', jobs: 'Automation control centre (jobs)', health: 'System health and alerts (M6.8)', activity: 'Activity log (read, verify the chain)',
@@ -130,6 +130,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/experiments(\/|$)/, rw('experiments')],
   [/^\/research-outputs(\/|$)/, rw('experiments')],   // M7.3 research outputs and their links to Evaluation records (moved from the Weekly area)
   [/^\/intel(\/|$)/, rw('hub')],                        // Law & Standards, verification, law review, monthly run, Algorithm Register
+  [/^\/law-provisions(\/|$)/, rw('hub')],               // AI Law Provision Matrix: cell review = hub:edit; import: administrators; the public API switch: Super Administrator (checked in the route)
+  [/^\/state-duties(\/|$)/, rw('hub')],                 // Duties on the state (S3): review = hub:edit; import: administrators; the public API switch: Super Administrator (checked in the route)
   [/^\/incidents(\/|$)/, rw('incidents')],              // AI Incident Map
   [/^\/assignees$/, { read: 'reports:view', write: 'reports:edit' }],
   [/^\/(reports|reports\.xlsx|inbox)(\/|$)/, rw('reports')],

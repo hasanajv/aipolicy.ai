@@ -33,12 +33,7 @@ export const OPENALEX_QUERIES: OpenAlexQuery[] = [
   { id: 'governance-policy', search: '"AI governance" OR "AI regulation" OR "AI policy"', observatory: 'ai-research' },
 ];
 
-/** arXiv listing items are kept only when their title or abstract matches one of these topics (taxonomy.ts): the topics
- *  whose keyword rules are specific to the observatories' subjects. Broad rules (robustness, bias, benchmarks, compute …)
- *  would admit most of the field (a day of cs.AI lists about 400 papers), so they classify a kept item but never admit one. */
-export const ARXIV_ADMITTING_TOPICS = ['alignment', 'safety_research', 'interpretability', 'evaluation_methods', 'control_oversight', 'human_supervision', 'agentic_risks', 'safety_frameworks',
-  'systemic_risk', 'bio_chem_misuse', 'misinformation_manipulation', 'power_concentration', 'critical_infrastructure', 'us_china_competition', 'export_controls', 'ai_diplomacy',
-  'national_strategies', 'employment', 'labour_markets', 'inequality', 'welfare_state', 'public_administration', 'social_protection', 'political_societal'];
+/** arXiv listing items and OpenAlex works are kept by the AI-policy relevance rule (relevance.ts, v2 since 1 Dec 2026). */
 /** At most this many arXiv candidates per collection (newest first in the feed order); the rest wait for a person's search. */
 export const ARXIV_MAX_CANDIDATES = 60;
 

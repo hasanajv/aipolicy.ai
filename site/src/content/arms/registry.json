@@ -1,14 +1,15 @@
 {
   "header": {
     "num": "01",
-    "kicker": "Verified incident registry",
+    "kicker": "Incident registry",
     "armName": "aipolicy Bias Registry",
-    "intro": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters may seek advice and support. The structured database enables pattern detection, trend analysis and risk forecasting for researchers, regulators and the public.",
+    "intro": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems. Reporters can ask for help in their report. Every report is stored as coded answers, so that patterns and trends can be published as aggregate statistics for researchers, regulators and the public. Reports are never published one by one.",
     "whoTagline": "Anonymous. Verified. With optional support for individuals.",
     "ctaLabel": "Report AI bias — 3 minutes",
     "ctaHref": "/report-bias/",
     "accentColor": "#8E2E24",
-    "visual": "registry"
+    "visual": "registry",
+    "badge": ""
   },
   "capabilities": [
     {
@@ -18,8 +19,8 @@
     },
     {
       "n": "02",
-      "text": "Optional confidential referral to legal and advocacy support",
-      "detail": "Reporters who ask for help are routed, confidentially, to vetted legal-aid organisations, advocacy groups or regulators relevant to their sector and jurisdiction — aipolicy never shares contact details without explicit, separately-recorded consent."
+      "text": "Optional help: a confidential reply naming organisations that can advise",
+      "detail": "Reporters who ask for help get a reply in their report's private message box. It names organisations that can advise them for free in their country, such as an equality body, a data protection authority or a consumer organisation. aipolicy collects no contact details, so none can be passed on."
     },
     {
       "n": "03",
@@ -28,18 +29,18 @@
     },
     {
       "n": "04",
-      "text": "Expert triage and verification before public dataset entry",
-      "detail": "A trained reviewer checks each submission for internal consistency and plausibility before it enters the public, anonymised dataset — filtering noise without ever requiring identifying documentation from the reporter."
+      "text": "Every report is reviewed and coded by a person; only aggregate statistics are published",
+      "detail": "A reviewer checks each report for internal consistency and plausibility and records how far it is verified, without ever requiring identifying documentation from the reporter. A report is counted in the published statistics only after a reviewer has coded it, and not if the reviewer coded it \"Not credible\". Reports that are declined or combined with another report are not counted."
     },
     {
       "n": "05",
       "text": "Pattern detection surfacing emerging sector-wide risks",
-      "detail": "Once enough verified reports accumulate in a sector or region, statistical pattern-detection flags clusters that may indicate a systemic issue with a specific vendor, algorithm or policy — often before any regulator or journalist has noticed."
+      "detail": "Reports about the same organisation, or with the same wording, are grouped for the reviewer without decrypting them. Once enough reports allow it, the Registry pulse names the sectors reported most and the sector rising fastest."
     },
     {
       "n": "06",
-      "text": "Plain guidance on where whistleblower protection does and does not apply",
-      "detail": "Employees reporting bias in systems built by their own employer face distinct legal exposure. aipolicy is not a designated reporting channel under EU Directive 2019/1937, and filing here confers no protection under it — we say so at the point of submission, explain which channels do carry protection in the relevant jurisdiction, and can refer reporters to legal advice before they submit anything."
+      "text": "A plain warning that reporting here gives no whistleblower protection",
+      "detail": "Employees reporting bias in systems built by their own employer face distinct legal exposure. aipolicy is not a designated reporting channel under EU Directive 2019/1937, and filing here confers no protection under it or under national law. The report form says so as soon as a reporter states that they are an employee of the organisation, and advises them to consider legal advice before sending the report. aipolicy gives no legal advice and has no channel for it; a reporter who asks for help in the report gets a reply naming organisations that can advise in their country."
     }
   ],
   "whoFor": [
@@ -59,59 +60,59 @@
       "n": "02",
       "title": "Triage",
       "desc": "Expert review, ordered by severity; clarifying questions handled through encrypted channels.",
-      "detail": "A trained reviewer assesses each submission for internal consistency and completeness within 48 hours; if clarification is needed and the reporter opted into contact, questions are handled through an encrypted, confidential channel."
+      "detail": "A reviewer assesses each report for internal consistency and completeness, most urgent first. If clarification is needed, the question is asked in the report's private message box, which the reporter opens with the reference ID; messages are stored encrypted."
     },
     {
       "n": "03",
       "title": "Verify",
-      "desc": "Independent verification before entry into the public, anonymised dataset.",
-      "detail": "Before any report enters the public dataset, it undergoes independent verification against our structured taxonomy — checking plausibility and internal consistency without ever requiring the reporter to submit identifying evidence."
+      "desc": "A reviewer records how far each report is verified. A report is counted only after that, and not if it was coded \"Not credible\".",
+      "detail": "A reviewer records one of five verification codes for each report — checking plausibility and internal consistency without ever requiring the reporter to submit identifying evidence. A report is counted in the published statistics only after a reviewer has coded it; a report the reviewer leaves at \"Not verified\" is counted. Reports that are declined, combined with another report or coded \"Not credible\" are not counted. Single reports are never published."
     },
     {
       "n": "04",
       "title": "Support",
-      "desc": "Optional routing to legal aid, advocacy partners and academic researchers.",
-      "detail": "Reporters who explicitly opt in can be confidentially connected to legal-aid organisations, advocacy groups or academic researchers relevant to their case — a pathway that exists entirely separately from the anonymous public dataset."
+      "desc": "On request: a confidential reply naming organisations that can advise in the reporter's country.",
+      "detail": "Reporters who ask for help get a reply in their private message box that names an equality body, a data protection authority or a consumer organisation in their country — an exchange kept entirely separate from the published statistics."
     }
   ],
   "workstreams": [
     {
       "title": "Verified incidents",
       "tag": "In development",
-      "desc": "Anonymised, triaged incidents from the public registry — sortable by sector, region and harm type. Reporting is open now; the public browsable dataset is being assembled as verified reports accumulate.",
-      "detail": "Every incident here has passed independent verification for internal consistency before publication, and is stripped of any identifying detail — the dataset is built for pattern analysis, not individual case tracking."
+      "desc": "Reporting is open. Reports are never published one by one: the registry publishes aggregate statistics by sector, region and harm type once enough reports allow it.",
+      "detail": "Every report counted has been checked for internal consistency, and nothing that identifies a person is published — the statistics are built for pattern analysis, not individual case tracking."
     },
     {
       "title": "Trend reports",
       "tag": "In development",
       "desc": "Quarterly pattern-detection reports highlighting emerging AI-bias risks across sectors.",
-      "detail": "Each quarter, our analysts review clusters of verified reports to flag emerging systemic risks — a spike in a specific sector or vendor — often before any regulator or journalist has noticed the pattern."
+      "detail": "Every two weeks the Registry pulse shows the sectors reported most and the sector rising fastest, once enough reports allow it."
     },
     {
       "title": "Support pathway",
       "tag": "In development",
-      "desc": "Confidential routing to legal, advocacy and academic support partners for affected reporters.",
-      "detail": "Reporters who opt into follow-up are matched, confidentially, to legal-aid organisations, advocacy groups or academic researchers suited to their sector and jurisdiction — never without their explicit consent."
+      "desc": "A confidential reply naming organisations that can advise affected reporters.",
+      "detail": "Reporters who ask for help get a reply in their private message box naming organisations that can advise them for free in their country — never without their request."
     }
   ],
   "otherArms": [
     {
-      "accent": "#7A5C3E",
+      "accent": "#2F5D62",
       "num": "02",
-      "name": "aipolicy Research",
-      "href": "/research/"
+      "name": "aipolicy Observatories",
+      "href": "/observatories/"
     },
     {
-      "accent": "#2F5D62",
+      "accent": "#7A5C3E",
       "num": "03",
-      "name": "aipolicy Intelligence Hub",
-      "href": "/intelligence-hub/"
+      "name": "aipolicy Research & Analysis",
+      "href": "/research/"
     },
     {
       "accent": "#B23B2E",
       "num": "04",
-      "name": "aipolicy Advisory",
-      "href": "/advisory/"
+      "name": "aipolicy News & Publications",
+      "href": "/news/"
     }
   ],
   "stats": [
@@ -120,12 +121,16 @@
       "label": "to file a confidential report"
     },
     {
-      "value": "4",
-      "label": "published verification levels"
+      "value": "5",
+      "label": "verification codes a reviewer can record"
     },
     {
       "value": "0",
       "label": "account or email required"
     }
-  ]
+  ],
+  "_otherArms_status": "DRAFT (1 Dec 2026, docs/WORDING-PACK-HOME-2.md): \"Explore the other arms\" lists the other three of the four arms (the AI Bias page belongs to Databases, arm 1); was Research, Intelligence Hub, Advisory.",
+  "_usability_status": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 6): header.kicker (was \"Verified incident registry\"), new header.badge \"In build\", header.intro, capabilities 02/04/05 detail, steps 02/03 detail and workstreams[0].detail moved to future tense (CLAUDE.md rule 1: the registry is not live); the \"within 48 hours\" promise was removed. Not approved yet.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_truth_fixes": "Bias Registry rule of 1 Dec 2026 (owner decision; D6), DRAFT: capabilities[3].detail, steps[2].desc and steps[2].detail now say that a report is counted only after a reviewer has coded it, and that a report left at \"Not verified\" by a reviewer is counted (docs/WORDING-PACK-LAUNCH.md, \"Bias Registry: statistics count reviewed reports only\"). DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): stats[1] (\"5 verification codes a reviewer can record\"; was \"4 published verification levels\"), capabilities[3] text and detail, capabilities[5] text and detail (whistleblower warning; no referral to legal advice exists), steps[2] desc and detail: rewritten to the registry as built (a report counts unless declined, combined or coded \"Not credible\"; five codes; nothing published one by one). Old → new in the pack. Not approved yet."
 }

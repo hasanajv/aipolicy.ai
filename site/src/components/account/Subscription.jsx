@@ -8,6 +8,7 @@ import { useEffect, useState } from 'preact/hooks';
 import C from '../../content/account/commerce.json';
 import F from '../../content/arms/five-arms.json';
 import { commerceFetch } from '../../lib/account.js';
+import { pricingListed as plansListed } from '../../lib/features.js';
 import { fill, dateOf, safeStripeUrl } from './format.js';
 import ApiKeys from './ApiKeys.jsx';
 import '../../styles/pricing.css';
@@ -16,7 +17,7 @@ import '../../styles/pricing.css';
 const lastMoment = (v) => { const t = Date.parse(v); return Number.isNaN(t) ? v : new Date(t - 1000).toISOString(); };
 const RUNNING = ['active', 'trialing', 'past_due', 'suspended'];
 const CANCELLABLE = ['active', 'trialing', 'past_due'];
-const pricingListed = F.pricing?.listed === true;
+const pricingListed = plansListed(F.pricing?.listed);
 const LICENCE_RE = /^LIC-[0-9]{4}-[0-9]{4,6}$/;
 const POLL_MS = 2000, POLL_TRIES = 10;
 

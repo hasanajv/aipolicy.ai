@@ -22,9 +22,8 @@ const FACTS: { id: string; item: string; hit: string[]; exclude: string[] }[] = 
 
 export async function computePulse(db: Db, cfg: Cfg, now = new Date()) {
   const k = cfg.registryCellMin;
-  const rows = (await db.query<Row>(`SELECT r.*, r.submitted_on::text AS submitted_on FROM reports r
-      LEFT JOIN report_coding c ON c.report_id = r.id
-     WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND coalesce(c.verification, '') <> 'not_credible'`)).rows;
+  // Reviewed reports only: the view registry_public_reports (migration 371), the same rows as the public statistics.
+  const rows = (await db.query<Row>(`SELECT r.*, r.submitted_on::text AS submitted_on FROM registry_public_reports r`)).rows;
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const start = new Date(end.getTime() - 13 * DAY), prevStart = new Date(end.getTime() - 27 * DAY);   // 14 days each, today included
   const base = { periodStart: iso(start), periodEnd: iso(end), nextUpdate: iso(new Date(end.getTime() + 14 * DAY)), threshold: cfg.registryPublicMin, cellMin: k };

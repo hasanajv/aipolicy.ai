@@ -1,0 +1,608 @@
+{
+ "file": "Wave A back-coding: one earlier text version (design docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md, 2.7; package P6)",
+ "text_version_id": "eu-ai-act@2021-proposal",
+ "law_id": "eu-ai-act",
+ "seq": 1,
+ "matrix_role": "current",
+ "standing": "draft_of_adopted_law",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official text; two passes",
+ "method": "Coded from the saved official text only, under codebook version 3.1 (stored as version 4), with the rules, quotation limits and quotation check of releases 1 to 3. Every quotation was checked by the repository’s program (quote-check.ts, unchanged) to occur word for word inside the cited article of the saved text. Second pass: every answer read again against the text, with a keyword search of the whole text per question (wave-a/verify.json). The second pass was made in the same run as the coding: it is not the separate, blind AI reading that a first release requires (see LEAD-NOTES.md).",
+ "state": "candidate",
+ "approval": "none. Not imported, not approved, not public. First-release approval per text version (decision D1) needs the six conditions of migration 363, of which the separate independent reading is still missing.",
+ "law": {
+  "key": "eu-ai-act",
+  "text_version": "Proposal for a Regulation laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), COM(2021) 206 final, 2021/0106 (COD), 21 April 2021 (CELEX 52021PC0206): Articles 1 to 85 and Annexes I to IX as proposed by the European Commission. An earlier draft of a law that was adopted later; never law in this form.",
+  "language": "en",
+  "source_url": "https://publications.europa.eu/resource/celex/52021PC0206",
+  "text_style": "eu",
+  "texts_dir": "api/data/law-provisions/text-versions/texts",
+  "texts": [
+   "eu-ai-act-2021-proposal.txt",
+   "eu-ai-act-2021-proposal-annexes.txt"
+  ],
+  "text_sha256": {
+   "eu-ai-act-2021-proposal.txt": "f7247601a39c9845153263ba256fdb242e6e84e294958468fb69b5b245a62443",
+   "eu-ai-act-2021-proposal-annexes.txt": "0fb306c53c6cd596f628fc797e1a7685fa7497cc1e60346c47e82d9f4d695d78"
+  }
+ },
+ "compared_with": {
+  "next_text_version": "eu-ai-act@2024-oj",
+  "next_answers_from": "text-versions/wave-a/eu-ai-act__2024-oj.json",
+  "rule": "change_kind is \"same\" only for the class \"unchanged\" (same value, recorded fields, article and quotation); every other class is \"differs\"; \"not_comparable\" when the next text has no answer. Classes are those of design 2.4 and section 7. They name what differs; nothing here says in which direction.",
+  "counts": {
+   "recorded_values_differ": 11,
+   "same_answer_other_words": 11,
+   "answer_differs": 8,
+   "unchanged": 1
+  }
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "Article 3(1); Annex I",
+   "quote": "‘artificial intelligence system’ (AI system) means software that is developed with one or more of the techniques and approaches listed in Annex I and can, for a given set of human-defined objectives, generate outputs such as content, predictions, recommendations, or decisions influencing the environments they interact with;",
+   "note": "Annex I lists the techniques: machine learning, logic- and knowledge-based approaches, statistical approaches. The Commission may amend that list by delegated act (Article 4). The proposal has no definition of a general-purpose AI model.",
+   "structured": {
+    "term": "artificial intelligence system (AI system)"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 3(1)"
+   }
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "present",
+   "articles": "Article 2(1)",
+   "quote": "providers and users of AI systems that are located in a third country, where the output produced by the system is used in the Union;",
+   "note": "Also providers placing systems on the market or putting them into service in the Union “irrespective of whether those providers are established within the Union or in a third country” (Article 2(1)(a)), and users located within the Union (point (b)).",
+   "structured": {
+    "extraterritorial": "yes"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 2(1)"
+   }
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "present",
+   "articles": "Article 2(3)",
+   "quote": "This Regulation shall not apply to AI systems developed or used exclusively for military purposes.",
+   "note": "Military purposes only: defence and national security are not named. Article 2(4) also leaves out public authorities of third countries and international organisations that use AI systems under agreements for law enforcement and judicial cooperation.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 2(3)"
+   }
+  },
+  {
+   "provision": "exempt_research",
+   "value": "absent",
+   "note": "No exclusion or lighter regime for research, development or testing found in the articles. The proposal applies on placing on the market, putting into service and use (Article 2(1)); supervised development and testing are dealt with by the sandbox (Article 53), coded under sandboxes.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 2(6), (8)"
+   }
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No exclusion or lighter treatment for free or open-source AI found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 2(12); Article 53(2)"
+   }
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "present",
+   "articles": "Articles 5, 6, 52",
+   "quote": "In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall also be considered high-risk.",
+   "note": "The proposal does not use the word “tier”. Its classes are: prohibited practices (Article 5), high-risk systems (Article 6) and certain systems with transparency obligations (Article 52). There is no class for general-purpose models.",
+   "structured": {
+    "tiers": [
+     "prohibited practices",
+     "high-risk AI systems",
+     "AI systems with transparency obligations"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Articles 5, 6, 50, 51"
+   }
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "Article 5(1)",
+   "quote": "The following artificial intelligence practices shall be prohibited:",
+   "note": "Four points, (a) to (d). Points (a) and (b) require physical or psychological harm; social scoring is banned for public authorities or on their behalf; real-time remote biometric identification is banned subject to the exceptions of point (d) and paragraphs 2 to 4.",
+   "structured": {
+    "practices": [
+     "subliminal techniques that materially distort behaviour and cause physical or psychological harm (a)",
+     "exploiting vulnerabilities of a group due to age or disability (b)",
+     "social scoring by or for public authorities (c)",
+     "real-time remote biometric identification in public spaces for law enforcement, with exceptions (d)"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 5(1)"
+   }
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "present",
+   "articles": "Article 6(1), (2); Annex III; Annex II",
+   "quote": "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas:",
+   "note": "Two routes: safety components of products under Annex II legislation that need a third-party conformity assessment (Article 6(1)) and the eight areas of Annex III. A provider cannot conclude that an Annex III system is not high-risk. The Commission may add systems within the eight areas by delegated act (Article 7).",
+   "structured": {
+    "term": "high-risk AI system",
+    "areas": [
+     "biometric identification and categorisation of natural persons",
+     "management and operation of critical infrastructure",
+     "education and vocational training",
+     "employment, workers management and access to self-employment",
+     "access to and enjoyment of essential private services and public services and benefits",
+     "law enforcement",
+     "migration, asylum and border control management",
+     "administration of justice and democratic processes"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 6(1), (2); Annex III; Annex I"
+   }
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "Article 9(1), (2)",
+   "quote": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",
+   "note": "A continuous iterative process over the whole lifecycle: identification, estimation and evaluation of risks, and risk management measures (Article 9(2)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "present",
+    "next_articles": "Article 9(1), (2)",
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "partial",
+   "articles": "Article 29(6)",
+   "quote": "Users of high-risk AI systems shall use the information provided under Article 13 to comply with their obligation to carry out a data protection impact assessment under Article 35 of Regulation (EU) 2016/679 or Article 27 of Directive (EU) 2016/680, where applicable.",
+   "note": "By cross-reference to another act only: the proposal creates no impact assessment of its own and has no fundamental rights impact assessment. It ties users to the data protection impact assessment that data protection law already requires.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 27(1)"
+   }
+  },
+  {
+   "provision": "data_governance",
+   "value": "present",
+   "articles": "Article 10(1)–(5)",
+   "quote": "Training, validation and testing data sets shall be subject to appropriate data governance and management practices.",
+   "note": "Data sets “shall be relevant, representative, free of errors and complete” (Article 10(3)). Article 10(5) allows providers to process special categories of personal data for bias monitoring, detection and correction, under safeguards.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 10(1)–(5)"
+   }
+  },
+  {
+   "provision": "transparency_users",
+   "value": "present",
+   "articles": "Article 52(1), (2)",
+   "quote": "Providers shall ensure that AI systems intended to interact with natural persons are designed and developed in such a way that natural persons are informed that they are interacting with an AI system, unless this is obvious from the circumstances and the context of use.",
+   "note": "Users of an emotion recognition or biometric categorisation system must inform the persons exposed to it (Article 52(2)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 50(1), (3), (5)"
+   }
+  },
+  {
+   "provision": "content_labelling",
+   "value": "present",
+   "articles": "Article 52(3)",
+   "quote": "shall disclose that the content has been artificially generated or manipulated.",
+   "note": "A duty on users of systems that generate or manipulate image, audio or video content resembling existing persons, objects, places or events (“deep fake”), with exceptions for law enforcement and for freedom of expression, arts and sciences. No duty on providers to mark outputs in a machine-readable format, and no rule on generated text.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 50(2), (4)"
+   }
+  },
+  {
+   "provision": "human_oversight",
+   "value": "present",
+   "articles": "Article 14(1)",
+   "quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which the AI system is in use.",
+   "note": "Users must use the system in accordance with the instructions of use, which carry the oversight measures (Article 29(1), (2)); the proposal does not require users to assign oversight to named persons.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 14(1); Article 26(2)"
+   }
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "Article 15(1)",
+   "quote": "High-risk AI systems shall be designed and developed in such a way that they achieve, in the light of their intended purpose, an appropriate level of accuracy, robustness and cybersecurity, and perform consistently in those respects throughout their lifecycle.",
+   "note": "Covers accuracy, robustness and cybersecurity of high-risk systems.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 15(1)"
+   }
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "Article 11(1); Article 12(1); Article 20(1); Article 29(5); Article 50",
+   "quote": "High-risk AI systems shall be designed and developed with capabilities enabling the automatic recording of events (‘logs’) while the high-risk AI systems is operating.",
+   "note": "Technical documentation must be drawn up before placing on the market and kept up to date (Article 11(1)); providers keep it for 10 years (Article 50). Providers and users keep the automatically generated logs under their control for a period “appropriate in the light of the intended purpose”; no minimum period is fixed (Articles 20(1), 29(5)).",
+   "structured": {
+    "retention": [
+     "technical documentation and related documents: 10 years after placing on the market or putting into service (Article 50)",
+     "automatically generated logs: a period appropriate to the intended purpose and to applicable legal obligations; no fixed minimum (providers, Article 20(1); users, Article 29(5))"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 11(1); Article 12(1); Article 18(1); Article 19(1); Article 26(6)"
+   }
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "present",
+   "articles": "Article 19(1); Article 43",
+   "quote": "Providers of high-risk AI systems shall ensure that their systems undergo the relevant conformity assessment procedure in accordance with Article 43, prior to their placing on the market or putting into service.",
+   "note": "Internal control (Annex VI) or assessment with a notified body (Annex VII), depending on the system and on whether harmonised standards were applied (Article 43).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 43"
+   }
+  },
+  {
+   "provision": "registration",
+   "value": "present",
+   "articles": "Article 51; Article 60",
+   "quote": "Before placing on the market or putting into service a high-risk AI system referred to in Article 6(2), the provider or, where applicable, the authorised representative shall register that system in the EU database referred to in Article 60.",
+   "note": "Providers of stand-alone (Annex III) high-risk systems only. Users are not required to register.",
+   "structured": {
+    "deadline": "before placing on the market or putting into service"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 49(1)–(3); Article 71"
+   }
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "present",
+   "articles": "Article 61(1)",
+   "quote": "Providers shall establish and document a post-market monitoring system in a manner that is proportionate to the nature of the artificial intelligence technologies and the risks of the high-risk AI system.",
+   "note": "Users must monitor the operation of the system on the basis of the instructions of use (Article 29(4)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 72(1)"
+   }
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "Article 62(1)",
+   "quote": "Providers of high-risk AI systems placed on the Union market shall report any serious incident or any malfunctioning of those systems which constitutes a breach of obligations under Union law intended to protect fundamental rights to the market surveillance authorities of the Member States where that incident or breach occurred.",
+   "note": "Immediately after the provider has established a causal link or the reasonable likelihood of one, and in any event not later than 15 days after becoming aware. One deadline only.",
+   "structured": {
+    "deadline": "immediately after establishing a causal link or its reasonable likelihood; not later than 15 days after becoming aware",
+    "recipient": "market surveillance authorities of the Member States where the incident or breach occurred"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 73(1)–(4); Article 55(1)(c)"
+   }
+  },
+  {
+   "provision": "local_representative",
+   "value": "present",
+   "articles": "Article 25(1)",
+   "quote": "providers established outside the Union shall, by written mandate, appoint an authorised representative which is established in the Union.",
+   "note": "Only where an importer cannot be identified, and before making a system available on the Union market. The representative's tasks concern high-risk systems (Article 25(2)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 22(1); Article 54(1)"
+   }
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "absent",
+   "note": "The proposal does not mention general-purpose, foundation or generative models. All duties attach to AI systems and to their providers and users.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 53(1); Article 55(1)"
+   }
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "not_applicable",
+   "note": "The proposal has no obligations for general-purpose or frontier models, so no threshold can arise.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 51(1), (2); Annex XIII"
+   }
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No right of a person affected to an explanation of a decision found. Article 13 requires transparency and instructions for use towards users (the bodies that operate the system), not towards the persons affected.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 86(1)"
+   }
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "absent",
+   "note": "No route for a person to complain to an authority about an infringement found in the articles. Market surveillance follows Regulation (EU) 2019/1020 (Article 63(1)), which was not coded.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Article 85"
+   }
+  },
+  {
+   "provision": "redress",
+   "value": "absent",
+   "note": "No individual remedy found: no review of a decision, right of action or compensation rule for persons affected. Article 45 gives parties with a legitimate interest an appeal against decisions of notified bodies, a remedy for operators. Sandbox participants stay liable under other liability law (Article 53(4)).",
+   "structured": {
+    "private_right_of_action": "not stated"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "partial",
+    "next_articles": "Article 110; Article 85"
+   }
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "Article 59(1), (2); Article 63(1), (6)",
+   "quote": "National competent authorities shall be established or designated by each Member State for the purpose of ensuring the application and implementation of this Regulation.",
+   "note": "Each Member State designates a national supervisory authority, which acts as notifying authority and market surveillance authority unless the State designates more than one (Article 59(2)). The European Data Protection Supervisor is the market surveillance authority for Union institutions, agencies and bodies (Article 63(6)) and may fine them (Article 72). No AI Office; a European Artificial Intelligence Board advises (Article 56).",
+   "structured": {
+    "authority": "National competent authorities (national supervisory authority, market surveillance authorities); European Data Protection Supervisor for Union institutions, agencies and bodies"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 70(1); Article 75(1); Article 101"
+   }
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "Article 71(3)–(5); Article 72",
+   "quote": "The following infringements shall be subject to administrative fines of up to 30 000 000 EUR or, if the offender is company, up to 6 % of its total worldwide annual turnover for the preceding financial year, whichever is higher:",
+   "note": "Highest band, for prohibited practices (Article 5) and for the data requirements of Article 10. Other bands: EUR 20 000 000 or 4 % (other requirements and obligations, Article 71(4)); EUR 10 000 000 or 2 % (incorrect, incomplete or misleading information, Article 71(5)). Union institutions, agencies and bodies: up to EUR 500 000 or EUR 250 000 (Article 72). Member States lay down the rules on penalties (Article 71(1)).",
+   "structured": {
+    "max_amount": 30000000,
+    "currency": "EUR",
+    "turnover_percent": 6,
+    "basis": "whichever is higher (companies); prohibited practices and data requirements of Article 10",
+    "type": "administrative fine"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 99(3)–(6); Article 101(1)"
+   }
+  },
+  {
+   "provision": "sandboxes",
+   "value": "present",
+   "articles": "Article 53(1)",
+   "quote": "AI regulatory sandboxes established by one or more Member States competent authorities or the European Data Protection Supervisor shall provide a controlled environment that facilitates the development, testing and validation of innovative AI systems for a limited time before their placement on the market or putting into service pursuant to a specific plan.",
+   "note": "The proposal does not oblige a Member State to set up a sandbox and sets no date. Personal data may be further processed in the sandbox for certain systems in the public interest (Article 54).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Article 57(1)"
+   }
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "present",
+   "articles": "Article 85(1)",
+   "quote": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.",
+   "note": "The text fixes the rule only. The proposal was never published as a regulation in this form, so no date results from it. (The Regulation as adopted, (EU) 2024/1689, is a later text and is coded separately.)",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 113, first paragraph"
+   }
+  },
+  {
+   "provision": "application_dates",
+   "value": "present",
+   "articles": "Article 85(2), (3); Article 83",
+   "quote": "This Regulation shall apply from [24 months following the entering into force of the Regulation].",
+   "note": "All dates are periods in square brackets, to be turned into dates on publication; none became a date. Article 83 leaves out systems already on the market unless they change significantly.",
+   "structured": {
+    "dates": [
+     {
+      "what": "General application (Article 85(2))",
+      "date": "24 months after entry into force"
+     },
+     {
+      "what": "Title III, Chapter 4 (notifying authorities and notified bodies) and Title VI (governance) (Article 85(3)(a))",
+      "date": "three months after entry into force"
+     },
+     {
+      "what": "Article 71 (penalties) (Article 85(3)(b))",
+      "date": "twelve months after entry into force"
+     },
+     {
+      "what": "AI components of large-scale IT systems (Annex IX) placed on the market before this date are outside the Regulation (Article 83(1))",
+      "date": "12 months after the date of application"
+     }
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "eu-ai-act@2024-oj",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Article 113; Article 111"
+   }
+  }
+ ]
+}

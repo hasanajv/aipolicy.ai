@@ -81,7 +81,7 @@ export async function updateRecord(db: Db, id: string, patch: Record<string, unk
 }
 /** The date column that records when a legal instrument reached a status. */
 const STATUS_DATE: Record<string, string> = { announced: 'announced_on', introduced: 'introduced_on', adopted: 'adopted_on', published: 'published_on', in_force: 'in_force_on', partially_applicable: 'in_force_on',
-  fully_applicable: 'applicable_on', repealed: 'ends_on', withdrawn: 'ends_on', superseded: 'ends_on' };
+  fully_applicable: 'applicable_on', repealed: 'ends_on', withdrawn: 'ends_on', superseded: 'ends_on', vetoed: 'ends_on', rejected: 'ends_on', lapsed: 'ends_on' };
 const labelOf = (kind: string, s: string | null) => (s ? (statusesFor(kind as Kind) as Record<string, string>)[s] ?? s : 'no status');
 
 async function addDevelopment(db: Db, rec: any, d: { category: string; headline: string; event_on?: string | null; summary?: string | null; significance?: number; actor: string; source_url?: string | null; document_id?: string | null; grade?: string | null }) {
@@ -128,7 +128,7 @@ export async function applyProposal(outer: Db, proposalId: string, o: { actor: s
   const verification = o.automatic ? 'automatic' : 'human';
   const publish = o.publish !== false;
   // A proposal a monthly run brought in is published only once the owner has approved Law & Standards for that run.
-  if (publish) await monthlyGate(db, 'law-and-standards', p.created_at, p.id);
+  if (publish) await monthlyGate(db, 'law-and-standards', p.id);   // by its run stamp (migration 358)
   const fields = { ...p.fields, ...(o.edits ?? {}) };
   let targetId: string;
   if (p.target_type === 'institution' && p.action === 'update' && p.target_id) {

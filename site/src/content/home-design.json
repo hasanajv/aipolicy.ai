@@ -1,0 +1,139 @@
+{
+  "_status": "DRAFT, not approved (design pass, 1 Dec 2026; every line is listed in docs/WORDING-PACK-DESIGN-PASS.md for the owner's approval; CLAUDE.md working rule). The wording of the home page as redesigned in the design pass (components/HomePage.jsx, components/home/HomeLive.jsx). Lines taken from docs/WORDING-PACK-FRAMING.md are marked there; the four \"why\" texts are the public wording recommended by the competitor check (docs/competitor-check-2026-12/report.md). The hero's name, tag, buttons and the four arms' names and one-line texts stay in content/home.json. Every link leads to a page that operates: a door or link whose page belongs to a feature that is off (content/features.json) is left out by the code. No figure is typed in here: every number on the page is read from the public API in the browser.",
+  "hero": {
+    "line": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source.",
+    "figure": "How aipolicy is built, as a drawing of a building",
+    "seeBuilt": "See how aipolicy is built"
+  },
+  "film": {
+    "label": "Watch: aipolicy in two and a half minutes",
+    "_note": "The slot is rendered only when the film file is in site/public/video/ at build time; until then nothing is shown.",
+    "meta": "2:29 · text and music · captions",
+    "title": "aipolicy in two and a half minutes",
+    "poster": "Title card of the film “aipolicy in two and a half minutes”",
+    "close": "Close the film",
+    "full": "Full film · 2½ minutes",
+    "short": "Short version · 60 seconds",
+    "captionsLabel": "English",
+    "fallback": "Your browser cannot play this film here.",
+    "open": "Open the film file",
+    "files": {
+      "mp4": "/video/aipolicy-intro.mp4",
+      "mp4Small": "/video/aipolicy-intro-720p.mp4",
+      "webm": "/video/aipolicy-intro.webm",
+      "captions": "/video/aipolicy-intro.en.vtt",
+      "poster": "/video/aipolicy-intro-poster.jpg",
+      "shortMp4": "/video/aipolicy-intro-60s.mp4",
+      "shortCaptions": "/video/aipolicy-intro-60s.en.vtt"
+    }
+  },
+  "start": {
+    "key": "Start here",
+    "title": "What brings you here?",
+    "intro": "Six ways in, by what you need to do. Each one starts on a page that works today.",
+    "startsAt": "Starts at:",
+    "doors": [
+      { "letter": "A", "who": "For the public", "title": "Am I affected?", "text": "Find out where public bodies use AI, and what routes exist when a decision goes wrong.", "go": "the Algorithm Register", "href": "/intelligence-hub/algorithm-register/" },
+      { "letter": "B", "who": "For journalists", "title": "Check a claim", "text": "Check a claim in minutes: every fact with its official source.", "go": "search the record", "href": "/search/" },
+      { "letter": "C", "who": "For researchers", "title": "Data & methods", "text": "A sourced, citable, downloadable research infrastructure for AI governance.", "go": "data, citations, methods", "href": "/databases/" },
+      { "letter": "D", "who": "For officials", "title": "Compare or brief", "text": "See how other countries regulate AI, provision by provision.", "go": "compare laws", "href": "/ai-law-provisions/" },
+      { "letter": "E", "who": "For companies", "title": "What may apply to my product", "text": "Know which AI rules may apply to you, where and from when — information, not legal advice.", "go": "AI laws by country", "href": "/intelligence-hub/law-and-standards/" },
+      { "letter": "F", "who": "For civil society and educators", "title": "Teach or campaign", "text": "Sourced cases and plain-language explainers to teach with and to build a case on.", "go": "cases with sources", "href": "/registry/incident-map/" }
+    ]
+  },
+  "why": {
+    "key": "Why aipolicy",
+    "title": "Four things you can check for yourself",
+    "items": [
+      { "glyph": "text", "title": "Exact text, not summaries", "text": "Many trackers tell you a law exists. aipolicy shows what it says: each law is read against the same list of questions, and every answer gives the article, the exact words of the official text and the date it was read." },
+      { "glyph": "gate", "title": "Every fact linked to its source", "text": "Every record links to its source, and says what kind of evidence stands behind it. Monthly updates are approved by a person before they are published. Corrections are public and dated." },
+      { "glyph": "linked", "title": "Governance and AI, connected", "text": "The rules, the cases, the incidents and the government uses of AI are kept as linked records in one place, next to a watch on how AI itself is changing." },
+      { "glyph": "noscore", "title": "No scores", "text": "aipolicy does not score or rank countries or companies. It says what it covers and what it does not." }
+    ]
+  },
+  "live": {
+    "key": "On the record this month",
+    "title": "What is new, and what it shows",
+    "intro": "Read from the published record. Nothing here is written by AI.",
+    "loading": "Reading the published record…",
+    "records": {
+      "title": "Latest confirmed records",
+      "note": "The most recently published record in each of five databases.",
+      "checked": "source checked",
+      "linked": "source linked",
+      "more": { "label": "All databases", "href": "/databases/" },
+      "datasets": [
+        { "id": "enforcement", "api": "/v1/enforcement", "base": "/enforcement/" },
+        { "id": "impact-assessments", "api": "/v1/impact-assessments", "base": "/impact-assessments/" },
+        { "id": "evaluations", "api": "/v1/evaluations", "base": "/evaluations/" },
+        { "id": "standards-implementation", "api": "/v1/standards-implementation", "base": "/standards-implementation/" },
+        { "id": "accountability", "api": "/v1/accountability", "base": "/accountability/" }
+      ]
+    },
+    "top5": {
+      "title": "Today's top 5 in AI policy",
+      "note": "Selected from listed sources by written rules, without AI. Headlines are the publishers' own; each links to the original.",
+      "original": "read the original",
+      "more": { "label": "All days", "href": "/news/" }
+    },
+    "matrix": {
+      "title": "From the AI Law Provision Matrix",
+      "provision": "content_labelling",
+      "quoteLaw": "eu-ai-act",
+      "headline": "{n} of {total}",
+      "sub": "coded laws contain a labelling rule",
+      "subPart": "; {n} more in part",
+      "values": { "present": "Present", "partial": "Partly", "absent": "Not found", "not_applicable": "Not applicable", "unclear": "Unclear" },
+      "cite": "{law} · {articles} · exact words of the official text",
+      "strip": "One mark per coded law",
+      "more": { "label": "Open the matrix", "href": "/ai-law-provisions/" }
+    },
+    "multiples": {
+      "title": "One key question per observatory",
+      "intro": "Each chart is a count of what the tracker holds, computed by a written rule. No scores, no rankings.",
+      "open": "Open the observatory",
+      "of": "{value} of {of}",
+      "shown": "{n} of {total} shown",
+      "chart": "Count per {label}"
+    }
+  },
+  "arms": {
+    "key": "The platform",
+    "title": "Four arms, one record",
+    "intro": "Databases are the record of how AI is governed. Observatories watch how AI itself, and its effects, are changing.",
+    "items": {
+      "/databases/": {
+        "more": "All databases",
+        "links": [
+          { "label": "AI Law Provision Matrix", "href": "/ai-law-provisions/" },
+          { "label": "Enforcement & litigation", "href": "/enforcement/" },
+          { "label": "Algorithm Register", "href": "/intelligence-hub/algorithm-register/" }
+        ]
+      },
+      "/observatories/": {
+        "more": "All six observatories",
+        "links": [
+          { "label": "Frontier AI & Models", "href": "/observatories/frontier-ai/" },
+          { "label": "AI Safety & Alignment", "href": "/observatories/ai-safety/" },
+          { "label": "AI Geopolitics & Strategy", "href": "/observatories/ai-geopolitics/" }
+        ]
+      },
+      "/research/": {
+        "more": "All tools",
+        "links": [
+          { "label": "Compare jurisdictions", "href": "/research/compare/" },
+          { "label": "Trends", "href": "/research/trends/" },
+          { "label": "Country pages", "href": "/intelligence-hub/countries/" }
+        ]
+      },
+      "/news/": {
+        "more": "All news",
+        "links": [
+          { "label": "The day's top stories", "href": "/news/" },
+          { "label": "What changed this month", "href": "/intelligence-hub/changes/" },
+          { "label": "Publications", "href": "/publications/" }
+        ]
+      }
+    }
+  }
+}

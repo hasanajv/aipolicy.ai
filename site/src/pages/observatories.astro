@@ -1,26 +1,42 @@
 ---
-// Arm 2: Observatories (WP3.4; owner decision of 30 Nov 2026). The six new observatories (Pillar 2), each a card with
-// the number of its published records, read from the observatories API (WP3.1), or the empty-state line until a person
-// has published one. "Observatory" is reserved for these six (owner, 30 Nov 2026). Ask aipolicy box below.
-// Wording: content/arms/observatories.json (DRAFT).
+// Arm 2: Observatories (owner decision of 1 Dec 2026: observatories are monitoring products, not views of the databases;
+// docs/OBSERVATORIES.md §0). The six as distinct products — what each tracks and its latest activity — and one line on how
+// they differ from the databases. Below, a compact link to Ask aipolicy on its own page /ask/ (owner, 1 Dec 2026: the chat
+// window is not embedded here). Wording: content/arms/observatories.json (DRAFT).
+// Review preview (PUBLIC_OBS_REVIEW_PREVIEW=1, never production): the counts are of collected candidates, labelled.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmHero from '../components/arms/ArmHero.astro';
-import { ObservatoryCards } from '../components/arms/Observatories.jsx';
-import AskBox from '../components/arms/AskBox.jsx';
+import { ObservatoryCards, PreviewBanner } from '../components/arms/Observatories.jsx';
 import O from '../content/arms/observatories.json';
 import F from '../content/arms/five-arms.json';
 import { isApp } from '../lib/app-mode.js';
+import { on } from '../lib/features.js';
+import { previewSnapshot } from '../lib/obs-review-preview.js';
 import '../styles/arms.css';
+import '../styles/observatories.css';
 const arm = F.arms[1];
+const snap = previewSnapshot();
 ---
-<BaseLayout title={O.pageTitle} description={O.description} active="observatories">
+<BaseLayout title={O.pageTitle} description={O.description} active="observatories" noindex={!!snap}>
   <div class="arm-wrap">
     <ArmHero num={arm.num} kicker={O.kicker} badge={O.badge} title={O.title} lede={O.lede} />
+    {snap && <PreviewBanner generated={snap.generated_at} />}
+    <aside class="obs-diff" aria-label={O.difference.label}>
+      <p class="obs-diff__row"><span class="obs-diff__k">{O.difference.kDatabases}</span><span>{O.difference.databases}</span></p>
+      <p class="obs-diff__row obs-diff__row--obs"><span class="obs-diff__k">{O.difference.kObservatories}</span><span>{O.difference.observatories}</span></p>
+      <a class="obs-diff__link" href={O.difference.href}>{O.difference.link} →</a>
+    </aside>
     <section class="arm-section" aria-labelledby="obs-list-h">
       <h2 class="arm-h2" id="obs-list-h" style="margin-bottom:18px">{O.listTitle}</h2>
-      <ObservatoryCards client:load />
+      <ObservatoryCards client:load preview={snap ? snap.index : undefined} />
     </section>
-    {!isApp && <AskBox client:visible arm="observatories" />}
+    {!isApp && on('ask') && (
+      <aside class="obs-askcard is-dark" aria-label={F.ask.kicker}>
+        <p class="obs-askcard__k">{F.ask.kicker}</p>
+        <p class="obs-askcard__t">{F.ask.text}</p>
+        <a class="obs-askcard__link" href="/ask/">{F.ask.kicker} →</a>
+      </aside>
+    )}
     <div style="height:72px"></div>
   </div>
 </BaseLayout>

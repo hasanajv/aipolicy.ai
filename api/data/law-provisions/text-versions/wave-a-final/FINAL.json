@@ -1,0 +1,148 @@
+{
+ "file": "Wave A final values (1 Dec 2026)",
+ "texts": {
+  "eu-ai-act@2024-oj": {
+   "file": "wave-a-final/eu-ai-act__2024-oj.json",
+   "answers": 31,
+   "agreement_on_value": {
+    "answers": 31,
+    "same_value": 31,
+    "rate": 100.0
+   },
+   "changed_from_wave_a": [],
+   "by_value": {
+    "present": 30,
+    "partial": 1
+   }
+  },
+  "eu-ai-act@2021-proposal": {
+   "file": "wave-a-final/eu-ai-act__2021-proposal.json",
+   "answers": 31,
+   "agreement_on_value": {
+    "answers": 31,
+    "same_value": 31,
+    "rate": 100.0
+   },
+   "changed_from_wave_a": [],
+   "by_value": {
+    "present": 23,
+    "absent": 6,
+    "partial": 1,
+    "not_applicable": 1
+   }
+  },
+  "us-ny-raise@2025-ch699": {
+   "file": "wave-a-final/us-ny-raise__2025-ch699.json",
+   "answers": 31,
+   "agreement_on_value": {
+    "answers": 31,
+    "same_value": 28,
+    "rate": 90.3
+   },
+   "changed_from_wave_a": [],
+   "by_value": {
+    "present": 13,
+    "absent": 17,
+    "partial": 1
+   }
+  },
+  "us-ca-sb1047@2024-enrolled": {
+   "file": "wave-a-final/us-ca-sb1047__2024-enrolled.json",
+   "answers": 31,
+   "agreement_on_value": {
+    "answers": 31,
+    "same_value": 28,
+    "rate": 90.3
+   },
+   "changed_from_wave_a": [
+    {
+     "provision": "post_market_monitoring",
+     "from": "partial",
+     "to": "present"
+    }
+   ],
+   "by_value": {
+    "present": 13,
+    "absent": 12,
+    "partial": 6
+   }
+  }
+ },
+ "decided_on": "2026-12-01",
+ "decided_by": "Matrix lead editor (Claude Opus 5.5, AI model, under the owner’s delegation of 1 Dec 2026); every recommended verdict of the blind check accepted",
+ "approval_basis": "first_release_ai_checked (decision D1)",
+ "independent_check": "wave-a-blind/ (verdicts.json, COMPARISON.md)",
+ "agreement_total": {
+  "answers": 124,
+  "same_value": 118,
+  "rate": 95.2
+ },
+ "agreement_per_question_below_4_of_4": {
+  "exempt_research": {
+   "same_value": 3,
+   "of": 4
+  },
+  "human_oversight": {
+   "same_value": 3,
+   "of": 4
+  },
+  "registration": {
+   "same_value": 2,
+   "of": 4
+  },
+  "post_market_monitoring": {
+   "same_value": 2,
+   "of": 4
+  }
+ },
+ "quotation_check": {
+  "wave_a": "89 quotations, no problem (LEAD-NOTES.md, section 2)",
+  "blind": "91 quotations, no problem"
+ },
+ "disagreements": 6,
+ "disagreements_resolved": {
+  "by_verdict": {
+   "wave_a_right": 2,
+   "needs_rule": 4
+  },
+  "final_value": {
+   "wave_a_value_kept": 5,
+   "blind_value_adopted": 1
+  }
+ },
+ "lead_decisions": [
+  "Every recommended verdict of verdicts.json accepted, including California SB 1047 / monitoring after deployment = present (the blind reading).",
+  "Four coding-rule clarifications adopted as DRAFT (R1 to R4 in each file).",
+  "New York ch. 699: standing law, entry into force 2026-03-19, end of the period open (needs a lawyer).",
+  "Colorado SB 24-205 (history only, not coded in Wave A): standing law, duties applied from 30 June 2026, replaced on 1 January 2027 by SB 26-189; a U.S. District Court order of 27 April 2026 bars the Attorney General from enforcing it, as reported in the Final Fiscal Note of SB 26-189 (8 September 2026)."
+ ],
+ "coding_rule_clarifications": {
+  "R1": {
+   "provision": "prohibited_practices",
+   "sentence": "A ban defined by a risk standard and not by a named use is coded \"present\" only where the text itself is worded as a prohibition (\"shall not deploy … if\", \"shall not use … if\"); the note says that the ban is defined by a risk standard. A duty to make a system safe before deployment is not a ban."
+  },
+  "R2": {
+   "provision": "registration",
+   "sentence": "Sending a policy document (a protocol, a framework) to an authority is documentation, not registration or filing. A duty to send an authority a statement that identifies the model or its developer on first use, where no register exists, is coded \"partly\"."
+  },
+  "R3": {
+   "provision": "post_market_monitoring",
+   "sentence": "A yearly review of the developer’s own protocol, framework or compliance is not monitoring after deployment. A periodic review counts only where it must assess the system or model itself while it is in use; such a review is coded \"present\"."
+  },
+  "R4": {
+   "provision": "human_oversight",
+   "sentence": "A duty only to keep the capability to stop or shut down the AI, with no duty to oversee it in operation, is coded \"partly\"."
+  }
+ },
+ "files_sha256": {
+  "eu-ai-act__2024-oj.json": "839bd8eee01974f25b0962e76d0739c23d1ceb3d38b37051f3402392ae416762",
+  "eu-ai-act__2021-proposal.json": "bc59383e97cc1ec575b5b4ff850022c1130818160250a1b7cd2623cb423947ea",
+  "us-ny-raise__2025-ch699.json": "b44846c642e21b95e828726006368fa9751781eecd0c366aa55b8c1dc112ff5c",
+  "us-ca-sb1047__2024-enrolled.json": "e58016501034c46b48ef853ab037b6a6dd9748ab4b9a35a6984bade4cd2a11cb"
+ },
+ "held_and_person_resolved": {
+  "held_for_a_rule": 6,
+  "needs_person": 1,
+  "note": "The six held answers are final under R1 to R4; the one for a person (New York, entry into force) records 2026-03-19, computed from Section 3 and the date of signing; only the end of the period still needs a lawyer."
+ }
+}

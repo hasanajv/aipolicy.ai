@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 512" width="720" height="512" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Frontier AI Safety Commitments (Seoul, 2024): 20 organisations by public evidence of a published safety framework</title>
+<desc id="d">6 of 20 organisations have a framework version in the tracker dated on or before 10 February 2025; 3 have a framework document whose date cannot be placed against that day; 11 have no dated framework version in the tracker. The last two groups are shown as not yet assessed.</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#cfcfcf"/><rect width="2.5" height="6" fill="#8a8a8a"/></pattern></defs>
+<rect width="720" height="512" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" fill="#191919" font-weight="600" text-anchor="start" >6 of 20 organisations: a framework dated on or before the Paris summit</text>
+<text x="24" y="56" font-size="13" fill="#666666" font-weight="400" text-anchor="start" >Frontier AI Safety Commitments (Seoul, 2024) · one square per organisation · status on 1 December 2026</text>
+<rect x="24" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="56" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="88" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="120" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="152" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="184" y="78" width="30" height="18" fill="#1b64be"/>
+<rect x="216" y="78" width="30" height="18" fill="url(#hatch)"/>
+<rect x="248" y="78" width="30" height="18" fill="url(#hatch)"/>
+<rect x="280" y="78" width="30" height="18" fill="url(#hatch)"/>
+<rect x="312" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="344" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="376" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="408" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="440" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="472" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="504" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="536" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="568" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="600" y="78" width="30" height="18" fill="#cfcfcf"/>
+<rect x="632" y="78" width="30" height="18" fill="#cfcfcf"/>
+<text x="24" y="142" font-size="26" fill="#191919" font-weight="600" text-anchor="start" >6</text>
+<text x="62" y="138" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Public evidence: a framework version dated on or before 10 February 2025</text>
+<rect x="62" y="155" width="13" height="13" rx="2" fill="#1b64be"/><text x="82" y="166" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Amazon</text>
+<rect x="278" y="155" width="13" height="13" rx="2" fill="#1b64be"/><text x="298" y="166" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Anthropic</text>
+<rect x="494" y="155" width="13" height="13" rx="2" fill="#1b64be"/><text x="514" y="166" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Google</text>
+<rect x="62" y="181" width="13" height="13" rx="2" fill="#1b64be"/><text x="82" y="192" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Magic</text>
+<rect x="278" y="181" width="13" height="13" rx="2" fill="#1b64be"/><text x="298" y="192" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Naver</text>
+<rect x="494" y="181" width="13" height="13" rx="2" fill="#1b64be"/><text x="514" y="192" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >OpenAI</text>
+<text x="24" y="250" font-size="26" fill="#191919" font-weight="600" text-anchor="start" >3</text>
+<text x="62" y="246" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Not yet assessed: a framework document exists, but its date is not settled</text>
+<rect x="62" y="263" width="13" height="13" rx="2" fill="url(#hatch)"/><text x="82" y="274" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Microsoft</text>
+<rect x="278" y="263" width="13" height="13" rx="2" fill="url(#hatch)"/><text x="298" y="274" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >NVIDIA</text>
+<rect x="494" y="263" width="13" height="13" rx="2" fill="url(#hatch)"/><text x="514" y="274" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >xAI</text>
+<text x="24" y="332" font-size="26" fill="#191919" font-weight="600" text-anchor="start" >11</text>
+<text x="72" y="328" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Not yet assessed: no dated framework version in the tracker</text>
+<rect x="62" y="345" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="82" y="356" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >01.ai</text>
+<rect x="278" y="345" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="298" y="356" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Cohere</text>
+<rect x="494" y="345" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="514" y="356" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >G42</text>
+<rect x="62" y="371" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="82" y="382" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >IBM</text>
+<rect x="278" y="371" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="298" y="382" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Inflection AI</text>
+<rect x="494" y="371" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="514" y="382" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Meta</text>
+<rect x="62" y="397" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="82" y="408" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Minimax</text>
+<rect x="278" y="397" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="298" y="408" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Mistral AI</text>
+<rect x="494" y="397" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="514" y="408" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Samsung Electronics</text>
+<rect x="62" y="423" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="82" y="434" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Technology Innovation Institute</text>
+<rect x="278" y="423" width="13" height="13" rx="2" fill="#cfcfcf"/><text x="298" y="434" font-size="13" fill="#191919" font-weight="400" text-anchor="start" >Zhipu.ai</text>
+<text x="24" y="466" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >&quot;Not yet assessed&quot; is not a finding that nothing was published: no dated document has been confirmed in the tracker.</text>
+<text x="24" y="482" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >Source: aipolicy Commitments vs Delivery and Safety frameworks trackers; items confirmed by the independent</text>
+<text x="24" y="498" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >check of 1 December 2026. DRAFT.</text>
+</svg>

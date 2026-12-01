@@ -160,3 +160,133 @@ Don't
 | `components/Header.astro`, `Footer.astro` | Their own scoped styles |
 
 Many static pages still carry inline styles from the original design references.
+
+## Design pass (1 Dec 2026): the drawing language, as components
+
+The architecture drawings' language (ink on paper, red annotations, peelable layers, follow one record) is available
+to every page as components. Prototypes and reasoning: `design/design-pass/`. Wording of the home page and the
+Blueprint: `docs/WORDING-PACK-DESIGN-PASS.md` (DRAFT).
+
+**Files**
+
+| File | What |
+|---|---|
+| `site/src/styles/ds.css` | The added tokens and every `ds-` class. Loaded by the components; safe next to any page CSS |
+| `site/src/components/ds/` | The components (`index.js` exports all of them) |
+| `site/src/components/ds/enhance.js` + `DsRuntime.astro` | Behaviour, once per page: `<DsRuntime />` |
+| `site/src/components/ds/blueprint/` | The Blueprint: `layout.js` (geometry, frames), `draw.js` (SVG at build time), `client.js` (motion), `Blueprint.jsx`, `BlueprintRuntime.astro` |
+| `site/src/components/ds/charts.js` | Chart primitives that return SVG strings (`hbars`, `cols`, `dots`) |
+
+**Tokens added to `global.css`'s** (in `ds.css`): `--sheet` `#FDFBF7` (drawing surface), `--grid` `#E6E0D2`, `--rule-2`
+`#BDB6A6`, `--amber` / `--amber-wash` (held in review), `--red-wash`, `--teal-wash`, the chart palette `--c1` `#00707B`,
+`--c2` `#B23B2E`, `--c3` `#B47A12`, `--c4` `#3B66B0`, `--c-other` `#8C8577`, `--c1-light`; motion `--e-out`, `--t-fast`
+160 ms, `--t-med` 320 ms, `--t-slow` 600 ms; the label floor `--ds-label` (12 px, 13 px at ≤ 760 px); `--ds-mono`.
+
+**Rules**
+
+- **Labels: never under 12 px on desktop, 13 px on phones.** Use `var(--ds-label)` for mono labels. In a drawing the
+  floor is in rendered pixels: choose the font size in drawing units for the width the drawing is shown at
+  (`blueprint/layout.js` shows how; `charts.js` takes the shown width as `W`).
+- **Server first.** A drawing or chart is written as SVG at build time (a pure function that returns a string, inside
+  a component rendered without a client directive). JavaScript only adds motion and interaction.
+- **Complete at rest.** Without JavaScript, with `prefers-reduced-motion` and in print, everything is visible: hidden
+  layers are shown one under the other, steppers read as numbered lists, reveals are already in place.
+- **Motion** changes `transform` and `opacity` only, stops off screen and in a hidden tab, and can be paused.
+- **Status:** `<StatusChip />` says Live. There is no other status; what is not live is not shown (or, inside a
+  drawing that must show the structure, is an outline without a status).
+- **No sample data** in a production build. A figure without data is left out.
+
+**Components** (`import { … } from '../components/ds/index.js'`)
+
+| Component | Use |
+|---|---|
+| `StatusChip` | The Live chip (`onDark`, `live={bool}`) |
+| `KeyLabel`, `Tag` (`evidence`), `Quote` (`cite`, `lang`) | Red mono eyebrow; small tag / evidence class; the exact words of a source |
+| `Sheet` (`grid`, `pad`, `as`) | The framed drawing surface a record or chart sits on |
+| `TitleBlock` (`title`, `tag`, `cells`) | The title block of a sheet: what it is and its facts |
+| `Stamp` (`title`, `lines`, `tone`) | A dated mark on a sheet |
+| `DimensionLine` | A measured span with its label |
+| `Callout` (`n`, `title`, `lead`), `NumberMarker` (`n`, `anchor`), `Tick` | A numbered note and the point it belongs to |
+| `LeaderLines` | Wraps callouts and their sheet; lines are drawn in the browser between `data-lead` and `data-anchor`. Set `--ds-leaders: off` on it under about 1100 px: the numbers then carry the link |
+| `PeelLayers` + `PeelPanels` | "Peel a layer" buttons and the notes of each layer; emits `ds:peel` |
+| `Stepper` | "Follow one record": steps, range input, previous / next; emits `ds:step`; `el.dsStep(i, { silent })` |
+| `Figure` (+ `Headline`, `Legend`, `Chart`, `DataTable`, `MethodSheet`) | The figure frame: number, title, headline figure, Chart / Table / Method as layers; emits `ds:tab` |
+| `Term`, `Defined`, `PlainWords` | Tap-to-define glossary words; the "In plain words" box of a page (`page` = key in `plain-words.json`) |
+| `Blueprint` (`variant="compact" | "expanded"`, `stepper`, `peel`) | The building. Needs `<BlueprintRuntime />` for motion |
+
+`data-ds-reveal` on any element gives it the reveal on scroll (only when it starts below the fold).
+Islands that render ds markup later call `window.dsEnhance?.(element)` for reveals, leader lines and steppers; clicks
+and keys are delegated from the document and need nothing.
+
+
+### Part 2 (1 Dec 2026): record sheets, the Assay, methodology blocks
+
+| File | What |
+|---|---|
+| `site/src/components/ds/record/RecordSheet.jsx`, `model.js`, `site/src/styles/ds-record.css` | The record as an annotated sheet, for every database record page; `ObservationNotes` is its compact form |
+| `site/src/components/ds/assay/` (`draw.js`, `Assay.jsx`, `client.js`, `AssayRuntime.astro`) | The Assay (concept A): the route of one record, SVG at build time; the browser moves the ring |
+| `site/src/components/ds/method/MethodologyBlock.astro`, `pages.js`, `site/src/styles/ds-method.css` | The ten-section methodology block of a database, observatory or tool; which page shows which block |
+| `site/src/pages/how-we-verify.astro` | "How we verify" |
+
+| Component | Use |
+|---|---|
+| `RecordSheet` (`dataset`, `id`, `title`, `sources`, `quote`, `date`, `changes`, `version`, `publishedAt`, `updatedAt`, `lastChecked`, `cite`, `page`, `api`, `corrections`) | Wrap a record page's existing layout: it becomes the sheet. Put `data-anchor="source" \| "quote" \| "date"` on the existing elements, and `data-rs-plain` on what the sheet replaces (the page's own cite, history and evidence boxes). Inside a Preact island; it loads `enhance.js` itself |
+| `ObservationNotes` (`notes`, `dataset`, `id`) | The same notes as a folded numbered list, for one value among many (governance observations) |
+| `Assay` (`id`, `stepper`) + `<AssayRuntime />` | The drawing; follows the `Stepper` named by `stepper`. `[data-as-artifacts="#stepper"] > [data-i]` are per-step panels, `[data-as-cards="#stepper"] button[data-i]` step cards |
+| `MethodologyBlock` (`block`, `words`, `as`) | `block` = key of `content/methodology/<key>.json`; `words` = key in `plain-words.json` whose terms are tap-to-define (default: the block's key) |
+
+**Rules of the record sheet** (`record/model.js`; DECISIONS.md, 1 Dec 2026, truthful verification wording)
+
+- A note states only what the API records for this one record: the record's own payload (sources, quotation, dates,
+  changes) and `GET /v1/records/:dataset/:id/meta` (evidence class, verification dimensions, approval basis, stored versions).
+- A check appears with a tick only when it is recorded. What is not recorded is listed as "not recorded".
+- The approval basis is the stored one (`provenance.approval_basis`, else the `human_review` dimension): a person, the
+  owner's bulk decision of 24 Nov 2026, the AI-checked first release, bulk publication, taken as declared, or not recorded.
+- The quote note exists only when the record has a quotation.
+- One DOM, two views: "Plain page" shows the existing layout unchanged; the choice is kept on the device.
+- Under 1100 px, in print and without JavaScript there are no leader lines: the numbers on note and point carry the link.
+
+### Design pass, part 3 (1 Dec 2026): matrix and observatory template
+
+No ds component was changed. Page-level files that use them:
+
+| File | What |
+|---|---|
+| `site/src/components/provisions/ProvisionMatrix.jsx`, `marks.jsx`, `site/src/styles/provisions-ds.css` | The AI Law Provision Matrix: marks (shape carries the value), Compare drawn on the matrix, comparison sheet, cell detail (bottom sheet on phones), "Compare definitions", general laws as their own labelled group with a filter |
+| `site/src/pages/ai-law-provisions/methodology.astro`, `components/provisions/MethodDetail.astro`, `MethodFigures.jsx` | The matrix methodology page (ten sections, native `<details>`), with three worked examples as ds `Figure`s counted from the live data |
+| `site/src/components/arms/obs/Figures.jsx` | A key question of an observatory as a ds `Figure`: headline number, chart with annotations from the data, Chart / Table / Method layers. `bars` and single-series `columns` charts use `charts.js`; other kinds keep their own drawing inside the frame |
+| `site/src/components/arms/obs/MethodLayers.astro`, `Details.astro`, `site/src/styles/observatories-ds.css` | The method of an observatory as five peelable layers (ds `PeelLayers`), from `content/methodology/<key>.json`; passed to the island as the `method` slot, so it is static HTML |
+
+Patterns worth reusing: a chart inside an island is drawn at the measured width of its container (`useWidth` in
+`Figures.jsx`), so the 12 / 13 px label floor holds at every width; a grid that holds a `Figure` needs
+`grid-template-columns: minmax(0, 1fr)`; an arrow-key grid keeps one cell in the tab order by setting `tabindex` in the DOM.
+
+### Design pass, part 4 (1 Dec 2026): Research & Analysis, News & Publications, About, Advisory, Press, admin
+
+No ds component and no line of `ds.css` was changed. Page-level files that use them:
+
+| File | What |
+|---|---|
+| `site/src/components/analysis/AnalysisShell.astro` (`tool`, `methodology`), `site/src/styles/analysis-ds.css` | The frame of a Research & Analysis tool: "In plain words" (`plain-words.json` `research-<tool>`), the tool, then its `MethodologyBlock` "one layer down"; slots `before` and `after`; the label floor for the tools' own small text |
+| `site/src/components/analysis/{Compare,Trends,Timeline,Signals}.jsx`, `lib.jsx` (`FG`, `useWidth`) | Each result is a ds `Figure` with a headline number and Chart / Table / Method layers. Trends and Signals charts are drawn at the measured width; Signals uses `charts.js` `cols` |
+| `site/src/pages/research.astro`, `research/method.astro` | The arm page (plain words, the "how the tools read the record" strip, Live chips, the link to the matrix); the method page (nine rules on one sheet, `PeelLayers` over the four tools' methodologies) |
+| `site/src/components/news/NewsDigest.jsx`, `site/src/styles/news-ds.css` | The daily top five as an annotated front page: `TitleBlock` (day, sources read, published, rule version: all from the API), notes A and B (`Callout`, `NumberMarker`), sources per story, "Also reported by" shown. Rendered at build time when `NEWS_BUILD_API` is set |
+| `site/src/components/about/Firewall.astro`, `site/src/styles/firewall.css` | The firewall as a plan drawn in HTML (two rooms, the wall, what may cross), optional `rules` as numbered notes. Used on /advisory/, /services/ and About section 09 |
+| `site/src/components/about/HowBuilt.astro` | About: the expanded `Blueprint` (static), a title block, the ds Live chip instead of the page's own |
+| `site/src/components/ds-pages/BrandBlock.jsx` | `TitleBlock` with the wordmark as its title, for `.astro` pages |
+| `site/src/pages/press.astro`, `publications.astro`, `advisory.astro`, `services.astro` | "aipolicy in brief" sheet; plain line and Live chips; title block, Live chips and the firewall; the firewall |
+| `admin/src/ui.jsx` (`SheetBlock`, `FigFrame`, `PageHeader` `eyebrow` / `block`), `admin/src/styles.css` (`dx-` classes) | The admin's own light version: title block, mono eyebrow, counts in a figure frame, "Update due" / "Up to date" chips. Presentation only |
+
+Things learned, worth knowing before the next page:
+
+- **An element passed as a prop from an `.astro` file does not reach a Preact component as an element.**
+  `<TitleBlock title={<Brand />} />` written in `.astro` renders an empty title (and `brandify()` prints
+  `[object Object]`). Use `BrandBlock`, or build the element inside a `.jsx` component. `MethodologyBlock.astro` has
+  this fault today: its title block shows no wordmark (part 2's file; reported, not changed here).
+- **A chart inside an island that draws after its data has loaded needs a callback ref** to measure its width
+  (`useWidth` in `analysis/lib.jsx`): with a plain ref the element does not exist when the effect runs.
+- **A drawing that must stay readable on a phone can be HTML.** The firewall and the "how the tools read the record"
+  strip are grids with CSS lines: every label is real text at the label floor, and they need no second drawing.
+- A wide ds drawing in a narrow column (About's 1180 px column) must be let out to the width it was drawn for, or its
+  labels fall under 12 px (`.hb__draw` in `HowBuilt.astro`).
+

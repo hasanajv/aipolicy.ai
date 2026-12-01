@@ -92,9 +92,12 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     // every rule points to a sector that exists; the page words every theme and every limit; "in build", never a subscription
     for (const r of TOPIC_RULES) expect(CONTENT.step2.themes[r.id], r.id).toEqual(expect.any(String));
     for (const l of ['aggregate_only', 'not_record_based', 'no_sector_field', 'no_code_for_sector', 'no_records_published', 'no_match']) expect(CONTENT.limits[l], l).toEqual(expect.any(String));
-    expect(CONTENT.badge).toBe('In build');
-    // Phase 5 (DRAFT wording): in build; the guided page is free; the chat is for paying subscribers only (never "not part of any subscription")
-    expect(CONTENT.notice).toMatch(/^In build\./);
+    // Launch wording pass (1 Dec 2026, docs/WORDING-PACK-LAUNCH.md): the page is shown only while Ask operates, so it
+    // carries no status badge and no "in build"; the guided page is free; the chat is for paying subscribers only
+    // (never "not part of any subscription").
+    expect(CONTENT.badge).toBe('');
+    expect(JSON.stringify(CONTENT)).not.toMatch(/\bin build\b/i);
+    expect(CONTENT.notice).toMatch(/^This guided research page is free to use\./);
     expect(CONTENT.notice).toMatch(/only to paying subscribers/);
     expect(CONTENT.notice).not.toMatch(/not part of any subscription/i);
     expect(JSON.stringify(CONTENT)).not.toMatch(/countries tracked|peer-reviewed|ranking of|best|worst|score/i);

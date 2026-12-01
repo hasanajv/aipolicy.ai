@@ -1,0 +1,317 @@
+{
+ "release": "release-1-v3-patch",
+ "base": "release-1",
+ "codebook_version": 3,
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official texts; two passes",
+ "method": "Changes to release 1 under codebook version 3 (lead decisions of 1 December 2026 after the independent check of release 2). release-1.json is not edited. The import never overwrites an existing cell: on a database that already holds release 1, these changes are made by a person with “Correct” in the admin; on an empty database, import this file before release-1.json.",
+ "changed_since_independent_check": [
+  "kr-ai-basic-act/data_governance",
+  "jp-ai-promotion/risk_management",
+  "jp-ai-promotion/transparency_users",
+  "cn-deep-synthesis/prohibited_practices",
+  "us-tx-hb149/registration"
+ ],
+ "changes": [
+  {
+   "cell": "kr-ai-basic-act/data_governance",
+   "value_before": "absent",
+   "value_after": "partial",
+   "fields_changed": [
+    "value",
+    "articles",
+    "quote",
+    "note",
+    "translation"
+   ],
+   "reason": "Codebook version 3, rule on who is bound: Article 15(1) obliges the Minister to pursue policies to secure the quality of training data.",
+   "before": {
+    "provision": "data_governance",
+    "value": "absent",
+    "note": "No requirement on the quality or management of training or input data for operators. Training data appears only as something to be explained: operators of high-impact AI must have a plan to explain, among other things, an overview of the training data (Article 34(1)(2)), coded under the right to an explanation. Article 15 concerns State policy on training data.",
+    "second_pass": "changed"
+   },
+   "after": {
+    "provision": "data_governance",
+    "value": "partial",
+    "note": "Binds the State, not operators: the Minister must pursue policies on the production, collection, management, distribution and use of training data and on securing its quality. No requirement on the quality or management of training or input data for operators. Training data also appears as something to be explained: operators of high-impact AI must have a plan to explain, among other things, an overview of the training data (Article 34(1)(2)), coded under the right to an explanation. From 21 April 2027 Article 15-2 adds rules for the integrated training-data system.",
+    "second_pass": "changed",
+    "articles": "Article 15(1)",
+    "quote": "과학기술정보통신부장관은 관계 중앙행정기관의 장과 협의하여 학습용데이터의 생산ㆍ수집ㆍ관리ㆍ유통ㆍ활용 촉진 및 품질수준 확보 등을 위하여 필요한 시책을 추진하여야 한다.",
+    "translation": "The Minister of Science and ICT shall, in consultation with the heads of the central administrative agencies concerned, pursue the policies needed to promote the production, collection, management, distribution and use of training data and to secure its level of quality."
+   }
+  },
+  {
+   "cell": "jp-ai-promotion/risk_management",
+   "value_before": "absent",
+   "value_after": "absent",
+   "fields_changed": [
+    "note"
+   ],
+   "reason": "Codebook version 3, rule on who is bound: HELD FOR A PERSON. Value unchanged; the note now gives both readings.",
+   "hold_for_person": true,
+   "before": {
+    "provision": "risk_management",
+    "value": "absent",
+    "note": "No risk management duty on businesses. Article 13 has the State prepare guidelines in line with international norms.",
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "risk_management",
+    "value": "absent",
+    "note": "Held for a person under codebook version 3. Reading 1 (kept: not found): no risk management duty on businesses; Article 13 has the State prepare guidelines in line with international norms, and Article 16 has the State analyse cases of infringement and study countermeasures, which is research and guidance, not a risk process. Reading 2 (partly): these are duties on the State to take measures for the proper conduct of research, development and use, and a duty addressed only to the State is coded “partly” with the note “binds the State, not operators”.",
+    "second_pass": "changed"
+   }
+  },
+  {
+   "cell": "jp-ai-promotion/transparency_users",
+   "value_before": "absent",
+   "value_after": "partial",
+   "fields_changed": [
+    "value",
+    "articles",
+    "quote",
+    "note",
+    "translation"
+   ],
+   "reason": "Codebook version 3, rule on who is bound: a duty or principle addressed only to the State is “partly”. Same footing as Taiwan Article 4(5) in release 2.",
+   "before": {
+    "provision": "transparency_users",
+    "value": "absent",
+    "note": "No duty to tell people they are dealing with AI. Article 3(4) states, as a basic principle, that measures such as securing transparency in the process of research, development and use must be taken; it places no disclosure duty on businesses.",
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "transparency_users",
+    "value": "partial",
+    "note": "Binds the State, not operators: a basic principle that measures such as securing transparency in the process of research, development and use must be taken. No duty to tell people they are dealing with AI, and no disclosure duty on businesses.",
+    "second_pass": "changed",
+    "articles": "Article 3(4)",
+    "quote": "人工知能関連技術の研究開発及び活用の過程の透明性の確保その他の必要な施策が講じられなければならない。",
+    "translation": "measures such as securing transparency in the process of research, development and use of AI-related technology, and other necessary measures, must be taken."
+   }
+  },
+  {
+   "cell": "cn-deep-synthesis/prohibited_practices",
+   "value_before": "present",
+   "value_after": "present",
+   "fields_changed": [
+    "articles",
+    "note",
+    "structured"
+   ],
+   "reason": "Codebook version 3, sentence on label-tampering bans: not a banned AI use; noted under content labelling. Value unchanged (the content bans of Article 6 remain); the Article 18 item leaves the list of practices.",
+   "before": {
+    "provision": "prohibited_practices",
+    "value": "present",
+    "articles": "Articles 6, 18",
+    "quote": "深度合成服务提供者和使用者不得利用深度合成服务制作、复制、发布、传播虚假新闻信息。",
+    "note": "Also: no use of deep synthesis services for information or activities prohibited by laws and administrative regulations (Article 6(1)); no deleting, altering or hiding of deep synthesis labels (Article 18).",
+    "structured": {
+     "practices": [
+      "producing or spreading information prohibited by law, or activities endangering national security, public interest or others’ lawful rights (Art. 6(1))",
+      "producing or spreading fake news information (Art. 6(2))",
+      "deleting, altering or hiding deep synthesis labels (Art. 18)"
+     ]
+    },
+    "translation": "Deep synthesis service providers and users must not use deep synthesis services to produce, copy, publish or disseminate fake news information.",
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "prohibited_practices",
+    "value": "present",
+    "articles": "Article 6",
+    "quote": "深度合成服务提供者和使用者不得利用深度合成服务制作、复制、发布、传播虚假新闻信息。",
+    "note": "Also: no use of deep synthesis services for information or activities prohibited by laws and administrative regulations (Article 6(1)). The ban on deleting, altering or hiding deep synthesis labels (Article 18) is conduct around labelling and, under codebook version 3, is not listed as a banned practice.",
+    "structured": {
+     "practices": [
+      "producing or spreading information prohibited by law, or activities endangering national security, public interest or others’ lawful rights (Art. 6(1))",
+      "producing or spreading fake news information (Art. 6(2))"
+     ]
+    },
+    "translation": "Deep synthesis service providers and users must not use deep synthesis services to produce, copy, publish or disseminate fake news information.",
+    "second_pass": "changed"
+   }
+  },
+  {
+   "cell": "us-tx-hb149/registration",
+   "value_before": "absent",
+   "value_after": "partial",
+   "fields_changed": [
+    "value",
+    "articles",
+    "quote",
+    "note",
+    "structured"
+   ],
+   "reason": "Codebook version 3, rule on who is bound, State-as-deployer clause: state agencies must list their AI systems; coded as for any deployer, narrow group.",
+   "before": {
+    "provision": "registration",
+    "value": "absent",
+    "note": "No registration of systems or developers. State agencies must list their AI systems in internal information-resources reviews (Government Code § 2054.0965(b)(2), as amended), which is an inventory inside government.",
+    "second_pass": "agree"
+   },
+   "after": {
+    "provision": "registration",
+    "value": "partial",
+    "note": "Applies to public bodies as deployers: state agencies must list their AI systems in their information-resources deployment review. No registration of systems or developers in the private sector.",
+    "second_pass": "changed",
+    "articles": "Sec. 7 of the Act (Government Code § 2054.0965(b)(2), as amended)",
+    "quote": "an inventory of the agency's major databases, artificial intelligence systems, as defined by Section 551.001, Business & Commerce Code, and applications;",
+    "structured": {
+     "deadline": "not stated in the Act (part of the agency’s periodic information-resources review)"
+    }
+   }
+  }
+ ],
+ "laws": [
+  {
+   "law": {
+    "key": "kr-ai-basic-act",
+    "record_id_prefix": "a04da188",
+    "record_key": "framework-act-on-the-development-of-artificial-intelligence-and-establishment-of-kr",
+    "short": "Korea AI Basic Act",
+    "jurisdiction": "Republic of Korea",
+    "text_version": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법, as shown on the official current-law page on 1 December 2026: in force as amended by Act No. 21311 of 20 January 2026 (fully applicable from 21 July 2026; original Act No. 20676 of 21 January 2025), and already showing the amendment by Act No. 22076 of 20 October 2026 (Articles 15 and 15-2), which applies from 21 April 2027.",
+    "language": "ko",
+    "language_note": "Coded from the official Korean text. An official English translation of this amended version was not retrieved; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법",
+    "source_note": "Korean Law Information Center (Ministry of Government Legislation), current-law page read on 1 December 2026. The Act leaves thresholds and details to its Enforcement Decree, which is a separate Law & Standards record and is not coded here.",
+    "text_style": "kr",
+    "texts": [
+     "kr-b2.txt"
+    ],
+    "other_texts": [
+     "kr-search.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "data_governance",
+     "value": "partial",
+     "note": "Binds the State, not operators: the Minister must pursue policies on the production, collection, management, distribution and use of training data and on securing its quality. No requirement on the quality or management of training or input data for operators. Training data also appears as something to be explained: operators of high-impact AI must have a plan to explain, among other things, an overview of the training data (Article 34(1)(2)), coded under the right to an explanation. From 21 April 2027 Article 15-2 adds rules for the integrated training-data system.",
+     "second_pass": "changed",
+     "articles": "Article 15(1)",
+     "quote": "과학기술정보통신부장관은 관계 중앙행정기관의 장과 협의하여 학습용데이터의 생산ㆍ수집ㆍ관리ㆍ유통ㆍ활용 촉진 및 품질수준 확보 등을 위하여 필요한 시책을 추진하여야 한다.",
+     "translation": "The Minister of Science and ICT shall, in consultation with the heads of the central administrative agencies concerned, pursue the policies needed to promote the production, collection, management, distribution and use of training data and to secure its level of quality."
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "jp-ai-promotion",
+    "record_id_prefix": "2341c658",
+    "record_key": "act-on-promotion-of-research-and-development-and-utilization-of-artificial-intel-jp",
+    "short": "Japan AI Promotion Act",
+    "jurisdiction": "Japan",
+    "text_version": "Act No. 53 of 2025 (令和七年法律第五十三号), e-Gov revision 507AC0000000053_20250901 (current, fully in force since 1 September 2025).",
+    "language": "ja",
+    "language_note": "Coded from the official Japanese text. No official English translation of the full Act was found (the Cabinet Office publishes only an overview in provisional English translation); the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://laws.e-gov.go.jp/law/507AC0000000053",
+    "source_note": "e-Gov Law Search (Digital Agency), read through its public API on 1 December 2026. Dates checked against the Cabinet Office page https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html. The e-Gov text leaves out Articles 3 and 4 of the Supplementary Provisions (amendments to other acts); they were read in the text as enacted on the House of Representatives site (https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/housei/21720250604053.htm) and no cell depends on them.",
+    "text_style": "jp",
+    "texts": [
+     "jp-ja.txt",
+     "jp-shugiin.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Held for a person under codebook version 3. Reading 1 (kept: not found): no risk management duty on businesses; Article 13 has the State prepare guidelines in line with international norms, and Article 16 has the State analyse cases of infringement and study countermeasures, which is research and guidance, not a risk process. Reading 2 (partly): these are duties on the State to take measures for the proper conduct of research, development and use, and a duty addressed only to the State is coded “partly” with the note “binds the State, not operators”.",
+     "second_pass": "changed"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "note": "Binds the State, not operators: a basic principle that measures such as securing transparency in the process of research, development and use must be taken. No duty to tell people they are dealing with AI, and no disclosure duty on businesses.",
+     "second_pass": "changed",
+     "articles": "Article 3(4)",
+     "quote": "人工知能関連技術の研究開発及び活用の過程の透明性の確保その他の必要な施策が講じられなければならない。",
+     "translation": "measures such as securing transparency in the process of research, development and use of AI-related technology, and other necessary measures, must be taken."
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "cn-deep-synthesis",
+    "record_id_prefix": "3b231f42",
+    "record_key": "provisions-on-the-administration-of-deep-synthesis-internet-information-services-cn",
+    "short": "China Deep Synthesis Provisions",
+    "jurisdiction": "China",
+    "text_version": "互联网信息服务深度合成管理规定, as promulgated (Order No. 12 of the Cyberspace Administration of China, the Ministry of Industry and Information Technology and the Ministry of Public Security), in force since 10 January 2023. Later amendments were not searched beyond the official page.",
+    "language": "zh",
+    "language_note": "Coded from the official Chinese text. No official English translation was found; the English renderings shown are aipolicy working translations, not official.",
+    "source_url": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+    "source_note": "Cyberspace Administration of China, official publication page, read on 1 December 2026. Amendment check, 1 December 2026: the official page shows the text as promulgated with no amendment or repeal notice; the national register of rules was not searched.",
+    "text_style": "cn",
+    "texts": [
+     "cn-deep.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "prohibited_practices",
+     "value": "present",
+     "articles": "Article 6",
+     "quote": "深度合成服务提供者和使用者不得利用深度合成服务制作、复制、发布、传播虚假新闻信息。",
+     "note": "Also: no use of deep synthesis services for information or activities prohibited by laws and administrative regulations (Article 6(1)). The ban on deleting, altering or hiding deep synthesis labels (Article 18) is conduct around labelling and, under codebook version 3, is not listed as a banned practice.",
+     "structured": {
+      "practices": [
+       "producing or spreading information prohibited by law, or activities endangering national security, public interest or others’ lawful rights (Art. 6(1))",
+       "producing or spreading fake news information (Art. 6(2))"
+      ]
+     },
+     "translation": "Deep synthesis service providers and users must not use deep synthesis services to produce, copy, publish or disseminate fake news information.",
+     "second_pass": "changed"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-tx-hb149",
+    "record_id_prefix": "d7574c15",
+    "record_key": "texas-responsible-artificial-intelligence-governance-act-traiga-hb-149-us",
+    "short": "Texas TRAIGA (HB 149)",
+    "jurisdiction": "United States — Texas",
+    "text_version": "Enrolled bill H.B. No. 149, 89th Legislature, Regular Session (2025), as finally passed.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+    "source_note": "Texas Legislature Online, enrolled version (HTML; the same text as the PDF linked in the Law & Standards record). Section numbers are those of the Business & Commerce Code as added by the Act. Amendment check, 1 December 2026: not completed. The official statutes site could not be read by program; the next regular session of the Legislature begins in January 2027, and no special-session act was searched.",
+    "text_style": "us-tx",
+    "texts": [
+     "tx-flat.txt"
+    ],
+    "other_texts": []
+   },
+   "cells": [
+    {
+     "provision": "registration",
+     "value": "partial",
+     "note": "Applies to public bodies as deployers: state agencies must list their AI systems in their information-resources deployment review. No registration of systems or developers in the private sector.",
+     "second_pass": "changed",
+     "articles": "Sec. 7 of the Act (Government Code § 2054.0965(b)(2), as amended)",
+     "quote": "an inventory of the agency's major databases, artificial intelligence systems, as defined by Section 551.001, Business & Commerce Code, and applications;",
+     "structured": {
+      "deadline": "not stated in the Act (part of the agency’s periodic information-resources review)"
+     }
+    }
+   ]
+  }
+ ],
+ "review_against_v3_candidates_3_4_7": {
+  "made_on": "2026-12-01",
+  "scope": "All nine laws of release 1 re-read against the three version 3 sentences adopted as candidates 3, 4 and 7: the cells for accuracy_security, risk_management, impact_assessment, penalties and redress (45 cells) with their notes, and the saved texts searched for private damages, privacy or data-protection risk assessments, and content-safeguard protocols.",
+  "result": "No further change to any release-1 cell.",
+  "findings": [
+   "Candidate 3 (output-content safeguards against named harms; a protocol against one named harm; periodic review of an assessment): no release-1 cell rests on such a duty. Texas § 552.052 (manipulation to incite self-harm) and China Algorithmic Recommendation Article 8 (addiction-inducing models) are bans and stay under prohibited practices. California SB 53 has a standing framework (present); Colorado has no assessment to review.",
+   "Candidate 4 (privacy-risk assessments are impact assessments): none of the nine texts requires one of its own. The EU AI Act refers to the data protection impact assessment of the GDPR (Article 26(9)) and impact_assessment is already present on Article 27. The Texas sandbox “benefit assessment” is for voluntary applicants and stays not found. The Chinese algorithm self-assessment report (Algorithmic Recommendation, Article 24) is not a privacy-risk assessment and stays under registration.",
+   "Candidate 7 (statutory damages belong under redress): no release-1 text gives a private person statutory damages; every penalties figure is a public fine or civil penalty."
+  ],
+  "limit": "Read from the release-1 cells, notes and a targeted search of the saved texts, not a full re-reading of the nine texts."
+ }
+}

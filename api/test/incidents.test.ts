@@ -388,11 +388,10 @@ describe('incident map: public API', () => {
     const cases = wb.getWorksheet('Cases')!;   // the deployer's column, found by its header (columns follow the completeness rule)
     const deployers = cases.getColumn((cases.getRow(1).values as any[]).indexOf('Organisation that used the system')).values.map(String);
     expect(deployers).toContain(`'=Example Biometrics Inc`);
-    // Both files need a reader account: nothing without one, the same file with a download ticket.
+    // Both files are open without an account (owner, 1 Dec 2026); a signed-in reader's ticket still works.
     for (const p of ['/v1/incidents/export.csv', '/v1/incidents/dataset']) {
       const anon = await ctx.callAnon('GET', p);
-      expect(anon.status).toBe(401);
-      expect(await anon.json()).toEqual({ error: 'sign_in_required' });
+      expect(anon.status).toBe(200);
       const byTicket = await ctx.callAnon('GET', await ticketFor(ctx, p));
       expect(byTicket.status).toBe(200);
       expect(byTicket.headers.get('cache-control')).toBe('private, no-store');

@@ -153,3 +153,10 @@ Run on a copy (the original was never written). Sync: 2.97 s graph, 1.07 s dupli
 - **Confirmed edges**: 0 (all 572 relationships in `rel_all` are still proposals awaiting a person).
 - **Duplicates across databases**: 10 open pairs (all Evaluations ↔ Impact Assessments compiled from the same Register
   entry and citing the same document, score 0.88–1.0); 234 pairs skipped as known origins.
+
+## Addendum (1 Dec 2026): the dividing rule and Law & Standards
+Governance instruments live in a database once (owner decision; `docs/OBSERVATORIES.md` §29, migration 355). Two Law &
+Standards subtypes were added (kind legal): `export_control` (export-control rule or listing: AI chips, chip-making equipment,
+model weights) and `chip_policy` (chip subsidy or industrial-policy act). Legal compute thresholds are values of the AI Law
+Provision Matrix's threshold provision (`lpm_threshold_values`), attached to Law & Standards records. The Knowledge Engine
+reads these records like every other Law & Standards record; the observatories read them only through views.

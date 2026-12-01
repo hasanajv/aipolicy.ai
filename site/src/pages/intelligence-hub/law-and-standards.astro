@@ -11,7 +11,12 @@ const L = T.landing;
 import { datasetNode } from '../../lib/seo/pages.js';
 // Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
 const datasetLd = await datasetNode('law-and-standards', Astro.url.pathname, L.lede);
+import { PlainWords } from '../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
+import DsRuntime from '../../components/ds/DsRuntime.astro';
+import '../../styles/ds-method.css';
 ---
 <HubShell landing title={U.lawDashboard.title} lede={L.lede} section="" pageTitle={U.lawDashboard.pageTitle} description={L.description} jsonLd={[datasetLd]}>
+  <div class="ds-plain-slot"><PlainWords page="law-and-standards" /></div>
+  <DsRuntime />
   <HubDashboard client:load app={isApp} />
 </HubShell>

@@ -1,0 +1,108 @@
+/* The Databases arm (/databases/ and the app's Databases tab): "At a glance" and one card per database (owner requests of
+   1 Dec 2026). Palette and type of the arm pages: paper #F6F3EC, panel #EFEAE0, line #DCD6C8, ink #161A22, muted #4A4F5C,
+   brand red #B23B2E. Data colours: AI Bias #B23B2E, Intelligence Hub #008C99 (validated pair); map ramp light → dark red.
+   Text never takes a data colour; marks are thin, rounded at the data end, square at the baseline. */
+.dba__intro { margin-top:22px; }
+.dba__state { margin:22px 0 0; font-size:14.5px; color:#4A4F5C; border-left:3px solid #DCD6C8; padding:6px 0 6px 12px; }
+.dba__count { font-family:'SF Mono','Roboto Mono',monospace; font-size:0.7em; font-weight:700; color:#4A4F5C; }
+.dba__group-h { display:flex; align-items:center; gap:10px; }
+.dba__group-h > i { width:12px; height:12px; border-radius:3px; background:var(--c, #4A4F5C); flex-shrink:0; }
+.dba__live { margin:28px 0 0; font-size:12.5px; color:#4A4F5C; }
+
+/* At a glance */
+.dbo { margin:28px 0 8px; padding:26px 26px 22px; background:#EFEAE0; border:1px solid #DCD6C8; }
+.dbo__tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8; margin:18px 0 22px; }
+.dbo__tile { background:#F6F3EC; padding:16px 18px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.dbo__tile b { font-family:'SF Mono','Roboto Mono',monospace; font-size:clamp(26px,3vw,36px); font-weight:700; line-height:1.05; color:#161A22; font-variant-numeric:tabular-nums; }
+.dbo__tile b.dbo__tile-date { font-size:clamp(20px,2.2vw,26px); }
+.dbo__tile span { font-size:13.5px; line-height:1.4; color:#161A22; font-weight:600; }
+.dbo__tile small { font-size:12px; line-height:1.4; color:#4A4F5C; }
+.dbo__grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
+.dbo__fig { margin:0; min-width:0; }
+.dbo__fig-title { font-family:'Sora',sans-serif; font-weight:700; font-size:15.5px; margin:0 0 10px; color:#161A22; }
+.dbo__mapbox { position:relative; background:#F6F3EC; border:1px solid #DCD6C8; padding:6px; }
+.dbo__map { display:block; width:100%; height:auto; }
+.dbo__map path { stroke:#F6F3EC; stroke-width:0.6; transition:opacity .15s ease; }
+.dbo__map path.is-on { stroke:#161A22; stroke-width:1.2; }
+.dbo__map-empty { aspect-ratio:960/470; background:#F6F3EC; border:1px solid #DCD6C8; }
+.dbo__tip { position:absolute; z-index:2; transform:translate(-50%, calc(-100% - 12px)); pointer-events:none; background:#161A22; color:#F6F3EC; padding:7px 10px; border-radius:3px; font-size:12.5px; line-height:1.35; max-width:240px; box-shadow:0 8px 20px rgba(22,26,34,.25); white-space:normal; }
+.dbo__tip b { font-family:'SF Mono','Roboto Mono',monospace; font-size:14px; }
+.dbo__tip small { display:block; color:#C9CDD6; font-size:11.5px; margin-top:2px; }
+.dbo__legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:10px 0 0; font-size:12px; color:#4A4F5C; }
+.dbo__legend span { display:inline-flex; align-items:center; gap:6px; }
+.dbo__legend i { width:14px; height:10px; border-radius:2px; display:inline-block; }
+.dbo__legend-t { font-weight:700; color:#161A22; }
+.dbo__legend--bars { margin:0 0 10px; }
+.dbo__note { margin:10px 0 0; font-size:12.5px; line-height:1.5; color:#4A4F5C; }
+.dbo__bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+.dbo__bars li { display:grid; grid-template-columns:minmax(0, 11.5em) minmax(0,1fr) auto; gap:10px; align-items:center; font-size:13px; }
+.dbo__bar-name { color:#161A22; text-decoration:none; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dbo__bar-name:hover { text-decoration:underline; }
+.dbo__bar-track { height:14px; display:block; position:relative; border-left:1px solid #C9C2B2; }
+.dbo__bar-track i { display:block; height:100%; border-radius:0 4px 4px 0; }
+.dbo__bar-val { font-family:'SF Mono','Roboto Mono',monospace; font-size:12.5px; font-weight:700; color:#161A22; font-variant-numeric:tabular-nums; text-align:right; min-width:3.5em; }
+.dbo__bars li.is-muted .dbo__bar-val { font-family:inherit; font-weight:500; color:#4A4F5C; font-size:12px; }
+.dbo__details { margin:12px 0 0; font-size:13px; }
+.dbo__details summary { cursor:pointer; font-weight:700; color:#B23B2E; padding:4px 0; }
+.dbo__details summary:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+.dbo__countries { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; line-height:1.5; color:#3A3F4B; }
+.dbo__countries b { font-family:'SF Mono','Roboto Mono',monospace; color:#161A22; margin-right:4px; }
+.dbo__table-wrap { overflow-x:auto; margin-top:8px; }
+.dbo__table { border-collapse:collapse; width:100%; font-size:12.5px; background:#F6F3EC; }
+.dbo__table th, .dbo__table td { border-bottom:1px solid #DCD6C8; padding:7px 8px; text-align:left; vertical-align:top; }
+.dbo__table thead th { font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:#4A4F5C; }
+.dbo__table td:nth-child(3), .dbo__table td:nth-child(4) { font-family:'SF Mono','Roboto Mono',monospace; text-align:right; }
+
+/* Cards */
+.dbc-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap:16px; }
+.dbc { display:flex; flex-direction:column; gap:10px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid var(--c, #B23B2E); min-width:0; scroll-margin-top:96px; }
+.dbc__kicker { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:0; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#4A4F5C; }
+.dbc__status { border:1px solid #DCD6C8; background:#F6F3EC; padding:2px 7px; border-radius:2px; font-size:10px; font-weight:700; }
+.dbc__name { margin:0; font-family:'Sora',sans-serif; font-weight:700; font-size:18px; line-height:1.25; letter-spacing:-0.01em; color:#161A22; }
+.dbc__what { margin:0; font-size:14.5px; line-height:1.55; color:#3A3F4B; }
+.dbc__big { margin:2px 0 0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.dbc__big b { font-family:'SF Mono','Roboto Mono',monospace; font-size:30px; font-weight:700; line-height:1; color:#161A22; font-variant-numeric:tabular-nums; }
+.dbc__big b.dbc__dash { color:#8890A0; }
+.dbc__big span { font-size:13.5px; color:#4A4F5C; font-weight:600; }
+.dbc__viz { margin:2px 0 0; }
+.dbc__viz-cap { display:flex; justify-content:space-between; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#4A4F5C; margin:0 0 5px; }
+.dbc__viz-cap span { font-family:'SF Mono','Roboto Mono',monospace; letter-spacing:0; font-weight:500; }
+.dbc__cols { display:flex; align-items:flex-end; height:44px; border-bottom:1px solid #C9C2B2; gap:0; }
+.dbc__col { height:100%; display:flex; align-items:flex-end; justify-content:center; padding:0 1px; box-sizing:border-box; }
+.dbc__col i { display:block; width:100%; max-width:18px; border-radius:3px 3px 0 0; }
+.dbc__col:hover i { filter:brightness(0.85); }
+.dbc__cols-axis { display:flex; justify-content:space-between; font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; color:#4A4F5C; margin-top:3px; }
+.dbc__cov { display:flex; flex-direction:column; gap:4px; }
+.dbc__cov-track { height:8px; background:#DCD6C8; border-radius:4px; overflow:hidden; }
+.dbc__cov-track i { display:block; height:100%; border-radius:0 4px 4px 0; }
+.dbc__cov-label { font-size:12px; color:#4A4F5C; }
+.dbc__facts { margin:4px 0 0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8; }
+.dbc__fact { background:#F6F3EC; padding:8px 11px; min-width:0; }
+.dbc__fact dt { font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#4A4F5C; margin:0 0 3px; }
+.dbc__fact dd { margin:0; font-size:13.5px; line-height:1.4; color:#161A22; overflow-wrap:anywhere; }
+.dbc__fact dd b { font-family:'SF Mono','Roboto Mono',monospace; font-size:14.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+.dbc__fact dd a { color:#161A22; font-weight:700; }
+.dbc__next { display:block; font-size:12px; color:#4A4F5C; }
+.dbc__muted { color:#4A4F5C; font-size:12.5px; }
+.dbc__actions { margin:auto 0 0; padding-top:6px; display:flex; flex-wrap:wrap; gap:10px; }
+.dbc__btn { display:inline-flex; align-items:center; gap:6px; min-height:42px; box-sizing:border-box; text-decoration:none; background:#161A22; color:#F6F3EC !important; font-size:13.5px; font-weight:700; padding:10px 16px; border-radius:2px; transition:background 0.15s ease; }
+.dbc__btn:hover { background:#B23B2E; }
+.dbc__btn--ghost { background:transparent; color:#161A22 !important; box-shadow:inset 0 0 0 1px #161A22; }
+.dbc__btn--ghost:hover { background:#161A22; color:#F6F3EC !important; }
+.dbc__btn:focus-visible, .dbo__bar-name:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+
+@media (max-width:900px) { .dbo__grid { grid-template-columns:1fr; } }
+@media (max-width:640px) {
+  .dbo { padding:18px 14px 16px; }
+  .dbo__tiles { grid-template-columns:1fr; }
+  .dbo__tile { flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:12px 14px; }
+  .dbo__tile small { flex-basis:100%; }
+  .dbo__bars { gap:10px; }
+  .dbo__bars li { grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; font-size:12.5px; }
+  .dbo__bar-name { grid-column:1 / -1; white-space:normal; }
+  .dbc { padding:16px 16px 14px; }
+  .dbc__btn { flex:1 1 auto; justify-content:center; }
+}
+@media (prefers-reduced-motion: reduce) { .dbc__btn, .dbo__map path { transition:none; } }
+.dba--app .dbo { margin-top:16px; }
+.dbc__fact:last-child:nth-child(odd) { grid-column:1 / -1; }

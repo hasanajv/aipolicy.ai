@@ -1,0 +1,1477 @@
+{
+ "meta": {
+  "generated": "2026-12-01",
+  "scope": "Voluntary / international AI safety commitment instruments addressed to AI developers, with reporting. Every quote was read today on the official page or PDF named in official_urls, unless quote_status says otherwise.",
+  "quote_rule": "Quotes are verbatim from the fetched text (footnote markers removed in Seoul quotes; PDF line breaks joined). Re-fetch with the platform's own quoted.ts before publishing.",
+  "counts": {
+   "instruments": 12,
+   "haip_reports": 60
+  }
+ },
+ "instruments": [
+  {
+   "key": "hiroshima_code_2023",
+   "title": "Hiroshima Process International Code of Conduct for Organizations Developing Advanced AI Systems",
+   "issuer": "G7 (Hiroshima AI Process, Japanese presidency)",
+   "adopted": "2023-10-30",
+   "adopted_basis": "G7 Leaders’ Statement on the Hiroshima AI Process (October 30, 2023), as listed on the official Hiroshima AI Process site",
+   "official_urls": [
+    "https://www.soumu.go.jp/hiroshimaaiprocess/pdf/document05_en.pdf",
+    "https://www.soumu.go.jp/hiroshimaaiprocess/en/documents.html",
+    "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "PDF and HTML fetched from soumu.go.jp (200). mofa.go.jp PDFs returned 403 to the test client. EC library URL not fetched today.",
+   "nature": "Voluntary guidance; no signature mechanism in the Code itself ('Organizations that may endorse this Code of Conduct may include, among others, entities from academia, civil society, the private sector, and/or the public sector.'). Adherence is evidenced only through the OECD-hosted reporting framework.",
+   "commitments": [
+    {
+     "id": "HAIP-1",
+     "quote": "Take appropriate measures throughout the development of advanced AI systems, including prior to and throughout their deployment and placement on the market, to identify, evaluate, and mitigate risks across the AI lifecycle."
+    },
+    {
+     "id": "HAIP-2",
+     "quote": "Identify and mitigate vulnerabilities, and, where appropriate, incidents and patterns of misuse, after deployment including placement on the market."
+    },
+    {
+     "id": "HAIP-3",
+     "quote": "Publicly report advanced AI systems’ capabilities, limitations and domains of appropriate and inappropriate use, to support ensuring sufficient transparency, thereby contributing to increase accountability."
+    },
+    {
+     "id": "HAIP-4",
+     "quote": "Work towards responsible information sharing and reporting of incidents among organizations developing advanced AI systems including with industry, governments, civil society, and academia"
+    },
+    {
+     "id": "HAIP-5",
+     "quote": "Develop, implement and disclose AI governance and risk management policies, grounded in a risk-based approach – including privacy policies, and mitigation measures."
+    },
+    {
+     "id": "HAIP-6",
+     "quote": "Invest in and implement robust security controls, including physical security, cybersecurity and insider threat safeguards across the AI lifecycle."
+    },
+    {
+     "id": "HAIP-7",
+     "quote": "Develop and deploy reliable content authentication and provenance mechanisms, where technically feasible, such as watermarking or other techniques to enable users to identify AI-generated content"
+    },
+    {
+     "id": "HAIP-8",
+     "quote": "Prioritize research to mitigate societal, safety and security risks and prioritize investment in effective mitigation measures."
+    },
+    {
+     "id": "HAIP-9",
+     "quote": "Prioritize the development of advanced AI systems to address the world’s greatest challenges, notably but not limited to the climate crisis, global health and education"
+    },
+    {
+     "id": "HAIP-10",
+     "quote": "Advance the development of and, where appropriate, adoption of international technical standards"
+    },
+    {
+     "id": "HAIP-11",
+     "quote": "Implement appropriate data input measures and protections for personal data and intellectual property"
+    }
+   ],
+   "key_delivery_quotes": [
+    "This should include publishing transparency reports containing meaningful information for all new significant releases of advanced AI systems."
+   ],
+   "signatories": {
+    "note": "None: the Code has no signatory list. The set of 'participants' is the set of organisations that have published a report under the reporting framework (below)."
+   },
+   "due_dates": [
+    {
+     "what": "Next analytical review cut-off",
+     "date": "2027-01-15",
+     "quote": "Submissions received by 15 January 2027 will feed into the next analytical review.",
+     "url": "https://oecd.ai/en/transparency/overview"
+    }
+   ],
+   "reporting": {
+    "name": "Hiroshima AI Process (HAIP) Reporting Framework, hosted by the OECD",
+    "launched": "2025-02-07",
+    "launched_quote": "The Reporting Framework, launched on February 7, 2025, is a direct outcome of the G7 Hiroshima AI Process",
+    "launched_url": "https://www.soumu.go.jp/hiroshimaaiprocess/en/report.html",
+    "cycles": [
+     {
+      "cycle": "First round (v1)",
+      "official_statement": "First responses from 19 companies were published on the OECD website in April, 2025.",
+      "oecd_statement": "The first round resulted in 25 reports, analysed in the OECD 2025 report \"How are AI developers managing risks?\".",
+      "note": "The two official counts differ (19 'first responses' in April 2025 vs 25 reports in the whole first round incl. Q4 2025 submissions); the listing shows 20 reports dated Feb–May 2025 and 5 dated Oct–Dec 2025."
+     },
+     {
+      "cycle": "Reporting Framework 2.0",
+      "official_statement": "The responses to the \"Reporting Framework 2.0\" were published on October 2, 2026, with submissions from 31 companies.",
+      "note": "Listing shows 31 reports with publication date Oct 2, 2026, plus 4 rolling submissions in Nov 2026."
+     }
+    ],
+    "listing_url": "https://oecd.ai/en/transparency/reports",
+    "csv_export": "'Export all reports to CSV' button on the listing page",
+    "pdf_pattern": "https://api.oecd.ai/transparency-reports/{id}/view-pdf",
+    "questionnaire": "https://oecd.ai/assets/files/haip-reporting-framework-v2.docx",
+    "analysis_report": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/09/how-are-ai-developers-managing-risks_fbaeb3ad/658c2ad6-en.pdf",
+    "disclaimer_quote": "The OECD does not review, screen, verify, or redact the content of submissions prior to publication.",
+    "reports": [
+     {
+      "organisation": "By My Side Labs",
+      "country": "Korea",
+      "reporting_period": "Q4 2026",
+      "publication_date": "Nov 19, 2026",
+      "report_id": 245,
+      "url": "https://oecd.ai/en/transparency/reports/245",
+      "pdf": "https://api.oecd.ai/transparency-reports/245/view-pdf"
+     },
+     {
+      "organisation": "SUHUL LLC",
+      "country": "United States",
+      "reporting_period": "Q4 2026",
+      "publication_date": "Nov 10, 2026",
+      "report_id": 242,
+      "url": "https://oecd.ai/en/transparency/reports/242",
+      "pdf": "https://api.oecd.ai/transparency-reports/242/view-pdf"
+     },
+     {
+      "organisation": "Cognisant LLC",
+      "country": "Japan",
+      "reporting_period": "Q4 2026",
+      "publication_date": "Nov 10, 2026",
+      "report_id": 246,
+      "url": "https://oecd.ai/en/transparency/reports/246",
+      "pdf": "https://api.oecd.ai/transparency-reports/246/view-pdf"
+     },
+     {
+      "organisation": "Odysai",
+      "country": "France",
+      "reporting_period": "Q4 2026",
+      "publication_date": "Nov 2, 2026",
+      "report_id": 236,
+      "url": "https://oecd.ai/en/transparency/reports/236",
+      "pdf": "https://api.oecd.ai/transparency-reports/236/view-pdf"
+     },
+     {
+      "organisation": "Microsoft",
+      "country": "United States",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 232,
+      "url": "https://oecd.ai/en/transparency/reports/232",
+      "pdf": "https://api.oecd.ai/transparency-reports/232/view-pdf"
+     },
+     {
+      "organisation": "OneTreck",
+      "country": "France",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 231,
+      "url": "https://oecd.ai/en/transparency/reports/231",
+      "pdf": "https://api.oecd.ai/transparency-reports/231/view-pdf"
+     },
+     {
+      "organisation": "Cohere",
+      "country": "Canada",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 230,
+      "url": "https://oecd.ai/en/transparency/reports/230",
+      "pdf": "https://api.oecd.ai/transparency-reports/230/view-pdf"
+     },
+     {
+      "organisation": "OpenAI Opco, LLC",
+      "country": "United States",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 228,
+      "url": "https://oecd.ai/en/transparency/reports/228",
+      "pdf": "https://api.oecd.ai/transparency-reports/228/view-pdf"
+     },
+     {
+      "organisation": "ZAION",
+      "country": "France",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 227,
+      "url": "https://oecd.ai/en/transparency/reports/227",
+      "pdf": "https://api.oecd.ai/transparency-reports/227/view-pdf"
+     },
+     {
+      "organisation": "Rakuten Group, Inc.",
+      "country": "Japan",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 226,
+      "url": "https://oecd.ai/en/transparency/reports/226",
+      "pdf": "https://api.oecd.ai/transparency-reports/226/view-pdf"
+     },
+     {
+      "organisation": "Data Privacy and AI",
+      "country": "Germany",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 225,
+      "url": "https://oecd.ai/en/transparency/reports/225",
+      "pdf": "https://api.oecd.ai/transparency-reports/225/view-pdf"
+     },
+     {
+      "organisation": "Salesforce",
+      "country": "United States",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 218,
+      "url": "https://oecd.ai/en/transparency/reports/218",
+      "pdf": "https://api.oecd.ai/transparency-reports/218/view-pdf"
+     },
+     {
+      "organisation": "TELUS",
+      "country": "Canada",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 217,
+      "url": "https://oecd.ai/en/transparency/reports/217",
+      "pdf": "https://api.oecd.ai/transparency-reports/217/view-pdf"
+     },
+     {
+      "organisation": "Karavela",
+      "country": "France",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 216,
+      "url": "https://oecd.ai/en/transparency/reports/216",
+      "pdf": "https://api.oecd.ai/transparency-reports/216/view-pdf"
+     },
+     {
+      "organisation": "Malt Community SA",
+      "country": "France",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 212,
+      "url": "https://oecd.ai/en/transparency/reports/212",
+      "pdf": "https://api.oecd.ai/transparency-reports/212/view-pdf"
+     },
+     {
+      "organisation": "NEC Corporation",
+      "country": "Japan",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 207,
+      "url": "https://oecd.ai/en/transparency/reports/207",
+      "pdf": "https://api.oecd.ai/transparency-reports/207/view-pdf"
+     },
+     {
+      "organisation": "Infosys",
+      "country": "India",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 205,
+      "url": "https://oecd.ai/en/transparency/reports/205",
+      "pdf": "https://api.oecd.ai/transparency-reports/205/view-pdf"
+     },
+     {
+      "organisation": "Fujitsu",
+      "country": "Japan",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 204,
+      "url": "https://oecd.ai/en/transparency/reports/204",
+      "pdf": "https://api.oecd.ai/transparency-reports/204/view-pdf"
+     },
+     {
+      "organisation": "Criteo",
+      "country": "Luxembourg",
+      "reporting_period": "Q3 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 203,
+      "url": "https://oecd.ai/en/transparency/reports/203",
+      "pdf": "https://api.oecd.ai/transparency-reports/203/view-pdf"
+     },
+     {
+      "organisation": "Felaris Global",
+      "country": "United States",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 198,
+      "url": "https://oecd.ai/en/transparency/reports/198",
+      "pdf": "https://api.oecd.ai/transparency-reports/198/view-pdf"
+     },
+     {
+      "organisation": "OpenText",
+      "country": "Canada",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 189,
+      "url": "https://oecd.ai/en/transparency/reports/189",
+      "pdf": "https://api.oecd.ai/transparency-reports/189/view-pdf"
+     },
+     {
+      "organisation": "RATP",
+      "country": "France",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 180,
+      "url": "https://oecd.ai/en/transparency/reports/180",
+      "pdf": "https://api.oecd.ai/transparency-reports/180/view-pdf"
+     },
+     {
+      "organisation": "EuroAIGuard Conseil",
+      "country": "France",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 177,
+      "url": "https://oecd.ai/en/transparency/reports/177",
+      "pdf": "https://api.oecd.ai/transparency-reports/177/view-pdf"
+     },
+     {
+      "organisation": "NTT, Inc.",
+      "country": "Japan",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 176,
+      "url": "https://oecd.ai/en/transparency/reports/176",
+      "pdf": "https://api.oecd.ai/transparency-reports/176/view-pdf"
+     },
+     {
+      "organisation": "League Inc.",
+      "country": "Canada",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 169,
+      "url": "https://oecd.ai/en/transparency/reports/169",
+      "pdf": "https://api.oecd.ai/transparency-reports/169/view-pdf"
+     },
+     {
+      "organisation": "EXCELYA",
+      "country": "France",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 160,
+      "url": "https://oecd.ai/en/transparency/reports/160",
+      "pdf": "https://api.oecd.ai/transparency-reports/160/view-pdf"
+     },
+     {
+      "organisation": "Anthropic PBC",
+      "country": "United States",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 151,
+      "url": "https://oecd.ai/en/transparency/reports/151",
+      "pdf": "https://api.oecd.ai/transparency-reports/151/view-pdf"
+     },
+     {
+      "organisation": "Google",
+      "country": "United States",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 138,
+      "url": "https://oecd.ai/en/transparency/reports/138",
+      "pdf": "https://api.oecd.ai/transparency-reports/138/view-pdf"
+     },
+     {
+      "organisation": "ARTEFACT",
+      "country": "France",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 137,
+      "url": "https://oecd.ai/en/transparency/reports/137",
+      "pdf": "https://api.oecd.ai/transparency-reports/137/view-pdf"
+     },
+     {
+      "organisation": "Hitachi, Ltd.",
+      "country": "Japan",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 123,
+      "url": "https://oecd.ai/en/transparency/reports/123",
+      "pdf": "https://api.oecd.ai/transparency-reports/123/view-pdf"
+     },
+     {
+      "organisation": "MGOIT",
+      "country": "Romania",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 122,
+      "url": "https://oecd.ai/en/transparency/reports/122",
+      "pdf": "https://api.oecd.ai/transparency-reports/122/view-pdf"
+     },
+     {
+      "organisation": "Jus Mundi",
+      "country": "France",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 119,
+      "url": "https://oecd.ai/en/transparency/reports/119",
+      "pdf": "https://api.oecd.ai/transparency-reports/119/view-pdf"
+     },
+     {
+      "organisation": "Ubie株式会社",
+      "country": "Japan",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 118,
+      "url": "https://oecd.ai/en/transparency/reports/118",
+      "pdf": "https://api.oecd.ai/transparency-reports/118/view-pdf"
+     },
+     {
+      "organisation": "KDDI Corporation",
+      "country": "Japan",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 111,
+      "url": "https://oecd.ai/en/transparency/reports/111",
+      "pdf": "https://api.oecd.ai/transparency-reports/111/view-pdf"
+     },
+     {
+      "organisation": "Fayston Preparatory School",
+      "country": "Korea",
+      "reporting_period": "Q2 2026",
+      "publication_date": "Oct 2, 2026",
+      "report_id": 107,
+      "url": "https://oecd.ai/en/transparency/reports/107",
+      "pdf": "https://api.oecd.ai/transparency-reports/107/view-pdf"
+     },
+     {
+      "organisation": "Infosys Limited",
+      "country": "India",
+      "reporting_period": "Q4 2025",
+      "publication_date": "Dec 29, 2025",
+      "report_id": 48,
+      "url": "https://oecd.ai/en/transparency/reports/48",
+      "pdf": "https://api.oecd.ai/transparency-reports/48/view-pdf"
+     },
+     {
+      "organisation": "ABEJA.inc",
+      "country": "Japan",
+      "reporting_period": "Q4 2025",
+      "publication_date": "Nov 18, 2025",
+      "report_id": 45,
+      "url": "https://oecd.ai/en/transparency/reports/45",
+      "pdf": "https://api.oecd.ai/transparency-reports/45/view-pdf"
+     },
+     {
+      "organisation": "Hitachi, Ltd",
+      "country": "Japan",
+      "reporting_period": "Q4 2025",
+      "publication_date": "Nov 13, 2025",
+      "report_id": 47,
+      "url": "https://oecd.ai/en/transparency/reports/47",
+      "pdf": "https://api.oecd.ai/transparency-reports/47/view-pdf"
+     },
+     {
+      "organisation": "Amazon",
+      "country": "United States",
+      "reporting_period": "Q4 2025",
+      "publication_date": "Oct 31, 2025",
+      "report_id": 46,
+      "url": "https://oecd.ai/en/transparency/reports/46",
+      "pdf": "https://api.oecd.ai/transparency-reports/46/view-pdf"
+     },
+     {
+      "organisation": "Milestone",
+      "country": "Denmark",
+      "reporting_period": "Q4 2025",
+      "publication_date": "Oct 15, 2025",
+      "report_id": 30,
+      "url": "https://oecd.ai/en/transparency/reports/30",
+      "pdf": "https://api.oecd.ai/transparency-reports/30/view-pdf"
+     },
+     {
+      "organisation": "TELUS Digital",
+      "country": "Canada",
+      "reporting_period": "Q2 2025",
+      "publication_date": "May 28, 2025",
+      "report_id": 44,
+      "url": "https://oecd.ai/en/transparency/reports/44",
+      "pdf": "https://api.oecd.ai/transparency-reports/44/view-pdf"
+     },
+     {
+      "organisation": "Rakuten Group, Inc.",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 23, 2025",
+      "report_id": 31,
+      "url": "https://oecd.ai/en/transparency/reports/31",
+      "pdf": "https://api.oecd.ai/transparency-reports/31/view-pdf"
+     },
+     {
+      "organisation": "Fujitsu",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 22, 2025",
+      "report_id": 36,
+      "url": "https://oecd.ai/en/transparency/reports/36",
+      "pdf": "https://api.oecd.ai/transparency-reports/36/view-pdf"
+     },
+     {
+      "organisation": "KDDI Corporation",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 18, 2025",
+      "report_id": 26,
+      "url": "https://oecd.ai/en/transparency/reports/26",
+      "pdf": "https://api.oecd.ai/transparency-reports/26/view-pdf"
+     },
+     {
+      "organisation": "Google",
+      "country": "United States",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 18, 2025",
+      "report_id": 43,
+      "url": "https://oecd.ai/en/transparency/reports/43",
+      "pdf": "https://api.oecd.ai/transparency-reports/43/view-pdf"
+     },
+     {
+      "organisation": "SoftBank Corp.",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 16, 2025",
+      "report_id": 41,
+      "url": "https://oecd.ai/en/transparency/reports/41",
+      "pdf": "https://api.oecd.ai/transparency-reports/41/view-pdf"
+     },
+     {
+      "organisation": "OpenAI",
+      "country": "United States",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 15, 2025",
+      "report_id": 39,
+      "url": "https://oecd.ai/en/transparency/reports/39",
+      "pdf": "https://api.oecd.ai/transparency-reports/39/view-pdf"
+     },
+     {
+      "organisation": "Anthropic",
+      "country": "United States",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 15, 2025",
+      "report_id": 42,
+      "url": "https://oecd.ai/en/transparency/reports/42",
+      "pdf": "https://api.oecd.ai/transparency-reports/42/view-pdf"
+     },
+     {
+      "organisation": "Salesforce",
+      "country": "United States",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 15, 2025",
+      "report_id": 40,
+      "url": "https://oecd.ai/en/transparency/reports/40",
+      "pdf": "https://api.oecd.ai/transparency-reports/40/view-pdf"
+     },
+     {
+      "organisation": "Microsoft",
+      "country": "United States",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 15, 2025",
+      "report_id": 37,
+      "url": "https://oecd.ai/en/transparency/reports/37",
+      "pdf": "https://api.oecd.ai/transparency-reports/37/view-pdf"
+     },
+     {
+      "organisation": "NEC Corporation",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 15, 2025",
+      "report_id": 35,
+      "url": "https://oecd.ai/en/transparency/reports/35",
+      "pdf": "https://api.oecd.ai/transparency-reports/35/view-pdf"
+     },
+     {
+      "organisation": "KYP.ai GmbH",
+      "country": "Germany",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 14, 2025",
+      "report_id": 38,
+      "url": "https://oecd.ai/en/transparency/reports/38",
+      "pdf": "https://api.oecd.ai/transparency-reports/38/view-pdf"
+     },
+     {
+      "organisation": "NTT, Inc.",
+      "country": "Japan",
+      "reporting_period": "Q1 2025",
+      "publication_date": "Apr 11, 2025",
+      "report_id": 98,
+      "url": "https://oecd.ai/en/transparency/reports/98",
+      "pdf": "https://api.oecd.ai/transparency-reports/98/view-pdf"
+     },
+     {
+      "organisation": "TELUS",
+      "country": "Canada",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 11, 2025",
+      "report_id": 33,
+      "url": "https://oecd.ai/en/transparency/reports/33",
+      "pdf": "https://api.oecd.ai/transparency-reports/33/view-pdf"
+     },
+     {
+      "organisation": "Preferred Networks",
+      "country": "Japan",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 11, 2025",
+      "report_id": 32,
+      "url": "https://oecd.ai/en/transparency/reports/32",
+      "pdf": "https://api.oecd.ai/transparency-reports/32/view-pdf"
+     },
+     {
+      "organisation": "Fayston Preparatory School",
+      "country": "Korea",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 5, 2025",
+      "report_id": 34,
+      "url": "https://oecd.ai/en/transparency/reports/34",
+      "pdf": "https://api.oecd.ai/transparency-reports/34/view-pdf"
+     },
+     {
+      "organisation": "Data Privacy and AI",
+      "country": "Germany",
+      "reporting_period": "Q2 2025",
+      "publication_date": "Apr 5, 2025",
+      "report_id": 25,
+      "url": "https://oecd.ai/en/transparency/reports/25",
+      "pdf": "https://api.oecd.ai/transparency-reports/25/view-pdf"
+     },
+     {
+      "organisation": "ai21",
+      "country": "Israel",
+      "reporting_period": "Q1 2025",
+      "publication_date": "Mar 20, 2025",
+      "report_id": 29,
+      "url": "https://oecd.ai/en/transparency/reports/29",
+      "pdf": "https://api.oecd.ai/transparency-reports/29/view-pdf"
+     },
+     {
+      "organisation": "West Lake research & education service, a division of Palo Alto Research",
+      "country": "United States",
+      "reporting_period": "Q1 2025",
+      "publication_date": "Mar 17, 2025",
+      "report_id": 28,
+      "url": "https://oecd.ai/en/transparency/reports/28",
+      "pdf": "https://api.oecd.ai/transparency-reports/28/view-pdf"
+     },
+     {
+      "organisation": "MGOIT",
+      "country": "Romania",
+      "reporting_period": "Q1 2025",
+      "publication_date": "Feb 15, 2025",
+      "report_id": 27,
+      "url": "https://oecd.ai/en/transparency/reports/27",
+      "pdf": "https://api.oecd.ai/transparency-reports/27/view-pdf"
+     }
+    ],
+    "reports_count": 60,
+    "reports_read_on": "2026-12-01"
+   },
+   "delivery_evidence": "A published report on oecd.ai/en/transparency/reports for the organisation and cycle = 'reported' (not 'compliant': the OECD states that recognition does not certify compliance). Per action: the matching section of the organisation's report, quoted. Organisations named in other instruments (Seoul, US 2023, EU Code) with no HAIP report = 'no report published' (a factual state, date-stamped).",
+   "tracker_note": "Frontier developers with reports in both cycles: Anthropic, Google, Microsoft, OpenAI, Salesforce (2025 and 2026). Amazon: one report (Oct 31, 2025). Cohere: 2026 only. Not in the listing on 1 Dec 2026: Meta, xAI, Mistral AI, NVIDIA, IBM, Apple (state as 'no report in the OECD listing on <date>')."
+  },
+  {
+   "key": "us_voluntary_2023",
+   "title": "Voluntary AI Commitments (\"Ensuring Safe, Secure, and Trustworthy AI\")",
+   "issuer": "The White House (Biden-Harris Administration)",
+   "adopted": "2023-07-21",
+   "official_urls": [
+    "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/07/Ensuring-Safe-Secure-and-Trustworthy-AI.pdf",
+    "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+    "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/09/Voluntary-AI-Commitments-September-2023.pdf",
+    "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+    "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/07/26/fact-sheet-biden-harris-administration-announces-new-ai-actions-and-receives-additional-major-voluntary-commitment-on-ai/"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "All five archived White House URLs fetched (200); PDFs converted to text and the eight headline commitments compared in both the July and the September PDF.",
+   "nature": "Voluntary; effective immediately; open-ended",
+   "duration_quote": "Companies intend these voluntary commitments to remain in effect until regulations covering substantially the same issues come into force.",
+   "immediacy_quote": "These commitments – which the companies are making immediately – underscore three principles that must be fundamental to the future of AI: safety, security, and trust.",
+   "scope": {
+    "july_2023": "Scope: Where commitments mention particular models, they apply only to generative models that are overall more powerful than the current industry frontier (e.g. models that are overall more powerful than any currently released models, including GPT-4, Claude 2, PaLM 2, Titan and, in the case of image generation, DALL-E 2).",
+    "september_2023": "Scope: Where commitments mention particular models, they apply only to generative models that are overall more powerful than the current most advanced model produced by the company making the commitment.",
+    "note": "The scope clause differs between the July and September texts – record the wave's own text per signatory."
+   },
+   "commitments": [
+    {
+     "id": "WH-1",
+     "pillar": "Safety",
+     "quote": "Commit to internal and external red-teaming of models or systems in areas including misuse, societal risks, and national security concerns, such as bio, cyber, and other safety areas.",
+     "deliverable_quote": "Similarly, companies commit to publicly disclosing their red-teaming and safety procedures in their transparency reports (described below).",
+     "delivery_evidence": "Model/system cards and transparency reports for each major release; published red-teaming procedures; external red-team or evaluator reports (UK AISI, US CAISI, METR etc. – see Evaluations database)"
+    },
+    {
+     "id": "WH-2",
+     "pillar": "Safety",
+     "quote": "Work toward information sharing among companies and governments regarding trust and safety risks, dangerous or emergent capabilities, and attempts to circumvent safeguards",
+     "deliverable_quote": "They commit to establish or join a forum or mechanism through which they can develop, advance, and adopt shared standards and best practices for frontier AI safety, such as the NIST AI Risk Management Framework or future standards related to red-teaming, safety, and societal risks.",
+     "delivery_evidence": "Membership of a forum (Frontier Model Forum membership page; FMF information-sharing agreement of 28 Mar 2025; NIST AISIC consortium list)"
+    },
+    {
+     "id": "WH-3",
+     "pillar": "Security",
+     "quote": "Invest in cybersecurity and insider threat safeguards to protect proprietary and unreleased model weights",
+     "deliverable_quote": "This includes limiting access to model weights to those whose job function requires it and establishing a robust insider threat detection program consistent with protections provided for their most valuable intellectual property and trade secrets.",
+     "delivery_evidence": "Security sections of frontier safety frameworks (Safety frameworks tracker); HAIP report section on security; no independent public evidence normally exists – 'no public evidence found' is a person's decision"
+    },
+    {
+     "id": "WH-4",
+     "pillar": "Security",
+     "quote": "Incent third-party discovery and reporting of issues and vulnerabilities",
+     "deliverable_quote": "They commit to establishing for systems within scope bounty systems, contests, or prizes to incent the responsible disclosure of weaknesses, such as unsafe behaviors, or to include AI systems in their existing bug bounty programs.",
+     "delivery_evidence": "Developer's own bug-bounty / vulnerability-disclosure programme page naming AI models in scope, with the date the page states"
+    },
+    {
+     "id": "WH-5",
+     "pillar": "Trust",
+     "quote": "Develop and deploy mechanisms that enable users to understand if audio or visual content is AI-generated, including robust provenance, watermarking, or both, for AI-generated audio or visual content",
+     "deliverable_quote": "They will also develop tools or APIs to determine if a particular piece of content was created with their system.",
+     "delivery_evidence": "Developer announcement of watermarking/provenance (e.g. C2PA Content Credentials membership list, SynthID documentation) and of a public detection tool or API"
+    },
+    {
+     "id": "WH-6",
+     "pillar": "Trust",
+     "quote": "Publicly report model or system capabilities, limitations, and domains of appropriate and inappropriate use, including discussion of societal risks, such as effects on fairness and bias",
+     "deliverable_quote": "They commit to publish reports for all new significant model public releases within scope. These reports should include the safety evaluations conducted (including in areas such as dangerous capabilities, to the extent that these are responsible to publicly disclose), significant limitations in performance that have implications for the domains of appropriate use, discussion of the model’s effects on societal risks such as fairness and bias, and the results of adversarial testing conducted to evaluate the model’s fitness for deployment.",
+     "delivery_evidence": "Model card / system card published at or after each significant release (Frontier AI Models observatory → model disclosure matrix); the delivery rule can be mechanical: release date vs. report date"
+    },
+    {
+     "id": "WH-7",
+     "pillar": "Trust",
+     "quote": "Prioritize research on societal risks posed by AI systems, including on avoiding harmful bias and discrimination, and protecting privacy",
+     "deliverable_quote": "Companies commit generally to empowering trust and safety teams, advancing AI safety research, advancing privacy, protecting children, and working to proactively manage the risks of AI so that its benefits can be realized.",
+     "delivery_evidence": "Developer research publications (Research Publications database, safety-research view); not a dated deliverable"
+    },
+    {
+     "id": "WH-8",
+     "pillar": "Trust",
+     "quote": "Develop and deploy frontier AI systems to help address society’s greatest challenges",
+     "deliverable_quote": "Companies making this commitment agree to support research and development of frontier AI systems that can help meet society’s greatest challenges, such as climate change mitigation and adaptation, early cancer detection and prevention, and combating cyber threats.",
+     "delivery_evidence": "Not a dated deliverable; developer announcements only"
+    }
+   ],
+   "signatories": [
+    {
+     "wave": 1,
+     "date": "2023-07-21",
+     "organisations": [
+      "Amazon",
+      "Anthropic",
+      "Google",
+      "Inflection",
+      "Meta",
+      "Microsoft",
+      "OpenAI"
+     ],
+     "named_quote": "President Biden is convening seven leading AI companies at the White House today – Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+    },
+    {
+     "wave": 2,
+     "date": "2023-09-12",
+     "organisations": [
+      "Adobe",
+      "Cohere",
+      "IBM",
+      "Nvidia",
+      "Palantir",
+      "Salesforce",
+      "Scale AI",
+      "Stability"
+     ],
+     "named_quote": "the Administration has secured a second round of voluntary commitments from eight companies—Adobe, Cohere, IBM, Nvidia, Palantir, Salesforce, Scale AI, and Stability",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+    },
+    {
+     "wave": 3,
+     "date": "2024-07-26",
+     "organisations": [
+      "Apple"
+     ],
+     "named_quote": "Today, the administration announced that Apple has signed onto the voluntary commitments, further cementing these commitments as cornerstones of responsible AI innovation.",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/07/26/fact-sheet-biden-harris-administration-announces-new-ai-actions-and-receives-additional-major-voluntary-commitment-on-ai/"
+    }
+   ],
+   "signatory_total": 16,
+   "due_dates": [
+    {
+     "what": "No dated deliverable",
+     "note": "Commitment 6 is event-driven: a report 'for all new significant model public releases within scope'."
+    }
+   ],
+   "repo_gap": "instruments.ts holds the July and September waves (15 promises, one promise each). Missing: Apple (26 Jul 2024); the other seven commitments; the differing scope clause."
+  },
+  {
+   "key": "seoul_frontier_2024",
+   "title": "Frontier AI Safety Commitments, AI Seoul Summit 2024",
+   "issuer": "UK Department for Science, Innovation and Technology with the Republic of Korea",
+   "adopted": "2024-05-21",
+   "official_urls": [
+    "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+    "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Both GOV.UK pages fetched (200); full text read. Licence: Open Government Licence v3.0.",
+   "headline_quote": "The above organisations, in furtherance of safe and trustworthy AI, undertake to develop and deploy their frontier AI models and systems responsibly, in accordance with the following voluntary commitments, and to demonstrate how they have achieved this by publishing a safety framework focused on severe risks by the upcoming AI Summit in France.",
+   "commitments": [
+    {
+     "id": "SEOUL-I",
+     "outcome": 1,
+     "quote": "Assess the risks posed by their frontier models or systems across the AI lifecycle, including before deploying that model or system, and, as appropriate, before and during training."
+    },
+    {
+     "id": "SEOUL-II",
+     "outcome": 1,
+     "quote": "Set out thresholds at which severe risks posed by a model or system, unless adequately mitigated, would be deemed intolerable."
+    },
+    {
+     "id": "SEOUL-III",
+     "outcome": 1,
+     "quote": "Articulate how risk mitigations will be identified and implemented to keep risks within defined thresholds, including safety and security-related risk mitigations such as modifying system behaviours and implementing robust security controls for unreleased model weights."
+    },
+    {
+     "id": "SEOUL-IV",
+     "outcome": 1,
+     "quote": "Set out explicit processes they intend to follow if their model or system poses risks that meet or exceed the pre-defined thresholds.",
+     "extra_quote": "In the extreme, organisations commit not to develop or deploy a model or system at all, if mitigations cannot be applied to keep risks below the thresholds."
+    },
+    {
+     "id": "SEOUL-V",
+     "outcome": 1,
+     "quote": "Continually invest in advancing their ability to implement commitments i-iv, including risk assessment and identification, thresholds definition, and mitigation effectiveness."
+    },
+    {
+     "id": "SEOUL-VI",
+     "outcome": 2,
+     "quote": "Adhere to the commitments outlined in I-V, including by developing and continuously reviewing internal accountability and governance frameworks and assigning roles, responsibilities and sufficient resources to do so."
+    },
+    {
+     "id": "SEOUL-VII",
+     "outcome": 3,
+     "quote": "Provide public transparency on the implementation of the above (I-VI), except insofar as doing so would increase risk or divulge sensitive commercial information to a degree disproportionate to the societal benefit."
+    },
+    {
+     "id": "SEOUL-VIII",
+     "outcome": 3,
+     "quote": "Explain how, if at all, external actors, such as governments, civil society, academics, and the public are involved in the process of assessing the risks of their AI models and systems, the adequacy of their safety framework (as described under I-VI), and their adherence to that framework."
+    }
+   ],
+   "change_clause_quote": "In such instances, organisations will provide transparency on this, including their reasons, through public updates.",
+   "signatories": [
+    {
+     "wave": 1,
+     "date": "2024-05-21",
+     "date_basis": "'21 May 2024 First published.'",
+     "organisations": [
+      "Amazon",
+      "Anthropic",
+      "Cohere",
+      "Google",
+      "G42",
+      "IBM",
+      "Inflection AI",
+      "Meta",
+      "Microsoft",
+      "Mistral AI",
+      "Naver",
+      "OpenAI",
+      "Samsung Electronics",
+      "Technology Innovation Institute",
+      "xAI",
+      "Zhipu.ai"
+     ]
+    },
+    {
+     "wave": 2,
+     "date": "2025-02-07",
+     "date_basis": "'7 February 2025 Additional organisations added to the existing list who have agreed to the Frontier AI Safety Commitments.' (date the list was updated, not necessarily the date each joined)",
+     "organisations": [
+      "Magic",
+      "Minimax",
+      "01.ai",
+      "NVIDIA"
+     ]
+    }
+   ],
+   "signatory_total": 20,
+   "due_dates": [
+    {
+     "what": "Publish a safety framework focused on severe risks",
+     "date": "2025-02-10",
+     "quote": "by the upcoming AI Summit in France",
+     "date_basis": "AI Action Summit, Paris, 10–11 February 2025 (elysee.fr statement: 'gathered in Paris on 10 and 11 February 2025 to hold the AI Action Summit')"
+    }
+   ],
+   "delivery_evidence": "Developer's own dated framework document (Safety frameworks tracker). METR's list of frontier safety policies is a lead only.",
+   "repo_gap": "Already in instruments.ts with the dated deliverable. Could add per-commitment (I–VIII) coding of each framework against the quoted text, and the change clause (public updates when approaches change) as a second, recurring deliverable."
+  },
+  {
+   "key": "bletchley_safety_testing_2023",
+   "title": "AI Safety Summit 2023: Chair’s statement – safety testing, 2 November",
+   "issuer": "UK Government (chair of the AI Safety Summit)",
+   "adopted": "2023-11-02",
+   "official_urls": [
+    "https://www.gov.uk/government/publications/ai-safety-summit-2023-chairs-statement-safety-testing-2-november/safety-testing-chairs-statement-of-session-outcomes-2-november-2023"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "GOV.UK page fetched (200).",
+   "nature": "Chair's statement of session outcomes, not a signed commitment: record as context, with the named companies.",
+   "commitments": [
+    {
+     "id": "BLETCHLEY-TEST",
+     "quote": "have recognised the importance of bringing together governments and actors developing AI within their countries, to collaborate on testing the next generation of Artificial Intelligence (AI) models against a range of critical national security, safety and societal risks."
+    }
+   ],
+   "signatories": [
+    {
+     "date": "2023-11-02",
+     "organisations": [
+      "Amazon Web Services",
+      "Anthropic",
+      "Google",
+      "Google DeepMind",
+      "Inflection AI",
+      "Meta",
+      "Microsoft",
+      "Mistral AI",
+      "Open AI",
+      "xAI"
+     ],
+     "named_quote": "industry leaders of Amazon Web Services, Anthropic, Google, Google DeepMind, Inflection AI, Meta, Microsoft, Mistral AI, Open AI and xAI",
+     "governments": [
+      "Australia",
+      "Canada",
+      "European Union",
+      "France",
+      "Germany",
+      "Italy",
+      "Japan",
+      "Republic of Korea",
+      "Singapore",
+      "United States of America",
+      "United Kingdom"
+     ]
+    }
+   ],
+   "due_dates": [],
+   "delivery_evidence": "Pre-deployment testing reports naming the model and the institute (already collected: gb-aisi-evaluations, us-nist-caissi-evaluations). Link, do not copy."
+  },
+  {
+   "key": "frontier_model_forum",
+   "title": "Frontier Model Forum (membership criteria and information-sharing agreement)",
+   "issuer": "Frontier Model Forum (industry non-profit)",
+   "adopted": "2023-07",
+   "adopted_basis": "'At its launch in July 2023' (FMF post of 28 March 2025); the About page says 'established in 2023'",
+   "official_urls": [
+    "https://www.frontiermodelforum.org/membership/",
+    "https://www.frontiermodelforum.org/about-us/",
+    "https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/",
+    "https://www.frontiermodelforum.org/publications/"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Membership, About and information-sharing pages fetched (200); robots.txt allows.",
+   "commitments": [
+    {
+     "id": "FMF-DOC",
+     "quote": "Member firms must publicly acknowledge that frontier AI models pose both public safety and societal risks, and publicly disclose guidelines for evaluating and mitigating those risks."
+    },
+    {
+     "id": "FMF-REVIEW",
+     "quote": "Member firms must provide evidence that they have processes in place for assessing the safety of frontier models throughout their lifecycle, and that those processes may lead to the delay or suspension of model deployment."
+    },
+    {
+     "id": "FMF-RESEARCH",
+     "quote": "Member firms must provide evidence that they support AI safety research, including both third-party evaluations and independent studies on the societal impact of frontier AI."
+    },
+    {
+     "id": "FMF-SUPPORT",
+     "quote": "Member firms must commit to participating in FMF workshops and activities, and to financially supporting the FMF’s safety efforts for a minimum of three years."
+    },
+    {
+     "id": "FMF-INFOSHARE",
+     "date": "2025-03-28",
+     "quote": "all of its member firms have signed a first-of-its-kind agreement designed to facilitate information-sharing about threats, vulnerabilities, and capability advances unique to frontier AI."
+    }
+   ],
+   "signatories": [
+    {
+     "date_read": "2026-12-01",
+     "organisations": [
+      "Amazon",
+      "Anthropic",
+      "Google",
+      "Meta",
+      "Microsoft",
+      "OpenAI"
+     ],
+     "named_quote": "The current members of the FMF are Amazon, Anthropic, Google, Meta, Microsoft, and OpenAI.",
+     "note": "The page gives no joining date per member; founding members and later joiners must be dated from FMF's own dated news posts."
+    }
+   ],
+   "due_dates": [],
+   "delivery_evidence": "FMF publications (issue briefs, technical reports), 'Progress Update: FMF Information Sharing of Frontier AI Threats and Vulnerabilities' (February 16, 2026), 'Annual Letter from the Executive Director' (December 22, 2025), AI Safety Fund grant announcements; member's own published frontier framework for FMF-DOC.",
+   "repo_gap": "Not in the repo. Membership is evidence for US 2023 commitment 2 ('establish or join a forum or mechanism')."
+  },
+  {
+   "key": "eu_gpai_code_2025",
+   "title": "General-Purpose AI Code of Practice (EU)",
+   "issuer": "European Commission / AI Office (drafted by independent experts)",
+   "adopted": "2025-07-10",
+   "adopted_quote": "The code was published on July 10, 2025.",
+   "official_urls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+    "https://ec.europa.eu/newsroom/dae/redirection/document/118120",
+    "https://ec.europa.eu/newsroom/dae/redirection/document/118115",
+    "https://ec.europa.eu/newsroom/dae/redirection/document/118119",
+    "https://ec.europa.eu/newsroom/dae/redirection/document/118312"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Signatory page fetched (200; page 'Last update 25 November 2026'); the three chapter PDFs downloaded and converted to text.",
+   "commitments": [
+    {
+     "id": "GPAI-T1",
+     "chapter": "Transparency",
+     "quote": "Signatories commit to drawing up and keeping up-to-date model documentation in accordance with Measure 1.1",
+     "legal_basis": "Art. 53(1)(a),(b) AI Act"
+    },
+    {
+     "id": "GPAI-C1",
+     "chapter": "Copyright",
+     "quote": "Signatories commit to drawing up, keeping up-to-date and implementing such a copyright policy",
+     "legal_basis": "Art. 53(1)(c) AI Act",
+     "note": "Quote starts mid-sentence in the PDF; re-quote the full sentence from the chapter when coding."
+    },
+    {
+     "id": "GPAI-S1",
+     "chapter": "Safety and Security",
+     "title": "Commitment 1 Safety and Security Framework",
+     "quote": "Signatories commit to adopting a state-of-the-art Safety and Security Framework (“Framework”)."
+    },
+    {
+     "id": "GPAI-S2",
+     "chapter": "Safety and Security",
+     "title": "Commitment 2 Systemic risk identification",
+     "quote": "Signatories commit to identifying the systemic risks stemming from the model."
+    },
+    {
+     "id": "GPAI-S3..S6",
+     "chapter": "Safety and Security",
+     "title": "Commitment 3 Systemic risk analysis; Commitment 4 Systemic risk acceptance determination; Commitment 5 Safety mitigations; Commitment 6 Security mitigations",
+     "quote": null,
+     "note": "Headings verified in the PDF; quote the opening 'Signatories commit…' sentence of each when coding."
+    },
+    {
+     "id": "GPAI-S7",
+     "chapter": "Safety and Security",
+     "title": "Commitment 7 Safety and Security Model Reports",
+     "quote": "Signatories commit to reporting to the AI Office information about their model and their systemic risk assessment and mitigation processes and measures by creating a Safety and Security Model Report",
+     "note": "Reports go to the AI Office, not the public: public delivery evidence is limited to what the provider publishes itself."
+    },
+    {
+     "id": "GPAI-S8..S10",
+     "chapter": "Safety and Security",
+     "title": "Commitment 8 Systemic risk responsibility allocation; Commitment 9 Serious incident reporting; Commitment 10 Additional documentation and transparency",
+     "quote": null
+    }
+   ],
+   "signatories": [
+    {
+     "date_read": "2026-12-01",
+     "list_intro_quote": "Some signatories may not appear immediately, but we are making sure to continuously update the list as signatures are confirmed.",
+     "organisations": [
+      "AI Studio Delta",
+      "Aleph Alpha",
+      "Almawave",
+      "Amazon",
+      "Anthropic",
+      "Black Forest Labs",
+      "Bria AI",
+      "Cohere",
+      "Domyn",
+      "Dweve",
+      "Fastweb",
+      "Google",
+      "IBM",
+      "LINAGORA",
+      "Microsoft",
+      "Mistral AI",
+      "Open Hippo",
+      "OpenAI",
+      "Pleias",
+      "Reflection AI, Inc.",
+      "ServiceNow",
+      "WRITER"
+     ],
+     "count": 22,
+     "signature_dates": "Not published by the Commission for any signatory. The only dates are the Code's publication (10 July 2025) and the page's last update (25 November 2026). To date a signature, keep monthly snapshots of the page (first month a name appears) or use the signatory's own dated announcement."
+    },
+    {
+     "partial": true,
+     "organisations": [
+      "xAI"
+     ],
+     "named_quote": "In addition, xAI signed up to the Safety and Security Chapter; this means that it will have to demonstrate compliance with the AI Act’s obligations concerning transparency and copyright via alternative adequate means."
+    }
+   ],
+   "due_dates": [
+    {
+     "what": "GPAI obligations (Art. 53, 55) apply",
+     "date": "2025-08-02",
+     "basis": "AI Act Art. 113 – not re-read on EUR-Lex today"
+    },
+    {
+     "what": "Commission enforcement powers over GPAI providers",
+     "date": "2026-08-02",
+     "basis": "AI Act Art. 113 – not re-read today; check the Digital Omnibus amendments"
+    }
+   ],
+   "delivery_evidence": "Public: provider's training-content summary (Art. 53(1)(d) template), published copyright policy, published Safety and Security Framework (summarised versions under the chapter's transparency measure), Signatory Taskforce Vademecum (member list). Non-public: Model Documentation Form and Safety and Security Model Reports go to the AI Office.",
+   "repo_gap": "Already in instruments.ts (9 promises after the relevance threshold). Missing: per-chapter commitments; a monthly snapshot of the list to derive first-seen dates; 22 names today vs. those stored."
+  },
+  {
+   "key": "eu_ai_pact_2024",
+   "title": "EU AI Pact – voluntary pledges (Pillar II)",
+   "issuer": "European Commission / AI Office",
+   "adopted": "2024-09-25",
+   "adopted_quote": "On 25 September 2024, the Commission convened key industry stakeholders in Brussels to celebrate the first signatories of the pledges.",
+   "official_urls": [
+    "https://digital-strategy.ec.europa.eu/en/policies/ai-pact"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Page fetched (200; 'Last update 25 November 2026'); signatory list is on the page (several hundred names; not copied here).",
+   "commitments": [
+    {
+     "id": "PACT-1",
+     "quote": "Adopting an AI governance strategy to foster the uptake of AI in the organisation and work towards future compliance with the AI Act"
+    },
+    {
+     "id": "PACT-2",
+     "quote": "Identifying and mapping AI systems likely to be categorised as high-risk under the AI Act"
+    },
+    {
+     "id": "PACT-3",
+     "quote": "Promoting AI awareness and literacy among staff, ensuring ethical and responsible AI development"
+    }
+   ],
+   "signatories": {
+    "note": "Full list on the official page, 'continuously' updated; no per-signatory dates.",
+    "list_intro_quote": "Some signatories may not appear immediately, but we are making sure to continuously update the list as new pledges are signed."
+   },
+   "due_dates": [
+    {
+     "what": "Public progress report by pledgers",
+     "quote": "Participating companies have been invited to publicly report on their progress at an AI Pact event on 15 December, 12 months after the publication of their commitments.",
+     "note": "Year not stated on the page; the page also says 'December 2025 marked the 1-year anniversary of the AI Pact'."
+    }
+   ],
+   "nature_quote": "These pledges are not legally binding and do not impose any legal obligations on participants.",
+   "delivery_evidence": "Commission AI Pact event material and pledgers' own published progress reports.",
+   "repo_gap": "Not a safety instrument; include only for developers already in the tracker (same relevance threshold as the EU Code)."
+  },
+  {
+   "key": "paris_2025",
+   "title": "Statement on Inclusive and Sustainable Artificial Intelligence for People and the Planet (AI Action Summit, Paris)",
+   "issuer": "France (co-chaired with India)",
+   "adopted": "2025-02-11",
+   "official_urls": [
+    "https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "elysee.fr page fetched (200; 'Posted on 11 February 2025').",
+   "nature": "Statement signed by countries ('Signatory countries:' list on the page). It contains **no company commitments**. It is the due-date anchor for Seoul.",
+   "commitments": [
+    {
+     "id": "PARIS-5",
+     "quote": "We commend the role of the Bletchley Park AI Safety Summit and Seoul Summits that have been essential in progressing international cooperation on AI safety and we note the voluntary commitments launched there."
+    }
+   ],
+   "signatories": {
+    "note": "Countries only – see the page. Not tracked in Commitments vs Delivery (developers)."
+   },
+   "due_dates": [],
+   "delivery_evidence": "n/a for developers"
+  },
+  {
+   "key": "new_delhi_frontier_2026",
+   "title": "New Delhi Frontier AI Impact Commitments (India AI Impact Summit 2026)",
+   "issuer": "Government of India (MeitY)",
+   "adopted": "2026-02-19",
+   "official_urls": [
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2230201",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2238195",
+    "https://impact.indiaai.gov.in/",
+    "https://www.mea.gov.in/bilateral-documents.htm?dtl/40809"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Both PIB releases fetched (200): PRID 2230201 'Posted On: 19 FEB 2026 3:08PM by PIB Delhi'; PRID 2238195 'Posted On: 11 MAR 2026 3:59PM by PIB Delhi'. The signed text of the commitments and a complete official signatory list were NOT found on an official page today (impact.indiaai.gov.in has an /outcome-resources section that is loaded by script – read by a person).",
+   "commitments": [
+    {
+     "id": "DELHI-1",
+     "title": "Advancing Understanding of Real-World AI Usage",
+     "quote": "The first commitment, “Advancing Understanding of Real-World AI Usage” focuses on real-world AI usage through anonymized and aggregated insights. Participating organizations will work to generate evidence that supports policymaking on the impact of AI on jobs, skills, productivity, and economic transformation.",
+     "quote_status": "Government press-release description, not the instrument's own text"
+    },
+    {
+     "id": "DELHI-2",
+     "title": "Strengthening Multilingual and Contextual Evaluations",
+     "quote": "Organizations will collaborate with governments and local ecosystems to develop datasets, benchmarks, and expertise that support evaluation in under-represented languages and cultural contexts.",
+     "quote_status": "Government press-release description, not the instrument's own text"
+    }
+   ],
+   "signatories": {
+    "count_quote": "New Delhi Frontier AI Impact Commitments were signed by 13 leading model providers",
+    "count_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2238195",
+    "partial_named_quote": "Participating organizations include India-based innovators such as Sarvam, BharatGen, Gnani.ai, and Soket, alongside global frontier AI firms.",
+    "note": "The 19 Feb release names 13 people present at the ceremony (Google/Alphabet, OpenAI, Google DeepMind, Anthropic, Microsoft, Amazon, Meta, Cohere, G42, Gnani.ai, Soket AI Labs, Sarvam AI, IIT Bombay) but does not say these are the signatories. Do not enter signatories until the official list is read."
+   },
+   "due_dates": [
+    {
+     "what": "Usage-statistics publication",
+     "note": "Press reports say 'by the next AI Summit'; not confirmed on an official page today – do not enter a due date until the instrument text is read."
+    }
+   ],
+   "related": {
+    "declaration": "AI Impact Summit Declaration, New Delhi – 'endorsed by 92 countries and international Organisations' (PIB, 11 Mar 2026); countries only."
+   },
+   "delivery_evidence": "Developers' published usage statistics (e.g. economic-index style reports; label 'published by the developer') and multilingual evaluation results; fits the AI, Economy & Society observatory as well.",
+   "repo_gap": "Not in the repo."
+  },
+  {
+   "key": "ai_elections_accord_2024",
+   "title": "A Tech Accord to Combat Deceptive Use of AI in 2024 Elections",
+   "issuer": "Signatory companies; convened by the Munich Security Conference",
+   "adopted": "2024-02-16",
+   "adopted_basis": "Launch at the Munich Security Conference, February 2024 – exact day not restated on the page fetched today",
+   "official_urls": [
+    "https://www.aielectionsaccord.com/",
+    "https://securityconference.org/en/aielectionsaccord/"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "aielectionsaccord.com fetched (200; now served by the Munich Security Conference site). Wording below is the MSC page's summary of the eight commitments; the accord PDF itself was not fetched.",
+   "commitments": [
+    {
+     "id": "ACCORD-1",
+     "quote": "Developing and implementing technology to mitigate risks related to Deceptive AI Election content, including open-source tools where appropriate.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-2",
+     "quote": "Assessing models in scope of this Accord to understand the risks they may present regarding Deceptive AI Election Content.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-3",
+     "quote": "Seeking to detect the distribution of this content on their platforms.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-4",
+     "quote": "Seeking to appropriately address this content detected on their platforms.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-5",
+     "quote": "Fostering cross-industry resilience to Deceptive AI Election Content.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-6",
+     "quote": "Providing transparency to the public regarding how the company addresses it.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-7",
+     "quote": "Continuing to engage with a diverse set of global civil society organizations, academics.",
+     "quote_status": "MSC page summary"
+    },
+    {
+     "id": "ACCORD-8",
+     "quote": "Supporting efforts to foster public awareness, media literacy, and all-of-society resilience.",
+     "quote_status": "MSC page summary"
+    }
+   ],
+   "signatories": [
+    {
+     "date_read": "2026-12-01",
+     "count": 27,
+     "organisations": [
+      "Adobe",
+      "Amazon",
+      "Anthropic",
+      "ARM",
+      "ElevenLabs",
+      "Gen",
+      "GitHub",
+      "Google",
+      "IBM",
+      "Inflection AI",
+      "Intuit",
+      "LG AI Research",
+      "LinkedIn",
+      "McAfee",
+      "Meta",
+      "Microsoft",
+      "NetApp",
+      "Nota",
+      "OpenAI",
+      "Snap",
+      "Stability AI",
+      "TikTok",
+      "TrendMicro",
+      "TrueMedia",
+      "TruePic",
+      "X",
+      "ZEFR"
+     ],
+     "named_quote": "The current signatories of the AI Elections Accord are Adobe, Amazon, Anthropic, ARM, ElevenLabs, Gen, GitHub, Google, IBM, Inflection AI, Intuit, LG AI Research, LinkedIn, McAfee, Meta, Microsoft, NetApp, Nota, OpenAI, Snap, Stability AI, TikTok, TrendMicro, TrueMedia, TruePic, X and ZEFR."
+    }
+   ],
+   "due_dates": [
+    {
+     "what": "Scope limited to 2024 elections",
+     "note": "Time-bound instrument: delivery is assessable only for 2024."
+    }
+   ],
+   "delivery_evidence": "Signatories' own progress updates published on the accord site in 2024; developers' election-integrity reports.",
+   "repo_gap": "Not in the repo; optional (information-integrity rather than frontier safety)."
+  },
+  {
+   "key": "safety_by_design_child_safety_2024",
+   "title": "Safety by Design for Generative AI: Preventing Child Sexual Abuse (principles)",
+   "issuer": "Thorn and All Tech Is Human (NGO-convened)",
+   "adopted": "2024-04",
+   "official_urls": [
+    "https://www.thorn.org/blog/generative-ai-principles/"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "thorn.org page fetched (200). NGO page, not a government source: mark the publisher.",
+   "commitments": [
+    {
+     "id": "SBD-REPORT",
+     "quote": "As part of their commitment to the principles, the companies have also agreed to transparently publish and share documentation of their progress acting on the principles."
+    }
+   ],
+   "signatories": [
+    {
+     "date": "2024-04",
+     "organisations": [
+      "Amazon",
+      "Anthropic",
+      "Civitai",
+      "Google",
+      "Meta",
+      "Metaphysic",
+      "Microsoft",
+      "Mistral AI",
+      "OpenAI",
+      "Stability AI"
+     ],
+     "named_quote": "In April 2024, Amazon, Anthropic, Civitai, Google, Meta, Metaphysic, Microsoft, Mistral AI, OpenAI, and Stability AI agreed to the Safety by Design principles. In July, Invoke joined the group."
+    },
+    {
+     "date": "2024-07",
+     "organisations": [
+      "Invoke"
+     ]
+    }
+   ],
+   "due_dates": [],
+   "delivery_evidence": "Companies' published progress documentation; Thorn's own progress reports.",
+   "repo_gap": "Not in the repo; optional."
+  },
+  {
+   "key": "us_ibsa_2024",
+   "title": "Private sector voluntary commitments to combat image-based sexual abuse",
+   "issuer": "The White House (OSTP)",
+   "adopted": "2024-09-12",
+   "official_urls": [
+    "https://bidenwhitehouse.archives.gov/ostp/news-updates/2024/09/12/white-house-announces-new-private-sector-voluntary-commitments-to-combat-image-based-sexual-abuse/"
+   ],
+   "verified_on": "2026-12-01",
+   "verification": "Archived White House page fetched (200).",
+   "commitments": [
+    {
+     "id": "IBSA-1",
+     "quote": "Adobe, Anthropic, Cohere, Common Crawl, Microsoft, and OpenAI commit to responsibly sourcing their datasets and safeguarding them from image-based sexual abuse.",
+     "organisations": [
+      "Adobe",
+      "Anthropic",
+      "Cohere",
+      "Common Crawl",
+      "Microsoft",
+      "OpenAI"
+     ]
+    },
+    {
+     "id": "IBSA-2",
+     "quote": "Adobe, Anthropic, Cohere, Microsoft, and OpenAI commit to incorporating feedback loops and iterative stress-testing strategies in their development processes, to guard against AI models outputting image-based sexual abuse.",
+     "organisations": [
+      "Adobe",
+      "Anthropic",
+      "Cohere",
+      "Microsoft",
+      "OpenAI"
+     ]
+    },
+    {
+     "id": "IBSA-3",
+     "quote": "Adobe, Anthropic, Cohere, Microsoft, and OpenAI, when appropriate and depending on the purpose of the model, commit to removing nude images from AI training datasets.",
+     "organisations": [
+      "Adobe",
+      "Anthropic",
+      "Cohere",
+      "Microsoft",
+      "OpenAI"
+     ]
+    }
+   ],
+   "signatories": {
+    "note": "Named per commitment (see organisations on each)."
+   },
+   "due_dates": [],
+   "delivery_evidence": "Developers' model cards / data statements.",
+   "repo_gap": "Not in the repo; ideal for the tracker because the page names the developers inside each promise."
+  }
+ ],
+ "not_verified_or_out_of_scope": [
+  {
+   "title": "China AI Industry Alliance (AIIA) 'Artificial Intelligence Safety Commitments' (Dec 2024; reported 17 Chinese developers)",
+   "why": "aiia.org.cn not reachable from this environment (502) – official Chinese-language page must be read before entry"
+  },
+  {
+   "title": "White House healthcare AI voluntary commitments (14 Dec 2023; 28 providers and payers)",
+   "why": "not fetched today; deployers rather than developers"
+  },
+  {
+   "title": "Company safety policies published at the UK's request for the Bletchley summit (Oct 2023; Amazon, Anthropic, Google DeepMind, Inflection, Meta, Microsoft, OpenAI)",
+   "why": "GOV.UK URL tried returned 404 – locate the current page (aisafetysummit.gov.uk archive)"
+  },
+  {
+   "title": "Seoul Declaration / Seoul Statement of Intent toward International Cooperation on AI Safety Science (May 2024)",
+   "why": "governments only; not a developer commitment"
+  },
+  {
+   "title": "International Network of AI Safety Institutes joint testing exercises",
+   "why": "belongs in Evaluations, not commitments"
+  },
+  {
+   "title": "California SB 53 transparency reports and frontier AI frameworks (from 1 Jan 2026)",
+   "why": "binding law, not voluntary – but the best new *delivery evidence* source for framework publication; add as evidence type"
+  },
+  {
+   "title": "New York RAISE Act safety protocols",
+   "why": "binding; check the in-force date before use"
+  }
+ ],
+ "delivery_evidence_rules": [
+  {
+   "type": "dated public deliverable (Seoul framework)",
+   "rule": "document in force on the due date → done; first document after → done after the stated date"
+  },
+  {
+   "type": "event-driven report (US 2023 no. 6, HAIP action 3)",
+   "rule": "for each significant model release in the Frontier Models observatory: is there a model/system card dated within N days? Show the list; a person decides 'partial'"
+  },
+  {
+   "type": "periodic report (HAIP)",
+   "rule": "report listed on oecd.ai for the cycle → reported; else 'no report in the OECD listing on <date>'"
+  },
+  {
+   "type": "membership (US 2023 no. 2, FMF)",
+   "rule": "named on the forum's official member page on the read date"
+  },
+  {
+   "type": "reports to a regulator only (EU Code S7)",
+   "rule": "not publicly assessable → state 'not public by design'"
+  },
+  {
+   "type": "open-ended (research, societal challenges)",
+   "rule": "never assessed; show the promise only"
+  }
+ ]
+}

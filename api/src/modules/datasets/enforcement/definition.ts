@@ -9,6 +9,7 @@
 // The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const PROCEDURAL_STATUS: VocabMap = {
   investigation: { label: 'Investigation', definition: 'An authority has opened an investigation or an inquiry, or announced that it is examining the matter. Nothing has been decided. An investigation is not a finding of wrongdoing.' },
@@ -124,7 +125,9 @@ function checklist(r: FullRecord): CheckItem[] {
   if (s && DECIDED.includes(s) && !r.official_decision_url) items.push({ id: 'official_decision', ok: false, warn: true, text: 'The address of the official decision is not recorded', hint: 'Add it when the decision is published; otherwise say in the outcome where it can be found.' });
   if (s && NOT_FINAL.includes(s) && s !== 'under_appeal' && FINDING_WORDS.test(`${r.title} ${r.summary}`) && !/\balleg/i.test(`${r.title} ${r.summary}`))
     items.push({ id: 'wording', ok: false, warn: true, text: 'The title or summary uses words that state a finding (e.g. "fined", "violated") although nothing has been decided', hint: 'Write the allegation as an allegation.' });
-  if (s && NOT_FINAL.includes(s)) items.push({ id: 'not_a_finding', ok: true, text: 'Shown publicly with the note: "Not decided. An investigation or a complaint is not a finding of wrongdoing."' });
+  // A decision under appeal has been decided and is not final: its public note says so (persona review 2, D2, 1 Dec 2026).
+  if (s === 'under_appeal') items.push({ id: 'under_appeal', ok: true, text: 'Shown publicly with the note: "Decided, under appeal. The decision is not final."' });
+  else if (s && NOT_FINAL.includes(s)) items.push({ id: 'not_a_finding', ok: true, text: 'Shown publicly with the note: "Not decided. An investigation or a complaint is not a finding of wrongdoing."' });
   return items;
 }
 
@@ -159,6 +162,7 @@ export const ENFORCEMENT = defineObservatory({
       { id: 'position', text: 'While a matter is not final, the record gives the respondent’s position, or says that no public statement was found in the sources consulted.' },
       { id: 'sources', text: 'Every record cites at least one official source: the decision, the judgment, the filing or the authority’s own publication.' },
       { id: 'review', text: 'Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
       { id: 'separate', text: 'The tracker is related to, but separate from, the AI Incident Map: a record is about the legal action, and links to an Incident Map case where both rest on the same source.' },
     ],
     limitations: ['It is not a complete list. It contains the actions we could trace to official sources we opened and read.',

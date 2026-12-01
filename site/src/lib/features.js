@@ -1,0 +1,82 @@
+// Feature availability (owner decision 1 Dec 2026, "Everything visible is Live"; CLAUDE.md content rule 1).
+// One switch per built-but-not-yet-operating feature, in content/features.json. Use these helpers instead of
+// hard-coding a hide: on('ask') decides the header button, the Ask pages, the Hub's Ask link and every mention.
+// Which switches are on is decided by the build's feature profile (PUBLIC_FEATURE_PROFILE=launch|prelaunch, default
+// features.json `defaultProfile`; single overrides PUBLIC_FEATURES_ON / PUBLIC_FEATURES_OFF; lib/feature-profile.mjs).
+//   on(key)            true when the feature operates in this build's profile (or PUBLIC_FEATURES_ALL=1 on a review
+//                      preview, never production)
+//   shown(item)        for content lists: an item with "liveWhen": "<key>" is kept only when on(key); one with
+//                      "hideWhen": "<key>" only while that feature is off (the text that stands in for it)
+//   hiddenHref(href)   true when the address leads to a page of a feature that is off (links to it are left out)
+// Node scripts read the same file (scripts/drop-hidden-pages.mjs, scripts/check-public-build.mjs).
+import F from '../content/features.json';
+import COVERAGE from '../content/press-coverage.json';
+import HISTORY_LIVE from '../content/law-provisions-history-live.json';
+import SD_LIVE from '../content/state-duties-live.json';
+import { resolveProfile } from './feature-profile.mjs';
+
+// Data-driven features ("onWhenData": { file, list }): on exactly while that list of that content file has an entry.
+const DATA = { 'press-coverage.json': COVERAGE, 'state-duties-live.json': SD_LIVE, 'law-provisions-history-live.json': HISTORY_LIVE };
+const byData = (f) => (f?.onWhenData ? (DATA[f.onWhenData.file]?.[f.onWhenData.list]?.length ?? 0) > 0 : null);
+
+const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
+const ALL = env.PUBLIC_FEATURES_ALL === '1';
+// Named one by one: a client bundle only carries the PUBLIC_ values it reads by name.
+const { profile, switches } = resolveProfile(F, { PUBLIC_FEATURE_PROFILE: env.PUBLIC_FEATURE_PROFILE, PUBLIC_FEATURES_ON: env.PUBLIC_FEATURES_ON, PUBLIC_FEATURES_OFF: env.PUBLIC_FEATURES_OFF });
+/** The build's feature profile: 'launch' or 'prelaunch'. */
+export const PROFILE = profile;
+
+export const FEATURES = F.features;
+
+/** Whether a feature operates and may be shown. Unknown keys are off. */
+export function on(key) {
+  if (ALL) return true;
+  const f = FEATURES[key], d = byData(f);
+  return d ?? switches[key] === true;
+}
+
+/** Keeps a content item unless it names a feature that is off ("liveWhen": "ask"), or one that is on ("hideWhen"). */
+export function shown(item) {
+  if (!item || typeof item !== 'object') return true;
+  if (item.liveWhen && !on(item.liveWhen)) return false;
+  if (item.hideWhen && on(item.hideWhen)) return false;
+  return true;
+}
+
+/**
+ * A text with two wordings, by the state of one feature: { "when": "<key>", "on": "…", "off": "…" } gives the wording
+ * for this build (e.g. what is said about AI while it is switched off, and once it is on). Any other value is returned
+ * as it is, so a plain string needs no change where it is read.
+ */
+export function pick(v) {
+  return v && typeof v === 'object' && !Array.isArray(v) && typeof v.when === 'string' ? (on(v.when) ? v.on : v.off) : v;
+}
+
+/**
+ * Whether plans are on sale and /pricing/ is listed (menu, app, sitemap, "Subscribe to ask"). Subscriptions must be on;
+ * then the launch profile lists the page, and any other build lists it once content/arms/five-arms.json
+ * pricing.listed is true (pass that value).
+ */
+export function pricingListed(listed) {
+  return on('subscriptions') && (listed === true || PROFILE === 'launch');
+}
+
+/** Every route of every feature that is off: [{ key, route, prefix }]. */
+export function hiddenRoutes() {
+  const out = [];
+  for (const [key, f] of Object.entries(FEATURES)) {
+    if (on(key)) continue;
+    for (const r of f.routes ?? []) out.push({ key, route: r, prefix: false });
+    for (const r of f.routePrefixes ?? []) out.push({ key, route: r, prefix: true });
+  }
+  return out;
+}
+
+/** True when `href` (a site path, with or without query or fragment) leads to a hidden page. */
+export function hiddenHref(href) {
+  const s = String(href ?? '');
+  if (!s.startsWith('/') || s.startsWith('//')) return false;
+  let p = s.split(/[?#]/)[0];
+  if (!p.endsWith('/')) p += '/';
+  return hiddenRoutes().some((h) => (h.prefix ? p.startsWith(h.route) : p === h.route));
+}

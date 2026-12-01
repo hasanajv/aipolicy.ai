@@ -1,0 +1,1172 @@
+{
+ "campaign": "Wave A, independent blind coding",
+ "date": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), separate run; the wave-a files, verify.json and LEAD-NOTES.md were opened only after the four blind files were written and their quotations checked",
+ "codebook": "3.1 (stored as version 4)",
+ "limits": "Same AI model as the first coder, so errors shared by the model are not caught. The blind coder had read codebook.ts and the method document, which name some earlier answers in general terms, but no answer of the four texts.",
+ "quotation_check": {
+  "program": "api/src/modules/datasets/law-provisions/quote-check.ts (unchanged)",
+  "styles": {
+   "eu-ai-act__2024-oj": "eu",
+   "eu-ai-act__2021-proposal": "eu",
+   "us-ny-raise__2025-ch699": "us-ny",
+   "us-ca-sb1047__2024-enrolled": "us-ca-code"
+  },
+  "blind_quotations": 91,
+  "problems": 0,
+  "per_file": {
+   "eu-ai-act__2024-oj": 31,
+   "eu-ai-act__2021-proposal": 24,
+   "us-ny-raise__2025-ch699": 17,
+   "us-ca-sb1047__2024-enrolled": 19
+  }
+ },
+ "agreement_per_text": {
+  "eu-ai-act@2024-oj": {
+   "answers": 31,
+   "same_value": 31,
+   "rate": 100.0
+  },
+  "eu-ai-act@2021-proposal": {
+   "answers": 31,
+   "same_value": 31,
+   "rate": 100.0
+  },
+  "us-ny-raise@2025-ch699": {
+   "answers": 31,
+   "same_value": 28,
+   "rate": 90.3
+  },
+  "us-ca-sb1047@2024-enrolled": {
+   "answers": 31,
+   "same_value": 28,
+   "rate": 90.3
+  }
+ },
+ "agreement_total": {
+  "answers": 124,
+  "same_value": 118,
+  "rate": 95.2
+ },
+ "agreement_per_question": {
+  "ai_definition": {
+   "same_value": 4,
+   "of": 4
+  },
+  "territorial_scope": {
+   "same_value": 4,
+   "of": 4
+  },
+  "exempt_defence": {
+   "same_value": 4,
+   "of": 4
+  },
+  "exempt_research": {
+   "same_value": 3,
+   "of": 4
+  },
+  "exempt_open_source": {
+   "same_value": 4,
+   "of": 4
+  },
+  "risk_tiers": {
+   "same_value": 4,
+   "of": 4
+  },
+  "prohibited_practices": {
+   "same_value": 4,
+   "of": 4
+  },
+  "high_risk_categories": {
+   "same_value": 4,
+   "of": 4
+  },
+  "risk_management": {
+   "same_value": 4,
+   "of": 4
+  },
+  "impact_assessment": {
+   "same_value": 4,
+   "of": 4
+  },
+  "data_governance": {
+   "same_value": 4,
+   "of": 4
+  },
+  "transparency_users": {
+   "same_value": 4,
+   "of": 4
+  },
+  "content_labelling": {
+   "same_value": 4,
+   "of": 4
+  },
+  "human_oversight": {
+   "same_value": 3,
+   "of": 4
+  },
+  "accuracy_security": {
+   "same_value": 4,
+   "of": 4
+  },
+  "documentation_logging": {
+   "same_value": 4,
+   "of": 4
+  },
+  "conformity_assessment": {
+   "same_value": 4,
+   "of": 4
+  },
+  "registration": {
+   "same_value": 2,
+   "of": 4
+  },
+  "post_market_monitoring": {
+   "same_value": 2,
+   "of": 4
+  },
+  "incident_reporting": {
+   "same_value": 4,
+   "of": 4
+  },
+  "local_representative": {
+   "same_value": 4,
+   "of": 4
+  },
+  "gpai_obligations": {
+   "same_value": 4,
+   "of": 4
+  },
+  "systemic_risk_threshold": {
+   "same_value": 4,
+   "of": 4
+  },
+  "right_explanation": {
+   "same_value": 4,
+   "of": 4
+  },
+  "complaint_mechanism": {
+   "same_value": 4,
+   "of": 4
+  },
+  "redress": {
+   "same_value": 4,
+   "of": 4
+  },
+  "enforcement_authority": {
+   "same_value": 4,
+   "of": 4
+  },
+  "penalties": {
+   "same_value": 4,
+   "of": 4
+  },
+  "sandboxes": {
+   "same_value": 4,
+   "of": 4
+  },
+  "entry_into_force": {
+   "same_value": 4,
+   "of": 4
+  },
+  "application_dates": {
+   "same_value": 4,
+   "of": 4
+  }
+ },
+ "disagreements": [
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_research",
+   "wave_a_value": "present",
+   "blind_value": "partial",
+   "verdict": "wave_a_right",
+   "recommended_value": "present",
+   "reasoning": "§ 1420(9) is an express exclusion of academic research at accredited colleges and universities. The definition asks for 'an express exclusion or lighter regime for scientific research'; the text has one. The blind 'partly' rested on the general 'narrow group of actors' ground. The current New York answer (ch. 96, § 1426(1), release 2, independently checked) is 'present' for the same kind of exclusion, so 'present' also keeps the two text versions comparable."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "registration",
+   "wave_a_value": "absent",
+   "blind_value": "partial",
+   "verdict": "needs_rule",
+   "recommended_value": "absent",
+   "reasoning": "Both values are defensible on the definition ('file a system, model ... or provider ... with an authority'). § 1421(1)(c) sends a copy of a policy document to two authorities; it identifies no model and enrols no developer. Recommended: adopt the lead's proposed sentence; under it this answer is 'not found' (wave-a), consistent with California SB 53 in release 1. The blind 'partly' yields."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "absent",
+   "blind_value": "partial",
+   "verdict": "wave_a_right",
+   "recommended_value": "absent",
+   "reasoning": "§ 1421(3) is a yearly review of the protocol, not of the deployed model. California SB 53, Illinois SB 315 and the current New York text are all coded 'not found' for a yearly review of a framework. The blind 'partly' would break that line. Confirmed by the proposed sentence on yearly reviews."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "human_oversight",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "verdict": "needs_rule",
+   "recommended_value": "partial",
+   "reasoning": "§ 22603(a)(2)(A) is a duty to keep the capability to stop the model. The definition lists 'oversight, supervision or intervention' as alternatives, so 'present' (blind) follows the words; but a shutdown switch is one last-resort measure and the text has no duty to oversee the model in operation, which is how the codebook treats single-aspect coverage elsewhere ('partly'). Recommended: 'partly' (wave-a) with a new sentence: 'A duty only to keep the capability to stop or shut down the AI, with no duty to oversee it in operation, is coded partly.'"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "registration",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "verdict": "needs_rule",
+   "recommended_value": "partial",
+   "reasoning": "§ 22603(h) and (f): a signed statement per covered model goes to the Attorney General within 30 days of first use and yearly. It is a filing with an authority that identifies the model, but a statement of compliance, not an entry in a register (compare Illinois SB 315 and New York ch. 96, where a disclosure statement and a public list of filers are 'present'). Recommended: 'partly' (wave-a) under the lead's proposed sentence. The blind 'present' yields."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "verdict": "needs_rule",
+   "recommended_value": "present",
+   "reasoning": "The definition reads 'a duty to monitor, or periodically review, an AI system or model after it is ... deployed'. § 22603(f)(1)(B) and (2)(A) require, every year while the model remains in use, an assessment of the nature and magnitude of the critical harms the model may cause; § 22603(d) adds a yearly re-evaluation of safeguards and capabilities. That is a periodic review of the model itself. Wave-a's 'partly' has no ground in the definition of 'partly' (not an endeavour, a principle, a narrow group, a cross-reference or later rules). Recommended: adopt the lead's sentence ('a periodic review counts only where it must assess the system or model itself while in use') and say that such a review is coded 'present'; then this answer is 'present' (blind). If the lead prefers 'partly' for a review that sits inside a compliance statement, the sentence must say so."
+  }
+ ],
+ "held_and_person": [
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "present",
+   "reasoning": "Two separate codings reached 'present'. § 1421(2) is worded as a prohibition ('shall not deploy ... if'), with no way to deploy lawfully while the risk exists. Adopt the proposed sentence, narrowed: it applies only where the text itself forbids the deployment or use ('shall not'); a duty to make a system safe before deployment is not a ban. The practices field must say that the ban is defined by a risk standard."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "present",
+   "reasoning": "Same point and same wording as New York § 1421(2); the two answers must match."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "registration",
+   "wave_a_value": "absent",
+   "blind_value": "partial",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "absent",
+   "reasoning": "See disagreements: sending a policy document is documentation only, under the proposed sentence."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "registration",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "partial",
+   "reasoning": "See disagreements: a per-model statement to an authority without a register."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "present",
+   "reasoning": "See disagreements: the definition itself counts a periodic review of the model."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "human_oversight",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "status_in_wave_a": "held_for_lead",
+   "recommended_value": "partial",
+   "reasoning": "See disagreements: needs a new sentence on shutdown capability."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "entry_into_force",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "status_in_wave_a": "needs_person",
+   "recommended_value": "present",
+   "recommended_date": "2026-03-19",
+   "reasoning": "Value and quotation agree. Date: the rule in Section 3 and the bill record (signed 19 December 2025) give 19 March 2026 under General Construction Law § 20 (the day of signing is not counted). Record 2026-03-19 with the basis 'computed from Section 3 and the date of signing'. Chapter 96 was signed on 27 March 2026, after that day, and has no clause making it retroactive: 'repealed before that article took effect' is not supported by the record. What a person (lawyer) must still settle is the END of the period only: 27 March 2026 (when Chapter 96 § 3 moved the effective date to 1 January 2027, 'immediately') or 31 December 2026 (when the repeal in Chapter 96 § 2 takes effect). See STANDING.md."
+  }
+ ],
+ "accuracy_security_ny": {
+  "note": "The one cell wave-a changed in its own second reading (New York, accuracy and security: partly -> present) is confirmed by the blind coding, which reached 'present' on § 1421(1)(e) independently."
+ },
+ "rows": [
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "ai_definition",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "territorial_scope",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_defence",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_research",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_open_source",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "risk_tiers",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "high_risk_categories",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "risk_management",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "impact_assessment",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "data_governance",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "transparency_users",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "content_labelling",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "human_oversight",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "accuracy_security",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "documentation_logging",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "conformity_assessment",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "registration",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "incident_reporting",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "local_representative",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "gpai_obligations",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "systemic_risk_threshold",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "right_explanation",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "complaint_mechanism",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "redress",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "enforcement_authority",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "penalties",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "sandboxes",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "entry_into_force",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "application_dates",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "ai_definition",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "territorial_scope",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_defence",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_research",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_open_source",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "risk_tiers",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "high_risk_categories",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "risk_management",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "impact_assessment",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "data_governance",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "transparency_users",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "content_labelling",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "human_oversight",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "accuracy_security",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "documentation_logging",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "conformity_assessment",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "registration",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "incident_reporting",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "local_representative",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "gpai_obligations",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "systemic_risk_threshold",
+   "wave_a_value": "not_applicable",
+   "blind_value": "not_applicable",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "right_explanation",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "complaint_mechanism",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "redress",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "enforcement_authority",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "penalties",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "sandboxes",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "entry_into_force",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "application_dates",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "ai_definition",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "territorial_scope",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_defence",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_research",
+   "wave_a_value": "present",
+   "blind_value": "partial",
+   "agree": false
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_open_source",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "risk_tiers",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "high_risk_categories",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "risk_management",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "impact_assessment",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "data_governance",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "transparency_users",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "content_labelling",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "human_oversight",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "accuracy_security",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "documentation_logging",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "conformity_assessment",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "registration",
+   "wave_a_value": "absent",
+   "blind_value": "partial",
+   "agree": false
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "absent",
+   "blind_value": "partial",
+   "agree": false
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "incident_reporting",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "local_representative",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "gpai_obligations",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "systemic_risk_threshold",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "right_explanation",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "complaint_mechanism",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "redress",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "enforcement_authority",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "penalties",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "sandboxes",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "entry_into_force",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "application_dates",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "ai_definition",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "territorial_scope",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_defence",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_research",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_open_source",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "risk_tiers",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "prohibited_practices",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "high_risk_categories",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "risk_management",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "impact_assessment",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "data_governance",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "transparency_users",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "content_labelling",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "human_oversight",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "agree": false
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "accuracy_security",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "documentation_logging",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "conformity_assessment",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "registration",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "agree": false
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "post_market_monitoring",
+   "wave_a_value": "partial",
+   "blind_value": "present",
+   "agree": false
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "incident_reporting",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "local_representative",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "gpai_obligations",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "systemic_risk_threshold",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "right_explanation",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "complaint_mechanism",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "redress",
+   "wave_a_value": "partial",
+   "blind_value": "partial",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "enforcement_authority",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "penalties",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "sandboxes",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "entry_into_force",
+   "wave_a_value": "absent",
+   "blind_value": "absent",
+   "agree": true
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "application_dates",
+   "wave_a_value": "present",
+   "blind_value": "present",
+   "agree": true
+  }
+ ]
+}

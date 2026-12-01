@@ -1,0 +1,766 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "ai-security-incidents",
+  "title": "AI Security Incidents & Attacks",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../ai-security-incidents.md",
+  "description": "DRAFT — wording for the owner's approval. Documented attacks on AI systems and misuse of AI systems, as developers' threat-intelligence reports, government security advisories and MITRE ATLAS case studies report them: date, actor as stated, technique, affected system, status, and the source's own words. Shown on the AI Risk Intelligence Observatory page; not a database of its own.",
+  "coverage": "DRAFT — Reports of a written list of authoritative public sources, found by written rules. Not every attack: most are never reported publicly.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "incident report",
+  "id_pattern": "^SI-[0-9A-F]{8,12}$",
+  "api": "/v1/ai-security-incidents",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "asi_incidents",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Security Incidents & Attacks, {edition}. https://aipolicy.ai/observatories/ai-risk/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (our neutral words)",
+        "type": "string",
+        "description": "E.g. \"OpenAI — report on malicious uses of AI (2025-06)\". Never a ranking or an alarm.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country of the issuer",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "date_basis"
+        }
+      },
+      {
+        "name": "source_kind",
+        "title": "Kind of source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "developer_threat_report",
+            "government_advisory",
+            "atlas_case_study"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "developer_threat_report",
+              "label": "Developer's threat report",
+              "definition": "A developer's own report on malicious use of its AI systems (e.g. operations it disrupted)."
+            },
+            {
+              "code": "government_advisory",
+              "label": "Government advisory",
+              "definition": "A public security advisory or announcement of a government body (a CERT, a police or security agency)."
+            },
+            {
+              "code": "atlas_case_study",
+              "label": "MITRE ATLAS case study",
+              "definition": "A real-world incident case study of the MITRE ATLAS knowledge base (exercises and research are left out)."
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "issuer",
+        "title": "Issuer (as named)",
+        "type": "string",
+        "description": "(schema note: as the source names itself)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "activity_date",
+        "title": "Date of the activity (as the source gives it)",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "date_basis"
+        }
+      },
+      {
+        "name": "reported_on",
+        "title": "Date of the report",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "date_basis"
+        }
+      },
+      {
+        "name": "actor_stated",
+        "title": "Actor (as stated)",
+        "type": "string",
+        "description": "(schema note: the actor as the source describes it)",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "actor_type",
+        "title": "Kind of actor (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "state_linked",
+            "criminal",
+            "commercial",
+            "researcher",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "state_linked",
+              "label": "State-linked (as stated)",
+              "definition": "The source attributes the activity to actors linked to a state."
+            },
+            {
+              "code": "criminal",
+              "label": "Criminal (as stated)",
+              "definition": "The source describes the actors as criminals or financially motivated."
+            },
+            {
+              "code": "commercial",
+              "label": "Commercial (as stated)",
+              "definition": "The source attributes it to a company or a commercial operation (e.g. influence-for-hire)."
+            },
+            {
+              "code": "researcher",
+              "label": "Researcher or disclosed tester",
+              "definition": "The activity was carried out and disclosed by a researcher (a real system was affected)."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": "The source does not say who the actor is."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "techniques",
+        "title": "Techniques",
+        "type": "array",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "asi_incidents",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true,
+          "item_values": [
+            {
+              "code": "phishing_social_engineering",
+              "label": "Phishing and social engineering",
+              "definition": null
+            },
+            {
+              "code": "malware_development",
+              "label": "Malware development",
+              "definition": null
+            },
+            {
+              "code": "influence_operation",
+              "label": "Influence operation",
+              "definition": null
+            },
+            {
+              "code": "fraud_scam",
+              "label": "Fraud or scam",
+              "definition": null
+            },
+            {
+              "code": "reconnaissance",
+              "label": "Reconnaissance",
+              "definition": null
+            },
+            {
+              "code": "vulnerability_research",
+              "label": "Vulnerability research",
+              "definition": null
+            },
+            {
+              "code": "prompt_injection",
+              "label": "Prompt injection",
+              "definition": null
+            },
+            {
+              "code": "jailbreak",
+              "label": "Jailbreak",
+              "definition": null
+            },
+            {
+              "code": "data_poisoning",
+              "label": "Data poisoning",
+              "definition": null
+            },
+            {
+              "code": "model_extraction",
+              "label": "Model or data extraction",
+              "definition": null
+            },
+            {
+              "code": "evasion",
+              "label": "Evasion of an AI model",
+              "definition": null
+            },
+            {
+              "code": "supply_chain",
+              "label": "AI supply-chain compromise",
+              "definition": null
+            },
+            {
+              "code": "deepfake_impersonation",
+              "label": "Deepfake or voice impersonation",
+              "definition": null
+            },
+            {
+              "code": "impersonation",
+              "label": "Impersonation",
+              "definition": "ATLAS \"Impersonation\": posing as a trusted person or organisation (not necessarily with synthetic media)."
+            },
+            {
+              "code": "financial_harm",
+              "label": "Financial harm",
+              "definition": "ATLAS \"Financial Harm\": an impact on the victim, not a technique of fraud."
+            },
+            {
+              "code": "automated_intrusion",
+              "label": "Automated intrusion (AI agent)",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "affected_system",
+        "title": "Affected AI system (as stated)",
+        "type": "string",
+        "description": "(schema note: the AI system as the source names it)",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "categories",
+        "title": "Risk categories (register codebook)",
+        "type": "array",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "asi_incidents",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true,
+          "item_values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ]
+        }
+      },
+      {
+        "name": "status",
+        "title": "Status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "confirmed_by_source",
+            "alleged",
+            "pending"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "confirmed_by_source",
+              "label": "Reported as having happened",
+              "definition": "The source reports the activity as having happened (e.g. it detected and disrupted it). Not independently verified by aipolicy."
+            },
+            {
+              "code": "alleged",
+              "label": "Alleged",
+              "definition": "The source reports an allegation or an attribution it does not establish."
+            },
+            {
+              "code": "pending",
+              "label": "Pending",
+              "definition": "Under investigation according to the source."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "source_publisher",
+        "title": "Publisher of the source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_quote",
+        "title": "The source's own words",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "atlas_id",
+        "title": "MITRE ATLAS case study id",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 20
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_basis",
+        "title": "How the dates are known (and their precision)",
+        "type": "string",
+        "description": "(schema note: how the dates are known and their precision (YYYY, YYYY-MM or a day, as the source gives them))",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "asi_incidents",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_report",
+      "label": "Official report or assessment",
+      "definition": null
+    },
+    {
+      "code": "official_page",
+      "label": "Official page of a public body",
+      "definition": null
+    },
+    {
+      "code": "developer_report",
+      "label": "Developer's own report",
+      "definition": null
+    },
+    {
+      "code": "knowledge_base",
+      "label": "Public knowledge base (e.g. MITRE ATLAS)",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_report",
+    "official_page",
+    "developer_report"
+  ],
+  "event_types": [],
+  "status_field": "status",
+  "methodology_rules": [
+    {
+      "id": "sources",
+      "text": "DRAFT — Only authoritative public sources: developers' own threat reports on misuse of their systems, government security advisories, and MITRE ATLAS case studies of real-world incidents (exercises and research are left out)."
+    },
+    {
+      "id": "as_stated",
+      "text": "DRAFT — Actor, technique and affected system are recorded as the source states them, with the source's own words; an attribution the source does not establish is marked \"alleged\"."
+    },
+    {
+      "id": "not_incident_map",
+      "text": "DRAFT — Harms to identified people are cases of the AI Incident Map; a report already used there is not copied here."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Counts are counts of public reports, not of attacks: most attacks are never reported, and reporting depends on who looks."
+  ],
+  "inclusion": {
+    "keywords": [
+      "malicious use",
+      "threat",
+      "misuse",
+      "influence operation"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-risk",
+        "tracker": "incidents",
+        "label": "Security incidents & attacks",
+        "scope": "Every AI Security Incidents item: MITRE ATLAS case studies of type \"Incident\", developer threat reports whose title matches the written misuse rule, and curated government advisories.",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — Only authoritative public sources: developers' own threat-intelligence reports on misuse of their systems (OpenAI, Anthropic, Microsoft, Google Threat Intelligence Group), government security advisories, and MITRE ATLAS case studies of type \"Incident\".",
+          "DRAFT — A developer's post is proposed only when its title matches the written misuse rule (it reports misuse, an operation or a threat actor); for the Google threat-intelligence blog the title must also name AI. ATLAS exercises and research are left out.",
+          "DRAFT — Never proposed twice: a monthly roll-up is left out when the same issuer published separate case pages that month, and a report already used by an ATLAS case study or as a source of an Incident Map case is not created again."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "techniques_known",
+      "kind": "blocking",
+      "text": [
+        "The techniques use the codebook"
+      ]
+    },
+    {
+      "id": "categories_known",
+      "kind": "blocking",
+      "text": [
+        "The risk categories use the register's codebook"
+      ]
+    },
+    {
+      "id": "coded",
+      "kind": "blocking",
+      "text": [
+        "Kind of actor, at least one technique and one risk category are coded from the source"
+      ]
+    },
+    {
+      "id": "attribution",
+      "kind": "warning",
+      "text": [
+        "An attribution the source does not establish is \"alleged\". Harms to identified people belong in the AI Incident Map, not here."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "asi_categories_known",
+      "check": "CHECK ((categories <@ ARRAY['cyber_risk'::text, 'bio_chem_misuse'::text, 'autonomous_systems_risk'::text, 'misinformation_manipulation'::text, 'harmful_content_fraud'::text, 'algorithmic_discrimination'::text, 'privacy'::text, 'power_concentration'::text, 'critical_infrastructure'::text, 'labour_displacement'::text, 'incidents_failures'::text, 'systemic_risk'::text]))"
+    },
+    {
+      "name": "asi_incidents_activity_date_check",
+      "check": "CHECK (((activity_date IS NULL) OR (activity_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "asi_incidents_actor_type_check",
+      "check": "CHECK ((actor_type = ANY (ARRAY['state_linked'::text, 'criminal'::text, 'commercial'::text, 'researcher'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "asi_incidents_atlas_id_check",
+      "check": "CHECK (((atlas_id IS NULL) OR (atlas_id ~ '^AML\\.CS\\d{4}$'::text)))"
+    },
+    {
+      "name": "asi_incidents_reported_on_check",
+      "check": "CHECK (((reported_on IS NULL) OR (reported_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "asi_incidents_source_kind_check",
+      "check": "CHECK ((source_kind = ANY (ARRAY['developer_threat_report'::text, 'government_advisory'::text, 'atlas_case_study'::text])))"
+    },
+    {
+      "name": "asi_incidents_status_check",
+      "check": "CHECK ((status = ANY (ARRAY['confirmed_by_source'::text, 'alleged'::text, 'pending'::text])))"
+    },
+    {
+      "name": "asi_quote_length",
+      "check": "CHECK (((source_quote IS NULL) OR ((length(btrim(source_quote)) >= 10) AND (length(btrim(source_quote)) <= 1500))))"
+    },
+    {
+      "name": "asi_techniques_known",
+      "check": "CHECK ((techniques <@ ARRAY['phishing_social_engineering'::text, 'malware_development'::text, 'influence_operation'::text, 'fraud_scam'::text, 'reconnaissance'::text, 'vulnerability_research'::text, 'prompt_injection'::text, 'jailbreak'::text, 'data_poisoning'::text, 'model_extraction'::text, 'evasion'::text, 'supply_chain'::text, 'deepfake_impersonation'::text, 'impersonation'::text, 'financial_harm'::text, 'automated_intrusion'::text, 'other'::text]))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => ({ ...(r.reported_on ? { date_key: r.reported_on } : {}) })",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "ai_risk_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 730,
+    "trackers": [
+      {
+        "observatory": "ai-risk",
+        "tracker": "incidents",
+        "path": "collector_and_manual",
+        "sources": [
+          "int-mitre-atlas-data",
+          "openai",
+          "anthropic",
+          "microsoft-ai",
+          "google-gtig-blog",
+          "int-ai-risk-curated-sources"
+        ],
+        "load": {
+          "items": "3–10 reports a month (ATLAS releases, developers' case pages); government advisories added by a person",
+          "minutes": 45
+        },
+        "onBreak": "A source that fails (an ATLAS release that cannot be read, a feed that answers an error) is recorded in the collection run and shown in the admin's source health with its last success; nothing is created from it. The page shows the date of the last collection.",
+        "maintainer": "An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Security Incidents & Attacks → Records). The analyst completes actor, technique and system from the report before publishing."
+      }
+    ]
+  }
+}

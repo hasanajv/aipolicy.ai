@@ -15,6 +15,8 @@ import { isApp } from '../lib/app-mode.js';
 <BaseLayout title={`${promo.download} — aipolicy`} description={promo.body} noindex>
   {isApp ? <div class="app-screen"><AppInstall mode="app" /></div> : <>
     <AppPromo level={1} release />
-    <AppInstall mode="web" />
+    {/* The install steps are shown only once a current version exists (AppPromo's script finds it and removes `hidden`):
+        without one there is nothing to install, and the band says so (promo.noRelease). */}
+    <div data-app-steps hidden><AppInstall mode="web" /></div>
   </>}
 </BaseLayout>

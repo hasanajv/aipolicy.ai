@@ -1,5 +1,5 @@
 {
-  "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2).",
+  "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2). 1 Dec 2026 (owner decision): four arms — Databases · Observatories · Research & Analysis · News & Publications; the Analysis arm is merged into Research & Analysis (/research/; /analysis/ forwards there). The changed strings are listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md (DRAFT).",
   "arms": [
     {
       "id": "databases",
@@ -7,7 +7,7 @@
       "name": "Databases",
       "href": "/databases/",
       "role": "Sourced records",
-      "text": "Ten open databases in two groups, AI Bias and the Intelligence Hub. Living databases, updated monthly.",
+      "text": "Open databases in subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy. Living databases, updated monthly.",
       "color": "#8E2E24"
     },
     {
@@ -16,32 +16,23 @@
       "name": "Observatories",
       "href": "/observatories/",
       "role": "Six monitors",
-      "text": "Six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "text": "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
       "color": "#2F5D62"
     },
     {
-      "id": "analysis",
+      "id": "research",
       "num": "3",
-      "name": "Analysis",
-      "href": "/analysis/",
-      "role": "Comparisons and trends",
-      "text": "Comparisons, trends, country profiles and governance indicators, counted from published records.",
+      "name": "Research & Analysis",
+      "href": "/research/",
+      "role": "Research and data analysis",
+      "text": "Our research — the Research Lab, reports and the research programme — and tools that compare jurisdictions, follow events and trends, counted from published records.",
       "color": "#7A5C3E"
     },
     {
-      "id": "research",
-      "num": "4",
-      "name": "Research",
-      "href": "/research/",
-      "role": "Ask aipolicy and studies",
-      "text": "Ask aipolicy (in build, for paying subscribers), the Research Lab and studies built for peer review.",
-      "color": "#4A4F5C"
-    },
-    {
       "id": "publications",
-      "num": "5",
+      "num": "4",
       "name": "News & Publications",
-      "href": "/publications/",
+      "href": "/news/",
       "role": "News, Monthly, reports",
       "text": "Daily AI policy news, aipolicy Monthly, and reports and briefs.",
       "color": "#B23B2E"
@@ -54,11 +45,10 @@
     "href": "/pricing/"
   },
   "ask": {
-    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval.",
+    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval. Chat layout (owner request, 1 Dec 2026): the box is a mini chat window; a non-subscriber can type and send, the question stays in the browser and the reply bubble leads to Subscribe. New strings under ask.chat, DRAFT.",
     "kicker": "Ask aipolicy",
-    "badge": "In build",
     "title": "Ask a question of the aipolicy databases.",
-    "text": "Ask aipolicy is a research assistant in build. It is designed to answer from the published records, with a source for every statement, and will be available only to paying subscribers.",
+    "text": "Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement, for paying subscribers.",
     "label": "Your question",
     "placeholder": "Type a research question",
     "examplesTitle": "Example questions",
@@ -88,10 +78,10 @@
     "subscribeHref": "/pricing/",
     "guidedLink": "Open the guided research page",
     "signIn": "Already a subscriber? Sign in",
-    "signInHref": "/auth/?next=%2Fresearch%2F",
+    "signInHref": "/auth/?next=%2Fask%2F",
     "ask": "Ask",
     "asking": "Searching the published records…",
-    "openInResearch": "Ask on the Research page",
+    "openInResearch": "Open Ask aipolicy",
     "newConversation": "New conversation",
     "allowance": "This month: {used} of your {total} Ask aipolicy allowance used.",
     "answer": {
@@ -135,14 +125,32 @@
       "conversation_too_long": "This conversation has reached its length limit. Start a new conversation to ask more.",
       "refused": "This question was not accepted: it reads as an instruction to the system rather than a question about the records.",
       "unavailable": "Ask aipolicy could not answer just now. Please try again later."
-    }
+    },
+    "chat": {
+      "_status": "DRAFT (owner request 1 Dec 2026: Ask aipolicy as a mini chat window; docs/WORDING-PACK-ASK.md §Chat)",
+      "status": "Research assistant · answers only from published records",
+      "lock": "Paying subscribers only",
+      "tryAsking": "Try asking",
+      "send": "Send",
+      "you": "You",
+      "gateTitle": "Answers are for subscribers",
+      "gateText": "Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. Your question has not been sent anywhere.",
+      "gateFree": "Without a subscription, the guided research page searches the same published records without AI.",
+      "redirect": "Opening your question in Ask aipolicy…",
+      "placeholder": "Ask about AI laws, cases, enforcement or public-sector algorithms",
+      "gateTitleInBuild": "Ask aipolicy is for subscribers",
+      "gateTextInBuild": "Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. No plan is on sale at the moment. Your question has not been sent anywhere.",
+      "gateFreeInBuild": "Free: the guided research page searches the same published records, without AI."
+    },
+    "noteInBuild": "Ask aipolicy is for paying subscribers; no plan is on sale at the moment. The guided research page is free and works from the same published records without AI.",
+    "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 8): while pricing.listed is false (no plans on sale) the box shows chat.gateTitleInBuild / gateTextInBuild / gateFreeInBuild and noteInBuild instead of \"Subscribe to ask\", the sign-in line and the link to /pricing/. Not approved yet."
   },
   "databases": {
-    "pageTitle": "AI Policy Databases: AI Bias and Intelligence Hub — aipolicy",
-    "description": "Ten open aipolicy databases in two groups: AI Bias (reports, documented cases, evaluations, remedies) and the Intelligence Hub (AI law, enforcement, public-sector AI). Updated monthly.",
+    "pageTitle": "AI Policy Databases — aipolicy",
+    "description": "{Count} open aipolicy databases in {groups} groups: {groupList}. Updated monthly.",
     "kicker": "Databases",
-    "title": "Ten open databases, in two groups.",
-    "lede": "The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly; a record is published only after a person has approved it.",
+    "title": "{Count} open databases, in {groups} groups.",
+    "lede": "Databases are the record of how AI is governed. The aipolicy databases in one place, in {groups} groups: {groupList}. Living databases, updated monthly. Every record links to its official source; each database's method says how its records are checked.",
     "appTitle": "Databases",
     "groups": {
       "bias": {
@@ -157,12 +165,16 @@
         "open": "Open the Intelligence Hub",
         "href": "/intelligence-hub/"
       }
-    }
+    },
+    "_usability": "DRAFT (owner decision 1 Dec 2026, databases vs observatories; docs/WORDING-PACK-USABILITY.md): the one-line arm explainer \"Databases are the record of how AI is governed.\" opens the lede. Not approved yet."
   },
   "research": {
     "labEyebrow": "Research Lab"
   },
   "app": {
-    "moreGroupTitle": "The five arms"
-  }
+    "moreGroupTitle": "The four arms"
+  },
+  "home_ask_note": "DRAFT (owner request 1 Dec 2026): the Ask aipolicy chat also appears on the Home page, directly under the hero.",
+  "_subject_groups": "DRAFT (IA review change 1, 1 Dec 2026; docs/WORDING-PACK-DATABASES.md \"Subject groups\"): databases.pageTitle, description, title, lede and arms[0].text name the four subject groups (was: two groups, AI Bias and the Intelligence Hub). databases.groups (bias/hub) is no longer shown on /databases/.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

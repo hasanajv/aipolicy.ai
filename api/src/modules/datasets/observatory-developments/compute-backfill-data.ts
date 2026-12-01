@@ -1,0 +1,31 @@
+// The verified backfill of the Frontier AI observatory's compute & infrastructure tracker: the 12 months before 1 Dec 2026.
+// GENERATED from the companies' own newsroom pages fetched on 1 Dec 2026 (collector HTTP client, robots.txt honoured);
+// `quote` is the announcement's headline, found word for word on the page; `dateText` the date string the page states.
+// Inclusion: an announcement by the company itself of chips, accelerators, data centres, supercomputers or compute
+// capacity (explainers, letters, features, policy posts and supply-chain purchasing are left out; three items dropped after the
+// independent check of 1 Dec 2026). The backfill job fetches each page again; a person approves.
+export interface BackfillCompute { actor: string; url: string; date: string; dateText: string; quote: string }
+export const BACKFILL_COMPUTE: BackfillCompute[] = [
+  {"actor": "OpenAI", "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/", "date": "2026-06-24", "dateText": "June 24, 2026", "quote": "OpenAI and Broadcom unveil LLM-optimized inference chip"},
+  {"actor": "OpenAI", "url": "https://openai.com/index/stargate-michigan-data-center/", "date": "2026-06-01", "dateText": "June 1, 2026", "quote": "Building the infrastructure for the Intelligence Age in Michigan"},
+  {"actor": "OpenAI", "url": "https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/", "date": "2026-07-22", "dateText": "July 22, 2026", "quote": "Building AI infrastructure with the Effingham County community"},
+  {"actor": "OpenAI", "url": "https://openai.com/index/stargate-sb-energy-partnership/", "date": "2026-01-09", "dateText": "January 9, 2026", "quote": "OpenAI and SoftBank Group partner with SB Energy"},
+  {"actor": "Anthropic", "url": "https://www.anthropic.com/news/anthropic-amazon-compute", "date": "2026-04-20", "dateText": "2026-04-20", "quote": "Anthropic and Amazon expand compute collaboration"},
+  {"actor": "Anthropic", "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute", "date": "2026-04-06", "dateText": "2026-04-06", "quote": "Anthropic expands Google and Broadcom compute deal"},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/", "date": "2026-04-22", "dateText": "2026-04-22", "quote": "Our eighth generation TPUs: two chips for the agentic era"},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/", "date": "2026-11-09", "dateText": "2026-11-09", "quote": "Our newest TPUs: 8tx and 8i Max, built for the agentic era"},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/wyoming-data-center/", "date": "2026-11-05", "dateText": "2026-11-05", "quote": "Investing in Wyoming’s infrastructure, energy and workforce"},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-pine-island/", "date": "2026-02-24", "dateText": "2026-02-24", "quote": "Google is coming to Minnesota and advancing clean energy goals"},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/data-center-wilbarger-county/", "date": "2026-02-24", "dateText": "2026-02-24", "quote": "We’re expanding our Texas presence with a new data center and clean energy in Wilbarger County."},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/google-data-center-austria/", "date": "2026-04-23", "dateText": "2026-04-23", "quote": "Elevating Austria: Google invests in its first data center in the Alps."},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/blackstone-tpu-cloud/", "date": "2026-05-19", "dateText": "2026-05-19", "quote": "Blackstone will create a new TPU cloud in a joint venture with Google."},
+  {"actor": "Google", "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/blue-yellow-and-green-google-invests-in-its-first-data-center-in-sweden/", "date": "2026-06-02", "dateText": "2026-06-02", "quote": "Blue, yellow and green: Google invests in its new data center in Sweden."},
+  {"actor": "xAI", "url": "https://spacexsi.com/news/anthropic-compute-partnership", "date": "2026-05-06", "dateText": "2026-05-06", "quote": "New Compute Partnership with Anthropic"},
+  {"actor": "Mistral AI", "url": "https://mistral.ai/news/regional-inference-open-models-new-compute/", "date": "2026-08-11", "dateText": "2026-08-11", "quote": "In-region inference, open models, and new European infrastructure for sovereign AI."},
+  {"actor": "Meta", "url": "https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/", "date": "2026-07-28", "dateText": "2026-07-28", "quote": "Meta Announces New Strategic Venture With BlackRock to Develop Data Center in El Paso"},
+  {"actor": "Amazon", "url": "https://www.aboutamazon.com/news/company-news/amazon-pecos-county-texas-data-center-clean-energy-jobs", "date": "2026-08-10", "dateText": "2026-08-10", "quote": "Amazon's statement on a planned data center campus in Pecos County, Texas"},
+  {"actor": "Amazon", "url": "https://www.aboutamazon.com/news/company-news/amazon-data-center-louisiana-new-jobs", "date": "2026-02-23", "dateText": "2026-02-23", "quote": "Amazon increases planned investment in Louisiana to $18 billion, creating hundreds of jobs and strengthening local infrastructure"},
+  {"actor": "NVIDIA", "url": "https://blogs.nvidia.com/blog/vera-rubin/", "date": "2026-07-21", "dateText": "2026-07-21", "quote": "NVIDIA Vera Rubin Driving Performance Per Watt, Lowest Token Cost for Partners Worldwide"},
+  {"actor": "NVIDIA", "url": "https://blogs.nvidia.com/blog/google-cloud-vera-rubin-infrastructure/", "date": "2026-10-21", "dateText": "2026-10-21", "quote": "Google Cloud and NVIDIA Announce General Availability of NVIDIA Vera Rubin Infrastructure"},
+  {"actor": "NVIDIA", "url": "https://blogs.nvidia.com/blog/dgx-superpod-rubin/", "date": "2026-01-05", "dateText": "2026-01-05", "quote": "NVIDIA DGX SuperPOD Sets the Stage for Rubin-Based Systems"},
+];

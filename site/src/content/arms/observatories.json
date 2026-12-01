@@ -1,44 +1,210 @@
 {
-  "_status": "DRAFT — not approved. Wording for the Observatories arm (/observatories/ and the six /observatories/<slug>/ pages; owner decision of 30 Nov 2026, WP3.4). Listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. \"Observatory\" is reserved for these six (owner, 30 Nov 2026). The pages read only published records from the API and show the empty state until a person has published one. `slug` (the page address) and `api` are the observatory's key as WP3.1 defines it (api/src/modules/observatories/taxonomy.ts ObservatoryKey: frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic, ai-research); the page reads GET /v1/observatories and GET /v1/observatories/<key> — to be confirmed against docs/OBSERVATORIES.md when WP3.1 publishes its routes.",
-  "pageTitle": "AI Observatories: frontier AI, safety, risk, geopolitics — aipolicy",
-  "description": "Six aipolicy observatories, in build, on frontier AI and models, safety and alignment, AI risk, geopolitics, socioeconomic impact and AI research, from sourced and approved records.",
+  "_status": "DRAFT — not approved. Wording for the Observatories arm (/observatories/ and the six /observatories/<slug>/ pages), rewritten after the owner's decision of 1 Dec 2026 (\"observatories need to be different products\", not a remake of the databases). Every changed line is listed old → new in docs/WORDING-PACK-OBSERVATORIES.md for the owner's approval. The pages read only published items from GET /v1/observatories… (docs/OBSERVATORIES.md §9) and show honest empty states until a person has published one. `slug` (the page address) and `api` are the observatory's key.",
+  "pageTitle": "AI Observatories: what is changing in frontier AI, safety, risk and research — aipolicy",
+  "description": "Six aipolicy observatories: each follows one field of AI as it changes — model releases, compute, research, conferences, safety, risk, geopolitics and socioeconomic impact — with its own sources and trackers. Every item is checked against its source before it is published.",
   "kicker": "Observatories",
-  "badge": "In build",
-  "title": "Six observatories, built on the same records.",
-  "lede": "Each observatory is a view across the aipolicy databases, the daily news and two new kinds of record, AI models and research publications. Records are collected from free and official sources, and a person approves each one before it is published. Collection starts with the first monthly update.",
-  "listTitle": "The six observatories",
-  "open": "Open",
-  "recordsLabel": "Records published",
-  "empty": {
-    "title": "Nothing published yet",
-    "text": "Collection starts with the first monthly update. Records will appear here once a person has checked each one against its source and approved it."
+  "badge": "",
+  "title": "Six observatories. Each follows one field as it changes.",
+  "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked against its source before it is published. Items of the first release were checked by an independent AI check; every monthly update is approved by a person.",
+  "armExplainer": "Observatories watch how AI itself, and its effects, are changing.",
+  "difference": {
+    "label": "Observatories and databases",
+    "kDatabases": "Databases",
+    "kObservatories": "Observatories",
+    "databases": "Databases are the record of how AI is governed. They answer “what exists?”",
+    "observatories": "Observatories watch how AI itself, and its effects, are changing. They answer “what is happening, and what does it mean?”",
+    "link": "Go to the databases",
+    "href": "/databases/"
   },
-  "loading": "Loading the observatory…",
-  "offline": "The observatory is not connected yet on this version of the site.",
-  "failed": "The observatory could not be loaded. Please try again later.",
-  "monitorsTitle": "What it is built to follow",
-  "relatedTitle": "Related databases",
-  "latestTitle": "Latest published records",
+  "listTitle": "The six observatories",
+  "card": {
+    "tracks": "Tracks",
+    "plannedTracks": "Follows",
+    "latest": "Latest activity",
+    "noActivity": "No published items yet",
+    "published": "published items",
+    "open": "Open the observatory",
+    "stage": {
+      "active": "Live",
+      "in_build": ""
+    }
+  },
+  "loading": "Loading…",
+  "offline": "This version of the site is not connected to the observatories yet: the trackers and charts below show their structure only.",
+  "failed": "This part could not be loaded. Please try again later.",
   "back": "All observatories",
   "pageTitleSuffix": "aipolicy Observatories",
+  "status": {
+    "published": "Published items",
+    "latest": "Latest activity",
+    "collection": "Last collection",
+    "notYet": "not yet",
+    "schedule": "Collected every month; first items checked by an independent AI check against their sources; monthly changes approved by a person"
+  },
+  "nav": {
+    "label": "On this page",
+    "summary": "At a glance",
+    "feed": "What's new",
+    "trackers": "Trackers",
+    "indicators": "Indicators",
+    "briefing": "Briefing",
+    "method": "Sources & method",
+    "related": "Related databases",
+    "questions": "Key questions"
+  },
+  "feed": {
+    "title": "What's new this month",
+    "intro": "Developments in the field this month, each with its source and the source's own words.",
+    "month": "Month",
+    "thisMonth": "This month",
+    "empty": "No developments published yet — collection starts with the first monthly update; items are reviewed before publication.",
+    "emptyMonth": "Nothing new this month yet. From the last three months:",
+    "nothingNew": "Nothing new this month.",
+    "seeTrackers": "See the full trackers",
+    "inWords": "In the source's words",
+    "showAll": "Show all {n} developments of the month",
+    "showFewer": "Show fewer",
+    "source": "Source",
+    "event": "Takes place",
+    "announcedNote": "Announced by the actor itself; not independently verified."
+  },
+  "trackers": {
+    "title": "Trackers",
+    "intro": "Structured tables of what this observatory follows. Filter, sort and search them; nothing is ranked.",
+    "search": "Search",
+    "searchPlaceholder": "Search this tracker",
+    "all": "All",
+    "sort": "Sort",
+    "showing": "Showing {from}–{to} of {total}",
+    "none": "No items match.",
+    "empty": "Nothing published in this tracker yet. Collection runs once a month; every item is checked against its source before it appears here.",
+    "prev": "Previous",
+    "next": "Next",
+    "source": "Source",
+    "evidence": "Evidence class",
+    "details": "Details",
+    "compare": "Compare",
+    "compareTitle": "Side by side, as stated",
+    "compareHint": "Tick up to {max} models to compare them side by side.",
+    "compareClear": "Clear",
+    "compareRemove": "Remove",
+    "compareFull": "You can compare up to {max} at a time.",
+    "profileItems": "{n} {label} in the tracker",
+    "profileSpan": "From {first} to {latest}",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "inBuild": "This observatory follows:",
+    "inBuildNote": "Its trackers appear here once the first items have been checked against their sources.",
+    "reset": "Clear filters",
+    "share": "Copy link to this view",
+    "copied": "Link copied",
+    "csv": "Download CSV",
+    "openSource": "Open the source",
+    "showMore": "Show {n} more",
+    "showFewer": "Show fewer",
+    "perPage": "Rows",
+    "upkeep": "How this tracker stays current",
+    "inclusion": "What is included",
+    "load": "Expected review: {items}; about {minutes} minutes a month.",
+    "onBreak": "If a source fails",
+    "maintainer": "Maintained by",
+    "latestItem": "Latest item",
+    "notFoundAsOf": "Not found (as of {date})",
+    "checkedOn": "checked {date}",
+    "upkeepPath": {
+      "monthly_collector": "Collected every month; monthly updates approved by a person",
+      "manual_admin": "Entered by a person in the admin",
+      "collector_and_manual": "Collected every month and completed by a person"
+    },
+    "repositoryCreated": "repository created",
+    "repositoryCreatedNote": "No dated announcement by the developer was found: the date is when its official repository was created.",
+    "openData": "Open data",
+    "openDataNote": "every row with its source, under the licence and method on this page",
+    "linkCount": "papers in the {db} database match this observatory's topics. The observatory counts them; the database lists them.",
+    "linkOpen": "Open in {db}",
+    "linkNote": "Each topic or type opens the database with that filter. Every count and chart on this page links to the same records.",
+    "dataPackage": "Data package (licence, method, columns)",
+    "lsCandidate": "Candidate — awaiting review in Law & Standards"
+  },
+  "indicators": {
+    "title": "Indicators & timelines",
+    "intro": "Counts of what the trackers hold, computed by written rules — not measures of importance, and never a ranking.",
+    "table": "Show the table",
+    "chart": "Show the chart",
+    "empty": "No published items to count yet. The chart fills as items are approved.",
+    "month": "Month",
+    "total": "Total",
+    "outside": "{n} items dated outside the last {months} months are not shown.",
+    "inBuild": "Indicators come with this observatory's trackers.",
+    "allAbove": "Every chart of this observatory is shown above, with the key questions.",
+    "yearOnly": "{n} items are dated to the year only. They have no month, so they are counted here and not drawn in a month.",
+    "undated": "{n} items have no date and are not counted."
+  },
+  "briefing": {
+    "title": "Monthly briefing",
+    "badge": "",
+    "placeholder": "No briefing is published for this observatory at the moment.",
+    "text": "Each month a short briefing is drafted with AI from this observatory's published items only, citing every item it uses; a person reads and approves it before it appears here. Nothing else on this page is written by AI."
+  },
+  "method": {
+    "title": "Sources & method",
+    "intro": "Where the items come from and how they are chosen and checked.",
+    "how": {
+      "collected_monthly": "Collected once a month",
+      "read_by_person": "Read by a person",
+      "not_collected_robots": "Not collected: the site refuses automated access",
+      "not_collected_paid": "Not collected: paid access",
+      "not_collected_terms": "Not collected: terms not accepted",
+      "not_collected_scope": "Not collected: a compilation, used as a lead only",
+      "other": "Not collected"
+    },
+    "sourcesTitle": "Sources",
+    "rulesTitle": "Rules",
+    "scopeTitle": "What each tracker holds",
+    "chartsTitle": "How the indicators are counted",
+    "evidenceTitle": "Evidence classes",
+    "lastCollected": "last collected",
+    "licence": "Licence",
+    "cite": "How to cite",
+    "inclusionTitle": "Inclusion rules",
+    "upkeepTitle": "How each tracker stays current",
+    "questionsTitle": "Key questions and their method",
+    "editionWord": "monthly edition"
+  },
+  "related": {
+    "title": "Related in our databases",
+    "note": "The databases are separate archives of verified records. These links lead to them; this observatory does not repeat their records.",
+    "records": "published records"
+  },
+  "evidenceClasses": {
+    "verified": "Verified",
+    "official_unverified": "Official source, not independently verified",
+    "secondary_reporting": "Secondary reporting",
+    "research_finding": "Research finding",
+    "ai_generated_interpretation": "AI-generated interpretation",
+    "unverified_submission": "Unverified submission"
+  },
+  "preview": {
+    "banner": "Review preview — collected, not yet reviewed or published",
+    "text": "This build shows what the collectors found, before anyone has checked it, so the format can be judged. Nothing here is published and some items will be rejected. The public pages show published items only.",
+    "state": {
+      "candidate": "Collected",
+      "in_review": "In review",
+      "published": "Published"
+    }
+  },
   "items": [
     {
       "slug": "frontier-ai",
       "api": "frontier-ai",
       "num": "2.1",
       "name": "Frontier AI & Models Observatory",
-      "short": "Model releases, developers, documented capabilities and benchmarks, open-source releases and compute.",
+      "short": "Which models are released, by whom, with what they are stated to do — and the compute behind them.",
       "monitors": [
-        "Frontier model releases and their developers",
-        "Documented capabilities and benchmark results, with their source",
-        "Open-source and multimodal systems",
-        "AI infrastructure and compute"
-      ],
-      "related": [
-        [
-          "AI System Evaluation & Audit Database",
-          "/evaluations/"
-        ]
+        "Model releases and their developers",
+        "Capabilities and benchmark results, as the developer states them",
+        "Open-weight and multimodal models",
+        "Compute and AI infrastructure"
       ]
     },
     {
@@ -46,22 +212,12 @@
       "api": "ai-safety",
       "num": "2.2",
       "name": "AI Safety & Alignment Observatory",
-      "short": "Safety and alignment research, evaluation methods, oversight and published safety frameworks.",
+      "short": "Which safety commitments AI developers made and what public evidence shows of their delivery, how their safety frameworks change, and what safety research is published.",
       "monitors": [
-        "Alignment, interpretability and robustness research",
-        "Evaluation methods and model evaluations",
-        "Human oversight and control",
-        "Safety frameworks published by developers and public bodies"
-      ],
-      "related": [
-        [
-          "AI System Evaluation & Audit Database",
-          "/evaluations/"
-        ],
-        [
-          "Standards Implementation Tracker",
-          "/standards-implementation/"
-        ]
+        "Safety commitments of AI developers, with the public evidence of delivery",
+        "Developers’ frontier safety frameworks: versions, risk domains and thresholds as stated",
+        "Safety and alignment research (a view of the research tracker)",
+        "Evaluations of named models: in the AI System Evaluation & Audit Database"
       ]
     },
     {
@@ -69,50 +225,26 @@
       "api": "ai-risk",
       "num": "2.3",
       "name": "AI Risk Intelligence Observatory",
-      "short": "AI incidents and failures, misuse, discrimination and systemic risks, each marked as documented or potential.",
+      "short": "Which AI risks are documented, which are potential and which are speculative — kept apart.",
       "monitors": [
         "AI incidents and failures",
         "Misuse, misinformation and manipulation",
         "Algorithmic discrimination",
         "Systemic and critical-infrastructure risks"
       ],
-      "note": "Documented events are kept apart from potential risks and speculative scenarios.",
-      "related": [
-        [
-          "AI Incident Map",
-          "/registry/incident-map/"
-        ],
-        [
-          "AI Enforcement & Litigation Tracker",
-          "/enforcement/"
-        ],
-        [
-          "AI Accountability & Remedy Database",
-          "/accountability/"
-        ]
-      ]
+      "note": "Documented events are kept apart from potential risks and speculative scenarios."
     },
     {
       "slug": "ai-geopolitics",
       "api": "ai-geopolitics",
       "num": "2.4",
       "name": "AI Geopolitics & Strategy Observatory",
-      "short": "National AI strategies, international cooperation, export controls and semiconductor and compute policy.",
+      "short": "How states compete and cooperate on AI: the thresholds their laws set and their export controls and chip policy.",
       "monitors": [
-        "National AI strategies and industrial policy",
-        "International AI diplomacy and cooperation",
-        "Export controls, semiconductor and compute policy",
-        "Strategic public investment in AI"
-      ],
-      "related": [
-        [
-          "Global AI Law & Standards Database",
-          "/intelligence-hub/law-and-standards/"
-        ],
-        [
-          "Profiles and comparisons",
-          "/intelligence-hub/profiles/"
-        ]
+        "Compute and capability thresholds written in law",
+        "Export controls, entity listings and chip policy",
+        "Public AI investments, as stated and per currency (shown once enough official sources are read)",
+        "National strategies and agreements: in the Global AI Law & Standards Database"
       ]
     },
     {
@@ -120,26 +252,12 @@
       "api": "ai-socioeconomic",
       "num": "2.5",
       "name": "AI Socioeconomic Impact Observatory",
-      "short": "Evidence on AI and work, productivity, inequality, education, public services and social protection.",
+      "short": "What the evidence says about AI and work, productivity, inequality and public services.",
       "monitors": [
         "Employment, labour markets and productivity",
         "Inequality, education and social protection",
         "AI in public administration and public services",
         "Political and societal consequences"
-      ],
-      "related": [
-        [
-          "Global Algorithm Register",
-          "/intelligence-hub/algorithm-register/"
-        ],
-        [
-          "AI Impact Assessment Registry",
-          "/impact-assessments/"
-        ],
-        [
-          "AI Governance Implementation Database",
-          "/governance-implementation/"
-        ]
       ]
     },
     {
@@ -147,19 +265,155 @@
       "api": "ai-research",
       "num": "2.6",
       "name": "AI Research Intelligence Observatory",
-      "short": "Academic publications, working papers and research reports, with their original bibliographic details.",
+      "short": "What AI research is published, where, by whom and on which topics — and when the field meets.",
       "monitors": [
-        "Academic publications and working papers",
-        "Research reports from institutes",
-        "Scientific conferences and new methods",
-        "Emerging topics and research debates"
-      ],
-      "related": [
-        [
-          "Research library",
-          "/research/library/"
-        ]
+        "New papers, working papers and reports, with their bibliographic details",
+        "Research topics month by month",
+        "Research institutions",
+        "Major AI and AI-policy conferences"
       ]
     }
-  ]
+  ],
+  "summary": {
+    "title": "At a glance",
+    "intro": "What this observatory's trackers hold, counted by written rules, and what is new.",
+    "of": "of {n}",
+    "next": "Next",
+    "whatsNew": "Latest developments",
+    "seeAll": "What's new this month",
+    "empty": "Nothing published yet. The figures, the chart and the month's developments appear here once the first items have been checked and approved; collection runs once a month.",
+    "emptyPreview": "Nothing collected yet.",
+    "inBuild": "This observatory follows:"
+  },
+  "questions": {
+    "title": "Key questions",
+    "intro": "The questions this observatory answers with what it tracks — each with a figure computed by a written rule, its chart and the method. Counts of what the trackers hold; never a score or a ranking.",
+    "method": "Method",
+    "fact": "Figure",
+    "noChart": "Answered by the figure above; the details are in the trackers below.",
+    "open": "See the tracker",
+    "period": "{recent} against {before}",
+    "none": "None at present.",
+    "of": "{value} of {of}",
+    "share": "{value} of {of} ({pct}%)",
+    "notYet": "Not yet comparable",
+    "empty": "Answered here once the first items are checked and published; the figure and the chart follow the written rule below."
+  },
+  "matrix": {
+    "of": "{n} of {total}",
+    "rowTotal": "releases checked",
+    "rowTotalPapers": "papers",
+    "none": "—",
+    "note": "Each cell: the items of the row with that column, out of the row's items. Not added up across columns.",
+    "other": "+ {rows} more rows with fewer items, not shown here (every item is in the tracker)"
+  },
+  "riskRegister": {
+    "title": "The register at a glance",
+    "rule": "Each card is one risk category: how an official source defines it, how many official statements support each evidence level, and the strongest statement in its own words. A category's level is the strongest level among its statements — documented events, then potential risk, then speculative scenario. Not a measure of likelihood or severity.",
+    "filter": "Show categories by evidence level",
+    "all": "All categories",
+    "definition": "Definition",
+    "noDefinition": "no official definition quoted yet",
+    "noStatement": "No statement yet",
+    "strongest": "Strongest statement ({level})",
+    "statements": "Statements: {n} · sources: {sources}",
+    "incidentMap": "{n} cases in the AI Incident Map",
+    "noIncidentMap": "No Incident Map harm type is mapped to this category",
+    "reports": "{n} security incident reports",
+    "foot": "Incidents stay in the AI Incident Map: the register counts and links them, it does not copy them. Every statement is checked word for word against its source each month."
+  },
+  "valueCharts": {
+    "category": "Risk category",
+    "total": "Total",
+    "statements": "{n} statements",
+    "statement": "1 statement",
+    "noStatement": "no assessment statement yet",
+    "matrixHint": "Hover or focus a cell for its count; open a category to read its statements.",
+    "country": "Country",
+    "indicator": "Indicator",
+    "question": "Question",
+    "follow": "Follow a country",
+    "others": "{n} other countries",
+    "linesHint": "Values exactly as Eurostat publishes them; a missing value is left as a gap. Hover a grey line to see a country, click it to follow it.",
+    "pointsHint": "Results exactly as the survey published them. Hover or focus a dot for its value."
+  },
+  "empty": {
+    "related": "See the related databases"
+  },
+  "_live_only": "1 Dec 2026 (DRAFT, docs/WORDING-PACK-OBSERVATORIES.md \"1 Dec 2026 — Live-only pass\"): everything visible is Live — description, badge, card.stage, trackers.inBuild/inBuildNote, summary.inBuild and briefing.badge no longer say \"in build\" or DRAFT; the monthly briefing section is shown only once AI-written content operates (content/features.json aiWriting). New: trackers.lsCandidate (drawer text for a view item whose Law & Standards record is still a candidate). method.editionWord (new): the citation's edition, was the fixed text \"edition in build\".",
+  "figures": {
+    "_status": "DRAFT — not approved. Design pass of 1 Dec 2026, part 3 (docs/WORDING-PACK-DESIGN-PASS.md).",
+    "no": "Fig. {n} · Question {q}",
+    "tabs": {
+      "chart": "Chart",
+      "table": "Table",
+      "method": "Method"
+    },
+    "rule": "Rule",
+    "figure": "Figure",
+    "counted": "Counted how",
+    "readWith": "Read with care",
+    "updated": "Updated",
+    "updatedText": "Collected in the monthly cycle. Last collection: {date}.",
+    "notes": "Notes on this chart",
+    "more": "More figures for this question",
+    "ann": {
+      "notStated": {
+        "key": "Not stated",
+        "text": "No source we hold states it. Not stated does not mean no."
+      },
+      "firstItems": {
+        "key": "First items",
+        "text": "Earlier months are empty, not quiet: the tracker holds no item dated before this month."
+      }
+    }
+  },
+  "titleBlock": {
+    "tag": "Observatory {num}",
+    "collected": "Collected",
+    "monthly": "monthly cycle"
+  },
+  "strata": {
+    "_status": "DRAFT — not approved. Design pass of 1 Dec 2026, part 3.",
+    "title": "How this observatory is built",
+    "intro": "Peel a layer to see what is in it. The same five layers hold up every observatory.",
+    "peel": "Peel a layer:",
+    "group": "Method layers",
+    "whole": "All five layers",
+    "layer": "Layer {n}",
+    "wholeKicker": "The method in five layers",
+    "detailsLabel": "Full detail",
+    "layers": [
+      {
+        "n": "01",
+        "label": "Sources",
+        "section": "sources"
+      },
+      {
+        "n": "02",
+        "label": "Inclusion rule",
+        "section": "scope"
+      },
+      {
+        "n": "03",
+        "label": "Checks",
+        "section": "evidence"
+      },
+      {
+        "n": "04",
+        "label": "Review gate",
+        "section": "checks"
+      },
+      {
+        "n": "05",
+        "label": "Update path",
+        "section": "updates"
+      }
+    ],
+    "more": "The rest of the method",
+    "moreIntro": "What the observatory is, its fields, how every figure is calculated, its limits, and versions and citation.",
+    "live": "Sources and rules, read live",
+    "liveIntro": "The source list and the written rules as the API serves them today."
+  },
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

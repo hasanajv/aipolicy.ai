@@ -1,0 +1,58 @@
+---
+/**
+ * The firewall, drawn (design pass, part 4, 1 Dec 2026; CLAUDE.md rule 8). A plan view written as HTML at build time:
+ * the public work of the four arms on one side, Advisory (paid work) on the other, the wall between them, and the two
+ * things the wall decides: published material may cross to Advisory; unpublished findings and advance notice never
+ * cross, in either direction. No JavaScript, no motion; every label is text at the label floor.
+ *   <Firewall />                       the drawing
+ *   <Firewall rules={A.firewall} />    with the written rules as numbered notes under it ({ label, text })
+ * Wording of the drawing: content/design-pass-4.json `firewall` (DRAFT); the arms' names: content/architecture.json;
+ * the rules: content/arms/advisory.json (existing wording, unchanged).
+ */
+import A from '../../content/architecture.json';
+import D4 from '../../content/design-pass-4.json';
+import { Callout } from '../ds/Callout.jsx';
+import '../../styles/ds.css';
+import '../../styles/firewall.css';
+interface Props { rules?: { label: string; text: string }[]; as?: 'h2' | 'h3' | 'h4'; id?: string; dark?: boolean }
+const { rules = [], as: H = 'h3', id = 'fw', dark = false } = Astro.props;
+const F = D4.firewall;
+const Sub = H === 'h2' ? 'h3' : H === 'h3' ? 'h4' : 'h5';
+---
+<figure class:list={['fw', 'ds-sheet', { 'fw--dark': dark }]} aria-labelledby={`${id}-h`} data-no-justify>
+  <figcaption class="fw__cap">
+    <p class="ds-key">{F.key}</p>
+    <H class="fw__h" id={`${id}-h`}>{F.title}</H>
+  </figcaption>
+  <div class="fw__plan" role="img" aria-label={F.label}>
+    <div class="fw__side fw__side--public">
+      <p class="fw__k">{F.public}</p>
+      <ul class="fw__arms">{A.arms.map((a: any) => <li style={`--c:${a.color}`}>{a.name}</li>)}</ul>
+      <p class="fw__note">{F.publicNote}</p>
+    </div>
+    <div class="fw__wall" aria-hidden="true"><span>{F.wall}</span></div>
+    <div class="fw__side fw__side--paid">
+      <p class="fw__k">{F.paid}</p>
+      <ul class="fw__arms"><li style="--c:#161A22">{A.advisory?.name ?? 'Advisory'}</li></ul>
+      <p class="fw__note">{F.paidNote}</p>
+    </div>
+    <div class="fw__flow fw__flow--yes">
+      <span class="fw__line" aria-hidden="true"></span>
+      <p><span class="ds-tick" aria-hidden="true"></span><b>{F.flowYes}</b> <span>{F.flowYesNote}</span></p>
+    </div>
+    <div class="fw__flow fw__flow--no">
+      <span class="fw__line" aria-hidden="true"></span>
+      <p><span class="fw__x" aria-hidden="true">×</span><b>{F.flowNo}</b> <span>{F.flowNoNote}</span></p>
+    </div>
+  </div>
+  {/* the same content for screen readers and wherever the plan is not announced as an image */}
+  {rules.length > 0 && (
+    <div class="fw__rules">
+      <p class="fw__rules-k">{F.rules}</p>
+      <ol>
+        {rules.map((r, i) => <li><Callout n={i + 1} title={r.label} as={Sub}><p>{r.text}</p></Callout></li>)}
+      </ol>
+    </div>
+  )}
+  <slot />
+</figure>

@@ -6,7 +6,8 @@ import COUNTRIES from '../../data/hub-countries.json';
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
 import { Brand, brandify } from '../Brand.jsx';
-import AskBox from '../arms/AskBox.jsx';
+import F from '../../content/arms/five-arms.json';
+import { pick } from '../../lib/features.js';   // two wordings by a feature's state (what is said about AI)
 
 const C = T.common;
 
@@ -89,8 +90,9 @@ function Ask() {
   const A = T.ask;
   return (
     <div class="hb-ask">
-      <p class="hb-note" role="note"><strong>{A.badge}.</strong> {A.notice}</p>
-      <AskBox arm="databases" id="hub-ask" />
+      <p class="hb-note" role="note">{A.badge && <><strong>{A.badge}.</strong> </>}{A.notice}</p>
+      {/* Owner, 1 Dec 2026: the chat opens only on its own page, /ask/. */}
+      <p><a class="hb-btn" href="/ask/">{F.ask.openInResearch} →</a></p>
     </div>
   );
 }
@@ -100,7 +102,7 @@ function Methodology() {
   const s = useApi('/methodology');
   const d = s.data;
   const toc = [['status', M.statusTitle], ['discovery', M.discoveryTitle], ['sources', M.tiersTitle], ['verification', M.outcomesTitle], ['confidence', M.confidenceTitle], ['statuses', M.statuses], ['implementation', M.implTitle], ['statistics', M.statsTitle], ['monitoring', M.monthlyTitle], ['ai', M.aiTitle], ['indicators', M.indicators], ['limits', M.limits]];
-  const Prose = ({ items }) => <div class="hb-prose">{items.map((x) => <p>{brandify(x)}</p>)}</div>;
+  const Prose = ({ items }) => <div class="hb-prose">{items.map((x) => <p>{brandify(pick(x))}</p>)}</div>;
   return (
     <>
       <nav aria-label={M.toc}><ul class="hb-toc">{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul></nav>

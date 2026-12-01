@@ -99,7 +99,7 @@ describe('algorithm register: merge rules and snapshot', () => {
     expect(rows.every((r) => /^AR-[0-9A-F]{10}$/.test(r.id))).toBe(true);
     const r2 = rows.find((r) => r.source_record_id === 'r2')!;
     expect(r2.status).toBe('not_stated');                                                   // invalid enum value
-    expect(r2.contact_original).toBe('[personal address removed] of info@utrecht.example'); // personal address removed, organisational kept
+    expect(r2.contact_original).toBe('[contact removed] of [contact removed]');   // every e-mail address removed at import (lead decision of 1 Dec 2026)
     // The compilation row points at the official entry, not the other way round.
     expect(rows.find((r) => r.id === ID.p1)!.possible_duplicate_of).toBe(ID.r1);
     expect(rows.find((r) => r.id === ID.r1)!.possible_duplicate_of ?? null).toBeNull();
@@ -405,11 +405,10 @@ describe('algorithm register: public API', () => {
   });
 
   it('exports: CSV with the formula guard and the same filters; the Excel workbook', async () => {
-    // Both files need a reader account: nothing without one, the same file with a download ticket.
+    // Both files are open without an account (owner, 1 Dec 2026); a signed-in reader's ticket still works.
     for (const p of ['/v1/algorithms/export.csv?country=NL', '/v1/algorithms/dataset']) {
       const anon = await ctx.callAnon('GET', p);
-      expect(anon.status).toBe(401);
-      expect(await anon.json()).toEqual({ error: 'sign_in_required' });
+      expect(anon.status).toBe(200);
       expect((await ctx.callAnon('GET', await ticketFor(ctx, p))).status).toBe(200);
     }
     expect((await ctx.callAnon('GET', '/v1/algorithms/systems')).status).toBe(200);   // reading stays public
@@ -598,7 +597,7 @@ describe('algorithm register: monthly refresh', () => {
     const cleared = diffSource('xx-register', [{ ...strip(row({})), source_updated: null }], existing);
     expect(cleared.changes[0]!.fields).toEqual([{ field: 'source_updated', from: '2026-10-01', to: null }]);
     const scrubbed = diffSource('xx-register', [strip(row({ contact_original: 'piet.pietersen@utrecht.example' }))], existing);
-    expect(scrubbed.changes[0]!.fields).toEqual([{ field: 'contact_original', from: 'info@utrecht.example', to: '[personal address removed]' }]);   // the import's scrub applies to refreshed rows too
+    expect(scrubbed.changes).toEqual([]);   // both addresses are shown as "[contact removed]": the scrub is not a change of the entry
   });
 });
 

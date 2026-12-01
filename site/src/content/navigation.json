@@ -1,5 +1,6 @@
 {
-  "_status": "Main menu, \"aipolicy\" menu and the footer's Initiative column: DRAFT (WP3.4, 30 Nov 2026; owner decision of 30 Nov 2026 on the five arms), listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. The menu shows the five arms; the \"aipolicy\" menu holds About, Advisory and Contact (Advisory leaves the arms) and, from Phase 6, Pricing (shown only when content/arms/five-arms.json pricing.listed is true). Every other label is unchanged and approved.",
+  "_status": "Main menu, \"aipolicy\" menu and the footer's Initiative column: DRAFT (WP3.4, 30 Nov 2026; owner decision of 30 Nov 2026 on the five arms), listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. The menu shows the five arms; the \"aipolicy\" menu holds About, Advisory and Contact (Advisory leaves the arms) and, from Phase 6, Pricing (shown only when content/arms/five-arms.json pricing.listed is true). Every other label is unchanged and approved. 1 Dec 2026 (owner decision): Analysis and Research merge into one arm \"Research & Analysis\" (/research/); the menu shows four arms. DRAFT, listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md. 1 Dec 2026 (owner request): \"News & Publications\" opens the news page /news/ again (was /publications/); the Publications page is reached from the switch in the arm's shared masthead (docs/WORDING-PACK-NEWS-PUBLICATIONS.md).",
+  "_usability_note": "Usability wave A (1 Dec 2026; docs/WORDING-PACK-USABILITY.md): Search and Report AI bias in the header and the phone menu. Everything visible is Live (owner, 1 Dec 2026): the \"In build\" marks were removed from the menu; Report AI bias, the Ask aipolicy button and the account icon are shown only when their feature is on (content/features.json). Footer blurb DRAFT (docs/WORDING-PACK-FRAMING.md, \"Applied where in-build wording was removed\").",
   "main": [
     {
       "id": "databases",
@@ -12,19 +13,14 @@
       "href": "/observatories/"
     },
     {
-      "id": "analysis",
-      "label": "Analysis",
-      "href": "/analysis/"
-    },
-    {
       "id": "research",
-      "label": "Research",
+      "label": "Research & Analysis",
       "href": "/research/"
     },
     {
       "id": "publications",
       "label": "News & Publications",
-      "href": "/publications/"
+      "href": "/news/"
     },
     {
       "id": "services",
@@ -36,6 +32,10 @@
     {
       "label": "About",
       "href": "/about/"
+    },
+    {
+      "label": "How we verify",
+      "href": "/how-we-verify/"
     },
     {
       "label": "Advisory",
@@ -55,12 +55,21 @@
     "label": "Login / Sign up",
     "href": "/auth/"
   },
+  "search": {
+    "label": "Search",
+    "href": "/search/"
+  },
+  "report": {
+    "label": "Report AI bias",
+    "href": "/report-bias/"
+  },
   "cta": {
-    "label": "AI Policy News",
-    "href": "/news/"
+    "_note": "DRAFT (owner request 1 Dec 2026): the red header button opens the Ask aipolicy chat; AI Policy News stays in the menu under News & Publications. Was: label \"AI Policy News\", href \"/news/\". 1 Dec 2026 (owner): the button opens Ask aipolicy's own page /ask/ (was /research/#ask).",
+    "label": "Ask aipolicy",
+    "href": "/ask/"
   },
   "footer": {
-    "blurb": "aipolicy is a global platform for AI governance, alignment and research, based in Bern, Switzerland. Audits and a global incident registry are in development.",
+    "blurb": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source. Based in Bern, Switzerland.",
     "locations": "Bern, Switzerland · ",
     "email": "info@aipolicy.ai",
     "columns": [
@@ -72,12 +81,16 @@
             "href": "/about/"
           },
           {
-            "label": "Methodology & independence",
-            "href": "/methodology/"
+            "label": "How aipolicy is built",
+            "href": "/about/#how-aipolicy-is-built"
           },
           {
-            "label": "Alignment programme",
-            "href": "/alignment/"
+            "label": "How we verify",
+            "href": "/how-we-verify/"
+          },
+          {
+            "label": "Methodology & independence",
+            "href": "/methodology/"
           },
           {
             "label": "Services",
@@ -92,16 +105,12 @@
             "href": "/observatories/"
           },
           {
-            "label": "Analysis",
-            "href": "/analysis/"
-          },
-          {
-            "label": "Research",
+            "label": "Research & Analysis",
             "href": "/research/"
           },
           {
             "label": "News & Publications",
-            "href": "/publications/"
+            "href": "/news/"
           },
           {
             "label": "Advisory",
@@ -117,12 +126,16 @@
             "href": "/report-bias/"
           },
           {
-            "label": "AI Policy News",
+            "label": "aipolicy News",
             "href": "/news/"
           },
           {
             "label": "In the news",
             "href": "/in-the-news/"
+          },
+          {
+            "label": "Glossary",
+            "href": "/glossary/"
           },
           {
             "label": "Press & media kit",
@@ -162,7 +175,7 @@
     ],
     "newsletter": {
       "title": "Newsletter",
-      "intro": "aipolicy Monthly: a monthly briefing on what aipolicy published and the month’s AI policy news.",
+      "intro": "aipolicy monthly: a monthly briefing on what aipolicy published and the month’s AI policy news.",
       "label": "Email address",
       "placeholder": "Email",
       "button": "Subscribe",
@@ -187,5 +200,11 @@
         "href": "/imprint/"
       }
     ]
+  },
+  "_design_pass": "Design pass, 1 Dec 2026 (DRAFT, docs/WORDING-PACK-DESIGN-PASS.md): the footer's Resources column gains \"Glossary\" (/glossary/).",
+  "start": {
+    "_note": "DRAFT (design pass, 1 Dec 2026; docs/WORDING-PACK-DESIGN-PASS.md): the header's red button while Ask aipolicy is hidden. Leads to the six audience doors on the home page.",
+    "label": "Start here",
+    "href": "/#start"
   }
 }

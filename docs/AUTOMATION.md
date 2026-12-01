@@ -157,7 +157,7 @@ Settings: `automation.cycle` = `{ enabled: false, day: 1, hour: 2, minute: 0, re
    approvals (review list, monthly approvals), system capacity (queue backlog). AI on + provider + budget OK → the
    **hold** is reserved (one conditional update of the operational counters) and the AI window opens. Budget check
    fails → AI stages **postponed**, administrators e-mailed and an alert opened; the rule-based stages still run.
-2. **Collection** — a monthly update run (`mu_runs`) with every collector, the observatory datasets (`ai-models`,
+2. **Collection** — a monthly update run (`mu_runs`) with every collector, the observatories' tracker datasets (`ai-models`, `observatory-developments`,
    `research-publications`: `prepareObservatories` + `scheduleObservatoryCollection`) and source discovery.
 3. **Processing** — inside that run: AI extraction of new/changed documents (only with the window open), change
    detection, entities, duplicates, relationships.

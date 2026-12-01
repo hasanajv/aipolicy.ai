@@ -1,0 +1,586 @@
+{
+ "file": "Wave A back-coding: one earlier text version (design docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md, 2.7; package P6)",
+ "text_version_id": "us-ny-raise@2025-ch699",
+ "law_id": "us-ny-raise",
+ "seq": 1,
+ "matrix_role": "current",
+ "standing": "law",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "coder": "Claude Fable 5.2 (AI model), from the official text; two passes",
+ "method": "Coded from the saved official text only, under codebook version 3.1 (stored as version 4), with the rules, quotation limits and quotation check of releases 1 to 3. Every quotation was checked by the repository’s program (quote-check.ts, unchanged) to occur word for word inside the cited article of the saved text. Second pass: every answer read again against the text, with a keyword search of the whole text per question (wave-a/verify.json). The second pass was made in the same run as the coding: it is not the separate, blind AI reading that a first release requires (see LEAD-NOTES.md).",
+ "state": "candidate",
+ "approval": "none. Not imported, not approved, not public. First-release approval per text version (decision D1) needs the six conditions of migration 363, of which the separate independent reading is still missing.",
+ "law": {
+  "key": "us-ny-raise",
+  "text_version": "General Business Law, Article 44-B (Responsible AI Safety and Education (RAISE) Act), §§ 1420–1425, as added by Laws of 2025, Chapter 699 (S.6953-B/A.6453-B, signed 19 December 2025). Repealed and replaced by Laws of 2026, Chapter 96 (signed 27 March 2026), which is the current coded text.",
+  "language": "en",
+  "source_url": "https://nyassembly.gov/leg/?default_fld=&leg_video=&bn=S06953&term=2025&Summary=Y&Actions=Y&Text=Y",
+  "text_style": "us-ny",
+  "texts_dir": "api/data/law-provisions/texts",
+  "texts": [
+   "ny-raise-ch699.txt"
+  ],
+  "text_sha256": {
+   "ny-raise-ch699.txt": "793d7a09de59ad9639817fe9c0968da5755a4b7b8d31395f9b4e246dbc9f039b"
+  }
+ },
+ "compared_with": {
+  "next_text_version": "us-ny-raise@2026-ch96",
+  "next_answers_from": "release-2-v31.json",
+  "rule": "change_kind is \"same\" only for the class \"unchanged\" (same value, recorded fields, article and quotation); every other class is \"differs\"; \"not_comparable\" when the next text has no answer. Classes are those of design 2.4 and section 7. They name what differs; nothing here says in which direction.",
+  "counts": {
+   "recorded_values_differ": 7,
+   "same_answer_other_words": 5,
+   "answer_differs": 7,
+   "unchanged": 12
+  }
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1420(2), (3); see also (6)",
+   "quote": "\"Artificial intelligence\" means a machine-based system that can, for a given set of human-defined objectives, make predictions, recommendations, or decisions influencing real or virtual environments, and that uses machine- and human-based inputs to perceive real and virtual environments, abstract such perceptions into models through analysis in an automated manner, and use model inference to formulate options for information or action.",
+   "note": "Also defined: “artificial intelligence model” (an information system or component that implements artificial intelligence technology, subdivision 3) and “frontier model” (subdivision 6). The article does not define “AI system” or “foundation model”.",
+   "structured": {
+    "term": "artificial intelligence; artificial intelligence model"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1420(2); see also (6), (9)"
+   }
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1424",
+   "quote": "This article shall only apply to frontier models that are developed, deployed, or operating in whole or in part in New York state.",
+   "note": "Reach follows the model, not the developer’s seat; developers outside the state are not addressed in terms.",
+   "structured": {
+    "extraterritorial": "not stated"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1425"
+   }
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "absent",
+   "note": "No military, defence or national-security exclusion found, and no carve-out for federal government activity. “Deploy” leaves out use for “complying with federal or state laws” (§ 1420(5)); redactions may protect public safety (§ 1420(1)(a)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "partial",
+    "next_articles": "Gen. Bus. Law § 1420(3)(b)(ii)"
+   }
+  },
+  {
+   "provision": "exempt_research",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1420(9); § 1420(5)",
+   "quote": "Accredited colleges and universities shall not be considered large developers under this article to the extent that such colleges and universities are engaging in academic research.",
+   "note": "Limited to academic research at accredited colleges and universities. Separately, “deploy” does not include training or developing the frontier model or evaluating it (§ 1420(5)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1426(1); § 1420(5)(b)"
+   }
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No exclusion or lighter treatment for open-source or openly released models found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true
+   }
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "absent",
+   "note": "The article does not sort AI into risk classes. It regulates one class, frontier models of large developers; the compute and cost criteria are coded under the threshold provision.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(2)",
+   "quote": "A large developer shall not deploy a frontier model if doing so would create an unreasonable risk of critical harm.",
+   "note": "One ban, on a deployment defined by its risk and not by a named use. § 1421(5) also forbids knowingly false or materially misleading statements in the documents produced under the section, a rule on statements that is not listed here.",
+   "structured": {
+    "practices": [
+     "deploying a frontier model where that would create an unreasonable risk of critical harm"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "absent",
+    "next_articles": null,
+    "codebook_caveat": {
+     "next_answer_codebook_version": 3,
+     "this_answer_codebook_version": 4,
+     "sentences_added_since": "v3.1 (measures against a named prohibited practice are \"partly\")",
+     "effect_on_next_answer_as_read_by_wave_a_coder": "none found: the 2026 text has no ban and no \"measures against a prohibited practice\" duty",
+     "rule": "Design 2.4: until the next text’s answer is confirmed under codebook 3.1 (a codebook_change row), this row is shown as \"Cannot be compared\"."
+    }
+   }
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "absent",
+   "note": "No list of high-risk uses or sectors. The article is built on “critical harm” from frontier models (§ 1420(7)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(1), (3); § 1420(12)",
+   "quote": "Before deploying a frontier model, the large developer of such frontier model shall do all of the following: (a) Implement a written safety and security protocol;",
+   "note": "Large developers only, and critical harm only. The protocol describes protections, cybersecurity, the testing procedure and responsible senior personnel (§ 1420(12)); the developer must also implement appropriate safeguards (§ 1421(1)(e)) and review the protocol every year (§ 1421(3)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1421(1), (2)"
+   }
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "absent",
+   "note": "No assessment of effects on individuals or rights. Assessments of the risk of critical harm are coded under risk management.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "data_governance",
+   "value": "absent",
+   "note": "No requirement on training or input data found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true
+   }
+  },
+  {
+   "provision": "transparency_users",
+   "value": "absent",
+   "note": "No duty to tell a person that they are dealing with AI. Publication of the redacted safety and security protocol is coded under documentation.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "content_labelling",
+   "value": "absent",
+   "note": "No labelling or watermarking duty found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true
+   }
+  },
+  {
+   "provision": "human_oversight",
+   "value": "absent",
+   "note": "No duty of human oversight. The words “no meaningful human intervention” appear only inside the definition of critical harm (§ 1420(7)(b)(i)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(1)(e); § 1420(12)(b)",
+   "quote": "Implement appropriate safeguards to prevent unreasonable risk of critical harm.",
+   "note": "Safety, in general terms: a direct duty on the large developer to implement safeguards against critical harm before deployment. Cybersecurity only through the protocol, which must describe the protections against unauthorized access and misuse (§ 1420(12)(b)). No accuracy or robustness requirement and no security standard of its own.",
+   "second_pass": "changed",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "partial",
+    "next_articles": "Gen. Bus. Law § 1421(1)(g)",
+    "codebook_caveat": {
+     "next_answer_codebook_version": 3,
+     "this_answer_codebook_version": 4,
+     "sentences_added_since": "v3.1 (measures against named output content are coded here only)",
+     "effect_on_next_answer_as_read_by_wave_a_coder": "none found: the cell is about cybersecurity practices, not output content",
+     "rule": "Design 2.4: until the next text’s answer is confirmed under codebook 3.1 (a codebook_change row), this row is shown as \"Cannot be compared\"."
+    }
+   }
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(1)(b), (c), (d)",
+   "quote": "Record, as and when reasonably possible, and retain for as long as the frontier model is deployed plus five years information on the specific tests and test results used in any assessment of the frontier model",
+   "note": "Before deployment the large developer keeps an unredacted copy of the protocol, publishes a redacted copy and sends it to the Attorney General and the Division of Homeland Security and Emergency Services (§ 1421(1)(b), (c)). No logging duty.",
+   "structured": {
+    "retention": [
+     "unredacted safety and security protocol, with records and dates of updates and revisions: for as long as a frontier model is deployed plus five years (§ 1421(1)(b))",
+     "tests and test results used in an assessment of the frontier model: for as long as the frontier model is deployed plus five years (§ 1421(1)(d))"
+    ]
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1421(3)(a), (5)(b)"
+   }
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "partial",
+   "articles": "Gen. Bus. Law § 1420(12)(c); § 1421(1)(d)",
+   "quote": "Describe in detail the testing procedure to evaluate if the frontier model poses an unreasonable risk of critical harm",
+   "note": "Testing by the developer before deployment is presupposed, not stated as a duty of its own: the protocol must describe the testing procedure, and the tests and results used “in any assessment of the frontier model required by this section or the developer's safety and security protocol” must be recorded before deployment. No certification and no third-party assessment.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "absent",
+    "next_articles": null
+   }
+  },
+  {
+   "provision": "registration",
+   "value": "absent",
+   "note": "No registration of models or developers and no register. A copy of the redacted safety and security protocol must be sent to the Attorney General and the Division of Homeland Security and Emergency Services before deployment (§ 1421(1)(c)); that transmission of a document is coded under documentation.",
+   "structured": {},
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1428(1), (2), (6)"
+   }
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "absent",
+   "note": "No duty to monitor a deployed model. Nearby provisions: yearly review of the safety and security protocol (§ 1421(3)) and disclosure of safety incidents (§ 1421(4)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(4)",
+   "quote": "A large developer shall disclose each safety incident affecting the frontier model to the attorney general and division of homeland security and emergency services within seventy-two hours of the large developer learning of the safety incident",
+   "note": "Or within 72 hours of learning facts sufficient to establish a reasonable belief that a safety incident has occurred. The disclosure states the date, why the incident qualifies and a short description.",
+   "structured": {
+    "deadline": "72 hours",
+    "recipient": "Attorney General; Division of Homeland Security and Emergency Services"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1422(3)(a), (b)"
+   }
+  },
+  {
+   "provision": "local_representative",
+   "value": "absent",
+   "note": "No duty to appoint a representative in the state.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true,
+    "note_differs": true
+   }
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1421(1); see § 1420(6), (9)",
+   "quote": "Before deploying a frontier model, the large developer of such frontier model shall do all of the following:",
+   "note": "The whole article is addressed to large developers of frontier models, defined by training compute and compute cost: safety and security protocol, records of tests, safeguards, the ban on deployment at unreasonable risk, yearly review and incident disclosure.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1421(3)(b); see § 1420(6), (9)"
+   }
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1420(6), (9)",
+   "quote": "\"Large developer\" means a person that has trained at least one frontier model and has spent over one hundred million dollars in compute costs in aggregate in training frontier models.",
+   "note": "Two cumulative tests, both in compute terms. A “frontier model” is a model trained with more than 10^26 computational operations whose compute cost exceeds one hundred million dollars, or a model made by knowledge distillation from one at a compute cost above five million dollars (§ 1420(6)); the saved page does not render the exponent sign. A “large developer” has spent over one hundred million dollars in aggregate on compute for training frontier models (§ 1420(9)). No revenue test.",
+   "structured": {
+    "compute": "> 10^26 computational operations and compute cost above USD 100,000,000 (frontier model); distilled model: compute cost above USD 5,000,000; large developer: over USD 100,000,000 aggregate compute costs in training frontier models"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1420(9)(a), (10)",
+    "codebook_caveat": {
+     "next_answer_codebook_version": 3,
+     "this_answer_codebook_version": 4,
+     "sentences_added_since": "v3.1 (a user-number threshold only is \"partly\")",
+     "effect_on_next_answer_as_read_by_wave_a_coder": "none found: thresholds are compute and revenue, not users",
+     "rule": "Design 2.4: until the next text’s answer is confirmed under codebook 3.1 (a codebook_change row), this row is shown as \"Cannot be compared\"."
+    }
+   }
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No individual right to an explanation or to information about a decision found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true
+   }
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "absent",
+   "note": "No route to complain or to report found, either to an authority or to the developer. Only large developers disclose safety incidents (§ 1421(4)).",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "partial",
+    "next_articles": "Gen. Bus. Law § 1422(1)"
+   }
+  },
+  {
+   "provision": "redress",
+   "value": "absent",
+   "articles": "Gen. Bus. Law § 1422(2)",
+   "quote": "Nothing in this article shall be construed to establish a private right of action associated with violations of this article.",
+   "note": "No individual remedy is created. Rights and remedies under other law are not limited (§ 1423).",
+   "structured": {
+    "private_right_of_action": "expressly excluded"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "same_answer_other_words",
+    "class_label_draft": "Same answer, different article or words",
+    "next_value": "absent",
+    "next_articles": "Gen. Bus. Law § 1427(2)"
+   }
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1422(1)",
+   "quote": "The attorney general may bring a civil action for a violation of this article",
+   "note": "The Attorney General enforces by civil action (civil penalty, injunctive or declaratory relief). The Division of Homeland Security and Emergency Services receives protocols and incident disclosures and has no power to sanction. No office in the Department of Financial Services in this text.",
+   "structured": {
+    "authority": "Attorney General of New York"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1427(1); § 1428(5); § 1420(16)"
+   }
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "Gen. Bus. Law § 1422(1)(a)",
+   "quote": "a civil penalty in an amount not exceeding ten million dollars for a first violation and in an amount not exceeding thirty million dollars for any subsequent violation.",
+   "note": "For a violation of § 1421, determined based on the severity of the violation. Both figures are ceilings; no minimum is stated.",
+   "structured": {
+    "max_amount": 30000000,
+    "currency": "USD",
+    "basis": "any subsequent violation of § 1421; up to USD 10,000,000 for a first violation",
+    "type": "civil penalty"
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Gen. Bus. Law § 1427(1); § 1428(5)"
+   }
+  },
+  {
+   "provision": "sandboxes",
+   "value": "absent",
+   "note": "No regulatory sandbox found.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "same",
+    "class": "unchanged",
+    "class_label_draft": "No change found",
+    "next_value": "absent",
+    "next_articles": null,
+    "carried_forward": true
+   }
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "present",
+   "articles": "Sec. 3 of the Act (Laws of 2025, ch. 699)",
+   "quote": "This act shall take effect on the ninetieth day after it shall have become a law.",
+   "note": "The text fixes the rule, not a date. The bill record of the New York State Assembly shows it signed as Chapter 699 on 19 December 2025; the ninetieth day after that is 19 March 2026 by aipolicy’s count. Chapter 96 of the Laws of 2026, signed on 27 March 2026, replaced this section with “January 1, 2027”. No date is recorded here: whether the article of 2025 had effect between those two days needs a person.",
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "recorded_values_differ",
+    "class_label_draft": "The recorded dates, amounts or lists differ",
+    "next_value": "present",
+    "next_articles": "Sec. 3 of the Act (Laws of 2025, ch. 699, as amended by Laws of 2026, ch. 96, sec. 3)"
+   }
+  },
+  {
+   "provision": "application_dates",
+   "value": "absent",
+   "note": "One date rule only (the ninetieth day after becoming law). No staged application.",
+   "structured": {
+    "dates": []
+   },
+   "second_pass": "agree",
+   "change": {
+    "next_text_version": "us-ny-raise@2026-ch96",
+    "change_kind": "differs",
+    "class": "answer_differs",
+    "class_label_draft": "The answer differs",
+    "next_value": "partial",
+    "next_articles": "Gen. Bus. Law § 1422(7)(a)"
+   }
+  }
+ ]
+}

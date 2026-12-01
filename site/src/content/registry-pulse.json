@@ -1,5 +1,5 @@
 {
-  "_status": "Wording for the Registry pulse (report page and app AI Bias tab), 16 Nov 2026. The sample block is shown, labelled, until the live pulse exists (content rule 5).",
+  "_status": "Wording for the Registry pulse (report page and app AI Bias tab), 16 Nov 2026. The sample block is shown, labelled, until the live pulse exists (content rule 5). 1 Dec 2026 (usability review, fix 7; docs/WORDING-PACK-USABILITY.md): the sample block (1,240 reports, sector shares, 64 % / 71 % / 38 %) was removed; nothing is shown until the live pulse exists. sampleNote is no longer used.",
   "eyebrow": "Bias Registry pulse",
   "updated": "Updated {date} · refreshed every two weeks",
   "sampleNote": "Sample figures — not live data. The pulse goes live once enough people have reported, and is then refreshed every two weeks.",
@@ -20,45 +20,5 @@
   },
   "cta": "Has this happened to you? You are not alone.",
   "more": "See the full statistics",
-  "method": "Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.",
-  "sample": {
-    "total": 1240,
-    "newInPeriod": 86,
-    "topSectors": [
-      {
-        "label": "Hiring & HR / Recruitment",
-        "pct": 31
-      },
-      {
-        "label": "Credit & lending",
-        "pct": 22
-      },
-      {
-        "label": "Welfare / tax / public services",
-        "pct": 14
-      }
-    ],
-    "topGround": {
-      "label": "Age",
-      "pct": 27
-    },
-    "rising": {
-      "label": "Housing / rental / tenant screening",
-      "changePct": 40
-    },
-    "facts": [
-      {
-        "id": "not_told",
-        "pct": 64
-      },
-      {
-        "id": "no_reasons",
-        "pct": 71
-      },
-      {
-        "id": "no_route",
-        "pct": 38
-      }
-    ]
-  }
+  "method": "Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown."
 }

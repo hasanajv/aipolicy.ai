@@ -1,5 +1,7 @@
 // Building blocks shared by every AIPolicy News view: responsive picture, typographic cover, meta line, story cards.
 import U from '../../content/news/ui.json';
+import X from '../../content/news/news-publications.json';
+import { brandify } from '../Brand.jsx';
 import { pictureSources, articleHref, sectionHref, categoryName, when, placeLine } from '../../lib/news.js';
 
 /** An approved image: AVIF/WebP/JPEG in every stored width; space reserved by aspect ratio (no layout shift). */
@@ -31,13 +33,17 @@ export function Cover({ category, label, ratio = '3 / 2', compact = false }) {
   return (
     <div class={`np-cover np-cover--${slug}${compact ? ' np-cover--compact' : ''}`} style={{ aspectRatio: ratio }} role="img" aria-label={`${U.article.coverLabel}: ${categoryName(slug, category?.name)}`}>
       <svg class="np-cover__motif" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">{MOTIF[slug] ?? MOTIF.policy}</svg>
-      <span class="np-cover__kicker">{U.name}</span>
+      <span class="np-cover__kicker">{brandify(U.name)}</span>
       <span class="np-cover__name">{label ?? categoryName(slug, category?.name)}</span>
     </div>
   );
 }
 const Visual = ({ item, sizes, eager, ratio, compact }) =>
   item.image ? <Picture img={item.image} sizes={sizes} eager={eager} ratio={ratio} /> : <Cover category={item.category} ratio={ratio} compact={compact} />;
+
+/** Design preview only (lib/news-design-preview.js, never production): the label of a sample article or of a page of samples. */
+export const SampleBanner = ({ text, article = false }) => text ? <p class={`np-sample${article ? ' np-sample--article' : ''}`} role="note" data-news-design-preview>{text}</p> : null;
+const SampleTag = ({ item }) => item.designPreview ? <span class="np-sample-tag" data-news-design-preview>{item.bannerShort}</span> : null;
 
 const Kicker = ({ item, link = true }) => item.category ? (
   link ? <a class="np-kicker" href={sectionHref(item.category.slug)}>{categoryName(item.category.slug, item.category.name)}</a>
@@ -47,6 +53,7 @@ function Meta({ item, now, showSource = true }) {
   const place = placeLine(item.countries);
   return (
     <p class="np-meta">
+      <SampleTag item={item} />
       <time datetime={item.publishedAt}>{when(item.publishedAt, now)}</time>
       {place && <><span aria-hidden="true"> · </span><span>{place}</span></>}
       {showSource && item.source && <><span aria-hidden="true"> · </span><span>{U.via} {item.source}{item.sourcesCount > 1 ? ` +${item.sourcesCount - 1}` : ''}</span></>}
@@ -95,7 +102,7 @@ export function Card({ item, variant = 'standard', now, eager = false }) {
         <Kicker item={item} />
         <h3 class="np-row__title"><a href={href}>{item.headline}</a></h3>
         {item.subtitle && <p class="np-row__dek">{item.subtitle}</p>}
-        <p class="np-meta">{placeLine(item.countries)}{item.source ? `${placeLine(item.countries) ? ' · ' : ''}${U.via} ${item.source}` : ''}{` · ${item.readingMinutes} ${U.minRead}`}</p>
+        <p class="np-meta"><SampleTag item={item} />{placeLine(item.countries)}{item.source ? `${placeLine(item.countries) ? ' · ' : ''}${U.via} ${item.source}` : ''}{` · ${item.readingMinutes} ${U.minRead}`}</p>
       </div>
       {item.image && <a class="np-row__thumb" href={href} tabIndex={-1} aria-hidden="true"><Picture img={item.image} sizes="160px" ratio="3 / 2" /></a>}
     </article>
@@ -110,8 +117,15 @@ export function Card({ item, variant = 'standard', now, eager = false }) {
   );
 }
 
-export const Empty = ({ title = U.empty, note = U.emptyNote }) => (
-  <div class="np-empty"><p class="np-empty__title">{title}</p>{note && <p class="np-empty__note">{note}</p>}</div>
+/** Where to go instead when there is nothing here yet (usability review, fix 10): the day's top AI stories and the
+ *  Intelligence Hub's global developments, both live pages. `only` limits the links (e.g. ['hub'] on the digest page). */
+export const EmptyNext = ({ only = ['digest', 'hub'] }) => {
+  const N = X.next;
+  const links = only.map((k) => [N[k], N[`${k}Href`]]).filter(([t, h]) => t && h);
+  return <p class="np-next">{N.title} {links.map(([t, h], i) => <>{i ? ' · ' : ''}<a href={h}>{brandify(t)}</a></>)}</p>;
+};
+export const Empty = ({ title = U.empty, note = U.emptyNote, next = true }) => (
+  <div class="np-empty"><p class="np-empty__title">{title}</p>{note && <p class="np-empty__note">{brandify(note)}</p>}{next && <EmptyNext />}</div>
 );
 export const Failed = ({ onRetry }) => (
   <div class="np-empty" role="alert"><p class="np-empty__title">{U.offline}</p>{onRetry && <button type="button" class="np-btn" onClick={onRetry}>{U.retry}</button>}</div>

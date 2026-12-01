@@ -3,7 +3,8 @@
 // It cannot drift from the code:
 //   * test/openapi.test.ts reads the composed application's route table and fails when a /v1 or /v2 route is neither
 //     described here nor listed in NOT_DESCRIBED (with its reason), when a described operation has no route, when a bulk
-//     download (account/downloads.ts DOWNLOADS) is described without the reader-account requirement, or the reverse;
+//     download (account/downloads.ts DOWNLOADS) is not described as open (anonymous, an optional reader session or
+//     ticket), or the reverse;
 //   * the observatories, their filters (enum vocabularies from each definition.ts), sorts and downloads are GENERATED from
 //     OBSERVATORY_DEFS; the Incident Map and Register filters from the routes' own filter tables; the search parameters
 //     from the route's own zod schema; the data dictionaries from DICTIONARY_DATASETS.
@@ -27,7 +28,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.13.0';
+export const API_DESCRIPTION_VERSION = '1.19.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -35,7 +36,7 @@ interface Param { name: string; in?: 'query' | 'header'; description?: string; s
 interface Op {
   method: Method; path: string; tag: string; summary: string; description?: string;
   query?: Param[];
-  /** A file or a non-JSON answer: its media type (the bulk downloads add the reader requirement themselves). */
+  /** A file or a non-JSON answer: its media type (the bulk downloads add their own security entry). */
   produces?: string;
   body?: Schema;
   /** A response schema reference (components.schemas) for 200. */
@@ -67,6 +68,7 @@ function observatoryOps(d: ObservatoryDef): Op[] {
     { method: 'get', path: `${b}/meta`, tag, summary: 'Fields, vocabularies with definitions, source types, sorts, live counts, date of the data, wording status.' },
     { method: 'get', path: `${b}/records`, tag, summary: 'Published records: filters, facets and pagination.', query: listQ, description: 'An unknown filter value is answered with 400 `{error: "invalid", field}`, never with an empty list.' },
     { method: 'get', path: `${b}/records/{id}`, tag, summary: `One published record by its permanent identifier (${d.prefix}-…), with sources, events, confirmed links and licence of each source.` },
+    { method: 'get', path: `${b}/stats`, tag, summary: 'Counts of published records for charts (filters as /records): per facet value, year and country; amounts per year and currency, never converted.', query: exportQ },
     { method: 'get', path: `${b}/methodology`, tag, summary: 'Rules, limitations, update policy, licence, citation and codebook.' },
     { method: 'get', path: `${b}/changes`, tag, summary: 'The public list of changes of published records (50 per page).', query: [PAGE] },
     { method: 'get', path: `${b}/export.csv`, tag, summary: 'The published records as CSV (filters as /records); two licence columns per record.', query: exportQ, produces: 'text/csv' },
@@ -101,10 +103,11 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 // ------------------------------------------------------------------ the operations
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
-    al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
-    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations',
+    al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'aipolicy News',
+    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account', ops: 'Operations',
     ke: 'Knowledge Engine (common records and graph)', obsv: 'Observatories (Pillar 2: six intelligence observatories)',
-    an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)', com: 'Plans and API access (Pillar 7; draft wording)' };
+    an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)', com: 'Plans and API access (Pillar 7; draft wording)',
+    lpm: 'AI Law Provision Matrix (laws coded clause by clause; draft wording)' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -148,31 +151,73 @@ export function operations(): Op[] {
       query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
     { method: 'get', path: '/v1/graph/records/{type}/{id}', tag: T.ke, summary: 'A published record and its public neighbours, every edge with its provenance.',
       description: '`type` is one of intel_records, intel_institutions, im_cases, algo_systems, obs_records, gov_observations.', query: [q('relation', 'Only this relation type.'), PAGE, PAGE_SIZE(500)] },
-    // aipolicy 2.0 Pillar 2 (draft wording): the six intelligence observatories, views over published records (docs/OBSERVATORIES.md)
-    { method: 'get', path: '/v1/observatories', tag: T.obsv, summary: 'The six observatories (frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic, ai-research) with their published records and the date of the latest. Draft wording.' },
-    { method: 'get', path: '/v1/observatories/{key}', tag: T.obsv, summary: 'One observatory: what it monitors, its inclusion rules, topic taxonomy, the records it draws from each database (rules in words), its outputs, the monthly AI task (switched off), collection status, published records and the latest 20.',
+    // aipolicy 2.0 Pillar 2 (draft wording): the six observatories as monitoring products with their own trackers (owner decision
+    // of 1 Dec 2026; docs/OBSERVATORIES.md §9). Published tracker items only; never database records.
+    { method: 'get', path: '/v1/observatories', tag: T.obsv, summary: 'The six observatories (frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic, ai-research): stage (active or in build), what each tracks, published items per tracker and the latest activity. Draft wording.' },
+    { method: 'get', path: '/v1/observatories/{key}', tag: T.obsv, summary: 'One observatory: texts, what it follows, its trackers (columns, fields with codebooks, filters, sorts, notes), its charts with their rules, the monthly briefing status (AI off) and collection status.',
       description: '`key` is frontier-ai, ai-safety, ai-risk, ai-geopolitics, ai-socioeconomic or ai-research. 404 while an observatory is withdrawn.' },
-    { method: 'get', path: '/v1/observatories/{key}/records', tag: T.obsv, summary: 'Its published records, newest first: each with its database, topics, evidence class and source; for ai-risk also the kind of evidence (documented event, potential risk, speculative scenario, not classified) with its basis.',
-      query: [q('topic', 'Topic code of the taxonomy.'), q('dataset', 'Dataset id.'), q('country', 'ISO 3166-1 alpha-2 code, EU or INT.'), q('year_from', 'From this year.', { type: 'string', pattern: '^\\d{4}$' }), q('year_to', 'Up to this year.', { type: 'string', pattern: '^\\d{4}$' }),
-        q('q', 'Text in the title (2–120 characters).'), q('evidence', 'ai-risk only: documented_event, potential_risk, speculative_scenario or not_classified.'), q('category', 'ai-risk only: risk category.'), PAGE, PAGE_SIZE(100)] },
-    { method: 'get', path: '/v1/observatories/{key}/outputs/{output}', tag: T.obsv, summary: 'One output of the observatory as a deterministic query (model comparison table, developer and institution profiles, timelines, trends, topic counts, cross-country comparison, country profile, risk classifications and indicators, evaluation comparison, research database). Never a ranking. A summary output answers `not_generated` (a monthly AI task, switched off).',
-      query: [q('topic', 'Topic code.'), q('countries', 'Up to six codes, comma-separated (countries).'), q('country', 'Country (country_profile).'), q('developer', 'Developer (models).'), q('weights_access', 'open_weights, closed_weights or not_stated (models).'),
-        q('type', 'Publication type (bibliography).'), q('evidence', 'ai-risk classifications.'), q('category', 'ai-risk classifications.'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/observatories/{key}/summary', tag: T.obsv, summary: 'Findings at a glance: headline figures of the trackers, each with the written rule it follows, and the lead chart\'s id.' },
+    { method: 'get', path: '/v1/observatories/{key}/feed', tag: T.obsv, summary: 'What\'s new: the observatory\'s published developments and tracker items of a month (default: this month), each with its source, the source\'s own words and its evidence status; the most recent items; items per month.',
+      query: [q('month', 'YYYY-MM.', { type: 'string', pattern: '^\\d{4}-\\d{2}$' })] },
+    { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}', tag: T.obsv, summary: 'A tracker\'s published items with facets (each counted without its own filter); profiles trackers answer one profile per entity with its items; never ranked.',
+      description: 'The filters are the tracker\'s own (see `filters` in GET /v1/observatories/{key}); an unknown filter or value answers 400.', query: [q('q', 'Text (2–120 characters).'), q('sort', 'A sort key of the tracker (date, name, title …).'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/data', tag: T.obsv, summary: 'Open data of a table tracker (CC BY, no account): its published items as JSON, CSV (header row first) or a Frictionless data package; licence, method and citation in the answer (Link header for CSV).',
+      query: [q('format', 'json (default), csv or datapackage.', { type: 'string', enum: ['json', 'csv', 'datapackage'] })] },
+    { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/compare', tag: T.obsv, summary: 'Up to four items side by side, as each source states them (model tracker).', query: [q('ids', 'Item ids, comma-separated (at most 4).')] },
+    { method: 'get', path: '/v1/observatories/{key}/indicators', tag: T.obsv, summary: 'The charts\' series (monthly columns, stacked series, small multiples, dot timelines, bars), computed by written rules from published items; each with its rule.' },
+    { method: 'get', path: '/v1/observatories/{key}/briefing', tag: T.obsv, summary: 'The monthly briefing\'s status: `not_generated` while AI is switched off (no text).' },
+    { method: 'get', path: '/v1/observatories/{key}/method', tag: T.obsv, summary: 'Sources (collected monthly, read by a person, or not collected and why), rules, tracker scopes, chart rules, evidence classes, licence and citation.' },
+    { method: 'get', path: '/v1/observatories/{key}/related', tag: T.obsv, summary: 'Related databases: links and their published-record counts only (the observatory never lists database records).' },
     // aipolicy 2.0 Pillar 4 (draft wording): the Analysis engine — deterministic, published records only, no AI (docs/ANALYSIS-METHODOLOGY.md)
-    { method: 'get', path: '/v1/analysis/meta', tag: T.an, summary: 'The outputs of the Analysis engine with their query version, the content hash of their inputs, when they were computed and their coverage; the status of each methodology part (draft until the owner approves it); whether a benchmark ranking is published (it is not).' },
-    { method: 'get', path: '/v1/analysis/signals', tag: T.an, summary: 'AIPolicy Signals: significant developments flagged by written rules (binding AI instrument adopted or in force, major enforcement decision above a per-currency threshold, incident with a court or regulator outcome, new AI model, new evaluation), each with the record that triggered it, the rule and its version, the event date and the source address.',
-      query: [q('rule', 'Signal rule id (SIG-…).'), q('area', 'Area of the rule.'), q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.'), q('since', 'Event date on or after (YYYY, YYYY-MM or YYYY-MM-DD).'), q('until', 'Event date on or before.'), q('recent', '`1`: only signals of the last complete months (setting).'), PAGE, PAGE_SIZE(200)] },
-    { method: 'get', path: '/v1/analysis/early-warning', tag: T.an, summary: 'Early-warning indicators across safety, governance, technology, geopolitics, socioeconomic impact, regulation and incidents: counts of published records in a window against the window before, with explicit thresholds. Indicators, never predictions; the record keys behind each count.', query: [q('area', 'Area.')] },
-    { method: 'get', path: '/v1/analysis/benchmark', tag: T.an, summary: 'Global AI Governance Benchmark: per jurisdiction and dimension the value (share of recorded components), its coverage and the evidence of each component, only where coverage reaches the configured minimum. Never a score total or a rank.', query: [q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.')] },
-    { method: 'get', path: '/v1/analysis/benchmark/ranking', tag: T.an, summary: '`published: false` unless the owner has approved the benchmark methodology and switched the ranking on (it is off).' },
-    { method: 'get', path: '/v1/analysis/effectiveness', tag: T.an, summary: 'Governance effectiveness: descriptive two-by-two tables (jurisdictions with and without a recorded governance element, and how many have a recorded outcome), with the jurisdiction codes in every cell. Correlation, not causation.' },
-    { method: 'get', path: '/v1/analysis/policy-technology-gap', tag: T.an, summary: 'Policy–technology gap: per jurisdiction and technology topic, the technology records (register entries, incidents, models) and the recorded instruments on the topic, with a status by written rules. A gap in what the databases record, not a finding that no rules exist.',
-      query: [q('topic', 'Topic id.'), q('jurisdiction', 'ISO 3166-1 alpha-2 code.'), q('status', 'Gap status.')] },
-    { method: 'get', path: '/v1/analysis/comparison', tag: T.an, summary: 'Country comparison data: published records per jurisdiction and kind across the databases, with record keys. In code order or as requested; never ranked.', query: [q('jurisdictions', 'Two to six codes, separated by commas.')] },
-    { method: 'get', path: '/v1/analysis/timelines', tag: T.an, summary: 'Regulatory and enforcement timelines: dated adoption and entry-into-force events of Law & Standards records and enforcement decisions, newest first, each with its record and source.',
-      query: [q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.'), q('event', 'adopted, in_force or enforcement_decision.', { type: 'string', enum: ['adopted', 'in_force', 'enforcement_decision'] }), PAGE, PAGE_SIZE(500)] },
-    { method: 'get', path: '/v1/analysis/trends', tag: T.an, summary: 'Trend series: published records per year of the event for ten series (records held, not events; the reference year is partial).' },
+    { method: 'get', path: '/v1/analysis/meta', tag: T.an, summary: 'The public features of Research & Analysis (each on or off by the owner), the outputs of the switched-on features with their query version, input hash, computation time and coverage, and the status of each methodology part (draft until the owner approves it).' },
+    { method: 'get', path: '/v1/analysis/jurisdictions', tag: T.an, summary: 'Compare jurisdictions: the jurisdictions in scope (name, region, groups, whether any record is published) and the groups of countries, for choosing what to compare.' },
+    { method: 'get', path: '/v1/analysis/comparison', tag: T.an, summary: 'Compare jurisdictions: one to four jurisdictions side by side, rows grouped by topic (laws and policies, institutions, enforcement and incidents, public-sector algorithms, assessments, governance indicators, observatory facts). Each cell: the count (equal to the database\'s own list for the same filter), the link to that list and the records behind it with their sources. As requested; never ranked.',
+      query: [q('j', 'One to four jurisdiction codes, separated by commas (ISO 3166-1 alpha-2, or EU).')] },
+    { method: 'get', path: '/v1/analysis/comparison.csv', tag: T.an, summary: 'The same comparison as a CSV file (counts, records shown, database list addresses).', query: [q('j', 'One to four jurisdiction codes, separated by commas.')] },
+    { method: 'get', path: '/v1/analysis/timelines', tag: T.an, summary: 'Timeline: dated events of every database and of the observatories (laws introduced, adopted, in force; institutions established; enforcement; incidents; assessments; evaluations; standards; observatory developments), newest first, each with its record and source; a year histogram; undated records counted by kind.',
+      query: [q('j', 'Up to four jurisdiction codes, separated by commas.'), q('via_eu', '`1`: for an EU member state, also the EU\'s own events (marked via_eu).'), q('group', 'A group of countries (e.g. g7, oecd, eu).'), q('types', 'Event kinds, separated by commas.'), q('from', 'First year.'), q('to', 'Last year.'), q('q', 'Words in the title.'), PAGE, PAGE_SIZE(200)] },
+    { method: 'get', path: '/v1/analysis/trends', tag: T.an, summary: 'Trends: published records per year for each series, by the year the database itself uses (so a bar equals its list for that year), for all jurisdictions, up to four or a group. A change in coverage is not a change in prevalence; the current year is partial.',
+      query: [q('j', 'Up to four jurisdiction codes, separated by commas.'), q('group', 'A group of countries.'), q('series', 'Series ids, separated by commas.')] },
+    { method: 'get', path: '/v1/analysis/signals', tag: T.an, summary: 'Signals: significant developments flagged by written rules (binding AI instrument adopted or in force, major enforcement decision above a per-currency threshold, incident with a court or regulator outcome, new AI model, new evaluation, policy or strategy development of the observatories), each with the record that triggered it, the rule and its version, the event date, the record page and the source address; the months that have signals.',
+      query: [q('rule', 'Signal rule id (SIG-…).'), q('area', 'Area of the rule.'), q('jurisdiction', 'ISO 3166-1 alpha-2 code or EU.'), q('month', 'Event month (YYYY-MM).'), q('since', 'Event date on or after (YYYY, YYYY-MM or YYYY-MM-DD).'), q('until', 'Event date on or before.'), q('recent', '`1`: only signals of the last complete months (setting).'), PAGE, PAGE_SIZE(200)] },
     { method: 'get', path: '/v1/analysis/methodology', tag: T.an, summary: 'The methodology and indicator definitions, generated from the rules the engine applies (Markdown), with each part\'s version, content hash and approval status.' },
+    // AI Law Provision Matrix (draft wording): approved cells only, of laws whose Law & Standards record is public (docs/LAW-PROVISION-MATRIX.md)
+    { method: 'get', path: '/v1/law-provisions/meta', tag: T.lpm, summary: 'What is published: the coded laws (each linked to its Law & Standards record), counts per coding value, the coding dates, the codebook version and the notice "Information, not legal advice".' },
+    { method: 'get', path: '/v1/law-provisions/codebook', tag: T.lpm, summary: 'The codebook: themes, the coding values with their definitions ("not found" means not found in the text on the coding date), and each provision with its question, definition and structured fields.' },
+    { method: 'get', path: '/v1/law-provisions/matrix', tag: T.lpm, summary: 'Laws × provisions: every published cell with its value, article, exact quotation from the official text (and a working translation where the text is not in English), structured values (thresholds, amounts in the currency of the text, dates), coder note, address and coding date.',
+      query: [q('laws', 'Matrix law keys, separated by commas (default: every coded law).'), q('provisions', 'Provision keys, separated by commas (default: all).'), q('theme', 'One theme of the codebook.', { type: 'string', enum: ['scope', 'risk', 'obligations', 'gpai', 'rights', 'governance'] }),
+        q('as_of', 'Changes over time: the answers as aipolicy published them on that day (YYYY-MM-DD; 404 while the history is not public).', { type: 'string', format: 'date' })],
+      description: 'A cell that is not published is simply absent from the answer. `under_recheck: true` marks a cell whose law record changed since it was coded and is being read again. While the history is public, each cell also has `text_version`, `history_count` and `last_change_kind`. An unknown provision or theme is answered with 400.' },
+    { method: 'get', path: '/v1/law-provisions/matrix.csv', tag: T.lpm, summary: 'The same cells as a CSV file, one row per cell (the notice on the first line).', produces: 'text/csv',
+      query: [q('laws', 'Matrix law keys, separated by commas.'), q('provisions', 'Provision keys, separated by commas.'), q('theme', 'One theme of the codebook.'), q('as_of', 'The answers as published on that day (YYYY-MM-DD; 404 while the history is not public).', { type: 'string', format: 'date' })] },
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/provisions', tag: T.lpm, summary: 'One coded law with its published cells. `id` is the matrix key, the id of the Law & Standards record, or that record\'s public key.' },
+    { method: 'get', path: '/v1/law-provisions/provisions/{key}', tag: T.lpm, summary: 'One provision across every coded law: the codebook entry and each law\'s published cell (null where none is published).' },
+    // Changes over time (S2; draft wording): every published version of an answer, tied to a text version of its law; 404 while lpm_settings.public_api_history is off.
+    // Approval basis and date only, never a name (owner decision D5). Every answer carries the note "aipolicy shows what each text says. It does not rate a change."
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/text-versions', tag: T.lpm, summary: 'Changes over time: the law\'s text versions in order (the current one and every one with published answers): stage, text form, standing with the official words that show it, official reference, dates of the text and of its application (each with its precision), coding date, whether current; and the published links to other laws with their basis.' },
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/provisions/{key}/history', tag: T.lpm, summary: 'Changes over time: every published version of one answer across the law\'s text versions, oldest first: value, article, quotation (and working translation), text version, source, coding date, approval basis and date, the kind of change (first_coding, text_change, correction, codebook_change), the reason of a correction or redefinition, and when it was superseded.' },
+    { method: 'get', path: '/v1/law-provisions/laws/{id}/changes', tag: T.lpm, summary: 'What changed in the text: two text versions of the law compared question by question (default: the one before the current text, and the current text). Each question has its class (answer_differs, recorded_values_differ, same_answer_other_words, unchanged, not_comparable) and both answers side by side; counts per class; corrections by aipolicy listed apart (`corrections`), never as a change of the law. The classes name what differs; there is no class for a direction.',
+      query: [q('from', 'The earlier text version (id or slug).'), q('to', 'The later text version (id or slug).')] },
+    { method: 'get', path: '/v1/law-provisions/changes', tag: T.lpm, summary: 'Published text changes and corrections since a date, across the laws, each with its kind (a new text of the law, or a correction of aipolicy\'s reading of the same text).', query: [{ ...q('since', 'Published on or after (YYYY-MM-DD); required (400 without it).', { type: 'string', format: 'date' }), required: true }] },
+    { method: 'get', path: '/v1/law-provisions/history.csv', tag: T.lpm, summary: 'Every published version of every answer, one row each (long format: law, text version with stage, form, standing and dates, question, version number, kind of change, value, article, quotation, approval basis and dates, whether it is the current answer, the reason of a correction). The notice on the first line; cells that a spreadsheet would read as a formula are neutralised.', produces: 'text/csv',
+      query: [q('laws', 'Matrix law keys, separated by commas (default: every law).')] },
+    { method: 'get', path: '/v1/law-provisions/history.json', tag: T.lpm, summary: 'The same rows as history.csv, as JSON (`columns` and `rows`).', query: [q('laws', 'Matrix law keys, separated by commas (default: every law).')] },
+    { method: 'get', path: '/v1/law-provisions/text-versions.csv', tag: T.lpm, summary: 'Every shown text version of every law, one row each, as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/law-provisions/law-links.csv', tag: T.lpm, summary: 'The published links between laws of the matrix (repealed and re-enacted, replaced, same subject) with their basis and quotation, as a CSV file.', produces: 'text/csv' },
+    // Duties on the state (S3, part of the AI Law Provision Matrix; draft wording): published duties and delivery records only, 404 while switched off
+    { method: 'get', path: '/v1/state-duties/meta', tag: T.lpm, summary: 'Duties on the state: the laws covered, duties per type and per deadline kind, units per delivery status (units, not duties; "not yet checked by aipolicy" counted apart), the deadline groups of today, the "as of" range, the codebook version and the ten limits of the method.' },
+    { method: 'get', path: '/v1/state-duties/codebook', tag: T.lpm, summary: 'The codebook of duties on the state: the inclusion rule, the duty types, the deadline kinds and anchors, the delivery statuses with what each needs, the kinds of official source and the evidence rule.' },
+    { method: 'get', path: '/v1/state-duties/laws/{id}', tag: T.lpm, summary: 'One law\'s published duties: type, addressee as written, article, exact quotation (with a working translation where the text is not in English), the deadline (as written, or the rule and the date computed by aipolicy), and per unit the delivery status with the official source and its words, or the places searched and the date. `id` is the matrix key.' },
+    { method: 'get', path: '/v1/state-duties/duties/{id}', tag: T.lpm, summary: 'One published duty (SD-<law>-<nnn>) with its units and their delivery status.' },
+    { method: 'get', path: '/v1/state-duties/duties/{id}/history', tag: T.lpm, summary: 'The time series of one duty: every published version of the duty (first coding, text change, correction, codebook change) and every published version of each delivery record (status, evidence, "as of"), with the public corrections. Approval basis and date only; no names.' },
+    { method: 'get', path: '/v1/state-duties/deadlines', tag: T.lpm, summary: 'Deadlines for governments: one row per duty × unit × period with a stated or computed due date (kind "duty_on_government" of the Deadlines Calendar), its delivery status, "as of" date and the groups of today (due in the next 90 days, deadline passed, done, not yet checked).',
+      query: [q('from', 'Due on or after (YYYY, YYYY-MM or YYYY-MM-DD; compared at the precision of both dates).'), q('to', 'Due on or before.'), q('status', 'Delivery status codes, separated by commas.'), q('jurisdiction', 'The law\'s or the unit\'s jurisdiction as named on the page.'), q('type', 'Duty types, separated by commas.'), q('law', 'A matrix law key.')] },
+    { method: 'get', path: '/v1/state-duties/deadlines.ics', tag: T.lpm, summary: 'The same due dates as an iCal calendar (dates given to the day only), each event labelled "Duty on the government" and linked to its law\'s page.', produces: 'text/calendar',
+      query: [q('from', 'Due on or after.'), q('to', 'Due on or before.'), q('status', 'Delivery status codes.'), q('jurisdiction', 'Jurisdiction.'), q('type', 'Duty types.'), q('law', 'A matrix law key.')] },
+    { method: 'get', path: '/v1/state-duties/duties.csv', tag: T.lpm, summary: 'Every published duty as a CSV file (the notice on the first line; cells that a spreadsheet would read as a formula are neutralised).', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/delivery.csv', tag: T.lpm, summary: 'Every unit of every published duty with its published delivery status and evidence (a unit without a record is a row "not_assessed"), as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/delivery-history.csv', tag: T.lpm, summary: 'Every published version of every delivery record (the time series), as a CSV file.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/state-duties/searches.csv', tag: T.lpm, summary: 'Every search of a declared official place behind a published delivery record: place, address, date, terms and result, as a CSV file.', produces: 'text/csv' },
     // Incident Map
     { method: 'get', path: '/v1/incidents/meta', tag: T.im, summary: 'Vocabularies, status groups, field labels, counts and date of the data.' },
     { method: 'get', path: '/v1/incidents/dashboard', tag: T.im, summary: 'Figures of the map page (published cases only).' },
@@ -250,6 +295,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/governance-implementation/meta', tag: T.gov, summary: 'Dimensions, layers, value statuses, counts, licence and citation (never a score).' },
     { method: 'get', path: '/v1/governance-implementation/indicators', tag: T.gov, summary: 'The codebook (draft and approved indicators, each labelled; no values).', query: [q('dimension', 'Dimension id.'), q('layer', 'Layer.'), q('status', 'draft or approved.')] },
     { method: 'get', path: '/v1/governance-implementation/indicators/{id}', tag: T.gov, summary: 'One indicator, its versions and decisions, and its public observations.' },
+    { method: 'get', path: '/v1/governance-implementation/coverage', tag: T.gov, summary: 'Per approved indicator, in codebook order: public observations and jurisdictions, by value state and value. No total across indicators.' },
     { method: 'get', path: '/v1/governance-implementation/jurisdictions', tag: T.gov, summary: 'Jurisdictions with public observations, by name.' },
     { method: 'get', path: '/v1/governance-implementation/jurisdictions/{code}', tag: T.gov, summary: 'Public observations of one jurisdiction for the approved indicators (or "not collected").' },
     ...(['codebook', 'observations'] as const).flatMap((t) => ([['csv', 'text/csv', 'CSV'], ['json', 'application/json', 'JSON'], ['xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'XLSX'], ['r.zip', 'application/zip', 'a ZIP for R']] as const).map(([f, mt, name]): Op => (
@@ -274,6 +320,9 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/news/meta', tag: T.news, summary: 'Categories, tags, regions and countries with published articles.' },
     { method: 'get', path: '/v1/news/briefing', tag: T.news, summary: 'The Daily Briefing of a day.', query: [q('day', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
     { method: 'get', path: '/v1/news/briefings', tag: T.news, summary: 'Recent Daily Briefings.' },
+    { method: 'get', path: '/v1/features', tag: T.ops, summary: 'Which not-yet-public features have their prerequisites on this server (AI, payments, e-mail, declared operators): booleans only. A feature is shown on the site only once it is also switched on in the site build.' },
+    { method: 'get', path: '/v1/news/digest', tag: T.news, summary: 'The daily top AI-policy stories, selected by written rules without AI (approved days and items only): the latest approved day, or `day`. No approved day: `{ day: null, items: [], none: true }`.', query: [q('day', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
+    { method: 'get', path: '/v1/news/digests', tag: T.news, summary: 'The approved days of the daily top AI-policy stories, newest first.' },
     { method: 'get', path: '/v1/news/sitemap.xml', tag: T.news, summary: 'News sitemap (last 48 hours).', produces: 'application/xml' },
     { method: 'get', path: '/v1/news/feed.xml', tag: T.news, summary: 'RSS feed of published articles.', query: [q('category', 'Category.')], produces: 'application/rss+xml' },
     { method: 'get', path: '/v1/news/images/{sha}/{file}', tag: T.news, summary: 'An approved article image (AVIF, WebP or JPEG).', produces: 'image/*' },
@@ -285,9 +334,9 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/corrections/records/{dataset}/{id}', tag: T.corr, summary: 'The public correction history of one public record (dated entries a person published, withdrawn ones with their note) and the organisation responses published with consent; 404 when the record is not public. For News, {id} is the article slug.' },
     { method: 'get', path: '/v1/corrections/recent', tag: T.corr, summary: 'Published corrections across the datasets, newest first (records still public only).', query: [q('since', 'From (date).', { type: 'string', format: 'date' }), q('until', 'Until (date).', { type: 'string', format: 'date' }), q('dataset', 'Dataset id.'), q('limit', 'Items (1–200).', int(1))] },
     // reader account: what a client needs for the bulk downloads
-    { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; needed for bulk downloads).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
+    { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; bulk downloads do not need one).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
-    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download (for a plain link that cannot send a header).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
+    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download by a signed-in reader (optional: downloads are open; a ticket only counts the download in the reader\'s own history and limit).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
     // aipolicy 2.0 Phase 6: plans and API access (docs/COMMERCE.md; draft wording). The reader's own subscription routes are NOT_DESCRIBED.
     { method: 'get', path: '/v1/commerce/products', tag: T.com, summary: 'Published plans and products with their price (US$), billing interval, what each includes and how it is bought (checkout or contact). Empty until the owner publishes prices.' },
     { method: 'get', path: '/v1/commerce/api/plan', tag: T.com, summary: 'Premium endpoint: what the API key sent may do (scopes, limits, whether its API access plan is active, the premium endpoints). Needs an `X-API-Key` with API access (401 without a key, 402 without an active plan).' },
@@ -299,6 +348,9 @@ export function operations(): Op[] {
 
 /** Routes of /v1 and /v2 that are deliberately NOT part of the open research API, with the reason (checked by the test). */
 export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
+  // STUBS of the over-time and state-duties design (docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.8, §3.7). Each route is
+  // described above (tag "AI Law Provision Matrix") by its package when it operates, and its row here is then removed.
+  { route: /^GET \/v1\/analysis\/(early-warning|benchmark|benchmark\/ranking|effectiveness|policy-technology-gap)$/, reason: 'Analyses switched off by the owner (1 Dec 2026): not public; they answer 404 not_published until the owner publishes them (docs/ANALYSIS-METHODOLOGY.md §0).' },
   { route: /^(POST|DELETE) \/v1\/reports(\/|$)|^POST \/v2\/reports$/, reason: 'Bias Registry intake: confidential reports from the site\'s form, never data of the API.' },
   { route: /^POST \/v1\/(subscriptions|contact)(\/|$)/, reason: 'Site forms (subscriptions, contact).' },
   { route: /^POST \/v1\/corrections\/requests$/, reason: 'Site form (correction requests and organisation responses, M7.5): rate-limited, captcha-ready, personal data; the public history is described.' },
@@ -309,7 +361,7 @@ export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^(GET|POST) \/v1\/news\/push\//, reason: 'Browser push sign-up of the site and the app.' },
   { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
   { route: /^GET \/v1\/app\/(latest|download)$/, reason: 'The downloadable aipolicy app: the website\'s /get-app/ page reads the current version and offers its file; not data of the API.' },
-  { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (in build): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
+  { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (not shown publicly until AI and subscriptions are on): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
   { route: /^(GET|POST) \/v1\/commerce\/(checkout|me|portal|cancel|resume|licences\/claim|api-keys)(\/|$)/, reason: 'The reader\'s own subscription, licence seat and API keys (signed-in account pages of the site and the app; personal data), documented in docs/COMMERCE.md.' },
   { route: /^POST \/v1\/commerce\/webhooks\/stripe$/, reason: 'Stripe\'s payment webhook (signed by Stripe; not for clients).' },
   { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
@@ -347,7 +399,8 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
       parameters: [...pathParams, ...query],
       ...(op.body ? { requestBody: { required: true, content: { 'application/json': { schema: op.body } } } } : {}),
       responses: { 200: { description: 'OK', ...ok }, ...errorResponses() },
-      security: download || op.notes === 'reader' ? [{ readerSession: [] }, ...(download ? [{ downloadTicket: [] }] : [])] : [{}, { apiKey: [] }],
+      // Bulk downloads are open (owner, 1 Dec 2026): anonymous, or with a reader session or ticket (then counted per reader).
+      security: download ? [{}, { readerSession: [] }, { downloadTicket: [] }] : op.notes === 'reader' ? [{ readerSession: [] }] : [{}, { apiKey: [] }],
       ...(download ? { 'x-bulk-download': true } : {}),
     };
   }
@@ -356,7 +409,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
     openapi: OPENAPI_VERSION,
     info: {
       title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'approved',
-      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
+      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads (CSV, Excel, JSON, R) are open without an account, with rate limits. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
       license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
     },
     jsonSchemaDialect: 'https://spec.openapis.org/oas/3.1/dialect/base',
@@ -371,7 +424,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
       },
       responses: {
         Invalid: { description: 'Invalid request (e.g. an unknown filter value: `{error: "invalid", field}`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
-        Unauthorized: { description: 'A bulk download without a reader session or ticket (`sign_in_required`), or an invalid API key (`invalid_api_key`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        Unauthorized: { description: 'An invalid API key (`invalid_api_key`), or a reader-only request without a reader session.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         NotFound: { description: 'Not found, not published, or the dataset is not listed.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         RateLimited: { description: 'Too many requests (per client, or per API key).', headers: { 'Retry-After': { schema: { type: 'integer' } } }, content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         ServerError: { description: 'Server error.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
@@ -383,7 +436,8 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
         Dataset: { type: 'object', required: ['id', 'name', 'status'], properties: {
           id: { type: 'string', description: 'Stable identifier of the dataset.' }, number: { type: ['integer', 'null'] }, name: { type: 'string' }, short_name: { type: ['string', 'null'] }, kind: { type: 'string' },
           status: { type: 'string' }, aggregate_only: { type: 'boolean' }, description: { type: ['string', 'null'] }, coverage: { type: ['string', 'null'] },
-          update: { type: 'object', properties: { frequency: { type: ['string', 'null'] }, policy: { type: ['string', 'null'] }, next_update: { type: ['string', 'null'] } } },
+          update: { type: 'object', properties: { frequency: { type: ['string', 'null'] }, policy: { type: ['string', 'null'] }, next_update: { type: ['string', 'null'] },
+            last_updated: { type: ['string', 'null'], description: 'The newest publication or approved update of the dataset.' }, stale: { type: 'boolean', description: 'The expected update is overdue by more than its grace period.' } } },
           version: { type: ['string', 'null'] }, data_as_of: { type: ['string', 'null'] }, records: { type: ['object', 'null'], additionalProperties: { type: ['integer', 'null'] } }, record_unit: { type: ['string', 'null'] },
           counted_at: { type: 'string' }, licence: { $ref: '#/components/schemas/Licence' }, citation: { $ref: '#/components/schemas/Citation' }, limitations: { type: 'array', items: { type: 'string' } },
           methodology_url: { type: ['string', 'null'] }, page_url: { type: ['string', 'null'] }, api_url: { type: ['string', 'null'] } } },

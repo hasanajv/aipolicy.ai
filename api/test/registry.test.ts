@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { setup } from './helpers.js';
+import { setup, codeReports } from './helpers.js';
 import { hashSecret } from '../src/crypto.js';
 import { triage, mayContainIdentifiers, normaliseOrg } from '../src/registry/triage.js';
 import { v2 } from './report-form.test.js';
@@ -91,6 +91,9 @@ describe('Registry backend', () => {
     expect(JSON.stringify(await (await ctx.app.request('/v1/registry/stats')).json())).not.toContain('total');
     await send({ answers: { ...v2().answers, sector: 'health', country: 'KE' } });                                     // a group of one
     await send({ consents: { research: true, publish: false, share: false, quote: false } });                         // no consent to publish
+    // received but not yet coded by a reviewer: nothing is counted (owner decision of 1 Dec 2026; migration 371)
+    expect(await (await ctx.app.request('/v1/registry/stats')).json()).toEqual(expect.objectContaining({ live: false, threshold: 12 }));
+    await codeReports(ctx.db);
     const s = await (await ctx.app.request('/v1/registry/stats')).json() as any;
     expect(s.live).toBe(true);
     expect(s.total).toBe(12);
@@ -122,6 +125,8 @@ describe('Registry pulse', () => {
     expect((await computePulse(ctx.db, ctx.cfg)).live).toBe(false);
     for (let i = 0; i < 6; i++) await send({ answers: { ...v2().answers, sector: i < 5 ? 'housing' : 'health', disclosure: 'before', explanation: 'none' } });
 
+    expect((await computePulse(ctx.db, ctx.cfg)).live).toBe(false);   // twelve received, none coded by a reviewer yet
+    await codeReports(ctx.db);
     const deps = { db: ctx.db, cfg: ctx.cfg, ai: null, mail: async () => {} };
     expect((await runJob(deps as never, 'pulse'))?.ok).toBe(true);
     const p = await (await ctx.app.request('/v1/registry/pulse')).json() as any;

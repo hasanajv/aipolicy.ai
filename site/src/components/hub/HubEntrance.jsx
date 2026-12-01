@@ -9,6 +9,7 @@
 // theirs from their own /meta. The databases are never mixed. The AI Incident Map, the AI System Evaluation & Audit
 // Observatory and the AI Accountability & Remedy Observatory belong to the AI Bias arm (/registry/, BiasDatabases.jsx),
 // which reuses the observatory panel exported here. Website and app show the same entrance.
+import { on } from '../../lib/features.js';
 import { useApi, num } from './lib.js';
 import { U, ROOT, AR, useAr } from './register/lib.jsx';
 import Motif from './Motif.jsx';   // one decorative motif per database, by panel id (owner's request of 24 Nov 2026)
@@ -85,7 +86,8 @@ const HubPanel = ({ dataset, level, law, reg }) => (dataset === 'law-and-standar
   : dataset === 'algorithm-register' ? <RegisterPanel level={level} reg={reg} /> : <ObservatoryPanel id={dataset} level={level} />);
 
 /** The research assistant, one small line (the page's own title and "in build"; CLAUDE.md rule 4). Also on the AI Bias arm page. */
-export const ResearchAssistantLink = ({ class: cls }) => <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a> {DB.researchAssistant.inBuild}</p>;
+// Shown only once Ask aipolicy operates (content/features.json ask; everything visible is Live).
+export const ResearchAssistantLink = ({ class: cls }) => !on('ask') ? null : <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a></p>;
 
 /** The Hub's six databases in their three headed groups (content/arms/databases.json `hub`). Also on the Databases arm
  *  page (/databases/, WP3.4), one heading level lower. */

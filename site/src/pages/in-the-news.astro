@@ -1,8 +1,13 @@
 ---
 // Recreated from design reference pages/News.dc.html
 import BaseLayout from '../layouts/BaseLayout.astro';
+// The entries: content/press-coverage.json. While it is empty this page is removed from the build and its links are
+// left out (content/features.json pressCoverage, data-driven); the old address forwards to /press/.
+import C from '../content/press-coverage.json';
+const items = [...C.items].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<BaseLayout title={"In the News — aipolicy"} description={"Press coverage and citations of aipolicy’s work on AI bias auditing and accountability."}>
+<BaseLayout title={"In the News — aipolicy"} description={"Press coverage and citations of aipolicy’s work on AI governance and policy."}>
 <div>
   
 
@@ -11,12 +16,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section style="max-width:900px; margin:0 auto; padding:88px 32px 140px;">
     <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Press</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(36px,5vw,56px); line-height:1.08; margin:0 0 24px;">In the news</h1>
-    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 64px; text-wrap:pretty;">Coverage, citations and external references to aipolicy's work on AI bias auditing and accountability.</p>
+    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 64px; text-wrap:pretty;">Coverage, citations and external references to aipolicy's work on AI governance and policy.</p>
 
+    {items.length > 0 ? (
+      <ol style="list-style:none; margin:0; padding:0; border-top:1px solid #DCD6C8;">
+        {items.map((x: any) => (
+          <li style="padding:18px 0; border-bottom:1px solid #DCD6C8;">
+            <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#4A4F5C; margin:0 0 6px;">{x.outlet} · <time datetime={x.date}>{fmt(x.date)}</time></p>
+            <p style="font-family:'Sora',sans-serif; font-weight:700; font-size:18px; line-height:1.3; margin:0;"><a href={x.url} target="_blank" rel="noopener noreferrer" style="color:#161A22;">{x.title}</a></p>
+          </li>
+        ))}
+      </ol>
+    ) : (
     <div style="border:1px dashed #DCD6C8; padding:64px 32px; text-align:center;">
       <p style="font-family:'Sora', sans-serif; font-style:italic; font-size:19px; color:#4A4F5C; margin:0 0 16px;">No coverage published yet.</p>
       <p style="font-size:15px; color:#4A4F5C; margin:0;">Citations and press coverage will appear here as they're published. For media enquiries, visit the <a href="/press/">press &amp; media kit</a> or <a href="/contact/">contact us</a> directly.</p>
     </div>
+    )}
   </section>
 
   

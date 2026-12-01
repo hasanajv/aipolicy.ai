@@ -27,7 +27,7 @@
     "title": "Confirm your subscription",
     "eyebrow": "Newsletter",
     "working": "Confirming your subscription…",
-    "done": "You're subscribed to aipolicy Monthly. You can unsubscribe from any issue in one click.",
+    "done": "You're subscribed to aipolicy monthly. You can unsubscribe from any issue in one click.",
     "failed": "This confirmation link is invalid or has already been used."
   },
   "unsubscribePage": {
@@ -39,6 +39,6 @@
     "failed": "This link did not work. Write to info@aipolicy.ai and we will remove your address.",
     "studiesTitle": "Study invitations",
     "studiesWorking": "Updating your preferences…",
-    "studiesDone": "Done. You will no longer receive invitations to take part in studies. You still receive aipolicy Monthly, and can unsubscribe from it from any issue."
+    "studiesDone": "Done. You will no longer receive invitations to take part in studies. You still receive aipolicy monthly, and can unsubscribe from it from any issue."
   }
 }

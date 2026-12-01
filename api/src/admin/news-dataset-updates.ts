@@ -20,7 +20,7 @@ export function newsDatasetUpdatesAdmin(deps: Deps) {
   app.post('/:id{[0-9]+}/offer', async (c) => {
     try {
       const r = await offerToNewsroom(db, c.req.param('id'), c.get('staff').name);
-      await audit(deps, c.get('staff'), 'added a dataset update to the AI Policy News stories (not drafted, not published)', r.story_id, { update: c.req.param('id') });
+      await audit(deps, c.get('staff'), 'added a dataset update to the aipolicy News stories (not drafted, not published)', r.story_id, { update: c.req.param('id') });
       return c.json({ ok: true, ...r });
     } catch (e) { return fail(c, e); }
   });
@@ -29,7 +29,7 @@ export function newsDatasetUpdatesAdmin(deps: Deps) {
     if (!b.success) return c.json({ error: 'reason_required' }, 400);
     try {
       await dismissUpdate(db, c.req.param('id'), b.data.reason, c.get('staff').name);
-      await audit(deps, c.get('staff'), 'set aside a dataset update for AI Policy News', null, { update: c.req.param('id') });
+      await audit(deps, c.get('staff'), 'set aside a dataset update for aipolicy News', null, { update: c.req.param('id') });
       return c.json({ ok: true });
     } catch (e) { return fail(c, e); }
   });

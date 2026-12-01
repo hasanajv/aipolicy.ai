@@ -1,8 +1,10 @@
 ---
 // Layout for AIPolicy News pages: the site frame (header, footer, app tab bar) plus the publication's masthead,
-// its serif (Source Serif 4, self-hosted like Sora) and styles.
+// its serif (Source Serif 4, self-hosted like Sora) and styles. Above the masthead, the shared News & Publications switch
+// (NpSwitch, owner request of 1 Dec 2026) on every news page of the website; the app shows it in its AI News tab.
 import BaseLayout from './BaseLayout.astro';
 import Masthead from '../components/news/Masthead.astro';
+import NpSwitch from '../components/news/NpSwitch.astro';
 import '@fontsource/source-serif-4/400.css';
 import '@fontsource/source-serif-4/400-italic.css';
 import '@fontsource/source-serif-4/600.css';
@@ -10,13 +12,16 @@ import '@fontsource/source-serif-4/700.css';
 import '../styles/news.css';
 import { isApp } from '../lib/app-mode.js';
 interface Props { title: string; description?: string; noindex?: boolean; active?: string; ogType?: string; image?: string; compact?: boolean
+  /** The News & Publications switch marks News as this page itself (the news front page) or as the section it is in. */
+  npxExact?: boolean
   /** SEO (WP-4), passed through to BaseLayout. */
   robots?: string | null; jsonLd?: (Record<string, unknown> | null | undefined)[]; breadcrumbs?: { name: string; href?: string }[]; lastmod?: string | null; twitterTitle?: string; sitemapGroup?: string }
-const { title, description, noindex = false, active, ogType, image, compact = false, robots, jsonLd, breadcrumbs, lastmod, twitterTitle, sitemapGroup } = Astro.props;
+const { title, description, noindex = false, active, ogType, image, compact = false, npxExact, robots, jsonLd, breadcrumbs, lastmod, twitterTitle, sitemapGroup } = Astro.props;
 ---
-<BaseLayout title={title} description={description} noindex={noindex} hideHeaderCta ogType={ogType} image={image} robots={robots} jsonLd={jsonLd} breadcrumbs={breadcrumbs} lastmod={lastmod} twitterTitle={twitterTitle} sitemapGroup={sitemapGroup}>
+<BaseLayout title={title} description={description} noindex={noindex} ogType={ogType} image={image} robots={robots} jsonLd={jsonLd} breadcrumbs={breadcrumbs} lastmod={lastmod} twitterTitle={twitterTitle} sitemapGroup={sitemapGroup}>
   <slot name="head" slot="head" />
   <div class:list={['np', { 'np--app': isApp }]}>
+    {!isApp && <NpSwitch current="news" exact={npxExact ?? active === 'home'} />}
     {!isApp && <Masthead active={active} compact={compact} />}
     <slot />
   </div>

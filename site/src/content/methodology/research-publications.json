@@ -1,0 +1,447 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "research-publications",
+  "kind": "database",
+  "name": "Research Publications",
+  "title": "How the Research Publications database is made, and how every figure is calculated",
+  "lede": "Which publications are included, where they are found, how they are checked, and the exact rule behind every number and chart.",
+  "page": "/research-publications/",
+  "codebook": {
+    "page": "docs/codebooks/research-publications.md",
+    "data": "docs/codebooks/json/research-publications.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/research-publications.json › methodology (DRAFT)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The Research Publications database lists research on AI policy: papers, reports, book chapters and preprints, with their bibliographic data as published.",
+        "One record is one publication.",
+        "The AI Research and AI Safety observatories count these records by topic, institution and month. Every count there opens this database with the same filter.",
+        "It is not a complete bibliography, not a citation index and not a ranking. Being included says nothing about a publication's quality or importance. No citation counts are shown."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/research-publications.json › methodology (DRAFT). Its \"What it is\", \"What it is not\" and \"Licence and citation\" stay; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue status",
+          "text": "Decision (1 Dec 2026): this database is not listed in the Databases index (ds_datasets.public = false); it is shown through the AI Research observatory's paper tracker and on its own page. Its published records are public on that page, are searchable (migration 365: the search adapter admits this dataset although it is not listed), and are counted in Compare (row \"Research publications\") and Trends (series \"Research publications\") only while at least one record is published. It is not in GET /v1/datasets and has no entry in the Signals rules.",
+          "source": "api/migrations/365_methodology_audit_catalogue.sql; api/src/modules/analysis/inputs.ts (loadPublications); docs/ANALYSIS-METHODOLOGY.md §6.4"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "A publication is admitted by a written relevance rule, version 2: it is in English, it names AI in its title or abstract, and it is about AI policy.",
+        "\"About AI policy\" means a policy term in the title, or at least two different policy terms in the abstract of a paper whose title names AI.",
+        "Words with technical meanings, such as risk, bias, policy, safety, transparent and explainable, do not count on their own.",
+        "Papers in other languages are not admitted by rule. They wait for a person."
+      ],
+      "details": [
+        {
+          "h": "Inclusion criteria (verbatim from the tracker registry; DRAFT wording in the code)",
+          "list": [
+            "AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
+            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+          ],
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\", inclusion)"
+        },
+        {
+          "h": "Methodology rules served with the dataset (verbatim; DRAFT in the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "as_published",
+                "Bibliographic metadata is kept as published: title, authors in the published order, affiliations, venue, date and identifiers (DOI, arXiv, OpenAlex). Nothing is completed from memory or by AI."
+              ],
+              [
+                "abstract",
+                "The abstract is the published abstract, unchanged, and is shown only where its licence allows reuse."
+              ],
+              [
+                "topics",
+                "Topics are assigned by the source's own category, by written keyword rules or by a person; each record says which."
+              ],
+              [
+                "inclusion",
+                "Inclusion rule (AI-policy relevance v2): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person."
+              ],
+              [
+                "not_quality",
+                "Inclusion follows written topic queries and the relevance rule. It is not a judgement of a publication's quality or importance, and a preprint is not peer-reviewed."
+              ],
+              [
+                "review",
+                "Every record is checked against its source before it is published. Records of the first release may be approved after an independent AI check of each record against its official source; those approvals are recorded under the account \"aipolicy first release — AI-checked\", and no person read those records one by one. A record the AI check did not confirm waits for a person. Every monthly update is approved by a person. Nothing is published without a recorded approval."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/research-publications/definition.ts; relevance rule: relevance.ts"
+        },
+        {
+          "h": "First keyword filter of the collector",
+          "text": "Words: \"artificial intelligence\"; \"machine learning\"; \"language model\"; \"AI\".",
+          "source": "api/src/modules/datasets/research-publications/definition.ts (keywords)"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Publications are found in two free bibliographic sources: OpenAlex, by written topic queries, and the arXiv listings of four categories (cs.AI, cs.CL, cs.CY, cs.LG).",
+        "The collection runs once a month by default. About 60 to 120 candidates a month are expected after the relevance rule."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "Upkeep (tracker registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Path",
+                "monthly collector"
+              ],
+              [
+                "Sources",
+                "int-openalex-api, int-arxiv-rss"
+              ],
+              [
+                "Collector",
+                "jobs of type research_publications_collect_source, worked by the step \"observatory-datasets-collect\""
+              ],
+              [
+                "When a source breaks",
+                "OpenAlex answers \"too many requests\" with a wait and one retry; the queries already answered are kept. A failed source shows in the admin's source health; the page states the date of the last collection."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep); api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "A record holds the title, authors, venue, date, type, open-access status, DOI or arXiv identifier, affiliations and, where its licence allows, the abstract.",
+        "Topics are assigned by written keyword rules or by a person. The field \"topics basis\" says which.",
+        "Institutions are matched by their ROR identifier only. An affiliation without a ROR match is kept as text and is not counted as an institution.",
+        "A preprint is marked as a preprint. A preprint is not peer-reviewed as such."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "The fields and values are defined in the codebook of this database (version 1.0.0), which also exists in machine-readable form. The topic taxonomy is written in the program code.",
+          "source": "docs/codebooks/research-publications.md; docs/codebooks/json/research-publications.json; topic taxonomy: api/src/modules/observatories/taxonomy.ts"
+        },
+        {
+          "h": "Classifications and dates (every field and value is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title (as published)",
+                "text",
+                "yes",
+                ""
+              ],
+              [
+                "summary",
+                "Note (our words, optional)",
+                "longtext",
+                "",
+                "Optional. The abstract is the published one, below."
+              ],
+              [
+                "country",
+                "Country (of the first affiliation, where stated)",
+                "country",
+                "",
+                "(schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "date_key",
+                "Main date",
+                "date",
+                "",
+                "Set from the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))"
+              ],
+              [
+                "publication_type",
+                "Type of publication",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "published_on",
+                "Published",
+                "date",
+                "yes",
+                "(schema note: YYYY, YYYY-MM or YYYY-MM-DD as the source gives it)"
+              ],
+              [
+                "topics_basis",
+                "Topics assigned by",
+                "enum",
+                "",
+                ""
+              ],
+              [
+                "open_access",
+                "Open access",
+                "enum",
+                "",
+                ""
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/research-publications.json"
+        },
+        {
+          "h": "Language field",
+          "text": "The language field is free text; the code does not say whether it holds an ISO code or a language name.",
+          "source": "docs/codebooks/GAPS.md #3"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record points to the repository or publisher record it was read from.",
+        "The main date is the publication date. OpenAlex sets 1 January when it knows only the year. So a 1 January date of a record that OpenAlex indexed and arXiv did not date is read as the year only."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The date rule (verbatim code)",
+          "code": "CASE WHEN published_on ~ '^\\d{4}-01-01$' AND openalex_id IS NOT NULL AND arxiv_id IS NULL THEN left(published_on, 4) ELSE published_on END",
+          "source": "api/src/modules/observatories/trackers/dates.ts (rpDateSql)"
+        },
+        {
+          "h": "Abstracts",
+          "text": "An abstract is stored and shown only where its licence allows; the record states the licence of the abstract.",
+          "source": "api/src/modules/datasets/research-publications/definition.ts (rule \"abstract\", checklist \"abstract_licence\")"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "A collector proposes candidates. A candidate is never public.",
+        "The server checks that the publication is identified (a DOI, an arXiv identifier or a source record), that its topics are known, and that the abstract's licence allows it to be shown.",
+        "The first release of this dataset is open in the Target Registry. But the first-release route needs a stored verification campaign for the dataset, and the files of the independent check of 1 Dec 2026 hold none for Research Publications. Without a campaign the first-release job refuses, and each item is approved by a person.",
+        "Monthly updates are approved by a person, and the run waits for the owner's approval."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "firstRelease",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this dataset",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text"
+            ],
+            "rows": [
+              [
+                "identified",
+                "blocking",
+                "The publication has a DOI, an arXiv or OpenAlex identifier, or its address"
+              ],
+              [
+                "topics_known",
+                "blocking",
+                "Unknown topic codes: … / Topics use the observatories' taxonomy"
+              ],
+              [
+                "authors_as_published",
+                "note",
+                "Authors are listed in the published order, as the source gives them"
+              ],
+              [
+                "preprint",
+                "note",
+                "Shown publicly with the note: \"Preprint: not peer-reviewed as such.\""
+              ],
+              [
+                "abstract_licence",
+                "blocking",
+                "The abstract has no licence recorded"
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/research-publications/definition.ts"
+        },
+        {
+          "h": "Why no first-release campaign exists",
+          "text": "The importer maps the verdict files of 1 Dec 2026 to these targets: AI Models and Field Developments (Frontier file); Safety Commitments, Safety Frameworks, Risk Register, Security Incidents, Risk Assessments, Socioeconomic Evidence, Indicators, Public Opinion, Strategic Measures, and the moved threshold and export-control items (observatories file). Research Publications is not among them. first-release:approve answers \"No verification campaign is stored for this target\".",
+          "source": "api/src/modules/verification/store.ts (OBS_TRACKER_TARGET, groupsOf); api/src/jobs/first-release-approve.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "The database page shows the at-a-glance figures and two charts. The observatories show further counts of the same records; those are described in the observatories' own methodology."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Publications by type",
+                "Each published publication counted once under its publication type, as its source states it; bars in order of count."
+              ],
+              [
+                "Open access",
+                "Each published publication counted once by its open-access status, as its index states it."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/ResearchPublicationsExplorer.jsx; GET /v1/research-publications/stats"
+        },
+        {
+          "h": "Extra filters used by the observatories' links",
+          "text": "The page also accepts the filters the observatory charts link with: topics, institution, type, open access, and a from/to period.",
+          "source": "site/src/content/research-publications.json (_status); api/src/modules/datasets/research-publications/definition.ts (queryFilters)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is collected once a month by default.",
+        "A published record is marked as possibly outdated only after 3,650 days without a check: a publication's bibliographic data rarely change."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "tracker"
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days"
+              ],
+              [
+                "Gated",
+                "yes"
+              ],
+              [
+                "Minimum precision",
+                "0.95"
+              ],
+              [
+                "First release open (seed value)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "Not a complete bibliography: it holds publications found through the registered free sources by written topic queries.",
+        "The keyword rules are written in English; papers in other languages are not admitted by rule.",
+        "Counts show what the written queries found. They are not counts of all research.",
+        "A paper whose affiliations have no ROR identifier is not counted for any institution."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The relevance rule works on titles and abstracts only; it does not read the full text.",
+            "The topic rules are keyword rules. They can miss a paper that uses unusual words, or assign a topic because of a word used in passing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads are open without an account. The observatory tracker data are also offered as JSON, CSV and a data package."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/research-publications/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "API",
+          "text": "/v1/research-publications/records, /stats, /methodology; tracker open data: /v1/observatories/ai-research/trackers/papers/data?format=json|csv|datapackage.",
+          "source": "docs/API.md; api/src/modules/observatories/trackers/query.ts"
+        }
+      ]
+    }
+  ]
+}

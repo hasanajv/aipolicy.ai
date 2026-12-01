@@ -186,7 +186,15 @@ describe('XII.A existing platform', () => {
     // Page addresses: unique among the listed databases (the two unlisted observatory record datasets share the
     // observatories page on purpose: they are read only through the six observatories).
     expect(dup('page_url').filter((u) => all.filter((r) => r.public && (r.page_url ?? '').toLowerCase() === u).length > 1)).toEqual([]);
-    expect(dup('api_url')).toEqual([]);
+    // API addresses: unique, except that the tracker datasets of an Intelligence Observatory (migrations 311–319:
+    // unlisted, read only through their observatory) carry the observatory's address. Such a shared address belongs to
+    // exactly one observatory, and every other row under it is an unlisted tracker dataset; no listed database shares.
+    for (const u of dup('api_url')) {
+      const group = all.filter((r) => (r.api_url ?? '').toString().trim().toLowerCase() === u);
+      expect(u, 'shared API address').toMatch(/^\/v1\/observatories\/[a-z-]+$/);
+      expect(group.filter((r) => r.kind === 'intelligence_observatory'), `one observatory owns ${u}`).toHaveLength(1);
+      expect(group.filter((r) => r.kind !== 'intelligence_observatory' && (r.kind !== 'observatory' || r.public)).map((r) => r.id), `only unlisted tracker datasets share ${u}`).toEqual([]);
+    }
     // the 2.0 datasets (observatories and their two record types) are separate kinds, with their own ids
     for (const id of ['ai-models', 'research-publications']) expect(rows.filter((r) => r.id === id)).toHaveLength(1);
     // the monthly cycle and the schedules know each database once

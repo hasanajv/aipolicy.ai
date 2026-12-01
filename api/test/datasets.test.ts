@@ -1,9 +1,10 @@
 // M1.4 — dataset metadata registry and GET /v1/datasets.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { setup, staffCaller } from './helpers.js';
+import { setup, staffCaller, codeReports } from './helpers.js';
 import { METHODOLOGY } from '../src/incidents/constants.js';
 import { citationFor } from '../src/modules/publishing/datasets.js';
+import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 
 // Migration 110 (owner's instruction of 18 Nov 2026, evening): the Enforcement & Litigation Tracker and the Procurement & Vendor
 // Database are listed like the existing databases; migrations 125, 130, 136, 141 and 146 list the Impact Assessment Registry,
@@ -84,6 +85,8 @@ describe('GET /v1/datasets', () => {
     await insert('R-2', false);   // no consent to publication: never counted
     expect((await get()).records.reports_in_public_statistics).toBeNull();
     await insert('R-3', true);
+    expect((await get()).records.reports_in_public_statistics).toBeNull();   // received, not yet coded by a reviewer: not counted (migration 371)
+    await codeReports(ctx.db);
     d = await get();
     expect(d.records).toEqual({ reports_in_public_statistics: 2 });
     expect(d).not.toHaveProperty('records_withheld');
@@ -112,8 +115,11 @@ describe('GET /v1/datasets', () => {
     expect(by['algorithm-register'].name).toBe(hub.register.name);
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     expect(by['algorithm-register'].update.policy).toBe(hub.living.text);   // migration 263
+    // The Bias Registry sentence on /services/ is the approved dataset description; the page shows it only once the
+    // intake operates (owner, 1 Dec 2026: everything visible is Live; site/src/content/features.json biasReporting).
     const services = siteJson('services.json');
-    expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
+    expect(services.arms[0].note).toContain(by['bias-registry'].description);
+    expect(services.arms[0].noteLiveWhen).toBe('biasReporting');
     // migrations 110, 125, 130, 136 and 141 (renamed "… Database" by migration 293 where they were called "Observatory"): the five databases on the scaffold carry their approved page texts verbatim
     for (const id of ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
@@ -188,7 +194,9 @@ describe('admin: dataset registry (read-only)', () => {
     // the two record datasets of the observatories (ai-models, research-publications, migration 290; not listed publicly).
     // The six intelligence observatories are views over the databases, not datasets: listed apart (`observatories`;
     // GET /v1/observatories), never in `items`, and never in GET /v1/datasets while they are not public.
-    expect(items).toHaveLength(15);
+    // the 13 databases and publications + every record type of the observatories, unlisted by design (Field Developments, migration
+    // 310; the step-2 record types of 1 Dec 2026, migrations 311–319): one list, routes/dictionary.ts UNLISTED_BY_DESIGN
+    expect(items).toHaveLength(13 + UNLISTED_BY_DESIGN.length);
     expect(items.some((x) => x.kind === 'intelligence_observatory')).toBe(false);
     expect(items.filter((x) => ['ai-models', 'research-publications'].includes(x.id)).map((x) => [x.id, x.status, x.public])).toEqual([['ai-models', 'in_development', false], ['research-publications', 'in_development', false]]);
     expect(body.observatories.map((x: any) => x.id)).toEqual(['frontier-ai-observatory', 'ai-safety-observatory', 'ai-risk-observatory', 'ai-geopolitics-observatory', 'ai-socioeconomic-observatory', 'ai-research-observatory']);
@@ -237,16 +245,20 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     expect(fs.existsSync(new URL('../../site/src/pages/procurement', import.meta.url))).toBe(false);
     // header (desktop and mobile) shows the arms only: no Explore item; the app's More has no Explore group
     const nav = siteJson('navigation.json');
-    // Alignment left the top menu (owner, 24 Nov 2026): it is a home-page section and a footer link
-    expect(siteJson('home.json').page.alignment.more.href).toBe('/alignment/');
+    // Alignment (owner, 1 Dec 2026): the page is retired; one paragraph on About (#alignment); /alignment/ forwards there
+    expect(siteJson('home.json').page).not.toHaveProperty('alignment');
+    expect(siteJson('about.json').alignment.text).toBeTruthy();
+    expect(JSON.stringify(nav)).not.toContain('/alignment/');
+    expect(fs.existsSync(new URL('../../site/src/pages/alignment.astro', import.meta.url))).toBe(false);
     // aipolicy 2.0 (owner, 30 Nov 2026): the menu shows the five arms (content/arms/five-arms.json) and the "aipolicy" menu;
     // the "aipolicy" menu holds About · Advisory · Contact (Advisory left the arms), and Pricing only when it is listed
     const arms = siteJson('arms/five-arms.json').arms as { id: string; href: string }[];
-    expect(arms.map((a) => a.id)).toEqual(['databases', 'observatories', 'analysis', 'research', 'publications']);
+    // 1 Dec 2026 (owner): Analysis and Research merged into one arm, Research & Analysis (/research/): four arms.
+    expect(arms.map((a) => a.id)).toEqual(['databases', 'observatories', 'research', 'publications']);
     expect(nav.main.map((x: any) => x.id)).toEqual([...arms.map((a) => a.id), 'services']);
     for (const a of arms) expect(nav.main.find((x: any) => x.id === a.id).href).toBe(a.href);
     expect(nav).not.toHaveProperty('exploreMenu');
-    expect(nav.servicesMenu.filter((x: any) => !x.when).map((x: any) => [x.label, x.href])).toEqual([['About', '/about/'], ['Advisory', '/advisory/'], ['Contact', '/contact/']]);
+    expect(nav.servicesMenu.filter((x: any) => !x.when).map((x: any) => [x.label, x.href])).toEqual([['About', '/about/'], ['How we verify', '/how-we-verify/'], ['Advisory', '/advisory/'], ['Contact', '/contact/']]);   // + How we verify (design pass part 2, 1 Dec 2026)
     expect(nav.servicesMenu.filter((x: any) => x.when).map((x: any) => [x.href, x.when])).toEqual([['/pricing/', 'pricingListed']]);
     const header = fs.readFileSync(new URL('../../site/src/components/Header.astro', import.meta.url), 'utf8');
     expect(header).not.toMatch(/exploreMenu|explore-menu/);
@@ -255,9 +267,19 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     // database pages are reached from their arm's tab in the app, not from More
     const more = (app.more.groups as any[]).flatMap((g) => g.links.map(([, href]: string[]) => href));
     for (const x of all.filter((i) => !['/registry/', '/intelligence-hub/'].includes(i.href))) expect(more).not.toContain(x.href);
-    // the research assistant: one line on both arm pages (its title + "in build"), never in the header
+    // the research assistant: one line on both arm pages (its title), never in the header menu; no "in build" word
+    // (owner, 1 Dec 2026: everything visible is Live — it is shown only once it operates)
     const ra = db.researchAssistant;
-    expect(`${ra.label} ${ra.inBuild}`).toBe(siteJson('research-assistant.json').pageTitle.replace(/ — aipolicy$/, ''));
-    expect(JSON.stringify(nav)).not.toContain(ra.href);
+    expect(siteJson('research-assistant.json').pageTitle.startsWith(ra.label)).toBe(true);
+    expect(ra.inBuild).toBe('');
+    expect(JSON.stringify(nav.main)).not.toContain(ra.href);
+    // IA review change 1 (1 Dec 2026): the Databases arm lists the databases in four subject groups, the AI Law Provision
+    // Matrix under Laws and rules; every public dataset appears in exactly one group or under "Other databases"
+    const groups = db.cards.groups as { id: string; title: string; items: string[] }[];
+    expect(groups.map((g) => g.title)).toEqual(['Laws and rules', 'AI in government', 'Oversight and enforcement', 'Harm and remedy']);
+    expect(groups[0]!.items).toContain('law-provisions');
+    const grouped = groups.flatMap((g) => g.items);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    for (const id of grouped.filter((x) => x !== 'law-provisions')) expect(PUBLIC, id).toContain(id);
   });
 });

@@ -1,0 +1,342 @@
+---
+/**
+ * About: "How aipolicy is built" (owner, 1 Dec 2026: "maybe the how aipolicy is built should be in about … in the home
+ * page mini version of architecture visual, and below in the page the expanded version"). The written explanation of
+ * the architecture drawn on Home, layer by layer, with the "If you are new, start here" paths. One source for the wording
+ * and statuses: content/architecture.json (`about`, DRAFT); the database list comes from content/arms/databases.json
+ * and the six observatories from content/arms/observatories.json, so nothing is repeated by hand.
+ * Static: no figures here (the live counts are on the Home diagram and on each page). Links only to pages that exist.
+ */
+import A from '../../content/architecture.json';
+import DB from '../../content/arms/databases.json';
+import OBS from '../../content/arms/observatories.json';
+import '../../styles/status.css';
+import { on, shown, hiddenHref, pick } from '../../lib/features.js';
+// Design pass, part 4 (1 Dec 2026): the building itself is drawn here too (the Blueprint, SVG at build time; the home
+// page has it with "peel a layer" and "follow one record"), the page has a title block, the status is the one ds Live
+// chip, and the firewall is drawn in section 09. New labels: content/design-pass-4.json `about` (DRAFT).
+import { Blueprint } from '../ds/blueprint/Blueprint.jsx';
+import { BrandBlock } from '../ds-pages/BrandBlock.jsx';
+import { Brand } from '../Brand.jsx';
+import Firewall from './Firewall.astro';
+import D4 from '../../content/design-pass-4.json';
+import '../../styles/ds.css';
+const X = D4.about;
+
+const B = A.about;
+const S = Object.fromEntries(B.sections.map((s) => [s.id, s]));
+// Everything visible is Live (owner, 1 Dec 2026): only the Live chip is shown; items of a feature that is off are left out.
+const st = (s?: string | null) => (s === 'live' ? { cls: 'ds-live hb-live', word: (A.status as Record<string, string>)[s] } : null);
+const dbStatus = (id: string) => (A.databaseStatus as Record<string, string>)[id] ?? A.databaseStatus.default;
+const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => id !== 'bias-registry' || on('biasReporting')).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
+const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
+---
+<section id={B.id} class="hb" aria-labelledby="hb-title" data-no-justify>
+  <div class="hb__in">
+    <div class="hb__top">
+    <header class="hb__head">
+      <p class="hb__k">{B.kicker}</p>
+      <h2 class="hb__title" id="hb-title">{B.title}</h2>
+      <p class="hb__intro">{B.intro}</p>
+    </header>
+    <BrandBlock class="hb__tb" tag={X.sheet} cells={[{ k: X.cells.steps, v: B.sections.length }, { k: X.cells.status, v: X.cells.statusValue }]} />
+    </div>
+    <figure class="hb__draw ds-sheet" aria-labelledby="hb-draw-k">
+      <Blueprint variant="expanded" id="bp-about" />
+      <figcaption>
+        <p class="ds-key" id="hb-draw-k">{X.drawingKey}</p>
+        <p class="hb__draw-note">{X.drawingNote} <a class="hb__diagram" href={B.diagramHref}>{B.diagramLink} <span aria-hidden="true">→</span></a></p>
+      </figcaption>
+    </figure>
+
+    <div class="hb__grid">
+      <nav class="hb__toc" aria-label={B.toc}>
+        <ol>
+          {B.sections.map((s) => <li><a href={`#hb-${s.id}`}><span>{s.num}</span>{s.title}</a></li>)}
+          <li><a href="#hb-paths"><span>→</span>{B.paths.title}</a></li>
+        </ol>
+      </nav>
+
+      <div class="hb__body">
+        {/* 01 sources */}
+        <section class="hb-s" id="hb-sources" aria-labelledby="hb-sources-h">
+          <p class="hb-s__n">{S.sources.num}</p>
+          <h3 class="hb-s__h" id="hb-sources-h">{S.sources.title}</h3>
+          <p class="hb-s__lede">{S.sources.lede}</p>
+          <dl class="hb-kinds">
+            {S.sources.kinds.map((k: any) => <div><dt>{k.label}</dt><dd>{k.examples}</dd></div>)}
+          </dl>
+        </section>
+
+        {/* 02 the monthly cycle */}
+        <section class="hb-s" id="hb-cycle" aria-labelledby="hb-cycle-h">
+          <p class="hb-s__n">{S.cycle.num}</p>
+          <h3 class="hb-s__h" id="hb-cycle-h">{S.cycle.title}</h3>
+          <p class="hb-s__lede">{S.cycle.lede}</p>
+          <ol class="hb-stages">
+            {S.cycle.stages.map((g: any, i: number) => (
+              <li class={g.ai ? 'is-ai' : ''}>
+                <span class="hb-stages__i" aria-hidden="true">{i + 1}</span>
+                <span class="hb-stages__b"><strong>{g.label}</strong>{g.ai && <span class="hb-ai">{pick(S.cycle.aiLabel)}</span>}<span class="hb-stages__t">{pick(g.text)}</span></span>
+              </li>
+            ))}
+          </ol>
+          <p class="hb-note"><strong>AI.</strong> {pick(S.cycle.aiNote)}</p>
+        </section>
+
+        {/* 03 checking */}
+        <section class="hb-s" id="hb-checking" aria-labelledby="hb-checking-h">
+          <p class="hb-s__n">{S.checking.num}</p>
+          <h3 class="hb-s__h" id="hb-checking-h">{S.checking.title}</h3>
+          <p class="hb-s__lede hb-s__lede--strong">{S.checking.lede}</p>
+          <ol class="hb-steps">
+            {S.checking.steps.map((x: any) => <li><strong>{x.label}</strong><span>{x.text}</span></li>)}
+          </ol>
+        </section>
+
+        {/* 04 evidence classes */}
+        <section class="hb-s" id="hb-evidence" aria-labelledby="hb-evidence-h">
+          <p class="hb-s__n">{S.evidence.num}</p>
+          <h3 class="hb-s__h" id="hb-evidence-h">{S.evidence.title}</h3>
+          <p class="hb-s__lede">{S.evidence.lede}</p>
+          <dl class="hb-classes">
+            {S.evidence.classes.map((c: any) => <div class={`hb-class hb-class--${c.key}`}><dt>{c.label}</dt><dd>{c.text}</dd></div>)}
+          </dl>
+        </section>
+
+        {/* 05 corrections */}
+        <section class="hb-s" id="hb-corrections" aria-labelledby="hb-corrections-h">
+          <p class="hb-s__n">{S.corrections.num}</p>
+          <h3 class="hb-s__h" id="hb-corrections-h">{S.corrections.title}</h3>
+          <p class="hb-s__lede">{S.corrections.lede}</p>
+          <p class="hb-p">{S.corrections.text}</p>
+          <p class="hb-links">{S.corrections.links.map((l: any) => <a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>)}</p>
+        </section>
+
+        {/* 06 the record system */}
+        <section class="hb-s" id="hb-record" aria-labelledby="hb-record-h">
+          <p class="hb-s__n">{S.record.num}</p>
+          <h3 class="hb-s__h" id="hb-record-h">{S.record.title} <span class="hb-s__sub">· {S.record.sub}</span></h3>
+          <p class="hb-s__lede">{S.record.lede}</p>
+          <p class="hb-p">{S.record.text}</p>
+          <ul class="hb-items">
+            {S.record.items.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+          </ul>
+        </section>
+
+        {/* 07 the four arms */}
+        <section class="hb-s" id="hb-arms" aria-labelledby="hb-arms-h">
+          <p class="hb-s__n">{S.arms.num}</p>
+          <h3 class="hb-s__h" id="hb-arms-h">{S.arms.title}</h3>
+          <p class="hb-s__lede">{S.arms.lede}</p>
+          <div class="hb-arms">
+            <div class="hb-arm" style={`--c:${ARM.databases.color}`}>
+              <h4 class="hb-arm__h"><a href={ARM.databases.href}>{S.arms.databasesTitle}</a> {(() => { const c = st(ARM.databases.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              {groups.map((g: any) => (
+                <div class="hb-arm__g">
+                  <p class="hb-arm__gh">{g.href ? <a href={g.href}>{g.title}</a> : g.title}</p>
+                  <ul class="hb-items hb-items--tight">
+                    {g.list.map((d: any) => { const c = st(dbStatus(d.id)); return <li><a href={d.page}>{d.name}</a>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div class="hb-arm" style={`--c:${ARM.observatories.color}`}>
+              <h4 class="hb-arm__h"><a href={ARM.observatories.href}>{S.arms.observatoriesTitle}</a> {(() => { const c = st(ARM.observatories.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <ul class="hb-obs">
+                {OBS.items.map((o: any) => <li><a href={`/observatories/${o.slug}/`}>{o.name}</a><span>{o.short}</span></li>)}
+              </ul>
+              <p class="hb-arm__note">{S.arms.observatoriesNote}</p>
+            </div>
+            <div class="hb-arm" style={`--c:${ARM.research.color}`}>
+              <h4 class="hb-arm__h"><a href={ARM.research.href}>{S.arms.researchTitle}</a> {(() => { const c = st(ARM.research.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <ul class="hb-items hb-items--tight">
+                {S.arms.research.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+              </ul>
+            </div>
+            <div class="hb-arm" style={`--c:${ARM.publications.color}`}>
+              <h4 class="hb-arm__h"><a href={ARM.publications.href}>{S.arms.publicationsTitle}</a> {(() => { const c = st(ARM.publications.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <ul class="hb-items hb-items--tight">
+                {S.arms.publications.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 what you can use */}
+        <section class="hb-s" id="hb-use" aria-labelledby="hb-use-h">
+          <p class="hb-s__n">{S.use.num}</p>
+          <h3 class="hb-s__h" id="hb-use-h">{S.use.title}</h3>
+          <p class="hb-s__lede">{S.use.lede}</p>
+          <ul class="hb-use">
+            {S.use.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><p class="hb-use__h">{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</p><p class="hb-use__t">{it.text}</p></li>; })}
+          </ul>
+        </section>
+
+        {/* 09 Advisory and the firewall */}
+        <section class="hb-s hb-s--fw" id="hb-advisory" aria-labelledby="hb-advisory-h">
+          <p class="hb-s__n">{S.advisory.num}</p>
+          <h3 class="hb-s__h" id="hb-advisory-h">{S.advisory.title}</h3>
+          <p class="hb-s__lede">{S.advisory.lede}</p>
+          <ul class="hb-items">
+            {S.advisory.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><span>{it.label}</span>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+          </ul>
+          <p class="hb-wall"><strong>{A.advisory.firewall}.</strong> {S.advisory.text}</p>
+          <div class="hb-fw"><Firewall as="h4" id="hb-fw" /></div>
+          <p class="hb-links"><a href={S.advisory.link.href}>{S.advisory.link.label} <span aria-hidden="true">→</span></a></p>
+        </section>
+
+        {/* 10 AI and cost controls */}
+        <section class="hb-s" id="hb-controls" aria-labelledby="hb-controls-h">
+          <p class="hb-s__n">{S.controls.num}</p>
+          <h3 class="hb-s__h" id="hb-controls-h">{S.controls.title}</h3>
+          <p class="hb-s__lede">{S.controls.lede}</p>
+          <ul class="hb-steps hb-steps--plain">
+            {S.controls.points.filter(shown).map((x: any) => <li><strong>{pick(x.label)}</strong><span>{pick(x.text)}</span></li>)}
+          </ul>
+        </section>
+
+        {/* start here */}
+        <section class="hb-s hb-paths" id="hb-paths" aria-labelledby="hb-paths-h">
+          <h3 class="hb-s__h" id="hb-paths-h">{B.paths.title}</h3>
+          <p class="hb-s__lede">{B.paths.lede}</p>
+          <ul class="hb-paths__grid">
+            {B.paths.groups.map((g: any) => (
+              <li>
+                <p class="hb-paths__who">{g.who}</p>
+                <ul>
+                  {g.links.filter((l: any) => shown(l) && !hiddenHref(l.href)).map((l: any) => { const c = st(l.status); return <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hb__top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 48px; align-items:end; margin:0 0 28px; }
+  .hb__top .hb__head { margin:0; }
+  .hb__tb { min-width:300px; }
+  /* the drawing keeps the width it was drawn for (label floor 12 / 13 px): full bleed on wide screens, edge to edge on phones */
+  .hb__draw { margin:0 0 52px; padding:16px 0 14px; }
+  .hb__draw figcaption { border-top:1px solid #DCD6C8; margin:12px 18px 0; padding-top:12px; }
+  .hb__draw-note { margin:0; font-size:14.5px; line-height:1.55; color:#4A4F5C; }
+  @media (min-width:1280px) { .hb__draw { --w:min(1376px, calc(100vw - 64px)); width:var(--w); margin-left:calc((100% - var(--w)) / 2); box-sizing:border-box; border-left:0; border-right:0; } }
+  .hb-fw { margin:18px 0 0; }
+  .hb :global(.ds-live.hb-live) i { display:none; }
+  .hb-paths__grid :global(.ds-live.hb-live) { color:#8FC7CC; }
+  .hb__toc a span, .hb-s__n { font-size:var(--ds-label) !important; }
+  @media (max-width:900px) { .hb__top { grid-template-columns:1fr; } .hb__tb { min-width:0; }  .hb__draw { border-left:0; border-right:0; } .hb__draw figcaption { margin:12px 0 0; } }
+  .hb { background:#FBFAF6; border-top:1px solid #DCD6C8; padding:84px 32px 88px; scroll-margin-top:72px; }
+  .hb__in { max-width:1180px; margin:0 auto; }
+  .hb__head { max-width:760px; margin:0 0 44px; }
+  .hb__k { margin:0 0 14px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B23B2E; }
+  .hb__title { margin:0 0 14px; font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-.025em; font-size:clamp(26px,3.2vw,38px); line-height:1.1; color:#161A22; }
+  .hb__intro { margin:0 0 16px; font-size:16.5px; line-height:1.6; color:#4A4F5C; text-wrap:pretty; }
+  .hb__diagram { font-weight:700; font-size:14.5px; color:#161A22; text-decoration:underline; text-decoration-color:#B23B2E; text-underline-offset:4px; }
+  .hb__grid { display:grid; grid-template-columns:220px minmax(0,1fr); gap:56px; align-items:start; }
+  .hb__toc { position:sticky; top:104px; }
+  .hb__toc ol { list-style:none; margin:0; padding:0; border-left:1px solid #DCD6C8; }
+  .hb__toc a { display:flex; gap:10px; padding:6px 0 6px 14px; margin-left:-1px; border-left:2px solid transparent; font-size:13.5px; line-height:1.35; color:#4A4F5C; text-decoration:none; }
+  .hb__toc a span { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#B23B2E; padding-top:2px; min-width:16px; }
+  .hb__toc a:hover, .hb__toc a:focus-visible { color:#161A22; border-left-color:#B23B2E; }
+  .hb__body { display:flex; flex-direction:column; }
+  .hb-s { position:relative; padding:34px 0 36px; border-top:1px solid #DCD6C8; scroll-margin-top:96px; }
+  .hb-s:first-child { border-top:0; padding-top:0; }
+  .hb-s__n { margin:0 0 6px; font-family:'SF Mono','Roboto Mono',monospace; font-size:12px; font-weight:700; color:#B23B2E; }
+  .hb-s__h { margin:0 0 8px; font-family:'Sora',sans-serif; font-weight:700; font-size:22px; letter-spacing:-.015em; color:#161A22; }
+  .hb-s__sub { font-weight:400; color:#4A4F5C; font-size:17px; }
+  .hb-s__lede { margin:0 0 20px; font-size:15.5px; line-height:1.6; color:#4A4F5C; max-width:720px; }
+  .hb-s__lede--strong { color:#161A22; font-weight:600; }
+  .hb-p { margin:0 0 16px; font-size:15px; line-height:1.65; color:#3A3F4B; max-width:720px; }
+  .hb-links { margin:0; display:flex; flex-wrap:wrap; gap:8px 22px; }
+  .hb-links a, .hb-items a, .hb-obs a, .hb-arm__h a, .hb-arm__gh a, .hb-use a { color:#161A22; text-decoration:underline; text-decoration-color:#C9C2B2; text-underline-offset:3px; font-weight:600; }
+  .hb-links a:hover, .hb-items a:hover, .hb-obs a:hover, .hb-arm__h a:hover, .hb-arm__gh a:hover, .hb-use a:hover { color:#B23B2E; text-decoration-color:#B23B2E; }
+
+  .hb-kinds { margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:12px; }
+  .hb-kinds div { padding:14px 16px; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:6px; }
+  .hb-kinds dt { font-weight:700; font-size:14.5px; color:#161A22; margin:0 0 4px; }
+  .hb-kinds dd { margin:0; font-size:13.5px; line-height:1.5; color:#4A4F5C; }
+
+  .hb-stages { list-style:none; margin:0 0 16px; padding:0; counter-reset:s; position:relative; }
+  .hb-stages::before { content:""; position:absolute; left:13px; top:12px; bottom:12px; width:2px; background:repeating-linear-gradient(180deg,#C9C2B2 0 5px,transparent 5px 9px); }
+  .hb-stages li { position:relative; display:grid; grid-template-columns:28px minmax(0,1fr); gap:14px; padding:7px 0; }
+  .hb-stages__i { position:relative; z-index:1; width:28px; height:28px; border-radius:50%; background:#161A22; color:#F6F3EC; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .hb-stages li.is-ai .hb-stages__i { background:#FFFFFF; color:#4A4F5C; border:1.5px dashed #8890A0; }
+  .hb-stages__b { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:14.5px; padding-top:4px; }
+  .hb-stages__b strong { color:#161A22; }
+  .hb-stages__t { flex-basis:100%; color:#4A4F5C; line-height:1.5; font-size:14px; }
+  .hb-ai { font-family:'SF Mono','Roboto Mono',monospace; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#4A4F5C; border:1px dashed #8890A0; border-radius:999px; padding:2px 8px; }
+  .hb-note { margin:0; padding:14px 16px; background:#F1EDE4; border-left:3px solid #161A22; font-size:14.5px; line-height:1.6; color:#3A3F4B; max-width:720px; }
+
+  .hb-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; counter-reset:k; }
+  .hb-steps li { counter-increment:k; display:flex; flex-direction:column; gap:6px; padding:16px; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:6px; font-size:14px; line-height:1.55; color:#4A4F5C; }
+  .hb-steps li::before { content:counter(k, decimal-leading-zero); font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; color:#B23B2E; }
+  .hb-steps--plain li::before { content:none; }
+  .hb-steps strong { color:#161A22; font-size:15px; }
+
+  .hb-classes { margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:0 28px; }
+  .hb-class { display:grid; grid-template-columns:12px minmax(0,1fr); gap:2px 12px; padding:12px 0; border-top:1px dotted #C9C2B2; }
+  .hb-class::before { content:""; grid-row:1 / 3; width:10px; height:10px; margin-top:5px; border-radius:2px; background:#161A22; }
+  .hb-class--official_unverified::before { background:#4A4F5C; }
+  .hb-class--secondary_reporting::before { background:#8A8274; }
+  .hb-class--research_finding::before { background:#7A5C3E; }
+  .hb-class--ai_generated_interpretation::before { background:transparent; border:1.5px dashed #4A4F5C; box-sizing:border-box; }
+  .hb-class--unverified_submission::before { background:transparent; border:1.5px solid #8890A0; box-sizing:border-box; }
+  .hb-class dt { font-weight:700; font-size:14.5px; color:#161A22; }
+  .hb-class dd { margin:0; font-size:14px; color:#4A4F5C; line-height:1.5; }
+
+  .hb-items { list-style:none; margin:0; padding:0; display:grid; gap:0; max-width:720px; }
+  .hb-items li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px dotted #C9C2B2; font-size:14.5px; color:#161A22; }
+  .hb-items--tight li { padding:8px 0; font-size:14px; }
+
+  .hb-arms { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+  .hb-arm { padding:18px 18px 16px; background:#FFFFFF; border:1px solid #DCD6C8; border-top:3px solid var(--c); border-radius:4px; }
+  .hb-arm__h { margin:0 0 10px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-family:'Sora',sans-serif; font-size:17px; font-weight:700; }
+  .hb-arm__h a { text-decoration:none !important; font-weight:700; }
+  .hb-arm__g + .hb-arm__g { margin-top:12px; }
+  .hb-arm__gh { margin:0 0 2px; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .hb-arm__gh a { font-weight:700; }
+  .hb-obs { list-style:none; margin:0; padding:0; }
+  .hb-obs li { display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px dotted #C9C2B2; font-size:14px; }
+  .hb-obs span { color:#4A4F5C; font-size:13px; line-height:1.45; }
+  .hb-arm__note { margin:10px 0 0; font-size:12.5px; color:#4A4F5C; }
+
+  .hb-use { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:12px; }
+  .hb-use li { padding:14px 16px; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:6px; }
+  .hb-use__h { margin:0 0 6px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:15px; font-weight:700; }
+  .hb-use__t { margin:0; font-size:13.5px; line-height:1.5; color:#4A4F5C; }
+
+  .hb-s--fw::before { content:""; position:absolute; left:-28px; top:34px; bottom:36px; width:8px; background:repeating-linear-gradient(135deg, rgba(178,59,46,.55) 0 2px, transparent 2px 6px); border-left:1px solid rgba(178,59,46,.6); border-right:1px solid rgba(178,59,46,.6); }
+  .hb-wall { margin:16px 0 12px; padding:14px 16px; background:#FFF8F5; border:1px solid rgba(178,59,46,.45); border-radius:4px; font-size:14.5px; line-height:1.6; color:#3A3F4B; max-width:720px; }
+  .hb-wall strong { color:#B23B2E; }
+
+  .hb-paths { padding-top:40px; }
+  .hb-paths__grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:14px; }
+  .hb-paths__grid > li { padding:16px 18px; background:#161A22; color:#F6F3EC; border-radius:6px; }
+  .hb-paths__who { margin:0 0 10px; font-family:'Sora',sans-serif; font-weight:700; font-size:15.5px; color:#F6F3EC; }
+  .hb-paths__grid ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+  .hb-paths__grid ul li { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .hb-paths__grid a { color:#F6F3EC; font-size:14px; font-weight:600; text-decoration:underline; text-decoration-color:#E8785A; text-underline-offset:3px; }
+  .hb-paths__grid a:hover { color:#E8785A; }
+  .hb-paths__grid .arch-st--build { color:#F0C98F; background:rgba(176,122,53,.18); border-color:#B07A35; }
+  .hb-paths__grid .arch-st--build i { border-color:#E0A85A; background:linear-gradient(90deg,#E0A85A 50%,transparent 50%); }
+  .hb a:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+
+  @media (max-width:960px) {
+    .hb__grid { grid-template-columns:1fr; gap:24px; }
+    .hb__toc { position:static; }
+    .hb__toc ol { columns:2; column-gap:20px; }
+    .hb-arms { grid-template-columns:1fr; }
+    .hb-s--fw::before { left:-12px; }
+  }
+  @media (max-width:640px) {
+    .hb { padding:56px 16px 64px; }
+    .hb__toc ol { columns:1; }
+    .hb-s--fw::before { display:none; }
+    .hb-items li { align-items:flex-start; }
+  }
+</style>

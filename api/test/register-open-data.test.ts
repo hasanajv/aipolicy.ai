@@ -14,6 +14,7 @@ import { fromResource, legacyDate, socrataRowsUrl, SOCRATA_ROW_LIMIT } from '../
 import { SPEC_FIELDS } from '../src/algorithms/constants.js';
 import { validateEntry, type Problem } from '../src/algorithms/merge.js';
 import type { AdapterContext } from '../src/algorithms/adapters/types.js';
+import { scrubContactText, CONTACT_REMOVED } from '../src/core/contact-scrub.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FIX = path.join(here, 'fixtures', 'register-open-data');
@@ -48,6 +49,11 @@ const ctxFor = (c: (typeof CASES)[number], now: Date, patch?: (url: string, data
   };
 };
 const COMPARED = SPEC_FIELDS.filter((f) => f !== 'retrieved_at');
+// Compared as the refresh compares a stored row with a new one (algorithms/refresh.ts `shown`): since 1 Dec 2026 every
+// e-mail address and telephone number is removed at import ("[contact removed]", core/contact-scrub.ts). The 2026-11
+// baseline was stored under the earlier rule (personal addresses only, "[personal address removed]"); that one-time
+// scrub is not a change of the entry.
+const shown = (v: unknown) => (typeof v === 'string' ? scrubContactText(v).replace(/\[personal address removed\]/g, CONTACT_REMOVED) : v ?? null);
 
 describe('Register: the Socrata inventories read the SODA file (/resource/<id>.csv) after the export address was retired', () => {
   for (const c of CASES) {
@@ -67,7 +73,7 @@ describe('Register: the Socrata inventories read the SODA file (/resource/<id>.c
       for (const r of rows as Record<string, any>[]) {
         const b = byId.get(String(r.source_record_id));
         if (!b) { diffs.push(`${r.source_record_id}: not in the baseline`); continue; }
-        for (const f of COMPARED) if ((r[f] ?? null) !== (b[f] ?? null)) diffs.push(`${r.source_record_id}.${f}: ${JSON.stringify(r[f] ?? null)?.slice(0, 100)} ≠ baseline ${JSON.stringify(b[f] ?? null)?.slice(0, 100)}`);
+        for (const f of COMPARED) if (shown(r[f]) !== shown(b[f])) diffs.push(`${r.source_record_id}.${f}: ${JSON.stringify(r[f] ?? null)?.slice(0, 100)} ≠ baseline ${JSON.stringify(b[f] ?? null)?.slice(0, 100)}`);
       }
       expect(diffs).toEqual([]);
       expect(res.raw.map((f) => f.name)).toEqual(['view_metadata.json', `${c.id}_resource.csv`]);

@@ -4,7 +4,7 @@
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { computeOutput, configFor } from './compute.js';
-import { CONFIG_LIMITS, DEFAULT_CONFIG, ENGINE_VERSION, OUTPUTS, QUERY_VERSIONS, SWITCHES, TIME_RELATIVE, type AnalysisConfig, type OutputId, type SwitchId } from './definitions.js';
+import { CONFIG_LIMITS, DEFAULT_CONFIG, ENGINE_VERSION, FEATURES, OUTPUTS, QUERY_VERSIONS, SWITCHES, TIME_RELATIVE, type AnalysisConfig, type FeatureId, type OutputId, type SwitchId } from './definitions.js';
 import { inputCounts, loadInputs, OUTPUT_INPUTS, type Inputs } from './inputs.js';
 import { METHODOLOGY_PARTS, methodologyPart, partHash, type MethodologyPart } from './methodology.js';
 
@@ -65,6 +65,22 @@ export async function rankingPublished(db: Db) {
   return (await methodologyStatus(db)).find((x) => x.part === 'benchmark')?.status === 'approved';
 }
 
+// ------------------------------------------------------------------ public features (owner's on/off switches)
+/** Which public analysis features are ON (settings 'analysis.features'; a feature never set keeps its default). */
+export async function getFeatures(db: Db): Promise<Record<FeatureId, boolean>> {
+  const v = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'analysis.features'`)).rows[0]?.value ?? {};
+  return Object.fromEntries(Object.entries(FEATURES).map(([k, f]) => [k, typeof v[k] === 'boolean' ? v[k] : f.default])) as Record<FeatureId, boolean>;
+}
+/** The owner (a Super Administrator; the route checks the role) switches a public feature on or off. */
+export async function setFeature(db: Db, id: string, on: boolean, by: string) {
+  if (!(id in FEATURES)) throw new AnalysisError('invalid', `unknown feature ${id}`);
+  if (typeof on !== 'boolean') throw new AnalysisError('invalid', 'on must be true or false');
+  const cur = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'analysis.features'`)).rows[0]?.value ?? {};
+  await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ('analysis.features', $1::jsonb, $2, now())
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`, [JSON.stringify({ ...cur, [id]: on }), by]);
+  return getFeatures(db);
+}
+
 // ------------------------------------------------------------------ hashing
 /** Canonical JSON: object keys sorted, so the same content always gives the same bytes. */
 export function canonical(v: unknown): string {
@@ -123,10 +139,11 @@ export async function refreshAnalysis(db: Db, o: { by: string; mode?: 'B' | 'man
 
 export interface Computation { id: number; output: OutputId; query_version: string; reference_month: string; input_hash: string; config: unknown; result: any; coverage: any; input_counts: any; computed_by: string; computed_at: string | null; last_checked_at: string | null; duration_ms: number | null }
 const shape = (r: any): Computation => ({ ...r, id: Number(r.id), computed_at: iso(r.computed_at), last_checked_at: iso(r.last_checked_at) });
-/** The latest computation of an output (the one the latest refresh found or made). */
+/** The latest computation of an output (the one the latest refresh found or made) under the CURRENT query version: a
+ *  result computed by older rules is never served (the first request after a rule change recomputes it). */
 export async function latestOutput(db: Db, id: OutputId, withResult = true): Promise<Computation | null> {
   const r = (await db.query<any>(`SELECT id, output, query_version, reference_month, input_hash, config, ${withResult ? 'result' : 'NULL AS result'}, coverage, input_counts, computed_by, computed_at, last_checked_at, duration_ms
-    FROM an_computations WHERE output = $1 ORDER BY last_checked_at DESC, id DESC LIMIT 1`, [id])).rows[0];
+    FROM an_computations WHERE output = $1 AND query_version = $2 ORDER BY last_checked_at DESC, id DESC LIMIT 1`, [id, QUERY_VERSIONS[id]])).rows[0];
   return r ? shape(r) : null;
 }
 /** The latest computation; on a database where the engine never ran, computes it once (bootstrap) and stores it. */

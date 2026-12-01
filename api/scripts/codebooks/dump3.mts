@@ -1,0 +1,15 @@
+import { writeFileSync } from 'node:fs';
+const A='/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/src/';
+const { openPglite, wrapPglite } = await import(A+'db-pglite.ts');
+const { migrate } = await import(A+'migrate.ts');
+const db = wrapPglite(await openPglite());
+await migrate(db);
+const trig = (await db.query(`SELECT c.relname AS t, tg.tgname AS name, p.proname AS fn FROM pg_trigger tg JOIN pg_class c ON c.oid = tg.tgrelid JOIN pg_proc p ON p.oid = tg.tgfoid WHERE NOT tg.tgisinternal ORDER BY 1,2`)).rows;
+const views = (await db.query(`SELECT viewname, definition FROM pg_views WHERE schemaname='public' AND viewname IN ('obsv_ls_thresholds','obsv_ls_export_controls','gov_public_observations','ke_records','intel_public_developments')`)).rows;
+const fns = (await db.query(`SELECT p.proname, pg_get_functiondef(p.oid) AS def FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.prokind='f'`)).rows;
+const lpm = (await db.query(`SELECT * FROM lpm_provisions ORDER BY 1 LIMIT 3`).catch((e:any)=>({rows:[String(e)]}))).rows;
+const tgt = (await db.query(`SELECT * FROM aip_targets`).catch((e:any)=>({rows:[String(e)]}))).rows;
+const gi = (await db.query(`SELECT count(*) FROM gov_indicators`).catch((e:any)=>({rows:[String(e)]}))).rows;
+writeFileSync(process.argv[2]+'/schema2.json', JSON.stringify({trig, views, fns, lpm, tgt, gi}, null, 1));
+console.log(trig.length, views.length, fns.length, JSON.stringify(gi), JSON.stringify(lpm).slice(0,300));
+process.exit(0);

@@ -1,0 +1,937 @@
+{
+  "name": "observatory-ai-geopolitics",
+  "title": "AI Geopolitics & Strategic Intelligence Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-ai-geopolitics.md",
+  "stage": "active",
+  "tagline": "DRAFT — How states compete and cooperate on AI: the thresholds their laws set and their export controls and chip policy.",
+  "catalogue_id": "ai-geopolitics-observatory",
+  "datasets": [
+    "research-publications",
+    "strategic-measures"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Geopolitics & Strategic Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-geopolitics/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "thresholds",
+      "label": "Compute & capability thresholds in law",
+      "description": "DRAFT — Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the Global AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument's record.",
+      "dataset": "law-and-standards",
+      "table": "obsv_ls_thresholds",
+      "view": "table",
+      "scopeText": "Threshold values of the AI Law Provision Matrix (provision \"threshold for the most capable models\"), attached to Law & Standards records; shown publicly once a person published the value and its record.",
+      "title": "o.title",
+      "date": "coalesce(t.event_date, t.effective_date)",
+      "columns": [
+        "threshold",
+        "jurisdiction",
+        "unit",
+        "article",
+        "status"
+      ],
+      "filters": [
+        {
+          "field": "jurisdiction",
+          "kind": "enum"
+        },
+        {
+          "field": "unit",
+          "kind": "enum"
+        },
+        {
+          "field": "status",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.value_text",
+        "t.article",
+        "t.instrument_title",
+        "t.quote"
+      ],
+      "sorts": {
+        "jurisdiction": {
+          "label": "Jurisdiction (A–Z)",
+          "sql": "t.jurisdiction",
+          "dir": "asc"
+        },
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "coalesce(t.event_date, t.effective_date)",
+          "dir": "desc"
+        }
+      },
+      "defaultSort": "jurisdiction",
+      "notes": [
+        "DRAFT — A view of the Global AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
+        "DRAFT — Values and articles as the instrument or its authority writes them; a revoked or rescinded threshold stays with the source that says so. Thresholds in different units are not comparable."
+      ],
+      "fromView": true,
+      "evidenceSql": "CASE WHEN o.state = 'published' THEN 'verified' ELSE 'official_unverified' END",
+      "inclusion": [
+        "DRAFT — A number written in a law, regulation, executive order or official guidance that triggers obligations or a legal presumption, quoted from the instrument or its issuing authority.",
+        "DRAFT — Its status (in force, applies from, guidance, revoked, rescinded) only with the words of a source that states it."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "onBreak": "A source that cannot be read, or whose quoted words changed, is noted in the collection run and the admin's source health; nothing is created from it. The page states when the sources were last checked.",
+        "maintainer": "The Law & Standards reviewers: thresholds in Law & Standards → Provision Matrix → Threshold values; export controls in Law & Standards → Verification queue (new record candidates).",
+        "sources": [
+          "int-obs-geopolitics-official-pages"
+        ],
+        "load": {
+          "items": "0–2 a month (new laws, amendments, status changes)",
+          "minutes": 20
+        }
+      },
+      "fields": [
+        {
+          "name": "threshold",
+          "title": "Threshold (as written)",
+          "kind": "text",
+          "sql": "t.value_text",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "jurisdiction",
+          "title": "Jurisdiction",
+          "kind": "enum",
+          "sql": "t.jurisdiction",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "EU",
+              "label": "European Union",
+              "definition": null
+            },
+            {
+              "code": "US",
+              "label": "United States",
+              "definition": null
+            },
+            {
+              "code": "CN",
+              "label": "China",
+              "definition": null
+            },
+            {
+              "code": "GB",
+              "label": "United Kingdom",
+              "definition": null
+            },
+            {
+              "code": "JP",
+              "label": "Japan",
+              "definition": null
+            },
+            {
+              "code": "KR",
+              "label": "South Korea",
+              "definition": null
+            },
+            {
+              "code": "NL",
+              "label": "Netherlands",
+              "definition": null
+            },
+            {
+              "code": "DE",
+              "label": "Germany",
+              "definition": null
+            },
+            {
+              "code": "FR",
+              "label": "France",
+              "definition": null
+            },
+            {
+              "code": "CA",
+              "label": "Canada",
+              "definition": null
+            },
+            {
+              "code": "BR",
+              "label": "Brazil",
+              "definition": null
+            },
+            {
+              "code": "IN",
+              "label": "India",
+              "definition": null
+            },
+            {
+              "code": "TW",
+              "label": "Taiwan",
+              "definition": null
+            },
+            {
+              "code": "SG",
+              "label": "Singapore",
+              "definition": null
+            },
+            {
+              "code": "AE",
+              "label": "United Arab Emirates",
+              "definition": null
+            },
+            {
+              "code": "SA",
+              "label": "Saudi Arabia",
+              "definition": null
+            },
+            {
+              "code": "AU",
+              "label": "Australia",
+              "definition": null
+            },
+            {
+              "code": "IT",
+              "label": "Italy",
+              "definition": null
+            },
+            {
+              "code": "ES",
+              "label": "Spain",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "unit",
+          "title": "Unit",
+          "kind": "enum",
+          "sql": "t.unit",
+          "note": null,
+          "codebook": "`strategic-measures`.`threshold_unit`",
+          "values": [
+            {
+              "code": "training_operations",
+              "label": "Operations used for training (FLOP)",
+              "definition": "Integer or floating-point operations used to train a model."
+            },
+            {
+              "code": "operations_per_second",
+              "label": "Computing capacity (operations per second)",
+              "definition": "Theoretical maximum operations per second of a computing cluster."
+            },
+            {
+              "code": "business_users",
+              "label": "Registered business users",
+              "definition": null
+            },
+            {
+              "code": "revenue",
+              "label": "Revenue",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "power",
+          "title": "Power of ten",
+          "kind": "number",
+          "sql": "t.value_log10",
+          "note": "The value as a power of ten (10^25 → 25), so that thresholds can be placed on one scale.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "article",
+          "title": "Article",
+          "kind": "text",
+          "sql": "t.article",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "instrument",
+          "title": "Instrument",
+          "kind": "text",
+          "sql": "t.instrument_title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "triggers",
+          "title": "What it triggers",
+          "kind": "text",
+          "sql": "t.triggers",
+          "note": "Our short description; the instrument's own words are quoted.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "status",
+          "title": "Status",
+          "kind": "enum",
+          "sql": "t.status",
+          "note": null,
+          "codebook": "`strategic-measures`.`status`",
+          "values": [
+            {
+              "code": "in_force",
+              "label": "In force",
+              "definition": null
+            },
+            {
+              "code": "applies_from",
+              "label": "Applies from the stated date",
+              "definition": null
+            },
+            {
+              "code": "adopted",
+              "label": "Adopted",
+              "definition": null
+            },
+            {
+              "code": "announced",
+              "label": "Announced",
+              "definition": null
+            },
+            {
+              "code": "guidance",
+              "label": "Guidance (not binding)",
+              "definition": null
+            },
+            {
+              "code": "revoked",
+              "label": "Revoked",
+              "definition": null
+            },
+            {
+              "code": "rescinded",
+              "label": "Rescinded",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "status_quote",
+          "title": "Words stating the status",
+          "kind": "text",
+          "sql": "t.status_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "status_url",
+          "title": "Source of the status",
+          "kind": "url",
+          "sql": "t.status_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "standing",
+          "title": "Standing",
+          "kind": "enum",
+          "sql": "CASE WHEN t.status IN ('revoked','rescinded') THEN 'withdrawn' WHEN t.status = 'guidance' THEN 'guidance' WHEN t.status IS NULL THEN NULL ELSE 'applies' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "applies",
+              "label": "In force or applying",
+              "definition": "In force, adopted, or applying from a stated date."
+            },
+            {
+              "code": "guidance",
+              "label": "Guidance (not binding)",
+              "definition": null
+            },
+            {
+              "code": "withdrawn",
+              "label": "Revoked or rescinded",
+              "definition": "A source states that it was revoked or rescinded."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "t.event_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "effective",
+          "title": "Applies from",
+          "kind": "date",
+          "sql": "t.effective_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the instrument's words",
+          "kind": "text",
+          "sql": "t.quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "ls_url",
+          "title": "Record in the Law & Standards Database",
+          "kind": "url",
+          "sql": "CASE WHEN t.record_id IS NOT NULL AND EXISTS (SELECT 1 FROM intel_records x WHERE x.id = t.record_id AND x.state = 'published' AND x.deleted_at IS NULL) THEN '/intelligence-hub/record/?id=' || t.record_id::text END",
+          "note": "Where this threshold is kept and reviewed; the observatory stores nothing of its own.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "export_controls",
+      "label": "Export controls & chip policy",
+      "description": "DRAFT — Export-control rules and entity listings affecting AI chips and chip-making equipment, and chip subsidies and industrial-policy acts. A view of the Global AI Law & Standards Database (record types \"export-control rule or listing\" and \"chip subsidy or industrial-policy act\"): each row links to its record.",
+      "dataset": "law-and-standards",
+      "table": "obsv_ls_export_controls",
+      "view": "table",
+      "scopeText": "Law & Standards records of the subtypes export_control and chip_policy (and their candidates in the Law & Standards intake); shown publicly once a person published the record.",
+      "title": "o.title",
+      "date": "t.event_date",
+      "columns": [
+        "measure",
+        "jurisdiction",
+        "type",
+        "date",
+        "status"
+      ],
+      "filters": [
+        {
+          "field": "jurisdiction",
+          "kind": "enum"
+        },
+        {
+          "field": "type",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.instrument_title",
+        "t.quote",
+        "t.gazette_ref"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Date (newest first)",
+          "sql": "t.event_date",
+          "dir": "desc"
+        },
+        "jurisdiction": {
+          "label": "Jurisdiction (A–Z)",
+          "sql": "t.country",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — A view of the Global AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
+        "DRAFT — A list of measures, not an assessment of their effect."
+      ],
+      "feed": {
+        "kind": "framework_or_policy",
+        "label": "Export control or chip policy",
+        "quote": "t.quote"
+      },
+      "fromView": true,
+      "evidenceSql": "CASE WHEN o.state = 'published' THEN 'verified' ELSE 'official_unverified' END",
+      "inclusion": [
+        "DRAFT — US: a BIS final or interim final rule whose title or abstract names advanced computing, AI, semiconductors, integrated circuits, supercomputers, data centres or model weights; entity listings only when their own abstract does.",
+        "DRAFT — Excluded by rule: procedural notices (public briefings, access procedures, documents that only extend a comment period or correct a rule, meeting notices) and unrelated controls (missile, nuclear).",
+        "DRAFT — Other jurisdictions: a national export-control measure on AI chips or chip-making equipment, or a chip subsidy or industrial-policy act, from the government's own site."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "onBreak": "A source that cannot be read, or whose quoted words changed, is noted in the collection run and the admin's source health; nothing is created from it. The page states when the sources were last checked.",
+        "maintainer": "The Law & Standards reviewers: thresholds in Law & Standards → Provision Matrix → Threshold values; export controls in Law & Standards → Verification queue (new record candidates).",
+        "sources": [
+          "us-federal-register-bis",
+          "int-obs-geopolitics-official-pages"
+        ],
+        "load": {
+          "items": "1–4 a month (mostly US rules)",
+          "minutes": 30
+        }
+      },
+      "fields": [
+        {
+          "name": "measure",
+          "title": "Measure",
+          "kind": "text",
+          "sql": "t.instrument_title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "source_url"
+        },
+        {
+          "name": "jurisdiction",
+          "title": "Jurisdiction",
+          "kind": "enum",
+          "sql": "t.country",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "EU",
+              "label": "European Union",
+              "definition": null
+            },
+            {
+              "code": "US",
+              "label": "United States",
+              "definition": null
+            },
+            {
+              "code": "CN",
+              "label": "China",
+              "definition": null
+            },
+            {
+              "code": "GB",
+              "label": "United Kingdom",
+              "definition": null
+            },
+            {
+              "code": "JP",
+              "label": "Japan",
+              "definition": null
+            },
+            {
+              "code": "KR",
+              "label": "South Korea",
+              "definition": null
+            },
+            {
+              "code": "NL",
+              "label": "Netherlands",
+              "definition": null
+            },
+            {
+              "code": "DE",
+              "label": "Germany",
+              "definition": null
+            },
+            {
+              "code": "FR",
+              "label": "France",
+              "definition": null
+            },
+            {
+              "code": "CA",
+              "label": "Canada",
+              "definition": null
+            },
+            {
+              "code": "BR",
+              "label": "Brazil",
+              "definition": null
+            },
+            {
+              "code": "IN",
+              "label": "India",
+              "definition": null
+            },
+            {
+              "code": "TW",
+              "label": "Taiwan",
+              "definition": null
+            },
+            {
+              "code": "SG",
+              "label": "Singapore",
+              "definition": null
+            },
+            {
+              "code": "AE",
+              "label": "United Arab Emirates",
+              "definition": null
+            },
+            {
+              "code": "SA",
+              "label": "Saudi Arabia",
+              "definition": null
+            },
+            {
+              "code": "AU",
+              "label": "Australia",
+              "definition": null
+            },
+            {
+              "code": "IT",
+              "label": "Italy",
+              "definition": null
+            },
+            {
+              "code": "ES",
+              "label": "Spain",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "type",
+          "title": "Type",
+          "kind": "enum",
+          "sql": "coalesce(t.measure_type, CASE t.subtype WHEN 'chip_policy' THEN 'subsidy_industrial' ELSE 'export_rule' END)",
+          "note": null,
+          "codebook": "`strategic-measures`.`measure_type`",
+          "values": [
+            {
+              "code": "compute_threshold",
+              "label": "Compute threshold",
+              "definition": null
+            },
+            {
+              "code": "other_threshold",
+              "label": "Other threshold (users, revenue …)",
+              "definition": null
+            },
+            {
+              "code": "export_rule",
+              "label": "Export-control rule",
+              "definition": null
+            },
+            {
+              "code": "entity_listing",
+              "label": "Entity listing",
+              "definition": null
+            },
+            {
+              "code": "licence_policy",
+              "label": "Licensing policy",
+              "definition": null
+            },
+            {
+              "code": "equipment_control",
+              "label": "Control on chip-making equipment",
+              "definition": null
+            },
+            {
+              "code": "subsidy_industrial",
+              "label": "Chip subsidy or industrial policy",
+              "definition": null
+            },
+            {
+              "code": "public_investment",
+              "label": "Public investment",
+              "definition": null
+            },
+            {
+              "code": "public_private_mobilisation",
+              "label": "Investment to mobilise (public and private)",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Date",
+          "kind": "date",
+          "sql": "t.event_date",
+          "note": "Publication or announcement date.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "effective",
+          "title": "Takes effect",
+          "kind": "date",
+          "sql": "t.effective_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "status",
+          "title": "Status (Law & Standards)",
+          "kind": "text",
+          "sql": "t.status",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "fr",
+          "title": "Official reference",
+          "kind": "text",
+          "sql": "t.gazette_ref",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "In the source's words",
+          "kind": "text",
+          "sql": "t.quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "Evidence status",
+          "kind": "enum",
+          "sql": "'official_record'",
+          "note": null,
+          "codebook": "`strategic-measures`.`evidence_status`",
+          "values": [
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "The body's own legal text, gazette or official page."
+            },
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the government",
+              "definition": "The government says so itself; amounts and plans as announced, not audited."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": null
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "ls_url",
+          "title": "Record in the Law & Standards Database",
+          "kind": "url",
+          "sql": "CASE WHEN t.record_id IS NOT NULL AND EXISTS (SELECT 1 FROM intel_records x WHERE x.id = t.record_id AND x.state = 'published' AND x.deleted_at IS NULL) THEN '/intelligence-hub/record/?id=' || t.record_id::text END",
+          "note": "Where this measure is kept and reviewed; the observatory stores nothing of its own.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "threshold_scale",
+      "label": "Where legal thresholds sit: one scale per unit",
+      "kind": "scale",
+      "tracker": "thresholds",
+      "group": "unit",
+      "value": "power",
+      "series": "standing",
+      "note": "DRAFT — The European Union and the United States only, so far. California (SB 53), New York (RAISE Act) and South Korea (AI Basic Act) are to be added by a person: their official texts block automated reading.",
+      "rule": "DRAFT — Each threshold is one mark at its value on a scale of powers of ten, on the row of its unit (training compute and computing capacity are not comparable and never share a row), coloured by whether it applies, is guidance, or was revoked or rescinded, as its source states. Not a ranking of jurisdictions."
+    },
+    {
+      "id": "thresholds_status",
+      "label": "Thresholds by jurisdiction and status",
+      "kind": "matrix",
+      "tracker": "thresholds",
+      "group": "jurisdiction",
+      "column": "status",
+      "rule": "DRAFT — Number of thresholds in the tracker for each jurisdiction (rows, A–Z) and status (columns). A count of what the tracker holds."
+    },
+    {
+      "id": "export_timeline",
+      "label": "Export-control and chip measures over time, by jurisdiction",
+      "kind": "dots",
+      "tracker": "export_controls",
+      "group": "jurisdiction",
+      "series": "type",
+      "months": 51,
+      "rule": "DRAFT — Each measure is one dot at its publication or announcement date, on the row of its jurisdiction, coloured by its type. US rules from the Federal Register by written rule; other jurisdictions from their official pages."
+    },
+    {
+      "id": "export_by_type",
+      "label": "Export-control and chip measures by type and jurisdiction",
+      "kind": "bars",
+      "tracker": "export_controls",
+      "group": "type",
+      "series": "jurisdiction",
+      "top": 8,
+      "rule": "DRAFT — Number of measures in the tracker per type, split by jurisdiction. A count of what the sources hold, not of every measure in force."
+    },
+    {
+      "id": "export_last_12",
+      "label": "Export-control and chip measures of the last 12 months, by type",
+      "kind": "stacked",
+      "tracker": "export_controls",
+      "series": "type",
+      "months": 12,
+      "rule": "DRAFT — Number of measures per month of their publication or announcement date over the last 12 months, by type. A count of what the official sources hold, not of every measure."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "thresholds",
+      "label": "Legal compute thresholds",
+      "tracker": "thresholds",
+      "kind": "count",
+      "basis": "DRAFT — Thresholds quoted from the instrument or its issuing authority, with their article."
+    },
+    {
+      "id": "thresholds_live",
+      "label": "In force or applying",
+      "tracker": "thresholds",
+      "kind": "share",
+      "tile": false,
+      "where": "t.status IN ('in_force','applies_from')",
+      "basis": "DRAFT — Thresholds whose status a source states as in force or applying from a date (not revoked, rescinded or guidance)."
+    },
+    {
+      "id": "measures",
+      "label": "Export-control & chip measures",
+      "tracker": "export_controls",
+      "kind": "count",
+      "basis": "DRAFT — US rules from the Federal Register by written rule, and measures of other jurisdictions from their official pages."
+    },
+    {
+      "id": "jurisdictions",
+      "label": "Jurisdictions with export-control or chip measures, over all dates",
+      "tracker": "export_controls",
+      "kind": "distinct",
+      "field": "jurisdiction",
+      "tile": false,
+      "basis": "DRAFT — Distinct jurisdictions among all the measures in the tracker, whatever their date (official sources the platform can read; see Sources & method)."
+    },
+    {
+      "id": "measures_12m",
+      "label": "Measures of the last 12 months",
+      "tracker": "export_controls",
+      "kind": "count",
+      "tile": false,
+      "where": "t.event_date >= to_char(now() - interval '12 months', 'YYYY-MM-DD')",
+      "basis": "DRAFT — Export-control and chip measures dated in the last 12 months."
+    }
+  ],
+  "questions": [
+    {
+      "id": "thresholds",
+      "question": "DRAFT — Where do legal compute thresholds sit relative to each other, and which still apply?",
+      "charts": [
+        "thresholds_status"
+      ],
+      "headlines": [
+        "thresholds_live"
+      ],
+      "method": "DRAFT — The scale that opens the page places each threshold at its value on a power-of-ten scale, one row per unit; status as its source states it. Units are never mixed."
+    },
+    {
+      "id": "export_controls",
+      "question": "DRAFT — Which jurisdictions added export controls or chip measures, and when?",
+      "charts": [
+        "export_timeline"
+      ],
+      "headlines": [
+        "jurisdictions"
+      ],
+      "method": "DRAFT — Every measure dated as its official source dates it; US rules by the written Federal Register rule, other jurisdictions from their official pages."
+    },
+    {
+      "id": "last_12",
+      "question": "DRAFT — Which export-control and chip measures were added in the last 12 months, and of what kind?",
+      "charts": [
+        "export_last_12"
+      ],
+      "headlines": [
+        "measures_12m"
+      ],
+      "method": "DRAFT — Measures dated in the last 12 months by their official source, counted per month and type; US rules by the written Federal Register rule."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "law-and-standards",
+      "label": "National AI strategies and action plans (Global AI Law & Standards Database)",
+      "href": "/intelligence-hub/policies/",
+      "where": "x.kind = 'policy' AND x.subtype IN ('national_ai_strategy','action_plan')"
+    },
+    {
+      "dataset": "law-and-standards",
+      "label": "International agreements and declarations (Global AI Law & Standards Database)",
+      "href": "/intelligence-hub/international/",
+      "where": "x.kind = 'agreement'"
+    },
+    {
+      "dataset": "law-and-standards",
+      "label": "Global AI Law & Standards Database",
+      "href": "/intelligence-hub/law-and-standards/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "strategy_or_investment",
+    "framework_or_policy"
+  ]
+}

@@ -11,6 +11,7 @@ import { fakeAi } from '../src/ai/llm.js';
 import { weeklyTick } from '../src/weekly/run.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
 import { createRecord, type Actor } from '../src/modules/observatory/store.js';
+import { withJobStamp } from '../src/modules/jobs/context.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 const noAi = fakeAi((task) => { throw new Error(`no AI call expected (${task})`); });
@@ -38,7 +39,9 @@ async function seed(ctx: Ctx) {
 /** A finished run that brought in one enforcement item, waiting for the owner. */
 async function runWithItem(ctx: Ctx, ownerId: string) {
   const run = (await ctx.db.query<{ id: number }>(`INSERT INTO mu_runs (status, requested_by, requested_by_id, requested_at, started_at, ai_paused) VALUES ('running','Test Owner',$1, now() - interval '1 minute', now(), true) RETURNING id::int AS id`, [ownerId])).rows[0]!.id;
-  await createRecord(ctx.db, ENFORCEMENT, { key: 'test:auto-item', fields: { title: 'Enforcement item of the run (auto, sample)', country: 'FR' }, sources: [] }, SYSTEM);
+  // the run's collector job created it: the item carries the run stamp (migration 358), which is what the approval finds it by
+  await withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: run } }, () =>
+    createRecord(ctx.db, ENFORCEMENT, { key: 'test:auto-item', fields: { title: 'Enforcement item of the run (auto, sample)', country: 'FR' }, sources: [] }, SYSTEM));
   await ctx.db.query(`UPDATE mu_runs SET status = 'completed', finished_at = now() WHERE id = $1`, [run]);
   return run;
 }

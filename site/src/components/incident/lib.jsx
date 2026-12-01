@@ -121,8 +121,8 @@ export function countryName(code, name) {
   try { regionNames ??= new Intl.DisplayNames(['en'], { type: 'region' }); return regionNames.of(code) ?? code; } catch { return code; }
 }
 export const langName = (code) => T.languages[String(code ?? '').toLowerCase().slice(0, 2)] ?? String(code ?? '').toUpperCase();
-export const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
-export const pctText = (n, of) => (n > 0 && pct(n, of) === 0 ? '<1' : pct(n, of));
+/** Shares: the platform's one rounding rule (components/dbviz/lib.js; methodology audit C6). */
+export { pct, pctText } from '../dbviz/lib.js';
 /** "2026-11-17T…" → "17 November 2026"; "2026-11" → "November 2026"; "2019" → "2019". */
 export function longDate(v) {
   if (!v) return '';

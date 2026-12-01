@@ -28,9 +28,9 @@ type Cell = { code: string; label: string; n: number | null };
 
 export async function registryStats(db: Db, cfg: Pick<Config, 'registryPublicMin' | 'registryCellMin'>, opts: { preview?: boolean } = {}) {
   const k = cfg.registryCellMin;
-  const rows = (await db.query<Row>(`SELECT r.*, r.submitted_on::text AS submitted_on FROM reports r
-      LEFT JOIN report_coding c ON c.report_id = r.id
-     WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND coalesce(c.verification, '') <> 'not_credible'`)).rows;
+  // The ONE definition of "in the public statistics" is the view registry_public_reports (migration 371; owner decision of
+  // 1 Dec 2026): consented, not declined or merged, coded by a reviewer, and not coded "Not credible".
+  const rows = (await db.query<Row>(`SELECT r.*, r.submitted_on::text AS submitted_on FROM registry_public_reports r`)).rows;
   const asOf = new Date().toISOString().slice(0, 10);
   const base = { threshold: cfg.registryPublicMin, cellMin: k, asOf };
   if (rows.length < cfg.registryPublicMin && !opts.preview) return { live: false as const, ...base };

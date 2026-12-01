@@ -15,6 +15,7 @@ import { addHold } from '../src/modules/publishing/holds.js';
 import { readAiControl, writeAiControl, clearAiControlCache } from '../src/ai/control.js';
 import { clearAiTaskCache } from '../src/ai/tasks.js';
 import { clearBudgetCache } from '../src/ai/budget.js';
+import { withJobStamp } from '../src/modules/jobs/context.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 async function person(ctx: Ctx, role: string, name = `Test ${role}`) {
@@ -146,8 +147,9 @@ describe('AI Agent Management centre', () => {
 describe('Update Approval Centre', () => {
   async function scene(ctx: Ctx, editorId: string) {
     const run = (await ctx.db.query<{ id: number }>(`INSERT INTO mu_runs (status, requested_by, requested_at, started_at, ai_paused) VALUES ('running','Test Owner', now() - interval '1 minute', now(), true) RETURNING id::int AS id`)).rows[0]!.id;
-    const u1 = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ua-u1', fields: { ...FIELDS, title: 'Update item one (sample)' }, sources: SOURCES }, SYSTEM);
-    const u2 = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ua-u2', fields: { ...FIELDS, title: 'Update item two (sample)' }, sources: SOURCES }, SYSTEM);
+    const inRun = <T>(fn: () => Promise<T>) => withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: run } }, fn);   // run stamp (migration 358)
+    const u1 = await inRun(() => createRecord(ctx.db, ENFORCEMENT, { key: 'test:ua-u1', fields: { ...FIELDS, title: 'Update item one (sample)' }, sources: SOURCES }, SYSTEM));
+    const u2 = await inRun(() => createRecord(ctx.db, ENFORCEMENT, { key: 'test:ua-u2', fields: { ...FIELDS, title: 'Update item two (sample)' }, sources: SOURCES }, SYSTEM));
     await ctx.db.query(`UPDATE mu_runs SET status = 'completed', finished_at = now() WHERE id = $1`, [run]);
     const rv = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ua-rv', fields: { ...FIELDS, title: 'Record sent to review (sample)' }, sources: SOURCES }, SYSTEM);
     await submitRecord(ctx.db, ENFORCEMENT, rv.id, { name: 'Test Editor', kind: 'person', staffId: editorId });

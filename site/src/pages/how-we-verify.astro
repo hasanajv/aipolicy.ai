@@ -1,0 +1,140 @@
+---
+// How we verify (design pass, part 2; design/design-pass/method.html): the Assay (architecture concept A), following
+// one real record. Server-rendered and complete at rest: without JavaScript the eight steps read as a numbered list,
+// with the record's own artefact under each. Wording: content/how-we-verify.json (DRAFT). The detailed method of each
+// database is on its own methodology page; the firewall and what we do not claim are on /methodology/ (not repeated).
+// The record that is followed is read from the API when the site is built (its public payload and its entry in the
+// common record layer); without an API address the artefact panels are left out: nothing is typed in, no sample data.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DsRuntime from '../components/ds/DsRuntime.astro';
+import AssayRuntime from '../components/ds/assay/AssayRuntime.astro';
+import { Assay } from '../components/ds/assay/Assay.jsx';
+import { Stepper } from '../components/ds/Stepper.jsx';
+import { Sheet, KeyLabel, Tag } from '../components/ds/Sheet.jsx';
+import { Tick } from '../components/ds/Callout.jsx';
+import { StatusChip } from '../components/ds/StatusChip.jsx';
+import { Brand } from '../components/Brand.jsx';
+import { approvalOf, day, fillIn } from '../components/ds/record/model.js';
+import { methodologyPages } from '../components/ds/method/pages.js';
+import { buildJson } from '../lib/seo/build-data.js';
+import V from '../content/how-we-verify.json';
+import S from '../content/record-sheet.json';
+import W from '../content/dbviz.json';
+import SH from '../content/methodology/_shared.json';
+import '../styles/ds.css';
+import '../styles/ds-method.css';
+
+const F = V.follow;
+const r = await buildJson(`${F.api}${F.id}`);
+const km = r ? await buildJson(`/v1/records/${F.dataset}/${F.id}/meta`) : null;
+const ke = km?.record ?? null, hist = km?.history ?? null;
+const dbName = W.record.datasetNames[F.dataset];
+const src = r?.sources?.[0], quoted = r?.sources?.find((s: any) => s.quote);
+const A = V.artifacts;
+const basis = ke ? S.notes.approval[approvalOf(ke)] ?? S.notes.approval.unknown : null;
+const recordHref = `${F.page}${F.id}`;
+// One artefact per step, from the record itself. A step whose artefact the data does not carry gets none.
+const artifacts: ({ k: string; lines: { t: string; mono?: boolean; quote?: boolean; tag?: boolean; href?: string }[] } | null)[] = r ? [
+  src ? { k: A.source, lines: [{ t: src.url, mono: true, href: src.url }, { t: [src.publisher, src.type_label].filter(Boolean).join(' · ') }] } : null,
+  { k: A.quote, lines: quoted ? [{ t: quoted.quote, quote: true }] : [{ t: A.noQuote }] },
+  r.status_as_of ? { k: A.date, lines: [{ t: r.status_as_of, mono: true }, { t: `${day(r.status_as_of)} · ${r.labels?.procedural_status ?? ''}`.replace(/ · $/, '') }] } : null,
+  ke ? { k: A.class, lines: [{ t: W.evidenceClasses[ke.evidence_class ?? 'not_classified'] ?? ke.evidence_class, tag: true }] } : null,
+  basis ? { k: A.gate, lines: [{ t: `${basis.head}. ${basis.text}` }, ...(r.published_at ? [{ t: fillIn(A.published, { date: day(r.published_at) }), mono: true }] : [])] } : null,
+  { k: A.stored, lines: [{ t: [r.id, hist?.versions != null && fillIn(A.versions, { n: hist.versions })].filter(Boolean).join(' · '), mono: true }] },
+  { k: A.where, lines: [{ t: [dbName, r.country_name, A.search].filter(Boolean).join(' · ') }] },
+  { k: A.use, lines: [{ t: A.useText }, { t: `${V.stepper.open} →`, href: recordHref }] },
+] : [];
+const steps = V.steps.items;
+const classes = Object.entries(W.evidenceClasses).filter(([k]) => k !== 'not_classified');
+const methods = methodologyPages();
+const pad = (i: number) => String(i).padStart(2, '0');
+---
+<BaseLayout title={V.pageTitle} description={V.description} breadcrumbs={[{ name: V.crumb }]}>
+  <DsRuntime />
+  <div class="hv" data-no-justify>
+    <section class="hv-head"><div class="ds-wrap ds-wrap--r">
+      <p class="hv-crumb"><a href="/"><Brand /></a> / {V.crumb}</p>
+      <h1>{V.title}</h1>
+      <p class="hv-lede">{V.lede}</p>
+      <div class="hv-head__btns"><a class="ds-btn" href="#assay">{V.buttons.follow} <span class="ds-btn__arr" aria-hidden="true">↓</span></a><a class="ds-btn ds-btn--line" href="#who">{V.buttons.who}</a></div>
+    </div></section>
+
+    <section class="ds-band hv-assay" id="assay" aria-label={V.stepper.label}><div class="ds-wrap">
+      <div class="hv-bar"><StatusChip /></div>
+      <div class="hv-a">
+        <Assay id="hv-assay" stepper="hv-steps" />
+        <div class="hv-follow">
+          <Stepper id="hv-steps" title={V.stepper.title} label={V.stepper.label} as="h2" steps={steps.map((s) => ({ title: s.title, text: s.text }))} labels={{ prev: V.stepper.prev, next: V.stepper.next, range: V.stepper.range }} />
+          {artifacts.length > 0 && (
+            <div class="hv-arts" data-as-artifacts="#hv-steps" aria-live="polite">
+              {artifacts.map((a, i) => a && (
+                <div class="hv-art" data-i={i + 1}>
+                  <p class="hv-art__k"><span class="hv-art__n">{pad(i + 1)} {steps[i].title} · </span>{V.stepper.artifact} · {a.k}</p>
+                  {a.lines.map((l) => l.quote ? <blockquote class="ds-quote" lang={quoted?.language || undefined}>“<mark>{l.t}</mark>”</blockquote>
+                    : l.tag ? <p><Tag evidence>{l.t}</Tag></p>
+                    : l.href ? <p class={l.mono ? 'ds-mono' : undefined}><a href={l.href} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{l.t}</a></p>
+                    : <p class={l.mono ? 'ds-mono' : undefined}>{l.t}</p>)}
+                </div>))}
+            </div>)}
+        </div>
+      </div>
+      {r && <p class="ds-note hv-note">{fillIn(V.stepper.note, { id: r.id, title: r.title, database: dbName })} <a href={recordHref}>{V.stepper.open} →</a></p>}
+    </div></section>
+
+    <section class="ds-band ds-band--tint" id="steps"><div class="ds-wrap ds-wrap--r">
+      <div class="ds-sec-head"><div><KeyLabel>{V.steps.key}</KeyLabel><h2>{V.steps.title}</h2></div><p class="hv-js">{V.steps.intro}</p></div>
+      <ol class="hv-steps" data-as-cards="#hv-steps">
+        {steps.map((s, i) => (
+          <li><button type="button" data-i={i + 1}>
+            <span class="hv-steps__n" aria-hidden="true">{pad(i + 1)}</span>
+            <b>{s.title}</b>
+            <span class="hv-steps__d">{s.text}</span>
+            <span class="hv-steps__by"><span class="ds-sr">{V.steps.by}: </span>{s.by.map((b) => <Tag>{b}</Tag>)}</span>
+            <span class="hv-steps__fail"><span class="ds-sr">{V.steps.fail}: </span>{s.fail}</span>
+          </button></li>))}
+      </ol>
+    </div></section>
+
+    <section class="ds-band" id="who"><div class="ds-wrap ds-wrap--r">
+      <div class="ds-sec-head"><div><KeyLabel>{V.who.key}</KeyLabel><h2>{V.who.title}</h2></div><p>{V.who.intro}</p></div>
+      <div class="hv-who">
+        {[V.who.first, V.who.monthly].map((c, i) => (<>
+          {i === 1 && <div class="hv-who__gate" aria-hidden="true"><svg viewBox="0 0 120 150" focusable="false"><path d="M10 136h100" stroke="#161A22" stroke-width="2.4"/><path d="M36 136V44" stroke="#161A22" stroke-width="3"/><path d="M36 70h58" stroke="#B23B2E" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="42" r="7" fill="#3E8A91" stroke="#161A22" stroke-width="1.4"/><g fill="#161A22"><circle cx="82" cy="92" r="8"/><path d="M70 122v-10a12 12 0 0 1 24 0v10z"/><path d="M77 121v15M87 121v15" stroke="#161A22" stroke-width="6" stroke-linecap="round"/></g></svg><span class="ds-mono">{V.who.gate}</span></div>}
+          <Sheet as="article" class="hv-who__c">
+            <KeyLabel>{c.key}</KeyLabel><h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <ul>{c.ticks.map((t) => <Tick>{t}</Tick>)}</ul>
+            <p class="hv-who__f">{c.foot}</p>
+          </Sheet>
+        </>))}
+      </div>
+      <Sheet as="article" class="hv-who__c hv-who__bulk">
+        <KeyLabel ink>{V.who.bulk.key}</KeyLabel><h3>{V.who.bulk.title}</h3>
+        <p>{V.who.bulk.text}</p>
+      </Sheet>
+    </div></section>
+
+    <section class="ds-band ds-band--tint"><div class="ds-wrap ds-wrap--r hv-two">
+      <div>
+        <KeyLabel>{V.evidence.key}</KeyLabel><h2>{V.evidence.title}</h2>
+        <p class="hv-two__l">{V.evidence.intro}</p>
+        <ol class="hv-ladder">{classes.map(([, label]) => <li><b>{label}</b></li>)}</ol>
+        {SH.blocks.verificationDimensions.plain.slice(1).map((p) => <p class="hv-two__s">{p}</p>)}
+      </div>
+      <div>
+        <KeyLabel>{V.corrections.key}</KeyLabel><h2>{V.corrections.title}</h2>
+        <p class="hv-two__l">{V.corrections.intro}</p>
+        <ol class="hv-loop">{V.corrections.steps.map(([b, t], i) => <li><span class="ds-num" aria-hidden="true">{i + 1}</span><p><b>{b}</b> {t}</p></li>)}</ol>
+        <p class="hv-two__s"><a href="/corrections/">{V.corrections.link} →</a></p>
+        <div class="hv-nots"><KeyLabel ink>{V.nots.key}</KeyLabel><ul>{V.nots.items.map((t) => <li>{t}</li>)}</ul><p class="hv-two__s"><a href="/methodology/">{V.nots.more} →</a></p></div>
+      </div>
+    </div></section>
+
+    {methods.length > 0 && (
+      <section class="ds-band"><div class="ds-wrap ds-wrap--r">
+        <div class="ds-sec-head"><div><KeyLabel>{V.methods.key}</KeyLabel><h2>{V.methods.title}</h2></div><p>{V.methods.intro}</p></div>
+        <ul class="hv-methods">{methods.map((m) => <li><a href={m.href}>{m.name} <span aria-hidden="true">→</span></a></li>)}</ul>
+      </div></section>)}
+  </div>
+  <AssayRuntime />
+</BaseLayout>

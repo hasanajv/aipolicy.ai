@@ -1,0 +1,718 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
+  "key": "ai-research",
+  "kind": "observatory",
+  "name": "AI Research Intelligence Observatory",
+  "title": "How the AI Research Intelligence Observatory is made, and how every figure is calculated",
+  "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
+  "page": "/observatories/ai-research/",
+  "codebook": {
+    "page": "docs/codebooks/observatory-ai-research.md",
+    "data": "docs/codebooks/json/observatory-ai-research.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "GET /v1/observatories/ai-research/method (served by the API); docs/WORDING-PACK-OBSERVATORIES.md",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "What AI research is being published, where, by whom and on which topics — and when the field meets.",
+        "It has 2 trackers: Research Publications (database); Conference calendar.",
+        "An observatory watches what is changing in its field. It is not a database, and it never repeats database records: where a tracker shows records of a database, it shows counts and links only.",
+        "Nothing here is ranked, scored or combined into an index. Orders are by date or by name.",
+        "What a developer or an organisation states is shown as stated, with its source. aipolicy does not test models or verify such statements independently."
+      ],
+      "details": [
+        {
+          "h": "What each tracker follows (verbatim from the registry; DRAFT wording in the code)",
+          "table": {
+            "head": [
+              "Tracker",
+              "Description",
+              "How it is shown"
+            ],
+            "rows": [
+              [
+                "Research Publications (database)",
+                "The papers are records of the Research Publications database. The observatory counts them by topic, institution and month and opens the database with the same filter; it does not list them.",
+                "counts only; the items are listed in the database Research Publications"
+              ],
+              [
+                "Conference calendar",
+                "Major AI and AI-policy conferences from a small curated list, with the dates and place their official page states. Checked against the official page every month.",
+                "a calendar"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts"
+        },
+        {
+          "h": "Related databases",
+          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: Research Publications; AI System Evaluation & Audit Database; Global AI Law & Standards Database.",
+          "source": "api/src/modules/observatories/trackers/registry.ts (related); api/src/modules/observatories/trackers/method.ts (observatoryRelated)"
+        },
+        {
+          "h": "Existing text this block builds on",
+          "text": "The observatory page already serves \"Sources & method\" from the API (GET /v1/observatories/ai-research/method): sources, tracker scope and inclusion, key-question methods and chart rules. This block restates those rules in the ten-part order and adds the exact computation of each figure. Public wording: docs/WORDING-PACK-OBSERVATORIES.md."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "Each tracker has a written scope and written inclusion rules. They are quoted below, word for word, from the registry.",
+        "A collector that finds an item which meets the rules creates a candidate only. A candidate is not public."
+      ],
+      "details": [
+        {
+          "h": "Research Publications (database): scope and inclusion (verbatim)",
+          "list": [
+            "Every Research Publications record (found through OpenAlex and the arXiv listings by written topic queries and keyword rules).",
+            "AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
+            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+          ],
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\": scopeText, inclusion, scope)"
+        },
+        {
+          "h": "Conference calendar: scope and inclusion (verbatim)",
+          "list": [
+            "Developments of the AI Research observatory of the kind \"conference\" (the curated list).",
+            "A curated list of major AI and AI-policy conferences; a conference is listed when its official page states its dates."
+          ],
+          "code": "t.observatory = 'ai-research' AND t.kind = 'conference'",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"conferences\": scopeText, inclusion, scope); the curated list: conferences.ts"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Each tracker names the sources it is kept from. The list on the page is read live from the source registry and shows, for each source, whether it is collected every month, read by a person, or not collected.",
+        "Collection runs in the monthly cycle by default.",
+        "When a source fails, the page states the date of the last successful collection. Nothing is guessed in the meantime."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "Sources and upkeep per tracker (verbatim from the registry)",
+          "table": {
+            "head": [
+              "Tracker",
+              "How it is kept current",
+              "Sources (registry ids or names)",
+              "When a source breaks",
+              "Expected candidates a month"
+            ],
+            "rows": [
+              [
+                "Research Publications (database)",
+                "A collector of the monthly cycle proposes candidates.",
+                "int-openalex-api; int-arxiv-rss",
+                "OpenAlex answers \"too many requests\" with a wait and one retry; the queries already answered are kept. A failed source shows in the admin's source health; the page states the date of the last collection.",
+                "about 60–120 candidates a month after the relevance rule"
+              ],
+              [
+                "Conference calendar",
+                "A collector re-checks or proposes; a person adds or updates items.",
+                "int-observatory-conference-pages (each conference's official page)",
+                "When the dates line is no longer on the official page word for word, the collection notes it and a person updates the entry in the curated list; nothing is guessed.",
+                "about 1–3 a month"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep); the curated list: conferences.ts"
+        },
+        {
+          "h": "How a source is labelled on the page",
+          "text": "\"Collected monthly\" when the source is linked for collection, enabled, and its access is public or free registration; \"not collected\" with the reason when its access is paid, refused by terms or refused by robots.txt; otherwise \"read by a person\".",
+          "source": "api/src/modules/observatories/trackers/method.ts (observatoryMethod, how)"
+        },
+        {
+          "h": "Last successful collection",
+          "text": "The latest successful collection attempt of any source linked for collection to one of the observatory's tracker datasets. While there is none the page says: \"Collection starts with the first monthly update; every item is reviewed by a person before it is published.\"",
+          "source": "api/src/modules/observatories/trackers/overview.ts (overview, collection)"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Each tracker shows a fixed set of fields. A field that carries a note, such as \"as stated by the developer\", shows that note wherever the value appears.",
+        "Classification fields take their values from closed lists in the codebooks. Topics follow the written keyword rules of the observatories' topic taxonomy, or a person's decision."
+      ],
+      "details": [
+        {
+          "h": "Codebooks",
+          "text": "Observatory: its own codebook, which also exists in machine-readable form. Record types: the codebooks of observatory developments and Research Publications. Shared conventions: the conventions that apply to every database.",
+          "source": "docs/codebooks/observatory-ai-research.md; docs/codebooks/json/observatory-ai-research.json; docs/codebooks/observatory-developments.md; docs/codebooks/research-publications.md; docs/codebooks/COMMON.md"
+        },
+        {
+          "h": "Research Publications (database): fields",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Note shown with the value"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                ""
+              ],
+              [
+                "authors",
+                "Authors",
+                "list",
+                ""
+              ],
+              [
+                "venue",
+                "Venue",
+                "text",
+                ""
+              ],
+              [
+                "date",
+                "Published",
+                "date",
+                ""
+              ],
+              [
+                "type",
+                "Type",
+                "enum",
+                ""
+              ],
+              [
+                "open_access",
+                "Open access",
+                "enum",
+                ""
+              ],
+              [
+                "topics",
+                "Topics",
+                "enum_list",
+                "By written keyword rules (or a person); see Sources & method."
+              ],
+              [
+                "policy_topics",
+                "AI-policy topics",
+                "enum_list",
+                "The topics that describe AI-policy research (the charts count these only); by written keyword rules or a person."
+              ],
+              [
+                "affiliations",
+                "Affiliations (as given)",
+                "list",
+                ""
+              ],
+              [
+                "doi",
+                "DOI",
+                "text",
+                ""
+              ],
+              [
+                "arxiv",
+                "arXiv",
+                "text",
+                ""
+              ],
+              [
+                "abstract",
+                "Abstract (as published; only where its licence allows reuse)",
+                "text",
+                ""
+              ],
+              [
+                "abstract_licence",
+                "Licence of the abstract",
+                "text",
+                ""
+              ],
+              [
+                "institutions",
+                "Institutions (by ROR identifier)",
+                "list",
+                ""
+              ],
+              [
+                "preprint",
+                "Preprint or not",
+                "enum",
+                ""
+              ],
+              [
+                "url",
+                "Address",
+                "url",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\", fields)"
+        },
+        {
+          "h": "Conference calendar: fields",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Note shown with the value"
+            ],
+            "rows": [
+              [
+                "name",
+                "Conference",
+                "text",
+                ""
+              ],
+              [
+                "date",
+                "Starts",
+                "date",
+                ""
+              ],
+              [
+                "end_date",
+                "Ends",
+                "date",
+                ""
+              ],
+              [
+                "location",
+                "Place",
+                "text",
+                ""
+              ],
+              [
+                "organiser",
+                "Organiser",
+                "text",
+                ""
+              ],
+              [
+                "quote",
+                "Official page says",
+                "text",
+                "The dates line as the official page shows it."
+              ],
+              [
+                "official_url",
+                "Official page",
+                "url",
+                ""
+              ],
+              [
+                "evidence_status",
+                "Evidence status",
+                "enum",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"conferences\", fields)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Every item carries its source. Where the source states something, the item holds the source's own words.",
+        "A date is shown at the precision its source gives: a year, a month or a day. A day is never made up.",
+        "Every item shows its evidence class."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "Research Publications (database): the item's date and what to read beside it",
+          "list": [
+            "Inclusion follows written topic queries; it says nothing about a paper's quality or importance. No citation counts.",
+            "A preprint is not peer-reviewed as such.",
+            "Badge \"Preprint\": Not peer-reviewed as such."
+          ],
+          "code": "date = CASE WHEN t.published_on ~ '^\\d{4}-01-01$' AND t.openalex_id IS NOT NULL AND t.arxiv_id IS NULL THEN left(t.published_on, 4) ELSE t.published_on END",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\": date, dateBasis, notes)"
+        },
+        {
+          "h": "Conference calendar: the item's date and what to read beside it",
+          "list": [
+            "Dates and place as the organiser's official page states them; dates can change. A small curated list, not every conference."
+          ],
+          "code": "date = t.event_date",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"conferences\": date, dateBasis, notes)"
+        },
+        {
+          "h": "Date rules shared by the trackers",
+          "text": "A date is stored at the precision the source states. A feed date that is the 1st of a month at midnight is kept as the month only. A 1 January publication date of a paper that OpenAlex indexed and arXiv did not date is read as the year only.",
+          "source": "api/src/modules/observatories/trackers/dates.ts"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "Collectors only propose candidates. Nothing is published automatically.",
+        "For the first release, items of a tracker could be released without a person only under the narrow \"AI-checked\" rule described below. Items that did not pass, or that no check covered, wait for a person.",
+        "Every monthly update after the first release is approved by a person in the admin, and the run also waits for the owner's approval."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "firstRelease",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "First release per record type",
+          "table": {
+            "head": [
+              "Record type",
+              "First release open (seed value in the Target Registry)",
+              "Stored verdicts of the independent check of 1 Dec 2026"
+            ],
+            "rows": [
+              [
+                "research-publications",
+                "yes",
+                "none"
+              ],
+              [
+                "observatory-developments",
+                "yes",
+                "only the compute backfill entries (Frontier file); conferences have none"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; api/src/modules/verification/store.ts (importer); api/data/verification/2026-12-01/manifest.json"
+        },
+        {
+          "h": "What the public API serves",
+          "text": "The public API serves published items only. An admin-only preview also counts candidates and items in review; it is never served publicly.",
+          "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
+        },
+        {
+          "h": "The written rules served with \"Sources & method\" (verbatim; DRAFT in the code)",
+          "list": [
+            "An observatory follows what is changing in its field. Its items are its own (models, papers, developments) found in registered free sources by written rules — never by AI, and never a copy of a database record.",
+            "Every item carries its source, and the source's own words where it states something; what a developer states is shown as stated, not as verified.",
+            "Collectors only propose candidates. Each one is checked against its source before it is published. Items of the first release may be approved after an independent AI check of each item against its official source (recorded under the account \"aipolicy first release — AI-checked\"; no person read those items one by one); an item that check did not confirm waits for a person. Items of a monthly update are approved by a person and wait for the owner's approval of the update. Nothing is published without a recorded approval.",
+            "Orders are by date, name or title. Nothing is ranked, scored or combined into an index.",
+            "Topics follow the written keyword rules of the observatories' taxonomy or a person's decision."
+          ],
+          "source": "api/src/modules/observatories/trackers/method.ts (rules, verbatim). The third rule states the three approval bases (first-release AI check, a person, the owner's approval of a monthly update)."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "The page shows 3 headline tiles, 5 charts and 4 key questions. Each one is listed below with its exact rule.",
+        "All of them count published items of the trackers. None is typed by hand."
+      ],
+      "shared": [
+        "trackerFigures"
+      ],
+      "details": [
+        {
+          "h": "Headline figures",
+          "table": {
+            "head": [
+              "Figure",
+              "Where shown",
+              "Type",
+              "What is counted",
+              "Filter in the code",
+              "Rule shown under the figure (verbatim)"
+            ],
+            "rows": [
+              [
+                "Papers counted (Research Publications)",
+                "tile",
+                "count",
+                "The number of published items of the tracker \"Research Publications (database)\".",
+                "",
+                "Records of the Research Publications database (its inclusion rule: AI-policy relevance v2); the papers are listed in the database, not here."
+              ],
+              [
+                "Institutions (by ROR identifier)",
+                "tile",
+                "distinct",
+                "The number of different non-empty values of \"Institutions (by ROR identifier)\" among the published items of the tracker \"Research Publications (database)\".",
+                "",
+                "Distinct research institutions named in the papers' affiliations, matched by ROR identifier only."
+              ],
+              [
+                "Most frequent AI-policy topic",
+                "tile",
+                "top",
+                "The most frequent value of \"AI-policy topics\" among the published items of the tracker \"Research Publications (database)\" (every value of a list counts; a tie goes to the first code in alphabetical order).",
+                "",
+                "The AI-policy topic with the most papers in the tracker (written keyword rules); a count, not importance."
+              ],
+              [
+                "Next conference",
+                "answers a key question only",
+                "next",
+                "The earliest-dated item among the published items of the tracker \"Conference calendar\" whose end date (or, without one, its date) is today or later.",
+                "",
+                "From the curated calendar, dates as the official page states them."
+              ],
+              [
+                "Preprints",
+                "answers a key question only",
+                "share",
+                "Two counts: the published items of the tracker \"Research Publications (database)\" that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "filter: t.publication_type = 'preprint'",
+                "Not peer-reviewed as such."
+              ],
+              [
+                "Topics with more papers in the last three months than in the three before",
+                "answers a key question only",
+                "rising",
+                "For each value of \"AI-policy topics\": the items dated in the last 3 full months before the current month against the 3 months before those. A value is listed when the later count is larger and at least 2. No comparison is made while the earlier period holds fewer than 10 assignments or fewer than a quarter of the later period's.",
+                "",
+                "For each AI-policy topic, the papers of the last three full months against the three months before (at least two papers in the later period). Two counts compared, in name order — not a growth rate, not a ranking."
+              ],
+              [
+                "Institutions with at least one AI-policy paper",
+                "answers a key question only",
+                "distinct",
+                "The number of different non-empty values of \"Institutions (by ROR identifier)\" among the published items of the tracker \"Research Publications (database)\" that match the filter; \"of\" = the number of different values among all of them.",
+                "filter: cardinality(t.topics) > 0",
+                "Distinct institutions (ROR) named in papers with at least one topic by the keyword rules."
+              ],
+              [
+                "Conferences in the calendar from today",
+                "answers a key question only",
+                "count",
+                "The number of published items of the tracker \"Conference calendar\" that match the filter.",
+                "filter: coalesce((coalesce(t.end_date, t.event_date)) ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$' AND (coalesce(t.end_date, t.event_date)) >= left(to_char(now(), 'YYYY-MM-DD'), length(coalesce(t.end_date, t.event_date))), false)",
+                "Conferences of the curated list whose official page states dates from today on (by the last day, else the first). A conference dated only to the month or the year counts while that month or year has not ended."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (headlines); api/src/modules/observatories/trackers/query.ts (headlines)"
+        },
+        {
+          "h": "Charts",
+          "table": {
+            "head": [
+              "Chart",
+              "Type",
+              "What is counted",
+              "Filter in the code",
+              "Rule shown with the chart (verbatim)"
+            ],
+            "rows": [
+              [
+                "AI-policy research in the tracker, by topic (opens the page)",
+                "bars",
+                "One bar per value of \"AI-policy topics\", split by \"Preprint or not\". Every published item counts, dated or not; an item is counted once per bar; a list field counts each value. The 12 bars with most items are shown (ties by name, \"Not stated\" last); the rest are added up as \"Other\".",
+                "",
+                "Number of papers per AI-policy topic (a paper can have several; by written keyword rules), split into preprints and other publications. Counts of what the tracker holds — not citations, not importance."
+              ],
+              [
+                "Topic trends: papers per month, by AI-policy topic",
+                "multiples",
+                "One small chart per value of \"AI-policy topics\": published items per month of their date. An item with several values counts in each. One shared scale. Window: the last 12 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Number of papers in the tracker per month of publication, for each AI-policy topic (a paper can have several topics). One shared scale. A count of what the tracker holds; not citations, not importance."
+              ],
+              [
+                "Which institutions publish on which topics",
+                "matrix",
+                "Rows = values of \"Institutions (by ROR identifier)\"; columns = values of \"AI-policy topics\" (list order, only values present). A cell counts the published items of the row that have the column's value; a row total counts its items once. Only the 12 rows with most items are shown (ties by name); the rest are added up as \"Other\". Only the 8 columns with most items are shown.",
+                "",
+                "For the 12 institutions (matched by ROR identifier) named in the most papers' affiliations, the number of their papers on each of the 8 AI-policy topics with most papers (every topic can be opened in Research Publications). A count of what our written queries found — not a measure of an institution's output or quality."
+              ],
+              [
+                "Papers per month: preprints and other publications",
+                "stacked",
+                "Published items per month of their date, split by \"Preprint or not\" (no value = \"Not stated\"). Window: the last 12 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Number of papers in the tracker per month of publication, split into preprints (not peer-reviewed as such) and every other type of publication."
+              ],
+              [
+                "Papers per month, by open access",
+                "stacked",
+                "Published items per month of their date, split by \"Open access\" (no value = \"Not stated\"). Window: the last 12 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Number of papers in the tracker per month of publication, split by whether the publication is open access as its index states it."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (charts); api/src/modules/observatories/trackers/query.ts (chartData)"
+        },
+        {
+          "h": "Key questions",
+          "table": {
+            "head": [
+              "Question",
+              "Charts that answer it",
+              "Figures that answer it",
+              "Method (verbatim)"
+            ],
+            "rows": [
+              [
+                "Which AI-policy research topics are growing?",
+                "Topic trends: papers per month, by AI-policy topic",
+                "Topics with more papers in the last three months than in the three before",
+                "Papers per month for each AI-policy topic on one shared scale; the figure compares two three-month counts. Counts of what the written queries found, not of all research."
+              ],
+              [
+                "Which institutions publish on which topics?",
+                "Which institutions publish on which topics",
+                "Institutions with at least one AI-policy paper",
+                "Institutions are identified by their ROR identifier only; a paper counts for every institution in its affiliations and every topic it has."
+              ],
+              [
+                "How much of this research is peer-reviewed?",
+                "Papers per month: preprints and other publications",
+                "Preprints",
+                "The publication type as the source states it; a preprint is not peer-reviewed as such. It says nothing about a paper's quality."
+              ],
+              [
+                "When does the field meet next?",
+                "—",
+                "Next conference; Conferences in the calendar from today",
+                "The curated conference calendar, dates and place as each official page states them; checked again every month."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (questions)"
+        },
+        {
+          "h": "Tracker counts and filter counts",
+          "text": "Each tracker shows its number of published items. Beside a table, each filter value shows how many items it would give, counted without that filter's own choice. A linked tracker shows totals and filter counts only; its items are in the database.",
+          "source": "api/src/modules/observatories/trackers/query.ts (productCounts, trackerRows, trackerLinkSummary)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The trackers are collected in the monthly cycle by default. Each tracker's record type is its own registered target, with its own \"last updated\" and stale flag.",
+        "The observatory as a whole counts as stale when one of the record types registered for it is stale.",
+        "\"Latest activity\" on the page is the newest item date that is not in the future."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Targets behind this observatory",
+          "table": {
+            "head": [
+              "Target",
+              "Default frequency",
+              "Grace before \"stale\"",
+              "Gated"
+            ],
+            "rows": [
+              [
+                "research-publications",
+                "monthly",
+                "10 days",
+                "yes"
+              ],
+              [
+                "observatory-developments",
+                "monthly",
+                "10 days",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Point-in-time collections",
+          "text": "None of this observatory's trackers is a point-in-time collection.",
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep.pointInTime)"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "The trackers count what the registered sources published and what the written rules found. They do not count everything that happened.",
+        "A new tracker has little history. Comparisons over time are made only once the earlier period holds enough items.",
+        "The current month is always incomplete.",
+        "Inclusion follows written topic queries; it says nothing about a paper's quality or importance. No citation counts.",
+        "A preprint is not peer-reviewed as such.",
+        "Dates and place as the organiser's official page states them; dates can change. A small curated list, not every conference."
+      ],
+      "details": [
+        {
+          "h": "Notes shown beside the trackers and charts (verbatim)",
+          "list": [
+            "Inclusion follows written topic queries; it says nothing about a paper's quality or importance. No citation counts.",
+            "A preprint is not peer-reviewed as such.",
+            "Dates and place as the organiser's official page states them; dates can change. A small curated list, not every conference."
+          ],
+          "source": "api/src/modules/observatories/trackers/registry.ts"
+        },
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "Keyword rules are written in English and work on titles, abstracts or listing text.",
+            "Date basis is stored only for some record types.",
+            "Tracker items are shown under every catalogue status of their record type except \"not yet started\" (not shown publicly) and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+          ],
+          "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Every table tracker is offered as open data: JSON, CSV, and a data package that describes the columns, the licence, the method and the citation. No account is needed.",
+        "The CSV holds the item id, title, date, date basis and evidence class, then the tracker's own fields."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Open-data addresses",
+          "list": [
+            "This observatory has no table tracker of its own; its items are downloaded from the database they belong to."
+          ],
+          "source": "api/src/modules/observatories/trackers/query.ts (trackerOpenData, openDataCsv, openDataPackage)"
+        },
+        {
+          "h": "Citation and licence",
+          "text": "Served live with the observatory (GET /v1/observatories/ai-research: licence, citation, update policy, limitations), from the catalogue row of the observatory.",
+          "source": "api/src/modules/observatories/trackers/overview.ts; api/src/modules/observatories/trackers/method.ts"
+        },
+        {
+          "h": "Taxonomy version",
+          "text": "The topic rules carry a version number (TAXONOMY_VERSION) that is served with \"Sources & method\".",
+          "source": "api/src/modules/observatories/taxonomy.ts"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+// How the duties on the state are worked out (/ai-law-provisions/state-duties/methodology/; owner decision of 1 Dec 2026,
+// "Detailed methodology everywhere"). The Assay method-page design of the matrix's methodology page (same frame, table of
+// contents, plain words first, the full detail in native <details> so the page is complete without JavaScript).
+// Content: content/state-duties-method.json (DRAFT; reviewer copy docs/STATE-DUTIES-METHOD.md). Shown only while the
+// public API of the duties on the state is on (content/features.json stateDuties).
+import Shell from '../../../components/provisions/ProvisionsShell.astro';
+import M from '../../../content/state-duties-method.json';
+import '../../../styles/state-duties.css';
+const P = M.page;
+const crumbs = [{ name: P.crumbs[0], href: '/ai-law-provisions/' }, { name: P.crumbs[1], href: '/ai-law-provisions/state-duties/' }, { name: P.crumbs[2], href: P.path }];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} crumbs={crumbs}>
+  <div class="ds-wrap ds-wrap--r mxm-layout" data-no-justify>
+    <nav class="mxm-toc" aria-label={P.tocLabel}>
+      <p class="ds-key ds-key--ink">{P.tocLabel}</p>
+      <ol>{M.sections.map((s: any) => <li><a href={`#${s.id}`}><span>{pad(s.n)}</span>{s.title}</a></li>)}</ol>
+      <a class="mxm-toc__back" href="/ai-law-provisions/state-duties/">← {P.backLink}</a>
+    </nav>
+    <div class="mxm-main">
+      <p class="mxm-notice"><b>{P.notice}</b> {P.noticeLong}</p>
+      <p class="ds-note">{P.writtenLabel}</p>
+      <aside class="ds-plain mxm-words" aria-labelledby="sdm-words-h">
+        <h2 class="ds-plain__h" id="sdm-words-h">{M.words.title}</h2>
+        <dl>{M.words.items.map((w: any) => <div><dt>{w.term}</dt><dd>{w.text}</dd></div>)}</dl>
+      </aside>
+      {M.sections.map((s: any) => (
+        <section class="mxm-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
+          <div class="mxm-sec__h"><span class="mxm-sec__n" aria-hidden="true">{pad(s.n)}</span><h2 id={`${s.id}-h`}>{s.title}</h2></div>
+          <div class="mxm-plain">{s.plain.map((p: string) => <p>{p}</p>)}</div>
+          {s.details?.length > 0 && <p class="ds-key ds-key--ink mxm-details__k">{P.detailsLabel}</p>}
+          {s.details?.length > 0 && (
+            <div class="mxm-details">{s.details.map((d: any) => (
+              <details class="mxm-d" id={d.id}>
+                <summary>{d.summary}</summary>
+                <div class="mxm-d__body">
+                  {(d.order ?? ['paragraphs', 'table', 'list', 'note']).map((k: string) => (
+                    k === 'paragraphs' ? (d.paragraphs ?? []).map((p: string) => <p>{p}</p>)
+                    : k === 'list' ? <ul>{(d.list ?? []).map((x: string) => <li>{x}</li>)}</ul>
+                    : k === 'note' ? (d.note && <p class="mxm-d__note">{d.note}</p>)
+                    : k === 'table' && d.table ? (
+                      <div class="ds-scroll" tabindex="0" role="region" aria-label={d.table.caption ?? d.summary}>
+                        <table class="ds-table">
+                          <caption class="ds-sr">{d.table.caption ?? d.summary}</caption>
+                          <thead><tr>{d.table.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+                          <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+                        </table>
+                      </div>
+                    ) : null
+                  ))}
+                </div>
+              </details>
+            ))}</div>
+          )}
+        </section>
+      ))}
+      <p style="margin-top:32px"><a class="ds-btn ds-btn--ink" href="/ai-law-provisions/state-duties/">{P.backLink} <span class="ds-btn__arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</Shell>

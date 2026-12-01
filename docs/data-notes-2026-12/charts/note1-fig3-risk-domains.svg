@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Risk domains named in the quoted words of each framework version in force at the summit</title>
+<desc id="d">Dot matrix, five framework documents that were read by six risk domains. OpenAI (Preparedness Framework, Beta): CBRN weapons, Cyber offence, Autonomy &amp; replication, Persuasion &amp; manipulation; Magic (AGI Readiness Policy, Version 1.0): CBRN weapons, Cyber offence, Autonomy &amp; replication, AI R&amp;D; Naver (AI Safety Framework (ASF), ASF): Loss of control; Anthropic (Responsible Scaling Policy, Version 2.0): CBRN weapons, AI R&amp;D; Google (Frontier Safety Framework, Version 2.0): CBRN weapons, Cyber offence, AI R&amp;D, Loss of control. Amazon: document not read.</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#cfcfcf"/><rect width="2.5" height="6" fill="#8a8a8a"/></pattern></defs>
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="24" y="34" font-size="17" fill="#191919" font-weight="600" text-anchor="start" >CBRN weapons is the domain named most often: 4 of the 5 documents read</text>
+<text x="24" y="56" font-size="13" fill="#666666" font-weight="400" text-anchor="start" >Version in force on 10 February 2025 · dot: the document&#x27;s quoted words name the domain</text>
+<text x="290" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >CBRN</text>
+<text x="290" y="106" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >weapons</text>
+<text x="366" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >Cyber</text>
+<text x="366" y="106" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >offence</text>
+<text x="442" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >Autonomy &amp;</text>
+<text x="442" y="106" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >replication</text>
+<text x="518" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >AI R&amp;D</text>
+<text x="594" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >Loss</text>
+<text x="594" y="106" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >of control</text>
+<text x="670" y="92" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >Persuasion &amp;</text>
+<text x="670" y="106" font-size="11" fill="#191919" font-weight="600" text-anchor="middle" >manipulation</text>
+<text x="24" y="128" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Amazon</text>
+<text x="24" y="142" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >Frontier Model Safety Framework, as published</text>
+<line x1="260" y1="150" x2="700" y2="150" stroke="#e3e3e3" stroke-width="1"/><text x="278" y="134" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >document not read (PDF closed to automated readers): not coded</text>
+<text x="24" y="162" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Anthropic</text>
+<text x="24" y="176" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >Responsible Scaling Policy, Version 2.0</text>
+<line x1="260" y1="184" x2="700" y2="184" stroke="#e3e3e3" stroke-width="1"/><circle cx="290" cy="164" r="7" fill="#1b64be"><title>Anthropic: names CBRN weapons</title></circle><circle cx="366" cy="164" r="2" fill="#cfcfcf"/><circle cx="442" cy="164" r="2" fill="#cfcfcf"/><circle cx="518" cy="164" r="7" fill="#1b64be"><title>Anthropic: names AI R&amp;D</title></circle><circle cx="594" cy="164" r="2" fill="#cfcfcf"/><circle cx="670" cy="164" r="2" fill="#cfcfcf"/><text x="24" y="196" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Google</text>
+<text x="24" y="210" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >Frontier Safety Framework, Version 2.0</text>
+<line x1="260" y1="218" x2="700" y2="218" stroke="#e3e3e3" stroke-width="1"/><circle cx="290" cy="198" r="7" fill="#1b64be"><title>Google: names CBRN weapons</title></circle><circle cx="366" cy="198" r="7" fill="#1b64be"><title>Google: names Cyber offence</title></circle><circle cx="442" cy="198" r="2" fill="#cfcfcf"/><circle cx="518" cy="198" r="7" fill="#1b64be"><title>Google: names AI R&amp;D</title></circle><circle cx="594" cy="198" r="7" fill="#1b64be"><title>Google: names Loss of control</title></circle><circle cx="670" cy="198" r="2" fill="#cfcfcf"/><text x="24" y="230" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Magic</text>
+<text x="24" y="244" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >AGI Readiness Policy, Version 1.0</text>
+<line x1="260" y1="252" x2="700" y2="252" stroke="#e3e3e3" stroke-width="1"/><circle cx="290" cy="232" r="7" fill="#1b64be"><title>Magic: names CBRN weapons</title></circle><circle cx="366" cy="232" r="7" fill="#1b64be"><title>Magic: names Cyber offence</title></circle><circle cx="442" cy="232" r="7" fill="#1b64be"><title>Magic: names Autonomy &amp; replication</title></circle><circle cx="518" cy="232" r="7" fill="#1b64be"><title>Magic: names AI R&amp;D</title></circle><circle cx="594" cy="232" r="2" fill="#cfcfcf"/><circle cx="670" cy="232" r="2" fill="#cfcfcf"/><text x="24" y="264" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >Naver</text>
+<text x="24" y="278" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >AI Safety Framework (ASF), ASF</text>
+<line x1="260" y1="286" x2="700" y2="286" stroke="#e3e3e3" stroke-width="1"/><circle cx="290" cy="266" r="2" fill="#cfcfcf"/><circle cx="366" cy="266" r="2" fill="#cfcfcf"/><circle cx="442" cy="266" r="2" fill="#cfcfcf"/><circle cx="518" cy="266" r="2" fill="#cfcfcf"/><circle cx="594" cy="266" r="7" fill="#1b64be"><title>Naver: names Loss of control</title></circle><circle cx="670" cy="266" r="2" fill="#cfcfcf"/><text x="24" y="298" font-size="13" fill="#191919" font-weight="600" text-anchor="start" >OpenAI</text>
+<text x="24" y="312" font-size="10.5" fill="#666666" font-weight="400" text-anchor="start" >Preparedness Framework, Beta</text>
+<line x1="260" y1="320" x2="700" y2="320" stroke="#e3e3e3" stroke-width="1"/><circle cx="290" cy="300" r="7" fill="#1b64be"><title>OpenAI: names CBRN weapons</title></circle><circle cx="366" cy="300" r="7" fill="#1b64be"><title>OpenAI: names Cyber offence</title></circle><circle cx="442" cy="300" r="7" fill="#1b64be"><title>OpenAI: names Autonomy &amp; replication</title></circle><circle cx="518" cy="300" r="2" fill="#cfcfcf"/><circle cx="594" cy="300" r="2" fill="#cfcfcf"/><circle cx="670" cy="300" r="7" fill="#1b64be"><title>OpenAI: names Persuasion &amp; manipulation</title></circle><text x="24" y="342" font-size="12" fill="#191919" font-weight="600" text-anchor="start" >Documents naming it (of 5)</text>
+<text x="290" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >4</text>
+<text x="366" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >3</text>
+<text x="442" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >2</text>
+<text x="518" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >3</text>
+<text x="594" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >2</text>
+<text x="670" y="342" font-size="14" fill="#191919" font-weight="600" text-anchor="middle" >1</text>
+<text x="24" y="374" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >No dot: the quoted words do not name the domain. It does not mean the framework ignores that risk. Not a rating.</text>
+<text x="24" y="390" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >Source: aipolicy Safety frameworks tracker (risk domains by a written keyword rule over the quoted words);</text>
+<text x="24" y="406" font-size="11" fill="#666666" font-weight="400" text-anchor="start" >versions confirmed by the independent check of 1 December 2026. DRAFT.</text>
+</svg>

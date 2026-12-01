@@ -1,0 +1,261 @@
+[
+ {
+  "file": "ca-ab1405-chp.txt",
+  "bytes": 19695,
+  "sha256": "2a41b8a172d7ab29a93259fe56f56cdcb6e9fc29f1e3d5e85619aa61c2df5eb2",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb1119",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 178 (Assembly Bill 1405, Artificial intelligence: auditors: registration), chaptered 9 September 2026: BILL_VERSION_TBL 20250AB140594CHP, bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip), as saved in batch 1 (first line: the bill's version history as extracted). Read for the status of AB 1405, on which the version of Bus. & Prof. Code § 21814 (SB 1119) depends; not coded. Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb1119-chp.txt",
+  "bytes": 34061,
+  "sha256": "0666f3a1e161c52d2ca5abee67f3ad141af696ba44b6df134d74fdc2f5f9f735",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb1119",
+    "role": "coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 190 (Senate Bill 1119, Companion chatbots: children's safety), chaptered 10 September 2026: BILL_VERSION_TBL 20250SB111992CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "eu-gdpr-consol.txt",
+  "bytes": 194275,
+  "sha256": "a5b657d6d55a2986f506f4b443458861f9d26002bebeafbf4e818369012fa12c",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "eu-gdpr",
+    "role": "coded"
+   }
+  ],
+  "header": "Regulation (EU) 2016/679 (General Data Protection Regulation), consolidated version of 4 May 2016 (CELEX 02016R0679-20160504: the Regulation as published in OJ L 119, 4.5.2016, with the corrigendum OJ L 127, 23.5.2018, p. 2 incorporated, as its own header states), English. Publications Office of the European Union, https://publications.europa.eu/resource/celex/02016R0679-20160504 (XHTML manifestation; markup removed), because eur-lex.europa.eu answered automated requests with an empty HTTP 202. A consolidated text is a documentation tool; the Official Journal text is the authentic one. Retrieved 1 December 2026."
+ },
+ {
+  "file": "il-bipa-ilcs.txt",
+  "bytes": 11743,
+  "sha256": "642e352027c94a76b899b449e2e03e340075132e2dd506eace04adb3cf8c1286",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-il-bipa",
+    "role": "coded"
+   }
+  ],
+  "header": "Illinois Compiled Statutes, 740 ILCS 14 (Biometric Information Privacy Act), Sections 1 to 99, as published by the Illinois General Assembly on the retrieval date: https://www.ilga.gov/Documents/legislation/ilcs/documents/074000140K1.htm and the pages for Sections 5, 10, 15, 20, 25, 30 and 99 (one page per section; markup removed; there is no Section 35 page). Retrieved 1 December 2026."
+ },
+ {
+  "file": "il-ilcs-2-101.txt",
+  "bytes": 9722,
+  "sha256": "b752a2b270446d13cae851eb09b60de5053c0709fd358ae21ac616fe92b8ea9d",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-il-hb3773",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "Illinois Compiled Statutes, 775 ILCS 5/2-101 (Illinois Human Rights Act, definitions for Article 2), as published by the Illinois General Assembly on the retrieval date. https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-101.htm (markup removed; used for the amendment check, not coded). Retrieved 1 December 2026."
+ },
+ {
+  "file": "il-ilcs-2-102.txt",
+  "bytes": 34211,
+  "sha256": "44ee70a9096ae070292bbc63275cc4135f67b73b8c2b0bc0f8badf4c9e1163b2",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-il-hb3773",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "Illinois Compiled Statutes, 775 ILCS 5/2-102 (Illinois Human Rights Act, civil rights violations; employment), as published by the Illinois General Assembly on the retrieval date, showing the text before and after amendment by P.A. 104-793 (eff. 1-1-27). https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm (markup removed; used for the amendment check, not coded). Retrieved 1 December 2026."
+ },
+ {
+  "file": "il-pa103-0804.txt",
+  "bytes": 29061,
+  "sha256": "4e06326c26cf6f4da4990dd19010b06644f31144fd1fe5a4b66dc881ec35d0e4",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-il-hb3773",
+    "role": "coded"
+   }
+  ],
+  "header": "Illinois Public Act 103-0804 (HB 3773 Enrolled, 103rd General Assembly): An Act concerning business; amends the Illinois Human Rights Act, 775 ILCS 5/2-101 and 5/2-102. Illinois General Assembly, https://www.ilga.gov/Documents/legislation/publicacts/103/PDF/103-0804.pdf (21 pages; running page headers removed). Retrieved 1 December 2026."
+ },
+ {
+  "file": "il-pa104-0538.txt",
+  "bytes": 75516,
+  "sha256": "a69010e49235779d6ecf5fdf75d2caf2888428d8aafd0f050e9fb9177d7adcca",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-il-sb315",
+    "role": "coded"
+   }
+  ],
+  "header": "Illinois Public Act 104-0538 (SB 315 Enrolled, 104th General Assembly): Artificial Intelligence Safety Measures Act. Illinois General Assembly, https://www.ilga.gov/Documents/legislation/publicacts/104/PDF/104-0538.pdf (56 pages; running page headers removed). Retrieved 1 December 2026."
+ },
+ {
+  "file": "in-gsr120-gazette-page.txt",
+  "bytes": 57821,
+  "sha256": "e1f0304cc488f19bb3156616d558e7f42a6cf213a11130693cd805ea73f2bded",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "in-it-rules-sgi-2026",
+    "role": "coded"
+   }
+  ],
+  "header": "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i), No. 114, New Delhi, 10 February 2026: Ministry of Electronics and Information Technology, Notification G.S.R. 120(E), Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026. e-Gazette file CG-DL-E-10022026-269993, https://egazette.gov.in/WriteReadData/2026/269993.pdf (12 pages, Hindi then English; full text layer as extracted, page headers kept). The file number was found by reading the e-Gazette files published around that date (one request per second). The site sends an incomplete certificate chain; the missing Let's Encrypt intermediate was fetched from the issuer and verification kept on. Retrieved 1 December 2026."
+ },
+ {
+  "file": "in-gsr148-corrigenda.txt",
+  "bytes": 5028,
+  "sha256": "8e29d3acda5644e08bb4db22408e0130ed9238b167acdf7e77938899f5c4ad58",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "in-it-rules-sgi-2026",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "Gazette of India, Extraordinary, Part II, Section 3, Sub-section (i): Ministry of Electronics and Information Technology, Corrigenda, G.S.R. 148(E), to the notification G.S.R. 120(E) of 10 February 2026 (Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026). e-Gazette file CG-DL-E-26022026-270525, https://egazette.gov.in/WriteReadData/2026/270525.pdf (2 pages, Hindi and English; full text layer as extracted). The site sends an incomplete certificate chain; the missing Let's Encrypt intermediate was fetched from the issuer and verification kept on. Read, not coded. Retrieved 1 December 2026."
+ },
+ {
+  "file": "in-it-rules-2021-updated.txt",
+  "bytes": 99677,
+  "sha256": "4bcd50f17de1ee5cea202f3f22bfd0787167cbf0f488f5ffeb14caeb86eab3c4",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "in-it-rules-sgi-2026",
+    "role": "coded"
+   }
+  ],
+  "header": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, 'updated as on 10.02.2026': consolidated text published by the Ministry of Electronics and Information Technology, showing the insertions and substitutions made by G.S.R. 120(E) of 10 February 2026 (Amendment Rules, 2026) and the corrigenda G.S.R. 148(E) of 26 February 2026. https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf (33 pages; page numbers removed; footnotes stay where the PDF prints them). Retrieved 1 December 2026."
+ },
+ {
+  "file": "in-meity-faq-page.txt",
+  "bytes": 46169,
+  "sha256": "87269c2393f28bd5c98a23d7ee1cc675c1e14fff0f1c7b649e39dae7ffb1d83d",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "in-it-rules-sgi-2026",
+    "role": "coded"
+   }
+  ],
+  "header": "Ministry of Electronics and Information Technology, Frequently Asked Questions on the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 (10 February 2026). https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf (19 pages). Official explanatory document, not the legal text. Retrieved 1 December 2026."
+ },
+ {
+  "file": "nyc-dcwp-page.txt",
+  "bytes": 814,
+  "sha256": "98ee30ed16eeb708bc59de28ddfadabb9e34acf8e03023e317c7913904feb41f",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-nyc-ll144",
+    "role": "read, not coded"
+   },
+   {
+    "law": "us-nyc-aedt-rules",
+    "role": "coded"
+   }
+  ],
+  "header": "New York City Department of Consumer and Worker Protection, page \"Automated Employment Decision Tools (AEDT)\", https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page (the paragraph on Local Law 144 and the rule; markup removed). Official page, not the legal text. Retrieved 1 December 2026."
+ },
+ {
+  "file": "nyc-dcwp-rule.txt",
+  "bytes": 24671,
+  "sha256": "f1e67b93f1b0f5c4efad5da5c0edd722892ffe8939fe7d225acfedfa196f9b7b",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-nyc-ll144",
+    "role": "read, not coded"
+   },
+   {
+    "law": "us-nyc-aedt-rules",
+    "role": "coded"
+   }
+  ],
+  "header": "New York City Department of Consumer and Worker Protection, Notice of Adoption of Final Rule: Rules of the City of New York, Title 6, Chapter 5, Subchapter T (Automated Employment Decision Tools), §§ 5-300 to 5-304. https://rules.cityofnewyork.us/wp-content/uploads/2023/04/DCWP-NOA-for-Use-of-Automated-Employment-Decisionmaking-Tools-2.pdf (10 pages; page numbers removed; the example tables are kept as extracted). Retrieved 1 December 2026."
+ },
+ {
+  "file": "nyc-ll144.txt",
+  "bytes": 7146,
+  "sha256": "7b0a0fed384ef15b40c7a5c8570eeb29b6ef72b92d5169c887b7f78e1a67793f",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-nyc-ll144",
+    "role": "coded"
+   },
+   {
+    "law": "us-nyc-aedt-rules",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "Local Laws of the City of New York for the Year 2021, No. 144 (Int. No. 1894-A): automated employment decision tools; adds Administrative Code §§ 20-870 to 20-874. New York City Council legislative file, https://legistar.council.nyc.gov/View.ashx?M=F&ID=10399761&GUID=F99584B7-57C8-469E-9637-46A0E780690E (page numbers removed). Retrieved 1 December 2026."
+ },
+ {
+  "file": "pe-ds115-2025-pcm.txt",
+  "bytes": 73874,
+  "sha256": "9b6c96809cde6ce13dc59bcc3746925cd7f0e6921128433394e57c4af3b64258",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "pe-l31814-regulation",
+    "role": "coded"
+   }
+  ],
+  "header": "Decreto Supremo N° 115-2025-PCM, que aprueba el Reglamento de la Ley N° 31814 (El Peruano, Normas Legales, 9 de setiembre de 2025, norma 2436426-1). Presidencia del Consejo de Ministros, https://www.gob.pe/institucion/pcm/normas-legales/7133522-115-2025-pcm ; file https://cdn.www.gob.pe/uploads/document/file/8619777/7133522-decreto-supremo-n-115-2025-pcm.PDF (10 pages, signed by Editora Perú; page numbers and running newspaper headers removed; column order as extracted: the end of the First Final Complementary Provision appears before its heading). Retrieved 1 December 2026."
+ },
+ {
+  "file": "pe-ley31814.txt",
+  "bytes": 7402,
+  "sha256": "caec916ef9473ebfc9737e170b5d85318c1868d4b517602297056c4ae822d2ac",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "pe-l31814-regulation",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "Ley N° 31814, Ley que promueve el uso de la inteligencia artificial en favor del desarrollo económico y social del país (El Peruano, Normas Legales, 5 de julio de 2023). Diario Oficial El Peruano, https://busquedas.elperuano.pe/dispositivo/NL/2192926-1 (HTML view of the published norm; markup removed). Retrieved 1 December 2026."
+ },
+ {
+  "file": "sv-d234.txt",
+  "bytes": 31157,
+  "sha256": "dd4820bc075fbabbc9baf6dd278f1ee9774f032d759dbb390c2a1a60a44f590d",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": null,
+    "role": "read, not coded (instrument dropped from this batch; see candidates.md)"
+   }
+  ],
+  "header": "El Salvador, Decreto Legislativo N.° 234: Ley de Fomento a Inteligencia Artificial y Tecnologías. Centro de Documentación Judicial, Corte Suprema de Justicia, https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/03/108ABE.PDF (11 pages; page numbers removed). Retrieved 1 December 2026."
+ },
+ {
+  "file": "wa-hb2225-sl.txt",
+  "bytes": 12244,
+  "sha256": "9e69b51cd12e780c501648206e4c5caea7d17386de6bd3f9050402c5c2594710",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-wa-hb2225",
+    "role": "coded"
+   }
+  ],
+  "header": "Washington Laws of 2026, Chapter 168: Engrossed Substitute House Bill 2225 (artificial intelligence companion chatbots), session law as certified. Washington State Legislature, https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/House/2225-S.SL.pdf (bill line numbers and page footers removed). Retrieved 1 December 2026."
+ }
+]

@@ -1,0 +1,263 @@
+[
+ {
+  "file": "ca-ab2713-chp.txt",
+  "bytes": 3176,
+  "sha256": "846fd4ec79505879ecf32ea499bb2b49a1b3df62ef20f246bd93bc30a104f3aa",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb942",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 856 (Assembly Bill 2713, California AI Transparency Act: system provenance data), chaptered 30 September 2026: BILL_VERSION_TBL 20250AB271393CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-ab853-chp.txt",
+  "bytes": 8845,
+  "sha256": "f2cb5571ff2a37446c7026acbf169ec0ffb7bf1fe921acf339375bff9d650e89",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb942",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2025, Chapter 674 (Assembly Bill 853, California AI Transparency Act), chaptered 13 October 2025: BILL_VERSION_TBL 20250AB85393CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-ccpa-admt-page.txt",
+  "bytes": 1352,
+  "sha256": "df40f5b7cb2fce71390bc2137f1791d246dca9bd5aeb9f989366e1b6ad02cd98",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-ccpa-admt",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California Privacy Protection Agency, rulemaking page 'CCPA Updates, Cybersecurity Audits, Risk Assessments, Automated Decisionmaking Technology (ADMT), and Insurance Companies', https://cppa.ca.gov/regulations/ccpa_updates.html . Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-ccpa-admt-regs.txt",
+  "bytes": 255542,
+  "sha256": "39ab4d5086c6316beaf5b443f231d27b7ca4f99699eb81847d43435d766a438a",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-ccpa-admt",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California Code of Regulations, Title 11, Division 6, Chapter 1 (California Consumer Privacy Act Regulations): text of regulations as approved by the Office of Administrative Law on 22 September 2025 (CCPA Updates, Cybersecurity Audits, Risk Assessments, Automated Decisionmaking Technology (ADMT) and Insurance Companies), effective 1 January 2026. California Privacy Protection Agency, https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf (127 pages; page headers removed, lines re-joined). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-ccpa-regs-2026.txt",
+  "bytes": 266868,
+  "sha256": "0b036698819951fa078352927094e5a7606da3df0c25f9b9a0c83eab19fff0b5",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-ccpa-admt",
+    "role": "coded"
+   }
+  ],
+  "header": "California Code of Regulations, Title 11, Division 6, Chapter 1 (California Consumer Privacy Act Regulations), published text (its title page gives the effective date), California Privacy Protection Agency, https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (103 pages; table of contents and page headers removed, lines re-joined). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb1000-chp.txt",
+  "bytes": 15138,
+  "sha256": "aceab307610025539a2d6e35c2ca0eae73d01007a8e3fd58d17b4b75ef9f0258",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb942",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 861 (Senate Bill 1000, California AI Transparency Act; urgency statute), chaptered 30 September 2026: BILL_VERSION_TBL 20250SB100094CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb1119-chp.txt",
+  "bytes": 34061,
+  "sha256": "0666f3a1e161c52d2ca5abee67f3ad141af696ba44b6df134d74fdc2f5f9f735",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb243",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 190 (Senate Bill 1119, Companion chatbots: children's safety), chaptered 10 September 2026: BILL_VERSION_TBL 20250SB111992CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb243-chp.txt",
+  "bytes": 6181,
+  "sha256": "35af8bb4f7fc402848ca5fa77e0f712de1f808d91135473c213eb4e52f7dec09",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb243",
+    "role": "coded"
+   }
+  ],
+  "header": "California, Statutes of 2025, Chapter 677 (Senate Bill 243, Companion chatbots), chaptered 13 October 2025: BILL_VERSION_TBL 20250SB24392CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb243-code.txt",
+  "bytes": 6219,
+  "sha256": "63b08541f9dbd9c19ccc566ee95bdd68742f655f667de210838e4797f5837f2f",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb243",
+    "role": "coded"
+   }
+  ],
+  "header": "California Business and Professions Code, Division 8, Chapter 22.6. Companion Chatbots [22601 - 22606]. Text of the sections in force, with the history note of each section, from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip, LAW_SECTION_TBL; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb867-chp.txt",
+  "bytes": 3170,
+  "sha256": "d2e9e0ea84d7f1b033eba993754428d96d968ed76145bce4ae65357acc0c2c8a",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb243",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "California, Statutes of 2026, Chapter 189 (Senate Bill 867, Toys: companion chatbots), chaptered 10 September 2026: BILL_VERSION_TBL 20250SB86793CHP. Bill text from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "ca-sb942-code.txt",
+  "bytes": 16831,
+  "sha256": "464dde823978a576e43ab75f80116e0a4b1934bc5d13d4de62852a0b7648f8bf",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ca-sb942",
+    "role": "coded"
+   }
+  ],
+  "header": "California Business and Professions Code, Division 8, Chapter 25. AI Transparency Act [22757 - 22757.6]. Text of the sections in force, with the history note of each section, from the California Legislature's official bulk data (downloads.leginfo.legislature.ca.gov/pubinfo_2025.zip, LAW_SECTION_TBL; file dated 30 November 2026). Retrieved 1 December 2026."
+ },
+ {
+  "file": "cn-anthro.txt",
+  "bytes": 16508,
+  "sha256": "57dbb541e9429aff07c90a001759d4054e8012850c5f08b0b5f250a83c253357",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "cn-anthropomorphic-ai",
+    "role": "coded"
+   }
+  ],
+  "header": "人工智能拟人化互动服务管理暂行办法 (Interim Measures for the Administration of Anthropomorphic AI Interaction Services). State Council Gazette page, https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html . Retrieved 1 December 2026."
+ },
+ {
+  "file": "cn-genai.txt",
+  "bytes": 11687,
+  "sha256": "3ca1eaaa43c14674bed1b5ab69ddf7c1b17d26c75637e3916487c452298880bb",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "cn-genai-measures",
+    "role": "coded"
+   }
+  ],
+  "header": "生成式人工智能服务管理暂行办法 (Interim Measures for the Management of Generative Artificial Intelligence Services; Order No. 15 of the Cyberspace Administration of China and six other departments, 10 July 2023). Official publication page of the Cyberspace Administration of China, https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm . Retrieved 1 December 2026."
+ },
+ {
+  "file": "cn-label.txt",
+  "bytes": 8317,
+  "sha256": "4300fdff1f2023cffab2a462159e2d3a8dc7ec5628706a02f27b321fe6f2e0f7",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "cn-ai-labelling-measures",
+    "role": "coded"
+   }
+  ],
+  "header": "人工智能生成合成内容标识办法 (Measures for Labelling AI-Generated Synthetic Content; 国信办通字〔2025〕2号, 7 March 2025). Official publication page of the Cyberspace Administration of China, https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm . Retrieved 1 December 2026."
+ },
+ {
+  "file": "coe-cets225-oj.txt",
+  "bytes": 32306,
+  "sha256": "905609982fb2f593323a2c0bb717ff3c0d59b4910eb88dfd8d666cab4915c430",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "coe-ai-convention",
+    "role": "coded"
+   }
+  ],
+  "header": "Council of Europe Framework Convention on Artificial Intelligence and Human Rights, Democracy and the Rule of Law (CETS No. 225), English text (one of the two authentic languages) as published in the Official Journal of the European Union, OJ L, 2026/1081, 13.5.2026 (ELI http://data.europa.eu/eli/agree_internation/2026/1081/oj), read at https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601081 . Retrieved 1 December 2026. The Council of Europe Treaty Office pages (rm.coe.int, www.coe.int) refused automated access on that date."
+ },
+ {
+  "file": "it-l132-2025.txt",
+  "bytes": 61141,
+  "sha256": "00fe155f5693346c610a93055b2c2ce2672fe9aab3980d08f896c469c66e9cba",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "it-l132-2025",
+    "role": "coded"
+   }
+  ],
+  "header": "LEGGE 23 settembre 2025, n. 132, Disposizioni e deleghe al Governo in materia di intelligenza artificiale (GU Serie Generale n. 223 del 25-09-2025; in vigore dal 10/10/2025). Testo vigente al 1 dicembre 2026 (versione 2026-06-27, dopo D.L. 31 ottobre 2025, n. 159 conv. L. 29 dicembre 2025, n. 198, e D.L. 26 giugno 2026, n. 107), esportato in Akoma Ntoso da Normattiva: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132 (note redazionali omesse; le doppie parentesi (( )) segnalano il testo modificato). Retrieved 1 December 2026."
+ },
+ {
+  "file": "kr-decree.txt",
+  "bytes": 61400,
+  "sha256": "44434bd1a1465615fe36a24564c7be0edc774de940bddc846de3dfa22097b3c9",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "kr-ai-basic-act-decree",
+    "role": "coded"
+   }
+  ],
+  "header": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법 시행령 (Enforcement Decree of the Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust), current-law page of the Korea Ministry of Government Legislation (국가법령정보센터), https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령 , version shown: [시행 2026. 8. 20.] [대통령령 제36580호, 2026. 8. 18., 타법개정]. Retrieved 1 December 2026."
+ },
+ {
+  "file": "ny-raise-ch699.txt",
+  "bytes": 14343,
+  "sha256": "793d7a09de59ad9639817fe9c0968da5755a4b7b8d31395f9b4e246dbc9f039b",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ny-raise",
+    "role": "read, not coded"
+   }
+  ],
+  "header": "New York Laws of 2025, Chapter 699 (Senate Bill S.6953-B, same as A.6453-B; the Responsible AI Safety and Education (RAISE) Act as first enacted; signed December 2025). Bill text as printed, from the New York State Assembly bill information page https://nyassembly.gov/leg/?bn=S06953&term=2025&Text=Y . Retrieved 1 December 2026. Superseded before taking effect by Chapter 96 of the Laws of 2026 (saved as ny-raise-ch96.txt).",
+  "header_correction": "Correction of 1 Dec 2026 (standing correction N3): the words \"Superseded before taking effect by Chapter 96 of the Laws of 2026\" in this header are not supported by the record. Correct reading: replaced by Chapter 96 of the Laws of 2026 (signed 27 March 2026, after the ninetieth day). Chapter 699 took effect by its own terms on 19 March 2026; whether it had effect after 27 March 2026 is not settled. The header of the saved text is left unchanged so that its sha256 stays valid (text-versions/wave-a-blind/STANDING.md part (b))."
+ },
+ {
+  "file": "ny-raise-ch96.txt",
+  "bytes": 28863,
+  "sha256": "aa0f6acb3653b261f3ae31cd7b641d8e4ba05008eecb057baa1d39632d7546c0",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "us-ny-raise",
+    "role": "coded"
+   }
+  ],
+  "header": "New York Laws of 2026, Chapter 96 (Senate Bill S.8828, same as A.9449; signed 27 March 2026): chapter amendment that repeals Article 44-B of the General Business Law as added by Chapter 699 of the Laws of 2025 (S.6953-B/A.6453-B, the RAISE Act) and adds a new Article 44-B. Bill text as printed (new matter; old law in brackets omitted; print line numbers and page headers removed; words hyphenated at a line end are left as printed), from the New York State Assembly bill information page https://nyassembly.gov/leg/?bn=S08828&term=2025&Text=Y . Retrieved 1 December 2026."
+ },
+ {
+  "file": "tw-zh.txt",
+  "bytes": 10166,
+  "sha256": "0cb2723bc004e7b0bbcf5b9d27f6a1cb207d34d5efb1d542773d069466e938d1",
+  "retrieved_on": "2026-12-01",
+  "used_by": [
+   {
+    "law": "tw-ai-basic-act",
+    "role": "coded"
+   }
+  ],
+  "header": "人工智慧基本法 (Artificial Intelligence Basic Act), Laws & Regulations Database of the Republic of China (Taiwan), Ministry of Justice, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093 . Retrieved 1 December 2026."
+ }
+]

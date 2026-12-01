@@ -12,6 +12,7 @@ import { httpUrl as coreHttpUrl } from '../src/core/url.js';
 import { httpUrl as incidentUrl, ISO_DATE, validateCase } from '../src/incidents/validate.js';
 import { validateEntry } from '../src/algorithms/merge.js';
 import { runQualityReport } from '../src/jobs/quality-report.js';
+import { OBSERVATORY_DEFS } from '../src/modules/datasets/index.js';
 
 describe('shared validation library', () => {
   it('checks dates at the precision the source gives them', () => {
@@ -120,9 +121,14 @@ describe('data quality report', () => {
     // Admin page: per dataset, limited to the datasets of the person's areas; advisors have no access.
     const analyst = await staffCaller(ctx, 'analyst'), editor = await staffCaller(ctx, 'editor'), advisor = await staffCaller(ctx, 'advisor');
     const a = await (await analyst('GET', '/datasets/quality')).json() as any;
-    expect(a.datasets.map((d: any) => d.subject_type)).toEqual(['im_cases', 'enf_actions', 'ia_assessments', 'evo_evaluations', 'std_adoptions', 'acc_mechanisms', 'aim_models', 'rp_publications']);   // + observatories area (M3.0, M3.5, M3.9, M3.13)
+    // The scaffold datasets come from the Target Registry (modules/targets/registry.ts → OBSERVATORY_DEFS), in its order:
+    // the list is derived, so a newly registered dataset does not break this test (1 Dec 2026: 17 definitions).
+    const obs = OBSERVATORY_DEFS.filter((d) => d.area === 'observatories').map((d) => d.recordType);
+    expect(obs.length).toBeGreaterThanOrEqual(7);
+    expect(new Set(obs).size).toBe(obs.length);
+    expect(a.datasets.map((d: any) => d.subject_type)).toEqual(['im_cases', ...obs]);
     const e = await (await editor('GET', '/datasets/quality')).json() as any;
-    expect(e.datasets.map((d: any) => d.subject_type)).toEqual(['intel_records', 'intel_institutions', 'algo_systems', 'enf_actions', 'ia_assessments', 'evo_evaluations', 'std_adoptions', 'acc_mechanisms', 'aim_models', 'rp_publications']);   // + the observatories' record datasets (aipolicy 2.0)
+    expect(e.datasets.map((d: any) => d.subject_type)).toEqual(['intel_records', 'intel_institutions', 'algo_systems', ...obs]);
     const ai = await (await analyst('GET', '/datasets/quality/issues')).json() as any;
     expect(new Set(ai.items.map((i: any) => i.dataset))).toEqual(new Set(['incident-map']));
     expect((await editor('GET', '/datasets/quality/issues?check=invalid_country')).status).toBe(200);

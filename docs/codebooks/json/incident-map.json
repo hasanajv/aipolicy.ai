@@ -1,0 +1,1425 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "incident-map",
+  "title": "AI Incident Map",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../incident-map.md",
+  "description": "The AI Incident Map is a sourced record of documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so. It is being built by aipolicy, a Swiss-based research project, as part of its Bias Registry. One entry is one case: one system, one organisation, one course of events.",
+  "unit_of_observation": "case",
+  "id_format": "IM- followed by 6 hexadecimal characters of a hash of the collector key (schema note; no database constraint)",
+  "api": "/v1/incidents",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Incident Map, {edition}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "id",
+        "title": "Case ID",
+        "type": "string",
+        "description": "The permanent id of the case on the map (IM- and six characters). It does not change."
+      },
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "A neutral description of the case, in our own words."
+      },
+      {
+        "name": "case_name",
+        "title": "Formal case name",
+        "type": "string",
+        "description": "The name or number of the litigation or decision, where there is one."
+      },
+      {
+        "name": "country",
+        "title": "Country code",
+        "type": "string",
+        "description": "Where the harm occurred (the main country), as an ISO 3166-1 code and by name."
+      },
+      {
+        "name": "country_name",
+        "title": "Country",
+        "type": "string",
+        "description": "Where the harm occurred (the main country), as an ISO 3166-1 code and by name."
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries",
+        "type": "string",
+        "description": null,
+        "format": "list"
+      },
+      {
+        "name": "place",
+        "title": "Place",
+        "type": "string",
+        "description": "The city or region, only where the case concerns a specific place. Empty for cases that concern a whole country."
+      },
+      {
+        "name": "lat",
+        "title": "Latitude",
+        "type": "number",
+        "description": "The city or region, only where the case concerns a specific place. Empty for cases that concern a whole country."
+      },
+      {
+        "name": "lon",
+        "title": "Longitude",
+        "type": "number",
+        "description": "The city or region, only where the case concerns a specific place. Empty for cases that concern a whole country."
+      },
+      {
+        "name": "date_start",
+        "title": "Start (harm or deployment began)",
+        "type": "string",
+        "description": "When the harm or the deployment began (a year, a year and month, or a date).",
+        "format": "partial-date"
+      },
+      {
+        "name": "date_key",
+        "title": "Date of the key ruling, decision or report",
+        "type": "string",
+        "description": null,
+        "format": "partial-date"
+      },
+      {
+        "name": "sector",
+        "title": "Sector",
+        "type": "string",
+        "description": "The area of life the system was used in.",
+        "constraints": {
+          "enum": [
+            "social_benefits",
+            "employment",
+            "tax_and_revenue",
+            "policing_and_security",
+            "justice_and_courts",
+            "migration_and_borders",
+            "health",
+            "education",
+            "transport_and_mobility",
+            "housing_and_planning",
+            "finance_credit_insurance",
+            "consumer_and_platforms",
+            "media_and_information",
+            "public_services",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "social_benefits",
+              "label": "Social benefits",
+              "definition": null
+            },
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": null
+            },
+            {
+              "code": "tax_and_revenue",
+              "label": "Tax and revenue",
+              "definition": null
+            },
+            {
+              "code": "policing_and_security",
+              "label": "Policing and security",
+              "definition": null
+            },
+            {
+              "code": "justice_and_courts",
+              "label": "Justice and courts",
+              "definition": null
+            },
+            {
+              "code": "migration_and_borders",
+              "label": "Migration and borders",
+              "definition": null
+            },
+            {
+              "code": "health",
+              "label": "Health",
+              "definition": null
+            },
+            {
+              "code": "education",
+              "label": "Education",
+              "definition": null
+            },
+            {
+              "code": "transport_and_mobility",
+              "label": "Transport and mobility",
+              "definition": null
+            },
+            {
+              "code": "housing_and_planning",
+              "label": "Housing and planning",
+              "definition": null
+            },
+            {
+              "code": "finance_credit_insurance",
+              "label": "Finance, credit and insurance",
+              "definition": null
+            },
+            {
+              "code": "consumer_and_platforms",
+              "label": "Consumer services and platforms",
+              "definition": null
+            },
+            {
+              "code": "media_and_information",
+              "label": "Media and information",
+              "definition": null
+            },
+            {
+              "code": "public_services",
+              "label": "Public services",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "system_name",
+        "title": "System name",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "system_type",
+        "title": "Type of system",
+        "type": "string",
+        "description": "What kind of system it was, and whether the sources describe it as AI or machine learning, as rule-based automation, or do not say.",
+        "constraints": {
+          "enum": [
+            "risk_scoring_or_fraud_detection",
+            "eligibility_or_entitlement_decision",
+            "facial_or_biometric_recognition",
+            "hiring_or_worker_management",
+            "credit_or_insurance_scoring",
+            "predictive_policing_or_justice_risk",
+            "content_recommendation_or_moderation",
+            "generative_ai",
+            "autonomous_vehicle_or_robot",
+            "automated_debt_or_enforcement",
+            "medical_or_health_algorithm",
+            "education_assessment_or_proctoring",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "risk_scoring_or_fraud_detection",
+              "label": "Risk scoring or fraud detection",
+              "definition": "A system that scores people or cases for risk, or selects them for a fraud check."
+            },
+            {
+              "code": "eligibility_or_entitlement_decision",
+              "label": "Eligibility or entitlement decision",
+              "definition": "A system that decides, or prepares the decision, whether a person receives a benefit, a service or a status."
+            },
+            {
+              "code": "facial_or_biometric_recognition",
+              "label": "Facial or biometric recognition",
+              "definition": "A system that identifies or verifies people from their face, voice, fingerprints or other body features."
+            },
+            {
+              "code": "hiring_or_worker_management",
+              "label": "Hiring or worker management",
+              "definition": "A system used to screen job applicants, or to allocate, monitor, rate or dismiss workers."
+            },
+            {
+              "code": "credit_or_insurance_scoring",
+              "label": "Credit or insurance scoring",
+              "definition": "A system that scores people for credit, lending, insurance prices or similar financial decisions."
+            },
+            {
+              "code": "predictive_policing_or_justice_risk",
+              "label": "Predictive policing or justice risk assessment",
+              "definition": "A system that predicts where crime may happen or who may offend, or that rates a person's risk in criminal justice."
+            },
+            {
+              "code": "content_recommendation_or_moderation",
+              "label": "Content recommendation or moderation",
+              "definition": "A system that ranks, recommends, removes or restricts content or accounts."
+            },
+            {
+              "code": "generative_ai",
+              "label": "Generative AI",
+              "definition": "A system that produces text, images, audio or video, such as a chatbot or an image generator."
+            },
+            {
+              "code": "autonomous_vehicle_or_robot",
+              "label": "Autonomous vehicle or robot",
+              "definition": "A vehicle or machine that moves or acts without a person controlling each step."
+            },
+            {
+              "code": "automated_debt_or_enforcement",
+              "label": "Automated debt recovery or enforcement",
+              "definition": "A system that calculates debts, issues demands or fines, or starts enforcement automatically."
+            },
+            {
+              "code": "medical_or_health_algorithm",
+              "label": "Medical or health algorithm",
+              "definition": "A system used in diagnosis, triage, treatment or the allocation of care."
+            },
+            {
+              "code": "education_assessment_or_proctoring",
+              "label": "Education assessment or proctoring",
+              "definition": "A system that grades students, predicts results or monitors exams."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "ai_involved",
+        "title": "AI involved",
+        "type": "string",
+        "description": "What kind of system it was, and whether the sources describe it as AI or machine learning, as rule-based automation, or do not say.",
+        "constraints": {
+          "enum": [
+            "ai_or_machine_learning",
+            "rule_based_automation",
+            "unclear"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "ai_or_machine_learning",
+              "label": "AI or machine learning",
+              "definition": "The sources describe the system as artificial intelligence or as a model trained on data."
+            },
+            {
+              "code": "rule_based_automation",
+              "label": "Rule-based automation",
+              "definition": "The sources describe a system that applied fixed rules automatically, without a trained model. Included because it made decisions about people at scale."
+            },
+            {
+              "code": "unclear",
+              "label": "Not clear from the sources",
+              "definition": "The sources do not say how the system worked."
+            }
+          ]
+        }
+      },
+      {
+        "name": "deployer",
+        "title": "Organisation that used the system",
+        "type": "string",
+        "description": "The deployer, as the sources name it. Private individuals are never named."
+      },
+      {
+        "name": "deployer_type",
+        "title": "Type of organisation",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "public_body",
+            "company",
+            "police_or_justice",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "public_body",
+              "label": "Public body",
+              "definition": null
+            },
+            {
+              "code": "company",
+              "label": "Company",
+              "definition": null
+            },
+            {
+              "code": "police_or_justice",
+              "label": "Police or justice authority",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "developer",
+        "title": "Developer or vendor",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "harm_types",
+        "title": "Types of harm",
+        "type": "string",
+        "description": "What happened to people, on which grounds where the sources state them, and who was affected in the sources' words.",
+        "format": "list",
+        "constraints": {
+          "enum": [
+            "discrimination",
+            "wrongful_denial_of_benefit_or_service",
+            "financial_loss_or_wrongful_debt",
+            "wrongful_arrest_or_detention",
+            "privacy_or_data_protection_violation",
+            "loss_of_employment_or_opportunity",
+            "physical_harm_or_death",
+            "psychological_harm",
+            "reputational_harm",
+            "denial_of_due_process"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "discrimination",
+              "label": "Discrimination",
+              "definition": null
+            },
+            {
+              "code": "wrongful_denial_of_benefit_or_service",
+              "label": "Wrongful denial of a benefit or service",
+              "definition": null
+            },
+            {
+              "code": "financial_loss_or_wrongful_debt",
+              "label": "Financial loss or wrongful debt",
+              "definition": null
+            },
+            {
+              "code": "wrongful_arrest_or_detention",
+              "label": "Wrongful arrest or detention",
+              "definition": null
+            },
+            {
+              "code": "privacy_or_data_protection_violation",
+              "label": "Privacy or data protection violation",
+              "definition": null
+            },
+            {
+              "code": "loss_of_employment_or_opportunity",
+              "label": "Loss of employment or opportunity",
+              "definition": null
+            },
+            {
+              "code": "physical_harm_or_death",
+              "label": "Physical harm or death",
+              "definition": null
+            },
+            {
+              "code": "psychological_harm",
+              "label": "Psychological harm",
+              "definition": null
+            },
+            {
+              "code": "reputational_harm",
+              "label": "Reputational harm",
+              "definition": null
+            },
+            {
+              "code": "denial_of_due_process",
+              "label": "Denial of due process",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "affected_groups",
+        "title": "Affected groups",
+        "type": "string",
+        "description": "What happened to people, on which grounds where the sources state them, and who was affected in the sources' words.",
+        "format": "list"
+      },
+      {
+        "name": "protected_grounds",
+        "title": "Protected grounds",
+        "type": "string",
+        "description": "What happened to people, on which grounds where the sources state them, and who was affected in the sources' words.",
+        "format": "list",
+        "constraints": {
+          "enum": [
+            "race_or_ethnicity",
+            "nationality_or_migration_status",
+            "sex_or_gender",
+            "age",
+            "disability",
+            "religion",
+            "socioeconomic_status",
+            "sexual_orientation",
+            "other",
+            "none_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "race_or_ethnicity",
+              "label": "Race or ethnicity",
+              "definition": null
+            },
+            {
+              "code": "nationality_or_migration_status",
+              "label": "Nationality or migration status",
+              "definition": null
+            },
+            {
+              "code": "sex_or_gender",
+              "label": "Sex or gender",
+              "definition": null
+            },
+            {
+              "code": "age",
+              "label": "Age",
+              "definition": null
+            },
+            {
+              "code": "disability",
+              "label": "Disability",
+              "definition": null
+            },
+            {
+              "code": "religion",
+              "label": "Religion",
+              "definition": null
+            },
+            {
+              "code": "socioeconomic_status",
+              "label": "Socioeconomic status",
+              "definition": null
+            },
+            {
+              "code": "sexual_orientation",
+              "label": "Sexual orientation",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "none_stated",
+              "label": "None stated in the sources",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "people_affected",
+        "title": "People affected (as the source states)",
+        "type": "string",
+        "description": "The number as the source states it, with its qualifier (for example \"about 26,000 families\")."
+      },
+      {
+        "name": "legal_status",
+        "title": "Legal status",
+        "type": "string",
+        "description": "How far the matter has got. Pending and settled matters are allegations; a settlement is not a finding of wrongdoing.",
+        "constraints": {
+          "enum": [
+            "final_court_ruling",
+            "court_ruling_under_appeal",
+            "regulator_decision",
+            "regulator_decision_under_appeal",
+            "official_inquiry_finding",
+            "acknowledged_by_operator",
+            "settlement_no_admission",
+            "pending_litigation",
+            "regulator_investigation_open",
+            "study_or_audit_finding",
+            "reported_only",
+            "claim_rejected_or_no_violation_found",
+            "decision_annulled"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "final_court_ruling",
+              "label": "Final court ruling",
+              "definition": "A court has ruled and, as far as the sources show, the ruling is final (no appeal is pending)."
+            },
+            {
+              "code": "court_ruling_under_appeal",
+              "label": "Court ruling, under appeal",
+              "definition": "A court has ruled, but an appeal is pending or still possible. The ruling may be changed or set aside."
+            },
+            {
+              "code": "regulator_decision",
+              "label": "Regulator decision",
+              "definition": "A regulator or supervisory authority has issued a decision (for example a fine or an order) and the sources show no pending appeal."
+            },
+            {
+              "code": "regulator_decision_under_appeal",
+              "label": "Regulator decision, under appeal",
+              "definition": "A regulator has issued a decision that the organisation is challenging. The decision may be changed or annulled."
+            },
+            {
+              "code": "official_inquiry_finding",
+              "label": "Finding of an official inquiry",
+              "definition": "An official inquiry, audit office, ombudsman or parliamentary committee has published findings. These are official findings, not a court judgment."
+            },
+            {
+              "code": "acknowledged_by_operator",
+              "label": "Acknowledged by the operator",
+              "definition": "The organisation that used the system has itself publicly acknowledged the problem."
+            },
+            {
+              "code": "settlement_no_admission",
+              "label": "Settled without admission",
+              "definition": "The matter was settled. A settlement is not a finding of wrongdoing, and the organisation did not admit the claims."
+            },
+            {
+              "code": "pending_litigation",
+              "label": "Pending litigation",
+              "definition": "A case has been filed and is not decided. The claims are allegations that have not been proven."
+            },
+            {
+              "code": "regulator_investigation_open",
+              "label": "Regulator investigation open",
+              "definition": "A regulator has opened an investigation or announced charges. Nothing has been decided."
+            },
+            {
+              "code": "study_or_audit_finding",
+              "label": "Study or audit finding",
+              "definition": "A peer-reviewed study, or an analysis the operator itself disclosed, reports the problem. No court or regulator has ruled on it."
+            },
+            {
+              "code": "reported_only",
+              "label": "Reported only",
+              "definition": "The case rests on press or civil-society reporting. No court, regulator or official inquiry has made a finding."
+            },
+            {
+              "code": "claim_rejected_or_no_violation_found",
+              "label": "Claim rejected or no violation found",
+              "definition": "A court, tribunal or regulator examined the matter and rejected the claim, found no violation, or found the system compliant."
+            },
+            {
+              "code": "decision_annulled",
+              "label": "Decision annulled",
+              "definition": "An earlier decision, fine or ban against the organisation was annulled or cancelled by a court, and no later ruling has restored it."
+            }
+          ]
+        }
+      },
+      {
+        "name": "status_group",
+        "title": "Status group",
+        "type": "string",
+        "description": "Established (court, regulator, official inquiry, or acknowledged by the operator), alleged or pending, reported, or not upheld (the claim was rejected, no violation was found, or an earlier decision was annulled: not a finding of harm).",
+        "constraints": {
+          "enum": [
+            "established",
+            "alleged_or_pending",
+            "reported",
+            "not_upheld"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "established",
+              "label": "Established",
+              "definition": "Decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation itself."
+            },
+            {
+              "code": "alleged_or_pending",
+              "label": "Alleged or pending",
+              "definition": "Under appeal, settled without admission, or not yet decided. These are allegations, not findings."
+            },
+            {
+              "code": "reported",
+              "label": "Reported",
+              "definition": "Reported by a study, an audit, the press or civil society. No court or regulator has ruled."
+            },
+            {
+              "code": "not_upheld",
+              "label": "Not upheld",
+              "definition": "The matter was examined and the claim was not upheld, or an earlier decision against the organisation was annulled. Shown so the record is complete: these are not findings of harm."
+            }
+          ]
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "description": "The date at which our sources establish the legal status.",
+        "format": "partial-date"
+      },
+      {
+        "name": "outcome",
+        "title": "Outcome",
+        "type": "string",
+        "description": "Fines, compensation, withdrawal of the system or changes of law, as sourced. Amounts are in the currency of the decision and are not converted. A fine that was annulled is described in the outcome and is not given as a sanction amount."
+      },
+      {
+        "name": "sanction_amount",
+        "title": "Sanction amount",
+        "type": "number",
+        "description": "Fines, compensation, withdrawal of the system or changes of law, as sourced. Amounts are in the currency of the decision and are not converted. A fine that was annulled is described in the outcome and is not given as a sanction amount."
+      },
+      {
+        "name": "sanction_currency",
+        "title": "Sanction currency",
+        "type": "string",
+        "description": "Fines, compensation, withdrawal of the system or changes of law, as sourced. Amounts are in the currency of the decision and are not converted. A fine that was annulled is described in the outcome and is not given as a sanction amount."
+      },
+      {
+        "name": "subject_position",
+        "title": "Position of the organisation",
+        "type": "string",
+        "description": "What the organisation has said, for every case that is alleged, pending or reported. Optional where the matter is established or was not upheld."
+      },
+      {
+        "name": "evidence_grade",
+        "title": "Evidence grade",
+        "type": "string",
+        "description": "A: an official document was retrieved. B: the official act is established through two independent secondary sources, or the case rests on a study. C: press or NGO reporting only (at least two independent outlets, or one in-depth investigation); the legal status shown is as those sources report it.",
+        "constraints": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "A",
+              "label": "A: official document",
+              "definition": "An official primary document was retrieved: a court judgment or order, a regulator's decision or press release, the report of an official inquiry, audit office, ombudsman or parliament, or the operator's own published admission."
+            },
+            {
+              "code": "B",
+              "label": "B: official act through secondary sources, or a study",
+              "definition": "The official act is established through at least two independent reputable secondary sources (the primary document could not be retrieved), or the case rests on a peer-reviewed study or the operator's own disclosed analysis."
+            },
+            {
+              "code": "C",
+              "label": "C: press or civil-society reporting",
+              "definition": "Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it."
+            }
+          ]
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "what_the_system_did",
+        "title": "What the system did",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "status_source_url",
+        "title": "Source of the legal status",
+        "type": "string",
+        "description": null,
+        "format": "uri"
+      },
+      {
+        "name": "sources_count",
+        "title": "sources_count",
+        "type": "integer",
+        "description": null
+      },
+      {
+        "name": "first_source_url",
+        "title": "first_source_url",
+        "type": "string",
+        "description": null,
+        "format": "uri"
+      },
+      {
+        "name": "published_at",
+        "title": "Published",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "updated_at",
+        "title": "Last updated",
+        "type": "string",
+        "description": null
+      }
+    ]
+  },
+  "required": [
+    "ai_involved",
+    "country",
+    "date_key",
+    "date_start",
+    "deployer",
+    "deployer_type",
+    "evidence_grade",
+    "harm_types",
+    "legal_status",
+    "sector",
+    "status_as_of",
+    "summary",
+    "system_type",
+    "title",
+    "what_the_system_did"
+  ],
+  "internal": [
+    "collector_confidence",
+    "review_note"
+  ],
+  "vocabularies": {
+    "sector": [
+      {
+        "code": "social_benefits",
+        "label": "Social benefits",
+        "definition": null
+      },
+      {
+        "code": "employment",
+        "label": "Employment",
+        "definition": null
+      },
+      {
+        "code": "tax_and_revenue",
+        "label": "Tax and revenue",
+        "definition": null
+      },
+      {
+        "code": "policing_and_security",
+        "label": "Policing and security",
+        "definition": null
+      },
+      {
+        "code": "justice_and_courts",
+        "label": "Justice and courts",
+        "definition": null
+      },
+      {
+        "code": "migration_and_borders",
+        "label": "Migration and borders",
+        "definition": null
+      },
+      {
+        "code": "health",
+        "label": "Health",
+        "definition": null
+      },
+      {
+        "code": "education",
+        "label": "Education",
+        "definition": null
+      },
+      {
+        "code": "transport_and_mobility",
+        "label": "Transport and mobility",
+        "definition": null
+      },
+      {
+        "code": "housing_and_planning",
+        "label": "Housing and planning",
+        "definition": null
+      },
+      {
+        "code": "finance_credit_insurance",
+        "label": "Finance, credit and insurance",
+        "definition": null
+      },
+      {
+        "code": "consumer_and_platforms",
+        "label": "Consumer services and platforms",
+        "definition": null
+      },
+      {
+        "code": "media_and_information",
+        "label": "Media and information",
+        "definition": null
+      },
+      {
+        "code": "public_services",
+        "label": "Public services",
+        "definition": null
+      },
+      {
+        "code": "other",
+        "label": "Other",
+        "definition": null
+      }
+    ],
+    "system_type": [
+      {
+        "code": "risk_scoring_or_fraud_detection",
+        "label": "Risk scoring or fraud detection",
+        "definition": "A system that scores people or cases for risk, or selects them for a fraud check."
+      },
+      {
+        "code": "eligibility_or_entitlement_decision",
+        "label": "Eligibility or entitlement decision",
+        "definition": "A system that decides, or prepares the decision, whether a person receives a benefit, a service or a status."
+      },
+      {
+        "code": "facial_or_biometric_recognition",
+        "label": "Facial or biometric recognition",
+        "definition": "A system that identifies or verifies people from their face, voice, fingerprints or other body features."
+      },
+      {
+        "code": "hiring_or_worker_management",
+        "label": "Hiring or worker management",
+        "definition": "A system used to screen job applicants, or to allocate, monitor, rate or dismiss workers."
+      },
+      {
+        "code": "credit_or_insurance_scoring",
+        "label": "Credit or insurance scoring",
+        "definition": "A system that scores people for credit, lending, insurance prices or similar financial decisions."
+      },
+      {
+        "code": "predictive_policing_or_justice_risk",
+        "label": "Predictive policing or justice risk assessment",
+        "definition": "A system that predicts where crime may happen or who may offend, or that rates a person's risk in criminal justice."
+      },
+      {
+        "code": "content_recommendation_or_moderation",
+        "label": "Content recommendation or moderation",
+        "definition": "A system that ranks, recommends, removes or restricts content or accounts."
+      },
+      {
+        "code": "generative_ai",
+        "label": "Generative AI",
+        "definition": "A system that produces text, images, audio or video, such as a chatbot or an image generator."
+      },
+      {
+        "code": "autonomous_vehicle_or_robot",
+        "label": "Autonomous vehicle or robot",
+        "definition": "A vehicle or machine that moves or acts without a person controlling each step."
+      },
+      {
+        "code": "automated_debt_or_enforcement",
+        "label": "Automated debt recovery or enforcement",
+        "definition": "A system that calculates debts, issues demands or fines, or starts enforcement automatically."
+      },
+      {
+        "code": "medical_or_health_algorithm",
+        "label": "Medical or health algorithm",
+        "definition": "A system used in diagnosis, triage, treatment or the allocation of care."
+      },
+      {
+        "code": "education_assessment_or_proctoring",
+        "label": "Education assessment or proctoring",
+        "definition": "A system that grades students, predicts results or monitors exams."
+      },
+      {
+        "code": "other",
+        "label": "Other",
+        "definition": null
+      }
+    ],
+    "harm_types": [
+      {
+        "code": "discrimination",
+        "label": "Discrimination",
+        "definition": null
+      },
+      {
+        "code": "wrongful_denial_of_benefit_or_service",
+        "label": "Wrongful denial of a benefit or service",
+        "definition": null
+      },
+      {
+        "code": "financial_loss_or_wrongful_debt",
+        "label": "Financial loss or wrongful debt",
+        "definition": null
+      },
+      {
+        "code": "wrongful_arrest_or_detention",
+        "label": "Wrongful arrest or detention",
+        "definition": null
+      },
+      {
+        "code": "privacy_or_data_protection_violation",
+        "label": "Privacy or data protection violation",
+        "definition": null
+      },
+      {
+        "code": "loss_of_employment_or_opportunity",
+        "label": "Loss of employment or opportunity",
+        "definition": null
+      },
+      {
+        "code": "physical_harm_or_death",
+        "label": "Physical harm or death",
+        "definition": null
+      },
+      {
+        "code": "psychological_harm",
+        "label": "Psychological harm",
+        "definition": null
+      },
+      {
+        "code": "reputational_harm",
+        "label": "Reputational harm",
+        "definition": null
+      },
+      {
+        "code": "denial_of_due_process",
+        "label": "Denial of due process",
+        "definition": null
+      }
+    ],
+    "protected_grounds": [
+      {
+        "code": "race_or_ethnicity",
+        "label": "Race or ethnicity",
+        "definition": null
+      },
+      {
+        "code": "nationality_or_migration_status",
+        "label": "Nationality or migration status",
+        "definition": null
+      },
+      {
+        "code": "sex_or_gender",
+        "label": "Sex or gender",
+        "definition": null
+      },
+      {
+        "code": "age",
+        "label": "Age",
+        "definition": null
+      },
+      {
+        "code": "disability",
+        "label": "Disability",
+        "definition": null
+      },
+      {
+        "code": "religion",
+        "label": "Religion",
+        "definition": null
+      },
+      {
+        "code": "socioeconomic_status",
+        "label": "Socioeconomic status",
+        "definition": null
+      },
+      {
+        "code": "sexual_orientation",
+        "label": "Sexual orientation",
+        "definition": null
+      },
+      {
+        "code": "other",
+        "label": "Other",
+        "definition": null
+      },
+      {
+        "code": "none_stated",
+        "label": "None stated in the sources",
+        "definition": null
+      }
+    ],
+    "legal_status": [
+      {
+        "code": "final_court_ruling",
+        "label": "Final court ruling",
+        "definition": "A court has ruled and, as far as the sources show, the ruling is final (no appeal is pending)."
+      },
+      {
+        "code": "court_ruling_under_appeal",
+        "label": "Court ruling, under appeal",
+        "definition": "A court has ruled, but an appeal is pending or still possible. The ruling may be changed or set aside."
+      },
+      {
+        "code": "regulator_decision",
+        "label": "Regulator decision",
+        "definition": "A regulator or supervisory authority has issued a decision (for example a fine or an order) and the sources show no pending appeal."
+      },
+      {
+        "code": "regulator_decision_under_appeal",
+        "label": "Regulator decision, under appeal",
+        "definition": "A regulator has issued a decision that the organisation is challenging. The decision may be changed or annulled."
+      },
+      {
+        "code": "official_inquiry_finding",
+        "label": "Finding of an official inquiry",
+        "definition": "An official inquiry, audit office, ombudsman or parliamentary committee has published findings. These are official findings, not a court judgment."
+      },
+      {
+        "code": "acknowledged_by_operator",
+        "label": "Acknowledged by the operator",
+        "definition": "The organisation that used the system has itself publicly acknowledged the problem."
+      },
+      {
+        "code": "settlement_no_admission",
+        "label": "Settled without admission",
+        "definition": "The matter was settled. A settlement is not a finding of wrongdoing, and the organisation did not admit the claims."
+      },
+      {
+        "code": "pending_litigation",
+        "label": "Pending litigation",
+        "definition": "A case has been filed and is not decided. The claims are allegations that have not been proven."
+      },
+      {
+        "code": "regulator_investigation_open",
+        "label": "Regulator investigation open",
+        "definition": "A regulator has opened an investigation or announced charges. Nothing has been decided."
+      },
+      {
+        "code": "study_or_audit_finding",
+        "label": "Study or audit finding",
+        "definition": "A peer-reviewed study, or an analysis the operator itself disclosed, reports the problem. No court or regulator has ruled on it."
+      },
+      {
+        "code": "reported_only",
+        "label": "Reported only",
+        "definition": "The case rests on press or civil-society reporting. No court, regulator or official inquiry has made a finding."
+      },
+      {
+        "code": "claim_rejected_or_no_violation_found",
+        "label": "Claim rejected or no violation found",
+        "definition": "A court, tribunal or regulator examined the matter and rejected the claim, found no violation, or found the system compliant."
+      },
+      {
+        "code": "decision_annulled",
+        "label": "Decision annulled",
+        "definition": "An earlier decision, fine or ban against the organisation was annulled or cancelled by a court, and no later ruling has restored it."
+      }
+    ],
+    "evidence_grade": [
+      {
+        "code": "A",
+        "label": "A: official document",
+        "definition": "An official primary document was retrieved: a court judgment or order, a regulator's decision or press release, the report of an official inquiry, audit office, ombudsman or parliament, or the operator's own published admission."
+      },
+      {
+        "code": "B",
+        "label": "B: official act through secondary sources, or a study",
+        "definition": "The official act is established through at least two independent reputable secondary sources (the primary document could not be retrieved), or the case rests on a peer-reviewed study or the operator's own disclosed analysis."
+      },
+      {
+        "code": "C",
+        "label": "C: press or civil-society reporting",
+        "definition": "Press or NGO reporting only (at least two independent outlets, or one in-depth investigation). The legal status shown is as those sources report it."
+      }
+    ],
+    "deployer_type": [
+      {
+        "code": "public_body",
+        "label": "Public body",
+        "definition": null
+      },
+      {
+        "code": "company",
+        "label": "Company",
+        "definition": null
+      },
+      {
+        "code": "police_or_justice",
+        "label": "Police or justice authority",
+        "definition": null
+      },
+      {
+        "code": "other",
+        "label": "Other",
+        "definition": null
+      }
+    ],
+    "ai_involved": [
+      {
+        "code": "ai_or_machine_learning",
+        "label": "AI or machine learning",
+        "definition": "The sources describe the system as artificial intelligence or as a model trained on data."
+      },
+      {
+        "code": "rule_based_automation",
+        "label": "Rule-based automation",
+        "definition": "The sources describe a system that applied fixed rules automatically, without a trained model. Included because it made decisions about people at scale."
+      },
+      {
+        "code": "unclear",
+        "label": "Not clear from the sources",
+        "definition": "The sources do not say how the system worked."
+      }
+    ],
+    "source_type": [
+      {
+        "code": "court_ruling",
+        "label": "Court ruling",
+        "definition": null
+      },
+      {
+        "code": "regulator_decision",
+        "label": "Regulator decision",
+        "definition": null
+      },
+      {
+        "code": "official_report",
+        "label": "Official report",
+        "definition": null
+      },
+      {
+        "code": "legislative_record",
+        "label": "Legislative record",
+        "definition": null
+      },
+      {
+        "code": "operator_statement",
+        "label": "Statement by the operator",
+        "definition": null
+      },
+      {
+        "code": "peer_reviewed_study",
+        "label": "Peer-reviewed study",
+        "definition": null
+      },
+      {
+        "code": "press",
+        "label": "Press",
+        "definition": null
+      },
+      {
+        "code": "ngo_report",
+        "label": "NGO report",
+        "definition": null
+      }
+    ],
+    "change": [
+      {
+        "code": "added",
+        "label": "Added",
+        "definition": "The case was published on the map."
+      },
+      {
+        "code": "updated",
+        "label": "Updated",
+        "definition": "Facts, sources or the timeline of a published case were updated."
+      },
+      {
+        "code": "status_changed",
+        "label": "Legal status changed",
+        "definition": "The legal status changed, for example an appeal was decided."
+      },
+      {
+        "code": "corrected",
+        "label": "Corrected",
+        "definition": "An error was corrected. The correction note says what changed."
+      },
+      {
+        "code": "withdrawn",
+        "label": "Withdrawn",
+        "definition": "The case was taken off the map."
+      }
+    ],
+    "related_kind": [
+      {
+        "code": "law",
+        "label": "Law",
+        "definition": null
+      },
+      {
+        "code": "register_entry",
+        "label": "Register entry",
+        "definition": null
+      },
+      {
+        "code": "other",
+        "label": "Other",
+        "definition": null
+      }
+    ]
+  },
+  "status_groups": [
+    {
+      "code": "established",
+      "label": "Established",
+      "definition": "Decided by a court or regulator, found by an official inquiry, or acknowledged by the organisation itself.",
+      "statuses": [
+        "final_court_ruling",
+        "regulator_decision",
+        "official_inquiry_finding",
+        "acknowledged_by_operator"
+      ]
+    },
+    {
+      "code": "alleged_or_pending",
+      "label": "Alleged or pending",
+      "definition": "Under appeal, settled without admission, or not yet decided. These are allegations, not findings.",
+      "statuses": [
+        "court_ruling_under_appeal",
+        "regulator_decision_under_appeal",
+        "settlement_no_admission",
+        "pending_litigation",
+        "regulator_investigation_open"
+      ]
+    },
+    {
+      "code": "reported",
+      "label": "Reported",
+      "definition": "Reported by a study, an audit, the press or civil society. No court or regulator has ruled.",
+      "statuses": [
+        "study_or_audit_finding",
+        "reported_only"
+      ]
+    },
+    {
+      "code": "not_upheld",
+      "label": "Not upheld",
+      "definition": "The matter was examined and the claim was not upheld, or an earlier decision against the organisation was annulled. Shown so the record is complete: these are not findings of harm.",
+      "statuses": [
+        "claim_rejected_or_no_violation_found",
+        "decision_annulled"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "code": "candidate",
+      "label": "Candidate",
+      "definition": "Started from the monthly intake or by hand; not yet ready for review."
+    },
+    {
+      "code": "in_review",
+      "label": "In review",
+      "definition": "Waiting for a person to check it against its sources. Not public."
+    },
+    {
+      "code": "published",
+      "label": "Published",
+      "definition": "Public on the website and in the app."
+    },
+    {
+      "code": "rejected",
+      "label": "Rejected",
+      "definition": "Checked and not accepted. Not public."
+    },
+    {
+      "code": "unpublished",
+      "label": "Unpublished",
+      "definition": "Was public and has been taken off. Not public."
+    }
+  ],
+  "methodology": {
+    "what_it_is": "The AI Incident Map is a sourced record of documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so. It is being built by aipolicy, a Swiss-based research project, as part of its Bias Registry. One entry is one case: one system, one organisation, one course of events.",
+    "what_it_is_not": [
+      "It is not a complete list. It contains the cases we could trace to sources we opened and read. A country with more cases is not necessarily a country with more harm: it may simply publish more court and regulator decisions.",
+      "It is not a judgment of our own. Each case shows how far the matter has got with a court, a regulator or an inquiry, and nothing beyond that.",
+      "It is separate from the reports that people send to the Bias Registry. Those reports are confidential and are not shown here."
+    ],
+    "inclusion": {
+      "intro": "A case is included when all of the following hold.",
+      "rules": [
+        "The system is automated decision-making, algorithmic scoring or profiling, AI or machine learning, biometric recognition, or generative AI. Automated systems without AI are included when they made decisions about people at scale, and are marked as rule-based automation.",
+        "The harm concerns people: discrimination, wrongful denial of a benefit or service, wrongful arrest, financial loss, privacy or data-protection violations through automated processing or biometric surveillance, physical harm, loss of work, and similar.",
+        "The case rests on sources we retrieved and read: court rulings, regulator decisions, official inquiries and audits, the organisation's own statements, peer-reviewed studies, and press or civil-society reporting.",
+        "Every statement in the entry (summary, numbers, dates, outcome, legal status) is supported by a listed source. Numbers are given as the source gives them."
+      ],
+      "excluded": [
+        "Pure data breaches, ordinary software outages and purely hypothetical risks.",
+        "Cases we could not trace to at least two independent press or civil-society sources, or one in-depth investigation with documents.",
+        "Records copied from other incident databases. We use such databases only to find the underlying court, regulator or press sources, which we then open."
+      ]
+    },
+    "wording": [
+      "Summaries are written in our own words and in neutral language. We use no words of blame beyond what the deciding body found.",
+      "Pending and settled matters are described as allegations (\"alleges\", \"according to the complaint\"). A settlement without admission is never described as a finding.",
+      "Private individuals are not named, even where the press names them. The formal name of published litigation may appear. Organisations, public bodies and public officials acting officially are named."
+    ],
+    "evidence_grades": {
+      "intro": "Every case carries an evidence grade that says what kind of source it rests on.",
+      "note": "Cases below grade C are not included."
+    },
+    "legal_statuses": {
+      "intro": "Every case shows its legal status and the date at which our sources establish it. The statuses fall into four groups.",
+      "not_upheld": "Some matters were examined and did not end against the organisation: a court, tribunal or regulator rejected the claim, found no violation or found the system compliant, or a court annulled an earlier decision, fine or ban. We include these cases so that the record is complete, and we show them as a group of their own, \"Not upheld\". They are not findings of harm and are not counted as such. Where a fine was annulled, the amount is mentioned in the outcome of the case and is not listed among the sanctions.",
+      "note": "Cases that are alleged or pending are reviewed at regular intervals, because appeals are decided and investigations are closed. A case whose status is older than the review interval is checked again."
+    },
+    "subject_position": "For every case that is alleged, pending or reported (not decided by a court or regulator, not found by an official inquiry, not acknowledged by the operator), the entry records what the organisation has said, with its source. For a matter that was not upheld the position is shown where the sources give one. Where a position is required and we found no statement, the entry says so: \"No public statement found in the sources consulted\". We do not invent or paraphrase a position that was not made.",
+    "publication": "Nothing is published automatically. Every case is checked against its sources before it appears, and every publication, edit and withdrawal is recorded with the name of the person and the time. A monthly check looks for new decisions on official feeds, tests that every source link still works and flags cases whose status needs a new look; it only prepares work for a person and publishes nothing.",
+    "corrections": {
+      "text": "We correct errors openly. When a published case is corrected, the correction is dated and shown on the case page and in the list of changes, and it says what was changed. When a legal status changes (for example, an appeal is decided), the change is recorded with its source. A case that no longer meets the inclusion rules is withdrawn, and the withdrawal is recorded."
+    },
+    "right_of_reply": {
+      "text": "Any organisation named in a case can write to us to request a correction or to add its position. Write to info@aipolicy.ai with the case id (for example IM-3FA9C2) and, where possible, a public source for what should be changed. We will answer, correct what is wrong, and add the organisation's position to the entry with its source.",
+      "contact": "info@aipolicy.ai"
+    },
+    "update": {
+      "text": "The map is planned to be updated once a month. Each update lists what was added, updated, corrected or withdrawn. The date of the data is shown on every page.",
+      "uses_ai": false,
+      "ai_note": "No AI is used to select, write or publish cases."
+    },
+    "ids": "Each case has a permanent id (IM- and six characters). It does not change when the case is edited.",
+    "licence_note": "The summaries are our own text. Court and regulator documents belong to their publishers and are linked, not copied."
+  },
+  "review_months": {
+    "alleged_or_pending": 6,
+    "established": 12,
+    "reported": 12,
+    "not_upheld": 24
+  },
+  "database_rules": [
+    {
+      "name": "im_cases_authority_role_check",
+      "check": "CHECK (((authority_role IS NULL) OR (authority_role = ANY (ARRAY['court'::text, 'regulator'::text, 'inquiry'::text, 'ombudsman'::text, 'other'::text]))))"
+    },
+    {
+      "name": "im_cases_authority_with_role",
+      "check": "CHECK (((authority_entity_id IS NULL) = (authority_role IS NULL)))"
+    },
+    {
+      "name": "im_cases_city_check",
+      "check": "CHECK (((city IS NULL) OR (char_length(city) <= 200)))"
+    },
+    {
+      "name": "im_cases_evidence_grade_check",
+      "check": "CHECK (((evidence_grade IS NULL) OR (evidence_grade = ANY (ARRAY['A'::text, 'B'::text, 'C'::text]))))"
+    },
+    {
+      "name": "im_cases_investigation_date_check",
+      "check": "CHECK (((investigation_date IS NULL) OR (investigation_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "im_cases_proceeding_check",
+      "check": "CHECK (((proceeding IS NULL) OR (char_length(proceeding) <= 600)))"
+    },
+    {
+      "name": "im_cases_region_check",
+      "check": "CHECK (((region IS NULL) OR (char_length(region) <= 200)))"
+    },
+    {
+      "name": "im_cases_state_check",
+      "check": "CHECK ((state = ANY (ARRAY['candidate'::text, 'in_review'::text, 'published'::text, 'rejected'::text, 'unpublished'::text])))"
+    },
+    {
+      "name": "im_cases_subject_position_date_check",
+      "check": "CHECK (((subject_position_date IS NULL) OR (subject_position_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    }
+  ]
+}

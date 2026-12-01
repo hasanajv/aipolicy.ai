@@ -4,7 +4,11 @@
 import Shell from '../../components/observatory/EnforcementShell.astro';
 import T from '../../content/enforcement.json';
 const M = T.methodology;
+import MethodologyBlock from '../../components/ds/method/MethodologyBlock.astro';   // the detailed methodology (content/methodology/enforcement.json, DRAFT), under the existing text
+import DsRuntime from '../../components/ds/DsRuntime.astro';
 ---
 <Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle} section="methodology">
   {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+  <MethodologyBlock block="enforcement" />
+  <DsRuntime />
 </Shell>

@@ -9,6 +9,7 @@ import { hmac } from '../src/crypto.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
 import { createRecord, submitRecord, type Actor } from '../src/modules/observatory/store.js';
 import { addHold } from '../src/modules/publishing/holds.js';
+import { withJobStamp } from '../src/modules/jobs/context.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 async function person(ctx: Ctx, role: string, name = `Test ${role}`) {
@@ -70,7 +71,8 @@ describe('per-database workspace', () => {
     const ctx = await setup();
     const owner = await person(ctx, 'super_admin', 'Test Owner'), admin = await person(ctx, 'admin');
     const run = (await ctx.db.query<{ id: number }>(`INSERT INTO mu_runs (status, requested_by, requested_at, started_at, ai_paused) VALUES ('running','Test Owner', now() - interval '1 minute', now(), true) RETURNING id::int AS id`)).rows[0]!.id;
-    const r = await createRecord(ctx.db, ENFORCEMENT, { key: 'test:ws-run', fields: FIELDS, sources: SOURCES }, SYSTEM);
+    const r = await withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: run } }, () =>   // the run's job created it (run stamp, migration 358)
+      createRecord(ctx.db, ENFORCEMENT, { key: 'test:ws-run', fields: FIELDS, sources: SOURCES }, SYSTEM));
     await ctx.db.query(`UPDATE mu_runs SET status = 'completed', finished_at = now() WHERE id = $1`, [run]);
     const m = await owner.call('GET', '/workspaces/enforcement/monthly');
     expect(m.status).toBe(200);

@@ -130,7 +130,22 @@ export const openAlexConnector: Connector = {
       u.searchParams.set('filter', `title_and_abstract.search:${q.search},from_publication_date:${from},to_publication_date:${ctx.now.toISOString().slice(0, 10)}`);
       u.searchParams.set('sort', 'publication_date:desc');
       u.searchParams.set('per-page', String(perPage));
-      const { body, doc } = await get(ctx, u.toString(), 'application/json');
+      // A 429 ("too many requests") is answered by waiting (Retry-After, at most 30 s) and asking once more; if it is still
+      // refused, the queries already answered are kept and the rest wait for the next cycle (improvement, 1 Dec 2026: the
+      // first collection lost every query to one 429).
+      let got: { body: string; doc: FetchedDocument } | null = null;
+      for (let attempt = 0; attempt < 2 && !got; attempt++) {
+        try { got = await get(ctx, u.toString(), 'application/json'); }
+        catch (e) {
+          if ((e as { status?: number }).status !== 429) throw e;
+          requests++;
+          if (attempt === 0) { const wait = Math.min(Math.max(Number(cfg.retry_after_ms ?? 5000), 0), 30_000); await new Promise((r) => setTimeout(r, wait)); continue; }
+          if (!items.length) throw e;
+          notes.push(`${q.id}: refused with HTTP 429 twice; ${items.length} works of the earlier queries kept, the remaining queries wait for the next cycle`);
+        }
+      }
+      if (!got) break;
+      const { body, doc } = got;
       requests++;
       documents.push(doc);
       let n = 0;

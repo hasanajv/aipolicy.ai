@@ -1,0 +1,17 @@
+---
+// Duties on the state under one law (/ai-law-provisions/state-duties/law/?law=<matrix key>; design §3.7). The law is read
+// from the address in the browser (GET /v1/state-duties/laws/{id}); without one, the list of laws covered. Shown only while
+// the public API is on (content/features.json stateDuties). Wording DRAFT: content/state-duties.json.
+import Shell from '../../../components/provisions/ProvisionsShell.astro';
+import LawDuties from '../../../components/state-duties/LawDuties.jsx';
+import T from '../../../content/state-duties.json';
+import '../../../styles/state-duties.css';
+const L = T.law, C = T.common;
+const crumbs = [{ name: C.crumbMatrix, href: '/ai-law-provisions/' }, { name: T.board.title, href: '/ai-law-provisions/state-duties/' }, { name: L.title, href: '/ai-law-provisions/state-duties/law/' }];
+---
+<Shell title={L.title} lede={L.lede} pageTitle={L.pageTitle} description={L.description} crumbs={crumbs}>
+  <div class="ds-wrap ds-wrap--r sd-page">
+    <p class="sd-top"><b>{C.notice}</b> <a href="/ai-law-provisions/state-duties/">← {T.board.title}</a> · <a href="/ai-law-provisions/state-duties/methodology/">{C.methodLink} →</a></p>
+    <LawDuties client:load />
+  </div>
+</Shell>

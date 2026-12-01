@@ -82,3 +82,20 @@ research page stays free. The Intelligence Hub's "Ask" is now the same assistant
    `/research-assistant/` (the free guided page) until Pricing exists?
 2. Approve the sentences in A–C (or give new wording).
 3. Whether readers may opt in to let staff see their questions for support (today no question text is stored at all).
+
+## Chat layout and header button (owner request, 1 Dec 2026) — DRAFT
+
+The Ask aipolicy box is now a mini chat window (header, conversation, message bar). A visitor without a subscription can type and press Send; the question is shown as their message and stays in the browser, and the reply explains that answers are for subscribers, with Subscribe, Sign in and the free guided page. The chat also appears on the Home page directly under the hero. The red header button now opens the chat.
+
+| Where | Old | New (DRAFT) |
+|---|---|---|
+| Header button (`navigation.json` cta) | AI Policy News → /news/ | Ask aipolicy → /research/#ask |
+| Chat status line | — | Research assistant · answers only from published records |
+| Lock badge | — | Paying subscribers only |
+| Suggestions title | Example questions | Try asking |
+| Send button | Subscribe to ask (on the form) | Send |
+| Message bar placeholder | Type a research question | Ask about AI laws, cases, enforcement or public-sector algorithms |
+| Reply to a non-subscriber (title) | — | Answers are for subscribers |
+| Reply to a non-subscriber (text) | — | Ask aipolicy answers questions like this one for paying subscribers, with a source for every statement. Your question has not been sent anywhere. |
+| Reply, free route | — | Without a subscription, the guided research page searches the same published records without AI. |
+| Subscriber on another page | Ask on the Research page | Opening your question on the Research page… |

@@ -1,5 +1,6 @@
 ---
 import { isApp } from '../../lib/app-mode.js';
+import { hiddenHref } from '../../lib/features.js';
 // Page frame for every Intelligence Hub page: the hub header, section navigation and the search form (a plain GET form:
 // works without JavaScript). The page body goes in the default slot.
 //   - The entrance (/intelligence-hub/) has the hero with the arm number and no menu: it leads to the two databases.
@@ -29,7 +30,10 @@ const E = TR.entrance;
 // dashboard is at /law-and-standards/; the register has everything under /algorithm-register/.
 const HUB = reg ? `${ROOT}/algorithm-register` : ROOT;
 const HOME = reg ? `${HUB}/` : `${ROOT}/law-and-standards/`;
-const N = reg ? TR.nav : TL.nav;
+// Everything visible is Live (owner, 1 Dec 2026): menu items leading to a page of a feature that is off are left out.
+const N0 = reg ? TR.nav : TL.nav;
+const live = ([id]: [string, string]) => !hiddenHref(id === 'compare' ? '/research/compare/' : `${reg ? `${ROOT}/algorithm-register` : ROOT}/${id}/`);
+const N = { ...N0, primary: N0.primary.filter(live), more: N0.more.filter(live) };
 const S = reg ? TR.search : TL.search;
 const searchAction = reg ? `${HUB}/systems/` : `${ROOT}/search/`;
 const dbName = reg ? E.register.short : E.law.short;
@@ -37,6 +41,8 @@ const other = reg ? { href: `${ROOT}/law-and-standards/`, label: E.law.short } :
 const devNote = entrance ? E.devNote : reg ? TR.common.devNote : T.common.devNote;
 // The menu item of this page: the dashboard is "Overview"; a page without a section of its own (search, a record) highlights nothing.
 const isCurrent = (id: string) => (id === '' ? landing : id === section);
+// "Compare" is the canonical comparison of Research & Analysis (owner, 1 Dec 2026; /intelligence-hub/compare/ forwards there).
+const navHref = (id: string) => (id === 'compare' ? '/research/compare/' : `${HUB}/${id}/`);
 const inMore = N.more.some(([id]) => isCurrent(id));
 const crumb = landing ? null : [...N.primary, ...N.more, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
 const big = landing || entrance;
@@ -82,11 +88,11 @@ const trail = entrance ? [] : [
           <details class="hb-nav__menu">
             <summary>{N.browse}</summary>
             <ul class="hb-nav__list">
-              {N.primary.map(([id, label]) => <li><a href={id ? `${HUB}/${id}/` : HOME} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}
+              {N.primary.map(([id, label]) => <li><a href={id ? navHref(id) : HOME} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}
               {N.more.length > 0 && <li class="hb-nav__more">
                 <details>
                   <summary aria-expanded="false" class:list={[{ 'is-current': inMore }]}>{N.moreLabel}{inMore && <span class="visually-hidden"> ({N.moreCurrent})</span>}</summary>
-                  <ul>{N.more.map(([id, label]) => <li><a href={`${HUB}/${id}/`} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}</ul>
+                  <ul>{N.more.map(([id, label]) => <li><a href={navHref(id)} aria-current={isCurrent(id) ? 'page' : undefined}>{label}</a></li>)}</ul>
                 </details>
               </li>}
               <li class="hb-nav__end"><a href={`${HUB}/methodology/`} aria-current={section === 'methodology' ? 'page' : undefined}>{N.methodology}</a></li>

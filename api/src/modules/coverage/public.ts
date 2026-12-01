@@ -78,8 +78,8 @@ export async function publicCoverage(db: Db, o: PublicCoverageOptions) {
 
 /** Per-country counts of the reports that the Registry's public statistics may include (routes/registry.ts rules). */
 export async function biasRegistryCounts(db: Db, o: PublicCoverageOptions) {
-  const rows = (await db.query<{ country: string | null; n: number }>(`SELECT r.country, count(*)::int AS n FROM reports r LEFT JOIN report_coding c ON c.report_id = r.id
-      WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND coalesce(c.verification, '') <> 'not_credible' GROUP BY 1`)).rows;
+  // reviewed reports only: the one definition is the view registry_public_reports (migration 371)
+  const rows = (await db.query<{ country: string | null; n: number }>(`SELECT r.country, count(*)::int AS n FROM registry_public_reports r GROUP BY 1`)).rows;
   const total = rows.reduce((a, r) => a + r.n, 0);
   return { live: total >= o.registryPublicMin, total, byCountry: new Map(rows.filter((r) => r.country).map((r) => [String(r.country).toUpperCase(), r.n])) };
 }

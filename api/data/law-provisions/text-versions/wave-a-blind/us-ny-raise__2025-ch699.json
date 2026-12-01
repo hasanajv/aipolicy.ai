@@ -1,0 +1,245 @@
+{
+ "blind": true,
+ "coder": "Claude Fable 5.2 (AI model), independent blind coding from the official text alone; wave-a files not opened before this file was written",
+ "codebook_version": 4,
+ "codebook_label": "3.1",
+ "coded_on": "2026-12-01",
+ "law": {
+  "key": "us-ny-raise",
+  "text_version": "Laws of 2025, Chapter 699 (S.6953-B/A.6453-B), as printed",
+  "text_style": "us-ny",
+  "texts": [
+   "ny-raise-ch699.txt"
+  ]
+ },
+ "cells": [
+  {
+   "provision": "ai_definition",
+   "value": "present",
+   "articles": "GBL § 1420(2)",
+   "quote": "\"Artificial intelligence\" means a machine-based system that can, for a given set of human-defined objectives, make predictions, recommendations, or decisions influencing real or virtual environments",
+   "note": "Also defines \"artificial intelligence model\" (§ 1420(3)) and \"frontier model\" (§ 1420(6)).",
+   "structured": {
+    "term": "artificial intelligence"
+   }
+  },
+  {
+   "provision": "territorial_scope",
+   "value": "present",
+   "articles": "GBL § 1424",
+   "quote": "This article shall only apply to frontier models that are developed, deployed, or operating in whole or in part in New York state.",
+   "note": "Reach follows the model, not the place of the developer, so a developer outside New York is reached where its model is deployed or operating there; the text does not say so in terms.",
+   "structured": {
+    "extraterritorial": "yes (by where the model is developed, deployed or operating; not stated in terms)"
+   }
+  },
+  {
+   "provision": "exempt_defence",
+   "value": "absent",
+   "note": "No exclusion of military, defence or national security uses. \"Person\" covers nongovernmental organisations only (§ 1420(11)), which is not an express exclusion of government uses."
+  },
+  {
+   "provision": "exempt_research",
+   "value": "partial",
+   "articles": "GBL § 1420(9)",
+   "quote": "Accredited colleges and universities shall not be considered large developers under this article to the extent that such colleges and universities are engaging in academic research.",
+   "note": "Narrow group only: accredited colleges and universities doing academic research. Otherwise the duties attach \"before deploying\", and \"deploy\" leaves out training, developing and evaluating the model (§ 1420(5))."
+  },
+  {
+   "provision": "exempt_open_source",
+   "value": "absent",
+   "note": "No exclusion or lighter treatment of open-source models found."
+  },
+  {
+   "provision": "risk_tiers",
+   "value": "absent",
+   "note": "One regulated class only (frontier models of large developers); no scheme of classes."
+  },
+  {
+   "provision": "prohibited_practices",
+   "value": "present",
+   "articles": "GBL § 1421(2)",
+   "quote": "A large developer shall not deploy a frontier model if doing so would create an unreasonable risk of critical harm.",
+   "note": "Boundary: a ban on deploying one kind of model (one that would create an unreasonable risk of critical harm), not a list of banned uses. It can also be read as a condition for lawful deployment; coded as a ban because deployment is forbidden outright when the risk exists.",
+   "structured": {
+    "practices": [
+     "deploying a frontier model where doing so would create an unreasonable risk of critical harm"
+    ]
+   }
+  },
+  {
+   "provision": "high_risk_categories",
+   "value": "absent",
+   "note": "No class of high-risk uses by areas. The regulated class (frontier model) is defined by compute and cost and is coded under the threshold."
+  },
+  {
+   "provision": "risk_management",
+   "value": "present",
+   "articles": "GBL § 1421(1)(a); § 1420(12)",
+   "quote": "Implement a written safety and security protocol;",
+   "note": "The protocol describes protections that reduce the risk of critical harm, cybersecurity protections and testing procedures (§ 1420(12)); annual review (§ 1421(3))."
+  },
+  {
+   "provision": "impact_assessment",
+   "value": "absent",
+   "note": "No assessment of effects on individuals or rights. The assessments in the text concern the risk of critical harm (safety), coded under risk management."
+  },
+  {
+   "provision": "data_governance",
+   "value": "absent",
+   "note": "No requirements on training or input data."
+  },
+  {
+   "provision": "transparency_users",
+   "value": "absent",
+   "note": "No duty to tell people they are dealing with AI."
+  },
+  {
+   "provision": "content_labelling",
+   "value": "absent",
+   "note": "No duty to mark AI-generated content."
+  },
+  {
+   "provision": "human_oversight",
+   "value": "absent",
+   "note": "No duty to design for or exercise human oversight or intervention; no shutdown capability is required in this text."
+  },
+  {
+   "provision": "accuracy_security",
+   "value": "present",
+   "articles": "GBL § 1421(1)(e); § 1420(12)",
+   "quote": "Implement appropriate safeguards to prevent unreasonable risk of critical harm.",
+   "note": "Safety (safeguards against critical harm) and cybersecurity (the protocol must describe cybersecurity protections against unauthorised access to or misuse of the models, § 1420(12)(b)). Not accuracy."
+  },
+  {
+   "provision": "documentation_logging",
+   "value": "present",
+   "articles": "GBL § 1421(1)(b), (d)",
+   "quote": "Such unredacted copy of the safety and security protocol, including records and dates of any updates or revisions, shall be retained for as long as a frontier model is deployed plus five years;",
+   "note": "A redacted protocol must be published and sent to the attorney general and the division of homeland security and emergency services (§ 1421(1)(c)).",
+   "structured": {
+    "retention": [
+     "as long as the frontier model is deployed plus five years: unredacted safety and security protocol with records of updates (§ 1421(1)(b))",
+     "as long as the frontier model is deployed plus five years: information on tests and test results (§ 1421(1)(d))"
+    ]
+   }
+  },
+  {
+   "provision": "conformity_assessment",
+   "value": "partial",
+   "articles": "GBL § 1421(1)(d)",
+   "quote": "information on the specific tests and test results used in any assessment of the frontier model required by this section or the developer's safety and security protocol",
+   "note": "Before deploying, the developer must have a protocol that describes a testing procedure and must record the tests; the text states no separate duty to assess the model against requirements before deployment, and no third-party check."
+  },
+  {
+   "provision": "registration",
+   "value": "partial",
+   "articles": "GBL § 1421(1)(c)",
+   "quote": "transmit a copy of such redacted safety and security protocol to the attorney general and division of homeland security and emergency services",
+   "note": "A filing of the protocol with two authorities before deployment; neither the model nor the developer is registered.",
+   "structured": {
+    "deadline": "before deploying a frontier model"
+   }
+  },
+  {
+   "provision": "post_market_monitoring",
+   "value": "partial",
+   "articles": "GBL § 1421(3)",
+   "quote": "A large developer shall conduct an annual review of any safety and security protocol required by this section to account for any changes to the capabilities of their frontier models and industry best practices",
+   "note": "Periodic review of the protocol, not a duty to monitor the deployed model."
+  },
+  {
+   "provision": "incident_reporting",
+   "value": "present",
+   "articles": "GBL § 1421(4)",
+   "quote": "A large developer shall disclose each safety incident affecting the frontier model to the attorney general and division of homeland security and emergency services within seventy-two hours of the large developer learning of the safety incident",
+   "structured": {
+    "deadline": "within 72 hours of learning of the incident, or of learning facts sufficient to establish a reasonable belief that one occurred",
+    "recipient": "attorney general and division of homeland security and emergency services"
+   }
+  },
+  {
+   "provision": "local_representative",
+   "value": "absent",
+   "note": "No duty to appoint a representative in the State."
+  },
+  {
+   "provision": "gpai_obligations",
+   "value": "present",
+   "articles": "GBL § 1421(1)",
+   "quote": "Before deploying a frontier model, the large developer of such frontier model shall do all of the following:"
+  },
+  {
+   "provision": "systemic_risk_threshold",
+   "value": "present",
+   "articles": "GBL § 1420(6), (9)",
+   "quote": "an artificial intelligence model trained using greater than 10^26 computational operations (e.g., integer or floating-point operations), the compute cost of which exceeds one hundred million dollars",
+   "note": "The saved text prints the exponent as an unreadable character. \"Large developer\": over one hundred million dollars in aggregate compute costs for training frontier models (§ 1420(9)); distilled models: compute cost above five million dollars (§ 1420(6)(b)). The dollar figures are compute costs, not revenue.",
+   "structured": {
+    "compute": "greater than 10^26 computational operations and compute cost above USD 100,000,000; large developer: over USD 100,000,000 in aggregate compute costs"
+   }
+  },
+  {
+   "provision": "right_explanation",
+   "value": "absent",
+   "note": "No right to an explanation of a decision."
+  },
+  {
+   "provision": "complaint_mechanism",
+   "value": "absent",
+   "note": "No route to complain is stated; no whistleblower or public complaint procedure in this text."
+  },
+  {
+   "provision": "redress",
+   "value": "absent",
+   "articles": "GBL § 1422(2)",
+   "quote": "Nothing in this article shall be construed to establish a private right of action associated with violations of this article.",
+   "note": "No individual remedy; the text rules out a private right of action. Existing rights under other law are kept (§ 1423).",
+   "structured": {
+    "private_right_of_action": "no: expressly not established (§ 1422(2))"
+   }
+  },
+  {
+   "provision": "enforcement_authority",
+   "value": "present",
+   "articles": "GBL § 1422(1)",
+   "quote": "The attorney general may bring a civil action for a violation of this article",
+   "structured": {
+    "authority": "New York Attorney General"
+   }
+  },
+  {
+   "provision": "penalties",
+   "value": "present",
+   "articles": "GBL § 1422(1)(a)",
+   "quote": "a civil penalty in an amount not exceeding ten million dollars for a first violation and in an amount not exceeding thirty million dollars for any subsequent violation",
+   "note": "No minimum stated; USD 10,000,000 is the ceiling for a first violation.",
+   "structured": {
+    "max_amount": 30000000,
+    "currency": "USD",
+    "basis": "any subsequent violation of § 1421; up to USD 10,000,000 for a first violation",
+    "type": "civil penalty"
+   }
+  },
+  {
+   "provision": "sandboxes",
+   "value": "absent",
+   "note": "No sandbox or comparable regime."
+  },
+  {
+   "provision": "entry_into_force",
+   "value": "present",
+   "articles": "Section 3 of the Act",
+   "quote": "This act shall take effect on the ninetieth day after it shall have become a law.",
+   "note": "The date is not in the text. The act became a law on signature, 19 December 2025; the ninetieth day after is 19 March 2026 (20 December 2025 is day 1). See STANDING.md on whether the article took effect on that day.",
+   "structured": {
+    "date": "2026-03-19"
+   }
+  },
+  {
+   "provision": "application_dates",
+   "value": "absent",
+   "note": "One effective-date rule only; no part applies on another date."
+  }
+ ]
+}

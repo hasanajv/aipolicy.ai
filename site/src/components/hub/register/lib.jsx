@@ -66,9 +66,8 @@ export const systemsHref = (f = {}) => `${AR}/systems/${qs(f)}`;
 export const flag = (code) => flagOf(code);
 export const countryName = (code, name) => name ?? (code === 'EU' ? C.eu : code);
 export const langName = (code) => U.languages[String(code ?? '').toLowerCase()] ?? String(code ?? '').toUpperCase();
-export const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
-/** A share for a sentence: never "0%" for something that is not zero. */
-export const pctText = (n, of) => (n > 0 && pct(n, of) === 0 ? '<1' : pct(n, of));
+/** Shares: the platform's one rounding rule (components/dbviz/lib.js; methodology audit C6). */
+export { pct, pctText } from '../../dbviz/lib.js';
 export const pct1 = (n, of) => (of ? Math.round((n / of) * 1000) / 10 : 0);
 /** "2026-11-17T…" → "17 November 2026"; "2026-11" → "November 2026" (a snapshot); "2019" → "2019". */
 export function longDate(v) {

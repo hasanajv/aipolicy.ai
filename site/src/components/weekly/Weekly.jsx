@@ -1,6 +1,7 @@
 // aipolicy Monthly (and the aipolicy Weekly editions before it) on the website: the archive (GET /v1/newsletter/editions), one edition (GET /v1/newsletter/editions/:n)
 // and the e-mail preferences page (GET/POST /v1/newsletter/preferences?token=). Only editions already sent to
 // subscribers are public; drafts and approved-but-unsent editions are never served.
+import { EmptyNext } from '../news/parts.jsx';
 import { useEffect, useState } from 'preact/hooks';
 import W from '../../content/weekly/ui.json';
 import { getJson, apiEnabled } from '../../lib/news.js';
@@ -25,7 +26,7 @@ export function WeeklyArchive() {
   if (state === 'offline') return <p class="wk-muted">{W.archiveOffline}</p>;
   if (state === 'failed') return <p class="wk-muted" role="alert">{W.archiveFailed}</p>;
   if (state === 'loading') return <p class="wk-muted" aria-busy="true">{W.loading}</p>;
-  if (!items.length) return <div class="wk-empty"><p class="wk-empty__title">{W.archiveEmpty}</p><p class="wk-muted">{W.archiveEmptyNote}</p></div>;
+  if (!items.length) return <div class="wk-empty"><p class="wk-empty__title">{W.archiveEmpty}</p><p class="wk-muted">{W.archiveEmptyNote}</p><EmptyNext only={['digest', 'hub']} /></div>;
   return (<>
     {items.some((e) => e.cadence === 'weekly') && <p class="wk-muted" data-weekly-note>{brandify(W.archiveWeeklyNote)}</p>}
     <ol class="wk-archive">

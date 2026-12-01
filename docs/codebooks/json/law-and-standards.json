@@ -1,0 +1,1114 @@
+{
+  "profile": "data-package",
+  "name": "law-and-standards",
+  "title": "Global AI Law & Standards Database",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../law-and-standards.md",
+  "description": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
+  "coverage": "A living database, updated monthly, built to cover 110+ jurisdictions in scope.",
+  "api": "/v1/intel",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Global AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
+  "resources": [
+    {
+      "name": "records",
+      "title": "Policy and Regulatory Records",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "title": "id",
+            "type": "string",
+            "description": "Database id (UUID). For a published or internal record: intel_records.id. For a proposal awaiting verification: intel_proposals.id."
+          },
+          {
+            "name": "row_type",
+            "title": "row_type",
+            "type": "string",
+            "description": "\"record\" = a row of the Hub database; \"proposal\" = a candidate awaiting verification (internal workbook only)."
+          },
+          {
+            "name": "publication_state",
+            "title": "publication_state",
+            "type": "string",
+            "description": "\"published\" = verified and public. Anything else is not public; candidates are flagged \"awaiting verification\"."
+          },
+          {
+            "name": "country_code",
+            "title": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code; EU = European Union; empty = international instrument."
+          },
+          {
+            "name": "country",
+            "title": "country",
+            "type": "string",
+            "description": "Country or jurisdiction name."
+          },
+          {
+            "name": "kind",
+            "title": "kind",
+            "type": "string",
+            "description": "Record class: legal, policy, discussion, consultation, enforcement, court, agreement, research."
+          },
+          {
+            "name": "type",
+            "title": "type",
+            "type": "string",
+            "description": "Record type within its class (label; see Methodology and Codebook)."
+          },
+          {
+            "name": "type_code",
+            "title": "type_code",
+            "type": "string",
+            "description": "Record type code as stored in the database (intel_records.subtype)."
+          },
+          {
+            "name": "title",
+            "title": "title",
+            "type": "string",
+            "description": "English title (official English title or translation)."
+          },
+          {
+            "name": "original_title",
+            "title": "original_title",
+            "type": "string",
+            "description": "Title in the original language, where recorded."
+          },
+          {
+            "name": "status",
+            "title": "status",
+            "type": "string",
+            "description": "Status label. Adoption, entry into force and applicability are different statuses (see Methodology and Codebook)."
+          },
+          {
+            "name": "status_code",
+            "title": "status_code",
+            "type": "string",
+            "description": "Status code as stored in the database."
+          },
+          {
+            "name": "ai_relation",
+            "title": "ai_relation",
+            "type": "string",
+            "description": "ai_specific / ai_provisions / indirect; empty = not established."
+          },
+          {
+            "name": "binding",
+            "title": "binding",
+            "type": "string",
+            "description": "yes / no; empty = not established."
+          },
+          {
+            "name": "announced_on",
+            "title": "announced_on",
+            "type": "string",
+            "description": "Date announced (YYYY, YYYY-MM or YYYY-MM-DD, as precise as the evidence allows).",
+            "format": "partial-date"
+          },
+          {
+            "name": "introduced_on",
+            "title": "introduced_on",
+            "type": "string",
+            "description": "Date introduced in a legislature.",
+            "format": "partial-date"
+          },
+          {
+            "name": "adopted_on",
+            "title": "adopted_on",
+            "type": "string",
+            "description": "Date adopted.",
+            "format": "partial-date"
+          },
+          {
+            "name": "published_on",
+            "title": "published_on",
+            "type": "string",
+            "description": "Date of official publication.",
+            "format": "partial-date"
+          },
+          {
+            "name": "in_force_on",
+            "title": "in_force_on",
+            "type": "string",
+            "description": "Date of entry into force.",
+            "format": "partial-date"
+          },
+          {
+            "name": "applicable_on",
+            "title": "applicable_on",
+            "type": "string",
+            "description": "Date from which obligations apply.",
+            "format": "partial-date"
+          },
+          {
+            "name": "institution",
+            "title": "institution",
+            "type": "string",
+            "description": "Responsible institution, where recorded."
+          },
+          {
+            "name": "scope",
+            "title": "scope",
+            "type": "string",
+            "description": "Scope of the instrument."
+          },
+          {
+            "name": "summary",
+            "title": "summary",
+            "type": "string",
+            "description": "Summary. AI-generated unless edited (analysis_origin)."
+          },
+          {
+            "name": "sectors",
+            "title": "sectors",
+            "type": "string",
+            "description": "Sector codes (Hub taxonomy), separated by \"; \"."
+          },
+          {
+            "name": "themes",
+            "title": "themes",
+            "type": "string",
+            "description": "Theme codes (Hub taxonomy), separated by \"; \"."
+          },
+          {
+            "name": "tags",
+            "title": "tags",
+            "type": "string",
+            "description": "Free tags, including topic codes of the original research snapshot."
+          },
+          {
+            "name": "official_url",
+            "title": "official_url",
+            "type": "string",
+            "description": "Address of the official text, where recorded.",
+            "format": "uri"
+          },
+          {
+            "name": "evidence_grade",
+            "title": "evidence_grade",
+            "type": "string",
+            "description": "Grade of the best source: A official primary … E other secondary (see Methodology and Codebook)."
+          },
+          {
+            "name": "confidence",
+            "title": "confidence",
+            "type": "string",
+            "description": "Extraction confidence: high / medium / low. Not a verification result."
+          },
+          {
+            "name": "verification_outcome",
+            "title": "verification_outcome",
+            "type": "string",
+            "description": "Latest verification decision, or \"not yet verified\"."
+          },
+          {
+            "name": "last_verified",
+            "title": "last_verified",
+            "type": "string",
+            "description": "Date of the latest verification decision; empty = never verified."
+          },
+          {
+            "name": "version",
+            "title": "version",
+            "type": "string",
+            "description": "Record version in the database (every change is a new version)."
+          },
+          {
+            "name": "updated_at",
+            "title": "updated_at",
+            "type": "string",
+            "description": "Last change of the row (UTC)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "institutions",
+      "title": "Institutional Developments",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "title": "id",
+            "type": "string",
+            "description": "Database id: intel_institutions.id, intel_developments.id, or intel_proposals.id for a candidate."
+          },
+          {
+            "name": "row_type",
+            "title": "row_type",
+            "type": "string",
+            "description": "\"institution\", \"development\", or \"proposal\" (a candidate institution awaiting verification; internal only)."
+          },
+          {
+            "name": "publication_state",
+            "title": "publication_state",
+            "type": "string",
+            "description": "\"published\" or, in the internal workbook, the internal state; candidates are flagged \"awaiting verification\"."
+          },
+          {
+            "name": "country_code",
+            "title": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code; empty = international body."
+          },
+          {
+            "name": "country",
+            "title": "country",
+            "type": "string",
+            "description": "Country or jurisdiction name."
+          },
+          {
+            "name": "name_or_headline",
+            "title": "name_or_headline",
+            "type": "string",
+            "description": "Institution name (English) or development headline."
+          },
+          {
+            "name": "type_or_category",
+            "title": "type_or_category",
+            "type": "string",
+            "description": "Institution type or development category (label; see Methodology and Codebook)."
+          },
+          {
+            "name": "status",
+            "title": "status",
+            "type": "string",
+            "description": "Institution: active / planned / abolished / unknown. Development: the record status after the event, where recorded."
+          },
+          {
+            "name": "date",
+            "title": "date",
+            "type": "string",
+            "description": "Institution: established on. Development: date of the event (or of publication).",
+            "format": "partial-date"
+          },
+          {
+            "name": "mandate_or_summary",
+            "title": "mandate_or_summary",
+            "type": "string",
+            "description": "Institution mandate, or summary of the development."
+          },
+          {
+            "name": "supervisory_powers",
+            "title": "supervisory_powers",
+            "type": "string",
+            "description": "Institutions: yes / no / unknown (unknown is the default, never \"no\")."
+          },
+          {
+            "name": "enforcement_powers",
+            "title": "enforcement_powers",
+            "type": "string",
+            "description": "Institutions: yes / no / unknown."
+          },
+          {
+            "name": "related_record_id",
+            "title": "related_record_id",
+            "type": "string",
+            "description": "Developments: the record the event concerns, where linked."
+          },
+          {
+            "name": "url",
+            "title": "url",
+            "type": "string",
+            "description": "Institution website or source of the development.",
+            "format": "uri"
+          },
+          {
+            "name": "verification_outcome",
+            "title": "verification_outcome",
+            "type": "string",
+            "description": "Latest verification decision (for a development: of the record it concerns), or \"not yet verified\"."
+          },
+          {
+            "name": "last_verified",
+            "title": "last_verified",
+            "type": "string",
+            "description": "Date of that decision; empty = never verified."
+          }
+        ]
+      }
+    }
+  ],
+  "vocabularies": {
+    "kind": [
+      "legal",
+      "policy",
+      "discussion",
+      "consultation",
+      "enforcement",
+      "court",
+      "agreement",
+      "research"
+    ],
+    "subtype": {
+      "legal": {
+        "law": "Law (act of parliament)",
+        "regulation": "Regulation",
+        "provision": "AI provisions in existing legislation",
+        "draft": "Draft legislation",
+        "bill": "Parliamentary bill",
+        "government_proposal": "Government regulatory proposal",
+        "executive_order": "Executive order",
+        "decree": "Decree",
+        "ministerial_regulation": "Ministerial regulation",
+        "binding_decision": "Binding regulatory decision",
+        "amendment": "Regulatory amendment",
+        "guidance": "Regulatory guidance",
+        "code_of_practice": "Code of practice",
+        "standard": "Standard",
+        "export_control": "Export-control rule or listing (AI chips, chip-making equipment, model weights)",
+        "chip_policy": "Chip subsidy or industrial-policy act"
+      },
+      "policy": {
+        "national_ai_strategy": "National AI strategy",
+        "digital_strategy": "Digital transformation strategy",
+        "action_plan": "National AI action plan",
+        "innovation_policy": "AI innovation policy",
+        "public_sector_strategy": "Public-sector AI strategy",
+        "rd_programme": "AI research and development programme",
+        "compute_programme": "National computing infrastructure programme",
+        "skills_strategy": "AI skills and education strategy",
+        "responsible_ai_framework": "Responsible AI framework",
+        "procurement_policy": "Public procurement policy for AI",
+        "investment_programme": "AI investment programme",
+        "guideline": "Governance guidelines",
+        "policy_statement": "Policy statement"
+      },
+      "discussion": {
+        "parliamentary_debate": "Parliamentary debate",
+        "ministerial_statement": "Ministerial statement",
+        "parliamentary_question": "Parliamentary question",
+        "committee_hearing": "Committee hearing",
+        "party_position": "Political party position",
+        "regulator_statement": "Regulatory authority statement",
+        "public_sector_report": "Public-sector report",
+        "stakeholder_submission": "Official stakeholder submission",
+        "conference": "Government-sponsored conference"
+      },
+      "consultation": {
+        "public_consultation": "Public consultation",
+        "government_consultation": "Government consultation",
+        "call_for_evidence": "Call for evidence"
+      },
+      "enforcement": {
+        "enforcement_decision": "Enforcement decision",
+        "investigation": "Investigation",
+        "fine": "Fine or sanction",
+        "order": "Order or injunction"
+      },
+      "court": {
+        "court_judgment": "Court judgment",
+        "court_order": "Court order",
+        "pending_case": "Pending case"
+      },
+      "agreement": {
+        "treaty": "Treaty or convention",
+        "declaration": "Declaration",
+        "recommendation": "Recommendation or principles",
+        "partnership": "Partnership or initiative",
+        "bilateral": "Bilateral agreement",
+        "standardisation": "International standard"
+      },
+      "research": {
+        "national_institute": "National AI institute",
+        "research_programme": "Public research programme",
+        "innovation_hub": "AI innovation hub",
+        "infrastructure": "Public AI infrastructure",
+        "public_private": "Public-private initiative",
+        "education": "AI education and skills programme",
+        "compute": "National AI compute initiative"
+      }
+    },
+    "legal_status": {
+      "announced": {
+        "order": 1,
+        "group": "pre",
+        "label": "Announced",
+        "definition": "A public body has announced it will prepare the instrument; no text yet."
+      },
+      "under_consultation": {
+        "order": 2,
+        "group": "pre",
+        "label": "Under consultation",
+        "definition": "A text or outline is open for public or stakeholder consultation."
+      },
+      "drafted": {
+        "order": 3,
+        "group": "pre",
+        "label": "Drafted",
+        "definition": "A draft text has been published by the government or regulator."
+      },
+      "introduced": {
+        "order": 4,
+        "group": "pre",
+        "label": "Introduced in parliament",
+        "definition": "Formally introduced in a legislature."
+      },
+      "under_review": {
+        "order": 5,
+        "group": "pre",
+        "label": "Under legislative review",
+        "definition": "In committee, readings or negotiation between institutions."
+      },
+      "adopted": {
+        "order": 6,
+        "group": "adopted",
+        "label": "Adopted",
+        "definition": "Finally approved by the competent body; not necessarily published or in force."
+      },
+      "published": {
+        "order": 7,
+        "group": "adopted",
+        "label": "Published",
+        "definition": "Published in the official gazette or authoritative repository."
+      },
+      "in_force": {
+        "order": 8,
+        "group": "applies",
+        "label": "In force",
+        "definition": "Legally in force; obligations may still apply later."
+      },
+      "partially_applicable": {
+        "order": 9,
+        "group": "applies",
+        "label": "Partially applicable",
+        "definition": "Some obligations apply; others have later application dates."
+      },
+      "fully_applicable": {
+        "order": 10,
+        "group": "applies",
+        "label": "Fully applicable",
+        "definition": "All obligations apply."
+      },
+      "amended": {
+        "order": 11,
+        "group": "applies",
+        "label": "Amended",
+        "definition": "In force in an amended version (see related amendments)."
+      },
+      "repealed": {
+        "order": 12,
+        "group": "ended",
+        "label": "Repealed",
+        "definition": "No longer in force because it was repealed."
+      },
+      "withdrawn": {
+        "order": 13,
+        "group": "ended",
+        "label": "Withdrawn",
+        "definition": "Withdrawn before adoption."
+      },
+      "superseded": {
+        "order": 14,
+        "group": "ended",
+        "label": "Superseded",
+        "definition": "Replaced by another instrument (see relationships)."
+      }
+    },
+    "policy_status": {
+      "announced": "Announced",
+      "in_preparation": "In preparation",
+      "under_consultation": "Under consultation",
+      "adopted": "Adopted or published",
+      "being_implemented": "Being implemented",
+      "completed": "Completed",
+      "expired": "Expired",
+      "superseded": "Superseded",
+      "withdrawn": "Withdrawn"
+    },
+    "consultation_status": {
+      "upcoming": "Upcoming",
+      "open": "Open",
+      "closed": "Closed",
+      "outcome_published": "Outcome published"
+    },
+    "case_status": {
+      "opened": "Opened",
+      "pending": "Pending",
+      "decided": "Decided",
+      "appealed": "Under appeal",
+      "final": "Final",
+      "closed": "Closed"
+    },
+    "agreement_status": {
+      "negotiation": "In negotiation",
+      "adopted": "Adopted",
+      "open_for_signature": "Open for signature",
+      "in_force": "In force",
+      "superseded": "Superseded"
+    },
+    "sector": [
+      [
+        "public_administration",
+        "Public administration"
+      ],
+      [
+        "social_protection",
+        "Social protection and welfare services"
+      ],
+      [
+        "employment",
+        "Employment and labour markets"
+      ],
+      [
+        "healthcare",
+        "Healthcare"
+      ],
+      [
+        "education",
+        "Education"
+      ],
+      [
+        "finance",
+        "Finance and banking"
+      ],
+      [
+        "criminal_justice",
+        "Criminal justice"
+      ],
+      [
+        "policing",
+        "Policing and surveillance"
+      ],
+      [
+        "migration",
+        "Immigration and border management"
+      ],
+      [
+        "defence",
+        "Defence and national security"
+      ],
+      [
+        "agriculture",
+        "Agriculture"
+      ],
+      [
+        "energy_climate",
+        "Energy and climate"
+      ],
+      [
+        "transport",
+        "Transportation"
+      ],
+      [
+        "media",
+        "Media and information"
+      ],
+      [
+        "elections",
+        "Elections and democracy"
+      ],
+      [
+        "consumer",
+        "Consumer protection"
+      ],
+      [
+        "data_protection",
+        "Data protection and privacy"
+      ]
+    ],
+    "theme": [
+      [
+        "risk_based",
+        "Risk-based regulation",
+        "Obligations scale with the risk an AI system poses."
+      ],
+      [
+        "transparency",
+        "Transparency",
+        "Disclosure that AI is used, explanations, labelling of AI-generated content."
+      ],
+      [
+        "human_oversight",
+        "Human oversight",
+        "A person can monitor, intervene in or override an AI system."
+      ],
+      [
+        "data_governance",
+        "Data governance",
+        "Quality, provenance and protection of data used by AI systems."
+      ],
+      [
+        "accountability",
+        "Accountability",
+        "Documentation, audits, conformity assessment, liability."
+      ],
+      [
+        "fundamental_rights",
+        "Fundamental rights",
+        "Non-discrimination, privacy, due process, impact assessments."
+      ],
+      [
+        "algorithmic_discrimination",
+        "Algorithmic discrimination",
+        "Bias and unequal treatment by automated systems."
+      ],
+      [
+        "automated_decisions",
+        "Automated decision-making",
+        "Decisions about people made or supported by algorithms."
+      ],
+      [
+        "generative_ai",
+        "Generative AI",
+        "General-purpose and generative models, foundation models."
+      ],
+      [
+        "ai_safety",
+        "AI safety",
+        "Frontier model safety, evaluations, incident reporting."
+      ],
+      [
+        "public_sector_ai",
+        "Public-sector AI",
+        "Use of AI by governments and public services."
+      ],
+      [
+        "sandbox",
+        "Regulatory sandboxes",
+        "Supervised testing environments for AI."
+      ],
+      [
+        "biometrics",
+        "Biometrics and surveillance",
+        "Facial recognition, emotion recognition, remote biometric identification."
+      ],
+      [
+        "standards",
+        "Standards and certification",
+        "Technical standards, conformity, certification schemes."
+      ],
+      [
+        "innovation",
+        "Innovation and investment",
+        "Funding, compute, skills, research — innovation policy, not regulation."
+      ],
+      [
+        "institutions",
+        "Institutional capacity",
+        "Creation or strengthening of bodies that govern AI."
+      ]
+    ],
+    "institution_type": {
+      "ministry": "Ministry",
+      "ai_regulator": "AI regulatory authority",
+      "data_protection_authority": "Data protection authority",
+      "digital_regulator": "Digital regulator",
+      "national_ai_office": "National AI office",
+      "parliamentary_committee": "Parliamentary committee",
+      "task_force": "Government AI task force",
+      "standards_body": "Standards organisation",
+      "research_institution": "Research institution",
+      "oversight_body": "Public-sector AI oversight body",
+      "independent_agency": "Independent agency",
+      "court": "Court",
+      "international_body": "International organisation",
+      "other": "Other"
+    },
+    "evidence_grade": {
+      "A": {
+        "label": "Official primary source",
+        "definition": "Government, parliament, official gazette, regulator, court — the body that made or holds the instrument."
+      },
+      "B": {
+        "label": "Official institutional or international organisation",
+        "definition": "Publications of public institutions and international organisations (OECD, UNESCO, Council of Europe, UN)."
+      },
+      "C": {
+        "label": "Academic or research institution",
+        "definition": "Universities, research institutes, established legal research organisations, think tanks."
+      },
+      "D": {
+        "label": "Reputable media or specialist publication",
+        "definition": "Major newspapers, wire services, AI policy and legal-technology outlets."
+      },
+      "E": {
+        "label": "Other secondary source",
+        "definition": "Any other source. Used only to find developments, never to establish legal status."
+      }
+    },
+    "ai_relation": [
+      "ai_specific",
+      "ai_provisions",
+      "indirect"
+    ]
+  },
+  "record_columns": [
+    {
+      "key": "id",
+      "header": "id",
+      "width": 38,
+      "desc": "Database id (UUID). For a published or internal record: intel_records.id. For a proposal awaiting verification: intel_proposals.id."
+    },
+    {
+      "key": "row_type",
+      "header": "row_type",
+      "width": 12,
+      "desc": "\"record\" = a row of the Hub database; \"proposal\" = a candidate awaiting verification (internal workbook only)."
+    },
+    {
+      "key": "publication_state",
+      "header": "publication_state",
+      "width": 24,
+      "desc": "\"published\" = verified and public. Anything else is not public; candidates are flagged \"awaiting verification\"."
+    },
+    {
+      "key": "country_code",
+      "header": "country_code",
+      "width": 10,
+      "desc": "ISO 3166-1 alpha-2 code; EU = European Union; empty = international instrument."
+    },
+    {
+      "key": "country",
+      "header": "country",
+      "width": 22,
+      "desc": "Country or jurisdiction name."
+    },
+    {
+      "key": "kind",
+      "header": "kind",
+      "width": 13,
+      "desc": "Record class: legal, policy, discussion, consultation, enforcement, court, agreement, research."
+    },
+    {
+      "key": "type",
+      "header": "type",
+      "width": 26,
+      "desc": "Record type within its class (label; see Methodology and Codebook)."
+    },
+    {
+      "key": "type_code",
+      "header": "type_code",
+      "width": 22,
+      "desc": "Record type code as stored in the database (intel_records.subtype)."
+    },
+    {
+      "key": "title",
+      "header": "title",
+      "width": 60,
+      "desc": "English title (official English title or translation)."
+    },
+    {
+      "key": "original_title",
+      "header": "original_title",
+      "width": 40,
+      "desc": "Title in the original language, where recorded."
+    },
+    {
+      "key": "status",
+      "header": "status",
+      "width": 24,
+      "desc": "Status label. Adoption, entry into force and applicability are different statuses (see Methodology and Codebook)."
+    },
+    {
+      "key": "status_code",
+      "header": "status_code",
+      "width": 20,
+      "desc": "Status code as stored in the database."
+    },
+    {
+      "key": "ai_relation",
+      "header": "ai_relation",
+      "width": 14,
+      "desc": "ai_specific / ai_provisions / indirect; empty = not established."
+    },
+    {
+      "key": "binding",
+      "header": "binding",
+      "width": 9,
+      "desc": "yes / no; empty = not established."
+    },
+    {
+      "key": "announced_on",
+      "header": "announced_on",
+      "width": 13,
+      "desc": "Date announced (YYYY, YYYY-MM or YYYY-MM-DD, as precise as the evidence allows)."
+    },
+    {
+      "key": "introduced_on",
+      "header": "introduced_on",
+      "width": 13,
+      "desc": "Date introduced in a legislature."
+    },
+    {
+      "key": "adopted_on",
+      "header": "adopted_on",
+      "width": 13,
+      "desc": "Date adopted."
+    },
+    {
+      "key": "published_on",
+      "header": "published_on",
+      "width": 13,
+      "desc": "Date of official publication."
+    },
+    {
+      "key": "in_force_on",
+      "header": "in_force_on",
+      "width": 13,
+      "desc": "Date of entry into force."
+    },
+    {
+      "key": "applicable_on",
+      "header": "applicable_on",
+      "width": 13,
+      "desc": "Date from which obligations apply."
+    },
+    {
+      "key": "institution",
+      "header": "institution",
+      "width": 30,
+      "desc": "Responsible institution, where recorded."
+    },
+    {
+      "key": "scope",
+      "header": "scope",
+      "width": 40,
+      "desc": "Scope of the instrument."
+    },
+    {
+      "key": "summary",
+      "header": "summary",
+      "width": 70,
+      "desc": "Summary. AI-generated unless edited (analysis_origin)."
+    },
+    {
+      "key": "sectors",
+      "header": "sectors",
+      "width": 24,
+      "desc": "Sector codes (Hub taxonomy), separated by \"; \"."
+    },
+    {
+      "key": "themes",
+      "header": "themes",
+      "width": 24,
+      "desc": "Theme codes (Hub taxonomy), separated by \"; \"."
+    },
+    {
+      "key": "tags",
+      "header": "tags",
+      "width": 24,
+      "desc": "Free tags, including topic codes of the original research snapshot."
+    },
+    {
+      "key": "official_url",
+      "header": "official_url",
+      "width": 50,
+      "link": true,
+      "desc": "Address of the official text, where recorded."
+    },
+    {
+      "key": "evidence_grade",
+      "header": "evidence_grade",
+      "width": 9,
+      "desc": "Grade of the best source: A official primary … E other secondary (see Methodology and Codebook)."
+    },
+    {
+      "key": "confidence",
+      "header": "confidence",
+      "width": 11,
+      "desc": "Extraction confidence: high / medium / low. Not a verification result."
+    },
+    {
+      "key": "verification_outcome",
+      "header": "verification_outcome",
+      "width": 34,
+      "desc": "Latest verification decision, or \"not yet verified\"."
+    },
+    {
+      "key": "last_verified",
+      "header": "last_verified",
+      "width": 13,
+      "desc": "Date of the latest verification decision; empty = never verified."
+    },
+    {
+      "key": "version",
+      "header": "version",
+      "width": 8,
+      "desc": "Record version in the database (every change is a new version)."
+    },
+    {
+      "key": "updated_at",
+      "header": "updated_at",
+      "width": 21,
+      "desc": "Last change of the row (UTC)."
+    },
+    {
+      "key": "origin",
+      "header": "origin",
+      "width": 30,
+      "internal": true,
+      "desc": "Where the row came from: pipeline, editor, migrated, or the research snapshot."
+    },
+    {
+      "key": "review_reasons",
+      "header": "review_reasons",
+      "width": 60,
+      "internal": true,
+      "desc": "Why a person must review the candidate (internal)."
+    },
+    {
+      "key": "reviewer_notes",
+      "header": "reviewer_notes",
+      "width": 40,
+      "internal": true,
+      "desc": "Reviewer notes and decision notes (internal)."
+    }
+  ],
+  "institution_columns": [
+    {
+      "key": "id",
+      "header": "id",
+      "width": 38,
+      "desc": "Database id: intel_institutions.id, intel_developments.id, or intel_proposals.id for a candidate."
+    },
+    {
+      "key": "row_type",
+      "header": "row_type",
+      "width": 14,
+      "desc": "\"institution\", \"development\", or \"proposal\" (a candidate institution awaiting verification; internal only)."
+    },
+    {
+      "key": "publication_state",
+      "header": "publication_state",
+      "width": 24,
+      "desc": "\"published\" or, in the internal workbook, the internal state; candidates are flagged \"awaiting verification\"."
+    },
+    {
+      "key": "country_code",
+      "header": "country_code",
+      "width": 10,
+      "desc": "ISO 3166-1 alpha-2 code; empty = international body."
+    },
+    {
+      "key": "country",
+      "header": "country",
+      "width": 22,
+      "desc": "Country or jurisdiction name."
+    },
+    {
+      "key": "name",
+      "header": "name_or_headline",
+      "width": 60,
+      "desc": "Institution name (English) or development headline."
+    },
+    {
+      "key": "type",
+      "header": "type_or_category",
+      "width": 30,
+      "desc": "Institution type or development category (label; see Methodology and Codebook)."
+    },
+    {
+      "key": "status",
+      "header": "status",
+      "width": 16,
+      "desc": "Institution: active / planned / abolished / unknown. Development: the record status after the event, where recorded."
+    },
+    {
+      "key": "date",
+      "header": "date",
+      "width": 13,
+      "desc": "Institution: established on. Development: date of the event (or of publication)."
+    },
+    {
+      "key": "mandate",
+      "header": "mandate_or_summary",
+      "width": 70,
+      "desc": "Institution mandate, or summary of the development."
+    },
+    {
+      "key": "supervisory_powers",
+      "header": "supervisory_powers",
+      "width": 12,
+      "desc": "Institutions: yes / no / unknown (unknown is the default, never \"no\")."
+    },
+    {
+      "key": "enforcement_powers",
+      "header": "enforcement_powers",
+      "width": 12,
+      "desc": "Institutions: yes / no / unknown."
+    },
+    {
+      "key": "related_record_id",
+      "header": "related_record_id",
+      "width": 38,
+      "desc": "Developments: the record the event concerns, where linked."
+    },
+    {
+      "key": "url",
+      "header": "url",
+      "width": 50,
+      "link": true,
+      "desc": "Institution website or source of the development."
+    },
+    {
+      "key": "verification_outcome",
+      "header": "verification_outcome",
+      "width": 34,
+      "desc": "Latest verification decision (for a development: of the record it concerns), or \"not yet verified\"."
+    },
+    {
+      "key": "last_verified",
+      "header": "last_verified",
+      "width": 13,
+      "desc": "Date of that decision; empty = never verified."
+    },
+    {
+      "key": "review_reasons",
+      "header": "review_reasons",
+      "width": 60,
+      "internal": true,
+      "desc": "Why a person must review the candidate (internal)."
+    }
+  ],
+  "indicator_rules": {
+    "ai_law": {
+      "label": "Dedicated AI legislation",
+      "rule": "A published legal record that is AI-specific, is a law, regulation, decree or executive order, and is at least adopted (adopted, published, in force, partially or fully applicable, amended).",
+      "sql": "r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.subtype IN ('law','regulation','decree','executive_order') AND r.status IN ('adopted','published','in_force','partially_applicable','fully_applicable','amended')"
+    },
+    "strategy": {
+      "label": "National AI strategy",
+      "rule": "A published policy record of type national AI strategy or national AI action plan that is adopted, being implemented or completed.",
+      "sql": "r.kind = 'policy' AND r.subtype IN ('national_ai_strategy','action_plan') AND r.status IN ('adopted','being_implemented','completed')"
+    },
+    "framework": {
+      "label": "AI-specific regulatory framework",
+      "rule": "An adopted AI-specific legal record of any type, or an AI-specific binding regulatory decision, guidance or code of practice issued by a public body.",
+      "sql": "r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND (r.status IN ('adopted','published','in_force','partially_applicable','fully_applicable','amended') OR r.subtype IN ('guidance','code_of_practice','binding_decision'))"
+    },
+    "proposals": {
+      "label": "Active AI legislative proposals",
+      "rule": "A published AI-specific legal record whose status is announced, under consultation, drafted, introduced or under legislative review.",
+      "sql": "r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.status IN ('announced','under_consultation','drafted','introduced','under_review')"
+    },
+    "guidelines": {
+      "label": "Published AI governance guidelines",
+      "rule": "A published record of type governance guidelines, responsible AI framework, regulatory guidance or code of practice that is AI-specific.",
+      "sql": "r.ai_relation = 'ai_specific' AND r.subtype IN ('guideline','responsible_ai_framework','guidance','code_of_practice')"
+    },
+    "sandbox": {
+      "label": "AI regulatory sandbox",
+      "rule": "A published record with the sandbox flag set to yes, or tagged with the theme \"regulatory sandboxes\", or an implementation update of type sandbox.",
+      "sql": "(r.f_sandbox = 'yes' OR 'sandbox' = ANY(r.themes) OR EXISTS (SELECT 1 FROM intel_implementation i WHERE i.record_id = r.id AND i.kind = 'sandbox' AND i.state = 'published'))"
+    },
+    "enforcement": {
+      "label": "Implementing or enforcing AI legislation",
+      "rule": "An AI-specific legal record that is in force, partially or fully applicable or amended; or a published enforcement action or court decision on AI.",
+      "sql": "((r.kind = 'legal' AND r.ai_relation = 'ai_specific' AND r.status IN ('in_force','partially_applicable','fully_applicable','amended')) OR r.kind IN ('enforcement','court'))"
+    }
+  },
+  "limitations": [
+    "Coverage measures how well we research a country, never how much regulation it has. A low score means \"we know less\", not \"it does less\".",
+    "Counts of published records. The denominator is every published record in the dataset; \"not yet verified\" means no check has been made, not a negative result."
+  ]
+}

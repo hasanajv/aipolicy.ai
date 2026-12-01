@@ -1,7 +1,7 @@
 {
   "header": {
     "num": "02",
-    "kicker": "Research programme — in development",
+    "kicker": "Research programme",
     "armName": "aipolicy Research",
     "intro": "An independent research programme on algorithmic bias, built for peer review and designed to be run with universities, regulators, civil society and industry partners. It will run experiments — short games and surveys — with respondents across the jurisdictions in scope, alongside studies of the Registry's evidence. Nothing has been published yet; the study designs and protocol below are what we are building to.",
     "whoTagline": "Built for peer review. Replicable. Open by default.",
@@ -33,7 +33,7 @@
     },
     {
       "n": "05",
-      "text": "Comparative legal analysis across the tracked jurisdictions",
+      "text": "Comparative legal analysis across the jurisdictions in scope",
       "detail": "We track how the same algorithmic-harm question is treated differently under the EU AI Act, US state law, UK guidance and other regimes as each is sourced into the corpus, producing comparative tables that make cross-border compliance and policy design tractable."
     },
     {
@@ -144,5 +144,6 @@
       "title": "Regulatory movement",
       "teaser": "New instruments, enforcement actions and rulings from the tracked corpus, each with its primary source and last-verified date, and what deployers should do differently as a result."
     }
-  ]
+  ],
+  "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 18): \"across the tracked jurisdictions\" → \"across the jurisdictions in scope\" (CLAUDE.md rule 2). Not approved yet."
 }

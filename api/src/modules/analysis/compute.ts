@@ -2,10 +2,11 @@
 // and reference month always give the same result (no clock, no randomness, no AI, fixed ordering). Each number carries
 // the record keys behind it (capped lists say how many were left out) so that it can be traced and reproduced.
 import {
-  ADOPTED_STATUSES, BENCHMARK_COMPONENTS, BENCHMARK_DIMENSIONS, COURT_REGULATOR_OUTCOMES, DECIDED_ENFORCEMENT, EFFECTIVENESS_RELATIONS, EU_MEMBERS, EW_INDICATORS, EW_STATUS,
+  ADOPTED_STATUSES, BENCHMARK_COMPONENTS, DEV_KIND_LABELS, OBSERVATORY_NAMES, SIGNAL_DEV_KINDS, BENCHMARK_DIMENSIONS, COURT_REGULATOR_OUTCOMES, DECIDED_ENFORCEMENT, EFFECTIVENESS_RELATIONS, EU_MEMBERS, EW_INDICATORS, EW_STATUS,
   GAP_TOPICS, IN_FORCE_STATUSES, SIGNAL_RULES, type AnalysisConfig, type GapStatus, type OutputId,
 } from './definitions.js';
 import type { Inputs, LawRow } from './inputs.js';
+import { computeComparison, computeTimelines, computeTrends, hrefOf } from './tools.js';
 
 // ------------------------------------------------------------------ dates
 /** 'YYYY-MM' when the date has month precision, else null. */
@@ -50,18 +51,19 @@ const groupBy = <T>(xs: T[], f: (x: T) => string | null) => {
 // ------------------------------------------------------------------ 1. Signals
 export interface Signal {
   id: string; rule: string; rule_version: number; area: string; label: string; event_date: string | null; date_precision: string; recent: boolean;
-  jurisdiction: string | null; title: string; record_key: string; source_url: string | null; detail: Record<string, unknown>;
+  jurisdiction: string | null; jurisdictions: string[]; title: string; record_key: string; source_url: string | null; href: string | null; detail: Record<string, unknown>;
 }
 export function computeSignals(i: Inputs, cfg: AnalysisConfig, ref: string) {
   const out: Signal[] = [];
   const notAssessed: { record_key: string; reason: string }[] = [];
   const recentFrom = addMonths(ref, -cfg.signal_recent_months);
-  const add = (ruleId: string, date: string | null, r: { key: string; country: string | null; title: string; url: string | null }, detail: Record<string, unknown> = {}) => {
+  const add = (ruleId: string, date: string | null, r: { key: string; country: string | null; other_countries?: string[]; title: string; url: string | null; href?: string | null }, detail: Record<string, unknown> = {}) => {
     const rule = SIGNAL_RULES.find((x) => x.id === ruleId)!;
     if (!date || !before(date, ref)) return;   // undated or after the reference month: not a signal of this period
     const m = monthOf(date);
     out.push({ id: `${rule.id}:${r.key}`, rule: rule.id, rule_version: rule.version, area: rule.area, label: rule.label, event_date: date, date_precision: precisionOf(date),
-      recent: m != null && m >= recentFrom, jurisdiction: r.country, title: r.title, record_key: r.key, source_url: r.url, detail });
+      recent: m != null && m >= recentFrom, jurisdiction: r.country, jurisdictions: [...new Set([r.country, ...(r.other_countries ?? [])].filter(Boolean) as string[])].sort(),
+      title: r.title, record_key: r.key, source_url: r.url, href: r.href !== undefined ? r.href : hrefOf(r.key), detail });
   };
   for (const r of i.law) {
     if (isBinding(r) && ADOPTED_STATUSES.includes(r.status ?? '')) add('SIG-LAW-ADOPTED', r.adopted_on, r, { kind: r.kind, type: r.subtype, status: r.status });
@@ -72,11 +74,13 @@ export function computeSignals(i: Inputs, cfg: AnalysisConfig, ref: string) {
     const cur = (r.sanction_currency ?? '').toUpperCase();
     const t = cfg.enforcement_thresholds[cur];
     if (t == null) { notAssessed.push({ record_key: r.key, reason: `no threshold for currency ${cur || '(none)'}` }); continue; }
-    if (r.sanction_amount >= t) add('SIG-ENF-MAJOR', r.decided_on ?? r.date_key, r, { procedural_status: r.procedural_status, sanction_type: r.sanction_type, sanction_amount: r.sanction_amount, sanction_currency: cur, threshold: t });
+    if (r.sanction_amount >= t) add('SIG-ENF-MAJOR', r.decided_on ?? r.date_key, { ...r, href: hrefOf(r.key, 'enforcement') }, { procedural_status: r.procedural_status, sanction_type: r.sanction_type, sanction_amount: r.sanction_amount, sanction_currency: cur, threshold: t });
   }
   for (const r of i.incidents) if (COURT_REGULATOR_OUTCOMES.includes(r.legal_status ?? '')) add('SIG-INC-OUTCOME', r.date_key, r, { legal_status: r.legal_status, sector: r.sector });
-  for (const r of i.models) add('SIG-MODEL-NEW', r.announced_on, { ...r, url: null }, { developer: r.developer });
-  for (const r of i.obs) if (r.dataset === 'evaluations') add('SIG-EVAL-NEW', r.date, { ...r, url: null });
+  for (const r of i.models) add('SIG-MODEL-NEW', r.announced_on, { ...r, url: null, href: '/observatories/frontier-ai/' }, { developer: r.developer });
+  for (const r of i.obs) if (r.dataset === 'evaluations') add('SIG-EVAL-NEW', r.date, { ...r, url: r.url ?? null, href: hrefOf(r.key, 'evaluations') });
+  for (const d of i.developments ?? []) if (SIGNAL_DEV_KINDS.includes(d.kind)) add('SIG-OBS-DEV', d.event_date, { key: d.key, country: d.country, other_countries: d.other_countries, title: d.title, url: d.source_url, href: `/observatories/${d.observatory}/` },
+    { observatory: d.observatory, observatory_name: OBSERVATORY_NAMES[d.observatory] ?? d.observatory, kind: d.kind, kind_label: DEV_KIND_LABELS[d.kind] ?? d.kind, source_publisher: d.source_publisher, evidence_status: d.evidence_status });
   out.sort((a, b) => (b.event_date ?? '').localeCompare(a.event_date ?? '') || a.id.localeCompare(b.id));
   const by_rule = Object.fromEntries(SIGNAL_RULES.map((r) => [r.id, { total: out.filter((s) => s.rule === r.id).length, recent: out.filter((s) => s.rule === r.id && s.recent).length }]));
   return {
@@ -263,67 +267,8 @@ export function computeGap(i: Inputs, cfg: AnalysisConfig) {
     register_entries_with_stated_technology: tech.size } };
 }
 
-// ------------------------------------------------------------------ 6. Comparison, timelines, trends
-export function computeComparison(i: Inputs) {
-  const codes = new Set<string>();
-  for (const xs of [i.law, i.institutions, i.enforcement, i.incidents, i.obs] as { country: string | null }[][]) for (const r of xs) if (r.country) codes.add(r.country);
-  for (const r of i.register) if (r.jurisdiction) codes.add(r.jurisdiction);
-  for (const o of i.gov_observations) codes.add(o.jurisdiction);
-  const names = new Map(i.countries.map((c) => [c.code, c.name]));
-  const rows = [...codes].filter((c) => names.has(c)).sort().map((c) => {
-    const law = i.law.filter((r) => r.country === c);
-    const k = (xs: { key: string }[]) => keys(xs.map((x) => x.key), 50);
-    return { code: c, name: names.get(c),
-      figures: {
-        law_records: k(law), binding_in_force: k(law.filter(bindingInForce)), binding_in_force_via_eu: EU_MEMBERS.includes(c) ? k(i.law.filter((r) => r.country === 'EU' && bindingInForce(r))) : null,
-        national_strategies: k(law.filter((r) => r.subtype === 'national_ai_strategy' && r.status === 'adopted')), institutions: k(i.institutions.filter((r) => r.country === c)),
-        enforcement_records: k(i.enforcement.filter((r) => r.country === c)), enforcement_decisions: k(i.enforcement.filter((r) => r.country === c && DECIDED_ENFORCEMENT.includes(r.procedural_status ?? ''))),
-        incidents: k(i.incidents.filter((r) => r.country === c)), incidents_with_outcome: k(i.incidents.filter((r) => r.country === c && COURT_REGULATOR_OUTCOMES.includes(r.legal_status ?? ''))),
-        register_entries_official: { n: i.register.filter((r) => r.jurisdiction === c && r.kind === 'official_register').length },
-        register_entries_all: { n: i.register.filter((r) => r.jurisdiction === c).length },
-        impact_assessments: k(i.obs.filter((r) => r.dataset === 'impact-assessments' && r.country === c)), evaluations: k(i.obs.filter((r) => r.dataset === 'evaluations' && r.country === c)),
-        accountability_mechanisms: k(i.obs.filter((r) => r.dataset === 'accountability' && r.country === c)), standards_adoptions: k(i.obs.filter((r) => r.dataset === 'standards-implementation' && r.country === c)),
-        governance_values: { n: i.gov_observations.filter((o) => o.jurisdiction === c && o.value_status === 'value').length, record_keys: i.gov_observations.filter((o) => o.jurisdiction === c && o.value_status === 'value').map((o) => `gov_observations:${o.id}`) },
-      } };
-  });
-  return { data: { jurisdictions: rows }, coverage: { jurisdictions_with_records: rows.length, jurisdictions_in_scope: i.countries.length } };
-}
-
-export function computeTimelines(i: Inputs) {
-  const ev: any[] = [];
-  for (const r of i.law) {
-    if (r.adopted_on && ADOPTED_STATUSES.includes(r.status ?? '')) ev.push({ date: r.adopted_on, precision: precisionOf(r.adopted_on), event: 'adopted', binding: isBinding(r), kind: r.kind, type: r.subtype, jurisdiction: r.country, title: r.title, record_key: r.key, source_url: r.url });
-    if (r.in_force_on && IN_FORCE_STATUSES.includes(r.status ?? '')) ev.push({ date: r.in_force_on, precision: precisionOf(r.in_force_on), event: 'in_force', binding: isBinding(r), kind: r.kind, type: r.subtype, jurisdiction: r.country, title: r.title, record_key: r.key, source_url: r.url });
-  }
-  for (const r of i.enforcement) if (DECIDED_ENFORCEMENT.includes(r.procedural_status ?? '') && (r.decided_on ?? r.date_key))
-    ev.push({ date: r.decided_on ?? r.date_key, precision: precisionOf(r.decided_on ?? r.date_key), event: 'enforcement_decision', binding: null, kind: 'enforcement', type: r.procedural_status, jurisdiction: r.country, title: r.title, record_key: r.key, source_url: r.url });
-  const events = ev.filter((e) => precisionOf(e.date) !== 'none').sort((a, b) => b.date.localeCompare(a.date) || a.record_key.localeCompare(b.record_key) || a.event.localeCompare(b.event));
-  return { data: { events }, coverage: { events: events.length, jurisdictions: new Set(events.map((e) => e.jurisdiction).filter(Boolean)).size, law_records_without_dates: i.law.filter((r) => !r.adopted_on && !r.in_force_on).length } };
-}
-
-export function computeTrends(i: Inputs, ref: string) {
-  const lastYear = Number(ref.slice(0, 4));
-  const series: Record<string, [string, string | null][]> = {
-    binding_instruments_adopted: i.law.filter((r) => isBinding(r) && ADOPTED_STATUSES.includes(r.status ?? '')).map((r) => [r.key, r.adopted_on]),
-    national_strategies_adopted: i.law.filter((r) => r.subtype === 'national_ai_strategy' && r.status === 'adopted').map((r) => [r.key, r.adopted_on]),
-    agreements_adopted: i.law.filter((r) => r.kind === 'agreement' && ADOPTED_STATUSES.includes(r.status ?? '')).map((r) => [r.key, r.adopted_on]),
-    institutions_established: i.institutions.map((r) => [r.key, r.established_on]),
-    enforcement_decisions: i.enforcement.filter((r) => DECIDED_ENFORCEMENT.includes(r.procedural_status ?? '')).map((r) => [r.key, r.decided_on ?? r.date_key]),
-    incidents: i.incidents.map((r) => [r.key, r.date_key]),
-    register_entries_started_official: i.register.filter((r) => r.kind === 'official_register').map((r) => [`algo_systems:${r.id}`, r.start_date]),
-    evaluations_published: i.obs.filter((r) => r.dataset === 'evaluations').map((r) => [r.key, r.date]),
-    impact_assessments: i.obs.filter((r) => r.dataset === 'impact-assessments').map((r) => [r.key, r.date]),
-    models_announced: i.models.map((r) => [r.key, r.announced_on]),
-  };
-  const out = Object.fromEntries(Object.entries(series).map(([id, rs]) => {
-    const by = new Map<number, number>();
-    for (const [, d] of rs) { const y = yearOf(d); if (y != null && y <= lastYear) by.set(y, (by.get(y) ?? 0) + 1); }
-    const years = [...by.keys()].sort((a, b) => a - b);
-    return [id, { points: years.map((y) => ({ year: y, n: by.get(y)! })), records_total: rs.length, records_without_year: rs.filter(([, d]) => yearOf(d) == null).length,
-      records_after_reference_year: rs.filter(([, d]) => (yearOf(d) ?? 0) > lastYear).length, partial_year: lastYear }];
-  }));
-  return { data: { series: out }, coverage: { series: Object.keys(out).length, records_without_year: Object.values(out).reduce((s, x: any) => s + x.records_without_year, 0) } };
-}
+// ------------------------------------------------------------------ 6. Comparison, timelines, trends: tools.ts (Research & Analysis)
+export { computeComparison, computeTimelines, computeTrends } from './tools.js';
 
 /** Runs one output's computation. */
 export function computeOutput(id: OutputId, i: Inputs, cfg: AnalysisConfig, ref: string): { data: unknown; coverage: Record<string, unknown> } {

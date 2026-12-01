@@ -1,0 +1,6415 @@
+{
+ "meta": {
+  "generated": "2026-12-01",
+  "method": "Every URL and its robots.txt fetched on 2026-12-01 with curl and a descriptive bot User-Agent through the session's egress proxy; robots.txt parsed with Python urllib.robotparser for that URL; overrides applied after reading the robots files by hand. 'vetted_today' = page or API answered 200 and robots.txt does not disallow the path. Licences must still be recorded per source before a collector is written (checked-licences.ts).",
+  "counts": {
+   "vetted": 124,
+   "not_vetted": 64,
+   "new_vs_repo": 92
+  }
+ },
+ "sources": [
+  {
+   "id": "apac-au-frl",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "Federal Register of Legislation (Australia)",
+   "url": "https://www.legislation.gov.au/",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API+HTML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.legislation.gov.au/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 10,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Official consolidated Acts/instruments; REST API api.prod.legislation.gov.au",
+   "api_or_bulk_url": "https://api.prod.legislation.gov.au/v1/titles?$top=1",
+   "api_fetch_test": {
+    "http": "200",
+    "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+    "robots": "no robots.txt (404) – no restriction stated"
+   },
+   "vetted_today": true
+  },
+  {
+   "id": "apac-jp-egov",
+   "region": "Asia-Pacific",
+   "jurisdiction": "JP",
+   "name": "e-Gov law search (Japan)",
+   "url": "https://laws.e-gov.go.jp/",
+   "type": "gazette",
+   "language": [
+    "ja"
+   ],
+   "machine_readability": "API+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://laws.e-gov.go.jp/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Law API v2; AI Promotion Act 2025 text of record",
+   "api_or_bulk_url": "https://laws.e-gov.go.jp/api/2/laws?limit=1",
+   "api_fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "robots": "no robots rules (200, not a robots file)"
+   },
+   "vetted_today": true
+  },
+  {
+   "id": "apac-kr-openlaw",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KR",
+   "name": "Korea open law API (open.law.go.kr)",
+   "url": "https://open.law.go.kr/LSO/main.do",
+   "type": "gazette",
+   "language": [
+    "ko"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://open.law.go.kr/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Free key (OC id) needed",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-cn-tc260",
+   "region": "Asia-Pacific",
+   "jurisdiction": "CN",
+   "name": "TC260 National Cybersecurity Standardisation Technical Committee",
+   "url": "https://www.tc260.org.cn/",
+   "type": "standards",
+   "language": [
+    "zh"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.tc260.org.cn/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI Safety Governance Framework",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-in-meity",
+   "region": "Asia-Pacific",
+   "jurisdiction": "IN",
+   "name": "MeitY – India AI Governance Guidelines",
+   "url": "https://www.meity.gov.in/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.meity.gov.in/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-jp-aisi",
+   "region": "Asia-Pacific",
+   "jurisdiction": "JP",
+   "name": "Japan AI Safety Institute",
+   "url": "https://aisi.go.jp/",
+   "type": "regulator",
+   "language": [
+    "ja",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://aisi.go.jp/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-jp-cao-ai",
+   "region": "Asia-Pacific",
+   "jurisdiction": "JP",
+   "name": "Cabinet Office – AI Strategy Headquarters / AI Basic Plan",
+   "url": "https://www8.cao.go.jp/cstp/ai/index.html",
+   "type": "regulator",
+   "language": [
+    "ja"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards",
+    "Observatory: AI Safety & Alignment"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www8.cao.go.jp/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-jp-jlt",
+   "region": "Asia-Pacific",
+   "jurisdiction": "JP",
+   "name": "Japanese Law Translation (MOJ)",
+   "url": "https://www.japaneselawtranslation.go.jp/en",
+   "type": "gazette",
+   "language": [
+    "en",
+    "ja"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.japaneselawtranslation.go.jp/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Unofficial-status translations published by MOJ",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-kr-aisi",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KR",
+   "name": "Korea AI Safety Institute",
+   "url": "https://www.aisi.re.kr/",
+   "type": "regulator",
+   "language": [
+    "ko",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.aisi.re.kr/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-kr-klri",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KR",
+   "name": "KLRI Korea Law Translation Center",
+   "url": "https://elaw.klri.re.kr/eng_service/main.do",
+   "type": "gazette",
+   "language": [
+    "en",
+    "ko"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://elaw.klri.re.kr/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "English working translations",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-nz-charter",
+   "region": "Asia-Pacific",
+   "jurisdiction": "NZ",
+   "name": "Algorithm Charter for Aotearoa New Zealand",
+   "url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "yearly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register",
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.govt.nz/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Signatory list and agency algorithm reports",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-sg-pdpc-dec",
+   "region": "Asia-Pacific",
+   "jurisdiction": "SG",
+   "name": "PDPC enforcement decisions",
+   "url": "https://www.pdpc.gov.sg/all-commissions-decisions",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.pdpc.gov.sg/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-tw-law",
+   "region": "Asia-Pacific",
+   "jurisdiction": "TW",
+   "name": "Laws & Regulations Database of the Republic of China (Taiwan)",
+   "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030211",
+   "type": "gazette",
+   "language": [
+    "zh",
+    "en"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://law.moj.gov.tw/robots.txt",
+    "robots_http": "200",
+    "status": "Disallow: / with Allow: /LawClass/LawAll.aspx and /News/NewsDetail.aspx – only full-law pages may be fetched; the /ENG/ tree is disallowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI Basic Act",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-au-nsw-ai",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "NSW AI Assessment Framework",
+   "url": "https://www.digital.nsw.gov.au/policy/artificial-intelligence/nsw-artificial-intelligence-assessment-framework",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "yearly",
+   "priority": 3,
+   "databases": [
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.digital.nsw.gov.au/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Sub-national framework record",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-hk-pcpd",
+   "region": "Asia-Pacific",
+   "jurisdiction": "HK",
+   "name": "PCPD Hong Kong – AI guidance and compliance checks",
+   "url": "https://www.pcpd.org.hk/",
+   "type": "DPA",
+   "language": [
+    "en",
+    "zh"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.pcpd.org.hk/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-in-bis",
+   "region": "Asia-Pacific",
+   "jurisdiction": "IN",
+   "name": "Bureau of Indian Standards",
+   "url": "https://www.bis.gov.in/",
+   "type": "standards",
+   "language": [
+    "en",
+    "hi"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.bis.gov.in/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "IS/ISO/IEC 42001 adoption; LITD 30",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-kz-adilet",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KZ",
+   "name": "Adilet legal information system (Kazakhstan)",
+   "url": "https://adilet.zan.kz/eng",
+   "type": "gazette",
+   "language": [
+    "kk",
+    "ru",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://adilet.zan.kz/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: AI2Bot,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Law on AI (Nov 2025)",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-nz-opc",
+   "region": "Asia-Pacific",
+   "jurisdiction": "NZ",
+   "name": "NZ Privacy Commissioner – Biometric Processing Privacy Code and decisions",
+   "url": "https://www.privacy.org.nz/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement",
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.privacy.org.nz/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 10,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "apac-sg-aisi",
+   "region": "Asia-Pacific",
+   "jurisdiction": "SG",
+   "name": "Singapore AI Safety Institute (Digital Trust Centre)",
+   "url": "https://www.ntu.edu.sg/dtc",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ntu.edu.sg/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Joint testing exercises of the international network",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-br-anpd",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "ANPD – decisions, sanctions and AI regulatory agenda",
+   "url": "https://www.gov.br/anpd/pt-br",
+   "type": "DPA",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.gov.br/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Meta AI training preventive measure 2024",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-br-camara-api",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "Câmara dos Deputados – Dados Abertos API",
+   "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&numero=2338&ano=2023",
+   "type": "legislature",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://dadosabertos.camara.leg.br/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-cl-bcn",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CL",
+   "name": "BCN Ley Chile",
+   "url": "https://www.bcn.cl/leychile/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.bcn.cl/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "XML web service; ELI-like stable ids (idNorma)",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-ar-bo",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "AR",
+   "name": "Boletín Oficial de la República Argentina",
+   "url": "https://www.boletinoficial.gob.ar/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.boletinoficial.gob.ar/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-br-dou",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "Diário Oficial da União (Imprensa Nacional)",
+   "url": "https://www.in.gov.br/",
+   "type": "gazette",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.in.gov.br/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-cl-algoritmos",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CL",
+   "name": "Repositorio Algoritmos Públicos (GobLab UAI)",
+   "url": "https://www.algoritmospublicos.cl/",
+   "type": "register",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.algoritmospublicos.cl/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "research compilation",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-cl-cplt",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CL",
+   "name": "Consejo para la Transparencia – algorithmic transparency general instruction",
+   "url": "https://www.consejotransparencia.cl/",
+   "type": "regulator",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register",
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.consejotransparencia.cl/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-co-datos",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CO",
+   "name": "Datos Abiertos Colombia (Socrata)",
+   "url": "https://www.datos.gov.co/",
+   "type": "register",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.datos.gov.co/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 1,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Socrata API; public-sector algorithm datasets",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-pe-elperuano",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "PE",
+   "name": "El Peruano – Normas Legales",
+   "url": "https://diariooficial.elperuano.pe/Normas",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://diariooficial.elperuano.pe/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Ley 31814 and DS 115-2025-PCM regulation",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-ar-aaip",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "AR",
+   "name": "AAIP Argentina – AI transparency and data protection guide",
+   "url": "https://www.argentina.gob.ar/aaip",
+   "type": "DPA",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.argentina.gob.ar/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 10,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-ar-infoleg",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "AR",
+   "name": "InfoLEG",
+   "url": "https://www.infoleg.gob.ar/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.infoleg.gob.ar/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-br-cgu",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "CGU / TCU Brazil – audits of AI use in federal administration (TCU)",
+   "url": "https://portal.tcu.gov.br/",
+   "type": "regulator",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://portal.tcu.gov.br/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "lac-uy-agesic",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "UY",
+   "name": "AGESIC – Estrategia de IA and Observatorio",
+   "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/",
+   "type": "regulator",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards",
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.gub.uy/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-ke-kenyalaw",
+   "region": "Africa",
+   "jurisdiction": "KE",
+   "name": "Kenya Law (National Council for Law Reporting)",
+   "url": "https://new.kenyalaw.org/",
+   "type": "court",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML (Akoma Ntoso)",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://new.kenyalaw.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 5,
+    "note": "names AI/bot agents: ChatGPT-User,Claude-SearchBot,Claude-Web,ClaudeBot,GPTBot,OAI-SearchBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Legislation, gazette and judgments; FRBR/AKN URIs",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-achpr",
+   "region": "Africa",
+   "jurisdiction": "INT",
+   "name": "African Commission on Human and Peoples' Rights – resolutions",
+   "url": "https://achpr.au.int/en/adopted-resolutions",
+   "type": "court",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards",
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://achpr.au.int/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Res. 473 on AI",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-africanlii",
+   "region": "Africa",
+   "jurisdiction": "INT",
+   "name": "AfricanLII / Laws.Africa",
+   "url": "https://africanlii.org/",
+   "type": "court",
+   "language": [
+    "en",
+    "fr",
+    "pt"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://africanlii.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 5,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,ChatGPT-User,Claude-SearchBot,Claude-Web"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AU legal instruments and judgments",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-au",
+   "region": "Africa",
+   "jurisdiction": "INT",
+   "name": "African Union – Continental AI Strategy and decisions",
+   "url": "https://au.int/en/documents",
+   "type": "legislature",
+   "language": [
+    "en",
+    "fr",
+    "ar",
+    "pt"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://au.int/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-ke-odpc",
+   "region": "Africa",
+   "jurisdiction": "KE",
+   "name": "ODPC Kenya determinations",
+   "url": "https://www.odpc.go.ke/determinations/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.odpc.go.ke/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-ng-ndpc",
+   "region": "Africa",
+   "jurisdiction": "NG",
+   "name": "Nigeria Data Protection Commission",
+   "url": "https://ndpc.gov.ng/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ndpc.gov.ng/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "GAID 2025; fines",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-za-gov",
+   "region": "Africa",
+   "jurisdiction": "ZA",
+   "name": "South African Government – documents and gazettes",
+   "url": "https://www.gov.za/documents",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.gov.za/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Draft National AI Policy",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-za-inforeg",
+   "region": "Africa",
+   "jurisdiction": "ZA",
+   "name": "Information Regulator (South Africa) – enforcement notices",
+   "url": "https://inforegulator.org.za/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://inforegulator.org.za/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-ma-cndp",
+   "region": "Africa",
+   "jurisdiction": "MA",
+   "name": "CNDP Morocco",
+   "url": "https://www.cndp.ma/",
+   "type": "DPA",
+   "language": [
+    "fr",
+    "ar"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.cndp.ma/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-mu-dpo",
+   "region": "Africa",
+   "jurisdiction": "MU",
+   "name": "Data Protection Office Mauritius – decisions",
+   "url": "https://dataprotection.govmu.org/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://dataprotection.govmu.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-rw-minict",
+   "region": "Africa",
+   "jurisdiction": "RW",
+   "name": "Rwanda MINICT – National AI Policy",
+   "url": "https://www.minict.gov.rw/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.minict.gov.rw/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: AIBOT,AiHitBot,Aipbot,CCBot,DomainAppender,DomainCrawler"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "afr-sn-cdp",
+   "region": "Africa",
+   "jurisdiction": "SN",
+   "name": "CDP Sénégal – délibérations et avis trimestriels",
+   "url": "https://www.cdp.sn/",
+   "type": "DPA",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.cdp.sn/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-sa-sdaia",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "SA",
+   "name": "SDAIA – AI ethics principles, PDPL rules",
+   "url": "https://sdaia.gov.sa/en/default.aspx",
+   "type": "regulator",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://sdaia.gov.sa/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-tr-rg",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "TR",
+   "name": "Resmî Gazete (Türkiye)",
+   "url": "https://www.resmigazete.gov.tr/",
+   "type": "gazette",
+   "language": [
+    "tr"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.resmigazete.gov.tr/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-ae-moiat-std",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "AE",
+   "name": "UAE MoIAT standards (ESMA)",
+   "url": "https://www.moiat.gov.ae/en/",
+   "type": "standards",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.moiat.gov.ae/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-eg-pdpc",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "EG",
+   "name": "Egypt Personal Data Protection Center",
+   "url": "https://pdpc.gov.eg/",
+   "type": "DPA",
+   "language": [
+    "ar"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://pdpc.gov.eg/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-il-knesset",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "IL",
+   "name": "Knesset OData (bills and laws)",
+   "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/",
+   "type": "legislature",
+   "language": [
+    "he"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://knesset.gov.il/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/xml;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-jo-modee",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "JO",
+   "name": "Jordan MoDEE – AI strategy and ethics charter",
+   "url": "https://www.modee.gov.jo/",
+   "type": "regulator",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.modee.gov.jo/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-qa-almeezan",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "QA",
+   "name": "Al Meezan – Qatar Legal Portal",
+   "url": "https://www.almeezan.qa/",
+   "type": "gazette",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.almeezan.qa/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "mena-tr-mevzuat",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "TR",
+   "name": "Mevzuat Bilgi Sistemi",
+   "url": "https://www.mevzuat.gov.tr/",
+   "type": "gazette",
+   "language": [
+    "tr"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.mevzuat.gov.tr/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ch-fedlex",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "CH",
+   "name": "Fedlex (Swiss federal law)",
+   "url": "https://www.fedlex.admin.ch/",
+   "type": "gazette",
+   "language": [
+    "de",
+    "fr",
+    "it",
+    "rm",
+    "en"
+   ],
+   "machine_readability": "SPARQL+HTML+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.fedlex.admin.ch/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "ELI native; SPARQL endpoint fedlex.data.admin.ch",
+   "api_or_bulk_url": "https://fedlex.data.admin.ch/sparqlendpoint",
+   "api_fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "robots": "allowed"
+   },
+   "vetted_today": true
+  },
+  {
+   "id": "eur-de-bnetza-ki",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "DE",
+   "name": "Bundesnetzagentur KI-Service Desk / market surveillance",
+   "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/KI/start_ki.html",
+   "type": "regulator",
+   "language": [
+    "de"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Enforcement",
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.bundesnetzagentur.de/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-de-recht",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "DE",
+   "name": "recht.bund.de (Bundesgesetzblatt)",
+   "url": "https://www.recht.bund.de/",
+   "type": "gazette",
+   "language": [
+    "de"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.recht.bund.de/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 30,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "ELI native; AI Act implementing law (KI-MIG)",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ec-art77",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "European Commission – fundamental-rights protection authorities under AI Act Art. 77",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/fundamental-rights-protection-authorities-ai-act",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://digital-strategy.ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Page (last update 25 Nov 2026) explains Art. 77 and states 'Member States have to identify and publish a list of those authorities or bodies'; the national lists themselves are published by each Member State – collect the 27 national notifications as linked records. Lists were due 2 Nov 2024.",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ec-dsa-audits",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "DSA – VLOP/VLOSE audit reports (Commission overview)",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://digital-strategy.ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Art. 37 audits published by providers",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ec-gpai-sig",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "EU GPAI Code of Practice – signatories",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI Safety & Alignment"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://digital-strategy.ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ec-msa",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "European Commission – AI Act market surveillance authorities / national competent authorities list",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Remedy",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://digital-strategy.ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Art. 70 list of Single Points of Contact per Member State, server-rendered, 'updated continuously'; last update 25 Nov 2026; entries marked * are pending final national designation; several Member States still show '-'.",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-es-aesia",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "ES",
+   "name": "AESIA (Spanish AI supervisory agency)",
+   "url": "https://aesia.digital.gob.es/",
+   "type": "regulator",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Enforcement",
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://aesia.digital.gob.es/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "First dedicated national AI supervisor; guidance docs",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-es-boe",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "ES",
+   "name": "BOE open data API",
+   "url": "https://www.boe.es/datosabiertos/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "API+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.boe.es/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "ELI native",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-eu-aiact-db",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "EU database for high-risk AI systems (Art. 71)",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ai-act-service-desk.ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI Act Service Desk / Single Information Platform; the Art. 71 public database is not yet open – poll monthly for launch (high-risk obligations postponed by the Digital Omnibus; verify timetable).",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-fr-piste",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "FR",
+   "name": "Légifrance via PISTE API",
+   "url": "https://piste.gouv.fr/",
+   "type": "gazette",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://piste.gouv.fr/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Free account + OAuth; Licence Ouverte 2.0",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-ie-dpc",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "IE",
+   "name": "Irish DPC decisions",
+   "url": "https://www.dataprotection.ie/en/dpc-guidance/law/decisions-made-under-data-protection-act-2018",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.dataprotection.ie/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-it-garante",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "IT",
+   "name": "Garante privacy – provvedimenti",
+   "url": "https://www.garanteprivacy.it/home/docweb",
+   "type": "DPA",
+   "language": [
+    "it"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.garanteprivacy.it/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-it-normattiva",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "IT",
+   "name": "Normattiva",
+   "url": "https://www.normattiva.it/",
+   "type": "gazette",
+   "language": [
+    "it"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.normattiva.it/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Legge 132/2025 (AI law); ELI/URN:NIR",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-nl-algoreg",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NL",
+   "name": "Algoritmeregister (NL)",
+   "url": "https://algoritmes.overheid.nl/",
+   "type": "register",
+   "language": [
+    "nl",
+    "en"
+   ],
+   "machine_readability": "API+CSV",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://algoritmes.overheid.nl/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-nl-rechtspraak",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NL",
+   "name": "Rechtspraak Open Data",
+   "url": "https://data.rechtspraak.nl/uitspraken/zoeken?max=1",
+   "type": "court",
+   "language": [
+    "nl"
+   ],
+   "machine_readability": "API+XML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.rechtspraak.nl/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/atom+xml",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "ECLI native; no key",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-atrs",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "UK Algorithmic Transparency Records (ATRS)",
+   "url": "https://www.gov.uk/algorithmic-transparency-records",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register",
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.gov.uk/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-fcl",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "Find Case Law (The National Archives)",
+   "url": "https://caselaw.nationalarchives.gov.uk/atom.xml",
+   "type": "court",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "Atom+XML (LegalDocML)",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://caselaw.nationalarchives.gov.uk/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Bytespider,ChatGPT-User,Claude-Web,ClaudeBot,GPTBot,PerplexityBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/xml; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Open Justice Licence; computational analysis needs separate licence",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-ico-enf",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "ICO enforcement actions",
+   "url": "https://ico.org.uk/action-weve-taken/enforcement/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ico.org.uk/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 6,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-ons",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "ONS Business Insights and Conditions Survey (AI questions)",
+   "url": "https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "XLSX",
+   "update_frequency": "fortnightly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ons.gov.uk/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "OGL v3",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-edpb-members",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "EDPB members (DPA directory)",
+   "url": "https://www.edpb.europa.eu/about-edpb/about-edpb/members_en",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "yearly",
+   "priority": 2,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.edpb.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-eu-eca",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "European Court of Auditors – reports",
+   "url": "https://www.eca.europa.eu/en/publications",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.eca.europa.eu/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Special report on EU AI ambition",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-fi-helsinki",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "FI",
+   "name": "City of Helsinki AI Register",
+   "url": "https://ai.hel.fi/en/ai-register/",
+   "type": "register",
+   "language": [
+    "fi",
+    "en",
+    "sv"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ai.hel.fi/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-fr-judilibre",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "FR",
+   "name": "Judilibre (Cour de cassation open data)",
+   "url": "https://www.courdecassation.fr/acces-rapide-judilibre",
+   "type": "court",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.courdecassation.fr/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "via PISTE",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-it-agcm",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "IT",
+   "name": "AGCM (Italian competition/consumer authority)",
+   "url": "https://www.agcm.it/",
+   "type": "regulator",
+   "language": [
+    "it",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.agcm.it/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "DeepSeek, Meta AI cases",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-nl-wetten",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NL",
+   "name": "wetten.overheid.nl / officielebekendmakingen (KOOP)",
+   "url": "https://www.officielebekendmakingen.nl/",
+   "type": "gazette",
+   "language": [
+    "nl"
+   ],
+   "machine_readability": "API (SRU)+XML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.officielebekendmakingen.nl/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-no-ki-oversikt",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NO",
+   "name": "Norway – overview of AI projects in the public sector (data.norge.no)",
+   "url": "https://data.norge.no/kunstig-intelligens",
+   "type": "register",
+   "language": [
+    "no"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.norge.no/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 1,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-sco-register",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "Scottish AI Register",
+   "url": "https://scottishairegister.com/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://scottishairegister.com/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-se-imy",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "SE",
+   "name": "IMY Sweden – tillsyner",
+   "url": "https://www.imy.se/tillsyner/",
+   "type": "DPA",
+   "language": [
+    "sv"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.imy.se/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-bills",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "UK Parliament Bills API",
+   "url": "https://bills-api.parliament.uk/api/v1/Bills?SearchTerm=artificial%20intelligence",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://bills-api.parliament.uk/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Open Parliament Licence",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-uk-nao",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "UK National Audit Office – reports",
+   "url": "https://www.nao.org.uk/reports/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.nao.org.uk/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "e.g. Use of AI in government (2024)",
+   "vetted_today": true
+  },
+  {
+   "id": "eur-dk-datatilsynet",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "DK",
+   "name": "Datatilsynet Denmark – afgørelser",
+   "url": "https://www.datatilsynet.dk/afgoerelser/afgoerelser",
+   "type": "DPA",
+   "language": [
+    "da"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.datatilsynet.dk/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-ca-ai-register",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "Government of Canada AI Register (Open Government)",
+   "url": "https://open.canada.ca/data/api/3/action/package_search?q=%22AI+Register%22",
+   "type": "register",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "CSV+API",
+   "update_frequency": "quarterly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://open.canada.ca/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 20,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "CKAN API answered 200 on 2026-12-01; Open Government Licence – Canada",
+   "vetted_today": true
+  },
+  {
+   "id": "na-ca-justice",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "Justice Laws Website (Canada)",
+   "url": "https://laws-lois.justice.gc.ca/eng/XML/Legis.xml",
+   "type": "gazette",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "XML",
+   "update_frequency": "biweekly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://laws-lois.justice.gc.ca/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/xml",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-ca-legisinfo",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "LEGISinfo (Parliament of Canada)",
+   "url": "https://www.parl.ca/legisinfo/en/bills/xml",
+   "type": "legislature",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "XML+JSON",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.parl.ca/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/xml; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-ca-statcan",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "Statistics Canada Web Data Service – business AI use (CSBC)",
+   "url": "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite",
+   "type": "statistical office",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "quarterly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www150.statcan.gc.ca/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 2,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-btos",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "US Census Business Trends and Outlook Survey – AI supplement",
+   "url": "https://www.census.gov/hfp/btos/data_downloads",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "XLSX+API",
+   "update_frequency": "biweekly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.census.gov/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ca-cppa",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CA",
+   "name": "California Privacy Protection Agency – regulations and enforcement",
+   "url": "https://cppa.ca.gov/regulations/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://cppa.ca.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "ADMT rules",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ca-leginfo",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CA",
+   "name": "California Legislative Information",
+   "url": "https://leginfo.legislature.ca.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+bulk (downloads.leginfo)",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://leginfo.legislature.ca.gov/robots.txt",
+    "robots_http": "403",
+    "status": "HTML site refuses automated clients (403 bot challenge, robots.txt unreadable); the official bulk host downloads.leginfo.legislature.ca.gov answered 200 and has no robots.txt – collect from bulk only",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "SB 53, SB 942, AB 2013, SB 243",
+   "api_or_bulk_url": "https://downloads.leginfo.legislature.ca.gov/",
+   "api_fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=ISO-8859-1",
+    "robots": "no robots.txt (404) – no restriction stated"
+   },
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ecfr",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "eCFR API",
+   "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Observatory: Compute & Geopolitics"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ecfr.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed for /api/versioner/v1/titles.json and structure; robots.txt DISALLOWS /api/versioner/v1/full/ and /api/renderer/v1/content/ (full text) – take full text from GovInfo bulk ECFR XML instead",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "15 CFR 730-774 (EAR), Entity List Supp. 4 to 744",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-fr",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "Federal Register API",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions[term]=artificial+intelligence",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.federalregister.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed (re-tested 2026-12-01: API returned 200 with a descriptive User-Agent – the 403 recorded in OBSERVATORIES.md did not reproduce)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "repo notes 403",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-govinfo",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "GovInfo API and bulk data",
+   "url": "https://www.govinfo.gov/bulkdata",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API+XML bulk",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Observatory: Compute & Geopolitics"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.govinfo.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Free api.data.gov key for API; bulk no key",
+   "api_or_bulk_url": "https://api.govinfo.gov/collections?api_key=DEMO_KEY",
+   "api_fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "robots": "robots.txt unreachable (500 )"
+   },
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ny-openleg",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-NY",
+   "name": "New York Senate Open Legislation API",
+   "url": "https://legislation.nysenate.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://legislation.nysenate.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Free key; RAISE Act",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-nyc-algo",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-NYC",
+   "name": "NYC Algorithmic Tools Compliance Reports (NYC Open Data)",
+   "url": "https://data.cityofnewyork.us/api/views/metadata/v1?limit=1",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API (Socrata)",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.cityofnewyork.us/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 1,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-omb-inv",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "Federal AI Use Case Inventory (consolidated, OMB/CIO Council)",
+   "url": "https://github.com/ombegov/2024-Federal-AI-Use-Case-Inventory",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "CSV",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://github.com/robots.txt",
+    "robots_http": "403",
+    "status": "github.com HTML refused the test client (403); raw.githubusercontent.com file fetch returned 200 – use git clone / raw files",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/plain",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ca-oag",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CA",
+   "name": "California Attorney General – press releases / AI legal advisories",
+   "url": "https://oag.ca.gov/news",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+RSS",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://oag.ca.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 10,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-cfpb-complaints",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "CFPB Consumer Complaint Database API",
+   "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=1&search_term=algorithm",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.consumerfinance.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Public domain",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-csl",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "Consolidated Screening List (trade.gov)",
+   "url": "https://www.trade.gov/consolidated-screening-list",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API+CSV",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Observatory: Compute & Geopolitics"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.trade.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-openstates",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "Open States / Plural (non-official aggregator – LEAD ONLY)",
+   "url": "https://openstates.org/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API+bulk",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://openstates.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Lead only",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-regs",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "Regulations.gov API",
+   "url": "https://api.regulations.gov/v4/documents?filter[searchTerm]=artificial%20intelligence&api_key=DEMO_KEY",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://api.regulations.gov/robots.txt",
+    "robots_http": "403",
+    "status": "api.regulations.gov/robots.txt returns 403; the documented API answered 200 with DEMO_KEY (free api.data.gov key required)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Dockets and comments",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-tx-tlo",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-TX",
+   "name": "Texas Legislature Online",
+   "url": "https://capitol.texas.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+FTP",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://capitol.texas.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "TRAIGA HB 149",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-ut-le",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-UT",
+   "name": "Utah Legislature",
+   "url": "https://le.utah.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://le.utah.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 10,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Free developer token API (glen.le.utah.gov)",
+   "vetted_today": true
+  },
+  {
+   "id": "na-ca-qc-cai",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA-QC",
+   "name": "Commission d'accès à l'information du Québec – décisions",
+   "url": "https://www.cai.gouv.qc.ca/",
+   "type": "DPA",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.cai.gouv.qc.ca/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Law 25 automated decisions",
+   "vetted_today": true
+  },
+  {
+   "id": "na-us-va-lis",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-VA",
+   "name": "Virginia Legislative Information System",
+   "url": "https://lis.virginia.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://lis.virginia.gov/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-aiaaic",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "AIAAIC Repository (LEAD/crosswalk)",
+   "url": "https://www.aiaaic.org/aiaaic-repository",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+Google Sheet",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.aiaaic.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-aiid",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "AI Incident Database (LEAD/crosswalk)",
+   "url": "https://incidentdatabase.ai/research/snapshots/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "bulk snapshots+GraphQL",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://incidentdatabase.ai/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-atlas",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "MITRE ATLAS data (GitHub)",
+   "url": "https://github.com/mitre-atlas/atlas-data",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "YAML/STIX",
+   "update_frequency": "quarterly",
+   "priority": 1,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://github.com/robots.txt",
+    "robots_http": "403",
+    "status": "github.com HTML refused the test client (403); raw.githubusercontent.com/mitre-atlas/atlas-data returned 200 – use raw files / git",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/yaml",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-eurostat-ai",
+   "region": "International / cross-region",
+   "jurisdiction": "EU",
+   "name": "Eurostat isoc_eb_ai (enterprise AI use)",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&lang=EN",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ec.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-fmf",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "Frontier Model Forum – publications",
+   "url": "https://www.frontiermodelforum.org/publications/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI Safety & Alignment"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.frontiermodelforum.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-itu-t",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "ITU-T Recommendations (free download)",
+   "url": "https://www.itu.int/en/ITU-T/publications/Pages/recs.aspx",
+   "type": "standards",
+   "language": [
+    "en",
+    "fr",
+    "es",
+    "ar",
+    "zh",
+    "ru"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.itu.int/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-oecd-haip",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "OECD HAIP reporting framework – submitted reports",
+   "url": "https://oecd.ai/en/transparency/reports",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML table + CSV export + PDF per report (api.oecd.ai/transparency-reports/{id}/view-pdf)",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI Safety & Alignment"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://transparency.oecd.ai/robots.txt",
+    "robots_http": "000",
+    "status": "allowed (oecd.ai robots.txt has no rule for /en/transparency/); transparency.oecd.ai itself was not reachable from this environment – oecd.ai/en/transparency/reports is server-rendered and lists all reports",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-oecd-sdmx",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "OECD Data Explorer SDMX API – ICT Access and Usage by Businesses",
+   "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.STI.DEP/DSD_ICT_B@DF_BUSINESSES/",
+   "type": "statistical office",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "API (SDMX)",
+   "update_frequency": "yearly",
+   "priority": 1,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://sdmx.oecd.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-dail",
+   "region": "International / cross-region",
+   "jurisdiction": "US",
+   "name": "Database of AI Litigation (GWU) (LEAD)",
+   "url": "https://blogs.gwu.edu/law-eti/ai-litigation-database/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://blogs.gwu.edu/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 30,
+    "note": "names AI/bot agents: +Baiduspider,+Baiduspider/2.0,+Baiduspider/2.0;++http://www.baidu.com/search/spider.html,Baiduspider,Baiduspider+,Baiduspider+(+http://www.baidu.com/search/spider.htm)"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-ilostat",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "ILOSTAT SDMX API",
+   "url": "https://sdmx.ilo.org/rest/dataflow/ILO",
+   "type": "statistical office",
+   "language": [
+    "en",
+    "fr",
+    "es"
+   ],
+   "machine_readability": "API (SDMX)",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://sdmx.ilo.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/vnd.sdmx.structure+xml; version=2.1; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-mlcommons",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "MLCommons AILuminate benchmark results",
+   "url": "https://mlcommons.org/ailuminate/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "half-yearly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://mlcommons.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-oecd-aim",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "OECD AI Incidents and Hazards Monitor (AIM)",
+   "url": "https://oecd.ai/en/incidents",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://oecd.ai/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "lead/crosswalk",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-top500",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "TOP500",
+   "url": "https://www.top500.org/lists/top500/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "half-yearly",
+   "priority": 2,
+   "databases": [
+    "Observatory: Compute & Geopolitics"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.top500.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-wb-api",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "World Bank Indicators API",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=1",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "yearly",
+   "priority": 2,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://api.worldbank.org/robots.txt",
+    "robots_http": "404",
+    "status": "no robots.txt (404) – no restriction stated",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/json;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "CC BY 4.0",
+   "vetted_today": true
+  },
+  {
+   "id": "int-avid",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "AI Vulnerability Database (AVID)",
+   "url": "https://avidml.org/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "JSON (GitHub)",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://avidml.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": true
+  },
+  {
+   "id": "int-comtrade",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "UN Comtrade",
+   "url": "https://comtradeplus.un.org/",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Observatory: Compute & Geopolitics"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://comtradeplus.un.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-unesco-ram",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "UNESCO Readiness Assessment Methodology country reports",
+   "url": "https://www.unesco.org/ethics-ai/en/ram",
+   "type": "register",
+   "language": [
+    "en",
+    "fr",
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.unesco.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: AI2Bot,Bytespider,CCBot,ClaudeBot,GPTBot,MistralAI-Training"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": true
+  },
+  {
+   "id": "int-wb-gtmi",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "World Bank GovTech Maturity Index dataset",
+   "url": "https://datacatalog.worldbank.org/search/dataset/0037889/govtech-dataset",
+   "type": "statistical office",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "XLSX",
+   "update_frequency": "biennial",
+   "priority": 3,
+   "databases": [
+    "Observatory: AI, Economy & Society"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://datacatalog.worldbank.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": true
+  }
+ ],
+ "not_vetted_candidates": [
+  {
+   "id": "apac-cn-cac",
+   "region": "Asia-Pacific",
+   "jurisdiction": "CN",
+   "name": "CAC – generative AI service filing announcements",
+   "url": "https://www.cac.gov.cn/",
+   "type": "regulator",
+   "language": [
+    "zh"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.cac.gov.cn/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "filing lists = official registration data",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-cn-flk",
+   "region": "Asia-Pacific",
+   "jurisdiction": "CN",
+   "name": "National Database of Laws and Regulations (NPC)",
+   "url": "https://flk.npc.gov.cn/",
+   "type": "gazette",
+   "language": [
+    "zh"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://flk.npc.gov.cn/robots.txt",
+    "robots_http": "200",
+    "status": "disallowed (User-agent: * Disallow: /; file comment forbids any automated collection) – read by a person only",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "disallowed (User-agent: * Disallow: /; file comment forbids any automated collection) – read by a person only",
+   "vetted_today": false
+  },
+  {
+   "id": "apac-cn-samr-std",
+   "region": "Asia-Pacific",
+   "jurisdiction": "CN",
+   "name": "National public service platform for standards information (SAMR/SAC)",
+   "url": "https://std.samr.gov.cn/",
+   "type": "standards",
+   "language": [
+    "zh"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://std.samr.gov.cn/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "GB / GB/T AI standards incl. labelling GB 45438-2025",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "apac-in-code",
+   "region": "Asia-Pacific",
+   "jurisdiction": "IN",
+   "name": "India Code",
+   "url": "https://www.indiacode.nic.in/",
+   "type": "gazette",
+   "language": [
+    "en",
+    "hi"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.indiacode.nic.in/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (28) Operation timed out after 35001 milliseconds with 0 bytes received)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=ISO-8859-1",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "DPDP Act 2023 and Rules 2025. Page title today: 'India Code - Site Migration' – site is being migrated; robots.txt timed out",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (28) Operation timed out after 35001 milliseconds with 0 bytes received)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "apac-kr-law",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KR",
+   "name": "Korea National Law Information Center",
+   "url": "https://www.law.go.kr/",
+   "type": "gazette",
+   "language": [
+    "ko"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.law.go.kr/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI Basic Act (in force 22 Jan 2026) and enforcement decree",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "apac-au-anao",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "Australian National Audit Office – performance audits",
+   "url": "https://www.anao.gov.au/pubs/performance-audit",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.anao.gov.au/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2))",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Audits of automated decision-making / AI governance in agencies",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-au-dta-ai",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "DTA AI in government policy and transparency statements",
+   "url": "https://www.digital.gov.au/policy/ai",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Algorithm Register",
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.digital.gov.au/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2))",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Agency AI transparency statements required under the Policy for responsible use of AI in government",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-au-oaic-det",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "OAIC privacy determinations",
+   "url": "https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/privacy-determinations",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.oaic.gov.au/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "Commissioner determinations incl. Clearview AI, Bunnings FRT, Kmart FRT",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "apac-au-ombudsman",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "Commonwealth Ombudsman – automated decision-making reports",
+   "url": "https://www.ombudsman.gov.au/publications-resources-and-faqs",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ombudsman.gov.au/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "apac-au-robodebt",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "Royal Commission into the Robodebt Scheme – report",
+   "url": "https://robodebt.royalcommission.gov.au/publications/report",
+   "type": "court",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "static",
+   "priority": 2,
+   "databases": [
+    "AI Incident Database (crosswalk/lead)",
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://robodebt.royalcommission.gov.au/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2))",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Official inquiry: highest evidence grade for automated-decision harm",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-in-egazette",
+   "region": "Asia-Pacific",
+   "jurisdiction": "IN",
+   "name": "e-Gazette of India",
+   "url": "https://egazette.gov.in/",
+   "type": "gazette",
+   "language": [
+    "en",
+    "hi"
+   ],
+   "machine_readability": "PDF",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://egazette.gov.in/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-nz-leg",
+   "region": "Asia-Pacific",
+   "jurisdiction": "NZ",
+   "name": "New Zealand Legislation",
+   "url": "https://www.legislation.govt.nz/",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.legislation.govt.nz/robots.txt",
+    "robots_http": "202",
+    "status": "robots.txt unreachable (202 )",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "202",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Official PCO site",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 202, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "apac-sg-sso",
+   "region": "Asia-Pacific",
+   "jurisdiction": "SG",
+   "name": "Singapore Statutes Online",
+   "url": "https://sso.agc.gov.sg/",
+   "type": "gazette",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://sso.agc.gov.sg/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "apac-vn-vbpl",
+   "region": "Asia-Pacific",
+   "jurisdiction": "VN",
+   "name": "Vietnam Government legal documents portal",
+   "url": "https://vanban.chinhphu.vn/",
+   "type": "gazette",
+   "language": [
+    "vi"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://vanban.chinhphu.vn/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Law on Artificial Intelligence (2025)",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-au-ahrc",
+   "region": "Asia-Pacific",
+   "jurisdiction": "AU",
+   "name": "Australian Human Rights Commission – technology and human rights",
+   "url": "https://humanrights.gov.au/our-work/technology-and-human-rights",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://humanrights.gov.au/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "apac-id-peraturan",
+   "region": "Asia-Pacific",
+   "jurisdiction": "ID",
+   "name": "Peraturan.go.id (Indonesia national legislation database)",
+   "url": "https://peraturan.go.id/",
+   "type": "gazette",
+   "language": [
+    "id"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://peraturan.go.id/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-jp-jisc",
+   "region": "Asia-Pacific",
+   "jurisdiction": "JP",
+   "name": "Japanese Industrial Standards Committee (JISC)",
+   "url": "https://www.jisc.go.jp/eng/",
+   "type": "standards",
+   "language": [
+    "ja",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.jisc.go.jp/robots.txt",
+    "robots_http": "502",
+    "status": "robots.txt unreachable (502 )",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "502",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "JIS adoption of ISO/IEC AI standards",
+   "vetted_today": [],
+   "why_not_vetted": "robots.txt unreachable (502 )"
+  },
+  {
+   "id": "apac-kr-nhrck",
+   "region": "Asia-Pacific",
+   "jurisdiction": "KR",
+   "name": "National Human Rights Commission of Korea",
+   "url": "https://www.humanrights.go.kr/eng/main/index",
+   "type": "regulator",
+   "language": [
+    "ko",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.humanrights.go.kr/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI human-rights impact assessment tool; decisions",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "apac-ph-npc",
+   "region": "Asia-Pacific",
+   "jurisdiction": "PH",
+   "name": "National Privacy Commission (Philippines)",
+   "url": "https://privacy.gov.ph/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://privacy.gov.ph/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI advisory and decisions",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "lac-br-planalto",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "Planalto – Portal da Legislação",
+   "url": "https://www.planalto.gov.br/ccivil_03/",
+   "type": "gazette",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.planalto.gov.br/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (52) Empty reply from server)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "lac-br-senado-api",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "BR",
+   "name": "Senado Federal – Dados Abertos Legislativos",
+   "url": "https://legis.senado.leg.br/dadosabertos/materia/157233",
+   "type": "legislature",
+   "language": [
+    "pt"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://legis.senado.leg.br/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "application/xml",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "PL 2338/2023 tracking",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt refused (403)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "lac-cl-senado",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CL",
+   "name": "Senado de Chile – tramitación de proyectos (Boletín 16821-19 AI bill)",
+   "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16821-19",
+   "type": "legislature",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+XML",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://tramitacion.senado.cl/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "lac-co-sic",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CO",
+   "name": "Superintendencia de Industria y Comercio – data protection decisions",
+   "url": "https://www.sic.gov.co/",
+   "type": "DPA",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.sic.gov.co/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Circular 002/2024 on AI",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "lac-co-suin",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "CO",
+   "name": "SUIN-Juriscol",
+   "url": "https://www.suin-juriscol.gov.co/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.suin-juriscol.gov.co/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "lac-mx-dof",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "MX",
+   "name": "Diario Oficial de la Federación",
+   "url": "https://www.dof.gob.mx/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.dof.gob.mx/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "lac-iachr",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "INT",
+   "name": "Inter-American Commission on Human Rights – reports",
+   "url": "https://www.oas.org/en/iachr/",
+   "type": "court",
+   "language": [
+    "en",
+    "es",
+    "pt"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.oas.org/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "lac-sv-asamblea",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "SV",
+   "name": "Asamblea Legislativa de El Salvador – decretos",
+   "url": "https://www.asamblea.gob.sv/decretos",
+   "type": "legislature",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.asamblea.gob.sv/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI promotion law 2025",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "lac-uy-impo",
+   "region": "Latin America & Caribbean",
+   "jurisdiction": "UY",
+   "name": "IMPO Uruguay – Normativa y Avisos Legales",
+   "url": "https://www.impo.com.uy/",
+   "type": "gazette",
+   "language": [
+    "es"
+   ],
+   "machine_readability": "HTML+JSON",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.impo.com.uy/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "?json=true output",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "afr-eg-mcit",
+   "region": "Africa",
+   "jurisdiction": "EG",
+   "name": "Egypt MCIT – National AI Strategy / AI council",
+   "url": "https://mcit.gov.eg/en",
+   "type": "regulator",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://mcit.gov.eg/robots.txt",
+    "robots_http": "500",
+    "status": "robots.txt unreachable (500 )",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (500 )) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "afr-gh-dpc",
+   "region": "Africa",
+   "jurisdiction": "GH",
+   "name": "Data Protection Commission Ghana",
+   "url": "https://dataprotection.org.gh/",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://dataprotection.org.gh/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "text/html; charset=iso-8859-1",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "afr-ng-nass",
+   "region": "Africa",
+   "jurisdiction": "NG",
+   "name": "National Assembly of Nigeria – bills",
+   "url": "https://nass.gov.ng/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://nass.gov.ng/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "afr-za-saflii",
+   "region": "Africa",
+   "jurisdiction": "ZA",
+   "name": "SAFLII",
+   "url": "https://www.saflii.org/",
+   "type": "court",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.saflii.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "afr-za-sahrc",
+   "region": "Africa",
+   "jurisdiction": "ZA",
+   "name": "South African Human Rights Commission",
+   "url": "https://www.sahrc.org.za/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.sahrc.org.za/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "mena-ae-leg",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "AE",
+   "name": "UAE Legislation platform",
+   "url": "https://uaelegislation.gov.ae/en",
+   "type": "gazette",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "weekly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://uaelegislation.gov.ae/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "mena-ae-difc",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "AE",
+   "name": "DIFC Commissioner of Data Protection – Regulation 10 (autonomous systems)",
+   "url": "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection",
+   "type": "DPA",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.difc.com/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "429",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 429, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "mena-il-ppa",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "IL",
+   "name": "Israel Privacy Protection Authority",
+   "url": "https://www.gov.il/en/departments/the_privacy_protection_authority/govil-landing-page",
+   "type": "DPA",
+   "language": [
+    "he",
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement",
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.gov.il/robots.txt",
+    "robots_http": "200",
+    "status": "no robots rules (200, not a robots file)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI guidance 2025",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "mena-sa-boe",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "SA",
+   "name": "Bureau of Experts at the Council of Ministers – laws",
+   "url": "https://laws.boe.gov.sa/BoeLaws/Laws/Folders/1",
+   "type": "gazette",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://laws.boe.gov.sa/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "PDPL",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "mena-tr-kvkk",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "TR",
+   "name": "KVKK Türkiye – board decision summaries",
+   "url": "https://www.kvkk.gov.tr/Icerik/5406/Kurul-Karar-Ozetleri",
+   "type": "DPA",
+   "language": [
+    "tr"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.kvkk.gov.tr/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "mena-bh-pdpa",
+   "region": "Middle East & North Africa",
+   "jurisdiction": "BH",
+   "name": "Bahrain Personal Data Protection Authority",
+   "url": "https://www.pdp.gov.bh/en/",
+   "type": "DPA",
+   "language": [
+    "ar",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.pdp.gov.bh/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "eur-at-ris",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "AT",
+   "name": "RIS Austria OGD API (law + DSB decisions)",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Dsk?Suchworte=k%C3%BCnstliche+Intelligenz",
+   "type": "court",
+   "language": [
+    "de"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.bka.gv.at/robots.txt",
+    "robots_http": "200",
+    "status": "allowed, but the test query path returned 404 – confirm the current OGD API version path at data.bka.gv.at/ris/api before building",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "404",
+    "content_type": "application/json; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "CC BY 4.0; Datenschutzbehörde decisions with ECLI",
+   "why_not_vetted": "allowed, but the test query path returned 404 – confirm the current OGD API version path at data.bka.gv.at/ris/api before building",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-coe-cai",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "INT",
+   "name": "Council of Europe Treaty Office – CETS 225 signatures",
+   "url": "https://www.coe.int/en/web/conventions/full-list?module=signatures-by-treaty&treatynum=225",
+   "type": "register",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.coe.int/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "eur-de-maki",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "DE",
+   "name": "Marktplatz der KI-Möglichkeiten (MaKI) – federal AI transparency register",
+   "url": "https://maki.beki.bund.de/",
+   "type": "register",
+   "language": [
+    "de"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://maki.beki.bund.de/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "German federal administration AI register",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (000 curl: (35) Recv failure: Connection reset by peer)) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-fr-algo",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "FR",
+   "name": "data.gouv.fr – inventaires des algorithmes publics",
+   "url": "https://www.data.gouv.fr/api/1/datasets/?q=algorithmes%20publics&page_size=5",
+   "type": "register",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "monthly",
+   "priority": 1,
+   "databases": [
+    "Algorithm Register"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.data.gouv.fr/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: ChatGPT-User,GPTBot"
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "eur-fr-legifrance",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "FR",
+   "name": "Légifrance",
+   "url": "https://www.legifrance.gouv.fr/",
+   "type": "gazette",
+   "language": [
+    "fr"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.legifrance.gouv.fr/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "eur-equinet",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "INT",
+   "name": "Equinet – European directory of equality bodies",
+   "url": "https://equineteurope.org/european-directory-of-equality-bodies/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "yearly",
+   "priority": 2,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://equineteurope.org/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "eur-eu-fra",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "EU",
+   "name": "EU Agency for Fundamental Rights – publications",
+   "url": "https://fra.europa.eu/en/publications-and-resources/publications",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Remedy",
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://fra.europa.eu/robots.txt",
+    "robots_http": "200",
+    "status": "robots allowed but page served a bot-verification challenge – read by a person",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "robots allowed but page served a bot-verification challenge – read by a person",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-ganhri",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "INT",
+   "name": "GANHRI – accredited NHRIs",
+   "url": "https://ganhri.org/membership/",
+   "type": "register",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "half-yearly",
+   "priority": 2,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://ganhri.org/robots.txt",
+    "robots_http": "403",
+    "status": "robots.txt refused (403)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "eur-no-datatilsynet",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NO",
+   "name": "Datatilsynet Norway – decisions and AI sandbox reports",
+   "url": "https://www.datatilsynet.no/",
+   "type": "DPA",
+   "language": [
+    "no",
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Enforcement",
+    "Impact Assessments"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.datatilsynet.no/robots.txt",
+    "robots_http": "500",
+    "status": "robots.txt unreachable (500 )",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "page answered but robots.txt could not be read today (robots.txt unreachable (500 )) – re-check robots before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-no-lovdata",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "NO",
+   "name": "Lovdata",
+   "url": "https://lovdata.no/",
+   "type": "gazette",
+   "language": [
+    "no"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://lovdata.no/robots.txt",
+    "robots_http": "200",
+    "status": "disallowed (User-agent: * Disallow: /) – use Lovdata's free public data API/dumps (NLOD licence) or read by a person",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: ChatGPT-User,GPTBot"
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Free public data API (api.lovdata.no) for laws/regulations, NLOD",
+   "why_not_vetted": "disallowed (User-agent: * Disallow: /) – use Lovdata's free public data API/dumps (NLOD licence) or read by a person",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-ua-rada",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "UA",
+   "name": "Verkhovna Rada legislation (open data)",
+   "url": "https://data.rada.gov.ua/open",
+   "type": "legislature",
+   "language": [
+    "uk"
+   ],
+   "machine_readability": "API",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://data.rada.gov.ua/robots.txt",
+    "robots_http": "200",
+    "status": "disallowed for generic agents (User-Agent: * Disallow: /)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "disallowed for generic agents (User-Agent: * Disallow: /)",
+   "vetted_today": false
+  },
+  {
+   "id": "eur-uk-ehrc",
+   "region": "Europe (beyond EU institutions; incl. EU-level registers)",
+   "jurisdiction": "GB",
+   "name": "Equality and Human Rights Commission (GB)",
+   "url": "https://www.equalityhumanrights.com/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Remedy",
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.equalityhumanrights.com/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "na-us-co-leg",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CO",
+   "name": "Colorado General Assembly",
+   "url": "https://leg.colorado.gov/bills/sb24-205",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://leg.colorado.gov/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "406",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "SB 24-205, SB25B-004 delay to 30 Jun 2026",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 406, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "na-us-sec",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "SEC litigation releases / administrative proceedings",
+   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+RSS",
+   "update_frequency": "daily",
+   "priority": 1,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.sec.gov/robots.txt",
+    "robots_http": "403",
+    "status": "403 to an undeclared client: SEC requires a User-Agent with company name and contact e-mail and max 10 requests/s (sec.gov developer policy) – configure before collecting",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "AI-washing; SEC requires declared UA, 10 req/s",
+   "why_not_vetted": "403 to an undeclared client: SEC requires a User-Agent with company name and contact e-mail and max 10 requests/s (sec.gov developer policy) – configure before collecting",
+   "vetted_today": false
+  },
+  {
+   "id": "na-us-co-ag",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CO",
+   "name": "Colorado Attorney General – AI Act rulemaking",
+   "url": "https://coag.gov/ai/",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://coag.gov/robots.txt",
+    "robots_http": "202",
+    "status": "robots.txt unreachable (202 )",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "202",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 202, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "na-us-eeoc",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "EEOC newsroom (AI/algorithmic discrimination actions)",
+   "url": "https://www.eeoc.gov/newsroom/search",
+   "type": "regulator",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Enforcement",
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.eeoc.gov/robots.txt",
+    "robots_http": "200",
+    "status": "search path disallowed by robots.txt – use the newsroom listing pages/RSS or read by a person",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html; charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "yes (host already referenced in repo – confirm the specific feed/page is a collector)",
+   "notes": "",
+   "why_not_vetted": "search path disallowed by robots.txt – use the newsroom listing pages/RSS or read by a person",
+   "vetted_today": false
+  },
+  {
+   "id": "na-us-il-ilga",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-IL",
+   "name": "Illinois General Assembly",
+   "url": "https://www.ilga.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+FTP XML",
+   "update_frequency": "daily",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ilga.gov/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "HB 3773",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "na-ca-canlii",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "CanLII (API key; bulk limits)",
+   "url": "https://www.canlii.org/",
+   "type": "court",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "HTML+API",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Enforcement"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.canlii.org/robots.txt",
+    "robots_http": "200",
+    "status": "disallowed for generic agents; site returned 403 – API key only, read by a person",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: GPTBot"
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html;charset=utf-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "read by a person",
+   "why_not_vetted": "disallowed for generic agents; site returned 403 – API key only, read by a person",
+   "vetted_today": false
+  },
+  {
+   "id": "na-ca-oag",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "CA",
+   "name": "Office of the Auditor General of Canada – reports",
+   "url": "https://www.oag-bvg.gc.ca/internet/English/parl_lp_e_856.html",
+   "type": "regulator",
+   "language": [
+    "en",
+    "fr"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Evaluations"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.oag-bvg.gc.ca/robots.txt",
+    "robots_http": "200",
+    "status": "URL returned an error page – find current reports URL",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "URL returned an error page – find current reports URL",
+   "vetted_today": false
+  },
+  {
+   "id": "na-us-ct-cga",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-CT",
+   "name": "Connecticut General Assembly",
+   "url": "https://www.cga.ct.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML+FTP",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.cga.ct.gov/robots.txt",
+    "robots_http": "000",
+    "status": "robots.txt unreachable (000 out this situation and\nhow to fix it, please visit the web page mentioned above.)",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "000",
+    "content_type": "",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "not reachable from this environment on 2026-12-01 (connection reset / TLS / egress policy) – re-check from production network"
+  },
+  {
+   "id": "na-us-ncsl",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US",
+   "name": "NCSL AI legislation database (LEAD ONLY)",
+   "url": "https://www.ncsl.org/technology-and-communication/artificial-intelligence-2025-legislation",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ncsl.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 5,
+    "note": "names AI/bot agents: Baiduspider,CCBot,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "Lead only",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "na-us-wa-ws",
+   "region": "North America (incl. US states)",
+   "jurisdiction": "US-WA",
+   "name": "Washington State Legislature Web Services",
+   "url": "https://wslwebservices.leg.wa.gov/",
+   "type": "legislature",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "API (SOAP/XML)",
+   "update_frequency": "daily",
+   "priority": 3,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://wslwebservices.leg.wa.gov/robots.txt",
+    "robots_http": "200",
+    "status": "disallowed (User-agent: * Disallow: /) although it is a documented public web service – ask the legislature or read by a person",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "200",
+    "content_type": "text/html",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "why_not_vetted": "disallowed (User-agent: * Disallow: /) although it is a documented public web service – ask the legislature or read by a person",
+   "vetted_today": false
+  },
+  {
+   "id": "int-aish",
+   "region": "International / cross-region",
+   "jurisdiction": "GB",
+   "name": "AI Standards Hub – standards database",
+   "url": "https://aistandardshub.org/ai-standards-search/",
+   "type": "lead",
+   "language": [
+    "en"
+   ],
+   "machine_readability": "HTML",
+   "update_frequency": "monthly",
+   "priority": 2,
+   "databases": [
+    "Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://aistandardshub.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": "names AI/bot agents: Baiduspider,Bytespider,CCBot,Claude-Web,ClaudeBot,GPTBot"
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "use": "LEAD ONLY – never the source of a record",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "int-un-dl",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "UN Digital Library – resolutions",
+   "url": "https://digitallibrary.un.org/",
+   "type": "legislature",
+   "language": [
+    "en",
+    "fr",
+    "es",
+    "ar",
+    "zh",
+    "ru"
+   ],
+   "machine_readability": "HTML+MARCXML",
+   "update_frequency": "weekly",
+   "priority": 2,
+   "databases": [
+    "Law & Standards"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://digitallibrary.un.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": 5,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "202",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "A/RES/78/265, 78/311, 79/325",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 202, bot challenge) – read by a person or request access"
+  },
+  {
+   "id": "int-ohchr",
+   "region": "International / cross-region",
+   "jurisdiction": "INT",
+   "name": "OHCHR – digital technology and human rights reports",
+   "url": "https://www.ohchr.org/en/topic/digital-space-and-human-rights",
+   "type": "court",
+   "language": [
+    "en",
+    "fr",
+    "es",
+    "ar",
+    "zh",
+    "ru"
+   ],
+   "machine_readability": "HTML+PDF",
+   "update_frequency": "quarterly",
+   "priority": 3,
+   "databases": [
+    "Remedy"
+   ],
+   "robots_txt": {
+    "checked_on": "2026-12-01",
+    "robots_url": "https://www.ohchr.org/robots.txt",
+    "robots_http": "200",
+    "status": "allowed",
+    "crawl_delay": null,
+    "note": ""
+   },
+   "fetch_test": {
+    "http": "403",
+    "content_type": "text/html; charset=UTF-8",
+    "client": "curl, descriptive bot User-Agent, via session egress proxy"
+   },
+   "already_in_repo": "no",
+   "notes": "",
+   "vetted_today": [],
+   "why_not_vetted": "site refused the automated test client (HTTP 403, bot challenge) – read by a person or request access"
+  }
+ ]
+}

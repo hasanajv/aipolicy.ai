@@ -3,10 +3,11 @@
 // Without a reachable API the page says so calmly and offers the sections to browse.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import U from '../../content/search/ui.json';
-import { getJson, apiEnabled, articleHref } from '../../lib/news.js';
+import { getJson, apiEnabled, articleHref, articlesShown } from '../../lib/news.js';
 import { brandify } from '../Brand.jsx';
 
-const TYPES = Object.keys(U.types);
+// AIPolicy News articles are left out until AI-written content operates (content/features.json aiWriting).
+const TYPES = Object.keys(U.types).filter((t) => t !== 'news' || articlesShown);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const readParams = () => { const u = new URLSearchParams(location.search); const t = u.get('type') ?? ''; return { q: (u.get('q') ?? '').slice(0, 120), type: TYPES.includes(t) ? t : '' }; };
 /** Dates arrive as YYYY, YYYY-MM or YYYY-MM-DD; show only the precision we have. */
@@ -96,7 +97,7 @@ export default function GlobalSearch() {
     if (x.type) { p.set('type', x.type); p.set('limit', '20'); }
     const r = await getJson(`/v1/search?${p}`);
     if (n !== seq.current) return;                       // a newer search has started
-    if (r.ok && Array.isArray(r.data?.groups)) { setData(r.data); setState('done'); }
+    if (r.ok && Array.isArray(r.data?.groups)) { setData(articlesShown ? r.data : { ...r.data, groups: r.data.groups.filter((g) => g.type !== 'news') }); setState('done'); }
     else { setData(null); setState(r.status === 429 ? 'rate' : 'failed'); }
   };
   const apply = (x, push = true) => {
@@ -123,7 +124,7 @@ export default function GlobalSearch() {
     timer.current = setTimeout(async () => {
       const r = await getJson(`/v1/search/suggest?q=${encodeURIComponent(q)}`);
       if (n !== sugSeq.current) return;
-      const items = r.ok && Array.isArray(r.data?.items) ? r.data.items.slice(0, 8) : [];
+      const items = r.ok && Array.isArray(r.data?.items) ? r.data.items.filter((i) => articlesShown || i.type !== 'news').slice(0, 8) : [];
       setSug(items); setOpen(items.length > 0);
     }, 250);
   };
@@ -170,7 +171,7 @@ export default function GlobalSearch() {
       {apiEnabled && state === 'done' && (
         <div class="gs-chips" role="group" aria-label={U.filterLabel}>
           <button type="button" class="gs-chip" aria-pressed={!f.type} onClick={() => apply({ q: f.q, type: '' })}>{U.all} <span class="gs-chip__n">{total}</span></button>
-          {TYPES.map((t) => (
+          {TYPES.filter((t) => !U.types[t].hideWhenEmpty || counts[t] || f.type === t).map((t) => (   // an observatory type shows once it has results
             <button type="button" class="gs-chip" aria-pressed={f.type === t} disabled={!counts[t] && f.type !== t} onClick={() => apply({ q: f.q, type: t })}>
               {U.types[t].name} <span class="gs-chip__n">{counts[t] ?? 0}</span>
             </button>
@@ -203,7 +204,7 @@ export default function GlobalSearch() {
                 {f.type && g.count > g.items.length && <p class="gs-group__note">{fill(U.showingFirst, { shown: g.items.length, n: g.count })}</p>}
               </section>
             ))}
-            <p class="gs-legend">{U.legend}</p>
+            <p class="gs-legend">{brandify(U.legend)}</p>
           </>
         )}
         {state === 'done' && !!dbHits.length && (
@@ -216,7 +217,7 @@ export default function GlobalSearch() {
         {(!apiEnabled || state === 'failed' || state === 'rate' || (state === 'done' && total === 0)) && (
           <nav class="gs-browse" aria-label={U.browseTitle}>
             <h2 class="gs-browse__title">{U.browseTitle}</h2>
-            <ul>{U.browse.map((b) => <li><a href={b.href}>{b.label}</a></li>)}</ul>
+            <ul>{U.browse.map((b) => <li><a href={b.href}>{brandify(b.label)}</a></li>)}</ul>
           </nav>
         )}
       </div>

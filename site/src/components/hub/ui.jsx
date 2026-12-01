@@ -12,7 +12,7 @@ export function State({ s, children, empty, emptyText }) {
 }
 
 /** Legal and other statuses as a labelled badge; the group (pre-adoption, adopted, applies, ended) sets the style. */
-const GROUP = { announced: 'pre', under_consultation: 'pre', drafted: 'pre', introduced: 'pre', under_review: 'pre', adopted: 'adopted', published: 'adopted', in_force: 'applies', partially_applicable: 'applies', fully_applicable: 'applies', amended: 'applies', repealed: 'ended', withdrawn: 'ended', superseded: 'ended', expired: 'ended' };
+const GROUP = { announced: 'pre', under_consultation: 'pre', drafted: 'pre', introduced: 'pre', under_review: 'pre', adopted: 'adopted', published: 'adopted', in_force: 'applies', partially_applicable: 'applies', fully_applicable: 'applies', amended: 'applies', repealed: 'ended', withdrawn: 'ended', superseded: 'ended', expired: 'ended', vetoed: 'ended', rejected: 'ended', lapsed: 'ended' };
 export const StatusBadge = ({ meta, kind, status }) => (status ? <span class={`hb-status hb-status--${GROUP[status] ?? 'other'}`}>{statusLabel(meta, kind, status)}</span> : null);
 
 const DATE_KEYS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on'];
@@ -76,7 +76,7 @@ export function VerifyBadge({ meta, outcome, at, label }) {
     </span>
   );
 }
-export const ImplBadge = ({ meta, state }) => <span class={`hb-impl hb-impl--${state}`}>{V.implPrefix}: {implLabel(meta, state)}</span>;
+export const ImplBadge = ({ meta, state }) => <span class={`hb-impl hb-impl--${state}`} data-record-field="implementation">{V.implPrefix}: {implLabel(meta, state)}</span>;
 
 /** What every verification label means (definitions from the API, so the page and the methodology never differ). */
 export function VerifyLegend({ meta, open = false, impl = false }) {

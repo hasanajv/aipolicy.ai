@@ -10,7 +10,7 @@ export const GROUPS = ['dataset', 'queue', 'priority', 'risk', 'class', 'age', '
 export type Group = (typeof GROUPS)[number];
 export const CLASS_LABELS = { A: 'A · fully automatable', B: 'B · AI-assisted, human-approved', C: 'C · human decision' } as const;
 export const DATASET_LABELS: Record<string, string> = { 'law-and-standards': 'Law & Standards', 'incident-map': 'Incident Map', 'algorithm-register': 'Algorithm Register', entities: 'Entities',
-  'bias-registry': 'Bias Registry', advisory: 'Advisory', 'research-lab': 'Research Lab', news: 'AI Policy News', weekly: 'aipolicy Monthly', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy' };
+  'bias-registry': 'Bias Registry', advisory: 'Advisory', 'research-lab': 'Research Lab', news: 'aipolicy News', weekly: 'aipolicy Monthly', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy' };
 export const KIND_LABELS: Record<string, string> = { new_record: 'New record', update: 'Update', editorial_review: 'Editorial review', held: 'Held for decision', candidate: 'Candidate',
   duplicate: 'Possible duplicate', source_trust: 'Source to trust or dismiss', triage: 'Triage', approval: 'Approval', independence: 'Independence review',
   source_change: 'Source changed', source_unavailable: 'Source unavailable' };

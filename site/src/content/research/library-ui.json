@@ -1,7 +1,7 @@
 {
   "common": {
     "eyebrow": "aipolicy Research",
-    "inDevelopment": "In development",
+    "inDevelopment": "",
     "loading": "Loading…",
     "error": "The research library could not be loaded. Please try again later.",
     "offline": "The research library is not connected in this build.",
@@ -31,9 +31,9 @@
   },
   "library": {
     "pageTitle": "Research library — aipolicy Research",
-    "description": "Research outputs released for publication by aipolicy Research: publications, working papers, reports and datasets, each with its review status. In development.",
+    "description": "Research outputs released for publication by aipolicy Research: publications, working papers, reports and datasets, each with its review status.",
     "title": "Research library",
-    "lede": "Publications, working papers, reports and datasets that have been released for publication. The library is in development: entries are added one by one, after an editor has cleared them.",
+    "lede": "Publications, working papers, reports and datasets that have been released for publication. Entries are added one by one, after an editor has cleared them.",
     "statusNote": "Each entry shows the review status recorded for it. An entry is described as peer-reviewed only when that is its recorded status; working papers and preprints have not been peer-reviewed.",
     "searchLabel": "Search the library",
     "searchPlaceholder": "Title, author, institution or topic",

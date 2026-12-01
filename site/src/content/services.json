@@ -1,64 +1,73 @@
 {
+  "_status": "DRAFT (owner requests of 1 Dec 2026, docs/WORDING-PACK-HOME-2.md): the \"aipolicy\" overview page (/services/) shows the four arms (Databases, Observatories, Research & Analysis, News & Publications) and Advisory as a separate paid service behind the firewall. Replaces the old four-arm cards (Bias Registry, Research, Intelligence Hub, Advisory). The Bias Registry sentence in arms[0].note is the approved dataset description (api/test/datasets.test.ts checks it).",
+  "eyebrow": "aipolicy",
+  "title": "Four arms.",
+  "titleRest": "One purpose: fair AI for all.",
+  "firewall": "Advisory, the paid service, sits outside the four arms behind a firewall: findings never reach advisory clients ahead of publication, and we decline engagements from organisations under open investigation.",
+  "firewallLink": "How that works →",
   "arms": [
     {
       "num": "01",
-      "verb": "Records what happens to people.",
-      "cta": "Report AI bias →",
-      "name": "aipolicy Bias Registry",
-      "desc": "Real-life reports of unfair automated treatment — collected, verified and analysed before anything is published.",
-      "href": "/registry/",
+      "verb": "Records what happens.",
+      "cta": "Explore the databases →",
+      "name": "Databases",
+      "desc": "{Count} open databases in {groups} groups — {groupList}. Living databases, updated monthly.",
+      "href": "/databases/",
       "highlights": [
-        "Anonymous by default",
-        "Independent verification",
-        "Legal & advocacy referral"
+        "Sourced records",
+        "Open licence",
+        "Live counts"
       ],
       "accent": "#8E2E24",
-      "isRegistry": true
+      "icon": "registry",
+      "note": "Bias Registry: Real-life reports of unfair automated treatment — collected, verified and analysed before anything is published.",
+      "noteLiveWhen": "biasReporting"
     },
     {
       "num": "02",
-      "verb": "Tests why it happens.",
-      "cta": "Read the research →",
-      "name": "aipolicy Research",
-      "desc": "Experiments with respondents across the jurisdictions in scope, and studies built for peer review on that evidence.",
-      "href": "/research/",
+      "verb": "Watches how AI develops.",
+      "cta": "Explore the observatories →",
+      "name": "Observatories",
+      "desc": "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "href": "/observatories/",
       "highlights": [
-        "Method stated up front",
-        "Mandated research",
-        "Monthly briefing"
+        "Checked against the source"
       ],
-      "accent": "#7A5C3E",
-      "isResearch": true
+      "accent": "#2F5D62",
+      "icon": "hub"
     },
     {
       "num": "03",
-      "verb": "Tracks what the law requires.",
-      "cta": "Search the database →",
-      "name": "aipolicy Intelligence Hub",
-      "desc": "The latest AI regulation and policy measures — current state and trends, not commentary. Also holds a register of algorithms declared by public bodies. Living databases, updated monthly.",
-      "href": "/intelligence-hub/",
+      "verb": "Explains what the records show.",
+      "cta": "Open Research & Analysis →",
+      "name": "Research & Analysis",
+      "desc": "Comparisons, trends and country profiles counted from published records, and studies built for peer review.",
+      "href": "/research/",
       "highlights": [
-        "Regulatory alerts by country (in build)",
-        "Standards crosswalks",
-        "Ask aipolicy: research assistant (in build)"
+        "Method stated up front"
       ],
-      "accent": "#2F5D62",
-      "isHub": true
+      "accent": "#7A5C3E",
+      "icon": "research"
     },
     {
       "num": "04",
-      "verb": "Applies all three.",
-      "cta": "Talk to Advisory →",
-      "name": "aipolicy Advisory",
-      "desc": "Audits, conformity assessment and mandated research that apply what the other three arms publish.",
-      "href": "/advisory/",
+      "verb": "Reports what changes.",
+      "cta": "Read the news →",
+      "name": "News & Publications",
+      "desc": "The day's top AI-policy stories, selected by written rules.",
+      "href": "/news/",
       "highlights": [
-        "Pre-deployment audits",
-        "EU AI Act conformity",
-        "Expert reports"
+        "Daily news"
       ],
       "accent": "#B23B2E",
-      "isAdvisory": true
+      "icon": "news"
     }
-  ]
+  ],
+  "advisory": {
+    "eyebrow": "Advisory",
+    "text": "Independent analysis, reports and briefings on request, in the fields the four arms cover. aipolicy does not certify systems.",
+    "cta": "About Advisory →",
+    "href": "/advisory/"
+  },
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): Databases text names the four subject groups; the Bias Registry note is shown only once its intake operates (noteLiveWhen; \"(in development)\" removed); the \"In build\" and \"Ask aipolicy (in build)\" highlights and the aipolicy monthly mentions are removed; \"registry findings\" → \"findings\"."
 }

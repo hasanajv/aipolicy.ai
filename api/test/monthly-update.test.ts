@@ -15,7 +15,8 @@ import type { Adapter } from '../src/algorithms/adapters/types.js';
 import { claimNext } from '../src/modules/jobs/queue.js';
 import { ensureRegisteredTypes } from '../src/modules/jobs/registry.js';
 import { startRun, driveMonthlyUpdate, tickMonthlyUpdate, requestCancel, stepsOf, getRun, STEPS, MU_STEP_TYPE, GATE_KEY, collectorsGated, type MuDeps } from '../src/jobs/monthly-update.js';
-import { publishedCounts } from '../src/jobs/monthly-update-report.js';
+import { publishedCounts, REPORT_TARGET_IDS, REGISTRY_REPORT_TARGETS } from '../src/jobs/monthly-update-report.js';
+import { RUN_DATASETS } from '../src/jobs/monthly-update.js';
 import { tick, runJob, nextRunOf, COLLECTOR_JOBS, JOBS } from '../src/worker.js';
 
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-update-test-'));
@@ -134,8 +135,23 @@ describe('Run monthly update', () => {
     // The report: per dataset, in plain English, with links into the review lists.
     const report = run.report;
     expect(report.published_by_this_run).toBe(0);
-    expect(report.datasets.map((d: any) => d.id).sort()).toEqual(['accountability', 'algorithm-register', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments',
-      'incident-map', 'law-and-standards', 'standards-implementation']);
+    // Every target a run works is reported, each once: the ten databases, then every tracker and Provision Matrix target
+    // of the Target Registry (derived: a newly registered tracker is in the report from its first run).
+    const databases = ['accountability', 'algorithm-register', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incident-map', 'law-and-standards', 'standards-implementation'];
+    const reported = report.datasets.map((d: any) => d.id);
+    expect(new Set(reported).size).toBe(reported.length);
+    expect([...reported].sort()).toEqual([...REPORT_TARGET_IDS].sort());
+    expect(reported.slice(0, databases.length).sort()).toEqual(databases);
+    for (const id of RUN_DATASETS) expect(reported, `run target ${id} is in the report`).toContain(id);
+    expect(REGISTRY_REPORT_TARGETS.length).toBeGreaterThanOrEqual(14);
+    // the trackers' collector jobs are counted: per tracker, and once each in the totals
+    const trackers = report.datasets.filter((d: any) => REGISTRY_REPORT_TARGETS.some((t) => t.id === d.id));
+    const dbTried = report.datasets.filter((d: any) => databases.includes(d.id)).reduce((n: number, d: any) => n + d.sources.tried, 0);
+    const trackerJobs = Number((await q(ctx, `SELECT count(*)::int AS n FROM intel_jobs WHERE type = ANY($1::text[]) AND (idempotency_key LIKE $2 OR payload @> $3::jsonb)`,
+      [[...new Set(REGISTRY_REPORT_TARGETS.flatMap((t) => (t.collector.kind === 'jobs' ? t.collector.jobTypes : [])))], `%:run-${run.id}`, JSON.stringify({ monthly_update: run.id })]))[0].n);
+    expect(report.totals.sources_tried).toBe(dbTried + trackerJobs);
+    expect(trackers.reduce((n: number, d: any) => n + d.sources.tried, 0)).toBeGreaterThanOrEqual(trackerJobs);
+    for (const d of trackers) expect(d).toMatchObject({ published_at_start: d.published_now, summary: expect.any(String) });
     const ds = (k: string) => report.datasets.find((d: any) => d.id === k);
     // The tracker's own linked sources (registered from the Hub's sources during the run) answer 404 here, like the test source.
     const enf = ds('enforcement');

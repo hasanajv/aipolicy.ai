@@ -40,14 +40,14 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
       'DRAFT — Every AI model record (AI Models): models announced by their developers through the registered sources, with what those sources state.',
       'DRAFT — Research publications classified under a frontier topic (benchmarks, capabilities, open-weight models, multimodal systems, infrastructure, compute, technical advances).',
       'DRAFT — Published evaluations of AI models (Evaluations, kind of system "AI model").',
-      'DRAFT — AI Policy News articles of the category Technology & Innovation.',
+      'DRAFT — aipolicy News articles of the category Technology & Innovation.',
       'DRAFT — Capabilities and benchmark results are shown as stated, with their source; never verified by aipolicy, combined into a score or ranked.',
     ],
     draws: [
       { id: 'models', dataset: 'ai-models', label: 'AI models', rule: 'Every AI model record. Topics by its own fields: model releases (all), open-weight (weights published), multimodal (more than one modality stated), benchmarks (results stated), capabilities (capabilities stated).' },
       { id: 'publications', dataset: 'research-publications', label: 'Research publications', rule: 'Publications whose topics include a frontier topic.' },
       { id: 'model_evaluations', dataset: 'evaluations', label: 'Evaluations of AI models', rule: 'Evaluation records whose kind of system is "AI model".' },
-      { id: 'news', dataset: 'news', label: 'AI Policy News', rule: 'Published articles of the category Technology & Innovation.' },
+      { id: 'news', dataset: 'news', label: 'aipolicy News', rule: 'Published articles of the category Technology & Innovation.' },
     ],
     outputs: [
       { id: 'models', label: 'Model comparison table', kind: 'table', description: 'DRAFT — Published AI models with developer, announcement date, modalities, weights, licence and the benchmark results as stated with their source. In alphabetical order of developer and model; never ranked.', params: ['developer', 'weights_access'] },
@@ -64,14 +64,14 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
       'DRAFT — Every published evaluation and audit of an AI system (Evaluations).',
       'DRAFT — Standards Implementation records (how safety and risk-management standards are taken up).',
       'DRAFT — Law & Standards records whose title or summary names a safety framework, a safety evaluation or safety research (written keyword rules).',
-      'DRAFT — AI Policy News articles of the category AI Safety & Ethics.',
+      'DRAFT — aipolicy News articles of the category AI Safety & Ethics.',
     ],
     draws: [
       { id: 'publications', dataset: 'research-publications', label: 'Research publications', rule: 'Publications whose topics include a safety or alignment topic.' },
       { id: 'evaluations', dataset: 'evaluations', label: 'Evaluations and audits', rule: 'Every evaluation record: topic "evaluations and audits"; also "model evaluations" where the kind of system is an AI model or an AI system.' },
       { id: 'standards', dataset: 'standards-implementation', label: 'Standards implementation', rule: 'Every Standards Implementation record: topic "safety frameworks".' },
       { id: 'frameworks', dataset: 'law-and-standards', label: 'Safety frameworks in Law & Standards', rule: 'Law & Standards records whose title or summary matches the keyword rules of safety frameworks, safety research, evaluation methods or model evaluations.' },
-      { id: 'news', dataset: 'news', label: 'AI Policy News', rule: 'Published articles of the category AI Safety & Ethics.' },
+      { id: 'news', dataset: 'news', label: 'aipolicy News', rule: 'Published articles of the category AI Safety & Ethics.' },
     ],
     outputs: [
       { id: 'research', label: 'Research records', kind: 'table', description: 'DRAFT — Published research publications of the observatory\'s topics, newest first, with their bibliographic metadata.', params: ['topic', 'page', 'pageSize'] },
@@ -114,14 +114,14 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
       'DRAFT — Law & Standards national AI strategies and action plans: "national AI strategies"; also "European AI strategy" for the EU and its member states, "AI in other major economies" for the other G20 economies.',
       'DRAFT — Law & Standards agreements (treaties, declarations, partnerships, recommendations): "international cooperation"; declarations also "international AI diplomacy".',
       'DRAFT — Law & Standards records whose title or summary matches the keyword rules of export controls, semiconductor and compute policy, industrial policy or US–China competition.',
-      'DRAFT — Research publications classified under a geopolitics topic; AI Policy News articles of the category Global AI Politics.',
+      'DRAFT — Research publications classified under a geopolitics topic; aipolicy News articles of the category Global AI Politics.',
     ],
     draws: [
       { id: 'strategies', dataset: 'law-and-standards', label: 'National AI strategies and action plans', rule: 'Law & Standards records of kind policy and type national AI strategy or action plan.' },
       { id: 'agreements', dataset: 'law-and-standards', label: 'International agreements', rule: 'Law & Standards records of kind agreement.' },
       { id: 'instruments', dataset: 'law-and-standards', label: 'Export-control, compute and industrial-policy instruments', rule: 'Law & Standards records whose title or summary matches the keyword rules of export controls, semiconductor and compute policy, industrial policy or US–China competition.' },
       { id: 'publications', dataset: 'research-publications', label: 'Research publications', rule: 'Publications whose topics include a geopolitics topic.' },
-      { id: 'news', dataset: 'news', label: 'AI Policy News', rule: 'Published articles of the category Global AI Politics.' },
+      { id: 'news', dataset: 'news', label: 'aipolicy News', rule: 'Published articles of the category Global AI Politics.' },
     ],
     outputs: [
       { id: 'country_profile', label: 'Country profiles', kind: 'profiles', description: 'DRAFT — One country: its published strategies, agreements and instruments by topic, with dates and sources. A list of records, not an assessment.', params: ['country'] },
@@ -136,7 +136,7 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
       'DRAFT — Algorithm Register entries whose policy area the official register STATES (or a person confirmed) is social benefits, employment, education, administration, public services, health, tax, housing or the economy; keyword-rule codes are not used.',
       'DRAFT — Every published Impact Assessment and Governance Implementation value: "public administration".',
       'DRAFT — AI Incident Map cases in the sectors social benefits, employment, education, public services, health, housing and tax.',
-      'DRAFT — Research publications classified under a socioeconomic topic; AI Policy News articles of the categories AI & Society and AI Business.',
+      'DRAFT — Research publications classified under a socioeconomic topic; aipolicy News articles of the categories AI & Society and AI Business.',
     ],
     draws: [
       { id: 'register', dataset: 'algorithm-register', label: 'Public-sector AI uses', rule: 'Algorithm Register entries with a stated policy area (basis: the register\'s own field or a person) in the written mapping of policy areas to topics.' },
@@ -144,7 +144,7 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
       { id: 'governance', dataset: 'governance-implementation', label: 'Governance implementation', rule: 'Every Governance Implementation value: public administration.' },
       { id: 'incidents', dataset: 'incident-map', label: 'Incidents in social sectors', rule: 'Incident Map cases whose sector is in the written mapping of sectors to topics.' },
       { id: 'publications', dataset: 'research-publications', label: 'Research publications', rule: 'Publications whose topics include a socioeconomic topic.' },
-      { id: 'news', dataset: 'news', label: 'AI Policy News', rule: 'Published articles of the categories AI & Society and AI Business.' },
+      { id: 'news', dataset: 'news', label: 'aipolicy News', rule: 'Published articles of the categories AI & Society and AI Business.' },
     ],
     outputs: [
       { id: 'research', label: 'Research database', kind: 'table', description: 'DRAFT — Published research publications of the observatory\'s topics with their bibliographic metadata.', params: ['topic', 'page', 'pageSize'] },
@@ -157,11 +157,11 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
     monitors: ['Academic publications', 'Working papers', 'Research reports', 'Scientific conferences', 'Institutional research', 'New research methodologies', 'Major research debates', 'Emerging academic topics'],
     inclusion: [
       'DRAFT — Every published research publication, with its bibliographic metadata as published, its type (journal article, conference paper, preprint, working paper, report) and its topics in the six observatories.',
-      'DRAFT — AI Policy News articles of the category AI Research.',
+      'DRAFT — aipolicy News articles of the category AI Research.',
     ],
     draws: [
       { id: 'publications', dataset: 'research-publications', label: 'Research publications', rule: 'Every publication. Topics: its type (journal article and conference paper: academic publications; conference paper: scientific conferences; preprint and working paper: working papers; report: research reports) and its topic codes of this observatory.' },
-      { id: 'news', dataset: 'news', label: 'AI Policy News', rule: 'Published articles of the category AI Research.' },
+      { id: 'news', dataset: 'news', label: 'aipolicy News', rule: 'Published articles of the category AI Research.' },
     ],
     outputs: [
       { id: 'bibliography', label: 'Research database and bibliographic information', kind: 'table', description: 'DRAFT — Published publications with authors, venue, date, DOI or arXiv identifier and their topics in all six observatories.', params: ['topic', 'type', 'page', 'pageSize'] },

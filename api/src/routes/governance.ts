@@ -5,9 +5,12 @@
 //   GET /indicators/:id        one codebook entry, its versions and the researchers' decisions, and its public observations
 //   GET /jurisdictions         the jurisdictions in scope, by name (whether each has a public observation; nothing else)
 //   GET /jurisdictions/:code   per approved indicator: the public observation(s), or "not collected"
-//   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — needs a free
-//                                        reader account (account/downloads.ts: requireReader, ticket, reader_downloads)
-//   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — needs a reader account
+//   GET /coverage              per approved indicator, in codebook order: how many public observations and jurisdictions it
+//                              has, by value state and (categorical) by value — each indicator on its own, never a total
+//                              across indicators and never an order of jurisdictions (Dec 2026, the database page's chart)
+//   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — open, no
+//                                        account needed (account/downloads.ts: openDownload; rate-limited)
+//   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — open, no account
 //   GET /codebook.r.zip, /observations.r.zip   each table for R (data CSV, labelled base-R load.R, codebook, README,
 //                                        checksums; modules/publishing/r-package.ts) — needs a reader account
 //   (migration 146; owner's instruction of 18 Nov 2026, evening: listed like the other databases, with downloads)
@@ -83,6 +86,24 @@ export function governanceRoutes(deps: Deps) {
     const obs = i.status === 'approved' ? (await publicObservations(db, { indicator: id })).map((o) => publicObservation(o, i)) : [];
     return c.json({ indicator: publicIndicator(i), versions, decisions, observations: obs,
       note: i.status === 'approved' ? 'Values are shown per jurisdiction, listed by name. Jurisdictions without an observation are "not collected".' : 'This indicator is a draft awaiting a researcher\'s approval: no values are shown.' });
+  });
+
+  app.get('/coverage', async (c) => {
+    const approved = (await indicatorRows(db)).filter((i) => i.status === 'approved');
+    const dims = (await db.query<any>(`SELECT id FROM gov_dimensions ORDER BY position`)).rows.map((d) => d.id as string);
+    const obs = await publicObservations(db, {});
+    const items = approved
+      .sort((a, b) => dims.indexOf(a.dimension) - dims.indexOf(b.dimension) || a.id.localeCompare(b.id))
+      .map((i) => {
+        const pi = publicIndicator(i);
+        const mine = obs.filter((o) => o.indicator_id === i.id);
+        const states = Object.entries(VALUE_STATUSES).map(([id, st]) => ({ id, label: st.label, n: mine.filter((o) => o.value_status === id).length })).filter((x) => x.id !== 'not_collected');
+        const values = i.value_type === 'categorical' ? (i.allowed_values ?? []).map((a: any) => ({ code: a.code, label: a.label, n: mine.filter((o) => o.value_status === 'value' && o.value_code === a.code).length })) : [];
+        return { indicator: { id: pi.id, name: pi.name, dimension: pi.dimension, dimension_label: pi.dimension_label, layer: pi.layer, layer_label: pi.layer_label, value_type: pi.value_type },
+          observations: mine.length, jurisdictions: new Set(mine.map((o) => o.jurisdiction)).size, states, values };
+      });
+    return c.json({ items, in_scope: (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM countries`)).rows[0]!.n,
+      note: 'Each indicator is shown on its own: how many jurisdictions have a confirmed observation of it. A jurisdiction without an observation has nothing collected yet; this says nothing about the jurisdiction. There is no total across indicators.' });
   });
 
   app.get('/jurisdictions', async (c) => {

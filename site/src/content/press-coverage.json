@@ -1,0 +1,4 @@
+{
+  "_note": "Press coverage and citations of aipolicy shown on /in-the-news/. One entry per item: { \"title\", \"outlet\", \"date\" (YYYY-MM-DD), \"url\" }. While this list is empty the page and every link to it are hidden (content/features.json pressCoverage, onWhenData); they appear by themselves at the next build after the first entry is added. Never add an entry without its public address.",
+  "items": []
+}

@@ -1,0 +1,78 @@
+<!--title:Design system sheet;nav:about-->
+<div class="wrap r ds-head">
+ <p class="key">Design system sheet · rev 1 Dec 2026</p>
+ <h1>Ink on paper, red annotations</h1>
+ <p class="lede">The information-design language of the three architecture concepts, turned into parts that every page can use. Same brand, palette and type as the site today; what is new is marked <span class="newt">New</span>.</p>
+ <nav class="onpage" aria-label="On this sheet"><a href="#principles">Principles</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#annot">Annotation</a><a href="#patterns">Patterns</a><a href="#charts">Charts</a><a href="#motion">Motion</a><a href="#phone">Phone</a></nav>
+</div>
+
+<section class="band" id="principles"><div class="wrap r"><div class="sec-head"><div><p class="key">01</p><h2>Principles</h2></div></div>
+ <ol class="princ">
+  <li><b>Draw the mechanism.</b><span>A picture earns its place when it shows how something works: a gate, a layer, a path. Never decoration.</span></li>
+  <li><b>Ink carries content, red annotates.</b><span>Red is for notes on the drawing, the one primary action, and the point being made. Never a large fill.</span></li>
+  <li><b>Complete at rest.</b><span>Every drawing is whole and readable as a still image. Motion adds a story; it never holds information back.</span></li>
+  <li><b>One layer down.</b><span>Plain words first. Sources, method and full detail are a layer the reader can peel, on the same page.</span></li>
+  <li><b>One status.</b><span>What is shown is Live. What cannot operate yet is not shown.</span></li>
+  <li><b>Counts, not scores.</b><span>Charts count what the record holds, by a written rule, and say what they do not measure.</span></li>
+ </ol></div></section>
+
+<section class="band tint" id="colour"><div class="wrap r"><div class="sec-head"><div><p class="key">02</p><h2>Colour tokens</h2></div><p>Contrast is computed on this page against paper <span class="mono">#F6F3EC</span> (WCAG 2.x). Text needs 4.5:1; marks and large text need 3:1.</p></div>
+ <div class="sw-g" id="swatches"></div>
+ <p class="note">Rule: text never wears a chart colour. On ink backgrounds the accent is <span class="mono">--red-on-dark</span>.</p></div></section>
+
+<section class="band" id="type"><div class="wrap r"><div class="sec-head"><div><p class="key">03</p><h2>Type scale</h2></div><p>Sora for everything; the mono stack for labels, ids, dates and figures in tables. Mono labels are never below 10.5 px on desktop or 11 px on phones.</p></div>
+ <div class="types" id="types"></div></div></section>
+
+<section class="band tint" id="annot"><div class="wrap r"><div class="sec-head"><div><p class="key">04</p><h2>Annotation components</h2></div><p>The parts that make a page read like a checked drawing.</p></div>
+ <div class="comp-g">
+  <div class="comp"><p class="comp__n">Status chip <span class="newt">only “Live”</span></p><div class="comp__d"><span class="chip-live">Live</span><span class="pill off">AI OFF</span></div><p class="comp__u">One public status. “AI off” is a fact drawn on the checking floor, not a status. No “In build”, no “Planned”.</p></div>
+  <div class="comp"><p class="comp__n">Key label</p><div class="comp__d" style="display:block"><p class="key">Follow one record</p><p class="key ink" style="margin:0">In plain words</p></div><p class="comp__u">Mono, uppercase, 11 px, tracking .12em. Red when it annotates, muted when it only names.</p></div>
+  <div class="comp"><p class="comp__n">Tags</p><div class="comp__d"><span class="tag">Court proceedings</span><span class="tag ev">Official source</span><span class="draft">Draft</span><span class="sample">Sample</span></div><p class="comp__u">Facts in white tags; the evidence class in teal. Draft and Sample are prototype and review flags and never reach a public page unlabelled.</p></div>
+  <div class="comp"><p class="comp__n">Stamp <span class="newt">New</span></p><div class="comp__d" style="padding:18px 0"><span class="stamp teal"><b>Checked against source</b><span>24 Nov 2026</span></span><span class="stamp"><b>Held in review</b><span>not published</span></span></div><p class="comp__u">A check that happened, with its date. Teal for passed; red only in the admin for held items. One stamp per sheet.</p></div>
+  <div class="comp comp--w"><p class="comp__n">Callout + leader line <span class="newt">New</span></p><div class="comp__d demo-lead" data-leaders><div class="callout" data-lead="d1" tabindex="0" style="width:210px"><div class="callout__h"><span class="num">1</span><h3>Exact quote</h3></div><p>Found word for word in the source.</p></div><blockquote class="quote" style="flex:1;margin-left:60px" data-anchor="d1">“<mark>the legislation pertaining to the application of SyRI is insufficiently transparent and verifiable</mark>”</blockquote></div><p class="comp__u">A note tied to a point. Leaders are 1 px ink, routed at right angles in the gutter, ending in a red dot; they light up on hover and focus. Under 1100 px the line is replaced by the same number on the note and on the point.</p></div>
+  <div class="comp"><p class="comp__n">Numbered marker</p><div class="comp__d"><span class="num">1</span><span class="num o">1</span><span class="num ink">i</span></div><p class="comp__u">Filled on the note, outlined on the point, ink for neutral information.</p></div>
+  <div class="comp"><p class="comp__n">Dimension line <span class="newt">New</span></p><div class="comp__d" style="display:block"><div class="dim" style="--bg:var(--sheet)"><span style="background:var(--sheet)">One monthly cycle</span></div></div><p class="comp__u">A measured span: a cycle, a date range, “24 of 31 differ”. Red, with end ticks and a centred mono label.</p></div>
+  <div class="comp"><p class="comp__n">Title block <span class="newt">New</span></p><div class="comp__d"><div class="titleblock"><div class="tb-logo"><span><span class="ai">ai</span>policy</span><small>Record</small></div><div>EN-F500A251</div><div>Version 7</div><div>Enforcement</div><div>Changed 25 Nov 2026</div></div></div><p class="comp__u">Identity, version and last change of whatever the sheet shows: a record, an observatory, a drawing.</p></div>
+  <div class="comp"><p class="comp__n">Quotation</p><div class="comp__d" style="display:block"><blockquote class="quote">“<mark>shall ensure that the outputs of the AI system are marked</mark>”<cite>EU AI Act · Article 50(2) · exact words of the official text</cite></blockquote></div><p class="comp__u">Exact words only, with the article. The marker highlight is reserved for quoted source text.</p></div>
+  <div class="comp"><p class="comp__n">Sheet and grid paper <span class="newt">New</span></p><div class="comp__d gridpaper" style="padding:16px"><div class="sheet" style="padding:12px 14px;font-size:13px;flex:1">A sheet sits on grid paper. 1.5 px ink frame, no radius, no soft shadow.</div></div><p class="comp__u">Sheets hold the thing itself (a record, a drawing). Cards with a 2 px ink top rule hold summaries and links.</p></div>
+ </div></div></section>
+
+<section class="band" id="patterns"><div class="wrap r"><div class="sec-head"><div><p class="key">05</p><h2>Interaction patterns</h2></div><p>Four patterns carry the concepts across the platform. Each one works by keyboard and has a text form.</p></div>
+ <div class="comp-g">
+  <div class="comp"><p class="comp__n">Peel a layer</p><div class="comp__d"><div class="peel" role="group" aria-label="Demo"><button class="tb" type="button" aria-pressed="true">01 Sources</button><button class="tb" type="button" aria-pressed="false">02 Checks</button><button class="tb" type="button" aria-pressed="false">Whole</button></div></div><p class="comp__u">Buttons with <span class="mono">aria-pressed</span> isolate one layer; the others fade to 16 %. Esc restores the whole. A live region reads what the layer holds. Used: Blueprint, observatory method layers.</p></div>
+  <div class="comp"><p class="comp__n">Follow one record</p><div class="comp__d" style="display:block"><div class="scrub"><button type="button" aria-label="Previous step">‹</button><input type="range" min="1" max="8" value="3" aria-label="Demo step"><button type="button" aria-label="Next step">›</button></div></div><p class="comp__u">A native range input with previous and next buttons, eight captions, a polite live region once the reader steps. Used: Blueprint (home), Assay (method), and any page that explains a process.</p></div>
+  <div class="comp"><p class="comp__n">Chart / Table / Method</p><div class="comp__d"><div class="ftabs" role="tablist" aria-label="Demo"><button role="tab" type="button" aria-selected="true">Chart</button><button role="tab" type="button" aria-selected="false">Table</button><button role="tab" type="button" aria-selected="false">Method</button></div></div><p class="comp__u">Every figure has its table and its method one layer down, in the same frame. Arrow keys move between tabs.</p></div>
+  <div class="comp"><p class="comp__n">Show as a list</p><div class="comp__d"><button class="tb" type="button" aria-expanded="false">Show as a list</button></div><p class="comp__u">Every drawing has a list with the same content, a <span class="mono">noscript</span> sentence, and an <span class="mono">aria-label</span> that says what it shows.</p></div>
+ </div></div></section>
+
+<section class="band tint" id="charts"><div class="wrap r"><div class="sec-head"><div><p class="key">06</p><h2>Chart styles</h2></div><p>Form first, colour last. The palette is the one already used by the observatory charts, checked again here with the dataviz validator against the chart surface.</p></div>
+ <div class="chart-g">
+  <div class="figure"><p class="figure__no">Categorical · fixed order, never cycled</p><div class="pal" id="pal"></div>
+   <table class="data val"><thead><tr><th>Check (light, surface #FDFBF7)</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Lightness band</td><td><span class="ok">Pass</span> all four inside L 0.43–0.78</td></tr>
+    <tr><td>Colour-blind separation, adjacent</td><td><span class="ok">Pass</span> worst pair amber ↔ red, ΔE 10.5 (deutan)</td></tr>
+    <tr><td>Normal-vision floor, adjacent</td><td><span class="ok">Pass</span> worst pair ΔE 15.1</td></tr>
+    <tr><td>Contrast against the surface</td><td><span class="ok">Pass</span> all four at least 3:1</td></tr>
+    <tr><td>Chroma floor</td><td><span class="warn">Kept</span> the brand teal sits below the floor (0.085); legends and labels carry identity</td></tr>
+    <tr><td>Teal next to blue (slots 1 and 4)</td><td><span class="warn">Avoid</span> ΔE 10.5: never adjacent without a label on each mark</td></tr></tbody></table>
+   <p class="note" style="margin-top:8px">Grey <span class="mono">#8C8577</span> is reserved for “other / not stated”. Same result on paper <span class="mono">#F6F3EC</span>.</p></div>
+  <div class="figure"><p class="figure__no">Marks</p><ul class="rules"><li>Bars at most 24 px thick, 4 px rounded data-end, square at the baseline.</li><li>2 px surface gap between stacked segments; 2 px surface ring on dots.</li><li>Lines 2 px; hairline grid in <span class="mono">#E6E0D2</span>; ink baseline.</li><li>Values at the tip in mono ink; never a number on every point of a line.</li><li>A legend for two or more series; text in ink, colour on the mark only.</li><li>One axis. Two measures means two small charts.</li><li>One annotation per figure at most two: red mono key, ink text, 1 px leader, red dot.</li><li>Every figure: headline number, chart, table, method, “what it does not measure”.</li></ul></div>
+  <div class="figure"><p class="figure__no">Specimen · stacked bars with an annotation</p><div class="chart" id="c1"></div></div>
+  <div class="figure"><p class="figure__no">Specimen · columns over time</p><div class="chart" id="c2"></div></div>
+  <div class="figure"><p class="figure__no">Specimen · presence matrix</p><div class="chart" id="c3"></div></div>
+  <div class="figure"><p class="figure__no">Matrix marks · shape first</p><div class="marks" id="marks"></div><p class="note">Present, partly, not found, not applicable, unclear. Amber and grey are close in hue (ΔE 10.6), so the answer is carried by shape and by the label in the cell's accessible name; colour only repeats it.</p></div>
+ </div></div></section>
+
+<section class="band" id="motion"><div class="wrap r"><div class="sec-head"><div><p class="key">07</p><h2>Motion rules</h2></div><p>Motion means something or it is not there.</p></div>
+ <div class="motion-g"><table class="data"><thead><tr><th>Use</th><th>Property</th><th>Duration</th><th>Easing</th></tr></thead><tbody>
+  <tr><td>Hover lift on cards and tiles</td><td class="mono">transform</td><td class="mono">160 ms</td><td class="mono">--e-out</td></tr>
+  <tr><td>Layer enters (tabs, zoom panel)</td><td class="mono">opacity, transform</td><td class="mono">320 ms</td><td class="mono">--e-out</td></tr>
+  <tr><td>Reveal on scroll (once)</td><td class="mono">opacity, transform</td><td class="mono">600 ms</td><td class="mono">--e-out</td></tr>
+  <tr><td>Peel: other layers fade</td><td class="mono">opacity</td><td class="mono">300 ms</td><td class="mono">ease</td></tr>
+  <tr><td>Record travelling through a drawing</td><td class="mono">transform, opacity</td><td class="mono">16 s loop</td><td class="mono">per segment</td></tr></tbody></table>
+  <ul class="rules"><li>Only <span class="mono">transform</span> and <span class="mono">opacity</span> change per frame. No layout, no filters, no shadows in motion.</li><li>With reduced motion the page loads complete and still; Play still works when the reader asks.</li><li>A looping drawing always has a Pause button and pauses when the tab is hidden.</li><li>Nothing moves to get attention. Motion shows a path, a change of layer, or a result.</li><li>No reveal ever hides content from a reader without scripts or from a printer.</li></ul></div>
+ <div class="demo-row"><button class="tile-demo" type="button">Hover or focus: lift 3 px</button><button class="tb" type="button" id="demo-layer">Replay “layer enters”</button><div class="sheet layer" id="demo-sheet" style="padding:10px 14px;font-size:13px">A layer enters: 10 px up, fade in.</div></div>
+</div></section>
+
+<section class="band tint" id="phone"><div class="wrap r"><div class="sec-head"><div><p class="key">08</p><h2>Phone patterns</h2></div><p>At 390 px the language stays, the mechanics change. Touch targets are at least 44 px; text is left-aligned and never hyphenated.</p></div>
+ <div class="phones" id="phones"></div></div></section>

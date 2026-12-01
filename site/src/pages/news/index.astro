@@ -8,14 +8,21 @@ import ExperimentCard from '../../components/ExperimentCard.astro';
 import U from '../../content/news/ui.json';
 import N from '../../content/newsroom.json';
 import { buildFetch } from '../../lib/news.js';
-const front = await buildFetch('/v1/news/front');
+import { previewDigest } from '../../lib/news-digest-preview.js';
+import { newsFetch } from '../../lib/news-design-preview.js';
+// newsFetch: the API's front page; in a design-preview build only (PUBLIC_NEWS_DESIGN_PREVIEW=1, never production), the labelled samples while it has no article.
+const front = await newsFetch('/v1/news/front');
+// Design pass, part 4: the approved day's top stories at build time too, so the front page reads without JavaScript.
+const digest = front && !front.lead ? await buildFetch('/v1/news/digest') : null;
+// Review preview only (PUBLIC_NEWS_DIGEST_REVIEW_PREVIEW=1, never production): the day's top stories before approval.
+const digestPreview = previewDigest();
 ---
-<NewsLayout title={`${U.name} — aipolicy`} description={U.description} active="home">
+<NewsLayout title={U.name} description={U.description} active="home" noindex={!!digestPreview || !!front?.designPreview}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={U.name} href={`${import.meta.env.PUBLIC_API_BASE && import.meta.env.PUBLIC_API_BASE !== 'same-origin' ? import.meta.env.PUBLIC_API_BASE.replace(/\/$/, '') : ''}/v1/news/feed.xml`} />
   <div class="np-wrap">
     <h1 class="visually-hidden">{U.name}</h1>
     {N.experiment.launched && <div class="np-promo"><ExperimentCard /></div>}
     <StudyNews client:idle />
-    <NewsHome client:load initial={front} />
+    <NewsHome client:load initial={front} digestPreview={digestPreview} digest={digest?.items?.length ? digest : null} />
   </div>
 </NewsLayout>

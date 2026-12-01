@@ -117,7 +117,8 @@ a recheck (repeal proposal). Both engines.
 
 ## Known limits
 
-- CI (`.github/workflows/ci.yml`) runs typecheck, `check:boundaries`, the PGlite suite, `npm audit --omit=dev --audit-level=high` for api, admin and site, and the secret scan (`npm run check:secrets`, M8.9). The PostgreSQL run (`npm run test:pg`) is not in CI.
+- CI (`.github/workflows/ci.yml`) runs typecheck, `check:boundaries`, the PGlite suite, `npm audit --omit=dev --audit-level=high` for api, admin and site, and the secret scan (`npm run check:secrets`, M8.9).
+- Since 1 Dec 2026 (technical backbone review §2.7/§4) CI also runs `npm run check:migrations` (the migration freeze rule, docs/architecture/MIGRATIONS.md) and a second job, `api-postgres`, that runs the whole suite on a `postgres:17` service: `TEST_PG_URL=postgres://postgres@127.0.0.1:5432/postgres npm run test:pg -- --shard=N/4`. Its first shard also migrates a fresh database from zero and compares `pg_dump --schema-only` with the committed `api/schema.sql` (`npm run schema:snapshot -- --check`; refresh the snapshot with `npm run schema:snapshot` on PostgreSQL 17 after a migration; until the first snapshot is committed the check only reports). Locally: `npm run test:pg` (throw-away server from the local binaries) or `TEST_PG_URL=… npm run test:pg -- test/<file>`.
 - Operations (M8.3/M8.9/M8.10, `test/operations.test.ts`): `/v1/ready` (not ready before the worker ticks, stale worker, pending migration, nothing internal in the answer), structured request logs (route pattern only; no e-mail address, token or search words; redacted error messages), default CSP/Permissions-Policy headers, the migration-165 indexes usable by the queries as the code writes them, and the secret scanner. Load test: `npm run load-test -- --base <local API>` against a local copy (`docs/OPERATIONS.md` §7.3); not part of the suite.
 - End-to-end browser tests are not in the repository.
 

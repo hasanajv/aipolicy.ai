@@ -1,0 +1,2203 @@
+{
+ "campaign": "Wave A back-coding, second reading",
+ "date": "2026-12-01",
+ "checker": "Claude Fable 5.2 (AI model): second reading in the SAME run as the coding",
+ "independence": "NOT independent and NOT blind in the sense of batches 1 to 3. The reader of the second pass had written the first answers. What was done to limit that: (1) a program searched each whole text for the words of each question, article by article, without reading the coder’s cells (keyword_search_hits), so that a “not found” answer is backed by a search and not by memory; (2) each answer was then read again against the article found; (3) the repository’s quotation check was run on every quotation. A separate, blind AI run (the third step of the method, and one of the six first-release conditions) has NOT been made for these four texts. The agreement figures below show the coder’s consistency and nothing more.",
+ "how_to_read": "coder_value: first coding. second_reading_value: the value after the second reading. agree: both the same. final_verdict: confirmed (second reading accepts value, article, quotation and recorded fields) / changed (the cell was changed after the second reading; final_value is the new one) / held_for_lead (two values defensible; needs a written rule) / needs_person (a fact outside the text must be checked by a person). defensible_alternative: another value a reader could reach; listed so that the blind run and the lead know where to look.",
+ "quotation_check": "api/src/modules/datasets/law-provisions/quote-check.ts (unchanged), styles eu, us-ny and us-ca-code, run on the four wave-a files on 1 December 2026: 89 quotations, 0 problems. Control: the same program reports 2 problems when the current EU cells (coded on the consolidated text of 27 July 2026) are checked against the Official Journal text of 2024 (sandboxes, application dates), as expected.",
+ "agreement_per_text": {
+  "eu-ai-act@2021-proposal": {
+   "answers": 31,
+   "same_value_in_second_reading": 31,
+   "confirmed": 31,
+   "changed_after_second_reading": 0,
+   "held_for_lead": 0,
+   "needs_person": 0,
+   "defensible_alternative_noted": 5,
+   "quotations": 24,
+   "quotation_check_problems": 0,
+   "same_value_rate": 100.0
+  },
+  "eu-ai-act@2024-oj": {
+   "answers": 31,
+   "same_value_in_second_reading": 31,
+   "confirmed": 31,
+   "changed_after_second_reading": 0,
+   "held_for_lead": 0,
+   "needs_person": 0,
+   "defensible_alternative_noted": 0,
+   "quotations": 31,
+   "quotation_check_problems": 0,
+   "same_value_rate": 100.0
+  },
+  "us-ca-sb1047@2024-enrolled": {
+   "answers": 31,
+   "same_value_in_second_reading": 31,
+   "confirmed": 27,
+   "changed_after_second_reading": 0,
+   "held_for_lead": 4,
+   "needs_person": 0,
+   "defensible_alternative_noted": 6,
+   "quotations": 19,
+   "quotation_check_problems": 0,
+   "same_value_rate": 100.0
+  },
+  "us-ny-raise@2025-ch699": {
+   "answers": 31,
+   "same_value_in_second_reading": 30,
+   "confirmed": 27,
+   "changed_after_second_reading": 1,
+   "held_for_lead": 2,
+   "needs_person": 1,
+   "defensible_alternative_noted": 4,
+   "quotations": 15,
+   "quotation_check_problems": 0,
+   "same_value_rate": 96.8
+  }
+ },
+ "total": {
+  "answers": 124,
+  "same_value_in_second_reading": 123,
+  "confirmed": 116,
+  "changed_after_second_reading": 1,
+  "held_for_lead": 6,
+  "needs_person": 1,
+  "defensible_alternative_noted": 15,
+  "quotations": 89,
+  "quotation_check_problems": 0,
+  "same_value_rate": 99.2
+ },
+ "disagreements": [
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "accuracy_security",
+   "coder_value": "partial",
+   "second_reading_value": "present",
+   "agree": false,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(1)(e); § 1420(12)(b)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (1)",
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "changed",
+   "note": "First coded partly, by analogy with the 2026 text (cybersecurity only described in a framework). On the second reading § 1421(1)(e) is a direct duty to implement safeguards against critical harm before deployment: a safety requirement on the model, which the definition counts. Changed to present; quotation moved to § 1421(1)(e). Lead to confirm."
+  }
+ ],
+ "held_or_person": [
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(c)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "§ 22603(c): same point as New York § 1421(2)."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "human_oversight",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(a)(2)(A)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)",
+    "22602 (1)",
+    "22604 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "A full-shutdown capability is one form of human intervention. Partly; a reader could code not found (a safety control, no oversight duty) or present. No earlier law in the matrix has this provision."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "registration",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(h)(1), (f)(1); § 22603(a)(7)(A)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (4)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "Statement of compliance filed with the Attorney General within 30 days of first use and yearly. Partly as a filing without a register; not found under the reading used for California SB 53. One rule should cover this and New York § 1421(1)(c)."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "post_market_monitoring",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(f)(1)(A), (2)(A); § 22603(d)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "Partly because the yearly statement must assess the harms the model in use may cause (§ 22603(f)(2)(A)). Illinois SB 315 and California SB 53 were coded not found for yearly reviews and audits of a framework. Needs a rule on yearly reviews."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "§ 1421(2) forbids deployment where it would create an unreasonable risk of critical harm. Present if a ban defined by a risk standard is a ban on a practice; not found if it is a condition for lawful deployment (codebook: “not conditions for lawful use”). The same point decides California SB 1047 § 22603(c). The note in the current 2026 cell already describes the 2025 rule as a ban. Needs a rule."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "registration",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "partial",
+   "note": "A copy of the redacted protocol goes to two authorities before deployment (§ 1421(1)(c)). Coded not found, following California SB 53 in release 1 (documents sent to an authority were not counted). California SB 1047 is coded partly for a per-model statement filed on first use. One rule should cover both."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "entry_into_force",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Sec. 3 of the Act (Laws of 2025, ch. 699)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 3 (1)"
+   ],
+   "final_verdict": "needs_person",
+   "note": "Value and quotation stand. The date and the standing of the 2025 text do not: by the bill record (signed 19 December 2025) the ninetieth day is 19 March 2026, eight days before Chapter 96 was signed (27 March 2026). Release 2 says the 2025 article was repealed before it took effect. A person must settle this (see LEAD-NOTES)."
+  }
+ ],
+ "rows": [
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "ai_definition",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 3(1); Annex I",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A3 (27)",
+    "A64 (1)",
+    "AnnVII (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "territorial_scope",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A2 (7)",
+    "A3 (2)",
+    "A1 (1)",
+    "A25 (1)",
+    "A39 (1)",
+    "A63 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_defence",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(3)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A70 (2)",
+    "A2 (1)",
+    "A72 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "Military only. The codebook asks for military, defence or national security; an express exclusion of one of them was read as present."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_research",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "A3 (2)",
+    "AnnIII (2)",
+    "A9 (1)",
+    "A65 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "Keyword search: no research wording in Articles 1 to 85 outside definitions, Annex III and the financial statement. A reader could code partly on the ground that duties start at placing on the market; that is the structure of the whole proposal, not a rule for research."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "exempt_open_source",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "risk_tiers",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Articles 5, 6, 52",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A9 (11)",
+    "A14 (11)",
+    "A43 (11)",
+    "A16 (9)",
+    "A27 (9)",
+    "A29 (8)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 5(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A1 (1)",
+    "A5 (1)",
+    "A65 (1)",
+    "A68 (1)",
+    "A71 (1)",
+    "A72 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "high_risk_categories",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 6(1), (2); Annex III; Annex II",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A43 (15)",
+    "A14 (12)",
+    "A9 (11)",
+    "A7 (9)",
+    "A16 (9)",
+    "A27 (9)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "risk_management",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 9(1), (2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A9 (9)",
+    "A8 (1)",
+    "A17 (1)",
+    "AnnIII (1)",
+    "AnnIV (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "impact_assessment",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Article 29(6)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A29 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "absent",
+   "note": "Only Article 29(6). Partly by cross-reference to another act; a reader could code not found because the duty itself is in the GDPR."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "data_governance",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 10(1)–(5)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A10 (10)",
+    "A3 (3)",
+    "AnnIV (3)",
+    "A12 (2)",
+    "A13 (2)",
+    "A29 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "transparency_users",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 52(1), (2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A52 (2)",
+    "A36 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "content_labelling",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 52(3)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A52 (2)",
+    "A10 (1)",
+    "A17 (1)",
+    "AnnIII (1)",
+    "AnnIV (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "human_oversight",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 14(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A14 (2)",
+    "AnnIV (2)",
+    "A13 (1)",
+    "A29 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "accuracy_security",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 15(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A15 (9)",
+    "A13 (6)",
+    "AnnIV (5)",
+    "A42 (3)",
+    "A5 (1)",
+    "A10 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "documentation_logging",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 11(1); Article 12(1); Article 20(1); Article 29(5); Article 50",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "AnnVII (16)",
+    "A20 (6)",
+    "A29 (5)",
+    "A11 (4)",
+    "A18 (3)",
+    "A25 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "conformity_assessment",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 19(1); Article 43",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "AnnVII (15)",
+    "A43 (13)",
+    "A31 (9)",
+    "A46 (9)",
+    "A33 (7)",
+    "A3 (6)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "registration",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 51; Article 60",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A60 (8)",
+    "A26 (2)",
+    "A51 (2)",
+    "A16 (1)",
+    "A54 (1)",
+    "A59 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "post_market_monitoring",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 61(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A61 (17)",
+    "AnnIV (4)",
+    "A3 (3)",
+    "A12 (3)",
+    "A9 (2)",
+    "A17 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "incident_reporting",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 62(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A62 (4)",
+    "A3 (1)",
+    "A17 (1)",
+    "A29 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "local_representative",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 25(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A25 (3)",
+    "AnnVII (3)",
+    "A3 (2)",
+    "A13 (1)",
+    "A21 (1)",
+    "A51 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "The duty is conditional (no importer identified)."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "gpai_obligations",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed",
+   "note": "Keyword search: no hit for general-purpose, foundation or generative."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "systemic_risk_threshold",
+   "coder_value": "not_applicable",
+   "second_reading_value": "not_applicable",
+   "agree": true,
+   "final_value": "not_applicable",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "AnnIX (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "right_explanation",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed",
+   "note": "Keyword search: no hit in the articles."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "complaint_mechanism",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "AnnVII (4)",
+    "AnnIII (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Keyword search: complaint wording only in Annex III (asylum applications) and Annex VII (notified bodies)."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "redress",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "A5 (3)",
+    "AnnIX (2)",
+    "A2 (1)",
+    "A7 (1)",
+    "A45 (1)",
+    "A72 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "enforcement_authority",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 59(1), (2); Article 63(1), (6)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A59 (12)",
+    "A65 (11)",
+    "A47 (6)",
+    "A63 (6)",
+    "A70 (6)",
+    "A53 (5)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "penalties",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 71(3)–(5); Article 72",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A71 (5)",
+    "A3 (3)",
+    "A72 (2)",
+    "A54 (1)",
+    "A84 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "sandboxes",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 53(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A53 (11)",
+    "A54 (11)",
+    "A55 (1)",
+    "A58 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "Sandboxes are provided for but not required of Member States."
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "entry_into_force",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 85(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A73 (2)",
+    "A85 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2021-proposal",
+   "provision": "application_dates",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 85(2), (3); Article 83",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A85 (6)",
+    "A83 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "ai_definition",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 3(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A3 (38)",
+    "A74 (1)",
+    "A92 (1)",
+    "AnnVII (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "territorial_scope",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A2 (12)",
+    "A3 (4)",
+    "A1 (2)",
+    "A54 (2)",
+    "A60 (2)",
+    "AnnVIII (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_defence",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(3)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A2 (7)",
+    "A78 (2)",
+    "A100 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_research",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(6), (8)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A60 (27)",
+    "A3 (7)",
+    "A61 (6)",
+    "A76 (6)",
+    "AnnIX (6)",
+    "A58 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "exempt_open_source",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 2(12); Article 53(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A2 (1)",
+    "A25 (1)",
+    "A53 (1)",
+    "A54 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "risk_tiers",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Articles 5, 6, 50, 51",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A26 (21)",
+    "A25 (17)",
+    "A9 (14)",
+    "A14 (14)",
+    "A43 (11)",
+    "A52 (11)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 5(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A5 (4)",
+    "A79 (3)",
+    "A81 (2)",
+    "A112 (2)",
+    "A1 (1)",
+    "A10 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 5(1) of the OJ text read in full: eight points (a) to (h); points (ba), (bb) and paragraphs 1a, 1b are not in this text."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "high_risk_categories",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 6(1), (2); Annex III; Annex I",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A26 (22)",
+    "A25 (17)",
+    "A60 (17)",
+    "A6 (15)",
+    "A14 (15)",
+    "A9 (14)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 6 of the OJ text has paragraphs 1 to 8; no paragraphs 1a to 1c."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "risk_management",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 9(1), (2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A9 (10)",
+    "A5 (1)",
+    "A8 (1)",
+    "A17 (1)",
+    "A73 (1)",
+    "AnnIII (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "impact_assessment",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 27(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A27 (6)",
+    "AnnVIII (2)",
+    "A5 (1)",
+    "A26 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "data_governance",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 10(1)–(5)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A10 (10)",
+    "A3 (3)",
+    "AnnIV (3)",
+    "A12 (2)",
+    "A13 (2)",
+    "A26 (2)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 10(5) is in the OJ text (moved to Article 4a in 2026)."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "transparency_users",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 50(1), (3), (5)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A50 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "content_labelling",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 50(2), (4)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A50 (7)",
+    "A3 (1)",
+    "A5 (1)",
+    "A10 (1)",
+    "A17 (1)",
+    "A48 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 111 of the OJ text has three paragraphs; no paragraph 4."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "human_oversight",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 14(1); Article 26(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A14 (2)",
+    "A26 (2)",
+    "AnnIV (2)",
+    "A13 (1)",
+    "A27 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "accuracy_security",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 15(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A15 (11)",
+    "A13 (6)",
+    "AnnIV (5)",
+    "A58 (4)",
+    "A42 (3)",
+    "A10 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "documentation_logging",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 11(1); Article 12(1); Article 18(1); Article 19(1); Article 26(6)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "AnnVII (17)",
+    "A11 (6)",
+    "A19 (6)",
+    "A22 (4)",
+    "A26 (3)",
+    "A45 (3)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 11(1), second subparagraph, of the OJ text speaks of SMEs, including start-ups; small mid-caps are not named."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "conformity_assessment",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 43",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A36 (21)",
+    "AnnVII (15)",
+    "A43 (11)",
+    "A30 (10)",
+    "A29 (9)",
+    "A31 (9)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "registration",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 49(1)–(3); Article 71",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A71 (13)",
+    "A49 (11)",
+    "A5 (5)",
+    "AnnVIII (5)",
+    "A60 (4)",
+    "A16 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "post_market_monitoring",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 72(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A72 (19)",
+    "A3 (5)",
+    "AnnIV (4)",
+    "A12 (3)",
+    "A9 (2)",
+    "A17 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "incident_reporting",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 73(1)–(4); Article 55(1)(c)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A73 (14)",
+    "A3 (1)",
+    "A17 (1)",
+    "A26 (1)",
+    "A55 (1)",
+    "A60 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "local_representative",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 22(1); Article 54(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A22 (7)",
+    "A54 (7)",
+    "A3 (3)",
+    "AnnVII (3)",
+    "A23 (2)",
+    "A49 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "gpai_obligations",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 53(1); Article 55(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A52 (14)",
+    "A3 (12)",
+    "A53 (9)",
+    "A54 (7)",
+    "A92 (7)",
+    "A55 (6)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "systemic_risk_threshold",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 51(1), (2); Annex XIII",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A52 (11)",
+    "A55 (8)",
+    "A3 (3)",
+    "A51 (3)",
+    "A56 (3)",
+    "A92 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "right_explanation",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 86(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A86 (3)",
+    "A41 (1)",
+    "A60 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "complaint_mechanism",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 85",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A85 (4)",
+    "AnnVII (4)",
+    "A89 (3)",
+    "A27 (1)",
+    "AnnIII (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "redress",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Article 110; Article 85",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A99 (4)",
+    "A5 (3)",
+    "A74 (3)",
+    "A26 (2)",
+    "A85 (2)",
+    "A100 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "enforcement_authority",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 70(1); Article 75(1); Article 101",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A57 (33)",
+    "A70 (17)",
+    "A74 (17)",
+    "A79 (15)",
+    "A56 (14)",
+    "A75 (10)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 75(1) of the OJ text read: powers of the AI Office where model and system come from the same provider; no exclusive competence."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "penalties",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 99(3)–(6); Article 101(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A99 (6)",
+    "A3 (3)",
+    "A100 (2)",
+    "A5 (1)",
+    "A59 (1)",
+    "A101 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 99 of the OJ text has paragraphs 1 to 11 and no paragraph 6a; amounts in paragraph 3 unchanged."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "sandboxes",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 57(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A57 (36)",
+    "A58 (18)",
+    "A59 (14)",
+    "A3 (4)",
+    "A62 (3)",
+    "A66 (3)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 57(1) of the OJ text: 2 August 2026."
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "entry_into_force",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 113, first paragraph",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A97 (2)",
+    "A113 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "eu-ai-act@2024-oj",
+   "provision": "application_dates",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Article 113; Article 111",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "A113 (4)",
+    "A111 (2)",
+    "A56 (1)",
+    "A57 (1)",
+    "A70 (1)",
+    "A73 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Article 113 (a) to (c) and Article 111(1) to (3) of the OJ text read; six dates."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "ai_definition",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22602(b); see also (e), (f)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22602 (12)",
+    "22604 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "territorial_scope",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "22602 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Keyword search: “in the state” occurs only in the definition of critical infrastructure."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_defence",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(j)(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_research",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(b), (c)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "SEC. 2 (4)",
+    "22603 (3)",
+    "11547.6 (3)",
+    "11547.6.1 (3)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "absent",
+   "note": "Coded as California SB 53 and Illinois SB 315 were (duties that do not attach during training or evaluation: partly)."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "exempt_open_source",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "11547.6 (3)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "risk_tiers",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(c)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "§ 22603(c): same point as New York § 1421(2)."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "high_risk_categories",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "risk_management",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(a)(3), (a)(6), (d)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (13)",
+    "22606 (3)",
+    "22607 (2)",
+    "SEC. 8 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "impact_assessment",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "data_governance",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "transparency_users",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "content_labelling",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "human_oversight",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(a)(2)(A)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)",
+    "22602 (1)",
+    "22604 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "A full-shutdown capability is one form of human intervention. Partly; a reader could code not found (a safety control, no oversight duty) or present. No earlier law in the matrix has this provision."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "accuracy_security",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(a)(1); § 22603(b)(3)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (5)",
+    "22602 (1)",
+    "11547.6 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "documentation_logging",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(a)(5), (a)(7), (b)(2), (e)(5); § 22604(a)(5); § 22607(e)(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)",
+    "22604 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "conformity_assessment",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(b)(1); § 22603(e)(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (26)",
+    "11547.6 (3)",
+    "22606 (2)",
+    "22604 (1)",
+    "SEC. 8 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "The pre-use assessment (§ 22603(b)(1)) has the element “before”; the yearly audit alone would be partly."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "registration",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(h)(1), (f)(1); § 22603(a)(7)(A)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (4)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "Statement of compliance filed with the Attorney General within 30 days of first use and yearly. Partly as a filing without a register; not found under the reading used for California SB 53. One rule should cover this and New York § 1421(1)(c)."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "post_market_monitoring",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22603(f)(1)(A), (2)(A); § 22603(d)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "Partly because the yearly statement must assess the harms the model in use may cause (§ 22603(f)(2)(A)). Illinois SB 315 and California SB 53 were coded not found for yearly reviews and audits of a framework. Needs a rule on yearly reviews."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "incident_reporting",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(g)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (3)",
+    "22602 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "local_representative",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "gpai_obligations",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(a); see § 22602(e), (i)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22603 (63)",
+    "22602 (43)",
+    "22607 (9)",
+    "11547.6 (6)",
+    "22604 (3)",
+    "SEC. 8 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "systemic_risk_threshold",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22602(e)(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22602 (12)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "right_explanation",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "complaint_mechanism",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22607(e)(1)(A); § 22607(a)(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22607 (6)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "redress",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Bus. & Prof. Code § 22607(b); § 22608",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22606 (3)",
+    "22608 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "enforcement_authority",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22606(a); Gov. Code § 11547.6(b)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "penalties",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22606(a)(1), (a)(3)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "22606 (4)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "Highest sum of money stated is $10,000,000 (aggregate, cluster operators and auditors). Developers’ penalties are a share of compute cost and can be higher; the basis says so."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "sandboxes",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "entry_into_force",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "22602 (1)",
+    "11547.6.1 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "note": "No clause in the bill; coded as California SB 1119 was."
+  },
+  {
+   "text_version": "us-ca-sb1047@2024-enrolled",
+   "provision": "application_dates",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Bus. & Prof. Code § 22603(e)(1); § 22606(a)(1); § 22602(e)(1); Gov. Code § 11547.6(c)(1), (d)(1); § 11547.6.1(f)(1), (i)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "11547.6 (3)",
+    "22602 (2)",
+    "11547.6.1 (2)",
+    "22603 (1)",
+    "22606 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "ai_definition",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1420(2), (3); see also (6)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (8)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "territorial_scope",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1424",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1424 (2)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_defence",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed",
+   "note": "Keyword search: no hit for military, defence, national security or federal government."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_research",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1420(9); § 1420(5)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (4)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "exempt_open_source",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "risk_tiers",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "prohibited_practices",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "absent",
+   "note": "§ 1421(2) forbids deployment where it would create an unreasonable risk of critical harm. Present if a ban defined by a risk standard is a ban on a practice; not found if it is a condition for lawful deployment (codebook: “not conditions for lawful use”). The same point decides California SB 1047 § 22603(c). The note in the current 2026 cell already describes the 2025 rule as a ban. Needs a rule."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "high_risk_categories",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "risk_management",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(1), (3); § 1420(12)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1421 (8)",
+    "§ 1420 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "impact_assessment",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "data_governance",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "transparency_users",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "content_labelling",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "human_oversight",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "§ 1420 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "accuracy_security",
+   "coder_value": "partial",
+   "second_reading_value": "present",
+   "agree": false,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(1)(e); § 1420(12)(b)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (1)",
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "changed",
+   "note": "First coded partly, by analogy with the 2026 text (cybersecurity only described in a framework). On the second reading § 1421(1)(e) is a direct duty to implement safeguards against critical harm before deployment: a safety requirement on the model, which the definition counts. Changed to present; quotation moved to § 1421(1)(e). Lead to confirm."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "documentation_logging",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(1)(b), (c), (d)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1421 (2)",
+    "§ 1420 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "conformity_assessment",
+   "coder_value": "partial",
+   "second_reading_value": "partial",
+   "agree": true,
+   "final_value": "partial",
+   "coder_article": "Gen. Bus. Law § 1420(12)(c); § 1421(1)(d)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (1)",
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "absent",
+   "note": "No express duty to test before deployment; the testing procedure is part of the protocol that must be implemented, and its results must be recorded before deployment."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "registration",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "held_for_lead",
+   "defensible_alternative": "partial",
+   "note": "A copy of the redacted protocol goes to two authorities before deployment (§ 1421(1)(c)). Coded not found, following California SB 53 in release 1 (documents sent to an authority were not counted). California SB 1047 is coded partly for a per-model statement filed on first use. One rule should cover both."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "post_market_monitoring",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [
+    "§ 1421 (1)"
+   ],
+   "final_verdict": "confirmed",
+   "defensible_alternative": "partial",
+   "note": "Yearly review of the protocol only; coded as California SB 53 and Illinois SB 315 were."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "incident_reporting",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(4)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1421 (6)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "local_representative",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "gpai_obligations",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1421(1); see § 1420(6), (9)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (17)",
+    "§ 1421 (9)",
+    "§ 2 (1)",
+    "§ 1424 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "systemic_risk_threshold",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1420(6), (9)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (4)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "right_explanation",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "complaint_mechanism",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "redress",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": "Gen. Bus. Law § 1422(2)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1420 (1)",
+    "§ 1422 (1)",
+    "§ 1423 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "enforcement_authority",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1422(1)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1422 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "penalties",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Gen. Bus. Law § 1422(1)(a)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 1422 (1)"
+   ],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "sandboxes",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "entry_into_force",
+   "coder_value": "present",
+   "second_reading_value": "present",
+   "agree": true,
+   "final_value": "present",
+   "coder_article": "Sec. 3 of the Act (Laws of 2025, ch. 699)",
+   "quote_inside_cited_article": true,
+   "keyword_search_hits": [
+    "§ 3 (1)"
+   ],
+   "final_verdict": "needs_person",
+   "note": "Value and quotation stand. The date and the standing of the 2025 text do not: by the bill record (signed 19 December 2025) the ninetieth day is 19 March 2026, eight days before Chapter 96 was signed (27 March 2026). Release 2 says the 2025 article was repealed before it took effect. A person must settle this (see LEAD-NOTES)."
+  },
+  {
+   "text_version": "us-ny-raise@2025-ch699",
+   "provision": "application_dates",
+   "coder_value": "absent",
+   "second_reading_value": "absent",
+   "agree": true,
+   "final_value": "absent",
+   "coder_article": null,
+   "quote_inside_cited_article": null,
+   "keyword_search_hits": [],
+   "final_verdict": "confirmed"
+  }
+ ]
+}

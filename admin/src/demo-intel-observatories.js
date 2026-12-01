@@ -12,6 +12,10 @@ const OBS = {
 };
 const EVIDENCE = { documented_event: { label: 'Documented event', definition: 'Something that happened, documented by the record’s sources (sample definition).' }, potential_risk: { label: 'Potential risk', definition: 'A risk a source states or a test shows could occur (sample definition).' }, speculative_scenario: { label: 'Speculative scenario', definition: 'A possible future scenario; only a person assigns it (sample definition).' } };
 const decisions = {};
+const TRACKERS = { 'frontier-ai': [['models', 'Model tracker', 'ai-models', 'table'], ['compute', 'Compute & infrastructure', 'observatory-developments', 'table'], ['developers', 'Developer profiles', 'ai-models', 'profiles']],
+  'ai-research': [['papers', 'Paper tracker', 'research-publications', 'table'], ['institutions', 'Institution profiles', 'research-publications', 'profiles'], ['conferences', 'Conference calendar', 'observatory-developments', 'calendar']],
+  'ai-risk': [['register', 'Risk register', 'ai-risk-register', 'table'], ['incidents', 'Security incidents & attacks', 'ai-security-incidents', 'table'], ['assessments', 'Official risk assessments', 'ai-risk-assessments', 'table']],
+  'ai-socioeconomic': [['evidence', 'Evidence tracker', 'socioeconomic-evidence', 'table'], ['indicators', 'Official indicators', 'socioeconomic-indicators', 'table'], ['opinion', 'Public opinion', 'public-opinion-ai', 'table']] };
 const rows = (slug) => Array.from({ length: 6 }, (_, i) => {
   const key = `obs_records:SAMPLE-${slug}-${i + 1}`, d = decisions[key];
   const ev = slug === 'ai-risk' ? (d?.evidence ?? (i < 3 ? 'documented_event' : null)) : undefined;
@@ -30,7 +34,10 @@ export function intelObservatoriesDemo({ method, seg, q, body, me, can, ok, bad,
     draws: draws.map(([draw, dataset, label, pub, all]) => ({ draw, dataset, label, public: pub, all })), own: [{ dataset: 'research-publications', state: 'candidate', n: 2 }],
     sources: [{ source_id: 'sample-free-index', name: 'Sample free bibliographic index (sample)', role: 'discovery', collect: false, note: 'Research Publications collector (monthly)', access: 'public', enabled: true }, { source_id: 'sample-paid', name: 'Sample paid tracker (sample)', role: 'secondary', collect: false, note: 'not collected: paid access', access: 'not_collected_paid', enabled: false }],
     sources_defined: 2, ai_task: { task: `observatories.${seg[1].replace(/-/g, '_')}.summary`, enabled: false, mode: 'B' }, evidence_kinds: seg[1] === 'ai-risk' ? EVIDENCE : null,
-    can: { decide_risk: seg[1] === 'ai-risk' && me.role !== 'analyst' }, rules: ['Sample rules (demo).'] });
+    can: { decide_risk: seg[1] === 'ai-risk' && me.role !== 'analyst' }, rules: ['Sample rules (demo).'],
+    // the observatory's own trackers (owner decision of 1 Dec 2026): sample states only
+    stage: TRACKERS[seg[1]] ? 'active' : 'in_build', planned: TRACKERS[seg[1]] ? [] : ['Sample planned tracker (demo)'], runs: [], attempts: [],
+    trackers: (TRACKERS[seg[1]] ?? []).map(([key, label, dataset, view]) => ({ key, label, dataset, view, scope: 'Sample scope in words (demo).', states: view === 'profiles' ? {} : { candidate: 3, in_review: 1, published: 0, rejected: 1 } })) });
   if (seg[2] === 'records') {
     let items = rows(seg[1]);
     if (q.topic) items = items.filter((r) => r.topics.includes(q.topic));

@@ -1,24 +1,28 @@
 ---
 /**
  * Global site header. One component for every public page.
- * - Five arms (owner decision of 30 Nov 2026; WP3.4): the menu shows Databases · Observatories · Analysis · Research ·
+ * - Four arms (owner decisions of 30 Nov and 1 Dec 2026): the menu shows Databases · Observatories · Research & Analysis ·
  *   News & Publications, then "aipolicy" (opens /services/) with a hover/focus dropdown: About, Advisory, Contact and,
  *   from Phase 6, Pricing (only when content/arms/five-arms.json pricing.listed). The logo leads home. The arm of the
  *   current page is derived from its address (armOf), so existing pages need no change. Labels: content/navigation.json.
  * - Desktop: logo · nav ·
  *   account icon. The Explore menu (M8.6) was removed with the owner's database placement of 24 Nov 2026: the databases
  *   are reached from their arms (AI Bias: /registry/, Intelligence Hub: /intelligence-hub/; content/arms/databases.json).
- * - ≤ 1120px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav); the five arms
- *   need more room than the old four items (was ≤ 860px).
+ * - ≤ 1240px: nav, account and CTA collapse into a disclosure menu (replaces the reference's wrapping nav); the five arms
+ *   need more room than the old four items (was ≤ 860px; ≤ 1120px until Search and Report AI bias joined the header).
+ * - Usability wave A (1 Dec 2026, docs/USABILITY-REVIEW-2026-12-01.md fixes 2, 4, 10): Search (icon) and "Report AI bias"
+ *   in the header on every page and in the phone menu; on a phone both also sit in the bar itself, so they are above the
+ *   fold. Arms that are in build carry the same "In build" word as the Home tiles (navigation.json `status`, DRAFT).
  */
 import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 import app from '../content/app.json';
 import { isApp } from '../lib/app-mode.js';
 import F from '../content/arms/five-arms.json';
+import { on, hiddenHref, pricingListed } from '../lib/features.js';   // Everything visible is Live (content/features.json)
 
 interface Props {
-  /** id of the active main-nav item (home | services | alignment | about | contact) */
+  /** id of the active main-nav item (home | services | about | contact) */
   active?: string;
   /** Home uses a larger, borderless header */
   variant?: 'default' | 'home';
@@ -26,20 +30,26 @@ interface Props {
   hideCta?: boolean;
 }
 const { active: activeProp, variant = 'default', hideCta = false } = Astro.props;
-// Which arm a page belongs to (the menu item it marks), from its address. Analysis tools of the Hub sit under Analysis;
-// the Hub's databases and every other database page under Databases (content/arms/analysis.json lists the tools).
-const ANALYSIS = ['/analysis/', '/intelligence-hub/compare/', '/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
-  '/intelligence-hub/implementation/', '/intelligence-hub/calendar/', '/intelligence-hub/countries/'];
+// Which arm a page belongs to (the menu item it marks), from its address. Research & Analysis (owner, 1 Dec 2026: the
+// Analysis arm merged into Research) holds /research/ with its analysis tools, Ask aipolicy and the Hub's analysis pages
+// (content/arms/analysis.json `more`); the Hub's databases and every other database page sit under Databases.
+const ANALYSIS = ['/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
+  '/intelligence-hub/implementation/', '/intelligence-hub/countries/'];
 const armOf = (p: string) =>
   p.startsWith('/observatories/') ? 'observatories'
-  : ANALYSIS.some((r) => p.startsWith(r)) ? 'analysis'
+  : ANALYSIS.some((r) => p.startsWith(r)) ? 'research'
   : ['/publications/', '/news/', '/newsletter/', '/newsroom/', '/intelligence-hub/reports/'].some((r) => p.startsWith(r)) ? 'publications'
-  : ['/research/', '/research-assistant/', '/experiments/'].some((r) => p.startsWith(r)) ? 'research'
+  : ['/research/', '/research-assistant/', '/experiments/', '/ask/'].some((r) => p.startsWith(r)) ? 'research'
   : ['/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/intelligence-hub/', '/enforcement/', '/impact-assessments/',
      '/standards-implementation/', '/governance-implementation/'].some((r) => p.startsWith(r)) ? 'databases'
   : ['/about/', '/advisory/', '/contact/', '/services/'].some((r) => p.startsWith(r)) ? 'services'
   : undefined;
-const shownMenu = (l: { when?: string }) => !l.when || (l.when === 'pricingListed' && F.pricing.listed === true);
+const shownMenu = (l: { when?: string; href: string }) => (!l.when || (l.when === 'pricingListed' && pricingListed(F.pricing.listed))) && !hiddenHref(l.href);
+// Only what operates is shown (owner, 1 Dec 2026): Report AI bias while the Bias Registry intake is open, Ask aipolicy
+// once AI and subscriptions are on, the account icon once sign-in e-mails can be sent (content/features.json).
+const showReport = on('biasReporting');
+const showAsk = on('ask');
+const showAccount = on('accounts');
 const isHome = variant === 'home';
 // App only: a back button on every page that is not the first page of a tab (the app shows no browser back button).
 // It goes one step back in the app's own history; opened directly (a shared link, a fresh start), it goes to the page
@@ -56,11 +66,11 @@ const upOf = (p: string) =>
   p === '/registry/' || p === '/intelligence-hub/' ? '/databases/'
   : p.startsWith('/observatories/') && p !== '/observatories/' ? '/observatories/'
   : p === '/publications/' ? '/app/news/'
-  : dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/registry/' : '/intelligence-hub/') : dbOf(p)!)
-  : p === '/research-assistant/' || p === '/app/experiments/' ? '/research/'
-  : p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/registry/' : '/registry/incident-map/')
+  : dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/databases/' : '/intelligence-hub/') : dbOf(p)!)
+  : p === '/research-assistant/' || p === '/app/experiments/' || p === '/ask/' ? '/research/'
+  : p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/databases/' : '/registry/incident-map/')
   : p === '/report-bias/status/' ? '/report-bias/'
-  : p.startsWith('/registry/') || p.startsWith('/report-bias/') ? '/registry/'
+  : p.startsWith('/registry/') || p.startsWith('/report-bias/') ? (on('biasReporting') ? '/registry/' : '/databases/')
   : p.startsWith('/intelligence-hub/algorithm-register/') ? (p === '/intelligence-hub/algorithm-register/' ? '/intelligence-hub/' : '/intelligence-hub/algorithm-register/')
   : p.startsWith('/intelligence-hub/') ? (p === '/intelligence-hub/law-and-standards/' ? '/intelligence-hub/' : '/intelligence-hub/law-and-standards/')
   : p.startsWith('/experiments/') ? '/app/experiments/'
@@ -91,16 +101,29 @@ const inactiveStyle = 'font-weight:500;';
             </div>
           </div>
         ) : (
-          <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle}${item.dot ? ' display:flex; align-items:center; gap:7px;' : ''}`}>{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
+          <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle}${item.dot || item.status ? ' display:flex; align-items:center; gap:7px;' : ''}`}>{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}{item.status && <span class="nav-status">{item.status}</span>}</a>
         )
       )}
     </nav>
 
     <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
-      <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+      <a href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} class="icon-btn hdr-search" aria-current={path === nav.search.href ? 'page' : undefined} style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
       </a>
-      {!hideCta && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
+      {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+      </a>}
+      {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
+      {/* Design pass (1 Dec 2026, DRAFT label): while Ask aipolicy is hidden the red button leads to the six audience doors on Home. */}
+      {!showAsk && !hideCta && !isApp && <a href={nav.start.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.start.label}</a>}
+      {showAsk && !hideCta && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
+    </div>
+
+    <div class="hdr-phone">
+      {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report hdr-report--phone">{nav.report.label}</a>}
+      <a href={nav.search.href} aria-label={nav.search.label} class="hdr-phone__search">
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
+      </a>
     </div>
 
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
@@ -113,7 +136,7 @@ const inactiveStyle = 'font-weight:500;';
       <ul>
         {nav.main.map((item) => (
           <li>
-            <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}</a>
+            <a href={item.href} aria-current={active === item.id ? 'page' : undefined} class="mobile-menu__link">{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}{item.status && <span class="mobile-menu__status">{item.status}</span>}</a>
             {item.id === 'services' && (
               <ul class="mobile-menu__sub">
                 {nav.servicesMenu.filter(shownMenu).map((l) => (
@@ -125,11 +148,17 @@ const inactiveStyle = 'font-weight:500;';
         ))}
       </ul>
       <div class="mobile-menu__actions">
-        <a href={nav.account.href} class="mobile-menu__account">
+        <a href={nav.search.href} class="mobile-menu__account">
+          <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
+          {nav.search.label}
+        </a>
+        {showAccount && <a href={nav.account.href} class="mobile-menu__account">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
           {nav.account.label}
-        </a>
-        {!hideCta && <a href={nav.cta.href} class="mobile-menu__cta">{nav.cta.label}</a>}
+        </a>}
+        {showReport && <a href={nav.report.href} class="mobile-menu__report">{nav.report.label}</a>}
+        {!showAsk && !hideCta && !isApp && <a href={nav.start.href} class="mobile-menu__cta">{nav.start.label}</a>}
+        {showAsk && !hideCta && <a href={nav.cta.href} class="mobile-menu__cta">{nav.cta.label}</a>}
       </div>
     </nav>
   </div>
@@ -183,13 +212,29 @@ const inactiveStyle = 'font-weight:500;';
   .mobile-menu__account { display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:#161A22; text-decoration:none; padding:10px 0; }
   .mobile-menu__cta { display:block; text-align:center; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 20px; border-radius:2px; }
   .mobile-menu__cta:hover { background:#8E2E24; }
+  /* Usability wave A: Report AI bias (outline in the brand red, beside the red Ask button), Search, In build marks. */
+  .hdr-report { white-space:nowrap; text-decoration:none; color:#B23B2E; border:1px solid #B23B2E; font-size:14px; font-weight:700; padding:10px 16px; border-radius:2px; transition:background 0.15s ease, color 0.15s ease; }
+  .hdr-report:hover { background:#B23B2E; color:#F6F3EC; }
+  .nav-status { font-size:10px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#8A5A12; border:1px dashed #B98A3E; border-radius:999px; padding:1px 6px; line-height:1.3; }
+  .site-nav .nav-status { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .site-nav .nav-status::before { content:" ("; } .site-nav .nav-status::after { content:")"; }
+  .mobile-menu__status { margin-left:10px; vertical-align:2px; font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#8A5A12; border:1px dashed #B98A3E; border-radius:999px; padding:2px 7px; }
+  .mobile-menu__report { display:block; text-align:center; text-decoration:none; color:#B23B2E; border:1px solid #B23B2E; font-size:15px; font-weight:700; padding:13px 20px; border-radius:2px; }
+  .hdr-phone { display:none; align-items:center; gap:10px; margin-left:auto; }
+  .hdr-report--phone { font-size:13px; padding:8px 11px; }
+  .hdr-phone__search { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; flex-shrink:0; }
+  .hdr-phone__search:hover { border-color:#B23B2E; color:#B23B2E; }
+  /* The app keeps its own header (back, logo, search, account); reporting is on its AI Bias tab. */
+  :global(.is-app) .hdr-report, :global(.is-app) .hdr-phone { display:none !important; }
 
-  @media (max-width:1120px) {
+  @media (max-width:1240px) {
     .site-nav, .site-header__actions { display:none !important; }
     .menu-toggle { display:flex; }
-    .site-header__bar { padding:14px 20px !important; }
+    .hdr-phone { display:flex; }
+    .site-header__bar { padding:14px 20px !important; gap:10px !important; }
   }
-  @media (min-width:1121px) {
+  @media (max-width:379px) { .hdr-phone__search { display:none; } }
+  @media (min-width:1241px) {
     .mobile-menu { display:none !important; }
   }
 </style>
@@ -246,6 +291,6 @@ const inactiveStyle = 'font-weight:500;';
     });
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     // Close if the viewport grows past the breakpoint while open.
-    matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    matchMedia('(min-width: 1241px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 </script>

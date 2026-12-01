@@ -1311,11 +1311,12 @@
     "doneTitle": "Report received. Thank you.",
     "doneBody": "Save your reference ID now. We cannot recover it: it is the only key to your report, and nothing that identifies you is stored with it.",
     "doneNext": [
-      "We check every report by hand. You can follow its progress and read any message from us on the Check your report page.",
+      "Every report is checked by hand. You can follow its progress and read any message from us on the Check your report page.",
       "You can delete your report at any time with the same ID."
     ],
     "statusLink": "Check your report",
-    "download": "Save as a text file"
+    "download": "Save as a text file",
+    "inBuild": ""
   },
   "stepIntros": {
     "2": "Answer what you can — \"Don't know\" is always a useful answer.",
@@ -1323,5 +1324,7 @@
     "4": "This tells us how serious the harm was and whether people can get decisions corrected.",
     "5": "The most valuable part. No technical knowledge needed — just tell the story.",
     "6": "All optional. These three questions are the only way we can see which groups are affected most by AI bias — they never appear in your public report."
-  }
+  },
+  "_usability_status": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 6): ui.inBuild is new; ui.helpNote and ui.doneNext[0] were reworded so that the form promises nothing that is not running yet (CLAUDE.md rule 1). Labels and codes are unchanged. Not approved yet.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

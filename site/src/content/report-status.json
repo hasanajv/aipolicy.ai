@@ -8,7 +8,7 @@
   "open": "Open my report",
   "opening": "Opening…",
   "notFound": "We could not find a report with this reference ID. Check it and try again — it starts with AIP.",
-  "notConnected": "Reports cannot be checked online yet. This page will work once the Registry is connected.",
+  "notConnected": "Reports cannot be checked online at the moment. Please try again later.",
   "privacy": "The ID stays on this page only: it is not saved in your browser. Close the page when you are done, especially on a shared device.",
   "submitted": "Sent on",
   "stages": ["Received", "In review", "Decision", "Closed"],
@@ -21,7 +21,7 @@
     "declined": { "label": "Not included", "text": "We could not include your report in the Registry, for the reason given in the messages below if there is one. You can still delete it." }
   },
   "messagesTitle": "Messages",
-  "noMessages": "No messages yet. If we need anything, our message will appear here — please check back.",
+  "noMessages": "No messages so far. If we need anything, our message appears here — please check back.",
   "fromUs": "aipolicy",
   "fromYou": "You",
   "replyLabel": "Write to us",
@@ -32,5 +32,6 @@
   "deleteTitle": "Delete your report",
   "deleteText": "You can delete your report and all messages at any time. This cannot be undone.",
   "deleteLink": "Go to deletion",
-  "close": "Close this report"
+  "close": "Close this report",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

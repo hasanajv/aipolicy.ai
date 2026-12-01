@@ -158,7 +158,11 @@ export function registryAdmin(deps: Deps) {
   app.get('/reports/public-preview', async (c) => {
     const s = await registryStats(db, cfg, { preview: true });
     const all = (await db.query<{ n: number; consented: number }>(`SELECT count(*)::int AS n, count(*) FILTER (WHERE consent_publish)::int AS consented FROM reports`)).rows[0]!;
-    return c.json({ ...s, reportsTotal: all.n, reportsConsented: all.consented });
+    // The effect of the rule "reviewed reports only" (migration 371), for reviewers: what counts now, and what would count
+    // once a reviewer has coded it (consented, not declined or merged, no coding saved yet).
+    const rule = (await db.query<{ counted: number; waiting: number }>(`SELECT (SELECT count(*)::int FROM registry_public_reports) AS counted,
+      (SELECT count(*)::int FROM reports r LEFT JOIN report_coding c ON c.report_id = r.id WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND c.coded_at IS NULL) AS waiting`)).rows[0]!;
+    return c.json({ ...s, reportsTotal: all.n, reportsConsented: all.consented, inPublicStatistics: rule.counted, receivedNotYetCoded: rule.waiting });
   });
 
   /** The fortnightly pulse: what is published now, and what the next one would say (threshold ignored for the preview). */
@@ -322,9 +326,12 @@ export function registryAdmin(deps: Deps) {
     if (!r) return c.json({ error: 'not_found' }, 404);
     const d = body.data, s = c.get('staff');
     const before = (await db.query<any>('SELECT verification FROM report_coding WHERE report_id = $1', [r.id])).rows[0]?.verification ?? 'unverified';
-    await db.query(`INSERT INTO report_coding (report_id, verification, ai_role, frameworks, tags, summary_enc, updated_by, updated_at)
-      VALUES ($1,$2,$3,$4,$5,$6,$7, now()) ON CONFLICT (report_id) DO UPDATE SET verification = EXCLUDED.verification, ai_role = EXCLUDED.ai_role,
-        frameworks = EXCLUDED.frameworks, tags = EXCLUDED.tags, summary_enc = EXCLUDED.summary_enc, updated_by = EXCLUDED.updated_by, updated_at = now()`,
+    // coded_at / coded_by: the first time a reviewer saved a coding (migration 371). Only this route sets them; the
+    // duplicate route below does not, so a report counts in the public statistics only after a reviewer coded it.
+    await db.query(`INSERT INTO report_coding (report_id, verification, ai_role, frameworks, tags, summary_enc, updated_by, updated_at, coded_at, coded_by)
+      VALUES ($1,$2,$3,$4,$5,$6,$7, now(), now(), $7) ON CONFLICT (report_id) DO UPDATE SET verification = EXCLUDED.verification, ai_role = EXCLUDED.ai_role,
+        frameworks = EXCLUDED.frameworks, tags = EXCLUDED.tags, summary_enc = EXCLUDED.summary_enc, updated_by = EXCLUDED.updated_by, updated_at = now(),
+        coded_at = coalesce(report_coding.coded_at, now()), coded_by = coalesce(report_coding.coded_by, EXCLUDED.coded_by)`,
       [r.id, d.verification, d.aiRole, [...new Set(d.frameworks)], [...new Set(d.tags)], encryptOpt(cfg.reportKeys, d.summary || undefined, `${r.ref}|summary`), s.name]);
     await db.query('INSERT INTO report_events (report_id, actor, action, rationale) VALUES ($1,$2,$3,$4)',
       [r.id, s.name, 'coded', before !== d.verification ? `verification: ${before} → ${d.verification}` : 'coding updated']);

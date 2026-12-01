@@ -1,0 +1,554 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "socioeconomic-evidence",
+  "title": "AI Socioeconomic Evidence",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../socioeconomic-evidence.md",
+  "description": "DRAFT — wording for the owner's approval. The evidence coding of empirical studies on AI and employment, productivity, wages, inequality, education, public services and welfare: method, outcomes, countries, sectors, sample and the finding as the abstract states it. The publications themselves are Research Publications records. Shown on the AI Socioeconomic Impact Observatory page; not a database of its own.",
+  "coverage": "DRAFT — Empirical studies found by the Research Publications collector and written method rules, and a curated list of key studies. Not a systematic review.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "study",
+  "id_pattern": "^SE-[0-9A-F]{8,12}$",
+  "api": "/v1/socioeconomic-evidence",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "sev_studies",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Socioeconomic Evidence, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (the publication's title)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Main country of the study",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "publication_id",
+        "title": "Research Publications record (RP-…)",
+        "type": "string",
+        "description": "Every study is a Research Publications record; its bibliographic details live there and are never repeated here.",
+        "constraints": {
+          "required": true,
+          "maxLength": 40
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "rct",
+            "quasi_experiment",
+            "survey",
+            "administrative_data",
+            "modelling"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "rct",
+              "label": "Randomised controlled trial",
+              "definition": "Participants are randomly assigned to use AI or not (including field and online experiments)."
+            },
+            {
+              "code": "quasi_experiment",
+              "label": "Quasi-experiment",
+              "definition": "A natural experiment or a design such as difference-in-differences, regression discontinuity, an event study or a staggered introduction."
+            },
+            {
+              "code": "survey",
+              "label": "Survey",
+              "definition": "Results of a survey (of workers, firms or the public), possibly linked to other data, without a causal design."
+            },
+            {
+              "code": "administrative_data",
+              "label": "Administrative data",
+              "definition": "Records kept by governments or firms (registers, payroll, platform data), without a causal design."
+            },
+            {
+              "code": "modelling",
+              "label": "Modelling",
+              "definition": "Estimates from a model or exposure measure (e.g. task-based or macroeconomic models), not observed outcomes."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "outcomes",
+        "title": "Outcomes measured",
+        "type": "array",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sev_studies",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true,
+          "item_values": [
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": "Jobs, hours, hiring, unemployment, demand for work."
+            },
+            {
+              "code": "productivity",
+              "label": "Productivity",
+              "definition": "Output, speed, quality or performance at work; firm performance; productivity growth."
+            },
+            {
+              "code": "wages",
+              "label": "Wages and earnings",
+              "definition": null
+            },
+            {
+              "code": "inequality",
+              "label": "Inequality",
+              "definition": "Differences between groups of workers, firms or countries."
+            },
+            {
+              "code": "education",
+              "label": "Education and skills",
+              "definition": "Learning outcomes, skills, students and teachers."
+            },
+            {
+              "code": "public_services",
+              "label": "Public services",
+              "definition": "Public administration and public service delivery."
+            },
+            {
+              "code": "welfare",
+              "label": "Welfare and social protection",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "study_countries",
+        "title": "Countries studied (ISO codes; XX = cross-country)",
+        "type": "array",
+        "description": "(schema note: ISO 3166-1 alpha-2, or 'XX' for a cross-country or global study)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sev_studies",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "sectors",
+        "title": "Sectors or settings (as stated)",
+        "type": "array",
+        "description": "(schema note: as the study names them)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "sev_studies",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "sample_stated",
+        "title": "Sample (as stated)",
+        "type": "string",
+        "description": "(schema note: as stated (e.g. \"5,179 customer-support agents\"))",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "finding",
+        "title": "Finding",
+        "type": "string",
+        "description": "Quoted from the abstract only where its licence allows reuse; otherwise a short neutral description of the outcome measured, never of its direction or size.",
+        "constraints": {
+          "required": true,
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "finding_basis",
+        "title": "Basis of the finding",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "abstract_quote",
+            "outcome_description"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "abstract_quote",
+              "label": "Quoted from the abstract",
+              "definition": "The abstract's own words; quoted because its licence allows reuse (CC BY, CC BY-SA, CC0, public domain)."
+            },
+            {
+              "code": "outcome_description",
+              "label": "Outcome measured (our description)",
+              "definition": "The abstract's licence does not allow reuse: a short neutral description of what the study measures, never of its result. Read the study through its link."
+            }
+          ],
+          "filter": true
+        }
+      },
+      {
+        "name": "finding_source_url",
+        "title": "Where the finding is read",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "first_public_on",
+        "title": "First public release (working paper or preprint)",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date the study first became public (a working paper, a preprint), not the journal date. YYYY, YYYY-MM or YYYY-MM-DD as the source gives it. (schema note: the FIRST public release (working paper, preprint))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "first_public_basis"
+        }
+      },
+      {
+        "name": "first_public_url",
+        "title": "Address of the first public release",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: where that first release is)",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "first_public_basis",
+        "title": "How the first-release date is known",
+        "type": "string",
+        "description": "(schema note: how the date is known (e.g. \"NBER Working Paper 31161, issue date April 2023\"))",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "sev_studies",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "research_record",
+      "label": "Research Publications record",
+      "definition": null
+    },
+    {
+      "code": "bibliographic_index",
+      "label": "Bibliographic index (OpenAlex)",
+      "definition": null
+    },
+    {
+      "code": "statistical_api",
+      "label": "Official statistical API",
+      "definition": null
+    },
+    {
+      "code": "official_table",
+      "label": "Official statistical table",
+      "definition": null
+    },
+    {
+      "code": "survey_report",
+      "label": "Survey report or topline",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "research_record"
+  ],
+  "event_types": [],
+  "status_field": "method",
+  "methodology_rules": [
+    {
+      "id": "reuse",
+      "text": "DRAFT — A study is coded once and points to its Research Publications record; the bibliographic details are never repeated."
+    },
+    {
+      "id": "empirical",
+      "text": "DRAFT — Only empirical studies whose abstract states a method by the written rules (RCT, quasi-experiment, survey, administrative data, modelling); reviews, commentaries and opinion pieces are left out."
+    },
+    {
+      "id": "finding",
+      "text": "DRAFT — A finding is quoted from the abstract only where its licence allows reuse; otherwise it is a neutral description of the outcome measured. Results are never combined, scored or ranked."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Not a systematic review: it holds what the written queries and rules found, and the evidence in the abstracts as stated."
+  ],
+  "inclusion": {
+    "keywords": [
+      "randomized",
+      "difference-in-differences",
+      "employment",
+      "productivity"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "evidence",
+        "label": "Evidence tracker",
+        "scope": "Every AI Socioeconomic Evidence item: curated key studies and Research Publications records that meet the written evidence rules (an empirical method stated in the abstract, a socioeconomic outcome, AI named).",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — An empirical study of AI's effects on employment, productivity, wages, inequality, education, public services or welfare, held as a Research Publications record.",
+          "DRAFT — Admitted by the written rules only when its title or abstract names AI, its abstract states an empirical method (RCT, quasi-experiment, administrative data, survey, modelling) and an outcome appears in the title or in a sentence that names AI.",
+          "DRAFT — Left out: reviews, commentaries and opinion pieces; studies of attitudes or perceptions (they belong to the public-opinion tracker); records without an abstract; self-deposited records without screening (Zenodo). At most 40 rule-coded candidates a month.",
+          "DRAFT — Measured on 1 Dec 2026: of 515 publications screened by the rules (the Research Publications records and a sample of 200 OpenAlex works), 3 were admitted, and all 3 met the criteria on a manual check."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "publication",
+      "kind": "blocking",
+      "text": [
+        "The study points to its Research Publications record"
+      ]
+    },
+    {
+      "id": "outcomes_known",
+      "kind": "blocking",
+      "text": [
+        "At least one outcome, from the codebook"
+      ]
+    },
+    {
+      "id": "countries_form",
+      "kind": "blocking",
+      "text": [
+        "Countries are ISO codes (XX for a cross-country study)"
+      ]
+    },
+    {
+      "id": "empirical",
+      "kind": "warning",
+      "text": [
+        "Only empirical studies: reject a review, a commentary, an opinion piece or a study whose method is not stated."
+      ]
+    },
+    {
+      "id": "finding_rule",
+      "kind": "warning",
+      "text": [
+        "A quoted finding only where the abstract's licence allows reuse; otherwise describe the outcome measured, never its direction or size."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "sev_countries_form",
+      "check": "CHECK ((array_to_string(study_countries, ','::text) ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::text))"
+    },
+    {
+      "name": "sev_finding_length",
+      "check": "CHECK (((finding IS NULL) OR ((length(btrim(finding)) >= 10) AND (length(btrim(finding)) <= 1500))))"
+    },
+    {
+      "name": "sev_outcomes_known",
+      "check": "CHECK ((outcomes <@ ARRAY['employment'::text, 'productivity'::text, 'wages'::text, 'inequality'::text, 'education'::text, 'public_services'::text, 'welfare'::text]))"
+    },
+    {
+      "name": "sev_studies_finding_basis_check",
+      "check": "CHECK ((finding_basis = ANY (ARRAY['abstract_quote'::text, 'outcome_description'::text])))"
+    },
+    {
+      "name": "sev_studies_first_public_on_check",
+      "check": "CHECK (((first_public_on IS NULL) OR (first_public_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "sev_studies_method_check",
+      "check": "CHECK ((method = ANY (ARRAY['rct'::text, 'quasi_experiment'::text, 'survey'::text, 'administrative_data'::text, 'modelling'::text])))"
+    }
+  ],
+  "derived_values_code": "normalise: () => ({})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "socioeconomic_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 730,
+    "trackers": [
+      {
+        "observatory": "ai-socioeconomic",
+        "tracker": "evidence",
+        "path": "monthly_collector",
+        "sources": [
+          "int-socio-key-studies",
+          "int-openalex-api"
+        ],
+        "load": {
+          "items": "0–10 candidates a month (rule-coded from the Research Publications collected that month; cap 40)",
+          "minutes": 45
+        },
+        "onBreak": "If OpenAlex or the Research Publications collection fails, no study is coded that month; the run and the source health in the admin show it, and the page states the last collection.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Evidence → Records), who checks the coding against the paper and adds key studies to socioeconomic/curated.ts."
+      }
+    ]
+  }
+}

@@ -52,8 +52,8 @@ const COUNTERS: Record<string, Counter> = {
     return { counts: { systems: r.systems, jurisdictions: r.jurisdictions, sources_listed: s.listed, sources_ingested: s.ingested }, version: snap?.id ?? null, data_as_of: iso(snap?.data_as_of) };
   },
   'bias-registry': async (db, o) => {
-    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM reports r LEFT JOIN report_coding c ON c.report_id = r.id
-      WHERE r.consent_publish AND r.status NOT IN ('rejected','merged') AND coalesce(c.verification, '') <> 'not_credible'`)).rows[0]!.n;
+    // reviewed reports only: the one definition is the view registry_public_reports (migration 371)
+    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM registry_public_reports`)).rows[0]!.n;
     const live = n >= o.registryPublicMin;
     return { counts: { reports_in_public_statistics: live ? n : null }, version: null, data_as_of: null,
       note: live ? undefined : `below_publication_threshold:${o.registryPublicMin}` };
@@ -146,11 +146,16 @@ export async function datasetName(db: Db, id: string): Promise<string> {
 }
 
 /** The public shape of one dataset. Internal columns (position, updated_by) are not part of it. */
-export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, extra: { next_update?: string | null } = {}) {
+/**
+ * `extra.status`: the target's row of aip_target_status (migration 361). The public "Updates" label is then derived from
+ * the schedule (auto_schedules), not from ds_datasets.update_frequency, and "last updated" and "stale" come with it.
+ */
+export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, extra: { next_update?: string | null; status?: { public_frequency: string; last_updated: string | null; stale: boolean } | null } = {}) {
   return {
     id: d.id, number: d.number, name: d.name, short_name: d.short_name, kind: d.kind, status: d.status, aggregate_only: d.aggregate_only,
     description: d.description, coverage: d.coverage,
-    update: { frequency: d.update_frequency, policy: d.update_policy, next_update: extra.next_update ?? null },
+    update: { frequency: extra.status ? extra.status.public_frequency : d.update_frequency, policy: d.update_policy, next_update: extra.next_update ?? null,
+      ...(extra.status ? { last_updated: extra.status.last_updated, stale: extra.status.stale } : {}) },
     version: facts.version, data_as_of: facts.data_as_of,
     records: facts.counts, record_unit: d.record_unit, counted_at: new Date().toISOString(),
     ...(facts.note?.startsWith('below_publication_threshold') ? { records_withheld: { reason: 'below_publication_threshold', threshold: o.registryPublicMin } } : {}),

@@ -2,7 +2,7 @@
 // Page frame for every AI Incident Map page (/registry/incident-map/…). A sibling of the Intelligence Hub's frame
 // (hub/HubShell.astro) and drawn with the same classes (hub.css, .hb-*), so the three databases read as one family:
 //   - the dashboard (`landing`) has the large header: breadcrumb, headline, one line, a large search field;
-//   - every other page has the compact header: breadcrumb "Bias Registry / AI Incident Map / <page>", a small h1,
+//   - every other page has the compact header: breadcrumb "Databases / AI Incident Map / <page>", a small h1,
 //     the lede on one line (the whole text opens with "More") and a compact search field in the menu row.
 // The search form is a plain GET form to the explorer: it works without JavaScript.
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -15,8 +15,9 @@ interface Props { title: string; lede?: string; section: string; pageTitle?: str
   /** SEO (WP-4/5), passed to BaseLayout: robots variant, JSON-LD nodes, sitemap group and last change from data. */
   robots?: string | null; jsonLd?: (Record<string, unknown> | null | undefined)[]; sitemapGroup?: string; lastmod?: string | null }
 const { title, lede, section, pageTitle, description, noindex = false, landing = false, robots, jsonLd, sitemapGroup, lastmod } = Astro.props;
-const ARM = '/registry';
-const IM = `${ARM}/incident-map`;
+// IA review change 1 (1 Dec 2026): the AI Bias grouping is retired; the breadcrumb starts at Databases (was /registry/).
+const ARM = '/databases';
+const IM = '/registry/incident-map';   // the database keeps its address
 const N = T.nav, S = T.search, C = T.common;
 const isCurrent = (id: string) => (id === '' ? landing : id === section);
 const crumb = landing ? null : [...N.primary, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);

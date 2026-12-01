@@ -36,7 +36,7 @@ export function correctionsDemo({ method, seg, q, body, me, can, ok, bad, log })
     const u = updates.find((x) => String(x.id) === seg[2]);
     if (!u) return bad(404, 'not_found');
     if (u.state !== 'new') return bad(409, 'wrong_state', { message: `The candidate is ${u.state}.` });
-    if (seg[3] === 'offer') { Object.assign(u, { state: 'offered', story_id: 'demo', decided_by: me.name }); log('added a dataset update to the AI Policy News stories (demo)'); return ok({ ok: true, story_id: 'demo' }); }
+    if (seg[3] === 'offer') { Object.assign(u, { state: 'offered', story_id: 'demo', decided_by: me.name }); log('added a dataset update to the aipolicy News stories (demo)'); return ok({ ok: true, story_id: 'demo' }); }
     if (seg[3] === 'dismiss') { if ((body?.reason ?? '').trim().length < 3) return bad(400, 'reason_required'); Object.assign(u, { state: 'dismissed', reason: body.reason, decided_by: me.name }); return ok({ ok: true }); }
     return bad(404, 'not_found');
   }

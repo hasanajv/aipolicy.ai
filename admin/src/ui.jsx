@@ -104,7 +104,7 @@ export const ROLE = {
   super_admin: { label: 'Super Administrator', short: 'Super admin', help: 'Everything an Administrator can do, plus the system owner’s tools: assigning roles, write-only secrets, restricted settings, other Super Administrators’ accounts, every staff session, anchoring the activity log.' },
   admin: { label: 'Administrator', help: 'Every area, the team (without assigning roles), the activity log, automation and the configuration centre (without secrets and restricted settings).' },
   analyst: { label: 'Research Analyst', help: 'Bias Registry cases and the Incident Map, Research Lab, research outputs and research data, the independence register, sources and datasets, general enquiries.' },
-  editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), AI Policy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
+  editor: { label: 'Editor', help: 'Law & Standards (Intelligence Hub), aipolicy News, aipolicy Monthly (editions; research outputs are in Research) and its subscribers, Audience, sources and datasets, general enquiries.' },
   researcher: { label: 'Researcher', help: 'Research Lab studies and their data, research outputs, and the independence register. No Bias Registry cases, no Advisory.' },
   advisor: { label: 'Advisor', help: 'Advisory engagements and client enquiries. Never sees Registry reports or unpublished research (the firewall).' },
   finance_admin: { label: 'Finance Administrator', help: 'The Cost Control Centre: AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches. System health, read-only.' },
@@ -129,13 +129,29 @@ export function ago(d) {
 export const initials = (n = '') => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
 
 // ---------------------------------------------------------------- components
-export function PageHeader({ title, sub, actions, back }) {
+/** The title block of an overview screen (design pass, part 4, 1 Dec 2026; the public site's ds TitleBlock, in the
+ *  panel's own styles): what the screen is (`tag`) and its facts as { k, v } cells. Presentation only. */
+export function SheetBlock({ tag, cells = [] }) {
+  const list = cells.filter(Boolean);
+  if (!list.length) return null;
+  return (
+    <dl class="dx-tb">
+      <div class="dx-tb__head"><span><span class="dx-tb__ai">ai</span>policy</span>{tag && <small>{tag}</small>}</div>
+      {list.map((c) => <div><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
+    </dl>
+  );
+}
+/** A group of counts as one figure frame (design pass, part 4): a mono label, an optional note, the counts inside. */
+export function FigFrame({ label, note, children }) {
+  return <section class="dx-fig" aria-label={label}><p class="dx-fig__k"><span>{label}</span>{note && <small>{note}</small>}</p>{children}</section>;
+}
+export function PageHeader({ title, sub, actions, back, eyebrow, block }) {
   if (typeof back === 'string') back = { href: back, label: 'Back' };   // a plain address still gives a working link
   return (
     <div>
       {back && <a class="crumb" href={back.href}><Icon name="back" size={16} />{back.label}</a>}
-      <div class="ph">
-        <div><h1>{title}</h1>{sub && <p>{sub}</p>}</div>
+      <div class={`ph${block ? ' ph--block' : ''}`}>
+        <div>{eyebrow && <p class="dx-key">{eyebrow}</p>}<h1>{title}</h1>{sub && <p>{sub}</p>}{block}</div>
         {actions && <div class="ph__actions">{actions}</div>}
       </div>
     </div>

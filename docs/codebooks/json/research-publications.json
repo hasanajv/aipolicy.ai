@@ -1,0 +1,1016 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "research-publications",
+  "title": "Research Publications",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../research-publications.md",
+  "description": "DRAFT — wording for the owner's approval. Research publications on AI with their bibliographic metadata as published (title, authors, venue, date, DOI or arXiv identifier, abstract where its licence allows) and a topic classification by written rules or by a person.",
+  "coverage": "DRAFT — Publications found through free bibliographic sources (OpenAlex, arXiv) by written topic queries. Not a complete bibliography.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "publication",
+  "id_pattern": "^RP-[0-9A-F]{8,12}$",
+  "api": "/v1/research-publications",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "rp_publications",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this dataset (topic classification, structure and codebook) is available under CC BY 4.0. Bibliographic metadata from arXiv and OpenAlex is CC0; abstracts and full texts keep their authors' licences."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (as published)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Note (our words, optional)",
+        "type": "string",
+        "description": "Optional. The abstract is the published one, below.",
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country (of the first affiliation, where stated)",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "authors",
+        "title": "Authors (in the published order)",
+        "type": "array",
+        "description": "(schema note: in the published order, as given)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "rp_publications",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "affiliations",
+        "title": "Affiliations (as given)",
+        "type": "array",
+        "description": "(schema note: institutions as the publication or its index gives them)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "rp_publications",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "institution_entity_ids",
+        "title": "Institutions (entities)",
+        "type": "array",
+        "description": "(schema note: canonical entities (ent_entities) of those institutions, where matched by an identifier)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "rp_publications",
+          "column_type": "text[]",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "venue",
+        "title": "Venue",
+        "type": "string",
+        "description": "(schema note: journal, conference, repository or publisher as given)",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "publication_type",
+        "title": "Type of publication",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "preprint",
+            "journal_article",
+            "conference_paper",
+            "report",
+            "working_paper",
+            "book_chapter",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprint",
+              "definition": "Posted to a preprint repository (e.g. arXiv). Not peer-reviewed as such."
+            },
+            {
+              "code": "journal_article",
+              "label": "Journal article",
+              "definition": "Published in a journal, as its index states."
+            },
+            {
+              "code": "conference_paper",
+              "label": "Conference paper",
+              "definition": "Published in conference proceedings, as its index states."
+            },
+            {
+              "code": "report",
+              "label": "Report",
+              "definition": "A report of an institute, a public body or an organisation."
+            },
+            {
+              "code": "working_paper",
+              "label": "Working paper",
+              "definition": null
+            },
+            {
+              "code": "book_chapter",
+              "label": "Book or chapter",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "published_on",
+        "title": "Published",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: YYYY, YYYY-MM or YYYY-MM-DD as the source gives it)",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "doi",
+        "title": "DOI",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "arxiv_id",
+        "title": "arXiv identifier",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 60
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "openalex_id",
+        "title": "OpenAlex identifier",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 30
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "landing_url",
+        "title": "Address of the publication",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "abstract",
+        "title": "Abstract (as published)",
+        "type": "string",
+        "description": "(schema note: as published, never rewritten; only where its licence allows reuse)",
+        "constraints": {
+          "maxLength": 12000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "abstract_source_url",
+        "title": "Source of the abstract",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "abstract_licence",
+        "title": "Licence of the abstract",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_categories",
+        "title": "Subject categories (the source's own)",
+        "type": "array",
+        "description": "(schema note: the source's own subject categories (arXiv categories, OpenAlex topics), verbatim)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "rp_publications",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "topics",
+        "title": "Topics (observatories)",
+        "type": "array",
+        "description": "Topic codes of the observatories' taxonomy (docs/OBSERVATORIES.md §3). (schema note: the observatories' topic codes (docs/OBSERVATORIES.md §3))",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "rp_publications",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false,
+          "item_values": [
+            {
+              "code": "frontier_models",
+              "label": "Frontier AI models (frontier-ai)",
+              "definition": "General-purpose models at or near the most capable published level, as their developers describe them."
+            },
+            {
+              "code": "model_releases",
+              "label": "Model releases (frontier-ai)",
+              "definition": "The announcement or release of a model by its developer."
+            },
+            {
+              "code": "capabilities",
+              "label": "Technical capabilities (frontier-ai)",
+              "definition": "What a model can do, as a source states it."
+            },
+            {
+              "code": "benchmarks",
+              "label": "Performance benchmarks (frontier-ai)",
+              "definition": "Benchmark results and benchmark design, reported as stated."
+            },
+            {
+              "code": "open_weight_models",
+              "label": "Open-source and open-weight developments (frontier-ai)",
+              "definition": "Models whose weights are published, and open-source AI."
+            },
+            {
+              "code": "multimodal",
+              "label": "Multimodal systems (frontier-ai)",
+              "definition": "Models working across text, images, audio or video."
+            },
+            {
+              "code": "ai_infrastructure",
+              "label": "AI infrastructure (frontier-ai)",
+              "definition": "Data centres, chips and the infrastructure that trains and serves models."
+            },
+            {
+              "code": "compute",
+              "label": "Compute developments (frontier-ai)",
+              "definition": "The compute used to train and run models."
+            },
+            {
+              "code": "technical_advances",
+              "label": "Significant technical advances (frontier-ai)",
+              "definition": "New architectures and methods a source presents as a technical advance."
+            },
+            {
+              "code": "alignment",
+              "label": "AI alignment research (ai-safety)",
+              "definition": "Research on making AI systems pursue intended goals and values."
+            },
+            {
+              "code": "safety_research",
+              "label": "AI safety research (ai-safety)",
+              "definition": "Research on preventing harm from AI systems."
+            },
+            {
+              "code": "interpretability",
+              "label": "Interpretability (ai-safety)",
+              "definition": "Research on understanding the internal workings of models."
+            },
+            {
+              "code": "robustness",
+              "label": "Robustness (ai-safety)",
+              "definition": "Behaviour under distribution shift, adversarial inputs and attacks."
+            },
+            {
+              "code": "evaluation_methods",
+              "label": "Evaluation methodologies (ai-safety)",
+              "definition": "How AI systems are tested, evaluated and red-teamed."
+            },
+            {
+              "code": "control_oversight",
+              "label": "Control and oversight (ai-safety)",
+              "definition": "Keeping AI systems under control and their use under oversight."
+            },
+            {
+              "code": "human_supervision",
+              "label": "Human supervision (ai-safety)",
+              "definition": "A person supervising, reviewing or able to override an AI system."
+            },
+            {
+              "code": "agentic_risks",
+              "label": "Agentic AI risks (ai-safety)",
+              "definition": "Risks of AI agents that plan and act autonomously."
+            },
+            {
+              "code": "model_evaluations",
+              "label": "Model evaluations (ai-safety)",
+              "definition": "Published evaluations of named AI models or systems."
+            },
+            {
+              "code": "evaluations_and_audits",
+              "label": "Evaluations and audits of AI systems (ai-safety)",
+              "definition": "Published evaluations, audits and peer reviews of AI and algorithmic systems of any kind."
+            },
+            {
+              "code": "safety_frameworks",
+              "label": "Safety frameworks (ai-safety)",
+              "definition": "Frameworks, policies and standards for developing and deploying AI safely."
+            },
+            {
+              "code": "responsible_ai",
+              "label": "Responsible AI research (ai-safety)",
+              "definition": "Research on fairness, accountability and transparency of AI."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks (ai-risk)",
+              "definition": "Risks to systems as a whole (financial, social, political) from AI."
+            },
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks (ai-risk)",
+              "definition": "AI used in or against cybersecurity; attacks on AI systems."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks (ai-risk)",
+              "definition": "AI that could help create biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous system risks (ai-risk)",
+              "definition": "Risks of autonomous vehicles, weapons and agents acting without a person."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation (ai-risk)",
+              "definition": "AI-generated or AI-spread false content, deepfakes and manipulation."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination (ai-risk)",
+              "definition": "Unequal treatment of people or groups by AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power (ai-risk)",
+              "definition": "Concentration of AI capability, compute or markets in few hands."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks (ai-risk)",
+              "definition": "AI in or against energy, water, transport, health or financial infrastructure."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "AI incidents and failures (ai-risk)",
+              "definition": "Documented cases in which an AI system failed or caused harm."
+            },
+            {
+              "code": "us_china_competition",
+              "label": "US–China AI competition (ai-geopolitics)",
+              "definition": "Competition between the United States and China in AI, as the records state it."
+            },
+            {
+              "code": "european_strategy",
+              "label": "European AI strategy (ai-geopolitics)",
+              "definition": "The AI strategy and policy of the European Union and its member states."
+            },
+            {
+              "code": "other_major_economies",
+              "label": "AI in other major economies (ai-geopolitics)",
+              "definition": "National AI strategies and policy of other G20 economies."
+            },
+            {
+              "code": "ai_diplomacy",
+              "label": "International AI diplomacy (ai-geopolitics)",
+              "definition": "Summits, declarations and negotiations between states on AI."
+            },
+            {
+              "code": "export_controls",
+              "label": "AI export controls (ai-geopolitics)",
+              "definition": "Controls on exports of AI chips, models and technology."
+            },
+            {
+              "code": "semiconductors_compute_policy",
+              "label": "Semiconductor and compute policy (ai-geopolitics)",
+              "definition": "Public policy on chips, semiconductors and compute."
+            },
+            {
+              "code": "industrial_policy",
+              "label": "AI industrial policy (ai-geopolitics)",
+              "definition": "Public measures to build national AI industries."
+            },
+            {
+              "code": "strategic_investment",
+              "label": "Strategic AI investments (ai-geopolitics)",
+              "definition": "Public or strategic investment programmes in AI."
+            },
+            {
+              "code": "international_cooperation",
+              "label": "International cooperation (ai-geopolitics)",
+              "definition": "Treaties, partnerships and cooperation between states on AI."
+            },
+            {
+              "code": "national_strategies",
+              "label": "National AI strategies (ai-geopolitics)",
+              "definition": "National AI strategies and action plans."
+            },
+            {
+              "code": "employment",
+              "label": "AI and employment (ai-socioeconomic)",
+              "definition": "Effects of AI on jobs and employment."
+            },
+            {
+              "code": "productivity",
+              "label": "Productivity (ai-socioeconomic)",
+              "definition": "Effects of AI on productivity."
+            },
+            {
+              "code": "inequality",
+              "label": "Inequality (ai-socioeconomic)",
+              "definition": "Effects of AI on income, wealth and other inequalities."
+            },
+            {
+              "code": "education",
+              "label": "Education (ai-socioeconomic)",
+              "definition": "AI in education and the effects of AI on learning."
+            },
+            {
+              "code": "welfare_state",
+              "label": "Welfare states (ai-socioeconomic)",
+              "definition": "AI in welfare systems and benefits administration."
+            },
+            {
+              "code": "public_administration",
+              "label": "Public administration (ai-socioeconomic)",
+              "definition": "AI used by public authorities to administer."
+            },
+            {
+              "code": "labour_markets",
+              "label": "Labour markets (ai-socioeconomic)",
+              "definition": "AI in hiring, work management and labour markets."
+            },
+            {
+              "code": "economic_growth",
+              "label": "Economic growth (ai-socioeconomic)",
+              "definition": "Effects of AI on economic growth."
+            },
+            {
+              "code": "public_services",
+              "label": "Public services (ai-socioeconomic)",
+              "definition": "AI in health, transport and other public services."
+            },
+            {
+              "code": "social_protection",
+              "label": "Social protection (ai-socioeconomic)",
+              "definition": "AI in social protection, pensions and assistance."
+            },
+            {
+              "code": "political_societal",
+              "label": "Political and societal consequences (ai-socioeconomic)",
+              "definition": "Political and societal effects of AI (elections, democracy, trust)."
+            },
+            {
+              "code": "academic_publications",
+              "label": "Academic publications (ai-research)",
+              "definition": "Peer-reviewed journal articles and conference papers."
+            },
+            {
+              "code": "working_papers",
+              "label": "Working papers and preprints (ai-research)",
+              "definition": "Working papers and preprints (not peer-reviewed)."
+            },
+            {
+              "code": "research_reports",
+              "label": "Research reports (ai-research)",
+              "definition": "Reports of research institutes and public bodies."
+            },
+            {
+              "code": "scientific_conferences",
+              "label": "Scientific conferences (ai-research)",
+              "definition": "Papers presented at scientific conferences."
+            },
+            {
+              "code": "institutional_research",
+              "label": "Institutional research (ai-research)",
+              "definition": "Research published by an institution under its own name."
+            },
+            {
+              "code": "research_methods",
+              "label": "New research methodologies (ai-research)",
+              "definition": "Publications that present a new method or dataset for AI research."
+            },
+            {
+              "code": "research_debates",
+              "label": "Major research debates (ai-research)",
+              "definition": "Publications that are positions, critiques or surveys of a debate."
+            },
+            {
+              "code": "emerging_topics",
+              "label": "Emerging academic topics (ai-research)",
+              "definition": "Topics a person marks as emerging; never assigned by a rule."
+            },
+            {
+              "code": "ai_governance_regulation",
+              "label": "AI governance and regulation (ai-research)",
+              "definition": "Research on how AI is governed: law, regulation, public policy, standards and accountability of AI."
+            },
+            {
+              "code": "privacy_copyright",
+              "label": "Privacy, data protection and copyright (ai-research)",
+              "definition": "Research on personal data, privacy and intellectual property in AI."
+            }
+          ]
+        }
+      },
+      {
+        "name": "topics_basis",
+        "title": "Topics assigned by",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "source_category",
+            "keyword_rule",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "source_category",
+              "label": "The source's own category",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Written keyword rule (no AI)",
+              "definition": null
+            },
+            {
+              "code": "person",
+              "label": "A person",
+              "definition": null
+            }
+          ],
+          "filter": true
+        }
+      },
+      {
+        "name": "open_access",
+        "title": "Open access",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "yes",
+            "no",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "yes",
+              "label": "Open access (as its index states)",
+              "definition": null
+            },
+            {
+              "code": "no",
+              "label": "Not open access",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "language",
+        "title": "Language",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 20
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which query or rule created a candidate)",
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "rp_publications",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "repository_record",
+      "label": "Repository record (e.g. the arXiv abstract page)",
+      "definition": null
+    },
+    {
+      "code": "publisher_record",
+      "label": "Publisher's record (DOI landing page)",
+      "definition": null
+    },
+    {
+      "code": "bibliographic_index",
+      "label": "Bibliographic index (e.g. OpenAlex)",
+      "definition": null
+    },
+    {
+      "code": "institution_page",
+      "label": "Page of the publishing institution",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "repository_record",
+    "publisher_record",
+    "institution_page"
+  ],
+  "event_types": [],
+  "status_field": "publication_type",
+  "methodology_rules": [
+    {
+      "id": "as_published",
+      "text": "DRAFT — Bibliographic metadata is kept as published: title, authors in the published order, affiliations, venue, date and identifiers (DOI, arXiv, OpenAlex). Nothing is completed from memory or by AI."
+    },
+    {
+      "id": "abstract",
+      "text": "DRAFT — The abstract is the published abstract, unchanged, and is shown only where its licence allows reuse."
+    },
+    {
+      "id": "topics",
+      "text": "DRAFT — Topics are assigned by the source's own category, by written keyword rules or by a person; each record says which."
+    },
+    {
+      "id": "inclusion",
+      "text": "DRAFT — Inclusion rule (AI-policy relevance v2, relevance.ts): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person."
+    },
+    {
+      "id": "not_quality",
+      "text": "DRAFT — Inclusion follows written topic queries and the relevance rule. It is not a judgement of a publication's quality or importance, and a preprint is not peer-reviewed."
+    },
+    {
+      "id": "review",
+      "text": "DRAFT — Every record is checked by a person before it is published."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Not a complete bibliography: it holds publications found through the registered free sources by written topic queries.",
+    "DRAFT — The keyword rules are written in English; papers in other languages are not admitted by rule."
+  ],
+  "inclusion": {
+    "keywords": [
+      "artificial intelligence",
+      "machine learning",
+      "language model",
+      "AI"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-research",
+        "tracker": "papers",
+        "label": "Research Publications (database)",
+        "scope": "Every Research Publications record (found through OpenAlex and the arXiv listings by written topic queries and keyword rules).",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
+          "DRAFT — Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+        ]
+      },
+      {
+        "observatory": "ai-safety",
+        "tracker": "research",
+        "label": "Safety research",
+        "scope": "Research Publications items with at least one safety topic (alignment, safety research, interpretability, robustness, evaluation methods, model evaluations, evaluations and audits, control and oversight, human supervision, agentic risks) by the written keyword rules of the topic taxonomy, AND a safety term in their own title (the written relevance rule shown in Sources & method).",
+        "scope_sql": "t.topics && ARRAY['alignment','safety_research','interpretability','robustness','evaluation_methods','model_evaluations','evaluations_and_audits','control_oversight','human_supervision','agentic_risks']::text[] AND o.title ~* '\\m(AI safety|safety|alignment|aligned|misalign\\w*|interpretab\\w*|mechanistic|red[- ]?team\\w*|jailbreak\\w*|adversarial|oversight|deceptive|sabotage|reward hacking|dangerous capabilit\\w*|guardrails?|harmful|unfaithful|activation patching|backdoor\\w*|corrigib\\w*|evals?|robustness)\\M'",
+        "criteria": [
+          "DRAFT — A paper is in this view when the taxonomy's written keyword rules give it at least one of the safety topics; \"responsible AI\" alone is not enough.",
+          "DRAFT — Relevance threshold: its own title also names a safety term (AI safety, alignment, misalignment, interpretability, mechanistic, red-teaming, jailbreak, adversarial, oversight, deceptive, sabotage, reward hacking, dangerous capabilities, guardrails, harmful, unfaithful, activation patching, backdoors, corrigibility, evals, robustness)."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "identified",
+      "kind": "blocking",
+      "text": [
+        "The publication has a DOI, an arXiv or OpenAlex identifier, or its address"
+      ]
+    },
+    {
+      "id": "topics_known",
+      "kind": "blocking",
+      "text": [
+        "Unknown topic codes: …",
+        "Topics use the observatories' taxonomy"
+      ]
+    },
+    {
+      "id": "authors_as_published",
+      "kind": "note",
+      "text": [
+        "Authors are listed in the published order, as the source gives them"
+      ]
+    },
+    {
+      "id": "preprint",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the note: \"Preprint: not peer-reviewed as such.\""
+      ]
+    },
+    {
+      "id": "abstract_licence",
+      "kind": "blocking",
+      "text": [
+        "The abstract has no licence recorded"
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "rp_abstract_with_source",
+      "check": "CHECK (((abstract IS NULL) OR ((abstract_source_url IS NOT NULL) AND (abstract_licence IS NOT NULL))))"
+    },
+    {
+      "name": "rp_publications_arxiv_id_check",
+      "check": "CHECK (((arxiv_id IS NULL) OR (arxiv_id ~ '^(\\d{4}\\.\\d{4,5}|[a-z-]+(\\.[A-Z]{2})?/\\d{7})(v\\d+)?$'::text)))"
+    },
+    {
+      "name": "rp_publications_doi_check",
+      "check": "CHECK (((doi IS NULL) OR (doi ~ '^10\\.\\d{4,9}/\\S+$'::text)))"
+    },
+    {
+      "name": "rp_publications_open_access_check",
+      "check": "CHECK ((open_access = ANY (ARRAY['yes'::text, 'no'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "rp_publications_openalex_id_check",
+      "check": "CHECK (((openalex_id IS NULL) OR (openalex_id ~ '^W\\d{4,12}$'::text)))"
+    },
+    {
+      "name": "rp_publications_publication_type_check",
+      "check": "CHECK ((publication_type = ANY (ARRAY['preprint'::text, 'journal_article'::text, 'conference_paper'::text, 'report'::text, 'working_paper'::text, 'book_chapter'::text, 'other'::text])))"
+    },
+    {
+      "name": "rp_publications_topics_basis_check",
+      "check": "CHECK ((topics_basis = ANY (ARRAY['source_category'::text, 'keyword_rule'::text, 'person'::text])))"
+    },
+    {
+      "name": "rp_topics_with_basis",
+      "check": "CHECK (((cardinality(topics) = 0) OR (topics_basis IS NOT NULL)))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  return r.published_on ? { date_key: r.published_on } : {};\n}",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "research_publications_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 3650,
+    "trackers": [
+      {
+        "observatory": "ai-research",
+        "tracker": "papers",
+        "path": "monthly_collector",
+        "sources": [
+          "int-openalex-api",
+          "int-arxiv-rss"
+        ],
+        "load": {
+          "items": "about 60–120 candidates a month after the relevance rule",
+          "minutes": 90
+        },
+        "onBreak": "OpenAlex answers \"too many requests\" with a wait and one retry; the queries already answered are kept. A failed source shows in the admin's source health; the page states the date of the last collection.",
+        "maintainer": "AI Research reviewer — admin: Observatories › AI Research Intelligence › Trackers (review list)"
+      },
+      {
+        "observatory": "ai-safety",
+        "tracker": "research",
+        "path": "monthly_collector",
+        "sources": [
+          "int-openalex-api",
+          "int-arxiv-rss"
+        ],
+        "load": {
+          "items": "reviewed in Research Publications (no separate review)",
+          "minutes": 0
+        },
+        "onBreak": "As for Research Publications: the admin's source health shows a failed collection; the page states when the sources were last checked.",
+        "maintainer": "The Research Publications reviewers (admin: AI Research observatory → Approvals)."
+      }
+    ]
+  }
+}

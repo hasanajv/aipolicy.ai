@@ -113,6 +113,11 @@ A new database is empty: no Intelligence Hub entries and no studies.
 
 - [ ] **5.1 You:** Netlify → **Add new site → Import from GitHub** → choose **hasanajv/aipolicy.ai** → **Deploy**.
   - The build settings are read from the project automatically. Do not change them.
+  - **One setting you must add, or the build stops (deploy safety, 1 Dec 2026):** Netlify → Site configuration →
+    **Environment variables → Add a variable**: key `PUBLIC_FEATURE_PROFILE`, value **`prelaunch`** for any deployment
+    before the launch day, **`launch`** on the launch day (when AI, payments, e-mail sending and the Bias Registry are
+    switched on the same day: `docs/ACTIVATION-CHECKLIST.md`, "Launch day"). Same value for all deploy contexts. With
+    `prelaunch` the website shows only what operates today; nothing can show the launch features by accident.
   - One build takes about 5 minutes. It makes the website **and** the app's live update together.
 - [ ] **5.2 You:** Netlify → **Domain management → Add domain** → `aipolicy.ai`.
   - Add the DNS records Netlify shows, for both aipolicy.ai and www.
@@ -229,7 +234,7 @@ Play account, no Mac with Xcode and no Android Studio are needed. The app is the
 "app mode" (`cd site && npm run build:app` → `site/app-dist/`, with its icons and web app manifest), offered from the
 page `/get-app/`.
 
-- [ ] **10.1 Engineer:** finish the install flow on `/get-app/` and the admin page aipolicy App → App versions (in work on 26 November 2026; until a version is made current the page shows "The first version of the aipolicy app is being prepared").
+- [ ] **10.1 Engineer:** finish the install flow on `/get-app/` and the admin page aipolicy App → App versions (in work on 26 November 2026; until a version is made current the page shows "No version of the aipolicy app is available at the moment…" and no install steps).
 - [ ] **10.2 Together:** open `/get-app/` on your own phone and on a computer, install the app, and check: the five tabs, news, a full study, a bias report up to the reference ID and the Intelligence Hub. **First real test.**
 
 ---

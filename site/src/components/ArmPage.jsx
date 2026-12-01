@@ -23,7 +23,8 @@ export default class ArmPage extends Component {
       openDetail: () => this.setState({ activeStepIdx: i }),
     }));
     const activeStep = this.state.activeStepIdx !== null ? stepList[this.state.activeStepIdx] : null;
-    const workstreams = (p.workstreams || []).map((ws, i) => ({
+    // Everything visible is Live (owner, 1 Dec 2026): a workstream is shown only when it is Live (or carries no tag).
+    const workstreams = (p.workstreams || []).filter((ws) => !ws.tag || ws.tag === 'Live').map((ws, i) => ({
       ...ws,
       // Each workstream states its tag explicitly in content (the reference defaulted the first to "Live").
       tag: ws.tag,
@@ -34,7 +35,7 @@ export default class ArmPage extends Component {
     }));
     return {
       ctaHrefResolved, ctaLabelResolved,
-      num: p.num, kicker: p.kicker, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
+      num: p.num, kicker: p.kicker, badge: p.badge, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
       capabilities, whoTagline: p.whoTagline, whoFor: p.whoFor || [],
       steps,
       workstreams, otherArms: (p.otherArms || []).map(function(oa){ return Object.assign({}, oa, { nameRest: (oa.name || '').replace(/^aipolicy/i, '') }); }),
@@ -73,6 +74,8 @@ export default class ArmPage extends Component {
 
   render() {
     const v = this.renderVals();
+    // `bodyOnly` (opt-in, Research & Analysis, 1 Dec 2026): only the programme's body (capabilities, who it is for,
+    // steps, workstreams) — the page has its own arm header and the arms are in the menu. Other pages are unchanged.
     // `compact` (opt-in, used by the Research arm): a shorter hero so the block that follows is on the first screen.
     // Layout only — see .arm-c-* in styles/arm-visuals.css. Other arm pages do not pass it and are unchanged.
     // `compact="slim"` (the Bias Registry arm): slimmer still — a small plate and the figures as one line — so the
@@ -83,6 +86,7 @@ export default class ArmPage extends Component {
 
     return (
 <Fragment>
+{!p0.bodyOnly && (<Fragment>
 <section class={cls('arm-c-back')} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
   <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
@@ -91,7 +95,7 @@ export default class ArmPage extends Component {
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
-      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}</div>{" "}
+      <div style="font-size:12.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}{v.badge && <span class="arm-badge" style="margin-left:10px; vertical-align:1px;">{v.badge}</span>}</div>{" "}
     </div>{" "}
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.7vw,42px); line-height:1.05; margin:0 0 20px;"><span style="color:#B23B2E;">ai</span>policy{v.armNameRest}</h1>{" "}
     <p style="font-size:15px; line-height:1.6; color:#4A4F5C; max-width:600px; margin:0 0 32px; text-wrap:pretty;">{v.intro}</p>{" "}
@@ -161,6 +165,7 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
+</Fragment>)}
 {this.props.children}
 
 <section id="capabilities" style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
@@ -232,7 +237,7 @@ export default class ArmPage extends Component {
   </div>
 </Fragment>)}
 
-<section style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
+{(v.workstreams ?? []).length > 0 && <section style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Workstreams</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">Organised by purpose.</h2>{" "}
   <p style="font-size:15.5px; color:#4A4F5C; margin:0 0 36px; max-width:640px;">Outputs, reports and engagements are published here as they're released.</p>{" "}
@@ -248,8 +253,9 @@ export default class ArmPage extends Component {
       </div>{" "}
     </Fragment>))}{" "}
   </div>
-</section>
+</section>}
 
+{!p0.bodyOnly && (
 <section style="max-width:1440px; margin:0 auto; padding:56px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">Explore the other arms</div>{" "}
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:16px;">{" "}
@@ -262,6 +268,7 @@ export default class ArmPage extends Component {
     </Fragment>))}{" "}
   </div>
 </section>
+)}
 </Fragment>
     );
   }

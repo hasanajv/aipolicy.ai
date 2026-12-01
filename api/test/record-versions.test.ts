@@ -7,6 +7,10 @@
 import { describe, it, expect } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { syncVersions, recordVersion, PUB_STATES } from '../src/modules/publishing/versions.js';
+import { OBSERVATORY_DEFS } from '../src/modules/datasets/index.js';
+/** One count per record type: the four legacy tables, then every scaffold dataset of the Target Registry (derived, so a
+ *  newly registered dataset does not break the expectations; no test record is created for them here: 0). */
+const counts = (legacy: Record<string, number>) => ({ intel_records: 0, intel_institutions: 0, im_cases: 0, algo_systems: 0, ...legacy, ...Object.fromEntries(OBSERVATORY_DEFS.map((d) => [d.recordType, 0])) });
 import { updateRecord, setRecordState } from '../src/intel/records.js';
 import { publishCase, moveCase, setFields, addHistory } from '../src/incidents/store.js';
 
@@ -64,8 +68,8 @@ describe('record versions', () => {
     const before = JSON.stringify((await ctx.db.query(`SELECT * FROM intel_records ORDER BY id`)).rows) + JSON.stringify((await ctx.db.query(`SELECT * FROM intel_record_versions`)).rows);
     const r = await syncVersions(ctx.db, 'test');
     expect(r.reconciliation.filter((x) => !x.ok)).toEqual([]);
-    expect(r.stats.backfilled).toEqual({ intel_records: 1, intel_institutions: 1, im_cases: 2, algo_systems: 1, enf_actions: 0, ia_assessments: 0, evo_evaluations: 0, std_adoptions: 0, acc_mechanisms: 0, aim_models: 0, rp_publications: 0 });   // + observatories (M3.0, M3.5), the observatories' record datasets (aipolicy 2.0)
-    expect(r.stats.unattributed).toEqual({ intel_records: 0, intel_institutions: 0, im_cases: 0, algo_systems: 0, enf_actions: 0, ia_assessments: 0, evo_evaluations: 0, std_adoptions: 0, acc_mechanisms: 0, aim_models: 0, rp_publications: 0 });
+    expect(r.stats.backfilled).toEqual(counts({ intel_records: 1, intel_institutions: 1, im_cases: 2, algo_systems: 1 }));   // + observatories (M3.0, M3.5), the observatories' record datasets (aipolicy 2.0)
+    expect(r.stats.unattributed).toEqual(counts({}));
     expect(JSON.stringify((await ctx.db.query(`SELECT * FROM intel_records ORDER BY id`)).rows) + JSON.stringify((await ctx.db.query(`SELECT * FROM intel_record_versions`)).rows)).toBe(before);
     const v1 = (await versions(ctx, 'intel_records', law))[0];
     expect(v1).toMatchObject({ version: 1, changes: {}, pub_state: 'published', native_state: 'published', changed_by: 'backfill (M1.11)', origin: 'backfill' });
@@ -78,7 +82,7 @@ describe('record versions', () => {
     expect(snap).not.toHaveProperty('updated_at');
     expect(snap.sources).toEqual([{ url: 'https://court.example.org/r', title: null, publisher: null, type: 'court_ruling', date: null, language: null, supports: 'Ruling.', quote: null }]);
     const again = await syncVersions(ctx.db, 'test');
-    expect(again.stats.backfilled).toEqual({ intel_records: 0, intel_institutions: 0, im_cases: 0, algo_systems: 0, enf_actions: 0, ia_assessments: 0, evo_evaluations: 0, std_adoptions: 0, acc_mechanisms: 0, aim_models: 0, rp_publications: 0 });
+    expect(again.stats.backfilled).toEqual(counts({}));
     expect(Number((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM rec_versions`)).rows[0].n)).toBe(5);
     // Calling the hook without a change writes nothing.
     expect(await recordVersion(ctx.db, 'intel_records', law, { by: 'x', origin: 'test' })).toBe(0);

@@ -1,0 +1,751 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "safety-commitments",
+  "title": "Safety Commitments",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../safety-commitments.md",
+  "description": "DRAFT — wording for the owner's approval. Public safety commitments of AI developers, split into individual promises, each with the instrument's own words and the public evidence of delivery as its source states it. Shown on the AI Safety & Alignment observatory page; not a database of its own.",
+  "coverage": "DRAFT — Promises of the instruments in the curated list (summit frontier AI safety commitments, government voluntary commitments, the EU General-Purpose AI Code of Practice). Not every promise of every developer.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "commitment",
+  "id_pattern": "^SC-[0-9A-F]{8,12}$",
+  "api": "/v1/safety-commitments",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "osc_commitments",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Safety Commitments, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (our neutral words)",
+        "type": "string",
+        "description": "e.g. \"Anthropic — Frontier AI Safety Commitments (Seoul, 2024): publish a safety framework\". Never a verdict or a ranking.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary (our words, optional)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country of the developer",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the date the promise was made. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "developer_name",
+        "title": "Developer (as the instrument names it)",
+        "type": "string",
+        "description": "(schema note: as the instrument names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "developer_entity_id",
+        "title": "Developer (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `developer`, entity types CO, ORG); the name as the source gives it is in `developer_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "developer",
+            "types": [
+              "CO",
+              "ORG"
+            ],
+            "nameField": "developer_name"
+          }
+        }
+      },
+      {
+        "name": "instrument",
+        "title": "Instrument",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "seoul_frontier_2024",
+            "us_voluntary_2023",
+            "eu_gpai_code_2025",
+            "developer_framework",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "seoul_frontier_2024",
+              "label": "Frontier AI Safety Commitments (Seoul, 2024)",
+              "definition": "The commitments agreed by organisations at the AI Seoul Summit, May 2024, as published by the UK government."
+            },
+            {
+              "code": "us_voluntary_2023",
+              "label": "US voluntary commitments (2023)",
+              "definition": "Voluntary commitments of AI companies announced by the White House in July and September 2023."
+            },
+            {
+              "code": "eu_gpai_code_2025",
+              "label": "EU General-Purpose AI Code of Practice (2025)",
+              "definition": "The code published by the European Commission in July 2025; signatories as listed on the Commission's page."
+            },
+            {
+              "code": "developer_framework",
+              "label": "The developer's own framework",
+              "definition": "A promise a developer makes in its own published safety framework or policy."
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "instrument_title",
+        "title": "Instrument (as titled)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "promise_quote",
+        "title": "The promise, in the instrument's words",
+        "type": "string",
+        "description": "(schema note: the promise in the instrument's own words)",
+        "constraints": {
+          "required": true,
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "promise_url",
+        "title": "Instrument (address)",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "named_quote",
+        "title": "Words naming the developer",
+        "type": "string",
+        "description": "(schema note: the words of the source that name the developer as a signatory)",
+        "constraints": {
+          "required": true,
+          "maxLength": 1200
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "made_on",
+        "title": "Date of the instrument",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date the instrument was published or the list updated — NOT a signature date unless the source states one.",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "made_on_basis"
+        }
+      },
+      {
+        "name": "made_on_basis",
+        "title": "What this date is",
+        "type": "string",
+        "description": "(schema note: what the date is (e.g. \"the date the Code was published\"; never a signature date unless stated))",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "signed_on",
+        "title": "Signature date (only when a source states it)",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: only when a source states the developer's own signature date)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "signed_on_note",
+        "title": "Signature date note",
+        "type": "string",
+        "description": "(schema note: e.g. \"Signature date: not stated by the Commission\")",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "due_on",
+        "title": "Due by (as the instrument sets it)",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "due_quote",
+        "title": "Words that set the due date",
+        "type": "string",
+        "description": "(schema note: the words that set the date (e.g. the summit's dates))",
+        "constraints": {
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "due_url",
+        "title": "Source of the due date",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "delivery_status",
+        "title": "Evidence of delivery",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "done",
+            "done_after_due",
+            "partial",
+            "no_public_evidence",
+            "not_yet_due",
+            "not_assessed"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "done",
+              "label": "Done",
+              "definition": "A public source shows the promised deliverable, on or before the stated date (or no date was set)."
+            },
+            {
+              "code": "done_after_due",
+              "label": "Done after the stated date",
+              "definition": "A public source shows the promised deliverable, dated after the date the instrument set."
+            },
+            {
+              "code": "partial",
+              "label": "Partial",
+              "definition": "A public source shows part of the promised deliverable (a person's decision, with the source's words)."
+            },
+            {
+              "code": "no_public_evidence",
+              "label": "No public evidence found",
+              "definition": "A person looked in the places named in Sources & method and found none. It does not mean nothing was done."
+            },
+            {
+              "code": "not_yet_due",
+              "label": "Not yet due",
+              "definition": "The date the instrument set has not been reached."
+            },
+            {
+              "code": "not_assessed",
+              "label": "Not yet assessed",
+              "definition": "Nobody has checked the delivery yet, or the promise has no dated public deliverable."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "delivery_url",
+        "title": "Evidence (address)",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "delivery_quote",
+        "title": "Evidence, in its source's words",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1200
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "delivery_on",
+        "title": "Date of the evidence",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "delivery_on_basis"
+        }
+      },
+      {
+        "name": "delivery_checked_on",
+        "title": "Delivery last checked",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "osc_commitments",
+          "column_type": "date",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "delivery_on_basis",
+        "title": "How the evidence's date is known",
+        "type": "string",
+        "description": "(schema note: how the evidence's date is known (stated in the document, the developer's page, document metadata, file name))",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "needs_person",
+        "title": "Needs a person (internal)",
+        "type": "string",
+        "description": "(schema note: internal: why a person must decide the status (e.g. a date known only from a file name))",
+        "constraints": {
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "delivery_basis",
+        "title": "How the status was set (internal)",
+        "type": "string",
+        "description": "(schema note: internal: the written rule or the person's note that set the status)",
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "osc_commitments",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_page",
+      "label": "Official page of the government or body",
+      "definition": null
+    },
+    {
+      "code": "developer_document",
+      "label": "The developer's own document or page",
+      "definition": null
+    },
+    {
+      "code": "official_record",
+      "label": "Official record",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_page",
+    "official_record",
+    "developer_document"
+  ],
+  "event_types": [],
+  "status_field": "delivery_status",
+  "methodology_rules": [
+    {
+      "id": "quoted",
+      "text": "DRAFT — Every promise is quoted from its instrument, with the words that name the developer. Our title is neutral and never passes a verdict."
+    },
+    {
+      "id": "delivery",
+      "text": "DRAFT — The evidence of delivery is what a public source shows, quoted. For the Seoul commitments a written rule proposes it from the developer's published safety frameworks (date of the first version against the summit date); a person decides."
+    },
+    {
+      "id": "rules",
+      "text": "DRAFT — Candidates come from the instruments' official pages by written rules (no AI); a person checks each one before it is published."
+    }
+  ],
+  "limitations": [
+    "DRAFT — \"No public evidence found\" means none was found where we looked; it does not mean nothing was done. Not an assessment of any developer."
+  ],
+  "inclusion": {
+    "keywords": [
+      "commitment",
+      "safety framework",
+      "code of practice"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-safety",
+        "tracker": "commitments",
+        "label": "Commitments vs delivery",
+        "scope": "Every Safety Commitments item: the promises of the curated instruments (Frontier AI Safety Commitments, Seoul 2024; US voluntary commitments, 2023; EU General-Purpose AI Code of Practice, 2025).",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — An instrument is included when it is a public safety commitment of AI developers with an official page that lists who committed.",
+          "DRAFT — One item per developer and instrument, for the promise with a public deliverable (Seoul: publish a safety framework by the summit in France; US 2023: security testing before release; EU Code: sign and adhere).",
+          "DRAFT — EU Code signatories are included only when they are also named by another instrument here or have a framework in the Safety frameworks tracker (relevance threshold: developers of frontier models by our written lists).",
+          "DRAFT — A candidate is created only when the promise's words and the developer's name are still on the official page."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "promise",
+      "kind": "blocking",
+      "text": [
+        "The promise has the instrument's address and words and the words naming the developer"
+      ]
+    },
+    {
+      "id": "dates",
+      "kind": "blocking",
+      "text": [
+        "Dates read YYYY, YYYY-MM or YYYY-MM-DD, as the source gives them"
+      ]
+    },
+    {
+      "id": "evidence",
+      "kind": "blocking",
+      "text": [
+        "A status of delivery has the evidence's address and words"
+      ]
+    },
+    {
+      "id": "due",
+      "kind": "blocking",
+      "text": [
+        "\"Done after the stated date\" needs the due date and its source"
+      ]
+    },
+    {
+      "id": "quote_checked",
+      "kind": "warning",
+      "text": [
+        "Open the instrument and the evidence and check that the quoted words are there, unchanged"
+      ]
+    },
+    {
+      "id": "needs_person",
+      "kind": "warning",
+      "text": [
+        "Needs a person: …"
+      ]
+    },
+    {
+      "id": "neutral",
+      "kind": "note",
+      "text": [
+        "Shown as what the sources state. \"No public evidence found\" only after a person looked in the places named in Sources & method."
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "osc_commitments_delivery_on_check",
+      "check": "CHECK (((delivery_on IS NULL) OR (delivery_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "osc_commitments_delivery_status_check",
+      "check": "CHECK ((delivery_status = ANY (ARRAY['done'::text, 'done_after_due'::text, 'partial'::text, 'no_public_evidence'::text, 'not_yet_due'::text, 'not_assessed'::text])))"
+    },
+    {
+      "name": "osc_commitments_due_on_check",
+      "check": "CHECK (((due_on IS NULL) OR (due_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "osc_commitments_instrument_check",
+      "check": "CHECK ((instrument = ANY (ARRAY['seoul_frontier_2024'::text, 'us_voluntary_2023'::text, 'eu_gpai_code_2025'::text, 'developer_framework'::text, 'other'::text])))"
+    },
+    {
+      "name": "osc_commitments_made_on_check",
+      "check": "CHECK (((made_on IS NULL) OR (made_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "osc_commitments_signed_on_check",
+      "check": "CHECK (((signed_on IS NULL) OR (signed_on ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    },
+    {
+      "name": "osc_quote_length",
+      "check": "CHECK (((promise_quote IS NULL) OR ((length(btrim(promise_quote)) >= 10) AND (length(btrim(promise_quote)) <= 2000))))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => (r.made_on ? { date_key: r.made_on } : {})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "safety_commitments_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": [
+      {
+        "observatory": "ai-safety",
+        "tracker": "commitments",
+        "path": "collector_and_manual",
+        "sources": [
+          "int-obs-safety-commitment-pages"
+        ],
+        "load": {
+          "items": "0–5 new items a month (a new signatory or instrument); statuses re-checked when a framework is added",
+          "minutes": 20
+        },
+        "onBreak": "A page that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin's source health; nothing is created from it. The page states when the sources were last checked.",
+        "maintainer": "An analyst of the observatories (admin: AI Safety observatory → Approvals; Safety Commitments → Records), who also adds new instruments to instruments.ts."
+      }
+    ]
+  }
+}

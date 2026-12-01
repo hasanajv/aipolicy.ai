@@ -1,129 +1,131 @@
 {
-  "header": {
-    "num": "04",
-    "kicker": "Independent bias audits",
-    "armName": "aipolicy Advisory",
-    "intro": "Independent, methodology-driven AI bias audits, risk assessments and remediation consulting for private companies, public institutions and multilateral organisations — spanning every major legal framework, not only the EU AI Act. Advisory draws only on what the Registry, Research and the Intelligence Hub publish.",
-    "whoTagline": "Independent. Defensible to regulators, courts and peer review.",
-    "accentColor": "#B23B2E",
-    "visual": "advisory"
+  "_status": "DRAFT — not approved (owner request of 1 Dec 2026: \"Advisory should basically say that we actually offer consulting or advisory services on this vein that aipolicy already covers\"). Every string is listed old → new in docs/WORDING-PACK-HOME-2.md. Rules kept: audit and assessment capabilities are \"in development\" (CLAUDE.md rule 1), aipolicy does not certify systems, the firewall statements are the approved wording of the Methodology page (rule 8), no clients are named and no prices are published. The former audit-only page (capabilities, five-step audit protocol, workstreams, figures) was replaced; its text is kept in the Changelog entry.",
+  "pageTitle": "aipolicy Advisory — Independent AI governance analysis and reports",
+  "description": "Consulting from aipolicy in the areas the platform covers: AI governance and regulatory analysis by jurisdiction, policy briefings and research reports from the aipolicy databases. Independent, with a public firewall.",
+  "kicker": "Advisory",
+  "title": "Independent advice, built on what aipolicy already covers.",
+  "lede": "aipolicy Advisory offers analysis, reports and briefings on request, in the fields the platform works on every day: AI law and regulation by jurisdiction, public-sector algorithms, AI bias and accountability. Every piece of work rests on sourced records and documented public sources, and states its method.",
+  "cta": {
+    "label": "Send an enquiry",
+    "href": "/contact/?topic=advisory"
   },
-  "capabilities": [
+  "status": "Enquiries are welcome: each one is checked for conflicts of interest before any work is agreed. aipolicy does not certify systems.",
+  "servicesTitle": "What Advisory offers",
+  "servicesNote": "Each service draws on the aipolicy databases and on public sources.",
+  "statusLabels": {
+    "available": "On request"
+  },
+  "services": [
     {
-      "n": "01",
-      "text": "Bias and fairness audits across hiring, credit, healthcare, justice and public services",
-      "detail": "Our auditors combine statistical disparate-impact testing with qualitative review of decision logic, sampling real cases across protected characteristics to establish whether outcomes differ in ways the underlying data cannot justify. Findings are delivered as a signed report suitable for internal governance, regulators or litigation."
+      "id": "regulatory",
+      "status": "available",
+      "name": "AI governance and regulatory analysis",
+      "text": "Which AI laws, regulations, standards and enforcement decisions apply in the jurisdictions you work in, and what they require, mapped from sourced records.",
+      "basis": "Global AI Law & Standards Database · AI Enforcement & Litigation Tracker"
     },
     {
-      "n": "02",
-      "text": "Regulatory conformity assessments — EU AI Act, Swiss nDSG, US and global frameworks",
-      "detail": "We map your system against the specific obligations of each applicable regime — risk classification and technical documentation under the EU AI Act, data-protection impact assessments under Swiss nDSG and GDPR, and sector rules in the US and beyond — and flag concrete gaps ahead of enforcement deadlines."
+      "id": "briefings",
+      "status": "available",
+      "name": "Policy and compliance briefings",
+      "text": "Written briefings on one law, standard or policy question, for a board, a team or a public body, with a source for every statement.",
+      "basis": "Intelligence Hub databases · Standards Implementation Tracker"
     },
     {
-      "n": "03",
-      "text": "Pre- and post-deployment monitoring for private and public institutions",
-      "detail": "Bias is rarely static: models drift as populations, inputs and business rules change. We establish a monitoring cadence with defined fairness thresholds and escalation triggers so that regressions are caught before they compound into large-scale harm."
+      "id": "reports",
+      "status": "available",
+      "name": "Research reports from the databases",
+      "text": "Bespoke reports drawn from the published records of the aipolicy databases: comparisons across jurisdictions, trends over time and sector overviews.",
+      "basis": "The ten aipolicy databases"
     },
     {
-      "n": "04",
-      "text": "Counterfactual fairness testing and proxy-variable detection",
-      "detail": "We systematically vary protected attributes (directly or through matched counterfactual profiles) to see whether outcomes change, and trace correlated variables — postcode, name, browsing pattern — that can silently reintroduce bias a model was designed to exclude."
+      "id": "training",
+      "status": "available",
+      "name": "Training and briefing sessions",
+      "text": "Sessions for teams, boards and public bodies on AI regulation, algorithmic bias and accountability, built on documented cases.",
+      "basis": "AI Incident Map · AI Accountability & Remedy Database"
     },
     {
-      "n": "05",
-      "text": "Expert-witness reports and DPIA support for courts and regulators",
-      "detail": "When a case turns on whether an algorithm behaved unlawfully, our reports are built to withstand cross-examination: documented methodology, reproducible statistics and plain-language conclusions suitable for judges, regulators and non-technical juries."
+      "id": "public-sector",
+      "status": "available",
+      "name": "Public-sector algorithm and impact-assessment review",
+      "text": "A review of how a public body declares its algorithms and documents its impact assessments, set against published registers and assessment frameworks.",
+      "basis": "Global Algorithm Register · AI Impact Assessment Registry",
+      "liveWhen": "advisoryReviews"
     },
     {
-      "n": "06",
-      "text": "Board education and vendor due-diligence for third-party AI systems",
-      "detail": "Executive teams are increasingly liable for AI decisions they did not build. We run board-level briefings on algorithmic risk and conduct due-diligence reviews of vendor AI systems before procurement, so liability is identified before a contract is signed."
+      "id": "bias-review",
+      "status": "available",
+      "name": "AI bias and accountability review",
+      "text": "A structured review of an AI system's documentation, decision process and routes to remedy, set against documented cases and accountability mechanisms. It ends with a report, never a certificate.",
+      "basis": "AI Incident Map · AI System Evaluation & Audit Database · AI Accountability & Remedy Database",
+      "liveWhen": "advisoryReviews"
     }
   ],
-  "whoFor": [
-    "Frontier AI labs deploying high-stakes models",
-    "Banks, insurers and healthcare providers",
-    "Public institutions and regulators",
-    "HR, legal, compliance and DEI leaders"
+  "basisLabel": "Draws on",
+  "whoTitle": "Who it is for",
+  "who": [
+    "Public bodies and regulators",
+    "Organisations that deploy AI systems",
+    "Law firms, compliance and policy teams",
+    "Civil society organisations and researchers"
   ],
+  "stepsTitle": "How an enquiry works",
   "steps": [
     {
       "n": "01",
-      "title": "Scope",
-      "desc": "Identify the model, decision boundary, protected attributes and legal regime.",
-      "detail": "We begin with a scoping workshop to pin down exactly which model or decision pipeline is in scope, which protected characteristics are relevant in the deployment country, and which legal regime — EU AI Act, US state law, or another — governs the engagement."
+      "title": "Enquiry",
+      "text": "You describe the question, the jurisdictions concerned and what you need."
     },
     {
       "n": "02",
-      "title": "Data audit",
-      "desc": "Trace lineage, sampling, labelling and proxy variables.",
-      "detail": "Auditors trace the full data lineage feeding the model: how training data was sampled, who labelled it and under what guidelines, and which input variables could act as statistical proxies for protected characteristics even if those characteristics are not explicitly used."
+      "title": "Independence check",
+      "text": "Before anything is agreed, the request is checked against the firewall register for conflicts of interest."
     },
     {
       "n": "03",
-      "title": "Measure",
-      "desc": "Run statistical and counterfactual fairness tests across groups.",
-      "detail": "We run a battery of statistical fairness tests (disparate impact, equalised odds, calibration) alongside counterfactual testing — varying protected attributes in matched profiles — to quantify whether and how much outcomes differ across groups. Because these fairness criteria can mathematically conflict with one another, we select and weight metrics against the specific legal standard and context at hand, rather than optimising for a single definition of fairness in isolation."
+      "title": "Scope",
+      "text": "The question, the sources, the deliverable and the timeline are agreed in writing."
     },
     {
       "n": "04",
-      "title": "Remediate",
-      "desc": "Recommend technical, process and governance changes with a delivery roadmap.",
-      "detail": "Findings are translated into a prioritised remediation roadmap covering model retraining, threshold adjustments, human-review triggers and governance changes, sequenced by risk and implementation effort so your team can act immediately."
+      "title": "Work",
+      "text": "The work uses published records and documented public sources, with the method stated."
     },
     {
       "n": "05",
       "title": "Report",
-      "desc": "Issue a signed report mapped to EU AI Act, ISO/IEC 42001 and NIST AI RMF.",
-      "detail": "The engagement concludes with a signed audit report explicitly mapped to the clauses of the EU AI Act, ISO/IEC 42001 and NIST AI RMF it was assessed against — a document designed to be presented directly to regulators, boards or courts."
+      "text": "You receive a report with its sources. No client can approve, delay or suppress a finding."
     }
   ],
-  "workstreams": [
+  "firewallTitle": "Independence and the firewall",
+  "firewallNote": "Advisory is paid work, so it is separated from aipolicy's public work by structure, as the Methodology page sets out:",
+  "firewall": [
     {
-      "title": "Audit engagements",
-      "tag": "In development",
-      "desc": "Public summaries of completed independent audits will be listed here as they are released.",
-      "detail": "Each summary will include the sector audited, the fairness metrics applied, and a high-level account of findings and remediation — enough for peers and regulators to gauge our methodology without exposing confidential client detail."
+      "label": "The firewall",
+      "text": "Findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of work that touches its clients."
     },
     {
-      "title": "Workshop programme",
-      "tag": "In development",
-      "desc": "Upcoming open-enrolment workshops, executive briefings and train-the-auditor bootcamps.",
-      "detail": "Sessions range from half-day executive briefings on algorithmic risk to multi-day, hands-on bootcamps for technical teams learning to run fairness tests on their own systems."
+      "label": "Recusal",
+      "text": "We decline advisory engagements from any organisation whose systems aipolicy is examining, for as long as that work is open."
+    },
+    {
+      "label": "No client veto",
+      "text": "No engagement gives a client the right to approve, delay or suppress a finding. Where a contract would require it, we do not sign."
+    },
+    {
+      "label": "No certification",
+      "text": "aipolicy does not certify systems. Advisory does not certify the developers whose systems Research examines."
     }
   ],
-  "otherArms": [
-    {
-      "accent": "#8E2E24",
-      "num": "01",
-      "name": "aipolicy Bias Registry",
-      "href": "/registry/"
-    },
-    {
-      "accent": "#7A5C3E",
-      "num": "02",
-      "name": "aipolicy Research",
-      "href": "/research/"
-    },
-    {
-      "accent": "#2F5D62",
-      "num": "03",
-      "name": "aipolicy Intelligence Hub",
-      "href": "/intelligence-hub/"
-    }
-  ],
-  "stats": [
-    {
-      "value": "6",
-      "label": "core audit capabilities"
-    },
-    {
-      "value": "5-step",
-      "label": "audit protocol"
-    },
-    {
-      "value": "7+",
-      "label": "frameworks being mapped (AI Act, ISO 42001, NIST…), in development"
-    }
-  ]
+  "firewallLink": {
+    "label": "Methodology & independence",
+    "href": "/methodology/"
+  },
+  "closingTitle": "Start with a question.",
+  "closingText": "Write to us through the contact form and choose \"Advisory\". Each engagement is scoped and quoted individually after the independence check; no fees are published.",
+  "app": {
+    "title": "Advisory"
+  },
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): the two review services (status development) are shown only once reviews of deployed AI operate (content/features.json advisoryReviews; liveWhen); description, status and servicesNote no longer mention services in development.",
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

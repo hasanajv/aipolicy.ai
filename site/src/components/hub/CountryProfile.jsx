@@ -3,10 +3,11 @@
 // the table of binding instruments in force. Then the pipeline, strategies and guidance, institutions, developments,
 // chronology, and — below the substance — how well the profile is evidenced, its sources, and how to cite or download it.
 // A jurisdiction with nothing recorded gets one panel that says so, and says that this is not a finding.
+import { on as featureOn } from '../../lib/features.js';
 import { useEffect, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, get, fill, num, fmtDate, recordHref, countryHref, apiUrl, useWatch, flagOf, statusLabel } from './lib.js';
 import { State, StatusBadge, Ext, VerifyBadge, VerifyLegend, VerifyBreakdown, ImplBadge, MonitoringLine } from './ui.jsx';
-import { isSignedIn, accountFetch, onAccountChange } from '../../lib/account.js';
+import { isSignedIn, accountFetch, onAccountChange, followSignInHref, pendingFollow, withoutPendingFollow } from '../../lib/account.js';
 import { articleHref, categoryName, longDate } from '../../lib/news.js';
 import X from '../../content/hub/ui-country.json';
 import DownloadLink from '../account/DownloadLink.jsx';
@@ -41,6 +42,7 @@ function FollowCountry({ code, name }) {
   const [signed, setSigned] = useState(null);
   const [on, setOn] = useState(false);
   const [msg, setMsg] = useState('');
+  const [done, setDone] = useState(false);   // the message confirms a completed follow (not an error)
   useEffect(() => {
     let live = true;
     const look = async () => {
@@ -48,20 +50,32 @@ function FollowCountry({ code, name }) {
       if (live) setSigned(s);
       if (!s) return;
       const r = await accountFetch('/follows');
-      if (live && r.ok) setOn(r.data.follows.some((f) => f.kind === 'country' && f.ref === code));
+      let following = r.ok && r.data.follows.some((f) => f.kind === 'country' && f.ref === code);
+      // A follow that was asked for while signed out comes back from the sign-in as ?follow=<code> (lib/account.js
+      // followSignInHref): complete it once, for this country only, say so, and take it out of the address.
+      if (r.ok && pendingFollow(location.search).toUpperCase() === String(code).toUpperCase()) {
+        try { history.replaceState(null, '', withoutPendingFollow(location)); } catch {}
+        if (!following) {
+          const p = await accountFetch('/follows', { method: 'POST', body: { kind: 'country', ref: code } });
+          if (p.ok) following = true;
+          if (live) setMsg(p.ok ? fill(P.followDone, { name }) : p.status === 409 ? P.followLimit : P.followFailed);
+          if (live) setDone(p.ok);
+        } else if (live) { setMsg(fill(P.followDone, { name })); setDone(true); }
+      }
+      if (live && r.ok) setOn(following);
     };
     look();
     const stop = onAccountChange(look);
     return () => { live = false; stop(); };
   }, [code]);
   if (signed === null) return null;
-  if (!signed) return <a class="hb-btn" href="/auth/" data-follow="signed-out">{fill(P.followSignIn, { name })}</a>;
+  if (!signed) return <a class="hb-btn" href={followSignInHref(location.pathname + location.search, code)} data-follow="signed-out">{fill(P.followSignIn, { name })}</a>;
   const toggle = async () => {
     const r = on ? await accountFetch(`/follows/country/${encodeURIComponent(code)}`, { method: 'DELETE' }) : await accountFetch('/follows', { method: 'POST', body: { kind: 'country', ref: code } });
-    if (!r.ok) { setMsg(r.status === 409 ? P.followLimit : P.followFailed); return; }
-    setMsg(''); setOn(!on);
+    if (!r.ok) { setDone(false); setMsg(r.status === 409 ? P.followLimit : P.followFailed); return; }
+    setMsg(''); setDone(false); setOn(!on);
   };
-  return <><button type="button" class="hb-btn" aria-pressed={on} data-follow="signed-in" onClick={toggle}>{on ? `${P.followingAccount}: ${name}` : fill(P.followAccount, { name })}</button>{msg && <span class="hb-small hb-no" role="status">{msg}</span>}</>;
+  return <><button type="button" class="hb-btn" aria-pressed={on} data-follow="signed-in" onClick={toggle}>{on ? `${P.followingAccount}: ${name}` : fill(P.followAccount, { name })}</button>{msg && <span class={done ? 'hb-small' : 'hb-small hb-no'} role="status" data-follow-msg={done ? 'done' : 'error'}>{msg}</span>}</>;
 }
 
 // ---------------------------------------------------------------- tables
@@ -73,7 +87,7 @@ const ST_GROUP = {
 const Stage = ({ r, meta }) => (r.status ? <span class={`cy-st cy-st--${(ST_GROUP[r.kind] ?? ST_GROUP.policy)[r.status] ?? 'other'}`}>{r.status_label ?? statusLabel(meta, r.kind, r.status)}</span> : <span class="cy-none">{N.notRecorded}</span>);
 const DateCell = ({ label, v }) => (v ? <td class="d" data-th={label}><time datetime={v}>{fmtDate(v)}</time></td> : <td class="d z" data-th={label}><span class="cy-none">{N.notRecorded}</span></td>);
 const Title = ({ r }) => (
-  <th scope="row"><a href={recordHref(r.id)}>{r.title}</a>
+  <th scope="row"><a href={recordHref(r.id)} data-record-field="title">{r.title}</a>
     {r.original_title && r.original_title !== r.title && <span class="cy-orig" lang={r.original_language || undefined}>{r.original_title}</span>}</th>
 );
 const Evidence = ({ r, meta }) => <td data-th={N.cols.evidence}><VerifyBadge meta={meta} outcome={r.verification_outcome} label={r.verification_label} /></td>;
@@ -197,14 +211,14 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
         <span>{d.country.groups.length ? d.country.groups.map((g) => g.name).join(' · ') : d.country.subregion || d.country.region}</span>
       </p>
       <div class="cy-actions" data-no-print role="group" aria-label={N.actionsLabel}>
-        <FollowCountry code={code} name={name} />
+        {featureOn('accounts') && <FollowCountry code={code} name={name} />}
         <button type="button" class="hb-btn" aria-pressed={pinned} onClick={() => toggle('countries', { id: code, name, slug: d.country.slug })}>{pinned ? `✓ ${P.pinned}` : P.pin}</button>
       </div>
-      <p class="cy-follownote" data-no-print>{P.followNote}</p>
+      {featureOn('accounts') && <p class="cy-follownote" data-no-print>{P.followNote}</p>}
     </div>
   );
 
-  if (nothing) return <div class="cy">{top}<EmptyState d={d} /><p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p></div>;
+  if (nothing) return <div class="cy">{top}<EmptyState d={d} />{featureOn('accounts') && <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>}</div>;
 
   return (
     <div class="cy">
@@ -283,7 +297,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           <h2 class="hd-h" id="developments-h">{N.developments.title} <span class="cy-n">{num(tot.developments)}</span></h2>
           {d.developments.length ? <ul class="hd-news">{d.developments.slice(0, 6).map((x) => (
             <li><span class="hd-news__m"><span>{x.event_on ? fmtDate(x.event_on) : fill(N.developments.recorded, { date: fmtDate(x.published_on) })}</span><span>{meta?.developmentCategories?.[x.category] ?? x.category?.replace(/_/g, ' ')}</span></span>
-              {x.record_id ? <a href={recordHref(x.record_id)}>{x.headline}</a> : x.source_url ? <a href={x.source_url}>{x.headline}</a> : <span style="display:block;margin-top:4px;font-weight:700;font-size:14px">{x.headline}</span>}</li>
+              {x.record_id ? <a href={recordHref(x.record_id)} data-record-field="title">{x.headline}</a> : x.source_url ? <a href={x.source_url} data-record-field="title">{x.headline}</a> : <span style="display:block;margin-top:4px;font-weight:700;font-size:14px" data-record-field="title">{x.headline}</span>}</li>
           ))}</ul> : <p class="cy-line" data-none="developments">{fill(N.developments.empty, { name })}</p>}
           {tot.developments > 0 && <p class="cy-more"><a href={`${HUB}/developments/?country=${code}&all=1`}>{fill(P.allDevelopments, { n: num(tot.developments) })} →</a></p>}
         </section>
@@ -310,7 +324,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
             <caption class="visually-hidden">{P.sections.implementation}</caption>
             <thead><tr><th scope="col">{P.tracker.instrument}</th><th scope="col">{P.tracker.status}</th><th scope="col">{P.tracker.state}</th><th scope="col">{P.tracker.evidence}</th></tr></thead>
             <tbody>{d.tracker.map((t) => { const ev = d.implementation.find((x) => x.id === t.id); return (
-              <tr><th scope="row"><a href={recordHref(t.id)}>{t.title}</a><span class="cy-orig">{t.type_label}</span></th>
+              <tr><th scope="row"><a href={recordHref(t.id)} data-record-field="title">{t.title}</a><span class="cy-orig">{t.type_label}</span></th>
                 <td data-th={P.tracker.status}><StatusBadge meta={meta} kind={t.kind} status={t.status} /></td>
                 <td data-th={P.tracker.state}><ImplBadge meta={meta} state={t.implementation_state} /></td>
                 <td data-th={P.tracker.evidence} class="hb-small"><div>{ev && (ev.milestones.length || ev.updates.length) ? <>{ev.milestones.map((m) => <div><time datetime={m.due_on}>{fmtDate(m.due_on)}</time> — {m.title} ({T.implementation.status[m.status] ?? m.status})</div>)}{ev.updates.map((u) => <div>{u.happened_on ? <><time datetime={u.happened_on}>{fmtDate(u.happened_on)}</time> — </> : null}{u.title}</div>)}</> : t.implementation_state === 'not_assessed' ? <span class="hb-muted">{P.tracker.none}</span> : <a href={recordHref(t.id)}>{P.tracker.seeRecord}</a>}</div></td></tr>); })}</tbody>
@@ -334,9 +348,9 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           <dl class="hb-kv">{d.findings.map((f) => <><dt>{meta?.dimensions?.[f.dimension] ?? f.dimension}</dt><dd><strong>{C.yesNo[f.finding]}</strong>{f.note ? ` — ${f.note}` : ''}{f.source_url && <> · <Ext href={f.source_url}>{C.source}</Ext></>}</dd></>)}</dl></div></details>}
       </section>}
 
-      {!!d.news?.length && <section class="cy-panel" id="news" aria-labelledby="news-h">
+      {featureOn('aiWriting') && !!d.news?.length && <section class="cy-panel" id="news" aria-labelledby="news-h">
         <h2 class="hd-h" id="news-h">{P.news}</h2>
-        <p class="hd-note">{fill(P.newsNote, { name })}</p>
+        <p class="hd-note">{brandify(fill(P.newsNote, { name }))}</p>
         <ul class="hd-news">{d.news.map((n) => <li><span class="hd-news__m"><span><time datetime={n.published_at}>{longDate(n.published_at)}</time></span>{n.category && <span>{categoryName(n.category)}</span>}</span><a href={articleHref(n.slug)}>{n.headline}</a></li>)}</ul>
       </section>}
 
@@ -385,7 +399,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           </div>
         </div>
       </section>}
-      <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>
+      {featureOn('accounts') && <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>}
     </div>
   );
 }
@@ -396,7 +410,7 @@ export function ImplementationRows({ items, showCountry }) {
     <ul class="hb-recs">{items.map((r) => (
       <li class="hb-rec">
         <div class="hb-rec__top"><span class="hb-status hb-status--applies">{r.status.replace(/_/g, ' ')}</span>{showCountry && r.country_name && <span>{flagOf(r.country)} {r.country_name}</span>}</div>
-        <h3 class="hb-rec__title"><a href={recordHref(r.id)}>{r.title}</a></h3>
+        <h3 class="hb-rec__title"><a href={recordHref(r.id)} data-record-field="title">{r.title}</a></h3>
         <p class="hb-rec__meta">{['adopted_on', 'published_on', 'in_force_on', 'applicable_on'].filter((k) => r[k]).map((k) => <span>{T.record.dates[k]} {fmtDate(r[k])}</span>)}</p>
         <p class="hb-rec__meta"><span>{r.summary.met} {I.met}</span><span>{r.summary.scheduled} {I.scheduled}</span><span>{r.summary.delayed} {I.delayed}</span><span class={r.summary.unconfirmed ? 'hb-no' : ''}>{r.summary.unconfirmed} {I.unconfirmed}</span><span>{r.updates.length} {I.updates}</span><span>{r.enforcement} {I.enforcement}</span></p>
         {!!r.milestones.length && <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6">{r.milestones.map((m) => <li><time datetime={m.due_on}>{fmtDate(m.due_on)}</time> — {m.title} <span class="hb-muted">({T.implementation.status[m.status] ?? m.status})</span></li>)}</ul>}

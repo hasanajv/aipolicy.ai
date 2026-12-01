@@ -2,7 +2,11 @@
 import HubShell from '../../components/hub/HubShell.astro';
 import Tools from '../../components/hub/Tools.jsx';
 import T from '../../content/hub/ui.json';
+import MethodologyBlock from '../../components/ds/method/MethodologyBlock.astro';   // the detailed methodology (content/methodology/law-and-standards.json, DRAFT), under the existing text
+import DsRuntime from '../../components/ds/DsRuntime.astro';
 ---
 <HubShell title={T.methodology.title} lede={T.methodology.lede} section="methodology">
   <Tools client:idle view="methodology" />
+  <MethodologyBlock block="law-and-standards" />
+  <DsRuntime />
 </HubShell>

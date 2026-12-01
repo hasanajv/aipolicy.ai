@@ -1,5 +1,5 @@
 // Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
-// one sector, calendar, search results and the watchlist. Each default-exported page picks its view by `view`.
+// one sector, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, patchQuery, useQuerySync, qs, useWatch, useSmall } from './lib.js';
 import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
@@ -104,7 +104,7 @@ function Watchlist() {
   return (
     <section class="hb-section hb-card" aria-labelledby="wl-h">
       <h2 class="hb-h3" id="wl-h">{W.title}</h2>
-      <p class="hb-small hb-muted" style="margin:0 0 10px">{W.note} {W.alerts}.</p>
+      <p class="hb-small hb-muted" style="margin:0 0 10px">{W.note}</p>
       {!n ? <p class="hb-empty">{W.empty}</p> : <div class="hb-grid hb-grid--3">
         {!!w.countries.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.countries}</h3>{w.countries.map((c) => <span class="hb-chip" style="margin:0 6px 6px 0"><a href={countryHref(c.slug)}>{c.name}</a><button type="button" aria-label={`${W.remove} ${c.name}`} onClick={() => toggle('countries', c)}>×</button></span>)}</div>}
         {!!w.records.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.records}</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6">{w.records.map((r) => <li><a href={recordHref(r.id)}>{r.title}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:12px" aria-label={`${W.remove} ${r.title}`} onClick={() => toggle('records', r)}>×</button></li>)}</ul></div>}
@@ -200,28 +200,6 @@ function Sector() {
   );
 }
 
-function Calendar() {
-  const K = T.calendar;
-  const today = new Date().toISOString().slice(0, 10);
-  const [f, setF] = useState({ from: today, to: `${Number(today.slice(0, 4)) + 2}${today.slice(4)}`, country: '' });
-  const s = useApi(`/calendar${qs(f)}`);
-  const months = useMemo(() => { const m = new Map(); for (const x of s.data?.items ?? []) { const k = x.due_on.slice(0, 7); (m.get(k) ?? m.set(k, []).get(k)).push(x); } return [...m]; }, [s.data]);
-  return (
-    <>
-      <div class="hb-filters" role="group" aria-label="Filters">
-        <label class="hb-field"><span>{K.from}</span><input type="date" value={f.from} onChange={(e) => setF({ ...f, from: e.currentTarget.value })} /></label>
-        <label class="hb-field"><span>{K.to}</span><input type="date" value={f.to} onChange={(e) => setF({ ...f, to: e.currentTarget.value })} /></label>
-        <Select label={T.lists.filters.country} value={f.country} onChange={(v) => setF({ ...f, country: v })} options={COUNTRIES.map((c) => [c.code, c.name])} />
-      </div>
-      <State s={s} empty={s.data && !s.data.items.length} emptyText={K.empty}>
-        {months.map(([m, items]) => <section class="hb-section"><h2 class="hb-h3">{new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</h2>
-          <ul class="hb-recs">{items.map((x) => <li class="hb-rec"><div class="hb-rec__top"><time datetime={x.due_on} style="font-weight:700;color:#161A22">{fmtDate(x.due_on)}</time><span class="hb-tag">{K.kinds[x.kind] ?? x.kind}</span>{x.country_name && <a class="hb-rec__country" href={countryHref(x.slug)}>{flagOf(x.country)} {x.country_name}</a>}</div>
-            <p class="hb-rec__title" style="font-size:15px">{x.record_id ? <a href={recordHref(x.record_id)}>{x.title}</a> : x.title}</p>{x.record_title && <p class="hb-rec__sum">{x.record_title}</p>}</li>)}</ul></section>)}
-      </State>
-    </>
-  );
-}
-
 function Search() {
   const [q, setQ] = useState(null);
   useEffect(() => { const v = readQuery().q ?? ''; setQ(v); const i = document.getElementById('hb-q'); if (i) i.value = v; }, []);
@@ -243,5 +221,5 @@ function Search() {
   );
 }
 
-const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sector: Sector, calendar: Calendar, search: Search, watchlist: Watchlist };
+const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sector: Sector, search: Search, watchlist: Watchlist };
 export default function Directory({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }

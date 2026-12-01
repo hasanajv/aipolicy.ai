@@ -84,9 +84,13 @@ const codes = (s?: string) => (s ? s.split(',').map((x) => x.trim().toUpperCase(
 const list = (s?: string, re = /^[a-z_]{2,40}$/) => (s ? s.split(',').map((x) => x.trim()).filter((x) => re.test(x)).slice(0, 20) : []);
 const isDate = (s?: string) => (s && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(s) ? s : undefined);
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null);
+/** A state, province or city law (usability review 1 Dec 2026): the unit named in the record's own scope field, which the
+ *  import writes as "Subnational: <unit>. …" from the source snapshot's level and subnational_unit (intel/snapshot.ts).
+ *  Null for a national record; "" when the record is subnational but names no unit. Nothing is inferred from elsewhere. */
+const SUBNATIONAL = `CASE WHEN r.scope LIKE 'Subnational:%' THEN coalesce(nullif(btrim(substring(r.scope from '^Subnational: ([^.]*)')), 'unit not named'), '') END AS subnational`;
 const LIST_COLS = `r.id, r.kind, r.subtype, r.country, c.name AS country_name, c.slug AS country_slug, r.title, r.original_title, r.original_language, r.status, r.ai_relation, r.binding,
   r.announced_on, r.introduced_on, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on, r.summary, r.sectors, r.themes, r.evidence_grade, r.confidence, r.verification, r.last_verified_at, r.updated_at,
-  r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name`;
+  r.verification_outcome, r.verification_at, ${IMPL} AS implementation_state, i.name AS institution_name, ${SUBNATIONAL}`;
 
 /** The live statistics of the landing page: one definition per figure, shown to readers next to the number. */
 const STAT_DEFS: Record<string, { label: string; definition: string; of: string }> = {
@@ -218,7 +222,8 @@ export function intelRoutes(deps: Deps) {
   app.use('*', async (_c, next) => { V = await lawVisibility(db); await next(); });
   const inst = (i: Record<string, any>) => omitHidden(V.institutions, i);
   const dev = (d: Record<string, any>) => omitHidden(V.developments, d);
-  const shape = (r: any): any => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype } as Record<string, any>);
+  // `subnational` is read from the scope field, so it is withheld wherever the scope field is hidden.
+  const shape = (r: any): any => omitHidden(V.records, { ...r, ...publicBinding(r), last_verified_at: iso(r.last_verified_at), updated_at: iso(r.updated_at), verification_outcome: r.verification_outcome ?? null, verification_at: iso(r.verification_at), verification_label: outcomeLabel(r.verification_outcome), status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, type_label: (SUBTYPES as any)[r.kind]?.[r.subtype] ?? r.subtype, ...(V.records.shows('scope') ? {} : { subnational: undefined }) } as Record<string, any>);
 
   /** A source check as readers may see it: where, what kind of source, when, how, the result and the quoted passages
    *  that were found in the retrieved text. Reviewer notes, storage paths, engine details and proposal links stay internal. */
@@ -304,7 +309,9 @@ export function intelRoutes(deps: Deps) {
     const ind = (k: string, value: number, of: number | null) => ({ value, of, label: STAT_DEFS[k]!.label, of_label: STAT_DEFS[k]!.of, definition: STAT_DEFS[k]!.definition });
     cache(c, 120);
     return c.json({
-      generated_at: new Date().toISOString(), empty: t.records === 0, records: t.records,
+      // generated_at is the time of this answer; data_as_of is the date of the DATA (the latest public monthly workbook, else
+      // the latest change to a published record): the dashboard's "Data as of" and its citation read data_as_of.
+      generated_at: new Date().toISOString(), data_as_of: (await intelFacts()).data_as_of, empty: t.records === 0, records: t.records,
       indicators: {
         jurisdictions: ind('jurisdictions', t.jurisdictions, t.jurisdictions_all), strategies: ind('strategies', t.strategies, t.records), laws_in_force: ind('laws_in_force', t.laws_in_force, t.legal),
         drafts: ind('drafts', t.drafts, t.legal), institutions: ind('institutions', t.institutions, null), updated_this_month: ind('updated_this_month', t.updated_this_month, t.records),
@@ -353,7 +360,7 @@ export function intelRoutes(deps: Deps) {
     const next = nextScheduled(new Date(), settings);
     cache(c, 300);
     return c.json({
-      generated_at: new Date().toISOString(),
+      generated_at: new Date().toISOString(), data_as_of: (await intelFacts()).data_as_of,
       by_year: { from: first, before, undated, items: Array.from({ length: new Date().getUTCFullYear() - first + 1 }, (_, i) => String(first + i)).map((y) => ({ year: y, ...(yr.get(y) ?? { law: 0, draft: 0, policy: 0, other: 0 }) })),
         series: { law: 'Laws and regulations', draft: 'Drafts and bills', policy: 'Strategies and policies', other: 'Other instruments' },
         definition: 'Each published record is counted once, in the year of its earliest recorded milestone date (adoption, entry into force, publication, introduction or announcement). Records without a recorded date are left out and counted separately.' },
@@ -538,7 +545,7 @@ export function intelRoutes(deps: Deps) {
       const reached = steps.filter(([k]) => r[k] && r[k] <= date);
       const known = steps.filter(([k]) => r[k]);
       const at = reached.length ? reached[reached.length - 1]![1] : null;
-      const ended = r.ends_on && r.ends_on <= date && ['repealed', 'withdrawn', 'superseded'].includes(r.status) ? r.status : null;
+      const ended = r.ends_on && r.ends_on <= date && ['repealed', 'withdrawn', 'superseded', 'vetoed', 'rejected', 'lapsed'].includes(r.status) ? r.status : null;
       return { id: r.id, kind: r.kind, title: r.title, current: r.status, at: ended ?? (r.kind === 'legal' ? at : at ? 'adopted' : null), basis: reached.map(([k]) => ({ field: k, date: r[k] })), unknown: !known.length };
     });
     cache(c);
@@ -851,7 +858,7 @@ export function intelRoutes(deps: Deps) {
     const CAP = 10;
     const COLS = `r.id, r.title, r.country, c.name AS country_name, c.slug AS country_slug, r.kind, r.status`;
     const FROM = `FROM intel_records r LEFT JOIN countries c ON c.code = r.country`;
-    const ENDED = ['repealed', 'withdrawn', 'superseded', 'expired'];
+    const ENDED = ['repealed', 'withdrawn', 'superseded', 'expired', 'vetoed', 'rejected', 'lapsed'];
     const item = (r: any) => ({ id: r.id, title: r.title, country: r.country, country_name: r.country_name ?? null, country_slug: r.country_slug ?? null, date: iso(r.date),
       status_label: r.status ? (statusesFor(r.kind as Kind) as Record<string, string>)[r.status] ?? r.status : null, ...(r.outcome ? { verification_outcome: r.outcome, verification_label: outcomeLabel(r.outcome) } : {}) });
     const listOf = async (where: string, date: string, params: unknown[], extra = '') => ({
