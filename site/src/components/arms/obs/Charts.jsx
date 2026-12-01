@@ -14,7 +14,7 @@ import { ValueBody, isValueChart, valueTotal } from '../../observatories/ValueCh
 /** Series colour by the entity, never by its rank (a filter never repaints the survivors). */
 const COLOR = { open_weights: '#00707B', closed_weights: '#B23B2E', not_stated: '#8C8577', preprint: '#B23B2E', other: '#00707B', all: '#00707B',
   causal: '#00707B', descriptive: '#B47A12' };   // evidence design (step 2, §30): validated step-2 hues, no brand red as data
-const colorOf = (k, i) => COLOR[k] ?? STEP2_COLOR[k] ?? ['#00707B', '#B23B2E', '#8C8577'][i % 3];
+export const colorOf = (k, i) => COLOR[k] ?? STEP2_COLOR[k] ?? ['#00707B', '#B23B2E', '#8C8577'][i % 3];
 /** A long name on a chart: the part before a parenthesis ("Swiss AI Initiative (EPFL, ETH Zurich)" → "Swiss AI Initiative");
  *  the full name is in the tooltip, the title attribute and the table view. */
 /** The database address of a value of a linked chart (owner decision of 1 Dec 2026: the observatory counts, the database lists). */
@@ -23,7 +23,7 @@ const period = (chart) => (chart.link?.period && chart.months?.length ? { from: 
 export const shortName = (s) => String(s ?? '').replace(/\s*\([^)]*\)\s*$/, '').trim() || String(s ?? '');
 
 /** The months worth drawing: from the month before the first one with data (at least `min` months); the table keeps all. */
-function trimmed(chart, min = 6) {
+export function trimmed(chart, min = 6) {
   const has = chart.months.map((_, i) => chart.series.some((s) => (s.points[i]?.n ?? 0) > 0));
   const first = has.indexOf(true);
   const from = first < 0 ? 0 : Math.max(0, Math.min(first - 1, chart.months.length - min));
@@ -253,19 +253,19 @@ function Bars({ chart }) {
           );
         })}
       </ol>
-      {chart.other && <p class="obs-chart__axis-note">+ {num(chart.other.values)} more with {num(chart.other.total)} in all (in the table)</p>}
+      {chart.other && <p class="obs-chart__axis-note">+ {num(chart.other.values)} more values, held by {num(chart.other.total)} items in all (each item counted once; in the table)</p>}
     </div>
   );
 }
 
-function Legend({ chart }) {
+export function Legend({ chart }) {
   const keys = chart.kind === 'dots' ? chart.series.filter((s) => chart.points.some((p) => (p.series ?? 'not_stated') === s.key)) : chart.series;
   if (chart.kind === 'matrix' || isStep2Chart(chart) || isValueChart(chart)) return null;
   if (chart.kind === 'columns' || chart.kind === 'multiples' || keys.length < 2 || (chart.kind === 'bars' && keys[0]?.key === 'all')) return null;
   return <ul class="obs-legend">{keys.map((s, i) => <li><span class={`obs-legend__key${chart.kind === 'dots' ? ' obs-legend__key--dot' : ''}`} style={`background:${colorOf(s.key, i)}`} aria-hidden="true" />{s.label}</li>)}</ul>;
 }
 
-function ChartTable({ chart, O }) {
+export function ChartTable({ chart, O }) {
   if (chart.kind === 'matrix') return (
     <div class="obs-table-wrap"><table class="obs-table obs-table--compact"><caption class="visually-hidden">{chart.label}</caption>
       <thead><tr><th scope="col">Row</th><th scope="col" class="obs-num">{O.indicators.total}</th>{chart.columns.map((c) => <th scope="col" class="obs-num">{c.label}</th>)}</tr></thead>
@@ -295,6 +295,8 @@ export function ChartCard({ chart, O, preview, lead, compact }) {
       <figcaption>
         <h3 class="obs-chart__title">{chart.label}</h3>
         <p class="obs-chart__rule">{String(chart.rule).replace(/^DRAFT — /, '')}</p>
+        {/* Computed notes served with the chart: the months it covers, how many items are not drawn (a cap), how a list field is counted. */}
+        {[chart.note, chart.counting_note].filter(Boolean).map((t) => <p class="obs-chart__rule obs-chart__note">{String(t).replace(/DRAFT — /g, '')}</p>)}
       </figcaption>
       {total === 0 ? <p class="obs-empty-line">{O.indicators.empty}</p> : (
         <>
@@ -303,6 +305,7 @@ export function ChartCard({ chart, O, preview, lead, compact }) {
             : chart.kind === 'matrix' ? <Matrix chart={chart} O={O} /> : ['columns', 'stacked'].includes(chart.kind) ? <Columns chart={chart} height={compact ? 180 : 220} /> : <p class="obs-small">{O.indicators.empty}</p>}
           <div class="obs-chart__foot">
             {chart.outside_window > 0 && <span>{fill(O.indicators.outside, { n: num(chart.outside_window), months: num(chart.months?.length ?? 12) })}</span>}
+            {chart.year_only > 0 && ['columns', 'stacked', 'multiples', 'dots'].includes(chart.kind) && <span>{fill(O.indicators.yearOnly, { n: num(chart.year_only) })}</span>}
             {chart.undated > 0 && <span>{fill(O.indicators.undated, { n: num(chart.undated) })}</span>}
             {preview && <span class="obs-chart__preview">{O.preview.banner}</span>}
             {chart.link && <a class="obs-chart__dblink" href={dbHref(chart.link, period(chart))}>{chart.link.label} →</a>}
@@ -312,4 +315,17 @@ export function ChartCard({ chart, O, preview, lead, compact }) {
       )}
     </figure>
   );
+}
+
+// ---- for the figure frame of the key questions (design pass, 1 Dec 2026; obs/Figures.jsx): the same chart bodies and
+// table views as ChartCard, without its own frame, so that a ds Figure can hold Chart / Table / Method as layers.
+export const chartTotal = (chart) => (isValueChart(chart) ? valueTotal(chart) : isStep2Chart(chart) ? step2Total(chart) : chart.kind === 'dots' ? chart.points.length : chart.kind === 'bars' ? chart.bars.reduce((a, b) => a + b.total, 0) : chart.kind === 'matrix' ? (chart.rows ?? []).length
+  : (chart.series ?? []).reduce((a, s) => a + (s.points ?? []).reduce((b, p) => b + p.n, 0), 0));
+/** The drawing of a chart (table = false) or its table view (table = true). */
+export function ChartBody({ chart, O, table = false, lead, compact }) {
+  if (isValueChart(chart)) return <ValueBody chart={chart} table={table} />;
+  if (isStep2Chart(chart)) return <Step2Body chart={chart} table={table} />;
+  if (table) return <ChartTable chart={chart} O={O} />;
+  return chart.kind === 'bars' ? <Bars chart={chart} /> : chart.kind === 'multiples' ? <Multiples chart={chart} /> : chart.kind === 'dots' ? <Dots chart={chart} lead={lead} />
+    : chart.kind === 'matrix' ? <Matrix chart={chart} O={O} /> : ['columns', 'stacked'].includes(chart.kind) ? <Columns chart={chart} height={compact ? 180 : 220} /> : null;
 }

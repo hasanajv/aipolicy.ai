@@ -104,7 +104,7 @@ function Watchlist() {
   return (
     <section class="hb-section hb-card" aria-labelledby="wl-h">
       <h2 class="hb-h3" id="wl-h">{W.title}</h2>
-      <p class="hb-small hb-muted" style="margin:0 0 10px">{W.note} {W.alerts}.</p>
+      <p class="hb-small hb-muted" style="margin:0 0 10px">{W.note}</p>
       {!n ? <p class="hb-empty">{W.empty}</p> : <div class="hb-grid hb-grid--3">
         {!!w.countries.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.countries}</h3>{w.countries.map((c) => <span class="hb-chip" style="margin:0 6px 6px 0"><a href={countryHref(c.slug)}>{c.name}</a><button type="button" aria-label={`${W.remove} ${c.name}`} onClick={() => toggle('countries', c)}>×</button></span>)}</div>}
         {!!w.records.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.records}</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6">{w.records.map((r) => <li><a href={recordHref(r.id)}>{r.title}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:12px" aria-label={`${W.remove} ${r.title}`} onClick={() => toggle('records', r)}>×</button></li>)}</ul></div>}

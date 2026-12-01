@@ -10,7 +10,7 @@ import type { ObservatoryKey } from '../taxonomy.js';
 import type { ChartSpec, HeadlineSpec, KeyQuestion, ObservatoryProduct, TrackerDef } from './types.js';
 import { geopoliticsProduct, safetyProduct } from './safety-geopolitics.js';
 import { riskProduct, socioeconomicProduct } from './risk-socioeconomic.js';
-import { rpDateSql } from './dates.js';
+import { rpDateSql, inLastMonthsSql, inMonthsBeforeSql, fromTodaySql, PRECISION_RULE_TEXT } from './dates.js';
 import { DISCLOSURE_ITEMS, DISCLOSURE_STATE, EVAL_DOMAINS, DISCLOSED_SQL, COMPUTE_STATE, disclosureState } from '../../datasets/ai-models/disclosure.js';
 import { POLICY_TOPICS } from '../../datasets/research-publications/relevance.js';
 import { mappedName } from '../../datasets/ai-models/sources.js';
@@ -21,6 +21,10 @@ const ACTORS = `ARRAY(SELECT ${mappedName('a')} FROM unnest(t.actors) a)`;
 const SRC_TITLE = `(SELECT x.title FROM obs_sources x WHERE x.record_id = o.id AND coalesce(x.source_type, '') <> 'model_repository' ORDER BY x.position LIMIT 1)`;   // the source's own title (a repository's listing title is ours, not the source's words)
 const SRC_URL = `(SELECT x.url FROM obs_sources x WHERE x.record_id = o.id ORDER BY (x.role = 'establishes_status') DESC, x.position LIMIT 1)`;
 const SRC_DATE = `(SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1)`;
+/** The date of a model release as the tracker shows it: the developer's announcement, else the first source's date. Every
+ *  figure and chart of the releases uses this one expression (methodology audit C5: a release without an announcement date
+ *  used to be in no 12-month population although the tracker showed it with a date). */
+const MODEL_DATE = `coalesce(t.announced_on, ${SRC_DATE})`;
 /** The first source's own words (its quote, else its title as listed) — "In the developer's words". */
 const SRC_QUOTE = `(SELECT coalesce(x.quote, x.title) FROM obs_sources x WHERE x.record_id = o.id AND (x.quote IS NOT NULL OR coalesce(x.source_type, '') <> 'model_repository') ORDER BY x.position LIMIT 1)`;
 
@@ -180,7 +184,8 @@ const FRONTIER_CHARTS: ChartSpec[] = [
   { id: 'open_licences', label: 'Licences of the releases with open weights', kind: 'bars', tracker: 'models', group: 'licence', top: 10, where: `t.weights_access = 'open_weights'`,
     rule: 'DRAFT — Number of model releases with published weights under each licence, as the developer or its repository names it (identifiers as written; "other" is the repository\'s own word for a custom licence).' },
   { id: 'compute_by_month', label: 'Compute & infrastructure announcements, by month', kind: 'columns', tracker: 'compute', months: 13,
-    rule: 'DRAFT — Number of compute and infrastructure announcements in the tracker per month of the announcement. The verified backfill covers January to November 2026; November also holds the first monthly collection (its 45-day window), which a person still filters.' },
+    coverage: true,
+    rule: 'DRAFT — Number of compute and infrastructure announcements in the tracker per month of the announcement. The months the tracker covers are computed from its items and shown with the chart.' },
 ];
 
 // ------------------------------------------------------------------ AI Research Intelligence (2.6)
@@ -278,9 +283,9 @@ const FRONTIER_HEADLINES: HeadlineSpec[] = [
   // the figures that answer the key questions (not repeated as tiles)
   { id: 'open', label: 'With open weights', tracker: 'models', kind: 'share', where: `t.weights_access = 'open_weights'`, basis: 'DRAFT — Releases whose weights are published, as the developer\'s repository or announcement states.' },
   { id: 'open_recent', label: 'Open weights, releases of the last 12 months', tracker: 'models', kind: 'share', where: `t.weights_access = 'open_weights'`, tile: false,
-    scope: `coalesce(t.announced_on, '') >= to_char(now() - interval '12 months', 'YYYY-MM-DD')`, basis: 'DRAFT — Of the releases dated in the last 12 months, those whose weights are published as stated.' },
+    scope: inLastMonthsSql(MODEL_DATE, 12), basis: `DRAFT — Of the releases dated in the last 12 months up to today (the release date the tracker shows: the announcement, else the first source's date), those whose weights are published as stated. ${PRECISION_RULE_TEXT}` },
   { id: 'open_before', label: 'Open weights, releases of the 12 months before', tracker: 'models', kind: 'share', where: `t.weights_access = 'open_weights'`, tile: false,
-    scope: `coalesce(t.announced_on, '') >= to_char(now() - interval '24 months', 'YYYY-MM-DD') AND t.announced_on < to_char(now() - interval '12 months', 'YYYY-MM-DD')`, basis: 'DRAFT — Of the releases dated 13 to 24 months ago, those whose weights are published as stated.' },
+    scope: inMonthsBeforeSql(MODEL_DATE, 12), basis: `DRAFT — Of the releases dated in the 12 months before those (from 24 months ago up to, not including, 12 months ago), those whose weights are published as stated. ${PRECISION_RULE_TEXT} A release is in one of the two periods, never in both.` },
   { id: 'open_developers', label: 'Developers with at least one open-weight release', tracker: 'models', kind: 'distinct', field: 'developer', where: `t.weights_access = 'open_weights'`, tile: false,
     basis: 'DRAFT — Distinct developers with at least one release whose weights are published, out of all developers tracked.' },
   { id: 'evals_published', label: 'Checked releases with safety evaluation results published', tracker: 'disclosures', kind: 'share', where: `t.evals_stated IS NOT NULL`, tile: false,
@@ -311,8 +316,8 @@ const RESEARCH_HEADLINES: HeadlineSpec[] = [
     basis: 'DRAFT — For each AI-policy topic, the papers of the last three full months against the three months before (at least two papers in the later period). Two counts compared, in name order — not a growth rate, not a ranking.' },
   { id: 'institutions_on_topics', label: 'Institutions with at least one AI-policy paper', tracker: 'papers', kind: 'distinct', field: 'institutions', where: `cardinality(t.topics) > 0`, tile: false,
     basis: 'DRAFT — Distinct institutions (ROR) named in papers with at least one topic by the keyword rules.' },
-  { id: 'upcoming_conferences', label: 'Conferences in the calendar from today', tracker: 'conferences', kind: 'count', where: `coalesce(t.end_date, t.event_date) >= to_char(now(), 'YYYY-MM-DD')`, tile: false,
-    basis: 'DRAFT — Conferences of the curated list whose official page states dates from today on.' },
+  { id: 'upcoming_conferences', label: 'Conferences in the calendar from today', tracker: 'conferences', kind: 'count', where: fromTodaySql(`coalesce(t.end_date, t.event_date)`), tile: false,
+    basis: 'DRAFT — Conferences of the curated list whose official page states dates from today on (by the last day, else the first). A conference dated only to the month or the year counts while that month or year has not ended.' },
 ];
 
 const RESEARCH_QUESTIONS: KeyQuestion[] = [
@@ -348,3 +353,6 @@ export const trackerOf = (key: string, tracker: string): TrackerDef | null => pr
 export const ALL_TRACKERS = (): TrackerDef[] => Object.values(OBSERVATORY_PRODUCTS).flatMap((p) => p.trackers);
 /** The record datasets the trackers of an observatory read (its review list). */
 export const trackerDatasets = (key: string): string[] => [...new Set(product(key)?.trackers.filter((t) => !t.fromView).map((t) => t.dataset) ?? [])];
+/** The Target Registry targets whose update cycles keep an observatory's PUBLIC trackers current (a view tracker names its
+ *  own target; else the tracker's dataset). The registry's observatory view lists exactly these (methodology audit D2). */
+export const trackerTargets = (key: string): string[] => [...new Set(product(key)?.trackers.map((t) => t.target ?? t.dataset) ?? [])];

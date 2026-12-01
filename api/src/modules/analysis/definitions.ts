@@ -18,7 +18,7 @@ export type OutputId = (typeof OUTPUTS)[number];
 /** Query version per output: '<output>@<n>'. Raise n with every change of the output's rules or queries. */
 export const QUERY_VERSIONS: Record<OutputId, string> = {
   signals: 'signals@2', early_warning: 'early_warning@1', benchmark: 'benchmark@1', effectiveness: 'effectiveness@1',
-  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@4', timelines: 'timelines@2', trends: 'trends@3',
+  policy_tech_gap: 'policy_tech_gap@1', comparison: 'comparison@5', timelines: 'timelines@2', trends: 'trends@4',
 };
 
 /** Outputs whose result depends on the reference month (a moving window), so the month is part of their input hash. */
@@ -132,8 +132,8 @@ export const SIGNAL_RULES: SignalRule[] = [
     rule: 'AI model record published, with a recorded announcement date. While the AI Models dataset is not public this rule finds nothing.', date: 'the recorded announcement date' },
   { id: 'SIG-EVAL-NEW', version: 1, area: 'safety', label: 'New safety or system evaluation published', source: 'Evaluations (published records)',
     rule: 'Evaluation record published, with a recorded publication date of the evaluation report.', date: 'the recorded publication date (else the record date)' },
-  { id: 'SIG-OBS-DEV', version: 1, area: 'observatories', label: 'Policy, strategy or evaluation development (observatories)', source: 'Observatory developments (published by a person; shown on the observatory pages)',
-    rule: 'Observatory development published by a person, of kind framework or policy, strategy or investment, or evaluation, with a recorded event date. The source that reports it and its own words are shown with it.', date: 'the event date the source states' },
+  { id: 'SIG-OBS-DEV', version: 1, area: 'observatories', label: 'Policy, strategy or evaluation development (observatories)', source: 'Observatory developments (published; shown on the observatory pages)',
+    rule: 'Published observatory development of kind framework or policy, strategy or investment, or evaluation, with a recorded event date. The source that reports it and its own words are shown with it.', date: 'the event date the source states' },
 ];
 export const SIGNAL_DEV_KINDS = ['framework_or_policy', 'strategy_or_investment', 'evaluation'];
 
@@ -338,6 +338,9 @@ export interface CompareRowDef {
   page: string | null;
   /** The database's own public list endpoint with the same filter: the reconciliation script compares its total. */
   api: string | null;
+  /** Part of the comparison only while the row's dataset has at least one published record (Research Publications:
+   *  not listed in the Databases index; methodology audit D4). */
+  whenPublished?: boolean;
   /** Only for EU member states. */
   euOnly?: boolean;
 }
@@ -397,14 +400,19 @@ export const COMPARE_ROWS: CompareRowDef[] = [
   { id: 'accountability', section: 'oversight', version: 1, label: 'Accountability and remedy mechanisms', dataset: 'accountability',
     rule: 'Published AI Accountability & Remedy records; jurisdiction: the record\'s country or one of its other countries.', page: '/accountability/?country={code}', api: '/v1/accountability/records?country={code}' },
   { id: 'governance', section: 'governance', version: 1, label: 'Governance indicator values confirmed', dataset: 'governance-implementation',
-    rule: 'Governance Implementation observations with a value, confirmed by a person, for indicators a researcher approved (the latest period of each indicator is shown).',
+    rule: 'Governance Implementation observations with a value that are confirmed — by a named reviewer, or by the owner\'s decision for the initial collection — for approved indicators (the latest period of each indicator is shown).',
     page: '/governance-implementation/jurisdiction/?code={code}', api: null },
   { id: 'geo_export_controls', section: 'observatories', version: 1, label: 'Export-control and chip-policy records', dataset: 'law-and-standards',
     rule: 'Law & Standards records of the jurisdiction whose title or summary matches the AI Geopolitics observatory\'s written keyword rules for "AI export controls" or "semiconductor and compute policy" (taxonomy version 1, modules/observatories/taxonomy.ts). The words that matched are shown.',
     page: null, api: null },
   { id: 'obs_developments', section: 'observatories', version: 1, label: 'Observatory developments', dataset: 'observatory-developments',
-    rule: 'Dated developments the observatories follow (strategies, frameworks, investments, compute announcements, evaluations …), published by a person, of the jurisdiction (country or other countries), with the source that reports them.',
+    rule: 'Dated developments the observatories follow (strategies, frameworks, investments, compute announcements, evaluations …), published, of the jurisdiction (country or other countries), with the source that reports them.',
     page: '/observatories/', api: null },
+  // Research Publications (methodology audit D4): not listed in the Databases index, but its published records are public
+  // on its own page. The row is part of the comparison only while at least one record is published (`whenPublished`).
+  { id: 'research_publications', section: 'observatories', version: 1, label: 'Research publications (first affiliation in the jurisdiction)', dataset: 'research-publications', whenPublished: true,
+    rule: 'Published Research Publications records; jurisdiction: the country of the first stated affiliation (the record\'s country) or one of its other countries. A count of what the written topic queries found — not a measure of a country\'s research. Shown only when the database has published records.',
+    page: '/research-publications/?country={code}', api: '/v1/research-publications/records?country={code}' },
 ];
 export const NO_RECORD = 'No published record (absence of records is not absence of activity)';
 
@@ -422,14 +430,14 @@ export const TIMELINE_TYPES: Record<string, { label: string; group: string; rule
   evaluation: { label: 'Evaluation published', group: 'oversight', rule: 'Evaluation record at the report\'s publication date (else the record date).' },
   standard: { label: 'Standard adopted or effective', group: 'oversight', rule: 'Standards Implementation record at its effective date (else the record date).' },
   accountability: { label: 'Accountability mechanism', group: 'oversight', rule: 'Accountability & Remedy record at its record date.' },
-  development: { label: 'Observatory development', group: 'observatories', rule: 'Observatory development published by a person, at the event date its source states.' },
+  development: { label: 'Observatory development', group: 'observatories', rule: 'Published observatory development, at the event date its source states.' },
   model: { label: 'AI model announced', group: 'observatories', rule: 'AI Models record (once that dataset is published) at its announcement date.' },
 };
 
 /** Trend series: one per kind of event; the YEAR is the database's own year so a bar equals the database's list for that year.
  *  No Algorithm Register series: the year a system was introduced is not a public field of the register (field
  *  visibility), so its list cannot be filtered by it and the analysis does not count by it either. */
-export const TREND_SERIES: Record<string, { label: string; dataset: string; year: string; api: string | null }> = {
+export const TREND_SERIES: Record<string, { label: string; dataset: string; year: string; api: string | null; /** part of the output only while the dataset has published records */ whenPublished?: boolean }> = {
   laws_adopted: { label: 'AI laws and regulations adopted', dataset: 'law-and-standards', year: 'year of the recorded adoption date (records of kind "legal")', api: '/v1/intel/records?kind=legal&year_adopted={year}' },
   laws_in_force: { label: 'AI laws and regulations entering into force', dataset: 'law-and-standards', year: 'year of the recorded date of entry into force (records of kind "legal")', api: '/v1/intel/records?kind=legal&year_in_force={year}' },
   strategies: { label: 'National AI strategies adopted', dataset: 'law-and-standards', year: 'year of the recorded adoption date (national AI strategies, any status)', api: '/v1/intel/records?kind=policy&subtype=national_ai_strategy&year_adopted={year}' },
@@ -440,5 +448,6 @@ export const TREND_SERIES: Record<string, { label: string; dataset: string; year
   evaluations: { label: 'Evaluations and audits', dataset: 'evaluations', year: 'the record\'s year as the database defines it', api: '/v1/evaluations/records?year_from={year}&year_to={year}' },
   standards: { label: 'Standards implementation records', dataset: 'standards-implementation', year: 'the record\'s year as the database defines it', api: '/v1/standards-implementation/records?year_from={year}&year_to={year}' },
   developments: { label: 'Observatory developments', dataset: 'observatory-developments', year: 'the year of the event date the source states', api: null },
+  research_publications: { label: 'Research publications', dataset: 'research-publications', year: 'the record\'s year as the database defines it (the publication date); shown only when the database has published records', api: '/v1/research-publications/records?year_from={year}&year_to={year}', whenPublished: true },
 };
 export const COVERAGE_NOTE = 'A change in coverage is not a change in prevalence: these are records aipolicy has published so far, by the year of the event. Collection of the databases started in 2025–2026 and reaches back unevenly; the current year is incomplete.';

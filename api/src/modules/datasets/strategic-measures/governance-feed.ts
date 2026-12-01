@@ -22,6 +22,7 @@ import { collectable } from '../../sources/vocab.js';
 import { linkSources } from '../../observatories/link-sources.js';
 import { CURATED_MEASURES, FR_STATUS, type CuratedMeasure } from './curated.js';
 import { FR_SOURCE, PAGES_SOURCE, firstSentences } from './collect.js';
+import { jobStamp } from '../../jobs/context.js';
 
 export const GOVERNANCE_FEED_SOURCES = [FR_SOURCE, PAGES_SOURCE];
 const LS_STATUS: Record<string, string> = { in_force: 'in_force', applies_from: 'adopted', adopted: 'adopted', announced: 'announced', revoked: 'repealed', rescinded: 'repealed' };
@@ -39,12 +40,12 @@ async function proposeInstrument(db: Db, p: { title: string; country: string; su
   if (prop) return { proposal_id: prop.id, record_id: null, created: false };
   const fields = Object.fromEntries(Object.entries({ kind: 'legal', subtype: p.subtype, title: p.title, status: p.status ? LS_STATUS[p.status] ?? null : null, published_on: day(p.event_date), in_force_on: day(p.effective_date),
     official_url: p.url, gazette_ref: p.fr ? `Federal Register ${p.fr}` : null }).filter(([, v]) => v != null));
-  const r = await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status)
-    VALUES ('record','create',$1,'legal',$2,$3::jsonb,$4::jsonb,$5::jsonb,$6::jsonb,'high','normal',$7,'pending') RETURNING id::text AS id`,
+  const r = await db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin, run_id, collector_job_id)
+    VALUES ('record','create',$1,'legal',$2,$3::jsonb,$4::jsonb,$5::jsonb,$6::jsonb,'high','normal',$7,'pending','collector:governance-feed',$8,$9) RETURNING id::text AS id`,
     [p.country, p.title, JSON.stringify(fields),
       JSON.stringify({ feed: 'governance-feed', feed_key: p.key, fr_document_number: p.fr ?? null, measure_type: p.measure_type ?? null, issuing_body: p.issuing_body ?? null, event_date: p.event_date, effective_date: p.effective_date ?? null }),
       JSON.stringify([{ field: 'title', claim: p.title, quote: p.quote, url: p.url, source_title: p.title, publisher: p.publisher, published_on: day(p.event_date), quote_found: true }]),
-      JSON.stringify({ quote_rule: 'found word for word by the collector', checked_on: new Date().toISOString().slice(0, 10) }), [p.reason]]);
+      JSON.stringify({ quote_rule: 'found word for word by the collector', checked_on: new Date().toISOString().slice(0, 10) }), [p.reason], jobStamp().runId, jobStamp().jobId]);
   return { proposal_id: r.rows[0]!.id, record_id: null, created: true };
 }
 
@@ -62,10 +63,10 @@ async function proposeThreshold(db: Db, m: CuratedMeasure, stats: FeedStats) {
     record_id = p.record_id; proposal_id = p.proposal_id; if (p.created) stats.proposals++;
   }
   await db.query(`INSERT INTO lpm_threshold_values (record_id, proposal_id, law_id, value_text, value_log10, unit, triggers, article, quote, source_url, source_publisher, status, status_quote, status_url,
-      event_date, effective_date, date_basis, jurisdiction, title, verification, state, origin, origin_key)
-    VALUES ($1::uuid,$2::uuid,(SELECT id FROM lpm_laws WHERE record_id = $1::uuid),$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'stated in the instrument or by its issuing authority',$16,$17,$18::jsonb,'candidate',$19,$20)`,
+      event_date, effective_date, date_basis, jurisdiction, title, verification, state, origin, origin_key, run_id, collector_job_id)
+    VALUES ($1::uuid,$2::uuid,(SELECT id FROM lpm_laws WHERE record_id = $1::uuid),$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'stated in the instrument or by its issuing authority',$16,$17,$18::jsonb,'candidate',$19,$20,$21,$22)`,
     [record_id, proposal_id, m.threshold_text, m.threshold_log10, m.threshold_unit, m.threshold_triggers ?? null, m.article, m.source_quote, m.source_url, m.source_publisher, m.status ?? null, m.status_quote ?? null, m.status_url ?? null,
-      m.event_date, m.effective_date ?? null, m.jurisdiction, m.title, JSON.stringify({ quote_rule: 'found word for word by the collector', checked_on: new Date().toISOString().slice(0, 10) }), `collector:${PAGES_SOURCE}`, `curated:${m.key}`]);
+      m.event_date, m.effective_date ?? null, m.jurisdiction, m.title, JSON.stringify({ quote_rule: 'found word for word by the collector', checked_on: new Date().toISOString().slice(0, 10) }), `collector:${PAGES_SOURCE}`, `curated:${m.key}`, jobStamp().runId, jobStamp().jobId]);
   stats.values++;
 }
 

@@ -1,6 +1,7 @@
 // After `PUBLIC_APP=1 astro build --outDir app-dist`: the icons, the web app manifest, the service worker (/sw.js, from
 // scripts/app-sw.js) and /app-version.json of the installable web app. Optional argument: the build folder (default
 // app-dist), e.g. `node scripts/app-postbuild.mjs /tmp/app-check`.
+import { on } from './features-lib.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,7 +41,8 @@ fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
-  shortcuts: [{ name: 'Report AI Bias', url: '/report-bias/' }],
+  // Everything visible is Live (owner, 1 Dec 2026): the Report AI Bias shortcut only while the Bias Registry intake operates.
+  shortcuts: on('biasReporting') ? [{ name: 'Report AI Bias', url: '/report-bias/' }] : [{ name: 'Databases', url: '/databases/' }],
 }, null, 2));
 
 // The service worker. Its version is the app version (content/app.json `version`) plus a fingerprint of the build, so

@@ -1,11 +1,11 @@
 {
   "_status": "DRAFT — not approved. Wording for the Observatories arm (/observatories/ and the six /observatories/<slug>/ pages), rewritten after the owner's decision of 1 Dec 2026 (\"observatories need to be different products\", not a remake of the databases). Every changed line is listed old → new in docs/WORDING-PACK-OBSERVATORIES.md for the owner's approval. The pages read only published items from GET /v1/observatories… (docs/OBSERVATORIES.md §9) and show honest empty states until a person has published one. `slug` (the page address) and `api` are the observatory's key.",
   "pageTitle": "AI Observatories: what is changing in frontier AI, safety, risk and research — aipolicy",
-  "description": "Six aipolicy observatories, in build: each follows one field of AI as it changes — model releases, compute, research, conferences, safety, risk, geopolitics and socioeconomic impact — with its own sources and trackers, reviewed by a person.",
+  "description": "Six aipolicy observatories: each follows one field of AI as it changes — model releases, compute, research, conferences, safety, risk, geopolitics and socioeconomic impact — with its own sources and trackers. Every item is checked against its source before it is published.",
   "kicker": "Observatories",
-  "badge": "In build",
+  "badge": "",
   "title": "Six observatories. Each follows one field as it changes.",
-  "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked by a person before it is published.",
+  "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked against its source before it is published. Items of the first release were checked by an independent AI check; every monthly update is approved by a person.",
   "armExplainer": "Observatories watch how AI itself, and its effects, are changing.",
   "difference": {
     "label": "Observatories and databases",
@@ -19,14 +19,14 @@
   "listTitle": "The six observatories",
   "card": {
     "tracks": "Tracks",
-    "plannedTracks": "Will track",
+    "plannedTracks": "Follows",
     "latest": "Latest activity",
     "noActivity": "No published items yet",
     "published": "published items",
     "open": "Open the observatory",
     "stage": {
-      "active": "Trackers running",
-      "in_build": "Trackers in build"
+      "active": "Live",
+      "in_build": ""
     }
   },
   "loading": "Loading…",
@@ -39,7 +39,7 @@
     "latest": "Latest activity",
     "collection": "Last collection",
     "notYet": "not yet",
-    "schedule": "Collected once a month; every item checked by a person"
+    "schedule": "Collected once a month; every item checked against its source before it is published"
   },
   "nav": {
     "label": "On this page",
@@ -77,7 +77,7 @@
     "sort": "Sort",
     "showing": "Showing {from}–{to} of {total}",
     "none": "No items match.",
-    "empty": "Nothing published in this tracker yet. Collection runs once a month; a person checks every item against its source before it appears here.",
+    "empty": "Nothing published in this tracker yet. Collection runs once a month; every item is checked against its source before it appears here.",
     "prev": "Previous",
     "next": "Next",
     "source": "Source",
@@ -93,8 +93,8 @@
     "profileSpan": "From {first} to {latest}",
     "upcoming": "Upcoming",
     "past": "Past",
-    "inBuild": "This observatory's trackers are in build. It will follow:",
-    "inBuildNote": "Until they are built, this page shows the observatory's scope and its honest state.",
+    "inBuild": "This observatory follows:",
+    "inBuildNote": "Its trackers appear here once the first items have been checked against their sources.",
     "reset": "Clear filters",
     "share": "Copy link to this view",
     "copied": "Link copied",
@@ -112,7 +112,7 @@
     "notFoundAsOf": "Not found (as of {date})",
     "checkedOn": "checked {date}",
     "upkeepPath": {
-      "monthly_collector": "Collected every month, checked by a person",
+      "monthly_collector": "Collected every month; monthly updates approved by a person",
       "manual_admin": "Entered by a person in the admin",
       "collector_and_manual": "Collected every month and completed by a person"
     },
@@ -123,7 +123,8 @@
     "linkCount": "papers in the {db} database match this observatory's topics. The observatory counts them; the database lists them.",
     "linkOpen": "Open in {db}",
     "linkNote": "Each topic or type opens the database with that filter. Every count and chart on this page links to the same records.",
-    "dataPackage": "Data package (licence, method, columns)"
+    "dataPackage": "Data package (licence, method, columns)",
+    "lsCandidate": "Candidate — awaiting review in Law & Standards"
   },
   "indicators": {
     "title": "Indicators & timelines",
@@ -136,11 +137,12 @@
     "outside": "{n} items dated outside the last {months} months are not shown.",
     "inBuild": "Indicators come with this observatory's trackers.",
     "allAbove": "Every chart of this observatory is shown above, with the key questions.",
+    "yearOnly": "{n} items are dated to the year only. They have no month, so they are counted here and not drawn in a month.",
     "undated": "{n} items have no date and are not counted."
   },
   "briefing": {
     "title": "Monthly briefing",
-    "badge": "DRAFT",
+    "badge": "",
     "placeholder": "Briefings start when AI is switched on.",
     "text": "Each month a short briefing will be drafted with AI from this observatory's published items only, citing every item it uses; a person reads and approves it before it appears here. AI is switched off for now, so no briefing has been written — nothing on this page is written by AI."
   },
@@ -166,7 +168,8 @@
     "cite": "How to cite",
     "inclusionTitle": "Inclusion rules",
     "upkeepTitle": "How each tracker stays current",
-    "questionsTitle": "Key questions and their method"
+    "questionsTitle": "Key questions and their method",
+    "editionWord": "monthly edition"
   },
   "related": {
     "title": "Related in our databases",
@@ -278,9 +281,9 @@
     "next": "Next",
     "whatsNew": "Latest developments",
     "seeAll": "What's new this month",
-    "empty": "Nothing published yet. The figures, the chart and the month's developments appear here once a person has checked and approved the first items; collection runs once a month.",
+    "empty": "Nothing published yet. The figures, the chart and the month's developments appear here once the first items have been checked and approved; collection runs once a month.",
     "emptyPreview": "Nothing collected yet.",
-    "inBuild": "This observatory is in build. It is designed to follow:"
+    "inBuild": "This observatory follows:"
   },
   "questions": {
     "title": "Key questions",
@@ -336,5 +339,80 @@
   },
   "empty": {
     "related": "See the related databases"
+  },
+  "_live_only": "1 Dec 2026 (DRAFT, docs/WORDING-PACK-OBSERVATORIES.md \"1 Dec 2026 — Live-only pass\"): everything visible is Live — description, badge, card.stage, trackers.inBuild/inBuildNote, summary.inBuild and briefing.badge no longer say \"in build\" or DRAFT; the monthly briefing section is shown only once AI-written content operates (content/features.json aiWriting). New: trackers.lsCandidate (drawer text for a view item whose Law & Standards record is still a candidate). method.editionWord (new): the citation's edition, was the fixed text \"edition in build\".",
+  "figures": {
+    "_status": "DRAFT — not approved. Design pass of 1 Dec 2026, part 3 (docs/WORDING-PACK-DESIGN-PASS.md).",
+    "no": "Fig. {n} · Question {q}",
+    "tabs": {
+      "chart": "Chart",
+      "table": "Table",
+      "method": "Method"
+    },
+    "rule": "Rule",
+    "figure": "Figure",
+    "counted": "Counted how",
+    "readWith": "Read with care",
+    "updated": "Updated",
+    "updatedText": "Collected in the monthly cycle. Last collection: {date}.",
+    "notes": "Notes on this chart",
+    "more": "More figures for this question",
+    "ann": {
+      "notStated": {
+        "key": "Not stated",
+        "text": "No source we hold states it. Not stated does not mean no."
+      },
+      "firstItems": {
+        "key": "First items",
+        "text": "Earlier months are empty, not quiet: the tracker holds no item dated before this month."
+      }
+    }
+  },
+  "titleBlock": {
+    "tag": "Observatory {num}",
+    "collected": "Collected",
+    "monthly": "monthly cycle"
+  },
+  "strata": {
+    "_status": "DRAFT — not approved. Design pass of 1 Dec 2026, part 3.",
+    "title": "How this observatory is built",
+    "intro": "Peel a layer to see what is in it. The same five layers hold up every observatory.",
+    "peel": "Peel a layer:",
+    "group": "Method layers",
+    "whole": "All five layers",
+    "layer": "Layer {n}",
+    "wholeKicker": "The method in five layers",
+    "detailsLabel": "Full detail",
+    "layers": [
+      {
+        "n": "01",
+        "label": "Sources",
+        "section": "sources"
+      },
+      {
+        "n": "02",
+        "label": "Inclusion rule",
+        "section": "scope"
+      },
+      {
+        "n": "03",
+        "label": "Checks",
+        "section": "evidence"
+      },
+      {
+        "n": "04",
+        "label": "Review gate",
+        "section": "checks"
+      },
+      {
+        "n": "05",
+        "label": "Update path",
+        "section": "updates"
+      }
+    ],
+    "more": "The rest of the method",
+    "moreIntro": "What the observatory is, its fields, how every figure is calculated, its limits, and versions and citation.",
+    "live": "Sources and rules, read live",
+    "liveIntro": "The source list and the written rules as the API serves them today."
   }
 }

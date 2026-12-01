@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmHero from '../components/arms/ArmHero.astro';
 import A from '../content/arms/advisory.json';
 import '../styles/arms.css';
-const tag = (s: string) => A.statusLabels[s as 'available' | 'development'] ?? s;
+import { shown } from '../lib/features.js';
+const tag = (s: string) => (A.statusLabels as Record<string, string>)[s] ?? '';
 ---
 <BaseLayout title={A.pageTitle} description={A.description} active="services">
   <div class="arm-wrap adv">
@@ -19,7 +20,7 @@ const tag = (s: string) => A.statusLabels[s as 'available' | 'development'] ?? s
       <div class="arm-section__head"><h2 class="arm-h2" id="adv-services">{A.servicesTitle}</h2></div>
       <p class="arm-note">{A.servicesNote}</p>
       <ul class="adv-services">
-        {A.services.map((s) => (
+        {A.services.filter(shown).map((s) => (
           <li class:list={['adv-service', { 'adv-service--dev': s.status === 'development' }]}>
             <p class="adv-service__tag">{tag(s.status)}</p>
             <h3 class="adv-service__name">{s.name}</h3>

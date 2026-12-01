@@ -1,0 +1,1188 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "algorithm-register",
+  "title": "Global Algorithm Register",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../algorithm-register.md",
+  "description": "A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.",
+  "unit_of_observation": "system",
+  "id_format": "AR- followed by 10 hexadecimal characters of sha256(source_id, source_record_id) (schema note; no database constraint)",
+  "api": "/v1/algorithms",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Entries copied from official registers keep each register's licence, listed under Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). Global Algorithm Register, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "id",
+        "title": "Register ID",
+        "type": "string",
+        "description": "Our identifier for the row. It is derived from the source and the entry's id in that source, so it stays the same from one monthly snapshot to the next."
+      },
+      {
+        "name": "kind",
+        "title": "Kind of record",
+        "type": "string",
+        "description": "What sort of source the row comes from: an official register entry, a research compilation, a category of commercial AI use, an oversight-body compendium, an academic repository, a non-official open database or an official survey. Decided per source.",
+        "constraints": {
+          "enum": [
+            "official_register",
+            "research_compilation",
+            "commercial_ai_category",
+            "oversight_compendium",
+            "academic_repository",
+            "non_official_open_database",
+            "official_survey"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "official_register",
+              "label": "Official register entry",
+              "definition": "An entry in a register or inventory kept by the public body itself or by its government."
+            },
+            {
+              "code": "research_compilation",
+              "label": "Research compilation",
+              "definition": "A case collected by a public research body from public material (the European Commission Joint Research Centre's Public Sector Tech Watch). It overlaps with official registers and is included for breadth, not for counting."
+            },
+            {
+              "code": "commercial_ai_category",
+              "label": "Category of commercial AI use",
+              "definition": "A category of off-the-shelf commercial AI that an agency reports using, as published in the United States federal inventory. It is not one system."
+            },
+            {
+              "code": "oversight_compendium",
+              "label": "Oversight-body compendium",
+              "definition": "A system listed in a compendium published by an official oversight body (for example an ombudsman), from what agencies reported to it."
+            },
+            {
+              "code": "academic_repository",
+              "label": "Academic open repository",
+              "definition": "A system described in an openly licensed repository kept by a university research group."
+            },
+            {
+              "code": "non_official_open_database",
+              "label": "Non-official open database",
+              "definition": "A system listed in an openly licensed database kept by a civil-society observatory, not by the public body."
+            },
+            {
+              "code": "official_survey",
+              "label": "Official survey",
+              "definition": "A project reported in an official survey (for example a national council's survey of AI projects in courts)."
+            }
+          ]
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Country code",
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 code of the country of the public body; EU for EU institutions."
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 code of the country of the public body; EU for EU institutions."
+      },
+      {
+        "name": "level",
+        "title": "Level of government",
+        "type": "string",
+        "description": "national, regional, local, supranational, other_public.",
+        "constraints": {
+          "enum": [
+            "national",
+            "regional",
+            "local",
+            "supranational",
+            "other_public"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "national",
+              "label": "National",
+              "definition": null
+            },
+            {
+              "code": "regional",
+              "label": "Regional (state, province, region)",
+              "definition": null
+            },
+            {
+              "code": "local",
+              "label": "Local (city, municipality)",
+              "definition": null
+            },
+            {
+              "code": "supranational",
+              "label": "Supranational",
+              "definition": null
+            },
+            {
+              "code": "other_public",
+              "label": "Other public body",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "subnational_unit",
+        "title": "State / region / city",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "public_body",
+        "title": "Public body",
+        "type": "string",
+        "description": "The body that uses or owns the system, as the source writes it."
+      },
+      {
+        "name": "public_body_type",
+        "title": "Type of body",
+        "type": "string",
+        "description": "Filled only where it follows from a source field; otherwise empty.",
+        "constraints": {
+          "enum": [
+            "ministry_or_department",
+            "agency_or_regulator",
+            "municipality",
+            "regional_government",
+            "police_or_justice",
+            "health_body",
+            "education_body",
+            "social_security_body",
+            "tax_or_customs",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "ministry_or_department",
+              "label": "Ministry or department",
+              "definition": null
+            },
+            {
+              "code": "agency_or_regulator",
+              "label": "Agency or regulator",
+              "definition": null
+            },
+            {
+              "code": "municipality",
+              "label": "Municipality",
+              "definition": null
+            },
+            {
+              "code": "regional_government",
+              "label": "Regional government",
+              "definition": null
+            },
+            {
+              "code": "police_or_justice",
+              "label": "Police or justice",
+              "definition": null
+            },
+            {
+              "code": "health_body",
+              "label": "Health body",
+              "definition": null
+            },
+            {
+              "code": "education_body",
+              "label": "Education body",
+              "definition": null
+            },
+            {
+              "code": "social_security_body",
+              "label": "Social security body",
+              "definition": null
+            },
+            {
+              "code": "tax_or_customs",
+              "label": "Tax or customs",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "name_original",
+        "title": "System name (as published)",
+        "type": "string",
+        "description": "From the register's own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes."
+      },
+      {
+        "name": "name_en",
+        "title": "English name (if the source gives one)",
+        "type": "string",
+        "description": "Only where the source itself provides an English version."
+      },
+      {
+        "name": "language",
+        "title": "Language",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "description_original",
+        "title": "Description (as published)",
+        "type": "string",
+        "description": "From the register's own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes."
+      },
+      {
+        "name": "status",
+        "title": "Status",
+        "type": "string",
+        "description": "in_use, in_development, pilot, decommissioned, planned, not_stated; mapped from the source wording shown next to it.",
+        "constraints": {
+          "enum": [
+            "in_use",
+            "in_development",
+            "pilot",
+            "planned",
+            "decommissioned",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "in_use",
+              "label": "In use",
+              "definition": null
+            },
+            {
+              "code": "in_development",
+              "label": "In development",
+              "definition": null
+            },
+            {
+              "code": "pilot",
+              "label": "Pilot",
+              "definition": null
+            },
+            {
+              "code": "planned",
+              "label": "Planned",
+              "definition": null
+            },
+            {
+              "code": "decommissioned",
+              "label": "Ended",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "src_status",
+        "title": "Status (source wording)",
+        "type": "string",
+        "description": "in_use, in_development, pilot, decommissioned, planned, not_stated; mapped from the source wording shown next to it."
+      },
+      {
+        "name": "start_date",
+        "title": "In use since",
+        "type": "string",
+        "description": "As stated by the source."
+      },
+      {
+        "name": "end_date",
+        "title": "Ended",
+        "type": "string",
+        "description": "As stated by the source."
+      },
+      {
+        "name": "policy_area",
+        "title": "Policy area (derived)",
+        "type": "string",
+        "description": "One of 19 areas. Basis source_field = mapped from the source's own category; human_confirmed = confirmed by a person; not_coded = no rule fired. A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+        "constraints": {
+          "enum": [
+            "social_benefits",
+            "employment",
+            "tax_and_revenue",
+            "policing_and_security",
+            "justice_and_courts",
+            "migration_and_borders",
+            "health",
+            "education",
+            "transport_and_mobility",
+            "environment_and_energy",
+            "housing_and_planning",
+            "public_services_and_customer_contact",
+            "internal_administration",
+            "defence",
+            "agriculture_and_food",
+            "economy_and_business",
+            "culture_and_archives",
+            "statistics_and_research",
+            "other",
+            "not_coded"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "social_benefits",
+              "label": "Social benefits",
+              "definition": null
+            },
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": null
+            },
+            {
+              "code": "tax_and_revenue",
+              "label": "Tax and revenue",
+              "definition": null
+            },
+            {
+              "code": "policing_and_security",
+              "label": "Policing and security",
+              "definition": null
+            },
+            {
+              "code": "justice_and_courts",
+              "label": "Justice and courts",
+              "definition": null
+            },
+            {
+              "code": "migration_and_borders",
+              "label": "Migration and borders",
+              "definition": null
+            },
+            {
+              "code": "health",
+              "label": "Health",
+              "definition": null
+            },
+            {
+              "code": "education",
+              "label": "Education",
+              "definition": null
+            },
+            {
+              "code": "transport_and_mobility",
+              "label": "Transport and mobility",
+              "definition": null
+            },
+            {
+              "code": "environment_and_energy",
+              "label": "Environment and energy",
+              "definition": null
+            },
+            {
+              "code": "housing_and_planning",
+              "label": "Housing and planning",
+              "definition": null
+            },
+            {
+              "code": "public_services_and_customer_contact",
+              "label": "Public services and customer contact",
+              "definition": null
+            },
+            {
+              "code": "internal_administration",
+              "label": "Internal administration",
+              "definition": null
+            },
+            {
+              "code": "defence",
+              "label": "Defence",
+              "definition": null
+            },
+            {
+              "code": "agriculture_and_food",
+              "label": "Agriculture and food",
+              "definition": null
+            },
+            {
+              "code": "economy_and_business",
+              "label": "Economy and business",
+              "definition": null
+            },
+            {
+              "code": "culture_and_archives",
+              "label": "Culture and archives",
+              "definition": null
+            },
+            {
+              "code": "statistics_and_research",
+              "label": "Statistics and research",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_coded",
+              "label": "Not coded",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "policy_area_basis",
+        "title": "Policy area: basis",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "function",
+        "title": "What it does (derived)",
+        "type": "string",
+        "description": "Function of the system, from the source's own task label (source_field) or confirmed by a person (human_confirmed). A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+        "constraints": {
+          "enum": [
+            "eligibility_or_entitlement_decision",
+            "risk_scoring_or_fraud_detection",
+            "prioritisation_or_triage",
+            "prediction_or_forecasting",
+            "classification_or_detection",
+            "matching_or_allocation",
+            "chatbot_or_virtual_assistant",
+            "text_generation_or_summarisation",
+            "translation_or_transcription",
+            "image_or_video_analysis",
+            "search_or_information_retrieval",
+            "process_automation",
+            "other",
+            "not_coded"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "eligibility_or_entitlement_decision",
+              "label": "Eligibility or entitlement decision",
+              "definition": null
+            },
+            {
+              "code": "risk_scoring_or_fraud_detection",
+              "label": "Risk scoring or fraud detection",
+              "definition": null
+            },
+            {
+              "code": "prioritisation_or_triage",
+              "label": "Prioritisation or triage",
+              "definition": null
+            },
+            {
+              "code": "prediction_or_forecasting",
+              "label": "Prediction or forecasting",
+              "definition": null
+            },
+            {
+              "code": "classification_or_detection",
+              "label": "Classification or detection",
+              "definition": null
+            },
+            {
+              "code": "matching_or_allocation",
+              "label": "Matching or allocation",
+              "definition": null
+            },
+            {
+              "code": "chatbot_or_virtual_assistant",
+              "label": "Chatbot or virtual assistant",
+              "definition": null
+            },
+            {
+              "code": "text_generation_or_summarisation",
+              "label": "Text generation or summarisation",
+              "definition": null
+            },
+            {
+              "code": "translation_or_transcription",
+              "label": "Translation or transcription",
+              "definition": null
+            },
+            {
+              "code": "image_or_video_analysis",
+              "label": "Image or video analysis",
+              "definition": null
+            },
+            {
+              "code": "search_or_information_retrieval",
+              "label": "Search or information retrieval",
+              "definition": null
+            },
+            {
+              "code": "process_automation",
+              "label": "Process automation",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_coded",
+              "label": "Not coded",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "function_basis",
+        "title": "Function: basis",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "technology",
+        "title": "Technology (derived)",
+        "type": "string",
+        "description": "rule_based, machine_learning, generative_ai, computer_vision, natural_language_processing, robotic_process_automation, statistical_model, mixed, not_stated.",
+        "constraints": {
+          "enum": [
+            "rule_based",
+            "machine_learning",
+            "generative_ai",
+            "computer_vision",
+            "natural_language_processing",
+            "robotic_process_automation",
+            "statistical_model",
+            "mixed",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "rule_based",
+              "label": "Rule-based",
+              "definition": null
+            },
+            {
+              "code": "machine_learning",
+              "label": "Machine learning",
+              "definition": null
+            },
+            {
+              "code": "generative_ai",
+              "label": "Generative AI",
+              "definition": null
+            },
+            {
+              "code": "computer_vision",
+              "label": "Computer vision",
+              "definition": null
+            },
+            {
+              "code": "natural_language_processing",
+              "label": "Natural language processing",
+              "definition": null
+            },
+            {
+              "code": "robotic_process_automation",
+              "label": "Robotic process automation",
+              "definition": null
+            },
+            {
+              "code": "statistical_model",
+              "label": "Statistical model",
+              "definition": null
+            },
+            {
+              "code": "mixed",
+              "label": "Mixed (rules and learning)",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "technology_basis",
+        "title": "Technology: basis",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "automation_level",
+        "title": "Role in decisions",
+        "type": "string",
+        "description": "Only from explicit source statements: fully_automated_decision, human_decides_with_support, no_decision_about_individuals, not_stated. Shown where the source has a field for it (source_field) or a person has confirmed it (human_confirmed). A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+        "constraints": {
+          "enum": [
+            "fully_automated_decision",
+            "human_decides_with_support",
+            "no_decision_about_individuals",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "fully_automated_decision",
+              "label": "Fully automated",
+              "definition": null
+            },
+            {
+              "code": "human_decides_with_support",
+              "label": "A person decides, with support from the system",
+              "definition": null
+            },
+            {
+              "code": "no_decision_about_individuals",
+              "label": "No decision about individuals",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "automation_basis",
+        "title": "Role: basis",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "src_category",
+        "title": "Category (source wording)",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "src_risk_label",
+        "title": "Risk / impact label (source wording)",
+        "type": "string",
+        "description": "The source's own classification, verbatim (for example a Canadian impact level or a US \"rights-impacting\" flag). Labels from different sources are not comparable."
+      },
+      {
+        "name": "impact_assessment",
+        "title": "Impact assessment",
+        "type": "string",
+        "description": "yes or no only where the source has an explicit field; otherwise not_stated.",
+        "constraints": {
+          "enum": [
+            "yes",
+            "no",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "yes",
+              "label": "Yes",
+              "definition": null
+            },
+            {
+              "code": "no",
+              "label": "No",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "impact_assessment_detail",
+        "title": "Impact assessment: detail",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "personal_data",
+        "title": "Personal data",
+        "type": "string",
+        "description": "yes or no only where the source has an explicit field; otherwise not_stated.",
+        "constraints": {
+          "enum": [
+            "yes",
+            "no",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "yes",
+              "label": "Yes",
+              "definition": null
+            },
+            {
+              "code": "no",
+              "label": "No",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "human_oversight_original",
+        "title": "Human oversight (as published)",
+        "type": "string",
+        "description": "The source's own text."
+      },
+      {
+        "name": "legal_basis_original",
+        "title": "Legal basis (as published)",
+        "type": "string",
+        "description": "The source's own text."
+      },
+      {
+        "name": "developer",
+        "title": "Developer / supplier",
+        "type": "string",
+        "description": "Supplier as written; in_house, external, mixed or not_stated."
+      },
+      {
+        "name": "developer_type",
+        "title": "Developed",
+        "type": "string",
+        "description": "Supplier as written; in_house, external, mixed or not_stated.",
+        "constraints": {
+          "enum": [
+            "in_house",
+            "external",
+            "mixed",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "values": [
+            {
+              "code": "in_house",
+              "label": "In-house",
+              "definition": null
+            },
+            {
+              "code": "external",
+              "label": "External supplier",
+              "definition": null
+            },
+            {
+              "code": "mixed",
+              "label": "In-house and external",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "contact_original",
+        "title": "Contact (organisation)",
+        "type": "string",
+        "description": "Organisational contact only. Personal names and personal e-mail addresses are removed."
+      },
+      {
+        "name": "source_name",
+        "title": "Source register",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "source_id",
+        "title": "Source ID",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "source_record_id",
+        "title": "ID in source",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "entry_url",
+        "title": "Link to the entry",
+        "type": "string",
+        "description": "The entry's page in the official source, or the file it was taken from.",
+        "format": "uri"
+      },
+      {
+        "name": "source_updated",
+        "title": "Source last updated",
+        "type": "string",
+        "description": "The source's own date for the entry, and when we retrieved it (UTC)."
+      },
+      {
+        "name": "retrieved_at",
+        "title": "Retrieved (UTC)",
+        "type": "string",
+        "description": "The source's own date for the entry, and when we retrieved it (UTC).",
+        "format": "date-time"
+      },
+      {
+        "name": "possible_duplicate_of",
+        "title": "Possibly the same system as",
+        "type": "string",
+        "description": "Another row with the same country, body and name from a different source. A flag for review; nothing was merged."
+      },
+      {
+        "name": "notes",
+        "title": "Notes",
+        "type": "string",
+        "description": null
+      },
+      {
+        "name": "first_seen",
+        "title": "First seen (snapshot)",
+        "type": "string",
+        "description": "The monthly snapshot in which the row first appeared, and the latest snapshot in which its source still listed it."
+      },
+      {
+        "name": "last_seen",
+        "title": "Last seen (snapshot)",
+        "type": "string",
+        "description": "The monthly snapshot in which the row first appeared, and the latest snapshot in which its source still listed it."
+      },
+      {
+        "name": "withdrawn_at",
+        "title": "Withdrawn from the source",
+        "type": "string",
+        "description": "The date on which a monthly update no longer found the entry in its source. The row is kept, never deleted."
+      }
+    ]
+  },
+  "codebook_entries": [
+    {
+      "column": "Register ID",
+      "meaning": "Our identifier for the row. It is derived from the source and the entry's id in that source, so it stays the same from one monthly snapshot to the next.",
+      "origin": "ours"
+    },
+    {
+      "column": "Kind of record",
+      "meaning": "What sort of source the row comes from: an official register entry, a research compilation, a category of commercial AI use, an oversight-body compendium, an academic repository, a non-official open database or an official survey. Decided per source.",
+      "origin": "ours"
+    },
+    {
+      "column": "Country code / Country",
+      "meaning": "ISO 3166-1 alpha-2 code of the country of the public body; EU for EU institutions.",
+      "origin": "source"
+    },
+    {
+      "column": "Level of government",
+      "meaning": "national, regional, local, supranational, other_public.",
+      "origin": "source"
+    },
+    {
+      "column": "Public body",
+      "meaning": "The body that uses or owns the system, as the source writes it.",
+      "origin": "source"
+    },
+    {
+      "column": "Type of body",
+      "meaning": "Filled only where it follows from a source field; otherwise empty.",
+      "origin": "derived"
+    },
+    {
+      "column": "System name / Description",
+      "meaning": "From the register's own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes.",
+      "origin": "source"
+    },
+    {
+      "column": "English name",
+      "meaning": "Only where the source itself provides an English version.",
+      "origin": "source"
+    },
+    {
+      "column": "Status",
+      "meaning": "in_use, in_development, pilot, decommissioned, planned, not_stated; mapped from the source wording shown next to it.",
+      "origin": "mapped"
+    },
+    {
+      "column": "In use since / Ended",
+      "meaning": "As stated by the source.",
+      "origin": "source"
+    },
+    {
+      "column": "Policy area (derived)",
+      "meaning": "One of 19 areas. Basis source_field = mapped from the source's own category; human_confirmed = confirmed by a person; not_coded = no rule fired. A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+      "origin": "derived"
+    },
+    {
+      "column": "What it does (derived)",
+      "meaning": "Function of the system, from the source's own task label (source_field) or confirmed by a person (human_confirmed). A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+      "origin": "derived"
+    },
+    {
+      "column": "Technology (derived)",
+      "meaning": "rule_based, machine_learning, generative_ai, computer_vision, natural_language_processing, robotic_process_automation, statistical_model, mixed, not_stated.",
+      "origin": "derived"
+    },
+    {
+      "column": "Role in decisions",
+      "meaning": "Only from explicit source statements: fully_automated_decision, human_decides_with_support, no_decision_about_individuals, not_stated. Shown where the source has a field for it (source_field) or a person has confirmed it (human_confirmed). A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+      "origin": "derived"
+    },
+    {
+      "column": "Risk / impact label",
+      "meaning": "The source's own classification, verbatim (for example a Canadian impact level or a US \"rights-impacting\" flag). Labels from different sources are not comparable.",
+      "origin": "source"
+    },
+    {
+      "column": "Impact assessment / Personal data",
+      "meaning": "yes or no only where the source has an explicit field; otherwise not_stated.",
+      "origin": "source"
+    },
+    {
+      "column": "Human oversight / Legal basis",
+      "meaning": "The source's own text.",
+      "origin": "source"
+    },
+    {
+      "column": "Developer / Developed",
+      "meaning": "Supplier as written; in_house, external, mixed or not_stated.",
+      "origin": "source"
+    },
+    {
+      "column": "Contact",
+      "meaning": "Organisational contact only. Personal names and personal e-mail addresses are removed.",
+      "origin": "source"
+    },
+    {
+      "column": "Link to the entry",
+      "meaning": "The entry's page in the official source, or the file it was taken from.",
+      "origin": "provenance"
+    },
+    {
+      "column": "Source last updated / Retrieved",
+      "meaning": "The source's own date for the entry, and when we retrieved it (UTC).",
+      "origin": "provenance"
+    },
+    {
+      "column": "Possibly the same system as",
+      "meaning": "Another row with the same country, body and name from a different source. A flag for review; nothing was merged.",
+      "origin": "ours"
+    },
+    {
+      "column": "First seen / Last seen",
+      "meaning": "The monthly snapshot in which the row first appeared, and the latest snapshot in which its source still listed it.",
+      "origin": "ours"
+    },
+    {
+      "column": "Withdrawn from the source",
+      "meaning": "The date on which a monthly update no longer found the entry in its source. The row is kept, never deleted.",
+      "origin": "ours"
+    }
+  ],
+  "kinds": {
+    "official_register": {
+      "label": "Official register entry",
+      "workbook": "Official register entry",
+      "definition": "An entry in a register or inventory kept by the public body itself or by its government."
+    },
+    "research_compilation": {
+      "label": "Research compilation",
+      "workbook": "Research compilation (European Commission JRC)",
+      "definition": "A case collected by a public research body from public material (the European Commission Joint Research Centre's Public Sector Tech Watch). It overlaps with official registers and is included for breadth, not for counting."
+    },
+    "commercial_ai_category": {
+      "label": "Category of commercial AI use",
+      "workbook": "Category of commercial AI use (not one system)",
+      "definition": "A category of off-the-shelf commercial AI that an agency reports using, as published in the United States federal inventory. It is not one system."
+    },
+    "oversight_compendium": {
+      "label": "Oversight-body compendium",
+      "workbook": "Oversight-body compendium (official)",
+      "definition": "A system listed in a compendium published by an official oversight body (for example an ombudsman), from what agencies reported to it."
+    },
+    "academic_repository": {
+      "label": "Academic open repository",
+      "workbook": "Academic open repository",
+      "definition": "A system described in an openly licensed repository kept by a university research group."
+    },
+    "non_official_open_database": {
+      "label": "Non-official open database",
+      "workbook": "Non-official open database",
+      "definition": "A system listed in an openly licensed database kept by a civil-society observatory, not by the public body."
+    },
+    "official_survey": {
+      "label": "Official survey",
+      "workbook": "Official survey of court AI projects",
+      "definition": "A project reported in an official survey (for example a national council's survey of AI projects in courts)."
+    }
+  },
+  "vocabularies": {
+    "status": {
+      "in_use": "In use",
+      "in_development": "In development",
+      "pilot": "Pilot",
+      "planned": "Planned",
+      "decommissioned": "Ended",
+      "not_stated": "Not stated"
+    },
+    "level": {
+      "national": "National",
+      "regional": "Regional (state, province, region)",
+      "local": "Local (city, municipality)",
+      "supranational": "Supranational",
+      "other_public": "Other public body"
+    },
+    "policy_area": {
+      "social_benefits": "Social benefits",
+      "employment": "Employment",
+      "tax_and_revenue": "Tax and revenue",
+      "policing_and_security": "Policing and security",
+      "justice_and_courts": "Justice and courts",
+      "migration_and_borders": "Migration and borders",
+      "health": "Health",
+      "education": "Education",
+      "transport_and_mobility": "Transport and mobility",
+      "environment_and_energy": "Environment and energy",
+      "housing_and_planning": "Housing and planning",
+      "public_services_and_customer_contact": "Public services and customer contact",
+      "internal_administration": "Internal administration",
+      "defence": "Defence",
+      "agriculture_and_food": "Agriculture and food",
+      "economy_and_business": "Economy and business",
+      "culture_and_archives": "Culture and archives",
+      "statistics_and_research": "Statistics and research",
+      "other": "Other",
+      "not_coded": "Not coded"
+    },
+    "function": {
+      "eligibility_or_entitlement_decision": "Eligibility or entitlement decision",
+      "risk_scoring_or_fraud_detection": "Risk scoring or fraud detection",
+      "prioritisation_or_triage": "Prioritisation or triage",
+      "prediction_or_forecasting": "Prediction or forecasting",
+      "classification_or_detection": "Classification or detection",
+      "matching_or_allocation": "Matching or allocation",
+      "chatbot_or_virtual_assistant": "Chatbot or virtual assistant",
+      "text_generation_or_summarisation": "Text generation or summarisation",
+      "translation_or_transcription": "Translation or transcription",
+      "image_or_video_analysis": "Image or video analysis",
+      "search_or_information_retrieval": "Search or information retrieval",
+      "process_automation": "Process automation",
+      "other": "Other",
+      "not_coded": "Not coded"
+    },
+    "technology": {
+      "rule_based": "Rule-based",
+      "machine_learning": "Machine learning",
+      "generative_ai": "Generative AI",
+      "computer_vision": "Computer vision",
+      "natural_language_processing": "Natural language processing",
+      "robotic_process_automation": "Robotic process automation",
+      "statistical_model": "Statistical model",
+      "mixed": "Mixed (rules and learning)",
+      "not_stated": "Not stated"
+    },
+    "automation_level": {
+      "fully_automated_decision": "Fully automated",
+      "human_decides_with_support": "A person decides, with support from the system",
+      "no_decision_about_individuals": "No decision about individuals",
+      "not_stated": "Not stated"
+    },
+    "public_body_type": {
+      "ministry_or_department": "Ministry or department",
+      "agency_or_regulator": "Agency or regulator",
+      "municipality": "Municipality",
+      "regional_government": "Regional government",
+      "police_or_justice": "Police or justice",
+      "health_body": "Health body",
+      "education_body": "Education body",
+      "social_security_body": "Social security body",
+      "tax_or_customs": "Tax or customs",
+      "other": "Other"
+    },
+    "developer_type": {
+      "in_house": "In-house",
+      "external": "External supplier",
+      "mixed": "In-house and external",
+      "not_stated": "Not stated"
+    },
+    "impact_assessment": {
+      "yes": "Yes",
+      "no": "No",
+      "not_stated": "Not stated"
+    },
+    "personal_data": {
+      "yes": "Yes",
+      "no": "No",
+      "not_stated": "Not stated"
+    },
+    "basis": {
+      "source_field": "Mapped from the source's own category",
+      "rule": "Keyword rule on the source text",
+      "not_coded": "Not coded",
+      "extracted": "Extracted from a structured source field",
+      "human_confirmed": "Confirmed by a person",
+      "not_checked": "Keyword rule, not yet checked by a person: not shown"
+    },
+    "change": {
+      "new": "New",
+      "changed": "Changed",
+      "withdrawn": "Withdrawn"
+    },
+    "refresh_mode": {
+      "automatic": "Downloaded again automatically each month",
+      "manual": "Carried forward; updated by hand",
+      "none": "Not in the register"
+    },
+    "automation_feasibility": {
+      "high": "Stable file or API",
+      "medium": "Structured web pages",
+      "low": "PDF or manual"
+    }
+  },
+  "description_rule": "From the register's own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes.",
+  "withheld_rule": "A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+  "limitations": [
+    "It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.",
+    "Names and descriptions in the \"as published\" fields are taken from the official source's own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. An empty field means the source does not state it; nothing was guessed.",
+    "Fields marked \"derived\" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a \"basis\": source_field (mapped from the source's own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person. Policy area, what it does and role in decisions are published only where the source states them (source_field) or a person has confirmed them (human_confirmed); a code from a keyword rule alone is not published until a person has checked it (the field is empty and its basis is not_checked).",
+    "The same system can appear twice when two sources list it (for example a city register and a national one). Such rows are flagged as possibly the same system, not removed.",
+    "Risk and impact labels are each source's own wording. Labels from different sources are not comparable.",
+    "Sources without an automatic monthly download are carried forward as they were last retrieved; each source shows its retrieval date."
+  ]
+}

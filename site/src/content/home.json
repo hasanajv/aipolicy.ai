@@ -237,7 +237,7 @@
     {
       "num": "1",
       "name": "Databases",
-      "desc": "Ten open databases in two groups, AI Bias and the Intelligence Hub. Living databases, updated monthly.",
+      "desc": "Ten open databases in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy. Living databases, updated monthly.",
       "href": "/databases/",
       "color": "#8E2E24",
       "role": "Sourced records"
@@ -245,7 +245,7 @@
     {
       "num": "2",
       "name": "Observatories",
-      "desc": "Six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "desc": "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
       "href": "/observatories/",
       "color": "#2F5D62",
       "role": "Six monitors"
@@ -253,7 +253,7 @@
     {
       "num": "3",
       "name": "Research & Analysis",
-      "desc": "Comparisons, trends and country profiles counted from published records; Ask aipolicy (in build, for paying subscribers) and studies built for peer review.",
+      "desc": "Comparisons, trends and country profiles counted from published records, and studies built for peer review.",
       "href": "/research/",
       "color": "#7A5C3E",
       "role": "Analysis and studies"
@@ -337,7 +337,7 @@
         {
           "num": "04",
           "name": "News & Publications",
-          "text": "Daily AI policy news, aipolicy monthly, reports and briefs",
+          "text": "The day's top AI-policy stories",
           "href": "/news/",
           "color": "#B23B2E"
         }
@@ -359,7 +359,7 @@
         "label": "Advisory: independent analysis on request →",
         "href": "/advisory/"
       },
-      "flow": "The Databases hold sourced records on AI bias, AI law and public-sector AI. The Observatories, in build, follow six fields of AI as they develop. Research & Analysis compares and charts what the records show, and runs studies built for peer review. News & Publications brings daily news, aipolicy monthly, and reports and briefs.",
+      "flow": "The Databases are the record of how AI is governed. The Observatories watch how AI itself, and its effects, are changing. Research & Analysis compares and charts what the records show, and runs studies built for peer review. News & Publications brings the day's top AI-policy stories.",
       "open": "Open"
     },
     "problem": {
@@ -379,11 +379,13 @@
       "title": "Priority sectors. High-stakes decisions.",
       "brief": "Sector risk brief",
       "report": {
-        "label": "Report an incident in this sector (in build) →",
-        "href": "/report-bias/"
+        "label": "Report an incident in this sector →",
+        "href": "/report-bias/",
+        "liveWhen": "biasReporting"
       },
       "intro": "Twelve sectors where an AI decision can change a person's life. Open one for a short brief on how bias can arise there."
     }
   },
-  "_usability": "DRAFT (owner decision 1 Dec 2026, databases vs observatories; docs/WORDING-PACK-USABILITY.md): page.hero.arms[Databases].text (was \"Open, sourced records on AI bias, AI law and public-sector AI\") and page.hero.arms[Observatories].text (was \"Six monitors following how AI develops\") are the one-line arm explainers. Not approved yet."
+  "_usability": "DRAFT (owner decision 1 Dec 2026, databases vs observatories; docs/WORDING-PACK-USABILITY.md): page.hero.arms[Databases].text (was \"Open, sourced records on AI bias, AI law and public-sector AI\") and page.hero.arms[Observatories].text (was \"Six monitors following how AI develops\") are the one-line arm explainers. Not approved yet.",
+  "_live_only": "1 Dec 2026, owner decision \"Everything visible is Live\" (DRAFT, docs/WORDING-PACK-FRAMING.md \"Applied where in-build wording was removed\"): page.arms.flow uses the framing arm lines; page.hero.arms[News & Publications].text no longer names aipolicy monthly and reports (not operating); workCycle[1–2] and page.sectors.report.label lose \"in build\"; the sector report button shows only when the Bias Registry intake operates (liveWhen)."
 }

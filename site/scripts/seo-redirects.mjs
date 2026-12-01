@@ -20,13 +20,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import { distOf, siteDir, resolveInBuild, parsePage } from './seo-lib.mjs';
+import { hiddenRoutes } from './features-lib.mjs';
 
 const dist = distOf(process.argv[2]);
 if (!fs.existsSync(dist)) { console.error(`${dist} not found — run astro build first`); process.exit(1); }
 
 /** D7 short addresses. `from` must have no page of its own; `to` must be an indexable page of this build. */
 export const SHORT_ADDRESSES = [
-  { from: '/ai-bias/', to: '/registry/' },
+  { from: '/ai-bias/', to: '/registry/' },   // skipped while the Bias Registry page is hidden (target not in the build); see below
+  { from: '/ai-bias/', to: '/databases/', onlyWhenMissing: '/registry/' },
   { from: '/ai-regulation/', to: '/intelligence-hub/law-and-standards/' },
   { from: '/ai-incidents/', to: '/registry/incident-map/' },
   { from: '/ai-governance/', to: '/ai-governance/', onlyWhenIndexable: true },   // the DRAFT pillar itself: no rule until approved
@@ -71,9 +73,21 @@ for (const a of QUERY_REDIRECTS) {
   rule(a.from, a.to, '301!', a.query);
 }
 
+// Pages of features that are switched off (content/features.json; owner decision 1 Dec 2026, "Everything visible is
+// Live"): removed from the build by drop-hidden-pages.mjs; their addresses forward to the feature's fallback with a
+// TEMPORARY redirect (302), so the address comes back by itself once the feature is switched on.
+lines.push('', '# Features not yet operating (content/features.json): temporary redirects until switched on');
+for (const h of hiddenRoutes()) {
+  if (resolveInBuild(dist, h.route)) { skipped.push(`${h.route}: a page exists at that address (feature ${h.key})`); continue; }
+  if (!resolveInBuild(dist, h.fallback)) { skipped.push(`${h.route}: fallback ${h.fallback} is not a page of this build`); continue; }
+  rule(h.prefix ? `${h.route}*` : h.route, h.fallback, '302');
+}
+
 lines.push('', '# Short addresses (owner decision D7, 24 Nov 2026)');
 for (const a of SHORT_ADDRESSES) {
   if (a.onlyWhenIndexable) continue;   // /ai-governance/ is the page's own address: nothing to redirect (listed for the record)
+  if (a.onlyWhenMissing && resolveInBuild(dist, a.onlyWhenMissing)) continue;   // the alternative target while the first one is hidden
+  if (lines.some((l) => l.startsWith(`${a.from} `))) continue;   // an earlier rule for this address applies
   if (resolveInBuild(dist, a.from)) { skipped.push(`${a.from}: a page exists at that address`); continue; }
   if (!indexable(a.to)) { skipped.push(`${a.from}: target ${a.to} is not an indexable page of this build`); continue; }
   rule(a.from, a.to);

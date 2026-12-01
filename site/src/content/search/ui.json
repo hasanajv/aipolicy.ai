@@ -3,7 +3,7 @@
   "description": "Search the published Intelligence Hub records, institutions and country profiles, AI Policy News articles, aipolicy monthly editions and public research outputs.",
   "kicker": "Search",
   "title": "Search aipolicy",
-  "intro": "One search across what has been published so far: the records of every aipolicy database (AI law and standards, institutions and country profiles, enforcement and litigation, incidents, public-sector algorithms, impact assessments, evaluations and audits, standards and remedies), AI Policy News articles, aipolicy monthly editions and public research outputs. The platform is in build, so results cover only what is published today.",
+  "intro": "One search across what has been published so far: the records of every aipolicy database (AI law and standards, institutions and country profiles, enforcement and litigation, incidents, public-sector algorithms, impact assessments, evaluations and audits, standards and remedies), the observatories' trackers and public research outputs. Results cover only what is published today.",
   "label": "Search terms",
   "placeholder": "A country, a law, an institution or a topic",
   "button": "Search",

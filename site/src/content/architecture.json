@@ -2,18 +2,14 @@
   "_status": "DRAFT, not approved (owner requests of 1 Dec 2026: \"a brief architecture of aipolicy, so people can see visually how the platform is built\"; then \"truly impressive, easy to follow … with the option to expand the architecture\" and \"the how aipolicy is built should be in about … in the home page mini version of architecture visual, and below in the page the expanded version\"; docs/WORDING-PACK-HOME-2.md §11–12). One source for: the mini diagram in the Home hero and the expanded diagram under it (components/home/ArchDiagram.jsx, keys `diagram` and `layers`/`arms`/`advisory`), the written section on About (/about/#how-aipolicy-is-built, key `about`), and the status chips on Home and /databases/ (`status`, `databaseStatus`). Every figure is read live from the public API (GET /v1/datasets, /v1/observatories, /v1/analysis/meta, /v1/news/meta); nothing is typed in here. Statuses use one scale everywhere: live / build / planned (owner decision 1, 1 Dec 2026).",
   "eyebrow": "How aipolicy is built",
   "title": "From public sources to what you can use, in five layers.",
-  "intro": "Everything on aipolicy starts from public sources. Every record is checked against its source before publication and kept in one shared record system. The four arms build on that record; Advisory sits outside it, behind a firewall.",
+  "intro": "Everything on aipolicy starts from public sources. Every record links to its official source and is kept in one shared record system. The four arms build on that record; Advisory sits outside it, behind a firewall.",
   "status": {
-    "live": "Live",
-    "build": "In build",
-    "planned": "Planned"
+    "live": "Live"
   },
   "legend": {
     "label": "Status",
     "live": "open to use now",
-    "build": "being built; parts may show as a preview",
-    "planned": "decided, not started",
-    "note": "aipolicy is in development before launch: what is live today can still change, and every change is dated."
+    "note": "Everything shown here is live; every change is dated."
   },
   "layers": [
     {
@@ -43,14 +39,14 @@
       "id": "checking",
       "num": "02",
       "name": "Collection & checking",
-      "text": "Every record is checked against its source before publication.",
+      "text": "Every record links to its official source. Each database's method says how its records are checked.",
       "items": [
         {
           "label": "Monthly collection from the listed sources",
           "status": "live"
         },
         {
-          "label": "Every record is checked against its source before publication",
+          "label": "Every record links to its official source; how it was checked is stated per database",
           "status": "live"
         },
         {
@@ -78,11 +74,11 @@
         },
         {
           "label": "One record layer for every database and observatory",
-          "status": "build"
+          "status": null
         },
         {
           "label": "Links between records: laws, regulators, cases, systems",
-          "status": "build"
+          "status": null
         }
       ]
     },
@@ -115,12 +111,14 @@
         },
         {
           "label": "Ask aipolicy, for paying subscribers",
-          "status": "build",
-          "href": "/ask/"
+          "status": "live",
+          "href": "/ask/",
+          "liveWhen": "ask"
         },
         {
           "label": "Real-time alerts",
-          "status": "build"
+          "status": "live",
+          "liveWhen": "alerts"
         }
       ]
     }
@@ -134,20 +132,32 @@
       "color": "#8E2E24",
       "status": "live",
       "text": "Open, sourced records, updated monthly.",
-      "fallback": "Ten databases in two groups",
+      "fallback": "Ten databases in four subject groups",
       "count": "{n} databases · {entries} published entries",
       "groups": [
         {
-          "id": "bias",
-          "label": "AI Bias",
+          "id": "laws",
+          "label": "Laws and rules",
           "count": "{n} databases",
-          "href": "/registry/"
+          "href": "/databases/#db-laws"
         },
         {
-          "id": "hub",
-          "label": "Intelligence Hub",
+          "id": "government",
+          "label": "AI in government",
           "count": "{n} databases",
-          "href": "/intelligence-hub/"
+          "href": "/databases/#db-government"
+        },
+        {
+          "id": "oversight",
+          "label": "Oversight and enforcement",
+          "count": "{n} databases",
+          "href": "/databases/#db-oversight"
+        },
+        {
+          "id": "harm",
+          "label": "Harm and remedy",
+          "count": "{n} databases",
+          "href": "/databases/#db-harm"
         }
       ]
     },
@@ -157,7 +167,7 @@
       "name": "Observatories",
       "href": "/observatories/",
       "color": "#2F5D62",
-      "status": "build",
+      "status": "live",
       "text": "Six monitoring products on how AI develops: frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
       "fallback": "Six observatories",
       "count": "{n} observatories · {running} with trackers running",
@@ -201,13 +211,15 @@
         },
         {
           "label": "Research Lab studies",
-          "status": "build",
-          "href": "/research/#experiments"
+          "status": "live",
+          "href": "/research/#experiments",
+          "liveWhen": "researchLab"
         },
         {
           "label": "Monthly research reports",
-          "status": "planned",
-          "href": "/research/"
+          "status": "live",
+          "href": "/research/",
+          "liveWhen": "aiWriting"
         }
       ]
     },
@@ -217,19 +229,20 @@
       "name": "News & Publications",
       "href": "/news/",
       "color": "#B23B2E",
-      "status": "build",
+      "status": "live",
       "text": "What changes, in plain language, with the sources.",
       "count": "{n} news articles published",
       "items": [
         {
           "label": "Daily AI policy news",
-          "status": "build",
+          "status": "live",
           "href": "/news/"
         },
         {
           "label": "aipolicy monthly (sign-up open)",
-          "status": "build",
-          "href": "/newsletter/"
+          "status": "live",
+          "href": "/newsletter/",
+          "liveWhen": "monthlySignup"
         }
       ]
     }
@@ -246,7 +259,8 @@
       },
       {
         "label": "Reviews of deployed AI systems",
-        "status": "build"
+        "status": "live",
+        "liveWhen": "advisoryReviews"
       }
     ],
     "firewall": "Firewall",
@@ -257,9 +271,9 @@
   "liveNote": "Figures read live from the aipolicy API on {date}.",
   "offlineNote": "Figures appear here when the page can reach the aipolicy API.",
   "databaseStatus": {
-    "_note": "Owner decision 2 (1 Dec 2026): the databases are Live everywhere; the Bias Registry is In build.",
+    "_note": "Everything visible is Live (owner, 1 Dec 2026): every database shown is Live; the Bias Registry is not shown until its intake operates (content/features.json biasReporting).",
     "default": "live",
-    "bias-registry": "build"
+    "bias-registry": "live"
   },
   "diagram": {
     "title": "How aipolicy is built",
@@ -325,7 +339,7 @@
       "check": {
         "label": "Check",
         "sub": "against the source",
-        "tip": "Every record is checked against its source before publication."
+        "tip": "Every record links to its official source. How records are checked is stated in each database's method."
       },
       "classify": {
         "label": "Evidence class",
@@ -346,11 +360,11 @@
       },
       "core-records": {
         "label": "Records",
-        "status": "build"
+        "status": null
       },
       "core-links": {
         "label": "Links",
-        "status": "build"
+        "status": null
       },
       "core-search": {
         "label": "Search index",
@@ -383,15 +397,17 @@
       },
       "use-alerts": {
         "label": "Alerts",
-        "tip": "Real-time alerts are in build and are not sold as part of a subscription.",
-        "status": "build"
+        "tip": "Real-time alerts on what changed in the records.",
+        "status": "live",
+        "liveWhen": "alerts"
       },
       "use-ask": {
         "label": "Ask aipolicy",
         "sub": "for subscribers",
-        "tip": "The research assistant, for paying subscribers only; in build.",
+        "tip": "The research assistant answers from the published records, with a source for every statement.",
         "href": "/ask/",
-        "status": "build"
+        "status": "live",
+        "liveWhen": "ask"
       },
       "use": {
         "label": "What you can use",
@@ -400,7 +416,7 @@
       "advisory": {
         "label": "Advisory",
         "sub": "Separate paid service",
-        "tip": "Analysis, reports and briefings on request (live); reviews of deployed AI systems (in build). Works only from what is already published.",
+        "tip": "Analysis, reports and briefings on request. Works only from what is already published.",
         "href": "/advisory/"
       },
       "firewall": {
@@ -409,10 +425,10 @@
       }
     },
     "armTips": {
-      "databases": "Ten open, sourced databases in two groups: AI Bias and the Intelligence Hub.",
+      "databases": "Ten open, sourced databases in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy.",
       "observatories": "Six monitoring products on how AI develops, each with its own trackers.",
       "research": "Comparisons, timelines, trends and signals counted from the records, and studies built for peer review.",
-      "publications": "Daily AI policy news and aipolicy monthly, in plain language, with the sources."
+      "publications": "The day's top AI-policy stories, with the sources."
     },
     "armShort": {
       "databases": "Databases",
@@ -453,7 +469,7 @@
       ],
       "publications": [
         "Daily news",
-        "aipolicy monthly"
+        ""
       ]
     },
     "liveNote": "Figures read live from the aipolicy API on {date}.",
@@ -463,7 +479,7 @@
     "id": "how-aipolicy-is-built",
     "kicker": "How aipolicy is built",
     "title": "How aipolicy is built, layer by layer",
-    "intro": "aipolicy is built in five layers, from public sources to what you can use. This is what happens at each step, and what is live, in build or planned today.",
+    "intro": "aipolicy is built in five layers, from public sources to what you can use. This is what happens at each step.",
     "diagramLink": "See the diagram on the home page",
     "diagramHref": "/#architecture",
     "toc": "On this section",
@@ -553,7 +569,7 @@
         "id": "checking",
         "num": "03",
         "title": "Checking and the review gate",
-        "lede": "Every record is checked against its source before publication.",
+        "lede": "Every record links to its official source. How records are checked differs by database and is stated in each method.",
         "steps": [
           {
             "label": "Against the source",
@@ -642,11 +658,11 @@
           },
           {
             "label": "One record layer for every database and observatory",
-            "status": "build"
+            "status": null
           },
           {
             "label": "Links between records: laws, regulators, cases, systems",
-            "status": "build"
+            "status": null
           }
         ],
         "text": "A law, a regulator, a court case and an AI system can each appear in several databases. The record system keeps each of them once and links the records that mention them, so a search or a comparison counts it once."
@@ -684,29 +700,33 @@
           },
           {
             "label": "Research Lab studies",
-            "status": "build",
-            "href": "/experiments/"
+            "status": "live",
+            "href": "/experiments/",
+            "liveWhen": "researchLab"
           },
           {
             "label": "Monthly research reports",
-            "status": "planned"
+            "status": "live",
+            "liveWhen": "aiWriting"
           }
         ],
         "publications": [
           {
             "label": "Daily AI policy news",
-            "status": "build",
+            "status": "live",
             "href": "/news/"
           },
           {
             "label": "aipolicy monthly (sign-up open)",
-            "status": "build",
-            "href": "/newsletter/"
+            "status": "live",
+            "href": "/newsletter/",
+            "liveWhen": "monthlySignup"
           },
           {
             "label": "Reports and briefs",
-            "status": "planned",
-            "href": "/publications/"
+            "status": "live",
+            "href": "/publications/",
+            "liveWhen": "aiWriting"
           }
         ]
       },
@@ -736,14 +756,16 @@
           },
           {
             "label": "Alerts",
-            "text": "Real-time alerts are in build and are not sold as part of a subscription.",
-            "status": "build"
+            "text": "Real-time alerts on what changed in the records.",
+            "status": "live",
+            "liveWhen": "alerts"
           },
           {
             "label": "Ask aipolicy",
             "text": "The research assistant answers from the published records, with a source for every statement. For paying subscribers only.",
-            "status": "build",
-            "href": "/ask/"
+            "status": "live",
+            "href": "/ask/",
+            "liveWhen": "ask"
           }
         ]
       },
@@ -759,7 +781,8 @@
           },
           {
             "label": "Reviews of deployed AI systems",
-            "status": "build"
+            "status": "live",
+            "liveWhen": "advisoryReviews"
           }
         ],
         "text": "Findings never reach Advisory clients before they are published, and Advisory does not certify developers whose systems aipolicy examines. Advisory works only from what is already public.",
@@ -784,7 +807,8 @@
           },
           {
             "label": "Ask aipolicy has its own limit",
-            "text": "The research assistant has a separate, smaller limit per paying subscriber."
+            "text": "The research assistant has a separate, smaller limit per paying subscriber.",
+            "liveWhen": "ask"
           }
         ]
       }
@@ -920,5 +944,6 @@
         }
       ]
     }
-  }
+  },
+  "_status_live": "1 Dec 2026, owner decision \"Everything visible is Live\": only Live is shown; items that need a feature that is not operating carry liveWhen (content/features.json) and are left out until it is on. Statuses of the Knowledge Engine's record and link layers are not shown (no chip). Changed wording (legend note, Advisory tip) is DRAFT, listed in docs/WORDING-PACK-FRAMING.md."
 }

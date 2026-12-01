@@ -1,5 +1,6 @@
 // AIPolicy News on the site and in the app: API calls, links, images, dates, country names and on-device bookmarks.
 // Everything here reads the public API (api/src/routes/news.ts), which serves only published articles.
+import { on } from './features.js';
 import { API_BASE, apiEnabled } from './api.js';
 import { isApp } from './app-mode.js';
 import U from '../content/news/ui.json';
@@ -13,7 +14,23 @@ function buildApi() {
   return raw ? raw.replace(/\/$/, '') : '';
 }
 /** Fetch JSON at build time; null when the API is not reachable (the page then fills itself in the browser). */
+// Everything visible is Live (owner, 1 Dec 2026): AIPolicy News articles and the Daily Briefing are written with AI and
+// are not shown until AI-written content operates (content/features.json aiWriting). Until then every request for
+// articles answers as if none were published, so each page falls back to its own no-article state (the daily top
+// stories, chosen by rules without AI, on /news/). The digest (/v1/news/digest, /digests) is not affected.
+export const articlesShown = on('aiWriting');
+const ARTICLE_PATH = /^\/v1\/news(\/?$|\?|\/(front|all|meta|briefing|briefings|article\/|[0-9a-f-]{36}$))/;
+const NO_ARTICLES = (path) => {
+  const p = path.split('?')[0];
+  if (p === '/v1/news/front') return { lead: null, top: [], latest: [], breaking: [], sections: {}, regions: [], briefing: null, mostRead: null, generatedAt: new Date().toISOString() };
+  if (p === '/v1/news/meta') return { categories: [], tags: [], regions: [], countries: [] };
+  if (p.startsWith('/v1/news/briefing') || p.startsWith('/v1/news/article/') || /[0-9a-f-]{36}$/.test(p)) return null;
+  return { items: [], next: null, total: 0 };
+};
+const hiddenArticles = (path) => !articlesShown && ARTICLE_PATH.test(path);
+
 export async function buildFetch(path) {
+  if (hiddenArticles(path)) return NO_ARTICLES(path);
   // The app never takes a news snapshot: its pages load news live, and a snapshot would change the app version
   // (and make every phone download an update) each time the website is rebuilt after news is published.
   if (isApp) return null;
@@ -27,6 +44,7 @@ export async function buildFetch(path) {
 
 /** Browser fetch. Resolves to { ok, status, data }; never throws. */
 export async function getJson(path) {
+  if (hiddenArticles(path)) { const data = NO_ARTICLES(path); return data ? { ok: true, status: 200, data } : { ok: false, status: 404, data: null }; }
   if (!apiEnabled) return { ok: false, status: 0, data: null };
   try {
     const r = await fetch(`${API_BASE}${path}`, { credentials: 'omit', referrerPolicy: 'no-referrer' });

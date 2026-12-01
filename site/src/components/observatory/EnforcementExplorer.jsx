@@ -63,7 +63,7 @@ function charts({ stats, pick, active }) {
           foot={stats.date?.undated ? <p class="dv-sub dv-sub--small dv-undated">{fill(CH.undatedNote, { n: num(stats.date.undated), total: num(stats.total) })}</p> : null}>
           {dated >= 3 ? <YearColumns years={years} segs={actionSegs} /> : <p class="dv-sub">{fill(CH.fewDated, { n: dated, total: stats.total })}</p>}
         </Panel>
-        <Panel id="en-sanctions" title={V.sanctions} sub={V.sanctionsSub} method={V.finesMethod}
+        <Panel id="en-sanctions" title={V.sanctions} sub={V.sanctionsSub} method={V.sanctionsMethod}
           table={{ head: [sk?.label ?? '', CH.count], rows: sanctions.map((v) => [v.label, v.n]) }}>
           <Bars items={sanctions} onPick={(c) => pick('sanction_type', c)} active={active('sanction_type')} />
         </Panel>

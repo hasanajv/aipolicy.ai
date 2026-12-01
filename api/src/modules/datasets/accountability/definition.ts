@@ -18,6 +18,7 @@
 // short quotations at entry as well unless their source is openly licensed (quoteLimit; migration 142).
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const TYPE: VocabMap = {
   right_to_explanation: { label: 'Right to an explanation', definition: 'A right to obtain an explanation of a decision, or of the role of an automated system in it, as the source states it.' },
@@ -255,13 +256,14 @@ export const ACCOUNTABILITY = defineObservatory({
       { id: 'law_not_practice', text: 'A mechanism that exists in law is not evidence that it is available or effective in practice. Every record keeps the legal basis (the formal right) and the practical availability (a procedure documented by the institution, or evidence of use) apart, each with its own source. The source of the practical availability is never the legal text itself.' },
       { id: 'as_stated', text: 'Who may use a mechanism, the procedure, time limits, costs, human review, appeal rights, possible outcomes, languages and accessibility are shown only as a source states them, quoted with that source, or marked "not stated". They are never inferred.' },
       { id: 'use', text: 'Evidence of use — numbers of complaints, requests or decisions — is shown only with its source and the period it covers.' },
-      { id: 'not_advice', text: 'The observatory describes mechanisms; it is not legal advice. It never says what any person is entitled to or should do. For a specific situation, the official body named on the record is the place to ask.' },
+      { id: 'not_advice', text: 'The database describes mechanisms; it is not legal advice. It never says what any person is entitled to or should do. For a specific situation, the official body named on the record is the place to ask.' },
       { id: 'legal_basis', text: 'A legal basis is quoted from the official text, with its provision and address, or recorded as named by a source and not yet quoted. A record of the Law & Standards Database is never the legal basis itself.' },
       { id: 'links', text: 'Links to Law & Standards records, Enforcement records and Incident Map cases are proposed by written rules that need two signals (for example the same institution and a document on its official site) and are shown only after a person confirms them.' },
       { id: 'selection', text: 'Candidates come from free public sources only — the official texts of laws, the complaint and guidance pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the Law & Standards Database — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
     ],
     limitations: ['It is not a complete list of accountability mechanisms. It starts with a small number of jurisdictions and institutions.',
       'A country with more records does not necessarily offer more or better remedies: it may publish more, or publish in the places and languages we read.',
-      'The observatory does not test whether a mechanism works, how long it takes or whether it succeeds. It shows what the sources state, with their dates.'],
+      'The database does not test whether a mechanism works, how long it takes or whether it succeeds. It shows what the sources state, with their dates.'],
   },
 });

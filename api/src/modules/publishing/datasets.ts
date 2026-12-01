@@ -146,11 +146,16 @@ export async function datasetName(db: Db, id: string): Promise<string> {
 }
 
 /** The public shape of one dataset. Internal columns (position, updated_by) are not part of it. */
-export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, extra: { next_update?: string | null } = {}) {
+/**
+ * `extra.status`: the target's row of aip_target_status (migration 361). The public "Updates" label is then derived from
+ * the schedule (auto_schedules), not from ds_datasets.update_frequency, and "last updated" and "stale" come with it.
+ */
+export function publicDataset(d: DatasetRow, facts: LiveFacts, o: CountOptions, extra: { next_update?: string | null; status?: { public_frequency: string; last_updated: string | null; stale: boolean } | null } = {}) {
   return {
     id: d.id, number: d.number, name: d.name, short_name: d.short_name, kind: d.kind, status: d.status, aggregate_only: d.aggregate_only,
     description: d.description, coverage: d.coverage,
-    update: { frequency: d.update_frequency, policy: d.update_policy, next_update: extra.next_update ?? null },
+    update: { frequency: extra.status ? extra.status.public_frequency : d.update_frequency, policy: d.update_policy, next_update: extra.next_update ?? null,
+      ...(extra.status ? { last_updated: extra.status.last_updated, stale: extra.status.stale } : {}) },
     version: facts.version, data_as_of: facts.data_as_of,
     records: facts.counts, record_unit: d.record_unit, counted_at: new Date().toISOString(),
     ...(facts.note?.startsWith('below_publication_threshold') ? { records_withheld: { reason: 'below_publication_threshold', threshold: o.registryPublicMin } } : {}),

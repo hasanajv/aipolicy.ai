@@ -1,0 +1,1244 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "ai-models",
+  "title": "AI Models",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../ai-models.md",
+  "description": "DRAFT — wording for the owner's approval. AI models as their developers and other sources state them: developer, announcement date, modalities, open or closed weights, and stated capabilities, benchmark results and risks, each with the source that states it.",
+  "coverage": "DRAFT — Models announced by the developers whose official newsrooms and model repositories are registered sources. Not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "model",
+  "id_pattern": "^MD-[0-9A-F]{8,12}$",
+  "api": "/v1/ai-models",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "aim_models",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this dataset (structure, classifications and codebook) is available under CC BY 4.0. Model cards, announcements and benchmark reports remain their authors' and keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Models, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "The model as its developer names it, e.g. \"Mistral Large 4 (Mistral AI)\". Never a ranking or praise.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "Our own neutral words; what a source claims is quoted in the stated fields.",
+        "constraints": {
+          "maxLength": 3000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country of the developer",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "filter": true
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the announcement date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "model_name",
+        "title": "Model name",
+        "type": "string",
+        "description": "(schema note: as the developer names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "version_label",
+        "title": "Version or size (as stated)",
+        "type": "string",
+        "description": "(schema note: version or size as stated (e.g. \"8B\", \"2025-06\"))",
+        "constraints": {
+          "maxLength": 120
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "developer_name",
+        "title": "Developer",
+        "type": "string",
+        "description": "(schema note: as the source names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "developer_entity_id",
+        "title": "Developer (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `developer`, entity types CO, ORG, RINST, INST); the name as the source gives it is in `developer_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "developer",
+            "types": [
+              "CO",
+              "ORG",
+              "RINST",
+              "INST"
+            ],
+            "nameField": "developer_name"
+          }
+        }
+      },
+      {
+        "name": "announced_on",
+        "title": "Announced",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date of the developer's first public announcement (newsroom, blog, release notes, the model card's release date), as the source gives it. (schema note: YYYY, YYYY-MM or YYYY-MM-DD: the date of the developer's announcement or model card)",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "announced_basis"
+        }
+      },
+      {
+        "name": "announced_basis",
+        "title": "Basis of the date",
+        "type": "string",
+        "description": "Announcement whenever a dated announcement exists; the repository's creation time only as a fallback (migration 336).",
+        "constraints": {
+          "enum": [
+            "announcement",
+            "repository_created"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "announcement",
+              "label": "Announcement",
+              "definition": null
+            },
+            {
+              "code": "repository_created",
+              "label": "Repository created (no dated announcement found)",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "modalities",
+        "title": "Modalities (as stated)",
+        "type": "array",
+        "description": "Codes: text, code, image, audio, speech, video, 3d, robotics_action, embedding, other. (schema note: codes below, as the source states them)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false,
+          "item_values": [
+            {
+              "code": "text",
+              "label": "Text",
+              "definition": null
+            },
+            {
+              "code": "code",
+              "label": "Code",
+              "definition": null
+            },
+            {
+              "code": "image",
+              "label": "Images",
+              "definition": null
+            },
+            {
+              "code": "audio",
+              "label": "Audio",
+              "definition": null
+            },
+            {
+              "code": "speech",
+              "label": "Speech",
+              "definition": null
+            },
+            {
+              "code": "video",
+              "label": "Video",
+              "definition": null
+            },
+            {
+              "code": "3d",
+              "label": "3D",
+              "definition": null
+            },
+            {
+              "code": "robotics_action",
+              "label": "Robot actions",
+              "definition": null
+            },
+            {
+              "code": "embedding",
+              "label": "Embeddings",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "modalities_source_url",
+        "title": "Source of the modalities",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "weights_access",
+        "title": "Weights",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "open_weights",
+            "closed_weights",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "open_weights",
+              "label": "Open weights",
+              "definition": "The developer publishes the model weights for download (under the licence it states; access may require accepting the licence)."
+            },
+            {
+              "code": "closed_weights",
+              "label": "Closed weights",
+              "definition": "The developer states that the model is available only through its products or API; the weights are not published."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": "The sources consulted do not state whether the weights are published."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "weights_source_url",
+        "title": "Source of the weights statement",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "licence_stated",
+        "title": "Licence (as stated)",
+        "type": "string",
+        "description": "(schema note: the licence as the source names it (open weights))",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "parameters_stated",
+        "title": "Parameters (as stated)",
+        "type": "string",
+        "description": "Only where a source states it; never estimated. (schema note: as stated, never estimated)",
+        "constraints": {
+          "maxLength": 120
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "capabilities_stated",
+        "title": "Capabilities (as stated)",
+        "type": "string",
+        "description": "Quoted from the source; add a claim with the exact quotation. (schema note: what a source states the model can do, quoted)",
+        "constraints": {
+          "maxLength": 3000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "capabilities_source_url",
+        "title": "Source of the capabilities",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "benchmark_results",
+        "title": "Benchmark results (as stated)",
+        "type": "array",
+        "description": "One per line: \"benchmark — setting — result\", exactly as the source states it. (schema note: \"benchmark — setting — result\", each exactly as stated)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "benchmarks_source_url",
+        "title": "Source of the benchmark results",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "benchmarks_stated_by",
+        "title": "Benchmark results stated by",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "developer",
+            "third_party"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "developer",
+              "label": "Stated by the developer",
+              "definition": "The developer reports the result itself (model card, technical report, announcement). Not independently verified."
+            },
+            {
+              "code": "third_party",
+              "label": "Stated by a third party",
+              "definition": "An evaluator other than the developer reports the result; independence only as that source states it."
+            }
+          ],
+          "filter": true
+        }
+      },
+      {
+        "name": "risks_stated",
+        "title": "Risks stated by a source",
+        "type": "array",
+        "description": "Risk categories: systemic_risk, cyber_risk, bio_chem_misuse, autonomous_systems_risk, misinformation_manipulation, algorithmic_discrimination, power_concentration, critical_infrastructure, incidents_failures — only where a source states the risk. (schema note: risk categories of the AI Risk Intelligence Observatory, only where a source states them)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false,
+          "item_values": [
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": null
+            },
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": null
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": null
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous system risks",
+              "definition": null
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": null
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": null
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": null
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": null
+            },
+            {
+              "code": "incidents_failures",
+              "label": "AI incidents and failures",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "risks_text",
+        "title": "Risks (the source's words)",
+        "type": "string",
+        "description": "(schema note: the source's words, quoted)",
+        "constraints": {
+          "maxLength": 3000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "risks_source_url",
+        "title": "Source of the risks",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "model_card_url",
+        "title": "Model card",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "announcement_url",
+        "title": "Announcement",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which rule created a candidate)",
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "disclosure_checked_on",
+        "title": "Disclosure checked on",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The day you read the developer's materials for the disclosure items. An item left empty then reads \"not found in the materials checked, as of this date\".",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "disclosure_materials",
+        "title": "Disclosure: materials read",
+        "type": "array",
+        "description": "One address per line: the announcement, the model or system card, the safety report you read.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "disclosure_unread",
+        "title": "Disclosure: materials linked but not read",
+        "type": "array",
+        "description": "One address per line (e.g. a PDF too large to fetch); shown so the public sees what \"not found\" rests on.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "compute_stated",
+        "title": "Training compute (as stated)",
+        "type": "string",
+        "description": "The developer's exact words, e.g. \"FLOPS: 6.4e23\".",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "compute_source_url",
+        "title": "Source of the training compute",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "needs_person",
+        "title": "Needs a person (internal)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 1200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "compute_detail",
+        "title": "Training compute: what is stated",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "training_compute",
+            "hardware_only"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "training_compute",
+              "label": "The compute (FLOP, GPU-hours)",
+              "definition": null
+            },
+            {
+              "code": "hardware_only",
+              "label": "Hardware only (partly stated)",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "evals_stated",
+        "title": "Safety evaluation results (as stated)",
+        "type": "string",
+        "description": "The developer's exact words about its safety or dangerous-capability evaluation results.",
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "evals_domains",
+        "title": "Evaluation domains (as stated)",
+        "type": "array",
+        "description": "Codes: bio, cyber, autonomy, other — only the domains the developer names.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "aim_models",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false,
+          "item_values": [
+            "bio",
+            "cyber",
+            "autonomy",
+            "other"
+          ]
+        }
+      },
+      {
+        "name": "evals_source_url",
+        "title": "Source of the evaluation results",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "external_testing_stated",
+        "title": "External or government testing (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "external_testing_source_url",
+        "title": "Source of the external testing",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "framework_stated",
+        "title": "Safety framework referred to (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "framework_source_url",
+        "title": "Source of the framework reference",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "legal_regimes_stated",
+        "title": "Legal regimes the developer names (as stated)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "legal_regimes_source_url",
+        "title": "Source of the legal regimes",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "aim_models",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "model_card",
+      "label": "Model card or system card (developer)",
+      "definition": null
+    },
+    {
+      "code": "developer_announcement",
+      "label": "Announcement by the developer",
+      "definition": null
+    },
+    {
+      "code": "technical_report",
+      "label": "Technical report (developer)",
+      "definition": null
+    },
+    {
+      "code": "model_repository",
+      "label": "Model repository of the developer (e.g. its official Hugging Face organisation)",
+      "definition": null
+    },
+    {
+      "code": "official_evaluation",
+      "label": "Evaluation by a public body (e.g. an AI safety institute)",
+      "definition": null
+    },
+    {
+      "code": "research",
+      "label": "Research publication",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "model_card",
+    "developer_announcement",
+    "technical_report",
+    "model_repository",
+    "official_evaluation"
+  ],
+  "event_types": [],
+  "status_field": "weights_access",
+  "methodology_rules": [
+    {
+      "id": "stated",
+      "text": "DRAFT — Capabilities, benchmark results, risks, modalities and whether the weights are published are recorded only as a source states them, each with that source. A statement by the developer is not independent verification."
+    },
+    {
+      "id": "never_ranked",
+      "text": "DRAFT — Benchmark results are shown exactly as stated, with their setting and source. They are never combined into a score, normalised or ranked; results under different settings are not comparable."
+    },
+    {
+      "id": "risk",
+      "text": "DRAFT — A risk is linked to a model only where a source states it."
+    },
+    {
+      "id": "review",
+      "text": "DRAFT — Every record is checked by a person against its sources before it is published. Nothing is published automatically, and no AI publishes anything."
+    }
+  ],
+  "limitations": [
+    "DRAFT — Not a complete list of models: it holds models announced through the registered sources (developers' newsrooms and official model repositories)."
+  ],
+  "inclusion": {
+    "keywords": [
+      "introducing",
+      "announcing",
+      "release",
+      "releasing",
+      "launch",
+      "launching",
+      "now available",
+      "model card",
+      "system card",
+      "open-weight",
+      "open weights",
+      "model",
+      "models"
+    ],
+    "trackers": [
+      {
+        "observatory": "frontier-ai",
+        "tracker": "models",
+        "label": "Model tracker",
+        "scope": "Every AI Models record: models announced in the developers' official newsrooms or published in their official Hugging Face organisations.",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — A significant release: a new model, or a new version number, announced by its developer on its own newsroom, blog, release notes or model card, or published in its official Hugging Face organisation (a written list of accounts).",
+          "DRAFT — Not separate releases: fine-tunes and derivatives of another developer's or the developer's own earlier model (as the card or post says); size or format variants of a release already tracked; weights re-published for a model released before the window; availability, price or API changes; dated checkpoints, quantisations, adapters, drafts, rerankers and embedding models.",
+          "DRAFT — A preview or experimental version counts only as the first announcement of a new version with no later release of that version tracked (one entry, earliest date). A variant (Vision, Reasoning, Translate, Omni, Flash …) counts only when announced as a distinct new model in its own launch post.",
+          "DRAFT — The date is the developer's first public announcement; the creation date of the official repository is used only when no dated announcement exists, and is marked \"repository created\".",
+          "DRAFT — A newsroom post qualifies only when its title names a model family of the written list; a person decides and rejects anything else."
+        ]
+      },
+      {
+        "observatory": "frontier-ai",
+        "tracker": "disclosures",
+        "label": "Model disclosure",
+        "scope": "AI Models items whose disclosure a person (or the verified backfill) has checked in the developer's own materials.",
+        "scope_sql": "t.disclosure_checked_on IS NOT NULL",
+        "criteria": [
+          "DRAFT — Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them."
+        ]
+      },
+      {
+        "observatory": "frontier-ai",
+        "tracker": "developers",
+        "label": "Developer profiles",
+        "scope": "Every AI Models record: models announced in the developers' official newsrooms or published in their official Hugging Face organisations.",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — A significant release: a new model, or a new version number, announced by its developer on its own newsroom, blog, release notes or model card, or published in its official Hugging Face organisation (a written list of accounts).",
+          "DRAFT — Not separate releases: fine-tunes and derivatives of another developer's or the developer's own earlier model (as the card or post says); size or format variants of a release already tracked; weights re-published for a model released before the window; availability, price or API changes; dated checkpoints, quantisations, adapters, drafts, rerankers and embedding models.",
+          "DRAFT — A preview or experimental version counts only as the first announcement of a new version with no later release of that version tracked (one entry, earliest date). A variant (Vision, Reasoning, Translate, Omni, Flash …) counts only when announced as a distinct new model in its own launch post.",
+          "DRAFT — The date is the developer's first public announcement; the creation date of the official repository is used only when no dated announcement exists, and is marked \"repository created\".",
+          "DRAFT — A newsroom post qualifies only when its title names a model family of the written list; a person decides and rejects anything else."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "modalities_known",
+      "kind": "blocking",
+      "text": [
+        "Modalities use the codebook codes"
+      ]
+    },
+    {
+      "id": "risks_known",
+      "kind": "blocking",
+      "text": [
+        "Stated risks use the risk categories"
+      ]
+    },
+    {
+      "id": "benchmark_form",
+      "kind": "blocking",
+      "text": [
+        "Each benchmark result reads \"benchmark \\u2014 setting \\u2014 result\" as stated"
+      ]
+    },
+    {
+      "id": "eval_domains_known",
+      "kind": "blocking",
+      "text": [
+        "Evaluation domains use the codes bio, cyber, autonomy, other"
+      ]
+    },
+    {
+      "id": "needs_person",
+      "kind": "warning",
+      "text": [
+        "Needs a person: …"
+      ]
+    },
+    {
+      "id": "disclosure_checked",
+      "kind": "warning",
+      "text": [
+        "Disclosure items checked from the developer's materials (Model Disclosure tracker; not blocking)"
+      ]
+    },
+    {
+      "id": "benchmark_quote",
+      "kind": "blocking",
+      "text": [
+        "The benchmark results have a claim with the exact quotation from their source"
+      ]
+    },
+    {
+      "id": "capabilities_quote",
+      "kind": "blocking",
+      "text": [
+        "The stated capabilities have a claim with the exact quotation from their source"
+      ]
+    },
+    {
+      "id": "risks_quote",
+      "kind": "blocking",
+      "text": [
+        "The stated risks have a claim with the exact quotation from their source"
+      ]
+    },
+    {
+      "id": "self_reported",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the note: \"Results stated by the developer; not independently verified.\""
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "aim_compute_detail_with_fact",
+      "check": "CHECK (((compute_detail IS NULL) OR (compute_stated IS NOT NULL)))"
+    },
+    {
+      "name": "aim_disclosure_with_source",
+      "check": "CHECK ((((compute_stated IS NULL) OR (compute_source_url IS NOT NULL)) AND ((evals_stated IS NULL) OR (evals_source_url IS NOT NULL)) AND ((cardinality(evals_domains) = 0) OR (evals_stated IS NOT NULL)) AND ((external_testing_stated IS NULL) OR (external_testing_source_url IS NOT NULL)) AND ((framework_stated IS NULL) OR (framework_source_url IS NOT NULL)) AND ((legal_regimes_stated IS NULL) OR (legal_regimes_source_url IS NOT NULL))))"
+    },
+    {
+      "name": "aim_eval_domains_known",
+      "check": "CHECK ((evals_domains <@ ARRAY['bio'::text, 'cyber'::text, 'autonomy'::text, 'other'::text]))"
+    },
+    {
+      "name": "aim_modalities_known",
+      "check": "CHECK ((modalities <@ ARRAY['text'::text, 'code'::text, 'image'::text, 'audio'::text, 'speech'::text, 'video'::text, '3d'::text, 'robotics_action'::text, 'embedding'::text, 'other'::text]))"
+    },
+    {
+      "name": "aim_models_announced_basis_check",
+      "check": "CHECK (((announced_basis IS NULL) OR (announced_basis = ANY (ARRAY['announcement'::text, 'repository_created'::text]))))"
+    },
+    {
+      "name": "aim_models_benchmarks_stated_by_check",
+      "check": "CHECK ((benchmarks_stated_by = ANY (ARRAY['developer'::text, 'third_party'::text])))"
+    },
+    {
+      "name": "aim_models_compute_detail_check",
+      "check": "CHECK (((compute_detail IS NULL) OR (compute_detail = ANY (ARRAY['training_compute'::text, 'hardware_only'::text]))))"
+    },
+    {
+      "name": "aim_models_disclosure_checked_on_check",
+      "check": "CHECK (((disclosure_checked_on IS NULL) OR (disclosure_checked_on ~ '^\\d{4}-\\d{2}-\\d{2}$'::text)))"
+    },
+    {
+      "name": "aim_models_needs_person_check",
+      "check": "CHECK (((needs_person IS NULL) OR (length(needs_person) <= 1200)))"
+    },
+    {
+      "name": "aim_models_weights_access_check",
+      "check": "CHECK ((weights_access = ANY (ARRAY['open_weights'::text, 'closed_weights'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "aim_risks_known",
+      "check": "CHECK ((risks_stated <@ ARRAY['systemic_risk'::text, 'cyber_risk'::text, 'bio_chem_misuse'::text, 'autonomous_systems_risk'::text, 'misinformation_manipulation'::text, 'algorithmic_discrimination'::text, 'power_concentration'::text, 'critical_infrastructure'::text, 'incidents_failures'::text]))"
+    },
+    {
+      "name": "aim_stated_with_source",
+      "check": "CHECK ((((cardinality(modalities) = 0) OR (modalities_source_url IS NOT NULL)) AND ((weights_access = 'not_stated'::text) OR (weights_source_url IS NOT NULL)) AND ((capabilities_stated IS NULL) OR (capabilities_source_url IS NOT NULL)) AND ((cardinality(benchmark_results) = 0) OR ((benchmarks_source_url IS NOT NULL) AND (benchmarks_stated_by IS NOT NULL))) AND ((cardinality(risks_stated) = 0) OR ((risks_source_url IS NOT NULL) AND (risks_text IS NOT NULL))) AND ((risks_text IS NULL) OR (risks_source_url IS NOT NULL))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  if (r.announced_on) out.date_key = r.announced_on;\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "ai_models_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 183,
+    "trackers": [
+      {
+        "observatory": "frontier-ai",
+        "tracker": "models",
+        "path": "monthly_collector",
+        "sources": [
+          "int-huggingface-hub-models",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "meta-ai",
+          "microsoft-ai",
+          "mistral",
+          "qwen",
+          "deepseek",
+          "xai",
+          "cohere",
+          "aleph-alpha",
+          "nvidia",
+          "apple-ml",
+          "ibm",
+          "aws-ml"
+        ],
+        "load": {
+          "items": "about 10–25 candidates a month after the significant-release rule",
+          "minutes": 60
+        },
+        "onBreak": "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (review list) and Approvals"
+      },
+      {
+        "observatory": "frontier-ai",
+        "tracker": "disclosures",
+        "path": "collector_and_manual",
+        "sources": [
+          "the model tracker's sources (each new model candidate carries the disclosure checklist)",
+          "the developers' model cards, system cards and safety reports"
+        ],
+        "load": {
+          "items": "about 5–15 frontier releases a month",
+          "minutes": 120
+        },
+        "onBreak": "Nothing is collected for this tracker by itself: a model approved without the check simply does not appear here. The admin lists approved models whose disclosure is not yet checked (checklist item \"Disclosure items checked\").",
+        "maintainer": "Frontier AI reviewer — admin: AI Models record › Disclosure fields, filled while approving the model"
+      },
+      {
+        "observatory": "frontier-ai",
+        "tracker": "developers",
+        "path": "monthly_collector",
+        "sources": [
+          "int-huggingface-hub-models",
+          "openai",
+          "anthropic",
+          "google-deepmind",
+          "google-ai",
+          "meta-ai",
+          "microsoft-ai",
+          "mistral",
+          "qwen",
+          "deepseek",
+          "xai",
+          "cohere",
+          "aleph-alpha",
+          "nvidia",
+          "apple-ml",
+          "ibm",
+          "aws-ml"
+        ],
+        "load": {
+          "items": "about 10–25 candidates a month after the significant-release rule",
+          "minutes": 60
+        },
+        "onBreak": "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+        "maintainer": "Frontier AI reviewer — admin: Observatories › Frontier AI & Models › Trackers (review list) and Approvals"
+      }
+    ]
+  }
+}

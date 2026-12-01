@@ -1,21 +1,24 @@
 // The Databases arm (/databases/, also the app's Databases tab). Owner requests of 1 Dec 2026 ("it has to be super clear";
 // "more advanced visuals and presentation of databases"):
 //   1. "At a glance": live totals, a world coverage map, published entries by database, the latest date of the data;
-//   2. the two groups, AI Bias and Intelligence Hub, each with one card per database: what it holds, how much is published,
+//   2. four subject groups (IA review change 1, 1 Dec 2026: Laws and rules · AI in government · Oversight and enforcement ·
+//      Harm and remedy; they replace the AI Bias and Intelligence Hub groupings), each with one card per database: what it holds, how much is published,
 //      a live mini-visual (entries by year where the database dates its entries, and its coverage bar), places covered,
 //      cadence, date of the data, open licence, and the buttons "Browse records" and "Method".
 // Every figure is read live from the API: GET /v1/datasets (counts, dates, licence, addresses), and each database's own
 // public summary for the by-year and by-country breakdowns (SERIES below). Nothing is typed into the page. Which databases
 // appear is decided by the API (ds_datasets.public): one it lists that is not named in content/arms/databases.json
 // `cards.groups` is shown under "Other databases"; a named one it does not list is left out.
-// Colours: AI Bias #B23B2E and Intelligence Hub #008C99 (the validated pair of the Hub's categorical order; checked with
-// the dataviz validator against #F6F3EC); the map uses one red ramp, light to dark. Wording: `cards` (DRAFT).
+// The AI Law Provision Matrix is not one of /v1/datasets: its card reads GET /v1/law-provisions/meta. The Bias Registry is
+// left out until its intake operates (content/features.json biasReporting; everything visible is Live).
+// Colours: one per group from content `cards.groups`; the map uses one red ramp, light to dark. Wording: `cards` (DRAFT).
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApi } from '../observatory/lib.js';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { brandify } from '../Brand.jsx';
 import DB from '../../content/arms/databases.json';
-import { Status, databaseStatus } from '../home/Status.jsx';   // one status scale (owner decision 2, 1 Dec 2026)
+import { Status, databaseStatus } from '../home/Status.jsx';   // one status scale: Live only (owner, 1 Dec 2026)
+import { on } from '../../lib/features.js';
 import '../../styles/databases.css';
 
 const C = DB.cards, L = C.labels, O = C.overview;
@@ -274,9 +277,20 @@ function Overview({ items, series, juris, shapes, groupOf }) {
   );
 }
 
+// Databases that are shown only while their feature operates (everything visible is Live).
+const HIDDEN = new Set(on('biasReporting') ? [] : ['bias-registry']);
+const MATRIX = C.items['law-provisions'];
+/** The Provision Matrix as a database card, from its own meta (approved cells only). */
+const matrixItem = (m) => m && ({
+  id: 'law-provisions', name: MATRIX.name, short_name: MATRIX.name, number: MATRIX.n, page_url: MATRIX.page, methodology_url: MATRIX.method,
+  records: { cells: m.cells, laws: m.laws?.length ?? 0 }, data_as_of: m.coded_to, update: null,
+  licence: { id: 'CC-BY-4.0', name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+});
+
 export default function DatabasesArm({ app = false }) {
   const s = useApi('/v1/datasets');
-  const items = s.data?.items ?? [];
+  const mx = useApi('/v1/law-provisions/meta');
+  const items = [...(s.data?.items ?? []).filter((d) => !HIDDEN.has(d.id)), ...(s.data && mx.data ? [matrixItem(mx.data)] : [])];
   const byId = Object.fromEntries(items.map((d) => [d.id, d]));
   const named = new Set(C.groups.flatMap((g) => g.items));
   const others = items.filter((d) => !named.has(d.id));
@@ -287,7 +301,7 @@ export default function DatabasesArm({ app = false }) {
   // build-time fallback in content, with every figure as "—": no number is ever typed in.
   const fallback = (id) => { const w = C.items[id]; return w && { id, name: w.name, number: w.n, page_url: w.page, methodology_url: w.method, status: 'in_development', records: null, update: null, licence: null, fallback: true }; };
   const groups = [
-    ...C.groups.map((g) => ({ ...g, list: g.items.map((id) => (state === 'ok' ? byId[id] : fallback(id))).filter(Boolean) })),
+    ...C.groups.map((g) => ({ ...g, list: g.items.filter((id) => !HIDDEN.has(id)).map((id) => (state === 'ok' ? byId[id] ?? (id === 'law-provisions' ? fallback(id) : null) : fallback(id))).filter(Boolean) })),
     ...(others.length ? [{ id: 'other', title: C.otherTitle, color: OTHER, list: others }] : []),
   ];
   return (

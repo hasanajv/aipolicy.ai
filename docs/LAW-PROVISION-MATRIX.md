@@ -23,7 +23,18 @@
 - It is the foundation for the later tools: Compliance Navigator, Law Comparison Workbench, Provision Library, Deadlines
   Calendar (§9).
 
-## 1. Codebook (version 2)
+## 1. Codebook (versions 1, 2, 3 and "3.1")
+
+**Current: version "3.1"** (stored as version 4, because versions are whole numbers in the database; served as `"3.1"`).
+Version 3 (1 Dec 2026, after the check of release 2) added two general rules (who is bound; implementing instruments), six
+boundary sentences and a users field for thresholds. Version 3.1 (1 Dec 2026, after the two checks of release 3;
+`api/data/law-provisions/LEAD-DECISIONS-2026-12-01.md`) adds: the lowest penalty amount only for a stated minimum; a
+user-number threshold alone is "partly"; measures against a named prohibited practice vs against named output content;
+the convention for general laws relevant to AI. Release 3 and the cells changed under these rules carry it; every other
+cell keeps the version it was coded under (each answer names its version in the JSON and CSV). The text below describes
+version 2, which versions 3 and 3.1 only extend.
+
+### Version 2
 
 One source: `api/src/modules/datasets/law-provisions/codebook.ts` (`CODEBOOKS`). It is written to `lpm_codebooks` /
 `lpm_provisions` with a content hash; **a released version is never edited** (the sync refuses a silent change): a change of
@@ -202,7 +213,7 @@ holds the public API switch.
 
 API: `/admin/api/law-provisions` (`api/src/admin/law-provisions.ts`). Every decision is written to the activity log.
 
-## 4a. First-release approval
+## 4a. First-release approval (per law since migration 363: see §4b)
 
 Owner decision of 1 Dec 2026 ("First-release approval delegated to the lead engineer"): for the first release only, the
 lead engineer approves cells that passed an independent Fable 5.2 check; anything disputed stays for a person; every
@@ -220,7 +231,71 @@ Running it again approves nothing more.
 Demonstrated on the scratch copy only (never on a real database): 268 cells approved, 11 left in review (the 9 held cells
 and the 2 confirmed cells whose retention field changed).
 
-## 5. Public API (`/v1/law-provisions`, OpenAPI 1.16.0, `docs/API.md`)
+**Release 1 under codebook version 3, and the data release (1 Dec 2026).** Batch 2 added a version-3 sentence ("binds the
+State, not operators"); five release-1 cells changed under it (`release-1-v3-patch.json`; `release-1.json` is never edited).
+Two paths, both in the data-release manifest `api/data/releases/2026-12-01.json` (`npm run data:release`):
+- **Empty database**: `release-1-v3.json` is the *integrated* release, built by `scripts/law-provisions-integrate.mjs`
+  (byte-reproducible; sha256 in the manifest): release 1 with the five patched cells, each carrying the codebook version it
+  was coded under (`cells[].codebook_version: 3`; the rest stay under version 2). The import yields the v3 values.
+- **Database that already holds release 1**: the import never overwrites a cell, so the step lists the five cells whose
+  stored values differ (`differs_from_release`); a person applies them with **Correct** in the admin after reading each
+  against the official text. The approval tool leaves such a cell in review ("differs from the release file").
+
+The re-check of the five cells is `api/data/verification/2026-12-01/matrix-cells-b1-v3.json` (imported as a *recheck*
+campaign: only the entries that differ from the first check become new verdicts), batch 2's check is `matrix-cells-b2.json`.
+An approval names the **latest** verdict of its cell (`approval_ref aip_verdicts:<id>`). After the approvals the manifest
+closes the matrix's first release (`aip_targets.first_release_open = false`): every later cell — including the cells of
+China's Generative AI Measures and the Council of Europe Convention, imported only once a person has approved their Law &
+Standards candidates — is approved by a person.
+
+## 4b. First release per law, scope type, release 3 (lead decisions of 1 Dec 2026)
+
+- **The first release is per law** (migration 363; owner rule: the first release of anything new may be approved on the
+  AI-checked basis when independently confirmed; updates and changes of existing records go to a person).
+  `lpm_laws.first_release_open` is true when a law is first imported, is closed by the law's first approval run
+  (`law-provisions-approve-first-release.ts`, `laws_closed` in its result) and can never be reopened (trigger). The
+  database guard of `lpm_cells` reads the law's flag (the trackers keep the target-level flag), and also refuses an
+  AI-checked approval of a cell changed since its import (`version > 1`). Laws that already had a published cell when the
+  migration ran are closed by it. So a newly coded law (China's Generative AI Measures and the Council of Europe Convention
+  once their Law & Standards records exist; the ten instruments of release 3) is its own first release, and every change to
+  an existing law is a person's.
+- **Scope type** (release 3, `candidates.md` §2 R1–R7): `lpm_laws.scope_type` is `ai_specific` or
+  `general_law_ai_relevant` (the GDPR and the Illinois BIPA); a release without the key (releases 1 and 2) is
+  `ai_specific`; an unknown value is refused at import. `publicLaws` / `publicCells` take a `scope_type` filter, put
+  AI-specific laws first and return `scope_type` with every law and cell. R2 done: `/meta`, `/matrix`, `/matrix.csv`,
+  `/provisions/{key}` accept `scope_type=` (400 on another value), every law and answer carries it, the CSV has a
+  `scope_type` column, and `/meta` counts per provision are grouped by scope type (R4: never summed across). **Still open
+  (site wording, needs the owner):** R3 (the page's filter, divider and "General law" line: wording held under `whenBuilt`
+  in `site/src/content/law-provisions-method.json`), R5 (Deadlines Calendar and Compliance Navigator default), R6 (the
+  admin screen shows it; the admin API already returns it).
+- **Audit fixes (methodology audit, Appendix A of `docs/LAW-PROVISION-MATRIX-METHOD.md`; migration 364):** each answer
+  carries its codebook version in the JSON (A9); `/meta` gives counts per value per law (`by_law_value`) and per provision
+  grouped by scope type (`by_provision_value`) (A8); one global law order across releases, in the order loaded (A10);
+  "Re-checked: still correct" records `last_checked_on` and the routine re-check counts from it (A11); a manual correction
+  of a quotation or citation passes the same article-span check as an import (the law's saved texts are stored on the law)
+  (A12); the constraint `lpm_published_by_a_person` keeps its frozen name with a comment saying what it holds since the
+  AI-check account exists (A5); Compare counts a provision as differing only when every chosen law has a published answer
+  (A7); the GDPR's amendment status is resolved from the EU Publications Office data (A14,
+  `texts/eu-gdpr-amendments-cellar-2026-12-01.txt`). Wording changes (`states.empty`, `compare.diffNote`,
+  `method.limits`, the `/meta` method string) are proposed in `docs/WORDING-PACK-PROVISIONS.md` (DRAFT), not applied.
+- **Integrated releases** (`scripts/law-provisions-integrate.mjs`, byte-reproducible, sha256 in the data-release manifest):
+  `release-1-v3.json` (release 1 + v3 patch), `release-2-v31.json` (release 2 + `release-1-2-v31-patch.json` +
+  `lead-decisions-2026-12-01.json`), `release-3-v31.json` (release 3 + the lead decisions). The lead decisions: China
+  Anthropomorphic AI `systemic_risk_threshold` → partly (users kept); California SB 942 `penalties.min_amount` removed.
+  The India decision (rule 4(4) applies from 25 February 2021) concerns the release-3 timeline (Deadlines Calendar data),
+  not a cell: the two rule 4(4) cells were re-checked and confirmed as coded. Every changed cell is "changed since the
+  independent check"; a cell changed by a lead decision after every check (`changed_after_last_check`) is never approved
+  on the AI-checked basis.
+- **Cells held at a law's first release.** Once a law's first approval run has closed its first release, a cell that was
+  held then (not confirmed, or changed after the check) is approved by a person, even if a later re-check confirms it: the
+  database guard reads the law's flag, and the release is not reopened. A later confirmation is recorded as a verdict and
+  shown to the reviewer.
+- **Batch 3 verdicts**: `matrix-cells-b3.json` (first check, 310 cells) and `matrix-cells-b3-blind.json` (blind second
+  check: overrides the first for the GDPR, Peru, India and the NYC rules; re-checks the 59 changed cells and the two patch
+  rows). The approval merges them (`mergeChecks`, data-release job): a later file overrides; every row of a cell must be
+  confirmed.
+
+ (`/v1/law-provisions`, OpenAPI 1.16.0, `docs/API.md`)
 
 `GET /meta`, `/codebook`, `/matrix` (`laws`, `provisions`, `theme`), `/matrix.csv`, `/laws/{id}/provisions` (matrix key,
 Law & Standards record id or public key), `/provisions/{key}` (one provision across all laws: the future Provision

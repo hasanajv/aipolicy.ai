@@ -1,0 +1,670 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "_note": "Shared method blocks. A methodology file names the blocks it uses in a section's `shared` list; the page shows the block's plain text after the section's own text and its details as expandable parts. Written once here so that no rule is typed twice (owner rule: no repetition).",
+  "blocks": {
+    "collection": {
+      "h": "How sources are read",
+      "plain": [
+        "We read free public sources only. We do not use paid databases, and we do not log in to closed sites.",
+        "Before a page is fetched, the collector reads the site's robots.txt file and follows it. If a site refuses automated reading, the source is marked \"not collected\" and is not fetched.",
+        "Collectors only find candidates. A collector cannot publish anything."
+      ],
+      "details": [
+        {
+          "h": "Access classes of a registered source",
+          "table": {
+            "head": [
+              "Access",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "public",
+                "Open pages, feeds, files or interfaces. May be collected."
+              ],
+              [
+                "free_registration",
+                "Needs a free account or key that aipolicy creates. May be collected."
+              ],
+              [
+                "not_collected_paid",
+                "Paid access. Shown as \"Not collected: paid access\" and never fetched."
+              ],
+              [
+                "not_collected_terms",
+                "The source's terms refuse it. Never fetched."
+              ],
+              [
+                "not_collected_robots",
+                "robots.txt or the server refuses automated reading. Never fetched."
+              ]
+            ]
+          },
+          "source": "docs/SOURCE-REGISTRY.md (access values); api/src/modules/observatories/trackers/method.ts (how a source is labelled: collected monthly, read by a person, or not collected)"
+        },
+        {
+          "h": "The fetch rules",
+          "text": "One shared fetcher is used: robots.txt is read first (a 401 or 403 answer to robots.txt counts as closed), only public addresses are opened and every redirect is checked, there is a size limit and a time-out, requests to one host are spaced, and the project's own User-Agent is sent.",
+          "source": "docs/SOURCE-REGISTRY.md; api/src/news/web.ts"
+        },
+        {
+          "h": "How often",
+          "text": "The frequency of every database, tracker and source comes from one place, the Target Registry and its schedule. The default is monthly. Nothing is hard-wired to \"monthly\": a target can be moved to fortnightly, weekly or daily by a setting.",
+          "source": "api/src/modules/targets/registry.ts; migration 361_target_status.sql"
+        }
+      ]
+    },
+    "evidence": {
+      "h": "What every record carries as evidence",
+      "plain": [
+        "Every record lists its sources, strongest first. Each source has its web address, its title and publisher where known, and its type.",
+        "Where a source states a fact, the record can hold the exact quotation in the original language, and a short note in our own words on what the source supports.",
+        "A date is stored exactly as precisely as the source gives it: a year, a month or a day. We never turn \"2024\" into \"1 January 2024\"."
+      ],
+      "details": [
+        {
+          "h": "Date precision",
+          "text": "Dates are stored as text in one of three forms: YYYY, YYYY-MM or YYYY-MM-DD. The precision is the length of the value (4 characters = year, 7 = month, 10 = day). No dataset stores a separate precision column yet.",
+          "source": "docs/codebooks/COMMON.md §7"
+        },
+        {
+          "h": "Date basis (how the date is known)",
+          "text": "The basis is stored only where a dataset has a basis field (for example an AI model's date is marked \"announcement\" or \"repository created\"). Elsewhere the basis is the definition of the field itself, for example \"the date of the decision\". A platform-wide list of basis values exists (stated_in_document, official_announcement, publication_metadata, page_modified, repository_created, file_name, registry_entry, person_entered) but the existing date columns do not use it yet.",
+          "source": "docs/codebooks/COMMON.md §7; docs/codebooks/GAPS.md (structural gaps)"
+        },
+        {
+          "h": "Source roles",
+          "table": {
+            "head": [
+              "Role",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "official_decision",
+                "The official decision, judgment or document the record is about."
+              ],
+              [
+                "establishes_status",
+                "The source the record's current status rests on."
+              ],
+              [
+                "supporting",
+                "Supports facts of the record (the default)."
+              ],
+              [
+                "background",
+                "Context only."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/COMMON.md §3 (the code lists the role codes without longer definitions: GAPS.md #9)"
+        },
+        {
+          "h": "What cannot be re-proved from the database alone",
+          "text": "The source table does not yet store the time a document was fetched or a hash of its text. A quotation can be checked against the live source, but not against a stored copy of the exact text that was read.",
+          "source": "docs/codebooks/GAPS.md (structural gaps); docs/architecture/RECORD-CONTRACT-STATUS.md"
+        }
+      ]
+    },
+    "programChecks": {
+      "h": "Checks made by the program before publication",
+      "plain": [
+        "Before a record can be approved, the server runs a fixed checklist. A \"blocking\" item stops publication. A \"warning\" is shown to the reviewer but does not stop it.",
+        "The checklist as it stood at approval is stored with the record."
+      ],
+      "details": [
+        {
+          "h": "The shared checklist",
+          "table": {
+            "head": [
+              "Check",
+              "Kind"
+            ],
+            "rows": [
+              [
+                "Every required field is filled",
+                "blocking"
+              ],
+              [
+                "At least one source",
+                "blocking"
+              ],
+              [
+                "At least one source of an official type",
+                "blocking"
+              ],
+              [
+                "Short quotations stay within what the source's licence allows",
+                "blocking"
+              ],
+              [
+                "A source is known to open",
+                "warning"
+              ],
+              [
+                "Summary of 15 to 160 words",
+                "warning"
+              ],
+              [
+                "Title of at most 140 characters",
+                "warning"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatory/store.ts (checklist); docs/codebooks/COMMON.md §6.2"
+        }
+      ]
+    },
+    "approval": {
+      "h": "Who approves, and on what basis",
+      "plain": [
+        "Nothing is public unless it was approved and published, and the database stores on what basis. The database itself refuses a published record without that.",
+        "There are four bases. \"Person\": a staff member checked and approved the record. \"Owner decision\": a whole batch was published by a recorded decision of the owner after a source check; these records are labelled \"bulk-published, not individually reviewed\". \"First release, AI-checked\": see below. \"Carried over\": moved by a database migration from an earlier store with its earlier decision.",
+        "From the first monthly update on, every new or changed item goes to the review queue and is approved by a person in the admin. There is no automatic approval."
+      ],
+      "details": [
+        {
+          "h": "The four approval bases",
+          "table": {
+            "head": [
+              "Basis (code)",
+              "Meaning"
+            ],
+            "rows": [
+              [
+                "person",
+                "A person reviewed and approved the record; the staff accounts of the approver and the publisher are stored."
+              ],
+              [
+                "owner_decision",
+                "Published by a recorded owner decision covering a batch, after an independent source check. Shown as \"bulk-published, not individually reviewed\"."
+              ],
+              [
+                "first_release_ai_checked",
+                "First release only. Approved under the account \"aipolicy first release — AI-checked\" because an independent AI check confirmed the item against its official source. The record stores the verdicts it rests on."
+              ],
+              [
+                "migration_carry_over",
+                "Carried over by a migration from an earlier store with its recorded decision."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/COMMON.md §6.1 (constraint obs_published_by_a_person; migrations 257 and 359)"
+        },
+        {
+          "h": "Monthly updates and the owner's gate",
+          "text": "Every collected row carries the monthly run that created it. For a gated target, a row of a run cannot be published until the owner has approved that target for that run, or approved the item. A collector row without a run is refused once the target's first release is closed.",
+          "source": "docs/codebooks/COMMON.md §6.3; migration 358"
+        }
+      ]
+    },
+    "firstRelease": {
+      "h": "The first release: what \"AI-checked\" means",
+      "plain": [
+        "For the first release of the observatory trackers, the owner delegated approval to the project's lead engineer, which is an AI model. The rule is narrow.",
+        "A second, independent AI model (recorded as \"ai:claude-fable-5.2\") checked each item against its official source: it fetched the source, looked for the quotation word for word, and confirmed the date and the facts. Its verdicts are stored.",
+        "An item is released only when every field that was checked was confirmed, the item has not changed since the check, the quotation was found, the server checklist has no open blocking item, and the item is still the same one that was checked. Everything else stays in the review queue for a person.",
+        "These approvals are recorded under a separate, clearly named account, \"aipolicy first release — AI-checked\". That account cannot sign in and can approve nothing else. No person read these items one by one. They are not labelled as reviewed by a person."
+      ],
+      "details": [
+        {
+          "h": "The five conditions for one item",
+          "list": [
+            "Confirmed: it has verdicts, and the latest verdict of every field checked is \"confirmed\".",
+            "Unchanged: no edit or correction after the check that confirmed it.",
+            "Quote check passes: no verdict found its quotation missing; the server checklist has no open blocking item and no open warning other than reachability.",
+            "Re-checked if changed: a change after the first check is covered only by a later re-check that confirms it.",
+            "Same item: the verdict is matched by stable keys, the verdict's source address is among the item's sources, and the value the checker saw is still in the item. An item collected again from a source that now says something else stays in review."
+          ],
+          "source": "api/src/jobs/first-release-approve.ts"
+        },
+        {
+          "h": "The release gate for a whole tracker",
+          "text": "Release precision = confirmed verdicts ÷ decided verdicts, counted on the checker's final verdicts (after its corrections and re-check). \"Needs a person\", \"unreachable\" and \"out of scope\" are not decided: those items stay in review. A release needs at least the target's minimum precision (0.95 for the trackers) on at least 20 decided verdicts. With fewer than 20 decided verdicts the release is \"small sample\": only items individually confirmed in the re-check may be released, and the target is flagged. A campaign whose final precision misses the minimum blocks the whole release.",
+          "source": "api/src/modules/verification/release-gate.ts (MIN_DECIDED = 20)"
+        },
+        {
+          "h": "First-pass precision is a different number",
+          "text": "First-pass precision is counted on the checker's first verdicts on what the collector produced. It measures the collection rules, not the released items. Below the minimum it raises \"rule review needed\" for the team; it does not block the release of re-checked items.",
+          "source": "api/src/modules/verification/release-gate.ts"
+        },
+        {
+          "h": "Guards enforced by the database",
+          "list": [
+            "The target's first release must be open.",
+            "The item was never published before.",
+            "The item did not come in with a monthly run.",
+            "The approving account is of the kind \"ai_check\": inactive, without a password."
+          ],
+          "source": "migration 359; api/src/modules/verification/ai-check-account.ts"
+        },
+        {
+          "h": "How verdicts are stored",
+          "text": "Checks are stored as campaigns and verdicts. Verdicts are append-only. The seven verdict values are: confirmed, corrected, not_found, contradicted, unreachable, out_of_scope, needs_person. A precision is reported with a Wilson score interval (z = 1.96). Samples are drawn by a fixed rule (SHA-256 of seed and id), so the same seed always gives the same sample.",
+          "source": "api/src/modules/verification/store.ts; migration 360"
+        },
+        {
+          "h": "Who decided this",
+          "text": "Owner decision of 1 Dec 2026, \"First-release approval delegated to the lead engineer\": the first release is approved only for items that pass the independent check; items that fail or cannot be verified stay in the review queue for a person; approvals are audit-logged and reversible from the admin; every monthly update after the first release is approved by a person.",
+          "source": "docs/architecture/DECISIONS.md, 1 December 2026"
+        }
+      ]
+    },
+    "verificationDimensions": {
+      "h": "Eight separate answers about each record, and one evidence class",
+      "plain": [
+        "Every published record carries eight separate answers, for example: could we reach the source, how authoritative is it, does it support the record, did a person review the record individually. Each answer comes from a fixed rule. They are never added up into one score.",
+        "From these answers one rule gives each record an evidence class, such as \"Verified\" or \"Official, not independently verified\". \"Verified\" is used only when a person reviewed the record individually and the source supports it. No AI is used for this.",
+        "When no rule gives an answer, the answer is \"not recorded\". It is never guessed."
+      ],
+      "details": [
+        {
+          "h": "The eight dimensions",
+          "table": {
+            "head": [
+              "Dimension",
+              "Question",
+              "Values"
+            ],
+            "rows": [
+              [
+                "Source accessibility",
+                "Could the platform reach the record's sources?",
+                "retrieved, blocked, broken, error, not_attempted, not_collected_paid, not_recorded"
+              ],
+              [
+                "Source authority",
+                "How authoritative is the best source?",
+                "tier1_official_primary, tier2_igo, tier3_reputable_secondary, tier4_other, not_recorded"
+              ],
+              [
+                "Retrieval",
+                "Was a source retrieved and its text read?",
+                "retrieved_and_read, retrieved_not_readable, retrieved_not_assessed, not_retrieved, not_recorded"
+              ],
+              [
+                "Claim-to-source support",
+                "Does the source support what the record says?",
+                "supported, partly_supported, not_stated, contradicted, not_assessed, not_recorded"
+              ],
+              [
+                "Completeness",
+                "Are the required fields filled?",
+                "complete, missing_required, missing_optional, not_recorded"
+              ],
+              [
+                "Classification confidence",
+                "How was the record classified?",
+                "stated_by_source, extracted, keyword_rule, ai_suggested, human_confirmed, not_coded, not_recorded"
+              ],
+              [
+                "Human review",
+                "Did a person review this record individually?",
+                "individually_reviewed, bulk_published_no_individual_review, not_reviewed, rejected, not_recorded"
+              ],
+              [
+                "Current-status verification",
+                "When was the current status last confirmed?",
+                "possibly_outdated, superseded, not_confirmed, not_checked, confirmed_current_at:<date>, stated_as_of:<date>, not_recorded"
+              ]
+            ]
+          },
+          "source": "docs/codebooks/COMMON.md §6.4; migration 048 (ev_verification); api/src/modules/evidence/verification.ts"
+        },
+        {
+          "h": "The evidence classes (labels are DRAFT wording)",
+          "table": {
+            "head": [
+              "Class",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Verified",
+                "Human review = individually reviewed AND claim-to-source support = supported."
+              ],
+              [
+                "Official, not independently verified",
+                "Best source authority = tier 1 (official primary) or tier 2 (intergovernmental), and not verified."
+              ],
+              [
+                "Secondary reporting",
+                "Best source authority = tier 3 or tier 4, and not verified."
+              ],
+              [
+                "Research finding",
+                "No official source, and the sources that establish the record are research publications."
+              ],
+              [
+                "AI-generated interpretation",
+                "Classification confidence = AI-suggested AND claim support is neither supported nor partly supported AND not individually reviewed."
+              ],
+              [
+                "Unverified submission",
+                "The record comes from a submission AND was not individually reviewed."
+              ],
+              [
+                "Not classified",
+                "No rule applies. Never guessed."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/COMMON.md §6.5; migration 286 (aip_ke_evidence_class); api/src/modules/knowledge/records.ts"
+        },
+        {
+          "h": "Order in which the rules are tried",
+          "text": "Unverified submission, verified, AI-generated interpretation, research finding, official not independently verified, secondary reporting. The first rule that matches wins.",
+          "source": "docs/KNOWLEDGE-ENGINE.md §2, as quoted in docs/codebooks/COMMON.md §6.5"
+        }
+      ]
+    },
+    "updateCycle": {
+      "h": "How \"updated\", \"last updated\" and \"stale\" are worked out",
+      "plain": [
+        "Each database and tracker is a registered target of the update cycle, with its own frequency. The default is once a month.",
+        "\"Last updated\" is the later of two dates: the newest publication (or public change) of one of its items, and the owner's last approval of a run for it.",
+        "A target counts as stale when its expected run is overdue by more than its grace period. A target that has never run is shown as \"not started\", not as stale."
+      ],
+      "details": [
+        {
+          "h": "The staleness rule",
+          "text": "stale = now is later than (last run + frequency interval + grace days). Intervals: daily 1 day, weekly 7, fortnightly 14, monthly 31, custom = the days set (30 when none is set). The last run is the last finished monthly run (completed or partial) that covered the target, or its last interim run. An observatory is stale when one of the targets its trackers read is stale (the registry lists exactly those; a test compares the two lists).",
+          "source": "migration 361_target_status.sql (aip_target_status); api/src/modules/targets/status.ts"
+        },
+        {
+          "h": "Where the public frequency label comes from",
+          "text": "The public label follows the schedule. Only where the registry marks the label as a reviewed exception does it come from the catalogue text instead.",
+          "source": "api/src/modules/targets/registry.ts (labelFollowsSchedule); migration 361"
+        },
+        {
+          "h": "Alerts",
+          "text": "A stale target raises one alert for the team. A target with a source that failed twice or more in a row raises another. Both are internal; the public sees \"last updated\" and the stale flag.",
+          "source": "api/src/modules/targets/status.ts (targetChecks)"
+        },
+        {
+          "h": "Three words that are kept apart",
+          "list": [
+            "Stale: a target (a database, a tracker, the matrix re-check) whose expected update run is overdue by more than its days of grace.",
+            "Possibly outdated: a record whose last check against its source is older than the limit of its database.",
+            "Point-in-time: a tracker compiled on a stated date. After its review period it is due for re-compilation. It is not called stale or outdated."
+          ],
+          "source": "api/src/modules/targets/registry.ts (FRESHNESS_VOCABULARY)"
+        }
+      ]
+    },
+    "glance": {
+      "h": "The figures in \"This database at a glance\"",
+      "plain": [
+        "These figures are read live from the public API each time the page opens. No number is typed by hand.",
+        "\"Published records\" counts published records only. Candidates, records in review, rejected and unpublished records are never counted.",
+        "\"Jurisdictions with published records\" counts the different main jurisdictions among those records.",
+        "\"Dates of the records\" shows the earliest and the latest public main date. Records without a public date are counted and shown beside it.",
+        "\"Data as of\" is the date of the newest publication or public change. \"Next monthly update\" comes from the schedule.",
+        "The coloured bar counts the published records in each evidence class."
+      ],
+      "details": [
+        {
+          "h": "Exact sources of each figure",
+          "table": {
+            "head": [
+              "Figure",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Published records",
+                "count of rows with state = published in the dataset (GET /v1/datasets/{id}, or the page's own /stats with no filter)."
+              ],
+              [
+                "Jurisdictions with published records",
+                "count of distinct jurisdictions named on the published records: a record counts for its main jurisdiction and for every other jurisdiction it names (ISO country code, EU or INT). This is the rule the country filter, Compare and Trends use. The API also serves countries_main: the distinct main jurisdictions, which is what maps and country charts show (they place each record once)."
+              ],
+              [
+                "Dates of the records",
+                "min and max of the public main date; \"undated\" = published records whose main date is empty. Shown only when the dataset's main date is public."
+              ],
+              [
+                "Data as of",
+                "max over published records of the later of \"published at\" and \"public updated at\"."
+              ],
+              [
+                "Next monthly update",
+                "the next scheduled run of the monthly cycle, for targets a run can be started for."
+              ],
+              [
+                "Evidence class bar",
+                "published records per evidence class from the Knowledge Engine (GET /v1/records/meta). The classes sum to the records the Knowledge Engine holds for the dataset."
+              ]
+            ]
+          },
+          "source": "api/src/modules/publishing/datasets.ts (observatoryFacts and the per-database counters); api/src/modules/observatory/public.ts (statsPublic); site/src/components/dbviz/Summary.jsx"
+        },
+        {
+          "h": "Rounding",
+          "text": "Counts are whole numbers and are not rounded. One rounding rule holds for every share on the platform: a share is shown as the two counts and a whole per cent, rounded half up; \"<1 %\" when the share is above zero but below 0.5 %, \">99 %\" when it is below the whole but at least 99.5 %; no percentage when the denominator is zero. Large amounts on chart axes are shortened (K, M, B); the table view gives the full figure.",
+          "source": "site/src/components/dbviz/lib.js (pct, num)"
+        }
+      ]
+    },
+    "dbCharts": {
+      "h": "Rules shared by every chart on a database page",
+      "plain": [
+        "Charts count published records only, with the same filters as the list beside them. So a chart and the list always agree.",
+        "A record is counted once per chart, under the value recorded for it. A record with no value for a field is counted as \"not recorded\".",
+        "Timelines place a record in the year of its public main date. A record without a public date is not placed on the timeline; the chart says how many there are.",
+        "Charts count. They never score or rank. More records in a place or a year show what has been published and collected, not how often something happens."
+      ],
+      "details": [
+        {
+          "h": "What GET /v1/{dataset}/stats returns",
+          "list": [
+            "total: published records that match the filters.",
+            "countries: the number of distinct main countries.",
+            "date: earliest and latest public main date, and the number of undated records (only when the main date is public).",
+            "fields: for each chartable field, every value of its fixed list in list order with its count, and \"not_recorded\" for records without a value.",
+            "by_year: per year of the public main date, the count and the split by every chartable field. No year series exists when the main date is not public.",
+            "by_country: per main jurisdiction, the count and the same split; ordered by count, then code. (Each record is placed once here; the figure \"jurisdictions\" also counts the other jurisdictions a record names.)",
+            "amounts: for a number field paired with a currency field, per year and currency the number of records, the sum and the largest amount. Currencies are never converted or added together.",
+            "cells: the grouped counts behind all of the above, so any cross-table is a sum of these."
+          ],
+          "source": "api/src/modules/observatory/public.ts (statsPublic)"
+        },
+        {
+          "h": "Filters",
+          "text": "Text search (title, summary, search text, or the exact id), country (matches the main country or any other country named on the record), each filter field, and year from / year to. An unknown filter value is an error, not silently ignored. A filter on a field the public cannot see is ignored.",
+          "source": "api/src/modules/observatory/public.ts (buildWhere, invalidQuery)"
+        },
+        {
+          "h": "Fields too sparse to show",
+          "text": "A public field that is filled in too few published records is left out of lists, charts and downloads by the completeness rule.",
+          "source": "api/src/modules/publishing/field-visibility.ts"
+        }
+      ]
+    },
+    "trackerFigures": {
+      "h": "How the observatory figure and chart types are computed",
+      "plain": [
+        "Every headline figure and chart on an observatory page is defined in one registry and computed by the same small set of rules. The page shows the written rule beside each one.",
+        "Only published items are counted on the public pages.",
+        "Charts over time use a window of whole months that ends with the current month. Three groups are counted apart and never mixed: items dated to a month outside the window, items dated to the year only (they have a date, but no month to stand in), and items with no usable date (\"undated\").",
+        "Orders are by date or by name. Nothing is ranked, scored or combined into an index. No AI is used."
+      ],
+      "details": [
+        {
+          "h": "Headline figure types",
+          "table": {
+            "head": [
+              "Type",
+              "Exact rule"
+            ],
+            "rows": [
+              [
+                "count",
+                "The number of published items of the tracker, narrowed by the stated filter if there is one. \"Of\" = all published items of the tracker (within the stated population, if one is set)."
+              ],
+              [
+                "share",
+                "Two counts: the items that match the filter, and all items of the population. The population can itself be narrowed (for example \"releases of the last 12 months\"). The API serves the two counts; it stores no percentage."
+              ],
+              [
+                "distinct",
+                "The number of different non-empty values of one field. For a list field every value in the list counts. With a filter, \"of\" is the number of different values among all items."
+              ],
+              [
+                "top",
+                "The most frequent value of one field (for a list field every value counts). A tie is broken by the value's code in alphabetical order. The figure shows the value and its count."
+              ],
+              [
+                "next",
+                "The earliest-dated item whose end date (or, without one, its date) is today or later."
+              ],
+              [
+                "rising",
+                "For each value of a topic field, two counts are compared: items dated in the last N full months before the current month, and items in the N months before those (N = 3 unless stated). A value is listed when the later count is larger and is at least 2. Listed in name order. If the earlier period holds fewer than 10 topic assignments, or fewer than a quarter of the later period's, no comparison is made and the page says \"not enough history yet\"."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/query.ts (headlines); types.ts (HeadlineSpec)"
+        },
+        {
+          "h": "Chart types",
+          "table": {
+            "head": [
+              "Type",
+              "Exact rule"
+            ],
+            "rows": [
+              [
+                "columns",
+                "Items per month of their date, over the last N months up to and including the current month (N = 12 unless stated)."
+              ],
+              [
+                "stacked",
+                "As columns, split by one field. An item without a value is counted as \"Not stated\"."
+              ],
+              [
+                "multiples",
+                "One small chart per value of a list field, items per month, on one shared scale. An item with several values counts in each."
+              ],
+              [
+                "dots",
+                "Each item dated inside the window is one dot at its date, on the row of its group, coloured by one field. At most 400 dots are drawn: the newest. The chart serves the number of items in the window (items_total), the number drawn and the number not drawn, and its note says so when any is left out."
+              ],
+              [
+                "bars",
+                "One bar per value of a field. For a list field an item counts once in the bar of each of its values, so the bars can add up to more than the number of items; the chart says so. Every item counts, dated or not. The largest N bars by count are shown (ties by name), \"Not stated\" always last. \"Other\" is the number of ITEMS that hold one of the values not shown; each item is counted once there. A stated filter can narrow the items."
+              ],
+              [
+                "matrix",
+                "Rows = values of one field, columns = values of another (list order, only values present). A cell counts the items of the row that have the column's value. A row total counts the row's items once. Options stated in the rule: only the latest-dated item per row; only the N rows or columns with most items; a year axis that shows every year between the first and last present; a split of each cell by a third field."
+              ],
+              [
+                "scale",
+                "Each item with a numeric value is one mark on a logarithmic axis, on the row of its unit. Units never share a row. Nothing is summed. At most 400 marks are drawn: the newest. The number of items (items_total), the number drawn and the number not drawn are served with the chart."
+              ],
+              [
+                "amounts",
+                "Each item is one bar at its stated amount, one panel per currency, in date order. Never converted, never added across currencies, never ranked."
+              ],
+              [
+                "lines",
+                "Each item is one series of published values over periods, one panel per indicator. Values are the producer's own. A missing or flagged value leaves a gap; nothing is estimated or filled. At most 2,000 items are read, in name order. The number of items (items_total), the number drawn and the number not drawn are served with the chart."
+              ],
+              [
+                "points",
+                "Each item is one published survey result, one panel per question, one row per country in name order. Results of different panels are never set against each other."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/query.ts (chartData, monthWindow); value-charts.ts; types.ts (ChartSpec)"
+        },
+        {
+          "h": "Undated and out-of-window items",
+          "text": "\"Dated to a month\" means the item's date has at least a year and a month. year_only = items dated to the year only: they are counted apart and are not drawn in any month. undated = items with no usable date at all. outside_window = items dated to a month before or after the window. The three numbers are served with every time chart. Bars, matrices, scale, amounts, lines and points have no time window: every item counts.",
+          "source": "api/src/modules/observatories/trackers/query.ts (chartData: isDated, isYearOnly, undated, year_only, outside)"
+        },
+        {
+          "h": "The month window",
+          "text": "The window is the last N calendar months in UTC, the current month included, oldest first. The current month is incomplete by definition.",
+          "source": "api/src/modules/observatories/trackers/query.ts (monthWindow)"
+        },
+        {
+          "h": "Rounding",
+          "text": "Counts are whole numbers. Published values on line and point charts are kept as the producer published them; the number drawn is read from that text (a decimal comma is read as a decimal point) and is not rounded. Powers of ten on scale charts are shown to one decimal place when they are not whole.",
+          "source": "api/src/modules/observatories/trackers/value-charts.ts (numOf); site/src/components/observatories/Step2Charts.jsx"
+        },
+        {
+          "h": "\"What's new this month\"",
+          "text": "The feed lists the observatory's published developments and the items of the trackers that feed it, by the month of their date, newest first. The counts per month are made over every item, without a cap. The list of one month shows at most 400 items; the feed serves how many it leaves out (not_listed) and how many items are dated to the year only (in no month). A conference counts in the month it was added to the calendar; its own dates are shown with it.",
+          "source": "api/src/modules/observatories/trackers/query.ts (feed)"
+        },
+        {
+          "h": "Items published and latest activity",
+          "text": "\"Published items\" = the items of the observatory's trackers (profile views are not counted twice) plus its published developments. \"Latest activity\" = the newest item date that is not in the future.",
+          "source": "api/src/modules/observatories/trackers/overview.ts; query.ts (productCounts)"
+        },
+        {
+          "h": "Dates of different precision at a window boundary",
+          "text": "One rule for every figure that uses a window (\"last 12 months\", \"the 12 months before\", \"from today\"): a date is compared at its own precision. Against the first day of the window, a date known to the day counts when it is that day or later; a date known only to the month counts when its month is that day's month or later; a date known only to the year counts when its year is that day's year or later. \"Before\" a boundary is the exact opposite, so two windows that meet never both count an item and never both leave it out. The model releases use the date the tracker shows: the announcement, else the first source's date.",
+          "source": "api/src/modules/observatories/trackers/dates.ts (onOrAfterSql, inLastMonthsSql, inMonthsBeforeSql, fromTodaySql); test/methodology-audit-fixes.test.ts"
+        },
+        {
+          "h": "Shares",
+          "text": "A share figure serves two counts and one percentage: Shares are shown as the two counts and a whole per cent, rounded half up; \"<1 %\" when above zero but below 0.5 %, \">99 %\" when below the whole but at least 99.5 %; no percentage when the denominator is zero.",
+          "source": "api/src/modules/observatories/trackers/dates.ts (sharePercent, SHARE_ROUNDING_RULE); site/src/components/dbviz/lib.js (pct, pctText)"
+        }
+      ]
+    },
+    "downloads": {
+      "h": "Downloads",
+      "plain": [
+        "All open-data downloads work without an account. Limits on the number of requests per minute stay in place to protect the service.",
+        "aipolicy's own work (summaries, classifications, structure, codebooks) is under CC BY 4.0: you may reuse it with credit. Text from other sources, such as official documents, quotations, titles and abstracts, keeps its own terms.",
+        "Personal data never appears in exports."
+      ],
+      "details": [
+        {
+          "h": "Rate limit",
+          "text": "An anonymous request draws on a per-address limit of 30 downloads a minute.",
+          "source": "docs/DATASETS.md \"Open downloads without login (1 Dec 2026)\"; api/src/account/downloads.ts"
+        },
+        {
+          "h": "Short quotations",
+          "text": "A field with a quotation limit may hold more than a short quotation only when the source registry records an open reuse licence for its source (public domain, CC0, CC BY, Open Government Licence, the EU reuse decision, Licence Ouverte, ODC-BY). No-derivatives, non-commercial, share-alike, \"all rights reserved\", ODbL or an unknown licence count as restricted. Exports may cut such a field to a short quotation, marked \"…\", and always give the source address beside it.",
+          "source": "api/src/modules/observatory/licence.ts; docs/codebooks/COMMON.md §8"
+        },
+        {
+          "h": "Spreadsheet safety",
+          "text": "A cell that a spreadsheet would read as a formula is prefixed with an apostrophe in CSV and Excel files.",
+          "source": "api/src/modules/observatory/public.ts (safeCell); trackers/query.ts (openDataCsv)"
+        }
+      ]
+    },
+    "citation": {
+      "h": "Versions and how to cite",
+      "plain": [
+        "The data change between updates: records are added, corrected or withdrawn. When you cite, give the date of the data.",
+        "Each dataset has a citation line that the API fills in live with the year, the date of the data and the day you accessed it.",
+        "No DOI is given yet. Monthly versioned releases with DOIs are planned and are not yet published."
+      ],
+      "details": [
+        {
+          "h": "How the citation is filled",
+          "text": "{year} and {date} come from the date of the data; {edition} is \"version <v>, data as of <date>\" where the dataset has a version, else \"data as of <date>\"; {accessed} is the day of access.",
+          "source": "api/src/modules/publishing/datasets.ts (citationFor)"
+        },
+        {
+          "h": "Codebook versions",
+          "text": "The codebooks are release 1.0.0 of 1 Dec 2026, written from the code. A change of a field, a list of values or a rule in the code is a new codebook version: patch for wording, minor for additions, major for a change of meaning.",
+          "source": "docs/codebooks/README.md"
+        },
+        {
+          "h": "Record history",
+          "text": "Every change to a record is kept as a version; a record page shows its version history and public changes.",
+          "source": "docs/RECORD-VERSIONS.md"
+        }
+      ]
+    }
+  }
+}

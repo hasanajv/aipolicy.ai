@@ -1,6 +1,7 @@
 ---
-// Arm 1: Databases (WP3.4; owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md). The ten databases in two
-// groups, AI Bias and Intelligence Hub, with the "Report AI bias" button at the top; a link card to Ask aipolicy (/ask/) below them.
+// Arm 1: Databases (WP3.4; owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md). The databases in four subject
+// groups (IA review change 1, 1 Dec 2026). Everything visible is Live (owner, 1 Dec 2026): the "Report AI bias" button
+// at the top and the link card to Ask aipolicy (/ask/) below appear only once those features operate (content/features.json).
 // App build: this page is the Databases tab and shows the databases only (owner: the database tabs show datasets only).
 // Wording: content/arms/five-arms.json (DRAFT); the panels keep their approved wording.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -9,18 +10,23 @@ import DatabasesArm from '../components/arms/DatabasesArm.jsx';
 import F from '../content/arms/five-arms.json';
 import DB from '../content/arms/databases.json';
 import { isApp } from '../lib/app-mode.js';
+import { on } from '../lib/features.js';
+import DsRuntime from '../components/ds/DsRuntime.astro';
+import { PlainWords } from '../components/ds/PlainWords.jsx';   // usability review fix 21: the "In plain words" box (content/plain-words.json, DRAFT)
 import '../styles/arms.css';
 const D = F.databases, arm = F.arms[0];
 ---
 <BaseLayout title={D.pageTitle} description={D.description} active="databases">
   <div class="arm-wrap">
     <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : D.title} lede={D.lede} app={isApp}
-      actions={[{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }]} />
+      actions={on('biasReporting') ? [{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }] : []} />
+    {!isApp && <DsRuntime />}
+    {!isApp && <div class="db-plain"><PlainWords page="databases" /></div>}
     <DatabasesArm client:load app={isApp} />
     {/* Ask aipolicy opens only on its own page, /ask/ (owner decision 1 Dec 2026): here a small link card, no chat window. */}
-    {!isApp && (
+    {!isApp && on('ask') && (
       <aside class="db-ask" aria-labelledby="db-ask-h">
-        <p class="db-ask__k"><span id="db-ask-h">{DB.cards.ask.kicker}</span><span class="arm-badge">{DB.cards.ask.badge}</span></p>
+        <p class="db-ask__k"><span id="db-ask-h">{DB.cards.ask.kicker}</span></p>
         <p class="db-ask__t">{DB.cards.ask.text}</p>
         <a class="arm-btn arm-btn--ink" href={DB.cards.ask.href}>{DB.cards.ask.link} <span aria-hidden="true">→</span></a>
       </aside>
@@ -30,6 +36,7 @@ const D = F.databases, arm = F.arms[0];
 </BaseLayout>
 
 <style>
+  .db-plain { margin:24px 0 28px; }
   .db-ask { margin:40px 0 0; padding:22px 24px; background:#EFEAE0; border:1px solid #DCD6C8; border-left:4px solid #161A22; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 24px; align-items:center; }
   .db-ask__k { grid-column:1 / -1; margin:0; display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
   .db-ask__t { margin:0; font-size:14.5px; line-height:1.55; color:#4A4F5C; max-width:720px; }

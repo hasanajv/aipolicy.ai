@@ -13,7 +13,7 @@ import type { Inputs, LawRow } from '../src/modules/analysis/inputs.js';
 import { runKnowledgeSync } from '../src/jobs/knowledge-sync.js';
 
 const REF = '2026-11';
-const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [], developments: [], groups: [] });
+const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [], developments: [], groups: [], publications: [] });
 const C = (code: string, name = code, kind = 'country', region = 'Europe') => ({ code, name, kind, region });
 const law = (o: Partial<LawRow> & { id: string }): LawRow => ({ key: `intel_records:${o.id}`, kind: 'legal', subtype: 'law', status: 'in_force', binding: true, country: 'NL', title: `Act ${o.id}`, text: '', fulltext: `Act ${o.id}`,
   adopted_on: null, in_force_on: null, introduced_on: null, published_on: null, url: `https://law.example.org/${o.id}`, in_force_recorded: o.in_force_on ?? null, ...o });

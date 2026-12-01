@@ -5,7 +5,7 @@
 // the only carrier of meaning (labels, legends, the table). Text uses the site's text inks, never the series colour.
 import '../../styles/dbviz.css';
 import { useMemo, useRef, useState, useEffect } from 'preact/hooks';
-import { W, CAT, NEUTRAL, RAMP, S0, num, compact, pct, fill, useWidth } from './lib.js';
+import { W, CAT, NEUTRAL, RAMP, S0, num, compact, pct, pctText, fill, useWidth } from './lib.js';
 
 const C = W.chart;
 
@@ -88,11 +88,11 @@ export function Bars({ items, total, onPick, active = [], color = CAT[0], max: m
       <ul class="dv-bars">
         {shown.map((x) => {
           const on = active.includes(x.code);
-          const body = <TipBody title={x.label} rows={[{ value: num(x.n), label: total ? `${unit} · ${pct(x.n, total)}% ${C.share}` : unit }]} note={x.note} />;
+          const body = <TipBody title={x.label} rows={[{ value: num(x.n), label: total ? `${unit} · ${pctText(x.n, total)}% ${C.share}` : unit }]} note={x.note} />;
           const inner = (<>
             <span class="dv-bars__l">{x.label}</span>
             <span class="dv-bars__t" aria-hidden="true"><i style={`width:${x.n ? Math.max(1.5, (x.n / max) * 100) : 0}%;background:${x.muted ? NEUTRAL : color}`} /></span>
-            <span class="dv-bars__v">{num(x.n)}{total ? <small> {pct(x.n, total)}%</small> : null}</span>
+            <span class="dv-bars__v">{num(x.n)}{total ? <small> {pctText(x.n, total)}%</small> : null}</span>
           </>);
           return (
             <li class={on ? 'is-on' : ''}>
@@ -155,7 +155,7 @@ export function SegBar({ parts, onPick, unit = C.records }) {
   if (!total) return <p class="dv-sub">{C.none}</p>;
   return (
     <div class="dv-rel" ref={tip.box} onMouseLeave={tip.hide}>
-      <div class="dv-seg" ref={ref} role="img" aria-label={parts.filter((p) => p.n).map((p) => `${p.label}: ${num(p.n)} (${pct(p.n, total)}%)`).join('; ')}>
+      <div class="dv-seg" ref={ref} role="img" aria-label={parts.filter((p) => p.n).map((p) => `${p.label}: ${num(p.n)} (${pctText(p.n, total)}%)`).join('; ')}>
         {parts.filter((p) => p.n).map((p) => {
           const share = pct(p.n, total), px = (p.n / total) * w;
           const label = `${share}%`;
@@ -332,7 +332,7 @@ export function Treemap({ items, height = 360, color = RAMP[2], onPick, unit = C
           {cells.map((c) => {
             // One series, one hue: the 2px surface gap separates the cells (no ramp on nominal categories).
             const fillc = color, dark = true;
-            const t = <TipBody title={c.label} rows={[{ color: fillc, value: num(c.n), label: `${unit} · ${pct(c.n, total)}% ${C.share}` }]} />;
+            const t = <TipBody title={c.label} rows={[{ color: fillc, value: num(c.n), label: `${unit} · ${pctText(c.n, total)}% ${C.share}` }]} />;
             const fitsName = c.w > 70 && c.h > 34, fitsNum = c.w > 44 && c.h > 20;
             const name = c.label.length * 6.6 > c.w - 12 ? `${c.label.slice(0, Math.max(3, Math.floor((c.w - 16) / 6.6)))}…` : c.label;
             return (

@@ -96,7 +96,7 @@ function YearChart({ data, undated, future }) {
         })}
       </svg>
       <figcaption>
-        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(total), pct: pct(recent, total), from: recentFrom })}</p>
+        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(total), pct: pctText(recent, total), from: recentFrom })}</p>
         <p class="hb-small hb-muted">* {fill(D.yearToDate, { year: NOW })} {before > 0 ? `${fill(D.yearEarlierOut, { n: num(before), from: FROM })} ` : ''}{later > 0 ? `${fill(D.yearLaterOut, { n: num(later), year: NOW })} ` : ''}{undated != null ? fill(D.yearUndated, { n: num(undated) }) : ''}{future > 0 ? <span data-year-future> {fill(future === 1 ? D.yearFuture1 : D.yearFuture, { n: num(future) })}</span> : null}</p>
         <details class="hd-table"><summary>{U.common.table}</summary>
           <div class="hd-scroll"><table><thead><tr><th>{D.year}</th><th>{D.systemsCol}</th></tr></thead>
@@ -174,10 +174,10 @@ export default function RegisterDashboard({ app = false }) {
           <div class="hd-kpis" aria-busy={s.loading}>
             <Kpi value={t.systems} label={D.kpis.systems[0]} sub={D.kpis.systems[1]} href={systemsHref({ kind: kq })} />
             <Kpi value={t.countries} label={D.kpis.countries[0]} sub={D.kpis.countries[1]} href={`${AR}/countries/`} />
-            <Kpi value={t.official_entries} label={D.kpis.official[0]} sub={fill(D.kpis.official[1], { pct: pct(t.official_entries, t.systems_all ?? t.systems) })} href={systemsHref({ kind: 'official_register' })} />
+            <Kpi value={t.official_entries} label={D.kpis.official[0]} sub={fill(D.kpis.official[1], { pct: pctText(t.official_entries, t.systems_all ?? t.systems) })} href={systemsHref({ kind: 'official_register' })} />
             <Kpi value={t.public_bodies} label={D.kpis.bodies[0]} sub={D.kpis.bodies[1]} />
             <Kpi value={t.sources} label={D.kpis.sources[0]} sub={D.kpis.sources[1]} href={`${AR}/sources/`} />
-            <Kpi value={inUse} label={D.kpis.inUse[0]} sub={fill(D.kpis.inUse[1], { pct: pct(inUse ?? 0, N) })} href={systemsHref({ status: 'in_use', kind: kq })} />
+            <Kpi value={inUse} label={D.kpis.inUse[0]} sub={fill(D.kpis.inUse[1], { pct: pctText(inUse ?? 0, N) })} href={systemsHref({ status: 'in_use', kind: kq })} />
           </div>
         )}
       </ArState>
@@ -265,7 +265,7 @@ export default function RegisterDashboard({ app = false }) {
               <tbody>{(d.by_country ?? []).slice(0, 10).map((r) => (
                 <tr><th scope="row"><a href={arCountryHref(r.code)}>{flag(r.code) && <span aria-hidden="true">{flag(r.code)} </span>}{countryName(r.code, r.name)}</a></th>
                   <td class="n"><b>{num(r.n)}</b></td><td class="n">{r.official != null ? num(r.official) : ''}</td>
-                  <td><span class="hd-cov"><span class="hd-cov__t"><i style={`width:${pct(r.n, N)}%`} /></span><span>{pct1(r.n, N)}%</span></span></td></tr>))}</tbody>
+                  <td><span class="hd-cov"><span class="hd-cov__t"><i style={`width:${pct(r.n, N)}%`} /></span><span>{pctText(r.n, N)}%</span></span></td></tr>))}</tbody>
             </table></div>
           )}</ArState>
           <p class="hd-more"><a href={`${AR}/countries/`}>{D.allCountries} →</a></p>

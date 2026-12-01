@@ -8,7 +8,7 @@ import T from '../../content/accountability.json';
 import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
-const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
+const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 const KEYS = ['eligibility', 'procedure', 'time_limits', 'costs', 'human_review', 'appeal', 'remedies', 'languages', 'accessibility'];
 export default function AccountabilityRecord({ id: given, initial } = {}) {
@@ -28,7 +28,7 @@ export default function AccountabilityRecord({ id: given, initial } = {}) {
         <Row k={F.institutionKind} v={L.institution_kind} />
         {r.guidance_url && <div><dt>{F.guidance}</dt><dd><Link u={r.guidance_url} /> <small>({C.officialBody})</small></dd></div>}
         <Row k={F.sectors} v={r.sector_scope === 'specific_sectors' ? r.sectors : L.sector_scope} />
-        <Row k={F.statusAsOf} v={r.status_as_of} />
+        <Row k={F.statusAsOf} v={r.status_as_of} a="date" />
       </dl>
       <p><small>{C.lawNotPractice}</small></p>
       <h3>{R.formalHead}</h3>

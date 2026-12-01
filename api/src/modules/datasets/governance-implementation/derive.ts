@@ -8,6 +8,7 @@
 // Reads other datasets' tables in SQL only (boundary rule R1: no import of another dataset module). A table that does not
 // exist yet (an observatory not built on this database) gives no proposal.
 import type { Db } from '../../../db.js';
+import { jobStamp } from '../../jobs/context.js';
 
 export interface DerivedRow { j: string; n: number; refs: Record<string, unknown>[] }
 export interface Rule {
@@ -132,9 +133,9 @@ export async function deriveProposals(outer: Db, by = 'governance-derive', now =
           continue;
         }
         await db.query(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, as_of, value_status, value_code, value_number, source_url, source_title, source_publisher,
-            evidence_refs, coding_note, review_state, origin, created_by, decision_note)
-          VALUES ($1,$2,$3,$4,$5,'value',$6,$7,$8,$9,$10,$11::jsonb,$12,'proposed',$13,$14,$15)`,
-          [ind.id, ind.version, r.j, period, asOf, vals.value_code, vals.value_number, s.source_url, s.source_title, s.source_publisher, JSON.stringify(r.refs), `Proposed by the rule "${rule.label}".`, origin, by, note]);
+            evidence_refs, coding_note, review_state, origin, created_by, decision_note, run_id, collector_job_id)
+          VALUES ($1,$2,$3,$4,$5,'value',$6,$7,$8,$9,$10,$11::jsonb,$12,'proposed',$13,$14,$15,$16,$17)`,
+          [ind.id, ind.version, r.j, period, asOf, vals.value_code, vals.value_number, s.source_url, s.source_title, s.source_publisher, JSON.stringify(r.refs), `Proposed by the rule "${rule.label}".`, origin, by, note, jobStamp().runId, jobStamp().jobId]);
         st.proposed++;
       }
       // Proposals the data no longer gives are withdrawn; confirmed derived observations it no longer gives are flagged for a person.

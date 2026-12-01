@@ -36,6 +36,9 @@ function Evidence({ code, O }) {
 function Value({ f, it, compact, O }) {
   const v = it.values[f.key];
   const lab = it.labels?.[f.key];
+  // A view over Law & Standards (migration 355): the link to the database record exists only once that record is
+  // published; until then the record is a candidate in the Law & Standards review (wording DRAFT, content/arms/observatories.json).
+  if (f.key === 'ls_url' && (v == null || v === '')) return <span class="obs-none obs-none--candidate">{O?.trackers?.lsCandidate ?? 'Candidate — awaiting review in Law & Standards'}</span>;
   if (v == null || (Array.isArray(v) && !v.length) || v === '') return <span class="obs-none" aria-label="not stated">—</span>;
   if (f.kind === 'date') return <span class="obs-date">{dateText(v)}{f.key === 'date' && it.date_basis === 'repository_created' && <span class="obs-date__basis"> ({O?.trackers?.repositoryCreated ?? 'repository created'})</span>}</span>;
   if (f.kind === 'enum' && v === 'not_found' && it.values.checked) return <span class="obs-tag obs-tag--not-found" title={f.note ?? undefined}>{fill(O?.trackers?.notFoundAsOf ?? 'Not found as of {date}', { date: dateText(it.values.checked).replace(/ ([A-Z][a-z]{2})[a-z]+ /, ' $1 ') })}</span>;

@@ -1,0 +1,1810 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "impact-assessments",
+  "title": "AI Impact Assessment Registry",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../impact-assessments.md",
+  "description": "Impact assessments of AI and algorithmic systems, with their framework, completion, availability and contents, each with its source. A living database, updated monthly.",
+  "coverage": "A living database: it is updated every month, and new assessments are added only after they have been checked against their sources. It is not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": true,
+  "rules_wording": "approved",
+  "unit_of_observation": "assessment",
+  "id_pattern": "^IA-[0-9A-F]{8,12}$",
+  "api": "/v1/impact-assessments",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "ia_assessments",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this registry (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Assessment documents remain their publishers' and keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Impact Assessment Registry, {edition}. A Swiss-based research project. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "The organisation, the kind of assessment and the system, e.g. \"Sample agency — algorithmic impact assessment of a triage tool\".",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "In our own words: who assessed which system, under which framework, and what the document covers. Never \"the system is safe/lawful/compliant\".",
+        "constraints": {
+          "required": true,
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "filter": true
+        }
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries concerned",
+        "type": "array",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "countries",
+          "table": "obs_records",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Region or municipality",
+        "type": "string",
+        "description": "(schema note: free text or ISO 3166-2 where narrower than the country)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the assessment date, else the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "assessment_type",
+        "title": "Kind of assessment",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "algorithmic_impact",
+            "fundamental_rights",
+            "dpia",
+            "privacy_impact",
+            "equality",
+            "human_rights",
+            "ethics",
+            "risk_assessment",
+            "conformity",
+            "independent_audit",
+            "accountability_report",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "algorithmic_impact",
+              "label": "Algorithmic or AI impact assessment",
+              "definition": "An assessment of the impacts of an automated decision system or AI system, such as the Canadian Algorithmic Impact Assessment or a US federal AI impact assessment."
+            },
+            {
+              "code": "fundamental_rights",
+              "label": "Fundamental-rights impact assessment",
+              "definition": "An assessment of the impact of an AI system on fundamental or human rights, such as a FRIA under Article 27 of the EU AI Act or a Dutch IAMA."
+            },
+            {
+              "code": "dpia",
+              "label": "Data protection impact assessment (DPIA)",
+              "definition": "An assessment of the risks of processing personal data (for example Article 35 GDPR) for a process that uses an AI or algorithmic system."
+            },
+            {
+              "code": "privacy_impact",
+              "label": "Privacy impact assessment (PIA)",
+              "definition": "A privacy impact assessment of a system that includes an AI or algorithmic component (for example under section 208 of the US E-Government Act)."
+            },
+            {
+              "code": "equality",
+              "label": "Equality impact assessment",
+              "definition": "An assessment of effects on equality and non-discrimination, such as a UK public sector equality duty analysis."
+            },
+            {
+              "code": "human_rights",
+              "label": "Human-rights impact assessment",
+              "definition": null
+            },
+            {
+              "code": "ethics",
+              "label": "Ethics assessment",
+              "definition": "An assessment against an ethics framework or checklist (for example DEDA or a data ethics framework)."
+            },
+            {
+              "code": "risk_assessment",
+              "label": "Public-sector AI risk assessment",
+              "definition": null
+            },
+            {
+              "code": "conformity",
+              "label": "Conformity assessment documentation",
+              "definition": "Documentation of a conformity assessment. It records a procedure; it is not a finding that the system is safe or lawful."
+            },
+            {
+              "code": "independent_audit",
+              "label": "Independent audit",
+              "definition": null
+            },
+            {
+              "code": "accountability_report",
+              "label": "Accountability report",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other assessment",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Kind not stated in the sources",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "type_basis",
+        "title": "Kind: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "keyword_rule",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.assessment_type && r.assessment_type !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Keyword rule (not confirmed by a person)",
+              "definition": "Assigned by a written keyword rule on the source text; a person has not confirmed it."
+            },
+            {
+              "code": "person",
+              "label": "Classified by a person",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "legal_framework",
+        "title": "Legal framework",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "eu_ai_act_art27",
+            "eu_ai_act_conformity",
+            "gdpr_art35",
+            "uk_gdpr_art35",
+            "ca_directive_adm",
+            "us_omb_ai_memo",
+            "us_e_government_act_208",
+            "uk_equality_duty",
+            "national_guidance",
+            "other",
+            "none_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "eu_ai_act_art27",
+              "label": "EU AI Act, Article 27 (fundamental-rights impact assessment)",
+              "definition": null
+            },
+            {
+              "code": "eu_ai_act_conformity",
+              "label": "EU AI Act, conformity assessment (Article 43)",
+              "definition": null
+            },
+            {
+              "code": "gdpr_art35",
+              "label": "GDPR, Article 35 (DPIA)",
+              "definition": null
+            },
+            {
+              "code": "uk_gdpr_art35",
+              "label": "UK GDPR, Article 35 (DPIA)",
+              "definition": null
+            },
+            {
+              "code": "ca_directive_adm",
+              "label": "Canada, Directive on Automated Decision-Making",
+              "definition": null
+            },
+            {
+              "code": "us_omb_ai_memo",
+              "label": "United States, OMB memorandum on federal AI use (AI impact assessment)",
+              "definition": null
+            },
+            {
+              "code": "us_e_government_act_208",
+              "label": "United States, E-Government Act, section 208 (privacy impact assessment)",
+              "definition": null
+            },
+            {
+              "code": "uk_equality_duty",
+              "label": "United Kingdom, public sector equality duty",
+              "definition": null
+            },
+            {
+              "code": "national_guidance",
+              "label": "National guidance or framework (not a legal duty)",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "none_stated",
+              "label": "No legal framework stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "legal_framework_detail",
+        "title": "Legal framework (as the document names it)",
+        "type": "string",
+        "description": "(schema note: as the document names it, e.g. \"Directive on Automated Decision-Making, s. 6.1\")",
+        "constraints": {
+          "maxLength": 500
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "completion_status",
+        "title": "Completion",
+        "type": "string",
+        "description": "Only as a source states it. A planned or required assessment is not a completed one.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "planned",
+            "required",
+            "in_progress",
+            "completed",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "planned",
+              "label": "Planned",
+              "definition": "The source says the assessment will be carried out. A planned assessment is not a completed one."
+            },
+            {
+              "code": "required",
+              "label": "Required",
+              "definition": "A rule requires the assessment. A required assessment is not a completed one."
+            },
+            {
+              "code": "in_progress",
+              "label": "In progress",
+              "definition": "The source says the assessment is being carried out. It is not completed."
+            },
+            {
+              "code": "completed",
+              "label": "Completed (as stated by a source)",
+              "definition": "A source cited on the record states that the assessment was completed. This does not show that the system is lawful, safe or fair."
+            },
+            {
+              "code": "not_stated",
+              "label": "Completion not stated in the sources",
+              "definition": "The sources do not say whether the assessment was completed."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "completion_basis",
+        "title": "Completion: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.completion_status && r.completion_status !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "person",
+              "label": "Checked by a person in the document",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "completion_source_url",
+        "title": "Completion: source",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the source that states the status (planned, required, in progress, completed))",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.completion_status && r.completion_status !== 'not_stated'"
+        }
+      },
+      {
+        "name": "assessed_on",
+        "title": "Assessment date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Only for a completed assessment, as the document states it. (schema note: YYYY, YYYY-MM or YYYY-MM-DD: the date of the completed assessment as the document states it)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "published_on",
+        "title": "Publication date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: the date the document (or the dataset holding it) was published)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "authority_name",
+        "title": "Organisation responsible for the system",
+        "type": "string",
+        "description": "(schema note: the organisation responsible for the system (deployer, public body), as the source names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "authority_entity_id",
+        "title": "Organisation (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `authority`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `authority_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "authority",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "authority_name"
+          }
+        }
+      },
+      {
+        "name": "author_name",
+        "title": "Author of the assessment",
+        "type": "string",
+        "description": "Only where the document names the unit or firm that wrote it. (schema note: who wrote the assessment, where the document says (a unit, a consultancy))",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "author_entity_id",
+        "title": "Author (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `author`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `author_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "author",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "author_name"
+          }
+        }
+      },
+      {
+        "name": "reviewer_name",
+        "title": "Independent reviewer",
+        "type": "string",
+        "description": "Only where a source names the reviewer (peer review, external audit). (schema note: an independent reviewer (peer review, external audit), only where a source names them)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "reviewer_entity_id",
+        "title": "Independent reviewer (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `independent_reviewer`, entity types AUTH, INST, DEPT, ORG, CO); the name as the source gives it is in `reviewer_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "independent_reviewer",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG",
+              "CO"
+            ],
+            "nameField": "reviewer_name"
+          }
+        }
+      },
+      {
+        "name": "reviewer_source_url",
+        "title": "Independent reviewer: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.reviewer_name"
+        }
+      },
+      {
+        "name": "ai_system_name",
+        "title": "System assessed (as named)",
+        "type": "string",
+        "description": "(schema note: the system assessed, as the document names it)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "ai_system_entity_id",
+        "title": "System assessed (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `ai_system`, entity types SYS, MOD); the name as the source gives it is in `ai_system_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "ai_system",
+            "types": [
+              "SYS",
+              "MOD"
+            ],
+            "nameField": "ai_system_name"
+          }
+        }
+      },
+      {
+        "name": "document_title",
+        "title": "Document title",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 600
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "document_url",
+        "title": "Document address",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the assessment document (or its published summary))",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => ['published', 'summary_published'].includes(r.document_availability)",
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "document_availability",
+        "title": "Public availability",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "published",
+            "summary_published",
+            "referenced_not_published",
+            "on_request",
+            "not_published",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "published",
+              "label": "Document published",
+              "definition": "The assessment document, or its results, is published at the address given."
+            },
+            {
+              "code": "summary_published",
+              "label": "Summary published",
+              "definition": "Only a summary of the assessment is published."
+            },
+            {
+              "code": "referenced_not_published",
+              "label": "Referred to, not published",
+              "definition": "A source refers to the assessment, but the document is not published."
+            },
+            {
+              "code": "on_request",
+              "label": "Available on request",
+              "definition": "The organisation says the document can be requested; it is not published."
+            },
+            {
+              "code": "not_published",
+              "label": "Not published",
+              "definition": "The organisation says the document is not published."
+            },
+            {
+              "code": "not_stated",
+              "label": "Availability not stated",
+              "definition": "The sources do not say whether the document is available."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "document_language",
+        "title": "Language of the document",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 12
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "risk_level_stated",
+        "title": "Risk or impact level (as stated)",
+        "type": "string",
+        "description": "Verbatim from the document. Never computed from answers or inferred. (schema note: verbatim, e.g. \"Impact Level: 2\"; never computed or inferred)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "risk_level_scheme",
+        "title": "Scale of the level",
+        "type": "string",
+        "description": "(schema note: the scale it belongs to, e.g. \"Canada AIA impact levels I–IV\")",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "risk_level_source",
+        "title": "Level: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.risk_level_stated"
+        }
+      },
+      {
+        "name": "risk_level_basis",
+        "title": "Level: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "checked_in_document",
+            "register_extract"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.risk_level_stated",
+          "values": [
+            {
+              "code": "checked_in_document",
+              "label": "As stated in the document (checked in the document)",
+              "definition": "Compared word for word with the document: by a person, or by the independent source check of 24 Nov 2026 (records published by the owner’s decision)."
+            },
+            {
+              "code": "register_extract",
+              "label": "Copied from the Algorithm Register’s extraction (not yet checked)",
+              "definition": "The Algorithm Register read the level from the document by a written rule. A person checks it in the document before publication."
+            }
+          ]
+        }
+      },
+      {
+        "name": "conclusion_stated",
+        "title": "Conclusion (quoted from the document)",
+        "type": "string",
+        "description": "The document’s own words, in quotation. Not our assessment. (schema note: the document's own conclusion, quoted) Applies to records completed (as a source states).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.completion_status = 'completed'",
+            "label": "completed (as a source states)"
+          }
+        }
+      },
+      {
+        "name": "conclusion_source",
+        "title": "Conclusion: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.conclusion_stated"
+        }
+      },
+      {
+        "name": "risks_status",
+        "title": "Risks assessed",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "risks_text",
+        "title": "Risks assessed: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "risks_source",
+        "title": "Risks assessed: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "affected_groups_status",
+        "title": "Affected groups",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "affected_groups_text",
+        "title": "Affected groups: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "affected_groups_source",
+        "title": "Affected groups: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "consultation_status",
+        "title": "Consultation",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "consultation_text",
+        "title": "Consultation: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "consultation_source",
+        "title": "Consultation: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "mitigation_status",
+        "title": "Mitigation measures",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "mitigation_text",
+        "title": "Mitigation measures: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "mitigation_source",
+        "title": "Mitigation measures: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "oversight_status",
+        "title": "Human oversight",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "oversight_text",
+        "title": "Human oversight: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "oversight_source",
+        "title": "Human oversight: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "monitoring_status",
+        "title": "Monitoring",
+        "type": "string",
+        "description": "Stated in the document (quote it) or not stated in the documents consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated in the document",
+              "definition": "The document addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated in the document",
+              "definition": "The documents consulted do not address this. This does not mean the organisation did not consider it."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "monitoring_text",
+        "title": "Monitoring: text as published",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "monitoring_source",
+        "title": "Monitoring: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "sector",
+        "title": "Sector",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "health",
+            "welfare",
+            "employment",
+            "education",
+            "migration",
+            "policing_justice",
+            "finance",
+            "tax",
+            "insurance",
+            "housing",
+            "public_administration",
+            "transport",
+            "defence",
+            "research",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "health",
+              "label": "Health",
+              "definition": null
+            },
+            {
+              "code": "welfare",
+              "label": "Welfare and social services",
+              "definition": null
+            },
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": null
+            },
+            {
+              "code": "education",
+              "label": "Education",
+              "definition": null
+            },
+            {
+              "code": "migration",
+              "label": "Migration and borders",
+              "definition": null
+            },
+            {
+              "code": "policing_justice",
+              "label": "Policing and justice",
+              "definition": null
+            },
+            {
+              "code": "finance",
+              "label": "Public finance",
+              "definition": null
+            },
+            {
+              "code": "tax",
+              "label": "Tax and customs",
+              "definition": null
+            },
+            {
+              "code": "insurance",
+              "label": "Insurance",
+              "definition": null
+            },
+            {
+              "code": "housing",
+              "label": "Housing",
+              "definition": null
+            },
+            {
+              "code": "public_administration",
+              "label": "Public administration",
+              "definition": null
+            },
+            {
+              "code": "transport",
+              "label": "Transport",
+              "definition": null
+            },
+            {
+              "code": "defence",
+              "label": "Defence",
+              "definition": null
+            },
+            {
+              "code": "research",
+              "label": "Research",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date on which a source last confirmed the completion status and availability.",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection rule (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which rule created a candidate (register seed, collection))",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "ia_assessments",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "assessment_document",
+      "label": "Assessment document (or its published results)",
+      "definition": null
+    },
+    {
+      "code": "assessment_summary",
+      "label": "Published summary of the assessment",
+      "definition": null
+    },
+    {
+      "code": "official_register",
+      "label": "Official register or open-data record (algorithm register, open-government portal)",
+      "definition": null
+    },
+    {
+      "code": "authority_publication",
+      "label": "Publication of the organisation",
+      "definition": null
+    },
+    {
+      "code": "regulator_publication",
+      "label": "Publication of a regulator or data-protection authority",
+      "definition": null
+    },
+    {
+      "code": "peer_review",
+      "label": "Peer review or independent review",
+      "definition": null
+    },
+    {
+      "code": "audit_report",
+      "label": "Audit report",
+      "definition": null
+    },
+    {
+      "code": "legal_text",
+      "label": "Law, regulation or directive",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "research",
+      "label": "Research",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "assessment_document",
+    "assessment_summary",
+    "official_register",
+    "authority_publication",
+    "regulator_publication",
+    "peer_review",
+    "audit_report",
+    "legal_text"
+  ],
+  "event_types": [
+    {
+      "code": "required",
+      "label": "Assessment required",
+      "definition": null
+    },
+    {
+      "code": "started",
+      "label": "Assessment started",
+      "definition": null
+    },
+    {
+      "code": "completed",
+      "label": "Assessment completed",
+      "definition": null
+    },
+    {
+      "code": "reviewed",
+      "label": "Independent review",
+      "definition": null
+    },
+    {
+      "code": "published",
+      "label": "Document published",
+      "definition": null
+    },
+    {
+      "code": "updated",
+      "label": "Assessment updated",
+      "definition": null
+    },
+    {
+      "code": "withdrawn",
+      "label": "Document withdrawn",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other step",
+      "definition": null
+    }
+  ],
+  "status_field": "completion_status",
+  "methodology_rules": [
+    {
+      "id": "not_proof",
+      "text": "An impact assessment documents what an organisation examined. Its existence does not show that a system is lawful, safe, fair or compliant, and the registry never says so. Where a document reaches a conclusion, it is quoted with its source."
+    },
+    {
+      "id": "level_not_inferred",
+      "text": "A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts."
+    },
+    {
+      "id": "planned_not_completed",
+      "text": "A planned or required assessment is not a completed one. An assessment is shown as completed only where a source cited on the record states it; an assessment date, a level and a conclusion are shown only for completed assessments."
+    },
+    {
+      "id": "contents",
+      "text": "Risks assessed, affected groups, consultation, mitigation, human oversight and monitoring are quoted as the document states them, with their source, or marked \"not stated in the document\". They are never inferred. \"Not stated\" describes the document, not what the organisation did."
+    },
+    {
+      "id": "links",
+      "text": "Links to systems in the Algorithm Register are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them."
+    },
+    {
+      "id": "selection",
+      "text": "Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+    }
+  ],
+  "limitations": [
+    "It is not a complete list of AI impact assessments. Most assessments are not published; many registers only say that one exists.",
+    "A country or organisation with more records is not necessarily one that assesses more: it may publish more of its assessments, or publish them in the places we read.",
+    "The registry describes documents. It does not evaluate their quality, and it does not verify that the measures they describe were taken."
+  ],
+  "inclusion": {
+    "keywords": [],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "not_certification",
+      "kind": "blocking",
+      "text": [
+        "The title and summary do not present the assessment as proof that the system is lawful, safe or fair",
+        "An assessment is not proof: the title or summary says the system is lawful, compliant, safe or fair"
+      ]
+    },
+    {
+      "id": "planned_not_completed",
+      "kind": "blocking",
+      "text": [
+        "No results recorded for an assessment that is not stated as completed",
+        "A planned or required assessment is not a completed one: an assessment date, a level or a conclusion is recorded without a source stating completion"
+      ]
+    },
+    {
+      "id": "status_source",
+      "kind": "blocking",
+      "text": [
+        "The status has its source",
+        "No assessment document, summary, register entry or official publication is marked as establishing the status"
+      ]
+    },
+    {
+      "id": "completion_source",
+      "kind": "blocking",
+      "text": [
+        "Completion not stated (shown as such)",
+        "The completion status has its source",
+        "The completion status needs a source, cited on the record, that states it"
+      ]
+    },
+    {
+      "id": "risk_level",
+      "kind": "blocking",
+      "text": [
+        "No level recorded (none is ever inferred)",
+        "The level was copied from the Algorithm Register’s extraction: check it in the document",
+        "The level is as stated in the document, with its source",
+        "The level needs the document as a source cited on the record"
+      ]
+    },
+    {
+      "id": "conclusion_source",
+      "kind": "blocking",
+      "text": [
+        "No conclusion quoted",
+        "The conclusion is quoted with its source",
+        "A quoted conclusion needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "document_source",
+      "kind": "blocking",
+      "text": [
+        "No document address recorded",
+        "The document is among the sources",
+        "The document address must be one of the record’s sources"
+      ]
+    },
+    {
+      "id": "reviewer_rule",
+      "kind": "blocking",
+      "text": [
+        "No independent reviewer recorded",
+        "The independent reviewer has its source",
+        "An independent reviewer needs a source, cited on the record, that names them"
+      ]
+    },
+    {
+      "id": "type_rule",
+      "kind": "warning",
+      "text": [
+        "The kind of assessment was assigned by a keyword rule"
+      ]
+    },
+    {
+      "id": "planned_wording",
+      "kind": "warning",
+      "text": [
+        "The record says \"completed\" but the title or summary speaks of a planned or ongoing assessment"
+      ]
+    },
+    {
+      "id": "done_wording",
+      "kind": "warning",
+      "text": [
+        "The summary says the assessment was carried out, but the completion status does not say so"
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the notes: \"An assessment documents what an organisation examined; it does not show that the system is lawful, safe or fair.\"…"
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "ia_assessments_affected_groups_status_check",
+      "check": "CHECK ((affected_groups_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_assessment_type_check",
+      "check": "CHECK ((assessment_type = ANY (ARRAY['algorithmic_impact'::text, 'fundamental_rights'::text, 'dpia'::text, 'privacy_impact'::text, 'equality'::text, 'human_rights'::text, 'ethics'::text, 'risk_assessment'::text, 'conformity'::text, 'independent_audit'::text, 'accountability_report'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_completion_basis_check",
+      "check": "CHECK ((completion_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))"
+    },
+    {
+      "name": "ia_assessments_completion_status_check",
+      "check": "CHECK ((completion_status = ANY (ARRAY['planned'::text, 'required'::text, 'in_progress'::text, 'completed'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_consultation_status_check",
+      "check": "CHECK ((consultation_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_document_availability_check",
+      "check": "CHECK ((document_availability = ANY (ARRAY['published'::text, 'summary_published'::text, 'referenced_not_published'::text, 'on_request'::text, 'not_published'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_legal_framework_check",
+      "check": "CHECK ((legal_framework = ANY (ARRAY['eu_ai_act_art27'::text, 'eu_ai_act_conformity'::text, 'gdpr_art35'::text, 'uk_gdpr_art35'::text, 'ca_directive_adm'::text, 'us_omb_ai_memo'::text, 'us_e_government_act_208'::text, 'uk_equality_duty'::text, 'national_guidance'::text, 'other'::text, 'none_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_mitigation_status_check",
+      "check": "CHECK ((mitigation_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_monitoring_status_check",
+      "check": "CHECK ((monitoring_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_oversight_status_check",
+      "check": "CHECK ((oversight_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_risk_level_basis_check",
+      "check": "CHECK ((risk_level_basis = ANY (ARRAY['checked_in_document'::text, 'register_extract'::text])))"
+    },
+    {
+      "name": "ia_assessments_risks_status_check",
+      "check": "CHECK ((risks_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_sector_check",
+      "check": "CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "ia_assessments_type_basis_check",
+      "check": "CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))"
+    },
+    {
+      "name": "ia_conclusion_quoted_with_source",
+      "check": "CHECK (((conclusion_stated IS NULL) = (conclusion_source IS NULL)))"
+    },
+    {
+      "name": "ia_contents_never_inferred",
+      "check": "CHECK (((((risks_status IS DISTINCT FROM 'stated'::text) AND (risks_text IS NULL)) OR ((risks_status = 'stated'::text) AND (risks_text IS NOT NULL) AND (risks_source IS NOT NULL))) AND (((affected_groups_status IS DISTINCT FROM 'stated'::text) AND (affected_groups_text IS NULL)) OR ((affected_groups_status = 'stated'::text) AND (affected_groups_text IS NOT NULL) AND (affected_groups_source IS NOT NULL))) AND (((consultation_status IS DISTINCT FROM 'stated'::text) AND (consultation_text IS NULL)) OR ((consultation_status = 'stated'::text) AND (consultation_text IS NOT NULL) AND (consultation_source IS NOT NULL))) AND (((mitigation_status IS DISTINCT FROM 'stated'::text) AND (mitigation_text IS NULL)) OR ((mitigation_status = 'stated'::text) AND (mitigation_text IS NOT NULL) AND (mitigation_source IS NOT NULL))) AND (((oversight_status IS DISTINCT FROM 'stated'::text) AND (oversight_text IS NULL)) OR ((oversight_status = 'stated'::text) AND (oversight_text IS NOT NULL) AND (oversight_source IS NOT NULL))) AND (((monitoring_status IS DISTINCT FROM 'stated'::text) AND (monitoring_text IS NULL)) OR ((monitoring_status = 'stated'::text) AND (monitoring_text IS NOT NULL) AND (monitoring_source IS NOT NULL)))))"
+    },
+    {
+      "name": "ia_document_with_address",
+      "check": "CHECK (((document_availability = ANY (ARRAY['published'::text, 'summary_published'::text])) = (document_url IS NOT NULL)))"
+    },
+    {
+      "name": "ia_planned_is_not_completed",
+      "check": "CHECK (((completion_status = 'completed'::text) OR ((assessed_on IS NULL) AND (risk_level_stated IS NULL) AND (conclusion_stated IS NULL))))"
+    },
+    {
+      "name": "ia_reviewer_has_its_source",
+      "check": "CHECK ((((reviewer_name IS NULL) AND (reviewer_entity_id IS NULL)) OR (reviewer_source_url IS NOT NULL)))"
+    },
+    {
+      "name": "ia_risk_level_never_inferred",
+      "check": "CHECK ((((risk_level_stated IS NULL) AND (risk_level_scheme IS NULL) AND (risk_level_source IS NULL) AND (risk_level_basis IS NULL)) OR ((risk_level_stated IS NOT NULL) AND (risk_level_source IS NOT NULL) AND (risk_level_basis IS NOT NULL))))"
+    },
+    {
+      "name": "ia_status_has_its_source",
+      "check": "CHECK (((completion_status = 'not_stated'::text) OR (completion_source_url IS NOT NULL)))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  if (r.assessed_on || r.published_on) out.date_key = r.assessed_on ?? r.published_on;\n  if (!r.completion_status) out.completion_status = 'not_stated';\n  if (!r.document_availability) out.document_availability = 'not_stated';\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "database",
+      "collector": {
+        "kind": "jobs",
+        "step": "impact-assessments-collect",
+        "jobTypes": [
+          "impact_assessment_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": false
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": []
+  }
+}

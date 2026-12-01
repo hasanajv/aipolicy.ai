@@ -131,16 +131,17 @@ export function intelObservatoriesAdmin(deps: Deps) {
 }
 
 /** A tracker's upkeep health (step 2; docs/OBSERVATORIES.md §25–§27): the last successful and the last failed collection of its
- *  sources, and whether it is STALE — a point-in-time collection past its date, no successful collection for 45 days, or a
- *  last attempt that failed. Shown in the admin; the public page states when the sources were last checked. */
-export async function trackerHealth(db: Db, upkeep: { sources: string[]; pointInTime?: { asOf: string; staleAfterDays: number } } | undefined) {
+ *  sources, and whether it needs attention (response key `stale`, kept for the admin page) — a point-in-time collection
+ *  due for re-compilation, no successful collection for 45 days, or a last attempt that failed. In words, only a TARGET is
+ *  "stale" (targets/registry.ts FRESHNESS_VOCABULARY). Shown in the admin; the public page states when the sources were last checked. */
+export async function trackerHealth(db: Db, upkeep: { sources: string[]; pointInTime?: { asOf: string; reviewAfterDays: number } } | undefined) {
   if (!upkeep) return null;
   const r = (await db.query<{ last_ok: string | null; last_failed: string | null; last_ok_after_fail: boolean | null }>(`SELECT max(a.started_at) FILTER (WHERE a.ok) AS last_ok, max(a.started_at) FILTER (WHERE NOT a.ok) AS last_failed,
       (max(a.started_at) FILTER (WHERE a.ok) >= coalesce(max(a.started_at) FILTER (WHERE NOT a.ok), '-infinity'::timestamptz)) AS last_ok_after_fail
     FROM src_attempts a WHERE a.kind = 'collection' AND a.source_id = ANY($1::text[])`, [upkeep.sources]).catch(() => ({ rows: [] as any[] }))).rows[0] ?? { last_ok: null, last_failed: null, last_ok_after_fail: null };
   const now = Date.now(), day = 864e5;
   const reasons: string[] = [];
-  if (upkeep.pointInTime && now > Date.parse(upkeep.pointInTime.asOf) + upkeep.pointInTime.staleAfterDays * day) reasons.push(`point-in-time collection of ${upkeep.pointInTime.asOf}, older than ${upkeep.pointInTime.staleAfterDays} days: check the sources by hand`);
+  if (upkeep.pointInTime && now > Date.parse(upkeep.pointInTime.asOf) + upkeep.pointInTime.reviewAfterDays * day) reasons.push(`point-in-time collection of ${upkeep.pointInTime.asOf}, due for re-compilation (its review period of ${upkeep.pointInTime.reviewAfterDays} days has passed): check the sources by hand`);
   if (!r.last_ok) reasons.push('no successful collection yet');
   else if (now - new Date(r.last_ok).getTime() > 45 * day) reasons.push('no successful collection for more than 45 days');
   if (r.last_failed && !r.last_ok_after_fail) reasons.push('the latest collection attempt failed (see Collection runs)');

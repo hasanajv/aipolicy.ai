@@ -1,15 +1,20 @@
 {
   "_status": "DRAFT — not approved (owner request of 1 Dec 2026: \"Advisory should basically say that we actually offer consulting or advisory services on this vein that aipolicy already covers\"). Every string is listed old → new in docs/WORDING-PACK-HOME-2.md. Rules kept: audit and assessment capabilities are \"in development\" (CLAUDE.md rule 1), aipolicy does not certify systems, the firewall statements are the approved wording of the Methodology page (rule 8), no clients are named and no prices are published. The former audit-only page (capabilities, five-step audit protocol, workstreams, figures) was replaced; its text is kept in the Changelog entry.",
   "pageTitle": "aipolicy Advisory — Independent AI governance analysis and reports",
-  "description": "Consulting from aipolicy in the areas the platform covers: AI governance and regulatory analysis by jurisdiction, policy briefings, research reports from the aipolicy databases, and reviews in development. Independent, with a public firewall.",
+  "description": "Consulting from aipolicy in the areas the platform covers: AI governance and regulatory analysis by jurisdiction, policy briefings and research reports from the aipolicy databases. Independent, with a public firewall.",
   "kicker": "Advisory",
   "title": "Independent advice, built on what aipolicy already covers.",
   "lede": "aipolicy Advisory offers analysis, reports and briefings on request, in the fields the platform works on every day: AI law and regulation by jurisdiction, public-sector algorithms, AI bias and accountability. Every piece of work rests on sourced records and documented public sources, and states its method.",
-  "cta": { "label": "Send an enquiry", "href": "/contact/?topic=advisory" },
-  "status": "Advisory is being set up. Enquiries are welcome now: each one is checked for conflicts of interest before any work is agreed. Review and audit methods are in development, and aipolicy does not certify systems.",
+  "cta": {
+    "label": "Send an enquiry",
+    "href": "/contact/?topic=advisory"
+  },
+  "status": "Enquiries are welcome: each one is checked for conflicts of interest before any work is agreed. aipolicy does not certify systems.",
   "servicesTitle": "What Advisory offers",
-  "servicesNote": "Each service draws on the aipolicy databases and on public sources. Services marked \"in development\" are not yet offered.",
-  "statusLabels": { "available": "On request", "development": "In development" },
+  "servicesNote": "Each service draws on the aipolicy databases and on public sources.",
+  "statusLabels": {
+    "available": "On request"
+  },
   "services": [
     {
       "id": "regulatory",
@@ -44,14 +49,16 @@
       "status": "development",
       "name": "Public-sector algorithm and impact-assessment review",
       "text": "A review of how a public body declares its algorithms and documents its impact assessments, set against published registers and assessment frameworks.",
-      "basis": "Global Algorithm Register · AI Impact Assessment Registry"
+      "basis": "Global Algorithm Register · AI Impact Assessment Registry",
+      "liveWhen": "advisoryReviews"
     },
     {
       "id": "bias-review",
       "status": "development",
       "name": "AI bias and accountability review",
       "text": "A structured review of an AI system's documentation, decision process and routes to remedy, set against documented cases and accountability mechanisms. It ends with a report, never a certificate.",
-      "basis": "AI Incident Map · AI System Evaluation & Audit Database · AI Accountability & Remedy Database"
+      "basis": "AI Incident Map · AI System Evaluation & Audit Database · AI Accountability & Remedy Database",
+      "liveWhen": "advisoryReviews"
     }
   ],
   "basisLabel": "Draws on",
@@ -64,22 +71,60 @@
   ],
   "stepsTitle": "How an enquiry works",
   "steps": [
-    { "n": "01", "title": "Enquiry", "text": "You describe the question, the jurisdictions concerned and what you need." },
-    { "n": "02", "title": "Independence check", "text": "Before anything is agreed, the request is checked against the firewall register for conflicts of interest." },
-    { "n": "03", "title": "Scope", "text": "The question, the sources, the deliverable and the timeline are agreed in writing." },
-    { "n": "04", "title": "Work", "text": "The work uses published records and documented public sources, with the method stated." },
-    { "n": "05", "title": "Report", "text": "You receive a report with its sources. No client can approve, delay or suppress a finding." }
+    {
+      "n": "01",
+      "title": "Enquiry",
+      "text": "You describe the question, the jurisdictions concerned and what you need."
+    },
+    {
+      "n": "02",
+      "title": "Independence check",
+      "text": "Before anything is agreed, the request is checked against the firewall register for conflicts of interest."
+    },
+    {
+      "n": "03",
+      "title": "Scope",
+      "text": "The question, the sources, the deliverable and the timeline are agreed in writing."
+    },
+    {
+      "n": "04",
+      "title": "Work",
+      "text": "The work uses published records and documented public sources, with the method stated."
+    },
+    {
+      "n": "05",
+      "title": "Report",
+      "text": "You receive a report with its sources. No client can approve, delay or suppress a finding."
+    }
   ],
   "firewallTitle": "Independence and the firewall",
   "firewallNote": "Advisory is paid work, so it is separated from aipolicy's public work by structure, as the Methodology page sets out:",
   "firewall": [
-    { "label": "The firewall", "text": "Registry findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of an investigation touching its clients." },
-    { "label": "Recusal", "text": "We decline advisory engagements from any organisation that is the subject of an open registry investigation, for the duration of that investigation." },
-    { "label": "No client veto", "text": "No engagement gives a client the right to approve, delay or suppress a finding. Where a contract would require it, we do not sign." },
-    { "label": "No certification", "text": "aipolicy does not certify systems. Advisory does not certify the developers whose systems Research examines." }
+    {
+      "label": "The firewall",
+      "text": "Registry findings are never shared with Advisory clients before publication, and Advisory is never given advance notice of an investigation touching its clients."
+    },
+    {
+      "label": "Recusal",
+      "text": "We decline advisory engagements from any organisation that is the subject of an open registry investigation, for the duration of that investigation."
+    },
+    {
+      "label": "No client veto",
+      "text": "No engagement gives a client the right to approve, delay or suppress a finding. Where a contract would require it, we do not sign."
+    },
+    {
+      "label": "No certification",
+      "text": "aipolicy does not certify systems. Advisory does not certify the developers whose systems Research examines."
+    }
   ],
-  "firewallLink": { "label": "Methodology & independence", "href": "/methodology/" },
+  "firewallLink": {
+    "label": "Methodology & independence",
+    "href": "/methodology/"
+  },
   "closingTitle": "Start with a question.",
   "closingText": "Write to us through the contact form and choose \"Advisory\". Each engagement is scoped and quoted individually after the independence check; no fees are published.",
-  "app": { "title": "Advisory" }
+  "app": {
+    "title": "Advisory"
+  },
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): the two review services (status development) are shown only once reviews of deployed AI operate (content/features.json advisoryReviews; liveWhen); description, status and servicesNote no longer mention services in development."
 }

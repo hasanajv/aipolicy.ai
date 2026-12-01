@@ -79,7 +79,7 @@ export default function ObsDatabase({ cfg }) {
 
   return (
     <div class="dv" data-db={cfg.dataset}>
-      {!cfg.noSummary && <DbSummary id={cfg.dataset} total={all.data?.total} jurisdictions={all.data?.countries} span={cfg.dated ? all.data?.date ?? undefined : null} noDate={!cfg.dated} inScope={cfg.inScope} />}
+      {!cfg.noSummary && <DbSummary id={cfg.dataset} total={all.data?.total} jurisdictions={all.data?.countries} jurisdictionsRule span={cfg.dated ? all.data?.date ?? undefined : null} noDate={!cfg.dated} inScope={cfg.inScope} />}
       {cfg.standingNote && <p class="dv-standing" role="note">{cfg.standingNote}</p>}
       {s && s.total > 0 && (
         <div class={`dv-charts${stats.loading ? ' is-loading' : ''}`} aria-busy={stats.loading ? 'true' : 'false'}>

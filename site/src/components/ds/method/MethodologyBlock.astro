@@ -1,0 +1,86 @@
+---
+// The detailed methodology of one database, observatory or tool (owner decision 1 Dec 2026, "Detailed methodology
+// everywhere"): the ten sections of content/methodology/<key>.json, each with its plain text first and its technical
+// detail in expandable parts (native <details>: they work without JavaScript and open in print). A section's `shared`
+// blocks (content/methodology/_shared.json) follow its own text, so no rule is typed twice.
+//   <MethodologyBlock block="enforcement" />        put it under the page's existing method text; add <DsRuntime /> once
+// The page's glossary words (content/plain-words.json `terms`, by `words`) are tap-to-define on their first use.
+// Editorial notes of the content files ("Existing text this block builds on") are not shown.
+// Wording: DRAFT (docs/WORDING-PACK-METHODOLOGY.md); labels: content/methodology-ui.json (DRAFT).
+import { methodology } from './pages.js';
+import SH from '../../../content/methodology/_shared.json';
+import U from '../../../content/methodology-ui.json';
+import P from '../../../content/plain-words.json';
+import { Defined } from '../Term.jsx';
+import { TitleBlock } from '../TitleBlock.jsx';
+import { Brand } from '../../Brand.jsx';
+import '../../../styles/ds.css';
+import '../../../styles/ds-method.css';
+
+interface Props { block: string; words?: string; as?: 'h2' | 'h3' }
+const { block: key, words, as: H = 'h2' } = Astro.props;
+const M = methodology(key);
+const Sub = H === 'h2' ? 'h3' : 'h4';
+const terms = P.pages[words ?? key]?.terms ?? [], used = new Set();
+const shown = (d: any) => !/^Existing (approved or draft )?text/i.test(d.h ?? '');
+const clean = (h: string) => String(h).replace(/^\d+\.\s*/, '');
+// Editorial status notes inside a text ("(labels are DRAFT wording)") are for the owner, like `_status`: not shown.
+const tidy = (t: any) => String(t ?? '').replace(/\s*\((?:[^()]*\W)?DRAFT\b[^()]*\)/g, '');
+const secs = (M?.sections ?? []).map((s: any, i: number) => {
+  const shared = (s.shared ?? []).map((k: string) => SH.blocks[k]).filter(Boolean);
+  const details = [...(s.details ?? []), ...shared.flatMap((b: any) => b.details ?? [])].filter(shown);
+  return { ...s, n: i + 1, title: clean(s.h), shared, details };
+});
+---
+{M && (
+  <div class="mt" id="method" data-no-justify data-methodology={key}>
+    <header class="mt-head">
+      <div>
+        <p class="ds-key">{U.key}</p>
+        <H class="mt-title">{M.title}</H>
+        <p class="mt-lede">{M.lede}</p>
+        <p class="mt-more"><a href="/how-we-verify/">{U.verify} →</a></p>
+      </div>
+      <TitleBlock title={<Brand />} tag={U.sheet} cells={[M.name, U.kind[M.kind] ?? M.kind, `${secs.length} ${U.sections.toLowerCase()}`, U.plainFirst]} />
+    </header>
+    <nav class="mt-toc" aria-label={U.toc}>
+      <ol>{secs.map((s) => <li><a href={`#m-${s.id}`}><span class="mt-toc__n" aria-hidden="true">{String(s.n).padStart(2, '0')}</span>{s.title}</a></li>)}</ol>
+    </nav>
+    <div class="mt-secs">
+      {secs.map((s) => (
+        <section class="mt-sec" id={`m-${s.id}`} aria-labelledby={`m-${s.id}-h`}>
+          <Sub class="mt-sec__h" id={`m-${s.id}-h`}><span class="ds-num" aria-hidden="true">{s.n}</span><span>{s.title}</span></Sub>
+          <div class="mt-sec__b">
+            {s.plain.map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
+            {s.shared.map((b: any) => (
+              <div class="mt-shared">
+                <p class="mt-shared__h">{tidy(b.h)}</p>
+                {b.plain.map((p: string) => <p><Defined text={p} terms={terms} used={used} /></p>)}
+              </div>))}
+            {s.details.length > 0 && (
+              <div class="mt-details">
+                <p class="mt-details__k">{U.details}</p>
+                {s.details.map((d: any) => (
+                  <details class="mt-d">
+                    <summary><span>{tidy(d.h)}</span></summary>
+                    <div class="mt-d__b">
+                      {d.text && <p>{tidy(d.text)}</p>}
+                      {d.list && <ul>{d.list.map((x: string) => <li>{tidy(x)}</li>)}</ul>}
+                      {d.table && <div class="ds-scroll" tabindex="0" role="region" aria-label={tidy(d.h)}><table class="ds-table"><thead><tr>{d.table.head.map((h: string) => <th scope="col">{tidy(h)}</th>)}</tr></thead>
+                        <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c) => <td>{tidy(c)}</td>)}</tr>)}</tbody></table></div>}
+                      {d.code && <pre class="mt-code" tabindex="0"><code>{d.code}</code></pre>}
+                      {d.source && <p class="mt-src"><span>{U.from}: </span>{tidy(d.source)}</p>}
+                    </div>
+                  </details>))}
+              </div>)}
+          </div>
+        </section>))}
+    </div>
+  </div>
+)}
+<script>
+  // Printing: the folded technical parts are opened for the printout and put back afterwards.
+  let opened: HTMLDetailsElement[] = [];
+  addEventListener('beforeprint', () => { opened = [...document.querySelectorAll<HTMLDetailsElement>('.mt-d:not([open])')]; opened.forEach((d) => { d.open = true; }); });
+  addEventListener('afterprint', () => { opened.forEach((d) => { d.open = false; }); opened = []; });
+</script>

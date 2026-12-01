@@ -1,0 +1,14 @@
+.lvi{transition:opacity .3s}
+svg[data-sel] .lvi{opacity:.16}
+svg[data-sel="1"] .lv[data-k="1"] .lvi,svg[data-sel="2"] .lv[data-k="2"] .lvi,svg[data-sel="3"] .lv[data-k="3"] .lvi,svg[data-sel="4"] .lv[data-k="4"] .lvi,svg[data-sel="5"] .lv[data-k="5"] .lvi{opacity:1}
+.lv,.tk,.ad{will-change:transform,opacity}
+.mg{cursor:pointer}
+.peel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:14px}
+.cread{display:grid;grid-template-columns:260px 1fr;gap:28px;border-top:1px solid var(--rule);margin-top:14px;padding-top:16px;min-height:96px}
+.cread .k{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.cread h3{font-size:22px;letter-spacing:-.02em;margin:0}
+.cread p{font-size:15px;line-height:1.5;color:var(--body);margin:0 0 8px}
+.cread ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.cread li{display:flex;gap:7px;align-items:center}
+@media (max-width:760px){.cread{grid-template-columns:1fr;gap:8px}}
+@media (prefers-reduced-motion:reduce){.lvi{transition:none}}

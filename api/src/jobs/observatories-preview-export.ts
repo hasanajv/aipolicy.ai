@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
+import { scrubContactDeep } from '../core/contact-scrub.js';
 import { INTEL_OBSERVATORIES } from '../modules/observatories/definitions.js';
 import { product } from '../modules/observatories/trackers/registry.js';
 import { feed, headlines, indicators, trackerLinkSummary, trackerProfiles, trackerRows } from '../modules/observatories/trackers/query.js';
@@ -60,7 +61,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!args.includes('--out') || !out) { console.error('Usage: npm run observatories:preview-export -- --out <file.json>'); process.exit(2); }
   const db = await openDb(loadConfig().databaseUrl);
   const only = args.includes('--only') ? String(args[args.indexOf('--only') + 1] ?? '').split(',').filter(Boolean) : undefined;
-  const data = await buildPreview(db, { only });
+  const data = scrubContactDeep(await buildPreview(db, { only }));   // no e-mail address or telephone number in a published preview
   fs.writeFileSync(out, JSON.stringify(data));
   console.log(`Wrote ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB): ${Object.keys(data.observatories).length} observatories, review preview (candidates; never for production).`);
   await db.close?.();

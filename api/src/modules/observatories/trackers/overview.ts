@@ -44,7 +44,7 @@ export async function overview(db: Db, o: IntelObservatory, ds: any, l: Live) {
     trackers: p.trackers.map((t) => ({ ...publicTracker(t), items: l.trackers.find((y) => y.tracker === t.key)?.items ?? null, api: `/v1/observatories/${o.slug}/trackers/${t.key}` })),
     charts: p.charts.map((ch) => ({ id: ch.id, label: ch.label, kind: ch.kind, rule: ch.rule })), published_items: l.trackers.reduce((a, t) => a + t.items, 0) + l.developments,
     latest_activity: l.latest_activity, briefing: await briefingStatus(db, o),
-    collection: { last_successful: iso(collection), schedule: 'monthly cycle', note: collection ? null : 'Collection starts with the first monthly update; every item is reviewed by a person before it is published.' },
+    collection: { last_successful: iso(collection), schedule: 'monthly cycle', note: collection ? null : 'Collection starts with the first monthly update; every item is checked against its source before it is published (first release: an independent AI check or a person; monthly updates: approved by a person).' },
     lead_chart: p.leadChart, questions: (p.questions ?? []).map((q) => ({ id: q.id, question: q.question, charts: q.charts, headlines: q.headlines ?? [], method: q.method })),
     sections: ['summary', ...((p.questions ?? []).length ? ['questions'] : []), 'feed', 'trackers', 'indicators', 'briefing', 'method', 'related'], updated_at: iso(ds.updated_at) };
 }

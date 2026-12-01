@@ -19,7 +19,7 @@ const D = T.dash, L = T.landing;
 const SERIES = [['law', '#008C99'], ['draft', '#B23B2E'], ['policy', '#B8801F'], ['other', '#5A68B0']];   // validated categorical order (dataviz validator)
 const STAGE_COLOR = { pre: '#B8801F', adopted: '#5A68B0', applies: '#008C99', ended: '#8A8F98' };
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
-const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+import { pct, pctText } from '../dbviz/lib.js';   // the platform's one rounding rule for shares (methodology audit C6)
 
 function Kpi({ value, of, label, sub, href }) {
   return (
@@ -73,7 +73,7 @@ function YearChart({ data }) {
         })}
       </svg>
       <figcaption>
-        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(all), pct: pct(recent, all), from: recentFrom })}</p>
+        <p class="hd-insight">{fill(D.yearInsight, { n: num(recent), total: num(all), pct: pctText(recent, all), from: recentFrom })}</p>
         <p class="hb-small hb-muted">* {fill(D.yearToDate, { year: now })}. {fill(D.yearLeftOut, { before: num(data.before), from: data.from, undated: num(data.undated) })} {data.definition}</p>
         <details class="hd-table"><summary>{D.table}</summary>
           <div class="hd-scroll"><table><thead><tr><th>{D.year}</th>{SERIES.map(([k]) => <th>{data.series[k]}</th>)}<th>{D.total}</th></tr></thead>
@@ -202,7 +202,7 @@ export default function HubDashboard({ app = false }) {
               <div class="hd-split" role="img" aria-label={`${D.binding}: ${x.binding.binding}; ${D.nonBinding}: ${x.binding.non_binding}`}>
                 <i style={`flex:${x.binding.binding} 0 0;background:#161A22`} /><i style={`flex:${x.binding.non_binding} 0 0;background:#C9C2B2`} />
               </div>
-              <p class="hd-split__k"><span><b>{num(x.binding.binding)}</b> {D.binding} ({pct(x.binding.binding, x.binding.total)}%)</span><span><b>{num(x.binding.non_binding)}</b> {D.nonBinding} ({pct(x.binding.non_binding, x.binding.total)}%)</span></p>
+              <p class="hd-split__k"><span><b>{num(x.binding.binding)}</b> {D.binding} ({pctText(x.binding.binding, x.binding.total)}%)</span><span><b>{num(x.binding.non_binding)}</b> {D.nonBinding} ({pctText(x.binding.non_binding, x.binding.total)}%)</span></p>
             </>}</State>
           </section>
         </div>
@@ -292,7 +292,6 @@ export default function HubDashboard({ app = false }) {
           <div>
             <p class="hd-cite__l">{D.cite}</p>
             <p class="hd-cite">{brandify(fill(D.citation, { date: d ? day(d.generated_at) : '', ...citationParts(d?.generated_at, day) }))}</p>
-            <p class="hb-small hb-muted" style="margin:12px 0 0"><strong>{L.inBuildTitle}</strong> {brandify(L.inBuild)}</p>
           </div>
         </div>
       </section>

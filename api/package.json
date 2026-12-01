@@ -50,6 +50,8 @@
     "test:pg": "node scripts/test-pg.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "check:migrations": "node scripts/check-migrations.mjs",
+    "contract:report": "tsx scripts/record-contract-report.mts",
+    "schema:snapshot": "node scripts/schema-snapshot.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "load-test": "node scripts/load-test.mjs",
     "sources:sync": "tsx src/jobs/sources-sync.ts",
@@ -60,6 +62,8 @@
     "entities:sync": "tsx src/jobs/entities-sync.ts",
     "evidence:sync": "tsx src/jobs/evidence-sync.ts",
     "verification:sync": "tsx src/jobs/verification-sync.ts",
+    "verification:import": "tsx src/jobs/verification-import.ts",
+    "first-release:approve": "tsx src/jobs/first-release-approve.ts",
     "versions:sync": "tsx src/jobs/versions-sync.ts",
     "review:sync": "tsx src/jobs/review-sync.ts",
     "quality:report": "tsx src/jobs/quality-report.ts",
@@ -76,7 +80,9 @@
     "analysis:refresh": "tsx src/jobs/analysis-refresh.ts",
     "provisions:import": "tsx src/jobs/law-provisions-import.ts",
     "provisions:approve-first-release": "tsx src/jobs/law-provisions-approve-first-release.ts",
-    "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts"
+    "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts",
+    "data:release": "tsx src/jobs/data-release.ts",
+    "news:first-release": "tsx src/jobs/news-first-release.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

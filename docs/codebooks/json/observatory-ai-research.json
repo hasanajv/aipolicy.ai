@@ -1,0 +1,810 @@
+{
+  "name": "observatory-ai-research",
+  "title": "AI Research Intelligence Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-ai-research.md",
+  "stage": "active",
+  "tagline": "DRAFT — What AI research is being published, where, by whom and on which topics — and when the field meets.",
+  "catalogue_id": "ai-research-observatory",
+  "datasets": [
+    "research-publications",
+    "observatory-developments"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (topic classification, tables). Bibliographic metadata keeps its source's terms (arXiv and OpenAlex metadata: CC0)."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Research Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-research/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "papers",
+      "label": "Research Publications (database)",
+      "description": "DRAFT — The papers are records of the Research Publications database. The observatory counts them by topic, institution and month and opens the database with the same filter; it does not list them.",
+      "dataset": "research-publications",
+      "table": "rp_publications",
+      "view": "link",
+      "scopeText": "Every Research Publications record (found through OpenAlex and the arXiv listings by written topic queries and keyword rules).",
+      "database": {
+        "dataset": "research-publications",
+        "label": "Research Publications",
+        "href": "/research-publications/"
+      },
+      "title": "o.title",
+      "date": "CASE WHEN t.published_on ~ '^\\d{4}-01-01$' AND t.openalex_id IS NOT NULL AND t.arxiv_id IS NULL THEN left(t.published_on, 4) ELSE t.published_on END",
+      "columns": [
+        "title",
+        "authors",
+        "venue",
+        "date",
+        "type",
+        "topics"
+      ],
+      "filters": [
+        {
+          "field": "type",
+          "kind": "enum"
+        },
+        {
+          "field": "open_access",
+          "kind": "enum"
+        },
+        {
+          "field": "topics",
+          "kind": "enum_list"
+        }
+      ],
+      "search": [
+        "o.title",
+        "array_to_string(t.authors, ' ')",
+        "t.venue",
+        "array_to_string(t.affiliations, ' ')"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Published (newest first)",
+          "sql": "t.published_on",
+          "dir": "desc"
+        },
+        "title": {
+          "label": "Title (A–Z)",
+          "sql": "lower(o.title)",
+          "dir": "asc"
+        },
+        "venue": {
+          "label": "Venue (A–Z)",
+          "sql": "lower(t.venue)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Inclusion follows written topic queries; it says nothing about a paper's quality or importance. No citation counts.",
+        "DRAFT — A preprint is not peer-reviewed as such."
+      ],
+      "badges": [
+        {
+          "sql": "t.publication_type = 'preprint'",
+          "label": "Preprint",
+          "note": "Not peer-reviewed as such."
+        }
+      ],
+      "inclusion": [
+        "DRAFT — AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
+        "DRAFT — Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "int-openalex-api",
+          "int-arxiv-rss"
+        ],
+        "load": {
+          "items": "about 60–120 candidates a month after the relevance rule",
+          "minutes": 90
+        },
+        "onBreak": "OpenAlex answers \"too many requests\" with a wait and one retry; the queries already answered are kept. A failed source shows in the admin's source health; the page states the date of the last collection.",
+        "maintainer": "AI Research reviewer — admin: Observatories › AI Research Intelligence › Trackers (review list)"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "title": "Title",
+          "kind": "text",
+          "sql": "o.title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "url"
+        },
+        {
+          "name": "authors",
+          "title": "Authors",
+          "kind": "list",
+          "sql": "t.authors",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "venue",
+          "title": "Venue",
+          "kind": "text",
+          "sql": "t.venue",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Published",
+          "kind": "date",
+          "sql": "CASE WHEN t.published_on ~ '^\\d{4}-01-01$' AND t.openalex_id IS NOT NULL AND t.arxiv_id IS NULL THEN left(t.published_on, 4) ELSE t.published_on END",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "type",
+          "title": "Type",
+          "kind": "enum",
+          "sql": "t.publication_type",
+          "note": null,
+          "codebook": "`research-publications`.`publication_type`",
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprint",
+              "definition": "Posted to a preprint repository (e.g. arXiv). Not peer-reviewed as such."
+            },
+            {
+              "code": "journal_article",
+              "label": "Journal article",
+              "definition": "Published in a journal, as its index states."
+            },
+            {
+              "code": "conference_paper",
+              "label": "Conference paper",
+              "definition": "Published in conference proceedings, as its index states."
+            },
+            {
+              "code": "report",
+              "label": "Report",
+              "definition": "A report of an institute, a public body or an organisation."
+            },
+            {
+              "code": "working_paper",
+              "label": "Working paper",
+              "definition": null
+            },
+            {
+              "code": "book_chapter",
+              "label": "Book or chapter",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "open_access",
+          "title": "Open access",
+          "kind": "enum",
+          "sql": "t.open_access",
+          "note": null,
+          "codebook": "`research-publications`.`open_access`",
+          "values": [
+            {
+              "code": "yes",
+              "label": "Open access (as its index states)",
+              "definition": null
+            },
+            {
+              "code": "no",
+              "label": "Not open access",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "topics",
+          "title": "Topics",
+          "kind": "enum_list",
+          "sql": "t.topics",
+          "note": "By written keyword rules (or a person); see Sources & method.",
+          "codebook": "topics of this observatory (taxonomy version 2)",
+          "values": [
+            {
+              "code": "academic_publications",
+              "label": "Academic publications",
+              "definition": "Peer-reviewed journal articles and conference papers."
+            },
+            {
+              "code": "working_papers",
+              "label": "Working papers and preprints",
+              "definition": "Working papers and preprints (not peer-reviewed)."
+            },
+            {
+              "code": "research_reports",
+              "label": "Research reports",
+              "definition": "Reports of research institutes and public bodies."
+            },
+            {
+              "code": "scientific_conferences",
+              "label": "Scientific conferences",
+              "definition": "Papers presented at scientific conferences."
+            },
+            {
+              "code": "institutional_research",
+              "label": "Institutional research",
+              "definition": "Research published by an institution under its own name."
+            },
+            {
+              "code": "research_methods",
+              "label": "New research methodologies",
+              "definition": "Publications that present a new method or dataset for AI research."
+            },
+            {
+              "code": "research_debates",
+              "label": "Major research debates",
+              "definition": "Publications that are positions, critiques or surveys of a debate."
+            },
+            {
+              "code": "emerging_topics",
+              "label": "Emerging academic topics",
+              "definition": "Topics a person marks as emerging; never assigned by a rule."
+            },
+            {
+              "code": "ai_governance_regulation",
+              "label": "AI governance and regulation",
+              "definition": "Research on how AI is governed: law, regulation, public policy, standards and accountability of AI."
+            },
+            {
+              "code": "privacy_copyright",
+              "label": "Privacy, data protection and copyright",
+              "definition": "Research on personal data, privacy and intellectual property in AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "policy_topics",
+          "title": "AI-policy topics",
+          "kind": "enum_list",
+          "sql": "ARRAY(SELECT x FROM unnest(t.topics) x WHERE x = ANY(ARRAY['ai_governance_regulation','privacy_copyright','alignment','safety_research','interpretability','evaluation_methods','control_oversight','human_supervision','agentic_risks','safety_frameworks','model_evaluations','evaluations_and_audits','responsible_ai','systemic_risk','cyber_risk','bio_chem_misuse','autonomous_systems_risk','misinformation_manipulation','algorithmic_discrimination','power_concentration','critical_infrastructure','us_china_competition','european_strategy','ai_diplomacy','export_controls','semiconductors_compute_policy','industrial_policy','national_strategies','international_cooperation','employment','productivity','inequality','welfare_state','public_administration','labour_markets','public_services','social_protection','political_societal']::text[]))",
+          "note": "The topics that describe AI-policy research (the charts count these only); by written keyword rules or a person.",
+          "codebook": "topics of this observatory (taxonomy version 2)",
+          "values": [
+            {
+              "code": "academic_publications",
+              "label": "Academic publications",
+              "definition": "Peer-reviewed journal articles and conference papers."
+            },
+            {
+              "code": "working_papers",
+              "label": "Working papers and preprints",
+              "definition": "Working papers and preprints (not peer-reviewed)."
+            },
+            {
+              "code": "research_reports",
+              "label": "Research reports",
+              "definition": "Reports of research institutes and public bodies."
+            },
+            {
+              "code": "scientific_conferences",
+              "label": "Scientific conferences",
+              "definition": "Papers presented at scientific conferences."
+            },
+            {
+              "code": "institutional_research",
+              "label": "Institutional research",
+              "definition": "Research published by an institution under its own name."
+            },
+            {
+              "code": "research_methods",
+              "label": "New research methodologies",
+              "definition": "Publications that present a new method or dataset for AI research."
+            },
+            {
+              "code": "research_debates",
+              "label": "Major research debates",
+              "definition": "Publications that are positions, critiques or surveys of a debate."
+            },
+            {
+              "code": "emerging_topics",
+              "label": "Emerging academic topics",
+              "definition": "Topics a person marks as emerging; never assigned by a rule."
+            },
+            {
+              "code": "ai_governance_regulation",
+              "label": "AI governance and regulation",
+              "definition": "Research on how AI is governed: law, regulation, public policy, standards and accountability of AI."
+            },
+            {
+              "code": "privacy_copyright",
+              "label": "Privacy, data protection and copyright",
+              "definition": "Research on personal data, privacy and intellectual property in AI."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "affiliations",
+          "title": "Affiliations (as given)",
+          "kind": "list",
+          "sql": "t.affiliations",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "doi",
+          "title": "DOI",
+          "kind": "text",
+          "sql": "t.doi",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "arxiv",
+          "title": "arXiv",
+          "kind": "text",
+          "sql": "t.arxiv_id",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "abstract",
+          "title": "Abstract (as published; only where its licence allows reuse)",
+          "kind": "text",
+          "sql": "t.abstract",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "abstract_licence",
+          "title": "Licence of the abstract",
+          "kind": "text",
+          "sql": "t.abstract_licence",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "institutions",
+          "title": "Institutions (by ROR identifier)",
+          "kind": "list",
+          "sql": "ARRAY(SELECT e.name FROM ent_entities e WHERE e.id = ANY(t.institution_entity_ids) AND e.status <> 'rejected' ORDER BY e.name)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "preprint",
+          "title": "Preprint or not",
+          "kind": "enum",
+          "sql": "CASE WHEN t.publication_type = 'preprint' THEN 'preprint' ELSE 'other' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprints",
+              "definition": "Not peer-reviewed as such."
+            },
+            {
+              "code": "other",
+              "label": "Other publications",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "url",
+          "title": "Address",
+          "kind": "url",
+          "sql": "coalesce(t.landing_url, CASE WHEN t.doi IS NOT NULL THEN 'https://doi.org/' || t.doi END, CASE WHEN t.arxiv_id IS NOT NULL THEN 'https://arxiv.org/abs/' || t.arxiv_id END)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "conferences",
+      "label": "Conference calendar",
+      "description": "DRAFT — Major AI and AI-policy conferences from a small curated list, with the dates and place their official page states. Checked against the official page every month.",
+      "dataset": "observatory-developments",
+      "table": "obd_developments",
+      "view": "calendar",
+      "scope": "t.observatory = 'ai-research' AND t.kind = 'conference'",
+      "scopeText": "Developments of the AI Research observatory of the kind \"conference\" (the curated list).",
+      "title": "o.title",
+      "date": "t.event_date",
+      "columns": [
+        "name",
+        "date",
+        "end_date",
+        "location",
+        "quote"
+      ],
+      "filters": [],
+      "search": [
+        "o.title",
+        "t.location"
+      ],
+      "sorts": {
+        "date": {
+          "label": "Date (soonest first)",
+          "sql": "t.event_date",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — Dates and place as the organiser's official page states them; dates can change. A small curated list, not every conference."
+      ],
+      "inclusion": [
+        "DRAFT — A curated list of major AI and AI-policy conferences (conferences.ts); a conference is listed when its official page states its dates."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-observatory-conference-pages (each conference's official page)"
+        ],
+        "load": {
+          "items": "about 1–3 a month",
+          "minutes": 15
+        },
+        "onBreak": "When the dates line is no longer on the official page word for word, the collection notes it and a person updates the entry (conferences.ts); nothing is guessed.",
+        "maintainer": "AI Research reviewer — the curated list in the code (conferences.ts), approvals in the admin"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "title": "Conference",
+          "kind": "text",
+          "sql": "o.title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "official_url"
+        },
+        {
+          "name": "date",
+          "title": "Starts",
+          "kind": "date",
+          "sql": "t.event_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "end_date",
+          "title": "Ends",
+          "kind": "date",
+          "sql": "t.end_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "location",
+          "title": "Place",
+          "kind": "text",
+          "sql": "t.location",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "organiser",
+          "title": "Organiser",
+          "kind": "text",
+          "sql": "array_to_string(t.actors, '; ')",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "Official page says",
+          "kind": "text",
+          "sql": "t.source_quote",
+          "note": "The dates line as the official page shows it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "official_url",
+          "title": "Official page",
+          "kind": "url",
+          "sql": "coalesce(t.official_url, t.source_url)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "Evidence status",
+          "kind": "enum",
+          "sql": "t.evidence_status",
+          "note": null,
+          "codebook": "`observatory-developments`.`evidence_status`",
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "papers_by_topic",
+      "label": "AI-policy research in the tracker, by topic",
+      "kind": "bars",
+      "tracker": "papers",
+      "group": "policy_topics",
+      "series": "preprint",
+      "top": 12,
+      "link": {
+        "href": "/research-publications/",
+        "label": "Open in Research Publications",
+        "param": "topics"
+      },
+      "rule": "DRAFT — Number of papers per AI-policy topic (a paper can have several; by written keyword rules), split into preprints and other publications. Counts of what the tracker holds — not citations, not importance."
+    },
+    {
+      "id": "topic_trends",
+      "label": "Topic trends: papers per month, by AI-policy topic",
+      "kind": "multiples",
+      "tracker": "papers",
+      "series": "policy_topics",
+      "months": 12,
+      "link": {
+        "href": "/research-publications/",
+        "label": "Open in Research Publications",
+        "param": "topics",
+        "period": true
+      },
+      "rule": "DRAFT — Number of papers in the tracker per month of publication, for each AI-policy topic (a paper can have several topics). One shared scale. A count of what the tracker holds; not citations, not importance."
+    },
+    {
+      "id": "institutions_by_topic",
+      "label": "Which institutions publish on which topics",
+      "kind": "matrix",
+      "tracker": "papers",
+      "group": "institutions",
+      "column": "policy_topics",
+      "top": 12,
+      "topColumns": 8,
+      "link": {
+        "href": "/research-publications/",
+        "label": "Open in Research Publications",
+        "param": "institution",
+        "columnParam": "topics"
+      },
+      "rule": "DRAFT — For the 12 institutions (matched by ROR identifier) named in the most papers' affiliations, the number of their papers on each of the 8 AI-policy topics with most papers (every topic can be opened in Research Publications). A count of what our written queries found — not a measure of an institution's output or quality."
+    },
+    {
+      "id": "preprints_by_month",
+      "label": "Papers per month: preprints and other publications",
+      "kind": "stacked",
+      "tracker": "papers",
+      "series": "preprint",
+      "months": 12,
+      "link": {
+        "href": "/research-publications/",
+        "label": "Open in Research Publications",
+        "period": true
+      },
+      "rule": "DRAFT — Number of papers in the tracker per month of publication, split into preprints (not peer-reviewed as such) and every other type of publication."
+    },
+    {
+      "id": "open_access_by_month",
+      "label": "Papers per month, by open access",
+      "kind": "stacked",
+      "tracker": "papers",
+      "series": "open_access",
+      "months": 12,
+      "link": {
+        "href": "/research-publications/",
+        "label": "Open in Research Publications",
+        "period": true
+      },
+      "rule": "DRAFT — Number of papers in the tracker per month of publication, split by whether the publication is open access as its index states it."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "papers",
+      "label": "Papers counted (Research Publications)",
+      "tracker": "papers",
+      "kind": "count",
+      "basis": "DRAFT — Records of the Research Publications database (its inclusion rule: AI-policy relevance v2); the papers are listed in the database, not here."
+    },
+    {
+      "id": "institutions",
+      "label": "Institutions (by ROR identifier)",
+      "tracker": "papers",
+      "kind": "distinct",
+      "field": "institutions",
+      "basis": "DRAFT — Distinct research institutions named in the papers' affiliations, matched by ROR identifier only."
+    },
+    {
+      "id": "top_topic",
+      "label": "Most frequent AI-policy topic",
+      "tracker": "papers",
+      "kind": "top",
+      "field": "policy_topics",
+      "basis": "DRAFT — The AI-policy topic with the most papers in the tracker (written keyword rules); a count, not importance."
+    },
+    {
+      "id": "next_conference",
+      "label": "Next conference",
+      "tracker": "conferences",
+      "kind": "next",
+      "tile": false,
+      "basis": "DRAFT — From the curated calendar, dates as the official page states them."
+    },
+    {
+      "id": "preprints",
+      "label": "Preprints",
+      "tracker": "papers",
+      "kind": "share",
+      "where": "t.publication_type = 'preprint'",
+      "tile": false,
+      "basis": "DRAFT — Not peer-reviewed as such."
+    },
+    {
+      "id": "rising_topics",
+      "label": "Topics with more papers in the last three months than in the three before",
+      "tracker": "papers",
+      "kind": "rising",
+      "field": "policy_topics",
+      "months": 3,
+      "tile": false,
+      "basis": "DRAFT — For each AI-policy topic, the papers of the last three full months against the three months before (at least two papers in the later period). Two counts compared, in name order — not a growth rate, not a ranking."
+    },
+    {
+      "id": "institutions_on_topics",
+      "label": "Institutions with at least one AI-policy paper",
+      "tracker": "papers",
+      "kind": "distinct",
+      "field": "institutions",
+      "where": "cardinality(t.topics) > 0",
+      "tile": false,
+      "basis": "DRAFT — Distinct institutions (ROR) named in papers with at least one topic by the keyword rules."
+    },
+    {
+      "id": "upcoming_conferences",
+      "label": "Conferences in the calendar from today",
+      "tracker": "conferences",
+      "kind": "count",
+      "where": "coalesce(t.end_date, t.event_date) >= to_char(now(), 'YYYY-MM-DD')",
+      "tile": false,
+      "basis": "DRAFT — Conferences of the curated list whose official page states dates from today on."
+    }
+  ],
+  "questions": [
+    {
+      "id": "growing_topics",
+      "question": "DRAFT — Which AI-policy research topics are growing?",
+      "charts": [
+        "topic_trends"
+      ],
+      "headlines": [
+        "rising_topics"
+      ],
+      "method": "DRAFT — Papers per month for each AI-policy topic on one shared scale; the figure compares two three-month counts. Counts of what the written queries found, not of all research."
+    },
+    {
+      "id": "institutions_topics",
+      "question": "DRAFT — Which institutions publish on which topics?",
+      "charts": [
+        "institutions_by_topic"
+      ],
+      "headlines": [
+        "institutions_on_topics"
+      ],
+      "method": "DRAFT — Institutions are identified by their ROR identifier only; a paper counts for every institution in its affiliations and every topic it has."
+    },
+    {
+      "id": "peer_review",
+      "question": "DRAFT — How much of this research is peer-reviewed?",
+      "charts": [
+        "preprints_by_month"
+      ],
+      "headlines": [
+        "preprints"
+      ],
+      "method": "DRAFT — The publication type as the source states it; a preprint is not peer-reviewed as such. It says nothing about a paper's quality."
+    },
+    {
+      "id": "when_field_meets",
+      "question": "DRAFT — When does the field meet next?",
+      "charts": [],
+      "headlines": [
+        "next_conference",
+        "upcoming_conferences"
+      ],
+      "method": "DRAFT — The curated conference calendar, dates and place as each official page states them; checked again every month."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "research-publications",
+      "label": "Research Publications",
+      "href": "/research-publications/"
+    },
+    {
+      "dataset": "evaluations",
+      "label": "AI System Evaluation & Audit Database",
+      "href": "/evaluations/"
+    },
+    {
+      "dataset": "law-and-standards",
+      "label": "Global AI Law & Standards Database",
+      "href": "/intelligence-hub/law-and-standards/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "conference",
+    "research_milestone"
+  ]
+}

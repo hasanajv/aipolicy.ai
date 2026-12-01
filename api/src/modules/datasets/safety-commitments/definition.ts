@@ -10,6 +10,7 @@
 // means none was found where we looked. Collectors create CANDIDATES only; a person publishes. Public wording is DRAFT.
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { CHECKED_BEFORE_PUBLICATION } from '../review-basis.js';
 
 export const INSTRUMENT_VOCAB: VocabMap = {
   seoul_frontier_2024: { label: 'Frontier AI Safety Commitments (Seoul, 2024)', definition: 'The commitments agreed by organisations at the AI Seoul Summit, May 2024, as published by the UK government.' },
@@ -76,6 +77,7 @@ function checklist(r: FullRecord): CheckItem[] {
 }
 
 export const SAFETY_COMMITMENTS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'safety-commitments', recordType: 'osc_commitments', prefix: 'SC', label: 'Commitment', plural: 'Safety Commitments', apiPath: '/v1/safety-commitments',
   slug: 'safety-commitments', area: 'observatories',
   fields: FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['official_page', 'official_record', 'developer_document'], statusField: 'delivery_status', checklist,
@@ -91,7 +93,7 @@ export const SAFETY_COMMITMENTS = defineObservatory({
     rules: [
       { id: 'quoted', text: 'DRAFT — Every promise is quoted from its instrument, with the words that name the developer. Our title is neutral and never passes a verdict.' },
       { id: 'delivery', text: 'DRAFT — The evidence of delivery is what a public source shows, quoted. For the Seoul commitments a written rule proposes it from the developer\'s published safety frameworks (date of the first version against the summit date); a person decides.' },
-      { id: 'rules', text: 'DRAFT — Candidates come from the instruments\' official pages by written rules (no AI); a person checks each one before it is published.' },
+      { id: 'rules', text: `DRAFT — Candidates come from the instruments' official pages by written rules (no AI in the collection); ${CHECKED_BEFORE_PUBLICATION}.` },
     ],
     limitations: ['DRAFT — "No public evidence found" means none was found where we looked; it does not mean nothing was done. Not an assessment of any developer.'],
   },

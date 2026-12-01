@@ -55,6 +55,7 @@ function checklist(r: FullRecord): CheckItem[] {
 }
 
 export const SAFETY_FRAMEWORKS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'safety-frameworks', recordType: 'osf_frameworks', prefix: 'SF', label: 'Framework version', plural: 'Safety Frameworks', apiPath: '/v1/safety-frameworks',
   slug: 'safety-frameworks', area: 'observatories',
   fields: FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['developer_document', 'developer_page'], checklist,
@@ -69,7 +70,7 @@ export const SAFETY_FRAMEWORKS = defineObservatory({
     rules: [
       { id: 'quoted', text: 'DRAFT — Every version carries its document and the words that state its version and date. Thresholds are excerpts in the document\'s own words.' },
       { id: 'domains', text: 'DRAFT — Risk domains are coded by written keyword rules over the document\'s quoted words (or by a person); the words are shown with them.' },
-      { id: 'rules', text: 'DRAFT — The listed documents are read again every month (no AI); a changed or new document is a candidate that a person checks.' },
+      { id: 'rules', text: 'DRAFT — The listed documents are read again every month (no AI); a changed or new document is a candidate that is checked against its source before it is published (first release: an independent AI check or a person; monthly updates: approved by a person).' },
     ],
     limitations: ['DRAFT — A framework is shown as its developer writes it; aipolicy does not assess whether it is followed or adequate.'],
   },

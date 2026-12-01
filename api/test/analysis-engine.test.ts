@@ -24,7 +24,7 @@ type Ctx = Awaited<ReturnType<typeof setup>>;
 const j = async (r: Response) => ({ status: r.status, body: await r.json() as any });
 const REF = '2026-11';
 
-const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [], developments: [], groups: [] });
+const empty = (): Inputs => ({ law: [], institutions: [], enforcement: [], incidents: [], register: [], tech_edges: [], obs: [], models: [], gov_observations: [], gov_indicators: [], countries: [], developments: [], groups: [], publications: [] });
 const law = (o: Partial<Inputs['law'][number]> & { id: string }) => ({ key: `intel_records:${o.id}`, kind: 'legal', subtype: 'law', status: 'in_force', binding: true, country: 'NL', title: `Act ${o.id}`, text: `act ${o.id}`,
   adopted_on: null, in_force_on: null, introduced_on: null, published_on: null, url: `https://law.example.org/${o.id}`, ...o });
 

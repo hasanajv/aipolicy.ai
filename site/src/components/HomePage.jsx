@@ -1,207 +1,222 @@
-// Interactive island recreated from design reference pages/Home.dc.html.
-// The class mirrors the reference's Component (state + renderVals); markup is unchanged.
-import { Component, Fragment } from 'preact';
+// The home page as redesigned in the design pass (owner decisions of 1 Dec 2026: the Blueprint on the home page with
+// the "follow one record" stepper; Start here by audience; "Everything visible is Live"; design/design-pass/home.html).
+//
+// Rendered on the server only (no client directive in pages/index.astro): every section, the drawings included, is in
+// the HTML and complete without JavaScript. What moves is added by small scripts: components/ds/enhance.js (peel,
+// stepper, reveals, tap-to-define), components/ds/blueprint/client.js (the drawing's motion) and the film slot's
+// script in pages/index.astro. The one island on the page is "What is new" (components/home/HomeLive.jsx), which
+// reads published data from the API in the browser.
+//
+// Sections: hero (name, one line, two buttons, film slot, compact Blueprint) · In plain words · Start here (six
+// doors) · Why aipolicy (four things you can check) · How aipolicy is built (expanded Blueprint, peel, stepper, list)
+// · [slot "live": What is new] · Four arms.
+// Wording: content/home.json (name, tag, buttons, the four arms), content/home-design.json and content/blueprint.json
+// (DRAFT, docs/WORDING-PACK-DESIGN-PASS.md). A link to a page of a feature that is off is left out (lib/features.js).
+// The earlier home page's "Priority sectors" block is not part of the approved design; its wording stays in
+// content/home.json (the app home and the Incident Map use it).
 import home from '../content/home.json';
-import { Brand, brandify } from './Brand.jsx';
-import ArchDiagram from './home/ArchDiagram.jsx';
-import { Status } from './home/Status.jsx';
+import H from '../content/home-design.json';
 import ARCH from '../content/architecture.json';
-const P = home.page; // page wording, shared with the app home (AppHome.jsx)
+import { Brand } from './Brand.jsx';
+import { hiddenHref } from '../lib/features.js';
+import { Blueprint } from './ds/blueprint/Blueprint.jsx';
+import { blueprintData } from './ds/blueprint/data.js';
+import { PeelLayers, PeelPanels } from './ds/PeelLayers.jsx';
+import { Stepper } from './ds/Stepper.jsx';
+import { StatusChip } from './ds/StatusChip.jsx';
+import { PlainWords } from './ds/PlainWords.jsx';
+import '../styles/ds.css';
+import '../styles/home-ds.css';
 
-// Copy and data live in src/content/home.json.
-// The hero's right column: the mini architecture diagram (home/ArchDiagram.jsx) and, under it, the two buttons of
-// HeroCtas.astro (passed in as the "engine" slot). The phone mock-up moved to /get-app/ (owner, 1 Dec 2026).
-const SECTORS = home.sectors, KINETIC_WORDS = home.kineticWords, SECTOR_CASE_COUNTS = home.sectorCaseCounts;
-// The status of each arm (live / in build), one source for the hero and the architecture: content/architecture.json.
-const ARM_STATUS = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status]));
+const P = home.page, B = blueprintData();
+const ARM_LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === 'live']));
+const open = (l) => l && l.href && !hiddenHref(l.href);
+const Arrow = () => <span class="ds-btn__arr" aria-hidden="true">→</span>;
 
-export default class HomePage extends Component {
-  state = { servicesMenuOpen: false, activeSectorIdx: null, hoveredSectorIdx: null, kineticIdx: 0, subscribed: false };
+// The film's title card as a drawing: the poster until the film's own poster image is in public/video/.
+function PosterDrawing({ play }) {
+  return (
+    <svg viewBox="0 0 160 90" aria-hidden="true" focusable="false">
+      <rect width="160" height="90" fill="#161A22" />
+      <path d="M0 70h160M20 70V38h70v32M90 50h34v20M20 54h70M38 38v-10h34v10" fill="none" stroke="#F6F3EC" stroke-opacity=".5" stroke-width="1" />
+      <rect x="128" y="24" width="5" height="50" fill="#E8785A" opacity=".8" />
+      {play && <><circle cx="80" cy="45" r="17" fill="#B23B2E" /><path d="M75 37l14 8-14 8z" fill="#fff" /></>}
+    </svg>
+  );
+}
 
-  componentDidMount() {
-    this._onKeyDown = (e) => {
-      if (e.key === 'Escape') { this.setState({ activeSectorIdx: null, servicesMenuOpen: false }); }
-    };
-    document.addEventListener('keydown', this._onKeyDown);
+/**
+ * The film slot. `film`: { available, poster, short } decided at build time from the files in public/video/
+ * (pages/index.astro). With the film: a button-like link that opens the player in a dialog; the video is not requested
+ * before that (preload="none", sources set on open), it never plays by itself, and it starts with sound only because
+ * the reader pressed Watch. Without JavaScript the link opens the film file. Without the film files nothing is
+ * rendered (lead decision, 1 Dec 2026): no poster and no promise to watch.
+ */
+function FilmSlot({ film }) {
+  const F = H.film, poster = film.poster ? <img src={F.files.poster} alt="" width="160" height="90" loading="lazy" decoding="async" /> : <PosterDrawing play />;
+  if (!film.available) return null;
+  return (
+    <>
+      <a class="hm-film" href={F.files.mp4} data-film-open aria-haspopup="dialog" aria-controls="hm-film">
+        <span class="hm-film__poster">{poster}{film.poster && <span class="hm-film__play" aria-hidden="true"></span>}</span>
+        <span class="hm-film__t"><b>{F.label}</b><small>{F.meta}</small></span>
+      </a>
+      <dialog class="hm-filmd" id="hm-film" aria-labelledby="hm-film-h">
+        <div class="hm-filmd__in">
+          <div class="hm-filmd__top"><h2 id="hm-film-h">{F.title}</h2><button class="hm-filmd__x" type="button" data-film-close aria-label={F.close}>×</button></div>
+          <video class="hm-filmd__v" controls playsinline preload="none" poster={film.poster ? F.files.poster : undefined} data-film
+            data-full={JSON.stringify({ mp4: F.files.mp4, webm: film.webm ? F.files.webm : null, vtt: film.captions ? F.files.captions : null })}
+            data-short={film.short ? JSON.stringify({ mp4: F.files.shortMp4, webm: null, vtt: film.shortCaptions ? F.files.shortCaptions : null }) : undefined}
+            data-captions-label={F.captionsLabel}>
+            <p>{F.fallback} <a href={F.files.mp4}>{F.open}</a></p>
+          </video>
+          {film.short && (
+            <div class="hm-filmd__cuts" role="group" aria-label={F.title}>
+              <button class="ds-tb" type="button" data-film-cut="full" aria-pressed="true">{F.full}</button>
+              <button class="ds-tb" type="button" data-film-cut="short" aria-pressed="false">{F.short}</button>
+            </div>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Every section is complete at rest (owner request 1 Dec 2026): nothing is hidden until it is scrolled to.
-    // Auto-rotation (headline word, illustrative engine panel) is motion: it stays off when the visitor asks for reduced motion.
-    if (reduceMotion) return;
-    this._kineticInterval = setInterval(() => {
-      this.setState(function(s){ return { kineticIdx: (s.kineticIdx + 1) % KINETIC_WORDS.length }; });
-    }, 4200);
-  }
+// The four small drawings of "Why aipolicy" (decorative; the heading and text carry the meaning).
+const GLYPH = {
+  text: <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="6" y="5" width="34" height="38" fill="#FDFBF7" stroke="#161A22" stroke-width="1.4" /><path d="M11 13h24M11 19h24M11 31h18M11 37h12" stroke="#9AA0AC" /><rect x="10" y="22.5" width="26" height="5" fill="#F3C9BF" /><path d="M40 25h12" stroke="#161A22" /><circle cx="40" cy="25" r="2.6" fill="#B23B2E" /><circle cx="56" cy="25" r="4.5" fill="none" stroke="#B23B2E" stroke-width="1.6" /></svg>,
+  gate: <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M8 40h48" stroke="#161A22" stroke-width="1.6" /><path d="M34 40V14" stroke="#161A22" stroke-width="2" /><path d="M34 22h18" stroke="#B23B2E" stroke-width="3.4" stroke-linecap="round" /><circle cx="34" cy="13" r="3.4" fill="#3E8A91" /><rect x="12" y="24" width="12" height="15" fill="#fff" stroke="#161A22" stroke-width="1.2" /><path d="M15 29h6M15 33h6" stroke="#3E8A91" stroke-width="1.6" /><circle cx="22" cy="37" r="3.6" fill="#B23B2E" stroke="#fff" /></svg>,
+  linked: <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><rect x="5" y="9" width="24" height="30" fill="#161A22" /><g fill="#E8785A"><rect x="9" y="13" width="5" height="6" /><rect x="16" y="13" width="5" height="6" /><rect x="9" y="22" width="5" height="6" /><rect x="16" y="22" width="5" height="6" /><rect x="9" y="31" width="5" height="4" /></g><path d="M29 24h8" stroke="#161A22" stroke-dasharray="2 2" /><circle cx="48" cy="24" r="11" fill="#FDFBF7" stroke="#2F5D62" stroke-width="1.5" /><path d="M41 27l4-5 4 3 5-7" fill="none" stroke="#2F5D62" stroke-width="1.6" /></svg>,
+  noscore: <svg viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M8 40h48" stroke="#161A22" stroke-width="1.6" /><g fill="#00707B"><path d="M12 40V26a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14z" /><path d="M24 40V18a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v22z" /><path d="M36 40V30a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v10z" /></g><path d="M48 9l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="none" stroke="#4A4F5C" stroke-width="1.3" /><path d="M41 22l15-12" stroke="#B23B2E" stroke-width="1.8" /></svg>,
+};
 
-  componentWillUnmount() {
-    if (this._kineticInterval) clearInterval(this._kineticInterval);
-    if (this._onKeyDown) document.removeEventListener('keydown', this._onKeyDown);
-  }
+// "Peel a layer": the notes of each level, and the list form of the whole drawing.
+const pad2 = (k) => String(k).padStart(2, '0');
+const PANELS = [
+  { key: '0', kicker: B.whole.key, title: B.whole.title, text: B.whole.text },
+  ...B.levels.map((l) => ({ key: String(l.k), kicker: `${B.levelWord} ${pad2(l.k)} · ${l.floor}`, title: l.name, text: l.text, items: l.items })),
+];
+const Live = ({ on }) => (on ? <> <StatusChip /></> : null);
 
-  renderVals() {
-    const sectors = SECTORS.map((sec, i) => {
-      const caseCount = SECTOR_CASE_COUNTS[i] || 0;
-      return {
-        ...sec,
-        numLabel: String(i + 1).padStart(2, '0'),
-        openDetail: () => this.setState({ activeSectorIdx: i }),
-        isHiring: i === 0, isCredit: i === 1, isHealthcare: i === 2, isJustice: i === 3,
-        isEducation: i === 4, isPublic: i === 5, isHousing: i === 6, isSurveillance: i === 7,
-        isGenerative: i === 8, isMobility: i === 9, isEnergy: i === 10, isDefence: i === 11,
-        caseCount,
-        hasCase: caseCount > 0,
-        casePlural: caseCount === 1 ? '' : 's',
-        iconBg: caseCount > 0 ? '#B23B2E' : '#8E2E24',
-        iconGlow: caseCount > 0 ? `0 0 ${10 + caseCount * 4}px rgba(178,59,46,${(0.2 + caseCount * 0.08).toFixed(2)})` : 'none',
-      };
-    });
-    const activeSector = this.state.activeSectorIdx !== null ? SECTORS[this.state.activeSectorIdx] : null;
+export default function HomePage({ film = { available: false }, live }) {
+  const doors = H.start.doors.filter(open);
+  const level = (k) => B.levels.find((l) => l.k === k);
+  return (
+    <div class="hm" data-no-justify>
+      {/* ---------------------------------------------------------------- hero */}
+      <section class="hm-hero">
+        <div class="ds-wrap hm-hero__g">
+          <div class="hm-hero__copy">
+            <h1 class="hm-hero__brand"><Brand /></h1>
+            <p class="hm-hero__tag"><span class="hm-ai">{home.kineticWords[0]}</span> {P.hero.titleRest}</p>
+            <p class="hm-hero__l">{H.hero.line}</p>
+            <div class="hm-hero__btns">
+              {open(P.hero.primary) && <a class="ds-btn" href={P.hero.primary.href}>{P.hero.primary.label} <Arrow /></a>}
+              {open(P.hero.secondary) && <a class="ds-btn ds-btn--ink" href={P.hero.secondary.href}>{P.hero.secondary.label} <Arrow /></a>}
+            </div>
+            <FilmSlot film={film} />
+          </div>
+          <figure class="hm-hero__fig" aria-label={H.hero.figure}>
+            <Blueprint variant="compact" id="bp-hero" />
+            <figcaption class="hm-figfoot">
+              <a href="#built">{H.hero.seeBuilt} <span aria-hidden="true">↓</span></a>
+              <button class="ds-tb" type="button" data-bp-play data-pause={B.ui.pause} data-play={B.ui.play} hidden>{B.ui.pause}</button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-    return {
-      sectors,
-      activeSector,
-      closeSectorDetail: () => this.setState({ activeSectorIdx: null }),
-      stopPropagation: (e) => e.stopPropagation(),
-      kineticWord: KINETIC_WORDS[this.state.kineticIdx],
-      servicesMenuOpen: this.state.servicesMenuOpen,
-      openServicesMenu: () => this.setState({ servicesMenuOpen: true }),
-      closeServicesMenu: () => this.setState({ servicesMenuOpen: false }),
-      subscribed: this.state.subscribed,
-      notSubscribed: !this.state.subscribed,
-      subscribeSubmit: (e) => { e.preventDefault(); this.setState({ subscribed: true }); },
-    };
-  }
+      {/* ---------------------------------------------------------------- in plain words */}
+      <div class="hm-plain"><div class="ds-wrap ds-wrap--r"><PlainWords page="home" /></div></div>
 
-  render() {
-    const v = this.renderVals();
+      {/* ---------------------------------------------------------------- start here: six doors */}
+      {doors.length > 0 && (
+        <section class="ds-band hm-start" id="start" aria-labelledby="start-h">
+          <div class="ds-wrap ds-wrap--r">
+            <div class="ds-sec-head"><p class="ds-key">{H.start.key}</p><h2 id="start-h">{H.start.title}</h2><p>{H.start.intro}</p></div>
+            <ul class="hm-tiles">
+              {doors.map((d) => (
+                <li>
+                  <a href={d.href} class="hm-tile">
+                    <span class="hm-tile__door" aria-hidden="true">{d.letter}</span>
+                    <span class="hm-tile__who">{d.who}</span>
+                    <b>{d.title}</b>
+                    <span class="hm-tile__l">{d.text}</span>
+                    <span class="hm-tile__go">{H.start.startsAt} {d.go} <span aria-hidden="true">→</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
-    return (
-<Fragment>
-<div style="max-width:100%;">{" "}
+      {/* ---------------------------------------------------------------- why aipolicy */}
+      <section class="ds-band ds-band--tint hm-why" aria-labelledby="why-h">
+        <div class="ds-wrap ds-wrap--r">
+          <div class="ds-sec-head"><p class="ds-key">{H.why.key}</p><h2 id="why-h">{H.why.title}</h2></div>
+          <ol class="hm-whys">
+            {H.why.items.map((w) => <li data-ds-reveal>{GLYPH[w.glyph]}<div><h3>{w.title}</h3><p>{w.text}</p></div></li>)}
+          </ol>
+        </div>
+      </section>
 
-  
+      {/* ---------------------------------------------------------------- how aipolicy is built: the expanded Blueprint */}
+      <section class="ds-band hm-built" id="built" aria-labelledby="built-h">
+        {/* the earlier diagram's address, still linked from About (content/architecture.json about.diagramHref) */}
+        <span id="architecture"></span>
+        <div class="ds-wrap">
+          <div class="hm-built__head">
+            <div><p class="ds-key">{B.ui.kicker}</p><h2 id="built-h">{B.ui.title}</h2><p>{B.ui.intro}</p></div>
+            <Stepper id="built-steps" title={B.ui.follow} label={B.ui.followLabel} steps={B.steps} labels={{ prev: B.ui.prev, next: B.ui.next, range: B.ui.range }} />
+          </div>
+          <div class="hm-bar">
+            <PeelLayers id="built-peel" panels="built-read" label={B.ui.peel} groupLabel={B.ui.peelGroup}
+              layers={B.levels.map((l) => ({ key: String(l.k), label: `${pad2(l.k)} ${l.peel}` }))} whole={{ label: B.whole.peel }} />
+            <div class="hm-tools"><StatusChip /><button class="ds-tb" type="button" data-bp-play data-pause={B.ui.pause} data-play={B.ui.play} hidden>{B.ui.pause}</button></div>
+          </div>
+          <Blueprint variant="expanded" id="bp-built" stepper="built-steps" peel="built-peel" />
+          <PeelPanels id="built-read" layers={PANELS} class="hm-read" />
+          <p class="ds-note">{B.ui.note}</p>
+          <details class="ds-alt">
+            <summary>{B.ui.list}</summary>
+            <h3>{B.ui.listTitle}</h3>
+            <ol>
+              <li><span class="ds-alt__n">01</span><b>{level(1).name}</b>{level(1).text}<ul>{level(1).items.map((x) => <li>{x.label}</li>)}</ul></li>
+              <li><span class="ds-alt__n">02</span><b>{B.ui.listCycle}</b>{level(2).text}<ul>{level(2).items.map((x) => <li>{x.label}<Live on={x.live} /></li>)}</ul></li>
+              <li><span class="ds-alt__n">03</span><b>{B.ui.listArchive}</b>{level(3).text}<ul>{level(3).items.map((x) => <li>{x.label}<Live on={x.live} /></li>)}</ul></li>
+              <li><span class="ds-alt__n">04</span><b>{level(4).name}</b><ul>{B.arms.map((a) => <li><a href={a.href}>{a.name}</a><Live on={a.live} /> · {a.text}</li>)}</ul></li>
+              <li><span class="ds-alt__n">05</span><b>{level(5).name}</b><ul>{B.uses.map((u) => <li><a href={u.href}>{u.label}</a><Live on /></li>)}</ul></li>
+              <li><span class="ds-alt__n">+</span><b>{B.ui.outside}</b><ul>{B.ui.outsideItems.map((t) => <li>{t}<Live on /></li>)}</ul></li>
+            </ol>
+          </details>
+        </div>
+      </section>
 
-  {" "}
-  
+      {/* ---------------------------------------------------------------- what is new (island; nothing without the API) */}
+      {live}
 
-  {" "}
-  <section class="hero-section" style="position:relative; overflow:hidden; padding:140px 32px 40px;">{" "}
-    <svg aria-hidden="true" focusable="false" width="420" height="420" viewBox="0 0 420 420" style="position:absolute; top:-160px; left:-160px; opacity:0.5; pointer-events:none;">{" "}
-      <circle cx="210" cy="210" r="180" fill="none" stroke="#DCD6C8" stroke-width="1"></circle>{" "}
-      <g style="animation:radarSpin 22s linear infinite; transform-origin:210px 210px;">{" "}
-        <circle cx="210" cy="30" r="4" fill="#B23B2E"></circle>{" "}
-      </g>{" "}
-    </svg>{" "}
-    <div style="position:absolute; top:18%; left:6%; width:5px; height:5px; border-radius:50%; background:#B23B2E; opacity:0.4; animation:floatDot 9s ease-in-out infinite;"></div>{" "}
-    <div style="position:absolute; top:65%; left:3%; width:4px; height:4px; border-radius:50%; background:#8890A0; opacity:0.35; animation:floatDot 11s ease-in-out infinite; animation-delay:2s;"></div>{" "}
-    <div style="position:absolute; top:38%; left:12%; width:3px; height:3px; border-radius:50%; background:#B23B2E; opacity:0.3; animation:floatDot 7.5s ease-in-out infinite; animation-delay:1s;"></div>{" "}
-    <div style="position:absolute; top:12%; right:4%; width:4px; height:4px; border-radius:50%; background:#8890A0; opacity:0.3; animation:floatDot 10s ease-in-out infinite; animation-delay:3s;"></div>{" "}
-    <div class="hero-grid" style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:56px; align-items:center; position:relative; z-index:1;">{" "}
-
-      <div style="animation:fadeUp 0.7s ease both; position:relative; padding-left:20px; border-left:2px solid #B23B2E;">{" "}
-        <div style="font-family:'Sora'; font-size:12px; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px; position:relative; z-index:1;">{P.hero.eyebrow}</div>{" "}
-        {/* Hero (owner request 1 Dec 2026): the aipolicy name first, then the four arms appear one after another underneath.
-            The arms are in the server HTML and end fully visible (CSS animation on load, never on scroll); with
-            prefers-reduced-motion they are simply there. Order and wording: content/home.json page.hero.arms (DRAFT). */}
-        <h1 class="hero-brand"><Brand /></h1>{" "}
-        <p class="hero-tag"><span key={v.kineticWord} class="hero-tag__word">{v.kineticWord}</span>{" "}{P.hero.titleRest}</p>{" "}
-        <p style="font-size:15.5px; line-height:1.62; color:#4A4F5C; max-width:540px; margin:0 0 26px; position:relative; z-index:1; text-wrap:pretty;">{brandify(P.hero.intro)}</p>{" "}
-        <nav class="hero-arms" aria-label={P.hero.armsLabel}>{" "}
-          <ol>{" "}
-            {P.hero.arms.map((a, i) => (
-              <li key={a.href} style={`--i:${i}; --c:${a.color};`}>{" "}
-                <a href={a.href} class="hero-arm">{" "}
-                  <span class="hero-arm__num" aria-hidden="true">{a.num}</span>{" "}
-                  <span class="hero-arm__body"><span class="hero-arm__name">{a.name}{" "}<Status s={ARM_STATUS[a.href]} /></span><span class="hero-arm__text">{brandify(a.text)}</span></span>{" "}
-                  <span class="hero-arm__go" aria-hidden="true">→</span>{" "}
-                </a>{" "}
-              </li>
-            ))}{" "}
-          </ol>{" "}
-        </nav>{" "}
-        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; position:relative; z-index:1;">{" "}
-          <a href={P.hero.primary.href} style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(178,59,46,0.28); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-1">{P.hero.primary.label}{" "}<span aria-hidden="true" class="cta-arrow" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
-          <a href={P.hero.secondary.href} style="display:inline-flex; align-items:center; gap:9px; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:15px; font-weight:700; padding:15px 26px; border-radius:2px; white-space:nowrap; box-shadow:0 10px 30px rgba(22,26,34,0.22); transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;" class="hv-home-2">{P.hero.secondary.label}{" "}<span aria-hidden="true" style="display:inline-block; transition:transform 0.2s ease;">→</span></a>{" "}
-        </div>{" "}
-      </div>{" "}
-
-      <div class="hero-engine"><ArchDiagram variant="mini" />{this.props.engine}</div>{" "}
-
-    </div>{" "}
-
-    <div style="margin-top:26px; display:flex; justify-content:center; position:relative;">{" "}
-      <svg aria-hidden="true" focusable="false" width="20" height="28" viewBox="0 0 20 28" style="animation:bounceDown 1.8s ease-in-out infinite;">{" "}
-        <rect x="1" y="1" width="18" height="26" rx="9" fill="none" stroke="#8890A0" stroke-width="1.4"></rect>{" "}
-        <circle cx="10" cy="9" r="2.2" fill="#B23B2E"></circle>{" "}
-      </svg>{" "}
-    </div>{" "}
-  </section>{" "}
-  {/* The Ask aipolicy chat is not on the home page (owner decision 1 Dec 2026): it opens as its own page, /ask/. */}
-
-  {/* How aipolicy is built (owner requests of 1 Dec 2026): the expanded architecture diagram, directly under the hero,
-      where "The Problem" used to be. It replaces the earlier text-card "How aipolicy is built" section; the mini diagram
-      in the hero links down to it, and it links to the written explanation on About (/about/#how-aipolicy-is-built). */}
-  <ArchDiagram variant="full" id="architecture" />{" "}
-
-  {" "}
-  <section style="background:#F6F3EC; padding:64px 0; border-top:1px solid #DCD6C8;">{" "}
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">{" "}
-      <div style="text-align:center; max-width:720px; margin:0 auto 48px;" data-reveal="">{" "}
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;"><span style="width:6px; height:6px; border-radius:50%; background:#B23B2E; animation:flagPulse 1.8s ease-in-out infinite; display:inline-block;"></span>{P.sectors.eyebrow}</div>{" "}
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(21px,2.6vw,29px); line-height:1.15; margin:0 0 12px;">{P.sectors.title}</h2>{" "}
-        <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0;">{P.sectors.intro}</p>{" "}
-      </div>{" "}
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:14px; max-width:1180px; margin:0 auto;">{" "}
-        {(v.sectors ?? []).map((s, $index) => (<Fragment key={$index}>{" "}
-          <button type="button" onClick={s?.openDetail} class="sector-row hv-home-4" style="display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px 16px; border:1px solid #DCD6C8; background:#F6F3EC; text-align:left; cursor:pointer; width:100%; font-family:'Sora'; box-sizing:border-box; transition:border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;">{" "}
-            <span style="display:flex; align-items:center; justify-content:space-between; width:100%;">{" "}
-              <span class="sector-num" style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#4A4F5C; transition:color 0.15s ease;">{s?.numLabel}</span>{" "}
-              <span class="sector-arrow" style="font-size:15px; color:#B23B2E; transition:color 0.15s ease;">→</span>{" "}
-            </span>{" "}
-            <span class="sector-icon" aria-hidden="true" style={`flex-shrink:0; width:32px; height:32px; border-radius:50%; background:${s?.iconBg ?? ""}; box-shadow:${s?.iconGlow ?? ""}; display:flex; align-items:center; justify-content:center; color:#F6F3EC; transition:color 0.15s ease;`}>{" "}
-              {(s?.isHiring) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="14" height="9" rx="1"></rect><path d="M7 7V5.5C7 4.7 7.7 4 8.5 4h3C12.3 4 13 4.7 13 5.5V7"></path><line x1="3" y1="11" x2="17" y2="11"></line></svg></Fragment>)}{" "}
-              {(s?.isCredit) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="7"></circle><path d="M7.5 12.5l5-5M8 8h.01M12 12h.01"></path></svg></Fragment>)}{" "}
-              {(s?.isHealthcare) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 4v12M4 10h12"></path></svg></Fragment>)}{" "}
-              {(s?.isJustice) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="10" y1="3" x2="10" y2="16"></line><line x1="4" y1="6" x2="16" y2="6"></line><path d="M4 6l-2.5 5a2.5 2.5 0 0 0 5 0L4 6zM16 6l-2.5 5a2.5 2.5 0 0 0 5 0L16 6z"></path><line x1="7" y1="17" x2="13" y2="17"></line></svg></Fragment>)}{" "}
-              {(s?.isEducation) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 7l8-3.5L18 7l-8 3.5L2 7z"></path><path d="M5.5 8.7V13c0 1 2 2 4.5 2s4.5-1 4.5-2V8.7"></path></svg></Fragment>)}{" "}
-              {(s?.isPublic) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 16V8l6-4 6 4v8"></path><line x1="2" y1="16" x2="18" y2="16"></line><line x1="8" y1="16" x2="8" y2="11"></line><line x1="12" y1="16" x2="12" y2="11"></line></svg></Fragment>)}{" "}
-              {(s?.isHousing) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9.5L10 4l7 5.5"></path><path d="M5 8.5V16h10V8.5"></path></svg></Fragment>)}{" "}
-              {(s?.isSurveillance) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z"></path><circle cx="10" cy="10" r="2.3"></circle></svg></Fragment>)}{" "}
-              {(s?.isGenerative) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2v5M10 13v5M2 10h5M13 10h5M4.5 4.5l3.5 3.5M12 12l3.5 3.5M15.5 4.5L12 8M8 12l-3.5 3.5"></path></svg></Fragment>)}{" "}
-              {(s?.isMobility) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12l1.5-5A2 2 0 0 1 6.4 5.5h7.2a2 2 0 0 1 1.9 1.5L17 12"></path><rect x="2.5" y="12" width="15" height="3.5" rx="1"></rect><circle cx="6" cy="15.5" r="1.3"></circle><circle cx="14" cy="15.5" r="1.3"></circle></svg></Fragment>)}{" "}
-              {(s?.isEnergy) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 2L4 12h5l-1 6 7-10h-5l1-6z"></path></svg></Fragment>)}{" "}
-              {(s?.isDefence) && (<Fragment><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2l7 3v5c0 4.5-3 7-7 8-4-1-7-3.5-7-8V5l7-3z"></path></svg></Fragment>)}{" "}
-            </span>{" "}
-            <span style="display:block;">{" "}
-              <span class="sector-name" style="display:block; font-size:15.5px; font-weight:700; color:#161A22; transition:color 0.15s ease; margin-bottom:4px;">{s?.name}</span>{" "}
-              <span class="sector-desc" style="display:block; font-size:12px; line-height:1.4; color:#4A4F5C; transition:color 0.15s ease;">{s?.desc}</span>{" "}
-            </span>{" "}
-          </button>{" "}
-        </Fragment>))}{" "}
-      </div>{" "}
-    </div>{" "}
-
-    {(v.activeSector) && (<Fragment>{" "}
-      <div onClick={v.closeSectorDetail} style="position:fixed; inset:0; background:rgba(22,26,34,0.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;">{" "}
-        <div onClick={v.stopPropagation} role="dialog" aria-modal="true" aria-label="Sector risk brief" style="background:linear-gradient(165deg, #F9F7F1, #F1ECE2); max-width:560px; width:100%; padding:36px; position:relative; border-radius:6px; box-shadow:0 40px 90px rgba(0,0,0,0.4), 0 10px 24px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6);">{" "}
-          <button type="button" onClick={v.closeSectorDetail} aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:18px; color:#4A4F5C; cursor:pointer;">✕</button>{" "}
-          <div style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">{P.sectors.brief}</div>{" "}
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:0 0 14px;">{v.activeSector?.name}</h3>{" "}
-          <p style="font-size:15.5px; line-height:1.62; color:#3A3F4B; margin:0 0 8px; text-wrap:pretty;">{v.activeSector?.desc}</p>{" "}
-          <p style="font-size:15.5px; line-height:1.62; color:#3A3F4B; margin:0 0 20px; text-wrap:pretty;">{v.activeSector?.detail}</p>{" "}
-          <a href="/report-bias/" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:13.5px; font-weight:700; padding:12px 20px; border-radius:2px; display:inline-block;">{P.sectors.report.label}</a>{" "}
-        </div>{" "}
-      </div>{" "}
-    </Fragment>)}{" "}
-  </section>{" "}
-
-  {" "}
-
-  {" "}
-  
-</div>
-</Fragment>
-    );
-  }
+      {/* ---------------------------------------------------------------- four arms, one record */}
+      <section class="ds-band hm-arms-band" id="arms" aria-labelledby="arms-h">
+        <div class="ds-wrap ds-wrap--r">
+          <div class="ds-sec-head"><p class="ds-key">{H.arms.key}</p><h2 id="arms-h">{H.arms.title}</h2><p>{H.arms.intro}</p></div>
+          <ul class="hm-arms">
+            {P.hero.arms.filter(open).map((a) => {
+              const x = H.arms.items[a.href] ?? { links: [] };
+              return (
+                <li style={`--a:${a.color}`}>
+                  <span class="hm-arms__n ds-mono" aria-hidden="true">{a.num}</span>
+                  <h3><a href={a.href}>{a.name}</a></h3>
+                  <StatusChip live={ARM_LIVE[a.href]} />
+                  <p>{a.text}</p>
+                  <ul>{x.links.filter(open).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+                  {x.more && <a class="hm-more" href={a.href}>{x.more} <span aria-hidden="true">→</span></a>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
 }

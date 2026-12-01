@@ -6,7 +6,12 @@ import T from '../../content/standards-implementation.json';
 import { datasetNode } from '../../lib/seo/pages.js';
 // Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
 const datasetLd = await datasetNode('standards-implementation', Astro.url.pathname, T.explorer.lede);
+import { PlainWords } from '../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
+import DsRuntime from '../../components/ds/DsRuntime.astro';
+import '../../styles/ds-method.css';
 ---
 <Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description} jsonLd={[datasetLd]}>
+  <div class="ds-plain-slot"><PlainWords page="standards-implementation" /></div>
+  <DsRuntime />
   <Explorer client:load />
 </Shell>

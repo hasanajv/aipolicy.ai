@@ -1,0 +1,376 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "algorithm-register",
+  "kind": "database",
+  "name": "Global Algorithm Register",
+  "title": "How the Global Algorithm Register is made, and how every figure is calculated",
+  "lede": "What one row is, where rows come from, how the classifications are made, and the exact rule behind every figure.",
+  "page": "/intelligence-hub/algorithm-register/",
+  "codebook": {
+    "page": "docs/codebooks/algorithm-register.md",
+    "data": "docs/codebooks/json/algorithm-register.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/hub/ui-register.json › methodology",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The Global Algorithm Register is a database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories.",
+        "One row is one system as described in one source entry.",
+        "It shows what public bodies declare, not everything they use. A country with many rows publishes more. It does not necessarily use more.",
+        "Bodies that are exempt from declaring, such as defence and intelligence, are absent."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/hub/ui-register.json › methodology (what the register is and is not, kinds of record, classifications, limits). That text stays; this block adds the exact rule of each figure and the update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "A database of algorithmic and AI systems that public bodies themselves have declared in official registers and inventories. One row is one system as described in one source entry.",
+          "source": "ds_datasets"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "There is no test for single entries. An entry is included because a registered source lists it.",
+        "What a source contributes is decided per source, never per row. Each source has a \"kind of record\", such as \"official register entry\" or \"research compilation\".",
+        "Source text stays in its original language. Nothing is translated or invented. An empty field means the source does not state it.",
+        "A system that disappears from its source is kept and marked withdrawn, with the date."
+      ],
+      "details": [
+        {
+          "h": "Kinds of record (verbatim from the code)",
+          "table": {
+            "head": [
+              "Kind",
+              "Label",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "official_register",
+                "Official register entry",
+                "An entry in a register or inventory kept by the public body itself or by its government."
+              ],
+              [
+                "research_compilation",
+                "Research compilation",
+                "A case collected by a public research body from public material (the European Commission Joint Research Centre's Public Sector Tech Watch). It overlaps with official registers and is included for breadth, not for counting."
+              ],
+              [
+                "commercial_ai_category",
+                "Category of commercial AI use",
+                "A category of off-the-shelf commercial AI that an agency reports using, as published in the United States federal inventory. It is not one system."
+              ],
+              [
+                "oversight_compendium",
+                "Oversight-body compendium",
+                "A system listed in a compendium published by an official oversight body (for example an ombudsman), from what agencies reported to it."
+              ],
+              [
+                "academic_repository",
+                "Academic open repository",
+                "A system described in an openly licensed repository kept by a university research group."
+              ],
+              [
+                "non_official_open_database",
+                "Non-official open database",
+                "A system listed in an openly licensed database kept by a civil-society observatory, not by the public body."
+              ],
+              [
+                "official_survey",
+                "Official survey",
+                "A project reported in an official survey (for example a national council's survey of AI projects in courts)."
+              ]
+            ]
+          },
+          "source": "api/src/algorithms/constants.ts (KINDS)"
+        },
+        {
+          "h": "Description rule (verbatim)",
+          "text": "From the register's own fields, in the original language; nothing is translated. Where a register describes a system in several fields, they are joined into one description, usually each under a label naming the field. Formatting such as HTML tags is removed. Descriptions longer than about 4,000 characters are cut; the cut is marked in the text or in the notes.",
+          "source": "api/src/algorithms/constants.ts (DESCRIPTION_RULE)"
+        },
+        {
+          "h": "Duplicates",
+          "text": "The same system listed by two sources is two rows. They are flagged as possibly the same system and never merged.",
+          "source": "docs/codebooks/algorithm-register.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Sources are official registers and inventories of governments and public bodies, plus a small number of compilations by oversight bodies, research bodies and openly licensed repositories. Each source is labelled with its kind.",
+        "A monthly refresh downloads again each source that has an automatic download and compares it with what is held.",
+        "A source that fails, or that returns fewer than half the rows held for it, keeps its rows untouched. Sources without an automatic download are carried forward as last retrieved, and each source shows its retrieval date.",
+        "The monthly refresh uses no AI."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "the monthly-run step \"register-compare\""
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Gated",
+                "no"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "What a refresh does",
+          "text": "Compares by id, inserts new rows, records the old and new value of every changed field, and marks rows the source no longer lists as withdrawn (kept). Each refresh that touched a source records a snapshot (for example 2026-12, 2026-12-r2).",
+          "source": "docs/codebooks/algorithm-register.md §6"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "\"As published\" fields hold the source's own words in the original language: name, description, public body, legal basis, risk label.",
+        "\"Derived\" fields are our classifications: policy area, what the system does, technology, and role in decisions. They were assigned by written keyword and mapping rules, not by a person and not by AI.",
+        "Each derived value states its basis: taken from the source's own category, assigned by a keyword rule, confirmed by a person, or not coded.",
+        "For policy area, what the system does and role in decisions, a code from a keyword rule alone is not published. The field stays empty and reads \"not yet checked\" until a person has checked it."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "docs/codebooks/algorithm-register.md (version 1.0.0); machine-readable: docs/codebooks/json/algorithm-register.json."
+        },
+        {
+          "h": "Withheld rule (verbatim)",
+          "text": "A code assigned only by a keyword rule is not published until a person has checked it: the cell is empty and the basis reads not_checked.",
+          "source": "api/src/algorithms/constants.ts"
+        },
+        {
+          "h": "Risk labels",
+          "text": "Risk and impact labels are each source's own wording. Labels from different sources are not comparable.",
+          "source": "docs/codebooks/algorithm-register.md (Known limitations)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Every row points to its source and to the entry in that source, with the date the source was retrieved.",
+        "The source entry itself is never edited. Every value shows its origin: the source's own field, a rule, or a person."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "Identifiers",
+          "text": "The row id is derived from the source and the entry's id in that source, so it stays the same from one monthly snapshot to the next.",
+          "source": "docs/codebooks/json/algorithm-register.json (codebook_entries)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "Entries are not approved one by one. The register reproduces what official sources publish.",
+        "A person can hide or unhide an entry, with a reason, and this is logged. A person can confirm or correct one classified field of one entry; its basis then reads \"confirmed by a person\".",
+        "The classifications have not been checked row by row by a person. Treat them as an aid for finding entries, not as findings about the systems.",
+        "No AI is used."
+      ],
+      "shared": [
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Approval route",
+          "text": "This database is not on the shared scaffold and has no publication approval per entry; the Target Registry marks it as not gated. No first-release AI-check route exists for it.",
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/algorithm-register.md §5"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure counts entries that are not hidden and not withdrawn. Where the page is filtered to one or more kinds of record, the figures count those kinds only."
+      ],
+      "shared": [
+        "glance"
+      ],
+      "details": [
+        {
+          "h": "Totals (GET /v1/algorithms/dashboard)",
+          "table": {
+            "head": [
+              "Figure",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Systems",
+                "count of entries in scope"
+              ],
+              [
+                "Official register entries",
+                "entries of kind \"official_register\""
+              ],
+              [
+                "Countries",
+                "distinct jurisdictions of the entries (the jurisdiction of the source register; regional and city entries count under their country)"
+              ],
+              [
+                "Sources",
+                "distinct sources with at least one entry; \"sources listed\" also counts sources that are listed with no entry taken"
+              ],
+              [
+                "Public bodies",
+                "distinct pairs of jurisdiction and normalised body name"
+              ],
+              [
+                "Possible duplicates",
+                "entries flagged as possibly the same system as another entry"
+              ],
+              [
+                "Withdrawn",
+                "entries their source no longer lists (kept, not hidden)"
+              ]
+            ]
+          },
+          "source": "api/src/routes/algorithms.ts (/dashboard, totals)"
+        },
+        {
+          "h": "What the declared systems are used for (treemap)",
+          "text": "Each declared system is counted once under its public policy area. Entries whose policy area comes only from a keyword rule not yet checked by a person, and entries without a code, are counted apart (\"not yet checked\") and not drawn.",
+          "source": "api/src/routes/algorithms.ts (by_policy_area); site/src/content/dbviz.json (algorithmRegister.treemapMethod)"
+        },
+        {
+          "h": "Policy area by level of government",
+          "text": "Count of entries per public policy area and level of government. A withheld keyword-rule value is counted with code \"none\" (\"not yet checked\"), exactly as in the treemap.",
+          "source": "api/src/routes/algorithms.ts (area_by_level)"
+        },
+        {
+          "h": "Transparency shares",
+          "text": "For each of six items, the number of entries where the source states it, and its share of all entries in scope: an impact assessment is stated (any value other than \"not stated\"), personal data is stated, a human-oversight text exists, a legal-basis text exists, a risk label exists, a developer is named. Share = n ÷ total × 100, rounded to a whole per cent.",
+          "source": "api/src/routes/algorithms.ts (transparency)"
+        },
+        {
+          "h": "Top sources and bodies",
+          "text": "The 12 sources with most entries (ties by id) and the 15 public bodies with most entries. These show which bodies publish registers, not which use more algorithms.",
+          "source": "api/src/routes/algorithms.ts (top_sources, top_bodies)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The register is refreshed once a month by default. \"Data as of\" is the date of the latest snapshot.",
+        "\"Last updated\" is the newest change among entries that are not hidden or withdrawn."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days"
+              ],
+              [
+                "Minimum precision",
+                "not set"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Version",
+          "text": "version = the id of the latest snapshot (for example 2026-12); data_as_of = that snapshot's date.",
+          "source": "api/src/modules/publishing/datasets.ts (algorithm-register counter)"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a list of all algorithms governments use. It contains only what public bodies have chosen, or been required, to declare. A country with many rows is a country that publishes more, not necessarily one that uses more. Bodies exempt from declaring (for example defence and intelligence) are absent.",
+        "Names and descriptions in the \"as published\" fields are taken from the official source's own fields, in their original language; nothing is translated. Where a source describes a system in several fields, they are joined into one description, usually each under a label naming the field; formatting such as HTML tags is removed; descriptions longer than about 4,000 characters are cut, and the cut is marked in the text or in the notes. An empty field means the source does not state it; nothing was guessed.",
+        "Fields marked \"derived\" (policy area, what it does, technology, role in decisions) are our classifications. They were assigned only by written keyword and mapping rules, and each has a \"basis\": source_field (mapped from the source's own category), rule (keyword rule on the source text) or not_coded. They have not been checked row by row by a person. Policy area, what it does and role in decisions are published only where the source states them (source_field) or a person has confirmed them (human_confirmed); a code from a keyword rule alone is not published until a person has checked it (the field is empty and its basis is not_checked).",
+        "The same system can appear twice when two sources list it (for example a city register and a national one). Such rows are flagged as possibly the same system, not removed.",
+        "Risk and impact labels are each source's own wording. Labels from different sources are not comparable.",
+        "Sources without an automatic monthly download are carried forward as they were last retrieved; each source shows its retrieval date."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "These are the limitations the code serves with the register.",
+          "source": "api/src/algorithms/constants.ts; docs/codebooks/algorithm-register.md"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, JSON, an Excel workbook and a package for R. Each monthly snapshot has an id."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). Global Algorithm Register, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "API",
+          "text": "/v1/algorithms/systems, /dashboard, /map, /export.csv, /export.json, /export.r.zip, /dataset.",
+          "source": "api/src/account/downloads.ts; docs/API.md"
+        }
+      ]
+    }
+  ]
+}

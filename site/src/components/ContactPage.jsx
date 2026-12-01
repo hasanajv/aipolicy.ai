@@ -1,5 +1,6 @@
 // Interactive island recreated from design reference pages/Contact.dc.html.
 // The class mirrors the reference's Component (state + renderVals); markup is unchanged.
+import { on } from '../lib/features.js';
 import { Component, Fragment } from 'preact';
 import msgs from '../content/system-messages.json';
 import { API_BASE, apiEnabled, apiPost } from '../lib/api.js';
@@ -71,11 +72,11 @@ export default class ContactPage extends Component {
         </div>{" "}
       </div>{" "}
 
-      <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">{" "}
+      {on('biasReporting') && <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">{" "}
         <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Anonymous reporting</div>{" "}
         <a href="/report-bias/" style="display:inline-block; font-size:15px; font-weight:700; margin-bottom:8px;">Report AI Bias →</a>{" "}
         <p style="font-size:14.5px; color:#4A4F5C; margin:0;">Anonymous by default — for affected individuals, employees and whistleblowers.</p>{" "}
-      </div>{" "}
+      </div>}{" "}
     </div>{" "}
 
     {(v.contactSent) && (<Fragment>{" "}

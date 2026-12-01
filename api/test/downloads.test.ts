@@ -1,9 +1,10 @@
-// Bulk data downloads need a free reader account (src/account/downloads.ts): the gate, download tickets, the record
-// of downloads and the limits. The content of the files is tested with each database (intel, algorithms, incidents,
+// Bulk data downloads are open without an account (owner decision 1 Dec 2026; src/account/downloads.ts openDownload):
+// anonymous downloads (not recorded, limited per address), signed-in readers (recorded, limited per reader), download
+// tickets, and the limits. The content of the files is tested with each database (intel, algorithms, incidents,
 // monthly); those tests also check their Excel files against the gate, with real data behind them.
 import { describe, it, expect } from 'vitest';
 import { setup, ticketFor } from './helpers.js';
-import { DOWNLOADS, ticketUrl, TICKET_SECONDS } from '../src/account/downloads.js';
+import { ANON_DOWNLOADS_PER_MINUTE, DOWNLOADS, ticketUrl, TICKET_SECONDS } from '../src/account/downloads.js';
 import { hashSecret } from '../src/crypto.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
@@ -31,21 +32,36 @@ const GATED = ['/v1/intel/export.csv', '/v1/intel/export.json', '/v1/intel/datas
   ...['ai-models', 'research-publications'].flatMap((d) => ['csv', 'xlsx', 'json', 'r.zip'].map((f) => `/v1/${d}/export.${f}`)),
   '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip',
   '/v1/registry/aggregates.csv', '/v1/registry/aggregates.xlsx', '/v1/registry/aggregates.json', '/v1/registry/aggregates.r.zip'];
+// Every other bulk download of the API (observatory datasets added since, e.g. by the scaffold), so none is left out.
+for (const p of Object.keys(DOWNLOADS)) if (!GATED.some((g) => g.split('?')[0] === p)) GATED.push(p);
 
-describe('bulk downloads need a reader account', () => {
-  it('gives nothing without a session: CSV, JSON and Excel of all three databases', async () => {
-    const ctx = await setup();
+describe('bulk downloads are open without an account', () => {
+  it('serves every bulk download anonymously — with a bad token or ticket too — and records nothing', async () => {
+    const ctx = await setup({ TRUST_PROXY: '1' });
+    let n = 0;
+    const from = () => ({ 'x-forwarded-for': `198.51.100.${n++ % 250}` });   // many requests: spread over addresses, so the per-address limit does not apply
     expect(GATED.map((p) => p.split('?')[0]).filter((p, i, a) => a.indexOf(p) === i).sort()).toEqual(Object.keys(DOWNLOADS).sort());
     for (const p of GATED) {
       for (const headers of [{}, { authorization: 'Bearer ' + 'x'.repeat(43) }, { authorization: 'Basic abc' }] as Record<string, string>[]) {
-        const res = await ctx.callAnon('GET', p, undefined, headers);
-        expect(res.status, p).toBe(401);
-        expect(await res.text(), p).toBe('{"error":"sign_in_required"}');
-        expect(res.headers.get('content-disposition')).toBeNull();
+        const res = await ctx.callAnon('GET', p, undefined, { ...headers, ...from() });
+        // 200 with the file, or the honest 404 of a dataset with nothing to download yet (no snapshot, unlisted) — never a sign-in.
+        expect([200, 404], p).toContain(res.status);
+        expect(await res.text(), p).not.toContain('sign_in_required');
       }
-      expect((await ctx.callAnon('GET', `${p}${p.includes('?') ? '&' : '?'}ticket=nonsense`)).status).toBe(401);
+      expect([200, 404], p).toContain((await ctx.callAnon('GET', `${p}${p.includes('?') ? '&' : '?'}ticket=nonsense`, undefined, from())).status);
     }
     expect((await ctx.db.query('SELECT 1 FROM reader_downloads')).rows).toHaveLength(0);
+  });
+
+  it('gives an anonymous visitor the CSV file itself, as an attachment, with a CSV header first', async () => {
+    const ctx = await setup();
+    const csv = await ctx.callAnon('GET', '/v1/intel/export.csv');
+    expect(csv.status).toBe(200);
+    expect(csv.headers.get('content-type')).toMatch(/text\/csv/);
+    expect(csv.headers.get('content-disposition')).toMatch(/attachment/);
+    expect((await csv.text()).replace(/^\uFEFF/, '').split(/\r?\n/)[0]).toMatch(/,/);
+    for (const p of ['/v1/intel/export.json', '/v1/algorithms/export.csv', '/v1/incidents/export.csv', '/v1/enforcement/export.csv', '/v1/governance-implementation/codebook.csv', '/v1/law-provisions/matrix.csv'])
+      expect((await ctx.callAnon('GET', p)).status, p).toBe(200);
   });
 
   it('leaves reading public: lists, search, single records and the metadata of the datasets', async () => {
@@ -79,10 +95,12 @@ describe('bulk downloads need a reader account', () => {
     const columns = (await ctx.db.query<{ column_name: string }>(`SELECT column_name FROM information_schema.columns WHERE table_name = 'reader_downloads'`)).rows.map((c) => c.column_name).sort();
     expect(columns).toEqual(['database', 'downloaded_at', 'filters', 'format', 'id', 'user_id']);   // no IP address, no user agent
 
-    // Signing out closes the door again; deleting the account removes its download records.
+    // Signed out, the file is still served, now as an anonymous download (not recorded); deleting the account removes
+    // its download records.
     const again = await signIn(ctx, 'reader@example.org');
     await ctx.callAnon('POST', '/v1/account/logout', undefined, r.auth);
-    expect((await ctx.callAnon('GET', '/v1/intel/export.csv', undefined, r.auth)).status).toBe(401);
+    expect((await ctx.callAnon('GET', '/v1/intel/export.csv', undefined, r.auth)).status).toBe(200);
+    expect((await ctx.db.query('SELECT 1 FROM reader_downloads')).rows).toHaveLength(4);
     expect((await ctx.callAnon('DELETE', '/v1/account/me', undefined, again.auth)).status).toBe(200);
     expect((await ctx.db.query('SELECT 1 FROM reader_downloads')).rows).toHaveLength(0);
   });
@@ -114,7 +132,7 @@ describe('bulk downloads need a reader account', () => {
     expect(JSON.stringify((await ctx.db.query('SELECT * FROM reader_downloads')).rows)).not.toContain(ticket.split('.')[2]);
   });
 
-  it('refuses a ticket that is expired, altered, for another file or filter, or of an account that is gone', async () => {
+  it('counts no download for a ticket that is expired, altered, for another file or filter, or of an account that is gone', async () => {
     const ctx = await setup();
     const a = await signIn(ctx, 'a@example.org');
     const b = await signIn(ctx, 'b@example.org');
@@ -124,7 +142,9 @@ describe('bulk downloads need a reader account', () => {
     const [id, exp, sig] = ticket.split('.') as [string, string, string];
     expect((await ctx.callAnon('GET', good)).status).toBe(200);
 
-    const refused = async (url: string, why: string) => { const res = await ctx.callAnon('GET', url); expect(res.status, why).toBe(401); expect(await res.json()).toEqual({ error: 'sign_in_required' }); };
+    // A ticket that does not hold is ignored: the file is served as an anonymous download and nothing is recorded.
+    const count = async () => (await ctx.db.query<{ n: number }>('SELECT count(*)::int AS n FROM reader_downloads')).rows[0]!.n;
+    const refused = async (url: string, why: string) => { const before = await count(); const res = await ctx.callAnon('GET', url); expect(res.status, why).toBe(200); expect(await count(), why).toBe(before); };
     await refused(`/v1/intel/export.csv?country=FR&ticket=${ticket}`, 'another filter');
     await refused(`/v1/intel/export.csv?ticket=${ticket}`, 'no filter');
     await refused(`/v1/intel/export.csv?country=DE&kind=legal&ticket=${ticket}`, 'an added filter');
@@ -147,6 +167,19 @@ describe('bulk downloads need a reader account', () => {
     expect((await ctx.callAnon('GET', bTicket)).status).toBe(200);
     await ctx.callAnon('DELETE', '/v1/account/me', undefined, b.auth);
     await refused(bTicket, 'deleted account');
+  });
+
+  it('limits anonymous downloads per address', async () => {
+    const ctx = await setup({ TRUST_PROXY: '1' });
+    let ok = 0, limited = 0;
+    for (let i = 0; i < ANON_DOWNLOADS_PER_MINUTE + 4; i++) {
+      const s = (await ctx.callAnon('GET', '/v1/intel/export.json?country=XK', undefined, { 'x-forwarded-for': '203.0.113.7' })).status;
+      if (s === 200) ok++; else if (s === 429) limited++;
+    }
+    expect(ok).toBe(ANON_DOWNLOADS_PER_MINUTE);
+    expect(limited).toBe(4);
+    expect((await ctx.callAnon('GET', '/v1/intel/export.json', undefined, { 'x-forwarded-for': '203.0.113.8' })).status).toBe(200);   // another address is not affected
+    expect((await ctx.db.query('SELECT 1 FROM reader_downloads')).rows).toHaveLength(0);
   });
 
   it('limits downloads per reader, wherever the requests come from', async () => {
@@ -190,8 +223,10 @@ describe('bulk downloads need a reader account', () => {
     expect(view.downloads).toEqual({ days: 30, total: 4, readers: 2, rows: [
       { database: 'incidents', format: 'csv', n: 1, readers: 1 }, { database: 'intel', format: 'csv', n: 2, readers: 1 }, { database: 'intel', format: 'json', n: 1, readers: 1 }] });
     expect(JSON.stringify(view.downloads)).not.toMatch(/example\.org|[0-9a-f]{8}-[0-9a-f]{4}-/);
-    // A reader session never opens the admin panel, and the staff cookie is not a reader session for downloads.
+    // A reader session never opens the admin panel, and the staff cookie is not a reader session for downloads (the
+    // file is served as an anonymous download and not counted).
     expect((await ctx.app.request('/admin/api/automation/databases', { headers: { ...W, ...a.auth } })).status).toBe(401);
-    expect((await ctx.app.request('/v1/intel/export.csv', { headers: { cookie } })).status).toBe(401);
+    expect((await ctx.app.request('/v1/intel/export.csv', { headers: { cookie } })).status).toBe(200);
+    expect((await ctx.db.query<{ n: number }>('SELECT count(*)::int AS n FROM reader_downloads')).rows[0]!.n).toBe(5);
   });
 });

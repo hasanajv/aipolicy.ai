@@ -1,0 +1,736 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "impact-assessments",
+  "kind": "database",
+  "name": "AI Impact Assessment Registry",
+  "title": "How the AI Impact Assessment Registry is made, and how every figure is calculated",
+  "lede": "What one record is, which assessments are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
+  "page": "/impact-assessments/",
+  "codebook": {
+    "page": "docs/codebooks/impact-assessments.md",
+    "data": "docs/codebooks/json/impact-assessments.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/impact-assessments.json › methodology (APPROVED, 18 Nov 2026)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The registry records impact assessments of AI and algorithmic systems: algorithmic, fundamental-rights, data protection, equality and human-rights assessments, and public-sector AI risk assessments.",
+        "One record is one assessment, as its sources describe it.",
+        "It is not proof. An assessment shows what an organisation examined. It does not show that a system is lawful, safe or fair, and the registry never says so.",
+        "It is not a complete list. Most assessments are not published, and many registers only say that one exists."
+      ],
+      "details": [
+        {
+          "h": "Existing approved or draft text this block builds on",
+          "text": "site/src/content/impact-assessments.json › methodology (APPROVED, 18 Nov 2026). The sections \"What it is\" and \"What it is not\" there stay as they are; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Impact assessments of AI and algorithmic systems, with their framework, completion, availability and contents, each with its source. A living database, updated monthly. A living database: it is updated every month, and new assessments are added only after they have been checked against their sources. It is not a complete list.",
+          "source": "ds_datasets (GET /v1/datasets/impact-assessments)"
+        },
+        {
+          "h": "Database or observatory?",
+          "text": "This is a database: part of \"the record of how AI is governed\". A legal or official governance instrument is stored in a database once; an observatory may only link to it.",
+          "source": "docs/architecture/DECISIONS.md, 1 Dec 2026 (the dividing rule)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "The code holds no keyword rule for this registry: candidates are the assessments that the registered registers and portals state. Inclusion is decided at review.",
+        "A planned or required assessment is not a completed one. A record shows \"completed\" only where a cited source states it.",
+        "A risk or impact level is shown only as the document states it. It is never computed from questionnaire answers. Levels from different frameworks are not comparable."
+      ],
+      "details": [
+        {
+          "h": "Methodology rules served with the dataset (verbatim from the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "not_proof",
+                "An impact assessment documents what an organisation examined. Its existence does not show that a system is lawful, safe, fair or compliant, and the registry never says so. Where a document reaches a conclusion, it is quoted with its source."
+              ],
+              [
+                "level_not_inferred",
+                "A risk or impact level is shown only as the document states it, with the document as its source. It is never computed from questionnaire answers or inferred from other facts."
+              ],
+              [
+                "planned_not_completed",
+                "A planned or required assessment is not a completed one. An assessment is shown as completed only where a source cited on the record states it; an assessment date, a level and a conclusion are shown only for completed assessments."
+              ],
+              [
+                "contents",
+                "Risks assessed, affected groups, consultation, mitigation, human oversight and monitoring are quoted as the document states them, with their source, or marked \"not stated in the document\". They are never inferred. \"Not stated\" describes the document, not what the organisation did."
+              ],
+              [
+                "links",
+                "Links to systems in the Algorithm Register are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them."
+              ],
+              [
+                "selection",
+                "Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+              ],
+              [
+                "review_basis (DRAFT entry beside the approved rule)",
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts (methodology.rules)"
+        },
+        {
+          "h": "Keyword rule for collected items (verbatim)",
+          "text": "The definition holds no keyword list for this dataset.",
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts (keywords); obs_dataset_sources.keywords"
+        },
+        {
+          "h": "Unit of observation",
+          "text": "One row = one assessment. The id is permanent: it is derived from the record's origin key and never changes. Pattern: ^IA-[0-9A-F]{8,12}$.",
+          "source": "docs/codebooks/impact-assessments.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Records come from free public sources.",
+        "One kind is algorithm registers that state assessments.",
+        "Another is Canada's Open Government Portal, where federal institutions publish their Algorithmic Impact Assessments.",
+        "The collection runs once a month by default."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "Collector jobs of type impact_assessment_collect_source, worked by the monthly-run step \"impact-assessments-collect\"."
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "A monthly run can be started",
+                "yes"
+              ],
+              [
+                "Run items wait for the owner's approval (gated)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Source types of a record",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Counts as official"
+            ],
+            "rows": [
+              [
+                "assessment_document",
+                "Assessment document (or its published results)",
+                "yes"
+              ],
+              [
+                "assessment_summary",
+                "Published summary of the assessment",
+                "yes"
+              ],
+              [
+                "official_register",
+                "Official register or open-data record (algorithm register, open-government portal)",
+                "yes"
+              ],
+              [
+                "authority_publication",
+                "Publication of the organisation",
+                "yes"
+              ],
+              [
+                "regulator_publication",
+                "Publication of a regulator or data-protection authority",
+                "yes"
+              ],
+              [
+                "peer_review",
+                "Peer review or independent review",
+                "yes"
+              ],
+              [
+                "audit_report",
+                "Audit report",
+                "yes"
+              ],
+              [
+                "legal_text",
+                "Law, regulation or directive",
+                "yes"
+              ],
+              [
+                "press",
+                "Press",
+                ""
+              ],
+              [
+                "research",
+                "Research",
+                ""
+              ],
+              [
+                "other",
+                "Other",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Every field has a fixed name, a plain label and, where it is a classification, a closed list of values. The full list with every definition is in the codebook.",
+        "Completion status and document availability are set to \"not stated\" when no source states them.",
+        "For risks assessed, affected groups, consultation, mitigation, human oversight and monitoring, the record either quotes the document or says the documents consulted do not address it. \"Not stated\" describes the document, not what the organisation did."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "docs/codebooks/impact-assessments.md (version 1.0.0); machine-readable: docs/codebooks/json/impact-assessments.json. Shared conventions: docs/codebooks/COMMON.md."
+        },
+        {
+          "h": "Classifications, dates and amounts (of 54 public fields; every field and every value of every list is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                "yes",
+                "The organisation, the kind of assessment and the system, e.g. \"Sample agency — algorithmic impact assessment of a triage tool\"."
+              ],
+              [
+                "summary",
+                "Summary",
+                "longtext",
+                "yes",
+                "In our own words: who assessed which system, under which framework, and what the document covers. Never \"the system is safe/lawful/compliant\"."
+              ],
+              [
+                "country",
+                "Country",
+                "country",
+                "yes",
+                "(schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "date_key",
+                "Main date",
+                "date",
+                "",
+                "Set from the assessment date, else the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))"
+              ],
+              [
+                "assessment_type",
+                "Kind of assessment",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "type_basis",
+                "Kind: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "legal_framework",
+                "Legal framework",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "completion_status",
+                "Completion",
+                "enum",
+                "yes",
+                "Only as a source states it. A planned or required assessment is not a completed one."
+              ],
+              [
+                "completion_basis",
+                "Completion: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "assessed_on",
+                "Assessment date",
+                "date",
+                "",
+                "Only for a completed assessment, as the document states it. (schema note: YYYY, YYYY-MM or YYYY-MM-DD: the date of the completed assessment as the document states it)"
+              ],
+              [
+                "published_on",
+                "Publication date",
+                "date",
+                "",
+                "(schema note: the date the document (or the dataset holding it) was published)"
+              ],
+              [
+                "document_availability",
+                "Public availability",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "risk_level_basis",
+                "Level: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "risks_status",
+                "Risks assessed",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "affected_groups_status",
+                "Affected groups",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "consultation_status",
+                "Consultation",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "mitigation_status",
+                "Mitigation measures",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "oversight_status",
+                "Human oversight",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "monitoring_status",
+                "Monitoring",
+                "enum",
+                "yes",
+                "Stated in the document (quote it) or not stated in the documents consulted. Never inferred."
+              ],
+              [
+                "sector",
+                "Sector",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "status_as_of",
+                "Status as of",
+                "date",
+                "yes",
+                "The date on which a source last confirmed the completion status and availability."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/impact-assessments.json (schema)"
+        },
+        {
+          "h": "Event types of a record's timeline",
+          "table": {
+            "head": [
+              "Code",
+              "Label"
+            ],
+            "rows": [
+              [
+                "required",
+                "Assessment required"
+              ],
+              [
+                "started",
+                "Assessment started"
+              ],
+              [
+                "completed",
+                "Assessment completed"
+              ],
+              [
+                "reviewed",
+                "Independent review"
+              ],
+              [
+                "published",
+                "Document published"
+              ],
+              [
+                "updated",
+                "Assessment updated"
+              ],
+              [
+                "withdrawn",
+                "Document withdrawn"
+              ],
+              [
+                "other",
+                "Other step"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Values set by rule (verbatim code)",
+          "code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  if (r.assessed_on || r.published_on) out.date_key = r.assessed_on ?? r.published_on;\n  if (!r.completion_status) out.completion_status = 'not_stated';\n  if (!r.document_availability) out.document_availability = 'not_stated';\n  return out;\n}",
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts (normalise)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record lists its sources. At least one must be of an official type for this database.",
+        "The main date is the assessment date. Where there is none, it is the publication date.",
+        "192 published records had no quoted source in the record-contract report of 1 Dec 2026. Those records cite their sources but hold no word-for-word quotation."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The main-date rule (verbatim code)",
+          "code": "if (r.assessed_on || r.published_on) out.date_key = r.assessed_on ?? r.published_on;",
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts"
+        },
+        {
+          "h": "Open findings of the record-contract report",
+          "text": "No separate precision or basis column exists for this dataset's dates. 192 published records had no quoted source in the record-contract report of 1 Dec 2026.",
+          "source": "docs/codebooks/impact-assessments.md §9; docs/architecture/RECORD-CONTRACT-STATUS.md (1 Dec 2026, warn mode)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 192 records were published and 81 were held back for a person.",
+        "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
+        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this database",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text (passing / failing)"
+            ],
+            "rows": [
+              [
+                "not_certification",
+                "blocking",
+                "The title and summary do not present the assessment as proof that the system is lawful, safe or fair / An assessment is not proof: the title or summary says the system is lawful, compliant, safe or fair"
+              ],
+              [
+                "planned_not_completed",
+                "blocking",
+                "No results recorded for an assessment that is not stated as completed / A planned or required assessment is not a completed one: an assessment date, a level or a conclusion is recorded without a source stating completion"
+              ],
+              [
+                "status_source",
+                "blocking",
+                "The status has its source / No assessment document, summary, register entry or official publication is marked as establishing the status"
+              ],
+              [
+                "completion_source",
+                "blocking",
+                "Completion not stated (shown as such) / The completion status has its source / The completion status needs a source, cited on the record, that states it"
+              ],
+              [
+                "risk_level",
+                "blocking",
+                "No level recorded (none is ever inferred) / The level was copied from the Algorithm Register’s extraction: check it in the document / The level is as stated in the document, with its source / The level needs the document as a source cited on the record"
+              ],
+              [
+                "conclusion_source",
+                "blocking",
+                "No conclusion quoted / The conclusion is quoted with its source / A quoted conclusion needs its source, cited on the record"
+              ],
+              [
+                "document_source",
+                "blocking",
+                "No document address recorded / The document is among the sources / The document address must be one of the record’s sources"
+              ],
+              [
+                "reviewer_rule",
+                "blocking",
+                "No independent reviewer recorded / The independent reviewer has its source / An independent reviewer needs a source, cited on the record, that names them"
+              ],
+              [
+                "type_rule",
+                "warning",
+                "The kind of assessment was assigned by a keyword rule"
+              ],
+              [
+                "planned_wording",
+                "warning",
+                "The record says \"completed\" but the title or summary speaks of a planned or ongoing assessment"
+              ],
+              [
+                "done_wording",
+                "warning",
+                "The summary says the assessment was carried out, but the completion status does not say so"
+              ],
+              [
+                "notes",
+                "note",
+                "Shown publicly with the notes: \"An assessment documents what an organisation examined; it does not show that the system is lawful, safe or fair.\"…"
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/impact-assessments/definition.ts"
+        },
+        {
+          "h": "Rules the database itself enforces",
+          "list": [
+            "ia_assessments_affected_groups_status_check: CHECK ((affected_groups_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_assessment_type_check: CHECK ((assessment_type = ANY (ARRAY['algorithmic_impact'::text, 'fundamental_rights'::text, 'dpia'::text, 'privacy_impact'::text, 'equality'::text, 'human_rights'::text, 'ethics'::text, 'risk_assessment'::text, 'conformity'::text, 'independent_audit'::text, 'accountability_report'::text, 'other'::text, 'not_stated'::text])))",
+            "ia_assessments_completion_basis_check: CHECK ((completion_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))",
+            "ia_assessments_completion_status_check: CHECK ((completion_status = ANY (ARRAY['planned'::text, 'required'::text, 'in_progress'::text, 'completed'::text, 'not_stated'::text])))",
+            "ia_assessments_consultation_status_check: CHECK ((consultation_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_document_availability_check: CHECK ((document_availability = ANY (ARRAY['published'::text, 'summary_published'::text, 'referenced_not_published'::text, 'on_request'::text, 'not_published'::text, 'not_stated'::text])))",
+            "ia_assessments_legal_framework_check: CHECK ((legal_framework = ANY (ARRAY['eu_ai_act_art27'::text, 'eu_ai_act_conformity'::text, 'gdpr_art35'::text, 'uk_gdpr_art35'::text, 'ca_directive_adm'::text, 'us_omb_ai_memo'::text, 'us_e_government_act_208'::text, 'uk_equality_duty'::text, 'national_guidance'::text, 'other'::text, 'none_stated'::text])))",
+            "ia_assessments_mitigation_status_check: CHECK ((mitigation_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_monitoring_status_check: CHECK ((monitoring_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_oversight_status_check: CHECK ((oversight_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_risk_level_basis_check: CHECK ((risk_level_basis = ANY (ARRAY['checked_in_document'::text, 'register_extract'::text])))",
+            "ia_assessments_risks_status_check: CHECK ((risks_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "ia_assessments_sector_check: CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'other'::text, 'not_stated'::text])))",
+            "ia_assessments_type_basis_check: CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))",
+            "ia_conclusion_quoted_with_source: CHECK (((conclusion_stated IS NULL) = (conclusion_source IS NULL)))",
+            "ia_contents_never_inferred: CHECK (((((risks_status IS DISTINCT FROM 'stated'::text) AND (risks_text IS NULL)) OR ((risks_status = 'stated'::text) AND (risks_text IS NOT NULL) AND (risks_source IS NOT NULL))) AND (((affected_groups_status IS DISTINCT FROM 'stated'::text) AND (affected_groups_text IS NULL)) OR ((affected_groups_status = 'stated'::text) AND (affected_groups_text IS NOT NULL) AND (affected_groups_source IS NOT NULL))) AND (((consultation_status IS DISTINCT FROM 'stated'::text) AND (consultation_text IS NULL)) OR ((consultation_status = 'stated'::text) AND (consultation_text IS NOT NULL) AND (consultation_source IS NOT NULL))) AND (((mitigation_status IS DISTINCT FROM 'stated'::text) AND (mitigation_text IS NULL)) OR ((mitigation_status = 'stated'::text) AND (mitigation_text IS NOT NULL) AND (mitigation_source IS NOT NULL))) AND (((oversight_status IS DISTINCT FROM 'stated'::text) AND (oversight_text IS NULL)) OR ((oversight_status = 'stated'::text) AND (oversight_text IS NOT NULL) AND (oversight_source IS NOT NULL))) AND (((monitoring_status IS DISTINCT FROM 'stated'::text) AND (monitoring_text IS NULL)) OR ((monitoring_status = 'stated'::text) AND (monitoring_text IS NOT NULL) AND (monitoring_source IS NOT NULL)))))",
+            "ia_document_with_address: CHECK (((document_availability = ANY (ARRAY['published'::text, 'summary_published'::text])) = (document_url IS NOT NULL)))",
+            "ia_planned_is_not_completed: CHECK (((completion_status = 'completed'::text) OR ((assessed_on IS NULL) AND (risk_level_stated IS NULL) AND (conclusion_stated IS NULL))))",
+            "ia_reviewer_has_its_source: CHECK ((((reviewer_name IS NULL) AND (reviewer_entity_id IS NULL)) OR (reviewer_source_url IS NOT NULL)))",
+            "ia_risk_level_never_inferred: CHECK ((((risk_level_stated IS NULL) AND (risk_level_scheme IS NULL) AND (risk_level_source IS NULL) AND (risk_level_basis IS NULL)) OR ((risk_level_stated IS NOT NULL) AND (risk_level_source IS NOT NULL) AND (risk_level_basis IS NOT NULL))))",
+            "ia_status_has_its_source: CHECK (((completion_status = 'not_stated'::text) OR (completion_source_url IS NOT NULL)))"
+          ],
+          "source": "docs/codebooks/json/impact-assessments.json (database_rules)"
+        },
+        {
+          "h": "The initial collection",
+          "text": "Owner decision of 24 Nov 2026, \"Publish the initial collections after checking\". Recorded as the decision, never as a person's review: approval basis owner_decision, approver \"Owner decision of 24 Nov 2026\", no staff account; human review \"bulk-published, not individually reviewed\".",
+          "source": "docs/architecture/DECISIONS.md, 24 Nov 2026; migration 257"
+        },
+        {
+          "h": "Minimum precision of a verification campaign",
+          "text": "0.95",
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure on the page is read live from the public API. The charts below are the ones the page draws."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Where the assessments come from (map)",
+                "Published assessments per main jurisdiction of the organisation responsible. The six jurisdictions with most assessments are also shown as bars."
+              ],
+              [
+                "Is the document itself published?",
+                "Each published assessment counted once by its document-availability value, as the sources state it."
+              ],
+              [
+                "Kind of assessment and completion",
+                "Each published assessment counted once, under its kind and under whether the sources state it as completed."
+              ],
+              [
+                "Assessments over time",
+                "Counted in the year of the public main date (assessment date, else publication date), split by kind of assessment. Drawn only when at least 5 assessments have a date."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/*Explorer.jsx (charts); site/src/content/dbviz.json; GET /v1/impact-assessments/stats"
+        },
+        {
+          "h": "Filter counts beside the list",
+          "text": "Each filter value shows how many published records it would give. A filter is counted without its own choice applied, so the other values stay visible. Country counts are ordered by count, then code. Year counts are shown only when the main date is public.",
+          "source": "api/src/modules/observatory/public.ts (listPublic, facets)"
+        },
+        {
+          "h": "Date span",
+          "text": "Earliest and latest public main date, plus the number of published records without one.",
+          "source": "api/src/modules/observatory/public.ts (datePublic)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is updated once a month by default.",
+        "A published record is marked as possibly outdated when its last check is older than 365 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days (so a monthly target is stale 41 days after its last run)"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly"
+              ],
+              [
+                "Record \"outdated\" after",
+                "365 days without a check"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/impact-assessments.md §7"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a complete list of AI impact assessments. Most assessments are not published; many registers only say that one exists.",
+        "A country or organisation with more records is not necessarily one that assesses more: it may publish more of its assessments, or publish them in the places we read.",
+        "The registry describes documents. It does not evaluate their quality, and it does not verify that the measures they describe were taken.",
+        "A jurisdiction without records has nothing collected yet. Absence of records is not absence of activity."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The initial collection was not reviewed record by record by a person (see section 6).",
+            "Date precision and date basis are not stored as separate fields.",
+            "Quotations cannot yet be re-proved against a stored copy of the source text.",
+            "192 published records had no quoted source in the record-contract report of 1 Dec 2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, Excel and JSON, and a package for R. Each row carries two licence columns: aipolicy's own work, and the licence of the source content."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). AI Impact Assessment Registry, {edition}. A Swiss-based research project. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "Licence",
+          "text": "aipolicy's own work in this registry (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Assessment documents remain their publishers' and keep their own terms; see Sources.",
+          "source": "ds_datasets"
+        },
+        {
+          "h": "API",
+          "text": "/v1/impact-assessments/records, /v1/impact-assessments/stats, /v1/impact-assessments/export.csv | .json | .xlsx; data dictionary at /v1/impact-assessments/dictionary.json.",
+          "source": "docs/API.md"
+        }
+      ]
+    }
+  ]
+}

@@ -81,10 +81,10 @@ export async function setup(overrides: Record<string, string> = {}, extra: Parti
       headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...headers },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
-  // Bulk data downloads need a reader account (src/account/downloads.ts). So that the many tests about the CONTENT of
-  // an export need not sign in first, call() sends a reader session with requests to those paths, and to those only
-  // (the reader is created on first use, through the real sign-in flow). callAnon() never adds anything: the tests of
-  // the gate itself use it.
+  // Bulk data downloads are open without an account (src/account/downloads.ts, owner 1 Dec 2026), limited per address
+  // for anonymous requests. So that the many tests about the CONTENT of an export draw on the more generous per-reader
+  // limit, call() sends a reader session with requests to those paths, and to those only (the reader is created on
+  // first use, through the real sign-in flow). callAnon() never adds anything: the tests of open downloads use it.
   let session: Promise<string> | null = null;
   const readerSession = () => (session ??= (async () => {
     const before = sent.length;

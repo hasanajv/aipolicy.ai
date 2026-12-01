@@ -1,9 +1,21 @@
 ---
 // AI Law Provision Matrix: major AI laws coded provision by provision (owner decision of 1 Dec 2026). Data: GET
-// /v1/law-provisions (approved cells only). Wording DRAFT: content/law-provisions.json. Unlisted and noindex for now.
+// /v1/law-provisions/* (approved answers only), read in the browser. Design pass of 1 Dec 2026: the matrix as marks,
+// Compare drawn on the matrix, the cell detail, "Compare definitions". Wording DRAFT: content/law-provisions.json.
 import Shell from '../../components/provisions/ProvisionsShell.astro';
 import Matrix from '../../components/provisions/ProvisionMatrix.jsx';
+import { PlainWords } from '../../components/ds/index.js';
+import { API_BASE, apiEnabled } from '../../lib/api.js';
+import T from '../../content/law-provisions.json';
+import M from '../../content/law-provisions-method.json';
+// the labels of the two kinds of law are written once, in the methodology content
+const labels = { kindAi: M.lawLabels.kindAi, kindGeneral: M.lawLabels.kindGeneral, generalLine: M.lawLabels.generalLine };
 ---
 <Shell>
-  <Matrix client:load />
+  <div class="ds-wrap ds-wrap--r mx-plain"><PlainWords page="ai-law-provisions" /></div>
+  <Matrix client:load labels={labels} />
+  <noscript>
+    <div class="ds-wrap ds-wrap--r"><p class="mx-noscript">{T.design.noscript}
+      {apiEnabled && <a href={`${API_BASE}/v1/law-provisions/matrix.csv`}>{T.download.csv}</a>} · <a href={M.page.path}>{T.design.notes.methodLink}</a></p></div>
+  </noscript>
 </Shell>

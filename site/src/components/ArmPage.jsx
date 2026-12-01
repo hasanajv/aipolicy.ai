@@ -23,7 +23,8 @@ export default class ArmPage extends Component {
       openDetail: () => this.setState({ activeStepIdx: i }),
     }));
     const activeStep = this.state.activeStepIdx !== null ? stepList[this.state.activeStepIdx] : null;
-    const workstreams = (p.workstreams || []).map((ws, i) => ({
+    // Everything visible is Live (owner, 1 Dec 2026): a workstream is shown only when it is Live (or carries no tag).
+    const workstreams = (p.workstreams || []).filter((ws) => !ws.tag || ws.tag === 'Live').map((ws, i) => ({
       ...ws,
       // Each workstream states its tag explicitly in content (the reference defaulted the first to "Live").
       tag: ws.tag,
@@ -236,7 +237,7 @@ export default class ArmPage extends Component {
   </div>
 </Fragment>)}
 
-<section style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
+{(v.workstreams ?? []).length > 0 && <section style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Workstreams</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">Organised by purpose.</h2>{" "}
   <p style="font-size:15.5px; color:#4A4F5C; margin:0 0 36px; max-width:640px;">Outputs, reports and engagements are published here as they're released.</p>{" "}
@@ -252,7 +253,7 @@ export default class ArmPage extends Component {
       </div>{" "}
     </Fragment>))}{" "}
   </div>
-</section>
+</section>}
 
 {!p0.bodyOnly && (
 <section style="max-width:1440px; margin:0 auto; padding:56px 32px;">{" "}

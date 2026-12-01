@@ -1,0 +1,149 @@
+{
+  "_status": "DRAFT — not approved. Wording of the annotated record sheet (design pass part 2, 1 Dec 2026): the numbered notes around a record, the version timeline and the cite block. Listed for approval in docs/WORDING-PACK-DESIGN-PASS.md, part 2. Rule (DECISIONS.md, 1 Dec 2026, truthful verification wording): a note states only what the API records for this one record; a check that is not recorded is never shown as passed.",
+  "view": {
+    "label": "How to read this record",
+    "annotated": "Annotated",
+    "plain": "Plain page"
+  },
+  "howto": {
+    "key": "How to read this record",
+    "text": "The sheet is the record. Each numbered note says what is recorded about it and where that sits on the sheet.",
+    "notes": "{n} notes",
+    "method": "How we verify"
+  },
+  "notes": {
+    "source": {
+      "title": "Source",
+      "official": "The first source listed on the record. It is an official source: the body that made the decision or keeps the register published it.",
+      "other": "The first source listed on the record. Open it to read it at its publisher.",
+      "count": "{n} sources are listed on this record.",
+      "linkOk": "link opened on {date}",
+      "official_tag": "official source"
+    },
+    "quote": {
+      "title": "Exact quote",
+      "text": "These words are recorded as a quotation from the source, in the source's own language.",
+      "supports": "What it supports"
+    },
+    "date": {
+      "title": "Date and what it is",
+      "text": "A date is kept as precisely as the source gives it: a year, a month or a day.",
+      "basis": "basis"
+    },
+    "class": {
+      "title": "Evidence class",
+      "text": "A class describes the evidence behind a record, not its importance.",
+      "none": "Not classified. A record no rule can classify is shown as not classified, never given a class by guess."
+    },
+    "checks": {
+      "title": "Checks recorded",
+      "text": "Only what is recorded for this record is listed.",
+      "sources": "{n} source listed",
+      "sourcesMany": "{n} sources listed",
+      "official": "An official source is listed",
+      "quote": "A quotation from the source is recorded",
+      "link": "The source link opened on {date}",
+      "supported": "A source check found that the source supports the record",
+      "partly": "A source check found that the source supports part of the record",
+      "checkedOn": "Last source check recorded: {date}",
+      "statedBySource": "Classifications are taken as the source states them",
+      "notDone": "Not recorded",
+      "noClaimCheck": "A claim-by-claim check against the source",
+      "noPerson": "A review of this record on its own by a person",
+      "noQuote": "A quotation from the source"
+    },
+    "approval": {
+      "title": "Approval basis",
+      "published": "published {date}",
+      "person": {
+        "head": "Approved by a person",
+        "text": "A person reviewed this record and approved it before it was published."
+      },
+      "owner_decision": {
+        "head": "Published by owner decision of 24 Nov 2026",
+        "text": "This record was published with a whole batch by a recorded decision of the owner, after a source check. It was not reviewed one by one by a person."
+      },
+      "first_release_ai_checked": {
+        "head": "First release, AI-checked",
+        "text": "Approved for the first release because an independent AI check confirmed it against its official source. Later changes are approved by a person."
+      },
+      "migration_carry_over": {
+        "head": "Carried over with its earlier decision",
+        "text": "Moved from an earlier store together with the approval decision recorded there."
+      },
+      "bulk": {
+        "head": "Published in bulk",
+        "text": "This record was published with a whole batch. It was not reviewed one by one by a person."
+      },
+      "not_reviewed": {
+        "head": "Taken from the source as declared",
+        "text": "This entry is shown as its source declares it. Entries are not checked one by one."
+      },
+      "unknown": {
+        "head": "Not recorded",
+        "text": "The basis of approval is not recorded for this record."
+      },
+      "monthly": "Every monthly update after the first release is approved by a person."
+    }
+  },
+  "sheet": {
+    "record": "Record",
+    "published": "Published",
+    "lastChecked": "Last checked",
+    "version": "Version {n}",
+    "changed": "Changed {date}",
+    "class": "Evidence class"
+  },
+  "timeline": {
+    "key": "Version history",
+    "title": "Every change, kept and dated",
+    "stored": "{n} stored versions.",
+    "storedOne": "1 stored version.",
+    "publicOnly": "The changes with a public note are shown.",
+    "label": "Changes to this record",
+    "first": "First recorded",
+    "last": "Last change",
+    "current": "current",
+    "change": {
+      "added": "Added",
+      "updated": "Updated",
+      "corrected": "Corrected",
+      "withdrawn": "Withdrawn",
+      "new": "Added",
+      "changed": "Updated",
+      "confirmed": "Confirmed"
+    },
+    "noNote": "No public note.",
+    "next": "Next monthly update",
+    "nextText": "The database is updated every month. If nothing changed, nothing is added here.",
+    "correction": "Something wrong or out of date?",
+    "correctionLink": "Ask for a correction",
+    "correctionAfter": "Corrections are dated and listed on the record."
+  },
+  "use": {
+    "key": "Cite this record",
+    "title": "Use it",
+    "copy": "Copy the citation",
+    "copied": "Citation copied",
+    "bibtex": "BibTeX",
+    "json": "JSON",
+    "print": "Print or save as PDF",
+    "note": "No account is needed. aipolicy's own work is under CC BY 4.0; quoted source text keeps its own terms.",
+    "versionSuffix": "version {n}"
+  },
+  "observation": {
+    "summary": "What is recorded about this value",
+    "source": "Source",
+    "sourceText": "The source this value rests on.",
+    "quote": "Exact quote",
+    "date": "Date and what it is",
+    "asOf": "as of {date}: the day this value was recorded as current",
+    "searched": "searched on {date}",
+    "basis": "How the value was reached",
+    "derived": "Derived by a written rule from published records of other aipolicy databases.",
+    "coded": "Coded by a person from the source.",
+    "rule": "rule",
+    "confirmed": "confirmed on {date}",
+    "records": "{n} published records behind it"
+  }
+}

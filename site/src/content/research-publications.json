@@ -3,9 +3,12 @@
   "common": {
     "titleSuffix": "Research Publications — aipolicy",
     "name": "Research Publications",
-    "crumb": { "label": "Observatories", "href": "/observatories/" },
-    "inDevelopment": "In build · Updated monthly",
-    "devNote": "In build: publications are added monthly, each checked by a person before it is published. It is not a complete bibliography.",
+    "crumb": {
+      "label": "Observatories",
+      "href": "/observatories/"
+    },
+    "inDevelopment": "Updated monthly",
+    "devNote": "Publications are added monthly, each checked by a person before it is published. It is not a complete bibliography.",
     "methodologyLink": "How the database is built",
     "offline": "The database could not be loaded. Please try again later.",
     "empty": "No publication matches yet. Publications appear here once a person has checked them; the AI Research observatory shows what is collected.",
@@ -20,13 +23,32 @@
     "description": "A database of AI-policy research publications found by written rules in free indexes and checked by a person, with authors, institutions, venue, date and topics as published.",
     "searchLabel": "Search the publications",
     "searchPlaceholder": "Title, author, institution or venue",
-    "filters": { "type": "Type of publication", "openAccess": "Open access", "topicsBasis": "Topics assigned by", "country": "Country of the first affiliation", "topics": "Topic", "institution": "Institution", "from": "From", "to": "To" },
-    "columns": { "publication": "Publication", "type": "Type", "published": "Published", "openAccess": "Open access", "country": "Country" },
+    "filters": {
+      "type": "Type of publication",
+      "openAccess": "Open access",
+      "topicsBasis": "Topics assigned by",
+      "country": "Country of the first affiliation",
+      "topics": "Topic",
+      "institution": "Institution",
+      "from": "From",
+      "to": "To"
+    },
+    "columns": {
+      "publication": "Publication",
+      "type": "Type",
+      "published": "Published",
+      "openAccess": "Open access",
+      "country": "Country"
+    },
     "count": "{n} published publications",
     "standingNote": "Inclusion follows a written relevance rule; it is not a judgement of a publication's quality or importance. A preprint is not peer-reviewed as such.",
     "useTitle": "Use the data",
-    "download": "Download (CSV, Excel, JSON) — free reader account",
-    "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "formats": {
+      "csv": "Download as CSV",
+      "xlsx": "Download as Excel",
+      "json": "Download as JSON"
+    },
     "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the licence of the source content, as its publisher states it.",
     "byType": "Publications by type",
     "byTypeSub": "As the source states the type. A preprint is not peer-reviewed as such.",
@@ -34,16 +56,32 @@
     "openAccessSub": "As the publication's index states it.",
     "method": "Counts of published publications with the current filters."
   },
-  "record": { "fields": { "type": "Type of publication", "published": "Published", "openAccess": "Open access", "country": "Country of the first affiliation" } },
+  "record": {
+    "fields": {
+      "type": "Type of publication",
+      "published": "Published",
+      "openAccess": "Open access",
+      "country": "Country of the first affiliation"
+    }
+  },
   "methodology": {
     "pageTitle": "How the Research Publications database is built — aipolicy",
     "title": "How the database is built",
     "lede": "Where the publications come from, which ones are included, and how each is checked.",
     "rulesNote": "The written rules, served by the API (GET /v1/research-publications/methodology):",
     "sections": [
-      { "h": "What it is", "p": "A database of research publications on AI policy: papers, reports, book chapters and preprints, with their bibliographic data as published. The AI Research and AI Safety observatories count these records by topic, institution and month; every count there opens this database with the same filter." },
-      { "h": "What it is not", "p": "Not a complete bibliography, not a citation index and not a ranking: inclusion says nothing about a publication's quality or importance." },
-      { "h": "Licence and citation", "p": "Licence: aipolicy's own work (the selection, topics and structure) under CC BY 4.0; titles, abstracts and other source content under their publishers' own terms, as each record states." }
+      {
+        "h": "What it is",
+        "p": "A database of research publications on AI policy: papers, reports, book chapters and preprints, with their bibliographic data as published. The AI Research and AI Safety observatories count these records by topic, institution and month; every count there opens this database with the same filter."
+      },
+      {
+        "h": "What it is not",
+        "p": "Not a complete bibliography, not a citation index and not a ranking: inclusion says nothing about a publication's quality or importance."
+      },
+      {
+        "h": "Licence and citation",
+        "p": "Licence: aipolicy's own work (the selection, topics and structure) under CC BY 4.0; titles, abstracts and other source content under their publishers' own terms, as each record states."
+      }
     ]
   }
 }

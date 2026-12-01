@@ -1,6 +1,6 @@
 {
   "_status": "Main menu, \"aipolicy\" menu and the footer's Initiative column: DRAFT (WP3.4, 30 Nov 2026; owner decision of 30 Nov 2026 on the five arms), listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval. The menu shows the five arms; the \"aipolicy\" menu holds About, Advisory and Contact (Advisory leaves the arms) and, from Phase 6, Pricing (shown only when content/arms/five-arms.json pricing.listed is true). Every other label is unchanged and approved. 1 Dec 2026 (owner decision): Analysis and Research merge into one arm \"Research & Analysis\" (/research/); the menu shows four arms. DRAFT, listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md. 1 Dec 2026 (owner request): \"News & Publications\" opens the news page /news/ again (was /publications/); the Publications page is reached from the switch in the arm's shared masthead (docs/WORDING-PACK-NEWS-PUBLICATIONS.md).",
-  "_usability_note": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md): \"In build\" marks on Observatories and News & Publications in the menu (the same status words as the Home tiles); Search and Report AI bias in the header and the phone menu (fix 2/4 of docs/USABILITY-REVIEW-2026-12-01.md). Not approved yet.",
+  "_usability_note": "Usability wave A (1 Dec 2026; docs/WORDING-PACK-USABILITY.md): Search and Report AI bias in the header and the phone menu. Everything visible is Live (owner, 1 Dec 2026): the \"In build\" marks were removed from the menu; Report AI bias, the Ask aipolicy button and the account icon are shown only when their feature is on (content/features.json). Footer blurb DRAFT (docs/WORDING-PACK-FRAMING.md, \"Applied where in-build wording was removed\").",
   "main": [
     {
       "id": "databases",
@@ -10,8 +10,7 @@
     {
       "id": "observatories",
       "label": "Observatories",
-      "href": "/observatories/",
-      "status": "In build"
+      "href": "/observatories/"
     },
     {
       "id": "research",
@@ -21,8 +20,7 @@
     {
       "id": "publications",
       "label": "News & Publications",
-      "href": "/news/",
-      "status": "In build"
+      "href": "/news/"
     },
     {
       "id": "services",
@@ -67,7 +65,7 @@
     "href": "/ask/"
   },
   "footer": {
-    "blurb": "aipolicy is a global platform for AI governance, alignment and research, based in Bern, Switzerland. Audits and a global incident registry are in development.",
+    "blurb": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source. Based in Bern, Switzerland.",
     "locations": "Bern, Switzerland · ",
     "email": "info@aipolicy.ai",
     "columns": [
@@ -126,6 +124,10 @@
           {
             "label": "In the news",
             "href": "/in-the-news/"
+          },
+          {
+            "label": "Glossary",
+            "href": "/glossary/"
           },
           {
             "label": "Press & media kit",
@@ -190,5 +192,11 @@
         "href": "/imprint/"
       }
     ]
+  },
+  "_design_pass": "Design pass, 1 Dec 2026 (DRAFT, docs/WORDING-PACK-DESIGN-PASS.md): the footer's Resources column gains \"Glossary\" (/glossary/).",
+  "start": {
+    "_note": "DRAFT (design pass, 1 Dec 2026; docs/WORDING-PACK-DESIGN-PASS.md): the header's red button while Ask aipolicy is hidden. Leads to the six audience doors on the home page.",
+    "label": "Start here",
+    "href": "/#start"
   }
 }

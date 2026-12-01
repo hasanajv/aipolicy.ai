@@ -4,6 +4,11 @@
 import { useEffect, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import DB from '../../content/arms/databases.json';
+import { on } from '../../lib/features.js';
+
+// Everything visible is Live (owner, 1 Dec 2026): a database of a feature that is off is not counted (the Bias Registry
+// until its intake operates); the AI Law Provision Matrix is counted from its own meta (it is not one of /v1/datasets).
+const HIDDEN = new Set(on('biasReporting') ? [] : ['bias-registry']);
 
 export const nf = new Intl.NumberFormat('en-GB');
 export const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
@@ -20,10 +25,11 @@ const primary = (ds) => {
 let shared = null;   // one request per page, shared by the hero diagram and the expanded one
 function load() {
   if (!shared) {
-    shared = Promise.all(['/v1/datasets', '/v1/observatories', '/v1/analysis/meta', '/v1/news/meta'].map(getJson)).then(([ds, obs, an, news]) => {
+    shared = Promise.all(['/v1/datasets', '/v1/observatories', '/v1/analysis/meta', on('aiWriting') ? '/v1/news/meta' : null, '/v1/law-provisions/meta'].map((p) => (p ? getJson(p) : null))).then(([ds, obs, an, news, matrix]) => {
       if (!ds && !obs && !an && !news) return { offline: true };
       const out = { at: new Date() };
-      if (ds?.items?.length) out.databases = { n: ds.items.length, entries: ds.items.reduce((a, d) => a + primary(d), 0) };
+      const dbs = (ds?.items ?? []).filter((d) => !HIDDEN.has(d.id));
+      if (dbs.length) out.databases = { n: dbs.length + (matrix ? 1 : 0), entries: dbs.reduce((a, d) => a + primary(d), 0) + (matrix?.cells ?? 0) };
       if (obs?.items?.length) out.observatories = { n: obs.items.length, trackers: obs.items.reduce((a, o) => a + (o.trackers?.length ?? 0), 0) };
       if (an?.features) {
         const on = ['compare', 'timeline', 'trends', 'signals'].filter((k) => an.features[k]?.on);

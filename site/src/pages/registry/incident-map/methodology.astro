@@ -3,7 +3,11 @@
 import IncidentShell from '../../../components/incident/IncidentShell.astro';
 import IncidentPages from '../../../components/incident/IncidentPages.jsx';
 import T from '../../../content/incident-map.json';
+import MethodologyBlock from '../../../components/ds/method/MethodologyBlock.astro';   // the detailed methodology (content/methodology/incident-map.json, DRAFT), under the existing text
+import DsRuntime from '../../../components/ds/DsRuntime.astro';
 ---
 <IncidentShell title={T.methodology.title} lede={T.methodology.lede} section="methodology">
   <IncidentPages client:load view="methodology" />
+  <MethodologyBlock block="incident-map" />
+  <DsRuntime />
 </IncidentShell>

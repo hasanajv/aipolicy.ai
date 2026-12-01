@@ -9,6 +9,7 @@
 // The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const PROCEDURAL_STATUS: VocabMap = {
   investigation: { label: 'Investigation', definition: 'An authority has opened an investigation or an inquiry, or announced that it is examining the matter. Nothing has been decided. An investigation is not a finding of wrongdoing.' },
@@ -159,6 +160,7 @@ export const ENFORCEMENT = defineObservatory({
       { id: 'position', text: 'While a matter is not final, the record gives the respondent’s position, or says that no public statement was found in the sources consulted.' },
       { id: 'sources', text: 'Every record cites at least one official source: the decision, the judgment, the filing or the authority’s own publication.' },
       { id: 'review', text: 'Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
       { id: 'separate', text: 'The tracker is related to, but separate from, the AI Incident Map: a record is about the legal action, and links to an Incident Map case where both rest on the same source.' },
     ],
     limitations: ['It is not a complete list. It contains the actions we could trace to official sources we opened and read.',

@@ -117,7 +117,8 @@ export async function listPublic(db: Db, d: ObservatoryDef, q: Query) {
 /**
  * Aggregates for the database page's charts (GET /stats, Dec 2026): counts of PUBLISHED records only, with the same
  * filters as /records (so the charts and the list always agree). Counts, never a score or a ranking:
- *   * total, distinct countries, the span of the public main date (when the date is public at all);
+ *   * total, distinct jurisdictions (main or other: the country filter's rule; countries_main = main only), the span of
+ *     the public main date (when the date is public at all);
  *   * per facet field (enum, shown by the completeness rule): every vocabulary value in its fixed order with its count;
  *   * by_year: per year of the public main date, the count and the split by every facet field (no year when the
  *     dataset's main date is a date of our own work — it is never counted by year, see datePublic);
@@ -152,8 +153,15 @@ export async function statsPublic(db: Db, d: ObservatoryDef, q: Query) {
   const amounts = cur && amt ? (await db.query<any>(`SELECT ${dated ? 'o.year' : 'NULL::int'} AS year, x."${cur.name}" AS currency, count(*)::int AS n, sum(x."${amt.name}")::float8 AS sum, max(x."${amt.name}")::float8 AS max
       FROM ${FROM(d)} WHERE ${b.where} AND x."${amt.name}" IS NOT NULL AND x."${cur.name}" IS NOT NULL GROUP BY 1, 2 ORDER BY 2, 1`, b.params)).rows
     .map((r) => ({ year: r.year == null ? null : Number(r.year), currency: r.currency, n: r.n, sum: Number(r.sum), max: Number(r.max) })) : null;
+  // ONE RULE for "jurisdictions" (methodology audit C1, 1 Dec 2026): a record counts for its main jurisdiction AND for every
+  // other jurisdiction it names — the rule the country filter (buildWhere), Compare and Trends use. So every jurisdiction
+  // counted here returns at least one record when chosen in the filter. `countries_main` is the number of distinct main
+  // jurisdictions (what the map and by_country show: they place each record once, under its main jurisdiction).
+  const named = (await db.query<{ n: number }>(`SELECT count(DISTINCT c)::int AS n FROM (SELECT unnest(array_remove(ARRAY[o.country], NULL) || coalesce(o.other_countries, '{}')) AS c
+      FROM ${FROM(d)} WHERE ${b.where}) z WHERE c IS NOT NULL`, b.params)).rows[0]!.n;
   return {
-    dataset: d.dataset, total, countries: countries.size,
+    dataset: d.dataset, total, countries: named, countries_main: countries.size,
+    countries_rule: 'A record counts for its main jurisdiction and for every other jurisdiction it names (the rule of the country filter).',
     date: dated ? { from: span?.lo ?? null, to: span?.hi ?? null, undated: span?.undated ?? 0 } : null,
     fields: ff.map((f) => ({ name: f.name, label: f.label, values: Object.keys(f.vocab!).map((code) => ({ code, label: f.vocab![code]!.label, n: facetsOut[f.name]![code] ?? 0 })),
       not_recorded: facetsOut[f.name]!.not_recorded ?? 0 })),

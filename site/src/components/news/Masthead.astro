@@ -1,6 +1,8 @@
 ---
 // AIPolicy News masthead: publication name, today's date, search, section navigation (a menu on phones).
 import U from '../../content/news/ui.json';
+// Search and the section menu are for AIPolicy News articles: shown once AI-written content operates (content/features.json aiWriting).
+import { articlesShown } from '../../lib/news.js';
 interface Props { active?: string; compact?: boolean }
 const { active, compact = false } = Astro.props;
 const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date());
@@ -8,26 +10,26 @@ const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric'
 <header class:list={['np-mast', { 'np-mast--compact': compact }]} aria-label={U.name}>
   <div class="np-mast__top">
     <time class="np-mast__date" data-np-today>{today}</time>
-    <form class="np-mast__search" role="search" action="/news/search/" method="get">
+    {articlesShown && <form class="np-mast__search" role="search" action="/news/search/" method="get">
       <label for="np-mast-q" class="visually-hidden">{U.searchLabel}</label>
       <input id="np-mast-q" name="q" type="search" placeholder={U.searchPlaceholder} />
       <button type="submit" class="np-mast__go" aria-label={U.searchButton}>
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
       </button>
-    </form>
+    </form>}
   </div>
   <div class="np-mast__brand">
     <a href="/news/" class="np-mast__name" aria-current={active === 'home' ? 'page' : undefined}>{U.name}</a>
     {!compact && <p class="np-mast__tagline">{U.tagline}</p>}
   </div>
-  <nav class="np-mast__nav" aria-label={U.sectionsLabel}>
+  {articlesShown && <nav class="np-mast__nav" aria-label={U.sectionsLabel}>
     <button type="button" class="np-mast__menu" aria-expanded="false" aria-controls="np-sections" data-np-menu>{U.menu}</button>
     <ul id="np-sections">
       <li><a href="/news/" aria-current={active === 'home' ? 'page' : undefined}>{U.home}</a></li>
       {U.categories.map((c) => <li><a href={`/news/section/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>{c.name}</a></li>)}
       <li><a href="/news/briefing/" aria-current={active === 'briefing' ? 'page' : undefined}>{U.briefing}</a></li>
     </ul>
-  </nav>
+  </nav>}
 </header>
 <script>
   // Today's date in the reader's day (UTC at build); the section menu opens and closes on phones.

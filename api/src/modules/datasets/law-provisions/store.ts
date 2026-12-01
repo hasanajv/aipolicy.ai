@@ -7,11 +7,14 @@ import crypto from 'node:crypto';
 import type { Db } from '../../../db.js';
 import { checkLawQuotes, type TextStyle } from './quote-check.js';
 import { CODEBOOKS, CURRENT_CODEBOOK, QUOTE_MAX, STALE_AFTER_DAYS, THEMES, VALUES, VALUE_KEYS, codebook, type CellValue, type Codebook } from './codebook.js';
+import { jobStamp } from '../../jobs/context.js';
+import { gateVerdict } from '../../publishing/monthly-gate.js';
 
 export class LpmError extends Error {
   constructor(public code: string, message: string, public status: 400 | 403 | 404 | 409 = 400) { super(message); }
 }
-export interface Actor { kind: 'person' | 'system'; name: string; staffId?: string }
+/** 'ai_check': the first-release account (owner decision of 1 Dec 2026); the database lets it approve first-release cells only (migration 359). */
+export interface Actor { kind: 'person' | 'system' | 'ai_check'; name: string; staffId?: string }
 
 export const NOTICE = 'Information, not legal advice. Each cell records what the official text says, as read on the coding date; it is not an assessment of how a law applies to any person or case.';
 const EVIDENCE = ['present', 'partial'];
@@ -94,16 +97,24 @@ export function cellProblems(c: CellInput, provision: { key: string; structured?
 const FINGERPRINT = `md5(concat_ws('|', r.title, r.status, r.binding::text, r.adopted_on, r.published_on, r.in_force_on, r.applicable_on, r.enforcement_on, r.ends_on, r.official_url, r.gazette_ref))`;
 const RECORD_PUBLIC = `r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`;
 const LAW_COLS = `l.id, l.record_id, r.public_key AS record_key, r.title, r.original_title, r.country, r.status, r.binding, r.adopted_on, r.in_force_on, r.applicable_on, r.official_url,
-  l.short_name, l.jurisdiction, l.text_version, l.language, l.language_note, l.source_url, l.source_note, l.codebook_version, to_char(l.coded_on, 'YYYY-MM-DD') AS coded_on, l.position`;
+  l.short_name, l.jurisdiction, l.text_version, l.language, l.language_note, l.source_url, l.source_note, l.codebook_version, to_char(l.coded_on, 'YYYY-MM-DD') AS coded_on, l.position,
+  l.scope_type, l.first_release_open`;
 
 // ---------- import of a coded release ----------
 
 export interface ReleaseLaw {
   law: { key: string; record_id?: string; record_id_prefix?: string; record_key?: string; short: string; jurisdiction: string; text_version: string; language: string; language_note?: string; source_url: string; source_note?: string;
     /** The saved official texts (api/data/law-provisions/texts/) and how they are cut into articles: with these, every quotation must sit inside its cited article. */
-    text_style?: TextStyle; texts?: string[] };
-  cells: { provision: string; value: CellValue; articles?: string; quote?: string; note?: string; structured?: Record<string, unknown> | null; translation?: string; second_pass?: 'agree' | 'changed' }[];
+    text_style?: TextStyle; texts?: string[];
+    /** 'ai_specific' (default: releases 1 and 2 carry no key) or 'general_law_ai_relevant' (release 3: GDPR, BIPA). */
+    scope_type?: ScopeType };
+  cells: { provision: string; value: CellValue; articles?: string; quote?: string; note?: string; structured?: Record<string, unknown> | null; translation?: string; second_pass?: 'agree' | 'changed';
+    /** The codebook version this cell was coded under when it differs from the release's (an integrated release that
+     *  carries a later patch, e.g. release-1-v3.json: release 1 under version 2 with five cells re-coded under version 3). */
+    codebook_version?: number }[];
 }
+export const SCOPE_TYPES = ['ai_specific', 'general_law_ai_relevant'] as const;
+export type ScopeType = (typeof SCOPE_TYPES)[number];
 export interface Release { release: string; codebook_version: number; coded_on: string; coder: string; laws: ReleaseLaw[];
   /** "law/provision" keys changed after the independent check: first-release approval needs them re-checked. */
   changed_since_independent_check?: string[] }
@@ -124,32 +135,42 @@ export async function importRelease(db: Db, rel: Release, actor: Actor = { kind:
   const byKey = new Map(cb.provisions.map((p) => [p.key, p]));
   const report = { laws_added: 0, laws_existing: 0, laws_skipped: [] as { law: string; reason: string }[], cells_added: 0, cells_existing: 0, cells_refused: [] as { law: string; provision: string; problems: string[] }[] };
   const misplaced = new Map(releaseQuoteProblems(rel).map((x) => [`${x.law}/${x.provision}`, x.problem]));
-  for (const [i, L] of rel.laws.entries()) {
+  for (const L of rel.laws) {
     const l = L.law;
     const rec = (await db.query<{ id: string }>(
       l.record_id ? `SELECT id FROM intel_records WHERE id = $1::uuid AND deleted_at IS NULL AND merged_into IS NULL`
         : `SELECT id FROM intel_records WHERE (left(id::text, 8) = $1 OR public_key = $2) AND deleted_at IS NULL AND merged_into IS NULL`,
       l.record_id ? [l.record_id] : [l.record_id_prefix ?? '', l.record_key ?? ''])).rows;
     if (rec.length !== 1) { report.laws_skipped.push({ law: l.key, reason: 'its Law & Standards record was not found (the matrix never creates a law record)' }); continue; }
+    const scope = l.scope_type ?? 'ai_specific';
+    if (!(SCOPE_TYPES as readonly string[]).includes(scope)) { report.laws_skipped.push({ law: l.key, reason: `unknown scope_type ${JSON.stringify(l.scope_type)}` }); continue; }
     await db.transaction(async (tx) => {
       const had = (await tx.query(`SELECT 1 FROM lpm_laws WHERE id = $1`, [l.key])).rows.length > 0;
       if (!had) {
-        await tx.query(`INSERT INTO lpm_laws (id, record_id, short_name, jurisdiction, text_version, language, language_note, source_url, source_note, codebook_version, coded_on, coder, position, record_fingerprint)
-          SELECT $1, r.id, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, ${FINGERPRINT} FROM intel_records r WHERE r.id = $2::uuid`,
-          [l.key, rec[0]!.id, l.short, l.jurisdiction, l.text_version, l.language, l.language_note ?? null, l.source_url, l.source_note ?? null, cb.version, rel.coded_on, rel.coder, (i + 1) * 10]);
+        // a newly imported law opens its own first release (lpm_laws.first_release_open, migration 363)
+        // one global order across releases: a new law comes after every law already loaded (migration 364)
+        await tx.query(`INSERT INTO lpm_laws (id, record_id, short_name, jurisdiction, text_version, language, language_note, source_url, source_note, codebook_version, coded_on, coder, position, record_fingerprint, scope_type, text_style, texts)
+          SELECT $1, r.id, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, (SELECT coalesce(max(position), 0) + 10 FROM lpm_laws), ${FINGERPRINT}, $13, $14, $15::text[] FROM intel_records r WHERE r.id = $2::uuid`,
+          [l.key, rec[0]!.id, l.short, l.jurisdiction, l.text_version, l.language, l.language_note ?? null, l.source_url, l.source_note ?? null, cb.version, rel.coded_on, rel.coder, scope, l.text_style ?? null, l.texts ?? null]);
         report.laws_added++;
-      } else report.laws_existing++;
+      } else {
+        report.laws_existing++;
+        // the saved texts of a law loaded before migration 364 (needed for the quotation check of a manual correction)
+        if (l.text_style && l.texts?.length) await tx.query(`UPDATE lpm_laws SET text_style = $2, texts = $3::text[] WHERE id = $1 AND text_style IS NULL`, [l.key, l.text_style, l.texts]);
+      }
       for (const c of L.cells) {
-        const p = byKey.get(c.provision);
+        const ccb = c.codebook_version && c.codebook_version !== cb.version ? codebook(c.codebook_version) : cb;
+        if (!ccb) { report.cells_refused.push({ law: l.key, provision: c.provision, problems: [`unknown codebook version ${c.codebook_version}`] }); continue; }
+        const p = ccb === cb ? byKey.get(c.provision) : ccb.provisions.find((x) => x.key === c.provision);
         const input: CellInput = { value: c.value, structured: c.structured ?? {}, articles: c.articles || null, quote: c.quote || null, quote_language: c.quote ? l.language : null,
           quote_translation: c.translation || null, source_url: l.source_url, coded_on: rel.coded_on, coder: rel.coder, note: c.note || null, second_pass: c.second_pass ?? null };
         const problems = p ? cellProblems(input, p) : ['unknown provision'];
         if (misplaced.has(`${l.key}/${c.provision}`)) problems.push(`Quotation check: ${misplaced.get(`${l.key}/${c.provision}`)}.`);
         if (problems.length) { report.cells_refused.push({ law: l.key, provision: c.provision, problems }); continue; }
-        const ins = await tx.query<{ id: string }>(`INSERT INTO lpm_cells (law_id, codebook_version, provision_key, value, structured, articles, quote, quote_language, quote_translation, source_url, coded_on, coder, note, second_pass, created_by_kind)
-          VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (law_id, provision_key) DO NOTHING RETURNING id`,
-          [l.key, cb.version, c.provision, input.value, JSON.stringify(input.structured ?? {}), input.articles, input.quote, input.quote_language, input.quote_translation, input.source_url, input.coded_on, input.coder, input.note,
-            input.second_pass, actor.kind]);
+        const ins = await tx.query<{ id: string }>(`INSERT INTO lpm_cells (law_id, codebook_version, provision_key, value, structured, articles, quote, quote_language, quote_translation, source_url, coded_on, coder, note, second_pass, created_by_kind, run_id, collector_job_id)
+          VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17) ON CONFLICT (law_id, provision_key) DO NOTHING RETURNING id`,
+          [l.key, ccb.version, c.provision, input.value, JSON.stringify(input.structured ?? {}), input.articles, input.quote, input.quote_language, input.quote_translation, input.source_url, input.coded_on, input.coder, input.note,
+            input.second_pass, actor.kind, jobStamp().runId, jobStamp().jobId]);
         if (!ins.rows.length) { report.cells_existing++; continue; }
         report.cells_added++;
         await trail(tx, ins.rows[0]!.id, actor, 'imported', [], `release ${rel.release}`);
@@ -175,7 +196,8 @@ export async function cellHistory(db: Db, cellId: string) {
 
 // ---------- admin: overview, cells, edits, decisions ----------
 
-const STALE = `(c.state = 'published' AND c.coded_on < current_date - ${STALE_AFTER_DAYS})`;
+// counted from the later of the coding date and the last "Re-checked: still correct" (migration 364)
+const STALE = `(c.state = 'published' AND greatest(c.coded_on, coalesce(c.last_checked_on, c.coded_on)) < current_date - ${STALE_AFTER_DAYS})`;
 
 export async function adminOverview(db: Db) {
   await syncCodebook(db);
@@ -201,7 +223,8 @@ export async function adminOverview(db: Db) {
 }
 
 const ADMIN_CELL = `c.id, c.law_id, c.provision_key, c.codebook_version, c.value, c.structured, c.articles, c.quote, c.quote_language, c.quote_translation, c.source_url, to_char(c.coded_on, 'YYYY-MM-DD') AS coded_on,
-  c.coder, c.note, c.second_pass, c.state, c.review_note, c.approved_by_name, c.approved_at, c.recheck, c.recheck_reason, c.recheck_at, c.version, c.created_by_kind, c.updated_at, ${STALE} AS stale`;
+  c.coder, c.note, c.second_pass, c.state, c.review_note, c.approved_by_name, c.approved_at, c.recheck, c.recheck_reason, c.recheck_at, c.version, c.created_by_kind, c.updated_at, ${STALE} AS stale,
+  to_char(c.last_checked_on, 'YYYY-MM-DD') AS last_checked_on, c.approval_basis`;
 
 export async function adminLaw(db: Db, lawId: string) {
   const law = (await db.query<any>(`SELECT ${LAW_COLS}, l.coder, l.recheck_reason, l.recheck_at, (${RECORD_PUBLIC}) AS record_public, r.state AS record_state FROM lpm_laws l JOIN intel_records r ON r.id = l.record_id WHERE l.id = $1`, [lawId])).rows[0];
@@ -225,6 +248,12 @@ export async function updateCell(db: Db, cellId: string, patch: Record<string, u
     if (next.structured == null || typeof next.structured !== 'object' || Array.isArray(next.structured)) next.structured = {};
     if (!next.quote) { next.quote_language = null; next.quote_translation = null; }
     const problems = cellProblems({ ...(next as any), coder: cur.coder }, p);
+    // a corrected quotation must sit inside its cited article of the saved official text, as at import (audit A12)
+    if (next.quote && (next.quote !== cur.quote || next.articles !== cur.articles)) {
+      const law = (await tx.query<{ text_style: string | null; texts: string[] | null }>(`SELECT text_style, texts FROM lpm_laws WHERE id = $1`, [cur.law_id])).rows[0];
+      if (law?.text_style && law.texts?.length) for (const x of checkLawQuotes({ key: cur.law_id, style: law.text_style as TextStyle, files: law.texts }, [{ provision: cur.provision_key, articles: next.articles as string, quote: next.quote as string }], TEXTS_DIR))
+        problems.push(`Quotation check: ${x.problem}.`);
+    }
     if (problems.length) throw new LpmError('invalid', problems.join(' '));
     const fields = EDITABLE.filter((k) => JSON.stringify(next[k] ?? null) !== JSON.stringify(cur[k] ?? null)).map((k) => ({ field: k, from: cur[k] ?? null, to: next[k] ?? null }));
     if (!fields.length) return { changed: false, cell: cur };
@@ -245,8 +274,12 @@ const FROM: Record<Decision, string[]> = { approve: ['candidate'], reject: ['can
  * A person's decision on one or more cells. Approval publishes; rejection and unpublishing need a reason;
  * "recheck_done" records that the person read the cell against the current text and clears the flag.
  */
-export async function decideCells(db: Db, ids: (string | number)[], decision: Decision, actor: Actor, reason?: string) {
-  if (actor.kind !== 'person' || !actor.staffId) throw new LpmError('person_required', 'Only a signed-in person may approve, reject or re-check a cell.', 403);
+export async function decideCells(db: Db, ids: (string | number)[], decision: Decision, actor: Actor, reason?: string, o: { approvalRef?: string } = {}) {
+  // The AI-check account may only APPROVE, on the basis first_release_ai_checked, naming its verdicts; the database checks
+  // the rest (never published, no run stamp, first release still open: migration 359).
+  const aiCheck = actor.kind === 'ai_check';
+  if (aiCheck ? decision !== 'approve' || !actor.staffId || !o.approvalRef : actor.kind !== 'person' || !actor.staffId)
+    throw new LpmError('person_required', 'Only a signed-in person may approve, reject or re-check a cell.', 403);
   if (!FROM[decision]) throw new LpmError('invalid', 'Unknown decision.');
   const why = (reason ?? '').trim();
   if ((decision === 'reject' || decision === 'unpublish') && !why) throw new LpmError('reason_required', 'A reason is required.');
@@ -254,14 +287,17 @@ export async function decideCells(db: Db, ids: (string | number)[], decision: De
   if (!list.length) throw new LpmError('invalid', 'No cells given.');
   return db.transaction(async (tx) => {
     const rows = (await tx.query<{ id: string; state: string; recheck: boolean; law_id: string }>(`SELECT id::text, state, recheck, law_id FROM lpm_cells WHERE id = ANY($1::bigint[]) FOR UPDATE`, [list])).rows;
-    const ok = rows.filter((r) => FROM[decision].includes(r.state) && (decision !== 'recheck_done' || r.recheck));
+    let ok = rows.filter((r) => FROM[decision].includes(r.state) && (decision !== 'recheck_done' || r.recheck));
+    // A cell stamped with a monthly run waits for the owner's approval of that run (migration 358; the trigger enforces it too).
+    if (decision === 'approve') { const free = []; for (const r of ok) if (!(await gateVerdict(tx, 'law-provision-matrix', r.id))) free.push(r); ok = free; }
     const skipped = list.length - ok.length;
     for (const r of ok) {
-      if (decision === 'approve') await tx.query(`UPDATE lpm_cells SET state = 'published', approved_by_staff = $2::uuid, approved_by_name = $3, approved_at = now(), review_note = NULLIF($4, ''), updated_at = now() WHERE id = $1`, [r.id, actor.staffId, actor.name, why]);
+      if (decision === 'approve') await tx.query(`UPDATE lpm_cells SET state = 'published', approved_by_staff = $2::uuid, approved_by_name = $3, approved_at = now(), review_note = NULLIF($4, ''), updated_at = now(),
+          approval_basis = $5, approval_ref = $6 WHERE id = $1`, [r.id, actor.staffId, actor.name, why, aiCheck ? 'first_release_ai_checked' : 'person_review', aiCheck ? o.approvalRef : null]);
       else if (decision === 'reject') await tx.query(`UPDATE lpm_cells SET state = 'rejected', review_note = $2, updated_at = now() WHERE id = $1`, [r.id, why]);
       else if (decision === 'unpublish') await tx.query(`UPDATE lpm_cells SET state = 'unpublished', review_note = $2, updated_at = now() WHERE id = $1`, [r.id, why]);
       else if (decision === 'reopen') await tx.query(`UPDATE lpm_cells SET state = 'candidate', approved_by_staff = NULL, approved_by_name = NULL, approved_at = NULL, updated_at = now() WHERE id = $1`, [r.id]);
-      else await tx.query(`UPDATE lpm_cells SET recheck = false, recheck_reason = NULL, recheck_at = NULL, updated_at = now() WHERE id = $1`, [r.id]);
+      else await tx.query(`UPDATE lpm_cells SET recheck = false, recheck_reason = NULL, recheck_at = NULL, last_checked_on = current_date, updated_at = now() WHERE id = $1`, [r.id]);
       await trail(tx, r.id, actor, { approve: 'approved', reject: 'rejected', unpublish: 'unpublished', reopen: 'reopened', recheck_done: 'recheck_cleared' }[decision], [], why || null);
     }
     if (decision === 'recheck_done') {
@@ -283,21 +319,23 @@ export async function publicApiOn(db: Db) {
 // ---------- public reads: approved cells of laws whose record is public ----------
 
 const PUBLIC_CELL = `c.law_id, c.provision_key, c.value, c.structured, c.articles, c.quote, c.quote_language, c.quote_translation, c.source_url, to_char(c.coded_on, 'YYYY-MM-DD') AS coded_on, c.note,
-  c.version, c.recheck AS under_recheck, to_char(c.approved_at, 'YYYY-MM-DD') AS approved_on, c.codebook_version`;
+  c.version, c.recheck AS under_recheck, to_char(c.approved_at, 'YYYY-MM-DD') AS approved_on, c.codebook_version, l.scope_type`;
 
-export async function publicLaws(db: Db) {
+export async function publicLaws(db: Db, f: { scope_type?: ScopeType } = {}) {
   return (await db.query<any>(`SELECT ${LAW_COLS}, (SELECT count(*)::int FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') AS cells_published
     FROM lpm_laws l JOIN intel_records r ON r.id = l.record_id
-    WHERE ${RECORD_PUBLIC} AND EXISTS (SELECT 1 FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') ORDER BY l.position, l.id`)).rows;
+    WHERE ${RECORD_PUBLIC} AND EXISTS (SELECT 1 FROM lpm_cells c WHERE c.law_id = l.id AND c.state = 'published') ${f.scope_type ? 'AND l.scope_type = $1' : ''}
+    ORDER BY (l.scope_type <> 'ai_specific'), l.position, l.id`, f.scope_type ? [f.scope_type] : [])).rows;
 }
 
-export async function publicCells(db: Db, f: { laws?: string[]; provisions?: string[] } = {}) {
+export async function publicCells(db: Db, f: { laws?: string[]; provisions?: string[]; scope_type?: ScopeType } = {}) {
   const params: unknown[] = [];
   let where = `c.state = 'published' AND ${RECORD_PUBLIC}`;
+  if (f.scope_type) { params.push(f.scope_type); where += ` AND l.scope_type = $${params.length}`; }
   if (f.laws) { params.push(f.laws); where += ` AND c.law_id = ANY($${params.length}::text[])`; }
   if (f.provisions) { params.push(f.provisions); where += ` AND c.provision_key = ANY($${params.length}::text[])`; }
   return (await db.query<any>(`SELECT ${PUBLIC_CELL} FROM lpm_cells c JOIN lpm_laws l ON l.id = c.law_id JOIN intel_records r ON r.id = l.record_id
-    JOIN lpm_provisions p ON p.codebook_version = c.codebook_version AND p.key = c.provision_key WHERE ${where} ORDER BY l.position, l.id, p.position`, params)).rows;
+    JOIN lpm_provisions p ON p.codebook_version = c.codebook_version AND p.key = c.provision_key WHERE ${where} ORDER BY (l.scope_type <> 'ai_specific'), l.position, l.id, p.position`, params)).rows;
 }
 
 /** A law of the matrix by its key, by the id of its Law & Standards record, or by that record's public key. */
@@ -307,5 +345,5 @@ export async function resolveLaw(db: Db, ref: string): Promise<string | null> {
   return r?.id ?? null;
 }
 
-export const publicCodebook = () => ({ version: CURRENT_CODEBOOK.version, title: CURRENT_CODEBOOK.title, released_on: CURRENT_CODEBOOK.released_on, notes: CURRENT_CODEBOOK.notes, themes: THEMES, values: VALUES,
+export const publicCodebook = () => ({ version: CURRENT_CODEBOOK.label ?? String(CURRENT_CODEBOOK.version), version_number: CURRENT_CODEBOOK.version, title: CURRENT_CODEBOOK.title, released_on: CURRENT_CODEBOOK.released_on, notes: CURRENT_CODEBOOK.notes, themes: THEMES, values: VALUES,
   provisions: CURRENT_CODEBOOK.provisions.map((p, i) => ({ ...p, position: i + 1 })), quote_max: QUOTE_MAX });

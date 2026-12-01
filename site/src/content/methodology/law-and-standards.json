@@ -1,0 +1,516 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "law-and-standards",
+  "kind": "database",
+  "name": "Global AI Law & Standards Database",
+  "title": "How the Global AI Law & Standards Database is made, and how every figure is calculated",
+  "lede": "What one record is, what is included, how records are verified, and the exact rule behind every figure on the database pages.",
+  "page": "/intelligence-hub/law-and-standards/",
+  "codebook": {
+    "page": "docs/codebooks/law-and-standards.md",
+    "data": "docs/codebooks/json/law-and-standards.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/hub/ui.json › methodology",
+  "related": {
+    "provisionMatrix": "site/src/content/law-provisions-method.json (written separately; not repeated here)"
+  },
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The Global AI Law & Standards Database records AI laws, regulations, strategies, guidance, standards, agreements and the institutions that govern AI, around the world.",
+        "One record is one instrument, document or event in one jurisdiction. Institutions are kept in a separate list.",
+        "It is the one place where a legal or official governance instrument is stored. Observatories only link to it.",
+        "It is not a complete list of AI regulation, and it is not legal advice. A summary is not the legal text.",
+        "Coverage measures how well we have researched a country. It never measures how much regulation the country has."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/hub/ui.json › methodology (the Hub's method page: discovery and verification, source tiers, verification outcomes, the monthly cycle, AI use, limits). That text stays; this block adds the exact rule of each figure and the update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text. A living database, updated monthly, built to cover 110+ jurisdictions in scope.",
+          "source": "ds_datasets (GET /v1/datasets/law-and-standards)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "A document is considered only if it contains AI terms in one of the languages the rules cover. Short tokens such as AI, KI or IA count only as whole words.",
+        "A document is then classified: is it about AI governance, and how does it relate to AI.",
+        "Every factual field needs a word-for-word quote found in the document. A value that fails this check is removed and listed for the reviewer.",
+        "A proposal becomes a record only when a person approves it in the verification queue. Automatic publication is off.",
+        "Weak secondary sources (grade E) are used only to find developments, never to establish a legal status."
+      ],
+      "details": [
+        {
+          "h": "Inclusion steps (from the code)",
+          "list": [
+            "Pre-filter without AI: AI terms of one of the languages in the taxonomy (LANGUAGES).",
+            "Extraction step (prompt api/prompts/intel-extractor.md): \"relevant\" and \"relevance\" (0–1), and \"ai_relation\" with the codes ai_specific, ai_provisions, indirect.",
+            "Every factual field needs a verbatim quote found in the document (extraction prompt, rule 28); values that fail the code checks are removed and listed.",
+            "A person approves each proposal in the verification queue.",
+            "Grade E sources never establish legal status."
+          ],
+          "source": "docs/codebooks/law-and-standards.md §1; api/src/intel/taxonomy.ts; api/src/intel/process.ts"
+        },
+        {
+          "h": "The eight classes of record (kind)",
+          "text": "legal, policy, discussion, consultation, enforcement, court, agreement, research. Export controls and chip measures are record types of this database (the dividing rule, 1 Dec 2026).",
+          "source": "intel_records_kind_check; migration 355"
+        },
+        {
+          "h": "Undefined codes",
+          "text": "The code does not define the three \"ai_relation\" codes. \"ai_provisions\" appears to mean AI provisions in existing legislation; \"indirect\" is undefined. The statistics below depend on this field.",
+          "source": "docs/codebooks/GAPS.md #6"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Sources are official gazettes, parliaments, governments, regulators, courts and international organisations, and, to find developments, research bodies and specialist media.",
+        "Discovery and verification are kept apart. Discovery finds that something may exist. Verification confirms it in a retrieved source.",
+        "The monitoring step runs once a month by default. It publishes nothing by itself: what it finds goes to the review queue."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "the monthly-run step \"law-monitor\""
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Gated",
+                "yes"
+              ],
+              [
+                "Fails closed",
+                "no"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Why this target does not \"fail closed\"",
+          "text": "\"The Intelligence Hub pipeline (hub-monthly, crawl and document processing) still runs outside the monthly update runs (review G5); every proposal is decided one by one by a person in Verify. Stamped proposals are gated by their run; set to fail closed once hub-monthly is a step of the run.\"",
+          "source": "api/src/modules/targets/registry.ts (failClosedNote, verbatim)"
+        },
+        {
+          "h": "Source grades",
+          "table": {
+            "head": [
+              "Grade",
+              "Label",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "A",
+                "Official primary source",
+                "Government, parliament, official gazette, regulator, court — the body that made or holds the instrument."
+              ],
+              [
+                "B",
+                "Official institutional or international organisation",
+                "Publications of public institutions and international organisations (OECD, UNESCO, Council of Europe, UN)."
+              ],
+              [
+                "C",
+                "Academic or research institution",
+                "Universities, research institutes, established legal research organisations, think tanks."
+              ],
+              [
+                "D",
+                "Reputable media or specialist publication",
+                "Major newspapers, wire services, AI policy and legal-technology outlets."
+              ],
+              [
+                "E",
+                "Other secondary source",
+                "Any other source. Used only to find developments, never to establish legal status."
+              ]
+            ]
+          },
+          "source": "api/src/intel/taxonomy.ts (GRADES)"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "A record has a class, a type, a jurisdiction, a legal or policy status, dates of its milestones (announced, introduced, adopted, published, in force, applicable), themes and sectors, and text fields such as scope and main obligations.",
+        "Nine yes / no / unknown flags record whether the instrument has, for example, a risk-based approach, penalties or a sandbox.",
+        "Each summary carries its origin: written by AI, by an editor, or mixed."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "docs/codebooks/law-and-standards.md (version 1.0.0); machine-readable: docs/codebooks/json/law-and-standards.json. The AI Law Provision Matrix has its own codebook and methodology (docs/codebooks/law-provision-matrix.md)."
+        },
+        {
+          "h": "Lists of values",
+          "text": "kind, subtype, legal status, policy status, consultation status, case status, agreement status, sector, theme, institution type, evidence grade, ai_relation: all with labels in the codebook.",
+          "source": "docs/codebooks/json/law-and-standards.json (vocabularies)"
+        },
+        {
+          "h": "What the code does not define",
+          "list": [
+            "The text fields (risk classification, main obligations, transparency, human oversight, data governance, accountability, rights implications, penalties, objectives, responsibilities, main positions, key provisions, implications, scope) have labels only: the code does not say what each must contain.",
+            "analysis_origin takes \"ai\", \"editor\" or \"mixed\" without a definition of when a summary counts as mixed."
+          ],
+          "source": "docs/codebooks/GAPS.md #7 and #8"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each value can carry its own evidence: the field, the claim, a word-for-word quote, the address, the source grade, whether the quote was found automatically, and whether a person verified it.",
+        "Each record shows a verification outcome. \"Verified against a primary source\" is used only when an official primary source was retrieved and supports the record.",
+        "A record with no decision yet is labelled \"Not yet verified against the primary source\"."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "Evidence table",
+          "text": "intel_evidence: field, claim, verbatim quote, address, grade, quote found automatically, human verified. Verification outcomes are kept as a history: a later run adds a decision and does not overwrite the earlier one.",
+          "source": "docs/codebooks/law-and-standards.md §2; site/src/content/hub/ui.json › methodology.outcomesText"
+        },
+        {
+          "h": "Dates",
+          "text": "Eight milestone dates are stored (announced, introduced, published, adopted, in force, applicable, enforcement, ends). None has a separate precision or basis column.",
+          "source": "docs/codebooks/law-and-standards.md (Known limitations)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The records of the November 2026 research snapshot were published in bulk. They show \"bulk-published, not individually reviewed\" until an editor reviews them against the primary source.",
+        "Institution records are partly AI-researched and not individually reviewed.",
+        "New proposals are decided one by one by a person: approve, approve without publishing, reject with a reason, send back, or link to an existing record. New legal instruments, status changes, legal dates and anything uncertain always go to a person.",
+        "Every change writes a version of the record.",
+        "The pipeline is built to use an AI model to read documents and propose values, with a quote for every value. AI tasks on the platform are switched off at present, so this step does not run until the owner switches AI on."
+      ],
+      "shared": [
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "The verification queue",
+          "text": "Each proposal shows the source text with the quotes beside the proposed values, the reasons it needs review and the values removed by the code checks.",
+          "source": "docs/codebooks/law-and-standards.md §5; docs/INTELLIGENCE-HUB.md §6"
+        },
+        {
+          "h": "Bulk publication",
+          "text": "\"The records of the November 2026 research snapshot were bulk-published and show the human-review dimension 'bulk-published, not individually reviewed' until an editor reviews them against the primary source (law_reviews).\"",
+          "source": "docs/codebooks/law-and-standards.md §5 (verbatim); docs/VERIFICATION-DIMENSIONS.md"
+        },
+        {
+          "h": "AI status",
+          "text": "Owner, 1 Dec 2026: AI stays off until the owner says \"switch AI on\". Whether the extraction step is running on the live service cannot be read from the code alone; see docs/METHODOLOGY-CODE-GAPS.md.",
+          "source": "docs/NEWS-DIGEST.md; site/src/content/features.json (aiWriting: off)"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure counts published records only: not deleted, not merged into another record.",
+        "Each headline figure is shown with what it is counted out of, for example \"laws in force, of published legal records\"."
+      ],
+      "shared": [
+        "glance"
+      ],
+      "details": [
+        {
+          "h": "Headline figures (GET /v1/intel/stats; definitions verbatim from the code)",
+          "table": {
+            "head": [
+              "Figure",
+              "Out of",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "Jurisdictions with published records",
+                "jurisdictions in the database",
+                "Jurisdictions (countries and the European Union) with at least one published record. A jurisdiction without a record may still have AI governance that has not been recorded yet."
+              ],
+              [
+                "National AI strategies and action plans",
+                "published records",
+                "Published policy records of type national AI strategy or national AI action plan, at any recorded status (in preparation, adopted, expired)."
+              ],
+              [
+                "Laws and regulations in force",
+                "published legal records",
+                "Published legal records (laws, regulations, decrees, orders, binding decisions, provisions in wider laws) whose recorded status is in force, partially applicable, fully applicable or amended. Drafts, bills, guidance and standards are not counted."
+              ],
+              [
+                "Draft instruments",
+                "published legal records",
+                "Published legal records whose recorded status is announced, under consultation, drafted, introduced or under legislative review. A draft is never counted or shown as law."
+              ],
+              [
+                "Institutions",
+                "—",
+                "Published institution records: ministries, regulators, AI offices, committees and other bodies with a recorded role in AI governance."
+              ],
+              [
+                "Records updated this month",
+                "published records",
+                "Published records created or changed since the first day of the current calendar month (UTC)."
+              ],
+              [
+                "Records verified against a primary source",
+                "published records",
+                "Published records whose latest verification decision is \"verified against a primary source\": an official primary source was retrieved and supports the record. Records verified only by several independent sources are counted separately, under their own label."
+              ],
+              [
+                "Jurisdictions with unresolved verification cases",
+                "jurisdictions with published records",
+                "Jurisdictions with at least one published record whose latest verification decision is: contradicted, outdated, could not be verified, source could not be accessed, or source link broken."
+              ]
+            ]
+          },
+          "source": "api/src/routes/intel.ts (STAT_DEFS, /stats)"
+        },
+        {
+          "h": "The three counting rules behind \"laws in force\", \"drafts\" and \"policies\"",
+          "list": [
+            "Law in force: kind = legal AND the subtype is not one of draft, bill, government_proposal, guidance, code_of_practice, standard AND binding is not \"no\" AND the status is in the \"applies\" group (in force, partially applicable, fully applicable, amended).",
+            "Draft: kind = legal AND the status is in the \"pre\" group (announced, under consultation, drafted, introduced, under legislative review).",
+            "Strategy or policy: kind = policy, at any recorded status."
+          ],
+          "source": "api/src/intel/classify.ts (LAW_IN_FORCE, DRAFT, POLICY, SOFT_LEGAL)"
+        },
+        {
+          "h": "Records by year",
+          "text": "\"Each published record is counted once, in the year of its earliest recorded milestone date (adoption, entry into force, publication, introduction or announcement). Records without a recorded date are left out and counted separately.\" Only date fields the public can see are used. The chart starts in the earliest year present but not before 2017; records dated before the first year shown are added up as \"before\". Each year is split into laws and regulations, drafts and bills, strategies and policies, and other instruments. A legal record without a recorded status is neither a law nor a draft: it counts as \"other\".",
+          "source": "api/src/routes/intel.ts (/dashboard, by_year; the quoted sentence is the definition served by the API)"
+        },
+        {
+          "h": "Legal pipeline",
+          "text": "Counts published legal records by the stage of their recorded status; records with no status are counted as \"not recorded\".",
+          "table": {
+            "head": [
+              "Stage",
+              "Definition (verbatim)"
+            ],
+            "rows": [
+              [
+                "Proposed or in drafting",
+                "Announced, under consultation, drafted, introduced or under legislative review. Not law."
+              ],
+              [
+                "Adopted, not yet in force",
+                "Finally approved or published, with entry into force still to come or not recorded."
+              ],
+              [
+                "In force",
+                "In force, partially or fully applicable, or in force as amended."
+              ],
+              [
+                "Ended",
+                "Repealed, withdrawn, superseded, rejected, lapsed or expired."
+              ]
+            ]
+          },
+          "source": "api/src/routes/intel.ts (/dashboard, legal_pipeline)"
+        },
+        {
+          "h": "Status by region",
+          "text": "For each region: the jurisdictions in scope, the jurisdictions with at least one published record, the published records, and of those the laws in force, the drafts and the policies (the three rules above). Regions are ordered by number of records. A jurisdiction with no region is left out.",
+          "source": "api/src/routes/intel.ts (/dashboard, by_region)"
+        },
+        {
+          "h": "Instrument types and themes",
+          "text": "Types: published records per class and type; the 8 most frequent are shown. Themes: published records per theme (a record with several themes counts under each) and the number of jurisdictions; the 10 most frequent are shown.",
+          "source": "api/src/routes/intel.ts (/dashboard, by_type, by_theme)"
+        },
+        {
+          "h": "Most documented jurisdictions",
+          "text": "The 12 jurisdictions with most published records (ties by name), each with its laws in force, drafts, policies and records verified against a primary source. This reflects how much has been recorded, not how much a country regulates.",
+          "source": "api/src/routes/intel.ts (/dashboard, top)"
+        },
+        {
+          "h": "Binding and non-binding",
+          "text": "Each published record is counted as binding, non-binding or not recorded, as its record page states it. A draft or a withdrawn proposal is not counted as binding.",
+          "source": "api/src/routes/intel.ts (publicBinding)"
+        },
+        {
+          "h": "Governance statistics per jurisdiction",
+          "table": {
+            "head": [
+              "Statistic",
+              "Rule (verbatim)"
+            ],
+            "rows": [
+              [
+                "Dedicated AI legislation",
+                "A published legal record that is AI-specific, is a law, regulation, decree or executive order, and is at least adopted (adopted, published, in force, partially or fully applicable, amended)."
+              ],
+              [
+                "National AI strategy",
+                "A published policy record of type national AI strategy or national AI action plan that is adopted, being implemented or completed."
+              ],
+              [
+                "AI-specific regulatory framework",
+                "An adopted AI-specific legal record of any type, or an AI-specific binding regulatory decision, guidance or code of practice issued by a public body."
+              ],
+              [
+                "Active AI legislative proposals",
+                "A published AI-specific legal record whose status is announced, under consultation, drafted, introduced or under legislative review."
+              ],
+              [
+                "Published AI governance guidelines",
+                "A published record of type governance guidelines, responsible AI framework, regulatory guidance or code of practice that is AI-specific."
+              ],
+              [
+                "AI regulatory sandbox",
+                "A published record with the sandbox flag set to yes, or tagged with the theme \"regulatory sandboxes\", or an implementation update of type sandbox."
+              ],
+              [
+                "Implementing or enforcing AI legislation",
+                "An AI-specific legal record that is in force, partially or fully applicable or amended; or a published enforcement action or court decision on AI."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/law-and-standards.json (indicator_rules)"
+        },
+        {
+          "h": "Verification outcomes",
+          "text": "Published records per latest verification outcome. The denominator is every published record; \"not yet verified\" means no check has been made, not a negative result.",
+          "source": "api/src/routes/intel.ts (/stats, verification.by_outcome)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is built to be updated every month.",
+        "Two dates are shown and must not be confused: when the monitoring cycle last ran, and when a record was last individually verified.",
+        "\"Data as of\" is the date of the latest public workbook of a finished monthly run. Where there is none yet, it is the date of the last change to a published record."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days"
+              ],
+              [
+                "Minimum precision of a verification campaign",
+                "0.95"
+              ],
+              [
+                "Public label follows the schedule",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Data as of and version",
+          "text": "version = the dataset version of the latest public workbook of a monthly run with status completed or partial; data_as_of = that workbook's creation time, else max(updated_at) of published records.",
+          "source": "api/src/modules/publishing/datasets.ts (law-and-standards counter)"
+        },
+        {
+          "h": "Has the schedule run live?",
+          "text": "The existing method page says: \"The automatic schedule is built and tested but has not yet run on the live service; the front page shows the date of the latest completed monitoring run and says so when there is none.\"",
+          "source": "site/src/content/hub/ui.json › methodology.monthlyNote"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "Coverage measures how well we research a country, never how much regulation it has. A low score means \"we know less\", not \"it does less\".",
+        "Counts of published records. The denominator is every published record in the dataset; \"not yet verified\" means no check has been made, not a negative result.",
+        "Verification is only as good as access to the source. Sources that block automated access, sit behind logins or have moved give the outcomes \"source could not be accessed\" or \"source link broken\", not a verified record.",
+        "English titles of foreign-language documents may be machine translations and are marked. The original-language text is authoritative.",
+        "The method has not been externally reviewed."
+      ],
+      "details": [
+        {
+          "h": "Source of these limits",
+          "text": "The first two lines are the catalogue's limitations; the others are from the existing method page.",
+          "source": "ds_datasets.limitations; site/src/content/hub/ui.json › methodology.limitsList, aiParas"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, JSON, an Excel workbook and a package for R. The workbook of each finished monthly run has a version label."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). Global AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "API",
+          "text": "/v1/intel/records, /stats, /dashboard, /methodology, /export.csv, /export.json, /export.r.zip, /dataset/download, /institutions/export.json.",
+          "source": "api/src/account/downloads.ts (DOWNLOADS); docs/API.md"
+        }
+      ]
+    }
+  ]
+}

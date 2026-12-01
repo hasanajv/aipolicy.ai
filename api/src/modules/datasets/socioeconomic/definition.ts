@@ -55,6 +55,7 @@ const EVIDENCE_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const SOCIOECONOMIC_EVIDENCE = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'socioeconomic-evidence', recordType: 'sev_studies', prefix: 'SE', label: 'Study', plural: 'AI Socioeconomic Evidence', apiPath: '/v1/socioeconomic-evidence',
   slug: 'socioeconomic-evidence', area: 'observatories', fields: EVIDENCE_FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['research_record'], statusField: 'method',
   checklist: (r: FullRecord) => [
@@ -102,6 +103,7 @@ const INDICATOR_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const SOCIOECONOMIC_INDICATORS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'socioeconomic-indicators', recordType: 'sei_series', prefix: 'SX', label: 'Statistical series', plural: 'AI Socioeconomic Indicators', apiPath: '/v1/socioeconomic-indicators',
   slug: 'socioeconomic-indicators', area: 'observatories', fields: INDICATOR_FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['statistical_api', 'official_table'], statusField: 'release_date',
   checklist: (r: FullRecord) => [
@@ -144,6 +146,7 @@ const OPINION_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const PUBLIC_OPINION_AI = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'public-opinion-ai', recordType: 'spo_findings', prefix: 'PO', label: 'Survey result', plural: 'Public Opinion on AI', apiPath: '/v1/public-opinion-ai',
   slug: 'public-opinion-ai', area: 'observatories', fields: OPINION_FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['survey_report'], statusField: 'result_text',
   checklist: (r: FullRecord) => [

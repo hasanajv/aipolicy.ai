@@ -11,7 +11,9 @@ import type { Db } from '../../../db.js';
 import type { ChartSpec, TrackerDef, TrackerField } from './types.js';
 
 type Mode = 'public' | 'preview' | 'review';
-type Helpers = { baseSql: (def: TrackerDef, mode: Mode) => string; codebookOf: (f: TrackerField) => Record<string, { label: string; definition?: string }> | null };
+type Helpers = { baseSql: (def: TrackerDef, mode: Mode) => string; codebookOf: (f: TrackerField) => Record<string, { label: string; definition?: string }> | null;
+  /** At most `cap` items are read; the total is counted without the cap and served (methodology audit C3). */
+  cap: number; capNote: (drawn: number, total: number, what: string) => string | null };
 const fieldOf = (def: TrackerDef, key: string) => { const f = def.fields.find((x) => x.key === key); if (!f) throw new Error(`unknown field ${key}`); return f; };
 /** A published value string → a number for drawing (":" or a flagged blank → null). The text is kept as published. */
 export const numOf = (s: unknown): number | null => { const t = String(s ?? '').trim().replace(/[^\d.,-]/g, '').replace(',', '.'); if (!t || t === '.' || t === '-') return null; const n = Number(t); return Number.isFinite(n) ? n : null; };
@@ -21,7 +23,10 @@ export async function valueChartData(db: Db, def: TrackerDef, c: ChartSpec & { c
   const code = c.code ? fieldOf(def, c.code) : null;
   const unit = def.fields.find((f) => f.key === 'unit');
   const rows = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${g.sql} AS grp, ${s.sql} AS ser, ${v.sql} AS val, ${col.sql} AS col, ${code ? code.sql : 'NULL::text'} AS code,
-      ${unit ? unit.sql : 'NULL::text'} AS unit ${h.baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''} ORDER BY lower(${s.sql}), o.id LIMIT 2000`)).rows;
+      ${unit ? unit.sql : 'NULL::text'} AS unit ${h.baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''} ORDER BY lower(${s.sql}), o.id LIMIT ${h.cap}`)).rows;
+  const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${h.baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''}`)).rows[0]!.n;
+  const cap = h.capNote(rows.length, total, 'Items of the tracker');
+  head = { ...head, ...(cap ? { note: [head.note, cap.replace('(the newest first)', '(in name order)')].filter(Boolean).join(' ') } : {}), items_total: total, drawn: rows.length, not_drawn: total - rows.length, draw_cap: h.cap };
   const gcb = h.codebookOf(g) ?? {}, scb = h.codebookOf(s) ?? {}, ccb = h.codebookOf(col) ?? {};
   const groups = [...Object.keys(gcb).filter((k) => rows.some((r) => r.grp === k)), ...[...new Set(rows.map((r) => r.grp ?? 'not_stated'))].filter((k) => !(k in gcb)).sort()];
   if (c.kind === 'lines') {

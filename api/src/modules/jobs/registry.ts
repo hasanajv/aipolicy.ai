@@ -17,6 +17,7 @@
 import { z } from 'zod';
 import type { Db } from '../../db.js';
 import { claimNext, enqueueJob, ensureJobType, failJob, finishJob, jobLog, leaseHeartbeat, PermanentJobError, type ClaimedJob, type EnqueueOpts } from './queue.js';
+import { withJobStamp } from './context.js';
 
 /** What every registered job receives; `deps` is whatever the runner was given (the worker passes its WorkerDeps). */
 export interface JobContext<D = unknown> {
@@ -82,7 +83,8 @@ export async function runClaimed<D>(db: Db, deps: D, job: ClaimedJob): Promise<{
     if (!def) throw new PermanentJobError(`no handler registered for job type ${job.type}`, 'bug');
     const parsed = def.payload.safeParse(job.payload);
     if (!parsed.success) throw new PermanentJobError(`invalid payload: ${parsed.error.issues.map((i: { message: string }) => i.message).join('; ')}`, 'validation');
-    const stats = (await def.run({ db, deps, job, log: (l, m) => jobLog(db, job.id, l, m) }, parsed.data)) ?? {};
+    // The run stamp: rows the job creates carry its run and its id (modules/jobs/context.ts).
+    const stats = (await withJobStamp(job, () => def.run({ db, deps, job, log: (l, m) => jobLog(db, job.id, l, m) }, parsed.data))) ?? {};
     await hb.stop();
     await finishJob(db, job, stats);
     return { ok: true, stats };

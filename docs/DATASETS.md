@@ -240,6 +240,38 @@ aipolicy's licence; `docs/GOVERNANCE-IMPLEMENTATION.md` §7). The codebook's ind
 menu and the app's Explore group list it after the Accountability & Remedy Observatory; `UNLISTED` in
 `test/datasets.test.ts` is now empty.
 
+## Open downloads without login (1 Dec 2026)
+
+Owner decision of 1 Dec 2026 ("Open downloads without login": "yes"; docs/architecture/DECISIONS.md). **Every CC BY
+data download is open: no reader account, no ticket.** This covers the database exports (CSV, JSON, Excel, Download
+for R) of every path in `DOWNLOADS` (`api/src/account/downloads.ts`), the observatory tracker open data
+(`GET /v1/observatories/{key}/trackers/{tracker}/data?format=json|csv|datapackage`, open since it was built) and the AI
+Law Provision Matrix CSV (`GET /v1/law-provisions/matrix.csv`, open since it was built), and the Bias Registry's
+published aggregate tables (never a single report).
+
+- **One middleware, `openDownload`**, in front of every path in `DOWNLOADS` (it replaces `requireReader`). Rate limits
+  stay: an anonymous request draws on a per-address limit (`ANON_DOWNLOADS_PER_MINUTE` = 30 a minute; the address is
+  only ever used inside an HMAC, like every other limit) and the routes keep their own per-address limits; a signed-in
+  reader (session or two-minute ticket) draws on the per-reader limit (60 a minute) as before.
+- **What is recorded:** an anonymous download is not recorded anywhere. A download by a signed-in reader is still
+  recorded in `reader_downloads` (database, format, filters, time; no address), so the staff 30-day counts now cover
+  signed-in downloads only. An invalid or expired ticket is ignored: the file is served as an anonymous download.
+- **Third-party text keeps its own licence** (the two-licence columns are unchanged); personal data never appears in an
+  export.
+- **Site:** `site/src/components/account/DownloadLink.jsx` is now a plain link (no "Free account" tag, no sign-in
+  dialog); the "free reader account" wording next to the download buttons became "open data, no account needed"
+  (DRAFT, docs/WORDING-PACK-DATABASES.md "Open downloads"). Reader accounts remain for Follow, Ask aipolicy and
+  subscriptions, which are not shown until they operate (site/src/content/features.json).
+- **Tests:** `api/test/downloads.test.ts` (every download served anonymously, with a bad token or ticket too, nothing
+  recorded; the file itself as an attachment; anonymous per-address limit; signed-in reader still recorded and limited
+  per reader), and the per-database tests (`incidents`, `algorithms`, `r-downloads`, `governance-implementation`,
+  `enforcement`, `evaluations`, `impact-assessments`, `standards-implementation`, `accountability`) now expect 200 for
+  an anonymous download. OpenAPI: every bulk download's `security` is `[{}, readerSession, downloadTicket]` (anonymous
+  allowed).
+- Monthly versioned releases with DOIs on Zenodo follow in roadmap wave 1 (needs the owner's free Zenodo account).
+
+The section below describes the 24 Nov 2026 state (downloads behind a reader account), kept for the record.
+
 ## Downloads for reader accounts in every format, and Download for R (24 Nov 2026, migration 215)
 
 Owner, 24 Nov 2026 (finishing package, item 4): "Downloads for registered (reader-account) users: Excel and R (data +

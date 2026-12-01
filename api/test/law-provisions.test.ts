@@ -30,10 +30,18 @@ describe('codebook', () => {
   it('is sound: unique keys, known themes, a question and a definition for each provision, grouped by theme', () => {
     for (const c of CODEBOOKS) expect(codebookProblems(c)).toEqual([]);
     expect(CURRENT_CODEBOOK.provisions.length).toBe(31);
-    expect(CURRENT_CODEBOOK.version).toBe(2);
-    // version 2 only adds boundary sentences: same keys in the same order, every version-1 definition kept as its start
-    expect(CODEBOOKS[1]!.provisions.map((p) => p.key)).toEqual(CODEBOOKS[0]!.provisions.map((p) => p.key));
-    for (const [i, p] of CODEBOOKS[1]!.provisions.entries()) expect(p.definition.startsWith(CODEBOOKS[0]!.provisions[i]!.definition), p.key).toBe(true);
+    // version "3.1" (stored as 4) is current; versions 1–3 are kept (cells keep the version they were coded under)
+    expect(CODEBOOKS.map((c) => c.version)).toEqual([1, 2, 3, 4]);
+    expect(CURRENT_CODEBOOK.version).toBe(4);
+    expect(CURRENT_CODEBOOK.label).toBe('3.1');
+    // each version only adds boundary sentences: same keys in the same order, every earlier definition kept as its start
+    for (const v of [1, 2, 3]) {
+      expect(CODEBOOKS[v]!.provisions.map((p) => p.key)).toEqual(CODEBOOKS[v - 1]!.provisions.map((p) => p.key));
+      for (const [i, p] of CODEBOOKS[v]!.provisions.entries()) expect(p.definition.startsWith(CODEBOOKS[v - 1]!.provisions[i]!.definition), p.key).toBe(true);
+    }
+    // version 3 adds one structured field (users, for thresholds) and removes none
+    for (const [i, p] of CODEBOOKS[2]!.provisions.entries()) expect((CODEBOOKS[1]!.provisions[i]!.structured ?? []).every((s) => (p.structured ?? []).some((x) => x.key === s.key)), p.key).toBe(true);
+    expect(CODEBOOKS[2]!.provisions.find((p) => p.key === 'systemic_risk_threshold')!.structured!.map((s) => s.key)).toEqual(['compute', 'revenue', 'users']);
     expect(new Set(CURRENT_CODEBOOK.provisions.map((p) => p.theme))).toEqual(new Set(THEMES.map((t) => t.key)));
     expect(VALUE_KEYS).toEqual(['present', 'partial', 'absent', 'not_applicable', 'unclear']);
     // "not applicable" exists only where the codebook names the provision it depends on
@@ -71,7 +79,8 @@ describe('the coded release file', () => {
 
 describe('quotations sit inside the cited article of the saved official text', () => {
   it('holds for every quotation of the release', () => {
-    expect(RELEASE.codebook_version).toBe(2);
+    expect(RELEASE.codebook_version).toBe(2); // release 1 keeps the version it was coded under
+    expect(CODEBOOKS.some((c) => c.version === RELEASE.codebook_version)).toBe(true);
     expect(RELEASE.laws.every((L) => L.law.text_style && L.law.texts?.length)).toBe(true);
     expect(releaseQuoteProblems(RELEASE)).toEqual([]);
   });
@@ -316,7 +325,7 @@ describe('first-release approval (owner decision of 1 Dec 2026)', () => {
     expect(r.approved).toBe(KEYS.length - 4);
     expect(Object.fromEntries(r.stay_in_review.map((x) => [x.cell.split('/')[1], x.reason]))).toEqual({
       risk_tiers: 'not confirmed by the independent check', registration: 'the independent check confirmed a different value',
-      sandboxes: 'changed after the independent check and not re-checked', penalties: 'the cell differs from the release file (changed since the import)' });
+      sandboxes: 'changed after the independent check and not re-checked', penalties: 'changed after its import: a person approves a change' });
     const states = Object.fromEntries((await db.query<{ provision_key: string; state: string; approved_by_name: string | null }>(`SELECT provision_key, state, approved_by_name FROM lpm_cells WHERE law_id = 'first-act'`)).rows.map((x) => [x.provision_key, x]));
     for (const k of ['risk_tiers', 'registration', 'sandboxes', 'penalties']) expect(states[k]!.state, k).toBe('candidate');
     expect(states.redress).toEqual({ provision_key: 'redress', state: 'published', approved_by_name: FIRST_RELEASE_ACCOUNT.name });

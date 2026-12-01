@@ -1,5 +1,6 @@
 ---
 // Recreated from design reference pages/Changelog.dc.html
+import { on } from '../lib/features.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import changelog from '../content/changelog.json';
 const v = { entries: changelog.entries };
@@ -15,7 +16,7 @@ const v = { entries: changelog.entries };
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(32px,5vw,48px); line-height:1.1; margin:0 0 24px;">Methodology &amp; taxonomy changelog</h1>
     <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0 0 20px; text-wrap:pretty;">Every material change to how aipolicy classifies incidents (sector, severity, harm type, AI involvement, bias basis) or to the intake and publication methodology is logged here. We use semantic versioning: <strong>major</strong> for breaking taxonomy changes, <strong>minor</strong> for additive changes, <strong>patch</strong> for clarifications.</p>
     <div style="display:flex; gap:20px; margin-bottom:48px;">
-      <a href="/registry/" style="font-size:14.5px; font-weight:700;">Bias Registry</a>
+      {on('biasReporting') && <a href="/registry/" style="font-size:14.5px; font-weight:700;">Bias Registry</a>}
       <a href="/data-request/" style="font-size:14.5px; font-weight:700;">Data request (DSAR)</a>
     </div>
 

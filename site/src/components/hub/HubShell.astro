@@ -1,5 +1,6 @@
 ---
 import { isApp } from '../../lib/app-mode.js';
+import { hiddenHref } from '../../lib/features.js';
 // Page frame for every Intelligence Hub page: the hub header, section navigation and the search form (a plain GET form:
 // works without JavaScript). The page body goes in the default slot.
 //   - The entrance (/intelligence-hub/) has the hero with the arm number and no menu: it leads to the two databases.
@@ -29,7 +30,10 @@ const E = TR.entrance;
 // dashboard is at /law-and-standards/; the register has everything under /algorithm-register/.
 const HUB = reg ? `${ROOT}/algorithm-register` : ROOT;
 const HOME = reg ? `${HUB}/` : `${ROOT}/law-and-standards/`;
-const N = reg ? TR.nav : TL.nav;
+// Everything visible is Live (owner, 1 Dec 2026): menu items leading to a page of a feature that is off are left out.
+const N0 = reg ? TR.nav : TL.nav;
+const live = ([id]: [string, string]) => !hiddenHref(id === 'compare' ? '/research/compare/' : `${reg ? `${ROOT}/algorithm-register` : ROOT}/${id}/`);
+const N = { ...N0, primary: N0.primary.filter(live), more: N0.more.filter(live) };
 const S = reg ? TR.search : TL.search;
 const searchAction = reg ? `${HUB}/systems/` : `${ROOT}/search/`;
 const dbName = reg ? E.register.short : E.law.short;

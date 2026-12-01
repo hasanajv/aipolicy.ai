@@ -5,7 +5,7 @@
 // the approved daily top AI stories (NewsDigest.jsx, no AI) are the page's main daily feed; otherwise the empty state.
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
-import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate } from '../../lib/news.js';
+import { getJson, apiEnabled, articleHref, sectionHref, regionHref, categoryName, longDate, articlesShown } from '../../lib/news.js';
 import { Card, Empty, EmptyNext, Failed } from './parts.jsx';
 import NewsSignup from './NewsSignup.jsx';
 import { DigestFeed } from './NewsDigest.jsx';
@@ -110,7 +110,7 @@ function Rail({ front }) {
   const b = front?.briefing;
   return (
     <aside class="np-rail" aria-label={`${U.briefing}, ${U.mostRead}, ${U.newsletterTitle}`}>
-      <section class="np-brief">
+      {articlesShown && <section class="np-brief">
         <h2 class="np-brief__title"><a href="/news/briefing/">{U.briefing}</a></h2>
         {b ? <>
           <p class="np-brief__date">{longDate(b.day)}</p>
@@ -118,7 +118,7 @@ function Rail({ front }) {
           <ol class="np-brief__items">{b.items.slice(0, 5).map((i) => <li><a href={articleHref(i.slug)}>{i.text}</a></li>)}</ol>
           <a class="np-more" href="/news/briefing/">{U.briefingRead}<span aria-hidden="true"> →</span></a>
         </> : <><p class="np-muted">{U.briefingNone}</p><EmptyNext /></>}
-      </section>
+      </section>}
       {front?.mostRead && (
         <section class="np-mostread">
           <h2 class="np-h3">{U.mostRead}</h2>

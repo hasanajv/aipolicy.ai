@@ -216,7 +216,7 @@ export default function IncidentDashboard({ app = false }) {
           <div class="hd-kpis im-kpis" data-kpis data-groups={GROUPS.length} data-kpi-sum={GROUPS.reduce((n, g) => n + (K[g] ?? 0), 0)}>
             <Kpi k="cases" value={K.cases} tag={ktag} label={D.kpis.cases[0]} sub={D.kpis.cases[1]} href={casesHref(narrow ? exFilters : {})} />
             <Kpi k="countries" value={K.countries} tag={ktag} label={D.kpis.countries[0]} sub={D.kpis.countries[1]} />
-            <Kpi k="official" value={t.with_official_source} label={D.kpis.official[0]} sub={narrow ? D.kpis.officialAll : fill(D.kpis.official[1], { pct: pct(t.with_official_source ?? 0, t.cases) })} />
+            <Kpi k="official" value={t.with_official_source} label={D.kpis.official[0]} sub={narrow ? D.kpis.officialAll : fill(D.kpis.official[1], { pct: pctText(t.with_official_source ?? 0, t.cases) })} />
             {GROUPS.map((g) => <Kpi value={K[g]} tag={ktag} g={g} label={D.kpis[g]?.[0] ?? groupLabel(meta, g)} sub={D.kpis[g]?.[1] ?? ''} href={casesHref({ ...(narrow ? exFilters : {}), status_group: g })} />)}
           </div>
         )}

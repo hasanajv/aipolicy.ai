@@ -1,0 +1,959 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "frontier-ai",
+  "kind": "observatory",
+  "name": "Frontier AI & Model Intelligence Observatory",
+  "title": "How the Frontier AI & Model Intelligence Observatory is made, and how every figure is calculated",
+  "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
+  "page": "/observatories/frontier-ai/",
+  "codebook": {
+    "page": "docs/codebooks/observatory-frontier-ai.md",
+    "data": "docs/codebooks/json/observatory-frontier-ai.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "GET /v1/observatories/frontier-ai/method (served by the API); docs/WORDING-PACK-OBSERVATORIES.md",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "Which models are released, by whom, with what they are stated to do — and the compute behind them.",
+        "It has 4 trackers: Model tracker; Model disclosure; Compute & infrastructure; Developer profiles.",
+        "An observatory watches what is changing in its field. It is not a database, and it never repeats database records: where a tracker shows records of a database, it shows counts and links only.",
+        "Nothing here is ranked, scored or combined into an index. Orders are by date or by name.",
+        "What a developer or an organisation states is shown as stated, with its source. aipolicy does not test models or verify such statements independently."
+      ],
+      "details": [
+        {
+          "h": "What each tracker follows (verbatim from the registry; DRAFT wording in the code)",
+          "table": {
+            "head": [
+              "Tracker",
+              "Description",
+              "How it is shown"
+            ],
+            "rows": [
+              [
+                "Model tracker",
+                "AI models as their developers announce and publish them: developer, date, open or closed weights, modalities, licence, and the capabilities and benchmark results the developer states. Never ranked.",
+                "a table of items"
+              ],
+              [
+                "Model disclosure",
+                "For each major model release, what its developer published and where: a model or system card, the training compute, safety evaluation results, external or government testing, the safety framework it refers to, the licence and the legal regimes it names. Facts with their sources — no score, no ranking.",
+                "a table of items"
+              ],
+              [
+                "Compute & infrastructure",
+                "Announcements about chips, accelerators, data centres, supercomputers and compute capacity, from the companies' own newsrooms, each with the announcement's own words.",
+                "a table of items"
+              ],
+              [
+                "Developer profiles",
+                "One profile per developer (its canonical entity in the aipolicy knowledge graph): its models in the tracker over time, with open or closed weights as stated. In alphabetical order.",
+                "one profile per entity, in alphabetical order"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts"
+        },
+        {
+          "h": "Related databases",
+          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: AI System Evaluation & Audit Database.",
+          "source": "api/src/modules/observatories/trackers/registry.ts (related); api/src/modules/observatories/trackers/method.ts (observatoryRelated)"
+        },
+        {
+          "h": "Existing text this block builds on",
+          "text": "The observatory page already serves \"Sources & method\" from the API (GET /v1/observatories/frontier-ai/method): sources, tracker scope and inclusion, key-question methods and chart rules. This block restates those rules in the ten-part order and adds the exact computation of each figure. Public wording: docs/WORDING-PACK-OBSERVATORIES.md."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "Each tracker has a written scope and written inclusion rules. They are quoted below, word for word, from the registry.",
+        "A collector that finds an item which meets the rules creates a candidate only. A candidate is not public."
+      ],
+      "details": [
+        {
+          "h": "Model tracker: scope and inclusion (verbatim)",
+          "list": [
+            "Every AI Models record: models announced in the developers' official newsrooms or published in their official Hugging Face organisations.",
+            "A significant release: a new model, or a new version number, announced by its developer on its own newsroom, blog, release notes or model card, or published in its official Hugging Face organisation (a written list of accounts).",
+            "Not separate releases: fine-tunes and derivatives of another developer's or the developer's own earlier model (as the card or post says); size or format variants of a release already tracked; weights re-published for a model released before the window; availability, price or API changes; dated checkpoints, quantisations, adapters, drafts, rerankers and embedding models.",
+            "A preview or experimental version counts only as the first announcement of a new version with no later release of that version tracked (one entry, earliest date). A variant (Vision, Reasoning, Translate, Omni, Flash …) counts only when announced as a distinct new model in its own launch post.",
+            "The date is the developer's first public announcement; the creation date of the official repository is used only when no dated announcement exists, and is marked \"repository created\".",
+            "A newsroom post qualifies only when its title names a model family of the written list; a person decides and rejects anything else."
+          ],
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"models\": scopeText, inclusion, scope)"
+        },
+        {
+          "h": "Model disclosure: scope and inclusion (verbatim)",
+          "list": [
+            "AI Models items whose disclosure a person (or the verified backfill) has checked in the developer's own materials.",
+            "Major model releases of the model tracker whose disclosure a person has checked: at least the latest flagship release of each developer in the tracker; more as reviewers check them."
+          ],
+          "code": "t.disclosure_checked_on IS NOT NULL",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"disclosures\": scopeText, inclusion, scope)"
+        },
+        {
+          "h": "Compute & infrastructure: scope and inclusion (verbatim)",
+          "list": [
+            "Developments of the Frontier AI observatory of the kind \"compute & infrastructure\".",
+            "An announcement by the company itself, on its own newsroom, of chips, accelerators, data centres, supercomputers or compute capacity (the post's title matches the written compute rule; a person decides).",
+            "Not included: explainers, opinion pieces, letters, sustainability features and customer stories."
+          ],
+          "code": "t.observatory = 'frontier-ai' AND t.kind = 'compute_infrastructure'",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"compute\": scopeText, inclusion, scope)"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Each tracker names the sources it is kept from. The list on the page is read live from the source registry and shows, for each source, whether it is collected every month, read by a person, or not collected.",
+        "Collection runs in the monthly cycle by default.",
+        "When a source fails, the page states the date of the last successful collection. Nothing is guessed in the meantime."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "Sources and upkeep per tracker (verbatim from the registry)",
+          "table": {
+            "head": [
+              "Tracker",
+              "How it is kept current",
+              "Sources (registry ids or names)",
+              "When a source breaks",
+              "Expected candidates a month"
+            ],
+            "rows": [
+              [
+                "Model tracker",
+                "A collector of the monthly cycle proposes candidates.",
+                "int-huggingface-hub-models; openai; anthropic; google-deepmind; google-ai; meta-ai; microsoft-ai; mistral; qwen; deepseek; xai; cohere; aleph-alpha; nvidia; apple-ml; ibm; aws-ml",
+                "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+                "about 10–25 candidates a month after the significant-release rule"
+              ],
+              [
+                "Model disclosure",
+                "A collector re-checks or proposes; a person adds or updates items.",
+                "the model tracker's sources (each new model candidate carries the disclosure checklist); the developers' model cards, system cards and safety reports",
+                "Nothing is collected for this tracker by itself: a model approved without the check simply does not appear here. The admin lists approved models whose disclosure is not yet checked (checklist item \"Disclosure items checked\").",
+                "about 5–15 frontier releases a month"
+              ],
+              [
+                "Compute & infrastructure",
+                "A collector of the monthly cycle proposes candidates.",
+                "nvidia; openai; anthropic; google-deepmind; google-ai; microsoft-ai; meta-ai; aws-ml; ibm; mistral; apple-ml",
+                "A newsroom that fails is shown in the admin's source health; the page states the date of the last successful collection. A missed announcement is added by hand from the company's page.",
+                "about 5–15 candidates a month"
+              ],
+              [
+                "Developer profiles",
+                "A collector of the monthly cycle proposes candidates.",
+                "int-huggingface-hub-models; openai; anthropic; google-deepmind; google-ai; meta-ai; microsoft-ai; mistral; qwen; deepseek; xai; cohere; aleph-alpha; nvidia; apple-ml; ibm; aws-ml",
+                "A source that fails is shown in the admin's source health and in the collection runs of the Trackers tab; the page states the date of the last successful collection. Releases missed while a source is down are found by the next run (45-day window) or added by hand.",
+                "about 10–25 candidates a month after the significant-release rule"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep)"
+        },
+        {
+          "h": "How a source is labelled on the page",
+          "text": "\"Collected monthly\" when the source is linked for collection, enabled, and its access is public or free registration; \"not collected\" with the reason when its access is paid, refused by terms or refused by robots.txt; otherwise \"read by a person\".",
+          "source": "api/src/modules/observatories/trackers/method.ts (observatoryMethod, how)"
+        },
+        {
+          "h": "Last successful collection",
+          "text": "The latest successful collection attempt of any source linked for collection to one of the observatory's tracker datasets. While there is none the page says: \"Collection starts with the first monthly update; every item is reviewed by a person before it is published.\"",
+          "source": "api/src/modules/observatories/trackers/overview.ts (overview, collection)"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Each tracker shows a fixed set of fields. A field that carries a note, such as \"as stated by the developer\", shows that note wherever the value appears.",
+        "Classification fields take their values from closed lists in the codebooks. Topics follow the written keyword rules of the observatories' topic taxonomy, or a person's decision."
+      ],
+      "details": [
+        {
+          "h": "Codebooks",
+          "text": "Observatory: docs/codebooks/observatory-frontier-ai.md and docs/codebooks/json/observatory-frontier-ai.json. Record types: docs/codebooks/ai-models.md, docs/codebooks/observatory-developments.md. Shared conventions: docs/codebooks/COMMON.md."
+        },
+        {
+          "h": "Model tracker: fields",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Note shown with the value"
+            ],
+            "rows": [
+              [
+                "model",
+                "Model",
+                "text",
+                ""
+              ],
+              [
+                "developer",
+                "Developer",
+                "text",
+                ""
+              ],
+              [
+                "date",
+                "Date",
+                "date",
+                "The developer's first public announcement; where none could be found, the creation date of its official repository, marked \"repository created\"."
+              ],
+              [
+                "weights",
+                "Weights",
+                "enum",
+                ""
+              ],
+              [
+                "modalities",
+                "Modalities",
+                "enum_list",
+                "As stated by the developer or its official repository; not independently verified by aipolicy."
+              ],
+              [
+                "licence",
+                "Licence",
+                "text",
+                "As the developer names it."
+              ],
+              [
+                "parameters",
+                "Parameters",
+                "text",
+                "As stated by the developer or its official repository; not independently verified by aipolicy."
+              ],
+              [
+                "capabilities",
+                "Stated capabilities",
+                "text",
+                "As stated by the developer or its official repository; not independently verified by aipolicy."
+              ],
+              [
+                "benchmarks",
+                "Benchmark results",
+                "list",
+                "Benchmark — setting — result, exactly as stated; results under different settings are not comparable. Never combined into a score or ranked."
+              ],
+              [
+                "benchmarks_by",
+                "Results stated by",
+                "enum",
+                ""
+              ],
+              [
+                "model_card",
+                "Model card",
+                "url",
+                ""
+              ],
+              [
+                "source_url",
+                "Source",
+                "url",
+                ""
+              ],
+              [
+                "source_title",
+                "Source title",
+                "text",
+                ""
+              ],
+              [
+                "quote",
+                "In the developer's words",
+                "text",
+                "Quoted from the developer's own page or model card, word for word."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"models\", fields)"
+        },
+        {
+          "h": "Model disclosure: fields",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Note shown with the value"
+            ],
+            "rows": [
+              [
+                "model",
+                "Model",
+                "text",
+                ""
+              ],
+              [
+                "developer",
+                "Developer",
+                "text",
+                ""
+              ],
+              [
+                "date",
+                "Released",
+                "date",
+                ""
+              ],
+              [
+                "card",
+                "Model or system card",
+                "enum",
+                ""
+              ],
+              [
+                "card_url",
+                "Model or system card (link)",
+                "url",
+                ""
+              ],
+              [
+                "compute",
+                "Training compute",
+                "enum",
+                ""
+              ],
+              [
+                "compute_text",
+                "Training compute (as stated)",
+                "text",
+                "The developer's words, quoted."
+              ],
+              [
+                "compute_url",
+                "Source of the training compute",
+                "url",
+                ""
+              ],
+              [
+                "evals",
+                "Safety evaluation results",
+                "enum",
+                ""
+              ],
+              [
+                "eval_domains",
+                "Evaluation domains (as stated)",
+                "enum_list",
+                ""
+              ],
+              [
+                "evals_text",
+                "Safety evaluation results (as stated)",
+                "text",
+                "The developer's words, quoted; results as the developer reports them, not independently verified."
+              ],
+              [
+                "evals_url",
+                "Source of the evaluation results",
+                "url",
+                ""
+              ],
+              [
+                "external",
+                "External or government testing",
+                "enum",
+                ""
+              ],
+              [
+                "external_text",
+                "External or government testing (as stated)",
+                "text",
+                "As the developer states it."
+              ],
+              [
+                "external_url",
+                "Source of the external testing",
+                "url",
+                ""
+              ],
+              [
+                "framework",
+                "Safety framework referenced",
+                "enum",
+                ""
+              ],
+              [
+                "framework_text",
+                "Safety framework (as stated)",
+                "text",
+                ""
+              ],
+              [
+                "framework_url",
+                "Source of the framework reference",
+                "url",
+                ""
+              ],
+              [
+                "licence",
+                "Licence",
+                "text",
+                "As the developer names it."
+              ],
+              [
+                "legal",
+                "Legal regimes named",
+                "enum",
+                ""
+              ],
+              [
+                "legal_text",
+                "Legal regimes (as stated)",
+                "text",
+                "As the developer states it; not a legal assessment by aipolicy."
+              ],
+              [
+                "legal_url",
+                "Source of the legal regimes",
+                "url",
+                ""
+              ],
+              [
+                "checked",
+                "Checked on",
+                "date",
+                "\"Not found\" means not found in the developer's published materials we checked, as of this date."
+              ],
+              [
+                "materials",
+                "Materials checked",
+                "list",
+                ""
+              ],
+              [
+                "unread",
+                "Linked but not read",
+                "list",
+                "For example a PDF larger than the collector's size limit: an item may be stated there."
+              ],
+              [
+                "disclosed",
+                "Items published",
+                "enum_list",
+                ""
+              ],
+              [
+                "source_url",
+                "Source",
+                "url",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"disclosures\", fields)"
+        },
+        {
+          "h": "Compute & infrastructure: fields",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Note shown with the value"
+            ],
+            "rows": [
+              [
+                "actor",
+                "Company",
+                "text",
+                ""
+              ],
+              [
+                "quote",
+                "In the company's words",
+                "text",
+                "Quoted from the announcement."
+              ],
+              [
+                "date",
+                "Date",
+                "date",
+                ""
+              ],
+              [
+                "evidence_status",
+                "Evidence status",
+                "enum",
+                ""
+              ],
+              [
+                "source_url",
+                "Source",
+                "url",
+                ""
+              ],
+              [
+                "publisher",
+                "Publisher",
+                "text",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"compute\", fields)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Every item carries its source. Where the source states something, the item holds the source's own words.",
+        "A date is shown at the precision its source gives: a year, a month or a day. A day is never made up.",
+        "Every item shows its evidence class."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "Model tracker: the item's date and what to read beside it",
+          "list": [
+            "Capabilities and benchmark results are shown as the developer states them, with the source; aipolicy does not test models.",
+            "Never ranked: the order is by date, developer or name. Results measured under different settings are not comparable."
+          ],
+          "code": "date = coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))\nbasis = CASE WHEN t.announced_on IS NOT NULL THEN coalesce(t.announced_basis, 'announcement') WHEN (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1) IS NOT NULL THEN 'first_source' END",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"models\": date, dateBasis, notes)"
+        },
+        {
+          "h": "Model disclosure: the item's date and what to read beside it",
+          "list": [
+            "Facts, each with its source and the developer's own words. No score, no ranking and no total: publishing an item says nothing about its quality.",
+            "\"Not found\" means not found in the developer's published materials we checked, as of the date shown; the materials read are listed in each row's details."
+          ],
+          "code": "date = coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"disclosures\": date, dateBasis, notes)"
+        },
+        {
+          "h": "Compute & infrastructure: the item's date and what to read beside it",
+          "list": [
+            "An announcement by the company itself: what it says it builds or buys, not independently verified."
+          ],
+          "code": "date = t.event_date",
+          "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"compute\": date, dateBasis, notes)"
+        },
+        {
+          "h": "Date rules shared by the trackers",
+          "text": "A date is stored at the precision the source states. A feed date that is the 1st of a month at midnight is kept as the month only. A 1 January publication date of a paper that OpenAlex indexed and arXiv did not date is read as the year only.",
+          "source": "api/src/modules/observatories/trackers/dates.ts"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "Collectors only propose candidates. Nothing is published automatically.",
+        "For the first release, items of a tracker could be released without a person only under the narrow \"AI-checked\" rule described below. Items that did not pass, or that no check covered, wait for a person.",
+        "Every monthly update after the first release is approved by a person in the admin, and the run also waits for the owner's approval."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "firstRelease",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "First release per record type",
+          "table": {
+            "head": [
+              "Record type",
+              "First release open (seed value in the Target Registry)",
+              "Stored verdicts of the independent check of 1 Dec 2026"
+            ],
+            "rows": [
+              [
+                "ai-models",
+                "yes",
+                "yes (Frontier file)"
+              ],
+              [
+                "observatory-developments",
+                "yes",
+                "only the compute backfill entries (Frontier file); conferences have none"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; api/src/modules/verification/store.ts (importer); api/data/verification/2026-12-01/manifest.json"
+        },
+        {
+          "h": "What the public API serves",
+          "text": "The public API serves published items only. The owner's review preview also counts candidates and items in review; it is never served publicly.",
+          "source": "api/src/modules/observatories/trackers/query.ts (vis, mode \"public\")"
+        },
+        {
+          "h": "The written rules served with \"Sources & method\" (verbatim; DRAFT in the code)",
+          "list": [
+            "An observatory follows what is changing in its field. Its items are its own (models, papers, developments) found in registered free sources by written rules — never by AI, and never a copy of a database record.",
+            "Every item carries its source, and the source's own words where it states something; what a developer states is shown as stated, not as verified.",
+            "Collectors only propose candidates. Each one is checked against its source before it is published. Items of the first release may be approved after an independent AI check of each item against its official source (recorded under the account \"aipolicy first release — AI-checked\"; no person read those items one by one); an item that check did not confirm waits for a person. Items of a monthly update are approved by a person and wait for the owner's approval of the update. Nothing is published without a recorded approval.",
+            "Orders are by date, name or title. Nothing is ranked, scored or combined into an index.",
+            "Topics follow the written keyword rules of the observatories' taxonomy or a person's decision."
+          ],
+          "source": "api/src/modules/observatories/trackers/method.ts (rules, verbatim). The third rule states the three approval bases (first-release AI check, a person, the owner's approval of a monthly update)."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "The page shows 5 headline tiles, 7 charts and 4 key questions. Each one is listed below with its exact rule.",
+        "All of them count published items of the trackers. None is typed by hand."
+      ],
+      "shared": [
+        "trackerFigures"
+      ],
+      "details": [
+        {
+          "h": "Headline figures",
+          "table": {
+            "head": [
+              "Figure",
+              "Where shown",
+              "Type",
+              "What is counted",
+              "Filter in the code",
+              "Rule shown under the figure (verbatim)"
+            ],
+            "rows": [
+              [
+                "Model releases tracked",
+                "tile",
+                "count",
+                "The number of published items of the tracker \"Model tracker\".",
+                "",
+                "Significant releases announced on a developer's own newsroom or published in its official Hugging Face organisation (the written inclusion rule)."
+              ],
+              [
+                "Developers",
+                "tile",
+                "distinct",
+                "The number of different non-empty values of \"Developer\" among the published items of the tracker \"Model tracker\".",
+                "",
+                "Distinct developers among the releases tracked."
+              ],
+              [
+                "Releases with disclosure checked",
+                "tile",
+                "count",
+                "The number of published items of the tracker \"Model disclosure\".",
+                "",
+                "Releases whose developer's published materials a person has checked for the disclosure items."
+              ],
+              [
+                "Compute & infrastructure announcements",
+                "tile",
+                "count",
+                "The number of published items of the tracker \"Compute & infrastructure\".",
+                "",
+                "Announcements of the companies' own newsrooms (the written compute rule)."
+              ],
+              [
+                "With open weights",
+                "tile",
+                "share",
+                "Two counts: the published items of the tracker \"Model tracker\" that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "filter: t.weights_access = 'open_weights'",
+                "Releases whose weights are published, as the developer's repository or announcement states."
+              ],
+              [
+                "Open weights, releases of the last 12 months",
+                "answers a key question only",
+                "share",
+                "Two counts: the published items of the tracker \"Model tracker\" within the stated population that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "population: (coalesce((coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$' AND (coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) >= left(to_char(now() - interval '12 months', 'YYYY-MM-DD'), length(coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1)))), false) AND coalesce((coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$' AND (coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) <= left(to_char(now(), 'YYYY-MM-DD'), length(coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1)))), false)); filter: t.weights_access = 'open_weights'",
+                "Of the releases dated in the last 12 months up to today (the release date the tracker shows: the announcement, else the first source's date), those whose weights are published as stated. A date known only to the month or the year is compared at that precision: it counts when its month (or year) is the month (or year) of the window's first day or later."
+              ],
+              [
+                "Open weights, releases of the 12 months before",
+                "answers a key question only",
+                "share",
+                "Two counts: the published items of the tracker \"Model tracker\" within the stated population that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "population: (coalesce((coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$' AND (coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) >= left(to_char(now() - interval '24 months', 'YYYY-MM-DD'), length(coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1)))), false) AND NOT coalesce((coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$' AND (coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1))) >= left(to_char(now() - interval '12 months', 'YYYY-MM-DD'), length(coalesce(t.announced_on, (SELECT x.date::text FROM obs_sources x WHERE x.record_id = o.id AND x.date IS NOT NULL ORDER BY x.position LIMIT 1)))), false)); filter: t.weights_access = 'open_weights'",
+                "Of the releases dated in the 12 months before those (from 24 months ago up to, not including, 12 months ago), those whose weights are published as stated. A date known only to the month or the year is compared at that precision: it counts when its month (or year) is the month (or year) of the window's first day or later. A release is in one of the two periods, never in both."
+              ],
+              [
+                "Developers with at least one open-weight release",
+                "answers a key question only",
+                "distinct",
+                "The number of different non-empty values of \"Developer\" among the published items of the tracker \"Model tracker\" that match the filter; \"of\" = the number of different values among all of them.",
+                "filter: t.weights_access = 'open_weights'",
+                "Distinct developers with at least one release whose weights are published, out of all developers tracked."
+              ],
+              [
+                "Checked releases with safety evaluation results published",
+                "answers a key question only",
+                "share",
+                "Two counts: the published items of the tracker \"Model disclosure\" that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "filter: t.evals_stated IS NOT NULL",
+                "Of the releases checked, those whose developer published safety or dangerous-capability evaluation results (as stated)."
+              ],
+              [
+                "Checked releases with external or government testing stated",
+                "answers a key question only",
+                "share",
+                "Two counts: the published items of the tracker \"Model disclosure\" that match the filter, and all of them. Shown as \"n of N\" with a percentage by the platform's rounding rule (whole per cent, half up; \"<1 %\" and \">99 %\" at the ends).",
+                "filter: t.external_testing_stated IS NOT NULL",
+                "Of the releases checked, those whose developer states external or government testing before deployment."
+              ],
+              [
+                "Companies announcing compute & infrastructure",
+                "answers a key question only",
+                "distinct",
+                "The number of different non-empty values of \"Company\" among the published items of the tracker \"Compute & infrastructure\".",
+                "",
+                "Distinct companies among the announcements tracked."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (headlines); api/src/modules/observatories/trackers/query.ts (headlines)"
+        },
+        {
+          "h": "Charts",
+          "table": {
+            "head": [
+              "Chart",
+              "Type",
+              "What is counted",
+              "Filter in the code",
+              "Rule shown with the chart (verbatim)"
+            ],
+            "rows": [
+              [
+                "Model releases over time, by developer (opens the page)",
+                "dots",
+                "Each published item dated inside the window is one dot at its date, on the row of its \"Developer\", coloured by \"Weights\". At most 400 dots are drawn (the newest); the number of items and the number not drawn are served with the chart. Window: the last 25 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Each model release is one dot at its date (the developer's announcement, or the date of its official repository), on the row of its developer, coloured by whether the weights are published as stated. Open a dot for the model. Not a ranking."
+              ],
+              [
+                "Openness over time: model releases per month, by weights",
+                "stacked",
+                "Published items per month of their date, split by \"Weights\" (no value = \"Not stated\"). Window: the last 25 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Number of model releases in the tracker per month of their date, split by whether the developer publishes the weights (as stated in the announcement or by the official repository). \"Not stated\" means no source we hold states that the weights are published. A count of what the tracker holds, not of all models released."
+              ],
+              [
+                "Model releases by developer and weights",
+                "bars",
+                "One bar per value of \"Developer\", split by \"Weights\". Every published item counts, dated or not; an item is counted once per bar; a list field counts each value. The 14 bars with most items are shown (ties by name, \"Not stated\" last); the rest are added up as \"Other\".",
+                "",
+                "Number of model releases the tracker holds for each developer, split by whether the weights are published as stated. A count of what the registered sources announced — not a measure of a developer's importance and not a ranking of models."
+              ],
+              [
+                "What developers disclose: items published, by developer",
+                "matrix",
+                "Rows = values of \"Developer\"; columns = values of \"Items published\" (list order, only values present). A cell counts the published items of the row that have the column's value; a row total counts its items once. Rows are in name order.",
+                "",
+                "For each developer, how many of its checked model releases have each item published (model card, training compute, safety evaluation results, external testing, safety framework, legal regimes), out of its releases checked. Counts per item — never added up into a score, never ranked."
+              ],
+              [
+                "Safety evaluation results: the domains developers name",
+                "bars",
+                "One bar per value of \"Evaluation domains (as stated)\". Every published item counts, dated or not; an item is counted once per bar; a list field counts each value. The 12 bars with most items are shown (ties by name, \"Not stated\" last); the rest are added up as \"Other\".",
+                "",
+                "Number of checked model releases whose published safety evaluation results name each domain (biology and chemistry, cybersecurity, autonomy), as the developer states it. A release can name several domains."
+              ],
+              [
+                "Licences of the releases with open weights",
+                "bars",
+                "One bar per value of \"Licence\". Every published item counts, dated or not; an item is counted once per bar; a list field counts each value. The 10 bars with most items are shown (ties by name, \"Not stated\" last); the rest are added up as \"Other\". Only items that match the stated filter are counted.",
+                "filter: t.weights_access = 'open_weights'",
+                "Number of model releases with published weights under each licence, as the developer or its repository names it (identifiers as written; \"other\" is the repository's own word for a custom licence)."
+              ],
+              [
+                "Compute & infrastructure announcements, by month",
+                "columns",
+                "Published items per month of their date. Window: the last 13 months, the current month included. Items dated to a month earlier or later are counted apart (\"outside the window\"); items dated to the year only are counted apart (\"year only\"); items with no usable date are counted apart (\"undated\").",
+                "",
+                "Number of compute and infrastructure announcements in the tracker per month of the announcement. The months the tracker covers are computed from its items and shown with the chart. (With the chart the API serves a computed note: \"The tracker's items are dated from <first month> to <latest month>\".)"
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (charts); api/src/modules/observatories/trackers/query.ts (chartData)"
+        },
+        {
+          "h": "Key questions",
+          "table": {
+            "head": [
+              "Question",
+              "Charts that answer it",
+              "Figures that answer it",
+              "Method (verbatim)"
+            ],
+            "rows": [
+              [
+                "How has openness changed over time?",
+                "Openness over time: model releases per month, by weights",
+                "Open weights, releases of the last 12 months; Open weights, releases of the 12 months before",
+                "Releases per month split by whether the developer publishes the weights, as stated. Counts of the releases tracked (the written inclusion rule), not of every model released."
+              ],
+              [
+                "Which developers publish open weights, and which do not state it?",
+                "Model releases by developer and weights",
+                "Developers with at least one open-weight release",
+                "Releases per developer, split by weights as stated. \"Not stated\" is not \"closed\": no source we hold states that the weights are published."
+              ],
+              [
+                "Who is announcing compute and infrastructure, and when?",
+                "Compute & infrastructure announcements, by month",
+                "Companies announcing compute & infrastructure",
+                "Announcements of the companies' own newsrooms per month. What a company says it builds or buys, not independently verified."
+              ],
+              [
+                "Which developers disclose what about their models?",
+                "What developers disclose: items published, by developer",
+                "Checked releases with safety evaluation results published; Checked releases with external or government testing stated",
+                "For the releases checked, each disclosure item as a fact with its source; the matrix counts per item and developer. No score, no ranking; \"not found\" is as of the date of the check."
+              ]
+            ]
+          },
+          "source": "api/src/modules/observatories/trackers/registry.ts (questions)"
+        },
+        {
+          "h": "Tracker counts and filter counts",
+          "text": "Each tracker shows its number of published items. Beside a table, each filter value shows how many items it would give, counted without that filter's own choice. A linked tracker shows totals and filter counts only; its items are in the database.",
+          "source": "api/src/modules/observatories/trackers/query.ts (productCounts, trackerRows, trackerLinkSummary)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The trackers are collected in the monthly cycle by default. Each tracker's record type is its own registered target, with its own \"last updated\" and stale flag.",
+        "The observatory as a whole counts as stale when one of the record types registered for it is stale.",
+        "\"Latest activity\" on the page is the newest item date that is not in the future."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Targets behind this observatory",
+          "table": {
+            "head": [
+              "Target",
+              "Default frequency",
+              "Grace before \"stale\"",
+              "Gated"
+            ],
+            "rows": [
+              [
+                "ai-models",
+                "monthly",
+                "10 days",
+                "yes"
+              ],
+              [
+                "observatory-developments",
+                "monthly",
+                "10 days",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Point-in-time collections",
+          "text": "None of this observatory's trackers is a point-in-time collection.",
+          "source": "api/src/modules/observatories/trackers/registry.ts (upkeep.pointInTime)"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "The trackers count what the registered sources published and what the written rules found. They do not count everything that happened.",
+        "A new tracker has little history. Comparisons over time are made only once the earlier period holds enough items.",
+        "The current month is always incomplete.",
+        "Capabilities and benchmark results are shown as the developer states them, with the source; aipolicy does not test models.",
+        "Never ranked: the order is by date, developer or name. Results measured under different settings are not comparable.",
+        "Facts, each with its source and the developer's own words. No score, no ranking and no total: publishing an item says nothing about its quality.",
+        "\"Not found\" means not found in the developer's published materials we checked, as of the date shown; the materials read are listed in each row's details.",
+        "An announcement by the company itself: what it says it builds or buys, not independently verified.",
+        "Developers in alphabetical order; never ranked by the number of models."
+      ],
+      "details": [
+        {
+          "h": "Notes shown beside the trackers and charts (verbatim)",
+          "list": [
+            "Capabilities and benchmark results are shown as the developer states them, with the source; aipolicy does not test models.",
+            "Never ranked: the order is by date, developer or name. Results measured under different settings are not comparable.",
+            "Facts, each with its source and the developer's own words. No score, no ranking and no total: publishing an item says nothing about its quality.",
+            "\"Not found\" means not found in the developer's published materials we checked, as of the date shown; the materials read are listed in each row's details.",
+            "An announcement by the company itself: what it says it builds or buys, not independently verified.",
+            "Developers in alphabetical order; never ranked by the number of models."
+          ],
+          "source": "api/src/modules/observatories/trackers/registry.ts"
+        },
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "Keyword rules are written in English and work on titles, abstracts or listing text.",
+            "Date basis is stored only for some record types.",
+            "Tracker items are shown under every catalogue status of their record type except \"planned\" and \"retired\" (a condition in the query; today the only such status is \"in_development\")."
+          ],
+          "source": "api/src/modules/observatories/trackers/query.ts (baseSql)"
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Every table tracker is offered as open data: JSON, CSV, and a data package that describes the columns, the licence, the method and the citation. No account is needed.",
+        "The CSV holds the item id, title, date, date basis and evidence class, then the tracker's own fields."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Open-data addresses",
+          "list": [
+            "/v1/observatories/frontier-ai/trackers/models/data?format=json|csv|datapackage",
+            "/v1/observatories/frontier-ai/trackers/disclosures/data?format=json|csv|datapackage",
+            "/v1/observatories/frontier-ai/trackers/compute/data?format=json|csv|datapackage"
+          ],
+          "source": "api/src/modules/observatories/trackers/query.ts (trackerOpenData, openDataCsv, openDataPackage)"
+        },
+        {
+          "h": "Citation and licence",
+          "text": "Served live with the observatory (GET /v1/observatories/frontier-ai: licence, citation, update policy, limitations), from the catalogue row of the observatory.",
+          "source": "api/src/modules/observatories/trackers/overview.ts; api/src/modules/observatories/trackers/method.ts"
+        },
+        {
+          "h": "Taxonomy version",
+          "text": "The topic rules carry a version number (TAXONOMY_VERSION) that is served with \"Sources & method\".",
+          "source": "api/src/modules/observatories/taxonomy.ts"
+        }
+      ]
+    }
+  ]
+}

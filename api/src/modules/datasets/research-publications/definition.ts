@@ -13,6 +13,7 @@
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 import { TOPIC_INDEX } from '../../observatories/taxonomy.js';
+import { FIRST_RELEASE_BASIS } from '../review-basis.js';
 
 export const PUBLICATION_TYPES: VocabMap = {
   preprint: { label: 'Preprint', definition: 'Posted to a preprint repository (e.g. arXiv). Not peer-reviewed as such.' },
@@ -101,7 +102,7 @@ export const RESEARCH_PUBLICATIONS = defineObservatory({
       { id: 'topics', text: 'DRAFT — Topics are assigned by the source\'s own category, by written keyword rules or by a person; each record says which.' },
       { id: 'inclusion', text: 'DRAFT — Inclusion rule (AI-policy relevance v2, relevance.ts): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person.' },
       { id: 'not_quality', text: 'DRAFT — Inclusion follows written topic queries and the relevance rule. It is not a judgement of a publication\'s quality or importance, and a preprint is not peer-reviewed.' },
-      { id: 'review', text: 'DRAFT — Every record is checked by a person before it is published.' },
+      { id: 'review', text: FIRST_RELEASE_BASIS },
     ],
     limitations: ['DRAFT — Not a complete bibliography: it holds publications found through the registered free sources by written topic queries.', 'DRAFT — The keyword rules are written in English; papers in other languages are not admitted by rule.'],
   },

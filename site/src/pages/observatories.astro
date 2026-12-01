@@ -10,6 +10,7 @@ import { ObservatoryCards, PreviewBanner } from '../components/arms/Observatorie
 import O from '../content/arms/observatories.json';
 import F from '../content/arms/five-arms.json';
 import { isApp } from '../lib/app-mode.js';
+import { on } from '../lib/features.js';
 import { previewSnapshot } from '../lib/obs-review-preview.js';
 import '../styles/arms.css';
 import '../styles/observatories.css';
@@ -29,9 +30,9 @@ const snap = previewSnapshot();
       <h2 class="arm-h2" id="obs-list-h" style="margin-bottom:18px">{O.listTitle}</h2>
       <ObservatoryCards client:load preview={snap ? snap.index : undefined} />
     </section>
-    {!isApp && (
+    {!isApp && on('ask') && (
       <aside class="obs-askcard is-dark" aria-label={F.ask.kicker}>
-        <p class="obs-askcard__k">{F.ask.kicker} <span class="arm-badge">{F.ask.badge}</span></p>
+        <p class="obs-askcard__k">{F.ask.kicker}</p>
         <p class="obs-askcard__t">{F.ask.text}</p>
         <a class="obs-askcard__link" href="/ask/">{F.ask.kicker} →</a>
       </aside>

@@ -1,6 +1,6 @@
 // Tracker queries (docs/OBSERVATORIES.md §3): a tracker definition (registry.ts) → SQL over the shared scaffold
 // (obs_records + the dataset's own table). The same functions serve the public API (mode 'public': PUBLISHED items only —
-// a person approved and published each one), the admin review list and the owner's review preview (mode 'preview':
+// each with a recorded approval: a person's review, the owner's decision or the first release's AI check), the admin review list and the owner's review preview (mode 'preview':
 // candidates, items in review and published items; never served by the public API). Deterministic: the same data give
 // the same answer; orders by date, name or title only — never by a count or a score. No AI. Reads tables in SQL only (R4).
 import type { Db } from '../../../db.js';
@@ -10,20 +10,35 @@ import { TOPIC_INDEX } from '../taxonomy.js';
 import { product } from './registry.js';
 import type { ChartSpec, HeadlineSpec, ObservatoryProduct, TrackerDef, TrackerField } from './types.js';
 import { valueChartData } from './value-charts.js';
+import { fromTodaySql, onOrBeforeSql, sharePercent, SHARE_ROUNDING_RULE, TODAY_SQL } from './dates.js';
 
 export type Mode = 'public' | 'preview' | 'review';
 export class TrackerError extends Error { constructor(public readonly field: string, m: string) { super(m); } }
 const bad = (field: string, m: string): never => { throw new TrackerError(field, m); };
 const iso = (v: unknown) => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
 
-/** Which items a mode shows. Public: published by a person (obs_published_by_a_person guarantees the approval). */
+/** The catalogue statuses under which a record type's items are served (methodology audit D3): every status except
+ *  'planned' (not started) and 'retired' (removed). Today the only such status is 'in_development'; a later "live"
+ *  status keeps the trackers working without a change here. The analysis engine's rule ("dataset not retired") reads the
+ *  same constant. */
+export const SERVED_STATUS_SQL = (alias = 'dd') => `${alias}.status NOT IN ('planned','retired')`;
+/** How many items a chart draws at most, and how many value series it reads (methodology audit C3). The total is always
+ *  counted without the cap and served with the chart (`items_total`, `drawn`, `not_drawn`; named so that it cannot be
+ *  read as a sum of amounts), and the note says so when any item is left out. */
+export const DRAW_CAP = 400;
+export const VALUE_CAP = 2000;
+export const FEED_CAP = 400;
+const capNote = (drawn: number, total: number, what: string) => (total > drawn ? `${what}: ${drawn} of ${total} are drawn (the newest first); ${total - drawn} are not drawn. Every item is in the tracker's table and its open data.` : null);
+/** Which items a mode shows. Public: published items only. The database refuses a publication without a recorded approval
+ *  (obs_published_by_a_person: a named account and a basis — a person's review, the owner's decision, or the first
+ *  release's independent AI check); it does not mean a person read each item. */
 const vis = (mode: Mode) => (mode === 'public' ? `o.state = 'published'` : mode === 'review' ? `o.state IN ('candidate','in_review')` : `o.state IN ('candidate','in_review','published')`);
 /** The rows of a tracker (aliases o, t; profiles of institutions add e). */
 export function baseSql(def: TrackerDef, mode: Mode) {
   // A VIEW tracker (the dividing rule, owner 1 Dec 2026; migration 355) reads a database through a view shaped like tracker
   // rows (id, state, title, record_type, origin, published_at, created_at, country): nothing is stored in the observatory.
   if (def.fromView) return `FROM ${def.table} o JOIN ${def.table} t ON t.id = o.id WHERE ${vis(mode)}${def.scope ? ` AND (${def.scope})` : ''}`;
-  return `FROM obs_records o JOIN ${def.table} t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND dd.status = 'in_development'
+  return `FROM obs_records o JOIN ${def.table} t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND ${SERVED_STATUS_SQL()}
     WHERE o.dataset = '${def.dataset}' AND ${vis(mode)}${def.scope ? ` AND (${def.scope})` : ''}`;
 }
 /** The Knowledge Engine's evidence class of an item (the rule of migration 286, aip_ke_evidence_class, with the inputs of
@@ -176,7 +191,7 @@ export async function trackerProfiles(db: Db, def: TrackerDef, p: Record<string,
 export async function productCounts(db: Db, p: ObservatoryProduct, mode: Mode = 'public') {
   const out: { tracker: string; label: string; items: number; latest: string | null }[] = [];
   for (const t of p.trackers.filter((x) => x.view !== 'profiles')) {
-    const r = (await db.query<{ n: number; latest: string | null }>(`SELECT count(*)::int AS n, max(${t.date}) FILTER (WHERE ${t.date} <= to_char(now(), 'YYYY-MM-DD')) AS latest ${baseSql(t, mode)}`)).rows[0]!;
+    const r = (await db.query<{ n: number; latest: string | null }>(`SELECT count(*)::int AS n, max(${t.date}) FILTER (WHERE ${onOrBeforeSql(t.date, TODAY_SQL)}) AS latest ${baseSql(t, mode)}`)).rows[0]!;
     out.push({ tracker: t.key, label: t.label, items: r.n, latest: r.latest });
   }
   return out;
@@ -194,25 +209,33 @@ export async function feed(db: Db, key: string, p: { month?: string }, mode: Mod
   const params: unknown[] = [key, prod.feedKinds];
   parts.push(`SELECT o.id, o.title, CASE WHEN t.kind = 'conference' THEN to_char(coalesce(o.published_at, o.created_at), 'YYYY-MM-DD') ELSE t.event_date END AS feed_date,
       t.kind, t.actors, t.source_url, t.source_quote, t.evidence_status, t.event_date, t.end_date, t.location, o.state, o.created_at, 'developments' AS tracker
-    FROM obs_records o JOIN obd_developments t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND dd.status = 'in_development'
+    FROM obs_records o JOIN obd_developments t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND ${SERVED_STATUS_SQL()}
     WHERE o.dataset = 'observatory-developments' AND ${vis(mode)} AND t.observatory = $1 AND t.kind = ANY($2::text[])`);
   for (const t of prod.trackers.filter((x) => x.feed && x.view === 'table')) {
     parts.push(`SELECT o.id, ${t.title}, ${t.date}, '${t.feed!.kind}', ARRAY[${t.fields.find((f) => f.key === 'developer')?.sql ?? 'NULL::text'}]::text[],
         ${t.fields.find((f) => f.key === 'source_url' || f.key === 'url')?.sql ?? 'NULL::text'}, ${t.feed!.quote === 'none' ? 'NULL::text' : t.fields.find((f) => f.key === 'quote')?.sql ?? SRC_TITLE_SQL}, ${t.feed!.quote === 'none' ? 'NULL::text' : t.fields.find((f) => f.key === 'evidence_status')?.sql ?? `'announced_by_actor'`}, ${t.date}, NULL::text, NULL::text, o.state, o.created_at, '${t.key}'
       ${baseSql(t, mode)}`);
   }
-  const all = (await db.query<any>(`SELECT * FROM (${parts.join(' UNION ALL ')}) f WHERE f.feed_date ~ '^\\d{4}' ORDER BY f.feed_date DESC, lower(f.title), f.id LIMIT 400`, params)).rows;
+  // Counted in SQL over every item (methodology audit C3: the month counts used to be worked out from the newest 400 items
+  // only). The list of one month shows at most FEED_CAP items; how many it leaves out is served (`not_listed`).
+  const union = `(${parts.join(' UNION ALL ')}) f`;
   const now = new Date().toISOString().slice(0, 7);
   const month = p.month ?? now;
+  const order = `ORDER BY f.feed_date DESC, lower(f.title), f.id`;
+  const counts = (await db.query<{ total: number; year_only: number; in_month: number }>(`SELECT count(*)::int AS total, count(*) FILTER (WHERE f.feed_date ~ '^\\d{4}$')::int AS year_only,
+      count(*) FILTER (WHERE left(f.feed_date, 7) = $3)::int AS in_month FROM ${union} WHERE f.feed_date ~ '^\\d{4}'`, [...params, month])).rows[0]!;
+  const monthRows = (await db.query<{ m: string; n: number }>(`SELECT left(f.feed_date, 7) AS m, count(*)::int AS n FROM ${union} WHERE f.feed_date ~ '^\\d{4}-\\d{2}' GROUP BY 1 ORDER BY 1 DESC LIMIT 12`, params)).rows;
+  const items = (await db.query<any>(`SELECT * FROM ${union} WHERE f.feed_date ~ '^\\d{4}' AND left(f.feed_date, 7) = $3 ${order} LIMIT ${FEED_CAP}`, [...params, month])).rows;
+  const recent = (await db.query<any>(`SELECT * FROM ${union} WHERE f.feed_date ~ '^\\d{4}' ${order} LIMIT 12`, params)).rows;
   const kinds = DEV_KINDS(), ev = DEV_EVIDENCE();
   const trackerKinds: Record<string, string> = Object.fromEntries(prod.trackers.filter((t) => t.feed).map((t) => [t.feed!.kind, t.feed!.label]));
   const out = (r: any) => ({ id: r.id, title: r.title, date: r.feed_date, kind: r.kind, kind_label: kinds[r.kind]?.label ?? trackerKinds[r.kind] ?? r.kind, actors: (r.actors ?? []).filter(Boolean), source_url: r.source_url,
     quote: r.source_quote, evidence_status: r.evidence_status, evidence_label: ev[r.evidence_status]?.label ?? null, event: r.kind === 'conference' ? { start: r.event_date, end: r.end_date, location: r.location } : null,
     tracker: r.tracker, ...(mode !== 'public' ? { review_state: r.state, collected_at: iso(r.created_at) } : {}) });
-  const months = new Map<string, number>();
-  for (const r of all) { const m = String(r.feed_date).slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) months.set(m, (months.get(m) ?? 0) + 1); }
-  return { observatory: key, mode, month, items: all.filter((r) => String(r.feed_date).startsWith(month)).map(out), recent: all.slice(0, 12).map(out),
-    months: [...months.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12).map(([m, n]) => ({ month: m, items: n })), kinds: Object.fromEntries(prod.feedKinds.map((k) => [k, kinds[k]?.label ?? k])) };
+  return { observatory: key, mode, month, items: items.map(out), recent: recent.map(out),
+    months: monthRows.map((r) => ({ month: r.m, items: r.n })), kinds: Object.fromEntries(prod.feedKinds.map((k) => [k, kinds[k]?.label ?? k])),
+    // every dated item of the feed; those of the month; those the month's list leaves out; those dated to the year only (in no month)
+    total: counts.total, month_total: counts.in_month, not_listed: Math.max(0, counts.in_month - items.length), year_only: counts.year_only, list_cap: FEED_CAP };
 }
 const SRC_TITLE_SQL = `(SELECT x.title FROM obs_sources x WHERE x.record_id = o.id AND coalesce(x.source_type, '') <> 'model_repository' ORDER BY x.position LIMIT 1)`;   // the source's own title (a repository's listing title is ours, not the source's words)
 
@@ -223,23 +246,38 @@ export function monthWindow(n: number, now = new Date()) {
   return out;
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1] ?? ''} ${ym.slice(0, 4)}`.trim();
+
 /** One chart's series, computed by its written rule (no AI). */
 export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 'public') {
   const def = product(key)?.trackers.find((t) => t.key === c.tracker) ?? bad('chart', 'unknown tracker');
   const months = monthWindow(c.months ?? 12);
   const since = months[0]!;
   const dated = `${def.date} ~ '^\\d{4}-\\d{2}' AND left(${def.date}, 7) >= $1 AND left(${def.date}, 7) <= $2`;
-  // Items dated outside the window and items with no usable date are counted apart (lead review, 1 Dec 2026): an earlier
-  // item is not "undated".
+  // Three groups are counted apart and never mixed (lead review, 1 Dec 2026; methodology audit C2): items dated to a month
+  // outside the window (`outside_window`), items dated to the YEAR ONLY (`year_only`: they have a date, but no month to
+  // stand in — not "undated"), and items with no usable date at all (`undated`).
   const isDated = `coalesce(${def.date} ~ '^\\d{4}-\\d{2}', false)`;
-  const undated = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${baseSql(def, mode)} AND NOT ${isDated}`)).rows[0]!.n;
+  const isYearOnly = `coalesce(${def.date} ~ '^\\d{4}$', false)`;
+  const dc = (await db.query<{ undated: number; year_only: number; first: string | null; latest: string | null }>(`SELECT count(*) FILTER (WHERE NOT ${isDated} AND NOT ${isYearOnly})::int AS undated,
+      count(*) FILTER (WHERE ${isYearOnly})::int AS year_only, min(left(${def.date}, 7)) FILTER (WHERE ${isDated}) AS first, max(left(${def.date}, 7)) FILTER (WHERE ${isDated}) AS latest ${baseSql(def, mode)}`)).rows[0]!;
+  const undated = dc.undated;
   const outside = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${baseSql(def, mode)} AND ${isDated} AND NOT coalesce(${dated}, false)`, [since, months.at(-1)])).rows[0]!.n;
-  const head = { id: c.id, label: c.label, kind: c.kind, rule: c.rule, tracker: c.tracker, months, link: c.link ?? null, wording: 'draft' as const, ...(c.note ? { note: c.note } : {}), undated };
+  // The months the tracker's items cover, computed (a dated sentence in a rule goes stale; methodology audit C8).
+  const coverage = dc.first ? { first: dc.first, latest: dc.latest! } : null;
+  const notes = [c.note ?? null, c.coverage ? (coverage ? `DRAFT — The tracker's items are dated from ${monthName(coverage.first)} to ${monthName(coverage.latest)} (computed from the items when the chart is made).` : 'DRAFT — The tracker holds no dated item yet.') : null].filter(Boolean);
+  const head = { id: c.id, label: c.label, kind: c.kind, rule: c.rule, tracker: c.tracker, months, link: c.link ?? null, wording: 'draft' as const, ...(notes.length ? { note: notes.join(' ') } : {}),
+    undated, year_only: dc.year_only, ...(c.coverage ? { coverage } : {}) };
   if (c.kind === 'dots') {
     const g = fieldOf(def, c.group!), s = fieldOf(def, c.series!);
-    const rows = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${def.date} AS date, ${g.sql} AS grp, ${s.sql} AS ser ${baseSql(def, mode)} AND ${dated} ORDER BY lower(${g.sql}), ${def.date}, o.id LIMIT 400`, [since, months.at(-1)])).rows;
+    const rows = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${def.date} AS date, ${g.sql} AS grp, ${s.sql} AS ser ${baseSql(def, mode)} AND ${dated} ORDER BY ${def.date} DESC, o.id LIMIT ${DRAW_CAP}`, [since, months.at(-1)])).rows
+      .sort((a, b) => String(a.grp ?? '').toLowerCase().localeCompare(String(b.grp ?? '').toLowerCase()) || String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+    // At most DRAW_CAP dots are drawn — the newest; the number in the window is counted without the cap and served.
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${baseSql(def, mode)} AND ${dated}`, [since, months.at(-1)])).rows[0]!.n;
+    const cap = capNote(rows.length, total, 'Items in the window');
     const cb = codebookOf(s) ?? {};
-    return { ...head, series: Object.entries(cb).map(([k, v]) => ({ key: k, label: v.label })), groups: [...new Set(rows.map((r) => r.grp ?? 'Not stated'))],
+    return { ...head, ...(cap ? { note: [head.note, cap].filter(Boolean).join(' ') } : {}), items_total: total, drawn: rows.length, not_drawn: total - rows.length, draw_cap: DRAW_CAP, series: Object.entries(cb).map(([k, v]) => ({ key: k, label: v.label })), groups: [...new Set(rows.map((r) => r.grp ?? 'Not stated'))],
       points: rows.map((r) => ({ id: r.id, title: r.title, date: r.date, group: r.grp ?? 'Not stated', series: r.ser })), outside_window: outside };
   }
   if (c.kind === 'bars') {
@@ -261,8 +299,14 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
     const bar = (k: string) => ({ key: k, label: k === 'not_stated' ? 'Not stated' : gcb[k]?.label ?? k, total: totals.get(k) ?? 0,
       parts: sKeys.map((sk) => ({ key: sk, n: rows.filter((r) => (r.v ?? 'not_stated') === k && (!s || (r.s ?? 'not_stated') === sk)).reduce((a, r) => a + r.n, 0) })) });
     const items = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${scoped}`)).rows[0]!.n;
+    // "Other" counts ITEMS (methodology audit C4): an item with several values of a list field that fall under "Other" is
+    // counted once. `value_counts` is the sum of the per-value counts of those bars (what "Other" used to show); the two
+    // differ only for a list field.
+    const multi = g.kind === 'enum_list' || g.kind === 'list';
+    const otherItems = rest.length ? (await db.query<{ n: number }>(`SELECT count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS v ${scoped}) z WHERE coalesce(v, 'not_stated') = ANY($1::text[])`, [rest])).rows[0]!.n : 0;
     return { ...head, series: sKeys.map((k) => ({ key: k, label: k === 'all' ? def.label : k === 'not_stated' ? 'Not stated' : scb[k]?.label ?? k })), bars: top.map(bar),
-      other: rest.length ? { values: rest.length, total: rest.reduce((a, k) => a + (totals.get(k) ?? 0), 0) } : null, items, outside_window: 0 };
+      other: rest.length ? { values: rest.length, total: otherItems, value_counts: rest.reduce((a, k) => a + (totals.get(k) ?? 0), 0), counts: 'items' as const } : null, items,
+      multi_value: multi, ...(multi ? { counting_note: 'DRAFT — An item with several values counts once in the bar of each of its values, so the bars can add up to more than the number of items. "Other" counts each item once.' } : {}), outside_window: 0 };
   }
   if (c.kind === 'matrix') {
     // Rows = the values of `group` (a list field: each value), columns = the codes of `column` (enum or enum_list, codebook
@@ -294,6 +338,8 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
       cols = cols.filter((k) => keep.has(k));
     }
     const items = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${scoped}`)).rows[0]!.n;
+    // "Other" rows count items once (methodology audit C4), as the bars do.
+    const otherItems = rest.length ? (await db.query<{ n: number }>(`SELECT count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS r ${scoped}) a WHERE coalesce(r, 'not_stated') = ANY($1::text[])`, [rest])).rows[0]!.n : 0;
     const sf = c.series ? fieldOf(def, c.series) : null, scb = sf ? codebookOf(sf) ?? {} : {};
     const triples = sf ? (await db.query<{ r: string | null; k: string | null; s: string | null; n: number }>(`SELECT r, k, s, count(DISTINCT id)::int AS n FROM (SELECT o.id, ${gx} AS r, ${sf.sql} AS s ${scoped}) a
         LEFT JOIN LATERAL (SELECT ${cx} AS k FROM ${def.fromView ? def.table : 'obs_records'} o JOIN ${def.table} t ON t.id = o.id WHERE o.id = a.id) b ON true GROUP BY 1, 2, 3`)).rows : [];
@@ -305,9 +351,9 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
         ...(sf ? { parts: triples.filter((x) => x.r === p.r && x.k === p.k).map((x) => ({ key: x.s ?? 'not_stated', n: x.n })) } : {}) })),
       ...(sf ? { series: sKeys.map((k) => ({ key: k, label: k === 'not_stated' ? 'Not stated' : scb[k]?.label ?? k, definition: scb[k]?.definition ?? null })) } : {}),
       ...(c.latest ? { latest: true } : {}),
-      other: rest.length ? { rows: rest.length, total: rest.reduce((a, k) => a + (totals.get(k) ?? 0), 0) } : null, items, outside_window: 0 };
+      other: rest.length ? { rows: rest.length, total: otherItems, value_counts: rest.reduce((a, k) => a + (totals.get(k) ?? 0), 0), counts: 'items' as const } : null, items, outside_window: 0 };
   }
-  if (c.kind === 'lines' || c.kind === 'points') return valueChartData(db, def, c, mode, head, { baseSql, codebookOf });   // step 2 (§30): published values
+  if (c.kind === 'lines' || c.kind === 'points') return valueChartData(db, def, c, mode, head, { baseSql, codebookOf, cap: VALUE_CAP, capNote });   // step 2 (§30): published values
   if (c.kind === 'scale' || c.kind === 'amounts') {
     // step 2 (docs/OBSERVATORIES.md §27). scale: every item one mark at its numeric `value` (a power of ten) on the row of
     // its `group` (a unit) — units never share a row. amounts: every item one bar at its `value`, one panel per `group` (a
@@ -315,12 +361,17 @@ export async function chartData(db: Db, key: string, c: ChartSpec, mode: Mode = 
     const g = fieldOf(def, c.group!), v = fieldOf(def, c.value!), s = c.series ? fieldOf(def, c.series) : null;
     const rows = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${def.date} AS date, ${g.sql} AS grp, (${v.sql})::float8 AS val, ${s ? s.sql : 'NULL::text'} AS ser,
         ${def.fields.find((f) => f.key === 'jurisdiction')?.sql ?? 'NULL::text'} AS place, ${def.fields.find((f) => f.key === 'amount' || f.key === 'threshold')?.sql ?? 'NULL::text'} AS stated
-      ${baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''} AND (${v.sql}) IS NOT NULL ORDER BY ${g.sql}, ${def.date} NULLS LAST, o.id LIMIT 400`)).rows;
+      ${baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''} AND (${v.sql}) IS NOT NULL ORDER BY ${def.date} DESC NULLS LAST, o.id LIMIT ${DRAW_CAP}`)).rows
+      .sort((a, b) => String(a.grp ?? '').localeCompare(String(b.grp ?? '')) || (a.date == null ? 1 : b.date == null ? -1 : String(a.date).localeCompare(String(b.date))) || String(a.id).localeCompare(String(b.id)));
+    // At most DRAW_CAP marks are drawn — the newest; every item with a value is counted without the cap and served.
+    const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${baseSql(def, mode)}${c.where ? ` AND (${c.where})` : ''} AND (${v.sql}) IS NOT NULL`)).rows[0]!.n;
+    const cap = capNote(rows.length, total, 'Items with a value');
     const gcb = codebookOf(g) ?? {}, scb = s ? codebookOf(s) ?? {} : {};
     const jcb = codebookOf(def.fields.find((f) => f.key === 'jurisdiction') ?? { key: '', label: '', sql: '', kind: 'text' }) ?? {};
     const groups = [...Object.keys(gcb).filter((k) => rows.some((r) => r.grp === k)), ...[...new Set(rows.map((r) => r.grp ?? 'not_stated'))].filter((k) => !(k in gcb)).sort()];
     const present = new Set(rows.map((r) => r.ser ?? 'not_stated'));
-    return { ...head, groups: groups.map((k) => ({ key: k, label: k === 'not_stated' ? 'Not stated' : gcb[k]?.label ?? k })),
+    return { ...head, ...(cap ? { note: [head.note, cap].filter(Boolean).join(' ') } : {}), items_total: total, drawn: rows.length, not_drawn: total - rows.length, draw_cap: DRAW_CAP,
+      groups: groups.map((k) => ({ key: k, label: k === 'not_stated' ? 'Not stated' : gcb[k]?.label ?? k })),
       series: [...Object.keys(scb).filter((k) => present.has(k)), ...[...present].filter((k) => !(k in scb))].map((k) => ({ key: k, label: k === 'not_stated' ? 'Not stated' : scb[k]?.label ?? k })),
       points: rows.map((r) => ({ id: r.id, title: r.title, date: r.date, group: r.grp ?? 'not_stated', value: Number(r.val), series: r.ser ?? 'not_stated', place: r.place, place_label: r.place ? jcb[r.place]?.label ?? r.place : null, stated: r.stated })),
       outside_window: 0 };
@@ -357,7 +408,11 @@ export async function headlines(db: Db, key: string, mode: Mode = 'public') {
     let item: Record<string, unknown> = { id: h.id, label: h.label, kind: h.kind, basis: h.basis, tracker: h.tracker, of: total, tile: h.tile !== false };
     const narrowed = h.where && h.kind !== 'share' ? `${base} AND (${h.where})` : base;
     if (h.kind === 'count') item.value = h.where ? (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${narrowed}`)).rows[0]!.n : total;
-    else if (h.kind === 'share') item.value = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${base} AND (${h.where})`)).rows[0]!.n;
+    else if (h.kind === 'share') {
+      // Two counts and one percentage by the platform's rounding rule (dates.ts sharePercent; methodology audit C6).
+      const v = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${base} AND (${h.where})`)).rows[0]!.n;
+      item = { ...item, value: v, ...sharePercent(v, total) };
+    }
     else if (h.kind === 'distinct' || h.kind === 'top') {
       const f = fieldOf(def, h.field!);
       const ex = f.kind === 'enum_list' || f.kind === 'list' ? `unnest(${f.sql})` : f.sql;
@@ -386,12 +441,12 @@ export async function headlines(db: Db, key: string, mode: Mode = 'public') {
       item = { ...item, value: up.length, of: rows.length, periods: { recent: [w[n], w[2 * n - 1]], before: [w[0], w[n - 1]] },
         values: up.slice(0, 8).map((r) => ({ value: r.v, label: labelOf(f, r.v), recent: r.a, before: r.b })), text: up.map((r) => labelOf(f, r.v)).join(', ') || null };
     } else if (h.kind === 'next') {
-      const r = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${def.date} AS date, t.end_date ${base} AND coalesce(t.end_date, ${def.date}) >= to_char(now(), 'YYYY-MM-DD') ORDER BY ${def.date}, o.id LIMIT 1`)).rows[0];
+      const r = (await db.query<any>(`SELECT o.id, ${def.title} AS title, ${def.date} AS date, t.end_date ${base} AND ${fromTodaySql(`coalesce(t.end_date, ${def.date})`)} ORDER BY ${def.date}, o.id LIMIT 1`)).rows[0];
       item = { ...item, value: r ? 1 : 0, text: r?.title ?? null, date: r?.date ?? null, end_date: r?.end_date ?? null };
     }
     out.push(item);
   }
-  return { observatory: key, mode, wording: 'draft' as const, lead_chart: prod.leadChart, headlines: out };
+  return { observatory: key, mode, wording: 'draft' as const, lead_chart: prod.leadChart, rounding_rule: `DRAFT — ${SHARE_ROUNDING_RULE}`, headlines: out };
 }
 
 /** A linked view (view 'link'): the database's records counted by the tracker's filters — totals and facets, never the items. */

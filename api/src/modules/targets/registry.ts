@@ -25,6 +25,19 @@ export type Collector =
   | { kind: 'admin_entry' }
   | { kind: 'derived'; from: string }
   | { kind: 'none' };
+/** ONE VOCABULARY for "is this up to date?" (methodology audit D5, 1 Dec 2026). Three different things, three different
+ *  words — in code labels, admin texts and public content:
+ *    a TARGET  is "stale"             when its expected update run is overdue by more than its days of grace (aip_target_status);
+ *    a RECORD  is "possibly outdated" when its last check against its source is older than its database's limit
+ *                                     (ObservatoryDef.staleAfterDays; the data-quality check is named "outdated");
+ *    a TRACKER compiled on one date is "point-in-time": after its review period it is "due for re-compilation"
+ *                                     (TrackerUpkeep.pointInTime.reviewAfterDays) — never "stale" and never "outdated". */
+export const FRESHNESS_VOCABULARY = {
+  target: { word: 'stale', rule: 'A database, tracker or re-check is stale when its expected update run is overdue by more than its days of grace.' },
+  record: { word: 'possibly outdated', rule: 'A record is possibly outdated when its last check against its source is older than the limit of its database.' },
+  tracker: { word: 'point-in-time', rule: 'A point-in-time tracker was compiled on a stated date. After its review period it is due for re-compilation.' },
+} as const;
+
 /** The admin workspace entry (admin/src/databases.js). */
 export interface AdminEntry { key: string; label: string; area: string; records: string; recordsLabel: string; kind: 'registry' | 'native' | 'observatory' | 'governance' | 'lens';
   held: boolean; monthly: boolean; fields: boolean; corrections: boolean; slug?: string }
@@ -51,6 +64,10 @@ export interface TargetDef {
   expectedItemsPerRun: number | null;
   /** Minimum precision of a verification campaign (null: none set yet). */
   minPrecision: number | null;
+  /** Fail closed (migration 358): after the first release, a collector item without a run stamp may not be published until
+   *  it is adopted into a run. False only where `failClosedNote` explains why (default true). */
+  failClosed?: boolean;
+  failClosedNote?: string;
   /** Seed value of aip_targets.first_release_open (owner decision of 1 Dec 2026: the first release only). */
   firstReleaseOpen: boolean;
   /** For an observatory view: the record datasets it shows. */
@@ -87,6 +104,7 @@ export const TARGETS: readonly TargetDef[] = [
   scaffold('evaluations', 'AI System Evaluation & Audit Database', 'evo_evaluations', trackerJobs('evaluations-collect', 'evaluation_collect_source'), { kind: 'database', firstReleaseOpen: false, adminLabel: 'Evaluations' }),
   scaffold('accountability', 'AI Accountability & Remedy Database', 'acc_mechanisms', { kind: 'step', step: 'accountability-collect' }, { kind: 'database', firstReleaseOpen: false, adminLabel: 'Accountability & Remedy' }),
   { id: 'law-and-standards', label: 'Global AI Law & Standards Database', kind: 'database', dsDataset: true, recordTables: ['intel_records', 'intel_proposals'], collector: { kind: 'step', step: 'law-monitor' }, run: true, gated: true,
+    failClosed: false, failClosedNote: 'The Intelligence Hub pipeline (hub-monthly, crawl and document processing) still runs outside the monthly update runs (review G5); every proposal is decided one by one by a person in Verify. Stamped proposals are gated by their run; set to fail closed once hub-monthly is a step of the run.',
     defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: false,
     admin: { key: 'law', label: 'Law & Standards', area: 'hub', records: '#/hub/records', recordsLabel: 'Records', kind: 'native', held: false, monthly: true, fields: true, corrections: true } },
   { id: 'algorithm-register', label: 'Global Algorithm Register', kind: 'database', dsDataset: true, recordTables: ['algo_systems'], collector: { kind: 'step', step: 'register-compare' }, run: true, gated: false,
@@ -96,7 +114,12 @@ export const TARGETS: readonly TargetDef[] = [
   scaffold('impact-assessments', 'AI Impact Assessment Registry', 'ia_assessments', trackerJobs('impact-assessments-collect', 'impact_assessment_collect_source'), { kind: 'database', firstReleaseOpen: false, adminKey: 'impact', adminLabel: 'Impact Assessments' }),
   scaffold('standards-implementation', 'Standards Implementation Tracker', 'std_adoptions', trackerJobs('standards-collect', 'standards_collect_source'), { kind: 'database', firstReleaseOpen: false, adminKey: 'standards', adminLabel: 'Standards Implementation' }),
   { id: 'governance-implementation', label: 'AI Governance Implementation Database', kind: 'database', dsDataset: true, recordTables: ['gov_observations', 'gov_indicators'], collector: { kind: 'step', step: 'governance-derive' }, run: true, gated: true,
-    defaultFrequency: 'monthly', labelFollowsSchedule: false, labelNote: 'Public label "irregular" kept until the owner approves new wording: values are confirmed one by one as they are found.',
+    // The public label follows the schedule (monthly) like every other database (methodology audit D1, 1 Dec 2026): the
+    // owner's label of 24 Nov 2026 is "Living database · Updated monthly", the catalogue description says "updated monthly"
+    // and the derived values are recomputed in every monthly run. The catalogue's update_frequency said "irregular"; it is
+    // set to "monthly" by migration 365, so label, description, catalogue and schedule agree. Values coded by a person are
+    // still confirmed as they are found — that is why the grace period is 40 days, not 10.
+    defaultFrequency: 'monthly', labelFollowsSchedule: true,
     slaDays: 40, expectedItemsPerRun: null, minPrecision: null, firstReleaseOpen: false,
     admin: { key: 'governance', label: 'Governance Implementation', area: 'observatories', records: '#/governance', recordsLabel: 'Indicators and values', kind: 'governance', held: true, monthly: true, fields: true, corrections: true } },
   // The AI Law Provision Matrix (owner decision of 1 Dec 2026): its re-check is a target of the cycle (review §2.1 P2b).
@@ -121,9 +144,17 @@ export const TARGETS: readonly TargetDef[] = [
   // ------------------------------------------------------------------ the six observatories: views over the record datasets
   lens('frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory', 'frontier-ai', ['ai-models', 'observatory-developments']),
   lens('ai-safety-observatory', 'AI Safety & Alignment Observatory', 'ai-safety', ['research-publications', 'safety-commitments', 'safety-frameworks']),
-  lens('ai-risk-observatory', 'AI Risk Intelligence Observatory', 'ai-risk', ['ai-models', 'research-publications', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments']),
-  lens('ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory', 'ai-geopolitics', ['research-publications', 'strategic-measures']),
-  lens('ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'ai-socioeconomic', ['research-publications', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai']),
+  // The list of each view is EXACTLY the targets its public trackers read (methodology audit D2, 1 Dec 2026; checked by
+  // test/target-registry.test.ts against the tracker registry): the view's stale flag follows these targets and no other.
+  //   AI Risk: its three own record types (it has no tracker over AI Models or Research Publications).
+  //   AI Geopolitics: views over Law & Standards (export controls, chip policy) and the Provision Matrix threshold values.
+  //     'strategic-measures' stays a registered tracker target (the investments tracker is defined but not public until
+  //     its rule is met) and is added back here when that tracker is shown.
+  //   AI Socioeconomic: its three own record types (an evidence study links a Research Publications record, but the
+  //     tracker reads the study's own table).
+  lens('ai-risk-observatory', 'AI Risk Intelligence Observatory', 'ai-risk', ['ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments']),
+  lens('ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory', 'ai-geopolitics', ['law-thresholds', 'law-and-standards']),
+  lens('ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'ai-socioeconomic', ['socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai']),
   lens('ai-research-observatory', 'AI Research Intelligence Observatory', 'ai-research', ['research-publications', 'observatory-developments']),
   // ------------------------------------------------------------------ publications and retired entries of the catalogue
   { id: 'news', label: 'AI Policy News', kind: 'publication', dsDataset: true, recordTables: ['news_stories'], collector: { kind: 'none' }, run: false, gated: false, defaultFrequency: 'daily',
@@ -157,4 +188,4 @@ export const ADMIN_WORKSPACES = TARGETS.filter((t) => t.admin).map((t) => ({ id:
 /** The registry as rows of aip_targets (seed.ts). */
 export const targetRows = () => TARGETS.map((t) => ({ id: t.id, kind: t.kind, label: t.label, ds_dataset: t.dsDataset, record_tables: t.recordTables, collector: t.collector,
   run: t.run, gated: t.gated, default_frequency: t.defaultFrequency, label_follows_schedule: t.labelFollowsSchedule, sla_days: t.slaDays,
-  expected_items_per_run: t.expectedItemsPerRun, min_precision: t.minPrecision, first_release_open: t.firstReleaseOpen, datasets: t.datasets ?? [] }));
+  expected_items_per_run: t.expectedItemsPerRun, min_precision: t.minPrecision, first_release_open: t.firstReleaseOpen, datasets: t.datasets ?? [], fail_closed: t.failClosed !== false }));

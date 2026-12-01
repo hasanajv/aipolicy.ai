@@ -82,7 +82,7 @@ function Country({ code: given = null, initial = null, initialMeta = null } = {}
       <p class="ar-caveat" role="note">{X.caveat}</p>
       <div class="hd-kpis ar-kpis--4">
         <a class="hd-kpi" href={systemsHref({ country: code })}><span class="hd-kpi__n">{num(N)}</span><span class="hd-kpi__l">{X.kpis.n}</span><span class="hd-kpi__s">{U.dash.kpis.systems[1]}</span></a>
-        <a class="hd-kpi" href={systemsHref({ country: code, kind: 'official_register' })}><span class="hd-kpi__n">{num(t.official_entries ?? t.official)}</span><span class="hd-kpi__l">{X.kpis.official}</span><span class="hd-kpi__s">{fill(U.dash.kpis.official[1], { pct: pct(t.official_entries ?? t.official ?? 0, N) })}</span></a>
+        <a class="hd-kpi" href={systemsHref({ country: code, kind: 'official_register' })}><span class="hd-kpi__n">{num(t.official_entries ?? t.official)}</span><span class="hd-kpi__l">{X.kpis.official}</span><span class="hd-kpi__s">{fill(U.dash.kpis.official[1], { pct: pctText(t.official_entries ?? t.official ?? 0, N) })}</span></a>
         <div class="hd-kpi"><span class="hd-kpi__n">{num(t.public_bodies ?? t.bodies)}</span><span class="hd-kpi__l">{X.kpis.bodies}</span><span class="hd-kpi__s">{U.dash.kpis.bodies[1]}</span></div>
         <div class="hd-kpi"><span class="hd-kpi__n">{num(t.sources ?? sources.length)}</span><span class="hd-kpi__l">{X.kpis.sources}</span><span class="hd-kpi__s">{U.dash.kpis.sources[1]}</span></div>
       </div>

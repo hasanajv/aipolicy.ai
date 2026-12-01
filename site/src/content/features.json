@@ -1,0 +1,135 @@
+{
+  "_note": "Feature availability (owner decision 1 Dec 2026, \"Everything visible is Live\"; CLAUDE.md content rule 1). The ONE place that decides which built features are shown on the public website and app. A feature with \"on\": false is hidden everywhere public: its pages are removed from the build (scripts/drop-hidden-pages.mjs; the old address forwards to `fallback` with a temporary 302), every link, button and mention keyed to it is left out (src/lib/features.js), and scripts/check-public-build.mjs fails the build if any built page still links to one of its routes. The admin panel is not affected. To switch a feature on: meet its prerequisite (docs/ACTIVATION-CHECKLIST.md), set \"on\": true here, rebuild site and app. The API's runtime view of the same prerequisites is GET /v1/features (api/src/routes/features.ts). Review-preview builds may set PUBLIC_FEATURES_ALL=1 to show everything (never production). Not shown publicly; wording of `label` is internal.",
+  "features": {
+    "ask": {
+      "on": false,
+      "label": "Ask aipolicy (research assistant chat)",
+      "needs": [
+        "ai",
+        "subscriptions"
+      ],
+      "routes": [
+        "/ask/",
+        "/research-assistant/",
+        "/intelligence-hub/ask/"
+      ],
+      "fallback": "/research/"
+    },
+    "biasReporting": {
+      "on": false,
+      "label": "Bias Registry intake: Report AI bias, report status, report deletion, the Bias Registry page",
+      "needs": [
+        "registryOperator",
+        "hosting"
+      ],
+      "routes": [
+        "/report-bias/",
+        "/report-bias/status/",
+        "/registry/delete/",
+        "/registry/"
+      ],
+      "fallback": "/databases/"
+    },
+    "aiWriting": {
+      "on": false,
+      "label": "AI-written content: AIPolicy News articles, the daily briefing, observatory monthly briefings, AI summaries",
+      "needs": [
+        "ai"
+      ],
+      "routes": [
+        "/news/briefing/",
+        "/news/search/",
+        "/news/bookmarks/",
+        "/news/article/"
+      ],
+      "routePrefixes": [
+        "/news/section/",
+        "/news/region/"
+      ],
+      "fallback": "/news/"
+    },
+    "subscriptions": {
+      "on": false,
+      "label": "Paid subscriptions: pricing, subscribe and checkout",
+      "needs": [
+        "payments"
+      ],
+      "routes": [
+        "/pricing/"
+      ],
+      "fallback": "/"
+    },
+    "monthlySignup": {
+      "on": false,
+      "label": "aipolicy monthly: e-mail sign-up, confirmation, preferences, unsubscribe and the archive of sent editions",
+      "needs": [
+        "email"
+      ],
+      "routes": [
+        "/newsletter/",
+        "/newsletter/confirm/",
+        "/newsletter/preferences/",
+        "/newsletter/unsubscribe/",
+        "/newsletter/edition/"
+      ],
+      "fallback": "/publications/"
+    },
+    "accounts": {
+      "on": false,
+      "label": "Reader accounts: sign-in by e-mailed link, saved items, follow (data downloads need no account)",
+      "needs": [
+        "email"
+      ],
+      "routes": [
+        "/auth/",
+        "/account/"
+      ],
+      "fallback": "/"
+    },
+    "alerts": {
+      "on": false,
+      "label": "Real-time alerts (Intelligence Hub)",
+      "needs": [
+        "email",
+        "alertsOperator"
+      ],
+      "routes": [],
+      "fallback": "/"
+    },
+    "advisoryReviews": {
+      "on": false,
+      "label": "Advisory: reviews of deployed AI systems (the on-request advisory services stay shown)",
+      "needs": [
+        "reviewMethod",
+        "responsiblePerson"
+      ],
+      "routes": [],
+      "fallback": "/advisory/"
+    },
+    "researchLab": {
+      "on": false,
+      "label": "Research Lab participation (studies people take part in)",
+      "needs": [
+        "ethicsApproval",
+        "launchedStudy"
+      ],
+      "routes": [
+        "/experiments/",
+        "/experiments/preview/",
+        "/experiments/protocol/",
+        "/experiments/results/",
+        "/app/experiments/"
+      ],
+      "fallback": "/research/"
+    },
+    "researchReports": {
+      "on": false,
+      "label": "Monthly research reports (State of AI Bias) and the research library placeholder on Research & Analysis",
+      "needs": [
+        "firstReport"
+      ],
+      "routes": [],
+      "fallback": "/research/"
+    }
+  }
+}

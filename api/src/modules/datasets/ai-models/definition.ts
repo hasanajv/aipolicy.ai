@@ -13,6 +13,7 @@
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 import { RISK_LABELS } from '../../observatories/taxonomy.js';
+import { FIRST_RELEASE_BASIS } from '../review-basis.js';
 
 export const MODALITIES: VocabMap = {
   text: { label: 'Text' }, code: { label: 'Code' }, image: { label: 'Images' }, audio: { label: 'Audio' }, speech: { label: 'Speech' }, video: { label: 'Video' },
@@ -110,6 +111,7 @@ function normalise(r: Record<string, any>): Record<string, any> {
 }
 
 export const AI_MODELS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'ai-models', recordType: 'aim_models', prefix: 'MD', label: 'AI model', plural: 'AI Models', apiPath: '/v1/ai-models', slug: 'ai-models', area: 'observatories',
   fields: FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: OFFICIAL_SOURCE_TYPES, statusField: 'weights_access', checklist, normalise,
   searchText: (r) => [r.model_name, r.version_label, r.developer_name, r.licence_stated, ...(r.modalities ?? []), ...(r.benchmark_results ?? [])].filter(Boolean).join(' '),
@@ -124,7 +126,7 @@ export const AI_MODELS = defineObservatory({
       { id: 'stated', text: 'DRAFT — Capabilities, benchmark results, risks, modalities and whether the weights are published are recorded only as a source states them, each with that source. A statement by the developer is not independent verification.' },
       { id: 'never_ranked', text: 'DRAFT — Benchmark results are shown exactly as stated, with their setting and source. They are never combined into a score, normalised or ranked; results under different settings are not comparable.' },
       { id: 'risk', text: 'DRAFT — A risk is linked to a model only where a source states it.' },
-      { id: 'review', text: 'DRAFT — Every record is checked by a person against its sources before it is published. Nothing is published automatically, and no AI publishes anything.' },
+      { id: 'review', text: FIRST_RELEASE_BASIS },
     ],
     limitations: ['DRAFT — Not a complete list of models: it holds models announced through the registered sources (developers\' newsrooms and official model repositories).'],
   },

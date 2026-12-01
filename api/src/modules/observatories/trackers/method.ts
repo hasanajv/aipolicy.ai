@@ -13,7 +13,8 @@ export async function briefingStatus(db: Db, o: IntelObservatory) {
     note: 'DRAFT — The monthly briefing will be written with AI from the month\'s published items only, with a citation for every statement, and read by a person before publication. AI is switched off: no briefing has been written.' };
 }
 
-/** Sources (collected by the observatory's trackers, or registered and read by a person), the rules and the review. */
+/** Sources (collected by the observatory's trackers, or registered and read by a person), the rules and the review.
+ *  Rule 3 states the actual approval bases (methodology audit A2; DECISIONS 1 Dec 2026, "Truthful verification wording"). */
 export async function observatoryMethod(db: Db, o: IntelObservatory, ds: any) {
   const p = product(o.slug)!;
   const datasets = [...new Set(p.trackers.map((t) => t.dataset))];
@@ -33,7 +34,7 @@ export async function observatoryMethod(db: Db, o: IntelObservatory, ds: any) {
     rules: [
       'DRAFT — An observatory follows what is changing in its field. Its items are its own (models, papers, developments) found in registered free sources by written rules — never by AI, and never a copy of a database record.',
       'DRAFT — Every item carries its source, and the source\'s own words where it states something; what a developer states is shown as stated, not as verified.',
-      'DRAFT — Collectors only propose candidates. A person checks each one against its source and approves it; items of a monthly update also wait for the owner\'s approval. Nothing is published automatically.',
+      'DRAFT — Collectors only propose candidates. Each one is checked against its source before it is published. Items of the first release may be approved after an independent AI check of each item against its official source (recorded under the account "aipolicy first release — AI-checked"; no person read those items one by one); an item that check did not confirm waits for a person. Items of a monthly update are approved by a person and wait for the owner\'s approval of the update. Nothing is published without a recorded approval.',
       'DRAFT — Orders are by date, name or title. Nothing is ranked, scored or combined into an index.',
       `DRAFT — Topics follow the written keyword rules of the observatories' taxonomy (version ${TAXONOMY_VERSION}) or a person's decision.`,
     ],
@@ -46,7 +47,7 @@ export async function observatoryRelated(db: Db, key: string) {
   const ids = p.related.map((r) => r.dataset);
   const counts = new Map((await db.query<{ dataset: string; n: number }>(`SELECT dataset, count(*)::int AS n FROM ke_public_records WHERE dataset = ANY($1::text[]) GROUP BY 1`, [ids]).catch(() => ({ rows: [] as { dataset: string; n: number }[] }))).rows.map((r) => [r.dataset, r.n]));
   const names = new Map((await db.query<{ id: string; name: string; public: boolean }>(`SELECT id, name, public FROM ds_datasets WHERE id = ANY($1::text[])`, [ids])).rows.map((r) => [r.id, r]));
-  return { observatory: key, wording: 'draft' as const, note: 'DRAFT — The databases are separate archives of verified records. These links lead to them; the observatory does not repeat their records.',
+  return { observatory: key, wording: 'draft' as const, note: 'DRAFT — The databases are separate archives of published records, each with its sources. These links lead to them; the observatory does not repeat their records.',
     items: await Promise.all(p.related.map(async (r) => ({ dataset: r.dataset, label: r.where ? r.label : names.get(r.dataset)?.name ?? r.label, href: r.href,
       // step 2: a Law & Standards link narrowed to a kind of record (e.g. national strategies) counts only those published records
       published_records: r.where ? ((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ke_public_records k JOIN intel_records x ON x.id::text = k.record_id

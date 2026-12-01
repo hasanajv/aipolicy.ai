@@ -495,3 +495,17 @@ Decisions 1–4 of §5.4: approved by the owner (blanket approval via the lead, 
 | Notes (new first line, both trackers) | — | A view of the Global AI Law & Standards Database … reviewed there. |
 | Law & Standards subtypes (taxonomy, admin and public filters) | — | Export-control rule or listing (AI chips, chip-making equipment, model weights) · Chip subsidy or industrial-policy act |
 | Admin: Provision Matrix | — | Threshold values · "A value attached to a Law & Standards candidate is approved once the candidate has become a record (verification queue)." |
+
+## 1 Dec 2026 — Live-only pass (DRAFT)
+
+| Key (`site/src/content/arms/observatories.json`) | Was | Now (DRAFT) |
+|---|---|---|
+| description | Six aipolicy observatories, in build: each follows … | Six aipolicy observatories: each follows … |
+| badge | In build | (none) |
+| card.stage | Trackers running / Trackers in build | Live / (no chip) |
+| card.plannedTracks | Will track | Follows |
+| trackers.inBuild / summary.inBuild | This observatory's trackers are in build. It will follow: / This observatory is in build. It is designed to follow: | This observatory follows: |
+| trackers.inBuildNote | Until they are built, this page shows the observatory's scope and its honest state. | Its trackers appear here once the first items have been checked against their sources. |
+| briefing (section) | badge DRAFT, "Briefings start when AI is switched on." | Section hidden until AI-written content operates (content/features.json aiWriting) |
+| trackers.lsCandidate (new) | — | Candidate — awaiting review in Law & Standards (drawer, "Record in the Law & Standards Database" of a view item whose record is not yet published) |
+| method.editionWord (new) | edition in build (citation) | monthly edition |

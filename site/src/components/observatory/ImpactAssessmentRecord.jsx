@@ -9,7 +9,7 @@ import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const CONTENTS = ['risks', 'affected_groups', 'consultation', 'mitigation', 'oversight', 'monitoring'];
-const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
+const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 export default function ImpactAssessmentRecord({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
@@ -25,7 +25,7 @@ export default function ImpactAssessmentRecord({ id: given, initial } = {}) {
       <dl class="hb-kv">
         <Row k={F.type} v={L.assessment_type} /><Row k={F.framework} v={L.legal_framework} /><Row k={F.frameworkDetail} v={r.legal_framework_detail} />
         <div><dt>{F.completion}</dt><dd>{L.completion_status}{r.completion_source_url && <> · <Link u={r.completion_source_url} /></>}</dd></div>
-        <Row k={F.assessed} v={r.assessed_on} /><Row k={F.published} v={r.published_on} /><Row k={F.statusAsOf} v={r.status_as_of} />
+        <Row k={F.assessed} v={r.assessed_on} /><Row k={F.published} v={r.published_on} /><Row k={F.statusAsOf} v={r.status_as_of} a="date" />
         <Row k={F.organisation} v={r.authority_name} /><Row k={F.author} v={r.author_name} />
         {r.reviewer_name && <div><dt>{F.reviewer}</dt><dd>{r.reviewer_name} · <Link u={r.reviewer_source_url} /></dd></div>}
         <Row k={F.system} v={r.ai_system_name} /><Row k={F.sector} v={L.sector} />

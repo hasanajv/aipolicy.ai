@@ -24,7 +24,16 @@ export const compact = (n) => {
   if (a >= 1e4) return `${+(v / 1e3).toFixed(0)}K`;
   return num(v);
 };
-export const pct = (n, of) => (of ? Math.round((n / of) * 100) : 0);
+// THE ROUNDING RULE FOR SHARES (one rule for the platform; methodology audit C6, 1 Dec 2026; the API states the same rule
+// with the observatories' figures, api trackers/dates.ts sharePercent): a share is shown as a whole per cent, rounded half
+// up; "<1" when it is above zero but rounds to 0, ">99" when it is below the whole but rounds to 100; no percentage when
+// the denominator is zero. `pct` is the number (for widths and sorting); `pctText` is what a reader sees.
+export const pct = (n, of) => (of ? Math.floor((n / of) * 100 + 0.5) : 0);
+export const pctText = (n, of) => {
+  if (!(of > 0)) return '0';   // no share exists without a denominator: pages hide the figure then; this is only the fallback text
+  const p = pct(n, of);
+  return n > 0 && p === 0 ? '<1' : n < of && p >= 100 ? '>99' : String(p);
+};
 export const fill = (t, o) => String(t ?? '').replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
 /** 2026-11-25 / 2026-11 / 2026 → "25 Nov 2026" / "Nov 2026" / "2026" (as precise as the source). */
 export function fmtDate(d) {

@@ -6,6 +6,7 @@ import type { Db } from './db.js';
 import { seedCountries } from './countries.js';
 import { seedIntel } from './intel/taxonomy.js';
 import { grantRuntimeRole, runtimeRoleFromEnv } from './db-roles.js';
+import { seedAndVerifyTargets, seedTargets } from './modules/targets/seed.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../migrations');
 
@@ -97,6 +98,7 @@ async function migrateOn(db: Db, runtimeRole: string | null, env: NodeJS.Process
     }
     const done = new Set((await tx.query<{ version: string }>('SELECT version FROM schema_migrations')).rows.map((r) => r.version));
     const files: string[] = [];
+    let targetsSeeded = false;
     const release = env.AIPOLICY_RELEASE ?? env.GIT_SHA ?? null;
     for (const file of migrationFiles()) {
       if (done.has(file)) continue;
@@ -104,9 +106,12 @@ async function migrateOn(db: Db, runtimeRole: string | null, env: NodeJS.Process
       await tx.exec(text);
       await tx.query('INSERT INTO schema_migrations (version, checksum, applied_by_release) VALUES ($1, $2, $3)', [file, migrationChecksum(text), release]);
       files.push(file);
+      // Later migrations reference aip_targets (foreign keys, triggers): seed it as soon as it exists (again at the end).
+      if (!targetsSeeded && (await tx.query<{ t: string | null }>(`SELECT to_regclass('aip_targets')::text AS t`)).rows[0]?.t) { await seedTargets(tx); targetsSeeded = true; }
     }
     await seedCountries(tx); // reference data, idempotent
     await seedIntel(tx);
+    await seedAndVerifyTargets(tx, env);   // the Target Registry (modules/targets/registry.ts), verified against ds_datasets
     await lockPublicApi(tx);
     if (runtimeRole) await grantRuntimeRole(tx, runtimeRole);   // after lockPublicApi: its RLS switch needs the runtime role's policy
     return files;

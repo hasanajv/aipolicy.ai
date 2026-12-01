@@ -8,7 +8,7 @@ import T from '../../content/standards-implementation.json';
 import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
-const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
+const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 export default function StandardsRecord({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
@@ -39,7 +39,7 @@ export default function StandardsRecord({ id: given, initial } = {}) {
         {r.certification_body_name && <div><dt>{F.certification}</dt><dd>{r.certification_body_name}{r.certificate_reference && ` · ${F.certificate}: ${r.certificate_reference}`} · <Link u={r.certification_source} /></dd></div>}
         <Row k={F.organisation} v={r.organisation_name} /><Row k={F.system} v={r.system_name} />
         {r.effective_on && <div><dt>{F.date}</dt><dd>{r.effective_on} · <Link u={r.effective_source} /></dd></div>}
-        <Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} />
+        <Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} a="date" />
       </dl>
     </RecordFrame>
   );

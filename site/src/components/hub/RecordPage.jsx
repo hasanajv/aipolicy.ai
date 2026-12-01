@@ -8,6 +8,7 @@ import { L, statusGroup, fmtLong, firstDay, hostOf, Tick, ExtIcon } from './reco
 import ChangesOverTime from './ChangesOverTime.jsx';
 import { VerificationDimensions, LegalStatusBrief } from '../drafts/DraftFields.jsx';
 import { brandify } from '../Brand.jsx';
+import { RecordSheet } from '../ds/record/RecordSheet.jsx';   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this layout as it was
 
 const R = T.record, C = T.common, V = T.verify, P = L.record;
 const DATE_ROWS = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
@@ -216,7 +217,20 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   const firstQuoteId = {};
   const quoteId = (field) => { if (firstQuoteId[field]) return undefined; firstQuoteId[field] = true; return `rp-q-${field}`; };
 
+  // The annotated sheet (design pass, part 2): the notes are built from what this page already shows.
+  const top = official ?? fallback;
+  const sheetSources = [...(top ? [{ url: top.url, publisher: hostOf(top.url), official: !!official }] : []),
+    ...src.checks.filter((k) => (k.final_url ?? k.url) !== top?.url && k.url !== top?.url).map((k) => ({ url: k.final_url ?? k.url, publisher: hostOf(k.final_url ?? k.url), official: k.source_tier === 1 })),
+    ...src.listed.filter((e) => e.url !== top?.url).map((e) => ({ url: e.url, publisher: e.publisher || hostOf(e.url) }))];
+  const quoteCheck = src.checks.find((k) => k.quotes.length);
+  const dateRow = dateRows.find((x) => r[x.k]);
+  const sheet = { sources: sheetSources, quote: quoteCheck ? { text: quoteCheck.quotes[0].quote, lang: r.original_language, supports: fieldName(quoteCheck.quotes[0].field) } : null,
+    date: dateRow ? { label: dateRow.label, value: r[dateRow.k], basis: dateRow.check ? P.dates.confirmed : null } : null,
+    // the timeline shows the dates the record layer keeps (first recorded, last change): the published changes are in "What changed over time" on the sheet
+    changes: [] };
   return (
+    <RecordSheet dataset="law-and-standards" id={r.id} title={r.title} {...sheet} version={r.version ?? history[0]?.version ?? null} publishedAt={r.published_at} updatedAt={r.updated_at} lastChecked={vf.at}
+      cite={citation()} page={`/intelligence-hub/record/?id=${r.id}`} api={`/v1/intel/records/${r.id}`} corrections="law-and-standards">
     <article class="rp" aria-label={`${P.articleLabel}: ${r.title}`} data-kind={r.kind} data-status={r.status ?? ''} data-outcome={vf.outcome ?? 'not_verified'}>
       <p class="rp-printtitle" aria-hidden="true">{r.title}</p>
 
@@ -236,7 +250,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
           {r.original_title && r.original_title !== r.title && <p class="rp-orig"><span>{P.originalTitle}: </span><span lang={r.original_language || undefined}>{r.original_title}</span></p>}
           {r.title_machine_translated && <p class="rp-orig">{C.machineTranslation}</p>}
         </div>
-        <div class="rp-top__src" data-official>
+        <div class="rp-top__src" data-official data-anchor={top ? 'source' : undefined}>
           {official ? <>
             <a class="rp-official" data-official-link href={official.url} target="_blank" rel="noopener noreferrer" title={fill(P.official.host, { host: hostOf(official.url) })}>
               <span>{official.label}</span><ExtIcon /><span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -266,7 +280,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
             <h2 class="hd-h" id="rp-dates">{P.dates.title}</h2>
             {dateRows.length ? <div class="hd-scroll"><table class="hd-grid rp-datetable" data-dates>
               <thead><tr><th scope="col">{P.dates.event}</th><th scope="col">{P.dates.date}</th>{anyConfirmed && <th scope="col">{P.dates.confirmation}</th>}</tr></thead>
-              <tbody>{dateRows.map(({ k, check, label }) => <tr data-date={k}>
+              <tbody>{dateRows.map(({ k, check, label }) => <tr data-date={k} data-anchor={k === dateRow?.k ? 'date' : undefined}>
                 <th scope="row">{label}</th>
                 <td class="rp-date">{r[k] ? <time datetime={r[k]}>{fmtLong(r[k])}</time> : <span class="rp-blank">{P.dates.notRecorded}</span>}</td>
                 {anyConfirmed && <td class="rp-conf">{check && <a href={`#rp-q-${k}`} data-confirmed={k}><Tick />{P.dates.confirmed}<span class="rp-conf__host"> · {hostOf(check.final_url ?? check.url)}</span></a>}</td>}
@@ -293,7 +307,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
                     <p class="rp-srcitem__meta"><span>{fill(P.sources.checked, { date: '' })}<time datetime={k.checked_at}>{fmtDate(k.checked_at)}</time></span><span>{k.outcome_label}</span><span>{V.methods[k.method] ?? k.method}</span>{!k.current && <span>{P.sources.earlier}</span>}</p>
                     {byField.size ? <dl class="rp-quotes">{[...byField].map(([field, quotes]) => <div>
                       <dt>{P.sources.supports}: {fieldName(field)}</dt>
-                      {quotes.map((q, i) => <dd><blockquote id={k.current && i === 0 ? quoteId(field) : undefined}>{q}</blockquote></dd>)}
+                      {quotes.map((q, i) => <dd><blockquote id={k.current && i === 0 ? quoteId(field) : undefined} data-anchor={k === quoteCheck && i === 0 && field === quoteCheck.quotes[0].field ? 'quote' : undefined}>{q}</blockquote></dd>)}
                     </div>)}</dl> : <p class="rp-quiet">{failed ? P.sources.notRetrieved : P.sources.noQuotes}</p>}
                   </li>
                 );
@@ -360,7 +374,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
         </div>
 
         <aside class="rp-side">
-          <section class="hd-panel rp-citebox" aria-labelledby="rp-cite">
+          <section class="hd-panel rp-citebox" aria-labelledby="rp-cite" data-rs-plain>
             <h2 class="hd-h" id="rp-cite">{P.cite.title}</h2>
             <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.cite.note}</p>
@@ -408,5 +422,6 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
         </aside>
       </div>
     </article>
+    </RecordSheet>
   );
 }

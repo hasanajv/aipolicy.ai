@@ -21,9 +21,9 @@
       }
     ],
     "crumb": {
-      "_note": "Breadcrumb of the databases of the AI Bias arm that live outside /registry/ (Evaluations, Accountability): \"AI Bias / …\", the app tab's approved name (content/app.json tabs).",
-      "label": "AI Bias",
-      "href": "/registry/"
+      "_note": "Breadcrumb of the Evaluations and Accountability databases: \"Databases / …\" (IA review change 1, 1 Dec 2026: the AI Bias grouping is retired; was \"AI Bias\" → /registry/).",
+      "label": "Databases",
+      "href": "/databases/"
     }
   },
   "hub": {
@@ -76,12 +76,12 @@
     "_note": "One small line on the Intelligence Hub entrance and on the AI Bias arm page: the page's own title and \"in build\" (content/research-assistant.json pageTitle; CLAUDE.md rule 4). Not in the header.",
     "href": "/research-assistant/",
     "label": "Ask aipolicy: research assistant",
-    "inBuild": "(in build)"
+    "inBuild": ""
   },
   "biasRegistry": {
     "_note": "The Bias Registry's own panel on the AI Bias arm page. Verbatim reuse of approved wording: kicker (the pre-launch kicker the Incident Map carried until 24 Nov 2026; kept for the Bias Registry, CLAUDE.md rule 1), text (arms/registry.json header.intro, first sentence), foot (registry-stats.json lede, second sentence), report (arms/registry.json header.ctaLabel), figure label (registry-stats.json total), open (registry-pulse.json more). New: figuresLabel.",
     "tag": "BR",
-    "kicker": "Database · In build",
+    "kicker": "Database",
     "name": "Bias Registry",
     "text": "A confidential reporting platform for individuals who have experienced unequal treatment, discrimination or other harms from AI systems.",
     "foot": "Individual reports are never shown.",
@@ -105,7 +105,7 @@
     "method": "Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.",
     "use": {
       "title": "Use the data",
-      "note": "With a free account, the published aggregate tables can be downloaded: reports by answer and by region, reports by month, and the shares of answers to the rights questions. Never a single report.",
+      "note": "Without an account, the published aggregate tables can be downloaded: reports by answer and by region, reports by month, and the shares of answers to the rights questions. Never a single report.",
       "licence": "Licence: aipolicy's published aggregate statistics of the Bias Registry (counts and shares, never a single report) are available under CC BY 4.0 — reuse with credit to aipolicy. Individual reports are never published, under any licence.",
       "csv": [
         [
@@ -128,34 +128,46 @@
     "intro": "Each database is a separate, sourced collection. Each card shows what the database holds, how much of it is published today and the date of its data. The figures are read live from the aipolicy API.",
     "groups": [
       {
-        "id": "bias",
-        "title": "AI Bias",
-        "note": "Four databases on what happens to people: documented cases of harm, evaluations and audits of AI systems, routes to remedy, and people's own reports of AI bias.",
-        "open": "Open the AI Bias page",
-        "href": "/registry/",
+        "id": "laws",
+        "title": "Laws and rules",
+        "note": "AI laws, regulations and strategies, the major AI laws compared clause by clause, and the technical standards that laws rely on.",
+        "items": [
+          "law-and-standards",
+          "law-provisions",
+          "standards-implementation"
+        ],
+        "color": "#008C99"
+      },
+      {
+        "id": "government",
+        "title": "AI in government",
+        "note": "AI and algorithms that public bodies say they use, and published assessments of what those systems could do to people.",
+        "items": [
+          "algorithm-register",
+          "impact-assessments"
+        ],
+        "color": "#2F5D62"
+      },
+      {
+        "id": "oversight",
+        "title": "Oversight and enforcement",
+        "note": "Published tests and audits of AI systems, and the fines, orders and court cases about them.",
+        "items": [
+          "evaluations",
+          "enforcement"
+        ],
+        "color": "#7A5C3E"
+      },
+      {
+        "id": "harm",
+        "title": "Harm and remedy",
+        "note": "Documented cases where an AI system harmed people, and your rights and routes to remedy when AI decides about you.",
         "items": [
           "incident-map",
-          "evaluations",
           "accountability",
           "bias-registry"
         ],
         "color": "#B23B2E"
-      },
-      {
-        "id": "hub",
-        "title": "Intelligence Hub",
-        "note": "Six databases on the rules and how they are applied: AI law and standards, enforcement, public-sector algorithms, impact assessments, and how standards and governance are implemented.",
-        "open": "Open the Intelligence Hub",
-        "href": "/intelligence-hub/",
-        "items": [
-          "law-and-standards",
-          "enforcement",
-          "algorithm-register",
-          "impact-assessments",
-          "standards-implementation",
-          "governance-implementation"
-        ],
-        "color": "#008C99"
       }
     ],
     "otherTitle": "Other databases",
@@ -306,11 +318,22 @@
         "n": 10,
         "page": "/governance-implementation/",
         "method": "/governance-implementation/codebook/"
+      },
+      "law-provisions": {
+        "oneLine": "Major AI laws compared clause by clause, with the exact words of each law.",
+        "count": {
+          "key": "cells",
+          "label": "coded provisions"
+        },
+        "places": null,
+        "name": "AI Law Provision Matrix",
+        "n": null,
+        "page": "/ai-law-provisions/",
+        "method": "/ai-law-provisions/#method"
       }
     },
     "labels": {
       "kicker": "Database {n}",
-      "inDevelopment": "In development",
       "records": "Published",
       "coverage": "Coverage",
       "cadence": "Updates",
@@ -344,7 +367,7 @@
         "next": "next monthly update {date}"
       },
       "mapTitle": "Where the databases have published entries",
-      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The Bias Registry and the AI Governance Implementation Database are not mapped here: the first publishes no places, the second has no country breakdown on this page yet.",
+      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The AI Governance Implementation Database and the AI Law Provision Matrix are not mapped here: they have no country breakdown on this page yet.",
       "mapLegend": "Databases with entries",
       "mapNone": "none yet",
       "mapTip": "{name}: {n} of the databases",
@@ -363,10 +386,11 @@
     },
     "ask": {
       "kicker": "Ask aipolicy",
-      "badge": "In build",
-      "text": "Ask a question of these databases: answers come from the published records, with a source for every statement. Ask aipolicy is in build and will be available only to paying subscribers.",
+      "text": "Ask a question of these databases: answers come from the published records, with a source for every statement.",
       "link": "Ask aipolicy",
-      "href": "/ask/"
-    }
+      "href": "/ask/",
+      "liveWhen": "ask"
+    },
+    "_groups_note": "DRAFT (IA review change 1, 1 Dec 2026; docs/architecture/IA-REVIEW-2026-12-01.md §2.2, §4.3): four subject groups replace the \"AI Bias\" and \"Intelligence Hub\" groupings. Group titles and notes are DRAFT, listed in docs/WORDING-PACK-DATABASES.md (\"Subject groups\"). The Bias Registry is shown only once its intake operates (content/features.json biasReporting). The AI Law Provision Matrix is listed under Laws and rules. Databases the API lists that no group names (the AI Governance Implementation Database, which the review moves to Research & Analysis as indicators) appear under otherTitle."
   }
 }

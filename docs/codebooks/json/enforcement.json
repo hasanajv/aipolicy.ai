@@ -1,0 +1,1151 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "enforcement",
+  "title": "AI Enforcement & Litigation Tracker",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../enforcement.md",
+  "description": "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status. A living database, updated monthly.",
+  "coverage": "A living database: it is updated every month, and new actions are added only after they have been checked against their official sources. It is not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": true,
+  "rules_wording": "approved",
+  "unit_of_observation": "action",
+  "id_pattern": "^EN-[0-9A-F]{8,12}$",
+  "api": "/v1/enforcement",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "enf_actions",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Decisions, judgments and other official texts remain their authors'; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "Names the action: the authority or court, the respondent, the subject.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "About the legal action in our own words, neutral; an allegation is written as an allegation.",
+        "constraints": {
+          "required": true,
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "filter": true
+        }
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries concerned",
+        "type": "array",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "countries",
+          "table": "obs_records",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Jurisdiction (narrower than the country)",
+        "type": "string",
+        "description": "(schema note: free text or ISO 3166-2 where narrower than the country)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the decision date, else the opening date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "action_type",
+        "title": "Type of action",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "regulatory",
+            "litigation",
+            "other"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "regulatory",
+              "label": "Regulatory or supervisory action",
+              "definition": "An action by a regulator, a data protection authority, an equality body, a competition or consumer authority."
+            },
+            {
+              "code": "litigation",
+              "label": "Court proceedings",
+              "definition": "A case before a court or tribunal."
+            },
+            {
+              "code": "other",
+              "label": "Other proceedings",
+              "definition": "An inquiry, an ombudsman procedure or another formal proceeding."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "procedural_status",
+        "title": "Procedural status",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "investigation",
+            "complaint",
+            "preliminary_finding",
+            "final_decision",
+            "under_appeal",
+            "overturned",
+            "settled",
+            "closed_without_finding"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "investigation",
+              "label": "Investigation",
+              "definition": "An authority has opened an investigation or an inquiry, or announced that it is examining the matter. Nothing has been decided. An investigation is not a finding of wrongdoing."
+            },
+            {
+              "code": "complaint",
+              "label": "Complaint or lawsuit filed",
+              "definition": "A complaint has been lodged with an authority, or a case has been filed in court. The claims are allegations that have not been proven."
+            },
+            {
+              "code": "preliminary_finding",
+              "label": "Preliminary finding",
+              "definition": "An authority has set out a preliminary view (for example a statement of objections or a notice of intent). It is not a final decision, and the respondent can answer it."
+            },
+            {
+              "code": "final_decision",
+              "label": "Decision or judgment",
+              "definition": "An authority or a court has decided the matter, and the sources show no pending appeal at the date stated."
+            },
+            {
+              "code": "under_appeal",
+              "label": "Decision under appeal",
+              "definition": "A decision or judgment has been given and is being challenged. It may be changed or set aside."
+            },
+            {
+              "code": "overturned",
+              "label": "Overturned or annulled",
+              "definition": "An earlier decision was set aside by a court or a higher authority, and no later ruling has restored it."
+            },
+            {
+              "code": "settled",
+              "label": "Settled",
+              "definition": "The matter was settled. A settlement is not a finding of wrongdoing."
+            },
+            {
+              "code": "closed_without_finding",
+              "label": "Closed without a finding",
+              "definition": "The authority or court closed the matter without deciding whether there was a violation."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "finding",
+        "title": "Finding",
+        "type": "string",
+        "description": "Set automatically where no body has decided.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "none",
+            "preliminary_violation",
+            "violation",
+            "no_violation",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "none",
+              "label": "No finding",
+              "definition": "No deciding body has found a violation or its absence (an investigation, a complaint, a settlement, a closure without a finding, or an overturned decision)."
+            },
+            {
+              "code": "preliminary_violation",
+              "label": "Preliminary finding of a violation (not final)",
+              "definition": "An authority has said, provisionally, that it considers there was a violation. The respondent can answer; nothing is final."
+            },
+            {
+              "code": "violation",
+              "label": "Violation found",
+              "definition": "The deciding body found a violation of the law cited."
+            },
+            {
+              "code": "no_violation",
+              "label": "No violation found or claim rejected",
+              "definition": "The deciding body found no violation, or rejected the claim."
+            },
+            {
+              "code": "not_stated",
+              "label": "Decided; finding not stated in the sources",
+              "definition": "The matter was decided, but the sources consulted do not state whether a violation was found."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "authority_name",
+        "title": "Authority or court",
+        "type": "string",
+        "description": "(schema note: the authority or court as the source names it)",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "authority_entity_id",
+        "title": "Authority (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `authority`, entity types AUTH, INST, DEPT, ORG); the name as the source gives it is in `authority_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "authority",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG"
+            ],
+            "nameField": "authority_name"
+          }
+        }
+      },
+      {
+        "name": "respondent_name",
+        "title": "Respondent",
+        "type": "string",
+        "description": "(schema note: the organisation the action is against (or the defendant))",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "respondent_entity_id",
+        "title": "Respondent (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `respondent`, entity types CO, ORG, AUTH, INST, DEPT); the name as the source gives it is in `respondent_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "respondent",
+            "types": [
+              "CO",
+              "ORG",
+              "AUTH",
+              "INST",
+              "DEPT"
+            ],
+            "nameField": "respondent_name"
+          }
+        }
+      },
+      {
+        "name": "ai_system_name",
+        "title": "AI system",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "ai_system_entity_id",
+        "title": "AI system (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `ai_system`, entity types SYS, MOD); the name as the source gives it is in `ai_system_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "ai_system",
+            "types": [
+              "SYS",
+              "MOD"
+            ],
+            "nameField": "ai_system_name"
+          }
+        }
+      },
+      {
+        "name": "legal_frameworks",
+        "title": "Legal framework",
+        "type": "array",
+        "description": "As the decision cites it, e.g. \"GDPR Art. 22\". (schema note: as cited, e.g. \"GDPR Art. 22\", \"FTC Act s. 5\")",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "enf_actions",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "legal_framework_entity_ids",
+        "title": "Legal framework (entities)",
+        "type": "array",
+        "description": "(schema note: LAW entities (ent_entities) where resolved)",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "enf_actions",
+          "column_type": "text[]",
+          "public": false,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "alleged_violation",
+        "title": "Alleged violation",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "opened_on",
+        "title": "Opened",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: YYYY, YYYY-MM or YYYY-MM-DD)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "decided_on",
+        "title": "Decided",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => DECIDED.includes(status(r) ?? '')",
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Status as of",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date on which a source last confirmed the procedural status. (schema note: the date the procedural status was last confirmed in a source)",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "outcome",
+        "title": "Outcome",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => DECIDED.includes(status(r) ?? '') || status(r) === 'preliminary_finding'",
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "sanction_type",
+        "title": "Sanction or measure",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "enum": [
+            "fine",
+            "order",
+            "ban",
+            "warning",
+            "reprimand",
+            "damages",
+            "settlement_payment",
+            "other",
+            "none"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "values": [
+            {
+              "code": "fine",
+              "label": "Fine",
+              "definition": null
+            },
+            {
+              "code": "order",
+              "label": "Order to comply, stop or change",
+              "definition": null
+            },
+            {
+              "code": "ban",
+              "label": "Ban or suspension",
+              "definition": null
+            },
+            {
+              "code": "warning",
+              "label": "Warning",
+              "definition": null
+            },
+            {
+              "code": "reprimand",
+              "label": "Reprimand",
+              "definition": null
+            },
+            {
+              "code": "damages",
+              "label": "Damages or compensation",
+              "definition": null
+            },
+            {
+              "code": "settlement_payment",
+              "label": "Settlement payment",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other sanction or measure",
+              "definition": null
+            },
+            {
+              "code": "none",
+              "label": "No sanction",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "sanction_amount",
+        "title": "Amount",
+        "type": "number",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "x-aipolicy": {
+          "kind": "number",
+          "table": "enf_actions",
+          "column_type": "numeric",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "sanction_currency",
+        "title": "Currency",
+        "type": "string",
+        "format": "currency-code",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "x-aipolicy": {
+          "kind": "currency",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.sanction_amount != null",
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "remedy",
+        "title": "Remedy",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "appeal_status",
+        "title": "Appeal",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "enum": [
+            "none_known",
+            "possible",
+            "lodged",
+            "decided",
+            "not_applicable"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => DECIDED.includes(status(r) ?? '')",
+          "values": [
+            {
+              "code": "none_known",
+              "label": "No appeal known",
+              "definition": null
+            },
+            {
+              "code": "possible",
+              "label": "Appeal still possible",
+              "definition": null
+            },
+            {
+              "code": "lodged",
+              "label": "Appeal lodged",
+              "definition": null
+            },
+            {
+              "code": "decided",
+              "label": "Appeal decided",
+              "definition": null
+            },
+            {
+              "code": "not_applicable",
+              "label": "Not applicable",
+              "definition": null
+            }
+          ],
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "appeal_note",
+        "title": "Appeal (details)",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "final_status",
+        "title": "Final status",
+        "type": "string",
+        "description": "Applies to records with a decision (decided, under appeal, overturned, settled or closed).",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "pending",
+            "final",
+            "unknown"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "pending",
+              "label": "Pending",
+              "definition": "The matter is not finally decided."
+            },
+            {
+              "code": "final",
+              "label": "Final",
+              "definition": "As far as the sources show, the matter is finally decided."
+            },
+            {
+              "code": "unknown",
+              "label": "Not known",
+              "definition": "The sources consulted do not show whether the matter is final."
+            }
+          ],
+          "filter": true,
+          "visibility": {
+            "subset": "x.procedural_status IN ('final_decision', 'under_appeal', 'overturned', 'settled', 'closed_without_finding')",
+            "label": "with a decision (decided, under appeal, overturned, settled or closed)"
+          }
+        }
+      },
+      {
+        "name": "official_decision_url",
+        "title": "Official decision",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "case_reference",
+        "title": "Case or decision number",
+        "type": "string",
+        "description": "(schema note: docket number, ECLI, decision number)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "respondent_position",
+        "title": "Position of the respondent",
+        "type": "string",
+        "description": "While nothing is final: what the respondent said, or \"No public statement found in the sources consulted\". (schema note: what the respondent said (required while nothing is final)) Applies to records not final (investigation, complaint, preliminary finding, under appeal).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "enf_actions",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => NOT_FINAL.includes(status(r) ?? '')",
+          "visibility": {
+            "subset": "x.procedural_status IN ('investigation', 'complaint', 'preliminary_finding', 'under_appeal')",
+            "label": "not final (investigation, complaint, preliminary finding, under appeal)"
+          }
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_decision",
+      "label": "Decision of the authority",
+      "definition": null
+    },
+    {
+      "code": "court_judgment",
+      "label": "Court judgment or order",
+      "definition": null
+    },
+    {
+      "code": "court_filing",
+      "label": "Court filing (complaint, petition)",
+      "definition": null
+    },
+    {
+      "code": "authority_announcement",
+      "label": "Announcement of the authority or court",
+      "definition": null
+    },
+    {
+      "code": "official_register",
+      "label": "Official register or case database",
+      "definition": null
+    },
+    {
+      "code": "official_report",
+      "label": "Official report",
+      "definition": null
+    },
+    {
+      "code": "respondent_statement",
+      "label": "Statement by the respondent",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "ngo_report",
+      "label": "Civil-society report",
+      "definition": null
+    },
+    {
+      "code": "research",
+      "label": "Research",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_decision",
+    "court_judgment",
+    "court_filing",
+    "authority_announcement",
+    "official_register",
+    "official_report"
+  ],
+  "event_types": [
+    {
+      "code": "opened",
+      "label": "Investigation opened",
+      "definition": null
+    },
+    {
+      "code": "complaint_filed",
+      "label": "Complaint or lawsuit filed",
+      "definition": null
+    },
+    {
+      "code": "preliminary_finding",
+      "label": "Preliminary finding",
+      "definition": null
+    },
+    {
+      "code": "hearing",
+      "label": "Hearing",
+      "definition": null
+    },
+    {
+      "code": "decision",
+      "label": "Decision or judgment",
+      "definition": null
+    },
+    {
+      "code": "appeal_lodged",
+      "label": "Appeal lodged",
+      "definition": null
+    },
+    {
+      "code": "appeal_decided",
+      "label": "Appeal decided",
+      "definition": null
+    },
+    {
+      "code": "settlement",
+      "label": "Settlement",
+      "definition": null
+    },
+    {
+      "code": "closed",
+      "label": "Closed",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other step",
+      "definition": null
+    }
+  ],
+  "status_field": "procedural_status",
+  "methodology_rules": [
+    {
+      "id": "not_a_finding",
+      "text": "An investigation is never a finding of wrongdoing. The procedural status says how far a matter has got; the finding says what a deciding body found. Where no body has decided, the finding is \"No finding\"."
+    },
+    {
+      "id": "sanction",
+      "text": "An amount is shown as a sanction only where an authority or a court decided it, or a settlement was paid. A proposed or annulled amount is told in the outcome text, never as a figure."
+    },
+    {
+      "id": "position",
+      "text": "While a matter is not final, the record gives the respondent’s position, or says that no public statement was found in the sources consulted."
+    },
+    {
+      "id": "sources",
+      "text": "Every record cites at least one official source: the decision, the judgment, the filing or the authority’s own publication."
+    },
+    {
+      "id": "review",
+      "text": "Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything."
+    },
+    {
+      "id": "separate",
+      "text": "The tracker is related to, but separate from, the AI Incident Map: a record is about the legal action, and links to an Incident Map case where both rest on the same source."
+    }
+  ],
+  "limitations": [
+    "It is not a complete list. It contains the actions we could trace to official sources we opened and read.",
+    "A country with more records is not necessarily a country with more enforcement: it may publish more of its decisions."
+  ],
+  "inclusion": {
+    "keywords": [
+      "artificial intelligence",
+      "AI",
+      "A.I.",
+      "algorithm",
+      "algorithmic",
+      "automated decision",
+      "automated processing",
+      "automated individual decision",
+      "profiling",
+      "machine learning",
+      "facial recognition",
+      "biometric",
+      "chatbot",
+      "generative",
+      "large language model",
+      "LLM",
+      "ChatGPT",
+      "deepfake",
+      "scoring",
+      "recommender",
+      "intelligence artificielle",
+      "algorithme",
+      "künstliche Intelligenz",
+      "KI",
+      "Algorithmus",
+      "inteligencia artificial",
+      "algoritmo",
+      "intelligenza artificiale",
+      "kunstmatige intelligentie"
+    ],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "status_source",
+      "kind": "blocking",
+      "text": [
+        "The procedural status has its source",
+        "No source is marked as establishing the procedural status"
+      ]
+    },
+    {
+      "id": "finding_rule",
+      "kind": "blocking",
+      "text": [
+        "The finding agrees with the procedural status",
+        "An investigation is never a finding of wrongdoing: the status \"…\" allows only: …"
+      ]
+    },
+    {
+      "id": "sanction",
+      "kind": "blocking",
+      "text": [
+        "No sanction is shown for a matter that was not decided",
+        "An amount is recorded although nothing was decided (a proposed or annulled amount belongs in the outcome text)"
+      ]
+    },
+    {
+      "id": "appeal_pending",
+      "kind": "blocking",
+      "text": [
+        "An appeal is recorded as lodged, but the status is \"Decision or judgment\" (no pending appeal)"
+      ]
+    },
+    {
+      "id": "official_decision",
+      "kind": "warning",
+      "text": [
+        "The address of the official decision is not recorded"
+      ]
+    },
+    {
+      "id": "wording",
+      "kind": "warning",
+      "text": [
+        "The title or summary uses words that state a finding (e.g. \"fined\", \"violated\") although nothing has been decided"
+      ]
+    },
+    {
+      "id": "not_a_finding",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the note: \"Not decided. An investigation or a complaint is not a finding of wrongdoing.\""
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "enf_actions_action_type_check",
+      "check": "CHECK ((action_type = ANY (ARRAY['regulatory'::text, 'litigation'::text, 'other'::text])))"
+    },
+    {
+      "name": "enf_actions_appeal_status_check",
+      "check": "CHECK ((appeal_status = ANY (ARRAY['none_known'::text, 'possible'::text, 'lodged'::text, 'decided'::text, 'not_applicable'::text])))"
+    },
+    {
+      "name": "enf_actions_final_status_check",
+      "check": "CHECK ((final_status = ANY (ARRAY['pending'::text, 'final'::text, 'unknown'::text])))"
+    },
+    {
+      "name": "enf_actions_finding_check",
+      "check": "CHECK ((finding = ANY (ARRAY['none'::text, 'preliminary_violation'::text, 'violation'::text, 'no_violation'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "enf_actions_procedural_status_check",
+      "check": "CHECK ((procedural_status = ANY (ARRAY['investigation'::text, 'complaint'::text, 'preliminary_finding'::text, 'final_decision'::text, 'under_appeal'::text, 'overturned'::text, 'settled'::text, 'closed_without_finding'::text])))"
+    },
+    {
+      "name": "enf_actions_sanction_amount_check",
+      "check": "CHECK (((sanction_amount IS NULL) OR (sanction_amount >= (0)::numeric)))"
+    },
+    {
+      "name": "enf_actions_sanction_currency_check",
+      "check": "CHECK (((sanction_currency IS NULL) OR (sanction_currency ~ '^[A-Z]{3}$'::text)))"
+    },
+    {
+      "name": "enf_actions_sanction_type_check",
+      "check": "CHECK ((sanction_type = ANY (ARRAY['fine'::text, 'order'::text, 'ban'::text, 'warning'::text, 'reprimand'::text, 'damages'::text, 'settlement_payment'::text, 'other'::text, 'none'::text])))"
+    },
+    {
+      "name": "enf_amount_has_currency",
+      "check": "CHECK (((sanction_amount IS NULL) OR (sanction_currency IS NOT NULL)))"
+    },
+    {
+      "name": "enf_no_finding_without_decision",
+      "check": "CHECK (((procedural_status IS NULL) OR (finding IS NULL) OR ((procedural_status = ANY (ARRAY['investigation'::text, 'complaint'::text, 'settled'::text, 'closed_without_finding'::text, 'overturned'::text])) AND (finding = 'none'::text)) OR ((procedural_status = 'preliminary_finding'::text) AND (finding = ANY (ARRAY['none'::text, 'preliminary_violation'::text, 'no_violation'::text]))) OR ((procedural_status = ANY (ARRAY['final_decision'::text, 'under_appeal'::text])) AND (finding = ANY (ARRAY['violation'::text, 'no_violation'::text, 'not_stated'::text])))))"
+    },
+    {
+      "name": "enf_sanction_only_when_decided",
+      "check": "CHECK (((sanction_amount IS NULL) OR (procedural_status = ANY (ARRAY['final_decision'::text, 'under_appeal'::text, 'settled'::text]))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const s = status(r);\n  if (s && NO_FINDING.includes(s)) out.finding = 'none';\n  else if (s && r.finding && FINDINGS_ALLOWED[s] && !FINDINGS_ALLOWED[s]!.includes(r.finding)) out.finding = null;   // a person chooses again\n  if (s && NOT_FINAL.includes(s)) out.final_status = 'pending';\n  if (r.decided_on || r.opened_on) out.date_key = r.decided_on ?? r.opened_on;\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "database",
+      "collector": {
+        "kind": "jobs",
+        "step": "enforcement-collect",
+        "jobTypes": [
+          "enforcement_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": false
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 183,
+    "trackers": []
+  }
+}

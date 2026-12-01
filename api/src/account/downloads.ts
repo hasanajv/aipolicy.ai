@@ -1,10 +1,9 @@
-// Bulk data downloads need a free reader account.
+// Bulk data downloads: open, without an account (owner decision 1 Dec 2026, "Open downloads without login").
 //
-// The files of the three public databases (CSV and JSON exports, Excel datasets) are served only to a signed-in
-// reader. Everything else stays public: pages, lists, search and the per-record JSON.
-//
-// Two ways to prove the reader, checked by ONE middleware (requireReader) that app.ts puts in front of every path
-// in DOWNLOADS:
+// The CC BY data files of the databases and observatories (CSV, JSON, Excel, R) are served to anyone; ONE middleware
+// (openDownload) in front of every path in DOWNLOADS keeps the rate limits. Until 1 Dec 2026 these files needed a
+// free reader account; a reader who is signed in is still recognised, so their downloads keep counting against their
+// own limit and stay in their download history. Two ways to recognise a reader:
 //   1. `Authorization: Bearer <session token>`, exactly as the account routes (findReader below is their lookup).
 //   2. `?ticket=…`: a short-lived, single-purpose ticket, so that a large file can be fetched by a plain link
 //      (a browser navigation cannot send the Authorization header). A signed-in reader asks for one with
@@ -16,7 +15,7 @@
 // time. No IP address. Tickets and tokens are never logged. Formats: csv, json, xlsx and, since migration 215, r (the
 // "Download for R" ZIP: data, labelled base-R script, codebook, README, checksums; modules/publishing/r-package.ts).
 import crypto from 'node:crypto';
-import type { Context, MiddlewareHandler } from 'hono';
+import type { MiddlewareHandler } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { hmac } from '../crypto.js';
 import { hit } from '../ratelimit.js';
@@ -108,12 +107,13 @@ function ticketReader(secret: Buffer, ticket: string, path: string, q: URLSearch
 }
 
 /**
- * In front of every bulk download: 401 `sign_in_required` unless the request carries a reader session or a valid
- * ticket. Limits each reader, keeps the file out of shared caches, and records a download that was served.
+ * In front of every bulk download. Open downloads without login (owner decision 1 Dec 2026): the CC BY data files are
+ * served to anyone. Rate limits stay: a signed-in reader (session or ticket) draws on the per-reader limit as before and
+ * the download is recorded in reader_downloads; an anonymous request draws on a per-address limit (the address is only
+ * ever used inside an HMAC, as for every other limit) and is not recorded anywhere.
  */
-export function requireReader(deps: Deps): MiddlewareHandler<Env> {
+export function openDownload(deps: Deps): MiddlewareHandler<Env> {
   const { db, cfg } = deps;
-  const refuse = (c: Context<Env>) => c.json({ error: 'sign_in_required' }, 401);
   return async (c, next) => {
     if (c.req.method === 'OPTIONS') return next();
     const url = new URL(c.req.url);
@@ -123,14 +123,16 @@ export function requireReader(deps: Deps): MiddlewareHandler<Env> {
     if (!readerId) {
       const ticket = url.searchParams.get('ticket');
       const id = ticket ? ticketReader(cfg.hashSecret, ticket, url.pathname, url.searchParams) : null;
-      // The ticket outlives neither the account nor its closure.
+      // The ticket outlives neither the account nor its closure (it then counts as an anonymous request).
       if (id && (await db.query('SELECT 1 FROM reader_users WHERE id = $1 AND deleted_at IS NULL', [id])).rows.length) readerId = id;
     }
-    if (!readerId) return refuse(c);
-    // Per reader, wherever they connect from (the routes keep their own per-address limits as well).
-    if (!(await hit(db, cfg.hashSecret, 'reader-download', readerId, 60, 60))) return c.json({ error: 'rate_limited' }, 429);
+    const allowed = readerId
+      ? await hit(db, cfg.hashSecret, 'reader-download', readerId, 60, 60)   // per reader, wherever they connect from
+      : await hit(db, cfg.hashSecret, 'open-download', c.get('clientKey') ?? 'unknown', ANON_DOWNLOADS_PER_MINUTE, 60);   // per address
+    if (!allowed) return c.json({ error: 'rate_limited' }, 429);
     await next();
-    // Never from a shared cache: the next person asking for the same address may not be signed in.
+    if (!readerId) return;
+    // A signed-in request is answered for that reader only: never from a shared cache.
     c.res.headers.set('Cache-Control', 'private, no-store');
     c.res.headers.append('Vary', 'Authorization');
     if (c.res.status === 200 && c.req.method === 'GET') {
@@ -144,3 +146,6 @@ export function requireReader(deps: Deps): MiddlewareHandler<Env> {
     }
   };
 }
+
+/** Anonymous bulk downloads per address and minute (the routes keep their own per-address limits as well). */
+export const ANON_DOWNLOADS_PER_MINUTE = 30;

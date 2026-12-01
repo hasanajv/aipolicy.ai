@@ -11,12 +11,14 @@ import A from '../../content/architecture.json';
 import DB from '../../content/arms/databases.json';
 import OBS from '../../content/arms/observatories.json';
 import '../../styles/status.css';
+import { on, shown, hiddenHref } from '../../lib/features.js';
 
 const B = A.about;
 const S = Object.fromEntries(B.sections.map((s) => [s.id, s]));
-const st = (s?: string) => (s ? { cls: `arch-st arch-st--${s}`, word: (A.status as Record<string, string>)[s] } : null);
+// Everything visible is Live (owner, 1 Dec 2026): only the Live chip is shown; items of a feature that is off are left out.
+const st = (s?: string | null) => (s === 'live' ? { cls: `arch-st arch-st--${s}`, word: (A.status as Record<string, string>)[s] } : null);
 const dbStatus = (id: string) => (A.databaseStatus as Record<string, string>)[id] ?? A.databaseStatus.default;
-const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
+const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => id !== 'bias-registry' || on('biasReporting')).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
 const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
 ---
 <section id={B.id} class="hb" aria-labelledby="hb-title" data-no-justify>
@@ -99,7 +101,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <p class="hb-s__lede">{S.record.lede}</p>
           <p class="hb-p">{S.record.text}</p>
           <ul class="hb-items">
-            {S.record.items.map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+            {S.record.items.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
           </ul>
         </section>
 
@@ -110,33 +112,33 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <p class="hb-s__lede">{S.arms.lede}</p>
           <div class="hb-arms">
             <div class="hb-arm" style={`--c:${ARM.databases.color}`}>
-              <h4 class="hb-arm__h"><a href={ARM.databases.href}>{S.arms.databasesTitle}</a> {(() => { const c = st(ARM.databases.status)!; return <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <h4 class="hb-arm__h"><a href={ARM.databases.href}>{S.arms.databasesTitle}</a> {(() => { const c = st(ARM.databases.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
               {groups.map((g: any) => (
                 <div class="hb-arm__g">
-                  <p class="hb-arm__gh"><a href={g.href}>{g.title}</a></p>
+                  <p class="hb-arm__gh">{g.href ? <a href={g.href}>{g.title}</a> : g.title}</p>
                   <ul class="hb-items hb-items--tight">
-                    {g.list.map((d: any) => { const c = st(dbStatus(d.id))!; return <li><a href={d.page}>{d.name}</a><span class={c.cls}><i aria-hidden="true"></i>{c.word}</span></li>; })}
+                    {g.list.map((d: any) => { const c = st(dbStatus(d.id)); return <li><a href={d.page}>{d.name}</a>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
                   </ul>
                 </div>
               ))}
             </div>
             <div class="hb-arm" style={`--c:${ARM.observatories.color}`}>
-              <h4 class="hb-arm__h"><a href={ARM.observatories.href}>{S.arms.observatoriesTitle}</a> {(() => { const c = st(ARM.observatories.status)!; return <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <h4 class="hb-arm__h"><a href={ARM.observatories.href}>{S.arms.observatoriesTitle}</a> {(() => { const c = st(ARM.observatories.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
               <ul class="hb-obs">
                 {OBS.items.map((o: any) => <li><a href={`/observatories/${o.slug}/`}>{o.name}</a><span>{o.short}</span></li>)}
               </ul>
               <p class="hb-arm__note">{S.arms.observatoriesNote}</p>
             </div>
             <div class="hb-arm" style={`--c:${ARM.research.color}`}>
-              <h4 class="hb-arm__h"><a href={ARM.research.href}>{S.arms.researchTitle}</a> {(() => { const c = st(ARM.research.status)!; return <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <h4 class="hb-arm__h"><a href={ARM.research.href}>{S.arms.researchTitle}</a> {(() => { const c = st(ARM.research.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
               <ul class="hb-items hb-items--tight">
-                {S.arms.research.map((it: any) => { const c = st(it.status)!; return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}<span class={c.cls}><i aria-hidden="true"></i>{c.word}</span></li>; })}
+                {S.arms.research.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
               </ul>
             </div>
             <div class="hb-arm" style={`--c:${ARM.publications.color}`}>
-              <h4 class="hb-arm__h"><a href={ARM.publications.href}>{S.arms.publicationsTitle}</a> {(() => { const c = st(ARM.publications.status)!; return <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
+              <h4 class="hb-arm__h"><a href={ARM.publications.href}>{S.arms.publicationsTitle}</a> {(() => { const c = st(ARM.publications.status); return c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>; })()}</h4>
               <ul class="hb-items hb-items--tight">
-                {S.arms.publications.map((it: any) => { const c = st(it.status)!; return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}<span class={c.cls}><i aria-hidden="true"></i>{c.word}</span></li>; })}
+                {S.arms.publications.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
               </ul>
             </div>
           </div>
@@ -148,7 +150,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <h3 class="hb-s__h" id="hb-use-h">{S.use.title}</h3>
           <p class="hb-s__lede">{S.use.lede}</p>
           <ul class="hb-use">
-            {S.use.items.map((it: any) => { const c = st(it.status)!; return <li><p class="hb-use__h">{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}<span class={c.cls}><i aria-hidden="true"></i>{c.word}</span></p><p class="hb-use__t">{it.text}</p></li>; })}
+            {S.use.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><p class="hb-use__h">{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</p><p class="hb-use__t">{it.text}</p></li>; })}
           </ul>
         </section>
 
@@ -158,7 +160,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <h3 class="hb-s__h" id="hb-advisory-h">{S.advisory.title}</h3>
           <p class="hb-s__lede">{S.advisory.lede}</p>
           <ul class="hb-items">
-            {S.advisory.items.map((it: any) => { const c = st(it.status)!; return <li><span>{it.label}</span><span class={c.cls}><i aria-hidden="true"></i>{c.word}</span></li>; })}
+            {S.advisory.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><span>{it.label}</span>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
           </ul>
           <p class="hb-wall"><strong>{A.advisory.firewall}.</strong> {S.advisory.text}</p>
           <p class="hb-links"><a href={S.advisory.link.href}>{S.advisory.link.label} <span aria-hidden="true">→</span></a></p>
@@ -170,7 +172,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <h3 class="hb-s__h" id="hb-controls-h">{S.controls.title}</h3>
           <p class="hb-s__lede">{S.controls.lede}</p>
           <ul class="hb-steps hb-steps--plain">
-            {S.controls.points.map((x: any) => <li><strong>{x.label}</strong><span>{x.text}</span></li>)}
+            {S.controls.points.filter(shown).map((x: any) => <li><strong>{x.label}</strong><span>{x.text}</span></li>)}
           </ul>
         </section>
 
@@ -183,7 +185,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
               <li>
                 <p class="hb-paths__who">{g.who}</p>
                 <ul>
-                  {g.links.map((l: any) => { const c = st(l.status); return <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
+                  {g.links.filter((l: any) => shown(l) && !hiddenHref(l.href)).map((l: any) => { const c = st(l.status); return <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
                 </ul>
               </li>
             ))}

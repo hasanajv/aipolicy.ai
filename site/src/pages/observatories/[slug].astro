@@ -10,20 +10,30 @@ import ArmHero from '../../components/arms/ArmHero.astro';
 import { ObservatoryView } from '../../components/arms/Observatories.jsx';
 import O from '../../content/arms/observatories.json';
 import { previewSnapshot } from '../../lib/obs-review-preview.js';
+import MethodLayers from '../../components/arms/obs/MethodLayers.astro';
+import DsRuntime from '../../components/ds/DsRuntime.astro';
 import '@fontsource/source-serif-4/400-italic.css';
 import '../../styles/arms.css';
 import '../../styles/observatories.css';
+import '../../styles/ds.css';
+import '../../styles/observatories-ds.css';
+// the method as five peelable layers: content/methodology/<key>.json (DRAFT), one file per observatory
+const METHODS = import.meta.glob('../../content/methodology/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
   return O.items.map((o) => ({ params: { slug: o.slug } }));
 }
 const o = O.items.find((x) => x.slug === Astro.params.slug)!;
 const snap = previewSnapshot();
+const method = METHODS[`../../content/methodology/${o.api}.json`]?.default ?? METHODS[`../../content/methodology/${o.api}.json`];
 const preview = snap ? { ...snap.observatories[o.api], generated_at: snap.generated_at } : undefined;
 ---
-<BaseLayout title={`${o.name} — ${O.pageTitleSuffix}`} description={`${o.name} (${O.badge.toLowerCase()}): ${o.short}`} active="observatories" noindex>
+<BaseLayout title={`${o.name} — ${O.pageTitleSuffix}`} description={`${o.name}: ${o.short}`} active="observatories" noindex>
+  <DsRuntime />
   <div class="arm-wrap">
     <ArmHero num={o.num} kicker={O.kicker} badge={O.badge} title={o.name} lede={o.short} crumb={{ label: O.back, href: '/observatories/' }} />
     <p class="obs-armline"><span class="obs-armline__k">{O.kicker}</span> {O.armExplainer} <a href={O.difference.href}>{O.difference.link} →</a></p>
-    <ObservatoryView client:load slug={o.slug} preview={preview} />
+    <ObservatoryView client:load slug={o.slug} preview={preview}>
+      {method?.sections && <MethodLayers slot="method" m={method} />}
+    </ObservatoryView>
   </div>
 </BaseLayout>

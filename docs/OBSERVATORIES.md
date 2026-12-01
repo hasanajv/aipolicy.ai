@@ -934,3 +934,67 @@ Changed items, old → new with their sources: `scratchpad/obs-sg/fable-correcti
 - **Guard.** `ogm_investments_only`: Strategic Measures accepts only investments from now on.
 - **Tests.** `observatory-safety-geopolitics.test.ts`: the observatory refuses governance items; the feed proposes a Federal
   Register rule once; "no duplication: a governance instrument appears in exactly one store".
+
+## 32. First-release approval of the trackers (lead decisions of 1 Dec 2026)
+
+Owner decision of 1 Dec 2026 (docs/architecture/DECISIONS.md, "First-release approval delegated to the lead engineer"):
+the first release of each tracker may be approved under the AI-checked basis for items the independent check confirmed;
+every later item is approved by a person. Job: `npm run first-release:approve -- --target <dataset> [--confirm]`
+(`api/src/jobs/first-release-approve.ts`), replayed by the data release (`npm run data:release`, manifest
+`api/data/releases/2026-12-01.json`).
+
+- **Summary not asked of tracker record types.** A tracker row shows the coded fields and the source's own words, never a
+  summary, so the checklist item "summary length" is left out for the eleven tracker record types
+  (`ObservatoryDef.publicSummary = false`: AI Models, Field Developments, Safety Commitments, Safety Frameworks, Strategic
+  Measures, AI Risk Register, AI Security Incidents, AI Risk Assessments, Socioeconomic Evidence, Socioeconomic Indicators,
+  Public Opinion on AI). Every other checklist item stays, warnings included ("Disclosure items checked" remains a
+  person's task). Research Publications and the databases keep the summary item.
+- **Release gate on the FINAL verdicts** (`api/src/modules/verification/release-gate.ts`): a first-release campaign must
+  reach the target's minimum precision (0.95) on the checker's final verdicts, after its corrections and re-check; "needs a
+  person" is not decided, and those items stay in review. With fewer than 20 decided verdicts (AI Risk Assessments,
+  Strategic Measures) only items individually confirmed in the re-check are released and the target is flagged
+  ("Small verification sample" in System health).
+- **First-pass precision is a rule-quality metric**, not a gate: the share of collected values the checker confirmed at
+  its first pass. Below 0.95 it raises "Rule review needed: <target>" in System health (today: Safety Frameworks, AI Risk
+  Register, AI Security Incidents, AI Risk Assessments, Socioeconomic Evidence); the collection rules are reviewed before
+  the next monthly update.
+- **The same item that was checked**: verdicts are matched by stable keys (an item's id is md5 of dataset and origin key;
+  Frontier entries by model name and source address); the verdict's source address must be among the item's sources and
+  the value the checker saw must still be in the item, so anything that changed at the source stays in review.
+- **Research Publications** has no independent check yet: everything stays in review until a verification campaign is run.
+- After a target's first approval run its first release is closed (`aip_targets.first_release_open = false`); items still
+  in review that were collected outside a monthly run are adopted into a run by a person (fail-closed gate, migration 358).
+- **News digest** (`npm run news:first-release`, `api/src/jobs/news-first-release.ts`): one day only — a program check of
+  every item (page fetched, publisher headline found, date inside the 36-hour window, source not refused by robots.txt)
+  is recorded as verdicts (target `news`); the day is approved under the AI-checked basis only when every item passes,
+  otherwise it waits for the owner. The news first release is then closed: every later day is the owner's one-click
+  approval.
+
+## 33. Figure rules after the methodology audit (1 Dec 2026; docs/METHODOLOGY-CODE-GAPS.md, tests in `api/test/methodology-audit-fixes.test.ts`)
+
+One page of rules that every tracker figure and chart now follows (`trackers/dates.ts`, `trackers/query.ts`):
+
+- **Dates of different precision** (`onOrAfterSql`, `inLastMonthsSql`, `inMonthsBeforeSql`, `fromTodaySql`): a date is
+  compared at its own precision. Against a boundary day, a month-precision date counts when its month is the boundary's
+  month or later, a year-precision date when its year is the boundary's year or later; "before" is the exact opposite. Used
+  by the Frontier figures "open weights, last 12 months / the 12 months before" (on the release date the tracker shows:
+  announcement, else first source), Geopolitics "measures of the last 12 months" and Research "conferences from today".
+  A registry headline never types `>= to_char(now() …)` itself.
+- **Monthly charts** serve three counts apart: `outside_window` (a month outside the window), `year_only` (dated to the
+  year only — not "undated") and `undated` (no usable date).
+- **Caps** (`DRAW_CAP` 400 marks; `VALUE_CAP` 2,000 value series; `FEED_CAP` 400 items of one month): the newest items are
+  drawn, and every capped chart serves `items_total`, `drawn`, `not_drawn`, `draw_cap` and a note when anything is left
+  out. The feed counts its months in SQL over every item and serves `not_listed`.
+- **Bars and matrices**: for a list field an item counts once per value (`multi_value`, `counting_note`); `other.total`
+  counts ITEMS once (`other.value_counts` is the sum of the hidden bars).
+- **Shares** (`sharePercent`): two counts and one whole per cent, half up, "<1" / ">99" at the ends, none without a
+  denominator; `rounding_rule` is served with the headlines.
+- **No dated sentence in a rule**: a chart with `coverage: true` serves the months its items cover, computed.
+- **Served statuses** (`SERVED_STATUS_SQL`): every catalogue status except `planned` and `retired`.
+- **Vocabulary**: a target is "stale", a record "possibly outdated", a point-in-time tracker "due for re-compilation"
+  (`upkeep.pointInTime.reviewAfterDays`; `targets/registry.ts` `FRESHNESS_VOCABULARY`).
+- **Targets**: a view tracker names its own target (`TrackerDef.target`); `trackerTargets(key)` must equal the registry's
+  list for the observatory (test).
+- **Rule 3 of Sources & method** states the three approval bases (first release: independent AI check or a person;
+  monthly updates: a person and the owner's approval). No served text says "checked by a person" where that is untrue.
+

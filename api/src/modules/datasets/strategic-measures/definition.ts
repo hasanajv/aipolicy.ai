@@ -79,6 +79,7 @@ function checklist(r: FullRecord): CheckItem[] {
 }
 
 export const STRATEGIC_MEASURES = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'strategic-measures', recordType: 'ogm_measures', prefix: 'GM', label: 'Measure', plural: 'Strategic Measures', apiPath: '/v1/strategic-measures',
   slug: 'strategic-measures', area: 'observatories',
   fields: FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: ['official_record', 'official_page'], statusField: 'status', checklist,

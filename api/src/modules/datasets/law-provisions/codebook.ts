@@ -144,7 +144,40 @@ const ADD: Record<string, string> = {
 const V2: Provision[] = V1.map((p) => ({ ...p, definition: p.definition + (ADD[p.key] ?? ''),
   ...(p.key === 'documentation_logging' ? { structured: [{ key: 'retention', label: 'Retention periods', kind: 'list' as const }] } : {}) }));
 
-export interface Codebook { version: number; title: string; released_on: string; notes: string; provisions: Provision[] }
+/** Version 3 (1 Dec 2026, after the independent check of release 2): two general rules, six boundary sentences and a
+ *  users field for thresholds. Meanings of version 2 are otherwise unchanged; cells coded under version 2 keep it. */
+export const RULES_V3 = [
+  'Who is bound. A duty addressed only to the State or government is coded "partly" with the note "binds the State, not operators"; where the State is bound as a deployer of AI systems, code the duty as for any deployer and note "applies to public bodies as deployers".',
+  'Implementing instruments. For a decree, regulation or other instrument made under a parent act, a provision is "present" only where the instrument itself states the duty; where it sets only criteria, methods or procedure for a duty created by the parent act, it is coded "partly" with the note "duty in the parent act".',
+];
+const ADD3: Record<string, string> = {
+  prohibited_practices: ' A ban on tampering with labels, watermarks or provenance data (removing, altering, forging or hiding them) is conduct around labelling, not a banned AI use: it is noted under labelling of AI-generated content and is not listed here.',
+  systemic_risk_threshold: ' A threshold in numbers of users is recorded in the users field.',
+  accuracy_security: ' Safeguards on the content of outputs against named harms only (for example self-harm content) are coded "partly".',
+  risk_management: ' A mandatory protocol against one named harm, or the periodic review of an assessment where no standing risk programme is required, is coded "partly".',
+  impact_assessment: ' An assessment of risks to privacy that weighs the effects on the persons concerned is coded here.',
+  penalties: ' Statutory damages recovered by a private person are coded under redress, not here.',
+};
+const V3: Provision[] = V2.map((p) => ({ ...p, definition: p.definition + (ADD3[p.key] ?? ''),
+  ...(p.key === 'systemic_risk_threshold' ? { structured: [...(p.structured ?? []), { key: 'users', label: 'Users', kind: 'text' as const }] } : {}) }));
+
+// Version "3.1" (stored as version 4: versions are whole numbers in the database; `label` is how it is named) — the four
+// rules decided by the lead on 1 December 2026 after the two checks of release 3 (api/data/law-provisions/
+// LEAD-DECISIONS-2026-12-01.md; scratchpad/provmatrix-b3/candidates.md §2–§2a). Release 3 is coded under it.
+const RULES_V31 = [
+  'General laws. A general law that is relevant to AI (for example a data-protection or biometric-privacy law) is coded on what its text states for its own subject; every note starts with "General law, not AI-specific:" and says how far the rule reaches AI. A legally defined kind of automated processing counts as "partly" for the definition of AI; a definition of data does not count. Security of data is coded under data governance only. Obligations for general-purpose models are "not found" unless the text names models. Such a law carries the scope type "general_law_ai_relevant" and its figures are never compared with those of AI-specific laws without that label.',
+];
+const ADD31: Record<string, string> = {
+  penalties: ' The lowest amount is recorded only where the text states a minimum (for example "not less than $500"). The ceiling of a lower tier, or a fixed amount per day, is not a lowest amount; it is named in the basis.',
+  systemic_risk_threshold: ' Where the only threshold in the text is a number of users, the cell is "partly", with the users field filled.',
+  prohibited_practices: ' A duty to take reasonable measures against a named prohibited practice or technique (for example manipulative engagement techniques) is coded "partly" here.',
+  accuracy_security: ' A duty to take measures against named output content (for example self-harm or sexually explicit content, unlawful synthetic content) is coded here only, not under prohibited practices.',
+};
+const V31: Provision[] = V3.map((p) => ({ ...p, definition: p.definition + (ADD31[p.key] ?? '') }));
+
+export interface Codebook { version: number; title: string; released_on: string; notes: string; provisions: Provision[];
+  /** How the version is named publicly when it differs from the number ("3.1" is stored as version 4). */
+  label?: string }
 export const CODEBOOKS: Codebook[] = [
   { version: 1, title: 'AI Law Provision Matrix codebook', released_on: '2026-12-01',
     notes: 'First version: 31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise.',
@@ -152,6 +185,12 @@ export const CODEBOOKS: Codebook[] = [
   { version: 2, title: 'AI Law Provision Matrix codebook', released_on: '2026-12-01',
     notes: '31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise. Version 2 adds eight boundary sentences after the independent check of the first release (risk management, human oversight, conformity assessment, right to an explanation, redress, penalties, sandboxes, retention periods).',
     provisions: V2 },
+  { version: 3, title: 'AI Law Provision Matrix codebook', released_on: '2026-12-01',
+    notes: '31 provisions in six themes. Coded from the official text of each instrument only; implementing decrees, guidance and other laws of the same jurisdiction are outside the cell unless the coder note says otherwise. Version 2 added eight boundary sentences after the independent check of the first release. Version 3 (after the independent check of the second release) adds two general rules, six boundary sentences (prohibited practices, threshold, accuracy and security, risk management, impact assessment, penalties) and a users field for thresholds. ' + RULES_V3.join(' '),
+    provisions: V3 },
+  { version: 4, label: '3.1', title: 'AI Law Provision Matrix codebook', released_on: '2026-12-01',
+    notes: 'Version 3.1 (stored as version 4): version 3 with the rules decided after the two checks of the third release: the lowest penalty amount only for a stated minimum; a threshold in numbers of users only is "partly"; measures against a named prohibited practice are coded under prohibited practices, measures against named output content under accuracy and security; and the convention for general laws relevant to AI. ' + RULES_V3.join(' ') + ' ' + RULES_V31.join(' '),
+    provisions: V31 },
 ];
 export const CURRENT_CODEBOOK = CODEBOOKS[CODEBOOKS.length - 1]!;
 export const codebook = (version: number): Codebook | undefined => CODEBOOKS.find((c) => c.version === version);

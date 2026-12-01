@@ -10,6 +10,7 @@ import '../../styles/dbviz.css';
 import { useState } from 'preact/hooks';
 import { W, fmtDate, useJson } from './lib.js';
 import { safeUrl } from '../observatory/lib.js';
+import { RecordSheet } from '../ds/record/RecordSheet.jsx';   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this frame as it was
 
 const RW = W.record;
 // Where a record of each database is read (for a Knowledge Engine link, which names the dataset and the id only).
@@ -31,7 +32,14 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
     .replace('{url}', url).replace('{date}', new Date().toISOString().slice(0, 10));
   const copy = async () => { try { await navigator.clipboard.writeText(cite); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* the text stays selectable */ } };
   const toc = [['rec-facts', RW.keyFacts], ['rec-sources', R.sources ?? RW.sources], ...(r.events?.length ? [['rec-steps', R.steps]] : []), ...(related.length || stated.length ? [['rec-related', R.related]] : []), ...(r.changes?.length ? [['rec-changes', R.changes]] : [])];
+  // The annotated sheet's notes: the first source and its quotation, the date the status was recorded at, the public changes.
+  const srcs = r.sources ?? [], qi = srcs.findIndex((s) => s.quote);
+  const sheet = { sources: srcs, quote: qi >= 0 ? { text: srcs[qi].quote, lang: srcs[qi].language, supports: srcs[qi].supports } : null,
+    date: r.status_as_of ? { label: R.fields?.statusAsOf, value: r.status_as_of } : null,
+    changes: (r.changes ?? []).map((c) => ({ date: c.date, kind: c.change, note: c.note })) };
   return (
+    <RecordSheet dataset={dataset} id={r.id} title={r.title} datasetName={C.name} {...sheet} version={r.record_version ?? null} publishedAt={r.published_at} updatedAt={r.updated_at} lastChecked={r.last_checked}
+      cite={cite} page={`${base}record/?id=${r.id}`} api={`/v1/${dataset}/records/${encodeURIComponent(r.id)}`} corrections={dataset}>
     <article class="dv-rec" data-record={r.id}>
       <div class="dv-rec__main">
         <div class="dv-chips">{chips.filter(Boolean).map((c) => <span class={`dv-chip dv-chip--${c.tone ?? 'plain'}`}>{c.label}</span>)}<span class="dv-chip">{r.id}</span></div>
@@ -44,13 +52,13 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
         </section>
         <section class="dv-rec__sec" id="rec-sources" aria-labelledby="rec-sources-h">
           <h2 id="rec-sources-h">{R.sources ?? RW.sources} <span class="dv-muted">{r.sources?.length ?? 0}</span></h2>
-          <ol class="dv-srcs">{(r.sources ?? []).map((s) => (
-            <li>
+          <ol class="dv-srcs">{(r.sources ?? []).map((s, i) => (
+            <li data-anchor={i === 0 ? 'source' : undefined}>
               <div class="dv-srcs__t">{safeUrl(s.url) ? <a href={safeUrl(s.url)} rel="noopener noreferrer">{s.title ?? s.url}</a> : s.title}</div>
               <div class="dv-srcs__m">{[s.publisher, s.date && fmtDate(s.date), s.type_label].filter(Boolean).join(' · ')}
                 {s.official && <span class="dv-chip dv-chip--ok">{R.official ?? RW.official}</span>}
                 {s.licence && <span data-licence>{` · ${R.licence}: ${s.licence}`}</span>}</div>
-              {s.quote && <blockquote class="dv-quote">{s.quote}</blockquote>}
+              {s.quote && <blockquote class="dv-quote" data-anchor={i === qi ? 'quote' : undefined}>{s.quote}</blockquote>}
             </li>))}</ol>
         </section>
         {r.events?.length > 0 && (
@@ -69,14 +77,14 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
           </section>
         )}
         {r.changes?.length > 0 && (
-          <section class="dv-rec__sec" id="rec-changes" aria-labelledby="rec-changes-h">
+          <section class="dv-rec__sec" id="rec-changes" aria-labelledby="rec-changes-h" data-rs-plain>
             <h2 id="rec-changes-h">{R.changes}</h2>
             <ol class="dv-steps">{r.changes.map((c) => <li><time datetime={c.date ?? undefined}>{c.date ? fmtDate(c.date) : '—'} · {c.change}</time>{c.note}</li>)}</ol>
           </section>
         )}
         <p class="dv-sub">{R.correction}</p>
       </div>
-      <aside class="dv-rec__side">
+      <aside class="dv-rec__side" data-rs-plain>
         {ke?.evidence_class && <div class="dv-rec__card"><h2>{RW.evidence}</h2><p><strong>{W.evidenceClasses[ke.evidence_class] ?? ke.evidence_class}</strong></p><p class="dv-sub dv-sub--small">{W.summary.evidenceNote}</p></div>}
         <div class="dv-rec__card">
           <h2>{RW.history}</h2>
@@ -98,5 +106,6 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
         </nav>
       </aside>
     </article>
+    </RecordSheet>
   );
 }

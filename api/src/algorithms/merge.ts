@@ -2,6 +2,7 @@
 // (research build/build_workbook.py): a source belongs to the first collector that lists it, rows are validated,
 // personal e-mail addresses are removed from contact fields, rows repeated inside a source are dropped, and rows that
 // look like the same system in two sources are flagged (never removed). Nothing is invented here.
+import { scrubContactText } from '../core/contact-scrub.js';
 import crypto from 'node:crypto';
 import { SPEC_FIELDS, kindOf, type SpecField } from './constants.js';
 import { inVocab, isFalsy, missingFields } from '../modules/quality/validate.js';
@@ -18,6 +19,7 @@ export const ENUMS: Record<string, Set<string>> = {
   personal_data: new Set(['yes', 'no', 'not_stated']),
   automation_level: new Set(['fully_automated_decision', 'human_decides_with_support', 'no_decision_about_individuals', 'not_stated']),
 };
+const SCRUB_KEEP = new Set(['source_id', 'source_record_id', 'entry_url', 'id']);
 const REQUIRED = ['source_id', 'entry_url', 'retrieved_at', 'jurisdiction', 'public_body', 'name_original'] as const;
 const EMAIL = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_-]+\.[\p{L}\p{N}_.-]+/gu;
 
@@ -75,7 +77,9 @@ export function validateEntry(raw: Record<string, unknown>, problems: Problem[] 
     if (!e[`${k}_basis`]) e[`${k}_basis`] = 'not_coded';
   }
   if (!e.automation_basis) e.automation_basis = 'not_coded';
-  if (typeof e.contact_original === 'string') e.contact_original = scrubContact(e.contact_original);
+  // Lead decision of 1 Dec 2026: no e-mail address (personal or organisational) or telephone number in any public text
+  // field (core/contact-scrub.ts, "[contact removed]"); the identifiers and the entry's address are left as they are.
+  for (const f of SPEC_FIELDS) if (typeof e[f] === 'string' && !SCRUB_KEEP.has(f)) e[f] = scrubContactText(e[f] as string);
   for (const f of SPEC_FIELDS) if (typeof e[f] === 'string') e[f] = (e[f] as string).replace(/\u0000/g, ' ');
   e.source_record_id = recordKey(e as Entry);
   return e as Entry;

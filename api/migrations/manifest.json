@@ -1,6 +1,9 @@
 {
  "rule": "Frozen once merged: never edit or remove a listed file; corrections are new files numbered max+1 (docs/architecture/MIGRATIONS.md). Checked by npm run check:migrations.",
- "allow_out_of_order": [],
+ "allow_out_of_order": [
+  "268_ai_task_modes.sql"
+ ],
+ "allow_out_of_order_note": "268 was merged after 269 had been applied to the golden copy pg-final-v4 (found by the guard on 1 Dec 2026); the two touch unrelated tables, so applying 268 after 269 is safe.",
  "files": [
   {
    "file": "001_init.sql",
@@ -749,6 +752,46 @@
   {
    "file": "355_governance_instruments_to_law_and_standards.sql",
    "sha256": "e044a1224dfb30738e3217ed6701a743250eb72f94d3d90b6c86fc09801a10ee"
+  },
+  {
+   "file": "356_archive_schema.sql",
+   "sha256": "8c8ba38be818a64b302f0334ef1d5333cf12b1852531e3ff52e6111e36db4197"
+  },
+  {
+   "file": "357_target_registry.sql",
+   "sha256": "c1b57ac80e101bfc10ea41d7b7e5ed6f6172a76528a5e55a45d30b6f2d3d95aa"
+  },
+  {
+   "file": "358_run_stamp_gate.sql",
+   "sha256": "2c013e43c8cc5f1e8908fc248787e066a09446ac7f16d078d86ff6a8542dd3e7"
+  },
+  {
+   "file": "359_first_release_guard.sql",
+   "sha256": "638b27d7e539b8eb596549c4bb59216e18dcd34a3cbae7f3f2959a6522f18a60"
+  },
+  {
+   "file": "360_verification_store.sql",
+   "sha256": "f3bcb2e4863870b7afe598446ae0f3ab95f1f6ffc87d8f9f26988f5b5f2a7287"
+  },
+  {
+   "file": "361_target_status.sql",
+   "sha256": "9d0a934d511fb5c1323bcea282c5d265f2ae7eb773c835f69c765b748fc0a6ce"
+  },
+  {
+   "file": "362_record_contract_warn.sql",
+   "sha256": "c9f775bf05c644650969785cc3de28aaad853950e0588e0f20b5f40c95204b8c"
+  },
+  {
+   "file": "363_law_first_release_scope.sql",
+   "sha256": "1611c5c9a47f3230b634cbb601859efcda8e374d6977786d18ccf4921f024c11"
+  },
+  {
+   "file": "364_law_provisions_audit_fixes.sql",
+   "sha256": "a467c3f9274267e8931ca574803e444e7f2c478b34268fe5b1e6682754f93851"
+  },
+  {
+   "file": "365_methodology_audit_catalogue.sql",
+   "sha256": "b7fa00b82028f227b94583eb726b04ae13fdb850430c3df53c064938f8e03db2"
   }
  ]
 }

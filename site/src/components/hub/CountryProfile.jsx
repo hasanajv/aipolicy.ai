@@ -3,6 +3,7 @@
 // the table of binding instruments in force. Then the pipeline, strategies and guidance, institutions, developments,
 // chronology, and — below the substance — how well the profile is evidenced, its sources, and how to cite or download it.
 // A jurisdiction with nothing recorded gets one panel that says so, and says that this is not a finding.
+import { on as featureOn } from '../../lib/features.js';
 import { useEffect, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, get, fill, num, fmtDate, recordHref, countryHref, apiUrl, useWatch, flagOf, statusLabel } from './lib.js';
 import { State, StatusBadge, Ext, VerifyBadge, VerifyLegend, VerifyBreakdown, ImplBadge, MonitoringLine } from './ui.jsx';
@@ -197,14 +198,14 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
         <span>{d.country.groups.length ? d.country.groups.map((g) => g.name).join(' · ') : d.country.subregion || d.country.region}</span>
       </p>
       <div class="cy-actions" data-no-print role="group" aria-label={N.actionsLabel}>
-        <FollowCountry code={code} name={name} />
+        {featureOn('accounts') && <FollowCountry code={code} name={name} />}
         <button type="button" class="hb-btn" aria-pressed={pinned} onClick={() => toggle('countries', { id: code, name, slug: d.country.slug })}>{pinned ? `✓ ${P.pinned}` : P.pin}</button>
       </div>
-      <p class="cy-follownote" data-no-print>{P.followNote}</p>
+      {featureOn('accounts') && <p class="cy-follownote" data-no-print>{P.followNote}</p>}
     </div>
   );
 
-  if (nothing) return <div class="cy">{top}<EmptyState d={d} /><p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p></div>;
+  if (nothing) return <div class="cy">{top}<EmptyState d={d} />{featureOn('accounts') && <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>}</div>;
 
   return (
     <div class="cy">
@@ -334,7 +335,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           <dl class="hb-kv">{d.findings.map((f) => <><dt>{meta?.dimensions?.[f.dimension] ?? f.dimension}</dt><dd><strong>{C.yesNo[f.finding]}</strong>{f.note ? ` — ${f.note}` : ''}{f.source_url && <> · <Ext href={f.source_url}>{C.source}</Ext></>}</dd></>)}</dl></div></details>}
       </section>}
 
-      {!!d.news?.length && <section class="cy-panel" id="news" aria-labelledby="news-h">
+      {featureOn('aiWriting') && !!d.news?.length && <section class="cy-panel" id="news" aria-labelledby="news-h">
         <h2 class="hd-h" id="news-h">{P.news}</h2>
         <p class="hd-note">{fill(P.newsNote, { name })}</p>
         <ul class="hd-news">{d.news.map((n) => <li><span class="hd-news__m"><span><time datetime={n.published_at}>{longDate(n.published_at)}</time></span>{n.category && <span>{categoryName(n.category)}</span>}</span><a href={articleHref(n.slug)}>{n.headline}</a></li>)}</ul>
@@ -385,7 +386,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           </div>
         </div>
       </section>}
-      <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>
+      {featureOn('accounts') && <p class="cy-follownote cy-follownote--end" data-no-print>{P.followNote}</p>}
     </div>
   );
 }

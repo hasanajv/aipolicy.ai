@@ -63,6 +63,8 @@ function Overview() {
             <tbody>{s.laws.map((l) => (
               <tr>
                 <td><a href={`#/provision-matrix/${l.id}`}><strong>{l.short_name}</strong></a><div class="muted" style="font-size:12px">{l.title} · {l.jurisdiction}</div>
+                  {l.scope_type === 'general_law_ai_relevant' ? <span class="tag" title="General law relevant to AI (scope_type general_law_ai_relevant): its figures are never compared with AI-specific laws without this label">General law</span> : <span class="muted" style="font-size:11px">AI-specific</span>}
+                  {l.first_release_open ? <span class="tag" title="This law's first release is open: confirmed, unchanged cells may be approved on the AI check">First release open</span> : null}
                   {!l.record_public && <Pill tone="bad" title="The Law & Standards record is not public, so the law is hidden from the public matrix">record not public ({l.record_state})</Pill>}</td>
                 <td style="max-width:280px; font-size:12px">{l.language.toUpperCase()} · {l.text_version}</td>
                 <td>{l.coded_on}</td>
@@ -175,6 +177,8 @@ function LawReview({ id }) {
           {tab === 'recheck' && flagged.length > 1 && <Button onClick={() => setAsk({ ids: flagged, decision: 'recheck_done', done: 're-check confirmed', title: `Confirm the re-check of ${flagged.length} cells`, bulk: true })}>Confirm re-check of the {flagged.length} shown</Button>}</>} />
       <section class="card card__pad">
         <dl class="kv">
+          <div><dt>Scope type</dt><dd>{law.scope_type === 'general_law_ai_relevant' ? 'General law relevant to AI (general_law_ai_relevant)' : 'AI-specific law (ai_specific)'}</dd></div>
+          <div><dt>First release</dt><dd>{law.first_release_open ? 'Open: confirmed, unchanged cells may be approved on the AI check' : 'Closed: every cell is approved by a person'}</dd></div>
           <div><dt>Text coded</dt><dd>{law.text_version}</dd></div>
           <div><dt>Language</dt><dd>{law.language.toUpperCase()}{law.language_note ? ` — ${law.language_note}` : ''}</dd></div>
           <div><dt>Official text</dt><dd><a href={law.source_url} target="_blank" rel="noopener noreferrer">{law.source_url}</a>{law.source_note ? <div class="muted" style="font-size:12px">{law.source_note}</div> : null}</dd></div>

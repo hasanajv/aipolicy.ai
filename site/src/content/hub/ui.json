@@ -123,7 +123,7 @@
       ],
       [
         "ask",
-        "Ask aipolicy (in build)"
+        "Ask aipolicy"
       ],
       [
         "methodology",
@@ -183,7 +183,7 @@
       ],
       [
         "ask",
-        "Ask aipolicy (in build)"
+        "Ask aipolicy"
       ],
       [
         "implementation",
@@ -214,12 +214,12 @@
   },
   "watch": {
     "title": "Your watchlist",
-    "note": "Saved in this browser only; nothing is sent to us. To follow a country across devices, use the Follow button on its profile with a free reader account.",
+    "note": "Saved in this browser only; nothing is sent to us.",
     "empty": "Follow countries and save records to find them here.",
     "countries": "Countries you follow",
     "records": "Saved records",
     "searches": "Saved searches",
-    "alerts": "Real-time alerts are in build",
+    "alerts": "",
     "remove": "Remove"
   },
   "overview": {
@@ -336,7 +336,7 @@
     "followAccount": "Follow {name}",
     "followingAccount": "Following",
     "followSignIn": "Sign in to follow {name}",
-    "followNote": "Following adds this country to the e-mail update of your free reader account. Real-time alerts are in build.",
+    "followNote": "Following adds this country to the e-mail update of your free reader account.",
     "followLimit": "You have reached the limit of followed countries and topics.",
     "followFailed": "This could not be saved. Please try again.",
     "pin": "Pin on this device",
@@ -488,7 +488,7 @@
     "notFound": "This institution is not available.",
     "registryNote": "This directory lists institutions and the policy instruments linked to them. Reported incidents of AI bias are recorded separately, in the",
     "registryLink": "aipolicy Bias Registry",
-    "registryAfter": ", which is in development.",
+    "registryAfter": ".",
     "legalBasis": "Legal basis",
     "established": "Established",
     "title2": "Institution",
@@ -949,8 +949,7 @@
     "monthlyNote": "A monitoring cycle publishes nothing by itself: candidates stay in the review queue. The automatic schedule is built and tested but has not yet run on the live service; the front page shows the date of the latest completed monitoring run and says so when there is none. That date is different from the \"last verified\" date of a single record.",
     "aiParas": [
       "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.",
-      "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative.",
-      "Ask aipolicy: research assistant (in build) and real-time alerts (in build) are not offered as a service."
+      "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative."
     ],
     "indicatorsText": "The dashboard and the comparison pages use the country-level indicators and groupings below. They are folded here to keep the page readable.",
     "indicatorsOpen": "Country-level indicators"
@@ -1158,7 +1157,7 @@
     "evidence": "Evidence",
     "allLaws": "All laws and regulations",
     "useTitle": "Use the data",
-    "useNote": "The published records can be downloaded with a free account, and cited. Each row carries its sources and its verification label.",
+    "useNote": "The published records can be downloaded without an account, and cited. Each row carries its sources and its verification label.",
     "download": "Download all records (CSV)",
     "methodology": "Read the methodology",
     "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",

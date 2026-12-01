@@ -49,6 +49,9 @@ export interface ChartSpec {
   top?: number;
   /** matrix: at most this many columns — the values with most items (codebook order kept), the rest in the table (step 2). */
   topColumns?: number;
+  /** true: the months the tracker's items cover are computed from the data and served as a note with the chart (a dated
+   *  sentence typed into `rule` goes wrong after the next run; methodology audit C8). */
+  coverage?: boolean;
   /** A coverage note shown beside the chart (DRAFT; e.g. which jurisdictions are not yet read) (step 2). */
   note?: string;
   /** The chart counts a DATABASE's records: each bar, panel or cell opens the database with that filter (param = the
@@ -79,8 +82,10 @@ export interface TrackerUpkeep {
   onBreak: string;
   /** Who maintains it in the admin (role and place). */
   maintainer: string;
-  /** Set for a curated, point-in-time collection: the date it was compiled and when the admin marks it stale. */
-  pointInTime?: { asOf: string; staleAfterDays: number };
+  /** Set for a curated, POINT-IN-TIME collection: the date it was compiled and after how many days it is due for
+   *  re-compilation. Vocabulary (targets/registry.ts FRESHNESS_VOCABULARY): a target is "stale", a record "possibly
+   *  outdated", a point-in-time tracker "due for re-compilation" — the three are never mixed. */
+  pointInTime?: { asOf: string; reviewAfterDays: number };
 }
 
 /** A question an observatory answers, the outputs (charts, headlines) that answer it and the written method (DRAFT).
@@ -126,6 +131,9 @@ export interface TrackerDef {
   evidence: true;
   /** A view over a database (migration 355): `table` is a view with tracker-shaped columns; nothing is stored here. */
   fromView?: boolean;
+  /** The Target Registry target whose update cycle keeps this tracker current, when it is not `dataset` (a view tracker
+   *  over the Provision Matrix threshold values: 'law-thresholds'). The observatory's stale flag follows these targets. */
+  target?: string;
   /** SQL of the evidence class where the Knowledge Engine rule over obs_* does not apply (view trackers). */
   evidenceSql?: string;
   /** Written inclusion criteria and relevance threshold (owner rule "no garbage"; DRAFT, served with Sources & method). */

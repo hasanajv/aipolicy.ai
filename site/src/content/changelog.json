@@ -2,6 +2,19 @@
   "_status": "Entries v1.15.0, v1.16.0 and v1.16.1 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published.",
   "entries": [
     {
+      "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026: \"Everything visible is Live\", \"Open downloads without login\"; IA review change 1). Wording listed in docs/WORDING-PACK-FRAMING.md and docs/WORDING-PACK-DATABASES.md. Set the version and date when the owner approves.",
+      "version": "v1.16.2",
+      "date": "2026-12-01",
+      "tag": "site · app · API",
+      "title": "Only what operates is shown; data downloads open without an account",
+      "desc": "The site and the app now show only features that operate today, and the data files of every database can be downloaded without an account.",
+      "bullets": [
+        "Features that are built but cannot operate yet — Ask aipolicy, AI-written news and briefings, subscriptions, the aipolicy monthly sign-up, reader accounts, the Bias Registry's reporting form, real-time alerts, Advisory reviews of deployed AI systems, Research Lab participation and the monthly research reports — are no longer shown. They will appear, marked Live, once they operate. The status words \"In build\" and \"Planned\" were removed.",
+        "Downloads: the CSV, Excel, JSON and R files of every database, the observatories' tracker data and the AI Law Provision Matrix CSV are open data under CC BY 4.0 and need no account (was: a free reader account). Rate limits stay; a download without an account is not recorded.",
+        "The Databases page lists the databases in four subject groups — laws and rules, AI in government, oversight and enforcement, harm and remedy — instead of \"AI Bias\" and \"Intelligence Hub\", and now lists the AI Law Provision Matrix."
+      ]
+    },
+    {
       "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026, items 4 and 10); listed in docs/WORDING-PACK-HOME-2.md §12. Publish only after the owner approves the wording; set the version and date then.",
       "version": "v1.16.1",
       "date": "2026-12-01",

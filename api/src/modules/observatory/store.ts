@@ -19,8 +19,11 @@ import { cleanText, httpUrl, isBlank, isCalendarDate, isIsoCountry, isJurisdicti
 import { INTERNAL_COMMON, commonFields, isPublicField, isRequired, specificFields } from './registry.js';
 import { SHORTEN_MESSAGE, isOpenReuseLicence, quoteItems, quoteViolations } from './licence.js';
 import type { CheckItem, FieldDef, FullRecord, ObsClaim, ObsEvent, ObsLink, ObsSource, ObservatoryDef } from './types.js';
+import { jobStamp } from '../jobs/context.js';
 
-export interface Actor { name: string; kind: 'person' | 'system'; staffId?: string | null; admin?: boolean }
+/** 'ai_check': the first-release account (owner decision of 1 Dec 2026). It can only publish through
+ *  publishFirstReleaseAiChecked, and the database limits it to first-release items (migration 359). */
+export interface Actor { name: string; kind: 'person' | 'system' | 'ai_check'; staffId?: string | null; admin?: boolean }
 export class ObservatoryError extends Error {
   constructor(public code: string, public status = 409, public extra: Record<string, unknown> = {}) { super(code); }
 }
@@ -166,7 +169,8 @@ export function checklist(d: ObservatoryDef, r: FullRecord): CheckItem[] {
       hint: 'A record that names an organisation needs at least one official primary source.' },
     { id: 'reachable', ok: r.sources.some(REACHABLE), warn: true, text: r.sources.some(REACHABLE) ? `${r.sources.filter(REACHABLE).length} of ${r.sources.length} sources are known to open` : 'No source is known to open (not checked yet, or broken)',
       hint: 'Open the sources before publishing; a link check records the result.' },
-    { id: 'summary', ok: n >= 15 && n <= 160, warn: true, text: n < 15 ? `The summary is very short (${n} words)` : n > 160 ? `The summary has ${n} words (about 140 at most)` : `The summary has ${n} words` },
+    // a tracker record type shows no summary publicly (ObservatoryDef.publicSummary = false): no summary item at all
+    ...(d.publicSummary === false ? [] : [{ id: 'summary', ok: n >= 15 && n <= 160, warn: true, text: n < 15 ? `The summary is very short (${n} words)` : n > 160 ? `The summary has ${n} words (about 140 at most)` : `The summary has ${n} words` }]),
     { id: 'title', ok: !!r.title && r.title.length <= 140, warn: true, text: r.title.length > 140 ? `The title has ${r.title.length} characters (140 at most)` : 'The title fits' },
     { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name, and nothing is published automatically' },
   ];
@@ -382,8 +386,9 @@ export async function createRecord(outer: Db, d: ObservatoryDef, input: RecordIn
     const title = values.title as string | null;
     if (!title) bad('title', 'a record needs a title');
     const id = await recordIdFor(db, d, key);
-    await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, origin, origin_ref, created_by, created_by_kind) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-      [id, d.dataset, d.recordType, key, title, input.origin ?? (actor.kind === 'person' ? 'manual' : 'system'), input.origin_ref ?? null, actor.name, actor.kind]);
+    const stamp = jobStamp();   // the run and the collector job that create it (set once, never changed; migration 358)
+    await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, origin, origin_ref, created_by, created_by_kind, run_id, collector_job_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
+      [id, d.dataset, d.recordType, key, title, input.origin ?? (actor.kind === 'person' ? 'manual' : 'system'), input.origin_ref ?? null, actor.name, actor.kind, stamp.runId, stamp.jobId]);
     await db.query(`INSERT INTO ${d.recordType} (id) VALUES ($1)`, [id]);
     await writeColumns(db, d, id, values);
     if (input.sources) await writeSources(db, d, id, input.sources, actor);
@@ -507,7 +512,7 @@ export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, ac
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
     if (s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state, message: s.state === 'candidate' ? 'Send the record to review first.' : undefined });
-    await gate(db, d, s.created_at, id);
+    await gate(db, d, id);
     const r = (await loadRecord(db, d, id))!;
     // relaxRequired / relaxItems: only for a record held by the source check of 24 Nov 2026, approved by a person from the
     // held list (admin/held.ts) under the same documented rule as the collection it belongs to (template-summary.ts).
@@ -523,10 +528,43 @@ export async function publishRecord(outer: Db, d: ObservatoryDef, id: string, ac
     return { id, state: 'published' };
   });
 }
+/**
+ * FIRST RELEASE ONLY (owner decision of 1 Dec 2026; jobs/first-release-approve.ts): publishes a never-published item on
+ * the basis 'first_release_ai_checked' under the AI-check account, naming the verdicts it rests on (approvalRef). The
+ * caller has checked the verdicts; this function keeps the server checklist (no relaxation, nothing acknowledged: an open
+ * warning other than reachability leaves the item for a person) and the run gate; the database refuses it for an item that
+ * was ever published, came in with a monthly run, or whose target's first release is closed (migration 359).
+ */
+export async function publishFirstReleaseAiChecked(outer: Db, d: ObservatoryDef, id: string, actor: Actor, o: { approvalRef: string; note: string }) {
+  if (actor.kind !== 'ai_check' || !actor.staffId || !o.approvalRef?.trim()) throw new ObservatoryError('ai_check_required', 403, { message: 'Only the AI-check account, naming its verdicts, publishes a first-release item this way.' });
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
+    if (s.first_published_at) throw new ObservatoryError('published_before', 409, { message: 'Published before: a person decides.' });
+    await gate(db, d, id);
+    const r = (await loadRecord(db, d, id))!;
+    const items = checklist(d, r);
+    const blocking = openBlocking(items), warnings = openWarnings(items).filter((x) => x.id !== 'reachable');
+    if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text) });
+    if (warnings.length) throw new ObservatoryError('warnings_unacknowledged', 409, { open: warnings.map((x) => x.text) });
+    if (s.state === 'candidate') {
+      await db.query(`UPDATE obs_records SET state = 'in_review', state_reason = NULL, updated_at = now() WHERE id = $1`, [id]);
+      await afterWrite(db, d, id, actor, 'submitted', [{ field: 'state', from: 'candidate', to: 'in_review' }], o.note);
+    }
+    await db.query(`UPDATE obs_records SET state = 'published', state_reason = NULL, approval_basis = 'first_release_ai_checked', approval_ref = $4, approval_decision = NULL,
+        approved_by = $2, approved_by_staff = $3, approved_at = now(), approval_checklist = $5::jsonb, published_by = $2, published_by_staff = $3, published_at = now(),
+        first_published_at = now(), public_updated_at = now(), reviewer = coalesce(reviewer, $2), reviewed_at = now(), last_checked_at = now(), updated_at = now() WHERE id = $1`,
+      [id, actor.name, actor.staffId, o.approvalRef, JSON.stringify({ items, acknowledged: [], at: new Date().toISOString(), basis: 'first_release_ai_checked' })]);
+    await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'added',NULL,$2)`, [id, actor.name]);
+    await afterWrite(db, d, id, actor, 'approved_published', [{ field: 'state', from: 'in_review', to: 'published' }], `${o.note} Verdicts: ${o.approvalRef}.`);
+    return { id, state: 'published' };
+  });
+}
 /** The owner's per-database approval of a monthly update (modules/publishing/monthly-gate.ts), in the observatory's words. */
-async function gate(db: Db, d: ObservatoryDef, createdAt: Date | string, id?: string) {
-  try { await monthlyGate(db, d.dataset, createdAt, id); } catch (e) {
+async function gate(db: Db, d: ObservatoryDef, id: string) {
+  try { await monthlyGate(db, d.dataset, id); } catch (e) {
     if ((e as { code?: string }).code === 'monthly_approval_required') throw new ObservatoryError('monthly_approval_required', 409, { message: (e as Error).message, run: (e as { runId?: number }).runId });
+    if ((e as { code?: string }).code === 'run_stamp_missing') throw new ObservatoryError('run_stamp_missing', 409, { message: (e as Error).message });
     throw e;
   }
 }
@@ -574,7 +612,7 @@ export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: s
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
     if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
-    await gate(db, d, s.created_at, id);
+    await gate(db, d, id);
     const r = (await loadRecord(db, d, id))!;
     const { items, waived, blocking, warnings } = relaxedChecklist(d, r, o.relaxRequired, o.relaxItems);
     if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text), items: blocking });

@@ -1,0 +1,1434 @@
+{
+  "name": "observatory-ai-socioeconomic",
+  "title": "AI Socioeconomic Impact Observatory",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../observatory-ai-socioeconomic.md",
+  "stage": "active",
+  "tagline": "DRAFT — What the evidence says about AI and work, learning and public services, how fast AI is adopted, and what people think of it.",
+  "catalogue_id": "ai-socioeconomic-observatory",
+  "datasets": [
+    "research-publications",
+    "socioeconomic-evidence",
+    "socioeconomic-indicators",
+    "public-opinion-ai"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Socioeconomic Impact Observatory, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
+  "trackers": [
+    {
+      "key": "evidence",
+      "label": "Evidence tracker",
+      "description": "DRAFT — Empirical studies of AI and employment, productivity, wages, inequality, education, public services and welfare: method, outcomes, countries, sectors and sample, and the finding as the abstract states it (quoted only where its licence allows reuse). Each study is a Research Publications record, read from there.",
+      "dataset": "socioeconomic-evidence",
+      "table": "sev_studies",
+      "view": "table",
+      "scopeText": "Every AI Socioeconomic Evidence item: curated key studies and Research Publications records that meet the written evidence rules (an empirical method stated in the abstract, a socioeconomic outcome, AI named).",
+      "title": "o.title",
+      "date": "coalesce(t.first_public_on, (SELECT CASE WHEN p.published_on ~ '^\\d{4}-01-01$' AND p.openalex_id IS NOT NULL AND p.arxiv_id IS NULL THEN left(p.published_on, 4) ELSE p.published_on END FROM rp_publications p WHERE p.id = t.publication_id))",
+      "dateBasis": "CASE WHEN t.first_public_on IS NOT NULL THEN 'first_public_release' ELSE 'publication' END",
+      "columns": [
+        "title",
+        "method",
+        "outcomes",
+        "countries",
+        "sample",
+        "date"
+      ],
+      "filters": [
+        {
+          "field": "method",
+          "kind": "enum"
+        },
+        {
+          "field": "outcomes",
+          "kind": "enum_list"
+        },
+        {
+          "field": "rigour",
+          "kind": "enum"
+        },
+        {
+          "field": "basis",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "o.title",
+        "t.sample_stated",
+        "array_to_string(t.sectors, ' ')",
+        "array_to_string(t.study_countries, ' ')"
+      ],
+      "sorts": {
+        "date": {
+          "label": "First public (newest first)",
+          "sql": "coalesce(t.first_public_on, (SELECT CASE WHEN p.published_on ~ '^\\d{4}-01-01$' AND p.openalex_id IS NOT NULL AND p.arxiv_id IS NULL THEN left(p.published_on, 4) ELSE p.published_on END FROM rp_publications p WHERE p.id = t.publication_id))",
+          "dir": "desc"
+        },
+        "title": {
+          "label": "Title (A–Z)",
+          "sql": "lower(o.title)",
+          "dir": "asc"
+        }
+      },
+      "defaultSort": "date",
+      "notes": [
+        "DRAFT — A finding is the abstract's own words only where its licence allows reuse; otherwise we describe what the study measures, never its result. Studies are never scored, combined or ranked.",
+        "DRAFT — A preprint or working paper is not peer-reviewed as such."
+      ],
+      "badges": [
+        {
+          "sql": "(SELECT p.publication_type FROM rp_publications p WHERE p.id = t.publication_id) IN ('preprint','working_paper')",
+          "label": "Preprint or working paper",
+          "note": "Not peer-reviewed as such."
+        }
+      ],
+      "feed": {
+        "kind": "research_milestone",
+        "label": "Study",
+        "quote": "none"
+      },
+      "inclusion": [
+        "DRAFT — An empirical study of AI's effects on employment, productivity, wages, inequality, education, public services or welfare, held as a Research Publications record.",
+        "DRAFT — Admitted by the written rules only when its title or abstract names AI, its abstract states an empirical method (RCT, quasi-experiment, administrative data, survey, modelling) and an outcome appears in the title or in a sentence that names AI.",
+        "DRAFT — Left out: reviews, commentaries and opinion pieces; studies of attitudes or perceptions (they belong to the public-opinion tracker); records without an abstract; self-deposited records without screening (Zenodo). At most 40 rule-coded candidates a month.",
+        "DRAFT — Measured on 1 Dec 2026: of 515 publications screened by the rules (the Research Publications records and a sample of 200 OpenAlex works), 3 were admitted, and all 3 met the criteria on a manual check."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "int-socio-key-studies",
+          "int-openalex-api"
+        ],
+        "load": {
+          "items": "0–10 candidates a month (rule-coded from the Research Publications collected that month; cap 40)",
+          "minutes": 45
+        },
+        "onBreak": "If OpenAlex or the Research Publications collection fails, no study is coded that month; the run and the source health in the admin show it, and the page states the last collection.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Evidence → Records), who checks the coding against the paper and adds key studies to socioeconomic/curated.ts."
+      },
+      "fields": [
+        {
+          "name": "title",
+          "title": "Study",
+          "kind": "text",
+          "sql": "o.title",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "url"
+        },
+        {
+          "name": "authors",
+          "title": "Authors",
+          "kind": "list",
+          "sql": "(SELECT p.authors FROM rp_publications p WHERE p.id = t.publication_id)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "venue",
+          "title": "Venue",
+          "kind": "text",
+          "sql": "(SELECT p.venue FROM rp_publications p WHERE p.id = t.publication_id)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "First public",
+          "kind": "date",
+          "sql": "coalesce(t.first_public_on, (SELECT CASE WHEN p.published_on ~ '^\\d{4}-01-01$' AND p.openalex_id IS NOT NULL AND p.arxiv_id IS NULL THEN left(p.published_on, 4) ELSE p.published_on END FROM rp_publications p WHERE p.id = t.publication_id))",
+          "note": "The first public release (a working paper or preprint) where one is known; otherwise the publication date.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "first_basis",
+          "title": "How the first-release date is known",
+          "kind": "text",
+          "sql": "t.first_public_basis",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "first_url"
+        },
+        {
+          "name": "first_url",
+          "title": "First public release",
+          "kind": "url",
+          "sql": "t.first_public_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "journal_date",
+          "title": "Published (journal or final version)",
+          "kind": "date",
+          "sql": "(SELECT CASE WHEN p.published_on ~ '^\\d{4}-01-01$' AND p.openalex_id IS NOT NULL AND p.arxiv_id IS NULL THEN left(p.published_on, 4) ELSE p.published_on END FROM rp_publications p WHERE p.id = t.publication_id)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "method",
+          "title": "Method",
+          "kind": "enum",
+          "sql": "t.method",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "rct",
+              "label": "Randomised controlled trial",
+              "definition": "Participants are randomly assigned to use AI or not (including field and online experiments)."
+            },
+            {
+              "code": "quasi_experiment",
+              "label": "Quasi-experiment",
+              "definition": "A natural experiment or a design such as difference-in-differences, regression discontinuity, an event study or a staggered introduction."
+            },
+            {
+              "code": "survey",
+              "label": "Survey",
+              "definition": "Results of a survey (of workers, firms or the public), possibly linked to other data, without a causal design."
+            },
+            {
+              "code": "administrative_data",
+              "label": "Administrative data",
+              "definition": "Records kept by governments or firms (registers, payroll, platform data), without a causal design."
+            },
+            {
+              "code": "modelling",
+              "label": "Modelling",
+              "definition": "Estimates from a model or exposure measure (e.g. task-based or macroeconomic models), not observed outcomes."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "rigour",
+          "title": "Design",
+          "kind": "enum",
+          "sql": "CASE WHEN t.method IN ('rct','quasi_experiment') THEN 'causal' ELSE 'descriptive' END",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "causal",
+              "label": "RCT or quasi-experiment",
+              "definition": "A design that compares those exposed to AI with those not exposed by random assignment or a natural experiment."
+            },
+            {
+              "code": "descriptive",
+              "label": "Survey, administrative data or modelling",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "outcomes",
+          "title": "Outcomes measured",
+          "kind": "enum_list",
+          "sql": "t.outcomes",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "employment",
+              "label": "Employment",
+              "definition": "Jobs, hours, hiring, unemployment, demand for work."
+            },
+            {
+              "code": "productivity",
+              "label": "Productivity",
+              "definition": "Output, speed, quality or performance at work; firm performance; productivity growth."
+            },
+            {
+              "code": "wages",
+              "label": "Wages and earnings",
+              "definition": null
+            },
+            {
+              "code": "inequality",
+              "label": "Inequality",
+              "definition": "Differences between groups of workers, firms or countries."
+            },
+            {
+              "code": "education",
+              "label": "Education and skills",
+              "definition": "Learning outcomes, skills, students and teachers."
+            },
+            {
+              "code": "public_services",
+              "label": "Public services",
+              "definition": "Public administration and public service delivery."
+            },
+            {
+              "code": "welfare",
+              "label": "Welfare and social protection",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "countries",
+          "title": "Countries studied",
+          "kind": "enum_list",
+          "sql": "CASE WHEN cardinality(t.study_countries) = 0 THEN ARRAY['not_stated']::text[] ELSE t.study_countries END",
+          "note": "As the abstract states them; a person adds those the paper names.",
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "not_stated",
+              "label": "Not stated",
+              "definition": null
+            },
+            {
+              "code": "XX",
+              "label": "Cross-country",
+              "definition": null
+            },
+            {
+              "code": "US",
+              "label": "United States",
+              "definition": null
+            },
+            {
+              "code": "GB",
+              "label": "United Kingdom",
+              "definition": null
+            },
+            {
+              "code": "DE",
+              "label": "Germany",
+              "definition": null
+            },
+            {
+              "code": "FR",
+              "label": "France",
+              "definition": null
+            },
+            {
+              "code": "IT",
+              "label": "Italy",
+              "definition": null
+            },
+            {
+              "code": "ES",
+              "label": "Spain",
+              "definition": null
+            },
+            {
+              "code": "NL",
+              "label": "Netherlands",
+              "definition": null
+            },
+            {
+              "code": "DK",
+              "label": "Denmark",
+              "definition": null
+            },
+            {
+              "code": "SE",
+              "label": "Sweden",
+              "definition": null
+            },
+            {
+              "code": "NO",
+              "label": "Norway",
+              "definition": null
+            },
+            {
+              "code": "FI",
+              "label": "Finland",
+              "definition": null
+            },
+            {
+              "code": "PL",
+              "label": "Poland",
+              "definition": null
+            },
+            {
+              "code": "PT",
+              "label": "Portugal",
+              "definition": null
+            },
+            {
+              "code": "IE",
+              "label": "Ireland",
+              "definition": null
+            },
+            {
+              "code": "BE",
+              "label": "Belgium",
+              "definition": null
+            },
+            {
+              "code": "AT",
+              "label": "Austria",
+              "definition": null
+            },
+            {
+              "code": "CH",
+              "label": "Switzerland",
+              "definition": null
+            },
+            {
+              "code": "CA",
+              "label": "Canada",
+              "definition": null
+            },
+            {
+              "code": "MX",
+              "label": "Mexico",
+              "definition": null
+            },
+            {
+              "code": "BR",
+              "label": "Brazil",
+              "definition": null
+            },
+            {
+              "code": "CL",
+              "label": "Chile",
+              "definition": null
+            },
+            {
+              "code": "CO",
+              "label": "Colombia",
+              "definition": null
+            },
+            {
+              "code": "AR",
+              "label": "Argentina",
+              "definition": null
+            },
+            {
+              "code": "CN",
+              "label": "China",
+              "definition": null
+            },
+            {
+              "code": "JP",
+              "label": "Japan",
+              "definition": null
+            },
+            {
+              "code": "KR",
+              "label": "South Korea",
+              "definition": null
+            },
+            {
+              "code": "IN",
+              "label": "India",
+              "definition": null
+            },
+            {
+              "code": "ID",
+              "label": "Indonesia",
+              "definition": null
+            },
+            {
+              "code": "VN",
+              "label": "Vietnam",
+              "definition": null
+            },
+            {
+              "code": "PH",
+              "label": "Philippines",
+              "definition": null
+            },
+            {
+              "code": "TR",
+              "label": "Türkiye",
+              "definition": null
+            },
+            {
+              "code": "IL",
+              "label": "Israel",
+              "definition": null
+            },
+            {
+              "code": "NG",
+              "label": "Nigeria",
+              "definition": null
+            },
+            {
+              "code": "KE",
+              "label": "Kenya",
+              "definition": null
+            },
+            {
+              "code": "GH",
+              "label": "Ghana",
+              "definition": null
+            },
+            {
+              "code": "ZA",
+              "label": "South Africa",
+              "definition": null
+            },
+            {
+              "code": "EG",
+              "label": "Egypt",
+              "definition": null
+            },
+            {
+              "code": "AU",
+              "label": "Australia",
+              "definition": null
+            },
+            {
+              "code": "NZ",
+              "label": "New Zealand",
+              "definition": null
+            },
+            {
+              "code": "EE",
+              "label": "Estonia",
+              "definition": null
+            },
+            {
+              "code": "GR",
+              "label": "Greece",
+              "definition": null
+            },
+            {
+              "code": "HU",
+              "label": "Hungary",
+              "definition": null
+            },
+            {
+              "code": "CZ",
+              "label": "Czechia",
+              "definition": null
+            },
+            {
+              "code": "RO",
+              "label": "Romania",
+              "definition": null
+            },
+            {
+              "code": "SG",
+              "label": "Singapore",
+              "definition": null
+            },
+            {
+              "code": "TW",
+              "label": "Taiwan",
+              "definition": null
+            },
+            {
+              "code": "SA",
+              "label": "Saudi Arabia",
+              "definition": null
+            },
+            {
+              "code": "PK",
+              "label": "Pakistan",
+              "definition": null
+            },
+            {
+              "code": "BD",
+              "label": "Bangladesh",
+              "definition": null
+            },
+            {
+              "code": "PE",
+              "label": "Peru",
+              "definition": null
+            },
+            {
+              "code": "UY",
+              "label": "Uruguay",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "sectors",
+          "title": "Sectors or settings (as stated)",
+          "kind": "list",
+          "sql": "t.sectors",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "sample",
+          "title": "Sample (as stated)",
+          "kind": "text",
+          "sql": "t.sample_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "finding",
+          "title": "Finding",
+          "kind": "text",
+          "sql": "t.finding",
+          "note": "Quoted from the abstract where its licence allows reuse; otherwise our description of the outcome measured — read the study for its results.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "basis",
+          "title": "Basis of the finding",
+          "kind": "enum",
+          "sql": "t.finding_basis",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "abstract_quote",
+              "label": "Quoted from the abstract",
+              "definition": "The abstract's own words; quoted because its licence allows reuse (CC BY, CC BY-SA, CC0, public domain)."
+            },
+            {
+              "code": "outcome_description",
+              "label": "Outcome measured (our description)",
+              "definition": "The abstract's licence does not allow reuse: a short neutral description of what the study measures, never of its result. Read the study through its link."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "type",
+          "title": "Type of publication",
+          "kind": "enum",
+          "sql": "(SELECT p.publication_type FROM rp_publications p WHERE p.id = t.publication_id)",
+          "note": null,
+          "codebook": "`research-publications`.`publication_type`",
+          "values": [
+            {
+              "code": "preprint",
+              "label": "Preprint",
+              "definition": "Posted to a preprint repository (e.g. arXiv). Not peer-reviewed as such."
+            },
+            {
+              "code": "journal_article",
+              "label": "Journal article",
+              "definition": "Published in a journal, as its index states."
+            },
+            {
+              "code": "conference_paper",
+              "label": "Conference paper",
+              "definition": "Published in conference proceedings, as its index states."
+            },
+            {
+              "code": "report",
+              "label": "Report",
+              "definition": "A report of an institute, a public body or an organisation."
+            },
+            {
+              "code": "working_paper",
+              "label": "Working paper",
+              "definition": null
+            },
+            {
+              "code": "book_chapter",
+              "label": "Book or chapter",
+              "definition": null
+            },
+            {
+              "code": "other",
+              "label": "Other",
+              "definition": null
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "publication",
+          "title": "Research Publications record",
+          "kind": "text",
+          "sql": "t.publication_id",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "evidence_status",
+          "title": "How the source knows",
+          "kind": "enum",
+          "sql": "'reported_by_third_party'",
+          "note": null,
+          "codebook": "`observatory-developments`.`evidence_status`",
+          "values": [
+            {
+              "code": "announced_by_actor",
+              "label": "Announced by the actor",
+              "definition": "The organisation that did it says so itself (its newsroom, blog or official account). Not independently verified."
+            },
+            {
+              "code": "official_record",
+              "label": "Official record",
+              "definition": "A public body's own record (a register, a gazette, an official decision)."
+            },
+            {
+              "code": "reported_by_third_party",
+              "label": "Reported by a third party",
+              "definition": "Reported by a source other than the actor (press, research, an evaluator)."
+            },
+            {
+              "code": "scheduled_by_organiser",
+              "label": "Scheduled by its organiser",
+              "definition": "An upcoming event as its organiser's official page states it; dates can change."
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "url",
+          "title": "Study (DOI or landing page)",
+          "kind": "url",
+          "sql": "coalesce((SELECT p.landing_url FROM rp_publications p WHERE p.id = t.publication_id), 'https://doi.org/' || (SELECT p.doi FROM rp_publications p WHERE p.id = t.publication_id))",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "indicators",
+      "label": "Official indicators",
+      "description": "DRAFT — Official statistics on AI adoption by enterprises and people, read from Eurostat's API and stored as published: values, unit, flags, release date and licence, one series per country.",
+      "dataset": "socioeconomic-indicators",
+      "table": "sei_series",
+      "view": "table",
+      "scope": "NOT EXISTS (SELECT 1 FROM sei_series t2 JOIN obs_records o2 ON o2.id = t2.id WHERE t2.series_key = t.series_key AND t2.release_date > t.release_date\n  AND (o2.state = 'published' OR (o.state <> 'published' AND o2.state IN ('candidate','in_review'))))",
+      "scopeText": "The latest approved release of each series of AI Socioeconomic Indicators (Eurostat isoc_eb_ai and isoc_ai_iaiu).",
+      "title": "o.title",
+      "date": "t.release_date",
+      "columns": [
+        "geo",
+        "series",
+        "latest",
+        "latest_period",
+        "unit",
+        "date"
+      ],
+      "filters": [
+        {
+          "field": "series",
+          "kind": "enum"
+        },
+        {
+          "field": "geo",
+          "kind": "values"
+        }
+      ],
+      "search": [
+        "t.geo_label",
+        "t.indicator_label"
+      ],
+      "sorts": {
+        "geo": {
+          "label": "Country (A–Z)",
+          "sql": "lower(t.geo_label)",
+          "dir": "asc"
+        },
+        "date": {
+          "label": "Release (newest first)",
+          "sql": "t.release_date",
+          "dir": "desc"
+        }
+      },
+      "defaultSort": "geo",
+      "notes": [
+        "DRAFT — Values, units, flags and labels are Eurostat's own, unchanged; nothing is estimated, filled or combined, and countries are in alphabetical order, never ranked.",
+        "DRAFT — Eurostat data, CC BY 4.0. Definitions and breaks in series: the producer's metadata through the table link."
+      ],
+      "inclusion": [
+        "DRAFT — Free official statistics with an open licence, read from the producer's own API: Eurostat's enterprises using AI (10 or more persons employed) and individuals using generative AI tools, in total and for work.",
+        "DRAFT — Every geography Eurostat publishes for these series, except the euro-area aggregates (the EU-27 aggregate is kept). A series with no published value is left out."
+      ],
+      "upkeep": {
+        "path": "monthly_collector",
+        "sources": [
+          "eu-eurostat-isoc-eb-ai"
+        ],
+        "load": {
+          "items": "none most months; about 107 series once a year when Eurostat publishes a new release (June), approved as a batch",
+          "minutes": 30
+        },
+        "onBreak": "If Eurostat's API fails or changes, the run records the error and the admin's source health shows it; the page keeps the last approved release and states its release date.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Indicators → Records). New series are added to EUROSTAT_SERIES in socioeconomic/curated.ts."
+      },
+      "fields": [
+        {
+          "name": "geo",
+          "title": "Country or area",
+          "kind": "text",
+          "sql": "t.geo_label",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": "table_url"
+        },
+        {
+          "name": "geo_code",
+          "title": "Code",
+          "kind": "text",
+          "sql": "t.geo_code",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "series",
+          "title": "Indicator",
+          "kind": "enum",
+          "sql": "split_part(t.series_key, ':', 2)",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "enterprises-ai",
+              "label": "Enterprises using AI (10 or more persons employed)",
+              "definition": "Eurostat, dataset isoc_eb_ai"
+            },
+            {
+              "code": "individuals-genai",
+              "label": "Individuals who used generative AI tools in the last 3 months",
+              "definition": "Eurostat, dataset isoc_ai_iaiu"
+            },
+            {
+              "code": "individuals-genai-work",
+              "label": "Individuals who used generative AI tools for work",
+              "definition": "Eurostat, dataset isoc_ai_iaiu"
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "indicator",
+          "title": "Indicator (as the producer labels it)",
+          "kind": "text",
+          "sql": "t.indicator_label",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "latest",
+          "title": "Latest value (as published)",
+          "kind": "text",
+          "sql": "(SELECT v FROM unnest(t.obs_values) WITH ORDINALITY AS x(v, i) WHERE v <> ':' ORDER BY i DESC LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "latest_period",
+          "title": "Latest period",
+          "kind": "text",
+          "sql": "(SELECT t.periods[i] FROM unnest(t.obs_values) WITH ORDINALITY AS x(v, i) WHERE v <> ':' ORDER BY i DESC LIMIT 1)",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "unit",
+          "title": "Unit",
+          "kind": "text",
+          "sql": "t.unit",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "periods",
+          "title": "Periods",
+          "kind": "list",
+          "sql": "t.periods",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "values",
+          "title": "Values (as published)",
+          "kind": "list",
+          "sql": "t.obs_values",
+          "note": "\":\" = not available, as the producer marks it.",
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "flags",
+          "title": "Flags (as published)",
+          "kind": "list",
+          "sql": "t.obs_flags",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "producer",
+          "title": "Producer",
+          "kind": "text",
+          "sql": "t.producer",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Release",
+          "kind": "date",
+          "sql": "t.release_date",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "licence",
+          "title": "Licence",
+          "kind": "text",
+          "sql": "t.licence_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "table_url",
+          "title": "The producer's table",
+          "kind": "url",
+          "sql": "t.table_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Read from (API)",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    },
+    {
+      "key": "opinion",
+      "label": "Public opinion",
+      "description": "DRAFT — Results of major public surveys on AI, recorded exactly as published: question wording, answer, country, fieldwork, sample and result, with the source.",
+      "dataset": "public-opinion-ai",
+      "table": "spo_findings",
+      "view": "table",
+      "scopeText": "Every Public Opinion on AI item: results of the curated survey toplines, read table by table.",
+      "title": "o.title",
+      "date": "t.published_on",
+      "columns": [
+        "country",
+        "question",
+        "answer",
+        "result",
+        "date"
+      ],
+      "filters": [
+        {
+          "field": "question",
+          "kind": "enum"
+        },
+        {
+          "field": "answer",
+          "kind": "values"
+        },
+        {
+          "field": "country",
+          "kind": "enum"
+        }
+      ],
+      "search": [
+        "t.survey",
+        "t.question_wording",
+        "t.answer",
+        "o.title"
+      ],
+      "sorts": {
+        "country": {
+          "label": "Country (A–Z)",
+          "sql": "lower(o.title)",
+          "dir": "asc"
+        },
+        "date": {
+          "label": "Published (newest first)",
+          "sql": "t.published_on",
+          "dir": "desc"
+        }
+      },
+      "defaultSort": "country",
+      "notes": [
+        "DRAFT — Results exactly as the survey organisation published them. Countries are compared only within the same question of the same survey; results of different surveys are never set against each other."
+      ],
+      "inclusion": [
+        "DRAFT — Major multi-country or national public surveys on AI by recognised survey organisations or official bodies, with a published topline or report that states the question wording, the country and the result.",
+        "DRAFT — A result is proposed only when the published table reads cleanly (each country label paired with its row of values); the row is kept as the source's words."
+      ],
+      "upkeep": {
+        "path": "collector_and_manual",
+        "sources": [
+          "int-socio-survey-toplines"
+        ],
+        "load": {
+          "items": "about 75 results when a survey is added (about twice a year); none otherwise",
+          "minutes": 30
+        },
+        "onBreak": "A topline that cannot be read, or whose table no longer reads cleanly, is noted in the collection run and the admin's source health; nothing is proposed from it.",
+        "maintainer": "An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; Public Opinion on AI → Records), who adds new surveys to socioeconomic/curated.ts.",
+        "pointInTime": {
+          "asOf": "2026-12-01",
+          "staleAfterDays": 240
+        }
+      },
+      "fields": [
+        {
+          "name": "country",
+          "title": "Country",
+          "kind": "enum",
+          "sql": "o.country",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "US",
+              "label": "U.S.",
+              "definition": null
+            },
+            {
+              "code": "CA",
+              "label": "Canada",
+              "definition": null
+            },
+            {
+              "code": "FR",
+              "label": "France",
+              "definition": null
+            },
+            {
+              "code": "DE",
+              "label": "Germany",
+              "definition": null
+            },
+            {
+              "code": "GR",
+              "label": "Greece",
+              "definition": null
+            },
+            {
+              "code": "HU",
+              "label": "Hungary",
+              "definition": null
+            },
+            {
+              "code": "IT",
+              "label": "Italy",
+              "definition": null
+            },
+            {
+              "code": "NL",
+              "label": "Netherlands",
+              "definition": null
+            },
+            {
+              "code": "PL",
+              "label": "Poland",
+              "definition": null
+            },
+            {
+              "code": "ES",
+              "label": "Spain",
+              "definition": null
+            },
+            {
+              "code": "SE",
+              "label": "Sweden",
+              "definition": null
+            },
+            {
+              "code": "GB",
+              "label": "UK",
+              "definition": null
+            },
+            {
+              "code": "AU",
+              "label": "Australia",
+              "definition": null
+            },
+            {
+              "code": "IN",
+              "label": "India",
+              "definition": null
+            },
+            {
+              "code": "ID",
+              "label": "Indonesia",
+              "definition": null
+            },
+            {
+              "code": "JP",
+              "label": "Japan",
+              "definition": null
+            },
+            {
+              "code": "KR",
+              "label": "South Korea",
+              "definition": null
+            },
+            {
+              "code": "IL",
+              "label": "Israel",
+              "definition": null
+            },
+            {
+              "code": "TR",
+              "label": "Turkey",
+              "definition": null
+            },
+            {
+              "code": "KE",
+              "label": "Kenya",
+              "definition": null
+            },
+            {
+              "code": "NG",
+              "label": "Nigeria",
+              "definition": null
+            },
+            {
+              "code": "ZA",
+              "label": "South Africa",
+              "definition": null
+            },
+            {
+              "code": "AR",
+              "label": "Argentina",
+              "definition": null
+            },
+            {
+              "code": "BR",
+              "label": "Brazil",
+              "definition": null
+            },
+            {
+              "code": "MX",
+              "label": "Mexico",
+              "definition": null
+            }
+          ],
+          "link": "source_url"
+        },
+        {
+          "name": "question",
+          "title": "Question",
+          "kind": "enum",
+          "sql": "t.question_key",
+          "note": null,
+          "codebook": "own list",
+          "values": [
+            {
+              "code": "pew25-heard-ai",
+              "label": "Heard or read a lot about AI (Pew Research Center, 2025)",
+              "definition": "Artificial intelligence, also known as AI, is designed to learn tasks that humans typically do, for instance recognizing speech or pictures. Have you heard or read a lot, a little, or nothing at all about artificial intelligence?"
+            },
+            {
+              "code": "pew25-feel-ai",
+              "label": "How the increased use of AI in daily life makes people feel (Pew Research Center, 2025)",
+              "definition": "Overall, how would you say the increased use of artificial intelligence in daily life makes you feel?"
+            }
+          ],
+          "link": null
+        },
+        {
+          "name": "answer",
+          "title": "Answer",
+          "kind": "enum",
+          "sql": "t.answer",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "result",
+          "title": "Result (as published)",
+          "kind": "text",
+          "sql": "t.result_text",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "wording",
+          "title": "Question wording (as published)",
+          "kind": "text",
+          "sql": "t.question_wording",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "survey",
+          "title": "Survey",
+          "kind": "text",
+          "sql": "t.survey",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "organisation",
+          "title": "Organisation",
+          "kind": "text",
+          "sql": "t.organisation",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "field_start",
+          "title": "Fieldwork from",
+          "kind": "date",
+          "sql": "t.field_start",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "field_end",
+          "title": "Fieldwork to",
+          "kind": "date",
+          "sql": "t.field_end",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "sample",
+          "title": "Sample (as stated)",
+          "kind": "text",
+          "sql": "t.sample_stated",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "quote",
+          "title": "The row as published",
+          "kind": "text",
+          "sql": "t.source_quote",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "date",
+          "title": "Published",
+          "kind": "date",
+          "sql": "t.published_on",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        },
+        {
+          "name": "source_url",
+          "title": "Source",
+          "kind": "url",
+          "sql": "t.source_url",
+          "note": null,
+          "codebook": null,
+          "values": null,
+          "link": null
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "evidence_matrix",
+      "label": "Evidence by outcome and method",
+      "kind": "matrix",
+      "tracker": "evidence",
+      "group": "outcomes",
+      "column": "method",
+      "rule": "DRAFT — One row per outcome measured, one column per method: each cell counts the studies of the tracker (a study can measure several outcomes). A map of where evidence exists and of which kind — not a measure of what it finds, never a score. Empty cells are gaps in the tracker."
+    },
+    {
+      "id": "evidence_by_country",
+      "label": "Where the evidence comes from",
+      "kind": "bars",
+      "tracker": "evidence",
+      "group": "countries",
+      "series": "rigour",
+      "top": 12,
+      "rule": "DRAFT — Number of studies per country studied, as the abstract states it (a cross-country study counts once as \"Cross-country\"), split into RCTs or quasi-experiments and other designs. Studies whose abstract names no country are shown as \"Not stated\" — never inferred — until a person adds the countries from the paper."
+    },
+    {
+      "id": "indicators_lines",
+      "label": "AI adoption, country by country (Eurostat)",
+      "kind": "lines",
+      "tracker": "indicators",
+      "group": "series",
+      "series": "geo",
+      "value": "values",
+      "column": "periods",
+      "code": "geo_code",
+      "rule": "DRAFT — The values Eurostat publishes for each country and year, unchanged (percentages; \":\" = not available is left as a gap). One panel per indicator; pick a country to follow it. Countries are never ranked."
+    },
+    {
+      "id": "opinion_points",
+      "label": "Public attitudes to AI, by country",
+      "kind": "points",
+      "tracker": "opinion",
+      "group": "question",
+      "series": "answer",
+      "value": "result",
+      "column": "country",
+      "rule": "DRAFT — The share of respondents giving each answer, exactly as the survey published it, one row per country in alphabetical order. Compare countries only within one question of one survey."
+    }
+  ],
+  "headlines": [
+    {
+      "id": "studies",
+      "label": "Empirical studies",
+      "tracker": "evidence",
+      "kind": "count",
+      "basis": "DRAFT — Studies of the evidence tracker (each a Research Publications record)."
+    },
+    {
+      "id": "causal",
+      "label": "RCTs or quasi-experiments",
+      "tracker": "evidence",
+      "kind": "share",
+      "where": "t.method IN ('rct','quasi_experiment')",
+      "basis": "DRAFT — Studies whose design compares exposed and unexposed groups by random assignment or a natural experiment."
+    },
+    {
+      "id": "indicator_geos",
+      "label": "Countries with official AI-adoption statistics",
+      "tracker": "indicators",
+      "kind": "distinct",
+      "field": "geo",
+      "where": "t.geo_code <> 'EU27_2020'",
+      "basis": "DRAFT — Countries with at least one Eurostat series in the tracker (the EU-27 aggregate not counted)."
+    },
+    {
+      "id": "opinion_countries",
+      "label": "Countries with survey results",
+      "tracker": "opinion",
+      "kind": "distinct",
+      "field": "country",
+      "basis": "DRAFT — Countries with at least one published survey result in the tracker."
+    }
+  ],
+  "questions": [
+    {
+      "id": "socio-rigorous-evidence",
+      "question": "DRAFT — What does rigorous evidence (RCTs or quasi-experiments) say about AI and work, learning and public services — and where is it missing?",
+      "charts": [
+        "evidence_matrix",
+        "evidence_by_country"
+      ],
+      "headlines": [
+        "studies",
+        "causal"
+      ],
+      "method": "DRAFT — Studies are coded by written rules from their abstracts (method, outcomes, countries) and checked by a person; the matrix counts studies by outcome and method, and empty cells show gaps. Findings are the abstracts' own words where their licence allows; studies are never scored or combined."
+    },
+    {
+      "id": "socio-adoption",
+      "question": "DRAFT — How fast are firms and people adopting AI, country by country?",
+      "charts": [
+        "indicators_lines"
+      ],
+      "headlines": [
+        "indicator_geos"
+      ],
+      "method": "DRAFT — Eurostat's published values for enterprises using AI and individuals using generative AI, read from its API each month and shown unchanged; a new release is approved by a person."
+    },
+    {
+      "id": "socio-attitudes",
+      "question": "DRAFT — How do public attitudes to AI differ across countries?",
+      "charts": [
+        "opinion_points"
+      ],
+      "headlines": [
+        "opinion_countries"
+      ],
+      "method": "DRAFT — Survey results exactly as published, compared across countries only within one question of one survey."
+    }
+  ],
+  "related": [
+    {
+      "dataset": "algorithm-register",
+      "label": "Global Algorithm Register",
+      "href": "/intelligence-hub/algorithm-register/"
+    },
+    {
+      "dataset": "impact-assessments",
+      "label": "AI Impact Assessment Registry",
+      "href": "/impact-assessments/"
+    },
+    {
+      "dataset": "governance-implementation",
+      "label": "AI Governance Implementation Database",
+      "href": "/governance-implementation/"
+    }
+  ],
+  "planned": [],
+  "feed_kinds": [
+    "statistic",
+    "strategy_or_investment",
+    "research_milestone"
+  ]
+}

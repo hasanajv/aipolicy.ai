@@ -12,6 +12,7 @@
 //   side     about this record, related items, corrections, how to request a correction or add a position, how to cite.
 // Modelled on the Hub record pages (hub/RecordPage.jsx, hub/register/SystemPage.jsx; .rp-* styles). Nothing on this
 // page is added by the page: no names, no figures and no wording beyond what the case and the strings file carry.
+import { RecordSheet } from '../ds/record/RecordSheet.jsx';   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this layout as it was
 import { useEffect, useState } from 'preact/hooks';
 import { setDescription } from '../hub/lib.js';
 import '../../styles/hub-records.css';
@@ -108,7 +109,15 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
   const sanction = r.sanction_amount != null ? money(r.sanction_amount, r.sanction_currency) : null;
   const Row = ({ k, children, show = true }) => (show ? <><dt>{k}</dt><dd>{children ?? <Blank />}</dd></> : null);
 
+  // The annotated sheet (design pass, part 2): the notes are built from what this page already shows.
+  const qi = sources.findIndex((x) => x.quote);
+  const sheet = { sources: sources.map((x) => ({ url: x.url, title: x.title, publisher: x.publisher, type_label: x.type_label ?? T.sourceTypes[x.type] ?? enumLabel(meta, 'source_type', x.type), official: OFFICIAL.has(x.type), link_ok: x.link_ok, last_checked: x.last_checked ?? null })),
+    quote: qi >= 0 ? { text: String(sources[qi].quote).replace(/^[“"]|[”"]$/g, ''), lang: sources[qi].language, supports: sources[qi].supports } : null,
+    date: r.status_as_of ? { label: P.record.statusAsOf, value: r.status_as_of } : null,
+    changes: (r.history ?? []).filter((h) => h.date ?? h.at).map((h) => ({ date: h.date ?? h.at, title: T.changes.types[h.change] ?? h.change_label ?? undefined, kind: h.change, note: h.note })) };
   return (
+    <RecordSheet dataset="incident-map" id={r.id} title={title} {...sheet} publishedAt={r.published_at} updatedAt={r.updated_at}
+      cite={citation()} page={caseHref(r.id)} api={`/v1/incidents/cases/${encodeURIComponent(r.id)}`} corrections="incident-map">
     <article class="rp im-case" aria-label={`${P.articleLabel}: ${title}`} data-id={r.id} data-status={status} data-group={group} data-tone={tone}>
       <p class="rp-printtitle" aria-hidden="true">{title}</p>
 
@@ -120,7 +129,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
           <p class="rp-meaning" data-status-definition>{means}{notMeans && !fromApi && group !== 'not_upheld' ? ` ${notMeans}` : ''}</p>
           {(extra || general) && <p class="rp-meaning im-top__note" data-status-note>{extra || general}</p>}
           <ul class="rp-facts">
-            {r.status_as_of && <li class="rp-facts__strong" data-status-as-of>{fill(BN.asOf, { date: longDate(r.status_as_of) })}</li>}
+            {r.status_as_of && <li class="rp-facts__strong" data-status-as-of data-anchor="date">{fill(BN.asOf, { date: longDate(r.status_as_of) })}</li>}
             {/* One status vocabulary (usability review 1 Dec 2026, fix 20): the map group is named only when the banner has no
                 kicker of its own, so a case never reads "Decided, not final" and "Alleged or pending" at once. */}
             {!B.kicker && <li>{groupLabel(meta, group)}</li>}
@@ -128,7 +137,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
           </ul>
           {r.case_name && <p class="rp-orig" data-case-name><span>{P.caseName}: </span>{r.case_name}</p>}
         </div>
-        <div class="rp-top__src">
+        <div class="rp-top__src" data-anchor={first ? 'source' : undefined}>
           {first ? <>
             <a class="rp-official" data-first-source href={safeUrl(first.url)} target="_blank" rel="noopener noreferrer"><span>{P.open}</span><ExtIcon /><span class="visually-hidden"> {C.opensNew}</span></a>
             <p class="rp-host rp-host--ref">{T.sourceTypes[first.type] ?? enumLabel(meta, 'source_type', first.type)}{first.publisher ? ` · ${first.publisher}` : ''}</p>
@@ -210,7 +219,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
                 {(x.establishes_status || x.link_ok === false) && <p class="im-srcflags">{x.establishes_status && <span class="im-srcflag" data-establishes>{P.establishes}</span>}{x.link_ok === false && <span class="im-srcflag im-srcflag--down" data-link-down>{P.linkDown}</span>}</p>}
                 <dl class="rp-quotes">
                   {x.supports && <div><dt>{P.supports}</dt><dd class="im-supports">{x.supports}</dd></div>}
-                  {x.quote && <div><dt>{P.quote}</dt><dd><blockquote lang={x.language || undefined}>“{String(x.quote).replace(/^[“"]|[”"]$/g, '')}”</blockquote></dd></div>}
+                  {x.quote && <div><dt>{P.quote}</dt><dd><blockquote lang={x.language || undefined} data-anchor={i === qi ? 'quote' : undefined}>“{String(x.quote).replace(/^[“"]|[”"]$/g, '')}”</blockquote></dd></div>}
                 </dl>
               </li>
             ))}</ol>
@@ -260,7 +269,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
             })}</ul>
           </section>}
 
-          <section class="hd-panel rp-citebox" aria-labelledby="im-cite">
+          <section class="hd-panel rp-citebox" aria-labelledby="im-cite" data-rs-plain>
             <h2 class="hd-h" id="im-cite">{P.citeTitle}</h2>
             <p class="hd-cite" data-citation>{brandify(citation())}</p>
             <p class="rp-foot">{P.citeNote}</p>
@@ -282,5 +291,6 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
         </div>
       </div>
     </article>
+    </RecordSheet>
   );
 }

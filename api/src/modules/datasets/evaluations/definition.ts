@@ -21,6 +21,7 @@
 // item 1); listed by migration 130 (methodology.wording = 'approved').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const TYPE: VocabMap = {
   pre_deployment_test: { label: 'Pre-deployment test', definition: 'A test of a system or model before its release or deployment, for example by an AI safety or security institute with access given by the developer.' },
@@ -281,14 +282,15 @@ export const EVALUATIONS = defineObservatory({
       { id: 'not_inferred', text: 'A pass or fail, a score or a rating is shown only as the report states it, verbatim, with the report as its source. It is never computed from the results or inferred from other facts.' },
       { id: 'evaluator', text: 'Who performed an evaluation, and whether the evaluator is independent, is shown only as a source states it, with that source. It is never assumed from the publisher, the address or the kind of organisation. Where no source says so, the record says "independence not stated".' },
       { id: 'self_report', text: 'An evaluation carried out and published by the developer of the system is labelled "self-reported by the developer". A self-reported evaluation is never shown as independent.' },
-      { id: 'not_certification', text: 'An evaluation describes what was tested and what the report found. The observatory never says that a system is safe, secure, fair, lawful or compliant; where a report reaches a conclusion, it is quoted with its source.' },
+      { id: 'not_certification', text: 'An evaluation describes what was tested and what the report found. The database never says that a system is safe, secure, fair, lawful or compliant; where a report reaches a conclusion, it is quoted with its source.' },
       { id: 'no_comparison', text: 'Results are quoted as each report states them and are never re-computed. Results measured with different metrics, on different populations, tasks or versions are not compared; any comparison states the metric, the population, the task and the context.' },
       { id: 'contents', text: 'Methodology, benchmark, sample, population, task, groups, results, findings, limitations, statistical uncertainty and replication are quoted as the report states them, with their source, or marked "not stated in the report". They are never inferred.' },
       { id: 'links', text: 'Links to systems in the Algorithm Register and to impact assessments are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them.' },
       { id: 'selection', text: 'Candidates come from free public sources only — evaluations published by AI safety and security institutes and public bodies, and algorithm registers that link to evaluation, audit and peer-review reports — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
     ],
     limitations: ['It is not a complete list of AI evaluations. Most evaluations are not published, and many are published by developers about their own systems.',
       'A system or country with more records is not necessarily one that is tested more: it may publish more of its evaluations, or publish them in the places we read.',
-      'The observatory describes reports. It does not repeat the tests, assess the quality of the methods, or verify the results.'],
+      'The database describes reports. It does not repeat the tests, assess the quality of the methods, or verify the results.'],
   },
 });

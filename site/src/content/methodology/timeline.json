@@ -1,0 +1,256 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "timeline",
+  "kind": "tool",
+  "name": "Timeline",
+  "title": "How the Timeline works, and how every event is placed",
+  "lede": "Which events are shown, which date each one uses, and what happens to records without a date.",
+  "page": "/research/timeline/",
+  "existingText": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The Timeline lists dated events from every database and from the observatories, newest first. Each event links to its record and its source.",
+        "It is not a complete history. It shows the events of records aipolicy has published so far.",
+        "It uses no AI. Every number is computed by written rules from published records.",
+        "Nothing is a score or a ranking."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT)"
+        },
+        {
+          "h": "On/off switch",
+          "text": "Each public feature of the analysis engine has a switch the owner controls. A feature that is off is not on the website and its public endpoint answers 404 \"not_published\". Compare, Timeline, Trends and Signals are on by default. Early-warning indicators, the policy–technology gap, the governance benchmark and the effectiveness tables are off and are not published.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §0; api/src/modules/analysis/definitions.ts (FEATURES, SWITCHES)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An event is placed only when its record states a usable date. Each kind of event has one written rule that says which date is used.",
+        "The same record, event and date appear once."
+      ],
+      "details": [
+        {
+          "h": "Which jurisdiction a record belongs to",
+          "list": [
+            "Law & Standards: the jurisdiction recorded on the record. An EU instrument is the EU's; for a member state it is shown apart (\"applies via the EU\") and never added to its own count. A state, province or city law counts under its country and is shown with the unit its record names.",
+            "Institutions: the country recorded on the institution.",
+            "Global Algorithm Register: the jurisdiction of the source register (regional and city entries count under their country).",
+            "Incident Map, Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: the record's country or one of its other countries (the same rule as the database's own country filter)."
+          ],
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        },
+        {
+          "h": "Filters",
+          "text": "Jurisdictions (with \"EU instruments that apply\" for a member state, marked as such), a group of countries, kinds of event, years, and words in the title.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "The tool reads published records only. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read.",
+        "\"Published\" includes records published in bulk by a recorded owner decision and items of a first release approved after an independent AI check. Not every published record was reviewed one by one by a person; each record's evidence class says which.",
+        "Nothing is collected for this tool."
+      ],
+      "details": [
+        {
+          "h": "Inputs",
+          "text": "Published records of the databases through the Knowledge Engine's public filter, and observatory developments that are public on the observatory pages.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.4, §6.5"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "There are fourteen kinds of event. The kinds follow the databases' own date fields and statuses."
+      ],
+      "details": [
+        {
+          "h": "Codebooks",
+          "text": "The date fields and statuses are defined in each database's codebook (docs/codebooks/)."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each event shows its date at the precision the record gives, the record's title, its jurisdictions, a link to the record page and the source address.",
+        "A date known only to the year is shown as the year. It is placed after the dated events of that year."
+      ],
+      "details": [
+        {
+          "h": "Reproducibility",
+          "text": "Each output is stored with its query version, the configuration it used, the reference month, the SHA-256 content hash of exactly the inputs it read, and the record keys or counts behind every number. A refresh whose inputs hash to a stored result reuses it; the same inputs always give the same output.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.5; api/src/modules/analysis/engine.ts"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The tool adds no check of its own to the records. It relies on each database's publication rule.",
+        "The method of the tool is DRAFT and is approved by the owner part by part."
+      ],
+      "shared": [
+        "verificationDimensions"
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Records without a usable date are not placed on the timeline. They are counted by kind, and that count is shown under the timeline.",
+        "When a law is adopted and enters into force on the same day, it is one event, not two.",
+        "The small bar chart above the list counts the placed events per year."
+      ],
+      "details": [
+        {
+          "h": "The event rules (timelines@2)",
+          "table": {
+            "head": [
+              "Event",
+              "Rule"
+            ],
+            "rows": [
+              [
+                "Introduced or announced",
+                "Law & Standards record with a recorded date of introduction (else of announcement)."
+              ],
+              [
+                "Adopted",
+                "Law & Standards record with a recorded adoption date."
+              ],
+              [
+                "In force or applies",
+                "Law & Standards record with a recorded date of entry into force (else of application)."
+              ],
+              [
+                "Adopted and in force",
+                "De-duplication: when a record's adoption and entry-into-force dates are the same day, one event is shown, not two."
+              ],
+              [
+                "Institution established",
+                "Law & Standards institution with a recorded establishment date."
+              ],
+              [
+                "Enforcement decision",
+                "Enforcement record whose procedural status is final_decision, settled, under_appeal, overturned, at its decision date (else the record date)."
+              ],
+              [
+                "Enforcement action recorded",
+                "Other Enforcement records (complaint, investigation, preliminary finding …) at the record date."
+              ],
+              [
+                "AI incident",
+                "Incident Map case at its key date (ruling, decision or report); a case with a court or regulator outcome says so."
+              ],
+              [
+                "Impact assessment published",
+                "Impact Assessment record at its publication date (else assessment date, else record date)."
+              ],
+              [
+                "Evaluation published",
+                "Evaluation record at the report's publication date (else the record date)."
+              ],
+              [
+                "Standard adopted or effective",
+                "Standards Implementation record at its effective date (else the record date)."
+              ],
+              [
+                "Accountability mechanism",
+                "Accountability & Remedy record at its record date."
+              ],
+              [
+                "Observatory development",
+                "Published observatory development, at the event date its source states."
+              ],
+              [
+                "AI model announced",
+                "AI Models record (once that dataset is published) at its announcement date."
+              ]
+            ]
+          },
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.2; api/src/modules/analysis/tools.ts"
+        },
+        {
+          "h": "Date precision",
+          "text": "A date is kept as a day, a month or a year, exactly as recorded. Anything else counts as \"no usable date\".",
+          "source": "api/src/modules/analysis/tools.ts (precisionOf, clean)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The analysis outputs are refreshed in the monthly cycle. A refresh recomputes only what changed.",
+        "The reference month of a refresh is the current month (UTC)."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Refresh",
+          "text": "Workflow \"analysis-refresh\": monthly, no AI. Reference month = the current month in UTC unless another is given.",
+          "source": "api/src/jobs/analysis-refresh.ts; api/src/modules/automation/targets.ts"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "These are counts of records aipolicy holds. They are not measures of how often something happens.",
+        "A change can be a change in coverage, not in reality. Collection of the databases started in 2025–2026 and reaches back unevenly.",
+        "Absence of records is not absence of activity.",
+        "Recent months are often under-recorded, because sources publish late.",
+        "An enforcement event keeps its record's procedural status: a decision under appeal is not final."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "docs/ANALYSIS-METHODOLOGY.md §1, §2, §6.2."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "The rules of this tool carry a version: timelines@2. A change of a rule is a new version.",
+        "The full technical method is published by the API and is generated from the code, so it cannot drift from what the tool does.",
+        "It is DRAFT and awaits the owner's approval part by part."
+      ],
+      "shared": [
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Where the technical method lives",
+          "text": "GET /v1/analysis/methodology; docs/ANALYSIS-METHODOLOGY.md; public data: /v1/analysis/timelines.",
+          "source": "api/src/routes/analysis.ts"
+        },
+        {
+          "h": "Citing a figure",
+          "text": "Cite the database the figure comes from, with the date of the data, and name the tool and its version. Each number links to the database list it equals.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        }
+      ]
+    }
+  ]
+}

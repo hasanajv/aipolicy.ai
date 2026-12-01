@@ -2,6 +2,22 @@
 // numbers with their sources — never as colours, bars or a scale — and a missing-data state as its label, never 0 or "no".
 import T from '../../content/governance-implementation.json';
 import { safeUrl, fill } from './lib.js';
+import { ObservationNotes } from '../ds/record/RecordSheet.jsx';   // the annotated record, compact form (design pass, part 2)
+import { day } from '../ds/record/model.js';
+import S from '../../content/record-sheet.json';
+
+const O = S.observation;
+/** What is recorded about one coded value, as numbered notes: only what the observation itself carries. */
+function notesOf(o) {
+  if (o.value_status === 'not_collected') return [];
+  return [
+    o.source?.url && { title: O.source, text: O.sourceText, mono: [o.source.publisher, o.source.title].filter(Boolean).join(' · ') || o.source.url },
+    o.evidence_quote && { title: O.quote, text: `“${o.evidence_quote}”` },
+    (o.as_of || o.searched_on) && { title: O.date, mono: [o.as_of && fill(O.asOf, { date: day(o.as_of) }), o.searched_on && fill(O.searched, { date: day(o.searched_on) })].filter(Boolean).join(' · ') },
+    o.origin && { title: O.basis, text: o.origin === 'derived_from_platform_data' ? O.derived : O.coded,
+      mono: [o.derivation && `${O.rule}: ${o.derivation}`, o.evidence_records?.length && fill(O.records, { n: o.evidence_records.length }), o.confirmed_on && fill(O.confirmed, { date: day(o.confirmed_on) })].filter(Boolean).join(' · ') },
+  ];
+}
 
 const J = T.jurisdiction;
 export const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t || u}</a> : (t ? <span>{t}</span> : null));
@@ -19,6 +35,7 @@ export function Observation({ o }) {
       {o.search_note && <p><small>{o.search_note} {o.searched_on ? fill(J.searched, { date: o.searched_on }) : ''}</small></p>}
       {o.coding_note && o.value_status !== 'not_collected' && <p><small>{o.coding_note}</small></p>}
       {o.origin && <p><small>{o.origin === 'derived_from_platform_data' ? J.derived : J.coded}{o.confirmed_on ? ` · ${o.confirmed_on}` : ''}</small></p>}
+      <ObservationNotes notes={notesOf(o)} dataset="governance-implementation" id={o.id} />
     </div>
   );
 }

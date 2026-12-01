@@ -16,6 +16,7 @@
 // The texts that the public will read are DRAFTS until the owner approves them (methodology.wording = 'draft').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const TYPE: VocabMap = {
   algorithmic_impact: { label: 'Algorithmic or AI impact assessment', definition: 'An assessment of the impacts of an automated decision system or AI system, such as the Canadian Algorithmic Impact Assessment or a US federal AI impact assessment.' },
@@ -211,6 +212,7 @@ export const IMPACT_ASSESSMENTS = defineObservatory({
       { id: 'contents', text: 'Risks assessed, affected groups, consultation, mitigation, human oversight and monitoring are quoted as the document states them, with their source, or marked "not stated in the document". They are never inferred. "Not stated" describes the document, not what the organisation did.' },
       { id: 'links', text: 'Links to systems in the Algorithm Register are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them.' },
       { id: 'selection', text: 'Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
     ],
     limitations: ['It is not a complete list of AI impact assessments. Most assessments are not published; many registers only say that one exists.',
       'A country or organisation with more records is not necessarily one that assesses more: it may publish more of its assessments, or publish them in the places we read.',

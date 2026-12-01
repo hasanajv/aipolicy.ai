@@ -1,0 +1,39 @@
+<!--title:AI Law Provision Matrix;nav:res-->
+<div class="wrap r mx-head">
+ <p class="crumb"><a href="home.html#arms">Databases</a> / AI Law Provision Matrix</p>
+ <div class="mx-head__g"><div>
+  <h1>AI Law Provision Matrix</h1>
+  <p class="lede">Major AI laws, read clause by clause against one list of questions. Each answer gives the article and the exact words of the official text, so you can check it yourself.</p></div>
+  <ul class="mx-sum" id="sum"></ul></div>
+ <div class="mx-notes"><p><b>Information, not legal advice.</b> Each cell records what the official text of a law says, as read on the coding date. It does not assess how a law applies to a person, product or case.</p>
+  <p><b>How it was checked.</b> The first release was coded and re-checked by AI against the official texts; every later change is approved by a person. <span class="draft">Draft</span></p></div>
+</div>
+
+<div class="wrap r"><div class="mx-bar" id="bar">
+ <div class="mx-bar__l"><p class="key" style="margin:0">Compare laws</p><div class="mx-sel" id="sel" aria-live="polite"></div></div>
+ <div class="mx-bar__r"><label class="sw"><input type="checkbox" id="diff"><span>Differences only</span></label><button class="tb" type="button" id="clear">Clear</button><a class="btn o s" href="#">Download CSV</a></div>
+</div>
+<div class="mx-legend legend" id="legend"></div>
+<p class="mx-hint note" id="hint">Pick up to four laws by their column heads to draw the comparison. Select a cell to read the article and the quotation.</p>
+</div>
+
+<div class="wrap r"><div class="mx-wrap" id="wrap"><div class="mx-scroll" id="scroll" tabindex="0" role="region" aria-label="AI Law Provision Matrix: provisions by law" data-scroll>
+ <div class="mx-stage" id="stage"><svg class="mx-over" id="over" aria-hidden="true"></svg><table class="mx" id="mx"></table></div>
+</div></div>
+<p class="note" id="mx-foot"></p></div>
+
+<section class="band tint" id="diffs"><div class="wrap r">
+ <div class="sec-head"><div><p class="key">Comparison sheet</p><h2 id="diff-h">Where the chosen laws differ</h2></div><p>The same comparison as a list: each provision that differs, with every law's answer, article and exact words.</p></div>
+ <div id="difflist"></div>
+</div></section>
+
+<aside class="zoom" id="zoom" role="dialog" aria-labelledby="zoom-h" hidden>
+ <div class="zoom__top"><p class="key" id="zoom-k">Detail</p><button class="icon-btn" type="button" id="zoom-x" aria-label="Close the detail">×</button></div>
+ <h2 id="zoom-h"></h2><p class="zoom__q" id="zoom-q"></p>
+ <div class="zoom__v" id="zoom-v"></div>
+ <blockquote class="quote" id="zoom-quote"></blockquote>
+ <p class="zoom__n" id="zoom-n"></p>
+ <ul class="zoom__checks" id="zoom-c"></ul>
+ <div class="zoom__btns"><a class="btn k s" id="zoom-src" href="#" rel="noopener">Official text ↗</a><button class="btn o s" type="button">Cite this cell</button></div>
+</aside>
+<svg class="zoom-lead" id="zlead" aria-hidden="true"><path/><circle r="13"/></svg>

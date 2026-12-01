@@ -1,0 +1,29 @@
+---
+// The expandable parts of a methodology section (content/methodology/*.json → details[]): native <details>.
+// A part: { h, text?, list?, table?: { head, rows }, code? }. Its `source` (the code behind it) is for reviewers.
+import O from '../../../content/arms/observatories.json';
+const { list = [] } = Astro.props;
+const clean = (t: unknown) => String(t ?? '').replace(/^DRAFT — /, '').replace(/\s*\((?:[^()]*\bDRAFT\b[^()]*)\)/g, '').replace(/\s*;?\s*DRAFT[^.;)]*/g, '').replace(/[^.]*\b(review preview|planned)\b[^.]*(\.\s*|$)/gi, '');
+const shown = list.filter((d: any) => !/^Existing text/i.test(d.h ?? '') && (clean(d.text) || d.list?.length || d.table || d.code));
+---
+{shown.length > 0 && (
+  <div class="obs-strata__details">
+    <p class="ds-key ds-key--ink">{O.strata.detailsLabel}</p>
+    {shown.map((d: any) => (
+      <details class="obs-strata__d">
+        <summary>{clean(d.h)}</summary>
+        <div>
+          {clean(d.text) && <p>{clean(d.text)}</p>}
+          {d.list && <ul>{d.list.map(clean).filter(Boolean).map((x: string) => <li>{x}</li>)}</ul>}
+          {d.table && (
+            <div class="ds-scroll" tabindex="0" role="region" aria-label={clean(d.h)}>
+              <table class="ds-table"><caption class="ds-sr">{clean(d.h)}</caption>
+                <thead><tr>{d.table.head.map((c: string) => <th scope="col">{clean(c)}</th>)}</tr></thead>
+                <tbody>{d.table.rows.map((r: string[]) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{clean(c)}</th> : <td>{clean(c)}</td>))}</tr>)}</tbody></table>
+            </div>)}
+          {d.code && <pre class="obs-strata__code"><code>{d.code}</code></pre>}
+        </div>
+      </details>
+    ))}
+  </div>
+)}

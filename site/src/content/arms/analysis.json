@@ -2,10 +2,10 @@
   "_status": "DRAFT — not approved. Wording of the merged arm \"Research & Analysis\" (owner decision of 1 Dec 2026: Analysis and Research become one arm) and of its four analysis tools (Compare jurisdictions, Timeline, Trends, Signals) and their plain-language method page. Every string is listed old → new in docs/WORDING-PACK-RESEARCH-ANALYSIS.md for the owner's approval. The page /analysis/ now forwards to /research/ (301). The research parts of /research/ keep their approved wording (content/arms/research.json). No figure is written here: every number on these pages is counted from published records by the API (/v1/analysis/*) and links back to them.",
   "page": {
     "pageTitle": "Research & Analysis: AI policy research and data analysis — aipolicy",
-    "description": "aipolicy Research & Analysis: Ask aipolicy (in build, for paying subscribers), the Research Lab and research programme, and data analysis tools that compare jurisdictions, chart records over time and list significant developments, counted from published records.",
+    "description": "aipolicy Research & Analysis: aipolicy's research programme, built for peer review, and data analysis tools that compare jurisdictions, chart records over time and list significant developments, counted from published records.",
     "kicker": "Research & Analysis",
     "title": "Research and data analysis, from the published records.",
-    "lede": "Our own research — the Research Lab, reports and the research programme, built for peer review — and tools that analyse the published records of the aipolicy databases and observatories: compare jurisdictions side by side, follow events on a timeline, read trends and significant developments. Every number links to the records behind it; none is a score or a ranking.",
+    "lede": "Our own research programme, built for peer review, and tools that analyse the published records of the aipolicy databases and observatories: compare jurisdictions side by side, follow events on a timeline, read trends and significant developments. Every number links to the records behind it; none is a score or a ranking.",
     "jump": {
       "label": "On this page",
       "ask": "Ask aipolicy",
@@ -14,7 +14,7 @@
     },
     "research": {
       "title": "Our research",
-      "note": "Studies, reports and the research programme of aipolicy Research, in development and built for peer review.",
+      "note": "Studies, reports and the research programme of aipolicy Research, built for peer review.",
       "lab": "Research Lab",
       "programme": "Research programme"
     },
@@ -28,7 +28,7 @@
       "moreNote": "Country profiles, the world map, the calendar of dates, coverage and governance indicators keep their pages in the Intelligence Hub."
     },
     "ask": {
-      "text": "Ask a research question of the published records, with a source for every statement. In build; for paying subscribers only.",
+      "text": "Ask a research question of the published records, with a source for every statement. For paying subscribers.",
       "open": "Ask aipolicy",
       "href": "/ask/"
     }
@@ -100,7 +100,7 @@
     "offline": "This analysis needs a connection to the aipolicy API.",
     "notPublished": "This analysis is not published at present.",
     "noRecord": "No published record (absence of records is not absence of activity)",
-    "computed": "Computed {date} from published records · {version} · method DRAFT",
+    "computed": "Computed {date} from published records · {version}",
     "method": "Method",
     "methodLink": "How this is counted",
     "source": "Source",
@@ -202,7 +202,7 @@
     "openList": "Open the list",
     "rule": "Rule",
     "noRanking": "Columns are in the order you chose. Every count is a count of published records; a larger number means more has been recorded so far, not better or stricter governance.",
-    "observatoryNote": "Observatory facts appear once a person has published them on the observatory pages; each shows the source that reports it.",
+    "observatoryNote": "Observatory facts appear once they are published on the observatory pages; each shows the source that reports it.",
     "split": "Of these: {national} national, {subnational} state, provincial or local",
     "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 12): onlyDiffer (was \"Only rows where they differ\": the rows are compared by their counts, and two equal counts can hold different records) and the new split line under law counts. The notes and the computation line now sit under \"Method\" (common.method). Not approved yet."
   },
@@ -259,13 +259,13 @@
     "count1": "1 signal"
   },
   "method": {
-    "pageTitle": "How Research & Analysis counts — method (draft) — aipolicy",
+    "pageTitle": "How Research & Analysis counts — method — aipolicy",
     "title": "How the analysis works",
-    "lede": "The rules behind Compare jurisdictions, the Timeline, Trends and Signals, in plain language. This method is a draft awaiting the owner's approval; the full technical text is published by the API.",
+    "lede": "The rules behind Compare jurisdictions, the Timeline, Trends and Signals, in plain language. The full technical text is published by the API.",
     "sections": [
       {
         "title": "Published records only",
-        "text": "Every tool reads only records that a person has checked against their sources and published in an aipolicy database or observatory. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read."
+        "text": "Every tool reads only published records of an aipolicy database or observatory. Each record was checked against its sources before publication. Not every record was reviewed one by one by a person: each record's evidence class says how it was checked. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read."
       },
       {
         "title": "The same number as the database",

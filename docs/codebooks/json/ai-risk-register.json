@@ -1,0 +1,581 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "ai-risk-register",
+  "title": "AI Risk Register",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../ai-risk-register.md",
+  "description": "DRAFT — wording for the owner's approval. A catalogue of AI risk categories: for each category its definition and what official assessments say about it, in their own words, with the evidence level the words support (documented events, potential risk, speculative scenario). Shown on the AI Risk Intelligence Observatory page; not a database of its own.",
+  "coverage": "DRAFT — Statements from a curated list of official and intergovernmental assessments, each re-checked against its source every month. Not every assessment, and not every risk.",
+  "catalogue_status": "in_development",
+  "publicly_listed": false,
+  "rules_wording": "draft",
+  "unit_of_observation": "statement",
+  "id_pattern": "^RR-[0-9A-F]{8,12}$",
+  "api": "/v1/ai-risk-register",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "arr_statements",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Risk Register, {edition}. https://aipolicy.ai/observatories/ai-risk/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title (our neutral words)",
+        "type": "string",
+        "description": "E.g. \"Cybersecurity — International AI Safety Report 2026\". Never a ranking or an alarm.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country of the source (or INT)",
+        "type": "string",
+        "format": "country-code",
+        "description": "(schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "Set from the source date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "category",
+        "title": "Risk category",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "cyber_risk",
+            "bio_chem_misuse",
+            "autonomous_systems_risk",
+            "misinformation_manipulation",
+            "harmful_content_fraud",
+            "algorithmic_discrimination",
+            "privacy",
+            "power_concentration",
+            "critical_infrastructure",
+            "labour_displacement",
+            "incidents_failures",
+            "systemic_risk"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "cyber_risk",
+              "label": "Cybersecurity risks",
+              "definition": "AI used to carry out or assist cyberattacks, and attacks on AI systems themselves."
+            },
+            {
+              "code": "bio_chem_misuse",
+              "label": "Biological and chemical misuse risks",
+              "definition": "AI that eases access to knowledge or capabilities for biological or chemical weapons."
+            },
+            {
+              "code": "autonomous_systems_risk",
+              "label": "Autonomous systems and loss of control",
+              "definition": "AI systems acting outside human control or oversight, including hypothesised loss-of-control scenarios."
+            },
+            {
+              "code": "misinformation_manipulation",
+              "label": "Misinformation and manipulation",
+              "definition": "AI-generated content used to deceive or to influence beliefs and behaviour."
+            },
+            {
+              "code": "harmful_content_fraud",
+              "label": "Fraud and harmful synthetic content",
+              "definition": "AI-generated content used for fraud, extortion, impersonation or abuse (e.g. deepfakes)."
+            },
+            {
+              "code": "algorithmic_discrimination",
+              "label": "Algorithmic discrimination",
+              "definition": "Unfair or unequal treatment produced or amplified by AI systems."
+            },
+            {
+              "code": "privacy",
+              "label": "Privacy and data protection",
+              "definition": "Leakage, misuse or inference of personal data through AI systems."
+            },
+            {
+              "code": "power_concentration",
+              "label": "Concentration of AI power",
+              "definition": "Concentration of market, economic or political power through AI."
+            },
+            {
+              "code": "critical_infrastructure",
+              "label": "Critical infrastructure risks",
+              "definition": "AI-related risks to energy, water, transport, health, finance and other essential services."
+            },
+            {
+              "code": "labour_displacement",
+              "label": "Labour-market disruption",
+              "definition": "Displacement of work and changes in employment and wages caused by AI."
+            },
+            {
+              "code": "incidents_failures",
+              "label": "Malfunctions and failures",
+              "definition": "Harm from AI systems that fail or behave unreliably (e.g. fabricated information)."
+            },
+            {
+              "code": "systemic_risk",
+              "label": "AI-related systemic risks",
+              "definition": "Risks to systems as a whole (financial, social, political) from the spread of AI."
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "role",
+        "title": "Kind of statement",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "definition",
+            "assessment"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "definition",
+              "label": "Definition",
+              "definition": "How an official source defines the risk category."
+            },
+            {
+              "code": "assessment",
+              "label": "Assessment",
+              "definition": "What an official assessment says about the risk, with the evidence level its words support."
+            }
+          ],
+          "filter": true,
+          "facet": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "evidence_level",
+        "title": "Evidence level (a person decides, by the written rule)",
+        "type": "string",
+        "description": "Documented events: the source reports that it has happened. Potential risk: the source says it can or could happen, without real-world occurrence. Speculative scenario: the source presents it as a hypothesised scenario or says experts disagree.",
+        "constraints": {
+          "enum": [
+            "documented_events",
+            "potential_risk",
+            "speculative_scenario"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.role === 'assessment'",
+          "values": [
+            {
+              "code": "documented_events",
+              "label": "Documented events",
+              "definition": "The source reports, in its own words, that the harm or misuse has occurred (incidents, observed use, measured real-world effects)."
+            },
+            {
+              "code": "potential_risk",
+              "label": "Potential risk",
+              "definition": "The source says AI can or could cause it — from capabilities, tests or laboratory evidence — without reporting that it has occurred in the real world."
+            },
+            {
+              "code": "speculative_scenario",
+              "label": "Speculative scenario",
+              "definition": "The source presents it as a hypothesised or future scenario, or says experts disagree whether it is possible. Never shown as a fact."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "quote",
+        "title": "The source's own words",
+        "type": "string",
+        "description": "Exactly as the source writes it. Never rewritten or shortened inside a sentence. (schema note: the source's own words, never rewritten)",
+        "constraints": {
+          "required": true,
+          "maxLength": 1500
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "source_url",
+        "title": "Source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "source_title",
+        "title": "Title of the source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "source_publisher",
+        "title": "Publisher of the source",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "source_date",
+        "title": "Date of the source",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": "source_date_basis"
+        }
+      },
+      {
+        "name": "locator",
+        "title": "Page or section (as the source numbers it)",
+        "type": "string",
+        "description": "(schema note: page or section as the source numbers it)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_licence",
+        "title": "Licence of the source (as it states it)",
+        "type": "string",
+        "description": "(schema note: the source's licence as it states it (e.g. \"Open Government Licence v3.0\"))",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "source_date_basis",
+        "title": "How the source date is known (when not the document's own date)",
+        "type": "string",
+        "description": "(schema note: how the source date is known (e.g. \"page date modified\"), when not the document's own date)",
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "assessment_id",
+        "title": "The assessment (risk-assessments tracker)",
+        "type": "string",
+        "description": "RA-… id of the assessment this statement comes from, when it is in the tracker.",
+        "constraints": {
+          "maxLength": 40
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection basis (internal)",
+        "type": "string",
+        "description": "(schema note: internal: the curated list entry or person that proposed it)",
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "arr_statements",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_report",
+      "label": "Official report or assessment",
+      "definition": null
+    },
+    {
+      "code": "official_page",
+      "label": "Official page of a public body",
+      "definition": null
+    },
+    {
+      "code": "developer_report",
+      "label": "Developer's own report",
+      "definition": null
+    },
+    {
+      "code": "knowledge_base",
+      "label": "Public knowledge base (e.g. MITRE ATLAS)",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_report",
+    "official_page"
+  ],
+  "event_types": [],
+  "status_field": "evidence_level",
+  "methodology_rules": [
+    {
+      "id": "quoted",
+      "text": "DRAFT — Every statement carries its official source and the source's own words, unchanged; the monthly collector re-checks that the words are still there."
+    },
+    {
+      "id": "levels",
+      "text": "DRAFT — The evidence level follows a written rule and is decided by the person who approves the statement: documented events (the source says it has happened), potential risk (it can or could happen), speculative scenario (a hypothesised scenario, or experts disagree). A speculative scenario is never shown as a fact."
+    },
+    {
+      "id": "incidents",
+      "text": "DRAFT — Incidents are not copied into the register: it links to the AI Incident Map and counts its published cases by a fixed mapping of harm types."
+    }
+  ],
+  "limitations": [
+    "DRAFT — The evidence level describes what a source's words support; it is not a measure of how likely or how severe a risk is."
+  ],
+  "inclusion": {
+    "keywords": [
+      "risk",
+      "assessment"
+    ],
+    "trackers": [
+      {
+        "observatory": "ai-risk",
+        "tracker": "register",
+        "label": "Risk register",
+        "scope": "Every AI Risk Register statement: definitions and assessment statements from a curated list of official assessments, each re-checked word for word against its source every month.",
+        "scope_sql": null,
+        "criteria": [
+          "DRAFT — Sources: official national or international assessments and frameworks (governments, public agencies, international bodies, government-mandated scientific reports). Company blogs, press articles and opinion pieces are not sources of the register.",
+          "DRAFT — A statement is included only when it names one register category explicitly and its words are still on the official source (checked every month).",
+          "DRAFT — One definition per category; assessment statements only where the words support an evidence level by the written rule."
+        ]
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "level_by_role",
+      "kind": "blocking",
+      "text": [
+        "An assessment statement has its evidence level (documented events, potential risk or speculative scenario)"
+      ]
+    },
+    {
+      "id": "level_rule",
+      "kind": "warning",
+      "text": [
+        "Evidence level: \"documented\" only where the source says it has happened; \"speculative\" where the source calls it a scenario or says experts disagree. A speculative scenario is never shown as a fact."
+      ]
+    },
+    {
+      "id": "date_form",
+      "kind": "blocking",
+      "text": [
+        "The source date reads YYYY, YYYY-MM or YYYY-MM-DD"
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "arr_level_by_role",
+      "check": "CHECK ((((role = 'definition'::text) AND (evidence_level IS NULL)) OR ((role = 'assessment'::text) AND (evidence_level IS NOT NULL)) OR (role IS NULL)))"
+    },
+    {
+      "name": "arr_quote_length",
+      "check": "CHECK (((quote IS NULL) OR ((length(btrim(quote)) >= 10) AND (length(btrim(quote)) <= 1500))))"
+    },
+    {
+      "name": "arr_statements_category_check",
+      "check": "CHECK ((category = ANY (ARRAY['cyber_risk'::text, 'bio_chem_misuse'::text, 'autonomous_systems_risk'::text, 'misinformation_manipulation'::text, 'harmful_content_fraud'::text, 'algorithmic_discrimination'::text, 'privacy'::text, 'power_concentration'::text, 'critical_infrastructure'::text, 'labour_displacement'::text, 'incidents_failures'::text, 'systemic_risk'::text])))"
+    },
+    {
+      "name": "arr_statements_evidence_level_check",
+      "check": "CHECK ((evidence_level = ANY (ARRAY['documented_events'::text, 'potential_risk'::text, 'speculative_scenario'::text])))"
+    },
+    {
+      "name": "arr_statements_role_check",
+      "check": "CHECK ((role = ANY (ARRAY['definition'::text, 'assessment'::text])))"
+    },
+    {
+      "name": "arr_statements_source_date_check",
+      "check": "CHECK (((source_date IS NULL) OR (source_date ~ '^\\d{4}(-\\d{2}(-\\d{2})?)?$'::text)))"
+    }
+  ],
+  "derived_values_code": "normalise: (r) => (r.source_date ? { date_key: r.source_date } : {})",
+  "upkeep": {
+    "target": {
+      "kind": "tracker",
+      "collector": {
+        "kind": "jobs",
+        "step": "observatory-datasets-collect",
+        "jobTypes": [
+          "ai_risk_collect_source"
+        ]
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": true
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": [
+      {
+        "observatory": "ai-risk",
+        "tracker": "register",
+        "path": "collector_and_manual",
+        "sources": [
+          "int-ai-risk-curated-sources"
+        ],
+        "load": {
+          "items": "0–6 statements a month (when an official assessment is published); every statement re-checked automatically",
+          "minutes": 30
+        },
+        "onBreak": "A source that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin's source health; the statement is not proposed again until a person checks it. The page states the date of the last check.",
+        "maintainer": "An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Register → Records), who adds statements of new assessments to ai-risk/curated.ts or in the admin.",
+        "pointInTime": {
+          "asOf": "2026-12-01",
+          "staleAfterDays": 120
+        }
+      }
+    ]
+  }
+}

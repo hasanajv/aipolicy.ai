@@ -10,7 +10,7 @@ import { useApi, pageParam, safeUrl } from './lib.js';
 
 const R = T.record, F = R.fields, C = T.common;
 const CONTENTS = ['methodology', 'benchmark', 'sample', 'population', 'task', 'groups', 'results', 'findings', 'limitations', 'uncertainty', 'replication'];
-const Row = ({ k, v }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
+const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 const Scope = ({ k, status, text, src }) => <div><dt>{k}</dt><dd>{status === 'stated' ? <>{text} · <Link u={src} /></> : C.notStatedScope}</dd></div>;
 export default function EvaluationRecord({ id: given, initial } = {}) {
@@ -38,7 +38,7 @@ export default function EvaluationRecord({ id: given, initial } = {}) {
         <Row k={F.type} v={L.evaluation_type} /><Row k={F.category} v={L.category} /><Row k={F.otherCategories} v={r.other_categories} />
         {r.evaluator_name && <div><dt>{F.evaluator}</dt><dd>{r.evaluator_name}{L.evaluator_kind && ` (${L.evaluator_kind})`} · <Link u={r.evaluator_source} /></dd></div>}
         <div><dt>{F.independence}</dt><dd>{L.independence}{r.independence_text && <blockquote>{r.independence_text}</blockquote>}{r.independence_source && <Link u={r.independence_source} />}</dd></div>
-        <Row k={F.publisher} v={r.publisher_name} /><Row k={F.published} v={r.published_on} /><Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} />
+        <Row k={F.publisher} v={r.publisher_name} /><Row k={F.published} v={r.published_on} /><Row k={F.sector} v={L.sector} /><Row k={F.statusAsOf} v={r.status_as_of} a="date" />
         <div><dt>{F.availability}</dt><dd>{L.report_availability}{r.report_url && <> · <Link u={r.report_url} t={r.report_title ?? r.report_url} /></>}</dd></div>
         {r.outcome_stated && <div><dt>{F.outcome}</dt><dd>{r.outcome_stated}{r.outcome_scheme && ` (${r.outcome_scheme})`} · <Link u={r.outcome_source} /><div><small>{C.outcomeNote}</small></div></dd></div>}
       </dl>

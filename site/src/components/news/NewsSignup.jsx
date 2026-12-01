@@ -2,6 +2,7 @@
 // AI News tab). It is the same sign-up as the footer's (owner request of 1 Dec 2026: one aipolicy monthly subscription):
 // texts from content/monthly.json, the same double opt-in endpoint through src/lib/monthly.js. The address is only kept
 // after the reader confirms through the e-mail they receive.
+import { on } from '../../lib/features.js';
 import { useState } from 'preact/hooks';
 import U from '../../content/news/ui.json';
 import M from '../../content/monthly.json';
@@ -9,6 +10,12 @@ import { subscribeMonthly, monthlyEnabled } from '../../lib/monthly.js';
 import { brandify } from '../Brand.jsx';
 
 export default function NewsSignup({ compact = false }) {
+  // Everything visible is Live (owner, 1 Dec 2026): no sign-up until aipolicy monthly can be sent (content/features.json monthlySignup).
+  if (!on('monthlySignup')) return null;
+  return <Signup compact={compact} />;
+}
+
+function Signup({ compact }) {
   const [state, setState] = useState('idle');
   const [err, setErr] = useState('');
   const submit = async (e) => {

@@ -20,6 +20,7 @@
 // item 1); listed by migration 136 (methodology.wording = 'approved').
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { INITIAL_COLLECTION_BASIS } from '../review-basis.js';
 
 export const STANDARD_KIND: VocabMap = {
   international_standard: { label: 'International standard (for example ISO, IEC, ISO/IEC)' },
@@ -251,6 +252,7 @@ export const STANDARDS_IMPLEMENTATION = defineObservatory({
       { id: 'never_complies', text: 'The tracker never says that something complies with or conforms to a standard. Where a body states that it applies a standard, holds a certificate or declared conformity, that is shown as its statement, quoted with its source.' },
       { id: 'no_text', text: 'Standards are often sold by their publishers. The tracker records only free public metadata (reference, version, title, body, date) and short passages of the evidence; it never reproduces the text of a standard.' },
       { id: 'selection', text: 'Candidates come from free public sources only — official acts in the EU Official Journal, the European Commission’s page on AI Act standardisation, algorithm registers whose entries name a standard, and free public pages of standards bodies read by a person — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
+      { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
     ],
     limitations: ['It is not a complete list of standards adoptions. Most uses of standards are not published, and certificates are often not public.',
       'A country or body with more records is not necessarily one that uses standards more: it may publish more, or publish in the places we read.',

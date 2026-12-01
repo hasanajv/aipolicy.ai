@@ -1,9 +1,9 @@
 {
   "_status": "DRAFT — not approved. Wording for the Publications front page (/publications/), one of the two front pages of the News & Publications arm (owner request of 1 Dec 2026: the menu opens the news page /news/ again; the switch in the shared masthead leads here). Listed in docs/WORDING-PACK-NEWS-PUBLICATIONS.md (old → new; earlier version in docs/WORDING-PACK-5-ARMS.md). Approved labels reused verbatim where they exist: aipolicy Monthly archive labels (weekly/ui.json edition, allEditions, archiveEmpty, archiveEmptyNote, readOnline), the one sign-up box (content/monthly.json), Research library and Research reports (their own pages' titles and ledes). The newsletter e-mail stays free (owner, 30 Nov 2026).",
   "pageTitle": "Publications — aipolicy News & Publications",
-  "description": "aipolicy monthly, issue by issue, and aipolicy’s reports and briefs. The daily AI policy news is on the news page.",
+  "description": "aipolicy’s reports and briefs, built from the published records. The daily AI policy news is on the news page.",
   "title": "Publications",
-  "lede": "What aipolicy publishes to read at length: aipolicy monthly, issue by issue, and reports and briefs.",
+  "lede": "What aipolicy publishes to read at length: reports and briefs built from the published records.",
   "latestNews": {
     "title": "Latest news",
     "all": "All news"
@@ -28,5 +28,6 @@
   },
   "reports": {
     "title": "Reports and briefs"
-  }
+  },
+  "_live_only": "1 Dec 2026, everything visible is Live (DRAFT, docs/WORDING-PACK-FRAMING.md): lede and description no longer name aipolicy monthly while its issues are hidden (content/features.json monthlySignup)."
 }

@@ -50,7 +50,7 @@
       "country": "Country"
     },
     "count": "{n} published records",
-    "download": "Download (CSV, Excel, JSON) — free reader account",
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
     "useTitle": "Use the data",
     "formats": {
       "csv": "Download as CSV",
@@ -145,7 +145,7 @@
       },
       {
         "h": "How a record is checked",
-        "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register or to an impact assessment are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
+        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person. Links to a system in the Algorithm Register or to an impact assessment are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
       },
       {
         "h": "What it is not",

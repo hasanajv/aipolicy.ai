@@ -1,0 +1,254 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "trends",
+  "kind": "tool",
+  "name": "Trends",
+  "title": "How Trends works, and how every bar is calculated",
+  "lede": "Which records each series counts, which year is used, and how the current year and undated records are handled.",
+  "page": "/research/trends/",
+  "existingText": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "Trends shows records per year, one line or set of bars per kind of record, for all jurisdictions, for up to four jurisdictions, or for a group of countries.",
+        "It is not a measure of how often things happen. A change in coverage is not a change in prevalence.",
+        "It uses no AI. Every number is computed by written rules from published records.",
+        "Nothing is a score or a ranking."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "site/src/content/arms/analysis.json › method (DRAFT); docs/ANALYSIS-METHODOLOGY.md (generated from api/src/modules/analysis/definitions.ts; DRAFT)"
+        },
+        {
+          "h": "On/off switch",
+          "text": "Each public feature of the analysis engine has a switch the owner controls. A feature that is off is not on the website and its public endpoint answers 404 \"not_published\". Compare, Timeline, Trends and Signals are on by default. Early-warning indicators, the policy–technology gap, the governance benchmark and the effectiveness tables are off and are not published.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §0; api/src/modules/analysis/definitions.ts (FEATURES, SWITCHES)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "Each series counts one kind of published record by year.",
+        "The year is the one the database itself uses for its year filter. So each bar equals the database's own list for that year."
+      ],
+      "details": [
+        {
+          "h": "Which jurisdiction a record belongs to",
+          "list": [
+            "Law & Standards: the jurisdiction recorded on the record. An EU instrument is the EU's; for a member state it is shown apart (\"applies via the EU\") and never added to its own count. A state, province or city law counts under its country and is shown with the unit its record names.",
+            "Institutions: the country recorded on the institution.",
+            "Global Algorithm Register: the jurisdiction of the source register (regional and city entries count under their country).",
+            "Incident Map, Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability, observatory developments: the record's country or one of its other countries (the same rule as the database's own country filter)."
+          ],
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "The tool reads published records only. Drafts, candidates and hidden entries are never counted. The Bias Registry's confidential reports are never read.",
+        "\"Published\" includes records published in bulk by a recorded owner decision and items of a first release approved after an independent AI check. Not every published record was reviewed one by one by a person; each record's evidence class says which.",
+        "Nothing is collected for this tool."
+      ],
+      "details": [
+        {
+          "h": "Inputs",
+          "text": "Published records through the Knowledge Engine's public filter; observatory developments that are public on the observatory pages.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.4, §6.5"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "There are ten series. Accountability & Remedy has no series, because that database shows no date of its own."
+      ],
+      "details": [
+        {
+          "h": "Codebooks",
+          "text": "The year of each database is defined in its codebook (field \"Main date\" or the database's own year field)."
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Every bar links to the database list for that year, where one exists, so the records behind the number can be read."
+      ],
+      "details": [
+        {
+          "h": "Reproducibility",
+          "text": "Each output is stored with its query version, the configuration it used, the reference month, the SHA-256 content hash of exactly the inputs it read, and the record keys or counts behind every number. A refresh whose inputs hash to a stored result reuses it; the same inputs always give the same output.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.5; api/src/modules/analysis/engine.ts"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The tool adds no check of its own to the records. It relies on each database's publication rule.",
+        "The method of the tool is DRAFT and is approved by the owner part by part."
+      ],
+      "shared": [
+        "verificationDimensions"
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "A record that names several of the selected jurisdictions counts once.",
+        "The current year is marked as partial, because it is not over.",
+        "Records without a year are counted apart and shown beside the chart. Records dated after the reference year are also counted apart.",
+        "Only years that hold at least one record are points of a series."
+      ],
+      "details": [
+        {
+          "h": "The series (trends@4)",
+          "table": {
+            "head": [
+              "Series",
+              "Year used",
+              "Database list for one year"
+            ],
+            "rows": [
+              [
+                "AI laws and regulations adopted",
+                "year of the recorded adoption date (records of kind \"legal\")",
+                "/v1/intel/records?kind=legal&year_adopted={year}"
+              ],
+              [
+                "AI laws and regulations entering into force",
+                "year of the recorded date of entry into force (records of kind \"legal\")",
+                "/v1/intel/records?kind=legal&year_in_force={year}"
+              ],
+              [
+                "National AI strategies adopted",
+                "year of the recorded adoption date (national AI strategies, any status)",
+                "/v1/intel/records?kind=policy&subtype=national_ai_strategy&year_adopted={year}"
+              ],
+              [
+                "Institutions established",
+                "year of the recorded establishment date",
+                "—"
+              ],
+              [
+                "Enforcement and litigation actions",
+                "the record's year as the database defines it",
+                "/v1/enforcement/records?year_from={year}&year_to={year}"
+              ],
+              [
+                "Documented AI incidents",
+                "the year of the incident as recorded on the case",
+                "/v1/incidents/cases?year_from={year}&year_to={year}"
+              ],
+              [
+                "Impact assessments",
+                "the record's year as the database defines it",
+                "/v1/impact-assessments/records?year_from={year}&year_to={year}"
+              ],
+              [
+                "Evaluations and audits",
+                "the record's year as the database defines it",
+                "/v1/evaluations/records?year_from={year}&year_to={year}"
+              ],
+              [
+                "Standards implementation records",
+                "the record's year as the database defines it",
+                "/v1/standards-implementation/records?year_from={year}&year_to={year}"
+              ],
+              [
+                "Observatory developments",
+                "the year of the event date the source states",
+                "—"
+              ],
+              [
+                "Research publications",
+                "the record's year as the database defines it (the publication date); shown only when the database has published records",
+                "/v1/research-publications/records?year_from={year}&year_to={year}"
+              ]
+            ]
+          },
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6.3"
+        },
+        {
+          "h": "Exact selection rule",
+          "text": "For the chosen jurisdictions (or the members of a group, or all), the rows of a series are summed per year. year = empty → \"records without year\"; year > reference year → \"records after the reference year\"; the reference year is flagged partial. total = all rows of the selection, dated or not.",
+          "source": "api/src/modules/analysis/tools.ts (selectTrends)"
+        },
+        {
+          "h": "Reference year",
+          "text": "The year of the reference month of the last refresh (the current month, UTC, unless another was given).",
+          "source": "api/src/modules/analysis/tools.ts (computeTrends); api/src/jobs/analysis-refresh.ts"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The analysis outputs are refreshed in the monthly cycle. A refresh recomputes only what changed.",
+        "The reference month of a refresh is the current month (UTC)."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Refresh",
+          "text": "Workflow \"analysis-refresh\": monthly, no AI. Reference month = the current month in UTC unless another is given.",
+          "source": "api/src/jobs/analysis-refresh.ts; api/src/modules/automation/targets.ts"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "A change in coverage is not a change in prevalence: these are records aipolicy has published so far, by the year of the event.",
+        "Collection of the databases started in 2025–2026 and reaches back unevenly; the current year is incomplete.",
+        "A rising line usually means that more has been collected, not that more has happened."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "docs/ANALYSIS-METHODOLOGY.md §6.3 (the first two lines are its bold caveat, verbatim)."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "The rules of this tool carry a version: trends@4. A change of a rule is a new version.",
+        "The full technical method is published by the API and is generated from the code, so it cannot drift from what the tool does.",
+        "It is DRAFT and awaits the owner's approval part by part."
+      ],
+      "shared": [
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Where the technical method lives",
+          "text": "GET /v1/analysis/methodology; docs/ANALYSIS-METHODOLOGY.md; public data: /v1/analysis/trends.",
+          "source": "api/src/routes/analysis.ts"
+        },
+        {
+          "h": "Citing a figure",
+          "text": "Cite the database the figure comes from, with the date of the data, and name the tool and its version. Each number links to the database list it equals.",
+          "source": "docs/ANALYSIS-METHODOLOGY.md §6"
+        }
+      ]
+    }
+  ]
+}

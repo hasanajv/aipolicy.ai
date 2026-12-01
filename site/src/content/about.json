@@ -3,7 +3,7 @@
   "hero": {
     "eyebrow": "About aipolicy",
     "title": "Independent, evidence-based work on how AI is governed.",
-    "intro": "aipolicy, based in Bern, Switzerland, follows how AI is governed and how it affects people, from the first documented case to the final rule. The platform is in development, organised in four arms."
+    "intro": "aipolicy, based in Bern, Switzerland, follows how AI is governed and how it affects people, from the first documented case to the final rule. The platform is organised in four arms."
   },
   "figures": [
     {
@@ -31,7 +31,7 @@
     {
       "num": "02",
       "verb": "Watch it.",
-      "desc": "Observatories watch how AI itself, and its effects, are changing: six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "desc": "Observatories watch how AI itself, and its effects, are changing: six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
       "arm": "Observatories",
       "href": "/observatories/",
       "color": "#2F5D62"
@@ -47,7 +47,7 @@
     {
       "num": "04",
       "verb": "Explain it.",
-      "desc": "Daily AI policy news, aipolicy monthly, reports and briefs.",
+      "desc": "The day's top AI-policy stories.",
       "arm": "News & Publications",
       "href": "/news/",
       "color": "#B23B2E"
@@ -61,7 +61,7 @@
   "alignment": {
     "kicker": "Alignment",
     "title": "How aipolicy approaches alignment",
-    "text": "Alignment asks whether an AI system does what it was meant to do. aipolicy works on the practical side of that question: the gap between what a system was designed or approved to do and what it then does to real people. The Databases record what happens after deployment, each case and rule with its source. The Observatories, in build, are designed to follow what developers and governments commit to on frontier AI and safety, and how those commitments change. Research & Analysis compares what the records show and plans studies, built for peer review, on whether assurance methods hold outside the settings they were tested in. aipolicy does not forecast superintelligence, and it has no alignment findings of its own yet."
+    "text": "Alignment asks whether an AI system does what it was meant to do. aipolicy works on the practical side of that question: the gap between what a system was designed or approved to do and what it then does to real people. The Databases record what happens after deployment, each case and rule with its source. The Observatories follow what developers and governments commit to on frontier AI and safety, and how those commitments change. Research & Analysis compares what the records show and plans studies, built for peer review, on whether assurance methods hold outside the settings they were tested in. aipolicy does not forecast superintelligence, and it has no alignment findings of its own yet."
   },
   "principlesTitle": "Six rules we never bend.",
   "principles": [
@@ -73,12 +73,12 @@
     {
       "num": "02",
       "title": "Evidence first",
-      "desc": "Every record shows its sources. Every record is checked against its source before publication."
+      "desc": "Every record links to its official source. Each database's method says how its records are checked."
     },
     {
       "num": "03",
       "title": "Anonymity by design",
-      "desc": "The registry, in development, is built never to log reporter metadata, so that sources are protected even from us."
+      "desc": "aipolicy is built never to log the metadata of people who report to it, so that sources are protected even from us."
     },
     {
       "num": "04",
@@ -100,7 +100,7 @@
     "kicker": "Swiss office",
     "place": "Bern, Switzerland",
     "title": "Neutral ground for a contested technology.",
-    "text": "Swiss neutrality and legal certainty — close to Brussels, Strasbourg and Geneva, outside any single bloc. Independent of vendor or government capture, and built to comply with the GDPR & Swiss nDSG by design. The site is in English; German, French and Italian are planned."
+    "text": "Swiss neutrality and legal certainty — close to Brussels, Strasbourg and Geneva, outside any single bloc. Independent of vendor or government capture, and built to comply with the GDPR & Swiss nDSG by design. The site is in English."
   },
   "founder": {
     "kicker": "Founder",
@@ -111,7 +111,7 @@
   },
   "reach": {
     "title": "Global reach",
-    "text": "Swiss core; a worldwide expert network, assembled per engagement, is planned. EU · UK · US & beyond · English now; DE / FR / IT planned"
+    "text": "Swiss core, working with experts assembled per engagement. EU · UK · US & beyond · English now"
   },
   "photos": {
     "hq": {

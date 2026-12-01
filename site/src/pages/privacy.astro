@@ -1,5 +1,6 @@
 ---
 // Recreated from design reference pages/Privacy.dc.html
+import { on } from '../lib/features.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import privacy from '../content/privacy.json';
 const v = { collectItems: privacy.items };
@@ -50,7 +51,7 @@ const v = { collectItems: privacy.items };
     <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Registry submissions are retained as long as needed for research and public-interest accountability. Excel exports generated for internal review are deleted automatically after 30 days. Email-send logs are purged after 90 days. Abuse signals are purged after 48 hours.</p>
 
     <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">7. Your rights</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">You may request access, rectification, deletion, restriction, objection, portability and to withdraw consent at any time. See the dedicated <a href="/data-request/">data-request (DSAR) page</a> for the full process, response times and identity checks. For anonymous registry submissions, use your reference code at <a href="/registry/delete/">/registry/delete</a>. You may also complain to a supervisory authority (e.g. the Swiss FDPIC).</p>
+    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">You may request access, rectification, deletion, restriction, objection, portability and to withdraw consent at any time. See the dedicated <a href="/data-request/">data-request (DSAR) page</a> for the full process, response times and identity checks.{on('biasReporting') && <Fragment> For anonymous registry submissions, use your reference code at <a href="/registry/delete/">/registry/delete</a>.</Fragment>} You may also complain to a supervisory authority (e.g. the Swiss FDPIC).</p>
 
     <h2 id="cookies" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">8. Cookies, local storage and visit counting</h2>
     <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This site sets no advertising or tracking cookies and loads no third-party scripts. Your browser keeps a few entries in its local storage so the site works: your choice in the privacy notice, your sign-in if you use a free reader account, and filters you set on database pages.</p>

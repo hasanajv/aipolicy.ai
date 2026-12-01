@@ -27,7 +27,8 @@ export function hrefOf(key: string, dataset?: string | null): string | null {
     case 'intel_institutions': return `/intelligence-hub/institution/?id=${id}`;
     case 'im_cases': return `/registry/incident-map/case/?id=${id}`;
     case 'algo_systems': return `/intelligence-hub/algorithm-register/system/?id=${id}`;
-    case 'obs_records': return dataset && /^(enforcement|evaluations|impact-assessments|accountability|standards-implementation)$/.test(dataset) ? `/${dataset}/record/?id=${id}` : null;
+    case 'obs_records': return dataset === 'research-publications' ? `/research-publications/?q=${id}`   // no record page of its own: the database's search for the id (migration 338)
+      : dataset && /^(enforcement|evaluations|impact-assessments|accountability|standards-implementation)$/.test(dataset) ? `/${dataset}/record/?id=${id}` : null;
     default: return null;
   }
 }
@@ -84,6 +85,10 @@ export function computeComparison(i: Inputs) {
     regByCode.set(r.jurisdiction, x);
   }
   const row = (id: string) => COMPARE_ROWS.find((r) => r.id === id)!;
+  // Research Publications: counted only when the database has published records; else its row is left out of `rows`
+  // (the cell stays, with 0, so every jurisdiction has the same cells).
+  const publications = i.publications ?? [];
+  const shown = (r: CompareRowDef) => !r.whenPublished || publications.length > 0;
   const lawCell = (id: string, code: string, f: (r: LawRow) => boolean, date: (r: LawRow) => string | null) => {
     const rows = i.law.filter((r) => r.country === code && f(r));
     return withSplit(cellOf(row(id), code, rows.map((r) => lawItem(r, date(r)))), rows);
@@ -128,16 +133,18 @@ export function computeComparison(i: Inputs) {
       geo_export_controls: cellOf(row('geo_export_controls'), code, i.law.filter((r) => r.country === code && geo.get(r.key)!.length)
         .map((r) => ({ ...lawItem(r, r.adopted_on ?? r.published_on ?? r.introduced_on), note: `Matched: ${geo.get(r.key)!.flatMap((m) => m.matched).join(', ')}` }))),
       obs_developments: cellOf(row('obs_developments'), code, i.developments.filter((d) => matches(d, code)).map(devItem)),
+      research_publications: cellOf(row('research_publications'), code, publications.filter((r) => matches(r, code))
+        .map((r) => ({ key: r.key, title: r.title, date: clean(r.date), href: hrefOf(r.key, 'research-publications'), source_url: r.url, note: null })), undefined, 3),
     };
     // The governance list is ordered by indicator name, not by date: keep that order.
     return { code, name: c.name, kind: c.kind, region: c.region, eu_member: eu, groups: (groupsOf.get(code) ?? []).sort(),
       has_records: Object.entries(cells).some(([k, v]) => k !== 'law_via_eu' && (v?.n ?? 0) > 0), cells };
   });
   return {
-    data: { rows: COMPARE_ROWS.map(({ id, section, version, label, rule, dataset, euOnly }) => ({ id, section, version, label, rule, dataset, eu_only: !!euOnly })),
+    data: { rows: COMPARE_ROWS.filter(shown).map(({ id, section, version, label, rule, dataset, euOnly }) => ({ id, section, version, label, rule, dataset, eu_only: !!euOnly })),
       jurisdictions, groups: i.groups.map((g) => ({ code: g.code, name: g.name, kind: g.kind, members: g.members })) },
     coverage: { jurisdictions_in_scope: i.countries.length, jurisdictions_with_records: jurisdictions.filter((j) => j.has_records).length,
-      observatory_developments: i.developments.length, export_control_records: [...geo.values()].filter((m) => m.length).length },
+      observatory_developments: i.developments.length, research_publications: publications.length, export_control_records: [...geo.values()].filter((m) => m.length).length },
   };
 }
 
@@ -228,7 +235,9 @@ export function computeTrends(i: Inputs, ref: string) {
   const OBS: Record<string, string> = { 'impact-assessments': 'impact_assessments', evaluations: 'evaluations', 'standards-implementation': 'standards' };
   for (const r of i.obs) if (OBS[r.dataset]) put(OBS[r.dataset]!, r.year ?? null, scaffoldCodes(r));
   for (const d of i.developments) put('developments', yearOf(d.event_date), scaffoldCodes(d));
-  const out = Object.fromEntries(Object.entries(series).map(([id, m]) => [id, [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => {
+  for (const r of i.publications ?? []) put('research_publications', r.year ?? null, scaffoldCodes(r));
+  // A series marked `whenPublished` is part of the output only while its dataset has published records (D4).
+  const out = Object.fromEntries(Object.entries(series).filter(([id, m]) => !TREND_SERIES[id]!.whenPublished || m.size > 0).map(([id, m]) => [id, [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => {
     const [y, c] = k.split('|');
     return { year: y ? Number(y) : null, codes: c ? c!.split(',') : [], n };
   })]));

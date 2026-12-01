@@ -17,6 +17,7 @@ import { syncReview } from '../src/modules/review/sync.js';
 import { seedCodebook, decideObservation } from '../src/modules/datasets/governance-implementation/index.js';
 import { approveIndicatorByOwnerDecision } from '../src/modules/datasets/governance-implementation/store.js';
 import { startRun, stepsOf } from '../src/jobs/monthly-update.js';
+import { withJobStamp } from '../src/modules/jobs/context.js';
 
 type Ctx = Awaited<ReturnType<typeof setup>>;
 const SYSTEM: Actor = { name: 'test collector', kind: 'system' };
@@ -144,8 +145,9 @@ describe('the owner approves each monthly update per database', () => {
     const editorId = (await db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ('ed@staff.test','Test editor','editor','x',false) RETURNING id`)).rows[0]!.id;
     const editor: Actor = { name: 'Test editor', kind: 'person', staffId: editorId };
     const run = (await db.query<{ id: number }>(`INSERT INTO mu_runs (status, requested_by, requested_at, started_at, ai_paused) VALUES ('running','Test Owner', now() - interval '1 minute', now(), true) RETURNING id::int AS id`)).rows[0]!.id;
-    // an item the run brought in
-    const r = await createRecord(db, ENFORCEMENT, { key: 'test:run-item', fields: { ...FIELDS, summary: 'A sample decision found by a monthly update, used to test the approval of the owner per database in this test.' }, sources: SOURCES }, SYSTEM);
+    // an item the run brought in (stamped with the run by the job that created it, migration 358)
+    const r = await withJobStamp({ id: 1, type: 'enforcement_collect_source', payload: { monthly_update: run } }, () =>
+      createRecord(db, ENFORCEMENT, { key: 'test:run-item', fields: { ...FIELDS, summary: 'A sample decision found by a monthly update, used to test the approval of the owner per database in this test.' }, sources: SOURCES }, SYSTEM));
     await submitRecord(db, ENFORCEMENT, r.id, editor);
     await expect(publishRecord(db, ENFORCEMENT, r.id, editor, { acknowledge: true })).rejects.toMatchObject({ code: 'monthly_approval_required' });
     // no decision while the run is open
@@ -169,9 +171,8 @@ describe('the owner approves each monthly update per database', () => {
     expect((await db.query(`SELECT dataset, decision FROM mu_dataset_approvals WHERE run_id = $1 ORDER BY dataset`, [run])).rows).toEqual([{ dataset: 'enforcement', decision: 'approved' }, { dataset: 'impact-assessments', decision: 'approved' }]);
     // a Governance proposal of the run waits too
     await seedCodebook(db);
-    await db.query(`UPDATE mu_runs SET finished_at = now() + interval '1 hour' WHERE id = $1`, [run]);
-    const o = (await db.query<{ id: number }>(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, value_status, value_code, source_url, evidence_quote, review_state, origin, created_by)
-      VALUES ('GOV-LEG-01', 1, 'FR', '2026', 'value', 'yes', 'https://example.org/law', 'quote (sample)', 'proposed', 'person', 'test') RETURNING id::int AS id`)).rows[0]!.id;
+    const o = (await db.query<{ id: number }>(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, value_status, value_code, source_url, evidence_quote, review_state, origin, created_by, run_id)
+      VALUES ('GOV-LEG-01', 1, 'FR', '2026', 'value', 'yes', 'https://example.org/law', 'quote (sample)', 'proposed', 'person', 'test', $1) RETURNING id::int AS id`, [run])).rows[0]!.id;
     await expect(decideObservation(db, o, { decision: 'confirm' }, { name: 'Test editor', staffId: editorId, role: 'editor' })).rejects.toMatchObject({ code: 'monthly_approval_required' });
   });
 });

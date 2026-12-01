@@ -1,0 +1,731 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "standards-implementation",
+  "kind": "database",
+  "name": "Standards Implementation Tracker",
+  "title": "How the Standards Implementation Tracker is made, and how every figure is calculated",
+  "lede": "What one record is, which evidence is included, where it comes from, how it is checked, and the exact rule behind every number and chart on the page.",
+  "page": "/standards-implementation/",
+  "codebook": {
+    "page": "docs/codebooks/standards-implementation.md",
+    "data": "docs/codebooks/json/standards-implementation.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/standards-implementation.json › methodology (APPROVED, 18 Nov 2026)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The tracker records evidence of what happens to AI-related standards after they are published: a reference in the EU Official Journal or in a law, an adoption by another standards body, official guidance, or a public body stating that it uses a standard.",
+        "One record is one piece of evidence about one version of one standard.",
+        "It is not evidence of compliance. No record shows that anyone complies with a standard. Publishing a standard is not adopting it.",
+        "It is not a complete list. Most uses of standards are not published, and certificates are often not public. The text of a standard is never reproduced."
+      ],
+      "details": [
+        {
+          "h": "Existing approved or draft text this block builds on",
+          "text": "site/src/content/standards-implementation.json › methodology (APPROVED, 18 Nov 2026). The sections \"What it is\" and \"What it is not\" there stay as they are; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. A living database, updated monthly. A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
+          "source": "ds_datasets (GET /v1/datasets/standards-implementation)"
+        },
+        {
+          "h": "Database or observatory?",
+          "text": "This is a database: part of \"the record of how AI is governed\". A legal or official governance instrument is stored in a database once; an observatory may only link to it.",
+          "source": "docs/architecture/DECISIONS.md, 1 Dec 2026 (the dividing rule)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An item is collected as a candidate when a registered source publishes it and its text matches the written keyword rule below. Inclusion is decided at review.",
+        "An adoption, use, certification or declaration of conformity is shown only with a source that names the body concerned, and with that source's own words quoted.",
+        "A harmonised or referenced status in law is shown only with the official reference."
+      ],
+      "details": [
+        {
+          "h": "Methodology rules served with the dataset (verbatim from the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "not_adoption",
+                "A standard’s publication is not its adoption. The tracker records evidence of what happened to a standard after its publication — a reference in law, an adoption by another standards body, official guidance, a use stated by a public body, a certification or a declaration stated by a named body. The body that publishes a standard is never shown as adopting it by publishing it."
+              ],
+              [
+                "named_body",
+                "An adoption, a use, a certification or a declaration of conformity is shown only with a source that names the body concerned, and with that source’s own words quoted. It is never inferred that an organisation complies with, or implements, a standard."
+              ],
+              [
+                "official_reference",
+                "A harmonised or referenced status in law is shown only with the official reference: the act, its address and the source that shows it. Links to the Law & Standards record of that law are proposed by written rules that need two signals and are shown only after a person confirms them."
+              ],
+              [
+                "versions",
+                "Versions are separate. A record concerns the version its source names; where the source names none, the record says so and is linked to no edition."
+              ],
+              [
+                "never_complies",
+                "The tracker never says that something complies with or conforms to a standard. Where a body states that it applies a standard, holds a certificate or declared conformity, that is shown as its statement, quoted with its source."
+              ],
+              [
+                "no_text",
+                "Standards are often sold by their publishers. The tracker records only free public metadata (reference, version, title, body, date) and short passages of the evidence; it never reproduces the text of a standard."
+              ],
+              [
+                "selection",
+                "Candidates come from free public sources only — official acts in the EU Official Journal, the European Commission’s page on AI Act standardisation, algorithm registers whose entries name a standard, and free public pages of standards bodies read by a person — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+              ],
+              [
+                "review_basis (DRAFT entry beside the approved rule)",
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts (methodology.rules)"
+        },
+        {
+          "h": "Keyword rule for collected items (verbatim)",
+          "text": "Words: \"harmonised standard\"; \"harmonised standards\"; \"implementing decision\"; \"standard\"; \"standards\". A registered source may override the list for itself.",
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts (keywords); obs_dataset_sources.keywords"
+        },
+        {
+          "h": "Unit of observation",
+          "text": "One row = one piece of implementation evidence. The id is permanent: it is derived from the record's origin key and never changes. Pattern: ^ST-[0-9A-F]{8,12}$.",
+          "source": "docs/codebooks/standards-implementation.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Records come from free public sources.",
+        "These include official acts in the EU Official Journal and the European Commission's page on AI Act standardisation.",
+        "They also include algorithm registers whose entries name a standard, and free public pages read by a person.",
+        "The collection runs once a month by default."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "Collector jobs of type standards_collect_source, worked by the monthly-run step \"standards-collect\"."
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "A monthly run can be started",
+                "yes"
+              ],
+              [
+                "Run items wait for the owner's approval (gated)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Source types of a record",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Counts as official"
+            ],
+            "rows": [
+              [
+                "official_journal",
+                "Official journal or gazette (an official act)",
+                "yes"
+              ],
+              [
+                "legislation",
+                "Law, regulation or bill (official text)",
+                "yes"
+              ],
+              [
+                "official_register",
+                "Official register or open-data record (algorithm register, inventory)",
+                "yes"
+              ],
+              [
+                "authority_publication",
+                "Publication of a public body",
+                "yes"
+              ],
+              [
+                "regulator_publication",
+                "Publication of a regulator or supervisory authority",
+                "yes"
+              ],
+              [
+                "standards_body_publication",
+                "Free public page of a standards body (catalogue entry, news)",
+                "yes"
+              ],
+              [
+                "certification_register",
+                "Public register of certificates or accreditations",
+                "yes"
+              ],
+              [
+                "organisation_statement",
+                "Statement of the organisation itself",
+                "yes"
+              ],
+              [
+                "law_and_standards_record",
+                "aipolicy Law & Standards record",
+                ""
+              ],
+              [
+                "press",
+                "Press",
+                ""
+              ],
+              [
+                "other",
+                "Other",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Every field has a fixed name, a plain label and, where it is a classification, a closed list of values. The full list with every definition is in the codebook.",
+        "Adoption status is set to \"not determined\" when no source states a claim of adoption, certification or compliance.",
+        "Access to the standard's text is set to \"not stated\" when no source states it.",
+        "Each edition of a standard is a separate version. Where the source names no version, the record says so."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "docs/codebooks/standards-implementation.md (version 1.0.0); machine-readable: docs/codebooks/json/standards-implementation.json. Shared conventions: docs/codebooks/COMMON.md."
+        },
+        {
+          "h": "Classifications, dates and amounts (of 42 public fields; every field and every value of every list is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                "yes",
+                "Who states what about which standard version, e.g. \"Sample body — use of Sample Standard 1:2024 stated in its register entry\"."
+              ],
+              [
+                "summary",
+                "Summary",
+                "longtext",
+                "yes",
+                "In our own words: who states what about which version of which standard, where and when. Never \"X complies with / conforms to / implements the standard\"; say \"the register entry states that …\" and quote the source."
+              ],
+              [
+                "country",
+                "Country (of the body or law)",
+                "country",
+                "yes",
+                "EU for Union acts, INT for international bodies. (schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "date_key",
+                "Main date",
+                "date",
+                "",
+                "Set from the date the source gives for the reference, adoption or use. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))"
+              ],
+              [
+                "standard_kind",
+                "Kind of standard",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "standard_scope",
+                "AI-specific or general",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "version_status",
+                "Version: stated?",
+                "enum",
+                "yes",
+                "Versions are separate. Stated only when the source names it."
+              ],
+              [
+                "standard_published_on",
+                "Standard published on (by its body)",
+                "date",
+                "",
+                "The standard’s own publication date. A publication is not an adoption."
+              ],
+              [
+                "text_access",
+                "Access to the standard’s text",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "evidence_type",
+                "Kind of evidence",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "evidence_basis",
+                "Kind: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "adoption_status",
+                "What the source states",
+                "enum",
+                "yes",
+                "Only what a source states, with the body it names. Never inferred; a plan is not an adoption; a publication is not an adoption."
+              ],
+              [
+                "recognition_kind",
+                "Recognition in law",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "adopting_body_kind",
+                "Kind of body",
+                "enum",
+                "",
+                ""
+              ],
+              [
+                "adopter_basis",
+                "That body: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "effective_on",
+                "Date (as stated)",
+                "date",
+                "",
+                "The date the source gives for the reference, adoption, use or certificate. (schema note: the date the source gives for the adoption, reference or application)"
+              ],
+              [
+                "sector",
+                "Sector",
+                "enum",
+                "",
+                ""
+              ],
+              [
+                "status_as_of",
+                "Status as of",
+                "date",
+                "yes",
+                "The date on which a source last confirmed the evidence."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/standards-implementation.json (schema)"
+        },
+        {
+          "h": "Event types of a record's timeline",
+          "table": {
+            "head": [
+              "Code",
+              "Label"
+            ],
+            "rows": [
+              [
+                "standard_published",
+                "Standard published (by its body; not an adoption)"
+              ],
+              [
+                "act_adopted",
+                "Official act adopted"
+              ],
+              [
+                "reference_published",
+                "Reference published"
+              ],
+              [
+                "adopted",
+                "Adopted (as stated)"
+              ],
+              [
+                "applied_from",
+                "Applied from (as stated)"
+              ],
+              [
+                "certificate_issued",
+                "Certificate issued (as stated)"
+              ],
+              [
+                "withdrawn",
+                "Withdrawn or replaced"
+              ],
+              [
+                "other",
+                "Other step"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Values set by rule (verbatim code)",
+          "code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const d = r.effective_on ?? r.standard_published_on;\n  if (r.effective_on) out.date_key = r.effective_on; else if (!r.date_key && d) out.date_key = d;\n  if (!r.adoption_status) out.adoption_status = 'not_determined';\n  if (!r.text_access) out.text_access = 'not_stated';\n  return out;\n}",
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts (normalise)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record lists its sources. At least one must be of an official type for this database.",
+        "The main date is the date the source gives for the reference, adoption or use (the effective date). Where there is none and no main date was set, the publication date of the standard is used."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The main-date rule (verbatim code)",
+          "code": "const d = r.effective_on ?? r.standard_published_on; if (r.effective_on) out.date_key = r.effective_on; else if (!r.date_key && d) out.date_key = d;",
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts"
+        },
+        {
+          "h": "Open findings of the record-contract report",
+          "text": "No separate precision or basis column exists for this dataset's dates. ",
+          "source": "docs/codebooks/standards-implementation.md §9; docs/architecture/RECORD-CONTRACT-STATUS.md (1 Dec 2026, warn mode)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 40 records were published and 1 were held back for a person.",
+        "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
+        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this database",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text (passing / failing)"
+            ],
+            "rows": [
+              [
+                "never_complies",
+                "blocking",
+                "The title and summary do not say that anything complies with or conforms to a standard / Our own words say that something complies with or conforms to a standard"
+              ],
+              [
+                "claim_recorded",
+                "blocking",
+                "What the source states is recorded, with the body it names / No claim recorded yet: record what the source states (referenced, adopted, use stated, certification stated \\u2026) with the body it names, or reject the candidate"
+              ],
+              [
+                "no_inferred_adoption",
+                "blocking",
+                "No adoption, use or certification in our own words beyond what a source states / The title or summary reports an adoption, a use or a certification, but no claim stated by a source is recorded"
+              ],
+              [
+                "publication_not_adoption",
+                "blocking",
+                "The body that publishes the standard is recorded as adopting or applying it: a standard’s publication is not its adoption / A claim rests on evidence other than the standard’s own publication"
+              ],
+              [
+                "adopter_source",
+                "blocking",
+                "No adopting body recorded (never assumed) / The body has the source that names it / The adopting body needs a source, cited on the record, that names it"
+              ],
+              [
+                "evidence_quoted",
+                "blocking",
+                "No claim recorded / The source’s own words are quoted, with the source on the record / Quote the source’s own words, from a source cited on the record"
+              ],
+              [
+                "official_reference",
+                "blocking",
+                "No recognition in law recorded / The recognition in law has its official reference among the sources / A harmonised or referenced status in law needs the official reference (the act and its address) among the sources"
+              ],
+              [
+                "version_source",
+                "blocking",
+                "Version not stated by the source (the record is linked to no edition) / The stated version has its source / The stated version needs its source, cited on the record"
+              ],
+              [
+                "certification_source",
+                "blocking",
+                "No certification recorded / The certification has its source / A certification needs the source that states it, cited on the record"
+              ],
+              [
+                "status_source",
+                "blocking",
+                "The evidence has its primary source / No official act, law, register entry or publication is marked as establishing the evidence"
+              ],
+              [
+                "not_standard_text",
+                "warning",
+                "The quotation comes from a standards body’s site"
+              ],
+              [
+                "type_rule",
+                "warning",
+                "The kind of evidence was assigned by a written rule"
+              ],
+              [
+                "attribution",
+                "warning",
+                "The summary reports an adoption or a use without saying who states it"
+              ],
+              [
+                "planned",
+                "warning",
+                "A plan is recorded: it is shown as a plan, never as an adoption"
+              ],
+              [
+                "notes",
+                "note",
+                "Shown publicly with the note: \"…\""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/standards-implementation/definition.ts"
+        },
+        {
+          "h": "Rules the database itself enforces",
+          "list": [
+            "std_adopter_has_its_source: CHECK ((((adopting_body_name IS NULL) AND (adopting_body_entity_id IS NULL) AND (adopting_body_kind IS NULL)) OR (adopter_source IS NOT NULL)))",
+            "std_adoptions_adopter_basis_check: CHECK ((adopter_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))",
+            "std_adoptions_adopting_body_kind_check: CHECK ((adopting_body_kind = ANY (ARRAY['standards_body'::text, 'national_standards_body'::text, 'legislature'::text, 'government'::text, 'regulator'::text, 'public_body'::text, 'certification_body'::text, 'accreditation_body'::text, 'company'::text, 'other'::text])))",
+            "std_adoptions_adoption_status_check: CHECK ((adoption_status = ANY (ARRAY['stated_referenced'::text, 'stated_required'::text, 'stated_adopted'::text, 'stated_recommended'::text, 'stated_applied'::text, 'stated_certified'::text, 'stated_conformity_declared'::text, 'stated_planned'::text, 'stated_withdrawn'::text, 'not_determined'::text])))",
+            "std_adoptions_evidence_basis_check: CHECK ((evidence_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))",
+            "std_adoptions_evidence_type_check: CHECK ((evidence_type = ANY (ARRAY['legal_recognition'::text, 'national_adoption'::text, 'public_sector_application'::text, 'policy_reference'::text, 'implementation_guidance'::text, 'certification_scheme'::text, 'certification_stated'::text, 'conformity_declared'::text, 'other'::text, 'not_stated'::text])))",
+            "std_adoptions_recognition_kind_check: CHECK ((recognition_kind = ANY (ARRAY['harmonised_reference_published'::text, 'referenced_in_law'::text, 'mandatory_by_law'::text, 'presumption_or_safe_harbour'::text, 'recommended_in_official_guidance'::text])))",
+            "std_adoptions_sector_check: CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'cross_sector'::text, 'other'::text, 'not_stated'::text])))",
+            "std_adoptions_standard_kind_check: CHECK ((standard_kind = ANY (ARRAY['international_standard'::text, 'european_standard'::text, 'harmonised_standard'::text, 'national_standard'::text, 'framework_or_guidance'::text, 'technical_specification'::text, 'technical_report'::text, 'web_standard'::text, 'other'::text, 'not_stated'::text])))",
+            "std_adoptions_standard_scope_check: CHECK ((standard_scope = ANY (ARRAY['ai_specific'::text, 'general_standard'::text])))",
+            "std_adoptions_text_access_check: CHECK ((text_access = ANY (ARRAY['paid'::text, 'free'::text, 'not_stated'::text])))",
+            "std_adoptions_version_status_check: CHECK ((version_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "std_certification_with_certifier: CHECK ((((adoption_status <> 'stated_certified'::text) OR ((certification_body_name IS NOT NULL) AND (certification_source IS NOT NULL))) AND (((certification_body_name IS NULL) AND (certificate_reference IS NULL)) OR (certification_source IS NOT NULL))))",
+            "std_claim_names_its_adopter: CHECK (((adoption_status = 'not_determined'::text) OR ((adopting_body_name IS NOT NULL) AND (adopter_source IS NOT NULL) AND (evidence_text IS NOT NULL) AND (evidence_source IS NOT NULL))))",
+            "std_date_has_its_source: CHECK (((effective_on IS NULL) OR (effective_source IS NOT NULL)))",
+            "std_publication_is_not_adoption: CHECK ((((adoption_status = 'not_determined'::text) OR ((evidence_type IS NOT NULL) AND (evidence_type <> 'not_stated'::text))) AND (NOT ((adoption_status = ANY (ARRAY['stated_adopted'::text, 'stated_applied'::text, 'stated_certified'::text, 'stated_conformity_declared'::text])) AND (adopting_body_name IS NOT NULL) AND (standard_body IS NOT NULL) AND (aip_fold(btrim(adopting_body_name)) = aip_fold(btrim(standard_body)))))))",
+            "std_quote_is_short: CHECK (((evidence_text IS NULL) OR ((evidence_source IS NOT NULL) AND (length(evidence_text) <= 1500))))",
+            "std_recognition_with_official_reference: CHECK ((((recognition_kind IS NULL) AND (adoption_status <> ALL (ARRAY['stated_referenced'::text, 'stated_required'::text]))) OR ((recognition_kind IS NOT NULL) AND (official_reference IS NOT NULL) AND (official_reference_url IS NOT NULL) AND (official_reference_source IS NOT NULL))))",
+            "std_version_stated_with_source: CHECK ((((version_status IS DISTINCT FROM 'stated'::text) AND (standard_version IS NULL) AND (standard_id IS NULL)) OR ((version_status = 'stated'::text) AND (standard_version IS NOT NULL) AND (version_source IS NOT NULL))))"
+          ],
+          "source": "docs/codebooks/json/standards-implementation.json (database_rules)"
+        },
+        {
+          "h": "The initial collection",
+          "text": "Owner decision of 24 Nov 2026, \"Publish the initial collections after checking\". Recorded as the decision, never as a person's review: approval basis owner_decision, approver \"Owner decision of 24 Nov 2026\", no staff account; human review \"bulk-published, not individually reviewed\".",
+          "source": "docs/architecture/DECISIONS.md, 24 Nov 2026; migration 257"
+        },
+        {
+          "h": "Minimum precision of a verification campaign",
+          "text": "0.95",
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure on the page is read live from the public API. The charts below are the ones the page draws."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Kinds of standard named",
+                "Each published record counted once under the kind of standard its source names; bars in order of count."
+              ],
+              [
+                "AI-specific or general, and access to the standard's text",
+                "Each published record counted once by scope and once by text access."
+              ],
+              [
+                "Where the evidence comes from (map)",
+                "Published records per main jurisdiction."
+              ],
+              [
+                "Kind of evidence, and what the sources state",
+                "Each published record counted once by kind of evidence. The claims chart (adoption status) is drawn only when at least one record holds a claim; while every record is \"not determined\" the page says so instead."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/*Explorer.jsx (charts); site/src/content/dbviz.json; GET /v1/standards-implementation/stats"
+        },
+        {
+          "h": "Filter counts beside the list",
+          "text": "Each filter value shows how many published records it would give. A filter is counted without its own choice applied, so the other values stay visible. Country counts are ordered by count, then code. Year counts are shown only when the main date is public.",
+          "source": "api/src/modules/observatory/public.ts (listPublic, facets)"
+        },
+        {
+          "h": "Date span",
+          "text": "Earliest and latest public main date, plus the number of published records without one.",
+          "source": "api/src/modules/observatory/public.ts (datePublic)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is updated once a month by default.",
+        "A published record is marked as possibly outdated when its last check is older than 365 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days (so a monthly target is stale 41 days after its last run)"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly"
+              ],
+              [
+                "Record \"outdated\" after",
+                "365 days without a check"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/standards-implementation.md §7"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a complete list of standards adoptions. Most uses of standards are not published, and certificates are often not public.",
+        "A country or body with more records is not necessarily one that uses standards more: it may publish more, or publish in the places we read.",
+        "The tracker describes statements and official acts. It does not check certificates, audit implementations or assess whether anything meets a standard.",
+        "A jurisdiction without records has nothing collected yet. Absence of records is not absence of activity."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The initial collection was not reviewed record by record by a person (see section 6).",
+            "Date precision and date basis are not stored as separate fields.",
+            "Quotations cannot yet be re-proved against a stored copy of the source text."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, Excel and JSON, and a package for R. Each row carries two licence columns: aipolicy's own work, and the licence of the source content."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). Standards Implementation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "Licence",
+          "text": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Standards remain their publishers' and are never reproduced; laws, decisions and register entries keep their own terms; see Sources.",
+          "source": "ds_datasets"
+        },
+        {
+          "h": "API",
+          "text": "/v1/standards-implementation/records, /v1/standards-implementation/stats, /v1/standards-implementation/export.csv | .json | .xlsx; data dictionary at /v1/standards-implementation/dictionary.json.",
+          "source": "docs/API.md"
+        }
+      ]
+    }
+  ]
+}

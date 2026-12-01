@@ -113,8 +113,11 @@ describe('GET /v1/datasets', () => {
     expect(by['algorithm-register'].name).toBe(hub.register.name);
     expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
     expect(by['algorithm-register'].update.policy).toBe(hub.living.text);   // migration 263
+    // The Bias Registry sentence on /services/ is the approved dataset description; the page shows it only once the
+    // intake operates (owner, 1 Dec 2026: everything visible is Live; site/src/content/features.json biasReporting).
     const services = siteJson('services.json');
-    expect(JSON.stringify(services)).toContain(by['bias-registry'].description);
+    expect(services.arms[0].note).toContain(by['bias-registry'].description);
+    expect(services.arms[0].noteLiveWhen).toBe('biasReporting');
     // migrations 110, 125, 130, 136 and 141 (renamed "… Database" by migration 293 where they were called "Observatory"): the five databases on the scaffold carry their approved page texts verbatim
     for (const id of ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
@@ -262,9 +265,19 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     // database pages are reached from their arm's tab in the app, not from More
     const more = (app.more.groups as any[]).flatMap((g) => g.links.map(([, href]: string[]) => href));
     for (const x of all.filter((i) => !['/registry/', '/intelligence-hub/'].includes(i.href))) expect(more).not.toContain(x.href);
-    // the research assistant: one line on both arm pages (its title + "in build"), never in the header
+    // the research assistant: one line on both arm pages (its title), never in the header menu; no "in build" word
+    // (owner, 1 Dec 2026: everything visible is Live — it is shown only once it operates)
     const ra = db.researchAssistant;
-    expect(`${ra.label} ${ra.inBuild}`).toBe(siteJson('research-assistant.json').pageTitle.replace(/ — aipolicy$/, ''));
-    expect(JSON.stringify(nav)).not.toContain(ra.href);
+    expect(siteJson('research-assistant.json').pageTitle.startsWith(ra.label)).toBe(true);
+    expect(ra.inBuild).toBe('');
+    expect(JSON.stringify(nav.main)).not.toContain(ra.href);
+    // IA review change 1 (1 Dec 2026): the Databases arm lists the databases in four subject groups, the AI Law Provision
+    // Matrix under Laws and rules; every public dataset appears in exactly one group or under "Other databases"
+    const groups = db.cards.groups as { id: string; title: string; items: string[] }[];
+    expect(groups.map((g) => g.title)).toEqual(['Laws and rules', 'AI in government', 'Oversight and enforcement', 'Harm and remedy']);
+    expect(groups[0]!.items).toContain('law-provisions');
+    const grouped = groups.flatMap((g) => g.items);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    for (const id of grouped.filter((x) => x !== 'law-provisions')) expect(PUBLIC, id).toContain(id);
   });
 });

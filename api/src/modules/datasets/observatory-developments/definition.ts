@@ -13,6 +13,7 @@
 //   * Collectors create CANDIDATES only; a person publishes (obs_published_by_a_person). Public wording is DRAFT.
 import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
+import { CHECKED_BEFORE_PUBLICATION } from '../review-basis.js';
 
 export const OBSERVATORY_KEYS = ['frontier-ai', 'ai-safety', 'ai-risk', 'ai-geopolitics', 'ai-socioeconomic', 'ai-research'] as const;
 export const OBSERVATORY_VOCAB: VocabMap = {
@@ -81,6 +82,7 @@ function normalise(r: Record<string, any>): Record<string, any> {
 }
 
 export const OBSERVATORY_DEVELOPMENTS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'observatory-developments', recordType: 'obd_developments', prefix: 'OD', label: 'Development', plural: 'Field Developments', apiPath: '/v1/observatory-developments',
   slug: 'observatory-developments', area: 'observatories',
   fields: FIELDS, sourceTypes: SOURCE_TYPES, officialSourceTypes: OFFICIAL_SOURCE_TYPES, statusField: 'evidence_status', checklist, normalise,
@@ -95,7 +97,7 @@ export const OBSERVATORY_DEVELOPMENTS = defineObservatory({
     rules: [
       { id: 'quoted', text: 'DRAFT — Every development carries the source that reports it and the source\'s own words, unchanged. Our title is neutral and never ranks.' },
       { id: 'evidence', text: 'DRAFT — The evidence status says how the source knows: announced by the actor itself, an official record, reported by a third party, or scheduled by its organiser. An announcement is not independently verified.' },
-      { id: 'rules', text: 'DRAFT — Candidates are found by written rules over registered free sources (no AI); a person checks each one against its source before it is published.' },
+      { id: 'rules', text: `DRAFT — Candidates are found by written rules over registered free sources (no AI in the collection); ${CHECKED_BEFORE_PUBLICATION}.` },
     ],
     limitations: ['DRAFT — Not a complete record of a field: it holds what the registered sources report and the written rules select.'],
   },

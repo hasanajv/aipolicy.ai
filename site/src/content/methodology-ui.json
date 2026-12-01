@@ -1,0 +1,17 @@
+{
+  "_status": "DRAFT — not approved. Labels of the detailed methodology block that the design pass (part 2, 1 Dec 2026) puts on each database's methodology page (components/ds/method/MethodologyBlock.astro). The texts of the block itself are in content/methodology/<key>.json and _shared.json (DRAFT, docs/WORDING-PACK-METHODOLOGY.md). Listed in docs/WORDING-PACK-DESIGN-PASS.md, part 2.",
+  "key": "Detailed methodology",
+  "toc": "The ten sections",
+  "details": "Technical detail",
+  "detailsCount": "{n} parts",
+  "from": "Written from",
+  "sheet": "Method",
+  "sections": "Sections",
+  "plainFirst": "Plain text first, technical detail one tap below",
+  "verify": "How we verify, step by step",
+  "kind": {
+    "database": "Database",
+    "observatory": "Observatory",
+    "tool": "Tool"
+  }
+}

@@ -8,10 +8,13 @@ import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 import apiDocs from '../content/api-docs.json';
 import monthly from '../content/monthly.json';   // the one aipolicy monthly sign-up (owner request 1 Dec 2026)
+import { on, hiddenHref } from '../lib/features.js';   // Everything visible is Live (content/features.json)
 const f = nav.footer;
+// The aipolicy monthly sign-up only once e-mails can be sent (feature monthlySignup); nothing replaces it until then.
+const showSignup = on('monthlySignup');
 // A link with "when" appears only once its condition holds: "apiDocsListed" — the Public API page is listed only once
 // info@aipolicy.ai works (owner decision B11, 24 Nov 2026; content/api-docs.json listing.listed).
-const shown = (l: { when?: string }) => !l.when || (l.when === 'apiDocsListed' && apiDocs.listing?.listed === true);
+const shown = (l: { when?: string; href: string }) => (!l.when || (l.when === 'apiDocsListed' && apiDocs.listing?.listed === true)) && !hiddenHref(l.href);
 const colTitle = 'font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;';
 const hasStatus = Astro.slots.has('status');
 ---
@@ -36,7 +39,7 @@ const hasStatus = Astro.slots.has('status');
       <div>
         {hasStatus ? (
           <slot name="status" />
-        ) : (
+        ) : showSignup && (
           <div data-newsletter id="newsletter">
             <div style={colTitle}>{monthly.title}</div>
             <p style="font-size:13px; color:#4A4F5C; margin:0 0 10px;">{monthly.intro}</p>
@@ -57,7 +60,7 @@ const hasStatus = Astro.slots.has('status');
     <div style="border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:#4A4F5C;">
       <span>{f.copyright}</span>
       <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
-        {f.legal.map((l) => <a href={l.href} style="color:#4A4F5C; text-decoration:none; display:inline-block; padding-block:4px;">{l.label}</a>)}
+        {f.legal.filter(shown).map((l) => <a href={l.href} style="color:#4A4F5C; text-decoration:none; display:inline-block; padding-block:4px;">{l.label}</a>)}
       </div>
     </div>
   </div>

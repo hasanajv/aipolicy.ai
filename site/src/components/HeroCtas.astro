@@ -7,17 +7,20 @@
  */
 import promo from '../content/app-promo.json';
 import { brandSplit } from '../lib/brand.js';
+import { on } from '../lib/features.js';
+// Everything visible is Live (owner, 1 Dec 2026): "Subscribe to aipolicy" only once aipolicy monthly can be sent (content/features.json monthlySignup).
+const showSubscribe = on('monthlySignup');
 // This component is passed into the HomePage island as a slot, where src/middleware.js does not style the brand name,
 // so the two button labels split it here (owner request 1 Dec 2026: "aipolicy" in the buttons with "ai" in red, as in the logo).
 const parts = (t: string) => brandSplit(t);
 ---
 <div class="hp__get">
-   <div class="hp__ctas">
-    <a class="hp__dl hp__dl--nl" href={promo.newsletterPath} data-newsletter-jump aria-label={promo.newsletterAria}>
+   <div class:list={["hp__ctas", { "hp__ctas--one": !showSubscribe }]}>
+    {showSubscribe && <a class="hp__dl hp__dl--nl" href={promo.newsletterPath} data-newsletter-jump aria-label={promo.newsletterAria}>
       <span class="hp__dl-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
       <span>{parts(promo.newsletter).map((p) => (p === true ? <span class="brand"><span class="brand-ai">ai</span>policy</span> : p))}</span>
       <svg class="hp__dl-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+    </a>}
     <a class="hp__dl" href={promo.downloadPath}>
       <span class="hp__dl-icon" aria-hidden="true"><b>a</b><i></i></span>
       <span>{parts(promo.download).map((p) => (p === true ? <span class="brand"><span class="brand-ai">ai</span>policy</span> : p))}</span>
@@ -66,6 +69,7 @@ const parts = (t: string) => brandSplit(t);
   .hp__dl--nl:hover .hp__dl-arrow { transform:translateX(4px); opacity:1; }
   @media (prefers-reduced-motion: reduce) { .hp__dl, .hp__dl-icon, .hp__dl-arrow { transition:none; } .hp__dl:hover { transform:none; } .hp__dl--nl:hover .hp__dl-arrow { transform:none; } }
   @keyframes hpNudge { 40% { transform:translateX(3px); } }
+  .hp__ctas--one { grid-template-columns:minmax(0, 1fr) !important; max-width:300px !important; }
   .hp__benefit { margin:0; font-size:13px; color:#4A4F5C; }
   /* The brand name in the two buttons: "ai" in the logo red (on the ink button the lighter brand red used on dark
      backgrounds, for contrast); on hover the buttons turn red and the name takes the button's text colour. */

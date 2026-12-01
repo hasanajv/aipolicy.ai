@@ -1,0 +1,2121 @@
+{
+  "profile": "tabular-data-resource",
+  "name": "accountability",
+  "title": "AI Accountability & Remedy Database",
+  "codebook_version": "1.0.0",
+  "generated": "2026-12-01",
+  "codebook": "../accountability.md",
+  "description": "Rights to explanation and human review, complaint routes and remedies for automated decisions, each with its legal basis and source. A living database, updated monthly.",
+  "coverage": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
+  "catalogue_status": "in_development",
+  "publicly_listed": true,
+  "rules_wording": "approved",
+  "unit_of_observation": "mechanism",
+  "id_pattern": "^AM-[0-9A-F]{8,12}$",
+  "api": "/v1/accountability",
+  "storage": {
+    "common_table": "obs_records",
+    "own_table": "acc_mechanisms",
+    "join": "id"
+  },
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "aipolicy's own work in this observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Laws, official pages, guidance and reports remain their authors' and keep their own terms; see Sources."
+    }
+  ],
+  "citation_template": "aipolicy ({year}). AI Accountability & Remedy Database, {edition}. A Swiss-based research project. https://aipolicy.ai/accountability/ (accessed {accessed}).",
+  "schema": {
+    "primaryKey": "id",
+    "fields": [
+      {
+        "name": "title",
+        "title": "Title",
+        "type": "string",
+        "description": "The institution or law, and the mechanism, e.g. \"Sample authority — complaint route (sample)\". Never addresses the reader.",
+        "constraints": {
+          "required": true,
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "summary",
+        "title": "Summary",
+        "type": "string",
+        "description": "In our own words: what the mechanism is, who handles it and what the sources state. Never \"you can/should …\", never what a person is entitled to, never that it works or is available in practice unless a source with its date shows it.",
+        "constraints": {
+          "required": true,
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true
+        }
+      },
+      {
+        "name": "country",
+        "title": "Country or jurisdiction",
+        "type": "string",
+        "format": "country-code",
+        "description": "The country (EU for an EU instrument, INT for a treaty). (schema note: ISO 3166-1 alpha-2, EU or INT)",
+        "constraints": {
+          "required": true
+        },
+        "x-aipolicy": {
+          "kind": "country",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "filter": true
+        }
+      },
+      {
+        "name": "other_countries",
+        "title": "Other countries concerned",
+        "type": "array",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "countries",
+          "table": "obs_records",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "jurisdiction",
+        "title": "Region or municipality",
+        "type": "string",
+        "description": "(schema note: free text or ISO 3166-2 where narrower than the country)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "date_key",
+        "title": "Main date",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date of the instrument or mechanism, when a source gives it. Never the day the entry was checked. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "obs_records",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "mechanism_type",
+        "title": "Kind of mechanism",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "right_to_explanation",
+            "human_review",
+            "contest_or_object",
+            "information_notice",
+            "access_to_information",
+            "transparency_obligation",
+            "administrative_complaint",
+            "administrative_appeal",
+            "judicial_remedy",
+            "ombuds_complaint",
+            "equality_body_complaint",
+            "compensation",
+            "public_reporting",
+            "opt_out",
+            "other",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "right_to_explanation",
+              "label": "Right to an explanation",
+              "definition": "A right to obtain an explanation of a decision, or of the role of an automated system in it, as the source states it."
+            },
+            {
+              "code": "human_review",
+              "label": "Human review or intervention",
+              "definition": "A right to have a decision reviewed by a person, or to obtain human intervention, as the source states it."
+            },
+            {
+              "code": "contest_or_object",
+              "label": "Right to contest or object",
+              "definition": "A right to contest a decision, to express a point of view or to object to processing, as the source states it."
+            },
+            {
+              "code": "information_notice",
+              "label": "Right to be informed",
+              "definition": "An obligation to inform a person that a system is used or that a decision concerns them."
+            },
+            {
+              "code": "access_to_information",
+              "label": "Access to information",
+              "definition": "A right of access to information about the processing or the logic involved, or a freedom-of-information route."
+            },
+            {
+              "code": "transparency_obligation",
+              "label": "Transparency obligation",
+              "definition": "An obligation on providers, deployers or public bodies to disclose that, or how, a system is used."
+            },
+            {
+              "code": "administrative_complaint",
+              "label": "Complaint to an authority",
+              "definition": "A complaint route to a supervisory authority such as a data protection authority or a market surveillance authority."
+            },
+            {
+              "code": "administrative_appeal",
+              "label": "Administrative appeal or internal review",
+              "definition": "An appeal or review within the administration that took the decision."
+            },
+            {
+              "code": "judicial_remedy",
+              "label": "Judicial remedy",
+              "definition": "A route to a court or tribunal."
+            },
+            {
+              "code": "ombuds_complaint",
+              "label": "Complaint to an ombuds",
+              "definition": "A complaint route to an ombuds institution about the conduct of public bodies."
+            },
+            {
+              "code": "equality_body_complaint",
+              "label": "Report or complaint to an equality body",
+              "definition": "A route to an equality body or a human-rights institution about discrimination."
+            },
+            {
+              "code": "compensation",
+              "label": "Compensation",
+              "definition": "A right to compensation for damage, as the source states it."
+            },
+            {
+              "code": "public_reporting",
+              "label": "Public reporting",
+              "definition": "A route to report an infringement or a concern publicly or to an oversight body."
+            },
+            {
+              "code": "opt_out",
+              "label": "Opt-out",
+              "definition": "A right to opt out of an automated process or of profiling, as the source states it."
+            },
+            {
+              "code": "other",
+              "label": "Other mechanism",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Kind not stated in the sources",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "type_basis",
+        "title": "Kind: basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "enum": [
+            "stated_by_source",
+            "keyword_rule",
+            "page_title",
+            "person"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.mechanism_type && r.mechanism_type !== 'not_stated'",
+          "values": [
+            {
+              "code": "stated_by_source",
+              "label": "Stated by the source",
+              "definition": null
+            },
+            {
+              "code": "keyword_rule",
+              "label": "Keyword rule (not confirmed by a person)",
+              "definition": "Assigned by a written keyword rule on the source text; a person has not confirmed it."
+            },
+            {
+              "code": "page_title",
+              "label": "Read from the official page title (not confirmed by a person)",
+              "definition": "Assigned from the title of the official page; a person has not confirmed it."
+            },
+            {
+              "code": "person",
+              "label": "Classified by a person",
+              "definition": null
+            }
+          ]
+        }
+      },
+      {
+        "name": "other_types",
+        "title": "Other kinds",
+        "type": "array",
+        "description": "Codes from the list: right_to_explanation, human_review, contest_or_object, information_notice, access_to_information, transparency_obligation, administrative_complaint, administrative_appeal, judicial_remedy, ombuds_complaint, equality_body_complaint, compensation, public_reporting, opt_out.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "acc_mechanisms",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "institution_status",
+        "title": "Institution",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "named",
+            "kind_only",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "named",
+              "label": "Named by a source",
+              "definition": "A source cited on the record names the institution that handles the mechanism."
+            },
+            {
+              "code": "kind_only",
+              "label": "Kind of body only",
+              "definition": "The source designates a kind of body (for example \"the supervisory authority\") without naming one."
+            },
+            {
+              "code": "not_stated",
+              "label": "Institution not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "institution_name",
+        "title": "Institution (as a source names it)",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 300
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.institution_status === 'named'"
+        }
+      },
+      {
+        "name": "institution_entity_id",
+        "title": "Institution (entity)",
+        "type": "string",
+        "description": "Link to the aipolicy entity register (role `institution`, entity types AUTH, INST, DEPT, ORG); the name as the source gives it is in `institution_name`.",
+        "x-aipolicy": {
+          "kind": "entity",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "entity": {
+            "role": "institution",
+            "types": [
+              "AUTH",
+              "INST",
+              "DEPT",
+              "ORG"
+            ],
+            "nameField": "institution_name"
+          }
+        }
+      },
+      {
+        "name": "institution_kind",
+        "title": "Kind of institution",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "data_protection_authority",
+            "ombuds",
+            "equality_body",
+            "human_rights_institution",
+            "ai_or_market_surveillance_authority",
+            "sector_regulator",
+            "court_or_tribunal",
+            "deploying_organisation",
+            "other_public_body",
+            "not_named"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "data_protection_authority",
+              "label": "Data protection authority",
+              "definition": null
+            },
+            {
+              "code": "ombuds",
+              "label": "Ombuds institution",
+              "definition": null
+            },
+            {
+              "code": "equality_body",
+              "label": "Equality body",
+              "definition": null
+            },
+            {
+              "code": "human_rights_institution",
+              "label": "National human-rights institution",
+              "definition": null
+            },
+            {
+              "code": "ai_or_market_surveillance_authority",
+              "label": "AI or market surveillance authority",
+              "definition": null
+            },
+            {
+              "code": "sector_regulator",
+              "label": "Sector regulator",
+              "definition": null
+            },
+            {
+              "code": "court_or_tribunal",
+              "label": "Court or tribunal",
+              "definition": null
+            },
+            {
+              "code": "deploying_organisation",
+              "label": "The organisation that uses the system",
+              "definition": "For example the deployer that has to give an explanation or a human review."
+            },
+            {
+              "code": "other_public_body",
+              "label": "Other public body",
+              "definition": null
+            },
+            {
+              "code": "not_named",
+              "label": "Not named",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "institution_source",
+        "title": "Institution: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.institution_status === 'named'"
+        }
+      },
+      {
+        "name": "legal_basis_status",
+        "title": "Legal basis",
+        "type": "string",
+        "description": "A right in law is the FORMAL side only. It is never evidence that the mechanism is available in practice.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "quoted",
+            "named",
+            "none_stated",
+            "not_checked"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "quoted",
+              "label": "Quoted from the official text",
+              "definition": "The instrument, the provision and its text as published, with the official text as its source."
+            },
+            {
+              "code": "named",
+              "label": "Named by a source, not yet quoted",
+              "definition": "A source names the law or instrument; the provision has not been quoted from the official text."
+            },
+            {
+              "code": "none_stated",
+              "label": "No legal basis stated",
+              "definition": "The source describes the mechanism without naming a legal basis."
+            },
+            {
+              "code": "not_checked",
+              "label": "Not yet checked",
+              "definition": "Nobody has yet checked the legal basis."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "legal_basis_instrument",
+        "title": "Law or instrument (as the source names it)",
+        "type": "string",
+        "description": "(schema note: the law or instrument, as the source names it)",
+        "constraints": {
+          "maxLength": 400
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => ['quoted', 'named'].includes(r.legal_basis_status)"
+        }
+      },
+      {
+        "name": "legal_basis_provision",
+        "title": "Provision (article, section)",
+        "type": "string",
+        "description": "(schema note: article, section, paragraph)",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.legal_basis_status === 'quoted'"
+        }
+      },
+      {
+        "name": "legal_basis_text",
+        "title": "Provision: text as published",
+        "type": "string",
+        "description": "(schema note: the provision quoted from the official text)",
+        "constraints": {
+          "maxLength": 6000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.legal_basis_status === 'quoted'"
+        }
+      },
+      {
+        "name": "legal_basis_source",
+        "title": "Legal basis: source (official text)",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the official text (or the source that names it))",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.legal_basis_status !== 'not_checked'"
+        }
+      },
+      {
+        "name": "formal_status",
+        "title": "Status of the legal basis",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "in_force",
+            "adopted_not_yet_applicable",
+            "proposed",
+            "repealed",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "in_force",
+              "label": "In force (as stated)",
+              "definition": null
+            },
+            {
+              "code": "adopted_not_yet_applicable",
+              "label": "Adopted, not yet applicable (as stated)",
+              "definition": null
+            },
+            {
+              "code": "proposed",
+              "label": "Proposed (as stated)",
+              "definition": null
+            },
+            {
+              "code": "repealed",
+              "label": "Repealed (as stated)",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Status not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "formal_status_source",
+        "title": "Status: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.formal_status && r.formal_status !== 'not_stated'"
+        }
+      },
+      {
+        "name": "practical_status",
+        "title": "Practical availability",
+        "type": "string",
+        "description": "Its own source, never the legal text: an official page that documents the procedure, or evidence of use with its period.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "documented_procedure",
+            "observed_in_use",
+            "reported_unavailable",
+            "not_assessed"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "documented_procedure",
+              "label": "Procedure documented by the institution",
+              "definition": "An official page or guidance describes how the mechanism is used. This shows that a procedure is documented, not that it works well."
+            },
+            {
+              "code": "observed_in_use",
+              "label": "Use documented by a source",
+              "definition": "A source with its period (an annual report, decisions) shows that the mechanism has been used."
+            },
+            {
+              "code": "reported_unavailable",
+              "label": "Reported as not available in practice",
+              "definition": "A source reports that the mechanism is not available or not used in practice."
+            },
+            {
+              "code": "not_assessed",
+              "label": "Practical availability not assessed",
+              "definition": "Nobody has yet checked whether, or how, the mechanism is available in practice. A right in law is not evidence that it is."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "practical_text",
+        "title": "Practical availability: as the source states it",
+        "type": "string",
+        "description": "(schema note: what that source states, quoted) Quoted text: at most 300 characters when the licence of the source in `practical_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 3000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "quoteLimit": {
+            "max": 300,
+            "source": "practical_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "practical_source",
+        "title": "Practical availability: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.practical_status && r.practical_status !== 'not_assessed'"
+        }
+      },
+      {
+        "name": "practical_checked_on",
+        "title": "Practical availability: checked on",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: YYYY-MM-DD: when a person (or the address check) last saw it)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.practical_status && r.practical_status !== 'not_assessed'",
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "guidance_url",
+        "title": "Official guidance or complaint page",
+        "type": "string",
+        "format": "uri",
+        "description": "(schema note: the official page or guidance that documents the procedure)",
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.practical_status === 'documented_procedure'",
+          "visibility": "identity"
+        }
+      },
+      {
+        "name": "guidance_language",
+        "title": "Language of the guidance",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "maxLength": 12
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "sector_scope",
+        "title": "Sectors",
+        "type": "string",
+        "description": null,
+        "constraints": {
+          "required": true,
+          "enum": [
+            "all_sectors",
+            "specific_sectors",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "all_sectors",
+              "label": "All sectors (as stated)",
+              "definition": null
+            },
+            {
+              "code": "specific_sectors",
+              "label": "Specific sectors (as stated)",
+              "definition": null
+            },
+            {
+              "code": "not_stated",
+              "label": "Sectors not stated",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "sectors",
+        "title": "Sectors (codes)",
+        "type": "array",
+        "description": "Codes: health, welfare, employment, education, migration, policing_justice, finance, tax, insurance, housing, public_administration, transport, online_platforms, other.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "acc_mechanisms",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "sector_source",
+        "title": "Sectors: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => !!r.sector_scope && r.sector_scope !== 'not_stated'"
+        }
+      },
+      {
+        "name": "eligibility_status",
+        "title": "Who may use it (eligible persons)",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "eligibility_text",
+        "title": "Who may use it (eligible persons): text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `eligibility_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "eligibility_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "eligibility_source",
+        "title": "Who may use it (eligible persons): source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "procedure_status",
+        "title": "Procedure",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "procedure_text",
+        "title": "Procedure: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `procedure_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "procedure_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "procedure_source",
+        "title": "Procedure: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "time_limits_status",
+        "title": "Time limits",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "time_limits_text",
+        "title": "Time limits: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `time_limits_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "time_limits_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "time_limits_source",
+        "title": "Time limits: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "costs_status",
+        "title": "Costs",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "costs_text",
+        "title": "Costs: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `costs_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "costs_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "costs_source",
+        "title": "Costs: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "human_review_status",
+        "title": "Human review",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "human_review_text",
+        "title": "Human review: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `human_review_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "human_review_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "human_review_source",
+        "title": "Human review: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "appeal_status",
+        "title": "Appeal rights",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "appeal_text",
+        "title": "Appeal rights: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `appeal_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "appeal_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "appeal_source",
+        "title": "Appeal rights: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "remedies_status",
+        "title": "Remedies and possible outcomes",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": false,
+          "facet": false
+        }
+      },
+      {
+        "name": "remedies_text",
+        "title": "Remedies and possible outcomes: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `remedies_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "remedies_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "remedies_source",
+        "title": "Remedies and possible outcomes: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "languages_status",
+        "title": "Languages",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "languages_text",
+        "title": "Languages: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `languages_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "languages_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "languages_source",
+        "title": "Languages: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "accessibility_status",
+        "title": "Accessibility",
+        "type": "string",
+        "description": "Stated by the source (quote it) or not stated in the sources consulted. Never inferred.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Stated by the source",
+              "definition": "The source addresses this; its text is quoted as published, with its source."
+            },
+            {
+              "code": "not_stated",
+              "label": "Not stated by the source",
+              "definition": "The sources consulted do not address this. It is not inferred."
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "accessibility_text",
+        "title": "Accessibility: text as published",
+        "type": "string",
+        "description": "Quoted text: at most 300 characters when the licence of the source in `accessibility_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 4000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\"",
+          "quoteLimit": {
+            "max": 300,
+            "source": "accessibility_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "accessibility_source",
+        "title": "Accessibility: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "r=>r[`${c.key}_status`]===\"stated\""
+        }
+      },
+      {
+        "name": "remedy_types",
+        "title": "Remedy types (codes, only as stated)",
+        "type": "array",
+        "description": "Codes: explanation_given, decision_reviewed, decision_annulled, order_to_comply, fine_or_sanction, compensation_paid, recommendation, finding_published, mediation, other. Only when \"Remedies and possible outcomes\" is stated.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "acc_mechanisms",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "language_codes",
+        "title": "Languages (codes, only as stated)",
+        "type": "array",
+        "description": "ISO 639-1 codes, only when \"Languages\" is stated.",
+        "x-aipolicy": {
+          "kind": "list",
+          "table": "acc_mechanisms",
+          "column_type": "text[]",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "use_status",
+        "title": "Evidence of use",
+        "type": "string",
+        "description": "Only with its source and the period it covers.",
+        "constraints": {
+          "required": true,
+          "enum": [
+            "stated",
+            "not_stated"
+          ]
+        },
+        "x-aipolicy": {
+          "kind": "enum",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "values": [
+            {
+              "code": "stated",
+              "label": "Evidence of use stated",
+              "definition": "A source states how often the mechanism was used, for a stated period."
+            },
+            {
+              "code": "not_stated",
+              "label": "No evidence of use recorded",
+              "definition": null
+            }
+          ],
+          "filter": true,
+          "facet": true
+        }
+      },
+      {
+        "name": "use_text",
+        "title": "Evidence of use: as the source states it",
+        "type": "string",
+        "description": "(schema note: quoted, e.g. \"In 2025 we received … complaints\") Quoted text: at most 300 characters when the licence of the source in `use_source` is not an open reuse licence. Exports carry at most 300 characters of it (a short quotation).",
+        "constraints": {
+          "maxLength": 2000
+        },
+        "x-aipolicy": {
+          "kind": "longtext",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.use_status === 'stated'",
+          "quoteLimit": {
+            "max": 300,
+            "source": "use_source"
+          },
+          "exportQuote": 300
+        }
+      },
+      {
+        "name": "use_count",
+        "title": "Number (as stated)",
+        "type": "number",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "number",
+          "table": "acc_mechanisms",
+          "column_type": "numeric",
+          "public": true,
+          "required_for_publication": false
+        }
+      },
+      {
+        "name": "use_unit",
+        "title": "What is counted (as stated)",
+        "type": "string",
+        "description": "(schema note: what is counted, as the source says (complaints received, decisions, requests))",
+        "constraints": {
+          "maxLength": 200
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.use_count != null"
+        }
+      },
+      {
+        "name": "use_period_from",
+        "title": "Period from",
+        "type": "string",
+        "format": "partial-date",
+        "description": "(schema note: YYYY, YYYY-MM or YYYY-MM-DD)",
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.use_status === 'stated' && !r.use_period_to",
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "use_period_to",
+        "title": "Period until",
+        "type": "string",
+        "format": "partial-date",
+        "description": null,
+        "constraints": {
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": false,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "use_source",
+        "title": "Evidence of use: source",
+        "type": "string",
+        "format": "uri",
+        "description": null,
+        "x-aipolicy": {
+          "kind": "url",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": "conditional",
+          "required_rule": "(r) => r.use_status === 'stated'"
+        }
+      },
+      {
+        "name": "status_as_of",
+        "title": "Last verified",
+        "type": "string",
+        "format": "partial-date",
+        "description": "The date on which a source last confirmed the mechanism.",
+        "constraints": {
+          "required": true,
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "x-aipolicy": {
+          "kind": "date",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": true,
+          "required_for_publication": true,
+          "precision": "derived from the length of the value: YYYY = year, YYYY-MM = month, YYYY-MM-DD = day",
+          "basis_field": null
+        }
+      },
+      {
+        "name": "selection_basis",
+        "title": "Selection rule (internal)",
+        "type": "string",
+        "description": "(schema note: internal: which rule created a candidate)",
+        "constraints": {
+          "maxLength": 1000
+        },
+        "x-aipolicy": {
+          "kind": "text",
+          "table": "acc_mechanisms",
+          "column_type": "text",
+          "public": false,
+          "required_for_publication": false
+        }
+      }
+    ]
+  },
+  "source_types": [
+    {
+      "code": "official_legal_text",
+      "label": "Official text of a law or treaty",
+      "definition": null
+    },
+    {
+      "code": "official_gazette",
+      "label": "Official journal or gazette",
+      "definition": null
+    },
+    {
+      "code": "institution_page",
+      "label": "Official page of the institution (complaint or guidance page)",
+      "definition": null
+    },
+    {
+      "code": "official_guidance",
+      "label": "Official guidance of a public body",
+      "definition": null
+    },
+    {
+      "code": "annual_report",
+      "label": "Annual report or statistics of the institution",
+      "definition": null
+    },
+    {
+      "code": "decision",
+      "label": "Decision of an authority, ombuds or court",
+      "definition": null
+    },
+    {
+      "code": "law_database_record",
+      "label": "Record of the Law & Standards Database",
+      "definition": "Our own record of the law; its summary is AI-assisted research, not the law. The official text is cited separately."
+    },
+    {
+      "code": "research",
+      "label": "Research or civil-society report",
+      "definition": null
+    },
+    {
+      "code": "press",
+      "label": "Press",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other",
+      "definition": null
+    }
+  ],
+  "official_source_types": [
+    "official_legal_text",
+    "official_gazette",
+    "institution_page",
+    "official_guidance",
+    "annual_report",
+    "decision"
+  ],
+  "event_types": [
+    {
+      "code": "adopted",
+      "label": "Adopted",
+      "definition": null
+    },
+    {
+      "code": "entered_into_force",
+      "label": "Entered into force",
+      "definition": null
+    },
+    {
+      "code": "applicable",
+      "label": "Applicable from",
+      "definition": null
+    },
+    {
+      "code": "amended",
+      "label": "Amended",
+      "definition": null
+    },
+    {
+      "code": "procedure_changed",
+      "label": "Procedure changed",
+      "definition": null
+    },
+    {
+      "code": "repealed",
+      "label": "Repealed",
+      "definition": null
+    },
+    {
+      "code": "other",
+      "label": "Other step",
+      "definition": null
+    }
+  ],
+  "status_field": "practical_status",
+  "methodology_rules": [
+    {
+      "id": "law_not_practice",
+      "text": "A mechanism that exists in law is not evidence that it is available or effective in practice. Every record keeps the legal basis (the formal right) and the practical availability (a procedure documented by the institution, or evidence of use) apart, each with its own source. The source of the practical availability is never the legal text itself."
+    },
+    {
+      "id": "as_stated",
+      "text": "Who may use a mechanism, the procedure, time limits, costs, human review, appeal rights, possible outcomes, languages and accessibility are shown only as a source states them, quoted with that source, or marked \"not stated\". They are never inferred."
+    },
+    {
+      "id": "use",
+      "text": "Evidence of use — numbers of complaints, requests or decisions — is shown only with its source and the period it covers."
+    },
+    {
+      "id": "not_advice",
+      "text": "The observatory describes mechanisms; it is not legal advice. It never says what any person is entitled to or should do. For a specific situation, the official body named on the record is the place to ask."
+    },
+    {
+      "id": "legal_basis",
+      "text": "A legal basis is quoted from the official text, with its provision and address, or recorded as named by a source and not yet quoted. A record of the Law & Standards Database is never the legal basis itself."
+    },
+    {
+      "id": "links",
+      "text": "Links to Law & Standards records, Enforcement records and Incident Map cases are proposed by written rules that need two signals (for example the same institution and a document on its official site) and are shown only after a person confirms them."
+    },
+    {
+      "id": "selection",
+      "text": "Candidates come from free public sources only — the official texts of laws, the complaint and guidance pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the Law & Standards Database — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+    }
+  ],
+  "limitations": [
+    "It is not a complete list of accountability mechanisms. It starts with a small number of jurisdictions and institutions.",
+    "A country with more records does not necessarily offer more or better remedies: it may publish more, or publish in the places and languages we read.",
+    "The observatory does not test whether a mechanism works, how long it takes or whether it succeeds. It shows what the sources state, with their dates."
+  ],
+  "inclusion": {
+    "keywords": [
+      "complaint",
+      "complain",
+      "appeal",
+      "redress",
+      "remedy",
+      "explanation",
+      "human review",
+      "ombudsman",
+      "contest",
+      "object"
+    ],
+    "trackers": []
+  },
+  "checklist": [
+    {
+      "id": "not_advice",
+      "kind": "blocking",
+      "text": [
+        "The title and summary describe the mechanism; they do not address the reader or advise",
+        "Our own words address the reader or say what a person is entitled to or should do"
+      ]
+    },
+    {
+      "id": "law_not_practice",
+      "kind": "blocking",
+      "text": [
+        "Our own words do not say that the mechanism works or is available in practice",
+        "Our own words describe practice; a source on practice is recorded",
+        "Our own words say the mechanism works or is available in practice, but its practical availability is not assessed"
+      ]
+    },
+    {
+      "id": "legal_basis_checked",
+      "kind": "blocking",
+      "text": [
+        "The legal basis is recorded (quoted, named by a source, or none stated)",
+        "The legal basis has not been checked: quote the provision from the official text, or record that the source names none"
+      ]
+    },
+    {
+      "id": "legal_basis_source",
+      "kind": "blocking",
+      "text": [
+        "No legal basis recorded yet",
+        "The legal basis has its source on the record",
+        "The legal basis needs its source (the official text), cited on the record"
+      ]
+    },
+    {
+      "id": "practice_source",
+      "kind": "blocking",
+      "text": [
+        "Practical availability not assessed (shown as such; never assumed from the law)",
+        "The law is not evidence of practice: the practical availability needs its own source",
+        "The practical availability has its own source",
+        "The practical availability needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "use_source",
+      "kind": "blocking",
+      "text": [
+        "No evidence of use recorded (none is inferred)",
+        "The evidence of use has its source and period",
+        "The evidence of use needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "institution_source",
+      "kind": "blocking",
+      "text": [
+        "No institution named (never assumed)",
+        "The institution has its source",
+        "The institution needs a source, cited on the record, that names it"
+      ]
+    },
+    {
+      "id": "formal_status_source",
+      "kind": "blocking",
+      "text": [
+        "Status of the legal basis not stated",
+        "The status of the legal basis has its source",
+        "The status of the legal basis needs its source, cited on the record"
+      ]
+    },
+    {
+      "id": "status_source",
+      "kind": "blocking",
+      "text": [
+        "The mechanism has its primary source",
+        "No official text, institution page or report is marked as establishing the mechanism"
+      ]
+    },
+    {
+      "id": "codes",
+      "kind": "blocking",
+      "text": [
+        "Kinds, remedy types and sectors are codes from the lists",
+        "Not a code: …"
+      ]
+    },
+    {
+      "id": "type_rule",
+      "kind": "warning",
+      "text": [
+        "The kind of mechanism was assigned by a written rule"
+      ]
+    },
+    {
+      "id": "legal_basis_named",
+      "kind": "warning",
+      "text": [
+        "The legal basis is named but its provision is not quoted"
+      ]
+    },
+    {
+      "id": "effect_words",
+      "kind": "warning",
+      "text": [
+        "Our own words describe how well the mechanism works"
+      ]
+    },
+    {
+      "id": "law_db_not_law",
+      "kind": "warning",
+      "text": [
+        "A Law & Standards Database record is marked as establishing the mechanism"
+      ]
+    },
+    {
+      "id": "contents_open",
+      "kind": "warning",
+      "text": [
+        "Not yet answered (stated or not stated): …"
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "note",
+      "text": [
+        "Shown publicly with the note: \"…\""
+      ]
+    }
+  ],
+  "database_rules": [
+    {
+      "name": "acc_codes_only_when_stated",
+      "check": "CHECK ((((cardinality(remedy_types) = 0) OR (NOT (remedies_status IS DISTINCT FROM 'stated'::text))) AND ((cardinality(language_codes) = 0) OR (NOT (languages_status IS DISTINCT FROM 'stated'::text)))))"
+    },
+    {
+      "name": "acc_formal_status_has_its_source",
+      "check": "CHECK (((formal_status = 'not_stated'::text) OR (formal_status_source IS NOT NULL)))"
+    },
+    {
+      "name": "acc_guidance_with_address",
+      "check": "CHECK (((practical_status <> 'documented_procedure'::text) OR (guidance_url IS NOT NULL)))"
+    },
+    {
+      "name": "acc_institution_has_its_source",
+      "check": "CHECK ((((institution_status = 'named'::text) AND (institution_name IS NOT NULL) AND (institution_source IS NOT NULL)) OR ((institution_status = 'kind_only'::text) AND (institution_name IS NULL) AND (institution_kind IS NOT NULL) AND (institution_kind <> 'not_named'::text)) OR ((institution_status = 'not_stated'::text) AND (institution_name IS NULL) AND (institution_entity_id IS NULL))))"
+    },
+    {
+      "name": "acc_legal_basis_has_its_source",
+      "check": "CHECK ((((legal_basis_status = 'quoted'::text) AND (legal_basis_instrument IS NOT NULL) AND (legal_basis_provision IS NOT NULL) AND (legal_basis_text IS NOT NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'named'::text) AND (legal_basis_instrument IS NOT NULL) AND (legal_basis_text IS NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'none_stated'::text) AND (legal_basis_instrument IS NULL) AND (legal_basis_provision IS NULL) AND (legal_basis_text IS NULL) AND (legal_basis_source IS NOT NULL)) OR ((legal_basis_status = 'not_checked'::text) AND (legal_basis_text IS NULL))))"
+    },
+    {
+      "name": "acc_mechanisms_accessibility_status_check",
+      "check": "CHECK ((accessibility_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_appeal_status_check",
+      "check": "CHECK ((appeal_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_costs_status_check",
+      "check": "CHECK ((costs_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_eligibility_status_check",
+      "check": "CHECK ((eligibility_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_formal_status_check",
+      "check": "CHECK ((formal_status = ANY (ARRAY['in_force'::text, 'adopted_not_yet_applicable'::text, 'proposed'::text, 'repealed'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_human_review_status_check",
+      "check": "CHECK ((human_review_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_institution_kind_check",
+      "check": "CHECK ((institution_kind = ANY (ARRAY['data_protection_authority'::text, 'ombuds'::text, 'equality_body'::text, 'human_rights_institution'::text, 'ai_or_market_surveillance_authority'::text, 'sector_regulator'::text, 'court_or_tribunal'::text, 'deploying_organisation'::text, 'other_public_body'::text, 'not_named'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_institution_status_check",
+      "check": "CHECK ((institution_status = ANY (ARRAY['named'::text, 'kind_only'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_languages_status_check",
+      "check": "CHECK ((languages_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_legal_basis_status_check",
+      "check": "CHECK ((legal_basis_status = ANY (ARRAY['quoted'::text, 'named'::text, 'none_stated'::text, 'not_checked'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_mechanism_type_check",
+      "check": "CHECK ((mechanism_type = ANY (ARRAY['right_to_explanation'::text, 'human_review'::text, 'contest_or_object'::text, 'information_notice'::text, 'access_to_information'::text, 'transparency_obligation'::text, 'administrative_complaint'::text, 'administrative_appeal'::text, 'judicial_remedy'::text, 'ombuds_complaint'::text, 'equality_body_complaint'::text, 'compensation'::text, 'public_reporting'::text, 'opt_out'::text, 'other'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_practical_status_check",
+      "check": "CHECK ((practical_status = ANY (ARRAY['documented_procedure'::text, 'observed_in_use'::text, 'reported_unavailable'::text, 'not_assessed'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_procedure_status_check",
+      "check": "CHECK ((procedure_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_remedies_status_check",
+      "check": "CHECK ((remedies_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_sector_scope_check",
+      "check": "CHECK ((sector_scope = ANY (ARRAY['all_sectors'::text, 'specific_sectors'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_time_limits_status_check",
+      "check": "CHECK ((time_limits_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_type_basis_check",
+      "check": "CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'page_title'::text, 'person'::text])))"
+    },
+    {
+      "name": "acc_mechanisms_use_count_check",
+      "check": "CHECK (((use_count IS NULL) OR (use_count >= (0)::numeric)))"
+    },
+    {
+      "name": "acc_mechanisms_use_status_check",
+      "check": "CHECK ((use_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))"
+    },
+    {
+      "name": "acc_practice_separate_from_law",
+      "check": "CHECK ((((practical_status = 'not_assessed'::text) AND (practical_text IS NULL) AND (practical_source IS NULL)) OR ((practical_status <> 'not_assessed'::text) AND (practical_source IS NOT NULL) AND (practical_checked_on IS NOT NULL) AND (practical_source IS DISTINCT FROM legal_basis_source) AND ((practical_status <> 'observed_in_use'::text) OR (use_status = 'stated'::text)))))"
+    },
+    {
+      "name": "acc_sectors_as_stated",
+      "check": "CHECK ((((sector_scope = 'not_stated'::text) AND (cardinality(sectors) = 0)) OR ((sector_scope = 'all_sectors'::text) AND (cardinality(sectors) = 0) AND (sector_source IS NOT NULL)) OR ((sector_scope = 'specific_sectors'::text) AND (cardinality(sectors) > 0) AND (sector_source IS NOT NULL))))"
+    },
+    {
+      "name": "acc_stated_never_inferred",
+      "check": "CHECK (((((eligibility_status IS DISTINCT FROM 'stated'::text) AND (eligibility_text IS NULL)) OR ((NOT (eligibility_status IS DISTINCT FROM 'stated'::text)) AND (eligibility_text IS NOT NULL) AND (eligibility_source IS NOT NULL))) AND (((procedure_status IS DISTINCT FROM 'stated'::text) AND (procedure_text IS NULL)) OR ((NOT (procedure_status IS DISTINCT FROM 'stated'::text)) AND (procedure_text IS NOT NULL) AND (procedure_source IS NOT NULL))) AND (((time_limits_status IS DISTINCT FROM 'stated'::text) AND (time_limits_text IS NULL)) OR ((NOT (time_limits_status IS DISTINCT FROM 'stated'::text)) AND (time_limits_text IS NOT NULL) AND (time_limits_source IS NOT NULL))) AND (((costs_status IS DISTINCT FROM 'stated'::text) AND (costs_text IS NULL)) OR ((NOT (costs_status IS DISTINCT FROM 'stated'::text)) AND (costs_text IS NOT NULL) AND (costs_source IS NOT NULL))) AND (((human_review_status IS DISTINCT FROM 'stated'::text) AND (human_review_text IS NULL)) OR ((NOT (human_review_status IS DISTINCT FROM 'stated'::text)) AND (human_review_text IS NOT NULL) AND (human_review_source IS NOT NULL))) AND (((appeal_status IS DISTINCT FROM 'stated'::text) AND (appeal_text IS NULL)) OR ((NOT (appeal_status IS DISTINCT FROM 'stated'::text)) AND (appeal_text IS NOT NULL) AND (appeal_source IS NOT NULL))) AND (((remedies_status IS DISTINCT FROM 'stated'::text) AND (remedies_text IS NULL)) OR ((NOT (remedies_status IS DISTINCT FROM 'stated'::text)) AND (remedies_text IS NOT NULL) AND (remedies_source IS NOT NULL))) AND (((languages_status IS DISTINCT FROM 'stated'::text) AND (languages_text IS NULL)) OR ((NOT (languages_status IS DISTINCT FROM 'stated'::text)) AND (languages_text IS NOT NULL) AND (languages_source IS NOT NULL))) AND (((accessibility_status IS DISTINCT FROM 'stated'::text) AND (accessibility_text IS NULL)) OR ((NOT (accessibility_status IS DISTINCT FROM 'stated'::text)) AND (accessibility_text IS NOT NULL) AND (accessibility_source IS NOT NULL)))))"
+    },
+    {
+      "name": "acc_use_with_source_and_period",
+      "check": "CHECK ((((use_status = 'not_stated'::text) AND (use_text IS NULL) AND (use_count IS NULL) AND (use_unit IS NULL) AND (use_period_from IS NULL) AND (use_period_to IS NULL) AND (use_source IS NULL)) OR ((use_status = 'stated'::text) AND (use_text IS NOT NULL) AND (use_source IS NOT NULL) AND (COALESCE(use_period_from, use_period_to) IS NOT NULL) AND ((use_count IS NULL) OR (use_unit IS NOT NULL)))))"
+    }
+  ],
+  "derived_values_code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  // (the status date is the day the entry was last checked, not the date of the instrument: it is never the record's main date; accuracy audit 26 Nov 2026)\n  for (const [k, v] of [['institution_status', 'not_stated'], ['legal_basis_status', 'not_checked'], ['formal_status', 'not_stated'], ['practical_status', 'not_assessed'], ['sector_scope', 'not_stated'], ['use_status', 'not_stated']] as const)\n    if (!r[k]) out[k] = v;\n  return out;\n}",
+  "upkeep": {
+    "target": {
+      "kind": "database",
+      "collector": {
+        "kind": "step",
+        "step": "accountability-collect"
+      },
+      "run": true,
+      "gated": true,
+      "defaultFrequency": "monthly",
+      "slaDays": 10,
+      "minPrecision": 0.95,
+      "firstReleaseOpen": false
+    },
+    "catalogue_update_frequency": "monthly",
+    "stale_after_days": 365,
+    "trackers": []
+  }
+}

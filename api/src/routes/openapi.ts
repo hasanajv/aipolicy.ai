@@ -3,7 +3,8 @@
 // It cannot drift from the code:
 //   * test/openapi.test.ts reads the composed application's route table and fails when a /v1 or /v2 route is neither
 //     described here nor listed in NOT_DESCRIBED (with its reason), when a described operation has no route, when a bulk
-//     download (account/downloads.ts DOWNLOADS) is described without the reader-account requirement, or the reverse;
+//     download (account/downloads.ts DOWNLOADS) is not described as open (anonymous, an optional reader session or
+//     ticket), or the reverse;
 //   * the observatories, their filters (enum vocabularies from each definition.ts), sorts and downloads are GENERATED from
 //     OBSERVATORY_DEFS; the Incident Map and Register filters from the routes' own filter tables; the search parameters
 //     from the route's own zod schema; the data dictionaries from DICTIONARY_DATASETS.
@@ -35,7 +36,7 @@ interface Param { name: string; in?: 'query' | 'header'; description?: string; s
 interface Op {
   method: Method; path: string; tag: string; summary: string; description?: string;
   query?: Param[];
-  /** A file or a non-JSON answer: its media type (the bulk downloads add the reader requirement themselves). */
+  /** A file or a non-JSON answer: its media type (the bulk downloads add their own security entry). */
   produces?: string;
   body?: Schema;
   /** A response schema reference (components.schemas) for 200. */
@@ -103,7 +104,7 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
 export function operations(): Op[] {
   const T = { meta: 'API and datasets', cov: 'Coverage and sources', search: 'Search', intel: 'Intelligence (profiles, comparisons, trends)', im: 'AI Incident Map', law: 'Law & Standards',
     al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
-    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations',
+    weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account', ops: 'Operations',
     ke: 'Knowledge Engine (common records and graph)', obsv: 'Observatories (Pillar 2: six intelligence observatories)',
     an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)', com: 'Plans and API access (Pillar 7; draft wording)',
     lpm: 'AI Law Provision Matrix (laws coded clause by clause; draft wording)' };
@@ -160,6 +161,8 @@ export function operations(): Op[] {
       query: [q('month', 'YYYY-MM.', { type: 'string', pattern: '^\\d{4}-\\d{2}$' })] },
     { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}', tag: T.obsv, summary: 'A tracker\'s published items with facets (each counted without its own filter); profiles trackers answer one profile per entity with its items; never ranked.',
       description: 'The filters are the tracker\'s own (see `filters` in GET /v1/observatories/{key}); an unknown filter or value answers 400.', query: [q('q', 'Text (2–120 characters).'), q('sort', 'A sort key of the tracker (date, name, title …).'), PAGE, PAGE_SIZE(100)] },
+    { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/data', tag: T.obsv, summary: 'Open data of a table tracker (CC BY, no account): its published items as JSON, CSV (header row first) or a Frictionless data package; licence, method and citation in the answer (Link header for CSV).',
+      query: [q('format', 'json (default), csv or datapackage.', { type: 'string', enum: ['json', 'csv', 'datapackage'] })] },
     { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/compare', tag: T.obsv, summary: 'Up to four items side by side, as each source states them (model tracker).', query: [q('ids', 'Item ids, comma-separated (at most 4).')] },
     { method: 'get', path: '/v1/observatories/{key}/indicators', tag: T.obsv, summary: 'The charts\' series (monthly columns, stacked series, small multiples, dot timelines, bars), computed by written rules from published items; each with its rule.' },
     { method: 'get', path: '/v1/observatories/{key}/briefing', tag: T.obsv, summary: 'The monthly briefing\'s status: `not_generated` while AI is switched off (no text).' },
@@ -290,6 +293,9 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/news/meta', tag: T.news, summary: 'Categories, tags, regions and countries with published articles.' },
     { method: 'get', path: '/v1/news/briefing', tag: T.news, summary: 'The Daily Briefing of a day.', query: [q('day', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
     { method: 'get', path: '/v1/news/briefings', tag: T.news, summary: 'Recent Daily Briefings.' },
+    { method: 'get', path: '/v1/features', tag: T.ops, summary: 'Which not-yet-public features have their prerequisites on this server (AI, payments, e-mail, declared operators): booleans only. A feature is shown on the site only once it is also switched on in the site build.' },
+    { method: 'get', path: '/v1/news/digest', tag: T.news, summary: 'The daily top AI-policy stories, selected by written rules without AI (approved days and items only): the latest approved day, or `day`. No approved day: `{ day: null, items: [], none: true }`.', query: [q('day', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
+    { method: 'get', path: '/v1/news/digests', tag: T.news, summary: 'The approved days of the daily top AI-policy stories, newest first.' },
     { method: 'get', path: '/v1/news/sitemap.xml', tag: T.news, summary: 'News sitemap (last 48 hours).', produces: 'application/xml' },
     { method: 'get', path: '/v1/news/feed.xml', tag: T.news, summary: 'RSS feed of published articles.', query: [q('category', 'Category.')], produces: 'application/rss+xml' },
     { method: 'get', path: '/v1/news/images/{sha}/{file}', tag: T.news, summary: 'An approved article image (AVIF, WebP or JPEG).', produces: 'image/*' },
@@ -301,9 +307,9 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/corrections/records/{dataset}/{id}', tag: T.corr, summary: 'The public correction history of one public record (dated entries a person published, withdrawn ones with their note) and the organisation responses published with consent; 404 when the record is not public. For News, {id} is the article slug.' },
     { method: 'get', path: '/v1/corrections/recent', tag: T.corr, summary: 'Published corrections across the datasets, newest first (records still public only).', query: [q('since', 'From (date).', { type: 'string', format: 'date' }), q('until', 'Until (date).', { type: 'string', format: 'date' }), q('dataset', 'Dataset id.'), q('limit', 'Items (1–200).', int(1))] },
     // reader account: what a client needs for the bulk downloads
-    { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; needed for bulk downloads).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
+    { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; bulk downloads do not need one).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
-    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download (for a plain link that cannot send a header).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
+    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download by a signed-in reader (optional: downloads are open; a ticket only counts the download in the reader\'s own history and limit).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
     // aipolicy 2.0 Phase 6: plans and API access (docs/COMMERCE.md; draft wording). The reader's own subscription routes are NOT_DESCRIBED.
     { method: 'get', path: '/v1/commerce/products', tag: T.com, summary: 'Published plans and products with their price (US$), billing interval, what each includes and how it is bought (checkout or contact). Empty until the owner publishes prices.' },
     { method: 'get', path: '/v1/commerce/api/plan', tag: T.com, summary: 'Premium endpoint: what the API key sent may do (scopes, limits, whether its API access plan is active, the premium endpoints). Needs an `X-API-Key` with API access (401 without a key, 402 without an active plan).' },
@@ -326,7 +332,7 @@ export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^(GET|POST) \/v1\/news\/push\//, reason: 'Browser push sign-up of the site and the app.' },
   { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
   { route: /^GET \/v1\/app\/(latest|download)$/, reason: 'The downloadable aipolicy app: the website\'s /get-app/ page reads the current version and offers its file; not data of the API.' },
-  { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (in build): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
+  { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (not shown publicly until AI and subscriptions are on): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
   { route: /^(GET|POST) \/v1\/commerce\/(checkout|me|portal|cancel|resume|licences\/claim|api-keys)(\/|$)/, reason: 'The reader\'s own subscription, licence seat and API keys (signed-in account pages of the site and the app; personal data), documented in docs/COMMERCE.md.' },
   { route: /^POST \/v1\/commerce\/webhooks\/stripe$/, reason: 'Stripe\'s payment webhook (signed by Stripe; not for clients).' },
   { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
@@ -364,7 +370,8 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
       parameters: [...pathParams, ...query],
       ...(op.body ? { requestBody: { required: true, content: { 'application/json': { schema: op.body } } } } : {}),
       responses: { 200: { description: 'OK', ...ok }, ...errorResponses() },
-      security: download || op.notes === 'reader' ? [{ readerSession: [] }, ...(download ? [{ downloadTicket: [] }] : [])] : [{}, { apiKey: [] }],
+      // Bulk downloads are open (owner, 1 Dec 2026): anonymous, or with a reader session or ticket (then counted per reader).
+      security: download ? [{}, { readerSession: [] }, { downloadTicket: [] }] : op.notes === 'reader' ? [{ readerSession: [] }] : [{}, { apiKey: [] }],
       ...(download ? { 'x-bulk-download': true } : {}),
     };
   }
@@ -373,7 +380,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
     openapi: OPENAPI_VERSION,
     info: {
       title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'approved',
-      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads need a free reader account. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
+      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads (CSV, Excel, JSON, R) are open without an account, with rate limits. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
       license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
     },
     jsonSchemaDialect: 'https://spec.openapis.org/oas/3.1/dialect/base',
@@ -388,7 +395,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
       },
       responses: {
         Invalid: { description: 'Invalid request (e.g. an unknown filter value: `{error: "invalid", field}`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
-        Unauthorized: { description: 'A bulk download without a reader session or ticket (`sign_in_required`), or an invalid API key (`invalid_api_key`).', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+        Unauthorized: { description: 'An invalid API key (`invalid_api_key`), or a reader-only request without a reader session.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         NotFound: { description: 'Not found, not published, or the dataset is not listed.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         RateLimited: { description: 'Too many requests (per client, or per API key).', headers: { 'Retry-After': { schema: { type: 'integer' } } }, content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
         ServerError: { description: 'Server error.', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
@@ -400,7 +407,8 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
         Dataset: { type: 'object', required: ['id', 'name', 'status'], properties: {
           id: { type: 'string', description: 'Stable identifier of the dataset.' }, number: { type: ['integer', 'null'] }, name: { type: 'string' }, short_name: { type: ['string', 'null'] }, kind: { type: 'string' },
           status: { type: 'string' }, aggregate_only: { type: 'boolean' }, description: { type: ['string', 'null'] }, coverage: { type: ['string', 'null'] },
-          update: { type: 'object', properties: { frequency: { type: ['string', 'null'] }, policy: { type: ['string', 'null'] }, next_update: { type: ['string', 'null'] } } },
+          update: { type: 'object', properties: { frequency: { type: ['string', 'null'] }, policy: { type: ['string', 'null'] }, next_update: { type: ['string', 'null'] },
+            last_updated: { type: ['string', 'null'], description: 'The newest publication or approved update of the dataset.' }, stale: { type: 'boolean', description: 'The expected update is overdue by more than its grace period.' } } },
           version: { type: ['string', 'null'] }, data_as_of: { type: ['string', 'null'] }, records: { type: ['object', 'null'], additionalProperties: { type: ['integer', 'null'] } }, record_unit: { type: ['string', 'null'] },
           counted_at: { type: 'string' }, licence: { $ref: '#/components/schemas/Licence' }, citation: { $ref: '#/components/schemas/Citation' }, limitations: { type: 'array', items: { type: 'string' } },
           methodology_url: { type: ['string', 'null'] }, page_url: { type: ['string', 'null'] }, api_url: { type: ['string', 'null'] } } },

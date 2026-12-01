@@ -1,0 +1,288 @@
+/* aipolicy design system (design pass, 1 Dec 2026; docs/DESIGN-SYSTEM.md "Design pass"; design/design-pass/).
+   The information-design language of the architecture drawings, for every page: ink on paper, red annotations,
+   peelable layers, follow one record. Brand, palette and type stay those of global.css; this file ADDS tokens and the
+   `ds-` components (components/ds/). Every class is prefixed `ds-`, so the file can be loaded next to any page's CSS.
+
+   Rules the components keep:
+   - Labels are never smaller than 12 px on desktop and 13 px on phones (--ds-label). Drawings follow the same floor in
+     rendered pixels (components/ds/blueprint/layout.js).
+   - Motion changes transform and opacity only. Everything is complete at rest, without JavaScript and with
+     prefers-reduced-motion. `.ds-js` (set by components/ds/enhance.js) gates every "hidden until revealed" state.
+   - The only public status is Live (.ds-live). */
+:root {
+  /* added to the tokens of global.css */
+  --sheet: #FDFBF7;          /* drawing surface, cards */
+  --grid: #E6E0D2;           /* grid paper, chart grid lines */
+  --rule-2: #BDB6A6;         /* stronger rule, control borders */
+  --amber: #8A5A0B;          /* "held in review" */
+  --amber-wash: #FBF3E0;
+  --red-wash: #F6E4DF;
+  --teal-wash: #E3EEEE;
+  /* chart palette (validated on the design-system sheet; identity is carried by legends and labels, never colour alone) */
+  --c1: #00707B; --c2: #B23B2E; --c3: #B47A12; --c4: #3B66B0; --c-other: #8C8577; --c1-light: #5FA8AE;
+  /* motion */
+  --e-out: cubic-bezier(.2,.7,.2,1); --t-fast: 160ms; --t-med: 320ms; --t-slow: 600ms;
+  /* the label floor */
+  --ds-label: 12px;
+  --ds-mono: 'SF Mono','Roboto Mono','JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (max-width: 760px) { :root { --ds-label: 13px; } }
+
+[class^="ds-"], [class*=" ds-"], [class^="ds-"] *, [class*=" ds-"] * { box-sizing: border-box; }
+
+/* ---------- page frame helpers ---------- */
+.ds-wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+.ds-wrap--r { max-width: 1244px; }
+.ds-band { padding: 64px 0; border-top: 1px solid var(--rule); }
+.ds-band--tint { background: var(--paper-2); }
+.ds-sec-head { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-bottom: 28px; }
+.ds-sec-head h2 { font-size: clamp(24px,2.9vw,36px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
+.ds-sec-head p { max-width: 680px; color: var(--body); margin: 0; font-size: 15.5px; line-height: 1.6; }
+.ds-mono { font-family: var(--ds-mono); font-variant-numeric: tabular-nums; }
+.ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) {
+  .ds-wrap { padding: 0 16px; }
+  .ds-band { padding: 40px 0; }
+  .ds-sec-head { margin-bottom: 20px; }
+}
+
+/* ---------- buttons ---------- */
+.ds-btn { display: inline-flex; align-items: center; gap: 8px; font: 700 14.5px Sora, sans-serif; padding: 13px 20px; background: var(--red); color: #fff; text-decoration: none; border: 0; border-radius: 2px; cursor: pointer; min-height: 46px; }
+.ds-btn:hover { background: var(--red-hover); color: #fff; }
+.ds-btn--ink { background: var(--ink); } .ds-btn--ink:hover { background: #2A2F3A; }
+.ds-btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); } .ds-btn--line:hover { background: var(--ink); color: #fff; }
+.ds-btn__arr { transition: transform var(--t-fast); } .ds-btn:hover .ds-btn__arr { transform: translateX(3px); }
+.ds-tb { font: 600 13px Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.ds-tb:hover { border-color: var(--ink); }
+.ds-tb[aria-pressed="true"], .ds-tb[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-width: 760px) { .ds-tb { min-height: 44px; font-size: 13.5px; } }
+
+/* ---------- annotation components ---------- */
+/* key label (eyebrow) */
+.ds-key { font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
+.ds-key--ink { color: var(--muted); }
+/* status chip: the only public status is Live */
+.ds-live { display: inline-flex; align-items: center; gap: 6px; font: 700 var(--ds-label)/1 var(--ds-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--teal); border: 1.2px solid currentColor; border-radius: 999px; padding: 4px 9px 4px 7px; white-space: nowrap; background: transparent; }
+.ds-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ds-live--on-dark { color: #8FC7CC; }
+/* tags */
+.ds-tag { display: inline-flex; align-items: center; font: 600 var(--ds-label)/1 Sora, sans-serif; color: var(--ink); border: 1px solid var(--rule-2); background: #fff; border-radius: 3px; padding: 5px 8px; white-space: nowrap; }
+.ds-tag--ev { border-color: var(--teal); color: var(--teal); background: var(--teal-wash); font-weight: 700; }
+/* numbered marker (the phone and no-script replacement for a leader line) */
+.ds-num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; font: 700 var(--ds-label)/1 var(--ds-mono); flex: none; padding: 0 4px; }
+.ds-num--ink { background: var(--ink); }
+.ds-num--line { background: var(--sheet); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); }
+/* callout: a note that belongs to a point in a drawing */
+.ds-callout { position: relative; border-top: 1.5px solid var(--ink); padding: 10px 0 0; }
+.ds-callout__h { display: flex; gap: 9px; align-items: center; margin-bottom: 6px; }
+.ds-callout__h h3, .ds-callout__h h4 { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.25; }
+.ds-callout p { font-size: 14px; line-height: 1.5; color: var(--body); margin: 0 0 6px; }
+.ds-callout .ds-mono { font-size: var(--ds-label); color: var(--muted); word-break: break-word; }
+.ds-callout ul { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; }
+.ds-callout li { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; color: var(--body); }
+.ds-callout.is-hot { border-top-color: var(--red); }
+.ds-tick { flex: none; width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--teal); position: relative; }
+.ds-tick::after { content: ""; position: absolute; left: 4.5px; top: 4.5px; width: 6px; height: 3.5px; border-left: 1.8px solid #fff; border-bottom: 1.8px solid #fff; transform: rotate(-45deg); }
+/* leader lines: an overlay drawn by enhance.js between [data-lead] (the note) and [data-anchor] (the point) */
+.ds-leaders { position: relative; }
+.ds-leaders__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
+.ds-leaders__svg path { fill: none; stroke: var(--ink); stroke-width: 1; }
+.ds-leaders__svg circle { fill: var(--red); stroke: var(--sheet); stroke-width: 1.5; }
+.ds-leaders__svg .is-hot path { stroke: var(--red); stroke-width: 1.6; }
+[data-anchor].is-hot { outline: 2px solid var(--red); outline-offset: 2px; }
+/* stamp */
+.ds-stamp { display: inline-flex; flex-direction: column; gap: 2px; align-items: center; font: 700 var(--ds-label)/1.25 var(--ds-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 1.6px solid var(--red); outline: 1px solid var(--red); outline-offset: 2px; border-radius: 4px; padding: 8px 12px; transform: rotate(-4deg); background: rgba(253,251,247,.7); text-align: center; }
+.ds-stamp b { font-size: 13.5px; letter-spacing: .14em; }
+.ds-stamp--teal { color: var(--teal); border-color: var(--teal); outline-color: var(--teal); }
+/* dimension line: a measured span with a label */
+.ds-dim { position: relative; height: 20px; margin: 6px 0; }
+.ds-dim::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; border-top: 1px solid var(--red); }
+.ds-dim::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 10px; border-left: 1px solid var(--red); border-right: 1px solid var(--red); }
+.ds-dim span { position: relative; z-index: 1; display: table; margin: 0 auto; background: var(--ds-dim-bg, var(--paper)); padding: 0 10px; font: 700 var(--ds-label)/20px var(--ds-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+/* drawing sheet: a framed surface; grid paper */
+.ds-sheet { position: relative; background: var(--sheet); border: 1.5px solid var(--ink); }
+.ds-sheet--pad { padding: 20px 22px; }
+.ds-gridpaper { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 20px 20px; }
+/* title block */
+.ds-titleblock { display: grid; grid-template-columns: 1fr 1fr; border: 1.4px solid var(--ink); background: var(--paper); font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; max-width: 380px; margin: 0; }
+.ds-titleblock > * { padding: 7px 10px; border-top: 1px solid var(--ink); margin: 0; }
+.ds-titleblock > *:nth-child(even) { border-left: 1px solid var(--ink); }
+.ds-titleblock > .ds-titleblock__head { grid-column: 1 / -1; border-top: 0; border-left: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 800 16px Sora, sans-serif; letter-spacing: -.03em; text-transform: none; }
+.ds-titleblock__head small { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ds-titleblock dt { color: var(--muted); font-weight: 700; display: block; }
+.ds-titleblock dd { margin: 0; display: block; color: var(--ink); }
+/* quote: the exact words of a source */
+.ds-quote { position: relative; margin: 0; padding: 10px 14px 10px 16px; border-left: 3px solid var(--red); background: #fff; font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.ds-quote mark { background: linear-gradient(transparent 55%, #F3C9BF 55%); color: inherit; }
+.ds-quote cite, .ds-quote footer { display: block; font: 500 var(--ds-label)/1.45 var(--ds-mono); font-style: normal; color: var(--muted); margin-top: 6px; }
+/* small mono note */
+.ds-note { font: 500 var(--ds-label)/1.5 var(--ds-mono); color: var(--muted); letter-spacing: .01em; margin: 0; }
+
+/* ---------- peel layers ---------- */
+.ds-peel { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.ds-peel > span { white-space: nowrap; }
+.ds-layers { position: relative; }
+.ds-layer { transition: opacity var(--t-med) var(--e-out), transform var(--t-med) var(--e-out); }
+.ds-js .ds-layer[hidden] { display: none; }
+.ds-layer.is-entering { opacity: 0; transform: translateY(10px); }
+/* without JavaScript every layer is shown, one under the other (the list form) */
+html:not(.ds-js) .ds-layer[hidden] { display: block; }
+html:not(.ds-js) .ds-peel { display: none; }
+.ds-read { display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 8px 28px; }
+.ds-read__head h3, .ds-read__head h4 { font-size: 22px; margin: 0; letter-spacing: -.02em; line-height: 1.15; }
+.ds-read__body p { font-size: 15px; line-height: 1.5; color: var(--body); margin: 0 0 8px; max-width: 760px; }
+.ds-read__body ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+.ds-read__body li { display: flex; gap: 7px; align-items: center; }
+html:not(.ds-js) .ds-layers .ds-layer + .ds-layer { margin-top: 18px; }
+@media (max-width: 760px) { .ds-read { grid-template-columns: 1fr; } }
+.ds-pill { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; border-radius: 999px; padding: 3px 8px; border: 1.2px solid currentColor; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; text-transform: uppercase; color: var(--teal); }
+.ds-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ds-pill--off { color: var(--muted); border-style: dashed; }
+
+/* ---------- follow-one-record stepper ---------- */
+.ds-follow { border-left: 2px solid var(--red); padding: 2px 0 4px 20px; }
+.ds-follow__row { display: flex; align-items: baseline; gap: 14px; }
+.ds-follow__n { font: 700 13px var(--ds-mono); color: var(--muted); white-space: nowrap; }
+.ds-follow__steps { list-style: none; margin: 0; padding: 0; }
+.ds-follow__title { font-size: 26px; letter-spacing: -.03em; font-weight: 700; margin: 0; line-height: 1.12; }
+.ds-follow__text { font-size: 15px; line-height: 1.5; color: var(--body); margin: 8px 0 14px; max-width: 540px; }
+/* with JavaScript one step is shown at a time; without, the steps read as a numbered list */
+.ds-js .ds-follow__steps > li[hidden] { display: none; }
+.ds-js .ds-follow__steps > li { min-height: 104px; }
+html:not(.ds-js) .ds-follow__steps > li[hidden] { display: block; }
+html:not(.ds-js) .ds-follow__title { font-size: 18px; }
+html:not(.ds-js) .ds-follow__text { margin: 4px 0 12px; }
+html:not(.ds-js) .ds-scrub { display: none; }
+.ds-scrub { display: flex; align-items: center; gap: 12px; max-width: 540px; }
+.ds-scrub input { flex: 1; appearance: none; -webkit-appearance: none; height: 44px; background: transparent !important; margin: 0; cursor: pointer; border: 0; min-width: 0; }
+.ds-scrub input:focus { box-shadow: none; }
+/* global.css removes the outline of form fields (they get a border instead); a range input has no border to show focus */
+.ds-scrub input[type="range"]:focus-visible { outline: 2px solid var(--red) !important; outline-offset: 2px; border-radius: 3px; }
+.ds-scrub input::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.ds-scrub input::-moz-range-track { height: 2px; background: var(--ink); }
+.ds-scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid var(--paper); box-shadow: 0 0 0 1.5px var(--red); margin-top: -10px; }
+.ds-scrub input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--red); border: 3px solid var(--paper); box-shadow: 0 0 0 1.5px var(--red); }
+.ds-scrub button { font: 700 17px Sora, sans-serif; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule-2); background: #fff; cursor: pointer; color: var(--ink); flex: none; }
+.ds-scrub button:hover { border-color: var(--ink); }
+@media (max-width: 760px) {
+  .ds-follow { padding-left: 14px; }
+  .ds-follow__title { font-size: 22px; }
+  .ds-js .ds-follow__steps > li { min-height: 132px; }
+}
+
+/* ---------- list alternative (a native <details>: works without JavaScript) ---------- */
+.ds-alt { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.ds-alt > summary { display: inline-flex; align-items: center; list-style: none; font: 600 13px Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.ds-alt > summary::-webkit-details-marker { display: none; }
+.ds-alt > summary:hover { border-color: var(--ink); }
+.ds-alt > summary:focus-visible, .ds-pop__x:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.ds-alt[open] > summary { background: var(--ink); color: #fff; border-color: var(--ink); margin-bottom: 16px; }
+.ds-alt h3 { font-size: 17px; margin: 0 0 10px; }
+.ds-alt ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 32px; }
+.ds-alt ol > li { font-size: 14px; line-height: 1.5; color: var(--body); }
+.ds-alt ol > li > b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 3px; }
+.ds-alt__n { font: 700 var(--ds-label) var(--ds-mono); color: var(--red); margin-right: 6px; }
+.ds-alt ul { margin: 4px 0 0; padding-left: 16px; }
+.ds-alt ul li { margin: 2px 0; }
+@media (max-width: 1100px) { .ds-alt ol { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .ds-alt ol { grid-template-columns: 1fr; } .ds-alt > summary { min-height: 44px; } }
+
+/* ---------- drawings (server-rendered SVG) ---------- */
+.ds-fig { position: relative; margin: 0; }
+.ds-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ds-fig svg text { font-family: Sora, system-ui, sans-serif; }
+.ds-fig svg .m { font-family: var(--ds-mono); }
+.ds-bp__v { display: none; }
+/* which drawing a width gets: the wide section from 1280 px, the compact one from 761 px, the phone one below */
+@media (min-width: 1280px) { .ds-bp__v--big { display: block; } .ds-bp--compact .ds-bp__v--small { display: block; } }
+@media (min-width: 761px) and (max-width: 1279.98px) { .ds-bp__v--small { display: block; max-width: 760px; margin: 0 auto; } }
+@media (max-width: 760px) { .ds-bp__v--phone { display: block; max-width: 520px; margin: 0 auto; } }
+/* narrower than the phone drawing itself (358 units): it keeps its size and scrolls sideways inside its own frame,
+   so its labels never drop under 13 px */
+@media (max-width: 357.98px) { .ds-bp__v--phone { overflow-x: auto; -webkit-overflow-scrolling: touch; } .ds-fig .ds-bp__v--phone svg { width: 358px; max-width: none; } }
+.ds-bp .lvi { transition: opacity .3s; }
+.ds-bp svg[data-sel] .lvi { opacity: .16; }
+.ds-bp svg[data-sel="1"] .lv[data-k="1"] .lvi, .ds-bp svg[data-sel="2"] .lv[data-k="2"] .lvi, .ds-bp svg[data-sel="3"] .lv[data-k="3"] .lvi,
+.ds-bp svg[data-sel="4"] .lv[data-k="4"] .lvi, .ds-bp svg[data-sel="5"] .lv[data-k="5"] .lvi { opacity: 1; }
+.ds-bp.is-live .lv, .ds-bp.is-live .tk, .ds-bp.is-live .ad, .ds-bp.is-live .fol { will-change: transform, opacity; }
+.ds-bp .mg { cursor: pointer; }
+
+/* ---------- figure frame (chart with headline; Chart / Table / Method as layers) ---------- */
+.ds-figure { background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--ink); padding: 20px 22px 16px; position: relative; margin: 0; }
+.ds-figure__no { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .12em; color: var(--red); text-transform: uppercase; margin: 0 0 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ds-figure__title { font-size: 19px; font-weight: 700; margin: 0 0 10px; max-width: 640px; line-height: 1.25; letter-spacing: -.015em; }
+.ds-figure__sub { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; max-width: 640px; line-height: 1.5; }
+.ds-headline { display: flex; align-items: baseline; gap: 10px; border-left: 2px solid var(--red); padding-left: 12px; margin: 0 0 14px; }
+.ds-headline b { white-space: nowrap; font-size: 38px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.ds-headline span { font-size: 14px; color: var(--body); line-height: 1.4; }
+.ds-legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 13px; color: var(--body); margin: 0 0 8px; padding: 0; list-style: none; }
+.ds-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.ds-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ds-chart text { font-family: Sora, system-ui, sans-serif; fill: var(--body); }
+.ds-chart .ax { fill: var(--muted); }
+.ds-chart .lab { fill: var(--ink); }
+.ds-chart .val { font-family: var(--ds-mono); font-weight: 700; fill: var(--ink); }
+.ds-chart .ann { fill: var(--ink); }
+.ds-chart .ann-k { font-family: var(--ds-mono); font-weight: 700; letter-spacing: .08em; fill: var(--red); }
+.ds-chart [data-tip]:hover, .ds-chart [data-tip]:focus { filter: brightness(.88); outline: none; }
+.ds-tip { position: fixed; z-index: 80; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; padding: 7px 10px; border-radius: 4px; max-width: 260px; opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast), transform var(--t-fast); }
+.ds-tip.is-on { opacity: 1; transform: none; }
+.ds-figure__foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin: 12px 0 0; padding-top: 10px; font-size: 13px; color: var(--muted); align-items: center; }
+.ds-figure__foot a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.ds-figure__foot a:hover { color: var(--red); }
+.ds-ftabs { display: inline-flex; gap: 0; border: 1px solid var(--rule-2); border-radius: 999px; overflow: hidden; background: #fff; }
+.ds-ftabs button { font: 600 13px Sora, sans-serif; border: 0; background: transparent; padding: 8px 13px; cursor: pointer; color: var(--ink); min-height: 40px; }
+.ds-ftabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+html:not(.ds-js) .ds-ftabs { display: none; }
+.ds-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ds-table th, .ds-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ds-table thead th { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+.ds-table td.n, .ds-table th.n { text-align: right; font-family: var(--ds-mono); font-variant-numeric: tabular-nums; }
+.ds-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ds-method { background: repeating-linear-gradient(0deg, transparent 0 27px, var(--grid) 27px 28px), var(--paper); border: 1px dashed var(--rule-2); padding: 14px 16px; }
+.ds-method dl { display: grid; grid-template-columns: 150px 1fr; gap: 0 16px; margin: 0; font-size: 14px; line-height: 28px; }
+.ds-method dt { font: 700 var(--ds-label)/28px var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.ds-method dd { margin: 0; color: var(--ink); }
+@media (max-width: 760px) {
+  .ds-figure { padding: 16px 14px 12px; }
+  .ds-method dl { grid-template-columns: 1fr; } .ds-method dt { margin-top: 6px; }
+  .ds-ftabs button { min-height: 44px; }
+}
+
+/* ---------- glossary: tap-to-define, and the "In plain words" box ---------- */
+.ds-term { color: inherit; text-decoration: underline dotted var(--red); text-decoration-thickness: 1.5px; text-underline-offset: .22em; cursor: help; }
+.ds-term:hover, .ds-term[aria-expanded="true"] { color: var(--red-hover); }
+.ds-pop { position: absolute; z-index: 90; width: min(320px, calc(100vw - 24px)); background: var(--sheet); border: 1.5px solid var(--ink); border-top: 3px solid var(--red); padding: 12px 14px 10px; box-shadow: 0 14px 34px rgba(22,26,34,.18); font-size: 14px; line-height: 1.5; color: var(--body); text-align: left; }
+.ds-pop__t { font-weight: 700; color: var(--ink); font-size: 15px; margin: 0 28px 4px 0; }
+.ds-pop p { margin: 0 0 8px; }
+.ds-pop a { font-weight: 700; font-size: 13px; color: var(--ink); }
+.ds-pop__x { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink); border-radius: 50%; }
+.ds-plain { background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--red); padding: 16px 20px 14px; margin: 0; }
+.ds-plain__h { font: 700 var(--ds-label)/1.3 var(--ds-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+.ds-plain dl { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 28px; margin: 0; }
+.ds-plain dt { font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 3px; }
+.ds-plain dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.ds-plain__foot { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.ds-plain__foot a { color: var(--ink); font-weight: 700; }
+@media (max-width: 900px) { .ds-plain dl { grid-template-columns: 1fr; } }
+/* phones: the first sentence and "More" (only with JavaScript; never in print) */
+.ds-plain__more { display: none; }
+@media screen and (max-width: 760px) {
+  .ds-js .ds-plain:not(.is-open) .ds-plain__rest { display: none; }
+  .ds-js .ds-plain__more { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 0 0; padding: 0 14px; font: 600 13.5px Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; cursor: pointer; }
+  .ds-js .ds-plain.is-open .ds-plain__more { margin-top: 10px; }
+}
+
+/* ---------- reveal on scroll: transform and opacity only; complete without JavaScript and with reduced motion ---------- */
+/* enhance.js marks only what is below the fold as pending, so nothing that is already on screen ever disappears */
+[data-ds-reveal] { transition: opacity var(--t-slow) var(--e-out), transform var(--t-slow) var(--e-out); }
+.ds-js [data-ds-reveal].is-pending { opacity: 0; transform: translateY(14px); }
+@media (prefers-reduced-motion: reduce) {
+  .ds-js [data-ds-reveal].is-pending { opacity: 1; transform: none; }
+  .ds-bp .lvi, .ds-layer { transition: none; }
+}
+@media print {
+  .ds-js [data-ds-reveal].is-pending { opacity: 1 !important; transform: none !important; }
+  .ds-peel, .ds-scrub, .ds-ftabs { display: none !important; }
+  .ds-js .ds-layer[hidden], .ds-js .ds-follow__steps > li[hidden] { display: block !important; }
+}

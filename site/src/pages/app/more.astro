@@ -9,11 +9,14 @@ import nav from '../../content/navigation.json';
 import app from '../../content/app.json';
 import F from '../../content/arms/five-arms.json';
 import apiDocs from '../../content/api-docs.json';
+import { on, hiddenHref } from '../../lib/features.js';
 const M = app.more;
 // A link with "when" appears only under the website's own condition (Header.astro / Footer.astro): Pricing once
 // five-arms.json pricing.listed is true, the Public API once api-docs.json listing.listed is true.
 const shown = (w?: string) => !w || (w === 'pricingListed' && (F as any).pricing?.listed === true) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
-const groups = M.groups.map((g) => ({ ...g, links: g.links.filter((l) => shown(l[3])) }));
+// Everything visible is Live (owner, 1 Dec 2026): links to pages of a feature that is off are left out (content/features.json).
+const groups = M.groups.map((g) => ({ ...g, links: g.links.filter((l) => shown(l[3]) && !hiddenHref(l[1])) })).filter((g) => g.links.length);
+const showAccount = on('accounts');
 // Line icons, 20×20, stroke only (same family as the tab bar).
 const ICONS: Record<string, string> = {
   shield: '<path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/>',
@@ -55,12 +58,12 @@ const icon = (name: string) => ICONS[name] ?? '';
       <input id="more-q" name="q" type="search" placeholder={M.search} autocomplete="off" enterkeyhint="search" />
     </form>
 
-    <h2 class="app-group__title">{M.accountGroup}</h2>
-    <a href={M.accountHref} class="app-account">
+    {showAccount && <h2 class="app-group__title">{M.accountGroup}</h2>}
+    {showAccount && <a href={M.accountHref} class="app-account">
       <span class="app-account__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg></span>
       <span class="app-account__label">{M.account}</span>
       <span aria-hidden="true" class="app-account__go">›</span>
-    </a>
+    </a>}
 
     {/* Install (app build opened in a browser): hidden once the app runs installed (standalone). */}
     <a href="/get-app/" class="app-account app-more__install" data-app-install-link>

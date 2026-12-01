@@ -6,6 +6,7 @@
 // A value is published only by a person, and only once its instrument is a Law & Standards record.
 import type { Db } from '../../../db.js';
 import { LpmError, type Actor } from './store.js';
+import { gateVerdict } from '../../publishing/monthly-gate.js';
 
 export async function thresholdValues(db: Db, o: { state?: string } = {}) {
   await resolveProposals(db);
@@ -34,6 +35,8 @@ export async function decideThresholdValues(db: Db, ids: (string | number)[], de
     if (!v) { refused.push({ id, reason: 'not found' }); continue; }
     if (decision === 'approve') {
       if (!v.record_id) { refused.push({ id, reason: 'the instrument is still a Law & Standards candidate: approve it in the verification queue first' }); continue; }
+      const g = await gateVerdict(db, 'law-thresholds', v.id);   // the run stamp (migration 358)
+      if (g) { refused.push({ id, reason: 'run' in g ? `came in with monthly update #${g.run}: the owner approves that update first` : 'collected outside a monthly update: adopt it into an update first' }); continue; }
       await db.query(`UPDATE lpm_threshold_values SET state = 'published', approved_by_staff = $2, approved_by_name = $3, approved_at = now(), review_note = $4, updated_at = now() WHERE id = $1`, [v.id, actor.staffId, actor.name, reason ?? null]);
     } else {
       await db.query(`UPDATE lpm_threshold_values SET state = $2, review_note = $3, updated_at = now() WHERE id = $1`, [v.id, decision === 'reject' ? 'rejected' : 'unpublished', reason]);

@@ -51,11 +51,13 @@ async function runWindows(db: Db, dataset: string): Promise<{ runs: RunWindow[];
   const items = (await db.query<{ k: string }>(`SELECT run_id::text || ':' || item_id AS k FROM mu_item_approvals WHERE dataset = $1`, [dataset])).rows.map((r) => r.k);
   return { runs: rows.map((r) => ({ id: r.id, from: new Date(r.requested_at).getTime(), to: r.finished_at ? new Date(r.finished_at).getTime() : null, scope: Array.isArray(r.options?.datasets) ? r.options.datasets : null, approved: r.approved })), itemDecisions: new Set(items) };
 }
-/** The run an item waits for (the most recent run whose window holds its creation, not approved for it), else null. */
-function waitingRun(w: { runs: RunWindow[]; itemDecisions: Set<string> }, dataset: string, createdAt: unknown, id: string) {
-  const t = new Date(createdAt as string).getTime();
-  const r = w.runs.find((x) => x.from <= t && (x.to == null || x.to >= t) && (!x.scope || x.scope.includes(dataset)) && !x.approved && !w.itemDecisions.has(`${x.id}:${id}`));
-  return r ? { id: r.id, finished: r.to != null } : null;
+/** The run an item waits for: its run STAMP (migration 358), unless the run or the item is approved; else null. */
+function waitingRun(w: { runs: RunWindow[]; itemDecisions: Set<string> }, _dataset: string, runId: unknown, id: string) {
+  if (runId == null) return null;
+  const r = w.runs.find((x) => x.id === Number(runId));
+  if (r ? r.approved : false) return null;
+  if (w.itemDecisions.has(`${Number(runId)}:${id}`)) return null;
+  return { id: Number(runId), finished: r ? r.to != null : true };
 }
 
 export function databaseApprovalsAdmin(deps: Deps) {
@@ -80,20 +82,20 @@ export function databaseApprovalsAdmin(deps: Deps) {
     let totals: Record<string, number> = {};
     if (d.kind === 'observatory') {
       const o = observatory(d.id)!;
-      const rows = (await db.query<any>(`SELECT id, title, country, state, created_at, updated_at, created_by FROM obs_records WHERE dataset = $1 AND state IN ('candidate','in_review') ORDER BY created_at DESC, id LIMIT ${LIMIT}`, [d.id])).rows;
+      const rows = (await db.query<any>(`SELECT id, title, country, state, created_at, updated_at, created_by, run_id FROM obs_records WHERE dataset = $1 AND state IN ('candidate','in_review') ORDER BY created_at DESC, id LIMIT ${LIMIT}`, [d.id])).rows;
       for (const r of rows) {
         const h = holds.get(r.id);
-        const run = h ? null : waitingRun(w, d.id, r.created_at, r.id);
+        const run = h ? null : waitingRun(w, d.id, r.run_id, r.id);
         push({ kind: h ? 'held' : run ? 'update' : 'review', id: r.id, title: r.title, country: r.country, state: r.state, created_at: iso(r.created_at), source: r.created_by,
           run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null,
           link: `#/observatory/${o.slug}/record/${r.id}`, edit_link: `#/observatory/${o.slug}/record/${r.id}` });
       }
       totals = Object.fromEntries((await db.query<any>(`SELECT state, count(*)::int AS n FROM obs_records WHERE dataset = $1 AND state IN ('candidate','in_review') GROUP BY 1`, [d.id])).rows.map((r) => [r.state, r.n]));
     } else if (d.kind === 'governance') {
-      const rows = (await db.query<any>(`SELECT o.id::text AS id, o.jurisdiction, o.period, o.created_at, o.origin, i.name FROM gov_observations o JOIN gov_indicators i ON i.id = o.indicator_id WHERE o.review_state = 'proposed' ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows;
+      const rows = (await db.query<any>(`SELECT o.id::text AS id, o.jurisdiction, o.period, o.created_at, o.origin, o.run_id, i.name FROM gov_observations o JOIN gov_indicators i ON i.id = o.indicator_id WHERE o.review_state = 'proposed' ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows;
       for (const r of rows) {
         const h = holds.get(r.id);
-        const run = h ? null : waitingRun(w, d.id, r.created_at, r.id);
+        const run = h ? null : waitingRun(w, d.id, r.run_id, r.id);
         push({ kind: h ? 'held' : run ? 'update' : 'review', id: r.id, title: `${r.name} — ${r.jurisdiction}, ${r.period}`, country: r.jurisdiction, state: 'proposed', created_at: iso(r.created_at), source: r.origin,
           run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null, link: `#/governance?observation=${r.id}`, edit_link: `#/governance?observation=${r.id}` });
       }
@@ -106,19 +108,19 @@ export function databaseApprovalsAdmin(deps: Deps) {
       for (const t of (product(lens.slug)?.trackers ?? []).filter((x) => x.view !== 'profiles' && !x.fromView)) {
         if (!windows.has(t.dataset)) windows.set(t.dataset, await runWindows(db, t.dataset));
         const def = observatory(t.dataset)!;
-        for (const r of (await db.query<any>(`SELECT o.id, o.title, o.country, o.state, o.created_at, o.created_by ${baseSql(t, 'review')} ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows) {
+        for (const r of (await db.query<any>(`SELECT o.id, o.title, o.country, o.state, o.created_at, o.created_by, o.run_id ${baseSql(t, 'review')} ORDER BY o.created_at DESC, o.id LIMIT ${LIMIT}`)).rows) {
           if (items.some((i) => i.id === r.id)) continue;
           const h = holds.get(r.id);
-          const run = h ? null : waitingRun(windows.get(t.dataset)!, t.dataset, r.created_at, r.id);
+          const run = h ? null : waitingRun(windows.get(t.dataset)!, t.dataset, r.run_id, r.id);
           push({ kind: h ? 'held' : run ? 'update' : 'review', id: r.id, title: r.title, country: r.country, state: r.state, created_at: iso(r.created_at), source: r.created_by,
             dataset: t.dataset, tracker: t.key, tracker_label: t.label, run_id: run?.id ?? null, run_finished: run?.finished ?? null, hold_id: h?.id ?? null, reason: h ? `${h.check_name}: ${h.reason}` : null,
             link: `#/observatory/${def.slug}/record/${r.id}`, edit_link: `#/observatory/${def.slug}/record/${r.id}` });
         }
       }
     } else if (d.id === 'law-and-standards') {
-      const rows = (await db.query<any>(`SELECT id::text AS id, title, country, action, status, created_at FROM intel_proposals WHERE status IN ('pending','needs_research') ORDER BY created_at DESC, id LIMIT ${LIMIT}`)).rows;
+      const rows = (await db.query<any>(`SELECT id::text AS id, title, country, action, status, created_at, run_id FROM intel_proposals WHERE status IN ('pending','needs_research') ORDER BY created_at DESC, id LIMIT ${LIMIT}`)).rows;
       for (const r of rows) {
-        const run = waitingRun(w, d.id, r.created_at, r.id);
+        const run = waitingRun(w, d.id, r.run_id, r.id);
         push({ kind: run ? 'update' : 'review', id: r.id, title: r.title || '(untitled proposal)', country: r.country, state: r.status, created_at: iso(r.created_at), source: r.action === 'create' ? 'new record proposed' : 'change proposed',
           run_id: run?.id ?? null, run_finished: run?.finished ?? null, link: `#/hub/verify/${r.id}`, edit_link: `#/hub/verify/${r.id}`, approve_in: 'verify' });
       }

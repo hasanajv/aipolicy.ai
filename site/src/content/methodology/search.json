@@ -1,0 +1,240 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "search",
+  "kind": "tool",
+  "name": "Search",
+  "title": "How search works",
+  "lede": "What is searched, what never is, how results are matched and ordered, and how the index is kept current.",
+  "page": "/search/",
+  "existingText": "docs/SEARCH.md",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "Search looks through one index of the platform's public content: database records, institutions, country profiles and more.",
+        "It matches words and the beginnings of words. It is not a question-answering tool and it uses no AI.",
+        "It never searches confidential content. Reports sent to the Bias Registry are never in the index."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "docs/SEARCH.md (technical); site/src/content/search/ui.json (labels). No public method text for search exists yet: this whole block is new."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "A document is in the index only if it is public under its own database's rule. An unpublished, hidden, withdrawn, rejected, merged or deleted record is not in the index.",
+        "Internal notes are never indexed."
+      ],
+      "details": [
+        {
+          "h": "Types and their public filter",
+          "table": {
+            "head": [
+              "Type",
+              "Public filter"
+            ],
+            "rows": [
+              [
+                "Law & Standards record",
+                "published, not deleted, not merged"
+              ],
+              [
+                "Institution",
+                "published, not deleted"
+              ],
+              [
+                "Country profile",
+                "has a public profile"
+              ],
+              [
+                "Incident Map case",
+                "published"
+              ],
+              [
+                "Algorithm Register entry",
+                "not hidden, not withdrawn"
+              ],
+              [
+                "Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability",
+                "published, and the dataset is publicly listed"
+              ],
+              [
+                "Governance Implementation",
+                "the codebook's indicators"
+              ],
+              [
+                "News article, newsletter edition, research output",
+                "published under their own rules"
+              ],
+              [
+                "AI Models",
+                "registered, but not in the index until the dataset is publicly listed"
+              ],
+              [
+                "Research Publications",
+                "published records of the dataset; the dataset is not listed in the Databases index but is admitted to search by name (migration 365). A hit opens the database with the record's id."
+              ],
+              [
+                "Knowledge-graph entity",
+                "not merged or rejected, and the end of at least one public link"
+              ]
+            ]
+          },
+          "source": "docs/SEARCH.md (\"What is indexed\", §9.1)"
+        },
+        {
+          "h": "Never in the index",
+          "text": "Bias Registry reports; internal notes of any dataset; unpublished, held or rejected cases; hidden or withdrawn register entries; unsent editions; non-public research.",
+          "source": "docs/SEARCH.md"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Search collects nothing from outside. Its only sources are the platform's own public records."
+      ],
+      "details": [
+        {
+          "h": "The registry of search sources",
+          "text": "One row per document type: the adapter that yields the type's public rows with its dataset's own public filter, the dataset, the public arm and the record family in the Knowledge Engine. A type that is not registered is never indexed.",
+          "source": "docs/SEARCH.md §9.1; migrations 281–283"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Each result shows its type, its database, the countries it concerns, its date and, for records, its evidence class.",
+        "You can filter by type, database, country, region, evidence class and date."
+      ],
+      "details": [
+        {
+          "h": "What text is indexed",
+          "text": "Titles and names weigh most; then names of entities and other names (aliases, translations, abbreviations); then summaries and body text.",
+          "source": "docs/SEARCH.md (\"What is indexed\")"
+        },
+        {
+          "h": "Evidence class",
+          "text": "The same class as on the record page; \"not classified\" where no rule applies; none for documents outside the common record layer (countries, news, editions, research outputs, indicators, entities).",
+          "source": "docs/SEARCH.md §9.2"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each result links to the record's own page, where its sources and quotations are shown.",
+        "The highlighted passage is cut around the first matching word of the summary or, failing that, of the body."
+      ],
+      "details": [
+        {
+          "h": "Related records",
+          "text": "A result can show up to five public neighbours from the knowledge graph, ordered by kind, relation and key — never by importance.",
+          "source": "docs/SEARCH.md §9.3"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "Search adds no check to the records. It shows what each database has published.",
+        "An automated test checks, with a unique word for each case, that confidential and unpublished content cannot be found."
+      ],
+      "details": [
+        {
+          "h": "Tests",
+          "text": "api/test/search-index.test.ts, api/test/global-search.test.ts.",
+          "source": "docs/SEARCH.md"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Results are ordered by how well the words match, not by type or source.",
+        "First come documents whose name equals your query. Then documents that contain every word whole. Then documents that match word beginnings. Ties are broken by text rank (titles weigh most), then by date or name.",
+        "Near spellings are tried only when nothing else matches, and the page says so.",
+        "The count beside each filter value is the number of results it would give, counted with every other filter applied but not its own."
+      ],
+      "details": [
+        {
+          "h": "Matching",
+          "text": "Text is folded (accents and case removed). Words and word beginnings only: \"Uber\" finds \"Uber Eats\", never \"Gubernamental\"; \"acts\" never finds \"Facts\".",
+          "source": "docs/SEARCH.md (\"Matching and ranking\")"
+        },
+        {
+          "h": "Ranking (verbatim)",
+          "text": "\"Ranking (no weighting by type or source): exact name > every word whole > word beginnings; then (list layout) documents whose name holds every word; then full-text rank (titles weigh most), date, title. Near spellings only when nothing matches (fuzzy: true).\"",
+          "source": "docs/SEARCH.md §9.3"
+        },
+        {
+          "h": "Date filter",
+          "text": "From / to accept a year, a month or a day. A document dated by year or month matches when its period overlaps.",
+          "source": "docs/SEARCH.md §9.3"
+        },
+        {
+          "h": "Facets",
+          "text": "arm, dataset, type, country (the 30 most frequent, with names), region, evidence class, year.",
+          "source": "docs/SEARCH.md §9.3"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The index follows the data. When a record is published, unpublished, hidden, edited or deleted, its entry in the index is refreshed at once.",
+        "A full check runs every day and repairs any difference between the index and the public records."
+      ],
+      "details": [
+        {
+          "h": "Refresh",
+          "text": "Row triggers refresh one document on every change. The job \"search-sync\" runs daily (03:00 UTC, after the entity sync): it refreshes names and aliases, reconciles each type, and changes nothing on a second run.",
+          "source": "docs/SEARCH.md (\"How it is kept up to date\", §9.4)"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "Search finds words. It does not understand meaning, and it does not translate your query.",
+        "A record in a language you did not type is found only through its names and aliases.",
+        "Records of datasets that are not yet publicly listed cannot be found.",
+        "The website's search page shows eight groups of results; other types are available through the API only."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "docs/SEARCH.md §9.1, §9.3. Semantic re-ranking exists only behind an administrator switch that is off."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Search has no data download of its own. Download the data from each database.",
+        "The API is public."
+      ],
+      "details": [
+        {
+          "h": "API",
+          "text": "GET /v1/search (layouts \"groups\" and \"list\"), GET /v1/search/sources.",
+          "source": "docs/SEARCH.md §9.3"
+        }
+      ]
+    }
+  ]
+}

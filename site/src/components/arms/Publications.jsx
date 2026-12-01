@@ -7,6 +7,7 @@
 // Issue "covers" are typographic: the mark, the month, the number and the issue's own headlines. No invented images.
 // Empty and offline states say so (approved archive wording, content/weekly/ui.json); nothing is faked.
 // Wording: content/arms/publications.json and content/news/news-publications.json (DRAFT).
+import { on } from '../../lib/features.js';
 import { useEffect, useState } from 'preact/hooks';
 import NU from '../../content/news/ui.json';
 import W from '../../content/weekly/ui.json';
@@ -91,6 +92,11 @@ const linesOf = (c) => [...(c?.news ?? []).map((n) => n.headline), ...(c?.sectio
 
 /** (a) the latest issue as a large cover with its contents, and (b) the earlier issues as a grid of covers. */
 export function Issues() {
+  // aipolicy monthly is sent by e-mail: its issues appear once the sign-up operates (content/features.json monthlySignup).
+  if (!on('monthlySignup')) return null;
+  return <IssuesLive />;
+}
+function IssuesLive() {
   const s = useGet('/v1/newsletter/editions');
   const items = s.data?.items ?? [];
   const latest = items[0];
@@ -167,7 +173,8 @@ export function LatestStrip() {
 const REPORT_KINDS = ['report', 'publication', 'working_paper', 'methodology', 'finding'];
 /** "From our publications", the narrow rail of the news page: the latest issue as a small cover and the latest report or brief. */
 export function PubRail() {
-  const s = useGet('/v1/newsletter/editions');
+  const monthly = on('monthlySignup');
+  const s = useGet(monthly ? '/v1/newsletter/editions' : null);
   const e = s.data?.items?.[0];
   const [rep, setRep] = useState(apiEnabled ? undefined : null);
   useEffect(() => { if (apiEnabled) research('/outputs?limit=10').then((d) => setRep((d?.items ?? []).find((o) => REPORT_KINDS.includes(o.kind)) ?? null)); }, []);
@@ -175,7 +182,7 @@ export function PubRail() {
   return (
     <aside class="pc-rail" aria-labelledby="pc-rail-h">
       <h2 class="pc-rail__h" id="pc-rail-h"><a href="/publications/">{R.title}</a></h2>
-      <div class="pc-rail__issue">
+      {monthly && <div class="pc-rail__issue">
         {e ? (<>
           <Cover e={e} size="sm" />
           <div class="pc-rail__text">
@@ -190,7 +197,7 @@ export function PubRail() {
             {s.state === 'ok' && <EmptyNext only={['hub']} />}
           </div>
         )}
-      </div>
+      </div>}
       <div class="pc-rail__report">
         <p class="pc-rail__k">{R.report}</p>
         {rep === undefined ? <p class="pc-muted" aria-busy="true">{NU.loading}</p>

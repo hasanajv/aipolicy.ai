@@ -1,0 +1,265 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "news-top5",
+  "kind": "tool",
+  "name": "AI Policy News: the daily top five",
+  "title": "How the daily top five AI stories are chosen",
+  "lede": "The written rule that picks up to five stories a day, without AI, and who approves the list.",
+  "page": "/news/",
+  "existingText": "docs/NEWS-DIGEST.md; docs/WORDING-PACK-NEWS-PUBLICATIONS.md",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "Each day, AI Policy News lists up to five AI stories, chosen by a written rule. Five is a ceiling: on a day when fewer stories qualify, fewer are shown.",
+        "Each story shows the publisher's own headline, the publisher's own short description where its feed gives one, the source, the date, the link to the original, and the other sources that reported it.",
+        "aipolicy writes none of these texts, and no AI writes or chooses them.",
+        "It is not a ranking of importance in any deeper sense. The points only decide which stories of the day are listed, and in what order."
+      ],
+      "details": [
+        {
+          "h": "Existing text this block builds on",
+          "text": "docs/NEWS-DIGEST.md (the rule, in full); public wording: docs/WORDING-PACK-NEWS-PUBLICATIONS.md (DRAFT). This block restates the rule in the ten-part order."
+        },
+        {
+          "h": "What is not operating",
+          "text": "AI-written news articles, the daily briefing and AI summaries are switched off and hidden (site/src/content/features.json, feature \"aiWriting\"). This method covers only the daily selection of stories with the publishers' own words.",
+          "source": "site/src/content/features.json"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "A candidate is a story that is still open in the newsroom, passed the existing rule filters and the pre-score, and has at least one report in the last 36 hours.",
+        "aipolicy's own database entries are never candidates.",
+        "Stories about AI policy or governance fill the five places first. A general AI story is used only when fewer than five policy stories qualify, and it is marked as a filler for the editors.",
+        "A story needs at least 12 points to be listed."
+      ],
+      "details": [
+        {
+          "h": "The AI-policy gate (rule version top5-v2, 1 Dec 2026)",
+          "text": "A story is about AI policy or governance when a headline names a rule, a public actor or a governance subject (governance signal, policy topics, or the policy terms: policy, rules, laws, government, minister, regulator, parliament, court, envoy, treaty, export controls, privacy, copyright, lawsuit, election …), when its descriptions name at least two different such terms, or when an official body is among its sources.",
+          "source": "docs/NEWS-DIGEST.md; api/src/news/digest.ts (POLICY_TERMS)"
+        },
+        {
+          "h": "Set aside, with the reason counted",
+          "list": [
+            "below the pre-score",
+            "only the announcing company reported it",
+            "not about AI (no AI term in any headline or description)",
+            "a routine administrative notice (information collections, meeting notices, systems of records) or a protocol release (a minister attends, visits, congratulates)",
+            "older than 36 hours",
+            "fewer than 12 points",
+            "it repeats a story listed in an earlier digest, or published, in review or rejected in the newsroom, in the last 60 days (same address, or headlines overlapping ≥ 0.6)",
+            "the same event as a story already picked"
+          ],
+          "source": "docs/NEWS-DIGEST.md"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "A crawler reads the registered news sources through the day and groups reports of the same event. It follows each site's robots.txt.",
+        "The selection is made once a day, in the daily window."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "Frequency (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Target",
+                "news (AI Policy News), kind: publication"
+              ],
+              [
+                "Default frequency",
+                "daily"
+              ],
+              [
+                "Grace before \"stale\"",
+                "3 days"
+              ],
+              [
+                "Public label",
+                "a reviewed exception: \"Mode A: the daily news window is set on the News pages.\""
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "A measured run (1 Dec 2026, on a scratch copy of the database)",
+          "text": "157 active news sources read: 117 answered, 36 errors, 3 refused by robots.txt, 1 too large; about 1,630 items read, of which 320 were published in the last ten days.",
+          "source": "docs/NEWS-DIGEST.md (\"Real runs\")"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "A story has sources, each with a tier from the source register. A story can carry a governance signal, policy topics and other subject signals. These come from written word lists, not from AI."
+      ],
+      "details": [
+        {
+          "h": "Where the lists are",
+          "text": "Governance signal and pre-score: api/src/news/stages.ts. Policy topics and AI terms: api/src/news/classify.ts. Policy terms of the gate: api/src/news/digest.ts. There is no separate codebook for the news selection; AI Policy News is a publication, not a dataset.",
+          "source": "docs/codebooks/README.md (\"Not covered\")"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each listed story links to the original report and to the other sources that reported the same event (\"Also reported by N sources\").",
+        "The description shown is the publisher's own, and only when its feed gives one."
+      ],
+      "details": [
+        {
+          "h": "Same event, without AI",
+          "list": [
+            "Stories are merged, in connected groups, when they share an address; or",
+            "within 48 hours they share a name (an organisation, person or product; very common words and places such as AI, US, EU, China are not names) and two key terms (words of five letters or more, stop words removed, crudely stemmed), one of them in both headlines; or",
+            "their headlines overlap ≥ 0.6 (the crawler's own rule); or",
+            "their headlines' key terms have a Jaccard index ≥ 0.35 with at least three shared."
+          ],
+          "source": "docs/NEWS-DIGEST.md"
+        },
+        {
+          "h": "Measured merge quality (1 Dec 2026)",
+          "text": "Of 23,165 pairs of recent items, version top5-v2 merged 10 pairs; all were checked by hand and 3 were false merges (standing pages, not news). It misses some stories that describe the same event in different words.",
+          "source": "docs/NEWS-DIGEST.md (\"Merge measurement\")"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "Nothing is public until an editor approves the day. The editor can approve the five together or reject single items with a reason.",
+        "Automatic publication exists in the code but is switched off. Only a Super Administrator can switch it on.",
+        "The public API never serves a day that was not approved."
+      ],
+      "details": [
+        {
+          "h": "Approval",
+          "text": "Admin: AI Policy News → Daily runs (\"Approve today's five\"). Auto-publish: off.",
+          "source": "docs/NEWS-DIGEST.md; api/src/news/digest.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Each story gets points from the table below. Policy stories come first. Within each group the order is: points, then number of independent sources, then the newest report, then the story id.",
+        "At most five are listed.",
+        "\"Also reported by N sources\" counts the other sources in the merged story."
+      ],
+      "details": [
+        {
+          "h": "Points (rule version top5-v2)",
+          "table": {
+            "head": [
+              "Rule",
+              "Points"
+            ],
+            "rows": [
+              [
+                "Independent sources (not the announcing company)",
+                "4 each, at most 5 counted"
+              ],
+              [
+                "Best source tier (source register)",
+                "tier 1: 6 · tier 2: 4 · other: 2; +3 when a government, regulator, parliament, court, multilateral or standards body is among the sources"
+              ],
+              [
+                "Governance signal (law, regulator, court, treaty …)",
+                "+6"
+              ],
+              [
+                "Policy topics (legislation, enforcement, guidance, standards, rights)",
+                "+2 each, at most +6"
+              ],
+              [
+                "Other subject signals (research, society, investment)",
+                "+1 each, at most +3"
+              ],
+              [
+                "An AI term in a headline itself",
+                "+4"
+              ],
+              [
+                "Newest report",
+                "under 12 h: +4 · under 24 h: +2 · under 36 h: 0"
+              ]
+            ]
+          },
+          "source": "docs/NEWS-DIGEST.md; api/src/news/digest.ts"
+        },
+        {
+          "h": "Rule versions",
+          "text": "A change to any number or list of the rule is a new rule version (DIGEST_RULE_VERSION), recorded on each day's digest. top5-v1 is kept in the history of the days built with it.",
+          "source": "docs/NEWS-DIGEST.md"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "A selection is made every day. It becomes public when an editor approves it.",
+        "The target counts as stale when the expected daily run is overdue by more than 3 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "The rule reads headlines and feed descriptions, not full articles.",
+        "The word lists cover a fixed set of languages.",
+        "Two stories about the same event in different words can be listed apart.",
+        "A filler story about general AI can appear on a day with fewer than five policy stories.",
+        "The points are a way to choose and order a short list. They are not a measure of importance."
+      ],
+      "details": [
+        {
+          "h": "Source",
+          "text": "docs/NEWS-DIGEST.md (\"Merge measurement\", \"Real runs\")."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Each day's list records the version of the rule it was built with. The current version is top5-v2 (1 Dec 2026).",
+        "Headlines and descriptions belong to their publishers. They are shown with a link and are not relicensed.",
+        "There is no data download for the news selection."
+      ],
+      "details": [
+        {
+          "h": "API",
+          "text": "GET /v1/news/digest[?day=], GET /v1/news/digests.",
+          "source": "docs/NEWS-DIGEST.md"
+        }
+      ]
+    }
+  ]
+}

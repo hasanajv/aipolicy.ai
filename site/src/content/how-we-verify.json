@@ -1,0 +1,221 @@
+{
+  "_status": "DRAFT — not approved. Wording of the page /how-we-verify/ (design pass part 2, 1 Dec 2026; the Assay, concept A). Listed for approval in docs/WORDING-PACK-DESIGN-PASS.md, part 2. Truthful verification wording (DECISIONS.md, 1 Dec 2026): the first release is checked by program and by an independent AI check; monthly updates are approved by a person; the databases' first collections were published by the owner's bulk decision of 24 Nov 2026. The record that is followed is read from the API when the site is built; nothing about it is typed here.",
+  "pageTitle": "How we verify — aipolicy",
+  "description": "Follow one record from its source to the page you read: which checks are made, by what, what happens when one fails, and on what basis a record is published.",
+  "crumb": "How we verify",
+  "title": "How we verify",
+  "lede": "Follow one record from its source to the page you read. This page says which checks are made, by what, and on what basis a record is published. Corrections are public and dated.",
+  "buttons": {
+    "follow": "Follow one record",
+    "who": "Who checks what"
+  },
+  "follow": {
+    "dataset": "enforcement",
+    "id": "EN-F500A251",
+    "api": "/v1/enforcement/records/",
+    "page": "/enforcement/record/?id="
+  },
+  "drawing": {
+    "aria": "Drawing of the route of one record: public sources are read, the record is checked and passes a review gate, it is stored once in the Knowledge Engine, it serves the four arms, and it is yours to use. Corrections from readers go back to checking. Advisory is separate, behind a firewall.",
+    "sources": {
+      "name": "Public sources",
+      "sub": "free and official only",
+      "read": "READ ONCE A MONTH"
+    },
+    "checks": {
+      "name": "The checks",
+      "sub": "quote · date · evidence class",
+      "held": "held in review",
+      "gate": "Review gate"
+    },
+    "record": {
+      "name": "One shared record",
+      "sub": "the Knowledge Engine"
+    },
+    "arms": {
+      "name": "Four arms"
+    },
+    "use": {
+      "name": "What you can use"
+    },
+    "corrections": [
+      "corrections from readers",
+      "made in public, with the date"
+    ],
+    "route": "the route of one record"
+  },
+  "stepper": {
+    "title": "Follow one record",
+    "label": "Follow one record through the checks",
+    "prev": "Previous step",
+    "next": "Next step",
+    "range": "Step in the record's journey",
+    "artifact": "On the real record",
+    "note": "The record followed is real: {id}, {title}, in the {database}. It is read from the published data when this page is built.",
+    "open": "Open the record"
+  },
+  "steps": {
+    "key": "The eight steps",
+    "title": "What is checked, by what, and what happens when it fails",
+    "intro": "The same journey as a list. Select a step to move the drawing above.",
+    "by": "Checked by",
+    "fail": "If it fails",
+    "items": [
+      {
+        "title": "Collected",
+        "text": "Once a month, every listed public source is read. A new document is picked up as a candidate. A collector cannot publish anything.",
+        "by": [
+          "Program"
+        ],
+        "fail": "A source that refuses automated reading, or cannot be reached, is marked as not collected. Nothing is guessed."
+      },
+      {
+        "title": "Quote matched",
+        "text": "Where a record holds a quotation, the quoted words are looked up in the text of the source itself.",
+        "by": [
+          "Program",
+          "Independent AI check (first release)"
+        ],
+        "fail": "In the first release, an item whose quotation is not found is not released. It stays in the review queue for a person."
+      },
+      {
+        "title": "Date checked",
+        "text": "The date in the record is compared with the source. It is kept as precisely as the source gives it: a year, a month or a day.",
+        "by": [
+          "Independent AI check (first release)",
+          "Person (monthly updates)"
+        ],
+        "fail": "A date the source does not give stays empty. It is never filled in."
+      },
+      {
+        "title": "Evidence class",
+        "text": "A written rule gives each record an evidence class from separate answers: how authoritative the source is, whether it supports the record, and whether a person reviewed the record on its own.",
+        "by": [
+          "Written rule"
+        ],
+        "fail": "When no rule applies, the record is shown as not classified. “Verified” is used only when a person reviewed the record individually and the source supports it."
+      },
+      {
+        "title": "Review gate",
+        "text": "Nothing is public unless it was approved and published, and the database stores on what basis. Before approval the server runs a fixed checklist.",
+        "by": [
+          "Server checklist",
+          "Person, or the stored basis"
+        ],
+        "fail": "A blocking item on the checklist stops publication. What fails stays in the review queue and is not shown."
+      },
+      {
+        "title": "One record",
+        "text": "Stored once in the Knowledge Engine. Every change is kept as a dated version.",
+        "by": [
+          "Program"
+        ],
+        "fail": "Nothing is recorded twice. Other pages link to the one record."
+      },
+      {
+        "title": "Four arms",
+        "text": "The same record serves Databases, Observatories, Research & Analysis and News & Publications.",
+        "by": [
+          "Program"
+        ],
+        "fail": "Observatories link to records. They never store them again."
+      },
+      {
+        "title": "Yours to use",
+        "text": "Search it, download it, cite it. No account is needed.",
+        "by": [
+          "You"
+        ],
+        "fail": "Found an error? Ask for a correction. It goes back to checking, and the change is public and dated."
+      }
+    ]
+  },
+  "artifacts": {
+    "source": "Source picked up",
+    "quote": "Quotation recorded on the record",
+    "noQuote": "This record holds no quotation.",
+    "date": "Date and what it is",
+    "class": "Evidence class",
+    "gate": "Approval basis",
+    "published": "published {date}",
+    "stored": "Stored once",
+    "versions": "{n} stored versions",
+    "where": "Where it appears",
+    "search": "search",
+    "use": "What you can do with it",
+    "useText": "Cite it, download it, or ask for a correction."
+  },
+  "who": {
+    "key": "Who checks what",
+    "title": "The first release and every update after it",
+    "intro": "We say exactly how each check is done, so you know what “checked” means here.",
+    "gate": "REVIEW GATE",
+    "first": {
+      "key": "First release",
+      "title": "Checked by program, then by an independent AI check",
+      "text": "For the first release of the AI Law Provision Matrix and of the observatory trackers, the owner delegated approval to the project's lead engineer, which is an AI model. A second, independent AI model checked each item against its official source.",
+      "ticks": [
+        "Source fetched from its official publisher",
+        "Quotation found word for word",
+        "Date and facts confirmed"
+      ],
+      "foot": "An item is released only when every field that was checked was confirmed and the quotation was found. Everything else stays in the review queue for a person. These approvals are recorded under a separate, clearly named account, “aipolicy first release — AI-checked”, and can be reversed. No person read these items one by one."
+    },
+    "monthly": {
+      "key": "Every monthly update",
+      "title": "Approved by a person",
+      "text": "From the first monthly update on, every new or changed item goes to the review queue and is approved by a person in the admin. There is no automatic approval.",
+      "ticks": [
+        "Sources are read again on the schedule, monthly by default",
+        "The server checklist runs before approval",
+        "Every change is kept as a dated version on the record"
+      ],
+      "foot": "The record page shows the version history and the public changes."
+    },
+    "bulk": {
+      "key": "The databases' first collections",
+      "title": "Published by owner decision of 24 Nov 2026",
+      "text": "The first collections of the databases were published in batches by a recorded decision of the owner, after a source check. These records are labelled “not individually reviewed”. Entries of the Algorithm Register are shown as their official registers declare them and are not checked one by one. Every record page states its own basis under “Approval basis”."
+    }
+  },
+  "evidence": {
+    "key": "Kinds of evidence",
+    "title": "What stands behind a record",
+    "intro": "Each record says what kind of evidence stands behind it. The class describes the evidence, not how important the record is."
+  },
+  "corrections": {
+    "key": "Corrections",
+    "title": "When we are wrong",
+    "intro": "Anyone can ask for a correction on any record. It goes back to checking, like a new document.",
+    "steps": [
+      [
+        "You report it",
+        "on the record, with the source if you have one."
+      ],
+      [
+        "It is checked",
+        "against the source."
+      ],
+      [
+        "The record changes in public,",
+        "with the date and what changed, and the old version is kept."
+      ]
+    ],
+    "link": "Corrections and how to ask for one"
+  },
+  "nots": {
+    "key": "What we do not claim",
+    "items": [
+      "Coverage is “100+ jurisdictions in scope”, not every country.",
+      "The method is built for peer review; it has not been externally peer-reviewed.",
+      "A record shows what a source says. It is not legal advice.",
+      "Not every record has been checked one by one. Each record page says what is recorded for it."
+    ],
+    "more": "Methodology and independence"
+  },
+  "methods": {
+    "key": "Method of each database",
+    "title": "The detailed methodology, database by database",
+    "intro": "Scope, sources, definitions, checks, the exact rule behind every figure, limits and versions."
+  }
+}

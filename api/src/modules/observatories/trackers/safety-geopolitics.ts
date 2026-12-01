@@ -9,6 +9,7 @@
 // Law & Standards Database, linked with counts from "Related in our databases", never re-listed.
 import type { VocabMap } from '../../observatory/types.js';
 import type { ChartSpec, HeadlineSpec, KeyQuestion, ObservatoryProduct, TrackerDef } from './types.js';
+import { inLastMonthsSql, PRECISION_RULE_TEXT } from './dates.js';
 import { RISK_DOMAINS } from '../../datasets/safety-frameworks/frameworks.js';
 import { DEVELOPER_ALIASES } from '../../datasets/safety-commitments/instruments.js';
 
@@ -194,7 +195,7 @@ const LS_UPKEEP = { path: 'collector_and_manual' as const,
 const THRESHOLDS: TrackerDef = {
   observatory: 'ai-geopolitics', key: 'thresholds', label: 'Compute & capability thresholds in law', evidence: true, fromView: true, evidenceSql: VIEW_EVIDENCE,
   description: 'DRAFT — Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the Global AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument\'s record.',
-  dataset: 'law-and-standards', table: 'obsv_ls_thresholds', scopeText: 'Threshold values of the AI Law Provision Matrix (provision "threshold for the most capable models"), attached to Law & Standards records; shown publicly once a person published the value and its record.',
+  dataset: 'law-and-standards', target: 'law-thresholds', table: 'obsv_ls_thresholds', scopeText: 'Threshold values of the AI Law Provision Matrix (provision "threshold for the most capable models"), attached to Law & Standards records; shown publicly once a person published the value and its record.',
   view: 'table', title: `o.title`, date: `coalesce(t.event_date, t.effective_date)`,
   fields: [
     { key: 'threshold', label: 'Threshold (as written)', sql: `t.value_text`, kind: 'text', link: 'source_url' },
@@ -292,7 +293,7 @@ export const INVESTMENTS: TrackerDef = {
     'DRAFT — A point-in-time collection from official pages, kept by hand: see Sources & method for when it was last checked.'],
   feed: { kind: 'strategy_or_investment', label: 'Public AI investment', quote: 't.source_quote' },
   inclusion: ['DRAFT — A public AI investment the government itself announces with an amount; budgets of national strategies are included only with the strategy\'s own announcement and linked to its Law & Standards record.'],
-  upkeep: { ...GEO_UPKEEP_PAGES, path: 'manual_admin', load: { items: '0–3 a month', minutes: 20 }, pointInTime: { asOf: '2026-12-01', staleAfterDays: 90 } },
+  upkeep: { ...GEO_UPKEEP_PAGES, path: 'manual_admin', load: { items: '0–3 a month', minutes: 20 }, pointInTime: { asOf: '2026-12-01', reviewAfterDays: 90 } },
 };
 
 const GEO_CHARTS: ChartSpec[] = [
@@ -317,8 +318,8 @@ const GEO_HEADLINES: HeadlineSpec[] = [
   { id: 'thresholds_live', label: 'In force or applying', tracker: 'thresholds', kind: 'share', tile: false, where: `t.status IN ('in_force','applies_from')`, basis: 'DRAFT — Thresholds whose status a source states as in force or applying from a date (not revoked, rescinded or guidance).' },
   { id: 'measures', label: 'Export-control & chip measures', tracker: 'export_controls', kind: 'count', basis: 'DRAFT — US rules from the Federal Register by written rule, and measures of other jurisdictions from their official pages.' },
   { id: 'jurisdictions', label: 'Jurisdictions with export-control or chip measures, over all dates', tracker: 'export_controls', kind: 'distinct', field: 'jurisdiction', tile: false, basis: 'DRAFT — Distinct jurisdictions among all the measures in the tracker, whatever their date (official sources the platform can read; see Sources & method).' },
-  { id: 'measures_12m', label: 'Measures of the last 12 months', tracker: 'export_controls', kind: 'count', tile: false, where: `t.event_date >= to_char(now() - interval '12 months', 'YYYY-MM-DD')`,
-    basis: 'DRAFT — Export-control and chip measures dated in the last 12 months.' },
+  { id: 'measures_12m', label: 'Measures of the last 12 months', tracker: 'export_controls', kind: 'count', tile: false, where: inLastMonthsSql(`t.event_date`, 12),
+    basis: `DRAFT — Export-control and chip measures dated in the last 12 months up to today. ${PRECISION_RULE_TEXT}` },
 ];
 const GEO_QUESTIONS: KeyQuestion[] = [
   { id: 'thresholds', question: 'DRAFT — Where do legal compute thresholds sit relative to each other, and which still apply?', charts: ['thresholds_status'], headlines: ['thresholds_live'],

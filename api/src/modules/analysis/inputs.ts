@@ -1,8 +1,12 @@
 // aipolicy 2.0, Phase 3, WP3.3 — the INPUTS of the Analysis engine: published records only, read by fixed queries.
 //
-// Every loader joins ke_public_records (the one public filter of the Knowledge Engine, migration 286), so a record that is
-// not published — a draft, a candidate, a hidden Register entry, a dataset that is not public (AI Models, Research
-// Publications until the owner approves them) — never reaches a number. Rows are returned in a fixed order so the content
+// Every database loader joins ke_public_records (the one public filter of the Knowledge Engine, migration 286), so a record
+// that is not published — a draft, a candidate, a hidden Register entry, a dataset that is not public (AI Models until the
+// owner approves it) — never reaches a number. Two record types are public without being listed as databases and are read
+// by their own public rule instead: observatory developments (loadDevelopments) and Research Publications
+// (loadPublications; IA decision of 1 Dec 2026, methodology audit D4). "Published" means the record's state is published
+// with a recorded approval; it does not mean a person reviewed each record one by one (DECISIONS, "Truthful verification
+// wording", 1 Dec 2026). Rows are returned in a fixed order so the content
 // hash of the inputs is stable. The Bias Registry is never read.
 import type { Db } from '../../db.js';
 
@@ -33,12 +37,14 @@ export interface CountryRow { code: string; name: string; kind: string; region: 
 /** A published observatory development (migration 310): the observatories' generic dated event, with its source. */
 export interface DevelopmentRow { id: string; key: string; observatory: string; kind: string; country: string | null; other_countries: string[]; title: string; event_date: string | null;
   actors: string[]; source_url: string | null; source_publisher: string | null; evidence_status: string | null }
+/** A published Research Publications record (public on /research-publications/; not listed in the Databases index). */
+export interface PublicationRow { id: string; key: string; country: string | null; other_countries: string[]; year: number | null; title: string; date: string | null; url: string | null }
 export interface GroupRow { code: string; name: string; kind: string; members: string[] }
 
 export interface Inputs {
   law: LawRow[]; institutions: InstitutionRow[]; enforcement: EnforcementRow[]; incidents: IncidentRow[]; register: RegisterRow[]; tech_edges: TechEdgeRow[];
   obs: ObsRow[]; models: ModelRow[]; gov_observations: GovObservationRow[]; gov_indicators: GovIndicatorRow[]; countries: CountryRow[];
-  developments: DevelopmentRow[]; groups: GroupRow[];
+  developments: DevelopmentRow[]; groups: GroupRow[]; publications: PublicationRow[];
 }
 export type InputName = keyof Inputs;
 
@@ -49,11 +55,14 @@ export const OUTPUT_INPUTS: Record<string, InputName[]> = {
   benchmark: ['law', 'institutions', 'enforcement', 'incidents', 'register', 'obs', 'gov_observations', 'gov_indicators', 'countries'],
   effectiveness: ['law', 'institutions', 'enforcement', 'incidents', 'obs', 'gov_observations', 'countries'],
   policy_tech_gap: ['law', 'incidents', 'register', 'tech_edges', 'models', 'countries'],
-  comparison: ['law', 'institutions', 'enforcement', 'incidents', 'register', 'obs', 'gov_observations', 'gov_indicators', 'countries', 'developments', 'groups'],
+  comparison: ['law', 'institutions', 'enforcement', 'incidents', 'register', 'obs', 'gov_observations', 'gov_indicators', 'countries', 'developments', 'groups', 'publications'],
   timelines: ['law', 'institutions', 'enforcement', 'incidents', 'obs', 'models', 'developments', 'countries'],
-  trends: ['law', 'institutions', 'enforcement', 'incidents', 'register', 'obs', 'developments', 'countries', 'groups'],
+  trends: ['law', 'institutions', 'enforcement', 'incidents', 'register', 'obs', 'developments', 'countries', 'groups', 'publications'],
 };
 
+/** The catalogue statuses under which an unlisted record type is served: neither planned nor retired (the observatories'
+ *  rule, trackers/query.ts SERVED_STATUS_SQL; methodology audit D3). */
+const SERVED_STATUS = `dd.status NOT IN ('planned','retired')`;
 const arr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map(String).sort() : []);
 const int = (v: unknown) => (v == null || v === '' ? null : Number.isFinite(Number(v)) ? Number(v) : null);
 
@@ -111,27 +120,45 @@ export async function loadInputs(db: Db): Promise<Inputs> {
   const countries = await q(`SELECT code, name, kind, region FROM countries WHERE kind IN ('country', 'supranational') ORDER BY code`,
     (r): CountryRow => ({ code: r.code, name: r.name, kind: r.kind, region: str(r.region) }));
   const developments = await loadDevelopments(db);
+  const publications = await loadPublications(db);
   const groups = await q(`SELECT g.code, g.name, g.kind, coalesce(array_agg(m.country ORDER BY m.country) FILTER (WHERE m.country IS NOT NULL), '{}') AS members
     FROM intel_groups g LEFT JOIN intel_group_members m ON m.group_code = g.code GROUP BY g.code, g.name, g.kind ORDER BY g.code`,
   (r): GroupRow => ({ code: r.code, name: r.name, kind: r.kind, members: arr(r.members) }));
-  return { law, institutions, enforcement, incidents, register, tech_edges, obs, models, gov_observations, gov_indicators, countries, developments, groups };
+  return { law, institutions, enforcement, incidents, register, tech_edges, obs, models, gov_observations, gov_indicators, countries, developments, groups, publications };
 }
 
 /**
  * Observatory developments (migration 310; the observatories engineer's record type, read-only here). The PUBLIC rule is
- * the observatories' own (modules/observatories/trackers/query.ts, mode 'public'): obs_records.state = 'published' and
- * the dataset not retired (ds_datasets.status = 'in_development'). The dataset is deliberately not "listed" as a
- * database (ds_datasets.public = false), so it is not in ke_public_records; its records are public on the observatory
- * pages once a person published them. A database without the table (an older schema) gives none.
+ * the observatories' own (modules/observatories/trackers/query.ts, mode 'public', SERVED_STATUS_SQL): obs_records.state =
+ * 'published' and the dataset neither planned nor retired. The dataset is deliberately not "listed" as a database
+ * (ds_datasets.public = false), so it is not in ke_public_records; its records are public on the observatory pages once
+ * published (each with a recorded approval: a person's review, or the first release's AI check — not always a person's
+ * reading). A database without the table (an older schema) gives none.
  */
 export async function loadDevelopments(db: Db): Promise<DevelopmentRow[]> {
   const has = (await db.query<{ t: string | null }>(`SELECT to_regclass('obd_developments')::text AS t`)).rows[0]?.t;
   if (!has) return [];
   return (await db.query<any>(`SELECT o.id, o.title, o.country, o.other_countries, t.observatory, t.kind, t.event_date, t.actors, t.source_url, t.source_publisher, t.evidence_status
-    FROM obs_records o JOIN obd_developments t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND dd.status = 'in_development'
+    FROM obs_records o JOIN obd_developments t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND ${SERVED_STATUS}
     WHERE o.dataset = 'observatory-developments' AND o.state = 'published' ORDER BY o.id`)).rows
     .map((r): DevelopmentRow => ({ id: r.id, key: `obs_records:${r.id}`, observatory: r.observatory, kind: r.kind, country: str(r.country), other_countries: arr(r.other_countries), title: r.title,
       event_date: str(r.event_date), actors: Array.isArray(r.actors) ? r.actors.map(String) : [], source_url: str(r.source_url), source_publisher: str(r.source_publisher), evidence_status: str(r.evidence_status) }));
+}
+
+/**
+ * Research Publications (migration 290; IA decision of 1 Dec 2026, methodology audit D4): the dataset is NOT listed in the
+ * Databases index (ds_datasets.public = false: it is shown through the AI Research observatory's paper tracker and its own
+ * page /research-publications/), so it is not in ke_public_records. Its PUBLISHED records are public there and in search,
+ * and are counted in Compare and Trends — only when at least one record is published (tools.ts). Same public rule as the
+ * database's own list (GET /v1/research-publications/records). A database without the table gives none.
+ */
+export async function loadPublications(db: Db): Promise<PublicationRow[]> {
+  const has = (await db.query<{ t: string | null }>(`SELECT to_regclass('rp_publications')::text AS t`)).rows[0]?.t;
+  if (!has) return [];
+  return (await db.query<any>(`SELECT o.id, o.title, o.country, o.other_countries, o.year, o.date_key, (SELECT s.url FROM obs_sources s WHERE s.record_id = o.id ORDER BY s.position LIMIT 1) AS url
+    FROM obs_records o JOIN rp_publications t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND ${SERVED_STATUS}
+    WHERE o.dataset = 'research-publications' AND o.state = 'published' ORDER BY o.id`)).rows
+    .map((r): PublicationRow => ({ id: r.id, key: `obs_records:${r.id}`, country: str(r.country), other_countries: arr(r.other_countries), year: int(r.year), title: r.title, date: str(r.date_key), url: str(r.url) }));
 }
 
 export const inputCounts = (i: Inputs, names: InputName[]) => Object.fromEntries(names.map((k) => [k, i[k].length]));

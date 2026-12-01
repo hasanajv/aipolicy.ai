@@ -71,6 +71,7 @@ const REGISTER_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const AI_RISK_REGISTER = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'ai-risk-register', recordType: 'arr_statements', prefix: 'RR', label: 'Risk register statement', plural: 'AI Risk Register', apiPath: '/v1/ai-risk-register',
   slug: 'ai-risk-register', area: 'observatories', fields: REGISTER_FIELDS, sourceTypes: QUOTED_SOURCE_TYPES, officialSourceTypes: OFFICIAL, statusField: 'evidence_level',
   checklist: (r) => [
@@ -143,6 +144,7 @@ const INCIDENT_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const AI_SECURITY_INCIDENTS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'ai-security-incidents', recordType: 'asi_incidents', prefix: 'SI', label: 'Security incident report', plural: 'AI Security Incidents & Attacks', apiPath: '/v1/ai-security-incidents',
   slug: 'ai-security-incidents', area: 'observatories', fields: INCIDENT_FIELDS, sourceTypes: QUOTED_SOURCE_TYPES, officialSourceTypes: [...OFFICIAL, 'developer_report'], statusField: 'status',
   checklist: (r) => [
@@ -197,6 +199,7 @@ const ASSESSMENT_FIELDS: FieldDef[] = [
   { name: 'selection_basis', label: 'Selection basis (internal)', kind: 'text', table: 'specific', public: false },
 ];
 export const AI_RISK_ASSESSMENTS = defineObservatory({
+  publicSummary: false,   // a tracker record type: its rows show the coded fields and the source's words, never a summary
   dataset: 'ai-risk-assessments', recordType: 'ara_assessments', prefix: 'RA', label: 'Risk assessment', plural: 'AI Risk Assessments by Governments', apiPath: '/v1/ai-risk-assessments',
   slug: 'ai-risk-assessments', area: 'observatories', fields: ASSESSMENT_FIELDS, sourceTypes: QUOTED_SOURCE_TYPES, officialSourceTypes: OFFICIAL, statusField: 'document_type',
   checklist: (r) => [

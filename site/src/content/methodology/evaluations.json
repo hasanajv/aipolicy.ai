@@ -1,0 +1,882 @@
+{
+  "_status": "DRAFT — not approved. Methodology content block written on 1 Dec 2026 from the code, the codebooks and the Target Registry (owner decision of 1 Dec 2026, \"Detailed methodology everywhere\"). Every text is listed for approval in docs/WORDING-PACK-METHODOLOGY.md; points where code, codebook and existing text disagree are in docs/METHODOLOGY-CODE-GAPS.md. Not wired to any page yet. Figures are never typed here: each one is read live from the API.",
+  "key": "evaluations",
+  "kind": "database",
+  "name": "AI System Evaluation & Audit Database",
+  "title": "How the AI System Evaluation & Audit Database is made, and how every figure is calculated",
+  "lede": "What one record is, which evaluations are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
+  "page": "/evaluations/",
+  "codebook": {
+    "page": "docs/codebooks/evaluations.md",
+    "data": "docs/codebooks/json/evaluations.json",
+    "common": "docs/codebooks/COMMON.md"
+  },
+  "existingText": "site/src/content/evaluations.json › methodology (DRAFT, WP3.4)",
+  "sections": [
+    {
+      "id": "what",
+      "h": "1. What it is, and what it is not",
+      "plain": [
+        "The database records published evaluations and audits of AI systems and models: tests before and after deployment, audits, peer reviews, red-teaming, benchmark studies and conformity tests.",
+        "One record is one evaluation, as its report describes it.",
+        "It is not a certificate. The database never says that a system is safe, secure, fair, lawful or compliant.",
+        "It is not a complete list. Most evaluations are not published, and many are published by developers about their own systems. We do not repeat the tests or verify the results."
+      ],
+      "details": [
+        {
+          "h": "Existing approved or draft text this block builds on",
+          "text": "site/src/content/evaluations.json › methodology (DRAFT, WP3.4). The sections \"What it is\" and \"What it is not\" there stay as they are; this block adds the rules, figures and update cycle."
+        },
+        {
+          "h": "Catalogue description",
+          "text": "Published evaluations and audits of AI systems and models, with the version, configuration and date tested, the evaluator and its independence, each with its source. A living database, updated monthly. A living database: it is updated every month, and new evaluations are added only after they have been checked against their sources. It is not a complete list.",
+          "source": "ds_datasets (GET /v1/datasets/evaluations)"
+        },
+        {
+          "h": "Database or observatory?",
+          "text": "This is a database: part of \"the record of how AI is governed\". A legal or official governance instrument is stored in a database once; an observatory may only link to it.",
+          "source": "docs/architecture/DECISIONS.md, 1 Dec 2026 (the dividing rule)"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "h": "2. Scope and inclusion rule",
+      "plain": [
+        "An item is collected as a candidate when a registered source publishes it and its text matches the written keyword rule below. Inclusion is decided at review.",
+        "A result applies only to the version, configuration and date that were tested. Each record states them as the report does, or says that the report does not state them.",
+        "A pass or fail, a score or a rating is shown only as the report states it. It is never computed or inferred."
+      ],
+      "details": [
+        {
+          "h": "Methodology rules served with the dataset (verbatim from the code)",
+          "table": {
+            "head": [
+              "Rule",
+              "Text"
+            ],
+            "rows": [
+              [
+                "scope",
+                "An evaluation result applies only to the version, configuration and date tested. Every record states the version, the configuration and the test period as the report states them, or says that the report does not state them. A result is never carried over to another version, another configuration or a later date."
+              ],
+              [
+                "not_inferred",
+                "A pass or fail, a score or a rating is shown only as the report states it, verbatim, with the report as its source. It is never computed from the results or inferred from other facts."
+              ],
+              [
+                "evaluator",
+                "Who performed an evaluation, and whether the evaluator is independent, is shown only as a source states it, with that source. It is never assumed from the publisher, the address or the kind of organisation. Where no source says so, the record says \"independence not stated\"."
+              ],
+              [
+                "self_report",
+                "An evaluation carried out and published by the developer of the system is labelled \"self-reported by the developer\". A self-reported evaluation is never shown as independent."
+              ],
+              [
+                "not_certification",
+                "An evaluation describes what was tested and what the report found. The database never says that a system is safe, secure, fair, lawful or compliant; where a report reaches a conclusion, it is quoted with its source."
+              ],
+              [
+                "no_comparison",
+                "Results are quoted as each report states them and are never re-computed. Results measured with different metrics, on different populations, tasks or versions are not compared; any comparison states the metric, the population, the task and the context."
+              ],
+              [
+                "contents",
+                "Methodology, benchmark, sample, population, task, groups, results, findings, limitations, statistical uncertainty and replication are quoted as the report states them, with their source, or marked \"not stated in the report\". They are never inferred."
+              ],
+              [
+                "links",
+                "Links to systems in the Algorithm Register and to impact assessments are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them."
+              ],
+              [
+                "selection",
+                "Candidates come from free public sources only — evaluations published by AI safety and security institutes and public bodies, and algorithm registers that link to evaluation, audit and peer-review reports — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+              ],
+              [
+                "review_basis (DRAFT entry beside the approved rule)",
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/evaluations/definition.ts (methodology.rules)"
+        },
+        {
+          "h": "Keyword rule for collected items (verbatim)",
+          "text": "Words: \"evaluation\"; \"evaluating\"; \"assessment\"; \"audit\"; \"auditing\"; \"testing\"; \"red teaming\"; \"red-teaming\"; \"peer review\"; \"benchmark\". A registered source may override the list for itself.",
+          "source": "api/src/modules/datasets/evaluations/definition.ts (keywords); obs_dataset_sources.keywords"
+        },
+        {
+          "h": "Unit of observation",
+          "text": "One row = one evaluation. The id is permanent: it is derived from the record's origin key and never changes. Pattern: ^EV-[0-9A-F]{8,12}$.",
+          "source": "docs/codebooks/evaluations.md §2"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "h": "3. Sources and how they are collected",
+      "plain": [
+        "Records come from free public sources.",
+        "Some are evaluations published by AI safety and security institutes.",
+        "Some come from algorithm registers that link to evaluation, audit and peer-review reports.",
+        "Others are public reports read by a person.",
+        "The collection runs once a month by default."
+      ],
+      "shared": [
+        "collection"
+      ],
+      "details": [
+        {
+          "h": "How items arrive (Target Registry)",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Kind",
+                "database"
+              ],
+              [
+                "Collector",
+                "Collector jobs of type evaluation_collect_source, worked by the monthly-run step \"evaluations-collect\"."
+              ],
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "A monthly run can be started",
+                "yes"
+              ],
+              [
+                "Run items wait for the owner's approval (gated)",
+                "yes"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts"
+        },
+        {
+          "h": "Source types of a record",
+          "table": {
+            "head": [
+              "Code",
+              "Label",
+              "Counts as official"
+            ],
+            "rows": [
+              [
+                "evaluation_report",
+                "Evaluation, test or audit report",
+                "yes"
+              ],
+              [
+                "evaluation_summary",
+                "Published summary of the evaluation",
+                "yes"
+              ],
+              [
+                "official_register",
+                "Official register or open-data record (algorithm register, inventory)",
+                "yes"
+              ],
+              [
+                "authority_publication",
+                "Publication of a public body",
+                "yes"
+              ],
+              [
+                "regulator_publication",
+                "Publication of a regulator or supervisory authority",
+                "yes"
+              ],
+              [
+                "audit_report",
+                "Report of a public auditor",
+                "yes"
+              ],
+              [
+                "peer_review",
+                "Peer review report",
+                "yes"
+              ],
+              [
+                "benchmark_publication",
+                "Benchmark results published by a public body or testing programme",
+                "yes"
+              ],
+              [
+                "research_paper",
+                "Research paper",
+                "yes"
+              ],
+              [
+                "developer_publication",
+                "Publication of the developer (model card, system card, technical report)",
+                "yes"
+              ],
+              [
+                "press",
+                "Press",
+                ""
+              ],
+              [
+                "other",
+                "Other",
+                ""
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/evaluations/definition.ts"
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "h": "4. Fields and classifications",
+      "plain": [
+        "Every field has a fixed name, a plain label and, where it is a classification, a closed list of values. The full list with every definition is in the codebook.",
+        "Independence of the evaluator is shown only as a source states it. Where no source says so, the value is \"not stated\".",
+        "An evaluation by the developer of the system is set to \"self-reported by developer\" by rule, with the evaluator's own source as the source.",
+        "For each content item (method, sample, population, task, groups, results, findings, limitations, uncertainty, replication) the record either quotes the report or says the report does not state it."
+      ],
+      "details": [
+        {
+          "h": "Codebook",
+          "text": "docs/codebooks/evaluations.md (version 1.0.0); machine-readable: docs/codebooks/json/evaluations.json. Shared conventions: docs/codebooks/COMMON.md."
+        },
+        {
+          "h": "Classifications, dates and amounts (of 83 public fields; every field and every value of every list is defined in the codebook)",
+          "table": {
+            "head": [
+              "Field",
+              "Label",
+              "Type",
+              "Required to publish",
+              "Definition"
+            ],
+            "rows": [
+              [
+                "title",
+                "Title",
+                "text",
+                "yes",
+                "The evaluator, the kind of evaluation and the system, e.g. \"Sample institute — pre-deployment test of a sample model, version 1.0\"."
+              ],
+              [
+                "summary",
+                "Summary",
+                "longtext",
+                "yes",
+                "In our own words: who evaluated which version of which system, how, when and what the report covers. Never \"the system is safe/compliant/fair\", never a pass/fail or a score the report does not state, never a comparison without metric, population, task and context."
+              ],
+              [
+                "country",
+                "Country of the evaluator",
+                "country",
+                "yes",
+                "The country of the evaluator or publishing body (INT for international bodies). (schema note: ISO 3166-1 alpha-2, EU or INT)"
+              ],
+              [
+                "date_key",
+                "Main date",
+                "date",
+                "",
+                "Set from the end of the test period, else its start, else the publication date. (schema note: the record's main date (YYYY, YYYY-MM, YYYY-MM-DD))"
+              ],
+              [
+                "evaluation_type",
+                "Kind of evaluation",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "type_basis",
+                "Kind: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "category",
+                "Main category",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "category_basis",
+                "Category: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "system_kind",
+                "Kind of system",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "version_status",
+                "Version tested: stated?",
+                "enum",
+                "yes",
+                "The model or system version as the report states it. A result applies only to the version tested."
+              ],
+              [
+                "configuration_status",
+                "Configuration tested: stated?",
+                "enum",
+                "yes",
+                "Settings, access, mitigations and context as the report states them. A result applies only to the configuration tested."
+              ],
+              [
+                "tested_status",
+                "Test period: stated?",
+                "enum",
+                "yes",
+                "When the test was carried out, as the report states it. A result applies only to the date tested."
+              ],
+              [
+                "tested_from",
+                "Tested from",
+                "date",
+                "yes",
+                "(schema note: YYYY, YYYY-MM or YYYY-MM-DD as the report states it)"
+              ],
+              [
+                "tested_to",
+                "Tested until",
+                "date",
+                "",
+                ""
+              ],
+              [
+                "evaluator_kind",
+                "Kind of evaluator",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "evaluator_basis",
+                "Evaluator: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "independence",
+                "Independence",
+                "enum",
+                "yes",
+                "Only as a source states it. An evaluation by the developer is self-reported."
+              ],
+              [
+                "published_on",
+                "Publication date",
+                "date",
+                "",
+                ""
+              ],
+              [
+                "report_availability",
+                "Public availability",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "outcome_basis",
+                "Outcome: basis",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "methodology_status",
+                "Methodology",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "benchmark_status",
+                "Benchmark or test set",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "sample_status",
+                "Sample",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "population_status",
+                "Population",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "task_status",
+                "Task",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "groups_status",
+                "Groups and fairness dimensions",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "results_status",
+                "Results (performance, safety, robustness, transparency measures)",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "findings_status",
+                "Main findings",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "limitations_status",
+                "Limitations",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "uncertainty_status",
+                "Statistical uncertainty",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "replication_status",
+                "Replication",
+                "enum",
+                "yes",
+                "Stated in the report (quote it) or not stated in the reports consulted. Never inferred."
+              ],
+              [
+                "sector",
+                "Sector",
+                "enum",
+                "yes",
+                ""
+              ],
+              [
+                "status_as_of",
+                "Status as of",
+                "date",
+                "yes",
+                "The date on which a source last confirmed the report and its availability."
+              ]
+            ]
+          },
+          "source": "docs/codebooks/json/evaluations.json (schema)"
+        },
+        {
+          "h": "Event types of a record's timeline",
+          "table": {
+            "head": [
+              "Code",
+              "Label"
+            ],
+            "rows": [
+              [
+                "tested",
+                "Tested"
+              ],
+              [
+                "published",
+                "Report published"
+              ],
+              [
+                "updated",
+                "Report updated"
+              ],
+              [
+                "replicated",
+                "Replicated or re-tested"
+              ],
+              [
+                "responded",
+                "Response of the developer or user"
+              ],
+              [
+                "withdrawn",
+                "Report withdrawn"
+              ],
+              [
+                "other",
+                "Other step"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Values set by rule (verbatim code)",
+          "code": "function normalise(r: Record<string, any>): Record<string, any> {\n  const out: Record<string, any> = {};\n  const d = r.tested_to ?? r.tested_from ?? r.published_on;\n  if (d) out.date_key = d;\n  if (!r.independence) out.independence = 'not_stated';\n  if (!r.report_availability) out.report_availability = 'not_stated';\n  // An evaluation by the developer is self-reported: the evaluator's own source states who evaluated, so it is the\n  // independence source too. (A person can still record what the source says in independence_text.)\n  if (isSelfReport(r) && r.evaluator_source && (!r.independence || r.independence === 'not_stated')) {\n    out.independence = 'self_reported_by_developer';\n    out.independence_source = r.independence_source ?? r.evaluator_source;\n  }\n  return out;\n}",
+          "source": "api/src/modules/datasets/evaluations/definition.ts (normalise)"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "h": "5. Evidence for each record",
+      "plain": [
+        "Each record lists its sources. At least one must be of an official type for this database.",
+        "The main date is the end of the test period. Where the report gives none, it is the start of the test period, and failing that the publication date.",
+        "14 published records had no quoted source in the record-contract report of 1 Dec 2026. Those records cite their sources but hold no word-for-word quotation."
+      ],
+      "shared": [
+        "evidence"
+      ],
+      "details": [
+        {
+          "h": "The main-date rule (verbatim code)",
+          "code": "const d = r.tested_to ?? r.tested_from ?? r.published_on; if (d) out.date_key = d;",
+          "source": "api/src/modules/datasets/evaluations/definition.ts"
+        },
+        {
+          "h": "Open findings of the record-contract report",
+          "text": "No separate precision or basis column exists for this dataset's dates. 14 published records had no quoted source in the record-contract report of 1 Dec 2026.",
+          "source": "docs/codebooks/evaluations.md §9; docs/architecture/RECORD-CONTRACT-STATUS.md (1 Dec 2026, warn mode)"
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "h": "6. How records are checked and approved",
+      "plain": [
+        "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 14 records were published and 2 were held back for a person.",
+        "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
+        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
+      ],
+      "shared": [
+        "programChecks",
+        "approval",
+        "verificationDimensions"
+      ],
+      "details": [
+        {
+          "h": "Checklist items of this database",
+          "table": {
+            "head": [
+              "Check",
+              "Kind",
+              "Text (passing / failing)"
+            ],
+            "rows": [
+              [
+                "not_certification",
+                "blocking",
+                "The title and summary do not say that the system is safe, secure, compliant, lawful or fair / Our own words say that the system is safe, secure, compliant, lawful or fair"
+              ],
+              [
+                "no_inferred_outcome",
+                "blocking",
+                "No pass/fail, score or rating in our own words beyond what the report states / The title or summary reports a pass/fail, a score or a rating, but no outcome stated by the report is recorded"
+              ],
+              [
+                "scope_answered",
+                "blocking",
+                "No result recorded yet / The version, configuration and date tested are recorded (stated or not stated) / A result applies only to the version, configuration and date tested: say whether the report states the …"
+              ],
+              [
+                "scope_sources",
+                "blocking",
+                "Each stated version, configuration and date has its source on the record / The stated … needs its source, cited on the record"
+              ],
+              [
+                "status_source",
+                "blocking",
+                "The evaluation has its source / No report, register entry or publication is marked as establishing the evaluation"
+              ],
+              [
+                "evaluator_source",
+                "blocking",
+                "Evaluator not yet recorded (never assumed) / The evaluator has its source / Who performed the evaluation needs a source, cited on the record, that says so"
+              ],
+              [
+                "independence_source",
+                "blocking",
+                "Independence not stated (shown as such; never assumed) / The independence has its source / Independence needs a source, cited on the record, that states it"
+              ],
+              [
+                "self_report",
+                "blocking",
+                "Not an evaluation by the developer / Self-reported by the developer (labelled as such) / The evaluator is the developer: the evaluation must be labelled \"self-reported by the developer\""
+              ],
+              [
+                "outcome",
+                "blocking",
+                "No pass/fail, score or rating recorded (none is ever inferred) / The outcome is as stated in the report, with its source / The outcome needs the report as a source cited on the record"
+              ],
+              [
+                "developer_source",
+                "blocking",
+                "No developer recorded / The developer has its source / The developer needs a source, cited on the record, that names it"
+              ],
+              [
+                "report_source",
+                "blocking",
+                "No report address recorded / The report is among the sources / The report address must be one of the record’s sources"
+              ],
+              [
+                "categories",
+                "blocking",
+                "Other categories are from the category list / Not a category code: …"
+              ],
+              [
+                "type_rule",
+                "warning",
+                "The kind of evaluation was assigned by a keyword rule"
+              ],
+              [
+                "category_rule",
+                "warning",
+                "The category was assigned by a keyword rule"
+              ],
+              [
+                "comparison",
+                "warning",
+                "The title or summary compares systems or results"
+              ],
+              [
+                "quality_words",
+                "warning",
+                "The summary calls the system robust, accurate or reliable in our own words"
+              ],
+              [
+                "independence_open",
+                "warning",
+                "Independence is not stated: it is shown as \"independence not stated\""
+              ],
+              [
+                "notes",
+                "note",
+                "Shown publicly with the notes: \"… It does not show that the system is safe, fair or compliant.\"…"
+              ]
+            ]
+          },
+          "source": "api/src/modules/datasets/evaluations/definition.ts"
+        },
+        {
+          "h": "Rules the database itself enforces",
+          "list": [
+            "evo_contents_never_inferred: CHECK (((((methodology_status IS DISTINCT FROM 'stated'::text) AND (methodology_text IS NULL)) OR ((methodology_status = 'stated'::text) AND (methodology_text IS NOT NULL) AND (methodology_source IS NOT NULL))) AND (((benchmark_status IS DISTINCT FROM 'stated'::text) AND (benchmark_text IS NULL)) OR ((benchmark_status = 'stated'::text) AND (benchmark_text IS NOT NULL) AND (benchmark_source IS NOT NULL))) AND (((sample_status IS DISTINCT FROM 'stated'::text) AND (sample_text IS NULL)) OR ((sample_status = 'stated'::text) AND (sample_text IS NOT NULL) AND (sample_source IS NOT NULL))) AND (((population_status IS DISTINCT FROM 'stated'::text) AND (population_text IS NULL)) OR ((population_status = 'stated'::text) AND (population_text IS NOT NULL) AND (population_source IS NOT NULL))) AND (((task_status IS DISTINCT FROM 'stated'::text) AND (task_text IS NULL)) OR ((task_status = 'stated'::text) AND (task_text IS NOT NULL) AND (task_source IS NOT NULL))) AND (((groups_status IS DISTINCT FROM 'stated'::text) AND (groups_text IS NULL)) OR ((groups_status = 'stated'::text) AND (groups_text IS NOT NULL) AND (groups_source IS NOT NULL))) AND (((results_status IS DISTINCT FROM 'stated'::text) AND (results_text IS NULL)) OR ((results_status = 'stated'::text) AND (results_text IS NOT NULL) AND (results_source IS NOT NULL))) AND (((findings_status IS DISTINCT FROM 'stated'::text) AND (findings_text IS NULL)) OR ((findings_status = 'stated'::text) AND (findings_text IS NOT NULL) AND (findings_source IS NOT NULL))) AND (((limitations_status IS DISTINCT FROM 'stated'::text) AND (limitations_text IS NULL)) OR ((limitations_status = 'stated'::text) AND (limitations_text IS NOT NULL) AND (limitations_source IS NOT NULL))) AND (((uncertainty_status IS DISTINCT FROM 'stated'::text) AND (uncertainty_text IS NULL)) OR ((uncertainty_status = 'stated'::text) AND (uncertainty_text IS NOT NULL) AND (uncertainty_source IS NOT NULL))) AND (((replication_status IS DISTINCT FROM 'stated'::text) AND (replication_text IS NULL)) OR ((replication_status = 'stated'::text) AND (replication_text IS NOT NULL) AND (replication_source IS NOT NULL)))))",
+            "evo_developer_has_its_source: CHECK ((((developer_name IS NULL) AND (developer_entity_id IS NULL)) OR (developer_source IS NOT NULL)))",
+            "evo_evaluations_benchmark_status_check: CHECK ((benchmark_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_category_basis_check: CHECK ((category_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))",
+            "evo_evaluations_category_check: CHECK ((category = ANY (ARRAY['bias_fairness'::text, 'disparate_performance'::text, 'robustness'::text, 'explainability'::text, 'safety'::text, 'security'::text, 'privacy'::text, 'reliability'::text, 'accessibility'::text, 'human_oversight'::text, 'sector_performance'::text, 'other'::text, 'not_stated'::text])))",
+            "evo_evaluations_configuration_status_check: CHECK ((configuration_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_evaluation_type_check: CHECK ((evaluation_type = ANY (ARRAY['pre_deployment_test'::text, 'post_deployment_test'::text, 'audit'::text, 'peer_review'::text, 'red_teaming'::text, 'benchmark_study'::text, 'conformity_test'::text, 'research_study'::text, 'regulatory_test'::text, 'other'::text, 'not_stated'::text])))",
+            "evo_evaluations_evaluator_basis_check: CHECK ((evaluator_basis = ANY (ARRAY['stated_by_source'::text, 'person'::text])))",
+            "evo_evaluations_evaluator_kind_check: CHECK ((evaluator_kind = ANY (ARRAY['ai_safety_institute'::text, 'regulator'::text, 'public_auditor'::text, 'public_body'::text, 'independent_auditor'::text, 'academic'::text, 'standards_body'::text, 'civil_society'::text, 'developer'::text, 'other'::text])))",
+            "evo_evaluations_findings_status_check: CHECK ((findings_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_groups_status_check: CHECK ((groups_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_independence_check: CHECK ((independence = ANY (ARRAY['independent_stated'::text, 'commissioned'::text, 'joint_with_developer'::text, 'self_reported_by_developer'::text, 'internal_to_deployer'::text, 'not_stated'::text])))",
+            "evo_evaluations_limitations_status_check: CHECK ((limitations_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_methodology_status_check: CHECK ((methodology_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_outcome_basis_check: CHECK ((outcome_basis = 'checked_in_document'::text))",
+            "evo_evaluations_population_status_check: CHECK ((population_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_replication_status_check: CHECK ((replication_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_report_availability_check: CHECK ((report_availability = ANY (ARRAY['published'::text, 'summary_published'::text, 'referenced_not_published'::text, 'on_request'::text, 'not_published'::text, 'not_stated'::text])))",
+            "evo_evaluations_results_status_check: CHECK ((results_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_sample_status_check: CHECK ((sample_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_sector_check: CHECK ((sector = ANY (ARRAY['health'::text, 'welfare'::text, 'employment'::text, 'education'::text, 'migration'::text, 'policing_justice'::text, 'finance'::text, 'tax'::text, 'insurance'::text, 'housing'::text, 'public_administration'::text, 'transport'::text, 'defence'::text, 'research'::text, 'general_purpose'::text, 'other'::text, 'not_stated'::text])))",
+            "evo_evaluations_system_kind_check: CHECK ((system_kind = ANY (ARRAY['ai_model'::text, 'ai_system'::text, 'public_sector_algorithm'::text, 'not_stated'::text])))",
+            "evo_evaluations_task_status_check: CHECK ((task_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_tested_status_check: CHECK ((tested_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_type_basis_check: CHECK ((type_basis = ANY (ARRAY['stated_by_source'::text, 'keyword_rule'::text, 'person'::text])))",
+            "evo_evaluations_uncertainty_status_check: CHECK ((uncertainty_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluations_version_status_check: CHECK ((version_status = ANY (ARRAY['stated'::text, 'not_stated'::text])))",
+            "evo_evaluator_has_its_source: CHECK ((((evaluator_name IS NULL) AND (evaluator_entity_id IS NULL) AND (evaluator_kind IS NULL)) OR (evaluator_source IS NOT NULL)))",
+            "evo_independence_has_its_source: CHECK ((((independence = 'not_stated'::text) AND (independence_text IS NULL)) OR ((independence <> 'not_stated'::text) AND (independence_source IS NOT NULL))))",
+            "evo_outcome_never_inferred: CHECK ((((outcome_stated IS NULL) AND (outcome_scheme IS NULL) AND (outcome_source IS NULL) AND (outcome_basis IS NULL)) OR ((outcome_stated IS NOT NULL) AND (outcome_source IS NOT NULL) AND (outcome_basis IS NOT NULL))))",
+            "evo_report_with_address: CHECK (((report_availability = ANY (ARRAY['published'::text, 'summary_published'::text])) = (report_url IS NOT NULL)))",
+            "evo_result_bound_to_scope: CHECK ((((outcome_stated IS NULL) AND (results_status IS DISTINCT FROM 'stated'::text) AND (findings_status IS DISTINCT FROM 'stated'::text)) OR ((version_status IS NOT NULL) AND (configuration_status IS NOT NULL) AND (tested_status IS NOT NULL))))",
+            "evo_scope_quoted: CHECK (((((version_status IS DISTINCT FROM 'stated'::text) AND (version_tested IS NULL)) OR ((version_status = 'stated'::text) AND (version_tested IS NOT NULL) AND (version_source IS NOT NULL))) AND (((configuration_status IS DISTINCT FROM 'stated'::text) AND (configuration_tested IS NULL)) OR ((configuration_status = 'stated'::text) AND (configuration_tested IS NOT NULL) AND (configuration_source IS NOT NULL))) AND (((tested_status IS DISTINCT FROM 'stated'::text) AND (tested_from IS NULL) AND (tested_to IS NULL)) OR ((tested_status = 'stated'::text) AND (COALESCE(tested_from, tested_to) IS NOT NULL) AND (tested_source IS NOT NULL)))))",
+            "evo_self_report_labelled: CHECK ((((evaluator_kind IS DISTINCT FROM 'developer'::text) OR (independence = 'self_reported_by_developer'::text)) AND (NOT ((evaluator_entity_id IS NOT NULL) AND (evaluator_entity_id = developer_entity_id) AND (independence <> 'self_reported_by_developer'::text))) AND (NOT ((evaluator_name IS NOT NULL) AND (developer_name IS NOT NULL) AND (aip_fold(btrim(evaluator_name)) = aip_fold(btrim(developer_name))) AND (independence <> 'self_reported_by_developer'::text)))))"
+          ],
+          "source": "docs/codebooks/json/evaluations.json (database_rules)"
+        },
+        {
+          "h": "The initial collection",
+          "text": "Owner decision of 24 Nov 2026, \"Publish the initial collections after checking\". Recorded as the decision, never as a person's review: approval basis owner_decision, approver \"Owner decision of 24 Nov 2026\", no staff account; human review \"bulk-published, not individually reviewed\".",
+          "source": "docs/architecture/DECISIONS.md, 24 Nov 2026; migration 257"
+        },
+        {
+          "h": "Minimum precision of a verification campaign",
+          "text": "0.95",
+          "source": "api/src/modules/targets/registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "h": "7. How every figure and chart is calculated",
+      "plain": [
+        "Every figure on the page is read live from the public API. The charts below are the ones the page draws."
+      ],
+      "shared": [
+        "glance",
+        "dbCharts"
+      ],
+      "details": [
+        {
+          "h": "The charts of this page",
+          "table": {
+            "head": [
+              "Chart",
+              "What is counted"
+            ],
+            "rows": [
+              [
+                "Kinds of evaluation",
+                "Each published evaluation is counted once, under the kind recorded from its report."
+              ],
+              [
+                "Independence of the evaluator (and availability of the report)",
+                "Each published evaluation is counted once, by the independence value a source states, and once by whether the report can be read."
+              ],
+              [
+                "Where the evaluated systems are used (map)",
+                "Published evaluations per main jurisdiction."
+              ],
+              [
+                "Evaluations over time",
+                "Counted in the year of the public main date (end of the test period, else its start, else the publication date), split by kind of evaluation. Drawn only when at least 5 evaluations have a date."
+              ],
+              [
+                "Kind of system evaluated",
+                "Each published evaluation counted once under the kind of system recorded."
+              ]
+            ]
+          },
+          "source": "site/src/components/observatory/*Explorer.jsx (charts); site/src/content/dbviz.json; GET /v1/evaluations/stats"
+        },
+        {
+          "h": "Filter counts beside the list",
+          "text": "Each filter value shows how many published records it would give. A filter is counted without its own choice applied, so the other values stay visible. Country counts are ordered by count, then code. Year counts are shown only when the main date is public.",
+          "source": "api/src/modules/observatory/public.ts (listPublic, facets)"
+        },
+        {
+          "h": "Date span",
+          "text": "Earliest and latest public main date, plus the number of published records without one.",
+          "source": "api/src/modules/observatory/public.ts (datePublic)"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "h": "8. Update cycle, last updated and staleness",
+      "plain": [
+        "The database is updated once a month by default.",
+        "A published record is marked as possibly outdated when its last check is older than 365 days."
+      ],
+      "shared": [
+        "updateCycle"
+      ],
+      "details": [
+        {
+          "h": "Settings of this target",
+          "table": {
+            "head": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Default frequency",
+                "monthly"
+              ],
+              [
+                "Grace before \"stale\"",
+                "10 days (so a monthly target is stale 41 days after its last run)"
+              ],
+              [
+                "Catalogue update frequency",
+                "monthly"
+              ],
+              [
+                "Record \"outdated\" after",
+                "365 days without a check"
+              ]
+            ]
+          },
+          "source": "api/src/modules/targets/registry.ts; docs/codebooks/evaluations.md §7"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "h": "9. Limits and coverage",
+      "plain": [
+        "It is not a complete list of AI evaluations. Most evaluations are not published, and many are published by developers about their own systems.",
+        "A system or country with more records is not necessarily one that is tested more: it may publish more of its evaluations, or publish them in the places we read.",
+        "The database describes reports. It does not repeat the tests, assess the quality of the methods, or verify the results.",
+        "A jurisdiction without records has nothing collected yet. Absence of records is not absence of activity."
+      ],
+      "details": [
+        {
+          "h": "Limits of the method itself",
+          "list": [
+            "The initial collection was not reviewed record by record by a person (see section 6).",
+            "Date precision and date basis are not stored as separate fields.",
+            "Quotations cannot yet be re-proved against a stored copy of the source text.",
+            "14 published records had no quoted source in the record-contract report of 1 Dec 2026."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "h": "10. Versions, downloads and citation",
+      "plain": [
+        "Downloads: CSV, Excel and JSON, and a package for R. Each row carries two licence columns: aipolicy's own work, and the licence of the source content."
+      ],
+      "shared": [
+        "downloads",
+        "citation"
+      ],
+      "details": [
+        {
+          "h": "Citation line",
+          "text": "aipolicy ({year}). AI System Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
+          "source": "ds_datasets.citation"
+        },
+        {
+          "h": "Licence",
+          "text": "aipolicy's own work in this observatory (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Evaluation reports remain their publishers' and keep their own terms; see Sources.",
+          "source": "ds_datasets"
+        },
+        {
+          "h": "API",
+          "text": "/v1/evaluations/records, /v1/evaluations/stats, /v1/evaluations/export.csv | .json | .xlsx; data dictionary at /v1/evaluations/dictionary.json.",
+          "source": "docs/API.md"
+        }
+      ]
+    }
+  ]
+}

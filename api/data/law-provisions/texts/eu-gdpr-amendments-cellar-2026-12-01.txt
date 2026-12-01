@@ -1,0 +1,12 @@
+EU Publications Office, CELLAR SPARQL endpoint https://publications.europa.eu/webapi/rdf/sparql (format text/csv), queried 1 December 2026 10:55 UTC for the amendment status of Regulation (EU) 2016/679 (GDPR, CELEX 32016R0679).
+
+1. Acts recorded as amending it (cdm:resource_legal_amends_resource_legal):
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX owl: <http://www.w3.org/2002/07/owl#> SELECT DISTINCT ?celex WHERE { ?w owl:sameAs <http://publications.europa.eu/resource/celex/32016R0679> . ?a cdm:resource_legal_amends_resource_legal ?w . ?a cdm:resource_legal_id_celex ?celex . }
+Result: "celex" (no rows)
+Control, the same query for the EU AI Act (32024R1689): "celex" / "32026R1744" (the amending Regulation (EU) 2026/1744 is found).
+
+2. Consolidated versions based on it (cdm:act_consolidated_based_on_resource_legal):
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX owl: <http://www.w3.org/2002/07/owl#> SELECT DISTINCT ?celex WHERE { ?w owl:sameAs <http://publications.europa.eu/resource/celex/32016R0679> . ?c cdm:act_consolidated_based_on_resource_legal ?w . ?c cdm:resource_legal_id_celex ?celex . }
+Result: "celex" / "02016R0679-20160504" (the only consolidated version: the text as corrected, 4 May 2016)
+
+Reading: the Publications Office records no act amending the GDPR and no consolidated version after 4 May 2016. The coded text (Regulation (EU) 2016/679 as published, with its corrigenda) is the text in force on the coding date. A proposal to amend it (the "digital omnibus") is not an act and is not recorded as one.

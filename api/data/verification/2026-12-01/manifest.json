@@ -1,0 +1,79 @@
+{
+ "campaign_date": "2026-12-01",
+ "checker": "ai:claude-fable-5.2",
+ "note": "Independent verification verdicts of 1 Dec 2026 (owner decision: first release checked by an independent Fable 5.2 check). Copied unchanged from the session scratchpad so the import is reproducible; imported into aip_verify_campaigns / aip_verdicts by npm run verification:import. Added later the same day: the batch-1 re-check (matrix-cells-b1-v3.json) and batch 2 (matrix-cells-b2.json), with the checker's reports; a manifest entry may name its reader, its campaign kind and the file it supersedes.",
+ "files": [
+  {
+   "file": "matrix-cells.json",
+   "sha256": "65f6d14bb4a8dd406deee20aff4b93a581a6f8c493f0dc39a99ef5f2ce64b3f4",
+   "rows": 279,
+   "copied_from": "scratchpad/fable-verify-matrix/cells.json",
+   "targets": "law-provision-matrix",
+   "description": "AI Law Provision Matrix: independent clause-level check of every coded cell against the saved official text"
+  },
+  {
+   "file": "frontier-findings.json",
+   "sha256": "6d441efe4d55aebd1d818de33d0a8db62307dfcc88c1e05c38688c892a76a7f2",
+   "rows": 227,
+   "copied_from": "scratchpad/fable-verify-frontier/findings.json",
+   "targets": "ai-models, observatory-developments",
+   "description": "Frontier AI trackers: backfill of model releases, disclosures and compute developments"
+  },
+  {
+   "file": "observatories-findings.json",
+   "sha256": "4784720505867f94a12653fb338c62f76d843ef5d20103291f7861ee43826341",
+   "rows": 974,
+   "copied_from": "scratchpad/fable-verify-obs/findings.json",
+   "targets": "safety, risk, socioeconomic and geopolitics trackers",
+   "description": "Step-2 observatory trackers: every stored field checked against its official source"
+  },
+  {
+   "file": "matrix-cells-b1-v3.json",
+   "sha256": "1431bfb09b80264e56de09e2a5d855bd01d8e6d82b43d8df47672d159b198204",
+   "rows": 279,
+   "reader": "matrix-cells",
+   "kind": "recheck",
+   "supersedes": "matrix-cells.json",
+   "copied_from": "scratchpad/fable-verify-matrix/cells.json (updated 1 Dec 2026, 09:02)",
+   "targets": "law-provision-matrix",
+   "description": "AI Law Provision Matrix, batch 1: the same check file after the re-check of the five cells changed by release-1-v3-patch (codebook version 3). Imported as a re-check campaign: only the entries that differ from matrix-cells.json (5) become new verdicts.",
+   "note": "Re-check of the release-1 v3 patch by the independent check (1 Dec 2026); verdict file kept in the repository."
+  },
+  {
+   "file": "matrix-cells-b2.json",
+   "sha256": "5eb7e399c294932abac545f88b5e6dfe415718aff5d65a7627455a3a9c31d87e",
+   "rows": 341,
+   "reader": "matrix-cells",
+   "kind": "first_release",
+   "copied_from": "scratchpad/fable-verify-matrix-b2/cells.json",
+   "targets": "law-provision-matrix",
+   "description": "AI Law Provision Matrix, batch 2 (release-2, 11 instruments): independent clause-level check of every coded cell, with the re-check of the cells changed afterwards (codebook version 3)."
+  },
+  {
+   "file": "matrix-cells-b3.json",
+   "sha256": "e0f20f93e90666670bd762ec5c81b9faac24baf99cf840b598221361eb5460fa",
+   "rows": 310,
+   "reader": "matrix-cells",
+   "kind": "first_release",
+   "copied_from": "scratchpad/fable-verify-matrix-b3/cells.json",
+   "targets": "law-provision-matrix",
+   "description": "AI Law Provision Matrix, batch 3 (release-3, 10 instruments): independent clause-level check of every coded cell."
+  },
+  {
+   "file": "matrix-cells-b3-blind.json",
+   "sha256": "0d3131646b69b217b9efe3b22ad4fed1190e9a25485ff4dc935b04b2a1e03853",
+   "rows": 185,
+   "reader": "matrix-cells",
+   "kind": "recheck",
+   "copied_from": "scratchpad/fable-verify-matrix-b3-blind/cells.json",
+   "targets": "law-provision-matrix",
+   "description": "Batch 3, second (blind) check: task A codes the GDPR, Peru's regulation, India's IT Rules amendment and the NYC rules blind (all 31 cells each) and overrides the first check for those laws; task B re-checks the 59 cells changed after the first check; two rows re-check the release-1-2-v31 patch. Final verdicts in final_verdict."
+  }
+ ],
+ "reports": {
+  "matrix-report-b1.md": "1ec6695b9ff56ad483d83851846a87fbefc2f778ca8f93b46c2a745a434aecff",
+  "matrix-report-b2.md": "9b5683618bb8eecec37cf3a50bca67b6b91f9677e0107e5c71ce5328b1baf701",
+  "matrix-report-b3.md": "cd60159b860f6ae430b8f8a0d5b8a8718d08037e27335b1f91f67557214d53a3",
+  "matrix-report-b3-blind.md": "5ff1a96bc8a32d89beefef06d6066c6171c8dbf5be8d7f18e8700c5c28a1b6ca"
+ }
+}

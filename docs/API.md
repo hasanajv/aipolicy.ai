@@ -10,8 +10,8 @@ Milestone M8.4 (and the parts of M8.5 that need no public wording) of `docs/arch
   operations — every dataset and observatory, the intelligence layer, coverage, sources, search, downloads, the new
   data dictionaries and snapshots, and `/v1/health` and `/v1/ready`. A test reads the server's own list of routes and
   fails if a public route is missing from the description, or described but gone. So it cannot fall out of date.
-- **Nothing changes for anonymous users.** Reading needs no account and no key, as before; bulk downloads still need a
-  free reader account.
+- **Nothing changes for anonymous users.** Reading needs no account and no key, as before. Since 1 Dec 2026 bulk
+  downloads need no account either (owner decision "Open downloads without login"; rate-limited; see 1.17.0 below).
 - **API keys (optional)** for partners who need more: an administrator issues a key in *Settings → Public API*, with a
   ceiling of requests per minute and a multiplier of the normal limits. The key is shown once; only a fingerprint (hash)
   is stored. Keys can have an expiry and are revoked with one click (permanently). Every issue, change and revocation is
@@ -56,8 +56,8 @@ Small additive exports so the description is generated rather than copied: `ENUM
 - **Generated where the code has the facts:** the six record observatories (8 operations each) and their filters from
   `OBSERVATORY_DEFS` (enum vocabularies of each `definition.ts`, sorts from `sortsOf`); Incident Map and Register filters
   and sorts from the routes' own tables; `/v1/search` parameters from its zod schema (`z.toJSONSchema`); one dictionary
-  operation per `DICTIONARY_DATASETS` entry; bulk downloads from `DOWNLOADS` (security `readerSession` or
-  `downloadTicket`, `x-bulk-download: true`). Everything else is described by hand in `operations()`.
+  operation per `DICTIONARY_DATASETS` entry; bulk downloads from `DOWNLOADS` (security: anonymous, or an
+  optional `readerSession` or `downloadTicket` — open since 1 Dec 2026; `x-bulk-download: true`). Everything else is described by hand in `operations()`.
 - **Security schemes:** `apiKey` (header `X-API-Key`, optional on every non-download operation: `security: [{}, {apiKey: []}]`),
   `readerSession` (bearer token of a reader account), `downloadTicket` (query `ticket`).
 - **Errors:** one `Error` schema (`{error, field?, limit?}`) and the shared responses 400, 401, 404, 429 (with
@@ -105,6 +105,7 @@ means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a ch
 
 | Version | Date | Change |
 |---|---|---|
+| 1.17.0 | 2026-12-01 | Open downloads without login (owner decision of 1 Dec 2026; `docs/DATASETS.md` "Open downloads without login"). **Changed**: every bulk download (`DOWNLOADS` in `account/downloads.ts`: database CSV/JSON/Excel/R, governance codebook and observations, Bias Registry aggregates) is served without a reader session or ticket; `401 sign_in_required` is no longer answered. Rate limits stay (30 a minute per address anonymously, 60 per reader signed in); only signed-in downloads are recorded. OpenAPI `security` of a bulk download: `[{}, readerSession, downloadTicket]`. **Added**: `GET /v1/news/digest` (the daily top AI-policy stories selected by written rules without AI, approved days and items only; `?day=YYYY-MM-DD`; no approved day → `{ day: null, items: [], none: true }`), `GET /v1/news/digests` (approved days, newest first), `GET /v1/features` (which not-yet-public features have their prerequisites on this server — AI, payments, e-mail, operators declared by `FEATURE_*` variables; booleans only; docs/ACTIVATION-CHECKLIST.md), and the description of `GET /v1/observatories/{key}/trackers/{tracker}/data` (open data of a table tracker: JSON, CSV with the header first, or a data package). Additive and a relaxation; nothing removed. |
 | 1.16.0 | 2026-12-01 | AI Law Provision Matrix (`docs/LAW-PROVISION-MATRIX.md`; DRAFT wording). **Added**, read-only, approved cells only, of laws whose Law & Standards record is public: `GET /v1/law-provisions/meta`, `/codebook`, `/matrix` (`laws`, `provisions`, `theme`), `/matrix.csv`, `/laws/{id}/provisions` (matrix key, Law & Standards record id or public key), `/provisions/{key}` (one provision across all coded laws). Every answer carries `wording: "draft"`, the notice "Information, not legal advice", the codebook version and the coding dates; each cell carries its article, exact quotation, address, coding date and `under_recheck`. The owner's switch answers 404 `not_published` on every route. Nothing removed or changed. |
 | 1.15.0 | 2026-12-01 | Observatories are products, not databases (owner decision of 1 Dec 2026; `docs/OBSERVATORIES.md` §0, §9; DRAFT wording). **Added**, read-only, published tracker items only, no AI: `/v1/observatories/{key}/summary`, `/feed`, `/trackers/{tracker}`, `/trackers/{tracker}/compare`, `/indicators`, `/briefing`, `/method`, `/related`; `/v1/observatories` and `/v1/observatories/{key}` now describe the observatory's trackers (fields with codebooks, filters, sorts, notes), charts, stage and briefing status, and no longer list database records. **Removed, before the API was announced** (as in 1.8.0): `/v1/observatories/{key}/records` and `/v1/observatories/{key}/outputs/{output}` (they re-listed database records; the "Related in our databases" box gives counts and links instead). The scaffold's routes of the new record type Field Developments (`/v1/observatory-developments/…`) answer like the other record types. |
 | 1.14.0 | 2026-12-01 | Database pages (charts). **Added**: `GET /v1/{enforcement,evaluations,impact-assessments,standards-implementation,accountability}/stats` — counts of published records for the database pages' charts, with the same filters as `/records`: per facet value (fixed vocabulary order), per year of the public main date, per country (each split by the facet fields), the date span, and amounts per year and currency where the dataset has an amount (Enforcement: sanctions; currencies never converted or added together). Also **added** `GET /v1/governance-implementation/coverage`: per approved indicator, in codebook order, the number of public observations and jurisdictions, by value state and (categorical indicators) by value — each indicator on its own, no total across indicators, no order of jurisdictions. Counts only, no score or ranking. No route changed or removed. |
@@ -134,7 +135,7 @@ means adding it to `operations()` (or to `NOT_DESCRIBED` with a reason) and a ch
   `{error: "rate_limited", limit: "api_key"}`, `Retry-After: 60`), then every route's own limit is counted **per key**
   instead of per address and multiplied by `route_limit_multiplier` (`ratelimit.ts` `setLimitFactor`). A forwarded
   address of the form `apikey:…` is replaced, so nobody can pose as a key. `last_used_at` is written at most once a minute.
-- **Bulk downloads still need a reader account**; a key does not replace it (that would be an owner decision).
+- **Bulk downloads need no account and no key** since 1 Dec 2026 (owner decision "Open downloads without login"); a key raises the rate limits only.
 - **Database rules (170):** a key is never deleted (revoked only, so usage stays attributable), its hash, prefix and issue
   date never change, a revoked key stays revoked, a revocation names the person.
 - **Admin** (`/admin/api/api-access`, area config = Administrators and the Super Administrator; others 403):

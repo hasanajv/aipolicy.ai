@@ -28,13 +28,16 @@ const RESEARCH = {
  * inScope: the number of jurisdictions in scope, when the database states one. evidenceKey: the Knowledge Engine's dataset
  * key (defaults to id). evidenceNote: an extra line under the evidence bar.
  */
-export default function DbSummary({ id, total, jurisdictions, span, noDate = false, inScope, evidenceKey, evidenceNote, extra = [], compact = false, recordsLabel }) {
+export default function DbSummary({ id, total, jurisdictions, jurisdictionsRule = false, span, noDate = false, inScope, evidenceKey, evidenceNote, extra = [], compact = false, recordsLabel }) {
   const ds = useJson(`/v1/datasets/${id}`);
   const ke = useJson('/v1/records/meta');
   const d = ds.data;
   const recs = d?.records ?? {};
   const t = total ?? (d ? Object.values(recs).find((v) => typeof v === 'number') : null);
   const j = jurisdictions ?? recs.jurisdictions ?? recs.countries ?? null;
+  // The rule of the figure is stated where the page passes the scaffold's count (main or other jurisdiction: the filter's
+  // rule; methodology audit C1). Other databases keep their own stated rule.
+  const rule = jurisdictionsRule === true;
   const ev = ke.data?.datasets?.[evidenceKey ?? id];
   const evParts = ev ? EV_ORDER.map((code) => ({ code, label: W.evidenceClasses[code], n: ev.by_class?.[code] ?? 0, color: EV_COLOUR[code] })) : [];
   const evTotal = evParts.reduce((n, p) => n + p.n, 0);
@@ -44,7 +47,7 @@ export default function DbSummary({ id, total, jurisdictions, span, noDate = fal
       <h2 class="visually-hidden">{S.label}</h2>
       <dl class="dv-glance__figs">
         {!compact && <div><dt>{recordsLabel ?? S.records}</dt><dd>{t != null ? num(t) : '…'}</dd></div>}
-        {!compact && <div><dt>{S.jurisdictions}</dt><dd>{j != null ? num(j) : '…'}{inScope ? <small>{fill(S.jurisdictionsNote, { n: num(inScope) })}</small> : null}</dd></div>}
+        {!compact && <div><dt>{S.jurisdictions}</dt><dd>{j != null ? num(j) : '…'}{inScope ? <small>{fill(S.jurisdictionsNote, { n: num(inScope) })}</small> : null}{rule && S.jurisdictionsRule ? <small class="dv-glance__rule">{S.jurisdictionsRule}</small> : null}</dd></div>}
         {!(compact && span === null) && <div><dt>{S.span}</dt>
           {noDate ? <dd class="dv-glance__txt">{S.spanNone}<small>{S.spanNoneNote}</small></dd>
             : span?.from ? <dd class="dv-glance__txt">{fmtDate(span.from)} – {fmtDate(span.to)}{span.earlier ? <small>{fill(S.spanEarlier, { n: num(span.earlier) })}</small> : null}{span.undated ? <small>{fill(S.spanUndated, { n: num(span.undated) })}</small> : null}</dd>

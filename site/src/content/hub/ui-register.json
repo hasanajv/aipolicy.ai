@@ -235,7 +235,7 @@
     "changesEmpty": "No changes have been recorded yet. The first monthly comparison will appear here.",
     "allChanges": "All changes",
     "useTitle": "Use the data",
-    "useNote": "The whole register can be downloaded with a free account. Each row carries its source, the link to the official entry and the date it was retrieved. The licence of each source is listed on the Sources page and must be respected when the data is reused.",
+    "useNote": "The whole register can be downloaded without an account. Each row carries its source, the link to the official entry and the date it was retrieved. The licence of each source is listed on the Sources page and must be respected when the data is reused.",
     "excel": "Download the register (Excel)",
     "csv": "Download as CSV",
     "methodology": "Read the methodology",

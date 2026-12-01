@@ -23,6 +23,7 @@ import { Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import A from '../../content/architecture.json';
 import { Status } from './Status.jsx';
+import { on, shown } from '../../lib/features.js';
 import { brandify } from '../Brand.jsx';
 import { useFigures, fill, nf, day } from './arch.js';
 import '../../styles/arch-diagram.css';
@@ -30,7 +31,9 @@ import '../../styles/arch-diagram.css';
 const D = A.diagram, N = D.nodes, ARM = Object.fromEntries(A.arms.map((a) => [a.id, a]));
 const ARM_IDS = ['databases', 'observatories', 'research', 'publications'];
 const SRC = ['src-gazettes', 'src-regulators', 'src-registers', 'src-developers', 'src-research'];
-const USE = ['use-search', 'use-api', 'use-cite', 'use-alerts', 'use-ask'];
+// Everything visible is Live (owner, 1 Dec 2026): Alerts and Ask aipolicy appear only once their feature is on
+// (content/features.json); a status chip is drawn only for Live.
+const USE = ['use-search', 'use-api', 'use-cite', 'use-alerts', 'use-ask'].filter((id) => shown(N[id]));
 
 /* ---------------------------------------------------------------- glyphs (24 × 24, stroke) */
 const IC = {
@@ -95,7 +98,7 @@ const chipW = (s, small) => (A.status[s].length * (small ? 5.6 : 6.4)) + (small 
 
 /** A status chip drawn in SVG: the word and its shape (filled, half, ring), as on the rest of the site. */
 function Chip({ s, x, y, end = false, small = false, dark = false }) {
-  if (!s) return null;
+  if (s !== 'live') return null;
   const w = chipW(s, small), h = small ? 14 : 17, x0 = end ? x - w : x, r = small ? 2.6 : 3.2, cx = x0 + (small ? 8 : 9.5), cy = y + h / 2;
   return (
     <g class={`ad-chip ad-chip--${s}${dark ? ' ad-chip--dark' : ''}${small ? ' ad-chip--sm' : ''}`} aria-hidden="true">
@@ -112,7 +115,7 @@ function Chip({ s, x, y, end = false, small = false, dark = false }) {
 function useNodeProps(ctx, id, box, label, extra = {}) {
   const tip = extra.tip ?? N[id]?.tip;
   const status = extra.status ?? N[id]?.status;
-  const name = [label, status && A.status[status], tip].filter(Boolean).join('. ');
+  const name = [label, status === 'live' && A.status[status], tip].filter(Boolean).join('. ');
   return {
     class: `ad-node ad-node--${extra.kind ?? 'box'}${ctx.active?.id === id ? ' is-on' : ''}`,
     'aria-label': name,
@@ -589,7 +592,7 @@ function ArchList({ f, id }) {
             </ul>
           ) : (
             <ul>
-              {(l.items ?? []).map((it) => <li>{it.href ? <a href={it.href}>{brandify(it.label)}</a> : brandify(it.label)} <Status s={it.status} /></li>)}
+              {(l.items ?? []).filter(shown).map((it) => <li>{it.href ? <a href={it.href}>{brandify(it.label)}</a> : brandify(it.label)} <Status s={it.status} /></li>)}
               {l.id === 'checking' && <li>{N.gate.label}: {N.gate.tip}</li>}
             </ul>
           )}
@@ -598,7 +601,7 @@ function ArchList({ f, id }) {
       <li>
         <p class="ad-list__h"><span class="ad-list__n">—</span> {A.advisory.name} · {A.advisory.kicker}</p>
         <p class="ad-list__t">{brandify(A.advisory.text)} <strong>{A.advisory.firewall}.</strong> {brandify(A.advisory.firewallText)}</p>
-        <ul>{A.advisory.items.map((it) => <li>{it.label} <Status s={it.status} /></li>)}</ul>
+        <ul>{A.advisory.items.filter(shown).map((it) => <li>{it.label} <Status s={it.status} /></li>)}</ul>
       </li>
     </ol>
   );
@@ -694,7 +697,7 @@ export default function ArchDiagram({ variant = 'full', id = 'architecture' }) {
         </header>
         <div class="ad__bar">
           <ul class="ad__legend" aria-label={A.legend.label}>
-            {['live', 'build', 'planned'].map((s) => <li><Status s={s} /><span>{A.legend[s]}</span></li>)}
+            {['live'].map((s) => <li><Status s={s} /><span>{A.legend[s]}</span></li>)}
           </ul>
           <div class="ad__tools">
             <button type="button" class="ad-btn" aria-pressed={paused ? 'true' : 'false'} onClick={() => setPaused((p) => !p)}>

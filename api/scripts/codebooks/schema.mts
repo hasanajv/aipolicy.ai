@@ -1,0 +1,12 @@
+import { writeFileSync } from 'node:fs';
+const A='/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/src/';
+const { openPglite, wrapPglite } = await import(A+'db-pglite.ts');
+const { migrate } = await import(A+'migrate.ts');
+const db = wrapPglite(await openPglite());
+await migrate(db);
+const cols = (await db.query(`SELECT table_name, column_name, data_type, udt_name, is_nullable, column_default, ordinal_position FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name, ordinal_position`)).rows;
+const cons = (await db.query(`SELECT conrelid::regclass::text AS table_name, conname, pg_get_constraintdef(oid) AS def, contype FROM pg_constraint WHERE connamespace='public'::regnamespace ORDER BY 1,2`)).rows;
+const ds = (await db.query(`SELECT * FROM ds_datasets ORDER BY position`)).rows;
+writeFileSync(process.argv[2]+'/schema.json', JSON.stringify({cols, cons, ds}, null, 1));
+console.log(cols.length, cons.length, ds.length);
+process.exit(0);

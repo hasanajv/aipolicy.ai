@@ -1,6 +1,6 @@
 ---
 // Research & Analysis (arm 3; owner decision of 1 Dec 2026: the Analysis and Research arms are one). Order on the page:
-// a compact entry to Ask aipolicy (its own page /ask/; in build; paying subscribers only), then "Our research" (the Research Lab, monthly reports and
+// a compact entry to Ask aipolicy (its own page /ask/; shown once it operates, content/features.json), then "Our research" (the Research Lab, monthly reports and
 // the library, the research programme), then "Data analysis" (the analysis tools, each shown only while the owner has
 // it switched on, and the Hub's analysis pages). /analysis/ forwards here (301; scripts/seo-redirects.mjs).
 // Wording: content/arms/analysis.json `page` and `tools` (DRAFT); the research blocks keep their approved wording
@@ -17,6 +17,7 @@ import HUB from '../content/hub/ui.json';
 import INT from '../content/hub/intelligence.json';
 import COV from '../content/hub/coverage.json';
 import GOV from '../content/governance-implementation.json';
+import { on } from '../lib/features.js';
 import '../styles/arms.css';
 import '../styles/arm-visuals.css';
 import '../styles/analysis.css';
@@ -36,14 +37,14 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 <div>
   <div class="arm-wrap">
     <ArmHero num={num} kicker={P.kicker} title={P.title} lede={P.lede}>
-      <nav class="an-jump" aria-label={P.jump.label}><a href={P.ask.href}>{P.jump.ask}</a><a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
+      <nav class="an-jump" aria-label={P.jump.label}>{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
     </ArmHero>
     <!-- Ask aipolicy: a compact entry to its own page /ask/ (owner, 1 Dec 2026: the chat is never embedded). -->
-    <a class="an-askcard" id="ask-entry" href={P.ask.href} data-ask-entry>
-      <span class="an-askcard__k">{F.ask.kicker} <span class="arm-badge">{F.ask.badge}</span></span>
+    {on('ask') && <a class="an-askcard" id="ask-entry" href={P.ask.href} data-ask-entry>
+      <span class="an-askcard__k">{F.ask.kicker}</span>
       <span class="an-askcard__t">{P.ask.text}</span>
       <span class="an-askcard__go">{P.ask.open} <span aria-hidden="true">→</span></span>
-    </a>
+    </a>}
   </div>
 
   <section id="our-research" aria-labelledby="rs-h" style="padding-top:24px;">
@@ -51,11 +52,13 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
       <h2 class="arm-h2" id="rs-h">{P.research.title}</h2>
       <p class="arm-note">{P.research.note}</p>
     </div>
-    <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:10px 32px 8px;">
+    {on('researchLab') && <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:10px 32px 8px;">
       <p class="arm-hero__kicker" style="margin-bottom:10px">{F.research.labEyebrow}</p>
       <OpenStudies client:load />
-    </section>
+    </section>}
 
+  {/* Monthly reports and the library placeholder: shown once the first report is published (content/features.json researchReports). */}
+  {on('researchReports') && <Fragment>
   <section style="background:#F6F3EC; padding:64px 0 8px;">
     <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Monthly reports</div>
@@ -90,6 +93,8 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
     </div>
   </section>
 
+  </Fragment>}
+
     <div class="arm-wrap" style="padding-top:40px"><p class="arm-hero__kicker" id="programme" style="margin:0">{P.research.programme}</p></div>
     <ArmPage client:visible bodyOnly {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} />
   </section>
@@ -118,6 +123,6 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 </BaseLayout>
 <script is:inline>
   // Old links to the chat on this page (/research/#ask, /research/?ask=…) go to Ask aipolicy's own page, with the question.
-  (function () { var q = new URLSearchParams(location.search); if (location.hash === '#ask' || q.has('ask')) location.replace('/ask/' + (q.has('ask') ? '?ask=' + encodeURIComponent(q.get('ask')) : '')); })();
+  (function () { if (!document.querySelector('[data-ask-entry]')) return; var q = new URLSearchParams(location.search); if (location.hash === '#ask' || q.has('ask')) location.replace('/ask/' + (q.has('ask') ? '?ask=' + encodeURIComponent(q.get('ask')) : '')); })();
 </script>
 <style>@media (max-width:640px){ .rx { padding:10px 16px 0 !important; } }</style>

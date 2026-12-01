@@ -67,7 +67,7 @@ const REGISTER: TrackerDef = {
   upkeep: { path: 'collector_and_manual', sources: ['int-ai-risk-curated-sources'], load: { items: '0–6 statements a month (when an official assessment is published); every statement re-checked automatically', minutes: 30 },
     onBreak: 'A source that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin\'s source health; the statement is not proposed again until a person checks it. The page states the date of the last check.',
     maintainer: 'An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Register → Records), who adds statements of new assessments to ai-risk/curated.ts or in the admin.',
-    pointInTime: { asOf: RISK_AS_OF, staleAfterDays: 120 } },
+    pointInTime: { asOf: RISK_AS_OF, reviewAfterDays: 120 } },
 };
 
 const INCIDENTS: TrackerDef = {
@@ -85,7 +85,7 @@ const INCIDENTS: TrackerDef = {
     { key: 'activity_date', label: 'Activity (as the source dates it)', sql: `t.activity_date`, kind: 'date' },
     { key: 'actor', label: 'Actor (as stated)', sql: `t.actor_stated`, kind: 'text' },
     { key: 'actor_type', label: 'Kind of actor', sql: `t.actor_type`, kind: 'enum', codebook: ACTOR_TYPES, note: 'As the source attributes it; an attribution the source does not establish is marked alleged.' },
-    { key: 'techniques', label: 'Techniques', sql: `t.techniques`, kind: 'enum_list', codebook: TECHNIQUES, note: 'Proposed by written rules from the source (for ATLAS, from the techniques the case study employs); checked by a person.' },
+    { key: 'techniques', label: 'Techniques', sql: `t.techniques`, kind: 'enum_list', codebook: TECHNIQUES, note: 'Proposed by written rules from the source (for ATLAS, from the techniques the case study employs); checked against the source before publication.' },
     { key: 'categories', label: 'Risk categories', sql: `t.categories`, kind: 'enum_list', codebook: RISK_CB },
     { key: 'system', label: 'Affected AI system (as stated)', sql: `t.affected_system`, kind: 'text' },
     { key: 'status', label: 'Status', sql: `t.status`, kind: 'enum', codebook: INCIDENT_STATUS },
@@ -145,7 +145,7 @@ const ASSESSMENTS: TrackerDef = {
   upkeep: { path: 'collector_and_manual', sources: ['int-ai-risk-curated-sources', 'int-ai-safety-report', 'eu-enisa'], load: { items: '0–2 a month', minutes: 20 },
     onBreak: 'An official page that cannot be read, or whose quoted words changed, is noted in the collection run and the admin\'s source health; the page states the date of the last check.',
     maintainer: 'An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Assessments → Records).',
-    pointInTime: { asOf: RISK_AS_OF, staleAfterDays: 120 } },
+    pointInTime: { asOf: RISK_AS_OF, reviewAfterDays: 120 } },
   feed: { kind: 'framework_or_policy', label: 'Official assessment', quote: 'first_source_title' },
 };
 
@@ -174,7 +174,7 @@ const RISK_QUESTIONS: KeyQuestion[] = [
   { id: 'risk-evidence-levels', question: 'DRAFT — Which AI risk categories rest on documented events, and which on potential risks or speculative scenarios?', charts: ['risk_matrix'], headlines: ['documented_categories', 'speculative_share'],
     method: 'DRAFT — Each official statement is classified by a written rule (documented events / potential risk / speculative scenario) and the classification is confirmed by the person who approves it. The matrix counts statements per category and level; a category\'s level is the strongest level among its statements. No AI, no score.' },
   { id: 'risk-misuse', question: 'DRAFT — What misuse of AI systems and attacks on them are documented, by whom, and with which techniques?', charts: ['incidents_tech_actor', 'incidents_by_year'], headlines: ['incident_reports', 'state_linked'],
-    method: 'DRAFT — Public reports of authoritative sources, coded by written rules (actor as the source attributes it; techniques from the report or the ATLAS case study) and checked by a person. Counts are of reports, not of attacks.' },
+    method: 'DRAFT — Public reports of authoritative sources, coded by written rules (actor as the source attributes it; techniques from the report or the ATLAS case study) and checked against the source before publication. Counts are of reports, not of attacks.' },
   { id: 'risk-assessments', question: 'DRAFT — Which risks do official assessments cover, and how has that changed over time?', charts: ['assessments_timeline', 'assessments_coverage'], headlines: ['assessments'],
     method: 'DRAFT — What a document covers is read from its quoted statements in the register: the categories it defines and those it assesses; the timeline places each document at its publication date.' },
 ];
@@ -315,7 +315,7 @@ const OPINION: TrackerDef = {
   upkeep: { path: 'collector_and_manual', sources: ['int-socio-survey-toplines'], load: { items: 'about 75 results when a survey is added (about twice a year); none otherwise', minutes: 30 },
     onBreak: 'A topline that cannot be read, or whose table no longer reads cleanly, is noted in the collection run and the admin\'s source health; nothing is proposed from it.',
     maintainer: 'An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; Public Opinion on AI → Records), who adds new surveys to socioeconomic/curated.ts.',
-    pointInTime: { asOf: SOCIO_AS_OF, staleAfterDays: 240 } },
+    pointInTime: { asOf: SOCIO_AS_OF, reviewAfterDays: 240 } },
 };
 
 const SOCIO_CHARTS: ChartSpec[] = [
@@ -336,7 +336,7 @@ const SOCIO_HEADLINES: HeadlineSpec[] = [
 ];
 const SOCIO_QUESTIONS: KeyQuestion[] = [
   { id: 'socio-rigorous-evidence', question: 'DRAFT — What does rigorous evidence (RCTs or quasi-experiments) say about AI and work, learning and public services — and where is it missing?', charts: ['evidence_matrix', 'evidence_by_country'], headlines: ['studies', 'causal'],
-    method: 'DRAFT — Studies are coded by written rules from their abstracts (method, outcomes, countries) and checked by a person; the matrix counts studies by outcome and method, and empty cells show gaps. Findings are the abstracts\' own words where their licence allows; studies are never scored or combined.' },
+    method: 'DRAFT — Studies are coded by written rules from their abstracts (method, outcomes, countries) and checked against the source before publication; the matrix counts studies by outcome and method, and empty cells show gaps. Findings are the abstracts\' own words where their licence allows; studies are never scored or combined.' },
   { id: 'socio-adoption', question: 'DRAFT — How fast are firms and people adopting AI, country by country?', charts: ['indicators_lines'], headlines: ['indicator_geos'],
     method: 'DRAFT — Eurostat\'s published values for enterprises using AI and individuals using generative AI, read from its API each month and shown unchanged; a new release is approved by a person.' },
   { id: 'socio-attitudes', question: 'DRAFT — How do public attitudes to AI differ across countries?', charts: ['opinion_points'], headlines: ['opinion_countries'],

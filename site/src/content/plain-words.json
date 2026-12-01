@@ -1,0 +1,821 @@
+{
+  "_status": "DRAFT — not approved, not published. Usability review fix 21: an \"In plain words\" box for every database, observatory and tool page, keyed by page. Each box has three short parts: what this is (`what`), what you can do here (`do`) and what it does not tell you (`notTell`); `terms` are the glossary words to mark tap-to-define on that page. Listed in docs/WORDING-PACK-GLOSSARY.md for the owner's approval. A box with `showOnlyWhen` is shown only when that condition is met (CLAUDE.md rule 1: everything visible is Live). `basis` names the content or code each box was checked against; it is not shown. `_check` is the Flesch-Kincaid grade of the box (target 8 or lower).",
+  "version": "draft-2026-12-01",
+  "ui": {
+    "_status": "DRAFT",
+    "title": "In plain words",
+    "what": "What this is",
+    "do": "What you can do here",
+    "notTell": "What it does not tell you",
+    "glossary": "Glossary",
+    "more": "More",
+    "less": "Less"
+  },
+  "pages": {
+    "home": {
+      "route": "/",
+      "name": "Home",
+      "kind": "home",
+      "what": "aipolicy is a record of how AI is governed, and a watch on how AI itself is changing. Every fact links to its source.",
+      "do": "Pick what you need below, search the records, or open a database or an observatory.",
+      "notTell": "It does not score or rank countries or companies, and it is not legal advice.",
+      "terms": [
+        "record",
+        "source",
+        "database",
+        "observatory"
+      ],
+      "basis": "docs/WORDING-PACK-FRAMING.md one_line; competitor check 'Scores'; design pass (docs/WORDING-PACK-DESIGN-PASS.md)",
+      "_check": {
+        "sentences": 4,
+        "words": 58,
+        "fkGrade": null
+      }
+    },
+    "databases": {
+      "route": "/databases/",
+      "name": "Databases",
+      "kind": "arm",
+      "what": "These databases are the record of how AI is governed. They cover laws, court and regulator cases, harm cases, public-sector AI and routes to remedy.",
+      "do": "Pick a database, search its records and open the source behind each fact.",
+      "notTell": "No database is a full list, and coverage differs from country to country.",
+      "terms": [
+        "database",
+        "record",
+        "source",
+        "coverage",
+        "living-database"
+      ],
+      "basis": "arms/five-arms.json databases; arms/databases.json cards",
+      "_check": {
+        "sentences": 4,
+        "words": 51,
+        "fkGrade": 7.0
+      }
+    },
+    "observatories": {
+      "route": "/observatories/",
+      "name": "Observatories",
+      "kind": "arm",
+      "what": "Observatories watch how AI itself, and its effects, are changing. There are six, each on one field, such as new models or AI risks.",
+      "do": "Open one to see what is new each month and browse its trackers, with a source for every item.",
+      "notTell": "Laws and court cases are kept in the databases, not here, and nothing is scored or ranked.",
+      "terms": [
+        "observatory",
+        "tracker",
+        "field-development",
+        "no-ranking"
+      ],
+      "basis": "arms/observatories.json; DECISIONS.md 1 Dec 2026 (databases vs observatories)",
+      "_check": {
+        "sentences": 4,
+        "words": 60,
+        "fkGrade": 5.2
+      }
+    },
+    "research": {
+      "route": "/research/",
+      "name": "Research & Analysis",
+      "kind": "arm",
+      "what": "Tools that count and compare what the aipolicy databases and observatories have published.",
+      "do": "Compare places side by side, follow events on a timeline, see trends by year and notable changes by month.",
+      "notTell": "A count shows how much has been recorded so far. It does not show how well a place governs AI.",
+      "terms": [
+        "published",
+        "no-ranking",
+        "coverage",
+        "signal"
+      ],
+      "basis": "arms/analysis.json page, tools, method",
+      "_check": {
+        "sentences": 4,
+        "words": 52,
+        "fkGrade": 5.8
+      }
+    },
+    "intelligence-hub": {
+      "route": "/intelligence-hub/",
+      "name": "Intelligence Hub",
+      "kind": "arm",
+      "what": "Databases on AI rules and how they are used. They cover laws and standards, enforcement, public-sector AI, impact assessments and implementation.",
+      "do": "Open a database, or start from a country, and check each record against its source.",
+      "notTell": "Coverage is still being built, so a gap means nothing is recorded yet.",
+      "terms": [
+        "database",
+        "living-database",
+        "coverage",
+        "jurisdictions-in-scope"
+      ],
+      "basis": "hub/ui-register.json entrance; arms/databases.json hub group",
+      "_check": {
+        "sentences": 4,
+        "words": 49,
+        "fkGrade": 7.7
+      }
+    },
+    "ai-bias": {
+      "route": "/registry/",
+      "name": "AI Bias",
+      "kind": "arm",
+      "what": "Databases on what happens to people when AI is used: cases of harm, tests of AI systems and routes to remedy.",
+      "do": "Find documented cases, see how AI systems were tested, and look up ways to complain or appeal.",
+      "notTell": "It is not legal advice, and no database here is a full count of harm.",
+      "terms": [
+        "incident",
+        "evaluation",
+        "accountability-mechanism",
+        "bias"
+      ],
+      "basis": "arms/databases.json bias group (Incident Map, Evaluations, Accountability)",
+      "_check": {
+        "sentences": 3,
+        "words": 53,
+        "fkGrade": 6.7
+      }
+    },
+    "incident-map": {
+      "route": "/registry/incident-map/",
+      "name": "AI Incident Map",
+      "kind": "database",
+      "what": "Cases where an AI or automated system harmed people, or is alleged in court to have done so.",
+      "do": "Filter by status, sector or type of harm, and open a case to read its sources and see how far it has got.",
+      "notTell": "It is a selection of cases, not a count of all harm. A pending case or a settlement is not a finding.",
+      "terms": [
+        "incident",
+        "evidence-grade",
+        "allegation",
+        "settlement",
+        "procedural-status"
+      ],
+      "basis": "incident-map.json dash, common.devNote, definitions",
+      "_check": {
+        "sentences": 4,
+        "words": 63,
+        "fkGrade": 5.2
+      }
+    },
+    "evaluations": {
+      "route": "/evaluations/",
+      "name": "AI System Evaluation & Audit Database",
+      "kind": "database",
+      "what": "Published tests and audits of AI systems and models, and who carried them out.",
+      "do": "See which version was tested, when and how, and whether a source says the tester was independent.",
+      "notTell": "A result holds only for the version and date tested. It does not show that a system is safe, fair or lawful.",
+      "terms": [
+        "evaluation",
+        "audit",
+        "independent-evaluation",
+        "self-reported",
+        "benchmark"
+      ],
+      "basis": "evaluations.json common.scopeNote; evaluations/definition.ts rules",
+      "_check": {
+        "sentences": 4,
+        "words": 53,
+        "fkGrade": 4.9
+      }
+    },
+    "accountability": {
+      "route": "/accountability/",
+      "name": "AI Accountability & Remedy Database",
+      "kind": "database",
+      "what": "Ways to get an explanation or a human review, to complain, or to appeal when AI is used in a decision about people.",
+      "do": "Look up routes by country and body, with the law behind each one and what sources say about how it works in practice.",
+      "notTell": "This is not legal advice. A right in law may not work in practice; for your own case, ask the body named on the record.",
+      "terms": [
+        "accountability-mechanism",
+        "right-to-explanation",
+        "human-review",
+        "legal-basis",
+        "practical-availability"
+      ],
+      "basis": "accountability.json common.standingNote; accountability/definition.ts rules",
+      "_check": {
+        "sentences": 4,
+        "words": 71,
+        "fkGrade": 6.6
+      }
+    },
+    "bias-registry": {
+      "route": "/registry/",
+      "name": "aipolicy Bias Registry",
+      "kind": "database",
+      "what": "Totals from people's own private reports of unfair treatment by AI.",
+      "do": "See totals and trends from reports whose authors agreed to an anonymous summary.",
+      "notTell": "Single reports are never shown, and small counts are held back. The totals do not show how common AI bias is.",
+      "terms": [
+        "aggregate-statistics",
+        "bias"
+      ],
+      "showOnlyWhen": "Only once aggregate statistics are published and the Bias Registry is Live (CLAUDE.md rule 1; intake is hidden until it can operate).",
+      "basis": "arms/databases.json biasRegistry, summaries; methodology.json limits",
+      "_check": {
+        "sentences": 4,
+        "words": 45,
+        "fkGrade": 5.8
+      }
+    },
+    "law-and-standards": {
+      "route": "/intelligence-hub/law-and-standards/",
+      "name": "Global AI Law & Standards Database",
+      "kind": "database",
+      "what": "AI laws, rules, strategies and the bodies in charge of them, around the world.",
+      "do": "Find a law, see its status and key dates, and check its sources and how far it has been verified.",
+      "notTell": "Few records for a country may just mean little is recorded yet. A draft is not law.",
+      "terms": [
+        "law",
+        "binding",
+        "non-binding",
+        "in-force",
+        "draft-bill",
+        "jurisdictions-in-scope"
+      ],
+      "basis": "hub/ui.json landing, common.devNote; api/src/routes/intel.ts definitions",
+      "_check": {
+        "sentences": 4,
+        "words": 51,
+        "fkGrade": 4.0
+      }
+    },
+    "enforcement": {
+      "route": "/enforcement/",
+      "name": "AI Enforcement & Litigation Tracker",
+      "kind": "database",
+      "what": "Investigations, complaints, fines, court cases and appeals about AI systems, each with its official source.",
+      "do": "See how far each matter has got, and open the official decision or filing.",
+      "notTell": "An investigation or a complaint is not a finding of wrongdoing. It is not a full list.",
+      "terms": [
+        "enforcement-action",
+        "procedural-status",
+        "investigation",
+        "finding",
+        "settlement",
+        "appeal"
+      ],
+      "basis": "enforcement.json; enforcement/definition.ts rules",
+      "_check": {
+        "sentences": 4,
+        "words": 46,
+        "fkGrade": 6.9
+      }
+    },
+    "algorithm-register": {
+      "route": "/intelligence-hub/algorithm-register/",
+      "name": "Global Algorithm Register",
+      "kind": "database",
+      "what": "AI and computer systems that public bodies have listed in their own official registers.",
+      "do": "See where systems are declared and what they are used for, and open the official entry, in its own language.",
+      "notTell": "It shows only what bodies chose or had to declare. More entries means more is published, not more use.",
+      "terms": [
+        "algorithm-register",
+        "declared",
+        "algorithm",
+        "coverage"
+      ],
+      "basis": "hub/ui-register.json dash, methodology",
+      "_check": {
+        "sentences": 4,
+        "words": 53,
+        "fkGrade": 6.1
+      }
+    },
+    "impact-assessments": {
+      "route": "/impact-assessments/",
+      "name": "AI Impact Assessment Registry",
+      "kind": "database",
+      "what": "Published reviews of how an AI system may affect people, such as rights, privacy or equality reviews.",
+      "do": "See who assessed which system, under which framework, and whether it was finished and published.",
+      "notTell": "An assessment does not prove that a system is lawful, safe or fair. Most assessments are never published.",
+      "terms": [
+        "impact-assessment",
+        "fria",
+        "dpia"
+      ],
+      "basis": "impact-assessments.json common; impact-assessments/definition.ts methodology.limitations",
+      "_check": {
+        "sentences": 4,
+        "words": 50,
+        "fkGrade": 7.5
+      }
+    },
+    "standards-implementation": {
+      "route": "/standards-implementation/",
+      "name": "Standards Implementation Tracker",
+      "kind": "database",
+      "what": "Proof of what happens to AI standards after they come out: use in law, uptake by other bodies, and use that named bodies state.",
+      "do": "See which law or body refers to which version of a standard, with the source.",
+      "notTell": "Publishing a standard is not adopting it, and no record shows that anyone meets a standard. The standard's text is not here.",
+      "terms": [
+        "standard",
+        "harmonised-standard",
+        "certification",
+        "conformity-assessment"
+      ],
+      "basis": "standards-implementation.json common; definition.ts rules",
+      "_check": {
+        "sentences": 4,
+        "words": 61,
+        "fkGrade": 6.0
+      }
+    },
+    "governance-implementation": {
+      "route": "/governance-implementation/",
+      "name": "AI Governance Implementation Database",
+      "kind": "database",
+      "what": "Measures of how each place puts AI rules into practice: in law, in public bodies and in what they do.",
+      "do": "Pick a measure or a place and see each value with its source.",
+      "notTell": "It is not a ranking and has no total score. A gap means nothing is collected yet, never \"no\".",
+      "terms": [
+        "indicator",
+        "codebook",
+        "no-ranking",
+        "implementation"
+      ],
+      "basis": "governance-implementation.json common, home",
+      "_check": {
+        "sentences": 4,
+        "words": 52,
+        "fkGrade": 4.2
+      }
+    },
+    "ai-law-provisions": {
+      "route": "/ai-law-provisions/",
+      "name": "AI Law Provision Matrix",
+      "kind": "database",
+      "what": "Major AI laws read clause by clause against the same 31 questions.",
+      "do": "Pick a question and a law to see the article and the law's exact words, or compare laws side by side.",
+      "notTell": "This is not legal advice. \"Not found\" means not in that text on that date; other laws may cover it.",
+      "terms": [
+        "provision-matrix",
+        "provision",
+        "codebook",
+        "value-not-found",
+        "coding-date"
+      ],
+      "basis": "law-provisions.json; law-provisions/codebook.ts",
+      "_check": {
+        "sentences": 4,
+        "words": 53,
+        "fkGrade": 3.8
+      }
+    },
+    "research-publications": {
+      "route": "/research-publications/",
+      "name": "Research Publications",
+      "kind": "database",
+      "what": "Research papers, reports and preprints on AI policy, with authors, venue and date as published.",
+      "do": "Search and filter by topic or type, then open the paper.",
+      "notTell": "Being listed is not a mark of quality. A preprint has not been peer-reviewed as such.",
+      "terms": [
+        "preprint",
+        "peer-review",
+        "doi",
+        "inclusion-rule"
+      ],
+      "basis": "research-publications.json explorer.standingNote",
+      "_check": {
+        "sentences": 4,
+        "words": 42,
+        "fkGrade": 5.4
+      }
+    },
+    "obs-frontier-ai": {
+      "route": "/observatories/frontier-ai/",
+      "name": "Frontier AI & Models Observatory",
+      "kind": "observatory",
+      "what": "Follows new AI models: who released them, what the developer says they can do, whether the weights are open, and news on computing power.",
+      "do": "Compare models side by side as stated, and see what each developer discloses, such as model cards and test results.",
+      "notTell": "Claims come from the developers; we have not checked them. Nothing is scored or ranked.",
+      "terms": [
+        "frontier-model",
+        "open-weights",
+        "model-card",
+        "benchmark",
+        "self-reported",
+        "flop"
+      ],
+      "basis": "arms/observatories.json items[0]; trackers/registry.ts models, disclosures, compute",
+      "_check": {
+        "sentences": 4,
+        "words": 59,
+        "fkGrade": 6.6
+      }
+    },
+    "obs-ai-safety": {
+      "route": "/observatories/ai-safety/",
+      "name": "AI Safety & Alignment Observatory",
+      "kind": "observatory",
+      "what": "Follows the safety promises AI developers have made, the public proof that they kept them, and how their safety frameworks change.",
+      "do": "Read each promise in its own words, and the proof found, with sources.",
+      "notTell": "\"No public evidence found\" means none was found where we looked. It does not mean nothing was done.",
+      "terms": [
+        "safety-commitment",
+        "safety-framework",
+        "alignment",
+        "evaluation"
+      ],
+      "basis": "arms/observatories.json items[1]; safety-commitments, safety-frameworks definitions",
+      "_check": {
+        "sentences": 4,
+        "words": 52,
+        "fkGrade": 5.1
+      }
+    },
+    "obs-ai-risk": {
+      "route": "/observatories/ai-risk/",
+      "name": "AI Risk Intelligence Observatory",
+      "kind": "observatory",
+      "what": "Tracks AI risks as official sources describe them, and keeps real harm apart from possible and speculative risks.",
+      "do": "See each risk type, how official sources define it, and attacks on or with AI as sources report them.",
+      "notTell": "Counts do not show how likely or how serious a risk is. A speculative scenario is never shown as fact.",
+      "terms": [
+        "documented-event",
+        "potential-risk",
+        "speculative-scenario",
+        "algorithmic-discrimination",
+        "jailbreak",
+        "deepfake"
+      ],
+      "basis": "arms/observatories.json riskRegister; ai-risk/definition.ts",
+      "_check": {
+        "sentences": 4,
+        "words": 57,
+        "fkGrade": 6.7
+      }
+    },
+    "obs-ai-geopolitics": {
+      "route": "/observatories/ai-geopolitics/",
+      "name": "AI Geopolitics & Strategy Observatory",
+      "kind": "observatory",
+      "what": "How states compete and work together on AI: limits written in law, such as for computing power, and export controls and chip policy.",
+      "do": "See each measure with its legal text, status and date.",
+      "notTell": "Strategies and treaties are kept in the Law & Standards database; this page only links to them.",
+      "terms": [
+        "compute-threshold",
+        "flop",
+        "export-control",
+        "national-ai-strategy"
+      ],
+      "basis": "arms/observatories.json items[3]; strategic-measures/definition.ts",
+      "_check": {
+        "sentences": 3,
+        "words": 49,
+        "fkGrade": 7.9
+      }
+    },
+    "obs-ai-socioeconomic": {
+      "route": "/observatories/ai-socioeconomic/",
+      "name": "AI Socioeconomic Impact Observatory",
+      "kind": "observatory",
+      "what": "What studies, official figures and polls say about how AI affects jobs, pay, schools and public services.",
+      "do": "See how each study was done and what it found, and read figures and poll results just as they were published.",
+      "notTell": "We never add up the results of different studies. We never set one poll against another.",
+      "terms": [
+        "empirical-study",
+        "rct",
+        "quasi-experiment",
+        "official-statistic",
+        "public-opinion-survey"
+      ],
+      "basis": "socioeconomic/definition.ts",
+      "_check": {
+        "sentences": 4,
+        "words": 54,
+        "fkGrade": 6.1
+      }
+    },
+    "obs-ai-research": {
+      "route": "/observatories/ai-research/",
+      "name": "AI Research Intelligence Observatory",
+      "kind": "observatory",
+      "what": "What AI research is published, where, by whom and on which topics, and when the main conferences meet.",
+      "do": "Follow topics month by month and open each paper in Research Publications.",
+      "notTell": "A count of papers is not a mark of quality or importance.",
+      "terms": [
+        "preprint",
+        "peer-review",
+        "doi",
+        "inclusion-rule"
+      ],
+      "basis": "arms/observatories.json items[5]; trackers/registry.ts papers",
+      "_check": {
+        "sentences": 3,
+        "words": 42,
+        "fkGrade": 6.7
+      }
+    },
+    "research-compare": {
+      "route": "/research/compare/",
+      "name": "Compare jurisdictions",
+      "kind": "tool",
+      "what": "Two to four places side by side, counted from published records.",
+      "do": "Pick places, then open the records behind each count.",
+      "notTell": "A bigger number means more has been recorded, not better or stricter rules. There is no score and no ranking.",
+      "terms": [
+        "jurisdiction",
+        "no-ranking",
+        "coverage"
+      ],
+      "basis": "arms/analysis.json compare",
+      "_check": {
+        "sentences": 4,
+        "words": 40,
+        "fkGrade": 3.7
+      }
+    },
+    "research-timeline": {
+      "route": "/research/timeline/",
+      "name": "Timeline",
+      "kind": "tool",
+      "what": "Dated events from the databases and observatories, newest first.",
+      "do": "Filter by place, kind of event, words or dates, and open each record and its source.",
+      "notTell": "An event that is missing may simply not be recorded yet.",
+      "terms": [
+        "record",
+        "coverage"
+      ],
+      "basis": "arms/analysis.json timeline",
+      "_check": {
+        "sentences": 3,
+        "words": 36,
+        "fkGrade": 6.1
+      }
+    },
+    "research-trends": {
+      "route": "/research/trends/",
+      "name": "Trends",
+      "kind": "tool",
+      "what": "Published records per year, with one chart for each kind of record.",
+      "do": "Show all places, up to four, or a group of countries.",
+      "notTell": "A rise may reflect more collecting, not more activity. Earlier years hold fewer records, and this year is not over.",
+      "terms": [
+        "coverage",
+        "published"
+      ],
+      "basis": "arms/analysis.json trends.caveat",
+      "_check": {
+        "sentences": 4,
+        "words": 43,
+        "fkGrade": 4.2
+      }
+    },
+    "research-signals": {
+      "route": "/research/signals/",
+      "name": "Signals",
+      "kind": "tool",
+      "what": "Notable changes month by month, picked by written rules, not by judgement or AI.",
+      "do": "Filter by month, rule or place, and open each record and its source.",
+      "notTell": "A signal does not say a change is good, bad or more important. A decision under appeal is not final.",
+      "terms": [
+        "signal",
+        "written-rule",
+        "binding",
+        "appeal"
+      ],
+      "basis": "arms/analysis.json signals",
+      "_check": {
+        "sentences": 4,
+        "words": 47,
+        "fkGrade": 5.3
+      }
+    },
+    "research-method": {
+      "route": "/research/method/",
+      "name": "How the analysis works",
+      "kind": "tool",
+      "what": "The rules behind every count in Research & Analysis, in plain words.",
+      "do": "Read the rule behind any number before you use it.",
+      "notTell": "It explains how we count. It does not judge any law or place.",
+      "terms": [
+        "written-rule",
+        "published"
+      ],
+      "basis": "arms/analysis.json method",
+      "_check": {
+        "sentences": 4,
+        "words": 34,
+        "fkGrade": 4.0
+      }
+    },
+    "hub-countries": {
+      "route": "/intelligence-hub/countries/",
+      "name": "Country profiles",
+      "kind": "tool",
+      "what": "A page for every place in scope, with its AI laws, strategies, public bodies and recent changes.",
+      "do": "Open a country to see its records, each with its source and how far it was checked.",
+      "notTell": "A profile with few records means little is recorded so far, not that the country does little.",
+      "terms": [
+        "jurisdictions-in-scope",
+        "coverage",
+        "record"
+      ],
+      "basis": "hub/ui.json countries.lede",
+      "_check": {
+        "sentences": 3,
+        "words": 51,
+        "fkGrade": 6.8
+      }
+    },
+    "hub-profiles": {
+      "route": "/intelligence-hub/profiles/",
+      "name": "Profiles and comparisons",
+      "kind": "tool",
+      "what": "What the databases hold for each place, organisation and sector, counted from published records.",
+      "do": "Pick a place, an organisation or a sector and follow the links to the records.",
+      "notTell": "Being in scope does not mean a place is covered yet.",
+      "terms": [
+        "jurisdictions-in-scope",
+        "coverage"
+      ],
+      "basis": "hub/intelligence.json index",
+      "_check": {
+        "sentences": 3,
+        "words": 40,
+        "fkGrade": 6.4
+      }
+    },
+    "hub-atlas": {
+      "route": "/intelligence-hub/atlas/",
+      "name": "Atlas",
+      "kind": "tool",
+      "what": "A world map that shows one measure at a time, such as whether a country has a national AI strategy.",
+      "do": "Choose what the colours show, and read the same values as a list.",
+      "notTell": "There is no combined score and no ranking.",
+      "terms": [
+        "indicator",
+        "no-ranking",
+        "national-ai-strategy"
+      ],
+      "basis": "hub/ui.json atlas.lede",
+      "_check": {
+        "sentences": 3,
+        "words": 41,
+        "fkGrade": 4.7
+      }
+    },
+    "hub-calendar": {
+      "route": "/intelligence-hub/calendar/",
+      "name": "Calendar",
+      "kind": "tool",
+      "what": "Coming dates from the published records: deadlines, dates when laws start, consultations, votes and reviews.",
+      "do": "Look ahead by date and open the record behind each date.",
+      "notTell": "Only recorded dates appear, and dates can change. Check the official source before you rely on one.",
+      "terms": [
+        "entry-into-force",
+        "application-date"
+      ],
+      "basis": "hub/ui.json calendar.lede",
+      "_check": {
+        "sentences": 4,
+        "words": 43,
+        "fkGrade": 5.6
+      }
+    },
+    "hub-coverage": {
+      "route": "/intelligence-hub/coverage/",
+      "name": "Coverage",
+      "kind": "tool",
+      "what": "For each place and each database: how many records are published, and whether an official source is covered.",
+      "do": "See where our collection is strong and where it has gaps.",
+      "notTell": "A gap is a gap in our collection, not a lack of activity in that place.",
+      "terms": [
+        "coverage",
+        "official-source",
+        "jurisdictions-in-scope"
+      ],
+      "basis": "hub/coverage.json",
+      "_check": {
+        "sentences": 3,
+        "words": 45,
+        "fkGrade": 6.3
+      }
+    },
+    "hub-developments": {
+      "route": "/intelligence-hub/developments/",
+      "name": "Developments",
+      "kind": "tool",
+      "what": "A dated feed of AI rule changes: new bills and laws, guidance, enforcement, court decisions, strategies and agreements.",
+      "do": "By default you see only items whose record is verified. You can choose to see all recorded items, each with its label.",
+      "notTell": "Items not yet verified should be treated as under review.",
+      "terms": [
+        "verification",
+        "primary-source"
+      ],
+      "basis": "hub/ui.json developments",
+      "_check": {
+        "sentences": 4,
+        "words": 50,
+        "fkGrade": 7.0
+      }
+    },
+    "hub-implementation": {
+      "route": "/intelligence-hub/implementation/",
+      "name": "Implementation",
+      "kind": "tool",
+      "what": "For each AI law that has been passed: what has happened since, such as guidance, new bodies, sandboxes and enforcement.",
+      "do": "Follow a law from its adoption to the steps that put it to work.",
+      "notTell": "Passing a law is not the same as putting it to work. A date that passed without proof is marked as such.",
+      "terms": [
+        "implementation",
+        "adopted",
+        "regulatory-sandbox"
+      ],
+      "basis": "hub/ui.json implementation.lede",
+      "_check": {
+        "sentences": 4,
+        "words": 56,
+        "fkGrade": 4.4
+      }
+    },
+    "hub-international": {
+      "route": "/intelligence-hub/international/",
+      "name": "International agreements",
+      "kind": "tool",
+      "what": "International AI agreements, and each country's role in them, such as signatory, party, member or observer.",
+      "do": "Open an agreement to see who takes part and in what role.",
+      "notTell": "It lists roles as recorded. It does not judge how a country applies an agreement.",
+      "terms": [
+        "international-agreement",
+        "binding"
+      ],
+      "basis": "hub/ui.json international.lede",
+      "_check": {
+        "sentences": 4,
+        "words": 43,
+        "fkGrade": 7.3
+      }
+    },
+    "hub-institutions": {
+      "route": "/intelligence-hub/institutions/",
+      "name": "Institutions",
+      "kind": "tool",
+      "what": "Ministries, regulators, AI offices and other bodies with a recorded role in AI rules, by country.",
+      "do": "Sort the list and see which published laws name each body.",
+      "notTell": "A body's role is shown only as a published instrument records it.",
+      "terms": [
+        "regulator",
+        "enforcement-authority"
+      ],
+      "basis": "hub/ui.json institutions",
+      "_check": {
+        "sentences": 3,
+        "words": 39,
+        "fkGrade": 7.6
+      }
+    },
+    "hub-changes": {
+      "route": "/intelligence-hub/changes/",
+      "name": "What changed",
+      "kind": "tool",
+      "what": "New, changed, newly verified and removed records from the latest monthly update.",
+      "do": "See what changed in the last update, and open each record.",
+      "notTell": "Records taken out of publication are no longer shown.",
+      "terms": [
+        "monthly-update",
+        "living-database"
+      ],
+      "basis": "hub/ui.json changes",
+      "_check": {
+        "sentences": 3,
+        "words": 32,
+        "fkGrade": 6.6
+      }
+    },
+    "governance-codebook": {
+      "route": "/governance-implementation/codebook/",
+      "name": "Indicator codebook",
+      "kind": "tool",
+      "what": "Each measure used in the governance database, with what it means, its unit, its source and its rules.",
+      "do": "Read exactly how a value is decided before you use it.",
+      "notTell": "A measure is a draft until a researcher approves it, and drafts are not used.",
+      "terms": [
+        "codebook",
+        "indicator"
+      ],
+      "basis": "governance-implementation.json codebook.lede",
+      "_check": {
+        "sentences": 3,
+        "words": 44,
+        "fkGrade": 6.5
+      }
+    },
+    "search": {
+      "route": "/search/",
+      "name": "Search",
+      "kind": "tool",
+      "what": "One search across everything published so far, including the records of every database.",
+      "do": "Type a word and narrow the results by type.",
+      "notTell": "Results cover only what is published today. Private reports to the Bias Registry are never shown.",
+      "terms": [
+        "published",
+        "record"
+      ],
+      "basis": "search/ui.json intro",
+      "_check": {
+        "sentences": 4,
+        "words": 38,
+        "fkGrade": 7.4
+      }
+    }
+  }
+}

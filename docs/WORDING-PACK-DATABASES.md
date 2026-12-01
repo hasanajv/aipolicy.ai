@@ -225,3 +225,41 @@ approve these labels, or the pages hide the evidence bar until approved** (one s
 | `research.trends` | Trends of this database |
 | `research.timeline` | This database on the timeline |
 | `research.compare` | Compare jurisdictions |
+
+## Subject groups (IA review change 1, 1 Dec 2026) — DRAFT
+
+The Databases arm (`/databases/`, the About "How aipolicy is built" list, the architecture's database groups) lists the
+databases in four subject groups, replacing "AI Bias" and "Intelligence Hub" (`site/src/content/arms/databases.json`
+cards.groups). The AI Law Provision Matrix is listed under Laws and rules and is now listed and indexable (its own
+wording stays DRAFT in docs/WORDING-PACK-PROVISIONS.md). The Bias Registry card is shown only once its intake operates.
+
+| Group (DRAFT) | Note (DRAFT) | Databases |
+|---|---|---|
+| Laws and rules | AI laws, regulations and strategies, the major AI laws compared clause by clause, and the technical standards that laws rely on. | Global AI Law & Standards Database · AI Law Provision Matrix · Standards Implementation |
+| AI in government | AI and algorithms that public bodies say they use, and published assessments of what those systems could do to people. | Global Algorithm Register · AI Impact Assessments |
+| Oversight and enforcement | Published tests and audits of AI systems, and the fines, orders and court cases about them. | AI System Evaluation & Audit · AI Enforcement & Litigation |
+| Harm and remedy | Documented cases where an AI system harmed people, and your rights and routes to remedy when AI decides about you. | AI Incident Map · AI Accountability & Remedy · (aipolicy Bias Registry, once its intake operates) |
+
+Also DRAFT: the Provision Matrix card's one line "Major AI laws compared clause by clause, with the exact words of each
+law." and count label "coded provisions"; the architecture fallback "Ten databases in four subject groups"; the
+breadcrumb of Evaluations, Accountability and the AI Incident Map now starts at "Databases" (was "AI Bias" /
+"Bias Registry"). The AI Governance Implementation Database appears under "Other databases" until its move to Research
+& Analysis as indicators (IA review §2.2).
+
+## Open downloads (1 Dec 2026, owner: "yes") — DRAFT
+
+| Where | Was | Now (DRAFT) |
+|---|---|---|
+| Download line of Enforcement, Impact Assessments, Evaluations, Standards Implementation, Accountability, Research Publications, Governance Implementation | Download (CSV, Excel, JSON) — free reader account | Download (CSV, Excel, JSON) — open data, no account needed |
+| Hub use note | The published records can be downloaded with a free account, and cited. … | The published records can be downloaded without an account, and cited. … |
+| Register use note | The whole register can be downloaded with a free account. … | The whole register can be downloaded without an account. … |
+| Bias Registry aggregates note | With a free account, the published aggregate tables can be downloaded: … | Without an account, the published aggregate tables can be downloaded: … |
+| Download buttons | "Free account" lock tag and sign-in dialog | Removed: a plain download link |
+
+Databases arm texts (DRAFT, `arms/five-arms.json` databases, `home.json` workCycle[0], `architecture.json` armTips):
+title "Ten open databases, in four subject groups." (was "…, in two groups."); lede "Databases are the record of how
+AI is governed. The aipolicy databases in one place, in four subject groups: laws and rules, AI in government,
+oversight and enforcement, harm and remedy. Living databases, updated monthly. Every record is checked against its
+source before publication."; page title "AI Policy Databases — aipolicy"; description and the one-line arm texts name
+the four groups instead of "AI Bias and the Intelligence Hub".
+Map note (DRAFT): "… The AI Governance Implementation Database and the AI Law Provision Matrix are not mapped here: they have no country breakdown on this page yet." (was: "The Bias Registry and the AI Governance Implementation Database are not mapped here: the first publishes no places, the second …").

@@ -6,11 +6,16 @@
 // Data: the public API (published items only) or, in the owner's review preview build (PUBLIC_OBS_REVIEW_PREVIEW=1, never
 // production), the collected candidates baked in at build time, under a prominent label. Nothing is invented: no sample
 // items, no placeholder numbers; empty states say honestly what happens next. Wording: content/arms/observatories.json (DRAFT).
+import { on } from '../../lib/features.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import O from '../../content/arms/observatories.json';
 import { sourceFor, useGet, dateText, monthText, num, rangeText, fill } from './obs/data.js';
 import { ChartCard } from './obs/Charts.jsx';
 import { TrackersSection } from './obs/Trackers.jsx';
+import { QuestionFigure } from './obs/Figures.jsx';
+import { TitleBlock } from '../ds/TitleBlock.jsx';
+import { StatusChip } from '../ds/StatusChip.jsx';
+import { Brand } from '../Brand.jsx';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 
 const strip = (s) => String(s ?? '').replace(/^DRAFT — /, '');
@@ -45,7 +50,7 @@ export function ObservatoryCards({ preview }) {
         return (
           <li class={`obs-product${active ? ' is-active' : ''}`} data-observatory={o.slug}>
             <p class="obs-product__top"><span class="obs-product__num">{o.num}</span>
-              <span class={`obs-stage obs-stage--${x?.stage ?? 'in_build'}`}>{O.card.stage[x?.stage ?? 'in_build']}</span></p>
+              {O.card.stage[x?.stage ?? 'in_build'] && <span class={`obs-stage obs-stage--${x?.stage ?? 'in_build'}`}>{O.card.stage[x?.stage ?? 'in_build']}</span>}</p>
             <h3 class="obs-product__name"><a href={`/observatories/${o.slug}/`}>{o.name}</a></h3>
             <p class="obs-product__text">{o.short}</p>
             <div class="obs-product__tracks">
@@ -69,7 +74,8 @@ export function ObservatoryCards({ preview }) {
 }
 
 // ------------------------------------------------------------------ one observatory
-const SECTIONS = ['summary', 'feed', 'trackers', 'indicators', 'briefing', 'method', 'related'];
+// The monthly briefing is written with AI: its section is shown only once AI-written content operates (content/features.json).
+const SECTIONS = ['summary', 'feed', 'trackers', 'indicators', ...(on('aiWriting') ? ['briefing'] : []), 'method', 'related'];
 /** The page's parts: "Key questions" follows "At a glance" when the observatory defines questions (step 2). */
 const sectionsOf = (ov) => (ov?.questions?.length ? ['summary', 'questions', ...SECTIONS.slice(1)] : SECTIONS);
 
@@ -209,7 +215,8 @@ function Summary({ src, overview, preview, o }) {
 /** One figure of a key question, as a sentence: the value computed by its written rule, its label and what it is out of. */
 function Fact({ h }) {
   const Q = O.questions;
-  const pct = h.of > 0 ? Math.round((h.value / h.of) * 100) : null;
+  // The percentage is the API's, by the platform's one rounding rule (api trackers/dates.ts sharePercent; methodology audit C6).
+  const pct = h.percent_text ?? null;
   let figure;
   if (h.kind === 'share') figure = <><strong class="obs-fact__v">{num(h.value)}</strong> {fill(Q.of, { value: '', of: num(h.of) }).trim()}{pct != null && <span class="obs-fact__pct"> ({pct}%)</span>}</>;
   else if (h.kind === 'distinct' && h.of_distinct) figure = <><strong class="obs-fact__v">{num(h.value)}</strong> {fill(Q.of, { value: '', of: num(h.of) }).trim()}</>;
@@ -250,27 +257,19 @@ function KeyQuestions({ src, overview, preview }) {
     || (c.series ?? []).some((x) => (x.points ?? []).some((p) => p.n > 0)));
   const empty = (q) => (q.headlines ?? []).every((id) => !heads[id] || (!heads[id].value && !heads[id].text))
     && (!q.charts?.length || (ind.data && q.charts.every((id) => !chartHasData(charts[id]))));
+  // Design pass of 1 Dec 2026: each question is a numbered figure (headline number, chart, Chart / Table / Method as
+  // layers of one frame). A question without published data is not shown; in the review preview it stays, as a line.
+  const shown = overview.questions.map((q, i) => ({ q, qn: i + 1 })).filter((z) => preview || !empty(z.q));
+  if (!shown.length) return <p class="obs-empty-line">{O.questions.empty} <a href="#related">{O.empty.related} →</a></p>;
+  let n = 0;
   return (
-    <ol class="obs-questions" data-no-justify>
-      {overview.questions.map((q, i) => empty(q) ? (
-        <li class={`obs-question obs-question--empty${wide[i] ? ' obs-question--wide' : ''}`} id={`q-${q.id}`}>
-          <div class="obs-question__head"><p class="obs-question__num" aria-hidden="true">Q{i + 1}</p><h3 class="obs-question__title">{strip(q.question)}</h3></div>
-          <p class="obs-empty-line">{preview ? O.summary.emptyPreview : O.questions.empty} <a href="#related">{O.empty.related} →</a></p>
-          <p class="obs-question__method"><strong>{O.questions.method}:</strong> {strip(q.method)}</p>
+    <ol class="obs-figs" data-no-justify>
+      {shown.map(({ q, qn }) => empty(q) ? (
+        <li class="obs-question obs-question--empty" id={`q-${q.id}`}>
+          <div class="obs-question__head"><p class="obs-question__num" aria-hidden="true">Q{qn}</p><h3 class="obs-question__title">{strip(q.question)}</h3></div>
+          <p class="obs-empty-line">{O.summary.emptyPreview}</p>
         </li>
-      ) : (
-        <li class={`obs-question${q.charts?.length ? '' : ' obs-question--nochart'}${wide[i] ? ' obs-question--wide' : ''}`} id={`q-${q.id}`}>
-          <div class="obs-question__head">
-            <p class="obs-question__num" aria-hidden="true">Q{i + 1}</p>
-            <h3 class="obs-question__title">{strip(q.question)}</h3>
-          </div>
-          <div class="obs-question__facts">{(q.headlines ?? []).map((id) => heads[id] && <Fact h={heads[id]} />)}</div>
-          {q.charts?.length > 0 && <div class="obs-question__charts">{q.charts.map((id) => (charts[id] ? <ChartCard chart={charts[id]} O={O} preview={!!preview} compact />
-            : <p class="obs-small">{ind.state === 'failed' ? O.failed : O.loading}</p>))}</div>}
-          <p class="obs-question__method"><strong>{O.questions.method}:</strong> {strip(q.method)}</p>
-          {!q.charts?.length && <p class="obs-small">{O.questions.noChart}</p>}
-        </li>
-      ))}
+      ) : <QuestionFigure q={q} n={++n} qn={qn} heads={heads} charts={charts} O={O} overview={overview} preview={preview} loading={!ind.data && ind.state !== 'failed'} />)}
     </ol>
   );
 }
@@ -291,7 +290,7 @@ function Indicators({ src, overview, preview }) {
 function Briefing({ overview }) {
   return (
     <div class="obs-briefing">
-      <p class="obs-briefing__badge is-dark">{O.briefing.badge}</p>
+      {O.briefing.badge && <p class="obs-briefing__badge is-dark">{O.briefing.badge}</p>}
       <p class="obs-briefing__lead">{O.briefing.placeholder}</p>
       <p class="obs-briefing__text">{O.briefing.text}</p>
       {overview?.briefing?.month && <p class="obs-small">{monthText(overview.briefing.month)}</p>}
@@ -332,7 +331,7 @@ function Method({ src }) {
         {d.evidence_classes?.length > 0 && <><h3 class="obs-h3">{O.method.evidenceTitle}</h3>
           <dl class="obs-dl">{d.evidence_classes.map((c) => <div><dt>{O.evidenceClasses[c.code] ?? c.label}</dt><dd>{c.definition}</dd></div>)}</dl></>}
         {d.licence && <p class="obs-small"><strong>{O.method.licence}:</strong> <a href={d.licence.url}>{d.licence.name}</a></p>}
-        {d.citation && <p class="obs-small"><strong>{O.method.cite}:</strong> {d.citation.replace('{year}', new Date().getFullYear()).replace('{edition}', 'edition in build').replace('{accessed}', dateText(new Date().toISOString().slice(0, 10)))}</p>}
+        {d.citation && <p class="obs-small"><strong>{O.method.cite}:</strong> {d.citation.replace('{year}', new Date().getFullYear()).replace('{edition}', O.method.editionWord ?? 'monthly edition').replace('{accessed}', dateText(new Date().toISOString().slice(0, 10)))}</p>}
       </div>
     </div>
   );
@@ -352,7 +351,7 @@ function Related({ src, o }) {
 }
 
 /** One observatory's page body: the six parts in the same order for every observatory. */
-export function ObservatoryView({ slug, preview }) {
+export function ObservatoryView({ slug, preview, method }) {
   const o = O.items.find((x) => x.slug === slug);
   const src = useMemo(() => sourceFor(o.api, preview), [o.api]);
   const r = useGet(src, '');
@@ -372,14 +371,14 @@ export function ObservatoryView({ slug, preview }) {
   return (
     <div class="obs-page" data-state={r.state} data-stage={stage} data-mode={src.mode}>
       {preview && <PreviewBanner generated={preview.generated_at} />}
-      <div class="obs-status">
-        <span class={`obs-stage obs-stage--${stage}`}>{O.card.stage[stage]}</span>
-        <dl class="obs-status__figs">
-          <div><dt>{preview ? O.preview.state.candidate : O.status.published}</dt><dd>{ov ? num(ov.published_items) : '—'}</dd></div>
-          <div><dt>{O.status.latest}</dt><dd>{ov?.latest_activity ? dateText(ov.latest_activity) : O.status.notYet}</dd></div>
-          <div><dt>{O.status.collection}</dt><dd>{ov?.collection?.last_successful ? dateText(ov.collection.last_successful.slice(0, 10)) : O.status.notYet}</dd></div>
-        </dl>
-        <p class="obs-status__note">{O.status.schedule}</p>
+      <div class="obs-status obs-status--ds" data-no-justify>
+        <TitleBlock title={<Brand />} tag={fill(O.titleBlock.tag, { num: o.num })} cells={[
+          { k: O.titleBlock.collected, v: ov?.collection?.schedule ?? O.titleBlock.monthly },
+          { k: O.status.collection, v: ov?.collection?.last_successful ? dateText(ov.collection.last_successful.slice(0, 10)) : O.status.notYet },
+          { k: preview ? O.preview.state.candidate : O.status.published, v: ov ? num(ov.published_items) : '—' },
+          { k: O.status.latest, v: ov?.latest_activity ? dateText(ov.latest_activity) : O.status.notYet },
+        ]} />
+        {!preview && <StatusChip live={stage === 'active' && (ov?.published_items ?? 0) > 0} />}
       </div>
       {r.state === 'offline' && <p class="obs-offline">{O.offline}</p>}
       {r.state === 'empty' && <p class="obs-offline">{O.failed}</p>}
@@ -398,8 +397,10 @@ export function ObservatoryView({ slug, preview }) {
             )}</section>
           <section class="obs-sec" id="indicators" aria-labelledby="indicators-h"><SectionHead id="indicators" n={n('indicators')} title={O.indicators.title} intro={stage === 'active' ? O.indicators.intro : null} />
             {r.state === 'offline' ? <p class="obs-small">{O.offline}</p> : <Indicators src={src} overview={ov} preview={preview} />}</section>
-          <section class="obs-sec" id="briefing" aria-labelledby="briefing-h"><SectionHead id="briefing" n={n('briefing')} title={O.briefing.title} /><Briefing overview={ov} /></section>
-          <section class="obs-sec" id="method" aria-labelledby="method-h"><SectionHead id="method" n={n('method')} title={O.method.title} intro={O.method.intro} /><Method src={src} /></section>
+          {sections.includes('briefing') && <section class="obs-sec" id="briefing" aria-labelledby="briefing-h"><SectionHead id="briefing" n={n('briefing')} title={O.briefing.title} /><Briefing overview={ov} /></section>}
+          <section class="obs-sec" id="method" aria-labelledby="method-h"><SectionHead id="method" n={n('method')} title={O.method.title} intro={O.method.intro} />
+            {method}
+            {method ? <details class="ds-alt obs-method-live"><summary>{O.strata.live}</summary><p class="obs-small">{O.strata.liveIntro}</p><Method src={src} /></details> : <Method src={src} />}</section>
           <section class="obs-sec" id="related" aria-labelledby="related-h"><SectionHead id="related" n={n('related')} title={O.related.title} /><Related src={src} o={o} /></section>
         </div>
       </div>

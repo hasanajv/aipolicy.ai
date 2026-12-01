@@ -21,7 +21,7 @@ const state = { public_api: true, cells: LAWS.flatMap(([law], li) => PROVS.map((
 const lawOf = ([id, title, jurisdiction]) => {
   const cs = state.cells.filter((c) => c.law_id === id);
   const k = (f) => cs.filter(f).length;
-  return { id, record_id: `demo-${id}`, title, short_name: title.replace(' (demo)', ''), jurisdiction, text_version: 'Sample text version', language: 'en', language_note: null, source_url: 'https://example.org/sample-act', source_note: null,
+  return { id, scope_type: 'ai_specific', first_release_open: false, record_id: `demo-${id}`, title, short_name: title.replace(' (demo)', ''), jurisdiction, text_version: 'Sample text version', language: 'en', language_note: null, source_url: 'https://example.org/sample-act', source_note: null,
     codebook_version: 1, coded_on: '2026-12-01', coder: 'Sample coder (demo)', status: 'in_force', in_force_on: '2026-01-01', record_public: true, record_state: 'published', record_changed: k((c) => c.recheck) > 0,
     recheck_reason: cs.find((c) => c.recheck)?.recheck_reason ?? null, recheck_at: null, expected: PROVS.length, missing: 0,
     cells: { total: cs.length, candidate: k((c) => c.state === 'candidate'), published: k((c) => c.state === 'published'), rejected: k((c) => c.state === 'rejected'), unpublished: k((c) => c.state === 'unpublished'), recheck: k((c) => c.recheck), stale: 0, quoted: k((c) => c.quote) } };

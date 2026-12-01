@@ -1,7 +1,7 @@
 {
-  "_note": "DRAFT wording for the owner's approval (docs/WORDING-PACK-PROVISIONS.md). The page is noindex and unlisted until listing.listed is true.",
+  "_note": "DRAFT wording for the owner's approval (docs/WORDING-PACK-PROVISIONS.md). Listed and indexable since 1 Dec 2026 (owner: everything ready; listed in the Databases arm under \"Laws and rules\"); the wording itself stays DRAFT in the pack. common.draft reworded without \"Draft: in development\" (everything visible is Live), DRAFT.",
   "listing": {
-    "listed": false
+    "listed": true
   },
   "common": {
     "name": "AI Law Provision Matrix",
@@ -9,7 +9,7 @@
     "crumb": "Databases",
     "notice": "Information, not legal advice.",
     "noticeLong": "Each cell records what the official text of a law says, as read on the coding date. It is not an assessment of how a law applies to any person, product or case. For a decision that matters, read the text and ask a lawyer.",
-    "draft": "Draft: in development. First batch of laws; wording and coding are under review."
+    "draft": "First batch of laws. More laws are added as they are coded and checked."
   },
   "page": {
     "pageTitle": "AI Law Provision Matrix — aipolicy",
@@ -127,5 +127,160 @@
     "text": "{n} provisions of this law are coded in the AI Law Provision Matrix, each with its article and the words of the official text.",
     "link": "See the provisions",
     "notice": "Information, not legal advice."
+  },
+  "design": {
+    "_status": "DRAFT — not approved. New wording of the design pass (1 Dec 2026, part 3: matrix, compare, cell detail, definitions, method figures). Listed in docs/WORDING-PACK-DESIGN-PASS.md.",
+    "tabs": {
+      "label": "View",
+      "matrix": "Matrix",
+      "definitions": "Compare definitions"
+    },
+    "summary": {
+      "label": "What is published",
+      "aiLaws": "AI-specific laws",
+      "generalLaws": "general laws relevant to AI",
+      "provisions": "questions per law",
+      "answers": "answers published",
+      "quoted": "with a quotation",
+      "generalOne": "{n} general law relevant to AI is shown as its own group. Its {cells} answers are not counted in the figures above.",
+      "generalMany": "{n} general laws relevant to AI are shown as their own group. Their {cells} answers are not counted in the figures above.",
+      "generalOnly": "General laws relevant to AI only. These figures are not AI-law figures."
+    },
+    "notes": {
+      "checkedTitle": "How it was checked.",
+      "checked": "The first release of each law was coded and re-checked by AI against the official text, and a program tested every quotation. Every later change is approved by a person.",
+      "methodLink": "How the matrix is made"
+    },
+    "compare": {
+      "key": "Compare laws",
+      "hint": "Pick up to four laws by their column heads to draw the comparison. Select a cell to read the article and the quotation.",
+      "keys": "Keyboard: arrow keys move between cells, Enter opens a cell.",
+      "none": "No laws chosen.",
+      "one": "Pick one more law to compare.",
+      "differ": "{n} of {total} provisions differ",
+      "margin": "{n} of {total} differ",
+      "notCompared": "{n} not compared: a chosen law has no published answer.",
+      "clear": "Clear",
+      "diffOnly": "Differences only",
+      "remove": "Remove {law} from the comparison",
+      "pick": "{law}, {jurisdiction}. Compare this law."
+    },
+    "scope": {
+      "label": "Laws shown",
+      "all": "All laws",
+      "ai": "AI-specific",
+      "general": "General laws",
+      "generalTag": "General law",
+      "empty": "No law of this kind is published at the moment."
+    },
+    "legend": {
+      "label": "Values",
+      "shape": "Shape carries the answer; colour repeats it.",
+      "none": "No published answer",
+      "nonePlain": "no published answer"
+    },
+    "grid": {
+      "cell": "{law}, {provision}: {value}",
+      "cellArticle": "{law}, {provision}: {value}, {article}",
+      "foot": "\"Not found\" means the text read on the coding date contains no such rule. Other laws of the same jurisdiction are outside the cell."
+    },
+    "zoom": {
+      "key": "Detail",
+      "close": "Close the detail",
+      "noArticle": "no article cited",
+      "exact": "exact words of the official text",
+      "original": "Original language",
+      "checks": "Checks",
+      "checkQuote": "Quotation found word for word in the article cited (program check).",
+      "checkText": "Text read: {text}",
+      "approved": "Approved on {date}",
+      "basis": "Approval basis",
+      "basisText": "First release of a law: an answer is approved on the AI check, and only if a second AI reading confirmed it. No person reads each answer at that stage. Every later change is approved by a person.",
+      "codebook": "Codebook version {v}",
+      "codedOn": "Read on {date}"
+    },
+    "sheet": {
+      "key": "Comparison sheet",
+      "title": "Where the chosen laws differ",
+      "titleLaws": "Where {laws} differ",
+      "and": "and",
+      "intro": "The same comparison as a list: each provision that differs, with every law's answer, article and exact words.",
+      "choose": "Choose at least two laws in the matrix.",
+      "read": "Read the cell",
+      "showAll": "Show all {n} differing provisions",
+      "oneTitle": "{law}: every answer",
+      "oneIntro": "One law as a list: every question with its answer, article and exact words. Choose a second law to compare.",
+      "showAllOne": "Show all {n} answers"
+    },
+    "definitions": {
+      "key": "Compare definitions",
+      "title": "How each law defines what it regulates",
+      "intro": "The exact words of each definition, side by side, from the \"Definition of AI\" answers of the matrix.",
+      "rule": "The groups follow a written rule applied to the term each answer records. They are a reading aid, not a legal classification.",
+      "term": "Term defined",
+      "count": "{n} laws",
+      "countOne": "1 law",
+      "groups": {
+        "general": {
+          "title": "Defines AI in general terms",
+          "text": "The term defined is artificial intelligence, an AI system or an AI model."
+        },
+        "narrow": {
+          "title": "Defines a narrower technology",
+          "text": "The text defines the technology or service it regulates, not AI in general."
+        },
+        "none": {
+          "title": "No definition in this text",
+          "text": "The text read contains no definition. Another text of the same jurisdiction may hold one."
+        }
+      },
+      "generalTitle": "General laws relevant to AI",
+      "generalNote": "Shown apart and not counted in the groups above."
+    },
+    "download": {
+      "json": "JSON",
+      "note": "No account needed."
+    },
+    "noscript": "The matrix is drawn in your browser from the live data. Without JavaScript you can still download every answer as a CSV file and read how the matrix is made.",
+    "figures": {
+      "key": "Worked examples, from today's data",
+      "intro": "Three figures counted in your browser from the published answers, each by the rule in the table below. They change when the data changes.",
+      "tabs": {
+        "chart": "Chart",
+        "table": "Table",
+        "method": "Rule"
+      },
+      "byValue": {
+        "no": "Example 1",
+        "title": "How many answers have each value?",
+        "headline": "answers published for AI-specific laws",
+        "sum": "{parts} = {total}",
+        "value": "Value",
+        "answers": "Answers",
+        "generalRow": "General laws relevant to AI, counted apart",
+        "aria": "Published answers of AI-specific laws, by value"
+      },
+      "byLaw": {
+        "no": "Example 2",
+        "title": "How many answers does each law have?",
+        "headline": "AI-specific laws have all {total} answers published",
+        "law": "Law",
+        "answers": "Answers published",
+        "aria": "Published answers per AI-specific law"
+      },
+      "compare": {
+        "no": "Example 3",
+        "title": "How does Compare count a difference?",
+        "headline": "provisions differ between {laws}",
+        "question": "Question",
+        "result": "Counted as",
+        "differs": "differs",
+        "same": "same",
+        "notCompared": "not compared",
+        "foot": "The first {n} questions of the codebook, as the page counts them today."
+      },
+      "ruleLabel": "Rule",
+      "whereLabel": "Where"
+    }
   }
 }

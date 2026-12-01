@@ -1,0 +1,53 @@
+---
+// How the AI Law Provision Matrix is made (/ai-law-provisions/methodology/; owner decision of 1 Dec 2026, "Detailed
+// methodology everywhere"). Ten sections from content/law-provisions-method.json (DRAFT; reviewer copy:
+// docs/LAW-PROVISION-MATRIX-METHOD.md): plain words first, the full detail in parts that open (native <details>, so the
+// page is complete without JavaScript). Section 8 also draws three worked examples from the live data.
+// `whenBuilt` (the scope filter and the scope column) is shown: both operate since the design pass of 1 Dec 2026.
+import Shell from '../../components/provisions/ProvisionsShell.astro';
+import MethodDetail from '../../components/provisions/MethodDetail.astro';
+import MethodFigures from '../../components/provisions/MethodFigures.jsx';
+import T from '../../content/law-provisions.json';
+import M from '../../content/law-provisions-method.json';
+const P = M.page;
+const crumbs = [{ name: P.crumbs[0], href: '/databases/' }, { name: P.crumbs[1], href: '/ai-law-provisions/' }, { name: P.crumbs[2], href: P.path }];
+const pad = (n: number) => String(n).padStart(2, '0');
+// the rules the worked examples show, by their row in "Each figure and its rule" and the Compare list
+const figs = M.sections.find((s: any) => s.id === 'figures')!;
+const rows: string[][] = figs.details.find((d: any) => d.id === 'figure-list')!.table!.rows;
+const row = (name: string) => rows.find((r) => r[0] === name);
+const rules = { laws: row('Laws coded'), cells: row('Cells published'), byValue: row('Counts per value'), byLaw: row('Counts per law'),
+  compare: (figs.details.find((d: any) => d.id === 'compare') as any).list.slice(1, 5) };
+const labels = { kindGeneral: M.lawLabels.kindGeneral };
+const extra: Record<string, string[]> = { figures: [M.whenBuilt.scopeFilter], versions: [M.whenBuilt.scopeColumn] };
+---
+<Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} crumbs={crumbs}>
+  <div class="ds-wrap ds-wrap--r mxm-layout" data-no-justify>
+    <nav class="mxm-toc" aria-label={P.tocLabel}>
+      <p class="ds-key ds-key--ink">{P.tocLabel}</p>
+      <ol>{M.sections.map((s: any) => <li><a href={`#${s.id}`}><span>{pad(s.n)}</span>{s.title}</a></li>)}</ol>
+      <a class="mxm-toc__back" href="/ai-law-provisions/">← {P.backLink}</a>
+    </nav>
+    <div class="mxm-main">
+      <p class="mxm-notice"><b>{P.notice}</b> {P.noticeLong}</p>
+      <p class="ds-note">{P.writtenLabel}</p>
+      <aside class="ds-plain mxm-words" aria-labelledby="mxm-words-h">
+        <h2 class="ds-plain__h" id="mxm-words-h">{M.words.title}</h2>
+        <dl>{M.words.items.map((w: any) => <div><dt>{w.term}</dt><dd>{w.text}</dd></div>)}</dl>
+      </aside>
+      {M.sections.map((s: any) => (
+        <section class="mxm-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
+          <div class="mxm-sec__h"><span class="mxm-sec__n" aria-hidden="true">{pad(s.n)}</span><h2 id={`${s.id}-h`}>{s.title}</h2></div>
+          <div class="mxm-plain">
+            {s.plain.map((p: string) => <p>{p}</p>)}
+            {(extra[s.id] ?? []).map((p) => <p>{p}</p>)}
+          </div>
+          {s.id === 'figures' && <MethodFigures client:idle rules={rules} labels={labels} />}
+          {s.details?.length > 0 && <p class="ds-key ds-key--ink mxm-details__k">{P.detailsLabel}</p>}
+          {s.details?.length > 0 && <div class="mxm-details">{s.details.map((d: any) => <MethodDetail d={d} />)}</div>}
+        </section>
+      ))}
+      <p style="margin-top:32px"><a class="ds-btn ds-btn--ink" href="/ai-law-provisions/">{P.backLink} <span class="ds-btn__arr" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</Shell>

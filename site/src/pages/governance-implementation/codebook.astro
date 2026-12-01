@@ -3,7 +3,11 @@
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceCodebook.jsx';
 import T from '../../content/governance-implementation.json';
+import MethodologyBlock from '../../components/ds/method/MethodologyBlock.astro';   // the detailed methodology (content/methodology/governance-implementation.json, DRAFT), under the existing text
+import DsRuntime from '../../components/ds/DsRuntime.astro';
 ---
 <Shell title={T.codebook.title} lede={T.codebook.lede} pageTitle={T.codebook.pageTitle} description={T.codebook.description} section="codebook">
   <Page client:load />
+  <MethodologyBlock block="governance-implementation" />
+  <DsRuntime />
 </Shell>

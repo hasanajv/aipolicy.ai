@@ -7,7 +7,7 @@
       "name": "Databases",
       "href": "/databases/",
       "role": "Sourced records",
-      "text": "Ten open databases in two groups, AI Bias and the Intelligence Hub. Living databases, updated monthly.",
+      "text": "Ten open databases in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy. Living databases, updated monthly.",
       "color": "#8E2E24"
     },
     {
@@ -16,7 +16,7 @@
       "name": "Observatories",
       "href": "/observatories/",
       "role": "Six monitors",
-      "text": "Six observatories, in build, on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "text": "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
       "color": "#2F5D62"
     },
     {
@@ -47,9 +47,8 @@
   "ask": {
     "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval. Chat layout (owner request, 1 Dec 2026): the box is a mini chat window; a non-subscriber can type and send, the question stays in the browser and the reply bubble leads to Subscribe. New strings under ask.chat, DRAFT.",
     "kicker": "Ask aipolicy",
-    "badge": "In build",
     "title": "Ask a question of the aipolicy databases.",
-    "text": "Ask aipolicy is a research assistant in build. It is designed to answer from the published records, with a source for every statement, and will be available only to paying subscribers.",
+    "text": "Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement, for paying subscribers.",
     "label": "Your question",
     "placeholder": "Type a research question",
     "examplesTitle": "Example questions",
@@ -147,11 +146,11 @@
     "_usability": "DRAFT (usability wave A, 1 Dec 2026; docs/WORDING-PACK-USABILITY.md, fix 8): while pricing.listed is false (no plans on sale) the box shows chat.gateTitleInBuild / gateTextInBuild / gateFreeInBuild and noteInBuild instead of \"Subscribe to ask\", the sign-in line and the link to /pricing/. Not approved yet."
   },
   "databases": {
-    "pageTitle": "AI Policy Databases: AI Bias and Intelligence Hub — aipolicy",
-    "description": "Ten open aipolicy databases in two groups: AI Bias (reports, documented cases, evaluations, remedies) and the Intelligence Hub (AI law, enforcement, public-sector AI). Updated monthly.",
+    "pageTitle": "AI Policy Databases — aipolicy",
+    "description": "Ten open aipolicy databases in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy. Updated monthly.",
     "kicker": "Databases",
-    "title": "Ten open databases, in two groups.",
-    "lede": "Databases are the record of how AI is governed. The aipolicy databases in one place: AI Bias, built around people's reports and documented cases, and the Intelligence Hub, on AI law, enforcement and public-sector AI. Living databases, updated monthly. Every record is checked against its source before publication.",
+    "title": "Ten open databases, in four subject groups.",
+    "lede": "Databases are the record of how AI is governed. The aipolicy databases in one place, in four subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy. Living databases, updated monthly. Every record links to its official source; each database's method says how its records are checked.",
     "appTitle": "Databases",
     "groups": {
       "bias": {
@@ -175,5 +174,6 @@
   "app": {
     "moreGroupTitle": "The four arms"
   },
-  "home_ask_note": "DRAFT (owner request 1 Dec 2026): the Ask aipolicy chat also appears on the Home page, directly under the hero."
+  "home_ask_note": "DRAFT (owner request 1 Dec 2026): the Ask aipolicy chat also appears on the Home page, directly under the hero.",
+  "_subject_groups": "DRAFT (IA review change 1, 1 Dec 2026; docs/WORDING-PACK-DATABASES.md \"Subject groups\"): databases.pageTitle, description, title, lede and arms[0].text name the four subject groups (was: two groups, AI Bias and the Intelligence Hub). databases.groups (bias/hub) is no longer shown on /databases/."
 }

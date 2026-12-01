@@ -1,0 +1,16 @@
+.a-wrap{position:relative}
+.follow{position:absolute;right:0;top:0;width:47%;max-width:570px;border-left:2px solid var(--red);padding:2px 0 4px 20px}
+.follow .k{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.follow .row{display:flex;align-items:baseline;gap:14px}
+.follow .n{font:700 13px var(--mono);color:var(--muted);white-space:nowrap}
+.follow h3{font-size:27px;letter-spacing:-.03em;margin:0;line-height:1.1}
+.follow p.t{font-size:15px;line-height:1.5;color:var(--body);margin:8px 0 14px;min-height:45px;max-width:520px}
+.scrub{display:flex;align-items:center;gap:12px;max-width:520px}
+.scrub input{flex:1;appearance:none;-webkit-appearance:none;height:28px;background:transparent;margin:0;cursor:pointer}
+.scrub input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+.scrub input::-moz-range-track{height:2px;background:var(--ink)}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red);margin-top:-9px}
+.scrub input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--red)}
+.scrub button{font:700 16px Sora;width:36px;height:36px;border-radius:50%;border:1px solid #BDB6A6;background:#fff;cursor:pointer;color:var(--ink)}
+.tk,.bm{will-change:transform,opacity}
+@media (max-width:760px){.follow{position:static;width:auto;max-width:none;margin-top:18px}.follow h3{font-size:22px}.follow p.t{min-height:68px}}
