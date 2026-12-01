@@ -2,15 +2,13 @@
 /** App-only bottom navigation. The centre tab is the aipolicy mark (the app icon) and opens AI News. Databases opens
  * /databases/ (the ten databases, datasets only) and Research /research/: the website's own pages (WP3.4). */
 import app from '../content/app.json';
+import AppPwa from './app/AppPwa.astro';
 interface Props { active?: string }
 const { active } = Astro.props;
 const path = Astro.url.pathname;
-// Which tab a page belongs to. Every page lights exactly one tab: the Bias Registry, its report form and the AI Bias
-// arm's other databases light AI Bias, the Intelligence Hub and its databases light AI Hub, news, the newsletter and the studies light AI News, the home screen lights Home
-// and every other page (it is reached from More) lights More.
+// Which tab a page belongs to. Every page lights exactly one tab (see the five-arm rule below); the home screen lights
+// Home and every other page (reached from More) lights More.
 const under = (...roots: string[]) => roots.some((r) => path === r || path === r.replace(/\/$/, '') || path.startsWith(r));
-// The databases follow their arm (owner's database placement of 24 Nov 2026, content/arms/databases.json): the
-// Evaluation and Accountability observatories light AI Bias; the other observatories and the research assistant AI Hub.
 // Five-arm tabs (WP3.4, proposal for the owner; content/app.json): Databases (the ten databases, datasets only: the
 // AI Bias and Intelligence Hub group pages and every database page), AI News (news, the newsletter, News & Publications),
 // Research (Ask aipolicy, the Research Lab and studies, the library), More (Observatories, Analysis and the rest).
@@ -52,6 +50,7 @@ const icons: Record<string, string> = {
   ))}
 </nav>
 <div class="app-offline" role="status" hidden>{app.offline}</div>
+<AppPwa />
 
 <style>
   .app-tabs { position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(5,1fr); align-items:start;

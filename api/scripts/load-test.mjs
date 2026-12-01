@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// M8.10 — a small, reproducible load test of the public API and search (docs/OPERATIONS.md §5). No external service,
+// M8.10 — a small, reproducible load test of the public API and search (docs/OPERATIONS.md §7.3; 2.0 paths: §9.8). No external service,
 // no dependency: Node's own fetch against a running API, normally a LOCAL copy (never production without the owner's
 // go-ahead: it sends thousands of requests).
 //
@@ -25,6 +25,11 @@ const DEFAULT_PATHS = [
   '/v1/incidents/cases', '/v1/incidents/dashboard', '/v1/incidents/map',
   '/v1/enforcement/records', '/v1/impact-assessments/records', '/v1/evaluations/records', '/v1/standards-implementation/records', '/v1/accountability/records',
   '/v1/search?q=data%20protection', '/v1/search?q=facial%20recognition', '/v1/search?q=germany', '/v1/search?q=transparancy', '/v1/search?q=algorithm&country=NL', '/v1/search/suggest?q=data',
+  // aipolicy 2.0 (WP7.2): the Observatories, Analysis, Knowledge Engine and News & Publications arms.
+  '/v1/observatories', '/v1/observatories/ai-safety', '/v1/observatories/ai-safety/records', '/v1/observatories/frontier-ai/records',
+  '/v1/analysis/meta', '/v1/analysis/signals', '/v1/analysis/early-warning', '/v1/analysis/benchmark', '/v1/analysis/trends', '/v1/analysis/policy-technology-gap',
+  '/v1/records/meta', '/v1/graph/entities',
+  '/v1/news/front', '/v1/news/all', '/v1/news/briefings',
 ];
 const DETAILS = [['/v1/intel/records', '/v1/intel/records/'], ['/v1/algorithms/systems', '/v1/algorithms/systems/'], ['/v1/incidents/cases', '/v1/incidents/cases/'], ['/v1/enforcement/records', '/v1/enforcement/records/']];
 

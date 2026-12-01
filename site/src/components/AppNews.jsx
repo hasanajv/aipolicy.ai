@@ -8,6 +8,8 @@ import { getJson, apiEnabled, articleHref, categoryName, countryName } from '../
 import { Card, Empty, Failed } from './news/parts.jsx';
 import NewsBookmarks from './news/NewsBookmarks.jsx';
 import NewsPush from './news/NewsPush.jsx';
+import NewsSignup from './news/NewsSignup.jsx';
+import F from '../content/arms/five-arms.json';
 import '../styles/app-home.css';
 import '../styles/news.css';
 
@@ -73,6 +75,12 @@ export default function AppNews({ title }) {
           <div class="an-stack">{front.latest.map((l) => <Card item={l} variant="row" />)}</div>
           <NewsPush />
         </>)}
+        {/* aipolicy Monthly and arm 5 in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the
+            website) and the way to News & Publications (Monthly archive, reports and briefs). Approved labels only. */}
+        {tab === 'top' && <>
+          <NewsSignup compact />
+          <p class="an-pubs"><a href={F.arms[4].href}>{F.arms[4].name} <span aria-hidden="true">→</span></a></p>
+        </>}
 
         {tab === 'latest' && <>
           <label class="an-filter">{U.app.countryFilter}

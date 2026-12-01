@@ -18,12 +18,31 @@ import { lensSql } from '../modules/observatories/draws.js';
 import { TOPICS, RISK_EVIDENCE } from '../modules/observatories/taxonomy.js';
 
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
+/**
+ * How long GET /v1/observatories reuses the six observatories' counts (ms). WP7.2 load test (docs/OPERATIONS.md §9.8):
+ * each count is one large statement over the record views whose PLANNING alone takes ~0.1 s, so the list took 0.66 s
+ * alone and 1.5–1.8 s with eight visitors. The answer already says `Cache-Control: public, max-age=300`, so a browser
+ * or proxy may show counts up to five minutes old anyway; 60 s here adds nothing new. Only the counts are reused: which
+ * observatories are listed (the ds_datasets rollback switch) and their texts are read on every request, and
+ * /v1/observatories/{key} and the record lists always count afresh.
+ */
+export const OBSERVATORY_COUNTS_TTL_MS = 60_000;
 
 export function observatoriesRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
   const rowOf = async (o: IntelObservatory) => (await db.query<any>(`SELECT id, name, short_name, status, public, description, coverage, update_policy, limitations, licence, licence_name, licence_url, citation, updated_at FROM ds_datasets WHERE id = $1`, [o.id])).rows[0] ?? null;
-  const live = async (o: IntelObservatory) => {
+  type Live = { records: number; latest_record_date: string | null; own_published: number };
+  // One shared computation at a time (concurrent requests wait for the same one), dropped after the TTL or on failure.
+  let counts: { at: number; p: Promise<Map<string, Live>> } | null = null;
+  const allCounts = () => {
+    if (counts && Date.now() - counts.at < OBSERVATORY_COUNTS_TTL_MS) return counts.p;
+    const entry = { at: Date.now(), p: Promise.all(INTEL_OBSERVATORIES.map(async (o) => [o.slug, await live(o)] as const)).then((xs) => new Map<string, Live>(xs)) };
+    entry.p.catch(() => { if (counts === entry) counts = null; });
+    counts = entry;
+    return entry.p;
+  };
+  const live = async (o: IntelObservatory): Promise<Live> => {
     const r = (await db.query<{ n: number; last: string | null }>(`SELECT count(*)::int AS n, max(x.date) AS last FROM (${lensSql(o.slug, true)}) x`)).rows[0]!;
     const own = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM obs_records WHERE dataset = ANY($1::text[]) AND state = 'published'`, [o.own])).rows[0]!.n;
     return { records: r.n, latest_record_date: r.last, own_published: own };
@@ -37,11 +56,12 @@ export function observatoriesRoutes(deps: Deps) {
     description: ds.description, api: `/v1/observatories/${o.slug}` });
 
   app.get('/', async (c) => {
+    const [rows, live6] = await Promise.all([Promise.all(INTEL_OBSERVATORIES.map(rowOf)), allCounts()]);
     const items = [];
-    for (const o of INTEL_OBSERVATORIES) {
-      const ds = await rowOf(o);
+    for (const [i, o] of INTEL_OBSERVATORIES.entries()) {
+      const ds = rows[i];
       if (!ds || ds.status !== 'in_development') continue;
-      items.push({ ...head(o, ds), ...(await live(o)) });
+      items.push({ ...head(o, ds), ...live6.get(o.slug)! });
     }
     cache(c);
     return c.json({ items, wording: 'draft', note: 'DRAFT wording. Observatories are views over the published records of the aipolicy databases and two record types of their own (AI models, research publications); collection of new records runs once a month.' });

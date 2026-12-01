@@ -6,7 +6,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppPromo from '../components/AppPromo.astro';
 import promo from '../content/app-promo.json';
+import AppInstall from '../components/app/AppInstall.astro';
+import { isApp } from '../lib/app-mode.js';
+// The app is an installable web app (25 Nov 2026): the current version's address is the app itself; the download
+// button opens it (counted through GET /v1/app/download), and the steps below say how to add it to the home screen.
+// In the app build this page is the install screen (More → Download aipolicy app, shown while not installed).
 ---
 <BaseLayout title={`${promo.download} — aipolicy`} description={promo.body} noindex>
-  <AppPromo level={1} release />
+  {isApp ? <div class="app-screen"><AppInstall mode="app" /></div> : <>
+    <AppPromo level={1} release />
+    <AppInstall mode="web" />
+  </>}
 </BaseLayout>

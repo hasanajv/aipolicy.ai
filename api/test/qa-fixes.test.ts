@@ -32,8 +32,9 @@ describe('QA F12: empty and paused states are not errors', () => {
       expect(anon.status).toBe(401);                                                           // Ask chats: paying subscribers only
       const sub = await reader(ctx);
       const r = await app.request('/v1/intel/ask', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...sub.auth }, body });
-      expect(r.status).toBe(503);
-      expect(await r.json()).toEqual({ error: 'unavailable', reason: 'ai_paused' });
+      // Phase 5: while AI is paused the one Ask aipolicy chat answers in evidence-only mode (the published records), not an error.
+      expect(r.status).toBe(200);
+      expect(await r.json()).toMatchObject({ mode: 'evidence_only', ai_state: 'paused', alias_of: '/v1/research-assistant/answer' });
     } finally { clearAiControlCache(); }
   });
 });

@@ -1,15 +1,18 @@
-// "Ask aipolicy" AI answering mode — BUILT, SWITCHED OFF (docs/RESEARCH-ASSISTANT.md §5; brief §10).
+// "Ask aipolicy" answers (Phase 5; docs/RESEARCH-ASSISTANT.md §5 and §8). ONE assistant for the Research arm, the question
+// boxes of the other arms and the former Intelligence Hub "Ask" (POST /v1/intel/ask is an alias of the same code).
 //
-//   question → retrieval over PUBLISHED records only (search_documents, record databases that are listed publicly; no
-//   news, no newsletter, no research outputs, never a Bias Registry report or an internal note: none of them is a record of
-//   these databases, and the index holds published rows only) → ai.json({ task: 'ask_aipolicy' }) → every statement must
-//   cite a retrieved record (an uncited statement is removed), numbers not found in the sources are reported → the answer
-//   distinguishes facts, allegations, findings and interpretation and states its limits.
+//   question → deterministic retrieval over PUBLISHED records (evidence.ts: search + structured filters; never a Bias
+//   Registry report, never an internal note) → then EITHER
+//     * evidence-only mode (no AI; what runs while AI is off): the retrieved records themselves, each with its record key,
+//       link, date (or "undated") and evidence class, and what the question was read as; nothing is composed;
+//     * AI mode: ai.json({ task: 'ask_aipolicy' }) composes short statements from the retrieved records only; every
+//       statement must cite one (an uncited or invented citation is removed), numbers not found in the sources are
+//       reported, and the evidence class of each cited record is shown.
 //
-// It runs ONLY through the existing AI gate (ai/llm.ts: AI switched on, owner's pause, model price, daily and monthly
-// ceiling for all AI, then the task's own row in the AI task registry). The task `ask_aipolicy` is seeded switched off
-// (migration 221) with no budget of its own. `aiAvailability` reads the same controls so the page can show the guided mode
-// only while AI is paused; it never switches anything on.
+// The AI mode runs ONLY through the central gateway (ai/llm.ts: AI switched on, the owner's pause, the model's CONFIRMED
+// price, the task's row, then the Ask ledger of ai/budget.ts: the account's US$3 a month and the revenue-backed
+// allocation, reserved before the call and settled after it). `aiAvailability` reads the same controls; it never
+// switches anything on. No model escalation: the task's model, else the gateway's routine model (claude-haiku-5-5).
 import { z } from 'zod';
 import type { Db } from '../../db.js';
 import type { Ai } from '../../ai/llm.js';
@@ -17,12 +20,11 @@ import { loadPrompt } from '../../ai/llm.js';
 import { readAiControl } from '../../ai/control.js';
 import { readAiTasks, taskFor, taskRefusal } from '../../ai/tasks.js';
 import { numbersOf } from '../../ai/grounding.js';
-import { publicDatasets, adapterOf } from '../intelligence/datasets.js';
-import { SEARCH_DOC_TYPE } from './query.js';
-import { fold, STOPWORDS } from './rules.js';
+import { NOTES } from '../intelligence/notes.js';
+import { understand, retrieveEvidence, MAX_EVIDENCE, type Evidence, type EvidenceRecord } from './evidence.js';
 
 export const ASK_TASK = 'ask_aipolicy';
-export const MAX_SOURCES = 10;
+export const MAX_SOURCES = MAX_EVIDENCE;
 
 export type AiState = 'available' | 'not_configured' | 'paused' | 'task_off' | 'limit_reached';
 /** Whether the AI answering mode could run now. Reads the controls only; changes nothing. */
@@ -41,42 +43,50 @@ const schema = z.object({
   insufficient: z.boolean(),
 });
 
-/** Published records of listed databases that match the question's words (any word; the best matches of the index). */
-export async function retrieve(db: Db, question: string, o: { datasets?: string[]; jurisdictions?: string[] } = {}) {
-  const listed = (await publicDatasets(db)).map((d) => d.id).filter((id) => adapterOf(id));
-  const ids = o.datasets?.length ? listed.filter((d) => o.datasets!.includes(d)) : listed;
-  const types = ids.map((d) => SEARCH_DOC_TYPE[d]).filter(Boolean) as string[];
-  const words = [...new Set(fold(question).split(' ').filter((w) => w.length >= 3 && !STOPWORDS.has(w)))].slice(0, 12);
-  if (!types.length || !words.length) return [];
-  const folded = (await db.query<{ f: string }>(`SELECT aip_search_fold($1::text) AS f`, [words.join(' ')])).rows[0]!.f ?? '';
-  const ts = folded.replace(/[^\p{L}\p{N}\s]+/gu, ' ').split(/\s+/).filter((w) => w.length >= 2).map((w) => `${w}:*`).join(' | ');
-  if (!ts) return [];
-  const p: unknown[] = [types, ts];
-  let w = `d.doc_type = ANY($1::text[]) AND d.pub_state = 'published' AND d.tsv @@ to_tsquery('simple', $2::text)`;
-  if (o.jurisdictions?.length) { p.push(o.jurisdictions); w += ` AND (d.country = ANY($3::text[]) OR d.countries && $3::text[])`; }
-  // Retrieval order (internal only, never shown): full-text rank, then id. The answer lists its sources by number.
-  const rows = (await db.query<any>(`SELECT d.doc_type, d.doc_id, d.dataset, d.title, d.country, d.date, d.url_path, left(coalesce(d.summary, ''), 1200) AS summary
-      FROM search_documents d WHERE ${w} ORDER BY ts_rank(d.tsv, to_tsquery('simple', $2::text)) DESC, d.doc_id LIMIT ${MAX_SOURCES}`, p)).rows;
-  return rows.map((r, i) => ({ id: `S${i + 1}`, dataset: String(r.dataset), record_id: String(r.doc_id), title: String(r.title), country: r.country ?? null, date: r.date ?? null, url_path: String(r.url_path), summary: String(r.summary) }));
-}
-
 export class AnswerUnavailable extends Error { constructor(public state: AiState) { super(state); } }
 
-/** One answer. Throws AnswerUnavailable when the AI mode cannot run (the guided mode is unaffected). */
-export async function answer(db: Db, ai: Ai | null | undefined, startPaused: boolean, question: string, o: { datasets?: string[]; jurisdictions?: string[]; siteUrl: string }) {
+export interface AskInput { question: string; history?: string[]; datasets?: string[]; jurisdictions?: string[]; siteUrl: string }
+
+/** The retrieval of a question (shared by both modes). */
+export async function evidenceFor(db: Db, i: AskInput): Promise<Evidence> {
+  const u = await understand(db, i.question, { datasets: i.datasets, jurisdictions: i.jurisdictions });
+  return retrieveEvidence(db, u, { siteUrl: i.siteUrl });
+}
+
+/** What every answer carries besides its statements: the reading of the question, the records and the notes. */
+function frame(ev: Evidence) {
+  const u = ev.understood;
+  return {
+    understood: { jurisdictions: u.jurisdictions.map(({ code, name }) => ({ code, name })), regions: u.regions.map((r) => ({ id: r.id, term: r.term, countries: r.countries.length, as_of: r.as_of })),
+      years: u.years, binding: u.binding, datasets: u.datasets, words: u.words, words_relaxed: ev.words_relaxed },
+    evidence: ev.records.map(pub), counts: ev.counts, empty: ev.empty,
+    notes: { published_only: NOTES.published_only, absence: NOTES.absence, not_ranking: NOTES.not_ranking },
+  };
+}
+const pub = (r: EvidenceRecord) => ({ id: r.id, key: r.key, dataset: r.dataset, title: r.title, country: r.country, date: r.date, dated: r.dated, url: r.url,
+  summary: r.summary.length > 320 ? `${r.summary.slice(0, 319).replace(/\s+\S*$/, '')}…` : r.summary, evidence_class: r.evidence_class, evidence_class_label: r.evidence_class_label, binding: r.binding });
+
+/** Evidence-only mode: the published records that answer the question, without any AI. */
+export function evidenceAnswer(ev: Evidence, state: AiState | "allowance_exhausted" | "failed" | "refused") {
+  return { mode: 'evidence_only' as const, ai_state: state, ...frame(ev), statements: [] as never[], limits: [] as string[], insufficient: !ev.records.length, sources: ev.records.map(pub),
+    checks: { dropped: 0, unknown_numbers: [] as string[] }, model: null };
+}
+
+/** AI mode: composes from the retrieved records only. Throws AnswerUnavailable when the AI mode cannot run now. */
+export async function answer(db: Db, ai: Ai | null | undefined, startPaused: boolean, i: AskInput, pre?: Evidence) {
   const st = await aiAvailability(db, ai, startPaused);
   if (!st.available || !ai) throw new AnswerUnavailable(st.state);
-  const sources = await retrieve(db, question, o);
-  const out = (s: typeof sources) => s.map((x) => ({ id: x.id, dataset: x.dataset, record_id: x.record_id, title: x.title, country: x.country, date: x.date, url: `${o.siteUrl.replace(/\/$/, '')}${x.url_path}` }));
-  if (!sources.length) return { statements: [], limits: [], insufficient: true, sources: [], checks: { dropped: 0, unknown_numbers: [] as string[] }, model: null };
+  const ev = pre ?? await evidenceFor(db, i);
+  if (!ev.records.length) return { mode: 'ai' as const, ai_state: st.state, ...frame(ev), statements: [], limits: [], insufficient: true, sources: [], checks: { dropped: 0, unknown_numbers: [] as string[] }, model: null };
+  const sources = ev.records.map((r) => ({ id: r.id, key: r.key, dataset: r.dataset, title: r.title, country: r.country, date: r.date, evidence_class: r.evidence_class, binding: r.binding, summary: r.summary }));
   const res = await ai.json({ task: ASK_TASK, prompt: loadPrompt('ask-aipolicy'), schema, maxTokens: 2500, effort: 'medium',
-    input: { question, filters: { datasets: o.datasets ?? [], jurisdictions: o.jurisdictions ?? [] }, sources: sources.map(({ url_path: _u, ...s }) => s) } });
+    input: { question: i.question, earlier_questions: (i.history ?? []).slice(-6), understood: frame(ev).understood, sources } });
   const known = new Set(sources.map((s) => s.id));
   let dropped = 0;
   const statements = res.data.statements.map((s) => ({ ...s, cites: [...new Set(s.cites.filter((c) => known.has(c)))] })).filter((s) => (s.cites.length ? true : (dropped++, false)));
   const srcNums = new Set(numbersOf(JSON.stringify(sources)));
   const unknown_numbers = [...new Set(statements.flatMap((s) => numbersOf(s.text)).filter((n) => !srcNums.has(n)))];
   const cited = new Set(statements.flatMap((s) => s.cites));
-  return { statements, limits: res.data.limits, insufficient: res.data.insufficient || !statements.length, sources: out(sources.filter((s) => cited.has(s.id))),
-    checks: { dropped, unknown_numbers }, model: res.model };
+  return { mode: 'ai' as const, ai_state: st.state, ...frame(ev), statements, limits: res.data.limits, insufficient: res.data.insufficient || !statements.length,
+    sources: ev.records.filter((s) => cited.has(s.id)).map(pub), checks: { dropped, unknown_numbers }, model: res.model };
 }

@@ -1,4 +1,5 @@
 {
+  "_draft_phase5": "DRAFT, not approved (Phase 5, 30 Nov 2026; docs/WORDING-PACK-ASK.md): ask.notice and landing.inBuild changed; both said Ask aipolicy is not part of any subscription, which contradicts the owner's decision that it is for paying subscribers only.",
   "common": {
     "eyebrow": "Intelligence Hub",
     "inDevelopment": "Living database · Updated monthly",
@@ -802,7 +803,7 @@
     "pageTitle": "Ask aipolicy: research assistant (in build) — aipolicy Intelligence Hub",
     "badge": "In build",
     "lede": "A research assistant, in build, designed to answer questions from the published records and the official documents behind them, with a citation for every factual statement.",
-    "notice": "This assistant is in build. It is not part of any subscription. Check every answer against the sources it cites.",
+    "notice": "Ask aipolicy is in build and available only to paying subscribers. Check every answer against the sources it cites.",
     "label": "Your question",
     "placeholder": "For example: Which countries in the Western Balkans have a national AI strategy?",
     "ask": "Ask",
@@ -1025,7 +1026,7 @@
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
     "inBuildTitle": "In build.",
-    "inBuild": "Real-time alerts and Ask aipolicy: research assistant are in build. They are not available as a service and are not part of any subscription."
+    "inBuild": "Real-time alerts and Ask aipolicy: research assistant are in build. Real-time alerts are not available as a service and are not part of any subscription. Ask aipolicy will be available only to paying subscribers."
   },
   "explorer": {
     "tabsLabel": "Record kinds",

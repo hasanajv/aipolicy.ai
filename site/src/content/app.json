@@ -160,6 +160,12 @@
             "In the news",
             "/in-the-news/",
             "quote"
+          ],
+          [
+            "Pricing",
+            "/pricing/",
+            "layers",
+            "pricingListed"
           ]
         ]
       },
@@ -190,13 +196,20 @@
             "Imprint",
             "/imprint/",
             "stamp"
+          ],
+          [
+            "Public API",
+            "/api-docs/",
+            "file",
+            "apiDocsListed"
           ]
         ]
       }
     ],
     "accountHref": "/account/",
     "accountGroup": "Your account",
-    "searchHref": "/search/"
+    "searchHref": "/search/",
+    "installLabel": "Download aipolicy app"
   },
   "offline": "You're offline. Pages you've opened are still available; reports can't be sent until you're back online.",
   "news": {
@@ -205,5 +218,44 @@
   "hub": {
     "title": "AI Hub"
   },
-  "back": "Back"
+  "back": "Back",
+  "version": "0.3.0",
+  "_status_app5": "DRAFT (Phase 5 app, 30 Nov 2026) — not approved: the keys `install`, `offlinePage`, `update` and the More link `more.installLabel` are new wording for the installable web app, listed old → new in docs/WORDING-PACK-APP.md and not published before the owner approves. `version` is the app version (not wording): shown in More, written to /app-version.json and the service worker. The More links \"Pricing\" and \"Public API\" reuse the website's approved menu labels and appear only under the same conditions as on the website (`when`: pricingListed, apiDocsListed).",
+  "install": {
+    "title": "Download aipolicy app",
+    "intro": "The aipolicy app is this website as an app on your phone or computer. There is nothing to download from a store: you add it to your home screen from your browser.",
+    "button": "Install the app",
+    "installed": "The aipolicy app is installed on this device.",
+    "androidTitle": "Android (Chrome)",
+    "android": [
+      "Open the menu (⋮) at the top right.",
+      "Choose “Install app” or “Add to Home screen”.",
+      "Confirm with “Install”."
+    ],
+    "iosTitle": "iPhone and iPad (Safari)",
+    "ios": [
+      "Tap the Share button (the square with an arrow).",
+      "Choose “Add to Home Screen”.",
+      "Tap “Add”."
+    ],
+    "desktopTitle": "Computer (Chrome or Edge)",
+    "desktop": [
+      "Click the install icon at the right of the address bar.",
+      "Confirm with “Install”."
+    ],
+    "open": "Open the aipolicy app",
+    "openNote": "Opens the app in your browser; install it from there with the steps below.",
+    "version": "Version {v}",
+    "changelog": "What changed"
+  },
+  "offlinePage": {
+    "title": "You're offline",
+    "retry": "Try again",
+    "tabs": "Pages you've opened are still available from the tabs below."
+  },
+  "update": {
+    "text": "A new version of the aipolicy app is ready.",
+    "button": "Update",
+    "later": "Later"
+  }
 }

@@ -1,13 +1,16 @@
 // The reader's account page: completes sign-in from the e-mailed link (?token=, then back to ?next= when given),
 // or signs in here (components/account/SignIn.jsx); then shows the ways to sign in (e-mail, WhatsApp: add one,
 // remove one while another remains), saved items, followed countries and topics, the e-mail setting, sign out and
-// delete. Wording: content/account/ui.json.
+// delete; and (Phase 6) the reader's plan, licence seat and API keys (Subscription.jsx). Wording: content/account/ui.json,
+// content/account/commerce.json (DRAFT).
 import { useEffect, useState } from 'preact/hooks';
 import U from '../../content/account/ui.json';
 import { isApp } from '../../lib/app-mode.js';
 import { appPathFor } from '../../lib/app-links.js';
 import { apiEnabled, isSignedIn, openLink, accountFetch, signOut, deleteAccount, savedItems, toggleSaved, safeNext, signInMethods } from '../../lib/account.js';
 import SignIn, { PhoneCode } from './SignIn.jsx';
+import Subscription from './Subscription.jsx';
+import C from '../../content/account/commerce.json';
 import '../../styles/account.css';
 import { brandify } from '../Brand.jsx';
 
@@ -34,6 +37,7 @@ export default function Account() {
   const [newEmail, setNewEmail] = useState('');
   const [emailSent, setEmailSent] = useState('');
   const [methodMsg, setMethodMsg] = useState({ text: '', error: false });
+  const [paid, setPaid] = useState(false);            // the account holds a paid feature (Phase 6): no "Free reader account" line
 
   const load = async () => {
     if (!isSignedIn()) return setState('signedOut');
@@ -117,7 +121,9 @@ export default function Account() {
   return (
     <section class="acct">
       {head}
-      <p class="acct__who">{T.signedInAs} <strong data-account-email>{me.email || me.phone}</strong><br /><span class="acct__muted">{T.free}</span></p>
+      <p class="acct__who">{T.signedInAs} <strong data-account-email>{me.email || me.phone}</strong>{!paid && <><br /><span class="acct__muted">{T.free}</span></>}</p>
+
+      <Subscription onPlan={setPaid} />
 
       <section class="acct__section" aria-labelledby="acct-methods">
         <h2 id="acct-methods" class="acct__h2">{T.methodsTitle}</h2>
@@ -224,6 +230,7 @@ export default function Account() {
       <section class="acct__section" aria-labelledby="acct-delete">
         <h2 id="acct-delete" class="acct__h2">{T.deleteTitle}</h2>
         <p class="acct__muted">{T.deleteText}</p>
+        {paid && <p class="acct__muted" data-delete-plan>{C.deleteNote}</p>}
         <form onSubmit={onDelete}>
           <label class="acct__check"><input type="checkbox" checked={confirmDelete} onChange={(e) => setConfirmDelete(e.currentTarget.checked)} /><span>{T.deleteConfirm}</span></label>
           <button type="submit" class="acct__btn acct__btn--danger" disabled={!confirmDelete}>{T.deleteButton}</button>

@@ -972,6 +972,37 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     expect((await (await editor('GET', '/review?field=function')).json() as any).items.find((i: any) => i.id === ID.r3).stale_confirmation).toMatchObject({ code: 'eligibility_or_entitlement_decision', by: 'The editor' });
   });
 
+  it('the public coding view (migration 309) gives exactly the values of its migration-205 definition', async () => {
+    const ctx = await ready();
+    // The definition of migration 205, verbatim: the reference the narrower view of migration 309 must equal.
+    const V205 = `SELECT s.id AS system_id,
+      CASE WHEN cp.id IS NOT NULL THEN cp.code WHEN s.policy_area_basis IN ('source_field','extracted','not_coded') THEN s.policy_area END AS policy_area,
+      CASE WHEN cp.id IS NOT NULL THEN 'human_confirmed' WHEN s.policy_area_basis IN ('source_field','extracted','not_coded') THEN s.policy_area_basis ELSE 'not_checked' END AS policy_area_basis,
+      CASE WHEN cf.id IS NOT NULL THEN cf.code WHEN s.function_basis IN ('source_field','extracted','not_coded') THEN s.function END AS function,
+      CASE WHEN cf.id IS NOT NULL THEN 'human_confirmed' WHEN s.function_basis IN ('source_field','extracted','not_coded') THEN s.function_basis ELSE 'not_checked' END AS function_basis,
+      CASE WHEN ca.id IS NOT NULL THEN ca.code WHEN s.automation_basis IN ('source_field','extracted','not_coded') THEN s.automation_level END AS automation_level,
+      CASE WHEN ca.id IS NOT NULL THEN 'human_confirmed' WHEN s.automation_basis IN ('source_field','extracted','not_coded') THEN s.automation_basis ELSE 'not_checked' END AS automation_basis
+    FROM algo_systems s
+    LEFT JOIN algo_coding_confirmations cp ON cp.system_id = s.id AND cp.field = 'policy_area' AND cp.superseded_at IS NULL AND (cp.content_hash = s.content_hash OR cp.source_hash = algo_source_hash(s))
+    LEFT JOIN algo_coding_confirmations cf ON cf.system_id = s.id AND cf.field = 'function' AND cf.superseded_at IS NULL AND (cf.content_hash = s.content_hash OR cf.source_hash = algo_source_hash(s))
+    LEFT JOIN algo_coding_confirmations ca ON ca.system_id = s.id AND ca.field = 'automation_level' AND ca.superseded_at IS NULL AND (ca.content_hash = s.content_hash OR ca.source_hash = algo_source_hash(s))`;
+    const add = (id: string, field: string, code: string, content: string, source: string | null, superseded = false) => ctx.db.query(`INSERT INTO algo_coding_confirmations (system_id, field, code, note, content_hash, source_hash, confirmed_by, superseded_at)
+      SELECT s.id, $2, $3, 'checked by a person', CASE $4 WHEN 'same' THEN s.content_hash ELSE $4 END, CASE $5 WHEN 'same' THEN algo_source_hash(s) ELSE $5 END, 'Test', CASE WHEN $6 THEN now() END FROM algo_systems s WHERE s.id = $1`,
+      [id, field, code, content, source, superseded]);
+    await add(ID.r1, 'policy_area', 'health', 'same', null);                                 // applies: same content
+    await add(ID.r1, 'function', 'chatbot_or_virtual_assistant', 'old', 'old');              // stale: neither hash matches
+    await add(ID.r3, 'automation_level', 'not_stated', 'old', 'same');                        // applies: same source text
+    await add(ID.r3, 'function', 'eligibility_or_entitlement_decision', 'same', null, true);  // superseded: ignored
+    await add(ID.p1, 'policy_area', 'education', 'old', null);                               // stale, no source hash
+    await add(ID.p2, 'function', 'chatbot_or_virtual_assistant', 'same', 'old');             // applies: same content
+    const diff = (await ctx.db.query(`(SELECT * FROM algo_public_coding EXCEPT ALL (${V205})) UNION ALL ((${V205}) EXCEPT ALL SELECT * FROM algo_public_coding)`)).rows;
+    expect(diff).toEqual([]);
+    const n = async (sql: string) => (await ctx.db.query<{ n: number }>(sql)).rows[0]!.n;
+    expect(await n(`SELECT count(*)::int AS n FROM algo_public_coding`)).toBe(await n(`SELECT count(*)::int AS n FROM algo_systems`));   // one row per entry
+    const confirmed = (await ctx.db.query<{ system_id: string }>(`SELECT system_id FROM algo_public_coding WHERE 'human_confirmed' IN (policy_area_basis, function_basis, automation_basis) ORDER BY 1`)).rows.map((r) => r.system_id);
+    expect(confirmed).toEqual([ID.r1, ID.r3, ID.p2].sort());
+  });
+
   it('a recorded change of a withheld field is not public; the audit corrections are proposals: never public, never a confirmation by a person, until staff confirm them', async () => {
     const ctx = await ready();
     const all = (await ctx.db.query<any>(`SELECT * FROM algo_systems WHERE source_id = 'xx-register'`)).rows;

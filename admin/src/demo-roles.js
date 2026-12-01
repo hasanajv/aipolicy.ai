@@ -53,12 +53,15 @@ export const ROLE_CAPABILITIES = {
     "finance:edit",
     "security:view",
     "security:edit",
+    "commerce:view",
+    "commerce:edit",
     "team:assign_roles",
     "config:restricted",
     "config:secrets",
     "observatories:approve_indicators",
     "ai:switch_on",
-    "automation:confirm_cost_increase"
+    "automation:confirm_cost_increase",
+    "commerce:publish"
   ],
   "admin": [
     "dashboard:view",
@@ -189,6 +192,8 @@ export const ROLE_CAPABILITIES = {
     "dashboard:edit",
     "finance:view",
     "finance:edit",
+    "commerce:view",
+    "commerce:edit",
     "health:view"
   ]
 };
@@ -331,6 +336,10 @@ export const AREAS = {
     "super_admin",
     "admin",
     "finance_admin"
+  ],
+  "commerce": [
+    "super_admin",
+    "finance_admin"
   ]
 };
 export const MATRIX = {
@@ -381,7 +390,7 @@ export const MATRIX = {
       "id": "finance_admin",
       "label": "Finance Administrator",
       "brief": "Finance Administrator",
-      "help": "The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). System health, read-only. No records, cases or reader data."
+      "help": "The Cost Control Centre: the AI cost ledgers, budgets and thresholds, the Ask aipolicy allowance, model prices and assignments, fixed platform costs and the global AI switches (every change in the activity log). Commerce: catalogue drafts, subscriptions, customers and deals, licences, invoices, customer API keys and revenue (prices and publishing stay with the Super Administrator). System health, read-only. No records or cases; subscribers appear under a pseudonym."
     }
   ],
   "capabilities": [
@@ -636,6 +645,16 @@ export const MATRIX = {
       "label": "Cost Control Centre (AI cost ledgers, budgets, model catalogue, fixed costs, global AI switches): change"
     },
     {
+      "id": "commerce:view",
+      "area": "commerce",
+      "label": "Commerce (catalogue, subscriptions, customers and deals, licences, invoices, customer API keys, revenue): view"
+    },
+    {
+      "id": "commerce:edit",
+      "area": "commerce",
+      "label": "Commerce (catalogue, subscriptions, customers and deals, licences, invoices, customer API keys, revenue): change"
+    },
+    {
       "id": "team:assign_roles",
       "area": "team",
       "label": "Assign or change a role (any role), incl. adding a person with a role other than Read-only reviewer"
@@ -664,6 +683,11 @@ export const MATRIX = {
       "id": "automation:confirm_cost_increase",
       "area": "automation",
       "label": "Confirm a schedule change that runs something more often or costs more, and turn the monthly cycle schedule on (aipolicy 2.0 Phase 4; Administrators propose)"
+    },
+    {
+      "id": "commerce:publish",
+      "area": "commerce",
+      "label": "The owner’s commercial decisions: set a price, publish or retire a product, authorise a trial, the grace period and premium API endpoints, licence access before payment (aipolicy 2.0 Phase 6)"
     }
   ],
   "grants": {
@@ -718,12 +742,15 @@ export const MATRIX = {
       "finance:edit",
       "security:view",
       "security:edit",
+      "commerce:view",
+      "commerce:edit",
       "team:assign_roles",
       "config:restricted",
       "config:secrets",
       "observatories:approve_indicators",
       "ai:switch_on",
-      "automation:confirm_cost_increase"
+      "automation:confirm_cost_increase",
+      "commerce:publish"
     ],
     "admin": [
       "dashboard:view",
@@ -854,6 +881,8 @@ export const MATRIX = {
       "dashboard:edit",
       "finance:view",
       "finance:edit",
+      "commerce:view",
+      "commerce:edit",
       "health:view"
     ]
   },

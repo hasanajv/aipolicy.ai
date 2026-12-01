@@ -164,7 +164,7 @@ function Results({ res, names, page, onPage }) {
         {d.limits.map((l) => <p class="hd-note" data-limit={l}>{T.limits[l] ?? l}</p>)}
         {d.by_jurisdiction && <div class="hd-scroll"><table class="cy-table pf-table"><caption class="visually-hidden">{R.byJurisdiction}</caption>
           <thead><tr><th scope="col">{R.colJurisdiction}</th><th scope="col" class="n">{R.colPublished}</th></tr></thead>
-          <tbody>{d.by_jurisdiction.map((j) => <tr><th scope="row">{j.name}</th><td class="n" data-th={R.colPublished}>{j.published ? num(j.published) : <span class="cy-none">{T.limits.no_records_published}</span>}</td></tr>)}</tbody></table></div>}
+          <tbody>{d.by_jurisdiction.map((j) => <tr><th scope="row">{j.name}</th><td class="n" data-th={R.colPublished}>{j.published ? num(j.published) : <span class="cy-none">{j.published_any ? T.limits.no_match : T.limits.no_records_published}</span>}</td></tr>)}</tbody></table></div>}
         {!!d.by_year?.length && <details class="ra-details"><summary>{R.byYear}</summary>
           <table class="cy-table pf-table"><thead><tr><th scope="col">{R.colYear}</th><th scope="col" class="n">{R.colPublished}</th></tr></thead>
             <tbody>{d.by_year.map((y) => <tr><th scope="row">{y.year}</th><td class="n" data-th={R.colPublished}>{num(y.published)}</td></tr>)}</tbody></table>
@@ -254,7 +254,7 @@ function AiAnswer({ datasets, jurisdictions }) {
   async function go(e) {
     e.preventDefault();
     setBusy(true); setErr(''); setA(null);
-    const r = await call('/answer', { method: 'POST', body: { question: q.trim(), ...(datasets?.length ? { datasets } : {}), ...(jurisdictions?.length ? { jurisdictions } : {}) } });
+    const r = await call('/answer', { method: 'POST', auth: true, body: { question: q.trim(), ...(datasets?.length ? { datasets } : {}), ...(jurisdictions?.length ? { jurisdictions } : {}) } });
     setBusy(false);
     if (!r.ok) return setErr(A.unavailable);
     setA(r.data);

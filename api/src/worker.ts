@@ -27,6 +27,9 @@
 //   reader-alerts every hour  reader accounts: the daily or weekly e-mail update for followed countries and topics (published items only)
 //   pulse      every other Monday 06:00  Registry pulse: headline figures for the report page and the app (aggregates only)
 //   retention  daily 03:30    retention schedule (reports, tokens, cached article text, AI logs)
+//   commerce-sweep daily 03:50  commerce (Phase 6, docs/COMMERCE.md §4): the expiry sweep (subscriptions past their period,
+//                                licences past their end date) and the retry of Stripe cancellations left pending by an
+//                                account deletion. Daily maintenance: no AI; Stripe only when payments are set up
 //   audit-anchor  daily 01:50  activity log (M1.13): verify the hash chain against the database and earlier anchors, then
 //                                write the latest seq, hash and count to HUB_STORAGE_DIR/audit-anchors/; a broken chain fails the run
 //   sources-sync  every hour    central source registry: load the JSON seeds (once managed in the database), mirror the connector
@@ -144,6 +147,9 @@ import { tickCycle, CYCLE_JOB } from './jobs/monthly-update-cycle.js';
 import { COLLECTOR_JOB_NAMES, intervalDays } from './modules/automation/targets.js';
 import { frequencyOf } from './modules/automation/schedules.js';
 import { openWindow } from './modules/automation/window.js';
+import { sweep } from './commerce/lifecycle.js';
+import { retryDeletionCancellations } from './commerce/deletion.js';
+import { commerceConfigFromEnv } from './commerce/stripe.js';
 
 export interface WorkerDeps { db: Db; cfg: Config; ai: Ai | null; mail: Mailer; fetcher?: Fetcher;
   /** A clock for the jobs that read the time themselves (the monthly run): tests inject one; the worker uses the real time. */
@@ -383,6 +389,10 @@ export const JOBS: Record<string, { label: string; schedule: string; due: Due; m
     label: 'IndexNow: announce added, changed and removed addresses of the live sitemaps', schedule: 'Every 30 minutes (needs INDEXNOW_KEY; no data about visitors)', due: every(30), minutes: 5,
     run: ({ db, cfg }) => notifyIndexNow(db, { site: cfg.publicSiteUrl }),
   },
+  'commerce-sweep': {
+    label: 'Commerce: expiry sweep and pending cancellations of deleted accounts', schedule: 'Daily, 03:50 UTC (no AI)', due: dailyAt(3, 50), minutes: 10,
+    run: async ({ db }) => ({ ...(await sweep(db)), deletionCancellations: await retryDeletionCancellations(db, commerceConfigFromEnv()) }),
+  },
   retention: {
     label: 'Retention schedule', schedule: 'Daily, 03:30 UTC', due: dailyAt(3, 30), minutes: 30,
     run: async ({ db }) => ({
@@ -429,6 +439,7 @@ export const JOB_META: Record<string, Meta> = {
   'system-health': { area: 'health', dataset: null },
   'monthly-update': { area: 'automation', dataset: null }, [CYCLE_JOB]: { area: 'automation', dataset: null, class: 'B' },
   'seo-rebuild': { area: 'automation', dataset: null }, indexnow: { area: 'automation', dataset: null },
+  'commerce-sweep': { area: 'automation', dataset: null },   // counts only (no customer data), so it sits with the other maintenance jobs
 };
 
 /**

@@ -27,7 +27,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.12.0';
+export const API_DESCRIPTION_VERSION = '1.13.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -104,7 +104,7 @@ export function operations(): Op[] {
     al: 'Algorithm Register', gov: 'AI Governance Implementation Database', reg: 'Bias Registry (aggregates only)', lib: 'Research Library', news: 'AI Policy News',
     weekly: 'aipolicy Monthly', corr: 'Corrections and organisation responses', acc: 'Reader account (downloads)', ops: 'Operations',
     ke: 'Knowledge Engine (common records and graph)', obsv: 'Observatories (Pillar 2: six intelligence observatories)',
-    an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)' };
+    an: 'Analysis engine (Pillar 4: signals, indicators, benchmark dimensions, gap tables)', com: 'Plans and API access (Pillar 7; draft wording)' };
   return [
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
@@ -288,6 +288,9 @@ export function operations(): Op[] {
     { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; needed for bulk downloads).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download (for a plain link that cannot send a header).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
+    // aipolicy 2.0 Phase 6: plans and API access (docs/COMMERCE.md; draft wording). The reader's own subscription routes are NOT_DESCRIBED.
+    { method: 'get', path: '/v1/commerce/products', tag: T.com, summary: 'Published plans and products with their price (US$), billing interval, what each includes and how it is bought (checkout or contact). Empty until the owner publishes prices.' },
+    { method: 'get', path: '/v1/commerce/api/plan', tag: T.com, summary: 'Premium endpoint: what the API key sent may do (scopes, limits, whether its API access plan is active, the premium endpoints). Needs an `X-API-Key` with API access (401 without a key, 402 without an active plan).' },
     // operations
     { method: 'get', path: '/v1/health', tag: T.ops, summary: 'Liveness, including the database (for the Docker health check).' },
     { method: 'get', path: '/v1/ready', tag: T.ops, summary: 'Readiness: database, migrations current, worker heartbeat — each "ok" or "fail"; 200 or 503 (for an uptime monitor).' },
@@ -307,6 +310,8 @@ export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
   { route: /^POST \/v1\/intel\/ask$/, reason: '"Ask aipolicy" is in build and AI is switched off.' },
   { route: /^GET \/v1\/app\/(latest|download)$/, reason: 'The downloadable aipolicy app: the website\'s /get-app/ page reads the current version and offers its file; not data of the API.' },
   { route: /^(GET|POST|DELETE) \/v1\/research-assistant(\/|$)/, reason: '"Ask aipolicy" research assistant (in build): the site\'s guided research page, a reader\'s saved sessions and exports, and the AI answering mode (switched off). The data it reads is described under each database.' },
+  { route: /^(GET|POST) \/v1\/commerce\/(checkout|me|portal|cancel|resume|licences\/claim|api-keys)(\/|$)/, reason: 'The reader\'s own subscription, licence seat and API keys (signed-in account pages of the site and the app; personal data), documented in docs/COMMERCE.md.' },
+  { route: /^POST \/v1\/commerce\/webhooks\/stripe$/, reason: 'Stripe\'s payment webhook (signed by Stripe; not for clients).' },
   { route: /^GET \/v1\/research\/export\.csv$/, reason: 'Registry research export: only with a token issued by staff (k-anonymous, per purpose); not open.' },
 ];
 

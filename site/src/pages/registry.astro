@@ -4,16 +4,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmPage from '../components/ArmPage.jsx';
 import BiasDatabases from '../components/BiasDatabases.jsx';
 import arm from '../content/arms/registry.json';
-import AppBias from '../components/AppBias.jsx';
 import { isApp } from '../lib/app-mode.js';
 import '../styles/arm-visuals.css';
+import ArmHero from '../components/arms/ArmHero.astro';
+import F from '../content/arms/five-arms.json';
+import DB from '../content/arms/databases.json';
+import '../styles/arms.css';
+// App build (owner, 30 Nov 2026: "the AI Bias and AI hub only include datasets, nothing more"): this page shows the
+// group's databases only — the title, the "Report AI bias" button, the four database panels and the Bias Registry's
+// published statistics ("What reports show"). The arm presentation, the comparison and the closing call to action stay on
+// the website. No wording changed: the title is the Databases arm's approved group name.
 ---
 <BaseLayout title={"AI Bias and Algorithmic Discrimination — aipolicy Bias Registry"} description={"The aipolicy Bias Registry, in development: report unfair treatment by an AI system anonymously, in about three minutes, and see the documented AI incident cases."} active="services">
+{isApp ? (
+<div class="arm-wrap">
+  <ArmHero kicker={F.databases.groups.bias.title} title={F.databases.groups.bias.title} app
+    actions={[{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }]} />
+  <BiasDatabases client:load app />
+  <div style="height:48px"></div>
+</div>
+) : (
 <div>
-  
-
-  
-
   <ArmPage client:load compact="slim" ctaRed {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} otherArms={arm.otherArms} stats={arm.stats}>
     <!-- The AI Bias arm's databases (owner's placement of 24 Nov 2026; content/arms/databases.json): the Bias Registry
          (its own panel: what it is, the report button, its aggregate statistics), the AI Incident Map (directly under
@@ -22,9 +33,6 @@ import '../styles/arm-visuals.css';
          assistant (in build); then "What reports show", filled only from the published aggregate statistics
          (/v1/registry/stats) and empty until they are published. Website and app (the AI Bias tab). -->
     <BiasDatabases client:load />
-    {/* App build only (the AI Bias tab opens this page): check a report, the live pulse, the documented cases and the
-        priority sectors (the statistics are in "What reports show" above). */}
-    {isApp && <AppBias client:load />}
   </ArmPage>
   
 
@@ -61,9 +69,8 @@ import '../styles/arm-visuals.css';
     </div>
   </section>
 
-  
 </div>
-
+)}
 </BaseLayout>
 
 <style is:global>

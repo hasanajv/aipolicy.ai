@@ -21,6 +21,8 @@ import { normalisePhone } from '../account/phone.js';
 import { resolveWhatsApp, WhatsAppError, type WhatsAppSender } from '../account/whatsapp.js';
 import { findReader, readerSessionHash, ticketUrl, TICKET_SECONDS, type Reader } from '../account/downloads.js';
 import { log } from '../core/log.js';
+import { cancelOnAccountDeletion } from '../commerce/deletion.js';
+import { commerceConfigFromEnv } from '../commerce/stripe.js';
 
 const SAVED_KINDS = ['news', 'record', 'institution', 'research', 'edition'] as const;
 const FOLLOW_KINDS = ['country', 'topic'] as const;
@@ -353,7 +355,10 @@ export function accountRoutes(deps: Deps) {
   });
   // DELETE /v1/account/me — erases the account at once: address, number, sessions, saved items, follows, the update
   // log and the download records (ON DELETE CASCADE), and any sign-in link or code still outstanding for it.
+  // Running Stripe subscriptions are set to cancel at the end of the paid period first (commerce/deletion.ts). That step
+  // never fails or delays the deletion beyond a short wait: what Stripe does not confirm stays pending and is retried daily.
   app.delete('/me', async (c) => {
+    await cancelOnAccountDeletion(db, deps.commerce ?? commerceConfigFromEnv(), c.get('reader').id);
     const { rows } = await db.query<{ email_hash: string | null; phone_hash: string | null }>('DELETE FROM reader_users WHERE id = $1 RETURNING email_hash, phone_hash', [c.get('reader').id]);
     if (rows[0]?.email_hash) await db.query('DELETE FROM reader_login_tokens WHERE email_hash = $1', [rows[0].email_hash]);
     if (rows[0]?.phone_hash) await db.query('DELETE FROM reader_phone_codes WHERE phone_hash = $1', [rows[0].phone_hash]);

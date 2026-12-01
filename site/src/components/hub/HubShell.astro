@@ -1,4 +1,5 @@
 ---
+import { isApp } from '../../lib/app-mode.js';
 // Page frame for every Intelligence Hub page: the hub header, section navigation and the search form (a plain GET form:
 // works without JavaScript). The page body goes in the default slot.
 //   - The entrance (/intelligence-hub/) has the hero with the arm number and no menu: it leads to the two databases.
@@ -64,7 +65,8 @@ const trail = entrance ? [] : [
           </p>
         )}
         <h1 class="hb-title">{entrance ? <Fragment><span><span class="hb-ai">ai</span>policy Intelligence Hub</span></Fragment> : title}{badge && <span class="hb-badge">{badge}</span>}</h1>
-        {lede && (big
+        {/* App build: the Hub entrance (datasets only, owner 30 Nov 2026) shows its title and the database panels. */}
+        {lede && !(entrance && isApp) && (big
           ? <p class="hb-lede">{lede}</p>
           : <div class="hb-ledebox"><p class="hb-lede" id="hb-lede">{lede}</p><button type="button" class="hb-lede__more" aria-expanded="false" aria-controls="hb-lede" hidden data-more={T.common.more} data-less={T.common.less}>{T.common.more}</button></div>)}
         {landing && (

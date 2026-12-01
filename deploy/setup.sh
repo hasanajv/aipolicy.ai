@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# aipolicy server setup for Hetzner + Supabase. Run once on a fresh Ubuntu server, from the project folder:
+# aipolicy server setup for one Hetzner server, database included (owner decision of 30 Nov 2026: PostgreSQL on this
+# server, no Supabase). Run once on a fresh Ubuntu server, from the project folder:
 #   bash deploy/setup.sh
-# It asks a few questions, generates every secret itself, writes deploy/.env, opens only the web ports,
-# starts the API, worker, HTTPS and backups, and creates your admin account. Safe to run again.
+# It asks a few questions, generates every secret itself (the database passwords too), writes deploy/.env, opens only
+# the web ports, starts the database, API, worker, HTTPS and backups, and creates your admin account. Safe to run again.
 # Afterwards, once: bash deploy/first-data.sh (Intelligence Hub data and the two studies).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,24 +36,13 @@ if [ "$REUSE" != "y" ]; then
   API=$(ask "Server (API) domain" "api.$SITE")
   ADMIN_DOMAIN=$(ask "Extra admin address (optional, e.g. admin.$SITE; leave empty for none)" "")
   echo
-  echo "  Supabase connection string: Supabase → your project → Connect → \"Session pooler\"."
-  echo "  It looks like postgresql://postgres.xxxx:PASSWORD@aws-0-eu-central-1.pooler.supabase.com:5432/postgres"
-  while :; do
-    DB=$(ask "Paste it here (with your database password filled in)")
-    case "$DB" in
-      postgres://*|postgresql://*) ;;
-      *) warn "That does not start with postgresql:// — please paste the full connection string."; continue ;;
-    esac
-    if printf '%s' "$DB" | grep -q '\[YOUR-PASSWORD\]'; then warn "Replace [YOUR-PASSWORD] with your Supabase database password."; continue; fi
-    if printf '%s' "$DB" | grep -q "'"; then warn "The connection string contains a ' character. Please change the database password in Supabase to one without it."; continue; fi
-    if printf '%s' "$DB" | grep -q ':6543/'; then warn "This is the transaction pooler (port 6543). Please use the Session pooler (port 5432)."; continue; fi
-    break
-  done
-  echo
   read -r -s -p "  OpenAI API key (for news writing; input hidden; leave empty to add later): " OPENAI; echo
   MAIL_FROM_DEFAULT="aipolicy <no-reply@mail.$SITE>"
-  # Two database roles (docs/OPERATIONS.md §5.4): the connection string you pasted (the owner) is used only for
-  # migrations and backups; the server connects as "aipolicy_app", which can read and write rows but cannot change tables.
+  # The database runs on this server (service db). Two database roles (docs/OPERATIONS.md §5.4): the owner "aipolicy"
+  # is used only for migrations, backups and restores; the server connects as "aipolicy_app", which can read and write
+  # rows but cannot change tables. Both passwords are generated here and go only into deploy/.env (never printed).
+  DB_PW=$(openssl rand -hex 32)
+  DB="postgres://aipolicy:$DB_PW@db:5432/aipolicy"
   APP_DB=$(runtime_url "$DB" aipolicy_app "$(openssl rand -hex 32)")
   umask 077
   cat > "$ENV_FILE" <<EOF
@@ -60,6 +50,8 @@ if [ "$REUSE" != "y" ]; then
 NODE_ENV=production
 PORT=8787
 TRUST_PROXY=1
+# The database on this server (deploy/docker-compose.yml, service db; reachable only by the api, worker and backup).
+POSTGRES_PASSWORD=$DB_PW
 MIGRATION_DATABASE_URL='$DB'
 DATABASE_URL='$APP_DB'
 DATABASE_APP_ROLE=aipolicy_app
@@ -98,9 +90,10 @@ EOF
 else
   ok "Keeping the existing settings"
   if convert_env_to_runtime_role; then ok "The server will connect as the database role aipolicy_app (migrations and backups stay with the owner); previous settings kept in deploy/.env.before-runtime-role"; CONVERTED=y; fi
+  if ensure_db_password; then ok "A password for the database container was added to deploy/.env"; fi
 fi
 # Read settings as plain text (never executed: passwords may contain & $ < > and similar).
-val() { grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- | sed -e "s/^'//" -e "s/'$//"; }
+val() { env_val "$1"; }
 API_DOMAIN=$(val API_DOMAIN); ADMIN_DOMAIN=$(val ADMIN_DOMAIN); SITE=$(val PUBLIC_SITE_URL); SITE=${SITE#https://}
 OPENAI_API_KEY=$(val OPENAI_API_KEY); SMTP_URL=$(val SMTP_URL)
 # IndexNow (owner decision D6, docs/SEO-ARCHITECTURE.md §2.8): the key is public by design (the website serves it as
@@ -175,6 +168,8 @@ done
 say "4/6  Building and starting (the first time takes about 5 minutes)"
 # "up" itself fails when the API never becomes healthy (the worker waits for it): show the API's own lines, not Docker's.
 docker compose -f "$DEPLOY_DIR/docker-compose.yml" build || die "The server could not be built. The lines above show why."
+# The database first (it creates its files the first time: about 10 seconds), then everything that uses it.
+start_local_db || die "The database could not be started. The lines above show why; then run: bash deploy/setup.sh"
 # As the owner: create the runtime role aipolicy_app (or reset its password), apply the migrations with its grants and
 # check it can read but not change tables. Prints only ok / FAIL lines.
 if ! setup_runtime_role; then
@@ -182,19 +177,19 @@ if ! setup_runtime_role; then
     mv "$ENV_FILE.before-runtime-role" "$ENV_FILE"
     warn "The separate database role could not be set up (lines above). Kept the single database user as before; nothing else changed."
   else
-    die "The database role could not be set up. The lines above show why (often: a wrong database password in the connection string). Correct deploy/.env, then run: bash deploy/setup.sh"
+    die "The database role could not be set up. The lines above show why. Then run: bash deploy/setup.sh"
   fi
 fi
 if ! docker compose -f "$DEPLOY_DIR/docker-compose.yml" up -d; then
   docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api || true
-  die "The server did not start. The lines above show why (often: a wrong database password in the connection string). Correct deploy/.env (or run this setup again and answer n to 'Keep them?'), then run: bash deploy/setup.sh"
+  die "The server did not start. The lines above show why. Correct deploy/.env if needed, then run: bash deploy/setup.sh"
 fi
-ok "Started: API and admin panel, worker, HTTPS, nightly backup"
+ok "Started: database, API and admin panel, worker, HTTPS, nightly backup"
 
 say "5/6  Connecting to the database"
 for i in $(seq 1 60); do
   if docker compose -f "$DEPLOY_DIR/docker-compose.yml" exec -T api node -e "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then ok "Server running and database ready"; break; fi
-  [ "$i" = 60 ] && { docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api; die "The server did not start. The lines above show why (often: a wrong database password in the connection string)."; }
+  [ "$i" = 60 ] && { docker compose -f "$DEPLOY_DIR/docker-compose.yml" logs --tail=30 api; die "The server did not start. The lines above show why."; }
   sleep 5
 done
 

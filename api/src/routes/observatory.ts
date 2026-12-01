@@ -73,7 +73,8 @@ export function observatoryRoutes(deps: Deps, d: ObservatoryDef) {
       source_types: vocabList(d.sourceTypes), official_source_types: d.officialSourceTypes });
   });
   app.get('/changes', async (c) => {
-    const page = Math.max(1, Number(c.req.query('page')) || 1);
+    // An integer between 1 and 10 000: a huge number would otherwise reach OFFSET in exponent notation (a server error).
+    const page = Math.min(10_000, Math.max(1, Math.floor(Number(c.req.query('page'))) || 1));
     const rows = (await db.query<any>(`SELECT ch.change, ch.date, ch.note, o.id, o.title FROM obs_changes ch JOIN obs_records o ON o.id = ch.record_id
       WHERE ${PUB} AND o.dataset = $1 ORDER BY ch.id DESC LIMIT 50 OFFSET ${(page - 1) * 50}`, [d.dataset])).rows;
     cache(c);

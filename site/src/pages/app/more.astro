@@ -7,7 +7,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import nav from '../../content/navigation.json';
 import app from '../../content/app.json';
+import F from '../../content/arms/five-arms.json';
+import apiDocs from '../../content/api-docs.json';
 const M = app.more;
+// A link with "when" appears only under the website's own condition (Header.astro / Footer.astro): Pricing once
+// five-arms.json pricing.listed is true, the Public API once api-docs.json listing.listed is true.
+const shown = (w?: string) => !w || (w === 'pricingListed' && (F as any).pricing?.listed === true) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
+const groups = M.groups.map((g) => ({ ...g, links: g.links.filter((l) => shown(l[3])) }));
 // Line icons, 20×20, stroke only (same family as the tab bar).
 const ICONS: Record<string, string> = {
   shield: '<path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/>',
@@ -56,7 +62,14 @@ const icon = (name: string) => ICONS[name] ?? '';
       <span aria-hidden="true" class="app-account__go">›</span>
     </a>
 
-    {M.groups.map((g) => (
+    {/* Install (app build opened in a browser): hidden once the app runs installed (standalone). */}
+    <a href="/get-app/" class="app-account app-more__install" data-app-install-link>
+      <span class="app-account__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></span>
+      <span class="app-account__label">{M.installLabel}</span>
+      <span aria-hidden="true" class="app-account__go">›</span>
+    </a>
+
+    {groups.map((g) => (
       <div class="app-group">
         <h2 class="app-group__title">{g.title}</h2>
         <ul class="app-list">
@@ -70,9 +83,14 @@ const icon = (name: string) => ICONS[name] ?? '';
         </ul>
       </div>
     ))}
-    <p class="app-fine">{nav.footer.copyright}<br />{M.version} 0.2.0 · <a href={`mailto:${nav.footer.email}`}>{nav.footer.email}</a></p>
+    <p class="app-fine">{nav.footer.copyright}<br />{M.version} {app.version} · <a href={`mailto:${nav.footer.email}`}>{nav.footer.email}</a></p>
   </section>
 </BaseLayout>
+
+<script>
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+  if (standalone) document.querySelectorAll<HTMLElement>('[data-app-install-link]').forEach((a) => { a.hidden = true; });
+</script>
 
 <style>
   .app-more__search { position:relative; display:flex; align-items:center; margin:0 0 22px; }
@@ -80,6 +98,7 @@ const icon = (name: string) => ICONS[name] ?? '';
   .app-more__search input { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px 0 42px; font:500 16px/1 'Sora', sans-serif; color:#161A22; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:14px; -webkit-appearance:none; appearance:none; }
   .app-more__search input:focus { outline:3px solid #B23B2E; outline-offset:1px; border-color:#161A22; }
   .app-more .app-account { margin-bottom:22px; }
+  .app-more .app-more__install[hidden] { display:none; }
   .app-more .app-list a { justify-content:flex-start; }
   .app-more .app-list a .app-more__ic { flex:none; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:9px; background:#F1EEE6; color:#161A22; font-size:inherit; }
   .app-more .app-list a .app-more__label { flex:1 1 auto; min-width:0; color:#161A22; font-size:15px; line-height:1.3; }

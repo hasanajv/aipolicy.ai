@@ -34,6 +34,7 @@ import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
 import { costControlDemo } from './demo-cost.js';
+import { commerceDemo } from './demo-commerce.js';   // aipolicy 2.0 Phase 6 commerce (sample data, labelled; no prices set)
 import { automationDemo } from './demo-automation.js';   // aipolicy 2.0 WP4.1/4.2 schedules and the monthly cycle (sample data, labelled)
 import { agentsDemo } from './demo-agents.js';   // aipolicy 2.0 WP4.4 AI agents and Update approvals (sample data, labelled)
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
@@ -275,6 +276,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (agOut) return agOut;
   const ccOut = costControlDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Cost Control Centre (sample data, labelled)
   if (ccOut) return ccOut;
+  const cmOut = commerceDemo({ method, seg, q, body, me, can, ok, bad, log });   // Commerce: catalogue (drafts, no prices), customers, a sample licence and invoices (sample data, labelled)
+  if (cmOut) return cmOut;
   const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body });   // Settings → Monthly update (sample run and report)
   if (muOut) return muOut;
   // Records held by the independent source check (admin/held.ts): none in the demo (sample data only).

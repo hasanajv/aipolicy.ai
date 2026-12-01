@@ -1,10 +1,14 @@
-// After `PUBLIC_APP=1 astro build --outDir app-dist`: the icons and the web app manifest of the installable web app.
+// After `PUBLIC_APP=1 astro build --outDir app-dist`: the icons, the web app manifest, the service worker (/sw.js, from
+// scripts/app-sw.js) and /app-version.json of the installable web app. Optional argument: the build folder (default
+// app-dist), e.g. `node scripts/app-postbuild.mjs /tmp/app-check`.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import appContent from '../src/content/app.json' with { type: 'json' };
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
-const out = new URL('../app-dist/', import.meta.url).pathname;
+const out = path.resolve(new URL('..', import.meta.url).pathname, process.argv[2] || 'app-dist');
 
 // Icons: the favicon mark (Sora "a" + red diamond) on ink, drawn with satori so the letter is real Sora.
 // pad > 0 shrinks the mark into the maskable safe zone.
@@ -39,4 +43,25 @@ fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
   shortcuts: [{ name: 'Report AI Bias', url: '/report-bias/' }],
 }, null, 2));
 
-console.log('✓ app: icons and manifest written');
+// The service worker. Its version is the app version (content/app.json `version`) plus a fingerprint of the build, so
+// every new build is a new worker: installed apps fetch it in the background and offer the update.
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const fp = crypto.createHash('sha256');
+for (const f of walk(out).filter((f) => !/(^|\/)(sw\.js|app-version\.json)$/.test(f)).sort()) {
+  const rel = path.relative(out, f);
+  fp.update(rel);
+  if (/\.(html|js|css|webmanifest)$/.test(f)) fp.update(fs.readFileSync(f));
+}
+const build = fp.digest('hex').slice(0, 12);
+const version = String(appContent.version || '0.0.0');
+const swVersion = `${version}+${build}`;
+// Precache: the offline screen and everything it loads, the manifest and the icons.
+const offlineHtml = fs.readFileSync(path.join(out, 'app/offline/index.html'), 'utf8');
+const assets = [...offlineHtml.matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)].map((m) => m[1]);
+const precache = [...new Set(['/app/offline/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', ...assets])];
+const sw = fs.readFileSync(new URL('./app-sw.js', import.meta.url), 'utf8')
+  .replace("'__APP_SW_VERSION__'", JSON.stringify(swVersion)).replace('__APP_PRECACHE__', JSON.stringify(precache));
+fs.writeFileSync(path.join(out, 'sw.js'), sw);
+fs.writeFileSync(path.join(out, 'app-version.json'), JSON.stringify({ version, build, service_worker: swVersion, built_at: new Date().toISOString(), changelog: 'https://aipolicy.ai/changelog/' }, null, 2));
+
+console.log(`✓ app: icons, manifest, service worker ${swVersion} and app-version.json written`);

@@ -1,5 +1,7 @@
 // Demo backend for Settings → Cost Control Centre. SAMPLE DATA ONLY: invented figures (the page says so: `demo: true`),
 // nothing is live and nothing is saved beyond this browser tab. Shapes follow api/src/admin/cost-control.ts.
+import { askUsageDemo } from './pages/ask/demo.js';
+
 const period = () => new Date().toISOString().slice(0, 7);
 const TH = { inform: 50, warn: 70, stopNonessential: 85, essentialOnly: 95, hardStop: 100 };
 const state = {
@@ -64,6 +66,7 @@ export function costControlDemo({ method, seg, q, body, me, can, ok, bad, log })
   if (seg[0] !== 'cost-control') return null;
   if (!can('finance')) return bad(403, 'not_allowed');
   const canEdit = ['super_admin', 'admin', 'finance_admin'].includes(me.accountRole);
+  if (method === 'GET' && seg[1] === 'ask-usage') return ok(askUsageDemo(q.period || period()));   // Phase 5: Ask aipolicy usage (sample data)
   if (method === 'GET' && !seg[1]) return ok({ ...view(q.period || period()), canEdit });
   if (method === 'GET' && seg[1] === 'export.csv') return { ok: true, status: 200, blob: new Blob(['type,id,ledger,period,note\r\nsample,1,operational,' + period() + ',SAMPLE DATA (demo)\r\n'], { type: 'text/csv' }), name: `aipolicy-costs-${period()}-demo.csv` };
   if (!canEdit) return bad(403, 'not_allowed');

@@ -1,4 +1,4 @@
-# Operations: logs, readiness, uptime check, security review, key rotation, performance (M8.3, M8.9, M8.10)
+# Operations: logs, readiness, uptime check, security review, key rotation, performance, backups (M8.3, M8.9, M8.10, WP7.2)
 
 23 November 2026. Migrations `165_performance_indexes.sql`, `180_register_sort_keys.sql`. Code: `api/src/core/log.ts`,
 `api/src/health.ts` (`/v1/ready`), `api/src/app.ts` (request log, default headers), `api/src/core/global-limit.ts`
@@ -101,7 +101,7 @@ The Docker health check stays on `/v1/health`: the worker waits for a healthy AP
 on the worker. Right after a fresh setup, `/v1/ready` answers `not_ready` (worker) until the worker's first tick (about
 a minute).
 
-What a failure means: `database` — Supabase unreachable or the password changed; `migrations` — the API runs code whose
+What a failure means: `database` — the database container is down (`docker compose ps db`, `… logs db`) or its password changed; `migrations` — the API runs code whose
 migrations did not apply (look at `docker compose logs api` from the last start); `worker` — the worker container is
 stopped or stuck (`docker compose ps`, `docker compose restart worker`).
 
@@ -227,7 +227,7 @@ throughout.
 
 | Connection (`deploy/.env`) | Database user | Used for |
 |---|---|---|
-| `MIGRATION_DATABASE_URL` | the owner of the tables (Supabase: `postgres`) | migrations (applied at every start of the API and the worker, and by every command), the nightly backup and a restore |
+| `MIGRATION_DATABASE_URL` | the owner of the tables (`aipolicy` in the server's own `db` container since 1 Dec 2026; on a managed database its admin user) | migrations (applied at every start of the API and the worker, and by every command), the nightly backup and a restore |
 | `DATABASE_URL` | `aipolicy_app` (`DATABASE_APP_ROLE`) | everything else: the API, the worker, the commands |
 
 `migrate(db)` (`api/src/migrate.ts`) is still what every entry point calls; when `MIGRATION_DATABASE_URL` is set it
@@ -251,8 +251,9 @@ evidence syncs) and advisory locks work for any user. `node dist/db-roles-cli.js
 its password from `DATABASE_URL`, migrate with grants, then connect as the role, read, and try a `CREATE TABLE`, which must
 fail) and `… check` (read-only: the checks below and the same connection test) print only `ok`/`FAIL` lines.
 
-**Server:** `deploy/setup.sh` writes both addresses (the runtime role's password is 64 random hex characters; on Supabase's
-pooler the user is `aipolicy_app.<project ref>`, as for `postgres`), builds, runs `db-roles-cli.js setup`, then starts. On an
+**Server:** `deploy/setup.sh` writes both addresses (both passwords are 64 random hex characters; the owner's is also
+`POSTGRES_PASSWORD` for the `db` container), builds, starts the database, runs `db-roles-cli.js setup`, then starts the
+rest. (On a managed database whose pooler spells users `<role>.<project ref>`, the runtime address keeps that suffix.) On an
 existing server `deploy/update.sh` moves `.env` over once (copy of the old file: `deploy/.env.before-runtime-role`); if the
 role cannot be set up it puts the old file back and the server keeps running as one user (nothing else changes). Copy
 the new `deploy/.env` to the password manager (LAUNCH-CHECKLIST 3.7). The backup container dumps and restores as the
@@ -277,8 +278,8 @@ load test — 8 users, 30 s: 132.7 requests/s, 0 errors, no error line in its lo
 `evidence-sync` and `verification-sync` (temporary tables) all finished as the runtime role with exit code 0 and no
 permission error.
 
-**Not yet on a real server** (first real test, LAUNCH-CHECKLIST 3.4): whether Supabase's pooler accepts the new user at
-once (it reads users through its own lookup; a minute's delay is possible — `update.sh` falls back if it fails).
+**Not yet on a real server** (first real test, LAUNCH-CHECKLIST 3.4): the role setup against the server's own `db`
+container (PostgreSQL 17; the owner `aipolicy` is the container's administrator, as in the PostgreSQL 16 drill above).
 
 ## 6. Key rotation drill
 
@@ -388,7 +389,7 @@ documents, 1,464 review tasks).
 | Admin search request (all scopes) | 338 ms PG / 590 ms PGlite | 152 ms PG / 254 ms PGlite | (the documents index above) |
 | Worker heartbeat `max(started_at) FROM job_runs` (`/v1/ready`, System health; ~300,000 rows after 90 days) | 21 ms (parallel sequential scan) | 0.06 ms (index-only) | `job_runs_started_idx (started_at DESC)` |
 
-The trigram indexes are created only where `pg_trgm` exists (Supabase and PGlite have it); a test proves the planner can
+The trigram indexes are created only where `pg_trgm` exists (the server's PostgreSQL 17, PGlite and managed databases have it); a test proves the planner can
 use them for the queries **exactly as the code writes them** (`operations.test.ts`). If `aip_fold` is ever redefined,
 these expression indexes must be rebuilt (noted in the migration). Index-only migration: no table, column or view
 change, so record snapshots, exports and version history are untouched. Applying it took 2.6 s on PostgreSQL and 8.9 s
@@ -502,7 +503,242 @@ and Administrators). Full description: `docs/MONTHLY-UPDATE.md`. What an operato
 | ~~Global (all-client) rate limit~~ | **done** in the API (§5.5); Caddy edge timeouts and sizes done | a per-address rate in Caddy needs the `caddy-ratelimit` plugin — owner decision B16 (24 Nov 2026): **no, not now** (steps kept in `deploy/README.md`) |
 | Scheduled dependency audit between pushes | GitHub setting | weekly CI schedule or Dependabot alerts (owner's GitHub settings) |
 | ~~Remaining plain-text `console.*` lines in jobs~~ | **done** for the running API and worker (§2); command-line summaries stay plain text on purpose | — |
-| ~~Separate runtime database role~~ | **done** in code and deploy scripts (§5.6) | first run on Supabase (LAUNCH-CHECKLIST 3.4) |
+| ~~Separate runtime database role~~ | **done** in code and deploy scripts (§5.6) | first run on the server's database (LAUNCH-CHECKLIST 3.4) |
 | Register dashboard and admin Home caching | acceptable today (§7.4) | a short server-side cache |
 | Running the whole PostgreSQL suite as the runtime role | the targeted test covers the app's paths; many tests do DDL on their own connection | an optional `TEST_PG_RUNTIME_ROLE=1` harness mode |
 | Uptime monitor account | owner's free account | §4 |
+| ~~Off-server backup and a restore rehearsal (audit risk R19)~~ | **done 1 Dec 2026** (§9) | owner: key pair and an off-server account (§9.2); first drill on the real server (§9.4) |
+| Observatory pages under load (§9.8) | 0.9–1.8 s at 8 simultaneous users | a short server-side cache of the six observatory counts |
+
+---
+
+## 9. Backups, restore and the monthly restore drill (WP7.2, 1 December 2026)
+
+Code: `deploy/backup/` (`backup.sh`, `restore-from-backup.sh`, `scheduler.sh`, `lib.sh`, `Dockerfile`),
+`deploy/restore.sh`, `deploy/update.sh` (backup before every update), `deploy/docker-compose.yml` (service `backup`,
+volume `backup_status`), `deploy/backup.env.example`; `api/src/modules/health/backup-status.ts` (System health and alert
+e-mails), `admin/src/pages/core/Health.jsx` (the Backups card); test `api/test/backup-status.test.ts`; rehearsal helper
+`api/scripts/backup-load-pglite.mts`. Audit risk R19 (`docs/architecture/AIPOLICY-2.0-AUDIT.md`).
+
+### 9.1 In plain words (for the owner)
+
+- **Every night at 01:30 UTC** the server makes one backup of everything that cannot be rebuilt from the code: the whole
+  database and the stored files (uploaded documents, the Intelligence Hub archive, evidence, exports).
+- **It is locked before it leaves the server.** It is encrypted with your *public* key. Only your *private* key can open
+  it, and that key is never on the server: it lives in your password manager (and, ideally, on a USB stick). Someone
+  who steals the server, or the backup storage, cannot read the backups.
+- **It is copied off the server** to a storage account you choose (cheapest good choice: a Hetzner Storage Box, about
+  EUR 4 a month for 1 TB; today's backups are about 45 MB each, so even a much bigger platform fits many times over).
+  The copy is checked after the upload.
+- **Old backups are deleted by a fixed rule**: the newest backup of each of the last 7 days, of the last 4 weeks and of
+  the last 12 months is kept (about 23 backups, about 1 GB today). On the server itself only the newest 2 are kept.
+- **Before every update** (`bash deploy/update.sh`) an extra backup is made. If it fails, the update stops before
+  anything changes; the site keeps running the previous version.
+- **If a backup fails, or there has been no backup for 26 hours**, Admin → Settings → System health shows a red alert
+  and, if alert e-mails are switched on (Settings → Configuration → Notifications), you get an e-mail.
+- **Once a month you run a restore drill** (§9.4, about 5 minutes): one command restores the newest backup into a
+  scratch copy, checks that every table has exactly as many rows as when it was saved, asks a temporary copy of the API
+  a few questions, and deletes the copy. The live site is not touched.
+- **Rehearsed on 1 December 2026** on a copy of the real data (§9.7): the backup took 8 s, the restore 42 s, and all
+  293 tables (288,548 rows) and all 610 files came back exactly.
+
+### 9.2 What you set up once (about 20 minutes)
+
+1. **The key pair, on your own computer** (not on the server). Install `age` (macOS: `brew install age`; Windows:
+   `winget install FiloSottile.age`; Linux: `apt install age`), then:
+   ```bash
+   age-keygen -o aipolicy-backup-key.txt
+   ```
+   It prints `Public key: age1…`. The file holds the private key (`AGE-SECRET-KEY-1…`). Put the file's text into your
+   password manager **now** and keep a second copy offline. **Without it no backup can ever be opened, by anyone.**
+   (Optional: a second person's public key as well, so either of you can restore.)
+2. **An off-server storage account**, your choice. Either a **Hetzner Storage Box** (Hetzner Console → Storage Boxes →
+   smallest size; in its settings switch on *SSH support*) or **any S3-compatible bucket** (Hetzner Object Storage,
+   Backblaze B2, Cloudflare R2, …). Use a bucket key that can reach only that bucket. If the provider offers *object
+   lock* or versioning, switch it on: then even someone who takes over the server cannot delete the backups.
+3. **The settings, on the server.** Open `deploy/backup.env.example` and copy the lines you need into `deploy/.env`
+   (`nano deploy/.env`): `BACKUP_AGE_RECIPIENTS=` your public key `age1…`; `BACKUP_REMOTE=offsite:aipolicy-backups`;
+   and the `RCLONE_CONFIG_OFFSITE_…` lines of your provider (example A or B in that file). Values go only into
+   `deploy/.env`, never into GitHub. For a Storage Box the password is entered *obscured* (the command is in the example
+   file).
+4. `bash deploy/update.sh` — it rebuilds the backup container and makes the first backup straight away (the pre-update
+   backup). Its last line says `backup written: … off-site: ok`.
+5. Copy `deploy/.env` to your password manager again (it now holds the storage account's key).
+6. Check: Admin → Settings → System health → **Backups** shows "Off the server" and the time of the backup.
+
+Until steps 1–4 are done the nightly backup still runs, but **unencrypted and on the server only**, and System health
+shows the warning "Backups are not copied off the server". A backup is never sent off the server unencrypted: with
+`BACKUP_REMOTE` set and no public key, the backup fails on purpose.
+
+### 9.3 What a backup contains and how it is checked
+
+One file per backup, `aipolicy-<UTC time>-<daily|manual|pre-migration>.tar.age`, plus `….tar.age.sha256` (its checksum,
+to detect damage without the key). Inside, after decryption:
+
+| File | What |
+|---|---|
+| `db.dump` | `pg_dump` of the `public` schema, custom format, compressed (all tables, data, indexes, functions, triggers) |
+| `storage.tar.gz` | the stored-files volume (`HUB_STORAGE_DIR`) |
+| `manifest.json` | time, kind, PostgreSQL version, extensions, migrations (count, last), **row count of every table**, number of files, SHA-256 and size of both files |
+
+The dump and the row counts are taken inside **one** read-only database snapshot, so the counts match the dump exactly
+even while the site keeps writing. A restore is accepted only if every count, the migrations and both checksums match.
+
+| Setting (in `deploy/.env`) | Default | Meaning |
+|---|---|---|
+| `BACKUP_AGE_RECIPIENTS` | — | public key(s) `age1…`, comma-separated |
+| `BACKUP_REMOTE` | — | `<name>:<folder or bucket>` (rclone), or an absolute folder (a mounted disk) |
+| `RCLONE_CONFIG_<NAME>_…` | — | the storage account (type, host or endpoint, user/key, password); no rclone config file is used |
+| `BACKUP_TIME` | `0130` | HHMM, UTC |
+| `BACKUP_KEEP_DAILY` / `_WEEKLY` / `_MONTHLY` | 7 / 4 / 12 | retention off the server |
+| `BACKUP_KEEP_PREMIGRATION` | 5 | backups made by `update.sh` |
+| `BACKUP_LOCAL_KEEP` | 2 | newest bundles also kept on the server (fastest restore) |
+
+A backup by hand: `docker compose -f deploy/docker-compose.yml run --rm --no-deps -T backup backup.sh manual`.
+The log: `docker compose -f deploy/docker-compose.yml logs backup --tail=20`. The list: `bash deploy/restore.sh list`.
+
+### 9.4 The monthly restore drill (step by step)
+
+On the first working day of each month:
+
+1. `ssh root@<server>` and `cd aipolicy.ai`.
+2. `bash deploy/restore.sh drill` (or `bash deploy/restore.sh drill <backup name from "list">`).
+3. Paste your private key (`AGE-SECRET-KEY-1…`) when asked; it is not shown, is kept in memory only and is deleted at
+   the end.
+4. Wait (about 1–3 minutes today). It: creates the scratch database `aipolicy_restore_check` and a scratch folder;
+   fetches the backup from the storage account; checks the checksum; decrypts; restores; compares every table's row
+   count, the migrations and the files with the backup; starts a temporary API on the copy (not reachable from the
+   internet) and asks it 8 public questions; deletes everything again.
+5. It ends with `✓ Restore drill passed`. Write the date, the backup name, the row total and the time into your drill
+   log. Anything else: copy the lines to the engineer. The live site is never touched by the drill.
+
+### 9.5 Disaster recovery (step by step)
+
+**The data is damaged, the server is fine** (e.g. a wrong mass change): `bash deploy/restore.sh list`, choose the backup
+from before the damage, `bash deploy/restore.sh live <backup name>`, paste the key, type `RESTORE`. It stops the API
+and the worker, makes one last backup of the current state (just in case), empties the database, restores the backup and
+its files, gives the server's database role its rights again, starts everything and waits until it answers.
+Everything written after that backup is lost.
+
+**The server is lost:**
+1. Create a new server and run the setup as on the first day (`deploy/README.md` §2, `docs/LAUNCH-CHECKLIST.md`).
+2. Put your saved `deploy/.env` (password manager) back in place: `nano deploy/.env`, paste, save. It holds the keys
+   that decrypt the bias reports and staff two-step secrets inside the database, and the storage account settings.
+3. `bash deploy/update.sh` (rebuilds with those settings; its pre-update backup of the empty new database is harmless).
+4. `bash deploy/restore.sh live latest`, paste the private key, type `RESTORE`.
+5. Point the DNS record to the new server's address if it changed; check the website and Admin → System health.
+Restore with the same code version as the backup or newer: the manifest names the last migration, and newer code
+simply applies its newer migrations at start.
+
+### 9.6 What the alerts mean
+
+| Alert (System health, alert e-mail) | Meaning | What to do |
+|---|---|---|
+| **The last backup failed** (critical) | the reason is in the alert, e.g. "failed during copy off the server: upload failed" | storage account full, key changed, provider down: fix, then run a backup by hand (§9.3) |
+| **No successful backup for more than 26 hours** (critical) | the backup container is not running or stuck | `docker compose -f deploy/docker-compose.yml ps` and `… logs backup --tail=30`; `bash deploy/update.sh` restarts it |
+| **No backup has been recorded** (critical) | the status file does not exist yet (new server, or the container never ran) | run a backup by hand |
+| **Backups are not copied off the server** (warning) | `BACKUP_REMOTE`/`BACKUP_AGE_RECIPIENTS` not set | §9.2 |
+| **The last backup has a warning** (warning) | e.g. a file changed while being archived (it is in the next backup), or old backups could not be deleted off the server | usually nothing; if it repeats, tell the engineer |
+
+**`update.sh` says "The backup before the update failed"**: nothing was changed or started; the site keeps running the
+previous version. Fix the cause (lines above the message; usually the storage account), then run `bash deploy/update.sh`
+again. Only if the backup system itself is broken and the update is the fix, and with a recent backup in hand:
+`UPDATE_WITHOUT_BACKUP="I accept the risk" bash deploy/update.sh`.
+
+The API reads the backup status from a small file the backup container writes (`backup-status.json` in the volume
+`backup_status`, mounted read-only into the API and the worker as `BACKUP_STATUS_FILE`). Nothing about backups is
+public: `/v1/health` and `/v1/ready` are unchanged.
+
+### 9.7 Rehearsal record, 1 December 2026
+
+Done in the development sandbox (no Docker there): a throw-away PostgreSQL 16 server; the database copy
+`scratchpad/pg-final-v4` (PGlite) copied, brought up to the current migrations (167) and loaded into PostgreSQL with
+`api/scripts/backup-load-pglite.mts` (293 tables, 288,548 rows; 108 s); a copy of the stored-files folder (610 files,
+43 MB); a throw-away age key; the off-server target an rclone remote configured only by environment variables
+(`RCLONE_CONFIG_OFFSITE_TYPE=local`). Then the scripts exactly as in the container: `backup.sh`, the server's copies
+deleted (server "lost"), `restore-from-backup.sh --backup latest` into a second, empty database and an empty folder.
+
+| | Result |
+|---|---|
+| Database on disk | 412 MB (restored: 363 MB — freshly packed) |
+| `db.dump` / `storage.tar.gz` / encrypted bundle | 33.0 MB / 13.3 MB / **46.3 MB** |
+| Backup time | **8 s** (dump 5 s, files 1 s, encrypt + copy + check 2 s) |
+| Restore time | **42 s** (fetch 1 s, decrypt 0 s, database 41 s incl. ANALYZE, files 0 s, checks 0 s) |
+| Checks | bundle checksum ok; both inner checksums ok; migrations 167 / `308_update_approval_batches.sql` equal; **all 293 tables equal (288,548 rows)**, also compared live ↔ restored directly; 610 files, byte-identical (`diff -r`) |
+| API on the restored copy | answered after 4 s; 8/8 public questions 200 |
+| Negative checks | damaged bundle → refused (checksum); wrong private key → refused; non-empty target → refused; database down / invalid public key → backup failed, status file says why, last success kept |
+
+Found and fixed during the rehearsal: (1) a dump of the `public` schema re-creates the schema `public`, which every
+new database already has, so a plain `pg_restore` into a fresh database failed — the restore now skips that one entry;
+(2) such a dump does not create the extensions (`pg_trgm`, `unaccent`), whose indexes the restore needs — the manifest
+lists them and the restore creates them first; (3) `pg_restore` leaves no planner statistics — the restore now runs
+`ANALYZE` (without it the Register's first page took 0.85 s instead of 0.4 s). The old README restore command had all
+three problems and had never been run.
+
+Not yet run: the Docker parts (`deploy/restore.sh`, the `backup` image, the `update.sh` step, and since 1 Dec 2026 the
+server's own database container `db`, PostgreSQL 17, which the backup and restore now use) on a real server; they
+were checked with `bash -n`, shellcheck, `docker compose config` and stand-in `docker`/`git` commands, which showed the
+order of the steps (backup before the runtime-role step and the migrations; a failed backup stops the update) and that
+the key and the scratch folder are deleted at the end. An rclone upload to a real Storage Box or bucket: first real test
+in §9.2 step 4.
+
+### 9.8 Load test, 1 December 2026
+
+`node scripts/load-test.mjs --base http://127.0.0.1:<port> --concurrency N --duration 45` against `tsx src/server.ts`
+on the restored copy above (PostgreSQL 16, this 4-core sandbox shared with other work, `TRUST_PROXY=1`). The path list
+now also covers the 2.0 arms: Observatories (list, one observatory, two record lists), Analysis (6 endpoints), the
+Knowledge Engine summary (`/v1/records/meta`, `/v1/graph/entities`) and News & Publications (3 endpoints) — 46 paths in all
+with the detail pages.
+
+| Simultaneous users | Requests | Throughput | Errors / 429 | p50 | p95 | p99 |
+|---|---|---|---|---|---|---|
+| 2 | 883 | 29 req/s | 0 / 0 | 13 ms | 407 ms | 668 ms |
+| 8 | 1,768 | 39 req/s | 0 / 0 | 54 ms | 1,062 ms | 1,845 ms |
+| 16 | 2,567 | 56 req/s | 0 / 0 | 159 ms | 1,040 ms | 1,825 ms |
+| 8, **before the JIT fix** | 614 | 9 req/s | 0 / 0 | 43 ms | 2,356 ms | **25,227 ms** |
+
+**Fixed: PostgreSQL's JIT compiler.** `/v1/records/meta` (the Knowledge Engine's summary over the `ke_records` view)
+took **10–25 s**: the view's large cost estimate makes PostgreSQL compile the query (JIT, ~0.8 s of compiling and a
+slow plan); the same query takes 0.2 s with JIT off. JIT brings nothing to this kind of short web query, so the server's
+connections now switch it off (`PGOPTIONS=-c jit=off` for the `api` and `worker` services in
+`deploy/docker-compose.yml`; node-postgres and libpq read it; no code change; since the database moved onto the server, its `db` service also sets `jit=off` for every connection). Effect at 8 users: 9 → 39 requests a
+second, p99 25.2 s → 1.8 s, `/v1/records/meta` p50 24.9 s → 0.5 s.
+
+**Fixed afterwards (same day, follow-up)** — measured with the same tool on a fresh copy of the same data (PostgreSQL 16,
+`TRUST_PROXY=1`, this shared sandbox; isolated runs: only the two paths, 30 s; mixed run: all 46 paths, 8 users, 45 s;
+raw results `scratchpad/p7perf-results/`):
+
+| | Before | After |
+|---|---|---|
+| `/v1/observatories`, 1 user (p50) | 280 ms (already with the six counts at once; 0.66 s in the run above) | **4 ms** |
+| `/v1/observatories`, 8 users (p50 / p95) | 581 / 887 ms (mixed run: 1,512 / 1,972 ms) | **11 / 23 ms** (mixed run: 11.5 / 20 ms) |
+| `/v1/algorithms/systems` first page, 1 user (p50) | 487 ms | **237 ms** |
+| `/v1/algorithms/systems` first page, 8 users (p50 / p95) | 1,296 / 1,727 ms (mixed run: 736 / 1,116 ms) | **289 / 422 ms** (mixed run: 450 / 610 ms) |
+| Mixed run, whole server | 48.5 req/s, p95 924 ms | 53.9 req/s, p95 731 ms |
+
+- **Observatories list** (`api/src/routes/observatories.ts`): each of the six counts is one large statement over the
+  record views whose *planning* alone takes about 0.1 s. The six now run at once, and their result is reused for
+  60 s (`OBSERVATORY_COUNTS_TTL_MS`; concurrent requests share one computation; a failure is not kept). The answer was
+  already cacheable for 5 minutes, so this adds no new staleness. Which observatories are listed (the rollback switch)
+  and their texts are still read on every request; `/v1/observatories/{key}` and the record lists still count afresh.
+  Published records only, as before (the same `lensSql(…, true)`).
+- **Register first page**: the regression came from migration 205 (public coding, 24 Nov 2026), after the November
+  measurement: every list, count and facet statement joined the view `algo_public_coding`, which reads `algo_systems`
+  a second time with all fourteen text columns its confirmation check hashes (a 6 MB hash per statement; ~45 ms each,
+  12 statements per request). Two changes, same answers: (1) `api/src/routes/algorithms.ts` joins the view only in a
+  statement that reads a public-coding column (`pc.`), and picks the page from `algo_systems` before joining when the
+  filters and the order do not need it (the view has exactly one row per entry, guaranteed by a unique index);
+  (2) **migration 309** redefines the view so the source-text hash is computed only for an entry with a current
+  confirmation (same columns and values; `algorithms.test.ts` compares it with the migration-205 definition on
+  confirmations that match by content, match by source text, are stale or superseded). 17 Register list and facet
+  answers (default, page 200, every sort, filters, search, withdrawn included) and the observatories list were
+  compared byte for byte before and after: identical.
+
+**Remaining hot spots**: the observatory page `/v1/observatories/{key}` (about 0.4 s alone, 1.1–1.4 s at 8 users) and
+its record lists (0.4–0.8 s / 0.4–1.1 s) — mostly PostgreSQL *planning* the large record-view statements on every
+request (0.1–0.15 s each). The fix with the most effect is a prepared statement (plan kept per connection) or the same
+short cache for the counts of one observatory; neither is done yet (the prepared statement touches the shared database
+layer, `api/src/db.ts`). The Register first page still runs eleven facet counts (~5 ms each, ~20 ms for the two
+public-coding ones); `facets=0` answers in ~55 ms.
+- Everything else in the run above — Analysis (p50 23–29 ms at 8 users), News (9–37 ms), site search (64–90 ms), Hub and observatory-family
+  record lists (28–46 ms), the four detail pages (30–46 ms) — is fast.

@@ -9,9 +9,12 @@
 //                               citations, field explanations from the dictionaries, confirmed related records
 //   POST /export?format=csv|xlsx|json|r   {query} → the matching records as a file (signed-in readers)
 //   GET|POST /sessions, GET|DELETE /sessions/:id   a reader's saved research sessions (signed-in readers, their own only)
-//   POST /answer                {question, datasets?, jurisdictions?} → the AI answering mode (the Ask aipolicy chat):
-//                               paying subscribers only (401 signed out, 403 not entitled); 503 while AI is paused or the
-//                               task ask_aipolicy is off (it is, by default); cost reserved in the Ask ledger
+//   GET  /access                what the page may show: signed in, entitled, AI mode, this month's allowance (cosmetic)
+//   POST /answer                {question, history?, datasets?, jurisdictions?} → THE Ask aipolicy chat (Phase 5): paying
+//                               subscribers only (401 signed out, 403 subscription_required); deterministic retrieval of
+//                               published records, then an evidence-only answer while AI is off (today) or an AI answer
+//                               composed from those records, its cost reserved in the Ask ledger. POST /v1/intel/ask is
+//                               an alias (askHandler, routes/intel.ts).
 //
 // The page switch (admin): when hidden, every route answers 404 not_available except /meta and a reader's own list and
 // deletion of saved sessions. Usage is counted per day and event (ra_usage_daily): never a question, a filter or a reader.
@@ -23,12 +26,15 @@ import { findReader } from '../account/downloads.js';
 import { hasEntitlement } from '../account/entitlements.js';
 import { forAccount, AiUnavailable, BudgetRefused, DuplicateRequest } from '../ai/llm.js';
 import { readAiLimits } from '../ai/limits.js';
+import { readAiControl } from '../ai/control.js';
+import { readBudget } from '../ai/budget.js';
 import { dictionaryTables, DICTIONARY_DATASETS } from './dictionary.js';
 import { SECTORS } from '../modules/intelligence/sectors.js';
 import { jurisdictionsInScope } from '../modules/intelligence/countries.js';
 import {
   TOPIC_RULES, SECTOR_RULES, catalogue, interpret, results, pageVisible, countUsage, listSessions, getSession, saveSession, deleteSession,
-  aiAvailability, answer, AnswerUnavailable, EXPORT_FORMATS, rowsOf, file, MAX_JURISDICTIONS, MAX_SECTORS, MAX_WORDS, MAX_SESSIONS, type ExportFormat, type DictionaryOf,
+  aiAvailability, answer, AnswerUnavailable, evidenceFor, evidenceAnswer, instructionLike, logRefusal, logRequest, askedToday, allowanceOf, ASK_LIMITS,
+  type Channel, type Refusal, EXPORT_FORMATS, rowsOf, file, MAX_JURISDICTIONS, MAX_SECTORS, MAX_WORDS, MAX_SESSIONS, type ExportFormat, type DictionaryOf,
 } from '../modules/research-assistant/index.js';
 
 export const IN_BUILD = true;
@@ -71,7 +77,7 @@ export function researchAssistantRoutes(deps: Deps) {
     if (!visible) return c.json({ in_build: IN_BUILD, visible: false, ai_mode: { available: false, state: ai.state } });
     const cat = await catalogue(db, { dictionaries, registryCellMin: deps.cfg.registryCellMin });
     return c.json({
-      in_build: IN_BUILD, visible: true, subscription: false, ai_mode: ai,
+      in_build: IN_BUILD, visible: true, subscription: false, chat: { subscribers_only: true, in_build: IN_BUILD }, ai_mode: ai,
       rules: { themes: TOPIC_RULES, sectors: SECTOR_RULES, method: 'keyword rules over the text (whole words, lower case, accents removed); names of jurisdictions in scope; four-digit years; field and value labels of the data dictionaries' },
       sectors: SECTORS.map((s) => ({ code: s.code, label: s.label, note: s.note ?? null })),
       jurisdictions: (await jurisdictionsInScope(db)).map((j) => ({ code: j.code, name: j.name })),
@@ -159,42 +165,121 @@ export function researchAssistantRoutes(deps: Deps) {
     return c.json({ status: 'deleted' });
   });
 
-  // ---------------------------------------------------------------- AI answering mode (built, off)
-  // The Ask aipolicy chat: paying subscribers only (owner, 30 Nov 2026), checked here on the server and again by the AI
-  // gateway, which reserves the cost in the account's US$3 monthly allowance and the revenue-backed allocation
-  // (ai/budget.ts). Order: valid question → signed-in reader (401) → entitlement (403) → rate limits per account and
-  // per address (429) → AI availability (503) → the gateway's ledger (429 allowance / 503 capacity / 409 duplicate).
-  app.post('/answer', async (c) => {
-    const b = z.object({ question: z.string().trim().min(8).max(500), datasets: z.array(id).max(12).optional(), jurisdictions: z.array(code).max(MAX_JURISDICTIONS).optional() }).strict().safeParse(await body(c));
-    if (!b.success) return c.json({ error: 'invalid' }, 400);
+  // ---------------------------------------------------------------- the Ask aipolicy chat (paying subscribers only)
+  // GET /access: what the page may show (cosmetic; every request is checked again below). Never 401.
+  app.get('/access', async (c) => {
     const r = await reader(c);
-    if (!r) return c.json({ error: 'unauthorized', subscription_required: true }, 401);
-    if (!(await hasEntitlement(db, r.id, 'ask_aipolicy'))) { await countUsage(db, 'answer_refused'); return c.json({ error: 'subscription_required' }, 403); }
-    const lim = await readAiLimits(db);
-    if (!(await hit(db, deps.cfg.hashSecret, 'research-assistant-answer', c.get('clientKey'), lim.askRequestsPerIpPerHour, 60))) return c.json({ error: 'rate_limited' }, 429);
-    if (!(await hit(db, deps.cfg.hashSecret, 'research-assistant-answer-account', `reader:${r.id}`, lim.askRequestsPerUserPerHour, 60))) return c.json({ error: 'rate_limited' }, 429);
-    const idem = c.req.header('idempotency-key');
-    if (idem != null && !/^[A-Za-z0-9_-]{8,100}$/.test(idem)) return c.json({ error: 'invalid', field: 'idempotency-key' }, 400);
-    try {
-      const ai = deps.ai ? forAccount(deps.ai, r.id, idem ? `ask:${r.id}:${idem}` : undefined) : deps.ai;
-      const a = await answer(db, ai, startPaused, b.data.question, { datasets: b.data.datasets, jurisdictions: b.data.jurisdictions, siteUrl });
-      await countUsage(db, 'answer');
-      return c.json({ in_build: IN_BUILD, ...a });
-    } catch (e) {
-      if (e instanceof DuplicateRequest) return c.json({ error: 'duplicate_request' }, 409);
-      if (e instanceof BudgetRefused) {
-        await countUsage(db, 'answer_refused');
-        if (e.code === 'ask_user_allowance' || e.code === 'user_requests' || e.code === 'user_concurrency') return c.json({ error: 'allowance_exhausted', reason: e.code }, 429);
-        if (e.code === 'ask_not_entitled' || e.code === 'ask_account_required') return c.json({ error: 'subscription_required' }, 403);
-        return c.json({ error: 'ai_unavailable', state: 'limit_reached', reason: e.code, guided: true }, 503);
-      }
-      if (e instanceof AnswerUnavailable || (e as Error).name === 'AiUnavailable' || e instanceof AiUnavailable) {
-        await countUsage(db, 'answer_refused');
-        return c.json({ error: 'ai_unavailable', state: e instanceof AnswerUnavailable ? e.state : 'refused', guided: true }, 503);
-      }
-      throw e;
-    }
+    const ai = await aiAvailability(db, deps.ai, startPaused);
+    if (!r) return c.json({ in_build: IN_BUILD, signed_in: false, entitled: false, ai_mode: ai.state, limits: ASK_LIMITS });
+    const entitled = await hasEntitlement(db, r.id, 'ask_aipolicy');
+    return c.json({ in_build: IN_BUILD, signed_in: true, entitled, ai_mode: ai.state, limits: ASK_LIMITS,
+      ...(entitled ? { allowance: await allowanceOf(db, r.id, (await readBudget(db)).ask.perUserUsd) } : {}) });
   });
+  app.post('/answer', askHandler(deps, 'research'));
 
   return app;
+}
+
+const askSchema = z.object({
+  question: z.string(),
+  history: z.array(z.string()).optional(),
+  datasets: z.array(id).max(12).optional(),
+  jurisdictions: z.array(code).max(MAX_JURISDICTIONS).optional(),
+  // The former Hub "Ask" body (POST /v1/intel/ask): mapped onto the same request.
+  filters: z.object({ country: z.array(z.string()).max(20).optional(), kind: z.array(z.string()).max(8).optional(), sector: z.string().max(40).optional(),
+    since: z.string().max(10).optional(), until: z.string().max(10).optional() }).strict().optional(),
+}).strict();
+
+/**
+ * THE Ask aipolicy request (docs/RESEARCH-ASSISTANT.md §8), shared by POST /v1/research-assistant/answer and its alias
+ * POST /v1/intel/ask. In this order, each step only refuses (every refusal is logged without the question text):
+ *   valid body → signed-in reader (401) → paid entitlement (403 subscription_required) → question and conversation
+ *   length (400) → instructions aimed at the system (400 refused) → rate limits per account a minute, an hour and a day
+ *   and per address an hour, and the admin's daily ceiling for everyone (429) → deterministic retrieval → evidence-only
+ *   answer while the AI mode cannot run (AI off: what runs today) → else the AI composition through the gateway, which
+ *   reserves the estimate in the Ask ledger (US$3 per account a month, revenue-backed) before the provider is contacted
+ *   and settles or releases it after. A used-up allowance answers 429 with a plain message AND the evidence-only answer.
+ */
+export function askHandler(deps: Deps, channel: Channel) {
+  const { db } = deps;
+  const siteUrl = deps.cfg.publicSiteUrl;
+  const startPaused = !!deps.cfg.ai.startPaused;
+  return async (c: Context<Env>) => {
+    const refuse = async (account: string | null, reason: Refusal, status: 400 | 401 | 403 | 409 | 429 | 503, body: Record<string, unknown>) => {
+      await logRefusal(db, account, channel, reason);
+      if (account && reason !== 'not_entitled') await countUsage(db, 'answer_refused');
+      return c.json(body, status);
+    };
+    const b = askSchema.safeParse(await c.req.json().catch(() => null));
+    if (!b.success) return c.json({ error: 'invalid' }, 400);
+    const r = await findReader(deps, c.req.header('authorization'));
+    if (!r) return refuse(null, 'signed_out', 401, { error: 'unauthorized', subscription_required: true });
+    if (!(await hasEntitlement(db, r.id, 'ask_aipolicy'))) return refuse(r.id, 'not_entitled', 403, { error: 'subscription_required' });
+    const question = b.data.question.trim();
+    const history = (b.data.history ?? []).map((h) => h.trim()).filter(Boolean);
+    if (question.length < ASK_LIMITS.questionMinChars) return c.json({ error: 'invalid', field: 'question' }, 400);
+    if (question.length > ASK_LIMITS.questionMaxChars || history.some((h) => h.length > ASK_LIMITS.turnMaxChars))
+      return refuse(r.id, 'question_too_long', 400, { error: 'question_too_long', max: ASK_LIMITS.questionMaxChars });
+    if (history.length >= ASK_LIMITS.maxTurns) return refuse(r.id, 'conversation_too_long', 400, { error: 'conversation_too_long', max_turns: ASK_LIMITS.maxTurns });
+    if ([question, ...history].some(instructionLike)) return refuse(r.id, 'instruction_like', 400, { error: 'refused', reason: 'instruction_like' });
+    const lim = await readAiLimits(db);
+    const key = `reader:${r.id}`;
+    if (!(await hit(db, deps.cfg.hashSecret, 'ask-minute', key, ASK_LIMITS.perMinute, 1))) return refuse(r.id, 'rate_limited_minute', 429, { error: 'rate_limited', window: 'minute' });
+    if (!(await hit(db, deps.cfg.hashSecret, 'research-assistant-answer-account', key, lim.askRequestsPerUserPerHour, 60))) return refuse(r.id, 'rate_limited_hour', 429, { error: 'rate_limited', window: 'hour' });
+    if (!(await hit(db, deps.cfg.hashSecret, 'ask-day', key, lim.askRequestsPerUserPerDay, 1440))) return refuse(r.id, 'rate_limited_day', 429, { error: 'rate_limited', window: 'day' });
+    if (!(await hit(db, deps.cfg.hashSecret, 'research-assistant-answer', c.get('clientKey'), lim.askRequestsPerIpPerHour, 60))) return refuse(r.id, 'rate_limited_address', 429, { error: 'rate_limited', window: 'hour' });
+    const ceiling = (await readAiControl(db, startPaused)).askPerDay ?? Number(process.env.INTEL_ASK_DAILY_MAX ?? 300);
+    if ((await askedToday(db)) >= ceiling) return refuse(r.id, 'daily_ceiling', 429, { error: 'rate_limited', window: 'platform_day' });
+    const idem = c.req.header('idempotency-key');
+    if (idem != null && !/^[A-Za-z0-9_-]{8,100}$/.test(idem)) return c.json({ error: 'invalid', field: 'idempotency-key' }, 400);
+
+    const f = b.data.filters;
+    const jurisdictions = [...(b.data.jurisdictions ?? []), ...(f?.country ?? []).map((x) => x.trim().toUpperCase()).filter((x) => /^([A-Z]{2}|EU|INT)$/.test(x))].slice(0, MAX_JURISDICTIONS);
+    const input = { question, history, datasets: b.data.datasets, jurisdictions, siteUrl };
+    const ev = await evidenceFor(db, input);
+    const out = (body: Record<string, unknown>, status: 200 | 429 = 200) => c.json({ in_build: IN_BUILD, ...body, ...(channel === 'hub' ? { alias_of: '/v1/research-assistant/answer' } : {}) }, status);
+    const evidenceOnly = async (state: Parameters<typeof evidenceAnswer>[1]) => {
+      await logRequest(db, r.id, channel, 'evidence_only', ev.records.length);
+      await countUsage(db, 'answer');
+      return evidenceAnswer(ev, state);
+    };
+    const st = await aiAvailability(db, deps.ai, startPaused);
+    if (!st.available || !deps.ai) return out(await evidenceOnly(st.state));
+    try {
+      const ai = forAccount(deps.ai, r.id, idem ? `ask:${r.id}:${idem}` : undefined);
+      const before = await ledgerSpent(db, r.id);
+      const a = await answer(db, ai, startPaused, input, ev);
+      await logRequest(db, r.id, channel, 'ai', a.sources.length, Math.max(0, (await ledgerSpent(db, r.id)) - before));
+      await countUsage(db, 'answer');
+      return out(a);
+    } catch (e) {
+      if (e instanceof DuplicateRequest) return refuse(r.id, 'duplicate_request', 409, { error: 'duplicate_request' });
+      if (e instanceof BudgetRefused) {
+        if (e.code === 'ask_user_allowance') {
+          await logRefusal(db, r.id, channel, 'allowance_exhausted');
+          return out({ error: 'allowance_exhausted', message: 'You have used this month\'s Ask aipolicy allowance. It renews on the first day of next month (UTC). The published records that match your question are listed below, without an AI answer.',
+            ...(await evidenceOnly('allowance_exhausted')) }, 429);
+        }
+        if (e.code === 'ask_not_entitled' || e.code === 'ask_account_required') return refuse(r.id, 'not_entitled', 403, { error: 'subscription_required' });
+        const reason: Refusal = e.code === 'ask_revenue_allocation' ? 'revenue_allocation' : e.code === 'switched_off' ? 'switched_off'
+          : e.code === 'user_requests' ? 'rate_limited_day' : e.code === 'user_concurrency' || e.code === 'concurrency' ? 'concurrency' : 'ai_unavailable';
+        await logRefusal(db, r.id, channel, reason);
+        return out(await evidenceOnly('limit_reached'));
+      }
+      if (e instanceof AnswerUnavailable) return out(await evidenceOnly(e.state));
+      if (e instanceof AiUnavailable) {
+        // e.g. the model's price is not confirmed in the catalogue: the reason is logged for the Cost Control Centre.
+        await logRefusal(db, r.id, channel, /no price set/i.test(e.message) ? 'model_price_unconfirmed' : 'ai_unavailable');
+        return out(await evidenceOnly('refused'));
+      }
+      // The provider failed (the gateway has already released the reservation and recorded the failure).
+      await logRefusal(db, r.id, channel, 'ai_unavailable');
+      return out(await evidenceOnly('failed'));
+    }
+  };
+}
+
+async function ledgerSpent(db: Deps['db'], account: string) {
+  const row = (await db.query<{ s: number }>(`SELECT spent_usd::float AS s FROM ai_budget_counters WHERE ledger = 'ask' AND period = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM') AND scope = $1`, [`account:${account}`])).rows[0];
+  return Number(row?.s ?? 0);
 }

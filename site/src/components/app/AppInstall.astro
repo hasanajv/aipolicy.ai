@@ -1,0 +1,79 @@
+---
+/** How to install the aipolicy app (an installable web app; no store apps, owner decision of 25 Nov 2026).
+ *  app build  (/get-app/ inside the app, linked from More while the app runs in a browser tab): the "Install the app"
+ *             button when the browser offers installing (Android Chrome, desktop Chrome/Edge: the prompt kept by
+ *             AppPwa.astro), the steps for Android, iPhone/iPad (Safari has no install button: Share → Add to Home
+ *             Screen) and computers, "installed" once it runs installed, and the app version with the Changelog link.
+ *  website    (/get-app/, under the download band): the same steps; the band's download button opens the app's address.
+ *  Wording: content/app.json `install` (DRAFT, docs/WORDING-PACK-APP.md). */
+import app from '../../content/app.json';
+interface Props { mode?: 'app' | 'web' }
+const { mode = 'app' } = Astro.props;
+const I = app.install;
+const Heading = mode === 'app' ? 'h1' : 'h2';
+const steps: [string, string[], string][] = [[I.androidTitle, I.android, 'android'], [I.iosTitle, I.ios, 'ios'], [I.desktopTitle, I.desktop, 'desktop']];
+---
+<section class:list={['ai-install', `ai-install--${mode}`]} aria-labelledby="ai-install-h" data-app-install={mode}>
+  <Heading id="ai-install-h" class="ai-install__h">{I.title}</Heading>
+  <p class="ai-install__intro">{I.intro}</p>
+  {mode === 'app' && <>
+    <p class="ai-install__done" role="status" data-installed hidden>{I.installed}</p>
+    <button type="button" class="ai-install__btn" data-install hidden>{I.button}</button>
+  </>}
+  <div class="ai-install__steps">
+    {steps.map(([title, list, id]) => (
+      <div class="ai-install__os" data-os={id}>
+        <h3 class="ai-install__os-h">{title}</h3>
+        <ol>{list.map((s) => <li>{s}</li>)}</ol>
+      </div>
+    ))}
+  </div>
+  {mode === 'app' && <p class="ai-install__ver">{I.version.replace('{v}', app.version)} · <a href="/changelog/">{I.changelog}</a></p>}
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-app-install="app"]');
+  if (box) {
+    const w = window as any;
+    const btn = box.querySelector<HTMLButtonElement>('[data-install]')!;
+    const done = box.querySelector<HTMLElement>('[data-installed]')!;
+    const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+    const ua = navigator.userAgent;
+    const os = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
+    // The reader's own system first.
+    const mine = box.querySelector<HTMLElement>(`[data-os="${os}"]`);
+    if (mine) mine.parentElement!.prepend(mine);
+    const sync = () => {
+      if (standalone()) { done.hidden = false; btn.hidden = true; return; }
+      btn.hidden = !w.__aipInstall;
+    };
+    btn.addEventListener('click', async () => {
+      const p = w.__aipInstall; if (!p) return;
+      p.prompt();
+      try { await p.userChoice; } catch {}
+      w.__aipInstall = null; sync();
+    });
+    addEventListener('aip-installable', sync); addEventListener('aip-installed', () => { done.hidden = false; btn.hidden = true; });
+    sync();
+  }
+</script>
+
+<style>
+  .ai-install { max-width:720px; margin:0 auto; color:#161A22; }
+  .ai-install--web { padding:56px 32px 96px; }
+  .ai-install--app { padding:20px 0 32px; }
+  .ai-install__h { font-family:'Sora', sans-serif; font-weight:800; letter-spacing:-.02em; font-size:clamp(26px, 4vw, 34px); line-height:1.1; margin:0 0 12px; }
+  .ai-install__intro { font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0 0 20px; }
+  .ai-install__done { font-size:15px; font-weight:600; border-left:3px solid #2F5D62; padding:8px 0 8px 12px; margin:0 0 18px; }
+  .ai-install__done[hidden], .ai-install__btn[hidden] { display:none; }
+  .ai-install__btn { display:block; width:100%; min-height:52px; margin:0 0 22px; border:0; border-radius:14px; background:#B23B2E; color:#F6F3EC; font:800 16px/1 'Sora', sans-serif; cursor:pointer; }
+  .ai-install__btn:focus-visible { outline:3px solid #161A22; outline-offset:2px; }
+  .ai-install__steps { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+  .ai-install__os { background:#FFFFFF; border:1px solid #DCD6C8; border-radius:14px; padding:16px 18px; }
+  .ai-install__os-h { font-family:'Sora', sans-serif; font-size:15px; font-weight:700; margin:0 0 8px; }
+  .ai-install__os ol { margin:0; padding-left:20px; font-size:14.5px; line-height:1.55; color:#3A3F4B; }
+  .ai-install__os li + li { margin-top:4px; }
+  .ai-install__ver { font-size:13.5px; color:#4A4F5C; margin:20px 0 0; }
+  .ai-install__ver a { color:#161A22; }
+  @media (max-width:520px) { .ai-install--web { padding:40px 20px 72px; } }
+</style>

@@ -21,7 +21,7 @@ import { readAiControl, DEFAULT_MONTHLY_USD } from './control.js';
 import type { AiTask } from './tasks.js';
 import type { AiLimits } from './limits.js';
 import { BudgetRefused, DuplicateRequest } from './errors.js';
-import { hasEntitlement, collectedRevenue } from '../account/entitlements.js';
+import { hasEntitlement, collectedRevenue, entitledAccounts } from '../account/entitlements.js';
 
 export type Ledger = 'operational' | 'ask';
 export interface Thresholds { inform: number; warn: number; stopNonessential: number; essentialOnly: number; hardStop: number }
@@ -98,12 +98,17 @@ export async function operationalCap(db: Db, startPaused = true): Promise<number
   return Math.min(OWNER_LIMITS.operationalMonthlyUsd, m ?? DEFAULT_MONTHLY_USD);
 }
 
-/** The global Ask allocation of a month: collected revenue × (1 − reserve %) × AI share %. */
+/** The global Ask allocation of a month: collected revenue × (1 − reserve %) × AI share %, and never more than the
+ *  paying accounts × the per-account allowance (Phase 5: total Ask spend ≤ paying users × US$3 AND ≤ revenue headroom).
+ *  No revenue or no paying account: the allocation is 0 and every Ask AI request is refused. */
 export async function askAllocation(db: Db, period: string, s?: BudgetSettings) {
   const b = s ?? await readBudget(db);
   const revenue = await collectedRevenue(db, period);
   const reserveUsd = revenue * b.ask.reservePct / 100;
-  return { revenue, reserveUsd, allocationUsd: Math.max(0, (revenue - reserveUsd) * b.ask.revenueSharePct / 100) };
+  const revenueBackedUsd = Math.max(0, (revenue - reserveUsd) * b.ask.revenueSharePct / 100);
+  const payingAccounts = await entitledAccounts(db, 'ask_aipolicy');
+  const payingCapUsd = payingAccounts * b.ask.perUserUsd;
+  return { revenue, reserveUsd, revenueBackedUsd, payingAccounts, payingCapUsd, allocationUsd: Math.min(revenueBackedUsd, payingCapUsd) };
 }
 
 // ------------------------------------------------------------------ routing and attribution
@@ -268,7 +273,7 @@ export async function ledgerStatus(db: Db, period = periodOf()) {
     shares: await Promise.all(SHARE_KEYS.map(async (k) => { const c = await counter(db, 'operational', period, `share:${k}`); return { key: k, limitUsd: b.shares[k], spentUsd: c.spent, reservedUsd: c.reserved, remainingUsd: Math.max(0, b.shares[k] - c.spent - c.reserved) }; })),
     operational: { capUsd: cap, safetyMarginUsd: b.safetyMarginUsd, effectiveCapUsd: Math.max(0, cap - b.safetyMarginUsd), spentUsd: op.spent, reservedUsd: op.reserved,
       remainingUsd: Math.max(0, cap - b.safetyMarginUsd - op.spent - op.reserved), inFlight: op.inFlight, requests: op.requests, pct: Math.round(pct * 10) / 10, level: levelOf(pct, b.thresholds) },
-    ask: { perUserUsd: b.ask.perUserUsd, revenueUsd: alloc.revenue, reserveUsd: alloc.reserveUsd, allocationUsd: alloc.allocationUsd, spentUsd: ask.spent, reservedUsd: ask.reserved,
+    ask: { perUserUsd: b.ask.perUserUsd, revenueUsd: alloc.revenue, reserveUsd: alloc.reserveUsd, revenueBackedUsd: alloc.revenueBackedUsd, payingAccounts: alloc.payingAccounts, payingCapUsd: alloc.payingCapUsd, allocationUsd: alloc.allocationUsd, spentUsd: ask.spent, reservedUsd: ask.reserved,
       remainingUsd: Math.max(0, alloc.allocationUsd - ask.spent - ask.reserved), inFlight: ask.inFlight, requests: ask.requests, pct: Math.round(askPct * 10) / 10 },
   };
 }

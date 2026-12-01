@@ -1,0 +1,37 @@
+---
+// Pricing (aipolicy 2.0 Phase 6; docs/COMMERCE.md §12, §14). Plans and prices are read from the API at view time
+// (components/account/Pricing.jsx); nothing about a plan is written into the page. Built but NOT listed: out of the menu,
+// the app's More page and the sitemap, and noindex, until content/arms/five-arms.json pricing.listed is true (owner
+// decision). Wording DRAFT: content/pricing.json (docs/WORDING-PACK-COMMERCE.md §E).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Pricing from '../components/account/Pricing.jsx';
+import P from '../content/pricing.json';
+import F from '../content/arms/five-arms.json';
+import '../styles/account.css';
+import '../styles/pricing.css';
+const listed = (F as any).pricing?.listed === true;
+---
+<BaseLayout title={P.pageTitle} description={P.metaDescription} noindex={!listed}>
+  <section class="acct pr">
+    <p class="acct__eyebrow">{P.eyebrow}</p>
+    <h1 class="acct__title">{P.title}</h1>
+    <p class="pr__lede">{P.lede}</p>
+    <Pricing client:load />
+
+    <section class="pr__box pr__box--ask" aria-labelledby="pr-ask">
+      <p id="pr-ask" class="pr__kicker">{P.ask.kicker} <span class="arm-badge">{P.ask.badge}</span></p>
+      <p>{P.ask.text}</p>
+    </section>
+
+    <section class="acct__section" aria-labelledby="pr-inst">
+      <h2 id="pr-inst" class="acct__h2">{P.institutions.title}</h2>
+      <p>{P.institutions.text}</p>
+      <a class="acct__btn acct__btn--quiet" href={P.contactHref} data-enquiry>{P.institutions.link}</a>
+    </section>
+
+    <section class="acct__section" aria-labelledby="pr-notes">
+      <h2 id="pr-notes" class="acct__h2">{P.notesTitle}</h2>
+      <ul class="pr__notes">{P.notes.map((n) => <li>{n}</li>)}</ul>
+    </section>
+  </section>
+</BaseLayout>

@@ -59,6 +59,8 @@ import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.
 import ResearchAssistant from './pages/core/ResearchAssistant.jsx';
 import MonthlyUpdate from './pages/core/MonthlyUpdate.jsx';
 import CostControl from './pages/core/CostControl.jsx';
+import CommerceArea from './pages/commerce/index.jsx';   // aipolicy 2.0 Phase 6 commerce (docs/COMMERCE.md)
+import AskUsage from './pages/ask/AskUsage.jsx';
 import AutomationCycle from './pages/automation/Cycle.jsx';   // aipolicy 2.0 WP4.2 Monthly cycle (docs/AUTOMATION.md)
 import AutomationSchedules from './pages/automation/Schedules.jsx';   // aipolicy 2.0 WP4.1 Schedules & modes
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
@@ -335,7 +337,9 @@ function App() {
   else if (top === 'automation') page = !can('automation') ? <NotAllowed /> : id === 'cycle' ? <AutomationCycle key={route} id={route.split('/')[3] ?? null} /> : id === 'schedules' ? <AutomationSchedules /> : <Automation />;   // #/automation/cycle[/<id>], #/automation/schedules (Phase 4)
   else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
-  else if (top === 'cost-control') page = can('finance') ? <CostControl /> : <NotAllowed />;   // aipolicy 2.0 Cost Control Centre (Super, Platform and Finance Administrators)
+  else if (top === 'cost-control') page = can('finance') ? <CostControl /> : <NotAllowed />;
+  else if (top === 'commerce') page = can('commerce') ? <CommerceArea key={route} sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;   // Phase 6: #/commerce[/<part>[/<id>]] (Finance and Super Administrators)
+  else if (top === 'ask-usage') page = can('finance') ? <AskUsage /> : <NotAllowed />;   // aipolicy 2.0 Phase 5: Ask aipolicy usage (finance area, read-only)   // aipolicy 2.0 Cost Control Centre (Super, Platform and Finance Administrators)
   else if (top === 'monthly-update') page = can('automation') ? <MonthlyUpdate key={id ?? 'latest'} id={id ?? null} /> : <NotAllowed />;   // the owner's "Run monthly update"
   else if (top === 'incident-map') page = can('incidents') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;

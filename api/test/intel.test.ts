@@ -232,14 +232,15 @@ describe('intelligence hub pipeline', () => {
     expect((await ed('PUT', '/findings/RS/ai_law', { finding: 'none_identified', note: 'Searched parliament and gazette' })).status).toBe(200);
     expect((await get(ctx, '/v1/intel/compare?countries=RS')).data.countries[0].dims.ai_law.value).toBe('none_identified');
 
-    // Ask: only cited facts survive; an invented citation is removed.
-    // (Ask Intelligence Hub is an Ask aipolicy chat: paying subscribers only since aipolicy 2.0 Phase 1.)
+    // Ask: since aipolicy 2.0 Phase 5 the Hub "Ask" is an alias of the ONE Ask aipolicy chat (paying subscribers only;
+    // grounding and citations are tested in ask-aipolicy.test.ts).
     const subscriber = await newReader(ctx);
     const askRes = await ctx.call('POST', '/v1/intel/ask', { question: 'Which countries in the Western Balkans adopted an AI Act?' }, subscriber.auth);
+    expect(askRes.status).toBe(200);
     const answer = await askRes.json() as any;
-    expect(answer.paragraphs.map((p: any) => p.text)).toEqual(['Ruritania adopted an AI Act in 2026.', 'It resembles the EU approach.']);
-    expect(answer.paragraphs[0].cites).toEqual(['R1']);
-    expect(answer.gaps.join(' ')).toContain('without a citation were removed');
+    expect(answer.alias_of).toBe('/v1/research-assistant/answer');
+    expect(['evidence_only', 'ai']).toContain(answer.mode);
+    expect(answer.understood.regions.map((r: any) => r.id)).toEqual(['western_balkans']);
 
     // Reports from records only, as JSON and Word.
     const rep = await (await ctx.call('POST', '/v1/intel/reports', { groups: ['western_balkans'] })).json() as any;

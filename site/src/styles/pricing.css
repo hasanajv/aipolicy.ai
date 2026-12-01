@@ -1,0 +1,34 @@
+/* Pricing page (/pricing/) and the plan sections of the account page. Same type, colours and rules as the account pages. */
+.acct.pr { max-width: 1040px; }
+.pr__lede { max-width: 720px; }
+.pr-plans { margin: 24px 0 8px; }
+.pr-grid { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.pr-card { border: 1px solid var(--rule); background: #fff; padding: 22px 20px; display: flex; flex-direction: column; min-width: 0; }
+.pr-card__name { font-size: 19px; font-weight: 700; margin: 0 0 10px; overflow-wrap: anywhere; }
+.pr-card__price { margin: 0 0 12px; }
+.acct .pr-card__price strong { font-size: 28px; color: var(--ink); letter-spacing: -0.01em; }
+.acct .pr-card__price span { font-size: 14px; color: var(--muted); }
+.acct p.pr-card__desc { font-size: 14px; }
+.acct p.pr-card__inc { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
+.pr-card__list, .pr__notes { margin: 0 0 12px; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--body); }
+.pr__notes { font-size: 15px; }
+.acct p.pr-card__allow { font-size: 13.5px; font-weight: 600; }
+.pr-card__act { margin-top: auto; padding-top: 8px; }
+.pr-card__act .acct__btn { width: 100%; }
+.acct p.pr-card__off { margin: 0; }
+.pr__box { border: 1px solid var(--rule); background: var(--paper-2); padding: 18px 20px; margin: 28px 0 8px; }
+.pr__box p:last-child { margin-bottom: 0; }
+.acct p.pr__kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; }
+.pr__kicker .arm-badge { margin-left: 6px; letter-spacing: 0.08em; display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: #4A4F5C; border: 1px solid #DCD6C8; padding: 2px 7px; border-radius: 2px; background: #F6F3EC; vertical-align: middle; }
+
+/* Account page: plan, licence seat, API keys. */
+.acct__plans { list-style: none; margin: 0 0 12px; padding: 0; }
+.acct__plans > li { border-bottom: 1px solid var(--rule); padding: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.acct__plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.acct__plan-head strong { font-size: 16px; overflow-wrap: anywhere; }
+.acct__pill { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--rule); padding: 2px 7px; color: var(--ink); }
+.acct__pill--ok { border-color: var(--teal); color: var(--teal); }
+.acct__pill--warn { border-color: var(--red); color: var(--red); }
+.acct__ents { margin: 0 0 12px; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--body); }
+.acct__key { font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; word-break: break-all; background: #fff; border: 1px solid var(--rule); padding: 12px; margin: 0 0 10px; }
+.acct__keys li code { font-family: var(--mono); font-size: 13px; }
