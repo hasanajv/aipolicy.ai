@@ -61,6 +61,7 @@ export const SPECIAL = {
   'config:secrets': 'Set, clear and rotate write-only secrets',
   'observatories:approve_indicators': 'Approve or withdraw a Governance Implementation indicator (researchers): the decision is recorded with person, date and methodology reference',
   'ai:switch_on': 'Switch AI on (unpause), typing "switch AI on" as confirmation; every Administrator can pause (owner, 30 Nov 2026)',
+  'automation:confirm_cost_increase': 'Confirm a schedule change that runs something more often or costs more, and turn the monthly cycle schedule on (aipolicy 2.0 Phase 4; Administrators propose)',
 } as const;
 export type Capability = `${Area}:view` | `${Area}:edit` | keyof typeof SPECIAL;
 
@@ -78,7 +79,7 @@ const ADMIN: Capability[] = both('dashboard', 'audience', 'reports', 'incidents'
 
 /** THE permission table: role → capabilities. */
 export const ROLE_CAPABILITIES: Record<Role, readonly Capability[]> = {
-  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets', 'observatories:approve_indicators', 'ai:switch_on'],
+  super_admin: [...ADMIN, ...both('security'), 'team:assign_roles', 'config:restricted', 'config:secrets', 'observatories:approve_indicators', 'ai:switch_on', 'automation:confirm_cost_increase'],
   admin: ADMIN,
   analyst: [...both('dashboard', 'reports', 'incidents', 'experiments', 'research', 'firewall', 'enquiries', 'datasets', 'observatories', 'sources'), ...view('jobs')],
   editor: [...both('dashboard', 'audience', 'hub', 'news', 'enquiries', 'newsletter', 'subscribers', 'datasets', 'observatories', 'sources'), ...view('jobs')],
@@ -132,6 +133,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/firewall(\/|$)/, rw('firewall')],
   [/^\/automation(\/|$)/, rw('automation')],
   [/^\/monthly-update(\/|$)/, rw('automation')],          // the owner's "Run monthly update": Super Administrators and Administrators (start/cancel = automation:edit)
+  [/^\/agents(\/|$)/, rw('automation')],                 // aipolicy 2.0 WP4.4 Agent Management centre: switching an agent on and model changes need ai:switch_on (Super Administrator, checked in the route); switching off = automation:edit
+  [/^\/update-approvals(\/|$)/, rw('dashboard')],        // aipolicy 2.0 WP4.4 Update Approval Centre: each list and each decision goes through the queue's own route and capability
   [/^\/cost-control(\/|$)/, rw('finance')],                // aipolicy 2.0 Cost Control Centre: changes = finance:edit (Super, Platform and Finance Administrators)
   [/^\/jobs(\/|$)/, rw('jobs')],                        // M4.2 automation control centre: controls = jobs:edit
   [/^\/audience$/, rw('audience')],

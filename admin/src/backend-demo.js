@@ -34,6 +34,8 @@ import { controlDemo } from './demo-control.js';
 import { workspacesDemo } from './demo-workspaces.js';
 import { monthlyUpdateDemo } from './demo-monthly-update.js';
 import { costControlDemo } from './demo-cost.js';
+import { automationDemo } from './demo-automation.js';   // aipolicy 2.0 WP4.1/4.2 schedules and the monthly cycle (sample data, labelled)
+import { agentsDemo } from './demo-agents.js';   // aipolicy 2.0 WP4.4 AI agents and Update approvals (sample data, labelled)
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
 import { ownerDemo } from './demo-owner.js';
 
@@ -267,6 +269,10 @@ export async function request(method, path, body, { file = false, text = false, 
   if (blOut) return blOut;
   const ctlOut = controlDemo({ method, p, can, ok, bad, log });   // Home action queue and System health (sample data)
   if (ctlOut) return ctlOut;
+  const auOut = automationDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Automation: Monthly cycle, Schedules & modes (sample data, labelled)
+  if (auOut) return auOut;
+  const agOut = agentsDemo({ method, seg, q, body, me, can, ok, bad, log });   // AI agents and Update approvals (sample data, labelled)
+  if (agOut) return agOut;
   const ccOut = costControlDemo({ method, seg, q, body, me, can, ok, bad, log });   // Settings → Cost Control Centre (sample data, labelled)
   if (ccOut) return ccOut;
   const muOut = monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body });   // Settings → Monthly update (sample run and report)

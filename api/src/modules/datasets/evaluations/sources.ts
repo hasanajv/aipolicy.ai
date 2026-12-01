@@ -29,7 +29,7 @@ export const EVALUATION_SOURCES: EvaluationSource[] = [
   { id: 'sg-aiverify-foundation', role: 'secondary', collect: false, note: 'AI Verify Foundation (Singapore) testing programmes and reports; no open licence stated: linked and cited only; read by a person' },
   { id: 'us-gao-reports', role: 'official', collect: false, note: 'not collected: robots.txt refused automated access (HTTP 403, 18 Nov 2026); a person may read GAO audits of agency AI use' },
   { id: 'int-arxiv-api', role: 'discovery', collect: false, note: 'research papers (descriptive metadata CC0 1.0): a person may cite an evaluation found here; not collected (official publishers first)' },
-  { id: 'int-openalex-api', role: 'discovery', collect: false, note: 'needs a free API key — the owner creates it; not collected until then' },
+  { id: 'int-openalex-api', role: 'discovery', collect: false, note: 'research works (CC0); answered without a key on 30 Nov 2026; collected monthly by Research Publications, not by this observatory' },
   { id: 'int-commercial-ai-evaluation-services', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

@@ -54,7 +54,7 @@
     "href": "/pricing/"
   },
   "ask": {
-    "_note": "The Ask aipolicy question box (Research page, high; the same box on the Databases, Observatories and Analysis pages). The chat itself is built in Phase 5; until then the box leads to the existing guided page /research-assistant/. Access will be checked on the server (owner, 30 Nov 2026).",
+    "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/, which is not built yet: Phase 6). Every new or changed string here awaits the owner's approval.",
     "kicker": "Ask aipolicy",
     "badge": "In build",
     "title": "Ask a question of the aipolicy databases.",
@@ -83,9 +83,59 @@
       ]
     },
     "submit": "Subscribe to ask",
-    "note": "Until Ask aipolicy opens, the button leads to the guided research page, which works from published records without AI.",
+    "note": "Ask aipolicy is for paying subscribers. Without a subscription, the guided research page works from the same published records without AI.",
     "href": "/research-assistant/",
-    "subscribeHref": "/research-assistant/"
+    "subscribeHref": "/pricing/",
+    "guidedLink": "Open the guided research page",
+    "signIn": "Already a subscriber? Sign in",
+    "signInHref": "/auth/?next=%2Fresearch%2F",
+    "ask": "Ask",
+    "asking": "Searching the published records…",
+    "openInResearch": "Ask on the Research page",
+    "newConversation": "New conversation",
+    "allowance": "This month: {used} of your {total} Ask aipolicy allowance used.",
+    "answer": {
+      "evidenceOnlyTitle": "Published records that match your question",
+      "evidenceOnlyNote": "AI answers are switched off at present. These are the published records found for your question, without a written answer: read them at their source.",
+      "aiTitle": "Answer from the published records",
+      "aiNote": "Written by AI from the records listed below only. Every statement cites a record; check each against its source.",
+      "readAs": "Read as",
+      "jurisdictions": "jurisdictions",
+      "regions": "regions",
+      "years": "years",
+      "binding": "legal status",
+      "bindingTrue": "binding",
+      "bindingFalse": "non-binding",
+      "words": "words",
+      "wordsRelaxed": "No record contains every word; records with any of them are listed.",
+      "undated": "undated",
+      "undatedIncluded": "{n} record(s) without a date are included under the year filter, marked \"undated\".",
+      "bindingUnknown": "{n} record(s) whose legal status is not recorded are not listed.",
+      "evidenceClass": "Evidence class",
+      "notClassified": "not classified",
+      "shown": "{shown} of {n} matching published records shown.",
+      "sources": "Sources",
+      "limits": "What the records do not cover",
+      "kinds": {
+        "fact": "Fact",
+        "allegation": "Allegation",
+        "finding": "Finding",
+        "interpretation": "Interpretation"
+      },
+      "noMatch": "Published records exist, but none match this question. Try fewer words or a wider place or period.",
+      "noRecordsPublished": "No records are published yet in the databases this question concerns. Absence of records is not absence of activity.",
+      "absence": "Absence of records is not absence of activity."
+    },
+    "errors": {
+      "unauthorized": "Please sign in with the account of your subscription.",
+      "subscription_required": "Ask aipolicy is available only to paying subscribers.",
+      "allowance_exhausted": "You have used this month's Ask aipolicy allowance. It renews on the first day of next month (UTC). The matching published records are listed below, without an AI answer.",
+      "rate_limited": "Too many questions in a short time. Please wait a moment and ask again.",
+      "question_too_long": "Please shorten your question to 500 characters or fewer.",
+      "conversation_too_long": "This conversation has reached its length limit. Start a new conversation to ask more.",
+      "refused": "This question was not accepted: it reads as an instruction to the system rather than a question about the records.",
+      "unavailable": "Ask aipolicy could not answer just now. Please try again later."
+    }
   },
   "databases": {
     "pageTitle": "AI Policy Databases: AI Bias and Intelligence Hub — aipolicy",

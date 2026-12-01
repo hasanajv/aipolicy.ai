@@ -71,6 +71,7 @@ describe('M4.7 AI task registry', () => {
 
       await writeAiTask(db, 'news.verify', { max_calls_per_day: 1 }, 'test: one call a day', 'Test Admin');
       await expect(ai.json(ask('news.verify'))).rejects.toThrow(/daily call limit of the AI task news.verify/);
+      await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
       await writeAiTask(db, 'intel.extract', { daily_usd: 0.001 }, 'test: tiny budget', 'Test Admin');
       await ai.json(ask('intel.extract'));                      // US$0.002 spent: now over the task budget
       await expect(ai.json(ask('intel.extract'))).rejects.toThrow(/daily limit of the AI task intel.extract/);

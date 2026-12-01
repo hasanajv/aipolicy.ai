@@ -307,6 +307,10 @@
 .an-search { display: flex; gap: 8px; }
 .an-search input { flex: 1; min-width: 0; }
 .an-brief { margin: 4px 0; }
+.an .np-signup { margin-top: 8px; }
+.an .np-signup__form input { font-size: 16px; }
+.an-pubs { margin: 0; font-family: "Sora", sans-serif; font-size: 15px; font-weight: 700; }
+.an-pubs a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 2px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 
 /* Text-led lead and cards when no licensed image exists */
 .np-lead--text .np-lead__visual .np-cover { padding-top: 10px; padding-bottom: 10px; }

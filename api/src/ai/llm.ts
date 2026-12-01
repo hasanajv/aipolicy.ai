@@ -35,7 +35,8 @@ import { readAiTasks, taskFor, taskRefusal, type AiTask } from './tasks.js';
 import { readCatalogue, pricesOf, type Prices, type ModelRow } from './catalogue.js';
 import { readAiLimits, estimateTokens, type AiLimits } from './limits.js';
 import { reserve, settle, routeOf, type Reservation, type Route } from './budget.js';
-import { AiUnavailable, LimitExceeded } from './errors.js';
+import { AiUnavailable, BudgetRefused, LimitExceeded } from './errors.js';
+import { modeBRefusal, openWindow, drawFromHold, returnToHold, tagEntry, HOLD_WORKFLOWS, type CycleWindow } from '../modules/automation/window.js';
 import fs from 'node:fs';
 import { z } from 'zod';
 import Anthropic from '@anthropic-ai/sdk';
@@ -160,7 +161,9 @@ function trimAt(obj: any, path: (string | number)[], max: number) {
   else if (Array.isArray(v)) parent[k] = v.slice(0, max);
 }
 
-interface Gate { task: AiTask | null; route: Route; limits: AiLimits; prices: Prices; catalogue: ModelRow[]; routing: Routing }
+interface Gate { task: AiTask | null; route: Route; limits: AiLimits; prices: Prices; catalogue: ModelRow[]; routing: Routing;
+  /** The monthly cycle whose AI window is open (Phase 4): a mode-B request draws from its hold and is attributed to it. */
+  cycle: CycleWindow | null }
 /** Model routing for the Anthropic provider (settings 'ai.routing', migration 280; owner, 30 Nov 2026): routine tasks →
  *  the cheapest current Claude model, tasks marked complex → the mid model. Opus only by explicit assignment to a task. */
 export interface Routing { routine: string; complex: string }
@@ -251,7 +254,13 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     }
     const refusal = await taskRefusal(db, t);
     if (refusal) throw new AiUnavailable(refusal);
-    return { task: t, route, limits: await readAiLimits(db), prices: cat.prices, catalogue: cat.rows, routing: cat.routing };
+    // aipolicy 2.0 Phase 4 (docs/AUTOMATION.md §1): a mode-B task (monthly cycle) runs only while a cycle has its AI
+    // window open; between cycles it is refused here, before any provider is contacted. Reader-triggered requests
+    // (Ask ledger, mode C) are not concerned.
+    const modeB = route.ledger === 'operational' ? await modeBRefusal(db, t) : null;
+    if (modeB) throw new AiUnavailable(modeB);
+    const cycle = route.ledger === 'operational' && t?.mode === 'B' ? await openWindow(db) : null;
+    return { task: t, route, limits: await readAiLimits(db), prices: cat.prices, catalogue: cat.rows, routing: cat.routing, cycle };
   };
   const checkInput = (g: Gate, inTok: number, documents?: number[], records?: number) => {
     const l = g.limits;
@@ -270,8 +279,20 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
   async function metered<T>(g: Gate, m: Metering & { ref?: string }, a: { task: string; provider: string; model: string; version: string; inTok: number; outMax: number; perAttemptUsd: number; keySuffix?: string },
     call: (o: CallOpts) => Promise<{ value?: T; out: Outcome }>, timeoutMs?: number): Promise<{ value?: T; out: Outcome; cost: number | null }> {
     const tries = 1 + g.limits.maxRetries;
-    const res = await reserve(db, { route: g.route, provider: a.provider, model: a.model, estimateUsd: a.perAttemptUsd * tries, account: m.account,
-      idempotencyKey: m.idempotencyKey ? `${m.idempotencyKey}${a.keySuffix ?? ''}` : null, ref: m.ref ?? null, limits: g.limits, startPaused: !!cfg.startPaused });
+    const estimateUsd = Math.max(0.000001, Math.round(a.perAttemptUsd * tries * 1e6) / 1e6);
+    // Inside the monthly cycle the request's estimate moves out of the cycle's ONE reservation (the hold) first: the
+    // counters do not change, the hold shrinks, and an exhausted hold refuses the request (modules/automation/window.ts).
+    const hold = g.cycle?.hold_entry_id && HOLD_WORKFLOWS.has(g.route.workflow ?? '') ? g.cycle.hold_entry_id : null;
+    if (hold) {
+      const d = await drawFromHold(db, hold, estimateUsd);
+      if (!d.ok) throw new BudgetRefused('cycle_hold', `The monthly cycle's AI reservation has $${d.left.toFixed(2)} left, not enough for this request (about $${estimateUsd.toFixed(2)}); no AI call was made`);
+    }
+    let res: Reservation;
+    try {
+      res = await reserve(db, { route: g.route, provider: a.provider, model: a.model, estimateUsd, account: m.account,
+        idempotencyKey: m.idempotencyKey ? `${m.idempotencyKey}${a.keySuffix ?? ''}` : null, ref: m.ref ?? null, limits: g.limits, startPaused: !!cfg.startPaused });
+    } catch (e) { if (hold) await returnToHold(db, hold, estimateUsd); throw e; }
+    if (g.cycle) await tagEntry(db, res.id, g.cycle);
     let total = 0, tokIn = 0, tokOut = 0, lastError: string | null = null;
     try {
       for (let i = 1; ; i++) {

@@ -27,6 +27,8 @@ const GATED = ['/v1/intel/export.csv', '/v1/intel/export.json', '/v1/intel/datas
   // Download for R (migration 215) on every dataset, JSON where it was missing, and the Bias Registry's aggregate tables
   '/v1/intel/export.r.zip', '/v1/intel/institutions/export.json', '/v1/algorithms/export.json', '/v1/algorithms/export.r.zip', '/v1/incidents/export.json', '/v1/incidents/export.r.zip',
   ...['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'].map((d) => `/v1/${d}/export.r.zip`),
+  // aipolicy 2.0 Phase 3: the observatories' two record datasets on the scaffold (unlisted until the owner approves; gated all the same)
+  ...['ai-models', 'research-publications'].flatMap((d) => ['csv', 'xlsx', 'json', 'r.zip'].map((f) => `/v1/${d}/export.${f}`)),
   '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip',
   '/v1/registry/aggregates.csv', '/v1/registry/aggregates.xlsx', '/v1/registry/aggregates.json', '/v1/registry/aggregates.r.zip'];
 

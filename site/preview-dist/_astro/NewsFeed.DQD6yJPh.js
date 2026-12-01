@@ -1,1 +1,0 @@
-export{t as default}from"./NewsFeed.Dr245fw3.js";

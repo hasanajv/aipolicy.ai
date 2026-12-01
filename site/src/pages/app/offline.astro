@@ -1,0 +1,27 @@
+---
+// App-only offline screen (removed from the website build with the rest of /app/). The service worker (/sw.js) keeps
+// it and shows it when a page that was never opened is asked for without a connection. Wording: content/app.json
+// `offline` (approved) and `offlinePage` (DRAFT, docs/WORDING-PACK-APP.md).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import app from '../../content/app.json';
+const O = app.offlinePage;
+---
+<BaseLayout title={`${O.title} — aipolicy`} noindex>
+  <section class="app-screen app-offline-page" data-offline-page>
+    <h1 class="app-h1">{O.title}</h1>
+    <p>{app.offline}</p>
+    <p class="app-offline-page__muted">{O.tabs}</p>
+    <button type="button" class="app-offline-page__retry" data-retry>{O.retry}</button>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-retry]')?.addEventListener('click', () => location.reload());
+</script>
+
+<style>
+  .app-offline-page p { font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0 0 12px; }
+  .app-offline-page .app-offline-page__muted { color:#4A4F5C; font-size:14px; }
+  .app-offline-page__retry { margin-top:8px; min-height:48px; padding:0 22px; border:0; border-radius:12px; background:#161A22; color:#F6F3EC; font:700 15px/1 'Sora', sans-serif; cursor:pointer; }
+  .app-offline-page__retry:focus-visible { outline:3px solid #B23B2E; outline-offset:2px; }
+</style>

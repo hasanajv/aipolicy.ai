@@ -1,6 +1,10 @@
 // The Daily Briefing: a short summary of the day's published articles, made once a day from published material only.
 // Every sentence refers to one published article; numbers must appear in those articles. It is published
 // automatically when all checks pass, otherwise it waits for an editor.
+//
+// aipolicy 2.0 (WP4.3, docs/NEWS-DAILY.md): the Daily Briefing is a second daily AI product and stays OFF. It runs only
+// while the setting `news.briefing` is {"enabled": true} (default false, migration 298) — and its AI task news.daily is
+// switched off in the task registry as well (migration 268). Mode A's daily AI work is window.ts.
 import { z } from 'zod';
 import type { Db } from '../db.js';
 import type { Ai } from '../ai/llm.js';
@@ -11,7 +15,12 @@ import { notify } from './push.js';
 
 const schema = z.object({ headline: z.string().max(140), intro: z.string().max(500), items: z.array(z.object({ id: z.string(), text: z.string().max(400) })).max(10) });
 
+export async function briefingEnabled(db: Db) {
+  return (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = 'news.briefing'`)).rows[0]?.value?.enabled === true;
+}
+
 export async function makeDailyBriefing(db: Db, ai: Ai, day = new Date().toISOString().slice(0, 10)) {
+  if (!(await briefingEnabled(db))) return { skipped: 'The Daily Briefing is switched off (aipolicy 2.0: one daily AI window for news only)' };
   const exists = (await db.query(`SELECT 1 FROM news_briefings WHERE day = $1`, [day])).rows.length;
   if (exists) return { skipped: 'exists' };
   const arts = (await db.query<any>(`SELECT id, headline, dek, category, jurisdictions, body FROM news_stories WHERE status = 'published' AND published_at > ($1::date + interval '1 day' - interval '24 hours') AND published_at <= $1::date + interval '1 day'

@@ -229,8 +229,8 @@ independently verified 8,197; secondary reporting 2,443; AI-generated interpreta
 none (outside the record layer: countries, indicators, entities) 5,666.
 
 `search-sync`: PostgreSQL 16 ≈ 35 s, PGlite ≈ 62 s (full recomputation; the Register's 9,821 entries take 28 s of it, as
-before WP2.3); second run 0 changes; reconciliation passed; content hashes identical on both engines. One document
-refreshed by trigger: 44 ms (PostgreSQL), 73 ms (PGlite). Whole `/v1/search` requests in process, warm (PostgreSQL 16 /
+before WP2.3); second run 0 changes; reconciliation passed; content hashes identical on both engines. Row triggers
+(static SQL with cached plans): publishing 200 Incident Map cases in one statement takes 1.5 s on PGlite (≈ 7 ms a row). Whole `/v1/search` requests in process, warm (PostgreSQL 16 /
 PGlite), list layout with related records and all facets unless noted:
 
 | Query | Total | Top results | PostgreSQL | PGlite |

@@ -174,6 +174,7 @@ describe('XII.E operational ledger (US$40, atomic reservations)', () => {
     try {
       const ai = createAi(cfg(p.base), db);
       const set = async (c: Record<string, unknown>) => { const b = await readBudget(db, true); await writeBudget(db, { ...b, controls: { ...b.controls, ...c } as any }, 'Test Admin'); clearBudgetCache(); };
+      await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
       await set({ dailyNewsOff: true });
       await expect(ai.json(q('news.write'))).rejects.toMatchObject({ code: 'switched_off' });
       await ai.json(q('intel.extract'));                                                     // other workflows continue
@@ -311,12 +312,12 @@ describe('XII.D Ask aipolicy ledger (paying subscribers, US$3 a month, revenue-b
       expect((await post(path, question)).status, path).toBe(401);
       const r = await post(path, question, free.auth);
       expect([r.status, await r.json()], path).toEqual([403, { error: 'subscription_required' }]);
-      expect((await post(path, question, sub.auth)).status, path).toBe(503);                  // entitled; AI is paused (no AI client here)
+      expect((await post(path, question, sub.auth)).status, path).toBe(200);                  // entitled; no AI client here: evidence-only answer (Phase 5)
     }
     // per-account hourly limit (rate limiter of ratelimit.ts, keyed by the account)
     await writeAiLimits(ctx.db, { askRequestsPerUserPerHour: 1 }, 'Test Admin'); clearAiLimitsCache();
     const sub2 = await reader(ctx);
-    expect((await post('/v1/research-assistant/answer', question, sub2.auth)).status).toBe(503);
+    expect((await post('/v1/research-assistant/answer', question, sub2.auth)).status).toBe(200);
     expect((await post('/v1/research-assistant/answer', question, sub2.auth)).status).toBe(429);
   });
 
@@ -478,6 +479,7 @@ describe('Claude primary, routing by task (owner, 30 Nov 2026)', () => {
     expect(cat.map((m) => m.model)).toEqual(['claude-haiku-5-5', 'claude-opus-5-5', 'claude-sonnet-5-5']);
     for (const m of cat) expect(m).toMatchObject({ input_usd_per_mtok: null, price_confirmed: false, available: false });   // no price from memory
     expect(cat.find((m) => m.model === 'claude-haiku-5-5').note).toMatch(/to be confirmed from the provider's current price list/);
+    await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
     const p = await claude();
     try {
       // No confirmed price yet: refused before any call (the budget can never be computed from a guess).

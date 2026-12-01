@@ -111,7 +111,9 @@ export default function HubEntrance({ app = false }) {
     <div class={app ? 'he he--app' : 'he'}>
       <HubGroups />
 
-      <section class="he-living" aria-labelledby="he-living" data-living>
+      {/* App build (owner, 30 Nov 2026: the AI Hub shows datasets only): the six database panels; the living-database
+          table and its links stay on the website (each database page states its own date and update). */}
+      {!app && <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">
           <h2 class="he-living__h" id="he-living"><span class="hd-dot" aria-hidden="true" />{V.title}</h2>
           <p>{V.text}</p>
@@ -132,7 +134,7 @@ export default function HubEntrance({ app = false }) {
           <p class="he-living__cad" data-profiles-link><a href={`${ROOT}/profiles/`}>{PFL.label}</a> — {brandify(PFL.note)}</p>
           <ResearchAssistantLink class="he-living__cad" />
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

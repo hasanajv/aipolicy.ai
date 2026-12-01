@@ -6,6 +6,7 @@ import COUNTRIES from '../../data/hub-countries.json';
 import DownloadLink from '../account/DownloadLink.jsx';
 import LicenceText from '../LicenceText.jsx';
 import { Brand, brandify } from '../Brand.jsx';
+import AskBox from '../arms/AskBox.jsx';
 
 const C = T.common;
 
@@ -82,45 +83,14 @@ function Reports() {
   );
 }
 
+// Phase 5: the Hub "Ask" is the ONE Ask aipolicy chat (paying subscribers only, checked on the server). Its question box
+// is the same as on the arm pages; asking opens the chat on the Research page. POST /v1/intel/ask stays an alias.
 function Ask() {
   const A = T.ask;
-  const [q, setQ] = useState(''), [country, setCountry] = useState('');
-  const [res, setRes] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState('');
-  const go = async (text) => {
-    const question = (text ?? q).trim();
-    if (question.length < 8) return;
-    setQ(question); setBusy(true); setErr(''); setRes(null);
-    const r = await post('/ask', { question, ...(country ? { filters: { country: [country] } } : {}) }).catch(() => null);
-    setBusy(false);
-    if (!r) return setErr(A.unavailable);
-    if (r.status === 429) return setErr(A.rateLimited);
-    if (!r.ok) return setErr(A.unavailable);
-    setRes(await r.json());
-  };
-  const src = (id) => res?.sources.find((s) => s.id === id);
   return (
     <div class="hb-ask">
       <p class="hb-note" role="note"><strong>{A.badge}.</strong> {A.notice}</p>
-      <form class="hb-card hb-section" onSubmit={(e) => { e.preventDefault(); go(); }}>
-        <label for="ask-q" class="hb-h3" style="display:block">{A.label}</label>
-        <textarea id="ask-q" maxLength={500} placeholder={A.placeholder} value={q} onInput={(e) => setQ(e.currentTarget.value)} />
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">
-          <label class="hb-field"><span>{A.filters}</span><select value={country} onChange={(e) => setCountry(e.currentTarget.value)}><option value="">{C.all}</option>{COUNTRIES.map((c) => <option value={c.code}>{c.name}</option>)}</select></label>
-          <button class="hb-btn" type="submit" disabled={busy || q.trim().length < 8}>{busy ? A.asking : A.ask}</button>
-        </div>
-        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">{A.examples.map((x) => <button type="button" class="hb-btn hb-btn--ghost" style="font-weight:600;font-size:13px" onClick={() => go(x)}>{x}</button>)}</div>
-      </form>
-      <div aria-live="polite">
-        {busy && <p class="hb-muted">{A.asking}</p>}
-        {err && <p class="hb-empty" role="alert">{err}</p>}
-        {res && <section class="hb-section" aria-label="Answer">
-          {res.paragraphs.map((p) => <div class={`hb-para hb-para--${p.kind}`}><small>{p.kind === 'fact' ? A.fact : A.analysis}</small>{p.text}{' '}
-            {p.cites.map((c) => { const s = src(c); return s?.record_id ? <a class="hb-cite" href={recordHref(s.record_id)} title={s.title}>[{c}]</a> : <span class="hb-cite">[{c}]</span>; })}</div>)}
-          {!!res.gaps.length && <div class="hb-card" style="margin-top:12px"><h3 class="hb-h3">{A.gaps}</h3><ul style="margin:0;padding-left:18px;line-height:1.6">{res.gaps.map((g) => <li>{g}</li>)}</ul></div>}
-          {!!res.sources.length && <div class="hb-card" style="margin-top:12px"><h3 class="hb-h3">{A.sources}</h3><ol style="margin:0;padding-left:18px;font-size:14px;line-height:1.6;word-break:break-word">{res.sources.map((s) => <li value={undefined}><strong>[{s.id}]</strong> {s.record_id ? <a href={recordHref(s.record_id)}>{s.title}</a> : s.title}{s.country ? ` · ${s.country}` : ''}{s.status ? ` · ${s.status}` : ''}{s.verified ? ` · ${C.verified} ${fmtDate(s.verified)}` : ''}{s.url && <> · <Ext href={s.url}>{C.source}</Ext></>}{s.excerpt && <blockquote class="hb-quote">{s.excerpt}…</blockquote>}</li>)}</ol></div>}
-          {!!res.followups?.length && <div style="margin-top:12px"><h3 class="hb-h3">{A.followups}</h3>{res.followups.map((x) => <button type="button" class="hb-btn hb-btn--ghost" style="margin:0 6px 6px 0;font-weight:600;font-size:13px" onClick={() => go(x)}>{x}</button>)}</div>}
-        </section>}
-      </div>
+      <AskBox arm="databases" id="hub-ask" />
     </div>
   );
 }

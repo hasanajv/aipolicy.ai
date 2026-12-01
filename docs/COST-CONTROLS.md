@@ -122,7 +122,10 @@ depends on a provider package.
   belongs to the account and month), parallel sessions serialised on the account's row; requests per hour/day limited.
 * **Revenue-backed**: allocation = collected revenue of the month (paid, not refunded) × (1 − reserve %) × AI share %
   (`ai.budget.ask.reservePct` 25, `revenueSharePct` 30). When it is used up, Ask is refused even if the account's US$3
-  remain. Any AI made for an account (e.g. the search embedding behind an answer) is charged to this ledger.
+  remain. Since Phase 5 the allocation is also capped at **paying accounts × US$3** (`askAllocation`: the lower of the
+  revenue-backed amount and that cap), so total Ask spend can exceed neither; no revenue or no paying account = 0 =
+  every Ask AI request refused. Usage per month (pseudonymous per account, refusals, cost vs revenue): Cost Control
+  Centre → "Ask aipolicy usage" (`GET /admin/api/cost-control/ask-usage`; docs/RESEARCH-ASSISTANT.md §9). Any AI made for an account (e.g. the search embedding behind an answer) is charged to this ledger.
 * **Public non-chat endpoints kept as they are** (owner's restriction applies to the chat): `GET /v1/research-assistant/meta`,
   `POST /plan`, `POST /results` (guided keyword research, no AI), `POST /export` and `/sessions` (signed-in readers).
   `GET /v1/intel/search` stays public but is **keyword/index only**; semantic re-ranking (an embedding per query) runs

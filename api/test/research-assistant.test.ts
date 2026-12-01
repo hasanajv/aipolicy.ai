@@ -91,9 +91,12 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     noRanking(m, 'meta');
     // every rule points to a sector that exists; the page words every theme and every limit; "in build", never a subscription
     for (const r of TOPIC_RULES) expect(CONTENT.step2.themes[r.id], r.id).toEqual(expect.any(String));
-    for (const l of ['aggregate_only', 'not_record_based', 'no_sector_field', 'no_code_for_sector', 'no_records_published']) expect(CONTENT.limits[l], l).toEqual(expect.any(String));
+    for (const l of ['aggregate_only', 'not_record_based', 'no_sector_field', 'no_code_for_sector', 'no_records_published', 'no_match']) expect(CONTENT.limits[l], l).toEqual(expect.any(String));
     expect(CONTENT.badge).toBe('In build');
-    expect(CONTENT.notice).toMatch(/^In build\. Not part of any subscription\./);
+    // Phase 5 (DRAFT wording): in build; the guided page is free; the chat is for paying subscribers only (never "not part of any subscription")
+    expect(CONTENT.notice).toMatch(/^In build\./);
+    expect(CONTENT.notice).toMatch(/only to paying subscribers/);
+    expect(CONTENT.notice).not.toMatch(/not part of any subscription/i);
     expect(JSON.stringify(CONTENT)).not.toMatch(/countries tracked|peer-reviewed|ranking of|best|worst|score/i);
     for (const r of SECTOR_RULES) expect(SECTORS.some((s) => s.code === r.sector), r.sector).toBe(true);
   });
@@ -135,7 +138,7 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     noRanking(d, 'results');
     const b = (id: string) => d.datasets.find((x: any) => x.dataset === id);
     expect(b('incident-map')).toMatchObject({ applicable: true, published: 1, records: [{ id: 'IM-AAAAAA', country: 'NL', year: 2023 }] });
-    expect(b('incident-map').by_jurisdiction).toEqual([{ code: 'DE', name: 'Germany', published: 0 }, { code: 'NL', name: 'Netherlands', published: 1 }]);   // by name, with zeros
+    expect(b('incident-map').by_jurisdiction).toEqual([{ code: 'DE', name: 'Germany', published: 0, published_any: 1 }, { code: 'NL', name: 'Netherlands', published: 1, published_any: 1 }]);   // by name, with zeros (and what exists without the other filters: Phase 5 fix 4)
     expect(b('incident-map').by_year).toEqual([{ year: 2023, published: 1 }]);
     const rec = b('incident-map').records[0];
     expect(rec.url).toBe('https://aipolicy.ai/registry/incident-map/case/?id=IM-AAAAAA');
@@ -287,18 +290,18 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
       const sub = await newReader(ctx);
       const ask = () => app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...sub.auth }, body: q });
       const meta = async () => (await (await app.request('/v1/research-assistant/meta')).json() as any).ai_mode;
-      // 1. AI paused (the default): refused, the provider is never called, the guided mode still works
+      // 1. AI paused (the default): no AI; the evidence-only answer (Phase 5), the provider is never called, the guided mode still works
       expect(await meta()).toEqual({ available: false, state: 'paused' });
       const r1 = await ask();
-      expect(r1.status).toBe(503);
-      expect(await r1.json()).toMatchObject({ error: 'ai_unavailable', state: 'paused', guided: true });
+      expect(r1.status).toBe(200);
+      expect(await r1.json()).toMatchObject({ mode: 'evidence_only', ai_state: 'paused', statements: [] });
       expect(p.bodies.length).toBe(0);
       expect((await app.request('/v1/research-assistant/plan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: 'welfare' }) })).status).toBe(200);
       // 2. AI switched on in this throw-away database, task still off (its default): refused
       await writeAiControl(ctx.db, { paused: false, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
       clearAiControlCache();
       expect(await meta()).toEqual({ available: false, state: 'task_off' });
-      expect((await ask()).status).toBe(503);
+      expect(await (await ask()).json()).toMatchObject({ mode: 'evidence_only', ai_state: 'task_off' });
       expect(p.bodies.length).toBe(0);
       // 3. task switched on: one call through the gate, as task ask_aipolicy, with published records only
       await writeAiTask(ctx.db, 'ask_aipolicy', { enabled: true }, 'test: switch on in a throw-away database', 'Test Admin');
@@ -317,7 +320,7 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
       // 4. paused again: refused at once
       await writeAiControl(ctx.db, { paused: true, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
       clearAiControlCache();
-      expect((await ask()).status).toBe(503);
+      expect(await (await ask()).json()).toMatchObject({ mode: 'evidence_only', ai_state: 'paused' });
       expect(p.bodies.length).toBe(1);
     } finally { p.close(); clearAiControlCache(); clearAiTaskCache(); }
   });

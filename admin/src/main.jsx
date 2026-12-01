@@ -59,6 +59,9 @@ import { AiTasks, LegalStatus, SearchSynonyms } from './pages/core/Backlog23Nov.
 import ResearchAssistant from './pages/core/ResearchAssistant.jsx';
 import MonthlyUpdate from './pages/core/MonthlyUpdate.jsx';
 import CostControl from './pages/core/CostControl.jsx';
+import AskUsage from './pages/ask/AskUsage.jsx';
+import AutomationCycle from './pages/automation/Cycle.jsx';   // aipolicy 2.0 WP4.2 Monthly cycle (docs/AUTOMATION.md)
+import AutomationSchedules from './pages/automation/Schedules.jsx';   // aipolicy 2.0 WP4.1 Schedules & modes
 import Jobs, { JobDetail as AutomationJob, RunDetail as AutomationRun } from './pages/core/Jobs.jsx';
 import Entities, { EntityDetail, EntityReview } from './pages/core/Entities.jsx';
 import Evidence, { DocumentDetail as EvidenceDocument } from './pages/core/Evidence.jsx';
@@ -68,6 +71,8 @@ import Health from './pages/core/Health.jsx';
 import Changes from './pages/core/Changes.jsx';
 import Quality from './pages/core/Quality.jsx';
 import KnowledgeEngine from './pages/core/KnowledgeEngine.jsx';
+import Agents from './pages/agents/Agents.jsx';   // aipolicy 2.0 WP4.4 Agent Management centre
+import UpdateApprovals from './pages/approvals/UpdateApprovals.jsx';   // aipolicy 2.0 WP4.4 Update Approval Centre
 import AnalysisEngine from './pages/core/AnalysisEngine.jsx';
 import Coverage from './pages/core/Coverage.jsx';
 import Duplicates from './pages/core/Duplicates.jsx';
@@ -328,10 +333,11 @@ function App() {
   else if (top === 'briefings') { location.replace(id ? `#/newsletter/${id}` : '#/newsletter'); page = null; }   // older links
   else if (top === 'audience') page = can('audience') ? <Audience /> : <NotAllowed />;
   else if (top === 'readers') page = can('audience') ? <Readers /> : <NotAllowed />;   // reader accounts (counts only), finishing package item 6
-  else if (top === 'automation') page = can('automation') ? <Automation /> : <NotAllowed />;
+  else if (top === 'automation') page = !can('automation') ? <NotAllowed /> : id === 'cycle' ? <AutomationCycle key={route} id={route.split('/')[3] ?? null} /> : id === 'schedules' ? <AutomationSchedules /> : <Automation />;   // #/automation/cycle[/<id>], #/automation/schedules (Phase 4)
   else if (top === 'jobs') { const [, , , a, b] = route.split('/'); page = !can('jobs') ? <NotAllowed /> : id === 'run' && a && b ? <AutomationRun key={b} table={a} id={decodeURIComponent(b)} /> : id && a ? <AutomationJob key={`${id}/${a}`} kind={id} name={decodeURIComponent(a)} /> : <Jobs />; }
   else if (top === 'databases') page = can('automation') ? <Databases /> : <NotAllowed />;
-  else if (top === 'cost-control') page = can('finance') ? <CostControl /> : <NotAllowed />;   // aipolicy 2.0 Cost Control Centre (Super, Platform and Finance Administrators)
+  else if (top === 'cost-control') page = can('finance') ? <CostControl /> : <NotAllowed />;
+  else if (top === 'ask-usage') page = can('finance') ? <AskUsage /> : <NotAllowed />;   // aipolicy 2.0 Phase 5: Ask aipolicy usage (finance area, read-only)   // aipolicy 2.0 Cost Control Centre (Super, Platform and Finance Administrators)
   else if (top === 'monthly-update') page = can('automation') ? <MonthlyUpdate key={id ?? 'latest'} id={id ?? null} /> : <NotAllowed />;   // the owner's "Run monthly update"
   else if (top === 'incident-map') page = can('incidents') ? <IncidentArea sub={id} item={route.split('/')[3]} me={me} /> : <NotAllowed />;
   else if (top === 'hub') page = !can('hub') ? <NotAllowed /> : <HubPage sub={id} item={route.split('/')[3]} me={me} />;
@@ -353,6 +359,8 @@ function App() {
   else if (top === 'governance') { const [, , sub, item] = route.split('/'); page = can('observatories') || (me.capabilities ?? []).includes('observatories:approve_indicators') ? <GovernanceArea key={`${sub}/${item}`} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;
   else if (top === 'intel-observatory') page = can('observatories') ? <IntelObservatory key={id} slug={id} /> : <NotAllowed />;   // aipolicy 2.0: one intelligence observatory's records (#/intel-observatory/<key>)
+  else if (top === 'agents') page = can('automation') ? <Agents key={id ?? 'list'} task={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // aipolicy 2.0 WP4.4 AI agents (#/agents, #/agents/<task>)
+  else if (top === 'update-approvals') page = can('dashboard') ? <UpdateApprovals /> : <NotAllowed />;   // aipolicy 2.0 WP4.4 Update Approval Centre
   else if (top === 'knowledge-engine') { const pair = id === 'cross' ? route.split('/')[3] ?? null : null; page = can('sources') ? <KnowledgeEngine key={pair ?? 'overview'} id={pair} /> : <NotAllowed />; }   // aipolicy 2.0 Knowledge Engine (#/knowledge-engine, #/knowledge-engine/cross/<pair>)
   else if (top === 'analysis-engine') page = can('sources') ? <AnalysisEngine key={id ?? 'overview'} id={id ?? null} /> : <NotAllowed />;   // aipolicy 2.0 Analysis engine (#/analysis-engine, #/analysis-engine/<output>)
   else if (top === 'source-suggestions') page = !can('sources') ? <NotAllowed /> : id ? <SuggestionDetail key={id} id={decodeURIComponent(id)} /> : <Suggestions />;

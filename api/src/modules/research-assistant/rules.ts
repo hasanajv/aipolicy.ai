@@ -15,7 +15,7 @@ export const TOPIC_RULES: TopicRule[] = [
   { id: 'incidents', datasets: ['incident-map', 'bias-registry'],
     terms: ['incident', 'incidents', 'harm', 'harms', 'harmed', 'discrimination', 'discriminatory', 'discriminate', 'bias', 'biased', 'biases', 'wrongful', 'scandal', 'error', 'errors', 'unfair'] },
   { id: 'laws', datasets: ['law-and-standards'],
-    terms: ['law', 'laws', 'legislation', 'legal', 'regulation', 'regulations', 'regulate', 'regulating', 'act', 'acts', 'bill', 'bills', 'statute', 'decree', 'strategy', 'strategies', 'policy', 'policies', 'guidance', 'guideline', 'guidelines', 'framework', 'frameworks', 'code of practice', 'executive order'] },
+    terms: ['law', 'laws', 'legislation', 'legal', 'regulation', 'regulations', 'regulate', 'regulating', 'act', 'acts', 'bill', 'bills', 'statute', 'decree', 'strategy', 'strategies', 'policy', 'policies', 'guidance', 'guideline', 'guidelines', 'framework', 'frameworks', 'code of practice', 'executive order', 'rule', 'rules', 'instrument', 'instruments'] },
   { id: 'institutions', datasets: ['law-and-standards', 'governance-implementation'],
     terms: ['institution', 'institutions', 'authority', 'authorities', 'regulator', 'regulators', 'supervisory', 'agency', 'agencies', 'ministry', 'office'] },
   { id: 'enforcement', datasets: ['enforcement'],
@@ -24,8 +24,7 @@ export const TOPIC_RULES: TopicRule[] = [
     terms: ['algorithm', 'algorithms', 'algorithmic', 'register', 'registers', 'system', 'systems', 'automated', 'automation', 'public sector', 'government', 'governments', 'municipality', 'municipalities', 'public body', 'public bodies', 'chatbot', 'chatbots', 'risk scoring', 'profiling'] },
   { id: 'impact_assessments', datasets: ['impact-assessments'],
     terms: ['impact assessment', 'impact assessments', 'assessment', 'assessments', 'dpia', 'aia', 'fria', 'human rights impact'] },
-  { id: 'procurement', datasets: ['procurement'],
-    terms: ['procurement', 'procure', 'procured', 'tender', 'tenders', 'contract', 'contracts', 'vendor', 'vendors', 'supplier', 'suppliers', 'purchase', 'purchased', 'award', 'awarded'] },
+  // (No 'procurement' theme: the Procurement & Vendor database was removed for good, owner 25 Nov 2026.)
   { id: 'evaluations', datasets: ['evaluations'],
     terms: ['audit', 'audits', 'audited', 'evaluation', 'evaluations', 'evaluate', 'testing', 'tested', 'benchmark', 'benchmarks', 'fairness', 'accuracy', 'red teaming'] },
   { id: 'accountability', datasets: ['accountability'],

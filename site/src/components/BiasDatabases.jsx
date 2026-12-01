@@ -118,7 +118,8 @@ function WhatReportsShow({ st }) {
   );
 }
 
-export default function BiasDatabases() {
+/** app: the app build's AI Bias page (datasets only): no line to the research assistant. */
+export default function BiasDatabases({ app = false }) {
   const st = useRegistryStats();
   return (
     <>
@@ -133,7 +134,7 @@ export default function BiasDatabases() {
           {/* Owner, 25 Nov 2026: the Bias Registry panel follows the Evaluation and Accountability databases. */}
           <BiasRegistryPanel st={st} />
         </div>
-        <ResearchAssistantLink class="bdb-ra" />
+        {!app && <ResearchAssistantLink class="bdb-ra" />}
       </section>
       <WhatReportsShow st={st} />
     </>

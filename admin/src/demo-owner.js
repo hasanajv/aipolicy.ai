@@ -48,7 +48,7 @@ const runProgress = () => { if (!ownRun) return null; ownRun.done = Math.min(own
 
 // ---------------------------------------------------------------- app versions (one clearly sample version)
 const releases = [
-  { id: 2, version: '0.9.0-sample', notes: 'Sample release notes (demo): this version does not exist. It shows how a version, its notes and its downloads appear.', platform: 'Windows / macOS / Linux (sample)', status: 'current', filename: 'aipolicy-app-0.9.0-sample.zip', mime: 'application/zip', bytes: 48_300_000, sha256: '0123456789abcdef'.repeat(4), file_url: null, downloads: 17, created_by: 'Valon Hasanaj', created_at: ago(240), published_by: 'Valon Hasanaj', published_at: ago(230), retired_by: null, retired_at: null, stored: true },
+  { id: 2, version: '0.9.0-sample', notes: 'Sample notes (demo): this version does not exist. It shows how a version, what changed and its opens appear.', platform: '', status: 'current', filename: null, mime: null, bytes: null, sha256: null, file_url: 'https://app.example.org/', downloads: 17, created_by: 'Valon Hasanaj', created_at: ago(240), published_by: 'Valon Hasanaj', published_at: ago(230), retired_by: null, retired_at: null, stored: false },
   { id: 1, version: '0.8.0-sample', notes: 'Earlier sample version (demo).', platform: 'Windows / macOS / Linux (sample)', status: 'retired', filename: 'aipolicy-app-0.8.0-sample.zip', mime: 'application/zip', bytes: 47_100_000, sha256: 'fedcba9876543210'.repeat(4), file_url: null, downloads: 5, created_by: 'Valon Hasanaj', created_at: ago(600), published_by: 'Valon Hasanaj', published_at: ago(590), retired_by: 'Valon Hasanaj', retired_at: ago(230), stored: true },
 ];
 let relId = 3;
@@ -182,6 +182,8 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] === 'app-releases') {
     if (!can('config')) return bad(403, 'not_allowed');
     if (!seg[1] && method === 'GET') return ok({ items: releases, page_url: 'https://aipolicy.ai/get-app/', download_url: 'https://api.aipolicy.ai/v1/app/download', max_bytes: 200 * 1048576,
+      app_url: releases.find((r) => r.file_url && !r.stored)?.file_url ?? null, changelog_url: 'https://aipolicy.ai/changelog/',
+      deployed: { source: 'address', version: '0.3.0', build: 'demo', service_worker: '0.3.0+demo', built_at: new Date().toISOString() },
       formats: ['ZIP archive', 'Windows installer (.exe)', 'Windows installer (.msi)', 'macOS disk image (.dmg)', 'Linux AppImage', 'Compressed archive (.tar.gz)'],
       rules: ['Sample versions (demo): nothing is uploaded or offered for download from the demo.', 'A new version starts as a draft; only one version is current; downloads are counted as a number only.'] });
     if (!seg[1] && method === 'POST') {

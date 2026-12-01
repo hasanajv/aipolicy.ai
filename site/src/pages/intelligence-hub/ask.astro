@@ -2,6 +2,7 @@
 import HubShell from '../../components/hub/HubShell.astro';
 import Tools from '../../components/hub/Tools.jsx';
 import T from '../../content/hub/ui.json';
+import '../../styles/arms.css';   // the Ask aipolicy box (Phase 5)
 ---
 <HubShell title={T.ask.title} pageTitle={T.ask.pageTitle} lede={T.ask.lede} section="ask" badge={T.ask.badge}>
   <Tools client:idle view="ask" />

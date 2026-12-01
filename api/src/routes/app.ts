@@ -1,6 +1,7 @@
 // The downloadable aipolicy app on the public site (owner, 25 Nov 2026; migration 266; managed in Admin → aipolicy App).
 //
-//   GET /v1/app/latest    { version, notes, platform, size, checksum, download_url, released_at } of the CURRENT version,
+//   GET /v1/app/latest    { version, notes, platform, size, checksum, download_url, app_url, released_at } of the CURRENT
+//                         version (app_url: the address of the installable web app when the version is an address, not a file),
 //                         or 404 { error: 'no_release' } while none is current (the /get-app/ page then says so)
 //   GET /v1/app/download  the current version's file (attachment, nosniff) or a redirect to where it is hosted; counts one
 //                         download for that version. Nothing about the person is stored.
@@ -16,7 +17,7 @@ export function appRoutes(deps: Deps) {
     c.header('Cache-Control', 'public, max-age=60');
     if (!r) return c.json({ error: 'no_release' }, 404);
     return c.json({ version: r.version, notes: r.notes, platform: r.platform || null, size: r.bytes, checksum: r.sha256 ? { algorithm: 'SHA-256', value: r.sha256 } : null,
-      download_url: `${cfg.publicApiUrl.replace(/\/$/, '')}/v1/app/download`, released_at: r.published_at });
+      download_url: `${cfg.publicApiUrl.replace(/\/$/, '')}/v1/app/download`, app_url: !r.stored && r.file_url ? r.file_url : null, released_at: r.published_at });
   });
   app.get('/download', async (c) => {
     const r = await downloadCurrent(db);

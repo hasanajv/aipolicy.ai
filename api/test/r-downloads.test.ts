@@ -168,9 +168,9 @@ async function reader(ctx: Ctx) {
 
 describe('Download for R on every public dataset', () => {
   it('has an R package for every dataset, each behind the reader gate, recorded as format "r"', async () => {
-    expect(R_PATHS).toEqual(['/v1/accountability/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
+    expect(R_PATHS).toEqual(['/v1/accountability/export.r.zip', '/v1/ai-models/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
       '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip', '/v1/impact-assessments/export.r.zip', '/v1/incidents/export.r.zip',
-      '/v1/intel/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/standards-implementation/export.r.zip']);
+      '/v1/intel/export.r.zip', '/v1/registry/aggregates.r.zip', '/v1/research-publications/export.r.zip', '/v1/standards-implementation/export.r.zip']);   // + the observatories' record datasets (aipolicy 2.0)
     // CSV, JSON and Excel exist for every dataset too.
     const formats: Record<string, Set<string>> = {};
     for (const s of Object.values(DOWNLOADS)) {
@@ -178,7 +178,7 @@ describe('Download for R on every public dataset', () => {
       for (const f of fs_) (formats[s.database] ??= new Set()).add(f);
     }
     for (const [db, f] of Object.entries(formats)) expect([...f].sort(), db).toEqual(['csv', 'json', 'r', 'xlsx']);
-    expect(Object.keys(formats).sort()).toEqual(['accountability', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'standards-implementation']);
+    expect(Object.keys(formats).sort()).toEqual(['accountability', 'ai-models', 'algorithms', 'bias-registry', 'enforcement', 'evaluations', 'governance-implementation', 'impact-assessments', 'incidents', 'intel', 'research-publications', 'standards-implementation']);
 
     const ctx = await setup();
     for (const p of R_PATHS) {

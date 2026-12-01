@@ -169,6 +169,16 @@ CREATE OR REPLACE FUNCTION aip_search_cols() RETURNS text LANGUAGE sql IMMUTABLE
   SELECT 'doc_type, doc_id, dataset, title, title_original, title_en, aliases, related, ids, body, summary, country, countries, date, url_path, attrs, names_list, names_fold, name_tsv, tsv, arm, record_key, evidence_class, regions, date_start, date_end, content_hash'
 $f$;
 
+-- The evidence class of one record of the common layer (ke_records, migration 286): the class, 'not_classified', or NULL
+-- when the record is not in the layer (or the layer does not exist yet). Static SQL, so its plan is cached per session.
+CREATE OR REPLACE FUNCTION aip_search_evidence(p_subject text, p_id text) RETURNS text LANGUAGE plpgsql STABLE AS $f$
+DECLARE c text; found_it boolean;
+BEGIN
+  IF to_regclass('ke_records') IS NULL THEN RETURN NULL; END IF;
+  SELECT true, coalesce(k.evidence_class, 'not_classified') INTO found_it, c FROM ke_records k WHERE k.subject_type = p_subject AND k.record_id = p_id LIMIT 1;
+  RETURN CASE WHEN found_it THEN c END;
+END $f$;
+
 -- The finished index rows of one registered type (p_id NULL) or of one document. Literal values, so that the planner
 -- keeps only the adapter's own branch (and, for one document, uses the source table's key). The evidence class is read
 -- from ke_records (migration 286) when that view exists.
@@ -178,9 +188,12 @@ BEGIN
   SELECT * INTO s FROM search_sources WHERE doc_type = p_type AND enabled;
   IF NOT FOUND THEN RETURN NULL; END IF;
   IF p_id IS NOT NULL THEN one := format(' AND r.doc_id = %L', p_id); END IF;
-  IF s.subject_type IS NOT NULL AND s.subject_type <> 'ent_entities' AND to_regclass('ke_records') IS NOT NULL THEN
-    ev := format('LEFT JOIN (SELECT k.record_id, coalesce(k.evidence_class, %L) AS evidence_class FROM ke_records k WHERE k.subject_type = %L%s) ev ON ev.record_id = r.doc_id',
-      'not_classified', s.subject_type, CASE WHEN p_id IS NULL THEN '' ELSE format(' AND k.record_id = %L', p_id) END);
+  IF s.subject_type IS NOT NULL AND s.subject_type <> 'ent_entities' AND to_regclass('ke_records') IS NOT NULL AND p_id IS NOT NULL THEN
+    -- one document (row triggers): a cached plan (planning the large view each time would cost more than reading it)
+    ev := format('CROSS JOIN LATERAL (SELECT aip_search_evidence(%L, r.doc_id) AS evidence_class) ev', s.subject_type);
+  ELSIF s.subject_type IS NOT NULL AND s.subject_type <> 'ent_entities' AND to_regclass('ke_records') IS NOT NULL THEN
+    ev := format('LEFT JOIN (SELECT k.record_id, coalesce(k.evidence_class, %L) AS evidence_class FROM ke_records k WHERE k.subject_type = %L) ev ON ev.record_id = r.doc_id',
+      'not_classified', s.subject_type);
   ELSE
     ev := 'LEFT JOIN (SELECT NULL::text AS record_id, NULL::text AS evidence_class) ev ON false';
   END IF;
@@ -194,14 +207,25 @@ BEGIN
     s.arm, CASE WHEN s.subject_type IS NULL THEN 'NULL::text' ELSE format('(%L || r.doc_id)', s.subject_type || ':') END, ev, s.adapter, s.doc_type, one);
 END $f$;
 
--- One document: removed, then inserted again if its source still publishes it.
+-- One document: removed, then inserted again if its source still publishes it. Static SQL (plans cached per session; a
+-- row trigger runs it once per changed row), with the same values and content hash as aip_search_select_sql.
 CREATE OR REPLACE FUNCTION aip_search_refresh(p_type text, p_id text) RETURNS void LANGUAGE plpgsql AS $f$
-DECLARE sel text;
+DECLARE s search_sources%ROWTYPE;
 BEGIN
   IF p_id IS NULL THEN RETURN; END IF;
   DELETE FROM search_documents WHERE doc_type = p_type AND doc_id = p_id;
-  sel := aip_search_select_sql(p_type, p_id);
-  IF sel IS NOT NULL THEN EXECUTE 'INSERT INTO search_documents (' || aip_search_cols() || ') ' || sel; END IF;
+  SELECT * INTO s FROM search_sources WHERE doc_type = p_type AND enabled;
+  IF NOT FOUND THEN RETURN; END IF;
+  INSERT INTO search_documents (doc_type, doc_id, dataset, title, title_original, title_en, aliases, related, ids, body, summary, country, countries, date, url_path, attrs,
+      names_list, names_fold, name_tsv, tsv, arm, record_key, evidence_class, regions, date_start, date_end, content_hash)
+    SELECT r.doc_type, r.doc_id, r.dataset, r.title, r.title_original, r.title_en, r.aliases, r.related, r.ids, r.body, r.summary, r.country, r.countries, r.date, r.url_path, r.attrs,
+      r.names_list, r.names_fold, r.name_tsv, r.tsv, s.arm, x.record_key, x.evidence_class, x.regions, aip_search_day(r.date, false), aip_search_day(r.date, true),
+      md5(concat_ws('|', r.content_hash, s.arm, x.record_key, x.evidence_class, array_to_string(x.regions, ',')))
+    FROM search_rows_all r
+    CROSS JOIN LATERAL (SELECT s.subject_type || ':' || r.doc_id AS record_key,
+        CASE WHEN s.subject_type IS NOT NULL AND s.subject_type <> 'ent_entities' THEN aip_search_evidence(s.subject_type, r.doc_id) END AS evidence_class,
+        aip_search_regions(r.countries) AS regions) x
+    WHERE r.adapter = s.adapter AND r.doc_type = p_type AND r.doc_id = p_id;
 END $f$;
 
 -- The observatory scaffold (066) and Governance Implementation (146) refresh through the registry too.

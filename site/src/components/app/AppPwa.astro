@@ -1,0 +1,53 @@
+---
+/** App build only (rendered by AppTabBar): registers the service worker (/sw.js, scripts/app-sw.js), offers an update
+ *  when a new version has been installed in the background, and keeps the browser's install prompt (Android Chrome,
+ *  desktop Chrome/Edge) for the install screen (/get-app/ in the app, components/app/AppInstall.astro).
+ *  Wording: content/app.json `update` (DRAFT, docs/WORDING-PACK-APP.md). */
+import app from '../../content/app.json';
+const U = app.update;
+---
+<div class="app-update" role="status" data-app-update hidden>
+  <span class="app-update__text">{U.text}</span>
+  <button type="button" class="app-update__go" data-app-update-go>{U.button}</button>
+  <button type="button" class="app-update__later" data-app-update-later>{U.later}</button>
+</div>
+
+<script>
+  // Install prompt: kept so that the install screen can show its own "Install the app" button.
+  const w = window as any;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); w.__aipInstall = e; dispatchEvent(new Event('aip-installable')); });
+  addEventListener('appinstalled', () => { w.__aipInstall = null; dispatchEvent(new Event('aip-installed')); });
+
+  const bar = document.querySelector<HTMLElement>('[data-app-update]');
+  const show = (worker: ServiceWorker) => {
+    if (!bar) return;
+    bar.hidden = false;
+    bar.querySelector('[data-app-update-go]')?.addEventListener('click', () => worker.postMessage({ type: 'skip-waiting' }), { once: true });
+    bar.querySelector('[data-app-update-later]')?.addEventListener('click', () => { bar.hidden = true; }, { once: true });
+  };
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    let reloading = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).then((reg) => {
+      if (reg.waiting && navigator.serviceWorker.controller) show(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        nw?.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) show(nw); });
+      });
+      // An app left open for a long time looks for a new version once an hour.
+      setInterval(() => reg.update().catch(() => {}), 3600_000);
+    }).catch(() => {});
+  }
+</script>
+
+<style>
+  .app-update { position:fixed; left:12px; right:12px; bottom:calc(76px + env(safe-area-inset-bottom, 0px)); z-index:62; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+    background:#161A22; color:#F6F3EC; font-size:14px; line-height:1.4; padding:12px 14px; border-radius:12px; box-shadow:0 10px 24px -8px rgba(22,26,34,.5); }
+  .app-update[hidden] { display:none; }
+  .app-update__text { flex:1 1 180px; min-width:0; }
+  .app-update button { min-height:40px; padding:0 14px; border-radius:10px; font:700 14px/1 'Sora', sans-serif; cursor:pointer; }
+  .app-update__go { background:#B23B2E; color:#F6F3EC; border:0; }
+  .app-update__later { background:transparent; color:#F6F3EC; border:1px solid rgba(246,243,236,.35); }
+  .app-update button:focus-visible { outline:3px solid #E8785A; outline-offset:2px; }
+</style>

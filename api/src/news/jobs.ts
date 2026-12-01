@@ -3,7 +3,8 @@
 // moves stories forward, a write job checks the story's status before calling the AI.
 //
 //   news_crawl     one source (feed, listing page, search API)                        scheduled per source frequency
-//   news_cycle     normalise → cluster → duplicates → pre-score → assess → select     after crawls, at most every 20 min
+//   news_cycle     normalise → cluster → duplicates → pre-score (no AI)               after crawls, at most every 20 min
+//                  (assess → select only when a person starts it; the daily AI work is window.ts, Mode A)
 //   news_write     generate, check and route one selected story                       queued by the cycle or an editor
 //   news_research  look for more coverage of one story (press search), then reassess   on an editor's request
 //   news_discover  suggest new sources: domains that keep reporting selected stories   daily
@@ -20,6 +21,7 @@ import { politeGet } from './web.js';
 import { parseApi, canonicalUrl, itemId } from './ingest.js';
 import { domainOf } from '../intel/fetch.js';
 import { refreshDatasetUpdates } from './dataset-updates.js';
+import { windowSelection, DAILY_MAX } from './window.js';
 
 export const NEWS_JOBS = ['news_crawl', 'news_cycle', 'news_write', 'news_research', 'news_discover'] as const;
 const SRC_COLS = `id, kind, feed_url, query, jurisdiction, ai_only, etag, last_modified, homepage, newsroom_url, discover, purpose`;
@@ -41,9 +43,16 @@ export async function newsCrawl(db: Db, job: Job, fetcher: Fetcher) {
   return { added: r.added, total: items, before };
 }
 
-export async function newsCycle(db: Db, ai: Ai | null, job: Job, fetcher: Fetcher = fetch) {
+export async function newsCycle(db: Db, ai0: Ai | null, job: Job, fetcher: Fetcher = fetch) {
   const s = await newsSettings(db);
   const out: Record<string, unknown> = {};
+  // Mode A (aipolicy 2.0 WP4.3, window.ts): the frequent cycle started by the scheduler makes NO AI call — no headline
+  // embeddings, no assessment, no selection, no writing. All of that happens once a day in the daily window
+  // (runDailyNewsWindow). A cycle a person starts by hand ("Run a cycle now" in the control centre) is a manual action
+  // and may assess and select as before; it is charged to the same daily-news share and never selects more than five a day.
+  const manual = !!job.requested_by && job.requested_by !== 'scheduler';
+  const ai = manual ? ai0 : null;
+  if (!manual) out.mode = 'A: no AI outside the daily window';
   // Stories chosen for writing whose job vanished (a research job held the slot, or the write job failed for good) are
   // queued again; the writer's own attempt limit hands them to an editor after too many tries.
   const stranded = (await db.query<{ id: string }>(`SELECT s.id FROM news_stories s WHERE s.status IN ('selected','awaiting_generation') AND s.updated_at < now() - interval '1 hour'
@@ -52,7 +61,7 @@ export async function newsCycle(db: Db, ai: Ai | null, job: Job, fetcher: Fetche
   // After three failed write jobs a story goes to an editor instead of being retried every hour.
   await db.query(`UPDATE news_stories s SET status = 'awaiting_verification', review_reasons = array_append(review_reasons, 'write_failed'), updated_at = now()
     WHERE s.id = ANY($1::uuid[]) AND (SELECT count(*) FROM intel_jobs j WHERE j.story_id = s.id AND j.type = 'news_write' AND j.status = 'failed') >= 3`, [stranded.map((r) => r.id)]);
-  for (const { id } of stranded) if ((await db.query(`SELECT 1 FROM news_stories WHERE id = $1 AND status IN ('selected','awaiting_generation')`, [id])).rows.length && await enqueue(db, { type: 'news_write' as any, story_id: id, priority: 3, requested_by: 'editorial engine' } as any)) requeued++;
+  if (manual) for (const { id } of stranded) if ((await db.query(`SELECT 1 FROM news_stories WHERE id = $1 AND status IN ('selected','awaiting_generation')`, [id])).rows.length && await enqueue(db, { type: 'news_write' as any, story_id: id, priority: 3, requested_by: 'editorial engine' } as any)) requeued++;
   if (requeued) out.requeued = requeued;
   out.dates = await dateUndated(db, fetcher);
   out.normalise = await normaliseItems(db, s.thresholds.maxAgeHours, ai);
@@ -61,14 +70,14 @@ export async function newsCycle(db: Db, ai: Ai | null, job: Job, fetcher: Fetche
   out.cluster = await clusterItems(db);
   out.duplicates = await markRepeats(db);
   out.prescore = await preScoreStories(db, s.thresholds.preScore);
-  if (!ai) { await log(db, job.id, 'warn', 'No AI provider configured: stories wait after the pre-score'); return { ...out, assessed: 0 }; }
+  if (!ai) { if (manual) await log(db, job.id, 'warn', 'No AI provider configured: stories wait after the pre-score'); return { ...out, assessed: 0 }; }
   try {
     out.assess = await assessStories(db, ai, s);
   } catch (e) {
     if (e instanceof BudgetExceeded) { await log(db, job.id, 'warn', e.message); out.budget = e.reason; }
     else throw e;
   }
-  const sel = await selectStories(db, s);
+  const sel = await selectStories(db, windowSelection(s, DAILY_MAX));
   out.select = sel;
   for (const id of sel.selected) {
     if (await enqueue(db, { type: 'news_write' as any, story_id: id, priority: 3, requested_by: 'editorial engine' } as any))
@@ -90,7 +99,7 @@ export async function newsWrite(db: Db, ai: Ai | null, job: Job & { story_id?: s
 
 /** Bring the Intelligence Hub's verified, significant developments in as candidates. Not every database update is
  *  news: only developments of the highest significance (3 of 3) with an official source, once each. */
-async function hubCandidates(db: Db) {
+export async function hubCandidates(db: Db) {
   await db.query(`INSERT INTO news_sources (id, name, homepage, kind, category, tier, purpose, active, language, grade, editorial_relevance)
     VALUES ('aipolicy-intelligence-hub', 'aipolicy Intelligence Hub', 'https://aipolicy.ai/intelligence-hub/', 'page', 'hub', 1, 'news', false, 'en', 'A', 5) ON CONFLICT (id) DO NOTHING`);
   const devs = (await db.query<any>(`SELECT d.id, d.headline, d.summary, d.source_url, d.published_at, d.country FROM intel_public_developments d

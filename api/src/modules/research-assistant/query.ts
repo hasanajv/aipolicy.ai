@@ -27,7 +27,9 @@ export const SEARCH_DOC_TYPE: Record<string, string> = Object.fromEntries(ADAPTE
   a.id === 'incident-map' ? 'incident' : a.id === 'law-and-standards' ? 'record' : a.id === 'algorithm-register' ? 'algorithm' : a.id]));
 
 /** Reasons a database cannot answer part of a question (codes; the page words them from its content file). */
-export type Limit = 'aggregate_only' | 'not_record_based' | 'no_sector_field' | 'no_code_for_sector' | 'no_records_published';
+/** 'no_records_published': the database holds no published record at all; 'no_match': it does, but none matches the
+ *  query (Phase 5 fix 4: the two used to be reported alike). */
+export type Limit = 'aggregate_only' | 'not_record_based' | 'no_sector_field' | 'no_code_for_sector' | 'no_records_published' | 'no_match';
 
 export const MAX_JURISDICTIONS = 12;
 export const MAX_SECTORS = 6;
@@ -96,8 +98,9 @@ function build(a: Adapter, q: Query, ts: string | null, o: { words?: boolean; ju
   let applicable = true;
   const js = o.jurisdiction ? [o.jurisdiction] : q.jurisdictions;
   if (js.length) { p.push(js); w.push(`${a.countryExpr} = ANY($${p.length}::text[])`); }
-  if (q.from != null) { p.push(q.from); w.push(`(${a.yearExpr}) >= $${p.length}::int`); }
-  if (q.to != null) { p.push(q.to); w.push(`(${a.yearExpr}) <= $${p.length}::int`); }
+  // Phase 5 fix 1: a year filter never drops a record WITHOUT a year; it is kept and counted apart (`without_year`).
+  if (q.from != null) { p.push(q.from); w.push(`((${a.yearExpr}) IS NULL OR (${a.yearExpr}) >= $${p.length}::int)`); }
+  if (q.to != null) { p.push(q.to); w.push(`((${a.yearExpr}) IS NULL OR (${a.yearExpr}) <= $${p.length}::int)`); }
   if (q.sectors.length) {
     if (!a.sectorExpr) { applicable = false; limits.push('no_sector_field'); }
     else {
@@ -177,7 +180,10 @@ export async function results(db: Db, q: Query, o: ResultOptions) {
       // Comparison by jurisdiction: every jurisdiction asked, by name, including those with none (shown as "no records published yet").
       if (jurisdictions.length >= 2) {
         by_jurisdiction = [];
-        for (const j of jurisdictions) by_jurisdiction.push({ code: j.code, name: j.name, published: await count(db, a, build(a, q, ts, { jurisdiction: j.code })) });
+        // published_any: the jurisdiction's published records without the other filters, so the page can tell "none
+        // match" from "none published" (fix 4).
+        for (const j of jurisdictions) by_jurisdiction.push({ code: j.code, name: j.name, published: await count(db, a, build(a, q, ts, { jurisdiction: j.code })),
+          published_any: await count(db, a, build(a, { ...q, sectors: [], from: null, to: null, words: [] }, null, { jurisdiction: j.code })) });
       }
       const ys = (await db.query<any>(`SELECT (${a.yearExpr}) AS y, count(*)::int AS n FROM ${a.from} WHERE ${b.where} GROUP BY 1 ORDER BY 1 NULLS LAST`, b.params)).rows;
       by_year = ys.filter((r) => r.y != null).map((r) => ({ year: Number(r.y), published: Number(r.n) }));
@@ -209,7 +215,8 @@ export async function results(db: Db, q: Query, o: ResultOptions) {
       fields = tables.flatMap((t) => t.fields).filter((f) => used.some((re) => re.test(f.label) || re.test(f.name))).slice(0, 8)
         .map((f) => ({ name: f.name, label: f.label, type: f.type, ...(f.format ? { format: f.format } : {}), description: f.description, ...(f.values && f.values.length <= 40 ? { values: f.values } : {}) }));
     }
-    blocks.push({ ...base, applicable: b.applicable, limits: [...b.limits, ...(n === 0 ? ['no_records_published' as Limit] : [])], published: n, published_without_words: without_words,
+    const total = n === 0 ? await count(db, a, build(a, { ...q, jurisdictions: [], sectors: [], from: null, to: null, words: [] }, null)) : null;
+    blocks.push({ ...base, applicable: b.applicable, limits: [...b.limits, ...(n === 0 ? [(total === 0 ? 'no_records_published' : 'no_match') as Limit] : [])], published: n, published_without_words: without_words,
       published_without_sector_filter: withoutSectorFilter, by_jurisdiction, by_year, without_year: no_year, records, page, page_size: size, fields, provenance: provenanceOf(a, at) });
   }
   // A database asked for that is not listed (or does not exist) is named, never silently dropped.

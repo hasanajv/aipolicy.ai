@@ -123,6 +123,7 @@ describe('AI master control', () => {
       expect(p.calls()).toBe(0);
       // On: each call is logged with a cost.
       await on(db);
+      await db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);   // a monthly cycle's AI window (mode-B tasks run only inside one, Phase 4)
       await ai.json({ ...ask, task: 'intel.extract' });
       await ai.json({ ...ask, task: 'intel.verify' });
       await ai.json({ ...ask, task: 'news.write' });

@@ -56,8 +56,10 @@ describe('coverage matrix and population report', () => {
     const r = await computeCoverage(ctx.db, 'test');
     expect(JSON.stringify((await ctx.db.query(`SELECT * FROM im_cases ORDER BY id`)).rows) + JSON.stringify((await ctx.db.query(`SELECT id, enabled, trusted FROM src_sources ORDER BY id`)).rows)).toBe(before);
     const countries = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM countries`)).rows[0]!.n;
-    const datasets = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ds_datasets WHERE id NOT IN ('news','weekly')`)).rows[0]!.n;
-    expect(datasets).toBe(11);   // the existing three, the Bias Registry aggregate and every observatory (planned ones too)
+    const datasets = (await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ds_datasets WHERE id NOT IN ('news','weekly') AND kind <> 'intelligence_observatory'`)).rows[0]!.n;
+    // the existing three, the Bias Registry aggregate, every database on the scaffold (planned ones too) and the two record
+    // datasets of the observatories (migration 290); the six intelligence observatories are views, not in the matrix
+    expect(datasets).toBe(13);
     expect((await ctx.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM cov_cells c JOIN cov_jurisdictions j ON j.code = c.jurisdiction WHERE j.kind <> 'subnational' AND j.kind <> 'unrecorded'`)).rows[0]!.n).toBe(countries * datasets);
     expect(r.ms).toBeGreaterThanOrEqual(0);
 

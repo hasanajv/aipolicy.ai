@@ -6,7 +6,9 @@ export class AiUnavailable extends Error { constructor(msg = 'No AI provider is 
 
 /** The cost ledger refused the reservation. `code` tells the caller why (shown to administrators; Ask maps it to a 402/429). */
 export type BudgetCode = 'operational_cap' | 'operational_share' | 'hard_stop' | 'nonessential_stopped' | 'essential_only' | 'ask_user_allowance' | 'ask_revenue_allocation'
-  | 'ask_not_entitled' | 'ask_account_required' | 'concurrency' | 'user_concurrency' | 'user_requests' | 'switched_off' | 'manual_approval';
+  | 'ask_not_entitled' | 'ask_account_required' | 'concurrency' | 'user_concurrency' | 'user_requests' | 'switched_off' | 'manual_approval'
+  /** aipolicy 2.0 Phase 4: the monthly cycle's ONE reservation (modules/automation/window.ts) cannot cover the request. */
+  | 'cycle_hold';
 export class BudgetRefused extends AiUnavailable {
   constructor(public code: BudgetCode, msg: string) { super(msg); this.name = 'BudgetRefused'; }
 }

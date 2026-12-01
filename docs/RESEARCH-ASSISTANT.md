@@ -139,3 +139,61 @@ texts. Changelog entry: see `site/src/content/changelog.json` (24 Nov 2026).
 - Value-level filters from the dictionaries (e.g. an enforcement action type): matched fields are shown, filters stay
   jurisdiction, year, sector and words across databases.
 - Bias Registry aggregate figures inside the results (its own page shows them under its thresholds).
+
+## 9. Phase 5: the Ask aipolicy chat (paying subscribers only; 30 Nov 2026)
+
+**One assistant.** `POST /v1/research-assistant/answer` is THE chat. The former Intelligence Hub "Ask"
+(`POST /v1/intel/ask`) is an alias of the same handler (`askHandler`, routes/research-assistant.ts): same entitlement
+check, limits, retrieval, AI task (`ask_aipolicy`) and ledger; its answers carry `alias_of`. The task `intel.ask` is not
+called any more (migration 300 keeps it switched off and relabels it). The Hub's Ask page shows the same box.
+
+**Access, on the server, for every request.** Signed out → 401 `unauthorized`; no paid, current subscription with the
+feature → 403 `subscription_required` (`hasEntitlement`, account/entitlements.ts; nobody is entitled until Phase 6
+writes subscriptions and payments). One account per subscription seat: a subscription row belongs to one reader account,
+and the ledger, the limits and the allowance are keyed by that account, so a second session or address shares them.
+`GET /access` tells the page what to show (cosmetic only).
+
+**Abuse protection** (all refusals logged in `ask_refusals`, migration 299, by reason and channel, never with text):
+question 8–500 characters; at most 10 earlier questions per conversation (`history`); text that instructs the system
+("ignore previous instructions", "system prompt", "call the tool", markup or SQL aimed at the system) refused as
+`instruction_like`; per account 5 a minute, `ai.limits` per hour and per day; per address per hour; the admin's daily
+ceiling for everyone ("Ask questions per day"). The model has no tools: retrieval runs before it, from the reader's words
+only, and the records reach it as data.
+
+**Grounding: deterministic retrieval first** (`evidence.ts`, no AI): the public search index (published rows only, record
+keys and evidence classes of the Knowledge Engine), never the Bias Registry (excluded by dataset as well) and never the
+retired Procurement database. Fixes from testing:
+1. a year filter keeps records **without a date** (marked "undated", counted), in the chat and in the guided results;
+2. "binding" / "non-binding" / "soft law" read the **legal-status field** (`intel_records.binding`) of Law & Standards
+   records, never the words in their text; records whose status is not recorded are counted, not guessed;
+3. **regions and groups** ("Africa", "EU member states", "Latin America", "G7", "Western Balkans" …) resolve to their
+   jurisdictions (countries table regions/subregions plus written member lists, dated); "South Africa" stays a country;
+4. an empty answer says **which** empty: `no_match` (records exist, none match) or `no_records_published`; the guided
+   results' limits and the by-jurisdiction table make the same distinction (`published_any`).
+
+**Two modes.** *Evidence-only* (what runs while AI is off, i.e. now): the retrieved records with key, link, date or
+"undated", evidence class, plus how the question was read; nothing is composed. *AI* (built, off): the gateway composes
+statements from those records only (task `ask_aipolicy`, routine model claude-haiku-5-5 unless an administrator assigns
+another; no escalation; a model with an unconfirmed price is refused and logged `model_price_unconfirmed`); uncited
+statements are removed; the estimate is reserved in the Ask ledger before the provider is contacted and settled or
+released after (also on failure). An exhausted US$3 allowance answers 429 `allowance_exhausted` with a plain message and
+the evidence-only records; an exhausted revenue-backed allocation (or no revenue: allocation 0) gives the evidence-only
+answer. The allocation is the lower of the revenue-backed amount and paying accounts × US$3 (ai/budget.ts).
+
+**Usage reporting.** Cost Control Centre → "Ask aipolicy usage" (`#/ask-usage`; `GET /admin/api/cost-control/ask-usage`,
+finance area: Super, Platform and Finance Administrators; read-only): ledger, paying accounts, revenue, allocation,
+cost vs revenue (contribution after Ask AI cost, cost per paying account, unused allowances), usage per account under a
+pseudonym (keyed hash; never e-mail or id), accounts at their limit, requests by mode, refusals by reason. No question
+text exists to show (`ask_requests` stores counts only), so staff never read anyone's questions.
+
+**Site placement** (wording DRAFT: docs/WORDING-PACK-ASK.md). `AskBox.jsx` with `arm="research"` on `/research/` is the
+chat; on `/databases/`, `/observatories/`, `/analysis/` and the Hub's Ask page the same box sends the question to
+`/research/?ask=…#ask`. Non-subscribers see the box, examples, "Subscribe to ask" (→ `/pricing/`, not built until
+Phase 6: the link 404s until then — owner decision needed) and a link to the free guided page. "In build" stays.
+
+**What the app must render (hand-off to the app engineer).** The app is the same site built with `PUBLIC_APP=1`; its
+Research tab opens `/research/`, which already contains `<AskBox client:load arm="research" />` directly under the hero
+(anchor `#ask`). The app shell must: keep `/research/` (and `/research/?ask=…`) as the Research tab's page, not replace
+it with an app-only page; keep `/research-assistant/` reachable (the guided page linked from the box); not strip
+`site/src/styles/arms.css`; leave the reader session in localStorage `aipolicy_reader_session` (the box sends it as
+`Authorization: Bearer`). Nothing else is app-specific: access is checked by the API.

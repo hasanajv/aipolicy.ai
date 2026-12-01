@@ -10,7 +10,12 @@ import { totpAt } from '../src/admin/totp.js';
 import { writeAiControl } from '../src/ai/control.js';
 
 /** These tests cover the AI drafting path, which a monthly edition takes when the owner's AI switch is on. */
-const aiOn = (ctx: any) => writeAiControl(ctx.db, { paused: false, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
+// AI on, and (aipolicy 2.0 Phase 4) a monthly cycle with its AI window open: the newsletter's AI tasks are mode B and run
+// only inside a cycle; outside one the monthly edition is drafted from the template.
+const aiOn = async (ctx: any) => {
+  await writeAiControl(ctx.db, { paused: false, dailyUsd: null, monthlyUsd: null }, 'Test Admin');
+  await ctx.db.query(`INSERT INTO mb_cycles (period, trigger, requested_by, ai_state, ai_opened_at) VALUES (to_char(now(), 'YYYY-MM'), 'manual', 'test', 'open', now())`);
+};
 
 const W = { 'x-admin-request': '1' };
 const today = new Date();

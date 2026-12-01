@@ -2,6 +2,7 @@
 // is public only when filled for at least the threshold share (default 50%) of the published records; identity fields
 // always; subset fields within their subset; nothing judged while a dataset has no published record (its dictionary
 // keeps the structure, downloads show no column no published record has). Hidden fields stay in the admin.
+import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 import { describe, it, expect } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { computeVisibility, type FieldSpec } from '../src/modules/publishing/field-visibility.js';
@@ -75,7 +76,7 @@ describe('the completeness rule (sparse fields)', () => {
 
   it('a dataset with no published record keeps every field in its dictionary and shows no empty column in downloads', async () => {
     const ctx = await setup();
-    for (const d of OBSERVATORY_DEFS) {
+    for (const d of OBSERVATORY_DEFS.filter((x) => !UNLISTED_BY_DESIGN.includes(x.dataset))) {   // the two unlisted record datasets have no dictionary yet
       const v = await computeVisibility(ctx.db, observatoryFieldSpec(d));
       expect(v.noData, d.dataset).toBe(true);
       expect(v.hiddenStructure.size, d.dataset).toBe(0);

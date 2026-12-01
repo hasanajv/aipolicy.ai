@@ -57,7 +57,8 @@ export const ROLE_CAPABILITIES = {
     "config:restricted",
     "config:secrets",
     "observatories:approve_indicators",
-    "ai:switch_on"
+    "ai:switch_on",
+    "automation:confirm_cost_increase"
   ],
   "admin": [
     "dashboard:view",
@@ -658,6 +659,11 @@ export const MATRIX = {
       "id": "ai:switch_on",
       "area": "ai",
       "label": "Switch AI on (unpause), typing \"switch AI on\" as confirmation; every Administrator can pause (owner, 30 Nov 2026)"
+    },
+    {
+      "id": "automation:confirm_cost_increase",
+      "area": "automation",
+      "label": "Confirm a schedule change that runs something more often or costs more, and turn the monthly cycle schedule on (aipolicy 2.0 Phase 4; Administrators propose)"
     }
   ],
   "grants": {
@@ -716,7 +722,8 @@ export const MATRIX = {
       "config:restricted",
       "config:secrets",
       "observatories:approve_indicators",
-      "ai:switch_on"
+      "ai:switch_on",
+      "automation:confirm_cost_increase"
     ],
     "admin": [
       "dashboard:view",
