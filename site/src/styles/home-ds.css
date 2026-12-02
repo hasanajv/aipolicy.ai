@@ -155,3 +155,5 @@
 @media (prefers-reduced-motion: reduce) { .hm-tile { transition: none; } .hm-tile:hover { transform: none; } .hm-arms > li { transition: none; } .hm-arms > li:hover, .hm-arms > li:focus-within { transform: none; } }
 .hm .ds-btn .brand-ai { color: inherit; }   /* "Ask aipolicy" on the red button: the brand red would vanish (owner, 2 Dec 2026, hero buttons) */
 @media (max-width: 760px) { .hm-hero__btns { display: grid; } .hm-hero__btns .ds-btn { justify-content: center; } }
+/* the hero line is a slogan in two short lines, not running text: justifying it would only stretch the gaps between words */
+.hm .hm-hero__l { text-align: left; }

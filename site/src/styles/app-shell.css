@@ -368,7 +368,9 @@ html.is-app .arm-section__head { flex-direction: column; align-items: center !im
 html.is-app .arm-hero { text-align: center; }
 html.is-app .arm-hero::before, html.is-app .arm-hero::after { left: 50% !important; }
 /* …but never inside what is read or scanned */
-html.is-app main :is(li, article, td, th, form, figure, details, dialog, .arm-card, .ds-sheet, .np-fold, .rec, [class*="record"], [class*="card"], [class*="tile"]) :is(h1, h2, h3, p, div, span) { text-align: left !important; text-align-last: auto; }
+html.is-app main :is(li, article, td, th, form, figure, details, dialog, .arm-card, .ds-sheet, .np-fold, .rec, [class*="record"], [class*="card"], [class*="tile"]) :is(h1, h2, h3, div, span) { text-align: left !important; text-align-last: auto; }
+/* running text inside them is justified (owner, 2 Dec 2026) */
+html.is-app main :is(li, article, figure, details, dialog, .arm-card, .ds-sheet, .np-fold, .rec, [class*="record"], [class*="card"], [class*="tile"]) p { text-align: justify !important; text-align-last: auto; hyphens: auto; -webkit-hyphens: auto; }
 html.is-app main :is(article) :is(h1, h2) { text-align: left !important; }
 /* buttons that sit right under a centred title are centred with it */
 html.is-app main :is(h1, h2) ~ a:is([class*="btn"], [class*="cta"]) { display: flex !important; width: fit-content; margin-left: auto !important; margin-right: auto !important; }
@@ -382,3 +384,9 @@ html.is-app .arm-hero__actions { display: flex; flex-wrap: wrap; }
 html.is-app body:has(.ac) { padding-bottom: 0 !important; }
 html.is-app .ac-composer textarea { background: transparent !important; }
 html.is-app .ac-composer__box { border-color: rgba(22,26,34,.12); background: var(--app-card); }
+/* Ask aipolicy's welcome line in three lines on a phone (owner, 2 Dec 2026) */
+html.is-app .ac-empty__sub { font-size: 14.5px !important; line-height: 1.5 !important; max-width: 25em; margin-left: auto; margin-right: auto; }
+/* Ask aipolicy and Report AI bias in one design (owner, 2 Dec 2026): two filled pills, red and black, as the two buttons
+   of the website's hero */
+.hx-do__report { background: var(--app-ink) !important; color: #F6F3EC !important; border: 0 !important; }
+.hx-do__report .hx-do__ic { color: inherit !important; }

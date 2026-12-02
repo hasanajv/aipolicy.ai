@@ -338,7 +338,7 @@ export default function AskChat() {
 
         <div class="ac-log" ref={logRef} role="log" aria-live="polite" aria-relevant="additions" aria-label={T.title} tabindex={0}>
           {!msgs.length && <div class="ac-empty">
-            <Avatar />
+            {/* no logo mark above the welcome (owner, 2 Dec 2026) */}
             <p class="ac-empty__title">{brandify(T.title)}</p>
             <p class="ac-empty__sub">{T.intro}</p>
             {offBanner && <p class="ac-banner" role="status"><strong>{T.aiOff.title}.</strong> {T.aiOff.text}</p>}
@@ -346,7 +346,8 @@ export default function AskChat() {
             {entitled && access.allowance && <p class="ac-free">{fill(A.allowance, { used: usd(access.allowance.used_usd), total: usd(access.allowance.per_user_usd) })}</p>}
             <p class="ac-empty__h" id="ac-try">{T.tryAsking}</p>
             <ul class="ac-starters" aria-labelledby="ac-try">
-              {(A.examples.research ?? []).map((x) => <li><button type="button" class="ac-starter" onClick={() => send(x)}>{x}</button></li>)}
+              {/* three suggestions (owner, 2 Dec 2026) */}
+              {(A.examples.research ?? []).slice(0, 3).map((x) => <li><button type="button" class="ac-starter" onClick={() => send(x)}>{x}</button></li>)}
             </ul>
           </div>}
           {msgs.map((m) => m.role === 'user'

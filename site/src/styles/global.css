@@ -250,3 +250,9 @@ a .brand.brand { color:inherit; }
   html .dbo__details summary, html .an-rules summary, html .an-table summary { padding-block: 12px; }
   .is-app .site-header__logo a { display: flex; align-items: center; min-height: 44px; }
 }
+
+/* Justified running text, website and app (owner, 2 Dec 2026: "whenever you can, keep the text in justify design").
+   Paragraphs without an alignment of their own are justified, with hyphenation so that narrow phone columns do not open
+   wide gaps between words; the last line stays ragged. Anything that sets its own alignment (centred titles and intro
+   lines, buttons, labels, tables) keeps it, since a class rule outranks this element rule. */
+main p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty; }
