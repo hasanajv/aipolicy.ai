@@ -257,8 +257,9 @@ html.is-app main details > summary { min-height: 44px; box-sizing: border-box; d
 .hx-film:empty { display: none; }
 .hx-film .hf { --hf-side: 0px; }
 .hx-film .hf__stage { padding: 0; }
-.hx-film .hf__reg, .hx-film .hf__stand, .hx-film .hf__phone, .hx-film .hf__chin, .hx-film .hf__acts { display: none !important; }
-.hx-film .hf__monitor { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.hx-film .hf__stand, .hx-film .hf__phone, .hx-film .hf__chin, .hx-film .hf__acts { display: none !important; }
+.hx-film .hf__monitor { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; overflow: visible; }
+.hx-film .hf__monitor::before, .hx-film .hf__monitor::after { content: none; }
 .hx-film .hf__screen { border: 0; border-radius: 18px; box-shadow: 0 0 0 1px rgba(22,26,34,.85), 0 22px 40px -24px rgba(22,26,34,.55); }
 .hx-film .hf__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: 18px;
   background: repeating-linear-gradient(180deg, rgba(255,255,255,0) 0 3px, rgba(22,26,34,.03) 3px 4px); }

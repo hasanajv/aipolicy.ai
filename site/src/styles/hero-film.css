@@ -1,18 +1,19 @@
-/* The intro film in the home hero (components/home/HeroFilm.astro; owner, 2 Dec 2026). A monitor drawn in the
-   Blueprint language: thin ink strokes on the warm paper, registration marks in red, a stand, and the app's phone beside
-   it. Phones get a plain bezel (no stand, no phone, no marks). Tokens: styles/global.css, styles/ds.css. Motion is
+/* The intro film in the home hero (components/home/HeroFilm.astro; owner, 2 Dec 2026). A desktop shown as a clean app
+   window (owner chose option B, 2 Dec 2026: a top bar with three dots and the address, thin warm-grey edges, a soft
+   shadow; no red corner marks) on a light stand, with the app's phone beside it. Phones get the window without stand or phone. Tokens: styles/global.css, styles/ds.css. Motion is
    transform/opacity only and is off with prefers-reduced-motion. */
 .hf { --hf-side: 58px; min-width: 0; container-type: inline-size; }
 .hf__stage { position: relative; margin: 0; padding: 14px var(--hf-side) 0 14px; }
-.hf__reg { position: absolute; width: 14px; height: 14px; border: 0 solid var(--red); pointer-events: none; }
-.hf__reg--tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
-.hf__reg--tr { right: calc(var(--hf-side) - 14px); top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
-.hf__reg--bl { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; }
-.hf__reg--br { right: calc(var(--hf-side) - 14px); bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
 
-.hf__monitor { position: relative; z-index: 1; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 12px; padding: 11px 11px 0;
-  box-shadow: 0 1px 0 #fff inset, 0 18px 36px -22px rgba(22,26,34,.35); }
-.hf__screen { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.hf__monitor { position: relative; z-index: 1; background: #FBF9F4; border: 1px solid #DCD6C8; border-radius: 14px; padding: 0; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(22,26,34,.06), 0 30px 60px -24px rgba(22,26,34,.30); }
+/* the window's top bar: three dots (the first in red) and the address */
+.hf__monitor::before { content: ""; display: block; height: 34px; border-bottom: 1px solid #E6E0D3;
+  background: radial-gradient(circle at 18px 17px, var(--red) 5px, transparent 5.5px), radial-gradient(circle at 36px 17px, #C9C2B3 5px, transparent 5.5px),
+    radial-gradient(circle at 54px 17px, #C9C2B3 5px, transparent 5.5px), #F3EFE6; }
+.hf__monitor::after { content: "aipolicy.ai"; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font: 600 11.5px/18px Sora, sans-serif; color: #6B6F7A;
+  background: #FBF9F4; border: 1px solid #E6E0D3; border-radius: 6px; padding: 0 44px; white-space: nowrap; }
+.hf__screen { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
 .hf__v { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--paper); }
 .hf.is-playing .hf__v { object-fit: contain; background: var(--ink); }
 /* the silent preview loop sits over the poster, under the play button; it fades in once it is actually playing */
@@ -34,19 +35,19 @@
 .hf__play:focus-visible .hf__lbl { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); }
 
 /* the monitor's chin: what the film is, and the full / 60-second switch */
-.hf__chin { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 2px; font-size: var(--ds-label); color: var(--muted); }
+.hf__chin { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 14px; border-top: 1px solid #E6E0D3; font-size: var(--ds-label); color: var(--muted); }
 .hf__led { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
 .hf__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .hf__cuts { display: flex; gap: 6px; margin: 0 0 0 auto; flex-wrap: wrap; }
 /* Sizing pass (2 Dec 2026): the film's line takes the first row of the chin and the two switches sit side by side under
    it, instead of stacking beside a cut-off line or running under the drawn phone. */
-@media (min-width: 760.02px) { .hf__chin { flex-wrap: wrap; row-gap: 0; padding-bottom: 8px; } .hf__meta { flex: 1 1 calc(100% - 20px); } .hf__cuts { margin-left: 0; flex-wrap: nowrap; } }
+@media (min-width: 760.02px) { .hf__chin { flex-wrap: wrap; row-gap: 0; padding-bottom: 10px; } .hf__meta { flex: 1 1 calc(100% - 20px); } .hf__cuts { margin-left: 0; flex-wrap: nowrap; } }
 .hf__cut { font: 600 12px Sora, sans-serif; color: var(--ink); background: transparent; border: 1px solid var(--rule-2); border-radius: 999px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
 .hf__cut:hover { border-color: var(--ink); }
 .hf__cut[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .hf__cut:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
-.hf__stand { display: block; width: 44%; max-width: 240px; height: auto; margin: -1px auto 0; }
+.hf__stand { display: block; width: 44%; max-width: 240px; height: auto; margin: 0 auto; }
 .hf__phone { position: absolute; z-index: 2; right: 4px; bottom: 4px; width: 74px; height: auto; filter: drop-shadow(0 10px 14px rgba(22,26,34,.18)); }
 
 /* the two actions under the film */
@@ -67,13 +68,16 @@
 @media (max-width: 760px) {
   .hf { --hf-side: 0px; }
   .hf__stage { padding: 0; }
-  .hf__reg, .hf__stand, .hf__phone { display: none; }
-  .hf__monitor { border-radius: 8px; padding: 6px 6px 0; box-shadow: none; }
+  .hf__stand, .hf__phone { display: none; }
+  .hf__monitor { border-radius: 10px; box-shadow: 0 14px 30px -20px rgba(22,26,34,.30); }
+  .hf__monitor::before { height: 26px; background: radial-gradient(circle at 13px 13px, var(--red) 3.8px, transparent 4.3px), radial-gradient(circle at 26px 13px, #C9C2B3 3.8px, transparent 4.3px),
+    radial-gradient(circle at 39px 13px, #C9C2B3 3.8px, transparent 4.3px), #F3EFE6; }
+  .hf__monitor::after { top: 5px; font-size: 10px; line-height: 15px; padding: 0 22px; }
   .hf__lbl { margin: 0 0 8px 8px; max-width: calc(100% - 16px); gap: 8px; padding: 4px 10px 4px 4px; }
   .hf__lbl b { font-size: 13px; }
   .hf__disc { width: 36px; height: 36px; }
   .hf__disc::after { left: 14px; top: 11px; border-left-width: 12px; border-top-width: 7px; border-bottom-width: 7px; }
-  .hf__chin { flex-wrap: wrap; row-gap: 4px; padding: 6px 2px; }
+  .hf__chin { flex-wrap: wrap; row-gap: 4px; padding: 6px 10px; }
   .hf__cuts { margin-left: 0; }
   .hf__cut { min-height: 36px; font-size: 13px; }
   .hf__acts { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 0; gap: 10px; }
