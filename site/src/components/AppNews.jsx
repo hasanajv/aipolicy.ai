@@ -13,6 +13,10 @@ import NewsPush from './news/NewsPush.jsx';
 import NewsSignup from './news/NewsSignup.jsx';
 import NpSwitch from './news/NpSwitch.jsx';
 import { DigestFeed } from './news/NewsDigest.jsx';
+// Parity with the website's /news/ front page (UX review, 2 Dec 2026): the "New study" item and "On the record this
+// month" (moved from the home page to /news/ by the owner on 2 Dec 2026) are on the Top tab too.
+import StudyNews from './StudyNews.jsx';
+import HomeLive from './home/HomeLive.jsx';
 import '../styles/app-home.css';
 import '../styles/news.css';
 
@@ -64,6 +68,7 @@ export default function AppNews({ title }) {
       </nav>
 
       <div class="an-body">
+        {tab === 'top' && <StudyNews app />}
         {tab === 'top' && (!apiEnabled ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <DigestFeed /> : <>
           {front.breaking?.filter((b) => b.id !== front.lead?.id).length > 0 && <section class="np-breaking an-breaking" aria-label={U.breaking}><span class="np-breaking__label">{U.breaking}</span><ul>{front.breaking.filter((b) => b.id !== front.lead?.id).map((b) => <li><a href={articleHref(b.slug)}>{b.headline}</a></li>)}</ul></section>}
           <Card item={front.lead} variant="lead" eager />
@@ -81,6 +86,7 @@ export default function AppNews({ title }) {
         </>)}
         {/* aipolicy monthly in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the website).
             The way to the Publications page is the switch at the top (owner request of 1 Dec 2026). */}
+        {tab === 'top' && apiEnabled && <div class="an-live"><HomeLive /></div>}
         {tab === 'top' && <NewsSignup compact />}
 
         {tab === 'latest' && <>

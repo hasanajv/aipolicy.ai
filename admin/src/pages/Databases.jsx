@@ -74,8 +74,8 @@ export default function Databases() {
       {d.downloads && <section class="card" data-downloads><div class="card__head"><h2>Downloads in the last {d.downloads.days} days</h2></div>
         <div class="card__pad">
           <p class="muted" style="margin:0 0 10px; font-size:13px">CSV, JSON and Excel files of the three databases need a free reader account. Counts only: who downloaded what is not shown here. {num(d.downloads.total)} downloads by {n(d.downloads.readers, 'reader', 'readers')}.</p>
-          {d.downloads.rows.length ? <table class="t"><thead><tr><th scope="col">Database</th><th scope="col">Format</th><th scope="col" style="text-align:right">Downloads</th><th scope="col" style="text-align:right">Readers</th></tr></thead>
-            <tbody>{d.downloads.rows.map((r) => <tr><td>{DL_NAMES[r.database] ?? r.database}</td><td>{r.format.toUpperCase()}</td><td style="text-align:right">{num(r.n)}</td><td style="text-align:right">{num(r.readers)}</td></tr>)}</tbody></table>
+          {d.downloads.rows.length ? <div class="table-wrap" tabIndex={0} role="region" aria-label="Downloads by database and format"><table class="t"><thead><tr><th scope="col">Database</th><th scope="col">Format</th><th scope="col" style="text-align:right">Downloads</th><th scope="col" style="text-align:right">Readers</th></tr></thead>
+            <tbody>{d.downloads.rows.map((r) => <tr><td>{DL_NAMES[r.database] ?? r.database}</td><td>{r.format.toUpperCase()}</td><td style="text-align:right">{num(r.n)}</td><td style="text-align:right">{num(r.readers)}</td></tr>)}</tbody></table></div>
             : <p style="margin:0">No downloads yet.</p>}
         </div></section>}
 

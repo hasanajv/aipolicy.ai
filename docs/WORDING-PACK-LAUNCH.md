@@ -898,3 +898,22 @@ Owner: "delete the pricing category, I do not need it for now." The Pricing page
 | Sitemap | (the page was noindex and unlisted before launch) | the page is not in the build; `/pricing/` forwards to `/` (302) |
 - Home hero line (owner, 2 Dec 2026, approved): "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source." → "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news."
 - Blueprint title block (owner, 2 Dec 2026, "make it clearer"): SECTION A–A → OVERVIEW; NOT TO SCALE → SIMPLIFIED: SIZES ARE NOT TO SCALE; COUNTS FROM THE API → NUMBERS FROM THE LIVE RECORDS; REV {date} → UPDATED {date}; step key "Section A–A" → "Overview".
+- Footer blurb (lead under the owner's delegation, 2 Dec 2026): "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source. Based in Bern, Switzerland." → "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news. An independent, sourced record, based in Bern, Switzerland."
+- Typo fix, polish pass (lead under the owner's delegation, 2 Dec 2026; docs/POLISH-PASS-2026-12-02.md): the link label "Report AI Bias" → "Report AI bias", so it is written as everywhere else on the site (header button, Bias Registry pages, phone menu). Two places: the footer's Resources column (`content/navigation.json`) and the Contact page (`components/ContactPage.jsx`). No other wording changed in the pass; the observatory page breadcrumb now ends with the observatory's own name (its existing title, no new text).
+
+## UX review and app parity (lead under the owner's delegation, 2 Dec 2026; DRAFT)
+
+Details: docs/UX-REVIEW-AND-PARITY-2026-12-02.md. No new sentence was written: every label below is the website's own,
+reused in a new place. Listed so the owner can see what moved and approve or reverse it.
+
+| Place | Before | Now (DRAFT) |
+|---|---|---|
+| App tab bar (`content/app.json` `tabs`) | Home · Databases · AI News (centre mark) · Research · More | Databases · Observatories · Home (centre mark) · Research · AI News |
+| App header, every screen (`components/Header.astro`) | (More was a tab) | a "More" button (⋯, label "More") at the top right |
+| App More page, first group "The four arms" | Databases, Observatories, Research & Analysis, Ask aipolicy, News & Publications, Advisory | the four arms only; Ask aipolicy moves to "Take part", Advisory to "About" |
+| App More page, links added (website menu and footer labels) | — | Read: "What changed this month", "Publications", "Country pages", "Glossary"; About: "How aipolicy is built", "How we verify", "Advisory" |
+| App home (`components/AppHome.jsx`) | eyebrow "AI Accountability & Policy Intelligence", kinetic title, stat strip (110+ / 4 / CH), "Four arms, one purpose: fair AI for all." with four tiles | the website home's wording in the website's order: title, hero line, "Explore Databases", "Explore Observatories", "Ask aipolicy" (header button label), "Four arms, one record" with each arm's three links and "All …", "See how aipolicy is built", "Four things you can check for yourself", "What brings you here?" with the six doors, the Advisory row |
+| App AI News, Top tab | — | "On the record this month" and the "New study" item, as on the website's /news/ |
+| AI Law Provision Matrix, cell panel (website and app) | — | button "Copy citation" (the explorer's label); copies "aipolicy ({year}). “{law}, {articles}: {provision}”. AI Law Provision Matrix, record {law~provision}. {link} (accessed {date})." (the explorer's citation format) |
+| App manifest `description` (install prompts) | "A Swiss-based research project on AI accountability — audits, research, intelligence and a global incident registry." (claimed a registry that is not open, rule 1) | the home page's meta description: "aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly." |
+| App manifest shortcuts (long-press on the icon) | "Report AI Bias" or "Databases" | "Report AI bias" (while it operates), "Databases", "Observatories", "Research & Analysis", "AI News" |

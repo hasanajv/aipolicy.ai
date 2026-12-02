@@ -2,6 +2,11 @@
 // docs/ADMIN-CONTROL-CENTRE.md §13). Three cards — what needs you (counts linking straight to each queue), what is
 // scheduled next (the monthly update, aipolicy Monthly's next edition: drafted by itself, published by you), what changed
 // in 7 days — then the full prioritised list (GET /dashboard/actions) and each arm at a glance. GET /dashboard/today is filtered by role.
+// Admin UX review (2 Dec 2026, docs/ADMIN-UX-REVIEW-2026-12-02.md): a "Today at a glance" strip on top answers the owner's
+// first questions in one look: approvals waiting, answers and duties to review, the news desk, new reports, AI cost this
+// month, whether AI is on, and Ask aipolicy's free questions today. Each tile links to its queue and reads the queue's own
+// existing endpoint (only those the person's role may open), so the tile and the queue always show the same number.
+import { useState } from 'preact/hooks';
 import { useLoad, Loading, Icon, ago, fmtDate, fmtDateTime, Countdown, Pill, SheetBlock } from '../ui.jsx';
 
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
@@ -11,6 +16,79 @@ function Arm({ n, name, href, link, children }) {
     <section class="card card--fig">
       <div class="card__head"><h2>{n && <small>{n}</small>}{name}</h2><a href={href} class="btn btn--ghost btn--sm">{link} <Icon name="go" size={16} /></a></div>
       <div class="card__pad">{children}</div>
+    </section>
+  );
+}
+/** One tile of the "today" strip: what it counts, the number, one plain sentence, and where it leads. `tone`: 'todo'
+ *  (something waits), 'ok' (all clear), 'off' (switched off, information), 'warn' (close to a limit). */
+function Glance({ href, label, value, text, tone = 'ok', cta }) {
+  return (
+    <a class={`glance glance--${tone}`} href={href}>
+      <span class="glance__k">{label}</span>
+      <strong class="glance__v">{value ?? '…'}</strong>
+      <span class="glance__t">{text}</span>
+      <span class="glance__go">{cta ?? 'Open'} <Icon name="go" size={14} /></span>
+    </a>
+  );
+}
+const usd = (n) => (n == null ? '—' : `$${Number(n).toFixed(2)}`);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** Today at a glance: each count comes from the queue's own screen (same endpoint), so the tile and the queue agree. */
+function TodayStrip({ me, data }) {
+  const can = (a) => me.areas?.includes(a);
+  const period = new Date().toISOString().slice(0, 7);
+  const { data: ap } = useLoad(can('dashboard') ? '/update-approvals' : null);
+  const { data: pq } = useLoad(can('hub') ? '/law-provisions/versions/queue' : null);
+  const { data: sd } = useLoad(can('hub') ? '/state-duties' : null);
+  const { data: cc } = useLoad(can('finance') ? `/cost-control?period=${period}` : null);
+  const { data: au } = useLoad(can('finance') ? `/cost-control/ask-usage?period=${period}` : null);
+  const { data: am } = useLoad(can('automation') ? '/automation' : null);
+  const tiles = [];
+  const todo = (n) => (n > 0 ? 'todo' : 'ok');
+  if (can('dashboard')) {
+    const n = ap?.totals?.waiting;
+    tiles.push(<Glance href="#/update-approvals" label="Approvals" value={n} tone={todo(n)} cta="Decide"
+      text={n == null ? 'Loading…' : n ? `New and changed records from the monthly update and other pipelines wait for your yes or no${ap.totals.oldest_days ? ` (oldest ${plural(ap.totals.oldest_days, 'day')})` : ''}.` : 'Nothing from the updates waits for you.'} />);
+  }
+  if (can('hub')) {
+    const n = pq ? (pq.total ?? (pq.groups ?? []).reduce((a, g) => a + g.items.length, 0)) : null;
+    tiles.push(<Glance href="#/provision-history?tab=queue" label="Matrix answers" value={n} tone={todo(n)} cta="Review"
+      text={n == null ? 'Loading…' : n ? 'Provision Matrix answers, re-read on a new or corrected law text, wait for a person.' : 'No matrix answer waits for review.'} />);
+    const q = sd?.queue, m = q ? q.leads + q.renewals + q.blocked : null;
+    tiles.push(<Glance href="#/state-duties?tab=queue" label="Duties on the state" value={m} tone={todo(m)} cta="Review"
+      text={m == null ? 'Loading…' : m ? 'Signs that a government did (or not) what a law asks of it, to check against the official source.' : 'No delivery record waits for review.'} />);
+  }
+  if (can('news') && data?.queues) {
+    const n = data.queues.stories ?? 0;
+    tiles.push(<Glance href="#/aipolicy-news/candidates" label="News desk" value={n} tone={todo(n)} cta="Open the desk"
+      text={n ? 'Story ideas and drafts wait for an editor. Nothing is published without one.' : 'No story waits for an editor.'} />);
+  }
+  if (can('reports') && data?.reports) {
+    const n = (data.reports.new ?? 0) + (data.unreadMessages ?? 0);
+    tiles.push(<Glance href="#/db/bias-registry" label="Bias Registry" value={n} tone={todo(n)} cta="Open the case files"
+      text={n ? `${plural(data.reports.new ?? 0, 'new report')} and ${plural(data.unreadMessages ?? 0, 'unread message')} from reporters.` : 'No new report or message.'} />);
+  }
+  if (can('finance') && cc?.status?.operational) {
+    const o = cc.status.operational, pct = Math.round(o.pct ?? 0);
+    tiles.push(<Glance href="#/cost-control" label="AI cost this month" value={usd(o.spentUsd)} tone={pct >= 70 ? 'warn' : 'ok'} cta="Costs"
+      text={`${pct} % of the ${usd(o.capUsd)} monthly AI limit${cc.demo ? ' (sample figures)' : ''}. AI stops by itself at the limit.`} />);
+  }
+  const paused = am?.control?.paused ?? cc?.settings?.master?.paused;
+  if ((can('automation') || can('finance')) && paused != null) {
+    tiles.push(<Glance href="#/automation" label="AI switch" value={paused ? 'Off' : 'On'} tone={paused ? 'off' : 'ok'} cta={paused ? 'What switching on does' : 'AI settings'}
+      text={paused ? 'Nothing is written, scored or translated by AI. Everything works without it; only you can switch it on.' : 'AI is working within its limits.'} />);
+  }
+  if (can('finance') && au?.free) {
+    const f = au.free;
+    tiles.push(<Glance href="#/ask-usage" label="Ask aipolicy" value={`${f.today} / ${f.daily_cap}`} tone={f.today >= f.daily_cap ? 'warn' : 'ok'} cta="Usage"
+      text={f.today >= f.daily_cap ? 'Today\'s free questions are used up; paying subscribers are not affected.' : 'Free questions asked today, against the daily cap you set.'} />);
+  }
+  if (!tiles.length) return null;
+  return (
+    <section aria-labelledby="glance-h">
+      <h2 id="glance-h" class="glance-h">Today at a glance <small>Each tile opens its list.</small></h2>
+      <div class="glance-grid">{tiles}</div>
     </section>
   );
 }
@@ -33,12 +111,16 @@ export default function Dashboard({ me }) {
   const waiting = tasks.length > 0 || needs.length > 0;
   const groups = [...new Set(needs.map((x) => x.group))];
   const draft = today?.newsletter?.draft;
+  const [allTasks, setAllTasks] = useState(false);
+  const TOP = 5;
 
   return (
     <div class="stack" style="gap:24px">
       <div class="ph" style="margin:0"><div><p class="dx-key">Admin · overview</p><h1>Today</h1><p>{greet()}, {first}. {needs.length ? `${needs.reduce((a, x) => a + x.n, 0)} item${needs.reduce((a, x) => a + x.n, 0) === 1 ? '' : 's'} in ${needs.length} place${needs.length === 1 ? '' : 's'} wait for you.` : waiting ? 'A few things wait for you below.' : 'Nothing is waiting for you right now.'} Everything else runs by itself.</p>
         <SheetBlock tag="Today" cells={[{ k: 'Date', v: fmtDate(new Date().toISOString()) }, { k: 'Waiting for you', v: today ? `${needs.reduce((a, x) => a + x.n, 0)} in ${needs.length} place${needs.length === 1 ? '' : 's'}` : '…' }]} /></div>
         {me.areas?.includes('automation') && <div class="ph__actions"><a href="#/monthly-update" class="btn btn--secondary" title="Updates every database for review; nothing is published by it">Update all databases <Icon name="go" size={16} /></a></div>}</div>
+
+      <TodayStrip me={me} data={data} />
 
       {!today ? <div class="card"><Loading rows={4} /></div> : <div class="today">
         <section class="card today__card" aria-labelledby="t-needs"><div class="card__head"><h2 id="t-needs"><Icon name="inbox" size={18} /> What needs you</h2></div>
@@ -66,13 +148,14 @@ export default function Dashboard({ me }) {
 
       {tasks.length > 0 && <section aria-labelledby="todo-h" class="card">
         <div class="card__head"><h2 id="todo-h">Everything waiting, most urgent first</h2><a href="#/review" class="btn btn--ghost btn--sm">Everything to review <Icon name="go" size={16} /></a></div>
-        <ul class="todo">{tasks.map((t) => <li><a href={t.link}><span class="todo__n" title={`Priority ${t.priority}`}>{t.count ?? '!'}</span>
+        <ul class="todo">{(allTasks ? tasks : tasks.slice(0, TOP)).map((t) => <li><a href={t.link}><span class="todo__n" title={`Priority ${t.priority}`}>{t.count ?? '!'}</span>
           <span class="todo__t"><small>{t.category_label}{t.priority <= 2 ? ' · urgent' : ''}</small>{t.title}{t.detail || t.since ? <span class="muted" style="display:block; font-size:12.5px">{[t.detail, t.since ? `oldest ${ago(t.since)}` : null].filter(Boolean).join(' · ')}</span> : null}</span>
           <Icon name="go" size={18} /></a></li>)}</ul>
+        {tasks.length > TOP && <div class="todo__more"><button type="button" class="btn btn--secondary btn--sm" aria-expanded={allTasks} onClick={() => setAllTasks(!allTasks)}>{allTasks ? 'Show the 5 most urgent only' : `Show all ${tasks.length}`}</button></div>}
         <p class="muted" style="margin:0; padding:10px 18px 14px; font-size:12.5px">Most urgent first. A review task past its review time moves up. Review tasks are mirrored every 10 minutes{actions.review_last_sync ? `; last ${ago(actions.review_last_sync)}` : ''}; everything else is counted now.</p>
       </section>}
 
-      <h2 style="font-size:17px; margin:0">At a glance</h2>
+      <h2 style="font-size:17px; margin:0">Each area in numbers</h2>
       <div class="grid grid--2">
         {r && <Arm n="Counts" name="Bias Registry reports" href="#/db/bias-registry/incoming" link="Incoming reports">
           <div class="stack">

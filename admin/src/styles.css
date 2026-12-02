@@ -212,6 +212,10 @@ table.t { width: 100%; border-collapse: collapse; }
 .toasts { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; width: min(440px, calc(100vw - 32px)); }
 .toast { background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(0,0,0,.4); font-weight: 500; display: flex; gap: 10px; align-items: center; }
 .toast--bad { background: var(--red-dark); }
+.toast__t { flex: 1; min-width: 0; }
+.toast__act { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; font-weight: 700; border-radius: 8px; padding: 4px 10px; min-height: 32px; cursor: pointer; }
+.toast__x { background: none; border: 0; color: inherit; opacity: .75; padding: 4px; border-radius: 6px; cursor: pointer; display: grid; place-items: center; }
+.toast__x:hover, .toast__act:hover { opacity: 1; background: rgba(255,255,255,.12); }
 dialog.dlg { border: 0; border-radius: 16px; padding: 0; width: min(520px, calc(100vw - 32px)); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); color: var(--ink); }
 dialog.dlg::backdrop { background: rgba(22,26,34,.5); }
 .dlg__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 0; }
@@ -834,3 +838,109 @@ label.row > select, label.row > input { min-width: 0; max-width: 100%; }
 .pill--stale { background: transparent; color: var(--warn); border: 1.2px dashed currentColor; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .pill--live { background: transparent; color: var(--info); border: 1.2px solid currentColor; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 @media (max-width: 640px) { .dx-tb { max-width: none; } }
+
+/* ---------- admin UX review (2 Dec 2026; docs/ADMIN-UX-REVIEW-2026-12-02.md) ----------
+   1. Classes that several screens used but no rule styled: tables written `class="table"` (Duties on the state, the
+      Provision Matrix, Corrections …) rendered with no padding and no header; `.note`, `.card__body`, `.h2`, plain inputs
+      inside `.field`, `.pill--warn`. They now look like the rest of the panel.
+   2. The "Today at a glance" strip on Home.
+   3. Phones and touch: tap targets of at least 40 px, the "More tools" list folded, tables that show they scroll. */
+table.table { width: 100%; border-collapse: collapse; }
+table.table th { text-align: left; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 700; padding: 10px 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; background: #FCFBF8; vertical-align: bottom; }
+table.table td { padding: 11px 14px; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+table.table tr:last-child td { border-bottom: 0; }
+table.table td.row { display: table-cell; white-space: nowrap; }
+table.table td.row > * + * { margin-left: 6px; }
+table.table tr.row--changed td { background: var(--warn-tint); }
+.note { margin: 0; padding: 10px 14px; border-left: 3px solid var(--info); background: var(--info-tint); color: #1F4347; border-radius: 0 8px 8px 0; font-size: 13.5px; line-height: 1.55; }
+.card__body { padding: 18px 20px; }
+.h2 { font-size: 17px; font-weight: 700; }
+.field > input:not([type="checkbox"]):not([type="radio"]):not(.input), .field > select:not(.input), .field > textarea:not(.input) { width: 100%; border: 1px solid var(--rule); background: #fff; border-radius: 10px; padding: 9px 12px; min-height: 40px; }
+.field > input:focus, .field > select:focus, .field > textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(22,26,34,.1); }
+.pill--warn { background: var(--warn-tint); color: var(--warn); }
+blockquote { border-left: 3px solid var(--rule); padding-left: 12px; color: var(--ink-2); }
+mark { background: #FBE7A6; color: inherit; padding: 0 1px; border-radius: 2px; }
+
+/* A short plain-language "how this works" box at the top of a working screen (what it is, what each button does). */
+.howto { border: 1px solid var(--rule); border-left: 3px solid var(--red); background: #fff; border-radius: 0 10px 10px 0; padding: 12px 16px; font-size: 13.5px; line-height: 1.55; }
+.howto > summary { font-weight: 700; color: var(--ink); min-height: 28px; display: flex; align-items: center; gap: 8px; }
+.howto ul { margin: 8px 0 2px; padding-left: 18px; display: grid; gap: 4px; }
+.howto p { margin: 8px 0 0; }
+.howto b { font-weight: 700; }
+
+/* Home: today at a glance */
+.glance-h { font-size: 17px; margin: 0 0 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.glance-h small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.glance-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+@media (min-width: 1100px) { .glance-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.glance { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 12px; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--ok); border-radius: 4px; color: var(--ink); text-decoration: none; min-height: 150px; transition: border-color .15s, box-shadow .15s; }
+.glance:hover { border-color: #BDB5A3; box-shadow: var(--shadow); }
+.glance--todo { border-top-color: var(--red); }
+.glance--warn { border-top-color: var(--warn); }
+.glance--off { border-top-color: var(--ink); }
+.glance__k { font: 700 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.glance__v { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.glance--todo .glance__v { color: var(--red-dark); }
+.glance__t { font-size: 12.5px; line-height: 1.45; color: var(--muted); flex: 1; }
+.glance__go { font-size: 13px; font-weight: 600; color: var(--red); display: inline-flex; align-items: center; gap: 2px; margin-top: 4px; }
+.todo__more { padding: 10px 18px 0; }
+@media (max-width: 640px) {
+  .glance-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .glance { min-height: 0; padding: 12px; }
+  .glance__v { font-size: 24px; }
+  .glance__t { font-size: 12px; }
+}
+
+/* Tables that scroll sideways show a soft shadow at the edge that has more (the background-attachment trick). */
+.card .table-wrap, .table-wrap.card { background: linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 28px 100% no-repeat local, linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 28px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgba(22,26,34,.16), transparent) left center / 10px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, rgba(22,26,34,.16), transparent) right center / 10px 100% no-repeat scroll; }
+.table-wrap:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* Section bar: the long "More tools" list folds into one line (open on wide screens, closed on phones). */
+.sbar__toolsbox { border-top: 1px solid var(--rule); margin: 2px -6px 0; }
+.sbar__toolsbox > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.sbar__toolsbox > summary::-webkit-details-marker { display: none; }
+.sbar__toolsbox > summary::before { content: ''; width: 7px; height: 7px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+.sbar__toolsbox[open] > summary::before { transform: rotate(45deg); }
+.sbar__toolsbox > summary b { color: var(--ink-2); font-weight: 600; }
+.sbar__toolsbox .sbar__tools { border-top: 0; margin: 0; padding-top: 0; }
+
+/* Touch screens: every control at least 40 px high (WCAG 2.5.8 asks 24; a thumb needs more). */
+@media (pointer: coarse) {
+  .btn--sm { min-height: 40px; padding: 8px 13px; }
+  .chip { min-height: 40px; }
+  .tabs button, .sbar__tabs a, .sbar__tabs button { min-height: 44px; }
+  .sbar__tools a { min-height: 40px; display: inline-flex; align-items: center; }
+  .linkbtn { min-height: 32px; }
+  details > summary { padding-top: 8px; padding-bottom: 8px; }
+  .t input[type="checkbox"], .table input[type="checkbox"], .check input { width: 22px; height: 22px; }
+  .x { padding: 10px; }
+  .side__foot button { padding: 10px; }
+}
+/* Ask aipolicy usage: figure cards */
+.ask-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.ask-stat { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: none; border-top: 2px solid var(--ink); border-radius: 4px; }
+.ask-stat strong { font-size: 22px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; border-left: 2px solid var(--red); padding-left: 10px; }
+.ask-stat__k { font: 700 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ask-stat[data-tone="warn"] { border-top-color: var(--warn); }
+.ask-stat[data-tone="off"] strong { border-left-color: var(--rule); color: var(--muted); }
+
+/* Update approvals: the selection bar stays in view while you scroll through the groups */
+.ua-bar { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 10px 0; border-bottom: 1px solid var(--rule-2); }
+@media (max-width: 920px) { .ua-bar { top: 48px; } }
+
+/* A pill holding a long sentence may wrap on a phone instead of pushing the page sideways. */
+@media (max-width: 640px) { .pill { white-space: normal; max-width: 100%; } }
+
+/* Review-queue tables become one card per row on a phone: the record first, then its facts, then the buttons. */
+@media (max-width: 640px) {
+  table.table--stack, table.table--stack tbody, table.table--stack tr, table.table--stack td { display: block; width: 100%; }
+  table.table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.table--stack tr { border-bottom: 1px solid var(--rule); padding: 10px 0; }
+  table.table--stack tr:last-child { border-bottom: 0; }
+  table.table--stack td { border: 0; padding: 4px 2px; }
+  table.table--stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+  table.table--stack td.row { display: flex; white-space: normal; gap: 8px; padding-top: 8px; }
+  table.table--stack td.row > * + * { margin-left: 0; }
+  .card .table-wrap:has(table.table--stack) { background: none; }
+}

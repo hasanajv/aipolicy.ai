@@ -17,6 +17,12 @@ const DS = [
   ['standards-implementation', 'AI Standards Implementation Observatory', 'observatories', 'observatory', 3, 0, 3, 3, 0, 3, 0, 0, 0, 0, '#/observatory/standards-implementation'],
   ['accountability', 'AI Accountability & Remedy Observatory', 'observatories', 'observatory', 8, 0, 8, 8, 0, 3, 0, 11, 0, 0, '#/observatory/accountability'],
   ['governance-implementation', 'AI Governance Implementation Observatory', 'observatories', 'observatory', 12, 2, 0, 0, 0, 0, 0, 0, 0, 0, '#/governance'],
+  // aipolicy 2.0 observatory datasets (admin UX review, 2 Dec 2026: their Overview said "not part of your role, or the
+  // dataset does not exist" in the demo). Sample counts, in line with demo-db-workspace.js.
+  ...[['ai-models', 'AI Models', 3, 2], ['research-publications', 'Research Publications', 5, 3], ['observatory-developments', 'Field Developments', 4, 2], ['safety-commitments', 'Safety Commitments', 3, 2],
+    ['safety-frameworks', 'Safety Frameworks', 2, 1], ['strategic-measures', 'Strategic Measures', 2, 1], ['ai-risk-register', 'AI Risk Register', 4, 2], ['ai-security-incidents', 'AI Security Incidents & Attacks', 3, 2],
+    ['ai-risk-assessments', 'AI Risk Assessments by Governments', 2, 1], ['socioeconomic-evidence', 'AI Socioeconomic Evidence', 3, 1], ['socioeconomic-indicators', 'AI Socioeconomic Indicators', 3, 1], ['public-opinion-ai', 'Public Opinion on AI', 3, 2]]
+    .map(([id, name, tasks, sources]) => [id, name, 'observatories', 'observatory', tasks, 0, tasks, 0, 0, sources, 0, 0, 0, 0, `#/observatory/${id}`]),
 ].map(([id, name, area, kind, total, published, tasks, high, overdue, registered, failing, errors, warnings, duplicates, records]) =>
   ({ id, name: `${name} (demo)`, area, kind, total, published, tasks, high, overdue, registered, failing, errors, warnings, duplicates, records }));
 
@@ -60,6 +66,12 @@ const SOURCES = [
   ['sample-paid-database', 'Sample commercial database (demo)', 'INT', ['enforcement'], 'not_collected', 0, 0, 0, 'Not collected: paid access (demo).'],
   ['sample-court-portal', 'Sample court portal (demo)', 'GB', ['enforcement'], 'not_collected', 0, 0, 0, 'Not collected: robots.txt refuses automated requests (demo).'],
   ['sample-ministry-page', 'Sample ministry page read by a person (demo)', 'CH', ['law-and-standards'], 'manual', 0, 0, 0, 'Read by a person (collection: manual) (demo).'],
+  // admin UX review (2 Dec 2026): every database's Sources tab shows at least one sample source in the demo
+  ['sample-audit-repository', 'Sample public audit and assessment repository (demo)', 'INT', ['evaluations', 'accountability', 'impact-assessments', 'standards-implementation', 'governance-implementation'], 'ok', 4, 4, 0, null],
+  ['sample-research-index', 'Sample open research index (demo)', 'INT', ['research-publications', 'socioeconomic-evidence', 'ai-research-observatory', 'ai-socioeconomic-observatory'], 'ok', 30, 29, 0, null],
+  ['sample-developer-pages', 'Sample developer announcements and safety pages (demo)', 'INT', ['ai-models', 'safety-commitments', 'safety-frameworks', 'frontier-ai-observatory', 'ai-safety-observatory', 'observatory-developments'], 'ok', 12, 12, 0, null],
+  ['sample-government-portal', 'Sample government strategy and risk-assessment portal (demo)', 'INT', ['strategic-measures', 'ai-risk-register', 'ai-risk-assessments', 'ai-security-incidents', 'ai-risk-observatory', 'ai-geopolitics-observatory'], 'ok', 4, 4, 0, null],
+  ['sample-statistics-office', 'Sample statistics office and survey archive (demo)', 'INT', ['socioeconomic-indicators', 'public-opinion-ai'], 'never', 1, 0, 0, null],
 ].map(([id, name, country, datasets, health, n, okN, cons, reason]) => ({ id, name, country, datasets, health, health_label: HEALTH[health], attempts_30d: n, ok_30d: okN, success_rate_30d: n ? okN / n : null, consecutive_failures: cons,
   last_attempt_at: n ? ago(6) : null, last_success_at: okN ? ago(health === 'failing' ? 90 : 7) : null, last_error: health === 'failing' ? 'Sample error: HTTP 503 (demo)' : null, reliability: n ? okN / n : null,
   robots: { state: reason?.includes('robots') ? 'refused' : 'recorded', note: 'Sample robots.txt note (demo)' }, terms: { state: 'recorded', note: 'Sample terms note (demo)' }, licence: { state: 'recorded', licence: 'CC-BY-4.0' },

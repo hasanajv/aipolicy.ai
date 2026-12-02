@@ -10,7 +10,10 @@ const ACTION = V({ regulatory: 'Regulatory or supervisory action', litigation: '
 const SANCTION = V({ fine: 'Fine', order: 'Order to comply, stop or change', ban: 'Ban or suspension', warning: 'Warning', reprimand: 'Reprimand', damages: 'Damages or compensation', settlement_payment: 'Settlement payment', other: 'Other', none: 'No sanction' });
 const APPEAL = V({ none_known: 'No appeal known', possible: 'Appeal still possible', lodged: 'Appeal lodged', decided: 'Appeal decided', not_applicable: 'Not applicable' });
 const FINAL = V({ pending: 'Pending', final: 'Final', unknown: 'Not known' });
-const F = (name, label, kind, table, extra = {}) => ({ name, label, kind, table, public: true, required: false, help: null, entity: null, vocab: null, filter: false, ...extra });
+// A vocabulary is a list of { code, label, definition? } (as the API sends it); a { code: { label } } map written below is
+// turned into that list (admin UX review, 2 Dec 2026: AI Models and Research Publications crashed on the map form).
+const asVocab = (v) => (v == null || Array.isArray(v) ? v : Object.entries(v).map(([code, o]) => ({ code, ...(typeof o === 'string' ? { label: o } : o) })));
+const F = (name, label, kind, table, extra = {}) => { const f = { name, label, kind, table, public: true, required: false, help: null, entity: null, vocab: null, filter: false, ...extra }; return { ...f, vocab: asVocab(f.vocab) }; };
 const FIELDS = [
   F('title', 'Title', 'text', 'common', { required: true }), F('summary', 'Summary', 'longtext', 'common', { required: true }), F('country', 'Country', 'country', 'common', { required: true }),
   F('other_countries', 'Other countries concerned', 'countries', 'common'), F('jurisdiction', 'Jurisdiction (narrower than the country)', 'text', 'common'), F('date_key', 'Main date', 'date', 'common'),

@@ -87,16 +87,17 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
     </figure>
     {(download || subscribe) && (
       <div class="hf__acts">
-        {download && (
-          <a class="hf__act" href={download}>
-            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="1.5" width="10" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 6v6M7.5 9.5 10 12l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
-            <span>{X.download}</span><span class="hf__arr" aria-hidden="true">→</span>
-          </a>
-        )}
+        {/* Owner, 2 Dec 2026: Subscribe first, Download the app second. */}
         {subscribe && (
           <a class="hf__act hf__act--red" href={subscribe}>
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="4.5" width="16" height="11" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M2.5 5 10 11l7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
             <span>{X.subscribe}</span><span class="hf__arr" aria-hidden="true">→</span>
+          </a>
+        )}
+        {download && (
+          <a class="hf__act" href={download}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="1.5" width="10" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 6v6M7.5 9.5 10 12l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <span>{X.download}</span><span class="hf__arr" aria-hidden="true">→</span>
           </a>
         )}
       </div>

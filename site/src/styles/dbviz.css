@@ -120,6 +120,7 @@ button.dv-bars__row:hover { background: #F6F3EC; }
 .dv-base { stroke: #8A8F98; stroke-width: 1; }
 .dv-axis { font: 11px 'SF Mono', 'Roboto Mono', monospace; fill: #4A4F5C; }
 .dv-hit { cursor: default; outline: none; }
+.dv-hit:focus-visible { stroke: #B23B2E; stroke-width: 2px; }
 g.is-hot rect:not(.dv-hit), g.is-hot path { filter: brightness(1.12); }
 g.is-hot .dv-hit { fill: rgba(22,26,34,.05); }
 

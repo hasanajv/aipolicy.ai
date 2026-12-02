@@ -19,7 +19,7 @@ const colTitle = 'font-size:11px; font-weight:700; text-transform:uppercase; let
 const hasStatus = Astro.slots.has('status');
 ---
 <footer style="padding:36px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8;">
-  <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+  <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:24px; margin-bottom:22px; align-items:start;">
       <div>
         <Logo size={24} />

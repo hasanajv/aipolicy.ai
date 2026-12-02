@@ -3,7 +3,7 @@
 // Law & Standards area ('hub'; admin/routes.ts and the /law-provisions row of admin/permissions.ts already cover the
 // prefix: GET = hub:view, everything else = hub:edit). Package P4 (the stub of P0 filled).
 //
-//   GET  /signals                        laws with signals, the signal list with its evidence, task status
+//   GET  /signals                        laws with signals, the signal list with its evidence, task status, public_history (the switch)
 //   GET  /tasks        POST /tasks       the re-code queue; open a task by hand (kind 'manual')
 //   POST /tasks/:id/decide               { decision: 'no_text_change' | 'new_text_version', reason?, … }
 //   GET  /text-versions  POST /text-versions      per law, the list; register a new text version
@@ -74,7 +74,9 @@ export function lawProvisionVersionsAdmin(deps: Deps) {
     const r = await listSignals(db, { lawId: lawRef(c.req.query('law')), open: c.req.query('open') === '1' });
     const laws = (await db.query<any>(`SELECT l.id, l.short_name, l.jurisdiction, (SELECT t.id FROM lpm_text_versions t WHERE t.law_id = l.id AND t.is_current) AS current_text FROM lpm_laws l ORDER BY l.position, l.id`)).rows;
     const byLaw = laws.map((l) => ({ ...l, signals: r.signals.filter((s) => s.law_id === l.id).length, open_task: r.tasks.find((t) => t.law_id === l.id && !['no_text_change', 'done'].includes(t.status)) ?? null }));
-    return c.json({ ...r, laws: byLaw, can: { decide: true, import: isAdminRole(c.get('staff').role), switch: c.get('staff').superAdmin === true } });
+    // the public history switch as it stands, so the screen shows one honest toggle (admin UX review, 2 Dec 2026)
+    const publicHistory = (await db.query<{ on: boolean }>(`SELECT public_api_history AS on FROM lpm_settings WHERE id`)).rows[0]?.on === true;
+    return c.json({ ...r, laws: byLaw, public_history: publicHistory, can: { decide: true, import: isAdminRole(c.get('staff').role), switch: c.get('staff').superAdmin === true } });
   });
   app.get('/tasks', async (c) => c.json({ tasks: (await listSignals(db, { lawId: lawRef(c.req.query('law')), open: c.req.query('open') === '1' })).tasks }));
   app.post('/tasks', async (c) => {

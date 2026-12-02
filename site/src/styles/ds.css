@@ -31,8 +31,8 @@
 [class^="ds-"], [class*=" ds-"], [class^="ds-"] *, [class*=" ds-"] * { box-sizing: border-box; }
 
 /* ---------- page frame helpers ---------- */
-.ds-wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
-.ds-wrap--r { max-width: 1244px; }
+.ds-wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 32px; }
+.ds-wrap--r { max-width: var(--page-max); }
 .ds-band { padding: 64px 0; border-top: 1px solid var(--rule); }
 .ds-band--tint { background: var(--paper-2); }
 .ds-sec-head { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-bottom: 28px; }
@@ -225,6 +225,7 @@ html:not(.ds-js) .ds-scrub { display: none; }
 .ds-chart .ann { fill: var(--ink); }
 .ds-chart .ann-k { font-family: var(--ds-mono); font-weight: 700; letter-spacing: .08em; fill: var(--red); }
 .ds-chart [data-tip]:hover, .ds-chart [data-tip]:focus { filter: brightness(.88); outline: none; }
+.ds-chart [data-tip]:focus-visible { stroke: var(--ink); stroke-width: 2px; }
 .ds-tip { position: fixed; z-index: 80; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; padding: 7px 10px; border-radius: 4px; max-width: 260px; opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast), transform var(--t-fast); }
 .ds-tip.is-on { opacity: 1; transform: none; }
 .ds-figure__foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--rule); margin: 12px 0 0; padding-top: 10px; font-size: 13px; color: var(--muted); align-items: center; }

@@ -39,14 +39,21 @@ fs.writeFileSync(path.join(out, 'icons/icon-1024.png'), icon(1024, 0));
 fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
   name: 'aipolicy', short_name: 'aipolicy', id: '/', start_url: '/', scope: '/', display: 'standalone',
   background_color: '#F6F3EC', theme_color: '#F6F3EC', lang: 'en',
-  description: 'A Swiss-based research project on AI accountability — audits, research, intelligence and a global incident registry.',
+  // UX review (2 Dec 2026): the earlier line spoke of "a global incident registry", which is not open (CLAUDE.md rule 1);
+  // it is now the home page's own description (pages/index.astro). DRAFT, docs/WORDING-PACK-LAUNCH.md.
+  description: 'aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly.',
   icons: [
     { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
   // Everything visible is Live (owner, 1 Dec 2026): the Report AI Bias shortcut only while the Bias Registry intake operates.
-  shortcuts: on('biasReporting') ? [{ name: 'Report AI Bias', url: '/report-bias/' }] : [{ name: 'Databases', url: '/databases/' }],
+  // UX review (2 Dec 2026): the long-press shortcuts follow the app's tabs (the four arms), plus Report AI bias while it operates.
+  shortcuts: [
+    ...(on('biasReporting') ? [{ name: 'Report AI bias', url: '/report-bias/' }] : []),
+    { name: 'Databases', url: '/databases/' }, { name: 'Observatories', url: '/observatories/' },
+    { name: 'Research & Analysis', url: '/research/' }, { name: 'AI News', url: '/app/news/' },
+  ],
 }, null, 2));
 
 // The service worker. Its version is the app version (content/app.json `version`) plus a fingerprint of the build, so

@@ -1,7 +1,7 @@
 /* AIPolicy News — the publication's styles (website and app). Built on the site's tokens (global.css): paper, ink,
    red, rule, Sora for interface text; Source Serif 4 (self-hosted) for headlines and reading text. Hierarchy comes
    from type, rules and whitespace, not from boxes. */
-.np { --np-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif; --np-max: 1240px; --np-read: 68ch;
+.np { --np-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif; --np-max: 1256px; --np-read: 68ch;
   background: var(--paper); color: var(--ink); }
 .np a { color: inherit; text-decoration: none; }
 .np a:hover { color: var(--red); }
@@ -291,6 +291,8 @@
 .an-tab { flex: none; border: 0; background: transparent; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); padding: 13px 12px 11px; border-bottom: 2px solid transparent; min-height: 44px; }
 .an-tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--red); }
 .an-body { padding: 18px 20px 120px; display: flex; flex-direction: column; gap: 20px; }
+.an-live { margin: 8px -20px 0; }
+.an-live:empty { display: none; }
 .an-chips { margin: 0 -20px; padding: 0 20px 4px; }
 .an-body .np-lead__title { font-size: 28px; }
 .an-body .np-lead__excerpt { display: none; }
@@ -328,7 +330,7 @@
    publications" rail of the news page (.pc-rail) and the daily top AI stories (.nd-*, no AI). */
 .npx { --np-serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif; position: sticky; top: var(--npx-top, 0px); z-index: 40;
   background: rgba(246, 243, 236, .96); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-.npx__in { max-width: var(--np-max, 1240px); margin: 0 auto; padding: 8px max(32px, env(safe-area-inset-right, 0px)) 8px max(32px, env(safe-area-inset-left, 0px)); box-sizing: content-box;
+.npx__in { max-width: var(--np-max, 1256px); margin: 0 auto; padding: 8px max(32px, env(safe-area-inset-right, 0px)) 8px max(32px, env(safe-area-inset-left, 0px)); box-sizing: content-box;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .npx__title { margin: 0; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: -.005em; color: var(--ink); line-height: 1.2; }
 .npx__title > span { font-weight: 600; color: var(--body); }

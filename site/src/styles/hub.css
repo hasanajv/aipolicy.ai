@@ -5,7 +5,7 @@
   --s0: #E4E0D6; --s1: #78BCC3; --s2: #2F9AA4; --s3: #00707B; --s4: #003F46; --yes: #00707B;
   color: #161A22;
 }
-.hb-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.hb-wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
 .hb-head { background: var(--hb-navy); color: #161A22; padding-top: 40px; }
 .hb-eyebrow { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .hb-eyebrow a { color: #B23B2E; text-decoration: none; }
@@ -177,7 +177,7 @@
 /* ------------------------------------------------------------------ 2026-11: verification, live statistics, explorer */
 /* The Hub's front page: the header is the hero (headline, one line, search, one action). */
 .hb-head--landing { padding-top: 56px; }
-.hb-head--landing .hb-title { font-size: clamp(32px, 4.8vw, 52px); }
+.hb-head--landing .hb-title { font-size: var(--h1-page); }
 .hb-head--landing .hb-search { margin-bottom: 14px; }
 .hb-prose p { max-width: 74ch; margin: 0 0 12px; font-size: 15px; line-height: 1.65; color: #3A3F4B; }
 .hb-prose p:last-child { margin-bottom: 0; }
@@ -527,7 +527,7 @@ th[aria-sort="ascending"] .hb-sort, th[aria-sort="descending"] .hb-sort { color:
 .hb-crumb span:not(.hb-dev) { color: #3A3F4B; }
 .hb-crumb__sep { color: #8A8F99 !important; }
 .hb-crumb .hb-dev { margin-left: 4px; border-radius: 2px; }
-.hb .hb-head.hb-head--sub .hb-title { font: 800 24px/1.2 'Sora', sans-serif; letter-spacing: -0.015em; gap: 10px; max-width: none; }
+.hb .hb-head.hb-head--sub .hb-title { font: 800 clamp(24px, .8vw + 16px, 30px)/1.2 'Sora', sans-serif; letter-spacing: -0.015em; gap: 10px; max-width: none; }
 .hb-badge { border-radius: 2px; background: #161A22; color: #F6F3EC; font-size: 11px; padding: 3px 8px; }
 .hb-ledebox { display: flex; align-items: baseline; gap: 10px; margin: 3px 0 0; max-width: 980px; }
 .hb-head--sub .hb-lede { margin: 0; min-width: 0; font-size: 14px; line-height: 1.45; color: #3A3F4B; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

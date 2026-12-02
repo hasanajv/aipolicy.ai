@@ -55,7 +55,7 @@ export default class ContactPage extends Component {
 
   
 
-  <section style="max-width:1440px; margin:0 auto; padding:56px 32px 40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:64px;">{" "}
+  <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:56px 32px 40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:64px;">{" "}
     <div>{" "}
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Contact</div>{" "}
       <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(30px,4vw,42px); line-height:1.1; margin:0 0 24px;">Let's talk.</h1>{" "}
@@ -74,7 +74,7 @@ export default class ContactPage extends Component {
 
       {on('biasReporting') && <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">{" "}
         <div style="font-size:14px; font-weight:700; margin-bottom:8px;">Anonymous reporting</div>{" "}
-        <a href="/report-bias/" style="display:inline-block; font-size:15px; font-weight:700; margin-bottom:8px;">Report AI Bias →</a>{" "}
+        <a href="/report-bias/" style="display:inline-block; font-size:15px; font-weight:700; margin-bottom:8px;">Report AI bias →</a>{" "}
         <p style="font-size:14.5px; color:#4A4F5C; margin:0;">Anonymous by default — for affected individuals, employees and whistleblowers.</p>{" "}
       </div>}{" "}
     </div>{" "}

@@ -5,7 +5,7 @@
 // build shows clearly labelled sample data. Every change asks for a reason and is written to the activity log; nothing
 // here can switch AI on or raise a cap above the owner's decisions.
 import { useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Tabs, Confirm, Field, toast, errText, fmtDateTime, saveBlob, Pill } from '../../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Tabs, Confirm, Field, HowTo, toast, errText, fmtDateTime, saveBlob, Pill } from '../../ui.jsx';
 
 const usd = (n, d = 2) => (n == null ? '—' : `$${Number(n).toFixed(d)}`);
 const pct = (n) => (n == null ? '—' : `${Number(n).toFixed(1)} %`);
@@ -49,9 +49,17 @@ export default function CostControl() {
   return (
     <div class="stack">
       <PageHeader title="Cost Control Centre" sub="What AI and the platform cost, against the owner's limits: US$40 a month for operational AI, US$3 per paying account for Ask aipolicy (funded by collected revenue), US$70 a month for the whole platform. Enforced on the server before every AI request."
-        actions={<><label class="sr" for="cc-period">Month</label><input id="cc-period" class="input" type="month" value={period} onInput={(e) => e.currentTarget.value && setPeriod(e.currentTarget.value)} style="width:150px" />
+        actions={<><label class="sr" for="cc-period">Month</label><input id="cc-period" class="input" type="month" value={period} onInput={(e) => e.currentTarget.value && setPeriod(e.currentTarget.value)} style="width:190px" />
           <Button onClick={exportCsv}><Icon name="download" size={15} />CSV</Button><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button></>} />
-      {d.demo && <p class="muted" role="note" style="margin:0"><strong>Sample data</strong> (demo build): invented figures, nothing is live.</p>}
+      {d.demo && <p class="notice notice--warn" role="note" style="margin:0"><strong>Sample data</strong>&nbsp;(demo build): invented figures, nothing is live.</p>}
+      <HowTo id="cost-control" title="How to read this page">
+        <ul>
+          <li><b>A. Operational AI</b> is what the platform's own AI work costs (news drafts, the monthly update, the newsletter). It stops by itself before US$40 a month.</li>
+          <li><b>B. Ask aipolicy</b> is the chat for subscribers. It is paid only from subscription money actually collected, at most US$3 per paying account; with no paying account it costs nothing.</li>
+          <li><b>C. Whole platform</b> adds hosting, e-mail and the domain to A. Enter those monthly amounts under "Fixed costs" so the total is complete.</li>
+          <li><b>Reserved</b> means money set aside for an AI request that is still running; it becomes "spent" or is released when the request ends.</li>
+        </ul>
+      </HowTo>
       {!edit && <p class="muted" style="margin:0">You can read this page. Only a Super Administrator, an Administrator or a Finance Administrator can change financial settings.</p>}
       <Tabs value={tab} onChange={setTab} tabs={[{ id: 'ledgers', label: 'Ledgers' }, { id: 'breakdown', label: 'Costs by…' }, { id: 'ask', label: 'Ask aipolicy' }, { id: 'controls', label: 'Controls & budgets' },
         { id: 'models', label: 'Models & tasks' }, { id: 'fixed', label: 'Fixed costs' }, { id: 'review', label: 'Failures & anomalies', count: (d.failures.filter((f) => !f.reviewed_at).length + d.anomalies.length) || undefined }, { id: 'history', label: 'History' }]} />

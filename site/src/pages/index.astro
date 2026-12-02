@@ -15,7 +15,7 @@ import { organization, website } from '../lib/seo/schema.js';   // WP-4: the pub
 
 ---
 <BaseLayout title={"aipolicy — Global AI Governance, Policy and Research"} description={"aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly."} active="home" headerVariant="home" jsonLd={[organization(), website()]}>
-{isApp ? <AppHome client:load /> : (
+{isApp ? <AppHome /> : (
   <Fragment>
     <DsRuntime />
     <HomePage><HeroFilm slot="film" /></HomePage>

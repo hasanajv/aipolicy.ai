@@ -1,23 +1,18 @@
 ---
-/** App-only bottom navigation. The centre tab is the aipolicy mark (the app icon) and opens AI News. Databases opens
- * /databases/ (the ten databases, datasets only) and Research /research/: the website's own pages (WP3.4). */
+/** App-only bottom navigation, the four arms around the aipolicy mark (UX review, 2 Dec 2026; content/app.json tabs):
+ * Databases · Observatories · Home (the mark, centre) · Research · AI News, each opening the website's own page of the
+ * arm (/app/news/ for the news). More is the button at the top right of every screen (components/Header.astro). */
 import app from '../content/app.json';
 import AppPwa from './app/AppPwa.astro';
+import { armOf } from '../lib/arm-of.js';
 interface Props { active?: string }
 const { active } = Astro.props;
-const path = Astro.url.pathname;
-// Which tab a page belongs to. Every page lights exactly one tab (see the five-arm rule below); the home screen lights
-// Home and every other page (reached from More) lights More.
-const under = (...roots: string[]) => roots.some((r) => path === r || path === r.replace(/\/$/, '') || path.startsWith(r));
-// Five-arm tabs (WP3.4, proposal for the owner; content/app.json): Databases (the ten databases, datasets only: the
-// AI Bias and Intelligence Hub group pages and every database page), AI News (news, the newsletter, News & Publications),
-// Research & Analysis (Ask aipolicy at /ask/, the Research Lab and studies, the library, the analysis tools under
-// /research/; owner, 1 Dec 2026), More (Observatories and the rest).
-const tabOf = path === '/' ? 'home'
-  : under('/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/enforcement/', '/impact-assessments/', '/standards-implementation/', '/governance-implementation/', '/intelligence-hub/law-and-standards/', '/intelligence-hub/algorithm-register/') || path === '/intelligence-hub/' ? 'databases'
-  : under('/app/news/', '/news/', '/newsletter/', '/newsroom/', '/publications/') ? 'news'
-  : under('/research/', '/research-assistant/', '/app/experiments/', '/experiments/', '/ask/') ? 'research'
-  : 'more';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+// Which tab a page lights: the same arm the website header marks (lib/arm-of.js), so the app and the website always
+// agree (UX review, 2 Dec 2026: before, the Provision Matrix, the observatories and the country pages lit "More").
+// Home lights the centre mark; pages of no arm (search, account, About, legal) light no tab.
+const ARM_TAB: Record<string, string> = { databases: 'databases', observatories: 'observatories', research: 'research', publications: 'news' };
+const tabOf = path === '/' ? 'home' : ARM_TAB[armOf(path) ?? ''] ?? '';
 const current = (id: string, _href: string) => id === tabOf;
 void active;
 const icons: Record<string, string> = {
@@ -27,6 +22,8 @@ const icons: Record<string, string> = {
   research: '<path d="M8 3h4M8.5 3v5L4 16a1 1 0 0 0 .9 1.5h10.2A1 1 0 0 0 16 16l-4.5-8V3M6 12.5h8"/>',
   hub: '<circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/>',
   more: '<circle cx="5" cy="10" r="1.2"/><circle cx="10" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/>',
+  observatories: '<path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2.4"/>',
+  news: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M6 7.5h8M6 10.5h8M6 13.5h5"/>',
 };
 ---
 <nav class="app-tabs" aria-label="App">
@@ -58,8 +55,9 @@ const icons: Record<string, string> = {
     background:rgba(246,243,236,0.94); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); border-top:1px solid #DCD6C8;
     padding:6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); view-transition-name:app-tabs; }
   .app-tab { display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 1px; text-decoration:none; color:#4A4F5C; font-size:10px; font-weight:600; letter-spacing:0; text-align:center; line-height:1.15; -webkit-tap-highlight-color:transparent; min-height:44px; justify-content:flex-start; transition:color .15s; }
-  .app-tab__label { max-width:72px; }
+  .app-tab__label { max-width:100%; white-space:nowrap; font-size:clamp(9.5px, 2.6vw, 10.5px); letter-spacing:-.01em; }
   .app-tab:active .app-tab__icon, .app-tab:active .app-mark { transform:scale(.9); }
+  .app-tab:focus-visible { outline:3px solid #B23B2E; outline-offset:-2px; border-radius:10px; }
   .app-tab[aria-current="page"] { color:#161A22; }
   .app-tab[aria-current="page"] .app-tab__icon { color:#B23B2E; }
   .app-tab__icon { display:flex; height:24px; align-items:center; transition:transform .12s ease; }
@@ -70,6 +68,8 @@ const icons: Record<string, string> = {
   .app-mark svg { display:block; }
   .app-tab--center[aria-current="page"] .app-mark { box-shadow:0 0 0 4px #F6F3EC, 0 0 0 6px #B23B2E, 0 10px 22px -6px rgba(178,59,46,.5); }
   .app-tab--center[aria-current="page"] { color:#B23B2E; }
+  .app-tab--center .app-tab__label { margin-top:4px; }
+  @media (prefers-reduced-motion: reduce) { .app-tab:active .app-tab__icon, .app-tab:active .app-mark { transform:none; } }
   .app-offline { position:fixed; left:12px; right:12px; bottom:calc(76px + env(safe-area-inset-bottom, 0px)); z-index:61; background:#161A22; color:#F6F3EC; font-size:13px; line-height:1.45; padding:12px 14px; border-radius:12px; }
 </style>
 

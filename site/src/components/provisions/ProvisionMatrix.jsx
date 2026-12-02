@@ -27,6 +27,8 @@ import HistoryStrip from './HistoryStrip.jsx';
 import StateDutiesStrip from '../state-duties/StateDutiesStrip.jsx';   // S3: "Duties on the state under this law" (a link; shown only while the feature operates)
 import HC from '../../content/law-provisions-changes.json';
 import { on as featureOn } from '../../lib/features.js';
+import X from '../../content/explorer.json';   // "Copy citation" and the citation format, shared with the explorer
+import { publicOrigin } from '../../lib/app-mode.js';
 import '../../styles/ds.css';
 import '../../styles/provisions-ds.css';
 
@@ -90,6 +92,20 @@ function Words({ cell, law, clamp }) {
   );
 }
 
+/** "Copy citation" for one cell (UX review, 2 Dec 2026; usability review 2, task 1.2: a cell could not be cited). The same
+ *  citation format as every database record in the explorer (content/explorer.json text.citeText); the address is the
+ *  cell's own link (?cell=…), on the website's address in the app. */
+function CiteCell({ law, provision, cell }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    const url = `${publicOrigin()}${location.pathname}${location.search}`;
+    const text = fill(X.text.citeText, { year: String(cell.coded_on ?? '').slice(0, 4) || new Date().getUTCFullYear(), title: `${law.short_name}, ${cell.articles || provision.label}: ${provision.label}`,
+      name: T.page.title, id: `${law.id}~${provision.key}`, url, date: fmtDate(new Date().toISOString().slice(0, 10)) });
+    try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 2400); } catch { window.prompt(X.ui.copyCite, text); }
+  };
+  return <button type="button" class="ds-btn ds-btn--line mx-btn-s" onClick={copy} aria-live="polite">{done ? '✓ ' + X.ui.copyCite : X.ui.copyCite}</button>;
+}
+
 /** The cell detail: a side sheet (a bottom sheet on phones). Esc or × closes; focus returns to where it was opened. */
 function CellZoom({ law, provision, cell, L, onClose }) {
   const x = useRef(null);
@@ -129,6 +145,7 @@ function CellZoom({ law, provision, cell, L, onClose }) {
           <div class="mx-zoom__btns">
             <a class="ds-btn ds-btn--ink mx-btn-s" href={cell.source_url || law.source_url} target="_blank" rel="noopener noreferrer">{C.source} <span aria-hidden="true">↗</span></a>
             {law.record_page && <a class="ds-btn ds-btn--line mx-btn-s" href={law.record_page}>{C.record}</a>}
+            <CiteCell law={law} provision={provision} cell={cell} />
           </div>
         </>
       )}

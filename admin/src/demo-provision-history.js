@@ -94,7 +94,7 @@ export function provisionHistoryDemo({ method, seg, q, body, me, ok, bad, can })
   if (method === 'GET' && r[0] === 'signals') {
     const laws = LAWS.map(([id, title, jurisdiction]) => ({ id, short_name: title.replace(' (demo)', ''), jurisdiction, current_text: texts.find((t) => t.law_id === id && t.is_current)?.id ?? null,
       signals: signals.filter((s) => s.law_id === id).length, open_task: tasks.find((t) => t.law_id === id && !['no_text_change', 'done'].includes(t.status)) ?? null }));
-    return ok({ signals, tasks, laws, can: { decide: true, import: me.role === 'admin', switch: (me.superAdmin === true || me.accountRole === 'super_admin') }, demo: true });
+    return ok({ signals, tasks, laws, public_history: state.public_history, can: { decide: true, import: me.role === 'admin', switch: (me.superAdmin === true || me.accountRole === 'super_admin') }, demo: true });
   }
   if (method === 'GET' && r[0] === 'tasks') return ok({ tasks });
   if (method === 'POST' && r[0] === 'tasks' && r[2] === 'decide') {

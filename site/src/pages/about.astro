@@ -18,11 +18,11 @@ const v = {
 
   
 
-  <section style="max-width:1440px; margin:0 auto; padding:88px 32px 72px;">
+  <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:88px 32px 72px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:64px; align-items:start;">
       <div style="border-left:2px solid #B23B2E; padding-left:24px; display:flex; flex-direction:column; height:100%;">
         <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
-        <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
+        <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:var(--h1-page); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
         <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 22px; max-width:440px;">{about.hero.intro}</p>
         <div style="margin:0 0 auto;"><Film /></div>
         <div style="display:flex; gap:32px; flex-wrap:wrap; padding-top:24px; margin-top:36px; border-top:1px solid #DCD6C8;">
@@ -64,7 +64,7 @@ const v = {
   <HowBuilt />
 
   <section style="background:#EFEAE0; padding:64px 32px 88px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
-    <div style="max-width:1440px; margin:0 auto;">
+    <div style="max-width:var(--page-in); margin:0 auto;">
     <div style="text-align:center; max-width:640px; margin:0 auto 40px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Principles</div>
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0;">{about.principlesTitle}</h2>
@@ -84,7 +84,7 @@ const v = {
   </section>
 
   <section style="background:#F6F3EC; padding:72px 0; border-top:1px solid #DCD6C8;">
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+    <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:36px; text-align:center;">Swiss Office &amp; Leadership</div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:2px; margin-bottom:44px; background:#DCD6C8; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">

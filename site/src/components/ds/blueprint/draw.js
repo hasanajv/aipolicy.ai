@@ -144,10 +144,14 @@ export function drawBlueprint(kind, D, o = {}) {
   {
     const nU = D.uses.length;
     let g = `<rect x="${bx - 8}" y="${y5 - sw / 2}" width="${bw + 16}" height="${sw}" fill="${INK}"/>` + ln(bx - 8, yc, bx + bw + 8, yc, { w: 2 }) + ln(bx - 8, yc + 4, bx + bw + 8, yc + 4, { w: 0.8 });
-    for (let i = 0; i <= nU; i++) { const x = fx(i / nU) + (i === 0 ? 2 : i === nU ? -2 : 0); g += ln(x, yc + 4, x, y5 - sw / 2, { w: i % nU ? 1 : 1.6 }); }
+    // phones (polish pass, 2 Dec 2026): five cells of 68 points cannot hold a 13-point label such as "Data & API" between
+    // two walls, so the inner dividers stop under the icons and the last label is set flush right inside the outer wall
+    const divEnd = ph ? yc + 16 + 17 + 6 : y5 - sw / 2;
+    for (let i = 0; i <= nU; i++) { const x = fx(i / nU) + (i === 0 ? 2 : i === nU ? -2 : 0); g += ln(x, yc + 4, x, i % nU ? divEnd : y5 - sw / 2, { w: i % nU ? 1 : 1.6 }); }
     D.uses.forEach((u, i) => {
       const x = fx((i + 0.5) / nU), iy = yc + (big ? 22 : ph ? 16 : 22), is = big ? 22 : 17;
-      g += icon(u.icon, x - is / 2, iy, is, INK, 1.7) + T(x, y5 - sw / 2 - (big ? 12 : 9) - (ph && i % 2 ? 17 : 0), big ? u.label : u.short, { a: 'middle', s: m, w: big ? 600 : 500 }) + `<circle class="kp" cx="${x}" cy="${iy + is / 2}" r="${big ? 22 : 16}" fill="none" stroke="${RED}" stroke-width="1.5" style="opacity:0"/>`;
+      const lastPh = ph && i === nU - 1;
+      g += icon(u.icon, x - is / 2, iy, is, INK, 1.7) + T(lastPh ? fx(1) - 8 : x, y5 - sw / 2 - (big ? 12 : 9) - (ph && i % 2 ? 17 : 0), big ? u.label : u.short, { a: lastPh ? 'end' : 'middle', s: m, w: big ? 600 : 500 }) + `<circle class="kp" cx="${x}" cy="${iy + is / 2}" r="${big ? 22 : 16}" fill="none" stroke="${RED}" stroke-width="1.5" style="opacity:0"/>`;
     });
     g += head(5, bx + 4, yc - 10) + side(5, yc - 10);
     s += lv(5, g);

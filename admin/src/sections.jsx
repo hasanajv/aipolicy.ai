@@ -289,6 +289,10 @@ export function currentTab(section, route, me) {
     .sort((a, b) => b.href.length - a.href.length)[0] ?? null;
 }
 
+/** Screens that are not a tab of their section but sit under one of its tools: the crumb shows the tool and the screen
+ *  (admin UX review, 2 Dec 2026: "Provision Matrix › Answer history" had no crumb of its own). */
+const SUBPAGES = [['provision-history', '#/provision-matrix', 'Answer history']];
+
 /** The header of every page in a section: breadcrumbs (group › section › part), what it is for, and its parts. */
 export function SectionBar({ section, route, me }) {
   const s = SECTIONS[section];
@@ -298,19 +302,31 @@ export function SectionBar({ section, route, me }) {
   const cur = currentTab(section, route, me);
   const group = groupOf(section);
   const first = sectionHref(section, me);
+  const path = route.replace(/^\//, '').split('?')[0];
+  const sub = !cur ? SUBPAGES.find(([p]) => path === p || path.startsWith(p + '/')) : null;
+  const subParent = sub ? tools.concat(tabs).find((x) => x.href === sub[1]) : null;
   return (
     <div class="sbar">
       <nav class="crumbs" aria-label="You are here"><ol>
         <li><a href="#/">Home</a></li>
         {group && <li><span>{group}</span></li>}
-        <li>{cur && cur.href !== first ? <a href={first}>{s.label}</a> : <span aria-current={!cur || cur.href === first ? 'page' : undefined}>{s.label}</span>}</li>
+        <li>{(cur && cur.href !== first) || sub ? <a href={first}>{s.label}</a> : <span aria-current={!cur || cur.href === first ? 'page' : undefined}>{s.label}</span>}</li>
         {cur && cur.href !== first && <li><span aria-current="page">{cur.label}</span></li>}
+        {subParent && <li><a href={subParent.href}>{subParent.label}</a></li>}
+        {sub && <li><span aria-current="page">{sub[2]}</span></li>}
       </ol></nav>
       <div class="sbar__head"><Icon name={s.icon} size={18} /><strong>{s.label}</strong></div>
       <p class="sbar__about">{s.about}</p>
       <details class="sbar__more"><summary>What is this?</summary><p>{s.about}</p></details>
       {tabs.length > 1 && <nav class="sbar__tabs" aria-label={`${s.label}: sections`}>{tabs.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>}
-      {tools.length > 0 && <nav class="sbar__tabs sbar__tools" aria-label={`More in ${s.label}`}><span class="sbar__toolslabel">More tools:</span>{tools.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>}
+      {tools.length > 0 && (tools.length <= 4
+        ? <nav class="sbar__tabs sbar__tools" aria-label={`More in ${s.label}`}><span class="sbar__toolslabel">More tools:</span>{tools.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>
+        // A long list (Law & Standards has 19) folds into one line: open on wide screens, closed on phones so the page
+        // itself comes first; the summary names the tool you are on (admin UX review, 2 Dec 2026).
+        : <details class="sbar__toolsbox" open={typeof window !== 'undefined' && window.innerWidth > 900}>
+          <summary>More tools ({tools.length}){tools.includes(cur) && <> · <b>{cur.label}</b></>}</summary>
+          <nav class="sbar__tabs sbar__tools" aria-label={`More in ${s.label}`}>{tools.map((x) => <a href={x.href} aria-current={x === cur ? 'page' : undefined}>{x.label}</a>)}</nav>
+        </details>)}
     </div>
   );
 }

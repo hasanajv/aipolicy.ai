@@ -42,7 +42,7 @@ import Firewall from '../components/about/Firewall.astro';
     <Firewall as="h2" id="sv-fw" />
   </section>
 
-  <section style="max-width:1440px; margin:0 auto; padding:0 32px 24px;">
+  <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px 24px;">
     <div class="arms-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;">
       {(v.arms ?? []).map((arm, $index) => (<Fragment>
         <a href={arm?.href} data-tilt="1" style={`text-decoration:none; color:#161A22; display:flex; flex-direction:column; gap:12px; padding:20px; background:#EFEAE0; border:1px solid #DCD6C8; border-left:4px solid ${arm?.accent ?? ""}; transition:transform 0.15s ease-out, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease; position:relative; overflow:hidden; transform-style:preserve-3d; will-change:transform; min-width:0; --hv-servic-1-0:${arm?.accentShadow ?? ""}; --hv-servic-1-1:${arm?.accentTint ?? ""}; --hv-servic-1-2:${arm?.accent ?? ""};`} class="hv-servic-1">
@@ -99,7 +99,7 @@ import Firewall from '../components/about/Firewall.astro';
     </div>
   </section>
 
-  <section style="max-width:1440px; margin:0 auto; padding:0 32px 100px;">
+  <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px 100px;">
     <div style="background:#161A22; display:grid; grid-template-columns:6px 1fr auto; align-items:center; gap:0;" class="cta-band">
       <div style="align-self:stretch; background:#B23B2E;"></div>
       <div style="padding:32px 36px;">

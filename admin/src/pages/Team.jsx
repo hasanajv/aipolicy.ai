@@ -141,6 +141,9 @@ export default function Team({ me }) {
       setBusy(''); setConfirm(null);
       if (!r.ok) return toast(errText(r), 'bad');
       toast('Two-step sign-in reset. They were signed out and set it up again at their next sign-in.');
+    } else if (action === 'role') {
+      setBusy(''); setConfirm(null);
+      await update(user, { role: confirm.role }, `${user.name} is now ${ROLE[confirm.role]?.label ?? confirm.role}. They were signed out and get the new rights at their next sign-in.`);
     } else {
       setBusy(''); setConfirm(null);
       await update(user, { active: action === 'reactivate' }, action === 'reactivate' ? 'Access restored' : 'Access removed and signed out everywhere');
@@ -148,6 +151,8 @@ export default function Team({ me }) {
     reload();
   };
   const TEXT = {
+    // A role change signs the person out, so it asks first (admin UX review, 2 Dec 2026: it used to apply on choosing).
+    role: ['Change the role?', `${confirm?.role ? `From ${ROLE[confirm.user.role]?.label ?? confirm.user.role} to ${ROLE[confirm.role]?.label ?? confirm.role}. ` : ''}They are signed out everywhere straight away and get the new rights at their next sign-in. ${confirm?.role ? ROLE[confirm.role]?.help ?? '' : ''}`, 'Change the role'],
     password: ['Reset password?', 'They’ll be signed out everywhere and get a new temporary password from you.', 'Reset password'],
     'two-step': ['Reset two-step sign-in?', 'Use this when someone has lost their phone and their recovery codes. They’re signed out everywhere, their recovery codes stop working, and they set up a new authenticator at their next sign-in (it is required for every account).', 'Reset'],
     deactivate: ['Remove access?', 'They’re signed out everywhere straight away and can’t sign in. Their name stays in the history. You can restore access later.', 'Remove access'],
@@ -172,7 +177,7 @@ export default function Team({ me }) {
                     <td><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="background:var(--ink-2)" aria-hidden="true">{initials(u.name)}</span><div><strong>{u.name}</strong>{u.id === me.id && <span class="muted"> (you)</span>}<div class="muted" style="font-size:12.5px">{u.email}</div></div></div></td>
                     <td>
                       <select class="select" style="width:auto; min-height:34px; padding-top:4px; padding-bottom:4px" aria-label={`Role of ${u.name}`} value={u.role} disabled={!u.active || u.id === me.id || locked || !superAdmin} title={!superAdmin ? 'Only a Super Administrator changes roles' : undefined}
-                        onChange={(e) => update(u, { role: e.currentTarget.value }, 'Role changed. They were signed out and get the new rights at their next sign-in.')}>
+                        onChange={(e) => { const role = e.currentTarget.value; e.currentTarget.value = u.role; if (role !== u.role) setConfirm({ user: u, action: 'role', role }); }}>
                         {Object.entries(ROLE).map(([k, v]) => <option value={k}>{v.label}</option>)}
                       </select>
                     </td>

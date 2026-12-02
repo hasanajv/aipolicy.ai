@@ -9,7 +9,12 @@ const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments',
   evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy', 'governance-implementation': 'Governance Implementation', 'bias-registry': 'Bias Registry',
   'ai-models': 'AI Models', 'research-publications': 'Research Publications', 'frontier-ai-observatory': 'Frontier AI & Models', 'ai-safety-observatory': 'AI Safety & Alignment', 'ai-risk-observatory': 'AI Risk Intelligence',
-  'ai-geopolitics-observatory': 'AI Geopolitics & Strategy', 'ai-socioeconomic-observatory': 'AI Socioeconomic Impact', 'ai-research-observatory': 'AI Research Intelligence' };
+  'ai-geopolitics-observatory': 'AI Geopolitics & Strategy', 'ai-socioeconomic-observatory': 'AI Socioeconomic Impact', 'ai-research-observatory': 'AI Research Intelligence',
+  // the observatories' step-2 tracker databases (admin UX review, 2 Dec 2026: their Approvals, Updates and Rejected tabs
+  // answered "could not load" in the demo)
+  'observatory-developments': 'Field Developments', 'safety-commitments': 'Safety Commitments', 'safety-frameworks': 'Safety Frameworks', 'strategic-measures': 'Strategic Measures',
+  'ai-risk-register': 'AI Risk Register', 'ai-security-incidents': 'AI Security Incidents', 'ai-risk-assessments': 'AI Risk Assessments', 'socioeconomic-evidence': 'Socioeconomic Evidence',
+  'socioeconomic-indicators': 'Socioeconomic Indicators', 'public-opinion-ai': 'Public Opinion on AI' };
 const AREA = { 'incident-map': 'incidents', 'law-and-standards': 'hub', 'algorithm-register': 'hub', 'bias-registry': 'reports' };
 const areaOf = (id) => AREA[id] ?? 'observatories';
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];

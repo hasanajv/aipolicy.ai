@@ -1,6 +1,6 @@
 /* Live Registry statistics (RegistryStats.jsx). One hue for magnitude; labels and values in text colours. */
 .rgs { margin:0 0 56px; }
-.rgs--web { max-width:1440px; margin:0 auto; padding:56px 32px 0; box-sizing:border-box; }
+.rgs--web { max-width:var(--page-max); margin:0 auto; padding:56px 32px 0; box-sizing:border-box; }
 @media (max-width:640px) { .rgs--web { padding:40px 16px 0; } }
 .rgs-eyebrow { font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px; }
 .rgs-title { font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px; }

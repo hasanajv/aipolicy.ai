@@ -227,7 +227,9 @@ describe('S2 public routes and admin (packages P3, P4)', () => {
     const s = await movedLaw(ctx);
     const { t } = await newerText(ctx, s);
     const admin = await staffCaller(ctx, 'admin', 'Test Admin'), sup = await staffCaller(ctx, 'super_admin');
-    expect((await admin('GET', '/law-provisions/versions/signals')).status).toBe(200);
+    const sig = await admin('GET', '/law-provisions/versions/signals');
+    expect(sig.status).toBe(200);
+    expect(((await sig.json()) as any).public_history).toBe(false);   // the switch as it stands (default off)
     const queue = await (await admin('GET', '/law-provisions/versions/queue')).json() as any;
     const g = queue.groups.find((x: any) => x.text_version_id === t.id);
     expect(g.counts).toEqual({ differs: 1, carried_forward: KEYS.length - 1, correction: 0, back_coding: 0 });
@@ -245,6 +247,7 @@ describe('S2 public routes and admin (packages P3, P4)', () => {
     expect((await admin('PUT', '/law-provisions/versions/public-api-history', { on: true })).status).toBe(403);
     // answers of a text that is not the current one are published now (the new text waits for its last answer): the switch may go on
     expect((await sup('PUT', '/law-provisions/versions/public-api-history', { on: true })).status).toBe(200);
+    expect(((await (await admin('GET', '/law-provisions/versions/signals')).json()) as any).public_history).toBe(true);
     const tl = await (await admin('GET', `/law-provisions/versions/timeline?law=${s.law}&provision=${P}`)).json() as any;
     expect(tl.versions.length).toBeGreaterThanOrEqual(2);
   });

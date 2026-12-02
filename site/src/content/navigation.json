@@ -69,7 +69,7 @@
     "href": "/ask/"
   },
   "footer": {
-    "blurb": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source. Based in Bern, Switzerland.",
+    "blurb": "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news. An independent, sourced record, based in Bern, Switzerland.",
     "locations": "Bern, Switzerland · ",
     "email": "info@aipolicy.ai",
     "columns": [
@@ -122,7 +122,7 @@
         "title": "Resources",
         "links": [
           {
-            "label": "Report AI Bias",
+            "label": "Report AI bias",
             "href": "/report-bias/"
           },
           {

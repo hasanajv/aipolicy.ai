@@ -89,7 +89,10 @@ function Records({ slug }) {
           {filters.map((x) => <select class="input" style="width:auto" value={f[x.name] ?? ''} onChange={(e) => set(x.name, e.currentTarget.value)} aria-label={x.label}>
             <option value="">{x.label}: any</option>{x.vocab.map((v) => <option value={v.code}>{v.label}</option>)}</select>)}
         </div>
-        {loading && !data ? <Loading rows={8} /> : !data?.items.length ? <Empty title="No records match" text="Change the filters, or create the first candidates from our own data." /> :
+        {loading && !data ? <Loading rows={8} /> : !data?.items.length ? ((data?.counts ?? []).reduce((a, x) => a + x.n, 0) === 0
+          // No record at all is not "no match" (admin UX review, 2 Dec 2026): say where records come from.
+          ? <Empty title="No records yet" text="New records arrive as candidates from the monthly update (or you add one by hand); each then waits for a person in Approvals. Nothing is public until it is approved." />
+          : <Empty title="No records match" text="Change the filters above, or choose “All” to see every state." />) :
           <div class="table-wrap"><table class="t"><thead><tr><th>Record</th><th>Status</th><th>Country</th><th>Origin</th><th class="num">Sources</th><th>Updated</th></tr></thead>
             <tbody>{data.items.map((r) => <tr class="click" onClick={() => { location.hash = `#/observatory/${slug}/record/${r.id}`; }}>
               <td><strong>{r.title}</strong><div class="muted" style="font-size:12.5px">{r.id}{r.procedural_status ? ` · ${meta?.enums?.procedural_status?.find((x) => x.code === r.procedural_status)?.label ?? r.procedural_status}` : ''}{r.respondent_name ? ` · ${r.respondent_name}` : ''}</div></td>

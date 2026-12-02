@@ -18,6 +18,7 @@ import Logo from './Logo.astro';
 import nav from '../content/navigation.json';
 import app from '../content/app.json';
 import { isApp } from '../lib/app-mode.js';
+import { armOf } from '../lib/arm-of.js';
 import F from '../content/arms/five-arms.json';
 import { on, hiddenHref, pricingListed } from '../lib/features.js';   // Everything visible is Live (content/features.json)
 
@@ -33,17 +34,7 @@ const { active: activeProp, variant = 'default', hideCta = false } = Astro.props
 // Which arm a page belongs to (the menu item it marks), from its address. Research & Analysis (owner, 1 Dec 2026: the
 // Analysis arm merged into Research) holds /research/ with its analysis tools, Ask aipolicy and the Hub's analysis pages
 // (content/arms/analysis.json `more`); the Hub's databases and every other database page sit under Databases.
-const ANALYSIS = ['/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
-  '/intelligence-hub/implementation/', '/intelligence-hub/countries/'];
-const armOf = (p: string) =>
-  p.startsWith('/observatories/') ? 'observatories'
-  : ANALYSIS.some((r) => p.startsWith(r)) ? 'research'
-  : ['/publications/', '/news/', '/newsletter/', '/newsroom/', '/intelligence-hub/reports/'].some((r) => p.startsWith(r)) ? 'publications'
-  : ['/research/', '/research-assistant/', '/experiments/', '/ask/'].some((r) => p.startsWith(r)) ? 'research'
-  : ['/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/intelligence-hub/', '/enforcement/', '/impact-assessments/',
-     '/standards-implementation/', '/governance-implementation/'].some((r) => p.startsWith(r)) ? 'databases'
-  : ['/about/', '/advisory/', '/contact/', '/services/'].some((r) => p.startsWith(r)) ? 'services'
-  : undefined;
+// Which arm a page belongs to (the menu item it marks): lib/arm-of.js, shared with the app's tab bar.
 const shownMenu = (l: { when?: string; href: string }) => (!l.when || (l.when === 'pricingListed' && pricingListed(F.pricing.listed))) && !hiddenHref(l.href);
 // Only what operates is shown (owner, 1 Dec 2026): Report AI bias while the Bias Registry intake is open, Ask aipolicy
 // once AI and subscriptions are on, the account icon once sign-in e-mails can be sent (content/features.json).
@@ -55,8 +46,9 @@ const isHome = variant === 'home';
 // It goes one step back in the app's own history; opened directly (a shared link, a fresh start), it goes to the page
 // one level up.
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-// App tabs follow the five arms (WP3.4, proposal for the owner; content/app.json): Home · Databases · AI News · Research · More.
-const TAB_ROOTS = ['/', '/databases/', '/research/', '/app/news/', '/app/more/'];
+// App tabs follow the four arms (content/app.json): Databases · Observatories · Home (centre) · Research · AI News; More is
+// the button at the top right of every app screen (UX review, 2 Dec 2026).
+const TAB_ROOTS = ['/', '/databases/', '/observatories/', '/research/', '/app/news/'];
 // The databases outside /registry/ and /intelligence-hub/ sit under their arm's tab (content/arms/databases.json): a
 // database's own page goes up to its tab, its other pages to the database's own page.
 const BIAS_DBS = ['/evaluations/', '/accountability/'];
@@ -66,6 +58,10 @@ const upOf = (p: string) =>
   p === '/registry/' || p === '/intelligence-hub/' ? '/databases/'
   : p.startsWith('/observatories/') && p !== '/observatories/' ? '/observatories/'
   : p === '/publications/' ? '/app/news/'
+  : p === '/app/more/' ? '/'
+  : p.startsWith('/ai-law-provisions/') ? (p === '/ai-law-provisions/' ? '/databases/' : '/ai-law-provisions/')
+  : p.startsWith('/intelligence-hub/countries/') && p !== '/intelligence-hub/countries/' ? '/intelligence-hub/countries/'
+  : armOf(p) === 'research' && p.startsWith('/intelligence-hub/') ? '/research/'
   : dbOf(p) ? (p === dbOf(p) ? (BIAS_DBS.includes(dbOf(p)!) ? '/databases/' : '/intelligence-hub/') : dbOf(p)!)
   : p === '/research-assistant/' || p === '/app/experiments/' || p === '/ask/' ? '/research/'
   : p.startsWith('/registry/incident-map/') ? (p === '/registry/incident-map/' ? '/databases/' : '/registry/incident-map/')
@@ -85,7 +81,7 @@ const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-b
 const inactiveStyle = 'font-weight:500;';
 ---
 <header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
-  <div class="site-header__bar" style={`max-width:1440px; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
+  <div class="site-header__bar" style={`max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
     {backHref && <a href={backHref} class="app-back" data-back aria-label={app.back}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"></path></svg></a>}
     <div class="site-header__logo"><Logo size={isHome ? 52 : 40} /></div>
 
@@ -113,6 +109,11 @@ const inactiveStyle = 'font-weight:500;';
       </a>}
       {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+      </a>}
+      {/* App only: "More" (every other page, search, the account) at the top right of every screen; the bottom bar holds
+          the four arms and Home (UX review, 2 Dec 2026). */}
+      {isApp && <a href={app.more.href} aria-label={app.more.title} title={app.more.title} class="icon-btn app-more-btn" aria-current={path === app.more.href ? 'page' : undefined}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.6"></circle><circle cx="10" cy="10" r="1.6"></circle><circle cx="15.5" cy="10" r="1.6"></circle></svg>
       </a>}
       {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
       {/* Design pass (1 Dec 2026, DRAFT label): while Ask aipolicy is hidden the red button leads to the six audience doors on Home. */}

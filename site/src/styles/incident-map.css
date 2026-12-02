@@ -287,7 +287,7 @@
 .im-method .ar-sub { margin-top: 6px; font-size: 12.5px; }
 
 /* ------------------------------------------------------------------------------------------------ the panel on the arm page (/registry/) */
-.imp-wrap { max-width: 1440px; margin: 0 auto; padding: 48px 32px 0; box-sizing: border-box; }
+.imp-wrap { max-width: var(--page-max); margin: 0 auto; padding: 48px 32px 0; box-sizing: border-box; }
 .imp-eyebrow { margin: 0 0 16px; font: 700 13px/1.3 'Sora', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #B23B2E; }
 .imp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); background: #fff; border: 1px solid #DCD6C8; border-top: 4px solid #161A22; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
 .imp:hover { border-color: #161A22; box-shadow: 8px 8px 0 #E4DFD2; transform: translate(-2px, -2px); }

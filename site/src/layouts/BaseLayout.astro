@@ -12,6 +12,10 @@ import '@fontsource/space-grotesk/700.css';
 import '../styles/global.css';
 import sora400 from '@fontsource/sora/files/sora-latin-400-normal.woff2?url';
 import sora700 from '@fontsource/sora/files/sora-latin-700-normal.woff2?url';
+// polish pass (2 Dec 2026): the menu (500) and the page titles (800) are in the first screen too; preloading them stops
+// the menu and the home heading from moving when the fonts arrive
+import sora500 from '@fontsource/sora/files/sora-latin-500-normal.woff2?url';
+import sora800 from '@fontsource/sora/files/sora-latin-800-normal.woff2?url';
 import '../styles/hover.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -84,6 +88,8 @@ const verify = !isApp && Astro.url.pathname === '/' ? { google: import.meta.env.
     <meta name="twitter:image" content={ogImage} />
     <link rel="preload" href={sora400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sora700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sora500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sora800} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#F6F3EC" />
@@ -93,6 +99,9 @@ const verify = !isApp && Astro.url.pathname === '/' ? { google: import.meta.env.
     <link rel="sitemap" href="/sitemap-index.xml" />
     {isApp && <link rel="manifest" href="/manifest.webmanifest" />}
     {isApp && <meta name="apple-mobile-web-app-capable" content="yes" />}
+    {isApp && <meta name="mobile-web-app-capable" content="yes" />}
+    {isApp && <meta name="apple-mobile-web-app-title" content="aipolicy" />}
+    {isApp && <meta name="apple-mobile-web-app-status-bar-style" content="default" />}
     {isApp && <style is:inline set:html={'@view-transition{navigation:auto}::view-transition-old(root){animation:160ms ease both appFadeOut}::view-transition-new(root){animation:220ms cubic-bezier(.2,.7,.2,1) both appFadeIn}@keyframes appFadeOut{to{opacity:0}}@keyframes appFadeIn{from{opacity:0;transform:translateY(6px)}}@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}'} />}
     <slot name="head" />
   </head>

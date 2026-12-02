@@ -49,7 +49,7 @@ export default function Candidates() {
   useEffect(() => { document.querySelector(`[data-row="${cur}"]`)?.scrollIntoView({ block: 'nearest' }); }, [cur]);
   return (
     <div class="stack">
-      <PageHeader title="Story ideas" sub="Candidate stories with the rule-based pre-score and the AI assessment. Significance (the editorial score) and factual confidence are judged separately. Selection fills the daily target with the strongest stories, never below the minimum score." />
+      <PageHeader title="Story ideas" sub="News items the crawler found, each a possible story. Two numbers help you choose: the score (how important the story is, 0–100) and the confidence (how sure we are of the facts). Open a story to write it, select it for today, or reject it. Nothing is published without an editor." />
       <div class="chips" role="group" aria-label="View">{Object.entries(VIEWS).map(([k, v]) => <button type="button" class="chip" aria-pressed={f.view === k} onClick={() => set({ view: k })}>{v}{data?.counts?.[k] != null ? ` · ${data.counts[k]}` : ''}</button>)}</div>
       <div class="toolbar" style="margin:0">
         <Search value={f.q} onInput={(v) => setF({ ...f, q: v, page: 1 })} placeholder="Search headlines (any language)" />
@@ -58,14 +58,14 @@ export default function Candidates() {
         <Select label="Min. score" value={f.minScore} onChange={(v) => set({ minScore: v })} options={{ 40: '40', 60: '60', 75: '75', 85: '85' }} all="Any" />
         <label class="row" style="gap:6px; font-size:13px"><span>Country</span><input class="input" style="width:70px" maxLength={3} value={f.country} onInput={(e) => set({ country: e.currentTarget.value.toUpperCase() })} /></label>
         <label class="row" style="gap:6px; font-size:13px"><span>Language</span><input class="input" style="width:60px" maxLength={2} value={f.language} onInput={(e) => set({ language: e.currentTarget.value.toLowerCase() })} /></label>
-        <Select label="Below pre-score" value={f.filtered} onChange={(v) => set({ filtered: v })} options={{ 0: 'Hide' }} all="Show" />
+        <Select label="Weak items (below the first check)" value={f.filtered} onChange={(v) => set({ filtered: v })} options={{ 0: 'Hide' }} all="Show" />
         <Select label="Sort" value={f.sort} onChange={(v) => set({ sort: v })} options={{ score: 'Editorial score', prescore: 'Pre-score', recent: 'Newest' }} all={null} />
       </div>
       {marked.length > 0 && <div class="notice notice--info" role="status"><span>{marked.length} marked.</span><Button size="sm" onClick={() => bulk('select')}>Select all marked</Button><Button size="sm" variant="danger" onClick={() => setRejecting({ bulk: true })}>Reject all marked</Button><Button size="sm" variant="ghost" onClick={() => setMarked([])}>Clear</Button></div>}
       <div class="card">
         {loading && !data ? <Loading /> : !items.length ? <Empty icon="news" title="No stories in this view" text="The engine adds candidates after each crawl cycle." /> : <>
           <div class="table-wrap" tabIndex={0} role="region" aria-label="Candidate stories">
-            <table class="t nw-dense"><thead><tr><th><span class="sr">Mark</span></th><th>Story</th><th>Where · when</th><th class="num">Sources</th><th class="num">Pre</th><th>Score</th><th>Confidence</th><th>Category</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
+            <table class="t nw-dense"><thead><tr><th><span class="sr">Mark</span></th><th>Story</th><th>Where · when</th><th class="num">Sources</th><th class="num" title="First check by written rules, before any assessment (0–10)">First check</th><th title="Editorial score: how important the story is (0–100)">Score</th><th>Confidence</th><th>Category</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead>
               <tbody>{items.map((s, i) => <tr data-row={i} class={`click${i === cur ? ' is-current' : ''}`} onClick={() => setCur(i)}>
                 <td><input type="checkbox" aria-label="Mark" checked={marked.includes(s.id)} onChange={() => setMarked(marked.includes(s.id) ? marked.filter((x) => x !== s.id) : [...marked, s.id])} /></td>
                 <td style="max-width:440px"><button type="button" class="linkbtn" style="text-align:left" onClick={() => setOpen(s)}><strong>{s.headline_en ?? s.headline ?? s.original?.title}</strong></button>

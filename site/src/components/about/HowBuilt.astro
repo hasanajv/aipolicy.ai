@@ -224,14 +224,14 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
   .hb__draw { margin:0 0 52px; padding:16px 0 14px; }
   .hb__draw figcaption { border-top:1px solid #DCD6C8; margin:12px 18px 0; padding-top:12px; }
   .hb__draw-note { margin:0; font-size:14.5px; line-height:1.55; color:#4A4F5C; }
-  @media (min-width:1280px) { .hb__draw { --w:min(1376px, calc(100vw - 64px)); width:var(--w); margin-left:calc((100% - var(--w)) / 2); box-sizing:border-box; border-left:0; border-right:0; } }
+  @media (min-width:1280px) { .hb__draw { --w:min(var(--page-max), calc(100vw - 64px)); width:var(--w); margin-left:calc((100% - var(--w)) / 2); box-sizing:border-box; border-left:0; border-right:0; } }
   .hb-fw { margin:18px 0 0; }
   .hb :global(.ds-live.hb-live) i { display:none; }
   .hb-paths__grid :global(.ds-live.hb-live) { color:#8FC7CC; }
   .hb__toc a span, .hb-s__n { font-size:var(--ds-label) !important; }
   @media (max-width:900px) { .hb__top { grid-template-columns:1fr; } .hb__tb { min-width:0; }  .hb__draw { border-left:0; border-right:0; } .hb__draw figcaption { margin:12px 0 0; } }
   .hb { background:#FBFAF6; border-top:1px solid #DCD6C8; padding:84px 32px 88px; scroll-margin-top:72px; }
-  .hb__in { max-width:1180px; margin:0 auto; }
+  .hb__in { max-width:var(--page-in); margin:0 auto; }
   .hb__head { max-width:760px; margin:0 0 44px; }
   .hb__k { margin:0 0 14px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#B23B2E; }
   .hb__title { margin:0 0 14px; font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-.025em; font-size:clamp(26px,3.2vw,38px); line-height:1.1; color:#161A22; }

@@ -22,6 +22,13 @@
   --card-hover-lift: translateY(-2px);
 }
 
+/* One page column for the whole site (polish pass, 2 Dec 2026; docs/SIZING-AUDIT-2026-12-02.md): 1320 wide with its
+   32 px gutters, centred, so the header, every page's content and the footer share the home page's left edge.
+   --page-max = the outer width of a border-box wrapper; --page-in = the content width of a content-box wrapper. */
+:root { --page-max: 1320px; --page-in: 1256px;
+  /* page titles (h1 of every page but Home's hero) grow with the screen like the home hero: 28 on phones, 40 at 1366,
+     about 49 at 1920, never above 50 */
+  --h1-page: clamp(28px, 1.6vw + 18px, 50px); }
 body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
 a { color:#B23B2E; }
 a:hover { color:#8E2E24; }
@@ -33,6 +40,8 @@ a:hover { color:#8E2E24; }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
 
 .footer-link:hover { color:#B23B2E !important; }
+/* phones: footer links get finger-sized rows (polish pass, 2 Dec 2026) */
+@media (max-width: 640px) { .footer-link { padding-block:8px !important; } }
 a:hover .cta-arrow { transform:translateX(3px); }
 
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -93,7 +102,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([data-bare]):focus, select:
   border-color: #161A22 !important;
   box-shadow: 0 0 0 3px rgba(178, 59, 46, 0.18);
 }
-input:not([type="checkbox"]):not([type="radio"]):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+/* sliders keep the red focus outline (polish pass, 2 Dec 2026): they have no field border to show focus */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 input::placeholder, textarea::placeholder { color: #8A8F9A; opacity: 1; }
 select {
   appearance: none;
@@ -140,6 +150,14 @@ button[style*="background:#B23B2E"]:not(:disabled):hover { background: #8E2E24 !
 .is-app .site-nav, .is-app .menu-toggle, .is-app .mobile-menu, .is-app .site-header__actions .btn-primary { display:none !important; }
 html.is-app .site-header .site-header__actions { display:flex !important; }
 .is-app .site-header__actions .icon-btn { width:38px !important; height:38px !important; background:#FFFFFF; }
+/* App header buttons (search, account, More): 38 px circles with a 44 px tap area; More is marked while its page is open
+   (UX review, 2 Dec 2026). */
+.is-app .site-header__actions .icon-btn { position:relative; }
+.is-app .site-header__actions .icon-btn::after { content:''; position:absolute; inset:-3px; border-radius:50%; }
+.is-app .site-header__actions .icon-btn:active { background:#EFEAE0 !important; }
+.is-app .site-header__actions .icon-btn:focus-visible { outline:3px solid #B23B2E; outline-offset:2px; }
+.app-more-btn { display:flex; align-items:center; justify-content:center; flex:none; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; }
+.app-more-btn[aria-current="page"] { background:#161A22 !important; border-color:#161A22 !important; color:#F6F3EC !important; }
 .is-app .site-header__bar { padding:12px 20px !important; }
 .is-app .site-header__logo svg, .is-app .site-header__logo img { max-height:34px; width:auto; }
 /* App back button (every page that is not the first page of a tab): left of the logo, 44 px target. */
@@ -218,4 +236,17 @@ a .brand.brand { color:inherit; }
   .aipolicy-cookie-banner .ck-more { display: none; }
   .aipolicy-cookie-banner .ck-btns { width: 100%; justify-content: flex-end; flex-wrap: nowrap !important; gap: 8px !important; }
   .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 12.5px !important; min-height: 36px; }
+}
+
+/* ---------- Touch screens: finger-sized targets (UX review, 2 Dec 2026) ----------
+   Stand-alone text links ("Explore all records →", "See all results …", "Read at …") get an invisible 44 px tall hit
+   area (nothing moves); small buttons and disclosure rows grow to 44 px. */
+@media (pointer: coarse) {
+  html .obs-product__explore, html .obs-diff__link, html .arm-more, html .gs-link, html .np-more, html .nd-item__read { position: relative; }
+  html .obs-product__explore::after, html .obs-diff__link::after, html .arm-more::after, html .gs-link::after, html .np-more::after, html .nd-item__read::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  html .dv-btn-s, html .npx__seg, html .mx-dl__json, html .rs-savebar button, html .dv-rail__sum { min-height: 44px; }
+  html .dv-more summary, html .ds-alt > summary { min-height: 44px; }
+  html .dbo__details summary, html .an-rules summary, html .an-table summary { padding-block: 12px; }
+  .is-app .site-header__logo a { display: flex; align-items: center; min-height: 44px; }
 }

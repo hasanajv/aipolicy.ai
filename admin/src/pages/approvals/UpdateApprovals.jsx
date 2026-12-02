@@ -6,7 +6,10 @@
 // ages. A batch decision needs a reason and is the SAME per-item decision repeated, through each queue's own route and
 // checks (POST /update-approvals/batch); refused items are listed with the reason. Nothing is published without a person.
 import { useState } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pill, Chips, Confirm, toast, errText, fmtDateTime } from '../../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pill, Chips, Confirm, HowTo, toast, errText, fmtDateTime } from '../../ui.jsx';
+// The items' states in plain words (admin UX review, 2 Dec 2026); an unknown state is shown as it comes.
+const STATE_WORDS = { candidate: 'new, not yet public', pending: 'waiting to be checked', in_review: 'being reviewed', awaiting_approval: 'ready for your approval', 'awaiting approval': 'ready for your approval',
+  'waiting for the owner': 'waiting for your decision', 'awaiting verification': 'facts being checked', held: 'held by the source check' };
 
 const SRC_TONE = { database: 'info', held: 'bad', cycle: 'work', news: 'new', newsletter: 'info', knowledge: 'off', ai_output: 'work' };
 const SRC_SHORT = { database: 'Database', held: 'Held', cycle: 'Owner decision', news: 'News', newsletter: 'Newsletter', knowledge: 'Duplicates', ai_output: 'AI output' };
@@ -50,6 +53,13 @@ export default function UpdateApprovals() {
   return (
     <div class="stack">
       <PageHeader title="Update approvals" sub="Everything waiting for a person's decision, from the monthly cycle and every other pipeline, in one place. A batch decision goes through each database's own approval, with its checks and your permissions." />
+      <HowTo id="update-approvals">
+        <ul>
+          <li>Each row is something new or changed that waits for a person. <b>Open</b> shows it in full, where you can approve or reject it on its own.</li>
+          <li>To decide many at once, tick them (or "Select the … decidable"), then <b>Approve selected</b> or <b>Reject selected</b>. You give one reason; each item still goes through its own checks.</li>
+          <li>Some items (newsletter editions, law proposals, held records) can only be decided on their own screen: their row says so.</li>
+        </ul>
+      </HowTo>
       {data.demo && <div class="notice notice--warn" role="note"><Icon name="alert" size={18} />Sample data (demo build): invented items. Nothing is live, published or saved.</div>}
       <section class="card card__pad">
         <div class="grid grid--4" style="gap:12px">
@@ -64,7 +74,7 @@ export default function UpdateApprovals() {
         <p class="muted" style="margin:0 0 8px">An observatory publishes nothing itself: its new records are decided in the database it points to.</p>
         <ul style="margin:0; padding-left:18px">{data.observatories.map((o) => <li><a href={o.link}>{o.label}</a>: {o.waiting} waiting, decided in {o.points_to.join(' and ')}</li>)}</ul></section>}
 
-      <div class="toolbar" style="margin:0; flex-wrap:wrap; gap:10px">
+      <div class="toolbar ua-bar" style="margin:0; flex-wrap:wrap; gap:10px">
         <Chips label="Group by" value={view} onChange={setView} items={[{ id: 'cycle', label: 'By cycle' }, { id: 'database', label: 'By database' }]} />
         <span class="muted">{chosen.length} selected</span>
         <Button variant="primary" disabled={!data.can.decide || !canApprove} onClick={() => setDialog('approve')}>Approve selected…</Button>
@@ -84,14 +94,14 @@ export default function UpdateApprovals() {
             <div class="ph" style="margin:0 0 8px"><div><h2 class="nr-h" style="margin:0">{g.label}{g.link && <> · <a href={g.link} style="font-weight:400">open the run</a></>}</h2>
               <p class="muted" style="margin:2px 0 0">{g.count} waiting · oldest {ageText(g.oldest_days)} · {g.by_kind.map((k) => `${k.n} ${SRC_SHORT[k.source] ?? k.source}`).join(', ')}</p></div>
               {g.batchable > 0 && data.can.decide && <Button size="sm" variant="ghost" onClick={() => toggleGroup(g)}>Select the {g.batchable} decidable</Button>}</div>
-            <div class="table-wrap"><table class="t"><thead><tr><th scope="col"><span class="sr">Select</span></th><th scope="col">Item</th><th scope="col">From</th><th scope="col">State</th><th scope="col" style="text-align:right">Waiting</th><th scope="col">Decide</th></tr></thead>
+            <div class="table-wrap"><table class="t"><thead><tr><th scope="col"><span class="sr">Select</span></th><th scope="col">Item</th><th scope="col">From</th><th scope="col">Where it stands</th><th scope="col" style="text-align:right">Waiting</th><th scope="col">Decide</th></tr></thead>
               <tbody>{xs.map((i) => <tr>
                 <td>{(i.batch.approve || i.batch.reject) && data.can.decide ? <input type="checkbox" aria-label={`Select ${i.title}`} checked={!!sel[i.uid]} onChange={() => toggle(i)} /> : null}</td>
                 <td><strong>{i.title}</strong>{i.detail && <div class="muted" style="font-size:12px">{i.detail}</div>}</td>
                 <td><Pill tone={SRC_TONE[i.source]}>{SRC_SHORT[i.source]}</Pill>{i.database_label && <div class="muted" style="font-size:12px">{i.database_label}</div>}</td>
-                <td>{i.state ?? '—'}</td>
+                <td>{i.state ? (STATE_WORDS[i.state] ?? i.state) : '—'}</td>
                 <td style="text-align:right">{ageText(i.age_days)}</td>
-                <td>{i.link && <a href={i.link}>Open</a>}{!(i.batch.approve && i.batch.reject) && i.why_not_batch && <div class="muted" style="font-size:12px">{i.why_not_batch}</div>}</td>
+                <td>{i.link && <a class="btn btn--secondary btn--sm" href={i.link}>Open</a>}{!(i.batch.approve && i.batch.reject) && i.why_not_batch && <div class="muted" style="font-size:12px">{i.why_not_batch}</div>}</td>
               </tr>)}</tbody></table></div>
           </section>;
         })}

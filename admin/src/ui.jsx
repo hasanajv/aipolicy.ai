@@ -38,11 +38,21 @@ export function saveBlob({ blob, name }) {
 
 // ---------------------------------------------------------------- toasts
 let pushToast = () => {};
-export const toast = (text, tone = 'ok') => pushToast({ text, tone, id: Math.random() });
+/** A short message after an action. `action` ({ label, run }) adds one button, for example Undo. A message stays at least
+ *  4 seconds, longer when it is long or when something went wrong (admin UX review, 2 Dec 2026: errors vanished before
+ *  they could be read), and can be closed. */
+export const toast = (text, tone = 'ok', action = null) => pushToast({ text, tone, action, id: Math.random() });
 export function Toasts() {
   const [items, setItems] = useState([]);
-  pushToast = (t) => { setItems((x) => [...x, t].slice(-3)); setTimeout(() => setItems((x) => x.filter((i) => i.id !== t.id)), 3800); };
-  return <div class="toasts" role="status" aria-live="polite">{items.map((t) => <div class={`toast ${t.tone === 'bad' ? 'toast--bad' : ''}`} key={t.id}><Icon name={t.tone === 'bad' ? 'alert' : 'check'} size={18} />{t.text}</div>)}</div>;
+  const close = (id) => setItems((x) => x.filter((i) => i.id !== id));
+  pushToast = (t) => {
+    setItems((x) => [...x, t].slice(-3));
+    const ms = Math.min(12000, Math.max(4000, String(t.text ?? '').length * 60) + (t.tone === 'bad' ? 3000 : 0) + (t.action ? 3000 : 0));
+    setTimeout(() => close(t.id), ms);
+  };
+  return <div class="toasts" role="status" aria-live="polite">{items.map((t) => <div class={`toast ${t.tone === 'bad' ? 'toast--bad' : ''}`} key={t.id}><Icon name={t.tone === 'bad' ? 'alert' : 'check'} size={18} /><span class="toast__t">{t.text}</span>
+    {t.action && <button type="button" class="toast__act" onClick={() => { close(t.id); t.action.run(); }}>{t.action.label}</button>}
+    <button type="button" class="toast__x" aria-label="Close the message" onClick={() => close(t.id)}><Icon name="x" size={16} /></button></div>)}</div>;
 }
 
 /** Plain-language messages for API error codes. */
@@ -217,8 +227,27 @@ export function Search({ value, onInput, placeholder, label }) {
   return <label class="search"><span class="sr">{label || placeholder}</span><Icon name="search" size={16} /><input class="input" type="search" value={value} placeholder={placeholder} onInput={(e) => onInput(e.currentTarget.value)} /></label>;
 }
 
-export function Tabs({ tabs, value, onChange }) {
-  return <div class="tabs" role="tablist">{tabs.map((t) => <button type="button" role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)}>{t.label}{t.count != null && <span class="count">{t.count}</span>}</button>)}</div>;
+export function Tabs({ tabs, value, onChange, label }) {
+  const key = (e) => {
+    const i = tabs.findIndex((t) => t.id === value);
+    const to = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    onChange(tabs[to].id);
+    const list = e.currentTarget;
+    setTimeout(() => list.querySelectorAll('[role="tab"]')[to]?.focus(), 0);
+  };
+  return <div class="tabs" role="tablist" aria-label={label} onKeyDown={key}>{tabs.map((t) => <button type="button" role="tab" aria-selected={value === t.id} tabIndex={value === t.id ? 0 : -1} onClick={() => onChange(t.id)}>{t.label}{t.count != null && <span class="count">{t.count}</span>}</button>)}</div>;
+}
+
+/** "How this works": a short plain-language box at the top of a working screen: what it is for and what each button
+ *  does. Open the first time; the reader's choice to fold it is remembered in this browser (admin UX review, 2 Dec 2026). */
+export function HowTo({ id, title = 'How this works', children }) {
+  const k = `aip-howto-${id}`;
+  let folded = false;
+  try { folded = localStorage.getItem(k) === '0'; } catch { /* storage may be blocked */ }
+  return <details class="howto" open={!folded} onToggle={(e) => { try { localStorage.setItem(k, e.currentTarget.open ? '1' : '0'); } catch { /* ignore */ } }}>
+    <summary><Icon name="info" size={16} />{title}</summary>{children}</details>;
 }
 
 /** Debounced value for search boxes. */

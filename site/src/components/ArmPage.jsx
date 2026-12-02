@@ -87,11 +87,11 @@ export default class ArmPage extends Component {
     return (
 <Fragment>
 {!p0.bodyOnly && (<Fragment>
-<section class={cls('arm-c-back')} style="max-width:1440px; margin:0 auto; padding:56px 32px 0;">{" "}
+<section class={cls('arm-c-back')} style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:56px 32px 0;">{" "}
   <a href="/services/" style="text-decoration:none; font-size:13.5px; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
 
-<section class={cls('arm-c-hero')} style="max-width:1440px; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
+<section class={cls('arm-c-hero')} style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:19px; flex-shrink:0;">{v.num}</div>{" "}
@@ -156,7 +156,7 @@ export default class ArmPage extends Component {
 </section>
 
 <section class={cls('arm-c-stats')} style="border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; background:#EFEAE0;">{" "}
-  <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px, 100%), 1fr));">{" "}
+  <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(140px, 100%), 1fr));">{" "}
     {(v.stats ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
       <div style={`padding:26px 24px; border-right:${st?.borderRight ?? ""};`}>{" "}
         <div style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:24px; font-weight:700; color:#161A22;">{st?.value}</div>{" "}
@@ -168,7 +168,7 @@ export default class ArmPage extends Component {
 </Fragment>)}
 {this.props.children}
 
-<section id="capabilities" style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
+<section id="capabilities" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Capabilities</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">What{" "}<span style="color:#B23B2E;">ai</span>policy{v.armNameRest}{" "}delivers.</h2>{" "}
   <p style="font-size:15.5px; color:#4A4F5C; margin:0 0 32px;">A focused portfolio, defensible to regulators, courts and peer review.</p>{" "}
@@ -197,7 +197,7 @@ export default class ArmPage extends Component {
 </Fragment>)}
 
 <section style="background:#EFEAE0; padding:64px 0; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">{" "}
-  <div style="max-width:1440px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:56px;">{" "}
+  <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:56px;">{" "}
     <div>{" "}
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Who it's for</div>{" "}
       <p style="font-size:15px; color:#4A4F5C; font-style:italic; margin:0 0 20px;">{v.whoTagline}</p>{" "}
@@ -237,7 +237,7 @@ export default class ArmPage extends Component {
   </div>
 </Fragment>)}
 
-{(v.workstreams ?? []).length > 0 && <section style="max-width:1440px; margin:0 auto; padding:64px 32px;">{" "}
+{(v.workstreams ?? []).length > 0 && <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Workstreams</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">Organised by purpose.</h2>{" "}
   <p style="font-size:15.5px; color:#4A4F5C; margin:0 0 36px; max-width:640px;">Outputs, reports and engagements are published here as they're released.</p>{" "}
@@ -256,7 +256,7 @@ export default class ArmPage extends Component {
 </section>}
 
 {!p0.bodyOnly && (
-<section style="max-width:1440px; margin:0 auto; padding:56px 32px;">{" "}
+<section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:56px 32px;">{" "}
   <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">Explore the other arms</div>{" "}
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:16px;">{" "}
     {(v.otherArms ?? []).map((oa, $index) => (<Fragment key={$index}>{" "}

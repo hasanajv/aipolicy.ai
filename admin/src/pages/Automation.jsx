@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'preact/hooks';
-import { api, useLoad, PageHeader, Loading, Empty, Button, Search, Icon, fmtDateTime, ago, toast, errText } from '../ui.jsx';
+import { api, useLoad, PageHeader, Loading, Empty, Button, Search, Icon, Dialog, Confirm, Field, fmtDateTime, ago, toast, errText } from '../ui.jsx';
 
 // AI & automation (admins): which AI models are set up, what they are used for, the prompts they follow,
 // the schedule, and whether each source is being read.
@@ -109,18 +109,18 @@ function AiControl({ control, reload }) {
   const [month, setMonth] = useState(control.monthlyUsd == null ? '' : String(control.monthlyUsd));
   const [ask, setAsk] = useState(control.askPerDay == null ? '' : String(control.askPerDay));
   const [busy, setBusy] = useState(false);
-  const save = async (next) => {
-    // Switching AI on: Super Administrator only, typing the owner's exact words (the server checks both).
-    if (control.paused && !next.paused) {
-      const typed = window.prompt('Only a Super Administrator can switch AI on. Type exactly: switch AI on');
-      if (typed == null) return;
-      next = { ...next, confirm: typed.trim() };
-    }
+  // Switching AI on and pausing it each open a dialog that says what will happen (admin UX review, 2 Dec 2026: switching
+  // on used the browser's prompt box, and pausing happened on one click). Switching on still needs the owner's exact
+  // words, typed (Super Administrator only; the server checks both).
+  const [dlg, setDlg] = useState(null);   // 'on' | 'pause' | null
+  const [typed, setTyped] = useState('');
+  const save = async (next, what) => {
     setBusy(true);
     const r = await api('PUT', '/automation/ai-control', next);
     setBusy(false);
-    if (!r.ok) return toast(r.data?.message || 'Could not save', 'bad');
-    toast(next.paused ? 'AI is paused. Nothing will be spent.' : 'AI is on.');
+    if (!r.ok) return toast(r.data?.error === 'confirmation_required' ? 'Type the words exactly: switch AI on' : r.data?.message || 'Could not save', 'bad');
+    setDlg(null); setTyped('');
+    toast(what === 'limits' ? 'Limits saved. They apply from the next AI request.' : next.paused ? 'AI is paused. Nothing will be spent.' : 'AI is on, within the limits shown.');
     reload();
   };
   const dailyUsd = limit.trim() === '' ? null : Math.max(0, Number(limit) || 0);
@@ -130,20 +130,30 @@ function AiControl({ control, reload }) {
   return (
     <section class="card" style={`border-left:4px solid ${control.paused ? '#B23B2E' : '#2F5D62'}`}>
       <div class="card__head"><h2>{control.paused ? 'AI is paused: nothing is being spent' : 'AI is on'}</h2>
-        <Button variant={control.paused ? 'primary' : 'ghost'} disabled={busy} onClick={() => save({ paused: !control.paused, ...limits })}>{control.paused ? 'Switch AI on' : 'Pause all AI'}</Button></div>
+        <Button variant={control.paused ? 'primary' : 'danger'} disabled={busy} onClick={() => { setTyped(''); setDlg(control.paused ? 'on' : 'pause'); }}>{control.paused ? 'Switch AI on…' : 'Pause all AI…'}</Button></div>
       <div class="card__body stack">
         <p class="muted" style="margin:0">{control.paused
           ? 'While paused, no AI call is made anywhere, so there is no AI cost. The website, app, bias reports, experiments and the Intelligence Hub keep working, and sources are still read. What needs AI waits: news articles are not written, new Hub documents are not processed, and source checks use text matching only.'
           : 'AI writes news drafts, reads new Hub documents and checks sources. People still decide what is published.'}</p>
         <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap">
           <label class="field" style="margin:0"><span>Daily limit for all AI, in US dollars</span>
-            <input type="number" min="0" max="1000" step="0.5" value={limit} onInput={(e) => setLimit(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
+            <input class="input" type="number" inputMode="decimal" min="0" max="1000" step="0.5" value={limit} onInput={(e) => setLimit(e.currentTarget.value)} placeholder="no limit" style="width:140px" /></label>
           <label class="field" style="margin:0"><span>Monthly limit for operational AI, in US dollars (at most 40)</span>
-            <input type="number" min="0" max="40" step="1" value={month} onInput={(e) => setMonth(e.currentTarget.value)} placeholder="40" style="width:140px" /></label>
+            <input class="input" type="number" inputMode="decimal" min="0" max="40" step="1" value={month} onInput={(e) => setMonth(e.currentTarget.value)} placeholder="40" style="width:140px" /></label>
           <label class="field" style="margin:0"><span>Ask questions per day (all visitors)</span>
-            <input type="number" min="0" max="100000" step="1" value={ask} onInput={(e) => setAsk(e.currentTarget.value)} placeholder={`server default (${control.askPerDayDefault ?? 300})`} style="width:170px" /></label>
-          <Button variant="ghost" disabled={busy} onClick={() => save({ paused: control.paused, ...limits })}>Save limits</Button>
+            <input class="input" type="number" inputMode="numeric" min="0" max="100000" step="1" value={ask} onInput={(e) => setAsk(e.currentTarget.value)} placeholder={`server default (${control.askPerDayDefault ?? 300})`} style="width:210px" /></label>
+          <Button variant="secondary" disabled={busy} onClick={() => save({ paused: control.paused, ...limits }, 'limits')}>Save limits</Button>
         </div>
+        <Dialog open={dlg === 'on'} title="Switch AI on?" onClose={() => setDlg(null)}
+          footer={<><Button variant="ghost" onClick={() => setDlg(null)}>Cancel</Button><Button variant="primary" loading={busy} disabled={typed.trim() !== 'switch AI on'} onClick={() => save({ paused: false, ...limits, confirm: typed.trim() })}>Switch AI on</Button></>}>
+          <p style="margin:0">From now on AI may draft news articles, read new Hub documents and help check sources. AI costs money, within these limits:</p>
+          <ul style="margin:0; padding-left:18px"><li>at most {limits.dailyUsd != null ? `US$${limits.dailyUsd} a day` : 'no daily limit'}</li><li>at most US${limits.monthlyUsd ?? 40} a month for operational AI</li></ul>
+          <p class="muted" style="margin:0">People still decide what is published. You can pause AI again at any time. Only a Super Administrator can switch it on.</p>
+          <Field label="To confirm, type: switch AI on"><input class="input" value={typed} autocomplete="off" spellcheck={false} onInput={(e) => setTyped(e.currentTarget.value)} /></Field>
+        </Dialog>
+        <Confirm open={dlg === 'pause'} title="Pause all AI?" danger confirmLabel="Pause all AI" busy={busy} onClose={() => setDlg(null)} onConfirm={() => save({ paused: true, ...limits })}>
+          <p style="margin:0">No AI call is made anywhere from now on, so nothing more is spent. The website, the app and the databases keep working; news articles are not drafted and new Hub documents wait. Requests already running finish.</p>
+        </Confirm>
         <p class="muted" style="margin:0; font-size:13px">Spent today: ${Number(control.spentTodayUsd || 0).toFixed(2)}{control.dailyUsd != null ? ` of $${control.dailyUsd}` : ''}. Spent this month: ${Number(control.spentMonthUsd || 0).toFixed(2)}{control.monthlyUsd != null ? ` of $${control.monthlyUsd}` : ''}. When a limit is reached, AI stops until the next day or the next month (UTC). These are the operational AI limits; Ask aipolicy has its own ledger. Budgets, shares, thresholds and the model catalogue are in the <a href="#/cost-control">Cost Control Centre</a>. Only a Super Administrator can switch AI on.</p>
       </div>
     </section>

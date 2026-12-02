@@ -62,7 +62,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
       <h2 class="arm-h2" id="rs-h">{P.research.title}</h2>
       <p class="arm-note">{P.research.note}</p>
     </div>
-    {on('researchLab') && <section id="experiments" class="rx" style="max-width:1440px; margin:0 auto; padding:10px 32px 8px;">
+    {on('researchLab') && <section id="experiments" class="rx" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:10px 32px 8px;">
       <p class="arm-hero__kicker" style="margin-bottom:10px">{F.research.labEyebrow}</p>
       <OpenStudies client:load />
     </section>}
@@ -70,7 +70,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   {/* Monthly reports and the library placeholder: shown once the first report is published (content/features.json researchReports). */}
   {on('researchReports') && <Fragment>
   <section style="background:#F6F3EC; padding:64px 0 8px;">
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+    <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Monthly reports</div>
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px;">State of AI Bias, every month.</h2>
       <p style="font-size:16px; color:#4A4F5C; margin:0 0 8px; max-width:680px;">A summary of every issue is free to read. The full report — underlying data, methodology and sector breakdowns — will be available to signed-in subscribers once the first issue is published.</p>
@@ -92,7 +92,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   </section>
 
   <section style="background:#EDE8DB; padding:56px 0;">
-    <div style="max-width:1440px; margin:0 auto; padding:0 32px;">
+    <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Library</div>
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px;">Publications, datasets &amp; links.</h2>
       <p style="font-size:16px; color:#4A4F5C; margin:0 0 40px; max-width:680px;">The catalogue that will hold our studies, working papers, briefings and external references. Nothing is listed yet — the first entries will be announced here and in the changelog.</p>

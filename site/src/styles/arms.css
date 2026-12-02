@@ -1,17 +1,18 @@
 /* The five arms' landing pages (/databases/, /observatories/, /analysis/, /publications/) and the Ask aipolicy box
    (WP3.4). Same palette, type and frames as the existing arm and Hub pages: paper #F6F3EC, panel #EFEAE0, line #DCD6C8,
    ink #161A22, muted #4A4F5C, brand red #B23B2E; Sora for headings. No new colours. */
-.arm-wrap { max-width:1440px; margin:0 auto; padding:0 32px; box-sizing:border-box; }
-.arm-hero { padding:56px 0 30px; border-bottom:1px solid #DCD6C8; }
+.arm-wrap { max-width:var(--page-max); margin:0 auto; padding:0 32px; box-sizing:border-box; }
+.arm-hero { padding:clamp(32px, 6vh, 56px) 0 30px; border-bottom:1px solid #DCD6C8; }
 .arm-hero__kicker { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin:0 0 16px; }
 .arm-hero__num { font-family:'SF Mono','Roboto Mono',monospace; letter-spacing:0.04em; color:#4A4F5C; }
 .arm-badge { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#4A4F5C; border:1px solid #DCD6C8; padding:2px 7px; border-radius:2px; background:#F6F3EC; }
-.arm-hero__title { font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.6vw,40px); line-height:1.1; margin:0 0 16px; max-width:900px; }
+.arm-hero__title { font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:var(--h1-page); line-height:1.08; margin:0 0 16px; max-width:900px; text-wrap:balance; }
 .arm-hero__lede { font-size:16.5px; line-height:1.62; color:#4A4F5C; margin:0; max-width:780px; }
 .arm-hero__actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:24px; }
-.arm-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-size:15px; font-weight:700; padding:14px 24px; border-radius:2px; box-shadow:0 10px 30px rgba(178,59,46,0.25); transition:background 0.15s ease; }
+/* the same button as Home's hero (.ds-btn): 14.5 px bold, 46 px high, flat (polish pass, 2 Dec 2026) */
+.arm-btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; background:#B23B2E; color:#F6F3EC !important; font-family:'Sora',sans-serif; font-size:14.5px; font-weight:700; padding:13px 20px; min-height:46px; box-sizing:border-box; border-radius:2px; transition:background 0.15s ease; }
 .arm-btn:hover { background:#8E2E24; }
-.arm-btn--ink { background:#161A22; box-shadow:0 10px 30px rgba(22,26,34,0.18); }
+.arm-btn--ink { background:#161A22; }
 .arm-btn--ink:hover { background:#2B303B; }
 
 .arm-section { padding:40px 0 8px; }
@@ -64,6 +65,7 @@
 .obs-note { font-size:13.5px; line-height:1.55; color:#4A4F5C; border-left:3px solid #B23B2E; padding:6px 0 6px 12px; margin:0 0 22px; }
 .arm-crumb { font-size:13px; margin:0 0 14px; }
 .arm-crumb a { color:#4A4F5C; }
+.arm-crumb span { color:#4A4F5C; }
 
 /* Publications */
 .pub-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; }
