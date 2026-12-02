@@ -4,7 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import about from '../content/about.json';
 import Film from '../components/Film.astro';   // the intro film (owner, 1 Dec 2026): shown once the film files are in public/video/
-import HowBuilt from '../components/about/HowBuilt.astro';   // "How aipolicy is built" (owner, 1 Dec 2026): #how-aipolicy-is-built
+import ARCH from '../content/architecture.json';
+const HB = ARCH.about;   // "How aipolicy is built" (owner, 1 Dec 2026): #how-aipolicy-is-built
 import { organization } from '../lib/seo/schema.js';   // WP-4: the publisher, as /imprint/ states it
 // Wording: content/about.json (DRAFT since the owner's request of 1 Dec 2026: the four arms, kept simple).
 const v = {
@@ -60,8 +61,9 @@ const v = {
     </div>
   </section>
 
-  {/* How aipolicy is built (owner, 1 Dec 2026): the written explanation of the architecture drawn on Home, with "start here" paths. */}
-  <HowBuilt />
+  {/* "How aipolicy is built" moved to How we verify (owner, 2 Dec 2026: "relocate … and avoid double information"); About
+      keeps one link to it. The "start here" paths are on the home page ("What brings you here?"). */}
+  <p class="ab-built"><a href="/how-we-verify/#how-aipolicy-is-built">{HB.title} <span aria-hidden="true">→</span></a></p>
 
   <section style="background:#EFEAE0; padding:64px 32px 88px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
     <div style="max-width:var(--page-in); margin:0 auto;">
@@ -157,4 +159,6 @@ const v = {
     .ab-align__p { margin:0; font-size:16px; line-height:1.65; color:#3A3F4B; text-wrap:pretty; }
     @media (max-width:640px) { .ab-align { padding:44px 20px 48px; } .ab-align__in { padding-left:16px; } }
     @keyframes revealUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.ab-built { max-width:var(--page-in); margin:0 auto; padding:28px 32px 36px; font:700 16px Sora, sans-serif; }
+  .ab-built a { color:#161A22; text-decoration:underline; text-decoration-color:#B23B2E; text-underline-offset:4px; }
 </style>

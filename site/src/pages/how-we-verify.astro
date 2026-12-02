@@ -17,6 +17,7 @@ import { Brand } from '../components/Brand.jsx';
 import { approvalOf, day, fillIn } from '../components/ds/record/model.js';
 import { methodologyPages } from '../components/ds/method/pages.js';
 import { buildJson } from '../lib/seo/build-data.js';
+import HowBuilt from '../components/about/HowBuilt.astro';   // moved here from About (owner, 2 Dec 2026)
 import V from '../content/how-we-verify.json';
 import S from '../content/record-sheet.json';
 import W from '../content/dbviz.json';
@@ -93,6 +94,10 @@ const pad = (i: number) => String(i).padStart(2, '0');
             <span class="hv-steps__fail"><span class="ds-sr">{V.steps.fail}: </span>{s.fail}</span>
           </button></li>))}
       </ol>
+      {/* The detail of step 01 and of the monthly run, moved from About (owner, 2 Dec 2026): which public sources are read,
+          and the stages of the monthly cycle. The checks, evidence classes and corrections are not repeated: this page
+          already explains them below. */}
+      <HowBuilt only={['sources', 'cycle']} bare heading={false} sectionId="hv-sources" />
     </div></section>
 
     <section class="ds-band" id="who"><div class="ds-wrap ds-wrap--r">
@@ -129,6 +134,10 @@ const pad = (i: number) => String(i).padStart(2, '0');
         <div class="hv-nots"><KeyLabel ink>{V.nots.key}</KeyLabel><ul>{V.nots.items.map((t) => <li>{t}</li>)}</ul><p class="hv-two__s"><a href="/methodology/">{V.nots.more} →</a></p></div>
       </div>
     </div></section>
+
+    {/* What the checked record feeds, moved from About (owner, 2 Dec 2026): the shared record system, the four arms and
+        their products, what you can use, Advisory and the firewall, AI and cost controls. */}
+    <HowBuilt only={['record', 'arms', 'use', 'advisory', 'controls']} bare heading />
 
     {methods.length > 0 && (
       <section class="ds-band"><div class="ds-wrap ds-wrap--r">

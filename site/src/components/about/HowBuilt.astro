@@ -22,6 +22,13 @@ import Firewall from './Firewall.astro';
 import D4 from '../../content/design-pass-4.json';
 import '../../styles/ds.css';
 const X = D4.about;
+// Owner, 2 Dec 2026: this material moved from About to How we verify, without repeating what that page already says.
+// `only` picks the parts to show (by id); `bare` leaves out the page-level title block, the drawing and the side menu
+// (How we verify has its own drawing of the same journey); `heading` keeps the section title and intro;
+// `sectionId` is the anchor of the block.
+interface Props { only?: string[]; bare?: boolean; heading?: boolean; sectionId?: string }
+const { only, bare = false, heading = !bare, sectionId } = Astro.props;
+const has = (id: string) => !only || only.includes(id);
 
 const B = A.about;
 const S = Object.fromEntries(B.sections.map((s) => [s.id, s]));
@@ -31,34 +38,35 @@ const dbStatus = (id: string) => (A.databaseStatus as Record<string, string>)[id
 const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => id !== 'bias-registry' || on('biasReporting')).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
 const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
 ---
-<section id={B.id} class="hb" aria-labelledby="hb-title" data-no-justify>
+<section id={sectionId ?? B.id} class:list={["hb", { "hb--bare": bare }]} aria-labelledby={heading ? "hb-title" : undefined} data-no-justify>
   <div class="hb__in">
-    <div class="hb__top">
+    {heading && <div class="hb__top">
     <header class="hb__head">
       <p class="hb__k">{B.kicker}</p>
       <h2 class="hb__title" id="hb-title">{B.title}</h2>
       <p class="hb__intro">{B.intro}</p>
     </header>
-    <BrandBlock class="hb__tb" tag={X.sheet} cells={[{ k: X.cells.steps, v: B.sections.length }, { k: X.cells.status, v: X.cells.statusValue }]} />
-    </div>
-    <figure class="hb__draw ds-sheet" aria-labelledby="hb-draw-k">
+    {!bare && <BrandBlock class="hb__tb" tag={X.sheet} cells={[{ k: X.cells.steps, v: B.sections.length }, { k: X.cells.status, v: X.cells.statusValue }]} />}
+    </div>}
+    {!bare && <figure class="hb__draw ds-sheet" aria-labelledby="hb-draw-k">
       <Blueprint variant="expanded" id="bp-about" />
       <figcaption>
         <p class="ds-key" id="hb-draw-k">{X.drawingKey}</p>
         <p class="hb__draw-note">{X.drawingNote} <a class="hb__diagram" href={B.diagramHref}>{B.diagramLink} <span aria-hidden="true">→</span></a></p>
       </figcaption>
-    </figure>
+    </figure>}
 
     <div class="hb__grid">
-      <nav class="hb__toc" aria-label={B.toc}>
+      {!bare && <nav class="hb__toc" aria-label={B.toc}>
         <ol>
           {B.sections.map((s) => <li><a href={`#hb-${s.id}`}><span>{s.num}</span>{s.title}</a></li>)}
           <li><a href="#hb-paths"><span>→</span>{B.paths.title}</a></li>
         </ol>
-      </nav>
+      </nav>}
 
       <div class="hb__body">
         {/* 01 sources */}
+{has('sources') && (
         <section class="hb-s" id="hb-sources" aria-labelledby="hb-sources-h">
           <p class="hb-s__n">{S.sources.num}</p>
           <h3 class="hb-s__h" id="hb-sources-h">{S.sources.title}</h3>
@@ -67,8 +75,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.sources.kinds.map((k: any) => <div><dt>{k.label}</dt><dd>{k.examples}</dd></div>)}
           </dl>
         </section>
+        )}
 
         {/* 02 the monthly cycle */}
+{has('cycle') && (
         <section class="hb-s" id="hb-cycle" aria-labelledby="hb-cycle-h">
           <p class="hb-s__n">{S.cycle.num}</p>
           <h3 class="hb-s__h" id="hb-cycle-h">{S.cycle.title}</h3>
@@ -83,8 +93,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           </ol>
           <p class="hb-note"><strong>AI.</strong> {pick(S.cycle.aiNote)}</p>
         </section>
+        )}
 
         {/* 03 checking */}
+{has('checking') && (
         <section class="hb-s" id="hb-checking" aria-labelledby="hb-checking-h">
           <p class="hb-s__n">{S.checking.num}</p>
           <h3 class="hb-s__h" id="hb-checking-h">{S.checking.title}</h3>
@@ -93,8 +105,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.checking.steps.map((x: any) => <li><strong>{x.label}</strong><span>{x.text}</span></li>)}
           </ol>
         </section>
+        )}
 
         {/* 04 evidence classes */}
+{has('evidence') && (
         <section class="hb-s" id="hb-evidence" aria-labelledby="hb-evidence-h">
           <p class="hb-s__n">{S.evidence.num}</p>
           <h3 class="hb-s__h" id="hb-evidence-h">{S.evidence.title}</h3>
@@ -103,8 +117,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.evidence.classes.map((c: any) => <div class={`hb-class hb-class--${c.key}`}><dt>{c.label}</dt><dd>{c.text}</dd></div>)}
           </dl>
         </section>
+        )}
 
         {/* 05 corrections */}
+{has('corrections') && (
         <section class="hb-s" id="hb-corrections" aria-labelledby="hb-corrections-h">
           <p class="hb-s__n">{S.corrections.num}</p>
           <h3 class="hb-s__h" id="hb-corrections-h">{S.corrections.title}</h3>
@@ -112,8 +128,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <p class="hb-p">{S.corrections.text}</p>
           <p class="hb-links">{S.corrections.links.map((l: any) => <a href={l.href}>{l.label} <span aria-hidden="true">→</span></a>)}</p>
         </section>
+        )}
 
         {/* 06 the record system */}
+{has('record') && (
         <section class="hb-s" id="hb-record" aria-labelledby="hb-record-h">
           <p class="hb-s__n">{S.record.num}</p>
           <h3 class="hb-s__h" id="hb-record-h">{S.record.title} <span class="hb-s__sub">· {S.record.sub}</span></h3>
@@ -123,8 +141,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.record.items.filter(shown).map((it: any) => { const c = st(it.status); return <li>{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</li>; })}
           </ul>
         </section>
+        )}
 
         {/* 07 the four arms */}
+{has('arms') && (
         <section class="hb-s" id="hb-arms" aria-labelledby="hb-arms-h">
           <p class="hb-s__n">{S.arms.num}</p>
           <h3 class="hb-s__h" id="hb-arms-h">{S.arms.title}</h3>
@@ -162,8 +182,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             </div>
           </div>
         </section>
+        )}
 
         {/* 08 what you can use */}
+{has('use') && (
         <section class="hb-s" id="hb-use" aria-labelledby="hb-use-h">
           <p class="hb-s__n">{S.use.num}</p>
           <h3 class="hb-s__h" id="hb-use-h">{S.use.title}</h3>
@@ -172,8 +194,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.use.items.filter(shown).map((it: any) => { const c = st(it.status); return <li><p class="hb-use__h">{it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}{c && <span class={c.cls}><i aria-hidden="true"></i>{c.word}</span>}</p><p class="hb-use__t">{it.text}</p></li>; })}
           </ul>
         </section>
+        )}
 
         {/* 09 Advisory and the firewall */}
+{has('advisory') && (
         <section class="hb-s hb-s--fw" id="hb-advisory" aria-labelledby="hb-advisory-h">
           <p class="hb-s__n">{S.advisory.num}</p>
           <h3 class="hb-s__h" id="hb-advisory-h">{S.advisory.title}</h3>
@@ -185,8 +209,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
           <div class="hb-fw"><Firewall as="h4" id="hb-fw" /></div>
           <p class="hb-links"><a href={S.advisory.link.href}>{S.advisory.link.label} <span aria-hidden="true">→</span></a></p>
         </section>
+        )}
 
         {/* 10 AI and cost controls */}
+{has('controls') && (
         <section class="hb-s" id="hb-controls" aria-labelledby="hb-controls-h">
           <p class="hb-s__n">{S.controls.num}</p>
           <h3 class="hb-s__h" id="hb-controls-h">{S.controls.title}</h3>
@@ -195,8 +221,10 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             {S.controls.points.filter(shown).map((x: any) => <li><strong>{pick(x.label)}</strong><span>{pick(x.text)}</span></li>)}
           </ul>
         </section>
+        )}
 
         {/* start here */}
+{has('paths') && (
         <section class="hb-s hb-paths" id="hb-paths" aria-labelledby="hb-paths-h">
           <h3 class="hb-s__h" id="hb-paths-h">{B.paths.title}</h3>
           <p class="hb-s__lede">{B.paths.lede}</p>
@@ -211,6 +239,7 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
             ))}
           </ul>
         </section>
+        )}
       </div>
     </div>
   </div>
@@ -230,6 +259,9 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
   .hb-paths__grid :global(.ds-live.hb-live) { color:#8FC7CC; }
   .hb__toc a span, .hb-s__n { font-size:var(--ds-label) !important; }
   @media (max-width:900px) { .hb__top { grid-template-columns:1fr; } .hb__tb { min-width:0; }  .hb__draw { border-left:0; border-right:0; } .hb__draw figcaption { margin:12px 0 0; } }
+  .hb--bare { background:transparent !important; border-top:0 !important; padding-top:24px !important; padding-bottom:24px !important; }
+  .hb--bare .hb__grid { grid-template-columns:minmax(0,1fr); }
+  .hb--bare .hb-s__n { display:none; }
   .hb { background:#FBFAF6; border-top:1px solid #DCD6C8; padding:84px 32px 88px; scroll-margin-top:72px; }
   .hb__in { max-width:var(--page-in); margin:0 auto; }
   .hb__head { max-width:760px; margin:0 0 44px; }

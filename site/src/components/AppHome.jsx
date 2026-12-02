@@ -23,7 +23,7 @@ const open = (l) => l && l.href && !hiddenHref(l.href);
 const LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === 'live']));
 // The news front page is the News tab in the app (/app/news/), so its tab lights.
 const to = (h) => (h === '/news/' ? '/app/news/' : h);
-const BUILT = '/about/#how-aipolicy-is-built';   // About's drawing (the footer's "How aipolicy is built")
+const BUILT = '/how-we-verify/#how-aipolicy-is-built';   // About's drawing (the footer's "How aipolicy is built")
 const Go = () => <span class="hx-go" aria-hidden="true">›</span>;
 
 export default function AppHome({ film }) {

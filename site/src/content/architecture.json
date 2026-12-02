@@ -1,6 +1,6 @@
 {
   "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): the Ask aipolicy label and text changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
-  "_status": "DRAFT, not approved (owner requests of 1 Dec 2026: \"a brief architecture of aipolicy, so people can see visually how the platform is built\"; then \"truly impressive, easy to follow … with the option to expand the architecture\" and \"the how aipolicy is built should be in about … in the home page mini version of architecture visual, and below in the page the expanded version\"; docs/WORDING-PACK-HOME-2.md §11–12). One source for: the mini diagram in the Home hero and the expanded diagram under it (components/home/ArchDiagram.jsx, keys `diagram` and `layers`/`arms`/`advisory`), the written section on About (/about/#how-aipolicy-is-built, key `about`), and the status chips on Home and /databases/ (`status`, `databaseStatus`). Every figure is read live from the public API (GET /v1/datasets, /v1/observatories, /v1/analysis/meta, /v1/news/meta); nothing is typed in here. Statuses use one scale everywhere: live / build / planned (owner decision 1, 1 Dec 2026).",
+  "_status": "DRAFT, not approved (owner requests of 1 Dec 2026: \"a brief architecture of aipolicy, so people can see visually how the platform is built\"; then \"truly impressive, easy to follow … with the option to expand the architecture\" and \"the how aipolicy is built should be in about … in the home page mini version of architecture visual, and below in the page the expanded version\"; docs/WORDING-PACK-HOME-2.md §11–12). One source for: the mini diagram in the Home hero and the expanded diagram under it (components/home/ArchDiagram.jsx, keys `diagram` and `layers`/`arms`/`advisory`), the written section on About (/how-we-verify/#how-aipolicy-is-built, key `about`), and the status chips on Home and /databases/ (`status`, `databaseStatus`). Every figure is read live from the public API (GET /v1/datasets, /v1/observatories, /v1/analysis/meta, /v1/news/meta); nothing is typed in here. Statuses use one scale everywhere: live / build / planned (owner decision 1, 1 Dec 2026).",
   "eyebrow": "How aipolicy is built",
   "title": "From public sources to what you can use, in five layers.",
   "intro": "Everything on aipolicy starts from public sources. Every record links to its official source and is kept in one shared record system. The four arms build on that record; Advisory sits outside it, behind a firewall.",
@@ -285,7 +285,7 @@
     "hintTouch": "Tap a part of the diagram to see what it does.",
     "cta": "See how aipolicy is built",
     "detail": "Read how it works in detail",
-    "detailHref": "/about/#how-aipolicy-is-built",
+    "detailHref": "/how-we-verify/#how-aipolicy-is-built",
     "showList": "Show as a list",
     "hideList": "Hide the list",
     "listTitle": "The architecture as a list",
