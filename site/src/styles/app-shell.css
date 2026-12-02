@@ -352,3 +352,28 @@ html.is-app .app-tab__label { font-size: 10.5px; letter-spacing: -.015em; }
 .hx-do { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 /* the line under the heading, centred like the heading (owner, 2 Dec 2026) */
 .hx-first .hx-line { text-align: center !important; margin-left: auto !important; margin-right: auto !important; text-wrap: balance; }
+
+/* ---- Centred titles in the app (owner, 2 Dec 2026, "titles and even text in the middle … apply this rule everywhere in
+   the app"). The rule, as a phone reading pattern: what introduces a page or a section is centred — the page title, the
+   section headings, the small red labels above them, and the short lines right under them (an intro of a few lines), the
+   jump links and the heading rows with a "more" link. What is read or scanned stays left-aligned: running text, lists,
+   cards, tables, forms, record pages and news stories, because centred long text is slower to read. ---- */
+html.is-app main :is(h1, h2),
+html.is-app main :is(h1, h2) + p,
+html.is-app main :is(p, div, span):has(+ :is(h1, h2)),
+html.is-app .arm-hero__lede, html.is-app .arm-note, html.is-app .ds-key { text-align: center !important; text-align-last: center; }
+html.is-app main :is(h1, h2) + p, html.is-app .arm-hero__lede, html.is-app .arm-note { margin-left: auto !important; margin-right: auto !important; max-width: 34em; text-wrap: balance; }
+html.is-app .an-jump, html.is-app .arm-section__head, html.is-app .ds-peel { justify-content: center !important; }
+html.is-app .arm-section__head { flex-direction: column; align-items: center !important; gap: 6px; }
+html.is-app .arm-hero { text-align: center; }
+html.is-app .arm-hero::before, html.is-app .arm-hero::after { left: 50% !important; }
+/* …but never inside what is read or scanned */
+html.is-app main :is(li, article, td, th, form, figure, details, dialog, .arm-card, .ds-sheet, .np-fold, .rec, [class*="record"], [class*="card"], [class*="tile"]) :is(h1, h2, h3, p, div, span) { text-align: left !important; text-align-last: auto; }
+html.is-app main :is(article) :is(h1, h2) { text-align: left !important; }
+/* buttons that sit right under a centred title are centred with it */
+html.is-app main :is(h1, h2) ~ a:is([class*="btn"], [class*="cta"]) { display: flex !important; width: fit-content; margin-left: auto !important; margin-right: auto !important; }
+/* Research: no empty space where the hidden "Research programme" label was */
+html.is-app #our-research > .arm-wrap:has(#programme) { display: none; }
+html.is-app #our-research > section, html.is-app #our-research > div > section:first-child { padding-top: 24px !important; }
+html.is-app .arm-hero__actions, html.is-app .arm-hero__actions > * { justify-content: center !important; margin-left: auto; margin-right: auto; }
+html.is-app .arm-hero__actions { display: flex; flex-wrap: wrap; }

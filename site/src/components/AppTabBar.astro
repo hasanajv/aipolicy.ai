@@ -32,8 +32,12 @@ const icons: Record<string, string> = {
       <span class="app-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" width="46" height="46">
           <rect width="64" height="64" rx="16" fill="#161A22"></rect>
-          <text x="31" y="44" font-family="Sora, sans-serif" font-weight="800" font-size="32" fill="#F6F3EC" text-anchor="middle" letter-spacing="-1">a</text>
-          <rect x="38.5" y="15.5" width="8" height="8" fill="#B23B2E" transform="rotate(45 42.5 19.5)"></rect>
+          <!-- the logo's "ai" mark (owner, 2 Dec 2026): the "a" with its red line beneath, and the "i" as a stem under a red
+               diamond, in the paper colour on the black key -->
+          <text x="24" y="43" font-family="'Space Grotesk', Sora, sans-serif" font-weight="700" font-size="31" fill="#F6F3EC" stroke="#F6F3EC" stroke-width=".8" text-anchor="middle" letter-spacing="-.5">a</text>
+          <rect x="16" y="48" width="16" height="3" fill="#B23B2E"></rect>
+          <rect x="38.5" y="27" width="5" height="16" rx="1" fill="#F6F3EC"></rect>
+          <rect x="37.5" y="17" width="7" height="7" fill="#B23B2E" transform="rotate(45 41 20.5)"></rect>
         </svg>
       </span>
       <span class="app-tab__label">{t.label}</span>
