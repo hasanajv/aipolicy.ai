@@ -19,7 +19,7 @@ const A = F.ask;
     // the website, the app and phone widths).
     (function () {
       function fit() {
-        var h = document.querySelector('.site-header');
+        var h = document.querySelector('.app-bar') || document.querySelector('.site-header');   // the app's own top bar in the app
         var tabs = document.querySelector('.app-tabs');
         var top = (h ? h.getBoundingClientRect().height : 73) + (tabs ? tabs.getBoundingClientRect().height : 0);
         document.documentElement.style.setProperty('--ac-top', Math.round(top) + 'px');

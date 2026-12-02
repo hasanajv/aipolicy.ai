@@ -377,3 +377,8 @@ html.is-app #our-research > .arm-wrap:has(#programme) { display: none; }
 html.is-app #our-research > section, html.is-app #our-research > div > section:first-child { padding-top: 24px !important; }
 html.is-app .arm-hero__actions, html.is-app .arm-hero__actions > * { justify-content: center !important; margin-left: auto; margin-right: auto; }
 html.is-app .arm-hero__actions { display: flex; flex-wrap: wrap; }
+/* Ask aipolicy in the app (owner, 2 Dec 2026: "the chat where I write … should appear without having to scroll"): the
+   chat fills the space between the top bar and the tab bar, the question box sits just above the tab bar */
+html.is-app body:has(.ac) { padding-bottom: 0 !important; }
+html.is-app .ac-composer textarea { background: transparent !important; }
+html.is-app .ac-composer__box { border-color: rgba(22,26,34,.12); background: var(--app-card); }
