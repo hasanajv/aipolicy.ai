@@ -390,3 +390,28 @@ html.is-app .ac-empty__sub { font-size: 14.5px !important; line-height: 1.5 !imp
    of the website's hero */
 .hx-do__report { background: var(--app-ink) !important; color: #F6F3EC !important; border: 0 !important; }
 .hx-do__report .hx-do__ic { color: inherit !important; }
+
+/* ---- App News as a news-app front page (owner, 2 Dec 2026: "with pictures … as if I would open CNN or BBC") ---- */
+.nx-lead { display: block; margin: 6px 0 18px; text-decoration: none; color: var(--app-ink); -webkit-tap-highlight-color: transparent; }
+.nx-lead__pic { display: block; border-radius: 14px; overflow: hidden; }
+.nx-lead__pic > * { display: block; width: 100%; }
+.nx-lead__text { display: block; padding: 12px 2px 0; }
+.nx-lead__text .np-kicker { display: block !important; margin: 0 0 6px !important; font-size: 11px; }
+.nx-lead__h { display: block; font: 700 24px/1.18 'Source Serif 4', Georgia, serif; letter-spacing: -.01em; color: var(--app-ink); }
+.nx-lead__dek { display: block; margin-top: 8px; font: 400 15.5px/1.45 'Source Serif 4', Georgia, serif; color: #3A3F4B; text-align: left !important; }
+.nx-lead .np-meta { margin-top: 8px; font-size: 12px; text-align: left !important; }
+.nx-list { border-top: 1px solid var(--app-rule); margin: 0 0 18px; }
+.nx-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--app-rule);
+  text-decoration: none; color: var(--app-ink); -webkit-tap-highlight-color: transparent; }
+.nx-row__pic { display: block; border-radius: 10px; overflow: hidden; }
+.nx-row__pic > * { display: block; width: 100%; }
+.nx-row__pic .np-cover__kicker, .nx-row__pic .np-cover__name { font-size: 9px !important; }
+.nx-row__text { display: block; min-width: 0; }
+.nx-row__text .np-kicker { display: block !important; margin: 0 0 4px !important; font-size: 10.5px; }
+.nx-row__h { display: block; font: 700 16.5px/1.25 'Source Serif 4', Georgia, serif; color: var(--app-ink); text-align: left !important; }
+.nx-row .np-meta { margin-top: 6px; font-size: 11.5px; text-align: left !important; }
+.nx-lead:active .nx-lead__pic, .nx-row:active { opacity: .75; }
+.nx-lead:focus-visible, .nx-row:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
+/* the design-preview label stays, smaller */
+html.is-app .an .np-sample { font-size: 12px !important; padding: 8px 12px !important; margin: 6px 0 12px !important; }
+.nx-row .np-sample-tag, .nx-lead .np-sample-tag { font-size: 9px !important; padding: 1px 5px !important; letter-spacing: .06em; }

@@ -146,3 +146,34 @@ export function Fold({ item, now }) {
     </details>
   );
 }
+
+// App News, a news-app front page (owner, 2 Dec 2026: "mini news formats, with pictures … as if I would open CNN or
+// BBC"): the lead story with its picture across the screen, then one row per story, a picture on the left and the
+// section, headline and time on the right. The whole card opens the article.
+export function AppLead({ item, now }) {
+  const href = articleHref(item.slug);
+  return (
+    <a class="nx-lead" href={href}>
+      <span class="nx-lead__pic"><Visual item={item} sizes="100vw" eager ratio="16 / 9" /></span>
+      <span class="nx-lead__text">
+        <Kicker item={item} link={false} />
+        <span class="nx-lead__h">{item.headline}</span>
+        {item.subtitle && <span class="nx-lead__dek">{item.subtitle}</span>}
+        <Meta item={item} now={now} />
+      </span>
+    </a>
+  );
+}
+export function AppRow({ item, now }) {
+  const href = articleHref(item.slug);
+  return (
+    <a class="nx-row" href={href}>
+      <span class="nx-row__pic"><Visual item={item} sizes="120px" ratio="1 / 1" compact /></span>
+      <span class="nx-row__text">
+        <Kicker item={item} link={false} />
+        <span class="nx-row__h">{item.headline}</span>
+        <Meta item={item} now={now} showSource={false} />
+      </span>
+    </a>
+  );
+}

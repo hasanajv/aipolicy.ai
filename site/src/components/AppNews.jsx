@@ -7,7 +7,7 @@ import { useEffect, useState } from 'preact/hooks';
 import N from '../content/newsroom.json';
 import U from '../content/news/ui.json';
 import { getJson, apiEnabled, articleHref, categoryName, countryName, noArticles } from '../lib/news.js';
-import { Card, Fold, Empty, Failed, SampleBanner } from './news/parts.jsx';
+import { Card, Fold, AppLead, AppRow, Empty, Failed, SampleBanner } from './news/parts.jsx';
 import NewsBookmarks from './news/NewsBookmarks.jsx';
 import NewsPush from './news/NewsPush.jsx';
 import NewsSignup from './news/NewsSignup.jsx';
@@ -69,11 +69,12 @@ export default function AppNews({ title, initial }) {
 
       <div class="an-body">
         {tab === 'top' && <StudyNews app />}
-        {tab === 'top' && (!apiEnabled ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <DigestFeed /> : <>
+        {tab === 'top' && (!apiEnabled && !front ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <DigestFeed /> : <>
           {front.breaking?.filter((b) => b.id !== front.lead?.id).length > 0 && <section class="np-breaking an-breaking" aria-label={U.breaking}><span class="np-breaking__label">{U.breaking}</span><ul>{front.breaking.filter((b) => b.id !== front.lead?.id).map((b) => <li><a href={articleHref(b.slug)}>{b.headline}</a></li>)}</ul></section>}
           {front.designPreview && <SampleBanner text={front.banner} />}
           {/* the front page as on the website, compact: every story one row; tap to open (owner, 2 Dec 2026) */}
-          <div class="an-folds">{[front.lead, ...front.top].filter(Boolean).map((t) => <Fold item={t} />)}</div>
+          {front.lead && <AppLead item={front.lead} />}
+          <div class="nx-list">{front.top.map((t) => <AppRow item={t} />)}</div>
           {front.briefing && (
             <section class="np-brief an-brief">
               <h2 class="np-brief__title"><a href="/news/briefing/">{U.briefing}</a></h2>
@@ -82,7 +83,7 @@ export default function AppNews({ title, initial }) {
             </section>
           )}
           <h2 class="np-h2">{U.latest}</h2>
-          <div class="an-folds">{front.latest.map((l) => <Fold item={l} />)}</div>
+          <div class="nx-list">{front.latest.map((l) => <AppRow item={l} />)}</div>
           <NewsPush />
         </>)}
         {/* aipolicy monthly in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the website).
@@ -97,14 +98,14 @@ export default function AppNews({ title, initial }) {
               {(meta?.countries ?? []).map((c) => <option value={c.code}>{c.name ?? countryName(c.code)}</option>)}
             </select>
           </label>
-          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-folds">{list.map((l) => <Fold item={l} />)}</div> : <Empty />}
+          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="nx-list">{list.map((l) => <AppRow item={l} />)}</div> : <Empty />}
         </>}
 
         {tab === 'sections' && <>
           <div class="an-chips" role="group" aria-label={U.sectionsLabel}>
             {(meta?.categories ?? U.categories).map((c) => <button type="button" class="an-chip" aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}>{categoryName(c.slug, c.name)}</button>)}
           </div>
-          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-folds">{list.map((l) => <Fold item={l} />)}</div> : <Empty title={U.sectionEmpty} note={null} />}
+          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="nx-list">{list.map((l) => <AppRow item={l} />)}</div> : <Empty title={U.sectionEmpty} note={null} />}
         </>}
 
         {tab === 'saved' && <NewsBookmarks />}
@@ -115,7 +116,7 @@ export default function AppNews({ title, initial }) {
             <input id="an-q" type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder={U.searchPlaceholder} enterkeyhint="search" />
             <button type="submit" class="np-btn np-btn--ink">{U.searchButton}</button>
           </form>
-          {results && (results.length ? <div class="an-folds">{results.map((l) => <Fold item={l} />)}</div> : <p class="np-empty__title">{U.search.none}</p>)}
+          {results && (results.length ? <div class="nx-list">{results.map((l) => <AppRow item={l} />)}</div> : <p class="np-empty__title">{U.search.none}</p>)}
         </>}
       </div>
     </div>
