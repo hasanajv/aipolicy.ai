@@ -159,3 +159,14 @@
 .hm .hm-hero__l { text-align: left; }
 /* a little more distance between the heading and the screen (owner, 2 Dec 2026: "not much") */
 .hm-hero__g { gap: clamp(40px, 3.8vw, 64px) !important; max-width: 1350px; }
+/* "Show as a list": a small link at the end of the note's line, not a button on a line of its own (owner, 2 Dec 2026) */
+.hm-built__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-top: 14px; }
+.hm-built__foot > .ds-note { margin: 0 !important; flex: 1 1 320px; }
+.hm-built__foot > .ds-alt { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+.hm-built__foot > .ds-alt > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 0 !important;
+  font: 700 13px Sora, sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; cursor: pointer; box-shadow: none !important; }
+.hm-built__foot > .ds-alt > summary::after { content: "↓"; font-weight: 400; color: var(--red); text-decoration: none; }
+.hm-built__foot > .ds-alt[open] > summary::after { content: "↑"; }
+.hm-built__foot > .ds-alt[open] { flex: 1 1 100%; }
+.hm-built__foot > .ds-alt[open] > summary { margin-bottom: 14px; }
+.hm > .hm-built { padding-bottom: 40px; }

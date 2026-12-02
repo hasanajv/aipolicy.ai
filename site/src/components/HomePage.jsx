@@ -131,6 +131,8 @@ export default function HomePage({ film, live, noHero }) {
           </div>
           <Blueprint variant="expanded" id="bp-built" stepper="built-steps" peel="built-peel" />
           <PeelPanels id="built-read" layers={PANELS} class="hm-read" />
+          {/* the note and "Show as a list" on one quiet line; the list opens below it on a tap (owner, 2 Dec 2026) */}
+          <div class="hm-built__foot">
           <p class="ds-note">{B.ui.note}</p>
           <details class="ds-alt">
             <summary>{B.ui.list}</summary>
@@ -144,6 +146,7 @@ export default function HomePage({ film, live, noHero }) {
               <li><span class="ds-alt__n">+</span><b>{B.ui.outside}</b><ul>{B.ui.outsideItems.map((t) => <li>{t}<Live on /></li>)}</ul></li>
             </ol>
           </details>
+          </div>
         </div>
       </section>
 
