@@ -897,3 +897,4 @@ Owner: "delete the pricing category, I do not need it for now." The Pricing page
 | Home, "Subscribe" under the film | → `/pricing/` | → `/newsletter/#subscribe` (aipolicy monthly sign-up) at launch; not shown before launch, as before |
 | Sitemap | (the page was noindex and unlisted before launch) | the page is not in the build; `/pricing/` forwards to `/` (302) |
 - Home hero line (owner, 2 Dec 2026, approved): "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source." → "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news."
+- Blueprint title block (owner, 2 Dec 2026, "make it clearer"): SECTION A–A → OVERVIEW; NOT TO SCALE → SIMPLIFIED: SIZES ARE NOT TO SCALE; COUNTS FROM THE API → NUMBERS FROM THE LIVE RECORDS; REV {date} → UPDATED {date}; step key "Section A–A" → "Overview".

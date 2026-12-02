@@ -1,0 +1,92 @@
+/* The home page's background (owner, 2 Dec 2026): quieter than flat, CSS only, no motion, no layout shift.
+   Concept B (the world map) was tried and rejected the same day; this is the subtle background again
+   (docs/architecture/DECISIONS.md, "Home background: world map rejected").
+   - Hero: a faint drafting grid (120 px major, 24 px minor lines) that fades out towards the edges (CSS mask), and a
+     warm light behind the film monitor.
+   - Alternating paper bands: hero and four arms on paper, How aipolicy is built deeper, In plain words paper,
+     Why aipolicy deeper, What brings you here paper.
+   - A short red hairline with a small registration square on each section's top rule.
+   - A soft glow in each arm's colour (--a, set per card in styles/home-ds.css) behind the arm cards.
+   - A very faint paper grain (inline SVG noise, under 1 KB) on every band.
+   Text colours and the backgrounds under the words stay paper / paper-2, so contrast is unchanged.
+   Selectors start with .hm so they win over styles/home-ds.css, which is a shared chunk loaded after this file. */
+
+.hm {
+  /* the paper grain: fractal noise at 5 % opacity, tinted warm */
+  --hm-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* a band's top padding (styles/ds.css .ds-band: 64 px, 40 px on phones); the red marks sit on the band's top rule */
+  --hm-pad: 64px;
+}
+
+/* ---- Hero: grain over paper that deepens towards the four arms; the grid and the warm light are two layers below
+   the content (isolation keeps their z-index: -1 inside the hero) ---- */
+.hm > .hm-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--hm-grain), linear-gradient(180deg, var(--paper) 0, var(--paper) 62%, var(--paper-2) 100%);
+}
+.hm-hero::before, .hm-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* the drafting grid, strongest around the film and fading out to the edges */
+.hm-hero::before {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--grid) 55%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(62% 78% at 64% 46%, #000 0, rgba(0,0,0,.55) 45%, transparent 82%);
+          mask-image: radial-gradient(62% 78% at 64% 46%, #000 0, rgba(0,0,0,.55) 45%, transparent 82%);
+}
+/* the warm light behind the film monitor */
+.hm-hero::after {
+  background: radial-gradient(34% 52% at 76% 44%, rgba(251,243,224,.95) 0, rgba(246,228,223,.55) 48%, transparent 100%);
+}
+
+/* ---- Alternating paper bands (each with the grain) ---- */
+.hm > .ds-band { background: var(--hm-grain), var(--paper); }
+.hm > .hm-built, .hm > .hm-why { background: var(--hm-grain), var(--paper-2); }
+/* In plain words follows the Blueprint (owner, 2 Dec 2026): its own paper band with breathing room above */
+.hm > .hm-plain { padding: 48px 0; background: var(--hm-grain), var(--paper); border-top: 1px solid var(--rule); }
+
+/* ---- Red section marks: a 56 px hairline and a small registration square on each section's top rule ---- */
+.hm > .ds-band > .ds-wrap, .hm-plain > .ds-wrap { position: relative; }
+.hm > .ds-band > .ds-wrap::before, .hm-plain > .ds-wrap::before {
+  content: ""; position: absolute; left: 32px; top: calc(-1 * var(--hm-pad) - 1px); width: 56px; height: 2px;
+  background: var(--red); pointer-events: none;
+}
+.hm > .ds-band > .ds-wrap::after, .hm-plain > .ds-wrap::after {
+  content: ""; position: absolute; left: 86px; top: calc(-1 * var(--hm-pad) - 3px); width: 5px; height: 5px;
+  border: 1px solid var(--red); background: var(--paper); pointer-events: none;
+}
+/* In plain words has 48 px top padding, not --hm-pad */
+.hm-plain > .ds-wrap::before { top: -49px; }
+.hm-plain > .ds-wrap::after { top: -51px; }
+
+/* ---- Arm glows: a soft light in each arm's colour above and below its card ---- */
+.hm .hm-arms > li {
+  box-shadow: 0 -22px 46px -30px color-mix(in srgb, var(--a) 70%, transparent),
+              0 18px 40px -34px color-mix(in srgb, var(--a) 45%, transparent);
+}
+
+/* ---- Phones: smaller band padding, lighter glow, marks at the 16 px gutter, the grid and light under the film ---- */
+@media (max-width: 760px) {
+  .hm { --hm-pad: 40px; }
+  .hm .hm-arms > li { box-shadow: 0 -12px 28px -22px color-mix(in srgb, var(--a) 55%, transparent); }
+  .hm > .ds-band > .ds-wrap::before, .hm-plain > .ds-wrap::before { left: 16px; width: 40px; }
+  .hm > .ds-band > .ds-wrap::after, .hm-plain > .ds-wrap::after { left: 54px; }
+  .hm > .hm-plain { padding: 32px 0; }
+  .hm-plain > .ds-wrap::before { top: -33px; }
+  .hm-plain > .ds-wrap::after { top: -35px; }
+  .hm-hero::before {
+    -webkit-mask-image: radial-gradient(90% 60% at 50% 40%, #000 0, rgba(0,0,0,.5) 45%, transparent 85%);
+            mask-image: radial-gradient(90% 60% at 50% 40%, #000 0, rgba(0,0,0,.5) 45%, transparent 85%);
+  }
+  .hm-hero::after { background: radial-gradient(70% 30% at 50% 74%, rgba(251,243,224,.95) 0, rgba(246,228,223,.5) 50%, transparent 100%); }
+}
+/* Tablets: the film sits under the text, so the warm light moves down with it */
+@media (max-width: 1100px) and (min-width: 760.02px) {
+  .hm-hero::after { background: radial-gradient(60% 32% at 50% 72%, rgba(251,243,224,.95) 0, rgba(246,228,223,.5) 50%, transparent 100%); }
+}
+/* Windows high contrast: no decoration */
+@media (forced-colors: active) { .hm-hero::before, .hm-hero::after { display: none; } }

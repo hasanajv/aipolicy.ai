@@ -76,12 +76,10 @@ const poster = has(f.poster) ? f.poster : null;
       const add = (tag: string, attrs: Record<string, string>) => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, val)); v.append(n); };
       if (light()) add('source', { src: f.small, type: 'video/mp4' });
       else { if (f.webm) add('source', { src: f.webm, type: 'video/webm' }); add('source', { src: f.mp4, type: 'video/mp4' }); }
-      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt, default: '' });
+      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt });
       if (v.dataset.poster) v.poster = v.dataset.poster;
       v.load();
-      // captions on by default
-      const on = () => { for (const t of Array.from(v.textTracks)) if (t.kind === 'captions') t.mode = 'showing'; };
-      on(); v.addEventListener('loadedmetadata', on, { once: true });
+      // Owner, 2 Dec 2026: captions off by default (the film's own text is on screen); viewers can still turn them on.
       d.querySelectorAll('[data-film-cut]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filmCut === cut)));
     };
     let opener: HTMLElement | null = null;

@@ -59,7 +59,7 @@
   ],
   "levelWord": "Level",
   "whole": {
-    "key": "Section A–A", "title": "The whole building", "peel": "Whole building",
+    "key": "Overview", "title": "The whole building", "peel": "Whole building",
     "text": "Read it from the ground up: public sources, a checking hall with a review gate, one archive, four arms, and a terrace open to everyone. Peel a layer to see what is in it."
   },
   "steps": [
@@ -83,7 +83,7 @@
     "chute": "CORRECTIONS CHUTE · FROM READERS", "short": "CORRECTIONS FROM READERS",
     "phone": ["↑ corrections from readers go", "back to the checking hall"]
   },
-  "titleBlock": { "section": "SECTION A–A", "what": "HOW IT IS BUILT", "scale": "NOT TO SCALE", "counts": "COUNTS FROM THE API", "rev": "REV {date}" },
+  "titleBlock": { "section": "OVERVIEW", "what": "HOW IT IS BUILT", "scale": "SIMPLIFIED: SIZES ARE NOT TO SCALE", "counts": "NUMBERS FROM THE LIVE RECORDS", "rev": "UPDATED {date}" },
   "ui": {
     "kicker": "Architecture",
     "title": "How aipolicy is built",

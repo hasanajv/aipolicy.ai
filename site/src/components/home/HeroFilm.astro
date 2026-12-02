@@ -45,7 +45,7 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
             data-full={JSON.stringify(full)} data-short={short ? JSON.stringify(short) : undefined} data-captions-label={F.captionsLabel}
             aria-label={F.title}>
             <source src={small} type="video/mp4" />
-            {full.vtt && <track kind="captions" srclang="en" label={F.captionsLabel} src={full.vtt} default />}
+            {full.vtt && <track kind="captions" srclang="en" label={F.captionsLabel} src={full.vtt} />}
             <p>{F.fallback} <a href={f.mp4}>{F.open}</a></p>
           </video>
           <button class="hf__play" type="button" data-hf-play aria-label={`${F.label} · ${F.meta}`} hidden>
@@ -114,7 +114,6 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
       const c = (navigator as any).connection;
       return matchMedia('(max-width: 760px)').matches || !!c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType || '');
     };
-    const captionsOn = () => { for (const t of Array.from(v.textTracks)) if (t.kind === 'captions') t.mode = 'showing'; };
     const load = (cut: string) => {
       const f = JSON.parse((cut === 'short' ? v.dataset.short : v.dataset.full) || 'null');
       if (!f) return;
@@ -122,11 +121,11 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
       v.querySelectorAll('source, track').forEach((n) => n.remove());
       const add = (tag: string, attrs: Record<string, string>) => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, val)); v.prepend(n); };
       // prepend keeps the fallback paragraph last; added in reverse order
-      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt, default: '' });
+      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt });
       if (light()) add('source', { src: f.small, type: 'video/mp4' });
       else { add('source', { src: f.mp4, type: 'video/mp4' }); if (f.webm) add('source', { src: f.webm, type: 'video/webm' }); }
       v.load();
-      captionsOn(); v.addEventListener('loadedmetadata', captionsOn, { once: true });
+      // Owner, 2 Dec 2026: captions off by default (the film's own text is on screen); viewers can still turn them on.
       box.querySelectorAll('[data-hf-cut]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.hfCut === cut)));
     };
     let started = false;

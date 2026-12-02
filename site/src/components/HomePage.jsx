@@ -9,8 +9,9 @@
 //
 // Sections (owner, 2 Dec 2026, "Home restructure"): hero (name, one line, two buttons, "See how aipolicy is built", and
 // the film slot: the intro film in a drawn monitor with "Download the app" and "Subscribe", components/home/HeroFilm.astro)
-// · Four arms, one record · In plain words · Why aipolicy (four things you can check) · How aipolicy is built (expanded
-// Blueprint, peel, stepper, list) · [slot "live": What is new] · Start here ("What brings you here?", six doors), last.
+// · Four arms, one record · How aipolicy is built (expanded Blueprint, peel, stepper, list; right after the four arms,
+// owner 2 Dec 2026, "Home order") · In plain words · Why aipolicy (four things you can check) · [slot "live": What is
+// new] · Start here ("What brings you here?", six doors), last. Backgrounds (owner, 2 Dec 2026): styles/home-bg.css.
 // Moved off the home page on 2 Dec 2026: the compact Blueprint of the hero (the drawing stays here as #built and on About),
 // the small "Watch" film card (the film is in the hero), and "One key question per observatory" (now on /observatories/,
 // components/arms/ObsKeyQuestions.jsx).
@@ -31,6 +32,7 @@ import { StatusChip } from './ds/StatusChip.jsx';
 import { PlainWords } from './ds/PlainWords.jsx';
 import '../styles/ds.css';
 import '../styles/home-ds.css';
+import '../styles/home-bg.css';   // the page's background: drafting grid, paper bands, red section marks, arm glows (owner 2 Dec 2026)
 
 const P = home.page, B = blueprintData();
 const ARM_LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === 'live']));
@@ -104,20 +106,7 @@ export default function HomePage({ film, live }) {
         </div>
       </section>
 
-      {/* ---------------------------------------------------------------- in plain words */}
-      <div class="hm-plain"><div class="ds-wrap ds-wrap--r"><PlainWords page="home" /></div></div>
-
-      {/* ---------------------------------------------------------------- why aipolicy */}
-      <section class="ds-band ds-band--tint hm-why" aria-labelledby="why-h">
-        <div class="ds-wrap ds-wrap--r">
-          <div class="ds-sec-head"><p class="ds-key">{H.why.key}</p><h2 id="why-h">{H.why.title}</h2></div>
-          <ol class="hm-whys">
-            {H.why.items.map((w) => <li data-ds-reveal>{GLYPH[w.glyph]}<div><h3>{w.title}</h3><p>{w.text}</p></div></li>)}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------------- how aipolicy is built: the expanded Blueprint */}
+      {/* ---------------------------------------------------------------- how aipolicy is built: the expanded Blueprint (right after the four arms, owner 2 Dec 2026) */}
       <section class="ds-band hm-built" id="built" aria-labelledby="built-h">
         {/* the earlier diagram's address, still linked from About (content/architecture.json about.diagramHref) */}
         <span id="architecture"></span>
@@ -146,6 +135,19 @@ export default function HomePage({ film, live }) {
               <li><span class="ds-alt__n">+</span><b>{B.ui.outside}</b><ul>{B.ui.outsideItems.map((t) => <li>{t}<Live on /></li>)}</ul></li>
             </ol>
           </details>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- in plain words */}
+      <div class="hm-plain"><div class="ds-wrap ds-wrap--r"><PlainWords page="home" /></div></div>
+
+      {/* ---------------------------------------------------------------- why aipolicy */}
+      <section class="ds-band ds-band--tint hm-why" aria-labelledby="why-h">
+        <div class="ds-wrap ds-wrap--r">
+          <div class="ds-sec-head"><p class="ds-key">{H.why.key}</p><h2 id="why-h">{H.why.title}</h2></div>
+          <ol class="hm-whys">
+            {H.why.items.map((w) => <li data-ds-reveal>{GLYPH[w.glyph]}<div><h3>{w.title}</h3><p>{w.text}</p></div></li>)}
+          </ol>
         </div>
       </section>
 

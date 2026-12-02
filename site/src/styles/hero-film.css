@@ -2,7 +2,7 @@
    Blueprint language: thin ink strokes on the warm paper, registration marks in red, a stand, and the app's phone beside
    it. Phones get a plain bezel (no stand, no phone, no marks). Tokens: styles/global.css, styles/ds.css. Motion is
    transform/opacity only and is off with prefers-reduced-motion. */
-.hf { --hf-side: 58px; min-width: 0; }
+.hf { --hf-side: 58px; min-width: 0; container-type: inline-size; }
 .hf__stage { position: relative; margin: 0; padding: 14px var(--hf-side) 0 14px; }
 .hf__reg { position: absolute; width: 14px; height: 14px; border: 0 solid var(--red); pointer-events: none; }
 .hf__reg--tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
@@ -34,6 +34,9 @@
 .hf__led { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; }
 .hf__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .hf__cuts { display: flex; gap: 6px; margin: 0 0 0 auto; flex-wrap: wrap; }
+/* Sizing pass (2 Dec 2026): the film's line takes the first row of the chin and the two switches sit side by side under
+   it, instead of stacking beside a cut-off line or running under the drawn phone. */
+@media (min-width: 760.02px) { .hf__chin { flex-wrap: wrap; row-gap: 0; padding-bottom: 8px; } .hf__meta { flex: 1 1 calc(100% - 20px); } .hf__cuts { margin-left: 0; flex-wrap: nowrap; } }
 .hf__cut { font: 600 12px Sora, sans-serif; color: var(--ink); background: transparent; border: 1px solid var(--rule-2); border-radius: 999px; padding: 4px 10px; min-height: 30px; cursor: pointer; }
 .hf__cut:hover { border-color: var(--ink); }
 .hf__cut[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -53,6 +56,9 @@
 .hf__act--red { background: var(--red); border-color: var(--red); color: #fff; }
 .hf__act--red:hover { background: var(--red-hover); border-color: var(--red-hover); color: #fff; }
 .hf__act:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* a narrow film column (a short laptop window): the two actions keep their words on one line, without the arrows */
+@container (max-width: 540px) { .hf__act { white-space: nowrap; } .hf__act .hf__arr { display: none; } }
 
 @media (max-width: 760px) {
   .hf { --hf-side: 0px; }

@@ -5,6 +5,20 @@ starting a milestone. Newest first.
 
 ## 2 December 2026 — Show what exists first; the full explorer
 
+- **Home background: world map rejected; back to the subtle background (owner, 2 Dec 2026).** The owner rejected
+  concept B ("The world, on the record", a dot-matrix world map on the seam between the hero and the four arms) after
+  seeing it on the previews, and chose the previous subtle background again: a faint drafting grid fading out behind the
+  hero, a warm light behind the film monitor, alternating paper bands, a short red section mark on each section's top
+  rule, a soft glow in each arm's colour behind the arm cards and a faint paper grain (`site/src/styles/home-bg.css`,
+  CSS only, no motion). The hero's extra bottom padding for the map is gone; the fluid hero sizing of
+  docs/SIZING-AUDIT-2026-12-02.md and the section order ("Home order" below) stay. The map's SVGs and their generator
+  script were removed from the repository; the four concepts remain only in the working folder `bgconcepts/concepts/`.
+  The live previews were reverted by republishing the publish9 bundle; the source builds to the same output.
+- **Home background: concept B, world map (owner, 2 Dec 2026; superseded the same day, see above).** The drafting-grid
+  background was set aside ("something more creative") and, of four concepts, the owner chose B: a dot-matrix world
+  map on the seam between the hero and the four arms (red = a country with a national law of its own coded in the AI
+  Law Provision Matrix, the United States in a lighter red, dark = EU member states), with more bottom padding on the
+  hero for it. Rejected later that day.
 - **Show what exists first (owner, 2 Dec 2026).** In every table, matrix, list and chart, rows or items with real content
   (Done, Partly, values, records) come first and empty ones ("Not yet assessed", "Not yet checked", "—", no data, zero)
   go lower: the reader must never get the impression that a dataset is empty. Default order: rows with the most decided
@@ -315,3 +329,5 @@ starting a milestone. Newest first.
 - **Every finished change is always published (owner, 2 Dec 2026).** Standing rule, added to CLAUDE.md: after each finished and checked change, republish the affected previews (website, app, admin) and tell the owner what is visible.
 - **Pricing page hidden (owner, 2 Dec 2026).** "Delete the pricing category, I do not need it for now." The Pricing page (`/pricing/`) and every public link to it are hidden in both build profiles by a new feature switch `pricingPage` (off; site/src/content/features.json, with `pricingPage: []` in api/src/routes/features.ts FEATURE_NEEDS). The code (pages/pricing.astro, components/account/Pricing.jsx, content/pricing.json) stays. lib/features.js: `plansOnSale()` = subscriptions operate (the former `pricingListed()`); `pricingListed()` = plans on sale and `pricingPage` on. Paid subscriptions still operate at launch: the Ask aipolicy paywall and daily-cap cards keep saying Ask continues for paying subscribers and lead to `/contact/` ("Ask about a subscription", DRAFT, docs/WORDING-PACK-LAUNCH.md "Pricing hidden (owner, 2 Dec 2026)"), since the account page has no checkout of its own; "Subscribe" under the home film leads to the aipolicy monthly sign-up (`/newsletter/#subscribe`); the menu, app More page, account "See plans" and sitemap entries are not shown; `/pricing/` forwards to `/` (302, scripts/seo-redirects.mjs). Stripe's cancel address (api/src/routes/commerce.ts `/pricing/?checkout=cancelled`) is unchanged: no checkout can start while the page is hidden, and the address would forward home. To bring the page back: set `pricingPage` on (or list it in profiles.launch.on) and rebuild.
 - **No search icon on the home page header (owner, 2 Dec 2026).** Search stays on every other page and in the phone menu.
+- **Home order: architecture after the four arms (owner, 2 Dec 2026).** "How aipolicy is built" (the expanded Blueprint, `#built`) moves up to follow "Four arms, one record". Order: hero → Four arms, one record → How aipolicy is built → In plain words → Why aipolicy → What brings you here (last). Only the order changes (components/HomePage.jsx); wording unchanged; the hero link "See how aipolicy is built ↓" still points to `#built`. Same day, owner-approved: quieter-than-flat home backgrounds (styles/home-bg.css: a faint drafting grid and warm wash in the hero, alternating paper bands, a short red hairline at each section start, a soft glow in each arm's colour), CSS only, no new motion.
+- **Film captions off by default (owner, 2 Dec 2026).** The text-only film shows its own text on screen; the caption overlay (e.g. "Four arms, built on the same records.") is no longer switched on automatically on Home, About and Press. Captions stay available from the player's CC control.
