@@ -1,7 +1,8 @@
 {
   "_status": "DRAFT, not approved (design pass, 1 Dec 2026; every line is listed in docs/WORDING-PACK-DESIGN-PASS.md for the owner's approval; CLAUDE.md working rule). The wording of the home page as redesigned in the design pass (components/HomePage.jsx, components/home/HomeLive.jsx). Lines taken from docs/WORDING-PACK-FRAMING.md are marked there; the four \"why\" texts are the public wording recommended by the competitor check (docs/competitor-check-2026-12/report.md). The hero's name, tag, buttons and the four arms' names and one-line texts stay in content/home.json. Every link leads to a page that operates: a door or link whose page belongs to a feature that is off (content/features.json) is left out by the code. No figure is typed in here: every number on the page is read from the public API in the browser.",
   "hero": {
-    "line": "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news.",
+    "line": "We keep the record that holds AI to account.",
+    "_line_status": "APPROVED (owner, 2 Dec 2026: \"We keep the record that holds AI to account. I would add this under fair ai for all, instead of the text we have now\"). Replaces \"aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news.\" on the website and app home.",
     "figure": "How aipolicy is built, as a drawing of a building",
     "seeBuilt": "See how aipolicy is built"
   },
