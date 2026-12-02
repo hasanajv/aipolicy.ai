@@ -399,3 +399,25 @@ Binding for every database and observatory, including those added later:
 - **Status history.** Status changes (commitments, deadlines, cases) keep their full dated history, with the evidence for each step.
 - **Public "Over time" charts** appear only once a series has at least 3 monthly points. Each chart has a table view and a CSV download.
 - **Plan:** implemented in the Monday plan, `docs/prompts/MONDAY-2026-12-07.md`, Phase 4 item 5.
+
+## 2 Dec 2026 — Publish first, review later (decision P, owner)
+
+Owner: "these changes and databases observatories could be automatically published, then from next monthly update I could accept or reject them."
+
+**Automatic publication.** New research records, and the new databases once they reach their go-live thresholds, are published automatically after an independent source check.
+
+**Label until reviewed.** Each such record carries the existing "not yet reviewed by a person" label. It shows as Verified only after the owner accepts it. The owner accepts or rejects these records from the next monthly update onwards.
+
+**A reject unpublishes.** The record is never deleted. Substantive corrections to public records are logged publicly.
+
+**Held for the owner's review, never auto-published:**
+- records that name a private individual;
+- "not kept" commitment statuses;
+- procurement "bought but not registered" leads;
+- records the checker marked uncertain;
+- records from batches that failed the 10% check gate;
+- anything in the Bias Registry.
+
+**Wording.** For the Monday job only, new public wording may be published, and is listed in `docs/WORDING-PACK-MONDAY.md` for later review.
+
+Recorded in `docs/prompts/MONDAY-2026-12-07.md` (version 3).
