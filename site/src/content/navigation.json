@@ -70,7 +70,8 @@
     "href": "/ask/"
   },
   "footer": {
-    "blurb": "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news. An independent, sourced record, based in Bern, Switzerland.",
+    "blurb": "We keep the record that holds AI to account. An independent, sourced record, based in Bern, Switzerland.",
+    "_blurb_status": "APPROVED (owner, 2 Dec 2026: the footer line follows the new home line). Was: \"aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news. An independent, sourced record, based in Bern, Switzerland.\"",
     "locations": "Bern, Switzerland · ",
     "email": "info@aipolicy.ai",
     "columns": [
