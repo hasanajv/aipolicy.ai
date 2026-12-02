@@ -318,3 +318,37 @@ html.is-app [class*="ac-"] { --ac-field: var(--app-card); }
 /* the tab bar keeps clear of the phone's rounded corners, so "Research" and "News" are never cut (owner, 2 Dec 2026) */
 html.is-app .app-tabs { padding-left: max(14px, env(safe-area-inset-left, 0px)) !important; padding-right: max(14px, env(safe-area-inset-right, 0px)) !important; }
 html.is-app .app-tab__label { font-size: 10.5px; letter-spacing: -.015em; }
+
+/* ---- The top bar, seamless (owner, 2 Dec 2026: "this is not smooth") ----
+   At rest the bar has no surface of its own: the page (on Home, its warm glow) runs up behind it to the top of the
+   screen. Once the page scrolls, the bar takes the paper colour with a blur, and its lower edge fades out over 18 px
+   instead of ending in a hard edge or a line. */
+.app-bar:not([data-scrolled]) { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.app-bar[data-scrolled] { background: rgba(246,243,236,.9) !important; }
+.app-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(246,243,236,.9), rgba(246,243,236,0)); opacity: 0; transition: opacity .2s ease; }
+.app-bar[data-scrolled]::after { opacity: 1; }
+/* Home: the first screen starts under the bar, so its glow reaches the top of the screen */
+.hx-first { margin-top: calc(-6px - var(--app-bar-h) - env(safe-area-inset-top, 0px)) !important;
+  padding-top: calc(10px + var(--app-bar-h) + env(safe-area-inset-top, 0px)) !important;
+  min-height: calc(100vh - 84px) !important; min-height: calc(100svh - 84px - env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ---- Ask aipolicy and Report AI bias, side by side (owner, 2 Dec 2026: "organise them better and minimalistically"):
+   two equal pills on one line, an icon and the words in each; Ask in the brand red, Report quiet on the card tone ---- */
+.hx-do { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hx-do > a:only-child { grid-column: 1 / -1; }
+.hx-do__ask, .hx-do__report { display: flex !important; align-items: center; justify-content: center; gap: 8px; justify-self: stretch !important;
+  min-height: 50px !important; padding: 0 12px !important; border-radius: 999px !important; box-sizing: border-box;
+  font: 700 14.5px 'Sora', sans-serif !important; white-space: nowrap; box-shadow: none !important; }
+.hx-do__ask { background: var(--app-red) !important; color: #F6F3EC !important; border: 0 !important; }
+.hx-do__ask .hx-do__ic, .hx-do__ask .brand-ai { color: inherit !important; }
+.hx-do__ask .hx-do__t { flex: none !important; }
+.hx-do__go { display: none !important; }
+.hx-do__report { background: var(--app-card) !important; color: var(--app-ink) !important; border: 1px solid rgba(22,26,34,.1) !important; }
+.hx-do__report .hx-do__t { border-bottom: 0 !important; padding-bottom: 0 !important; }
+.hx-do__report .hx-do__ic { color: var(--app-red); }
+.hx-do__ic svg { width: 18px; height: 18px; }
+@media (max-width: 359px) { .hx-do__ask, .hx-do__report { font-size: 13px !important; gap: 6px; padding: 0 8px !important; } .hx-do__ic svg { width: 16px; height: 16px; } }
+.hx-do { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+/* the line under the heading, centred like the heading (owner, 2 Dec 2026) */
+.hx-first .hx-line { text-align: center !important; margin-left: auto !important; margin-right: auto !important; text-wrap: balance; }
