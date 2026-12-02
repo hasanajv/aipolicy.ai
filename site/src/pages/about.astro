@@ -10,7 +10,6 @@ import { organization } from '../lib/seo/schema.js';   // WP-4: the publisher, a
 // Wording: content/about.json (DRAFT since the owner's request of 1 Dec 2026: the four arms, kept simple).
 const v = {
   arms: about.arms,
-  principles: about.principles.map((p, i) => ({ ...p, revealDelay: (i * 0.07).toFixed(2) })),
 };
 ---
 <BaseLayout title={"About — aipolicy"} description={"aipolicy, based in Bern, Switzerland, is an independent, evidence-based platform for AI governance and policy, organised in four arms: Databases, Observatories, Research & Analysis, and News & Publications."} active="about" jsonLd={[organization()]}>
@@ -65,26 +64,7 @@ const v = {
       keeps one link to it. The "start here" paths are on the home page ("What brings you here?"). */}
   <p class="ab-built"><a href="/how-we-verify/#how-aipolicy-is-built">{HB.title} <span aria-hidden="true">→</span></a></p>
 
-  <section style="background:#EFEAE0; padding:64px 32px 88px; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
-    <div style="max-width:var(--page-in); margin:0 auto;">
-    <div style="text-align:center; max-width:640px; margin:0 auto 40px;">
-      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Principles</div>
-      <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0;">{about.principlesTitle}</h2>
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:0 56px; max-width:1040px; margin:0 auto;">
-      {(v.principles ?? []).map((p, $index) => (<Fragment>
-        <div style={`display:flex; gap:20px; align-items:flex-start; padding:24px 0; border-bottom:1px solid #DCD6C8;`} data-reveal="">
-          <div style="font-family:'Sora'; font-weight:800; font-size:36px; line-height:1; color:#8A8274; flex-shrink:0; min-width:56px; white-space:nowrap; letter-spacing:-0.02em;">{p?.num}</div>
-          <div>
-            <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:16px; margin:0 0 6px;">{p?.title}</h3>
-            <p style="font-size:14.5px; line-height:1.55; color:#4A4F5C; margin:0;">{p?.desc}</p>
-          </div>
-        </div>
-      </Fragment>))}
-    </div>
-    </div>
-  </section>
-
+  {/* Principles ("Six rules we never bend.") removed (owner, 2 Dec 2026: "I would delete these principles"); the wording stays in content/about.json. */}
   <section style="background:#F6F3EC; padding:72px 0; border-top:1px solid #DCD6C8;">
     <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:36px; text-align:center;">Swiss Office &amp; Leadership</div>

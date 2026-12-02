@@ -288,8 +288,9 @@ const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
   .hb-links a, .hb-items a, .hb-obs a, .hb-arm__h a, .hb-arm__gh a, .hb-use a { color:#161A22; text-decoration:underline; text-decoration-color:#C9C2B2; text-underline-offset:3px; font-weight:600; }
   .hb-links a:hover, .hb-items a:hover, .hb-obs a:hover, .hb-arm__h a:hover, .hb-arm__gh a:hover, .hb-use a:hover { color:#B23B2E; text-decoration-color:#B23B2E; }
 
-  .hb-kinds { margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:12px; }
-  .hb-kinds div { padding:14px 16px; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:6px; }
+  .hb-kinds { margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px; }
+  @media (min-width: 1000px) { .hb-kinds { grid-template-columns:repeat(5, minmax(0,1fr)); } }   /* owner, 2 Dec 2026: the five sources in one line */
+  .hb-kinds div { padding:12px 14px; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:6px; }
   .hb-kinds dt { font-weight:700; font-size:14.5px; color:#161A22; margin:0 0 4px; }
   .hb-kinds dd { margin:0; font-size:13.5px; line-height:1.5; color:#4A4F5C; }
 
