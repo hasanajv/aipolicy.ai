@@ -421,3 +421,24 @@ Owner: "these changes and databases observatories could be automatically publish
 **Wording.** For the Monday job only, new public wording may be published, and is listed in `docs/WORDING-PACK-MONDAY.md` for later review.
 
 Recorded in `docs/prompts/MONDAY-2026-12-07.md` (version 3).
+
+## 2 Dec 2026 — aipolicy AI Accountability Index (owner)
+
+The owner asked for a built-in, credible composite index, placed prominently in Research & Analysis and updated monthly.
+
+**Design**
+- Six equal pillars: rules, rules in practice, visible systems, tested systems, enforcement, redress.
+- Indicators are coded only from aipolicy's own published records.
+- The paper-vs-practice gap is a headline figure.
+- Incidents are context, never part of the score.
+- Missing data is never counted as zero. A jurisdiction is scored only when 80% of the indicators in every pillar are recorded.
+- The method follows the OECD/JRC handbook, with rank ranges rather than single ranks.
+- The index is labelled "Pilot edition" and "built for peer review".
+- There is a "Challenge a score" route.
+- Firewall: Advisory never advises any government on its own score.
+
+**Approval**
+- The owner approves the first public edition.
+- After that, monthly editions publish automatically under decision P.
+
+**Plan:** `docs/prompts/MONDAY-2026-12-07.md`, Phase 6.
