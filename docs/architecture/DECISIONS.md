@@ -382,3 +382,20 @@ starting a milestone. Newest first.
   - Ask aipolicy as a chat-style prompt bar, with Report AI bias as a quiet second action.
 
   Everything else on the app home comes only on scrolling.
+
+## 2 Dec 2026 — Changes over time is a core rule for every dataset (owner)
+
+Owner: "Changes over time yes this. we need to keep this right."
+
+Binding for every database and observatory, including those added later:
+
+- **History is kept.** No change to a record overwrites its history. Every change is a dated version saying what changed, when and why. Two kinds of change are kept apart:
+  - the world changed;
+  - we corrected our reading.
+- **Monthly snapshots.** Every approved monthly update takes a dated snapshot of each dataset.
+- **Two kinds of time series, always labelled:**
+  - **(a) "When it happened"**: built from dates stated in the sources, never estimated.
+  - **(b) "What our record shows each month"**: counted from the snapshots and never backfilled.
+- **Status history.** Status changes (commitments, deadlines, cases) keep their full dated history, with the evidence for each step.
+- **Public "Over time" charts** appear only once a series has at least 3 monthly points. Each chart has a table view and a CSV download.
+- **Plan:** implemented in the Monday plan, `docs/prompts/MONDAY-2026-12-07.md`, Phase 4 item 5.
