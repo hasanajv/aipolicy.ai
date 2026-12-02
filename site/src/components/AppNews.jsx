@@ -6,8 +6,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import N from '../content/newsroom.json';
 import U from '../content/news/ui.json';
-import { getJson, apiEnabled, articleHref, categoryName, countryName } from '../lib/news.js';
-import { Card, Empty, Failed } from './news/parts.jsx';
+import { getJson, apiEnabled, articleHref, categoryName, countryName, noArticles } from '../lib/news.js';
+import { Card, Fold, Empty, Failed, SampleBanner } from './news/parts.jsx';
 import NewsBookmarks from './news/NewsBookmarks.jsx';
 import NewsPush from './news/NewsPush.jsx';
 import NewsSignup from './news/NewsSignup.jsx';
@@ -22,10 +22,10 @@ import '../styles/news.css';
 
 const TABS = ['top', 'latest', 'sections', 'saved', 'search'];
 
-export default function AppNews({ title }) {
+export default function AppNews({ title, initial }) {
   const X = N.experiment;
   const [tab, setTab] = useState('top');
-  const [front, setFront] = useState(null);
+  const [front, setFront] = useState(initial || null);
   const [failed, setFailed] = useState(false);
   const [list, setList] = useState(null);
   const [country, setCountry] = useState('');
@@ -34,7 +34,7 @@ export default function AppNews({ title }) {
   const [q, setQ] = useState('');
   const [results, setResults] = useState(null);
 
-  const loadFront = async () => { setFailed(false); const r = await getJson('/v1/news/front'); if (r.ok) setFront(r.data); else setFailed(true); };
+  const loadFront = async () => { setFailed(false); const r = await getJson('/v1/news/front'); if (r.ok && initial?.designPreview && noArticles(r.data)) return; if (r.ok) setFront(r.data); else if (!initial) setFailed(true); };
   const loadList = async (params) => { setList(null); const r = await getJson(`/v1/news?limit=30&${params}`); setList(r.ok ? r.data.items : []); };
   useEffect(() => {
     const t = new URLSearchParams(location.search).get('tab');
@@ -71,8 +71,9 @@ export default function AppNews({ title }) {
         {tab === 'top' && <StudyNews app />}
         {tab === 'top' && (!apiEnabled ? <Empty /> : failed ? <Failed onRetry={loadFront} /> : !front ? <div class="np-skeleton" aria-busy="true" /> : !front.lead ? <DigestFeed /> : <>
           {front.breaking?.filter((b) => b.id !== front.lead?.id).length > 0 && <section class="np-breaking an-breaking" aria-label={U.breaking}><span class="np-breaking__label">{U.breaking}</span><ul>{front.breaking.filter((b) => b.id !== front.lead?.id).map((b) => <li><a href={articleHref(b.slug)}>{b.headline}</a></li>)}</ul></section>}
-          <Card item={front.lead} variant="lead" eager />
-          <div class="an-stack">{front.top.map((t, i) => <Card item={t} variant={i === 0 ? 'feature' : 'row'} />)}</div>
+          {front.designPreview && <SampleBanner text={front.banner} />}
+          {/* the front page as on the website, compact: every story one row; tap to open (owner, 2 Dec 2026) */}
+          <div class="an-folds">{[front.lead, ...front.top].filter(Boolean).map((t) => <Fold item={t} />)}</div>
           {front.briefing && (
             <section class="np-brief an-brief">
               <h2 class="np-brief__title"><a href="/news/briefing/">{U.briefing}</a></h2>
@@ -81,7 +82,7 @@ export default function AppNews({ title }) {
             </section>
           )}
           <h2 class="np-h2">{U.latest}</h2>
-          <div class="an-stack">{front.latest.map((l) => <Card item={l} variant="row" />)}</div>
+          <div class="an-folds">{front.latest.map((l) => <Fold item={l} />)}</div>
           <NewsPush />
         </>)}
         {/* aipolicy monthly in the News tab (owner, 30 Nov 2026): the e-mail sign-up (same double opt-in as the website).
@@ -96,14 +97,14 @@ export default function AppNews({ title }) {
               {(meta?.countries ?? []).map((c) => <option value={c.code}>{c.name ?? countryName(c.code)}</option>)}
             </select>
           </label>
-          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-stack">{list.map((l) => <Card item={l} variant="row" />)}</div> : <Empty />}
+          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-folds">{list.map((l) => <Fold item={l} />)}</div> : <Empty />}
         </>}
 
         {tab === 'sections' && <>
           <div class="an-chips" role="group" aria-label={U.sectionsLabel}>
             {(meta?.categories ?? U.categories).map((c) => <button type="button" class="an-chip" aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}>{categoryName(c.slug, c.name)}</button>)}
           </div>
-          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-stack">{list.map((l) => <Card item={l} variant="row" />)}</div> : <Empty title={U.sectionEmpty} note={null} />}
+          {list === null ? <div class="np-skeleton" aria-busy="true" /> : list.length ? <div class="an-folds">{list.map((l) => <Fold item={l} />)}</div> : <Empty title={U.sectionEmpty} note={null} />}
         </>}
 
         {tab === 'saved' && <NewsBookmarks />}
@@ -114,7 +115,7 @@ export default function AppNews({ title }) {
             <input id="an-q" type="search" value={q} onInput={(e) => setQ(e.currentTarget.value)} placeholder={U.searchPlaceholder} enterkeyhint="search" />
             <button type="submit" class="np-btn np-btn--ink">{U.searchButton}</button>
           </form>
-          {results && (results.length ? <div class="an-stack">{results.map((l) => <Card item={l} variant="row" />)}</div> : <p class="np-empty__title">{U.search.none}</p>)}
+          {results && (results.length ? <div class="an-folds">{results.map((l) => <Fold item={l} />)}</div> : <p class="np-empty__title">{U.search.none}</p>)}
         </>}
       </div>
     </div>

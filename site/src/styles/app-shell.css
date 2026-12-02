@@ -1,0 +1,320 @@
+/* App shell (app redesign, 2 Dec 2026). Written into app pages only (layouts/BaseLayout.astro reads this file as text
+   when PUBLIC_APP=1), so nothing here can change the website. Native-style chrome around the website's own pages:
+   a blurred top bar, a menu sheet, the five-tab bar, the app home, pressed states, 44-point targets, safe areas.
+   Colours are the website's: paper #F6F3EC, ink #161A22, red #B23B2E, rule #DCD6C8. */
+
+html.is-app { --app-card: #EFEADF; --sheet: #F1ECE2; --app-bar-h: 52px; --app-paper: #F6F3EC; --app-ink: #161A22; --app-red: #B23B2E; --app-rule: #DCD6C8; --app-muted: #4A4F5C; }
+html.is-app, html.is-app body { overflow-x: clip; }
+html.is-app body { background: var(--app-paper); padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+html.is-app { scroll-padding-top: calc(var(--app-bar-h) + env(safe-area-inset-top, 0px) + 12px); }
+html.app-sheet-open, html.app-sheet-open body { overflow: hidden; }
+
+/* ---------- Top bar ---------- */
+.app-bar { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(246,243,236,.82); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px);
+  border-bottom: 1px solid transparent; transition: border-color .2s ease, background-color .2s ease; }
+.app-bar[data-scrolled] { border-bottom-color: rgba(22,26,34,.12); background: rgba(246,243,236,.9); }
+.app-bar__in { max-width: 760px; margin: 0 auto; box-sizing: border-box; height: var(--app-bar-h); padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; position: relative; }
+.app-bar__lead { min-width: 0; display: flex; align-items: center; }
+.app-bar__logo { display: flex; align-items: center; min-height: 44px; padding-left: 4px; }
+.app-bar__logo a { display: inline-flex; min-height: 44px; align-items: center; }
+.app-bar__root { margin: 0; padding-left: 4px; font: 800 22px/1.1 'Sora', sans-serif; letter-spacing: -.02em; color: var(--app-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-bar .app-back { display: inline-flex; align-items: center; gap: 0; width: auto; height: auto; min-height: 44px; min-width: 44px; max-width: 100%; padding: 0 10px 0 0; margin: 0 0 0 -4px; border-radius: 12px;
+  color: var(--app-red); text-decoration: none; font: 600 16px/1 'Sora', sans-serif; -webkit-tap-highlight-color: transparent; }
+.app-back svg { flex: none; }
+.app-back__t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .15s ease; }
+.app-back:active { opacity: .55; }
+.app-back:focus-visible, .app-icon-btn:focus-visible, .app-sheet__close:focus-visible { outline: 3px solid var(--app-red); outline-offset: 1px; }
+/* The page title, shown once the page's own heading has scrolled under the bar (large title → bar title). */
+.app-bar__title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translateY(4px); max-width: calc(100% - 196px); margin: 0;
+  font: 700 15px/1.2 'Sora', sans-serif; color: var(--app-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease; }
+.app-bar[data-collapsed] .app-bar__title { opacity: 1; transform: translate(-50%, -50%); }
+/* While the title shows, the back button keeps only its arrow (no overlap on a narrow phone). */
+.app-bar[data-collapsed] .app-back__t { opacity: 0; }
+.app-bar__trail { display: flex; align-items: center; gap: 2px; }
+.app-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: var(--app-ink); text-decoration: none;
+  -webkit-tap-highlight-color: transparent; transition: background-color .12s ease; }
+.app-icon-btn:active, .app-icon-btn[aria-expanded="true"] { background: rgba(22,26,34,.08); }
+.app-icon-btn[aria-current="page"] { color: var(--app-red); }
+
+/* ---------- Menu sheet (bottom sheet, a modal dialog) ---------- */
+dialog.app-sheet { position: fixed; inset: auto 0 0 0; margin: 0 auto; padding: 0; border: 0; width: 100%; max-width: 640px; max-height: none; background: transparent; color: var(--app-ink); overflow: visible; }
+dialog.app-sheet::backdrop { background: rgba(22,26,34,.42); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: appFade .22s ease both; }
+.app-sheet__panel { box-sizing: border-box; max-height: calc(100dvh - 48px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--app-paper); border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px -12px rgba(22,26,34,.35);
+  padding: 0 16px calc(20px + env(safe-area-inset-bottom, 0px)); animation: appSheetIn .3s cubic-bezier(.2,.8,.2,1) both; transition: transform .2s ease; }
+dialog.app-sheet[data-closing] .app-sheet__panel { animation: appSheetOut .2s ease both; }
+dialog.app-sheet[data-closing]::backdrop { animation: appFadeOut .2s ease both; }
+.app-sheet__top { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; align-items: center; height: 48px; margin: 0 -16px; padding: 0 8px; background: var(--app-paper); touch-action: none; }
+.app-sheet__grab { position: absolute; left: 50%; top: 8px; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: #C9C2B2; }
+.app-sheet__close { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(22,26,34,.07); color: var(--app-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.app-sheet__close:active { background: rgba(22,26,34,.14); }
+@keyframes appSheetIn { from { transform: translateY(100%); } }
+@keyframes appSheetOut { to { transform: translateY(100%); } }
+@keyframes appFade { from { opacity: 0; } }
+@keyframes appFadeOut { to { opacity: 0; } }
+
+/* Menu content (sheet and /app/more/) */
+.am-search { position: relative; display: flex; align-items: center; margin: 0 0 16px; }
+.am-search svg { position: absolute; left: 14px; color: var(--app-muted); pointer-events: none; }
+.am-search input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0 14px 0 42px; font: 500 16px/1 'Sora', sans-serif; color: var(--app-ink);
+  background: rgba(22,26,34,.06); border: 0; border-radius: 12px; -webkit-appearance: none; appearance: none; }
+.am-search input:focus { outline: 3px solid var(--app-red); outline-offset: 1px; background: var(--app-card); }
+.am-list { list-style: none; margin: 0; padding: 0; background: var(--app-card); border-radius: 14px; overflow: hidden; border: 1px solid #E6E0D3; }
+.am-list li + li { border-top: 1px solid #EDE8DB; }
+.am-row, .am-install { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px; box-sizing: border-box; text-decoration: none; color: var(--app-ink);
+  font: 600 16px/1.3 'Sora', sans-serif; -webkit-tap-highlight-color: transparent; }
+.am-row:active, .am-install:active { background: #EFEAE0; }
+.am-ic { flex: none; width: 32px; height: 32px; border-radius: 9px; background: #F1EEE6; display: inline-flex; align-items: center; justify-content: center; color: var(--app-ink); }
+.am-label { flex: 1 1 auto; min-width: 0; }
+.am-go { flex: none; color: #8D93A3; font-size: 22px; line-height: 1; }
+.am-quiet { margin: 18px 0 0; }
+.am-group { border-top: 1px solid var(--app-rule); }
+.am-group:last-child { border-bottom: 1px solid var(--app-rule); }
+.am-group__sum { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 4px; cursor: pointer;
+  font: 600 15px/1.2 'Sora', sans-serif; color: var(--app-muted); -webkit-tap-highlight-color: transparent; }
+.am-group__sum::-webkit-details-marker { display: none; }
+.am-group__chev { font-size: 20px; color: #8D93A3; transition: transform .2s ease; }
+.am-group[open] .am-group__chev { transform: rotate(90deg); }
+.am-group__sum:active { color: var(--app-ink); }
+.am-group__sum:focus-visible { outline: 3px solid var(--app-red); outline-offset: -3px; border-radius: 8px; }
+.am-list--quiet { margin: 0 0 12px; border-radius: 12px; }
+.am-row--quiet { min-height: 46px; font-weight: 500; font-size: 15.5px; }
+.am-install { margin: 18px 0 0; background: var(--app-card); border: 1px solid #E6E0D3; border-radius: 14px; }
+.am-install[hidden] { display: none; }
+@media (display-mode: standalone) { .am-install { display: none; } }
+.am-fine { margin: 16px 4px 0; font-size: 12.5px; line-height: 1.6; color: var(--app-muted); text-align: left; }
+.am-fine a { color: var(--app-red); }
+.app-more-page { padding-top: 12px; }
+
+/* ---------- Tab bar (components/AppTabBar.astro; these rules outrank its own) ---------- */
+html.is-app .app-tabs { padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px)); background: rgba(246,243,236,.86);
+  -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px); border-top: 1px solid rgba(22,26,34,.12); }
+html.is-app .app-tab { min-height: 52px; justify-content: center; gap: 2px; padding: 2px 0; color: #5B606C; }
+html.is-app .app-tab__label { font-size: 11px; font-weight: 600; letter-spacing: -.005em; }
+html.is-app .app-tab__icon { height: 30px; width: 54px; justify-content: center; border-radius: 999px; transition: background-color .18s ease, transform .12s ease; }
+html.is-app .app-tab[aria-current="page"] { color: var(--app-ink); }
+html.is-app .app-tab[aria-current="page"] .app-tab__label { font-weight: 700; }
+html.is-app .app-tab[aria-current="page"] .app-tab__icon { color: var(--app-red); background: rgba(178,59,46,.12); }
+/* Home, in the centre: the aipolicy mark, raised above the bar. */
+html.is-app .app-tab--center { justify-content: flex-end; }
+html.is-app .app-mark { margin-top: -22px; }
+html.is-app .app-tab--center[aria-current="page"] { color: var(--app-red); }
+@media (prefers-reduced-motion: reduce) { html.is-app .app-tab__icon { transition: none; } }
+html.is-app .app-offline, html.is-app .app-update { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- Pressed states, targets ---------- */
+/* 44-point targets on the website's own pages, in the app only. Stand-alone small links and link-buttons get an
+   invisible 44-point hit area (nothing moves); small buttons and fields grow to 44 points. Dense data views (table
+   headers, chart segments, filter checkboxes whose whole label row is tappable) keep their size, as on the website. */
+html.is-app :is(.an-jump a, .arm-more, .dbo__bar-name, .nd-item__read, .np-more, .pc-strip__all, .hm-more, .obs-linkbtn, .obs-glance__more, .obs-ext, .fw__more a, .rs-back a, .mt-more a, .dv-link, .dv-glance__links a) { position: relative; }
+html.is-app :is(.an-jump a, .arm-more, .dbo__bar-name, .nd-item__read, .np-more, .pc-strip__all, .hm-more, .obs-linkbtn, .obs-glance__more, .obs-ext, .fw__more a, .rs-back a, .mt-more a, .dv-link, .dv-glance__links a)::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+html.is-app :is(.dbc__btn, .an-btn, .np-btn, .obs-chip, .s2-order button) { min-height: 44px; box-sizing: border-box; }
+html.is-app main :is(input[type="text"], input[type="email"], input[type="search"], input:not([type]), select) { min-height: 44px; box-sizing: border-box; }
+html.is-app main a, html.is-app main button, html.is-app main summary { -webkit-tap-highlight-color: rgba(22,26,34,.06); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.app-sheet::backdrop, .app-sheet__panel, dialog.app-sheet[data-closing] .app-sheet__panel { animation: none; }
+  .app-bar__title, .app-back__t, .am-group__chev { transition: none; }
+}
+
+/* Red action buttons: the name "aipolicy" takes the button's text colour (no red on red). */
+html.is-app .hx-action--ask .brand.brand, html.is-app .hx-action--ask .brand-ai.brand-ai { color: inherit; }
+/* The arm's number and name above a landing page's title repeat the bar's tab name: not shown in the app. */
+html.is-app .arm-hero__kicker { display: none; }
+/* Large title: when the page's own heading is the tab's name, the bar shows the name only once the heading has scrolled away. */
+.app-bar[data-large] .app-bar__root { opacity: 0; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease; }
+.app-bar[data-large][data-collapsed] .app-bar__root { opacity: 1; transform: none; }
+
+/* An arm's landing page opens with its title and a three-line summary; a tap on the summary shows all of it. */
+html.is-app .arm-hero__lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
+html.is-app .arm-hero__lede[data-open] { display: block; -webkit-line-clamp: unset; }
+
+/* News tab: the News | Publications switch as a native segmented control. */
+html.is-app .npx--app .npx__title { display: none; }
+html.is-app .npx--app .npx__in { padding: 6px 0 10px; }
+html.is-app .npx--app .npx__switch { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; margin: 0; background: rgba(22,26,34,.07); border-radius: 12px; width: 100%; box-sizing: border-box; }
+html.is-app .npx--app .npx__switch li { list-style: none; margin: 0; }
+html.is-app .npx--app .npx__seg { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 0; border-radius: 9px; font: 600 15px/1 'Sora', sans-serif; color: var(--app-ink); text-decoration: none; background: transparent; }
+html.is-app .npx--app .npx__seg[aria-current] { background: var(--app-card); box-shadow: 0 1px 3px rgba(22,26,34,.14); color: var(--app-ink) !important; }
+html.is-app .npx--app .npx__seg:hover { background: transparent; }
+html.is-app .npx--app .npx__seg[aria-current]:hover { background: var(--app-card); }
+
+/* ---------- App home (components/AppHome.jsx) ---------- */
+.hx { max-width: 640px; margin: 0 auto; padding: 6px 16px 24px; box-sizing: border-box; }
+.hx-hero { padding: 6px 4px 18px; }
+.hx-title { margin: 0; font: 800 32px/1.06 'Sora', sans-serif; letter-spacing: -.03em; color: var(--app-ink); }
+.hx-ai { color: var(--app-red); }
+.hx-line { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #3A3F4B; text-align: left; }
+.hx-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 26px; }
+.hx-actions--1 { grid-template-columns: 1fr; }
+.hx-action { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 92px; padding: 14px; box-sizing: border-box; border-radius: 18px;
+  text-decoration: none; font: 700 16px/1.25 'Sora', sans-serif; -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.hx-action--ask { background: var(--app-red); color: #F6F3EC; box-shadow: 0 10px 22px -12px rgba(178,59,46,.8); }
+.hx-action--report { background: var(--app-card); color: var(--app-red); border: 1.5px solid var(--app-red); }
+.hx-actions--1 .hx-action { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 64px; }
+.hx-action__ic { width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.hx-action--ask .hx-action__ic { background: rgba(246,243,236,.18); }
+.hx-action--report .hx-action__ic { background: rgba(178,59,46,.1); }
+.hx-action:active { transform: scale(.97); }
+.hx-sec { margin: 0 0 26px; }
+.hx-key { margin: 0 4px 4px; font: 700 11.5px/1.2 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--app-red); }
+.hx-h2 { margin: 0 4px 12px; font: 800 21px/1.2 'Sora', sans-serif; letter-spacing: -.02em; color: var(--app-ink); }
+.hx-arms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hx-arm { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 148px; box-sizing: border-box; padding: 16px 14px 14px; overflow: hidden;
+  background: var(--app-card); border: 1px solid #E6E0D3; border-radius: 18px; text-decoration: none; color: var(--app-ink); -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.hx-arm::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+.hx-arm:active { transform: scale(.97); background: #FBF9F4; }
+.hx-arm__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.hx-arm__n { font: 700 12px/1 'Space Grotesk', monospace; color: var(--c); }
+.hx-live { display: inline-flex; align-items: center; gap: 5px; font: 700 10.5px/1 'Sora', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #2F6B4A; }
+.hx-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2F8F5B; }
+.hx-arm__name { font: 800 16.5px/1.2 'Sora', sans-serif; letter-spacing: -.01em; }
+.hx-arm__text { font-size: 14px; line-height: 1.4; color: #4A4F5C; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.hx-list { list-style: none; margin: 0; padding: 0; background: var(--app-card); border: 1px solid #E6E0D3; border-radius: 16px; overflow: hidden; }
+.hx-list > li + li { border-top: 1px solid #EDE8DB; }
+.hx-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; box-sizing: border-box; text-decoration: none; color: var(--app-ink); cursor: pointer;
+  list-style: none; -webkit-tap-highlight-color: transparent; }
+.hx-row::-webkit-details-marker { display: none; }
+.hx-row:active { background: #EFEAE0; }
+.hx-row:focus-visible, .hx-arm:focus-visible, .hx-action:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
+.hx-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hx-row__sub { font-size: 12.5px; line-height: 1.3; color: #6A6F7B; }
+.hx-row__t { font: 600 16px/1.3 'Sora', sans-serif; }
+.hx-door__l { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #F1EEE6; display: inline-flex; align-items: center; justify-content: center; font: 700 13px/1 'Space Grotesk', monospace; color: var(--app-red); }
+.hx-go { flex: none; color: #8D93A3; font-size: 22px; line-height: 1; transition: transform .2s ease; }
+.hx-why[open] .hx-go--fold { transform: rotate(90deg); }
+.hx-why p { margin: 0; padding: 0 16px 16px 56px; font-size: 15.5px; line-height: 1.55; color: #3A3F4B; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .hx-action, .hx-arm, .hx-go { transition: none; } .hx-action:active, .hx-arm:active { transform: none; } }
+@media (max-width: 359px) { .hx-title { font-size: 28px; } .hx-arm { padding: 14px 12px 12px; } .hx-arm__name { font-size: 15.5px; } }
+
+/* Databases tab: the databases themselves first; the overview figures and map follow them (same content, phone order). */
+html.is-app .dba--app { display: flex; flex-direction: column; }
+html.is-app .dba--app > .dbo { order: 2; margin-top: 8px; }
+html.is-app .dba--app > .dba__live { order: 3; }
+/* The back button in the bar already says where "up" is: the text breadcrumbs above some titles are not repeated. */
+html.is-app :is(.arm-crumb, .mx-crumb) { display: none; }
+/* Running text at 16 points on a phone. `.tj` marks real paragraphs of the website's pages (set by the small script in
+   BaseLayout: long, left-aligned text, never labels, buttons, tables or code), so only reading text grows. */
+html.is-app main .tj, html.is-app main :is(.arm-card__text, .arm-note, .obs-product__text, .obs-diff__row, .obs-sec__intro, .hb-p, .hm-recs li, .hm-top5 li) { font-size: 16px !important; line-height: 1.55 !important; }
+/* Folded rows (glossary, method notes) open with a 44-point tap. */
+html.is-app main details > summary { min-height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; }
+
+/* ---- App home, first screen (owner, 2 Dec 2026: "extremely minimalist app format", "think more creatively how to
+   present Fair AI for all, Ask aipolicy and Report AI bias, and the video") ----
+   Three things, top to bottom, filling the space between the top bar and the tab bar:
+   1. the heading as a poster: "Fair" in red, then "AI," and "for all." each on its own line, the line under it;
+   2. the film as a clean screen (no monitor, no film line, no switch, no Subscribe), its silent loop starting by itself;
+   3. Ask aipolicy as the app's prompt bar (a chat field with a send button), Report AI bias as a quiet second action.
+   The red section mark is the last thing before scrolling. */
+.hx-first { position: relative; display: flex; flex-direction: column; justify-content: space-evenly; gap: 22px; box-sizing: border-box;
+  min-height: calc(100vh - var(--app-bar-h) - 84px - 6px);
+  min-height: calc(100svh - var(--app-bar-h) - 84px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 6px);
+  margin: -6px -16px 0; padding: 10px 20px 40px; isolation: isolate; }
+/* no grid (owner, 2 Dec 2026): the soft warm light of the website hero's top right, a rose glow behind the heading and a
+   paler one lower down */
+.hx-first::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 38% at 88% 6%, rgba(232,190,178,.55) 0, rgba(246,228,223,.35) 45%, transparent 75%),
+    radial-gradient(60% 30% at 8% 34%, rgba(251,243,224,.95) 0, transparent 70%),
+    radial-gradient(80% 34% at 70% 78%, rgba(246,228,223,.6) 0, transparent 72%); }
+.hx-first .hx-hero { padding: 0; border: 0; }
+/* centred, two lines: "Fair AI," then "for all." (owner, 2 Dec 2026: "a little bit smaller, and in the middle") */
+.hx-first .hx-hero { text-align: center; }
+.hx-title--poster { margin: 0; font: 800 clamp(38px, 11.5vw, 48px)/1.02 'Sora', sans-serif; letter-spacing: -.04em; color: var(--app-ink); }
+.hx-title--poster .hx-ai { color: var(--app-red); }
+.hx-title--poster .hx-title__w--0 { display: inline; }
+.hx-title--poster .hx-title__w--1 { position: relative; display: inline-block; margin-top: 2px; }
+/* a short red underline under "for all." */
+.hx-title--poster .hx-title__w--1::after { content: ""; position: absolute; left: 0; right: .25em; bottom: -.08em; height: .07em; background: var(--app-red); border-radius: 2px; }
+.hx-first .hx-line { margin: 16px auto 0; max-width: 21em; font-size: 15.5px; line-height: 1.5; color: #3A3F4B; }
+
+/* the prompt bar and the second action */
+.hx-do { display: grid; gap: 10px; }
+.hx-do__ask { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 6px 6px 18px; box-sizing: border-box; border-radius: 999px;
+  background: var(--app-card); border: 1px solid rgba(22,26,34,.1); color: var(--app-ink); font: 600 16px 'Sora', sans-serif; text-decoration: none;
+  box-shadow: 0 12px 26px -18px rgba(22,26,34,.6); -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.hx-do__ask .hx-do__ic { color: var(--app-red); display: flex; }
+.hx-do__ask .hx-do__t { flex: 1; }
+.hx-do__ask .brand-ai { color: var(--app-red); }
+.hx-do__go { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--app-red); color: #fff; flex: none; }
+.hx-do__report { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  color: var(--app-ink); font: 600 14.5px 'Sora', sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.hx-do__report .hx-do__ic { color: var(--app-red); display: flex; }
+.hx-do__report .hx-do__t { border-bottom: 1.5px solid var(--app-red); padding-bottom: 1px; }
+.hx-do__ask:active { transform: scale(.98); }
+.hx-do__report:active { opacity: .6; }
+.hx-do a:focus-visible { outline: 3px solid var(--app-red); outline-offset: 3px; }
+
+/* the red section mark: the last thing on the first screen */
+.hx-mark { position: absolute; left: 20px; right: 0; bottom: 4px; height: 1px; background: var(--app-rule); }
+.hx-mark::before { content: ""; position: absolute; left: 0; top: -1px; width: 44px; height: 2px; background: var(--app-red); }
+.hx-mark::after { content: ""; position: absolute; left: 44px; top: -3px; width: 5px; height: 5px; box-sizing: border-box; border: 1px solid var(--app-red); background: var(--app-paper); }
+
+/* the film: the screen alone */
+.hx-film:empty { display: none; }
+.hx-film .hf { --hf-side: 0px; }
+.hx-film .hf__stage { padding: 0; }
+.hx-film .hf__reg, .hx-film .hf__stand, .hx-film .hf__phone, .hx-film .hf__chin, .hx-film .hf__acts { display: none !important; }
+.hx-film .hf__monitor { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+.hx-film .hf__screen { border: 0; border-radius: 18px; box-shadow: 0 0 0 1px rgba(22,26,34,.85), 0 22px 40px -24px rgba(22,26,34,.55); }
+.hx-film .hf__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: 18px;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0) 0 3px, rgba(22,26,34,.03) 3px 4px); }
+.hx-film .hf__loop { display: block; }
+.hx-film .hf__play { z-index: 2; align-items: flex-end; justify-content: flex-end; background: linear-gradient(180deg, rgba(22,26,34,0) 60%, rgba(22,26,34,.22) 100%); }
+/* the play control: a round button at the lower right; its words stay for screen readers (the button's own label) */
+.hx-film .hf__lbl { margin: 0 12px 12px 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.hx-film .hf__lbl b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hx-film .hf__disc { width: 52px; height: 52px; box-shadow: 0 0 0 6px rgba(246,243,236,.55), 0 10px 20px -8px rgba(22,26,34,.6); }
+.hx-film .hf__disc::after { left: 21px; top: 16px; border-left-width: 15px; border-top-width: 10px; border-bottom-width: 10px; }
+@media (prefers-reduced-motion: reduce) { .hx-do__ask { transition: none; } .hx-do__ask:active { transform: none; } }
+@media (max-width: 359px) { .hx-title--poster { font-size: 36px; } .hx-do__ask { font-size: 15px; } }
+
+/* ---- Scrolling in the app (owner, 2 Dec 2026: "always vertical, and do not show the scrolling sign") ----
+   The page only ever moves up and down: nothing makes it wider than the screen, and no scroll bar is drawn anywhere.
+   Rows of chips and filters wrap onto new lines instead of sliding sideways. Wide tables and charts that cannot fit keep
+   their own swipe inside their box, without a visible bar. */
+html.is-app, html.is-app body { overflow-x: hidden; overscroll-behavior-x: none; }
+html.is-app, html.is-app * { scrollbar-width: none; -ms-overflow-style: none; }
+html.is-app ::-webkit-scrollbar, html.is-app *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+html.is-app .ds-peel, html.is-app .hm-bar .ds-peel, html.is-app .an-jump, html.is-app [class*="chips"], html.is-app [class*="__chips"],
+html.is-app [class*="filters"], html.is-app .os-grid { flex-wrap: wrap !important; overflow-x: visible !important; }
+
+/* the website home's sections under the app's first screen: the first band starts right at the fold, so its red section
+   mark is the last thing seen before scrolling (owner, 2 Dec 2026); no white anywhere in the app (cards on warm paper) */
+html.is-app .hx { padding-bottom: 0; }
+html.is-app .hm .ds-wrap { padding-left: 16px; padding-right: 16px; }
+/* no white in the app (owner, 2 Dec 2026): the design system's white chips, toggles, quotes and scrub buttons, and the
+   drawing surfaces take the warm card tone */
+html.is-app .hm, html.is-app .ds-sheet, html.is-app [class*="ds-"] { --sheet: #F1ECE2; }
+html.is-app .ds-tb, html.is-app .ds-tag, html.is-app .ds-quote, html.is-app .ds-scrub button { background: var(--app-card); }
+html.is-app .ds-tb[aria-pressed="true"], html.is-app .ds-tb[aria-selected="true"] { background: var(--app-ink); }
+
+/* ---- Owner, 2 Dec 2026: no line under the top bar (seamless), and no white fields anywhere in the app ---- */
+.app-bar, .app-bar[data-scrolled] { border-bottom-color: transparent !important; box-shadow: none !important; }
+html.is-app input, html.is-app textarea, html.is-app select { background-color: var(--app-card) !important; }
+html.is-app [class*="ac-"] { --ac-field: var(--app-card); }
+
+/* ---- App News (owner, 2 Dec 2026): the front page as on the website, but compact: one row per story (section and
+   headline); a tap opens its summary, the source line and the link to the article ---- */
+.an-folds { border-top: 1px solid var(--app-ink); margin: 4px 0 18px; }
+.np-fold { border-bottom: 1px solid var(--app-rule); }
+.np-fold > summary { list-style: none; display: block; position: relative; padding: 14px 46px 14px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.np-fold > summary::-webkit-details-marker { display: none; }
+.np-fold > summary > *:not(.np-fold__h):not(.np-fold__go) { display: block; margin: 0 0 4px; font-size: 11px; }
+.np-fold__h { display: block; font: 700 17px/1.28 'Source Serif 4', Georgia, serif; color: var(--app-ink); }
+.np-fold__go { position: absolute; right: 4px; top: 50%; margin-top: -15px; width: 30px; height: 30px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--app-rule); color: var(--app-red); font: 600 18px/1 'Sora', sans-serif; transition: transform .2s ease; }
+.np-fold[open] .np-fold__go { transform: rotate(45deg); }
+.np-fold__body { padding: 0 2px 16px; }
+.np-fold__body p { margin: 0 0 8px; font: 400 15.5px/1.5 'Source Serif 4', Georgia, serif; color: #3A3F4B; }
+.np-fold__body .np-more { display: inline-block; margin-top: 8px; }
+.np-fold > summary:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .np-fold__go { transition: none; } }
+.np-fold > summary .np-kicker { display: block !important; float: none !important; width: auto !important; margin: 0 0 4px !important; }
+/* the news rows: the section above the headline (another rule made the row a flex line) */
+.np-fold > summary { display: block !important; }
+/* the tab bar keeps clear of the phone's rounded corners, so "Research" and "News" are never cut (owner, 2 Dec 2026) */
+html.is-app .app-tabs { padding-left: max(14px, env(safe-area-inset-left, 0px)) !important; padding-right: max(14px, env(safe-area-inset-right, 0px)) !important; }
+html.is-app .app-tab__label { font-size: 10.5px; letter-spacing: -.015em; }

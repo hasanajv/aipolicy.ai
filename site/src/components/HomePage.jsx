@@ -23,13 +23,13 @@ import home from '../content/home.json';
 import H from '../content/home-design.json';
 import ARCH from '../content/architecture.json';
 import { Brand } from './Brand.jsx';
-import { hiddenHref } from '../lib/features.js';
+import { hiddenHref, on } from '../lib/features.js';
+import NAV from '../content/navigation.json';
 import { Blueprint } from './ds/blueprint/Blueprint.jsx';
 import { blueprintData } from './ds/blueprint/data.js';
 import { PeelLayers, PeelPanels } from './ds/PeelLayers.jsx';
 import { Stepper } from './ds/Stepper.jsx';
 import { StatusChip } from './ds/StatusChip.jsx';
-import { PlainWords } from './ds/PlainWords.jsx';
 import '../styles/ds.css';
 import '../styles/home-ds.css';
 import '../styles/home-bg.css';   // the page's background: drafting grid, paper bands, red section marks, arm glows (owner 2 Dec 2026)
@@ -37,6 +37,10 @@ import '../styles/home-bg.css';   // the page's background: drafting grid, paper
 const P = home.page, B = blueprintData();
 const ARM_LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === 'live']));
 const open = (l) => l && l.href && !hiddenHref(l.href);
+// the hero's two buttons (owner, 2 Dec 2026): Ask aipolicy, then Report AI bias, each only while it operates; the two
+// Explore buttons stand in for whichever is not shown
+const heroBtns = [on('ask') ? NAV.cta : null, on('biasReporting') ? NAV.report : null].filter(open);
+for (const l of [P.hero.primary, P.hero.secondary]) if (heroBtns.length < 2 && open(l)) heroBtns.push(l);
 const Arrow = () => <span class="ds-btn__arr" aria-hidden="true">→</span>;
 
 // The four small drawings of "Why aipolicy" (decorative; the heading and text carry the meaning).
@@ -55,7 +59,7 @@ const PANELS = [
 ];
 const Live = ({ on }) => (on ? <> <StatusChip /></> : null);
 
-export default function HomePage({ film, live }) {
+export default function HomePage({ film, live, noHero }) {
   const doors = H.start.doors.filter(open);
   const level = (k) => B.levels.find((l) => l.k === k);
   return (
@@ -65,6 +69,8 @@ export default function HomePage({ film, live }) {
           components/home/HeroFilm.astro, with "Download the app" and "Subscribe" under it). The architecture drawing is
           lower on this page (#built, expanded, with peel and stepper) and on About (#how-aipolicy-is-built); the hero
           links to it. Without the film files the slot is empty. */}
+      {/* The app shows its own first screen (components/AppHome.jsx) and everything below it from here (noHero). */}
+      {!noHero && (
       <section class="hm-hero">
         <div class="ds-wrap hm-hero__g">
           <div class="hm-hero__copy">
@@ -73,14 +79,17 @@ export default function HomePage({ film, live }) {
             <h1 class="hm-hero__tag"><span class="visually-hidden">aipolicy: </span><span class="hm-ai">{home.kineticWords[0]}</span> {P.hero.titleRest}</h1>
             <p class="hm-hero__l">{H.hero.line}</p>
             <div class="hm-hero__btns">
-              {open(P.hero.primary) && <a class="ds-btn" href={P.hero.primary.href}>{P.hero.primary.label} <Arrow /></a>}
-              {open(P.hero.secondary) && <a class="ds-btn ds-btn--ink" href={P.hero.secondary.href}>{P.hero.secondary.label} <Arrow /></a>}
+              {/* Owner, 2 Dec 2026: Ask aipolicy (red) and Report AI bias (black) take the places of the two Explore buttons and
+                  leave the header of the home page. Each shows only while it operates (rule 1); the Explore button fills its
+                  place otherwise. */}
+              {heroBtns.map((l, i) => <a class={i ? 'ds-btn ds-btn--ink' : 'ds-btn'} href={l.href}><span>{l.label}</span> <Arrow /></a>)}
             </div>
             <p class="hm-figfoot"><a href="#built">{H.hero.seeBuilt} <span aria-hidden="true">↓</span></a></p>
           </div>
           <div class="hm-hero__film">{film}</div>
         </div>
       </section>
+      )}
 
       {/* ---------------------------------------------------------------- four arms, one record (first after the hero, owner 2 Dec 2026) */}
       {/* Each card opens its arm's page: the arm's name is a stretched link over the whole card; the card's own links
@@ -139,7 +148,7 @@ export default function HomePage({ film, live }) {
       </section>
 
       {/* ---------------------------------------------------------------- in plain words */}
-      <div class="hm-plain"><div class="ds-wrap ds-wrap--r"><PlainWords page="home" /></div></div>
+      {/* "In plain words" deleted from the home page (owner, 2 Dec 2026). */}
 
       {/* ---------------------------------------------------------------- why aipolicy */}
       <section class="ds-band ds-band--tint hm-why" aria-labelledby="why-h">

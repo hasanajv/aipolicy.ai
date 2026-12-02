@@ -30,14 +30,17 @@ export default class OpenStudies extends Component {
     const NAMES = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', sv: 'Svenska', et: 'Eesti' };
     const facts = (x) => <><span class="os-facts">{x.eligibility && <span>{x.eligibility}</span>}<span>{dur(x)}</span></span>
       {x.languages?.length > 1 && <span class="os-langs">{fill(T0.availableIn, { langs: x.languages.map((c) => NAMES[c] ?? c).join(', ') })}</span>}</>;
+    // Owner, 2 Dec 2026: the block is its own section that appears only while a study is open, paused, announced or has
+    // published results; with nothing to show (or still loading) it is not drawn at all. A newly launched study is also
+    // announced to every visitor by the site-wide pop-up (components/StudyAnnouncement.jsx).
+    if (!loaded || (none && !results.length)) return null;
     return (
-      <div class="os" aria-busy={!loaded}>
+      <div class="os">
+        {this.props.eyebrow && <p class="arm-hero__kicker" style="margin-bottom:10px">{this.props.eyebrow}</p>}
         <div class="os-head">
           <h2 class="os-title">{T.blockTitle}</h2>
           {(live.length > 0 || results.length > 0) && <a class="os-all" href={page}>{T.seeAll} →</a>}
         </div>
-        {!loaded && <div class="os-wait" aria-hidden="true" />}
-        {none && <p class="os-none">{T0.noneOpen}</p>}
         {(live.length > 0 || paused.length > 0) && <>
           <p class="os-eyebrow"><span class="sa-dot" aria-hidden="true"></span>{T.openEyebrow}</p>
           <div class="os-grid">

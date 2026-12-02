@@ -48,12 +48,13 @@ fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
     { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
   // Everything visible is Live (owner, 1 Dec 2026): the Report AI Bias shortcut only while the Bias Registry intake operates.
-  // UX review (2 Dec 2026): the long-press shortcuts follow the app's tabs (the four arms), plus Report AI bias while it operates.
+  // App redesign (2 Dec 2026): the long-press shortcuts follow the app's tabs (content/app.json, the owner's order), plus
+  // Ask aipolicy and Report AI bias while they operate.
   shortcuts: [
+    ...(on('ask') ? [{ name: 'Ask aipolicy', url: '/ask/' }] : []),
     ...(on('biasReporting') ? [{ name: 'Report AI bias', url: '/report-bias/' }] : []),
-    { name: 'Databases', url: '/databases/' }, { name: 'Observatories', url: '/observatories/' },
-    { name: 'Research & Analysis', url: '/research/' }, { name: 'AI News', url: '/app/news/' },
-  ],
+    ...appContent.tabs.filter((t) => !t.center).map((t) => ({ name: t.label, url: t.href })),
+  ].slice(0, 4),
 }, null, 2));
 
 // The service worker. Its version is the app version (content/app.json `version`) plus a fingerprint of the build, so

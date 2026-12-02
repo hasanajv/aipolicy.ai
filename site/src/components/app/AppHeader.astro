@@ -1,0 +1,160 @@
+---
+/** The app's top bar (app redesign, 2 Dec 2026), used instead of the website header in the app build (BaseLayout).
+ *  Left: the aipolicy logo on Home, the tab's name on the first page of a tab, or a back button (with the name of the
+ *  tab it returns to) on every deeper page. Centre: the page's own title, shown once its large heading has scrolled
+ *  under the bar (the native "large title" behaviour; read from the page, so no wording of its own). Right: the
+ *  sign-in / account button (only while accounts operate, lib/features.js) and the ⋯ menu button, which opens the menu
+ *  sheet (components/app/AppMenu.astro; owner: About, Contact, Advisory). The ⋯ button is a link to /app/more/, so the
+ *  menu also opens as a page without script. Class `site-header` is kept: pages measure it to place their sticky bars.
+ *  Scripts are inline and styles are in styles/app-shell.css, so nothing of the app reaches the website's files. */
+import Logo from '../Logo.astro';
+import AppMenu from './AppMenu.astro';
+import nav from '../../content/navigation.json';
+import app from '../../content/app.json';
+import { on } from '../../lib/features.js';
+import { tabOf, TAB_ROOTS, upOf } from '../../lib/app-nav.js';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const tab = tabOf(path);
+const isHome = path === '/';
+const isRoot = TAB_ROOTS.includes(path);
+const tabLabel = (href: string) => app.tabs.find((t) => t.href === href)?.label;
+const backHref = isRoot ? null : upOf(path);
+const backLabel = backHref ? tabLabel(backHref) ?? app.back : null;
+const rootTitle = isRoot && !isHome ? app.tabs.find((t) => t.href === path)?.label : null;
+const showAccount = on('accounts');
+---
+<header class="site-header app-bar" data-tab={tab || undefined} data-root={isRoot ? '' : undefined}>
+  <div class="app-bar__in">
+    <div class="app-bar__lead">
+      {isHome && <span class="app-bar__logo"><Logo size={30} /></span>}
+      {rootTitle && <p class="app-bar__root">{rootTitle}</p>}
+      {backHref && <a href={backHref} class="app-back" data-back aria-label={`${app.back}: ${backLabel}`}>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"></path></svg>
+        <span class="app-back__t" aria-hidden="true">{backLabel}</span>
+      </a>}
+    </div>
+    <p class="app-bar__title" aria-hidden="true" data-app-title></p>
+    <div class="app-bar__trail">
+      {showAccount && <a href={nav.account.href} class="app-icon-btn" aria-label={nav.account.label} title={nav.account.label} aria-current={path === nav.account.href || path === '/account/' ? 'page' : undefined}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+      </a>}
+      <a href={app.more.href} class="app-icon-btn" data-app-menu aria-haspopup="dialog" aria-controls="app-menu" aria-expanded="false" aria-label={app.menu.label} title={app.menu.label} aria-current={path === app.more.href ? 'page' : undefined}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.7"></circle><circle cx="10" cy="10" r="1.7"></circle><circle cx="15.5" cy="10" r="1.7"></circle></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+{path !== app.more.href && <dialog id="app-menu" class="app-sheet" aria-label={app.menu.label}>
+  <div class="app-sheet__panel" data-sheet-panel>
+    <div class="app-sheet__top" data-sheet-drag>
+      <span class="app-sheet__grab" aria-hidden="true"></span>
+      <button type="button" class="app-sheet__close" data-sheet-close aria-label={app.menu.close}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"></path></svg>
+      </button>
+    </div>
+    <div class="app-sheet__body"><AppMenu idPrefix="sheet" /></div>
+  </div>
+</dialog>}
+
+<script is:inline>
+  (function () {
+    var bar = document.querySelector('.app-bar');
+    if (!bar) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Installed (home-screen) app: no "Download aipolicy app" link.
+    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) document.querySelectorAll('[data-app-install-link]').forEach(function (a) { a.hidden = true; });
+
+    // Back button: one step back in this session's history, like a phone's back button; opened directly (a shared link,
+    // a fresh start), its own link (the page one level up) is followed.
+    var KEY = 'aipolicy_nav_depth', depth = 0;
+    try {
+      var own = history.state && typeof history.state.appDepth === 'number' ? history.state.appDepth : null;
+      var last = sessionStorage.getItem(KEY);
+      depth = own !== null ? own : (last === null ? 0 : Number(last) + 1);
+      if (own === null) history.replaceState(Object.assign({}, history.state || {}, { appDepth: depth }), '');
+      sessionStorage.setItem(KEY, String(depth));
+    } catch (e) {}
+    addEventListener('pageshow', function (e) { if (e.persisted) { try { sessionStorage.setItem(KEY, String(depth)); } catch (x) {} } });
+    var back = bar.querySelector('.app-back');
+    if (back) back.addEventListener('click', function (e) {
+      if (depth < 1 || history.length < 2) return;
+      e.preventDefault();
+      var t = setTimeout(function () { location.href = back.href; }, 600);
+      var stop = function () { clearTimeout(t); };
+      addEventListener('pagehide', stop, { once: true }); addEventListener('popstate', stop, { once: true }); addEventListener('hashchange', stop, { once: true });
+      history.back();
+    });
+
+    // The page itself is parsed after this bar: what reads it waits for it.
+    var withPage = function () {
+      // An arm's landing page shows a three-line summary (styles/app-shell.css); a tap shows all of it.
+      document.querySelectorAll('.arm-hero__lede').forEach(function (p) {
+        if (p.scrollHeight <= p.clientHeight + 2) return;
+        p.addEventListener('click', function () { p.toggleAttribute('data-open'); });
+      });
+
+      // Scrolled: a hairline under the bar. Large title: once the page's heading is under the bar, its text shows in the bar.
+      var onScroll = function () { bar.toggleAttribute('data-scrolled', scrollY > 4); };
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      var title = bar.querySelector('[data-app-title]');
+      var h1 = document.querySelector('main h1');
+      var root = bar.querySelector('.app-bar__root');
+      var norm = function (t) { return (t || '').replace(/\s+/g, ' ').trim(); };
+      if (root && h1 && norm(h1.textContent) === norm(root.textContent)) bar.setAttribute('data-large', '');
+      if (h1 && (!bar.hasAttribute('data-root') || bar.hasAttribute('data-large')) && 'IntersectionObserver' in window) {
+        if (title && !bar.hasAttribute('data-root')) title.textContent = norm(h1.textContent);
+        new IntersectionObserver(function (en) {
+          var e = en[0]; bar.toggleAttribute('data-collapsed', !e.isIntersecting && e.boundingClientRect.top < 80);
+        }, { rootMargin: '-' + (bar.offsetHeight || 56) + 'px 0px 0px 0px' }).observe(h1);
+      }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', withPage); else withPage();
+
+    // Menu sheet: a modal dialog (focus stays inside, Escape and a tap outside close it, focus returns to ⋯).
+    var btn = bar.querySelector('[data-app-menu]');
+    var dlg = document.getElementById('app-menu');
+    if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
+    var panel = dlg.querySelector('[data-sheet-panel]');
+    var focusables = function () { return Array.prototype.filter.call(dlg.querySelectorAll('a[href], button, input, summary'), function (el) { return el.offsetParent !== null; }); };
+    var closing = false;
+    var finish = function () { closing = false; dlg.removeAttribute('data-closing'); if (dlg.open) dlg.close(); };
+    var close = function () {
+      if (!dlg.open || closing) return;
+      closing = true; btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('app-sheet-open');
+      if (panel) panel.style.transform = '';
+      if (reduce) return finish();
+      dlg.setAttribute('data-closing', ''); setTimeout(finish, 200);
+    };
+    var open = function () {
+      if (dlg.open) return;
+      dlg.showModal(); btn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('app-sheet-open');
+      var c = dlg.querySelector('[data-sheet-close]'); if (c) c.focus();
+    };
+    btn.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(); });
+    dlg.addEventListener('close', function () { btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('app-sheet-open'); try { btn.focus({ preventScroll: true }); } catch (x) {} });
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) return close();                                   // the dimmed area outside the panel
+      if (e.target.closest && e.target.closest('[data-sheet-close]')) return close();
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a) { btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('app-sheet-open'); setTimeout(function () { if (dlg.open) dlg.close(); }, 400); }
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = focusables(); if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
+    addEventListener('pageshow', function () { if (dlg.open) dlg.close(); });
+    // Drag the top of the sheet down to close it.
+    var drag = dlg.querySelector('[data-sheet-drag]'), y0 = null, dy = 0;
+    if (drag && panel) {
+      drag.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; panel.style.transition = 'none'; try { drag.setPointerCapture(e.pointerId); } catch (x) {} });
+      drag.addEventListener('pointermove', function (e) { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = 'translateY(' + dy + 'px)'; });
+      var end = function () { if (y0 === null) return; y0 = null; panel.style.transition = ''; if (dy > 90) close(); else panel.style.transform = ''; };
+      drag.addEventListener('pointerup', end); drag.addEventListener('pointercancel', end);
+    }
+  })();
+</script>

@@ -36,7 +36,7 @@ export default class ArmPage extends Component {
     return {
       ctaHrefResolved, ctaLabelResolved,
       num: p.num, kicker: p.kicker, badge: p.badge, armName: p.armName, armNameRest: (p.armName || '').replace(/^aipolicy/i, ''), intro: p.intro,
-      capabilities, whoTagline: p.whoTagline, whoFor: p.whoFor || [],
+      capabilities, whoTagline: p.whoTagline, whoFor: p.whoFor || [], noWho: !!p.noWho,
       steps,
       workstreams, otherArms: (p.otherArms || []).map(function(oa){ return Object.assign({}, oa, { nameRest: (oa.name || '').replace(/^aipolicy/i, '') }); }),
       stats: (p.stats || []).map((st, i, arr) => ({ ...st, borderRight: i === arr.length - 1 ? 'none' : '1px solid #DCD6C8' })),
@@ -196,7 +196,8 @@ export default class ArmPage extends Component {
   </div>
 </Fragment>)}
 
-<section style="background:#EFEAE0; padding:64px 0; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">{" "}
+{/* "Who it's for" and "How it works": left out where the page asks (noWho; Research, owner 2 Dec 2026) */}
+{!v.noWho && (<section style="background:#EFEAE0; padding:64px 0; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">{" "}
   <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:56px;">{" "}
     <div>{" "}
       <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Who it's for</div>{" "}
@@ -224,7 +225,7 @@ export default class ArmPage extends Component {
       </div>{" "}
     </div>{" "}
   </div>
-</section>
+</section>)}
 
 {(v.activeStep) && (<Fragment>{" "}
   <div onClick={v.closeStepDetail} style="position:fixed; inset:0; background:rgba(22,26,34,0.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;">{" "}

@@ -1,110 +1,14 @@
 ---
-// App-only "More" screen (removed from the website build), opened from the button at the top right of every app screen
-// (UX review, 2 Dec 2026; it was the fifth tab): search, the account, and every other page of the website in short groups
-// (the four arms, taking part, reading, about, help and legal), so that every page of the website's menu and footer is
-// reachable in the app. Labels, addresses and icon names are in content/app.json (more.groups); every address is a page
-// of the app build.
+// App-only page (removed from the website build). App redesign (2 Dec 2026): the menu now opens as a sheet from the ⋯
+// button at the top right of every app screen (components/app/AppHeader.astro); this address keeps working and shows the
+// same menu as a page (old links, bookmarks, phones without script). Content: components/app/AppMenu.astro.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import nav from '../../content/navigation.json';
+import AppMenu from '../../components/app/AppMenu.astro';
 import app from '../../content/app.json';
-import F from '../../content/arms/five-arms.json';
-import apiDocs from '../../content/api-docs.json';
-import { on, hiddenHref, pricingListed } from '../../lib/features.js';
-const M = app.more;
-// A link with "when" appears only under the website's own condition (Header.astro / Footer.astro): Pricing once
-// five-arms.json pricing.listed is true, the Public API once api-docs.json listing.listed is true.
-const shown = (w?: string) => !w || (w === 'pricingListed' && pricingListed((F as any).pricing?.listed)) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
-// Everything visible is Live (owner, 1 Dec 2026): links to pages of a feature that is off are left out (content/features.json).
-const groups = M.groups.map((g) => ({ ...g, links: g.links.filter((l) => shown(l[3]) && !hiddenHref(l[1])) })).filter((g) => g.links.length);
-const showAccount = on('accounts');
-// Line icons, 20×20, stroke only (same family as the tab bar).
-const ICONS: Record<string, string> = {
-  shield: '<path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/>',
-  flask: '<path d="M8 3h4M8.5 3v5L4 16a1 1 0 0 0 .9 1.5h10.2A1 1 0 0 0 16 16l-4.5-8V3M6 12.5h8"/>',
-  globe: '<circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/>',
-  compass: '<circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/>',
-  scale: '<path d="M10 3v14M6 17h8M4 6h12M4 6l-2 5a2 2 0 0 0 4 0zM16 6l-2 5a2 2 0 0 0 4 0z"/>',
-  grid: '<rect x="3.5" y="3.5" width="5" height="5"/><rect x="11.5" y="3.5" width="5" height="5"/><rect x="3.5" y="11.5" width="5" height="5"/><rect x="11.5" y="11.5" width="5" height="5"/>',
-  pin: '<path d="M10 17.5s5.5-5 5.5-9.5a5.5 5.5 0 0 0-11 0c0 4.5 5.5 9.5 5.5 9.5z"/><circle cx="10" cy="8" r="2"/>',
-  flag: '<path d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/>',
-  check: '<circle cx="10" cy="10" r="6.5"/><path d="m7 10.2 2.1 2.1L13.2 8"/>',
-  spark: '<path d="M10 3l1.6 4.6L16 9.2l-4.4 1.6L10 15.5l-1.6-4.7L4 9.2l4.4-1.6z"/>',
-  news: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M6 7.5h8M6 10.5h8M6 13.5h5"/>',
-  mail: '<rect x="3" y="5" width="14" height="10" rx="1"/><path d="m3.5 5.5 6.5 5 6.5-5"/>',
-  bell: '<path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H4zM8.5 17h3"/>',
-  book: '<path d="M4 4.5h4.5A1.5 1.5 0 0 1 10 6v11a1.5 1.5 0 0 0-1.5-1.5H4zM16 4.5h-4.5A1.5 1.5 0 0 0 10 6v11a1.5 1.5 0 0 1 1.5-1.5H16z"/>',
-  info: '<circle cx="10" cy="10" r="6.5"/><path d="M10 9v4.5M10 6.5v.2"/>',
-  layers: '<path d="m10 3.5 7 3.5-7 3.5L3 7zM3 10.5l7 3.5 7-3.5M3 14l7 3.5 7-3.5"/>',
-  target: '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".6"/>',
-  ruler: '<path d="m3 13.5 10.5-10.5 3.5 3.5L6.5 17zM6 10.5l1.5 1.5M8.5 8l1.5 1.5M11 5.5l1.5 1.5"/>',
-  clock: '<circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/>',
-  mega: '<path d="M3.5 8v4h3l6 3.5v-11L6.5 8zM15 8.2a2.5 2.5 0 0 1 0 3.6"/>',
-  quote: '<path d="M4 9.5h3.5V14H4zM4 9.5C4 7 5 5.8 7 5.5M11.5 9.5H15V14h-3.5zM11.5 9.5c0-2.5 1-3.7 3-4"/>',
-  chat: '<path d="M3.5 5h13v8.5h-7L6 16.5v-3H3.5z"/>',
-  lock: '<rect x="4.5" y="9" width="11" height="8" rx="1"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
-  file: '<path d="M5 3h6.5L15 6.5V17H5zM11 3v4h4M7.5 11h5M7.5 14h5"/>',
-  stamp: '<path d="M7.5 3.5h5v4l2 2.5V12h-9V10l2-2.5zM4 15.5h12"/>',
-  clipboard: '<rect x="4.5" y="4" width="11" height="13.5" rx="1"/><path d="M7.5 4V2.8h5V4M7.5 9h5M7.5 12h5M7.5 15h3"/>',
-  eye: '<path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2.4"/>',
-  table: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M3 8h14M3 12h14M8 4v12"/>',
-};
-const icon = (name: string) => ICONS[name] ?? '';
 ---
-<BaseLayout title={`${M.title} — aipolicy`} noindex>
-  <section class="app-screen app-more">
-    <h1 class="app-h1">{M.title}</h1>
-    <form class="app-more__search" action={M.searchHref} method="get" role="search">
-      <label for="more-q" class="visually-hidden">{M.search}</label>
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"></circle><path d="m13.2 13.2 3.8 3.8"></path></svg>
-      <input id="more-q" name="q" type="search" placeholder={M.search} autocomplete="off" enterkeyhint="search" />
-    </form>
-
-    {showAccount && <h2 class="app-group__title">{M.accountGroup}</h2>}
-    {showAccount && <a href={M.accountHref} class="app-account">
-      <span class="app-account__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg></span>
-      <span class="app-account__label">{M.account}</span>
-      <span aria-hidden="true" class="app-account__go">›</span>
-    </a>}
-
-    {/* Install (app build opened in a browser): hidden once the app runs installed (standalone). */}
-    <a href="/get-app/" class="app-account app-more__install" data-app-install-link>
-      <span class="app-account__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></span>
-      <span class="app-account__label">{M.installLabel}</span>
-      <span aria-hidden="true" class="app-account__go">›</span>
-    </a>
-
-    {groups.map((g) => (
-      <div class="app-group">
-        <h2 class="app-group__title">{g.title}</h2>
-        <ul class="app-list">
-          {g.links.map(([label, href, ic]) => (
-            <li><a href={href}>
-              <span class="app-more__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" set:html={icon(ic)} /></span>
-              <span class="app-more__label">{label}</span>
-              <span class="app-more__go" aria-hidden="true">›</span>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-    ))}
-    <p class="app-fine">{nav.footer.copyright}<br />{M.version} {app.version} · <a href={`mailto:${nav.footer.email}`}>{nav.footer.email}</a></p>
+<BaseLayout title={`${app.more.title} — aipolicy`} noindex>
+  <section class="app-screen app-more-page">
+    <h1 class="visually-hidden">{app.more.title}</h1>
+    <AppMenu idPrefix="page" />
   </section>
 </BaseLayout>
-
-<script>
-  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
-  if (standalone) document.querySelectorAll<HTMLElement>('[data-app-install-link]').forEach((a) => { a.hidden = true; });
-</script>
-
-<style>
-  .app-more__search { position:relative; display:flex; align-items:center; margin:0 0 22px; }
-  .app-more__search svg { position:absolute; left:14px; color:#4A4F5C; pointer-events:none; }
-  .app-more__search input { width:100%; box-sizing:border-box; min-height:48px; padding:0 14px 0 42px; font:500 16px/1 'Sora', sans-serif; color:#161A22; background:#FFFFFF; border:1px solid #DCD6C8; border-radius:14px; -webkit-appearance:none; appearance:none; }
-  .app-more__search input:focus { outline:3px solid #B23B2E; outline-offset:1px; border-color:#161A22; }
-  .app-more .app-account { margin-bottom:22px; }
-  .app-more .app-more__install[hidden] { display:none; }
-  .app-more .app-list a { justify-content:flex-start; }
-  .app-more .app-list a .app-more__ic { flex:none; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:9px; background:#F1EEE6; color:#161A22; font-size:inherit; }
-  .app-more .app-list a .app-more__label { flex:1 1 auto; min-width:0; color:#161A22; font-size:15px; line-height:1.3; }
-  .app-more .app-list a .app-more__go { flex:none; color:#4A4F5C; font-size:20px; }
-</style>

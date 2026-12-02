@@ -2,14 +2,14 @@
   "_status": "DRAFT (WP3.4, 30 Nov 2026) for the tab set and the first More group; the rest APPROVED as below. Proposal for the owner (docs/WORDING-PACK-5-ARMS.md): tabs Home · Databases · AI News (centre) · Research · More, following the five arms; the AI Bias and AI Hub tabs become one Databases tab that shows the ten databases only (/databases/; owner's earlier instruction: database tabs show datasets only); Ask aipolicy and the studies are on Research; Observatories, Analysis and Advisory are in More (\"The five arms\"). Earlier status: APPROVED — app-only wording, owner approval pack of 24 November 2026, items A3.7 and B1 (\"All recommended\"): tab names and More menu groups approved; the More group keeps the name \"Explore\". Labels marked verbatim reuse approved site copy. Database placement of 24 Nov 2026 (owner, finishing package items 1 and 5): the Explore group is removed from More; the databases are on the AI Bias tab (1–4) and the AI Hub tab (5–11, two groups), as on the website (content/arms/databases.json). Two links added to More so that every website page is reachable in the app (24 Nov 2026): \"Daily Briefing\" (Read; AIPolicy News' own label) and \"Corrections and responses\" (Help and legal; the footer's label). 1 Dec 2026 (owner decision; DRAFT, docs/WORDING-PACK-RESEARCH-ANALYSIS.md): \"The five arms\" → \"The four arms\"; Analysis merged into \"Research & Analysis\" (the Research tab holds both); \"Ask aipolicy\" (/ask/) added.",
   "tabs": [
     {
+      "id": "research",
+      "label": "Research",
+      "href": "/research/"
+    },
+    {
       "id": "databases",
       "label": "Databases",
       "href": "/databases/"
-    },
-    {
-      "id": "observatories",
-      "label": "Observatories",
-      "href": "/observatories/"
     },
     {
       "id": "home",
@@ -19,13 +19,13 @@
       "center": true
     },
     {
-      "id": "research",
-      "label": "Research",
-      "href": "/research/"
+      "id": "observatories",
+      "label": "Observatories",
+      "href": "/observatories/"
     },
     {
       "id": "news",
-      "label": "AI News",
+      "label": "News",
       "href": "/app/news/"
     }
   ],
@@ -284,5 +284,171 @@
     "button": "Update",
     "later": "Later"
   },
-  "_status_ux": "DRAFT (UX review and parity pass, 2 Dec 2026; docs/UX-REVIEW-AND-PARITY-2026-12-02.md, listed in docs/WORDING-PACK-LAUNCH.md): the tab bar follows the four arms: Databases · Observatories · Home (the aipolicy mark, centre) · Research · AI News. More leaves the tab bar and becomes the button at the top right of every app screen (more.href). Tab labels reuse approved labels (Observatories = the website menu label). The More page's first group lists the four arms only; Ask aipolicy moves to Take part and Advisory to About; links added so every website footer and menu page is in the app: How aipolicy is built, How we verify, Glossary, Country pages, What changed this month, Publications (labels reused from the website)."
+  "_status_ux": "DRAFT (UX review and parity pass, 2 Dec 2026; docs/UX-REVIEW-AND-PARITY-2026-12-02.md, listed in docs/WORDING-PACK-LAUNCH.md): the tab bar follows the four arms: Databases · Observatories · Home (the aipolicy mark, centre) · Research · AI News. More leaves the tab bar and becomes the button at the top right of every app screen (more.href). Tab labels reuse approved labels (Observatories = the website menu label). The More page's first group lists the four arms only; Ask aipolicy moves to Take part and Advisory to About; links added so every website footer and menu page is in the app: How aipolicy is built, How we verify, Glossary, Country pages, What changed this month, Publications (labels reused from the website).",
+  "menu": {
+    "label": "Menu",
+    "close": "Close",
+    "primary": [
+      [
+        "About",
+        "/about/",
+        "info"
+      ],
+      [
+        "Contact",
+        "/contact/",
+        "chat"
+      ],
+      [
+        "Advisory",
+        "/advisory/",
+        "compass"
+      ]
+    ],
+    "groups": [
+      {
+        "title": "Take part",
+        "links": [
+          [
+            "Ask aipolicy",
+            "/ask/",
+            "chat"
+          ],
+          [
+            "Report AI bias",
+            "/report-bias/",
+            "flag"
+          ],
+          [
+            "Check a report you sent",
+            "/report-bias/status/",
+            "check"
+          ],
+          [
+            "Experiments",
+            "/app/experiments/",
+            "spark"
+          ]
+        ]
+      },
+      {
+        "title": "Read",
+        "links": [
+          [
+            "Daily Briefing",
+            "/news/briefing/",
+            "clock"
+          ],
+          [
+            "What changed this month",
+            "/intelligence-hub/changes/",
+            "layers"
+          ],
+          [
+            "aipolicy monthly",
+            "/newsletter/",
+            "mail"
+          ],
+          [
+            "Subscribe to aipolicy monthly",
+            "/newsletter/#subscribe",
+            "bell"
+          ],
+          [
+            "Research library",
+            "/research/library/",
+            "book"
+          ],
+          [
+            "Country pages",
+            "/intelligence-hub/countries/",
+            "pin"
+          ],
+          [
+            "Glossary",
+            "/glossary/",
+            "quote"
+          ]
+        ]
+      },
+      {
+        "title": "Initiative",
+        "links": [
+          [
+            "How aipolicy is built",
+            "/about/#how-aipolicy-is-built",
+            "grid"
+          ],
+          [
+            "How we verify",
+            "/how-we-verify/",
+            "check"
+          ],
+          [
+            "Services",
+            "/services/",
+            "layers"
+          ],
+          [
+            "Methodology & independence",
+            "/methodology/",
+            "ruler"
+          ],
+          [
+            "Changelog",
+            "/changelog/",
+            "clock"
+          ],
+          [
+            "Press & media kit",
+            "/press/",
+            "mega"
+          ],
+          [
+            "In the news",
+            "/in-the-news/",
+            "quote"
+          ],
+          [
+            "Pricing",
+            "/pricing/",
+            "layers",
+            "pricingListed"
+          ]
+        ]
+      },
+      {
+        "title": "Help and legal",
+        "links": [
+          [
+            "Privacy",
+            "/privacy/",
+            "lock"
+          ],
+          [
+            "Data request (DSAR)",
+            "/data-request/",
+            "file"
+          ],
+          [
+            "Corrections and responses",
+            "/corrections/",
+            "check"
+          ],
+          [
+            "Imprint",
+            "/imprint/",
+            "stamp"
+          ],
+          [
+            "Public API",
+            "/api-docs/",
+            "file",
+            "apiDocsListed"
+          ]
+        ]
+      }
+    ]
+  },
+  "_status_redesign": "App redesign (owner request of 2 Dec 2026; docs/APP-REDESIGN-2026-12-02.md). Tabs, in the owner’s order: Research · Databases · Home (centre) · Observatories · News. Owner-approved labels: Research, Home, Observatories, News; Databases (owner confirmed the website’s label, 2 Dec 2026). The More page becomes the menu sheet behind the ⋯ button at the top right (`menu`): About, Contact, Advisory first (owner-approved labels), then the other pages in quieter groups. Reused labels: every link label (from `more.groups`), “Menu” (news/ui.json), “Close” (law-provisions.json), “Initiative” (the website footer’s column title). DRAFT only in its placement, listed in docs/WORDING-PACK-LAUNCH.md, “App redesign, 2 Dec 2026”. `more.groups` is kept for the record; /app/more/ shows the same menu as a page."
 }

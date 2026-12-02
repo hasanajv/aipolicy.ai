@@ -24,18 +24,22 @@ import '../../styles/hero-film.css';
 
 const F = H.film, f = F.files, X = H.heroFilm;
 const has = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
-const available = !isApp && has(f.mp4);
+// Owner, 2 Dec 2026: the app's home shows the film too, "as in the landing page, more or less identical".
+const available = has(f.mp4);
 const small = has(f.mp4Small) ? f.mp4Small : f.mp4;
 const full = { mp4: f.mp4, small, webm: has(f.webm) ? f.webm : null, vtt: has(f.captions) ? f.captions : null };
 const short = has(f.shortMp4) ? { mp4: f.shortMp4, small: f.shortMp4, webm: null, vtt: has(f.shortCaptions) ? f.shortCaptions : null } : null;
 const poster = has(f.poster) ? f.poster : undefined;
+// the silent preview loop (owner, 2 Dec 2026): a 12-second muted excerpt (the four arms), about 0.6 MB, played inside the
+// monitor after 3 seconds on larger screens only; never on phones, with reduced motion, data-saver or slow connections
+const loop = f.loop && has(f.loop) ? f.loop : null;
 // the two actions, each only while its page operates (content/features.json)
-const download = !hiddenHref(X.downloadHref) ? X.downloadHref : null;
+const download = !isApp && !hiddenHref(X.downloadHref) ? X.downloadHref : null;   // not inside the app itself
 const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHref) ? X.subscribeHref
   : on('monthlySignup') && !hiddenHref(X.subscribeFallbackHref) ? X.subscribeFallbackHref : null;
 ---
 {available && (
-  <div class="hf">
+  <div class="hf" data-loop-any={isApp ? '1' : undefined}>
     <figure class="hf__stage">
       <span class="hf__reg hf__reg--tl" aria-hidden="true"></span><span class="hf__reg hf__reg--tr" aria-hidden="true"></span>
       <span class="hf__reg hf__reg--bl" aria-hidden="true"></span><span class="hf__reg hf__reg--br" aria-hidden="true"></span>
@@ -48,6 +52,7 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
             {full.vtt && <track kind="captions" srclang="en" label={F.captionsLabel} src={full.vtt} />}
             <p>{F.fallback} <a href={f.mp4}>{F.open}</a></p>
           </video>
+          {loop && <video class="hf__loop" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-hf-loop={loop} poster={poster}></video>}
           <button class="hf__play" type="button" data-hf-play aria-label={`${F.label} · ${F.meta}`} hidden>
             <span class="hf__lbl"><span class="hf__disc" aria-hidden="true"></span><b>{F.label}</b></span>
           </button>
@@ -141,5 +146,42 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
     btn.addEventListener('click', () => start('full'));
     box.querySelectorAll('[data-hf-cut]').forEach((b) => b.addEventListener('click', () => start((b as HTMLElement).dataset.hfCut || 'full')));
     v.addEventListener('ended', () => { if (started) box.classList.remove('is-playing'); });
+    // the silent preview loop: after 3 s, while the screen is in view. Made dependable (owner, 2 Dec 2026: "does not always
+    // open"): muted and inline are set as properties before any play (browsers only autoplay a muted inline video), the
+    // file is fetched from the start of the 3 s, play is retried when the file is ready, when the tab becomes visible and
+    // at the reader's first touch, scroll or key, and the loop no longer waits on the reduced-motion setting (it is a
+    // silent clip inside its frame and stops for good when the reader presses play). Off only with data saver.
+    const lp = box.querySelector('video[data-hf-loop]') as HTMLVideoElement | null;
+    if (lp) {
+      const c = (navigator as any).connection;
+      const ok = (matchMedia('(min-width: 761px)').matches || box.dataset.loopAny === '1') && !c?.saveData;
+      let seen = false, due = false, stopped = false;
+      lp.muted = true; lp.defaultMuted = true; lp.playsInline = true; lp.setAttribute('playsinline', ''); lp.setAttribute('muted', '');
+      const go = () => {
+        if (stopped || started || !seen || !due || document.hidden) return;
+        if (!lp.paused) return;
+        const p = lp.play(); if (p && p.catch) p.catch(() => {});
+      };
+      const arm = () => {
+        if (lp.getAttribute('src')) return;
+        lp.preload = 'auto'; lp.src = lp.dataset.hfLoop || ''; lp.load();
+        lp.addEventListener('playing', () => box.classList.add('is-looping'));
+        lp.addEventListener('canplay', go); lp.addEventListener('loadeddata', go);
+      };
+      if (ok) {
+        arm();
+        setTimeout(() => { due = true; go(); }, 3000);
+        const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); else if (!lp.paused) lp.pause(); }, { threshold: 0.1 });
+        io.observe(box);
+        document.addEventListener('visibilitychange', go);
+        const nudge = () => { go(); };
+        ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((t) => addEventListener(t, nudge, { passive: true, once: true }));
+        // a last safety net: try again every few seconds until it plays (stops once it runs or the reader presses play)
+        const retry = setInterval(() => { if (stopped || started || box.classList.contains('is-looping')) return clearInterval(retry); go(); }, 2500);
+      }
+      const stop = () => { stopped = true; lp.pause(); lp.removeAttribute('src'); lp.load(); box.classList.remove('is-looping'); lp.remove(); };
+      btn.addEventListener('click', stop);
+      box.querySelectorAll('[data-hf-cut]').forEach((b) => b.addEventListener('click', stop));
+    }
   }
 </script>

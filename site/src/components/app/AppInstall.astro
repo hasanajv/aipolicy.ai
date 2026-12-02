@@ -43,6 +43,9 @@ const steps: [string, string[], string][] = [[I.androidTitle, I.android, 'androi
     // The reader's own system first.
     const mine = box.querySelector<HTMLElement>(`[data-os="${os}"]`);
     if (mine) mine.parentElement!.prepend(mine);
+    // Inside the app only the reader's own system is shown (owner, 2 Dec 2026: "make sure download … in the app is easy"):
+    // one card of steps, or the one-tap Install button where the browser offers it.
+    box.querySelectorAll<HTMLElement>('[data-os]').forEach((n) => { if (n !== mine) n.hidden = true; });
     const sync = () => {
       if (standalone()) { done.hidden = false; btn.hidden = true; return; }
       btn.hidden = !w.__aipInstall;
@@ -65,7 +68,7 @@ const steps: [string, string[], string][] = [[I.androidTitle, I.android, 'androi
   .ai-install__h { font-family:'Sora', sans-serif; font-weight:800; letter-spacing:-.02em; font-size:clamp(26px, 4vw, 34px); line-height:1.1; margin:0 0 12px; }
   .ai-install__intro { font-size:15.5px; line-height:1.6; color:#3A3F4B; margin:0 0 20px; }
   .ai-install__done { font-size:15px; font-weight:600; border-left:3px solid #2F5D62; padding:8px 0 8px 12px; margin:0 0 18px; }
-  .ai-install__done[hidden], .ai-install__btn[hidden] { display:none; }
+  .ai-install__done[hidden], .ai-install__btn[hidden], .ai-install__os[hidden] { display:none; }
   .ai-install__btn { display:block; width:100%; min-height:52px; margin:0 0 22px; border:0; border-radius:14px; background:#B23B2E; color:#F6F3EC; font:800 16px/1 'Sora', sans-serif; cursor:pointer; }
   .ai-install__btn:focus-visible { outline:3px solid #161A22; outline-offset:2px; }
   .ai-install__steps { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }

@@ -3,7 +3,10 @@
 import NewsLayout from '../../layouts/NewsLayout.astro';
 import AppNews from '../../components/AppNews.jsx';
 import app from '../../content/app.json';
+import { newsFetch } from '../../lib/news-design-preview.js';
+// design-preview builds only (never production): the labelled sample front page, as on the website's /news/
+const initial = await newsFetch('/v1/news/front');
 ---
 <NewsLayout title={`${app.news.title} — aipolicy`} noindex>
-  <AppNews client:load title={app.news.title} />
+  <AppNews client:load title={app.news.title} initial={initial?.designPreview ? initial : null} />
 </NewsLayout>

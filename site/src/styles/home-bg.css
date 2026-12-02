@@ -90,3 +90,19 @@
 }
 /* Windows high contrast: no decoration */
 @media (forced-colors: active) { .hm-hero::before, .hm-hero::after { display: none; } }
+
+/* ---- The merged header (owner, 2 Dec 2026: "background and hero need to be fully merged") ----
+   The home header is transparent over the hero until the page scrolls (Header.astro marks it .is-merged when the page
+   has a .hm-hero, then .is-scrolled once scrolled, and sets --hm-hdr to its height); the hero starts under it, so
+   header, hero and background read as one surface. The hero no longer deepens to paper-2 at its foot: it runs straight
+   into the four arms' paper. (The moving traces tried the same day were rejected by the owner and removed.) */
+.hm > .hm-hero { background: var(--hm-grain), var(--paper); margin-top: calc(-1 * var(--hm-hdr, 92px)); padding-top: calc(var(--hm-hdr, 92px) + clamp(20px, 5vh, 56px)); }
+.site-header.is-merged { transition: background-color .25s ease, box-shadow .25s ease; }
+.site-header.is-merged:not(.is-scrolled) { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.site-header.is-merged.is-scrolled { box-shadow: 0 1px 0 var(--rule); }
+/* The hero fills the first screen (owner, 2 Dec 2026): the red section mark on the next band's top rule is the last thing
+   seen before scrolling, and the heading and the film sit lower, centred in the space under the header. */
+@media (min-width: 761px) {
+  .hm > .hm-hero { box-sizing: border-box; min-height: calc(100vh - 30px); min-height: calc(100svh - 30px); display: flex; flex-direction: column; justify-content: center; padding-bottom: clamp(28px, 5vh, 56px); }
+  .hm > .hm-hero > .hm-hero__g { width: 100%; }
+}

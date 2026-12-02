@@ -23,7 +23,6 @@ import '../styles/arm-visuals.css';
 import '../styles/analysis.css';
 // Design pass, part 4 (1 Dec 2026): "In plain words", the drawing of how the tools read the record, and the link to
 // the AI Law Provision Matrix for comparing what laws say. Wording: content/design-pass-4.json (DRAFT).
-import { PlainWords } from '../components/ds/PlainWords.jsx';
 import { DimensionLine } from '../components/ds/DimensionLine.jsx';
 import DsRuntime from '../components/ds/DsRuntime.astro';
 import D4 from '../content/design-pass-4.json';
@@ -48,23 +47,15 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
     <ArmHero num={num} kicker={P.kicker} title={P.title} lede={P.lede}>
       <nav class="an-jump" aria-label={P.jump.label}>{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
     </ArmHero>
-    <div class="an-plain"><PlainWords page="research" /></div>
-    <!-- Ask aipolicy: a compact entry to its own page /ask/ (owner, 1 Dec 2026: the chat is never embedded). -->
-    {on('ask') && <a class="an-askcard" id="ask-entry" href={P.ask.href} data-ask-entry>
-      <span class="an-askcard__k">{F.ask.kicker}</span>
-      <span class="an-askcard__t">{P.ask.text}</span>
-      <span class="an-askcard__go">{P.ask.open} <span aria-hidden="true">→</span></span>
-    </a>}
+    {/* Owner, 2 Dec 2026: the "In plain words" box and the Ask aipolicy banner are deleted from this page (Ask aipolicy
+        stays in the jump links above, the header and the app). The marker keeps old /research/#ask links forwarding. */}
+    {on('ask') && <span data-ask-entry hidden></span>}
   </div>
 
-  <section id="our-research" aria-labelledby="rs-h" style="padding-top:24px;">
-    <div class="arm-wrap">
-      <h2 class="arm-h2" id="rs-h">{P.research.title}</h2>
-      <p class="arm-note">{P.research.note}</p>
-    </div>
+  {/* Owner, 2 Dec 2026: the "Our research" heading and its line are deleted; the section keeps its anchor for the jump link. */}
+  <section id="our-research" aria-label={P.research.title} style="padding-top:24px;">
     {on('researchLab') && <section id="experiments" class="rx" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:10px 32px 8px;">
-      <p class="arm-hero__kicker" style="margin-bottom:10px">{F.research.labEyebrow}</p>
-      <OpenStudies client:load />
+      <OpenStudies client:load eyebrow={F.research.labEyebrow} />
     </section>}
 
   {/* Monthly reports and the library placeholder: shown once the first report is published (content/features.json researchReports). */}
@@ -106,7 +97,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   </Fragment>}
 
     <div class="arm-wrap" style="padding-top:40px"><p class="arm-hero__kicker" id="programme" style="margin:0">{P.research.programme}</p></div>
-    <ArmPage client:visible bodyOnly {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} />
+    <ArmPage client:visible bodyOnly noWho {...arm.header} capabilities={arm.capabilities} whoFor={arm.whoFor} steps={arm.steps} workstreams={arm.workstreams} />
   </section>
 
   <section id="data-analysis" class="arm-wrap" aria-labelledby="da-h" style="padding-bottom:72px;">
@@ -149,4 +140,4 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   // Old links to the chat on this page (/research/#ask, /research/?ask=…) go to Ask aipolicy's own page, with the question.
   (function () { if (!document.querySelector('[data-ask-entry]')) return; var q = new URLSearchParams(location.search); if (location.hash === '#ask' || q.has('ask')) location.replace('/ask/' + (q.has('ask') ? '?ask=' + encodeURIComponent(q.get('ask')) : '')); })();
 </script>
-<style>@media (max-width:640px){ .rx { padding:10px 16px 0 !important; } }</style>
+<style>@media (max-width:640px){ .rx { padding:10px 16px 0 !important; } } .rx:not(:has(.os)) { display:none; }</style>

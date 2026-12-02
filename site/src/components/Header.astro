@@ -115,14 +115,15 @@ const inactiveStyle = 'font-weight:500;';
       {isApp && <a href={app.more.href} aria-label={app.more.title} title={app.more.title} class="icon-btn app-more-btn" aria-current={path === app.more.href ? 'page' : undefined}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.6"></circle><circle cx="10" cy="10" r="1.6"></circle><circle cx="15.5" cy="10" r="1.6"></circle></svg>
       </a>}
-      {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
+      {/* Owner, 2 Dec 2026: on the home page Report AI bias and Ask aipolicy sit in the hero, not in the header. */}
+      {showReport && !isHome && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
       {/* Design pass (1 Dec 2026, DRAFT label): while Ask aipolicy is hidden the red button leads to the six audience doors on Home. */}
-      {!showAsk && !hideCta && !isApp && <a href={nav.start.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.start.label}</a>}
-      {showAsk && !hideCta && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
+      {!showAsk && !hideCta && !isApp && !isHome && <a href={nav.start.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.start.label}</a>}
+      {showAsk && !hideCta && !isHome && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:14px; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
     </div>
 
     <div class="hdr-phone">
-      {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report hdr-report--phone">{nav.report.label}</a>}
+      {showReport && !isHome && path !== nav.report.href && <a href={nav.report.href} class="hdr-report hdr-report--phone">{nav.report.label}</a>}
       {!isHome && <a href={nav.search.href} aria-label={nav.search.label} class="hdr-phone__search">
         <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
       </a>}
@@ -294,5 +295,16 @@ const inactiveStyle = 'font-weight:500;';
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     // Close if the viewport grows past the breakpoint while open.
     matchMedia('(min-width: 1241px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  // Home (owner, 2 Dec 2026): the header lies transparent over the hero until the page scrolls (styles/home-bg.css).
+  {
+    const hdr = document.querySelector('.site-header') as HTMLElement | null;
+    if (hdr && document.querySelector('.hm-hero')) {
+      const size = () => document.documentElement.style.setProperty('--hm-hdr', hdr.offsetHeight + 'px');
+      const mark = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
+      hdr.classList.add('is-merged'); size(); mark();
+      addEventListener('scroll', mark, { passive: true }); addEventListener('resize', size);
+    }
   }
 </script>

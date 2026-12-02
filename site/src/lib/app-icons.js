@@ -1,0 +1,33 @@
+// Line icons of the app (20×20, stroke only; same family as the tab bar): the menu sheet and /app/more/
+// (components/app/AppMenu.astro). Moved from pages/app/more.astro (app redesign, 2 Dec 2026).
+export const ICONS = {
+  shield: '<path d="M10 2.8 16 5v4.6c0 3.7-2.5 6.4-6 7.6-3.5-1.2-6-3.9-6-7.6V5z"/>',
+  flask: '<path d="M8 3h4M8.5 3v5L4 16a1 1 0 0 0 .9 1.5h10.2A1 1 0 0 0 16 16l-4.5-8V3M6 12.5h8"/>',
+  globe: '<circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c1.9 1.8 1.9 11.2 0 13M10 3.5c-1.9 1.8-1.9 11.2 0 13"/>',
+  compass: '<circle cx="10" cy="10" r="6.5"/><path d="m12.8 7.2-1.6 4-4 1.6 1.6-4z"/>',
+  scale: '<path d="M10 3v14M6 17h8M4 6h12M4 6l-2 5a2 2 0 0 0 4 0zM16 6l-2 5a2 2 0 0 0 4 0z"/>',
+  grid: '<rect x="3.5" y="3.5" width="5" height="5"/><rect x="11.5" y="3.5" width="5" height="5"/><rect x="3.5" y="11.5" width="5" height="5"/><rect x="11.5" y="11.5" width="5" height="5"/>',
+  pin: '<path d="M10 17.5s5.5-5 5.5-9.5a5.5 5.5 0 0 0-11 0c0 4.5 5.5 9.5 5.5 9.5z"/><circle cx="10" cy="8" r="2"/>',
+  flag: '<path d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5"/>',
+  check: '<circle cx="10" cy="10" r="6.5"/><path d="m7 10.2 2.1 2.1L13.2 8"/>',
+  spark: '<path d="M10 3l1.6 4.6L16 9.2l-4.4 1.6L10 15.5l-1.6-4.7L4 9.2l4.4-1.6z"/>',
+  news: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M6 7.5h8M6 10.5h8M6 13.5h5"/>',
+  mail: '<rect x="3" y="5" width="14" height="10" rx="1"/><path d="m3.5 5.5 6.5 5 6.5-5"/>',
+  bell: '<path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5l1.5 1.5H4zM8.5 17h3"/>',
+  book: '<path d="M4 4.5h4.5A1.5 1.5 0 0 1 10 6v11a1.5 1.5 0 0 0-1.5-1.5H4zM16 4.5h-4.5A1.5 1.5 0 0 0 10 6v11a1.5 1.5 0 0 1 1.5-1.5H16z"/>',
+  info: '<circle cx="10" cy="10" r="6.5"/><path d="M10 9v4.5M10 6.5v.2"/>',
+  layers: '<path d="m10 3.5 7 3.5-7 3.5L3 7zM3 10.5l7 3.5 7-3.5M3 14l7 3.5 7-3.5"/>',
+  target: '<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".6"/>',
+  ruler: '<path d="m3 13.5 10.5-10.5 3.5 3.5L6.5 17zM6 10.5l1.5 1.5M8.5 8l1.5 1.5M11 5.5l1.5 1.5"/>',
+  clock: '<circle cx="10" cy="10" r="6.5"/><path d="M10 6.5V10l2.5 1.5"/>',
+  mega: '<path d="M3.5 8v4h3l6 3.5v-11L6.5 8zM15 8.2a2.5 2.5 0 0 1 0 3.6"/>',
+  quote: '<path d="M4 9.5h3.5V14H4zM4 9.5C4 7 5 5.8 7 5.5M11.5 9.5H15V14h-3.5zM11.5 9.5c0-2.5 1-3.7 3-4"/>',
+  chat: '<path d="M3.5 5h13v8.5h-7L6 16.5v-3H3.5z"/>',
+  lock: '<rect x="4.5" y="9" width="11" height="8" rx="1"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>',
+  file: '<path d="M5 3h6.5L15 6.5V17H5zM11 3v4h4M7.5 11h5M7.5 14h5"/>',
+  stamp: '<path d="M7.5 3.5h5v4l2 2.5V12h-9V10l2-2.5zM4 15.5h12"/>',
+  clipboard: '<rect x="4.5" y="4" width="11" height="13.5" rx="1"/><path d="M7.5 4V2.8h5V4M7.5 9h5M7.5 12h5M7.5 15h3"/>',
+  eye: '<path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2.4"/>',
+  table: '<rect x="3" y="4" width="14" height="12" rx="1"/><path d="M3 8h14M3 12h14M8 4v12"/>',
+};
+export const icon = (name) => ICONS[name] ?? '';

@@ -12,7 +12,7 @@
    page every section shares one content width (1320 px, centred), so the hero lines up with the sections below it. */
 .hm .ds-wrap--r { max-width: 1320px; }
 .hm-hero { padding: clamp(28px, 6vh, 64px) 0 clamp(32px, 7vh, 72px); background: linear-gradient(180deg, var(--paper) 0, var(--paper) 60%, var(--paper-2) 100%); }
-.hm-hero__g { --hm-film: clamp(460px, min(46vw, calc((100vh - 150px) * 1.12)), 680px); display: grid; grid-template-columns: minmax(0,1fr) var(--hm-film); gap: clamp(36px, 3.6vw, 56px); align-items: center; max-width: 1320px; }
+.hm-hero__g { --hm-film: clamp(460px, min(46vw, calc((100vh - 150px) * 1.12)), 680px); display: grid; grid-template-columns: minmax(0,1fr) var(--hm-film); gap: clamp(32px, 3vw, 48px); align-items: center; max-width: 1320px; }   /* larger heading, smaller gap: owner, 2 Dec 2026, "a little bit too spread" */
 /* the intro film in its drawn monitor (owner, 2 Dec 2026; styles/hero-film.css) */
 .hm-hero__film { min-width: 0; }
 .hm-hero__film:empty { display: none; }
@@ -20,10 +20,12 @@
 /* centred on the monitor, not on monitor + the two actions under it (owner, 2 Dec 2026): lift by half their height */
 .hm-hero__g:has(.hm-hero__film:not(:empty)) .hm-hero__copy { margin-bottom: 66px; }
 .hm-hero__brand { font-size: 96px; line-height: .95; letter-spacing: -.05em; font-weight: 800; margin: 0 0 12px; }
-.hm .hm-hero__tag { font-size: clamp(38px, 1.9vw + 20px, 58px); font-weight: 800; letter-spacing: -.03em; margin: 0 0 22px; line-height: 1.08; }   /* the page heading since the wordmark was removed (owner, 2 Dec 2026) */
+.hm .hm-hero__tag { font-size: clamp(40px, 3.4vw + 18px, 78px); font-weight: 800; letter-spacing: -.03em; margin: 0 0 24px; line-height: 1.08; }   /* the page heading since the wordmark was removed (owner, 2 Dec 2026) */
 /* owner, 2 Dec 2026 ("so condensed"): roughly 1.7× the earlier gaps; the four short sentences wrap two to a line */
-.hm .hm-hero__l { font-size: clamp(18px, .42vw + 13.5px, 22px); line-height: 1.55; color: var(--body); max-width: 25em; margin: 0 0 32px; text-wrap: balance; }
-.hm-hero__btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.hm .hm-hero__l { font-size: clamp(18px, .6vw + 13px, 24px); line-height: 1.55; color: var(--body); max-width: 24em; margin: 0 0 32px; text-wrap: balance; }
+.hm-hero__btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; margin-bottom: 28px; }   /* the two hero buttons share one width (2 Dec 2026) */
+.hm-hero__btns .ds-btn { justify-content: space-between; gap: 14px; }
+.hm-hero__copy > .hm-figfoot { display: block; }
 .hm-hero__fig { margin: 0; min-width: 0; }
 .hm-figfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 0; font-size: 13.5px; min-height: 40px; }
 .hm-figfoot a { font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--red); padding-bottom: 3px; }
@@ -151,3 +153,5 @@
 /* on phones the drawing uses the full width of the screen, so its labels stay at 13 px */
 @media (max-width: 552px) { .hm-built .ds-bp { margin: 0 -16px; } }
 @media (prefers-reduced-motion: reduce) { .hm-tile { transition: none; } .hm-tile:hover { transform: none; } .hm-arms > li { transition: none; } .hm-arms > li:hover, .hm-arms > li:focus-within { transform: none; } }
+.hm .ds-btn .brand-ai { color: inherit; }   /* "Ask aipolicy" on the red button: the brand red would vanish (owner, 2 Dec 2026, hero buttons) */
+@media (max-width: 760px) { .hm-hero__btns { display: grid; } .hm-hero__btns .ds-btn { justify-content: center; } }

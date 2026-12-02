@@ -1,0 +1,56 @@
+---
+/** The app's menu (app redesign, 2 Dec 2026; owner: "a minimalist option which shows about us, contact, advisory").
+ *  Shown in the bottom sheet behind the ⋯ button of the top bar (components/app/AppHeader.astro) and, as a page of its
+ *  own, at /app/more/ (old links, and phones without script). Order: search, then About · Contact · Advisory, then every
+ *  other page of the website's menu and footer in quieter, folded groups, so that every website page stays reachable.
+ *  Labels, addresses and icons: content/app.json `menu`. A link to a page of a feature that is off is left out
+ *  (lib/features.js), as on the website; Pricing and the Public API only under the website's own conditions.
+ *  No scoped styles: the app's styles are in styles/app-shell.css (written into app pages only). */
+import nav from '../../content/navigation.json';
+import app from '../../content/app.json';
+import F from '../../content/arms/five-arms.json';
+import apiDocs from '../../content/api-docs.json';
+import { hiddenHref, pricingListed } from '../../lib/features.js';
+import { icon } from '../../lib/app-icons.js';
+interface Props { idPrefix?: string }
+const { idPrefix = 'menu' } = Astro.props;
+const M = app.menu;
+const shown = (w?: string) => !w || (w === 'pricingListed' && pricingListed((F as any).pricing?.listed)) || (w === 'apiDocsListed' && (apiDocs as any).listing?.listed === true);
+const keep = (l: any[]) => shown(l[3]) && !hiddenHref(l[1]);
+const primary = M.primary.filter(keep);
+const groups = M.groups.map((g) => ({ ...g, links: g.links.filter(keep) })).filter((g) => g.links.length);
+const Ic = (n: string) => `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${icon(n)}</svg>`;
+---
+<div class="am">
+  <form class="am-search" action={app.more.searchHref} method="get" role="search">
+    <label for={`${idPrefix}-q`} class="visually-hidden">{app.more.search}</label>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"></circle><path d="m13.2 13.2 3.8 3.8"></path></svg>
+    <input id={`${idPrefix}-q`} name="q" type="search" placeholder={app.more.search} autocomplete="off" enterkeyhint="search" />
+  </form>
+
+  <ul class="am-list am-list--main">
+    {primary.map(([label, href, ic]) => (
+      <li><a href={href} class="am-row"><span class="am-ic" aria-hidden="true" set:html={Ic(ic)}></span><span class="am-label">{label}</span><span class="am-go" aria-hidden="true">›</span></a></li>
+    ))}
+  </ul>
+
+  <div class="am-quiet">
+    {groups.map((g) => (
+      <details class="am-group">
+        <summary class="am-group__sum"><span>{g.title}</span><span class="am-group__chev" aria-hidden="true">›</span></summary>
+        <ul class="am-list am-list--quiet">
+          {g.links.map(([label, href]) => (
+            <li><a href={href} class="am-row am-row--quiet"><span class="am-label">{label}</span><span class="am-go" aria-hidden="true">›</span></a></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </div>
+
+  <a href="/get-app/" class="am-install" data-app-install-link>
+    <span class="am-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></span>
+    <span class="am-label">{app.more.installLabel}</span><span class="am-go" aria-hidden="true">›</span>
+  </a>
+
+  <p class="am-fine">{nav.footer.copyright}<br />{app.more.version} {app.version} · <a href={`mailto:${nav.footer.email}`}>{nav.footer.email}</a></p>
+</div>

@@ -332,3 +332,53 @@ starting a milestone. Newest first.
 - **Home order: architecture after the four arms (owner, 2 Dec 2026).** "How aipolicy is built" (the expanded Blueprint, `#built`) moves up to follow "Four arms, one record". Order: hero → Four arms, one record → How aipolicy is built → In plain words → Why aipolicy → What brings you here (last). Only the order changes (components/HomePage.jsx); wording unchanged; the hero link "See how aipolicy is built ↓" still points to `#built`. Same day, owner-approved: quieter-than-flat home backgrounds (styles/home-bg.css: a faint drafting grid and warm wash in the hero, alternating paper bands, a short red hairline at each section start, a soft glow in each arm's colour), CSS only, no new motion.
 - **Film captions off by default (owner, 2 Dec 2026).** The text-only film shows its own text on screen; the caption overlay (e.g. "Four arms, built on the same records.") is no longer switched on automatically on Home, About and Press. Captions stay available from the player's CC control.
 - **Owner delegation (2 Dec 2026): "improve and change whatever you think is needed."** Lead applied: footer blurb uses the new hero line; CLAUDE.md rule 4 updated to the free-question rule, e-mail alerts and hidden Pricing; polish pass across the site.
+
+## Home hero and header reorganised (owner, 2 Dec 2026)
+
+- **Buttons.** "Ask aipolicy" (red) and "Report AI bias" (black) moved from the header of the home page into the hero.
+  They take the places of "Explore Databases" and "Explore Observatories", and each shows only while it operates.
+  An Explore button takes the place of any that is hidden. Other pages keep both buttons in their header.
+- **Menu.** The last menu item is renamed "About" (was "aipolicy", linking to /services/). It now links to /about/ and
+  its menu keeps About, How we verify, Advisory and Contact.
+- **Film actions.** "Subscribe" and "Download the app" under the film are smaller, sized to their text rather than full
+  width.
+- **Background.** The home header is transparent over the hero until the page scrolls, so header, hero and background
+  read as one surface. The hero runs straight into the four arms without a paper-2 band.
+- **Moving visual (rejected).** Blueprint traces with travelling red signals were tried and rejected by the owner the same day ("unprofessional"), as were a dark ink hero, a deeper warm sand hero and four further directions (C–F). The hero keeps the subtle drafting grid until the owner chooses.
+- **Silent preview loop.** Earlier the same day, the film got a silent preview loop: a 12-second muted excerpt (the
+  four arms) plays in the monitor after 3 seconds, on screens of 761px and wider only (film.files.loop).
+- **Wording.** "About" is the owner's own wording; no other new words were added.
+
+## App redesign: five tabs and a minimal menu (owner, 2 Dec 2026)
+
+- **Tab order (owner).** "I want 2 buttons on the left, two on the right and the middle button": Research · Databases ·
+  **Home** (centre, the aipolicy mark) · Observatories · News. Each tab opens the website's own page of that arm
+  (/research/, /databases/, /, /observatories/, /app/news/ with the News | Publications switch), so the app stays in sync
+  with the website. The tab names are in one list, `content/app.json` `tabs`. The owner asked for "Datasets" and then
+  confirmed the website's label "Databases".
+- **Home (owner).** The website home's content, arranged for a phone, with **Ask aipolicy** and **Report AI bias** as the
+  two buttons at the top. Both stay behind their feature switches (lib/features.js `ask`, `biasReporting`): hidden
+  cleanly before launch.
+- **Menu (owner).** "On the top side where the button to login or signup is … a minimalist option which shows about us,
+  contact, advisory." The app's top bar shows the account button (while accounts operate) and a ⋯ button that opens a
+  bottom sheet: About, Contact, Advisory first, then every other website page in quieter folded groups. The More tab
+  and page are folded into it; /app/more/ still opens the same menu as a page.
+- **App only.** The app has its own top bar (components/app/AppHeader.astro) and styles (styles/app-shell.css, written
+  into app pages only), so the website's files are unchanged by this work.
+
+## Research page trimmed; app home first screen (owner, 2 Dec 2026)
+
+- **Research & Analysis page.** Three parts are deleted:
+  - the "In plain words" box and the Ask aipolicy banner under the hero;
+  - the "Our research" heading and its line;
+  - "Who it's for" and "How it works". These stay on the Bias Registry page, which shares the component and is
+    controlled by its `noWho` option.
+
+  Ask aipolicy is still reached from the jump links, the header and the app.
+- **App home, first screen.** It holds three things, top to bottom:
+  - the heading set as a poster ("Fair" in red; "AI," and "for all." on their own lines);
+  - the film as a clean screen with no monitor. The silent loop starts by itself after 3 s, also on phones in the app.
+    The film line, the full / 60-second switch and Subscribe are never shown in the app.
+  - Ask aipolicy as a chat-style prompt bar, with Report AI bias as a quiet second action.
+
+  Everything else on the app home comes only on scrolling.

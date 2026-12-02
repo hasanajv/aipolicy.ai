@@ -24,8 +24,9 @@
     },
     {
       "id": "services",
-      "label": "aipolicy",
-      "href": "/services/"
+      "_note": "Owner, 2 Dec 2026: the last menu item is \"About\" (was \"aipolicy\", to /services/); its menu keeps About, How we verify, Advisory and Contact.",
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "servicesMenu": [

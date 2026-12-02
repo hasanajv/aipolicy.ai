@@ -15,6 +15,10 @@
 .hf__screen { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
 .hf__v { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--paper); }
 .hf.is-playing .hf__v { object-fit: contain; background: var(--ink); }
+/* the silent preview loop sits over the poster, under the play button; it fades in once it is actually playing */
+.hf__loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--paper); opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.hf.is-looping .hf__loop { opacity: 1; }
+@media (max-width: 760px) { .hf__loop { display: none; } }
 
 /* the play button over the poster */
 .hf__play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; cursor: pointer; background: linear-gradient(180deg, rgba(22,26,34,0) 55%, rgba(22,26,34,.16) 100%);
@@ -46,10 +50,10 @@
 .hf__phone { position: absolute; z-index: 2; right: 4px; bottom: 4px; width: 74px; height: auto; filter: drop-shadow(0 10px 14px rgba(22,26,34,.18)); }
 
 /* the two actions under the film */
-.hf__acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; margin: 18px var(--hf-side) 0 14px; }
-.hf__act { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 11px 16px; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink);
-  font: 700 14.5px Sora, sans-serif; text-decoration: none; border-radius: 2px; transition: background-color var(--t-fast), color var(--t-fast); }
-.hf__act svg { width: 20px; height: 20px; flex: none; }
+.hf__acts { display: grid; grid-template-columns: repeat(2, minmax(0, 228px)); justify-content: center; gap: 12px; margin: 30px var(--hf-side) 0 14px; }   /* owner, 2 Dec 2026: smaller, not full width, both the same size; a little distance from the stand */
+.hf__act { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 16px; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink);
+  font: 700 14px Sora, sans-serif; text-decoration: none; border-radius: 2px; transition: background-color var(--t-fast), color var(--t-fast); }
+.hf__act svg { width: 18px; height: 18px; flex: none; }
 .hf__act .hf__arr { margin-left: auto; transition: transform var(--t-fast); }
 .hf__act:hover { background: var(--ink); color: #fff; }
 .hf__act:hover .hf__arr { transform: translateX(3px); }
@@ -72,7 +76,7 @@
   .hf__chin { flex-wrap: wrap; row-gap: 4px; padding: 6px 2px; }
   .hf__cuts { margin-left: 0; }
   .hf__cut { min-height: 36px; font-size: 13px; }
-  .hf__acts { margin: 14px 0 0; gap: 10px; }
+  .hf__acts { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0 0; gap: 10px; }
   .hf__act { padding: 11px 12px; font-size: 14px; white-space: nowrap; gap: 8px; }
   .hf__act .hf__arr { display: none; }
 }

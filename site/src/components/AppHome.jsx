@@ -1,107 +1,72 @@
-// App home: the website home's story, made for the phone (UX review and parity pass, 2 Dec 2026). Same sections in the
-// same order as components/HomePage.jsx, minus the film (no film in the app, by design) and the large drawing (linked):
-//   hero (the line, the two buttons) · Four arms, one record (each arm with its three links and "All …") ·
-//   See how aipolicy is built (About's drawing) · Why aipolicy (four things you can check) · Start here (six doors) ·
-//   Advisory.
-// Every word is the website's own (content/home.json and content/home-design.json); no new wording. A link to a page of
-// a feature that is off is left out (lib/features.js), as on the website.
-// Earlier (1 Dec 2026) the app home had only a kinetic title, a stat strip and four tiles; the animated "engine" ticker
-// was removed on 1 Dec 2026 (usability review, fix 5) and stays off.
+// App home (app redesign, 2 Dec 2026; owner: "the homepage as in the website but organized better in app format", with
+// Ask aipolicy and Report AI bias apparent). The website home's own content (components/HomePage.jsx), arranged as
+// compact native sections:
+//   the hero line · two action buttons, Ask aipolicy and Report AI bias (each only while its feature operates,
+//   lib/features.js; with one of them off the other takes the full width, with both off the row is not drawn) ·
+//   Four arms, one record (four tiles, each opening its tab) · What brings you here? (the six doors as list rows) ·
+//   See how aipolicy is built, Advisory (rows). Owner, 2 Dec 2026: the first screen is minimal (heading, line, two
+//   buttons); everything else comes only on scrolling, and the folded "four checks" rows were dropped.
+// Every word is the website's own (content/home.json, home-design.json, navigation.json, architecture.json); no new
+// wording. The website home shows no live figures, so neither does this screen. Rendered on the server, no script.
+// Styles: styles/app-shell.css (app pages only); app-home.css stays imported for the website build's file names.
 import home from '../content/home.json';
-import nav from '../content/navigation.json';   // "Ask aipolicy": the website header's red button, in the app's hero
+import nav from '../content/navigation.json';
 import H from '../content/home-design.json';
-import { hiddenHref } from '../lib/features.js';
+import ARCH from '../content/architecture.json';
+import { on, hiddenHref } from '../lib/features.js';
 import '../styles/app-home.css';
 import { brandify } from './Brand.jsx';
+import HomePage from './HomePage.jsx';
 
 const P = home.page;
 const open = (l) => l && l.href && !hiddenHref(l.href);
-// The news front page is the AI News tab in the app (/app/news/), so its tab lights and its app tabs work.
+const LIVE = Object.fromEntries(ARCH.arms.map((a) => [a.href, a.status === 'live']));
+// The news front page is the News tab in the app (/app/news/), so its tab lights.
 const to = (h) => (h === '/news/' ? '/app/news/' : h);
 const BUILT = '/about/#how-aipolicy-is-built';   // About's drawing (the footer's "How aipolicy is built")
+const Go = () => <span class="hx-go" aria-hidden="true">›</span>;
 
-export default function AppHome() {
+export default function AppHome({ film }) {
   const arms = P.hero.arms.filter(open);
   const doors = H.start.doors.filter(open);
+  const actions = [
+    on('ask') && open(nav.cta) && { key: 'ask', ...nav.cta, icon: <path d="M3.5 5h13v8.5h-7L6 16.5v-3H3.5z" /> },
+    on('biasReporting') && open(nav.report) && { key: 'report', ...nav.report, icon: <path d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5" /> },
+  ].filter(Boolean);
   return (
-    <div class="ah ah--home">
-      <section class="ah-hero">
-        <h1 class="ah-title"><span class="visually-hidden">aipolicy: </span><span class="ah-word">{home.kineticWords[0]}</span><br />{P.hero.titleRest}</h1>
-        <p class="ah-lede">{brandify(H.hero.line)}</p>
-        <div class="ah-btns">
-          {open(P.hero.primary) && <a class="ah-btn ah-btn--red" href={P.hero.primary.href}>{P.hero.primary.label}<span aria-hidden="true">→</span></a>}
-          {open(P.hero.secondary) && <a class="ah-btn ah-btn--ink" href={P.hero.secondary.href}>{P.hero.secondary.label}<span aria-hidden="true">→</span></a>}
-          {open(nav.cta) && <a class="ah-btn ah-btn--line" href={nav.cta.href}><span class="ah-btn__ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 5h13v8.5h-7L6 16.5v-3H3.5z" /></svg></span><span class="ah-btn__t">{brandify(nav.cta.label)}</span><span aria-hidden="true">→</span></a>}
+    <>
+    <div class="hx">
+      {/* The first screen (owner, 2 Dec 2026: "extremely minimalist … relatively similar to the landing page home; only if
+          someone scrolls down they would see other info"): the heading, the line and the two buttons, centred in the
+          space between the top bar and the tab bar, on the website hero's drafting grid, with its red rule and the red
+          section mark at the foot. */}
+      <section class="hx-first">
+        {/* 1. The heading, centred: "Fair AI," (with "Fair" in red), then "for all." underlined in red */}
+        <div class="hx-hero">
+          <h1 class="hx-title hx-title--poster"><span class="visually-hidden">aipolicy: </span><span class="hx-ai">{home.kineticWords[0]}</span>{' '}
+            {P.hero.titleRest.split(/(?<=,)\s+/).map((w, i) => <>{i > 0 && <br />}<span class={`hx-title__w hx-title__w--${i}`}>{w}</span>{' '}</>)}</h1>
+          <p class="hx-line">{brandify(H.hero.line)}</p>
         </div>
-      </section>
-
-      <section class="ah-section" aria-labelledby="ah-arms-h">
-        <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{H.arms.key}</p>
-        <h2 class="ah-h2" id="ah-arms-h">{H.arms.title}</h2>
-        <p class="ah-p ah-flow">{H.arms.intro}</p>
-        <ul class="ah-arms">
-          {arms.map((a) => {
-            const x = H.arms.items[a.href] ?? { links: [] };
-            return (
-              <li class="ah-arm" style={`--c:${a.color}`}>
-                <a class="ah-arm__head" href={to(a.href)}>
-                  <span class="ah-arm__num" aria-hidden="true">{a.num}</span>
-                  <span class="ah-arm__name">{a.name}</span>
-                  <span class="ah-arm__text">{a.text}</span>
-                  <span class="ah-arm__go" aria-hidden="true">›</span>
-                </a>
-                <ul class="ah-arm__links">
-                  {x.links.filter(open).map((l) => <li><a href={to(l.href)}>{l.label}<span aria-hidden="true">›</span></a></li>)}
-                  {x.more && <li><a class="ah-arm__more" href={to(a.href)}>{x.more}<span aria-hidden="true">→</span></a></li>}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-        <a class="ah-row" href={BUILT}><span class="ah-row__t">{H.hero.seeBuilt}</span><span aria-hidden="true">›</span></a>
-      </section>
-
-      <section class="ah-section" aria-labelledby="ah-why-h">
-        <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{H.why.key}</p>
-        <h2 class="ah-h2" id="ah-why-h">{H.why.title}</h2>
-        <ol class="ah-why">
-          {H.why.items.map((w, i) => (
-            <li>
-              <details>
-                <summary><span class="ah-why__n" aria-hidden="true">{i + 1}</span><span>{w.title}</span></summary>
-                <p>{w.text}</p>
-              </details>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {doors.length > 0 && (
-        <section class="ah-section" aria-labelledby="ah-start-h">
-          <p class="ah-eyebrow"><span class="ah-dot" aria-hidden="true"></span>{H.start.key}</p>
-          <h2 class="ah-h2" id="ah-start-h">{H.start.title}</h2>
-          <p class="ah-p">{H.start.intro}</p>
-          <ul class="ah-doors">
-            {doors.map((d) => (
-              <li>
-                <a class="ah-door" href={d.href}>
-                  <span class="ah-door__l" aria-hidden="true">{d.letter}</span>
-                  <span class="ah-door__who">{d.who}</span>
-                  <span class="ah-door__t">{d.title}</span>
-                  <span class="ah-door__go">{H.start.startsAt} {d.go}</span>
-                  <span class="ah-door__arr" aria-hidden="true">›</span>
-                </a>
-              </li>
+        {/* 2. The film as a clean screen, the silent loop starting by itself (components/home/HeroFilm.astro) */}
+        {film && <div class="hx-film">{film}</div>}
+        {/* 3. Ask aipolicy as the app's prompt bar; Report AI bias as a quiet second action beside it */}
+        {actions.length > 0 && (
+          <div class="hx-do">
+            {actions.map((a) => (
+              <a class={`hx-do__${a.key}`} href={a.href}>
+                <span class="hx-do__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">{a.icon}</svg></span>
+                <span class="hx-do__t">{brandify(a.label)}</span>
+                {a.key === 'ask' && <span class="hx-do__go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" /></svg></span>}
+              </a>
             ))}
-          </ul>
-        </section>
-      )}
+          </div>
+        )}
+      </section>
 
-      {open(P.arms.more) && (
-        <section class="ah-section ah-section--tight">
-          <a class="ah-row" href={P.arms.more.href}><span class="ah-row__t">{P.arms.more.label.replace(/\s*→$/, '')}</span><span aria-hidden="true">›</span></a>
-        </section>
-      )}
     </div>
+    {/* Below the first screen: everything the website home shows, in the same order (owner, 2 Dec 2026: "100% all the
+        information that the landing page includes"), from the website's own component without its hero. */}
+    <HomePage noHero />
+    </>
   );
 }

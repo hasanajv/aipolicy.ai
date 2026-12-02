@@ -49,7 +49,7 @@ const Kicker = ({ item, link = true }) => item.category ? (
   link ? <a class="np-kicker" href={sectionHref(item.category.slug)}>{categoryName(item.category.slug, item.category.name)}</a>
     : <span class="np-kicker">{categoryName(item.category.slug, item.category.name)}</span>) : null;
 
-function Meta({ item, now, showSource = true }) {
+export function Meta({ item, now, showSource = true }) {
   const place = placeLine(item.countries);
   return (
     <p class="np-meta">
@@ -130,3 +130,19 @@ export const Empty = ({ title = U.empty, note = U.emptyNote, next = true }) => (
 export const Failed = ({ onRetry }) => (
   <div class="np-empty" role="alert"><p class="np-empty__title">{U.offline}</p>{onRetry && <button type="button" class="np-btn" onClick={onRetry}>{U.retry}</button>}</div>
 );
+
+// App News (owner, 2 Dec 2026: "smaller, with the option to open one when needed"): one compact row per story, the
+// section and the headline; a tap opens the summary and the link to the article in place.
+export function Fold({ item, now }) {
+  const href = articleHref(item.slug);
+  return (
+    <details class="np-fold">
+      <summary><Kicker item={item} link={false} /><span class="np-fold__h">{item.headline}</span><span class="np-fold__go" aria-hidden="true">+</span></summary>
+      <div class="np-fold__body">
+        {(item.subtitle || item.excerpt) && <p>{item.subtitle || item.excerpt}</p>}
+        <Meta item={item} now={now} />
+        <a class="np-more" href={href}>{U.readMore}<span aria-hidden="true"> →</span></a>
+      </div>
+    </details>
+  );
+}

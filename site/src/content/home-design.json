@@ -24,7 +24,8 @@
       "captions": "/video/aipolicy-intro.en.vtt",
       "poster": "/video/aipolicy-intro-poster.jpg",
       "shortMp4": "/video/aipolicy-intro-60s.mp4",
-      "shortCaptions": "/video/aipolicy-intro-60s.en.vtt"
+      "shortCaptions": "/video/aipolicy-intro-60s.en.vtt",
+      "loop": "/video/aipolicy-intro-loop.mp4"
     }
   },
   "heroFilm": {

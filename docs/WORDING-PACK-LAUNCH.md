@@ -917,3 +917,27 @@ reused in a new place. Listed so the owner can see what moved and approve or rev
 | AI Law Provision Matrix, cell panel (website and app) | — | button "Copy citation" (the explorer's label); copies "aipolicy ({year}). “{law}, {articles}: {provision}”. AI Law Provision Matrix, record {law~provision}. {link} (accessed {date})." (the explorer's citation format) |
 | App manifest `description` (install prompts) | "A Swiss-based research project on AI accountability — audits, research, intelligence and a global incident registry." (claimed a registry that is not open, rule 1) | the home page's meta description: "aipolicy is a global platform for AI governance, alignment and research, with open, sourced databases on AI law, AI incidents and public-sector AI, updated monthly." |
 | App manifest shortcuts (long-press on the icon) | "Report AI Bias" or "Databases" | "Report AI bias" (while it operates), "Databases", "Observatories", "Research & Analysis", "AI News" |
+
+## App redesign, 2 Dec 2026
+
+Owner request of 2 Dec 2026 ("I want 2 buttons on the left, two on the right and the middle button … a minimalist
+option which shows about us, contact, advisory"). Details: docs/APP-REDESIGN-2026-12-02.md. No new sentence was
+written. Owner-approved labels: the tab names Research, Databases (owner confirmed the website's label instead of
+"Datasets"), Home, Observatories, News, and About, Contact, Advisory in the menu. Everything else below is an existing
+label reused in a new place, and is DRAFT until the owner confirms the placement.
+
+| Place | Before | Now |
+|---|---|---|
+| App tab bar (`content/app.json` `tabs`) | Databases · Observatories · Home (centre) · Research · AI News | Research · Databases · **Home** (centre) · Observatories · News (owner) |
+| App top bar, right | Search (icon), account (icon), More (⋯) | account (icon, "Login / Sign up", only while accounts operate) and the menu (⋯) |
+| Menu button and sheet, for screen readers | "More" | "Menu" (the news site's own label, `content/news/ui.json`), close button "Close" (the matrix panel's label) — DRAFT |
+| Menu sheet, first rows | (More page: eight groups) | About · Contact · Advisory (owner) |
+| Menu sheet, folded groups | "The four arms", "Take part", "Read", "About", "Help and legal" | "Take part", "Read", "Initiative" (the website footer's column title, for the pages that were under "About"), "Help and legal" — DRAFT. "The four arms" is not repeated (they are the tabs); "Publications" is on the News tab's switch |
+| Back button | arrow only | arrow and the name of the tab it returns to (a tab name), or "Back" (`app.back`) |
+| App home | hero buttons "Explore Databases", "Explore Observatories", "Ask aipolicy"; each arm card with three links and "All …" | two action buttons "Ask aipolicy" and "Report AI bias" (each only while it operates); the four arms as tiles (name, "Live", one line); the six doors; the four checks; "See how aipolicy is built"; "Advisory: independent analysis on request" — all the website home's own words. The "Explore …" buttons and the arms' sub-links are not on the app home (the tabs open the same pages) — DRAFT |
+| App manifest shortcuts (long-press on the icon) | "Report AI bias", "Databases", "Observatories", "Research & Analysis", "AI News" | "Ask aipolicy" and "Report AI bias" (each only while it operates), then the tabs in order: "Research", "Databases" (four at most) — DRAFT |
+
+Presentation only (no wording changes, app only): the arm's number-and-name line above a landing page's title and the
+text breadcrumbs ("Databases / AI Law Provision Matrix") are not shown in the app (the top bar shows them); an arm
+landing page's summary shows three lines and opens fully with a tap; the Databases tab lists the databases before the
+overview figures and map.
