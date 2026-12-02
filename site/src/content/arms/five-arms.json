@@ -1,4 +1,5 @@
 {
+  "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): ask.text and ask.note changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
   "_status": "DRAFT — not approved. New wording for the five public arms (owner decision of 30 Nov 2026, docs/architecture/DECISIONS.md; WP3.4). Every sentence in this file is listed in docs/WORDING-PACK-5-ARMS.md for the owner's approval and is not published before it. Pre-launch tense; Ask aipolicy carries \"in build\" and is for paying subscribers only (CLAUDE.md rule 4); scope, not coverage (rule 2). 1 Dec 2026 (owner decision): four arms — Databases · Observatories · Research & Analysis · News & Publications; the Analysis arm is merged into Research & Analysis (/research/; /analysis/ forwards there). The changed strings are listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md (DRAFT).",
   "arms": [
     {
@@ -48,7 +49,7 @@
     "_note": "DRAFT (Phase 5, docs/WORDING-PACK-ASK.md): the Ask aipolicy box. On the Research page it is the chat itself; on Databases, Observatories and Analysis the same box opens the chat on the Research page. Paying subscribers only, checked on the server; everyone else sees \"Subscribe to ask\" (to /pricing/: built in Phase 6, unlisted until the owner lists it). Every new or changed string here awaits the owner's approval. Chat layout (owner request, 1 Dec 2026): the box is a mini chat window; a non-subscriber can type and send, the question stays in the browser and the reply bubble leads to Subscribe. New strings under ask.chat, DRAFT.",
     "kicker": "Ask aipolicy",
     "title": "Ask a question of the aipolicy databases.",
-    "text": "Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement, for paying subscribers.",
+    "text": "Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement. One free question with a free account; after that, for paying subscribers.",
     "label": "Your question",
     "placeholder": "Type a research question",
     "examplesTitle": "Example questions",
@@ -73,7 +74,7 @@
       ]
     },
     "submit": "Subscribe to ask",
-    "note": "Ask aipolicy is for paying subscribers. Without a subscription, the guided research page works from the same published records without AI.",
+    "note": "Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers. The guided research page works from the same published records without AI.",
     "href": "/research-assistant/",
     "subscribeHref": "/pricing/",
     "guidedLink": "Open the guided research page",

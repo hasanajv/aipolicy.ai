@@ -131,7 +131,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
     <div class="arm-section">
       <h3 class="arm-h2" style="font-size:20px">{P.analysis.moreTitle}</h3>
       <p class="arm-note">{P.analysis.moreNote}</p>
-      <ul class="arm-cards">
+      <ul class="arm-cards" data-no-justify>
         {more.map((i) => (
           <li class="arm-card arm-card--plain" style="--c:#7A5C3E">
             <h4 class="arm-card__name"><a href={i.href}>{i.title}</a></h4>

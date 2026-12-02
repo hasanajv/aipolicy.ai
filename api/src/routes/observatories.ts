@@ -97,7 +97,9 @@ export function observatoriesRoutes(deps: Deps) {
     if (!x) return notFound(c);
     const t = x.p.trackers.find((y) => y.key === c.req.param('tracker'));
     if (!t || t.view !== 'table') return notFound(c);
-    const d = await trackerOpenData(db, t);
+    let d: Awaited<ReturnType<typeof trackerOpenData>>;
+    // The filters of the list (q and the tracker's own) narrow the file, so a download is what the reader sees (2 Dec 2026).
+    try { d = await trackerOpenData(db, t, 'public', c.req.query()); } catch (e) { return fail(c, e); }
     const licence = x.ds.licence ? { id: x.ds.licence as string, name: (x.ds.licence_name ?? null) as string | null, url: (x.ds.licence_url ?? null) as string | null } : null;
     const base = `/v1/observatories/${x.o.slug}/trackers/${t.key}/data`;
     const method = `/v1/observatories/${x.o.slug}/method`;

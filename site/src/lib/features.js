@@ -53,12 +53,19 @@ export function pick(v) {
 }
 
 /**
- * Whether plans are on sale and /pricing/ is listed (menu, app, sitemap, "Subscribe to ask"). Subscriptions must be on;
- * then the launch profile lists the page, and any other build lists it once content/arms/five-arms.json
- * pricing.listed is true (pass that value).
+ * Whether plans are on sale (subscriptions operate): the launch profile, or any other build once
+ * content/arms/five-arms.json pricing.listed is true (pass that value). Says nothing about the Pricing page.
+ */
+export function plansOnSale(listed) {
+  return on('subscriptions') && (listed === true || PROFILE === 'launch');
+}
+
+/**
+ * Whether plans are on sale AND /pricing/ is listed (menu, app, sitemap, "Subscribe to ask"). The page has its own
+ * switch, pricingPage, off in every profile since the owner hid it (2 Dec 2026); links to it then fall back.
  */
 export function pricingListed(listed) {
-  return on('subscriptions') && (listed === true || PROFILE === 'launch');
+  return plansOnSale(listed) && on('pricingPage');
 }
 
 /** Every route of every feature that is off: [{ key, route, prefix }]. */

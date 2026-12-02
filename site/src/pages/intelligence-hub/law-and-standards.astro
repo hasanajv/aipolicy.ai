@@ -2,6 +2,7 @@
 // The Global AI Law & Standards Database: its dashboard, in the site's paper-and-ink design (moved here from
 // /intelligence-hub/, which is now the entrance to the Hub's two databases). Every figure is read from the public
 // API when the page opens (/v1/intel/stats and /v1/intel/dashboard).
+import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import HubShell from '../../components/hub/HubShell.astro';
 import HubDashboard from '../../components/hub/HubDashboard.jsx';
 import T from '../../content/hub/ui.json';
@@ -18,5 +19,6 @@ import '../../styles/ds-method.css';
 <HubShell landing title={U.lawDashboard.title} lede={L.lede} section="" pageTitle={U.lawDashboard.pageTitle} description={L.description} jsonLd={[datasetLd]}>
   <div class="ds-plain-slot"><PlainWords page="law-and-standards" /></div>
   <DsRuntime />
+  <ExploreEntry client:load dataset="law-and-standards" />
   <HubDashboard client:load app={isApp} />
 </HubShell>

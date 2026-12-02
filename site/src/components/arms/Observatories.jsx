@@ -17,6 +17,9 @@ import { TitleBlock } from '../ds/TitleBlock.jsx';
 import { StatusChip } from '../ds/StatusChip.jsx';
 import { Brand } from '../Brand.jsx';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
+import ObsExplore from '../explorer/ObsExplore.jsx';   // "Explore records": the full explorer over the trackers (owner, 2 Dec 2026)
+import XT from '../../content/explorer.json';
+import '../../styles/explorer.css';
 
 const strip = (s) => String(s ?? '').replace(/^DRAFT — /, '');
 
@@ -55,7 +58,7 @@ export function ObservatoryCards({ preview }) {
             <p class="obs-product__text">{o.short}</p>
             <div class="obs-product__tracks">
               <p class="obs-product__k">{active ? O.card.tracks : O.card.plannedTracks}</p>
-              <ul>{active ? trackers.map((t) => <li>{t.label}{t.items != null && <span class="obs-product__n">{num(t.items)}</span>}</li>)
+              <ul>{active ? [...trackers].sort((a, b) => (b.items > 0) - (a.items > 0)).map((t) => <li>{t.label}{t.items != null && <span class="obs-product__n">{num(t.items)}</span>}</li>)
                 : (x?.planned?.length ? x.planned : o.monitors).map((t) => <li>{t}</li>)}</ul>
             </div>
             <p class="obs-product__foot">
@@ -64,6 +67,7 @@ export function ObservatoryCards({ preview }) {
                   ? <>{O.card.latest}: <strong>{dateText(x.latest_activity)}</strong> · {num(x.published_items)} {preview ? O.preview.state.candidate.toLowerCase() : O.card.published}</>
                   : O.card.noActivity}
               </span>
+              {active && <a class="obs-product__explore" href={`/observatories/${o.slug}/?tab=explore`}>{XT.ui.open} <span aria-hidden="true">→</span></a>}
               <span class="obs-product__open" aria-hidden="true">{O.card.open} →</span>
             </p>
           </li>
@@ -351,12 +355,41 @@ function Related({ src, o }) {
 }
 
 /** One observatory's page body: the six parts in the same order for every observatory. */
+// The observatory's four tabs (owner, 2 Dec 2026): Overview (at a glance, key questions, what's new, indicators, briefing,
+// related databases), Explore records (the full explorer over the trackers' items), Trackers, Method. The tab is in the
+// address (?tab=…); an old #section link opens the tab that holds it.
+const TABS = ['overview', 'explore', 'trackers', 'method'];
+const TAB_OF = { trackers: 'trackers', method: 'method' };
+const tabFromUrl = () => {
+  if (typeof location === 'undefined') return 'overview';
+  const t = new URLSearchParams(location.search).get('tab');
+  if (TABS.includes(t)) return t;
+  if (new URLSearchParams(location.search).get('fx') === '1') return 'explore';
+  return TAB_OF[location.hash.slice(1)] ?? 'overview';
+};
+
 export function ObservatoryView({ slug, preview, method }) {
   const o = O.items.find((x) => x.slug === slug);
   const src = useMemo(() => sourceFor(o.api, preview), [o.api]);
   const r = useGet(src, '');
   const ov = r.data;
   const [active, setActive] = useState('summary');
+  const [tab, setTabState] = useState('overview');
+  useEffect(() => { setTabState(tabFromUrl()); const pop = () => setTabState(tabFromUrl()); addEventListener('popstate', pop); addEventListener('hashchange', pop); return () => { removeEventListener('popstate', pop); removeEventListener('hashchange', pop); }; }, []);
+  const setTab = (t) => {
+    const u = new URL(location.href);
+    for (const k of [...u.searchParams.keys()]) if (/^(x|fx$)/.test(k) && t !== 'explore') u.searchParams.delete(k);
+    if (t === 'overview') u.searchParams.delete('tab'); else u.searchParams.set('tab', t);
+    u.hash = '';
+    history.pushState(history.state, '', u.toString());
+    setTabState(t);
+  };
+  const onTabKey = (e) => {
+    const i = TABS.indexOf(tab);
+    const go = (j) => { e.preventDefault(); const t = TABS[(j + TABS.length) % TABS.length]; setTab(t); setTimeout(() => document.getElementById(`obs-tab-${t}`)?.focus(), 0); };
+    if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(TABS.length - 1);
+  };
+  const inTab = (k) => (tab === 'overview' ? !['trackers', 'method'].includes(k) : tab === k);
   useEffect(() => {
     const head = document.querySelector('header.site-header');
     const set = () => document.documentElement.style.setProperty('--obs-top', `${head?.offsetHeight ?? 0}px`);
@@ -383,28 +416,37 @@ export function ObservatoryView({ slug, preview, method }) {
       <p class="obs-status__note">{O.status.schedule}</p>
       {r.state === 'offline' && <p class="obs-offline">{O.offline}</p>}
       {r.state === 'empty' && <p class="obs-offline">{O.failed}</p>}
-      <div class="obs-layout">
-        <Nav active={active} sections={sections} />
+      <div class="obs-tabs" role="tablist" aria-label={XT.tabs.label} onKeyDown={onTabKey}>
+        {TABS.map((t) => <button type="button" role="tab" id={`obs-tab-${t}`} aria-selected={tab === t ? 'true' : 'false'} aria-controls="obs-tabpanel" tabindex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{XT.tabs[t]}</button>)}
+      </div>
+      {tab === 'explore' ? (
+        <div id="obs-tabpanel" role="tabpanel" aria-labelledby="obs-tab-explore">
+          {stage === 'active' && ov ? <ObsExplore overview={ov} /> : <p class="obs-small">{r.state === 'offline' ? O.offline : O.loading}</p>}
+        </div>
+      ) : (
+      <div class={`obs-layout${tab === 'overview' ? '' : ' obs-layout--single'}`} id="obs-tabpanel" role="tabpanel" aria-labelledby={`obs-tab-${tab}`}>
+        {tab === 'overview' && <Nav active={active} sections={sections.filter(inTab)} />}
         <div class="obs-main">
-          <section class="obs-sec obs-sec--glance" id="summary" aria-labelledby="summary-h"><SectionHead id="summary" n={0} title={O.summary.title} intro={O.summary.intro} /><Summary src={src} overview={ov} preview={preview} o={o} /></section>
-          {sections.includes('questions') && <section class="obs-sec obs-sec--questions" id="questions" aria-labelledby="questions-h"><SectionHead id="questions" n={n('questions')} title={O.questions.title} intro={O.questions.intro} />
+          {inTab('summary') && <section class="obs-sec obs-sec--glance" id="summary" aria-labelledby="summary-h"><SectionHead id="summary" n={0} title={O.summary.title} intro={O.summary.intro} /><Summary src={src} overview={ov} preview={preview} o={o} /></section>}
+          {sections.includes('questions') && inTab('questions') && <section class="obs-sec obs-sec--questions" id="questions" aria-labelledby="questions-h"><SectionHead id="questions" n={n('questions')} title={O.questions.title} intro={O.questions.intro} />
             <KeyQuestions src={src} overview={ov} preview={preview} /></section>}
-          <section class="obs-sec" id="feed" aria-labelledby="feed-h"><SectionHead id="feed" n={n('feed')} title={O.feed.title} intro={O.feed.intro} /><Feed src={src} /></section>
-          <section class="obs-sec" id="trackers" aria-labelledby="trackers-h"><SectionHead id="trackers" n={n('trackers')} title={O.trackers.title} intro={stage === 'active' ? O.trackers.intro : null} />
+          {inTab('feed') && <section class="obs-sec" id="feed" aria-labelledby="feed-h"><SectionHead id="feed" n={n('feed')} title={O.feed.title} intro={O.feed.intro} /><Feed src={src} /></section>}
+          {inTab('trackers') && <section class="obs-sec" id="trackers" aria-labelledby="trackers-h"><SectionHead id="trackers" n={n('trackers')} title={O.trackers.title} intro={stage === 'active' ? O.trackers.intro : null} />
             {stage === 'active' && ov ? <TrackersSection src={src} overview={ov} O={O} preview={!!preview} /> : (
               <div class="obs-inbuild"><p class="obs-inbuild__lead">{O.trackers.inBuild}</p>
                 <ul>{(ov?.planned?.length ? ov.planned : o.monitors).map((m) => <li>{m}</li>)}</ul>
                 <p class="obs-small">{O.trackers.inBuildNote}</p></div>
-            )}</section>
-          <section class="obs-sec" id="indicators" aria-labelledby="indicators-h"><SectionHead id="indicators" n={n('indicators')} title={O.indicators.title} intro={stage === 'active' ? O.indicators.intro : null} />
-            {r.state === 'offline' ? <p class="obs-small">{O.offline}</p> : <Indicators src={src} overview={ov} preview={preview} />}</section>
-          {sections.includes('briefing') && <section class="obs-sec" id="briefing" aria-labelledby="briefing-h"><SectionHead id="briefing" n={n('briefing')} title={O.briefing.title} /><Briefing overview={ov} /></section>}
-          <section class="obs-sec" id="method" aria-labelledby="method-h"><SectionHead id="method" n={n('method')} title={O.method.title} intro={O.method.intro} />
+            )}</section>}
+          {inTab('indicators') && <section class="obs-sec" id="indicators" aria-labelledby="indicators-h"><SectionHead id="indicators" n={n('indicators')} title={O.indicators.title} intro={stage === 'active' ? O.indicators.intro : null} />
+            {r.state === 'offline' ? <p class="obs-small">{O.offline}</p> : <Indicators src={src} overview={ov} preview={preview} />}</section>}
+          {sections.includes('briefing') && inTab('briefing') && <section class="obs-sec" id="briefing" aria-labelledby="briefing-h"><SectionHead id="briefing" n={n('briefing')} title={O.briefing.title} /><Briefing overview={ov} /></section>}
+          {inTab('method') && <section class="obs-sec" id="method" aria-labelledby="method-h"><SectionHead id="method" n={n('method')} title={O.method.title} intro={O.method.intro} />
             {method}
-            {method ? <details class="ds-alt obs-method-live"><summary>{O.strata.live}</summary><p class="obs-small">{O.strata.liveIntro}</p><Method src={src} /></details> : <Method src={src} />}</section>
-          <section class="obs-sec" id="related" aria-labelledby="related-h"><SectionHead id="related" n={n('related')} title={O.related.title} /><Related src={src} o={o} /></section>
+            {method ? <details class="ds-alt obs-method-live"><summary>{O.strata.live}</summary><p class="obs-small">{O.strata.liveIntro}</p><Method src={src} /></details> : <Method src={src} />}</section>}
+          {inTab('related') && <section class="obs-sec" id="related" aria-labelledby="related-h"><SectionHead id="related" n={n('related')} title={O.related.title} /><Related src={src} o={o} /></section>}
         </div>
       </div>
+      )}
     </div>
   );
 }

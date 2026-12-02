@@ -65,3 +65,15 @@
 
 /* a coverage note beside a chart (e.g. jurisdictions not yet read) */
 .s2-note { margin:0 0 12px; padding:8px 12px; border-left:3px solid #B47A12; background:#FBF6EC; font-size:13px; line-height:1.45; color:#3A3F4B; }
+/* Show what exists first (owner, 2 Dec 2026): summary, order control, the not-applicable key, the quiet separator */
+.s2-summary { margin:0 0 8px; font-size:14px; font-weight:600; color:#161A22; }
+.s2-matrix__bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px 18px; }
+.s2-order { display:inline-flex; align-items:center; gap:0; border:1px solid #DCD6C8; border-radius:6px; overflow:hidden; font-size:12.5px; }
+.s2-order__k { padding:0 10px; color:#4A4F5C; font-weight:600; }
+.s2-order button { border:0; border-left:1px solid #DCD6C8; background:#FDFBF7; padding:6px 10px; min-height:32px; font:inherit; font-weight:600; color:#161A22; cursor:pointer; }
+.s2-order button[aria-pressed="true"] { background:#161A22; color:#F6F3EC; }
+.s2-order button:hover:not([aria-pressed="true"]) { background:#FBF0EC; }
+.s2-na { margin:6px 0 10px; font-size:12.5px; color:#4A4F5C; }
+.s2-matrix__table tr.s2-sep th { padding:14px 0 6px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#4A4F5C; border-bottom:1px dashed #DCD6C8; background:transparent; }
+.s2-matrix__table tbody tr.s2-row--empty th { color:#4A4F5C; font-weight:500; }
+.s2-more { margin:8px 0 0; }

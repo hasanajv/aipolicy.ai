@@ -15,6 +15,10 @@ import { step2Color, inkOn } from './step2-palette.js';
 const QUIET = new Set(['not_assessed']);
 const fillStyle = (k) => (QUIET.has(k) ? 'background:transparent;color:#4A4F5C;box-shadow:inset 0 0 0 1px #8C8577' : `background:${step2Color(k)};color:${inkOn(k)}`);
 import './step2-charts.css';
+import XP from '../../content/explorer.json';
+const SF = XP.showFirst;
+const strip = (t) => String(t ?? '').replace(/^DRAFT — /, '');
+const fill = (t, o) => String(t ?? '').replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
 
 /** Is this a chart drawn here (rather than by the shared chart card)? */
 export const isStep2Chart = (c) => c.kind === 'scale' || c.kind === 'amounts' || (c.kind === 'matrix' && (Array.isArray(c.series) || c.latest === true));
@@ -31,26 +35,42 @@ function StateLegend({ series, counts }) {
 }
 
 // ------------------------------------------------------------------ the state matrix
+// Show what exists first (owner, 2 Dec 2026; docs/architecture/DECISIONS.md): by default the rows with the most decided or
+// evidenced cells come first, then by the strength of the evidence (Done > done after the date > Partly > the other
+// stated states), alphabetical within; rows whose every cell is "not yet assessed" go last, under a quiet separator,
+// folded after a few rows. "A–Z" keeps the alphabetical order. "·" (no promise under that instrument) is "not
+// applicable", said in the legend.
+const STRENGTH = { done: 0, done_after_due: 1, done_after_deadline: 1, partial: 2, partly: 2 };
+const EVIDENCED = (k) => !QUIET.has(k);
+function rowOrder(chart) {
+  const parts = (r) => chart.cells.filter((x) => x.row === r.key).flatMap((x) => x.parts ?? []);
+  const info = new Map(chart.rows.map((r) => { const ps = parts(r); const ev = ps.filter((p) => EVIDENCED(p.key));
+    return [r.key, { evidenced: ev.reduce((n, p) => n + p.n, 0), best: Math.min(9, ...ev.map((p) => STRENGTH[p.key] ?? 5)), empty: ev.length === 0 }]; }));
+  const byEvidence = [...chart.rows].sort((a, b) => { const x = info.get(a.key), y = info.get(b.key);
+    return (x.empty - y.empty) || (y.evidenced - x.evidenced) || (x.best - y.best) || String(a.label).localeCompare(String(b.label)); });
+  return { byEvidence, info };
+}
+const FOLD = 3;
 function StatusMatrix({ chart, table }) {
   const [tip, setTip] = useState(null);
+  const [order, setOrder] = useState('evidence');
+  const [all, setAll] = useState(false);
   const label = (k) => chart.series.find((s) => s.key === k)?.label ?? k;
   const cell = (r, c) => chart.cells.find((x) => x.row === r.key && x.column === c.key);
   const counts = {};
   for (const x of chart.cells) for (const p of x.parts ?? []) counts[p.key] = (counts[p.key] ?? 0) + p.n;
+  const { byEvidence, info } = rowOrder(chart);
+  const rows = order === 'evidence' ? byEvidence : [...chart.rows].sort((a, b) => String(a.label).localeCompare(String(b.label)));
+  const full = rows.filter((r) => !info.get(r.key).empty), empty = rows.filter((r) => info.get(r.key).empty);
+  // What exists first in the summary too: the evidenced states, then the gap ("5 done · 33 not yet assessed").
+  const summary = [...chart.series].sort((a, b) => QUIET.has(a.key) - QUIET.has(b.key)).filter((x) => counts[x.key]).map((x) => `${num(counts[x.key])} ${String(x.label).toLowerCase()}`).join(' · ');
   if (table) return (
     <div class="obs-table-wrap"><table class="obs-table obs-table--compact"><caption class="visually-hidden">{chart.label}</caption>
       <thead><tr><th scope="col">Row</th>{chart.columns.map((c) => <th scope="col">{c.label}</th>)}</tr></thead>
-      <tbody>{chart.rows.map((r) => <tr><th scope="row">{r.label}</th>{chart.columns.map((c) => { const x = cell(r, c); return <td>{x ? (x.parts ?? []).map((p) => `${label(p.key)}${p.n > 1 ? ` (${p.n})` : ''}`).join('; ') : '—'}</td>; })}</tr>)}</tbody>
-    </table></div>);
-  return (
-    <div class="s2-matrix" data-no-justify onMouseLeave={() => setTip(null)}>
-      <StateLegend series={chart.series} counts={counts} />
-      <div class="s2-matrix__wrap">
-        <table class="s2-matrix__table">
-          <caption class="visually-hidden">{chart.label}</caption>
-          <thead><tr><th scope="col"><span class="visually-hidden">Row</span></th>{chart.columns.map((c) => <th scope="col" title={c.definition ?? c.label}>{short(c.label)}</th>)}</tr></thead>
-          <tbody>{chart.rows.map((r) => (
-            <tr>
+      <tbody>{byEvidence.map((r) => <tr><th scope="row">{r.label}</th>{chart.columns.map((c) => { const x = cell(r, c); return <td>{x ? (x.parts ?? []).map((p) => `${label(p.key)}${p.n > 1 ? ` (${p.n})` : ''}`).join('; ') : SF.notApplicable}</td>; })}</tr>)}</tbody>
+    </table><p class="obs-small">{strip(SF.noPromise)}</p></div>);
+  const line = (r) => (
+            <tr class={info.get(r.key).empty ? 's2-row--empty' : ''}>
               <th scope="row" title={r.label}>{r.label}</th>
               {chart.columns.map((c) => {
                 const x = cell(r, c);
@@ -65,9 +85,33 @@ function StatusMatrix({ chart, table }) {
                 );
               })}
             </tr>
-          ))}</tbody>
+  );
+  const sorted = order === 'evidence';
+  const shownEmpty = sorted && !all ? empty.slice(0, FOLD) : empty;
+  return (
+    <div class="s2-matrix" data-no-justify onMouseLeave={() => setTip(null)}>
+      {summary && <p class="s2-summary">{summary}</p>}
+      <div class="s2-matrix__bar">
+        <StateLegend series={[...chart.series].sort((a, b) => QUIET.has(a.key) - QUIET.has(b.key))} counts={counts} />
+        <div class="s2-order" role="group" aria-label={SF.sortLabel}>
+          <span class="s2-order__k" aria-hidden="true">{SF.sortLabel}</span>
+          <button type="button" aria-pressed={sorted ? 'true' : 'false'} onClick={() => setOrder('evidence')}>{SF.evidenceFirst}</button>
+          <button type="button" aria-pressed={sorted ? 'false' : 'true'} onClick={() => setOrder('az')}>{SF.alphabetical}</button>
+        </div>
+      </div>
+      <p class="s2-na">{strip(SF.noPromise)}</p>
+      <div class="s2-matrix__wrap">
+        <table class="s2-matrix__table">
+          <caption class="visually-hidden">{chart.label}</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">Row</span></th>{chart.columns.map((c) => <th scope="col" title={c.definition ?? c.label}>{short(c.label)}</th>)}</tr></thead>
+          <tbody>
+            {(sorted ? full : rows).map(line)}
+            {sorted && empty.length > 0 && <tr class="s2-sep"><th scope="rowgroup" colSpan={chart.columns.length + 1}>{fill(SF.notYet, { n: num(empty.length) })}</th></tr>}
+            {sorted && shownEmpty.map(line)}
+          </tbody>
         </table>
       </div>
+      {sorted && empty.length > FOLD && <p class="s2-more"><button type="button" class="obs-linkbtn" aria-expanded={all ? 'true' : 'false'} onClick={() => setAll(!all)}>{all ? SF.showFewer : fill(SF.showAll, { n: num(empty.length) })}</button></p>}
       <p class="s2-tip" role="status">{tip ?? ' '}</p>
     </div>
   );

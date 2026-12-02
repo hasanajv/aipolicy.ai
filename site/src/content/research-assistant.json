@@ -1,4 +1,5 @@
 {
+  "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): notice changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
   "_draft_phase5": "DRAFT, not approved (Phase 5, 30 Nov 2026; docs/WORDING-PACK-ASK.md): `notice` changed (it said the assistant is not part of any subscription, which contradicts the owner's decision that the Ask aipolicy chat is for paying subscribers only) and `limits.no_match` added. `step2.themes.procurement` is no longer used by any rule (the Procurement database was removed); its removal from this file awaits the owner.",
   "_status": "New wording of 24 November 2026 (finishing package item 9). All of the research assistant's own words are in this file. The method notes shown with the results come from the API (approved intelligence-layer notes); database names, coverage, limitations, licences and field definitions come from the datasets registry and the data dictionaries.",
   "pageTitle": "Ask aipolicy: research assistant — aipolicy",
@@ -6,7 +7,7 @@
   "title": "Research assistant",
   "badge": "",
   "lede": "A guided way to study the published records of the aipolicy databases. Describe what you want to study: the assistant shows which databases and fields can answer it, what they cannot answer, and the matching published records with their sources.",
-  "notice": "This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat is available only to paying subscribers.",
+  "notice": "This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat answers one free question with a free account; after that, it is for paying subscribers.",
   "description": "Ask aipolicy: find, compare and cite published records across the aipolicy databases.",
   "step1": {
     "title": "1. What do you want to study?",

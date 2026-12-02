@@ -1,5 +1,6 @@
 ---
 // AI Enforcement & Litigation Tracker — explorer. Listed (owner, 18 Nov 2026, evening).
+import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import Shell from '../../components/observatory/EnforcementShell.astro';
 import Explorer from '../../components/observatory/EnforcementExplorer.jsx';
 import T from '../../content/enforcement.json';
@@ -13,5 +14,6 @@ import '../../styles/ds-method.css';
 <Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description} jsonLd={[datasetLd]}>
   <div class="ds-plain-slot"><PlainWords page="enforcement" /></div>
   <DsRuntime />
+  <ExploreEntry client:load dataset="enforcement" />
   <Explorer client:load />
 </Shell>

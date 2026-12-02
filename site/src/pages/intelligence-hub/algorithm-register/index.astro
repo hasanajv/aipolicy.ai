@@ -1,5 +1,6 @@
 ---
 // Global Algorithm Register — the dashboard, read live from /v1/algorithms/dashboard.
+import ExploreEntry from '../../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import HubShell from '../../../components/hub/HubShell.astro';
 import RegisterDashboard from '../../../components/hub/register/RegisterDashboard.jsx';
 import U from '../../../content/hub/ui-register.json';
@@ -13,5 +14,6 @@ import '../../../styles/ds-method.css';
 <HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description} jsonLd={[datasetLd]}>
   <div class="ds-plain-slot"><PlainWords page="algorithm-register" /></div>
   <DsRuntime />
+  <ExploreEntry client:load dataset="algorithm-register" />
   <RegisterDashboard client:load />
 </HubShell>

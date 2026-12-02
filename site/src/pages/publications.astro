@@ -58,7 +58,7 @@ const whatChanged = Object.keys(pages).length + Object.keys(pagesDir).length > 0
 
       <section class="pc-reports" aria-labelledby="pc-reports-h" data-section="reports">
         <h2 class="pc-h2" id="pc-reports-h">{P.reports.title}</h2>
-        <ul class="arm-cards">
+        <ul class="arm-cards" data-no-justify>
           {reports.map((r) => (
             <li class="arm-card" style="--c:#B23B2E">
               <p class="pc-ds-st"><StatusChip /></p>

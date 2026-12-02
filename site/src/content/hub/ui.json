@@ -1,4 +1,5 @@
 {
+  "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): ask.notice and landing.inBuild changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
   "_draft_phase5": "DRAFT, not approved (Phase 5, 30 Nov 2026; docs/WORDING-PACK-ASK.md): ask.notice and landing.inBuild changed; both said Ask aipolicy is not part of any subscription, which contradicts the owner's decision that it is for paying subscribers only.",
   "common": {
     "eyebrow": "Intelligence Hub",
@@ -767,7 +768,7 @@
     "pageTitle": "Ask aipolicy: research assistant — aipolicy Intelligence Hub",
     "badge": "",
     "lede": "A research assistant that answers questions from the published records and the official documents behind them, with a citation for every factual statement.",
-    "notice": "Ask aipolicy is available only to paying subscribers. Check every answer against the sources it cites.",
+    "notice": "Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers. Check every answer against the sources it cites.",
     "label": "Your question",
     "placeholder": "For example: Which countries in the Western Balkans have a national AI strategy?",
     "ask": "Ask",
@@ -989,7 +990,7 @@
     "emptyTitle": "No verified records yet.",
     "emptyText": "The database holds no published records at the moment: records are still being checked against their primary sources. The figures below are therefore zero, not estimates.",
     "inBuildTitle": "",
-    "inBuild": "E-mail alerts (daily or weekly) and Ask aipolicy: research assistant are available. Ask aipolicy is for paying subscribers only."
+    "inBuild": "E-mail alerts (daily or weekly) and Ask aipolicy: research assistant are available. Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers."
   },
   "explorer": {
     "tabsLabel": "Record kinds",

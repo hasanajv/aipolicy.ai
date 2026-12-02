@@ -10,26 +10,21 @@
 //                                day is approved
 //   - From the Provision Matrix  one provision across every coded law, with one exact quotation from the API
 //                                (GET /v1/law-provisions/provisions/{key})
-//   - One key question per observatory   for each observatory that has published items: its first key question that
-//                                has a figure, with the figure and, where the API returns one, its bar chart
-//                                (GET /v1/observatories, then /{key}, /{key}/summary and /{key}/indicators)
+//   ("One key question per observatory" moved to the Observatories page on 2 Dec 2026, owner's home restructure:
+//    components/arms/ObsKeyQuestions.jsx; its wording stays in content/home-design.json live.multiples.)
 // A panel without data is left out; when nothing at all can be shown (no API, or nothing published) the whole section
 // is left out. Wording: content/home-design.json `live` (DRAFT). "DRAFT — " prefixes of API wording are removed.
 import { useEffect, useState } from 'preact/hooks';
 import H from '../../content/home-design.json';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
-import { hiddenHref } from '../../lib/features.js';
-import { Figure, Chart } from '../ds/Figure.jsx';
 import { Quote } from '../ds/Sheet.jsx';
 import { StatusChip } from '../ds/StatusChip.jsx';
-import { hbars, C } from '../ds/charts.js';
 import '../../styles/ds.css';
 import '../../styles/home-ds.css';
 
 const L = H.live;
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
 const strip = (t) => String(t ?? '').replace(/^DRAFT\s*[—–-]\s*/, '');
-const nf = new Intl.NumberFormat('en-GB');
 const getJson = (path) => fetch(`${API_BASE}${path}`, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.toString() : null; } catch { return null; } };
 const utcTime = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : `${d.toISOString().slice(11, 16)} UTC`; };
@@ -63,38 +58,6 @@ async function loadMatrix() {
   const quoted = rows.find((x) => x.law.id === L.matrix.quoteLaw && x.cell.quote) ?? rows.find((x) => x.cell.value === 'present' && x.cell.quote && x.cell.quote_language === 'en');
   return { question: d.provision.question, rows, quoted, present: rows.filter((x) => x.cell.value === 'present').length, partial: rows.filter((x) => x.cell.value === 'partial').length };
 }
-// The figure that answers a key question, as { value, text } for a headline.
-function figure(h) {
-  if (!h || (!h.value && !h.text)) return null;
-  if (h.kind === 'share' || (h.kind === 'distinct' && h.of_distinct)) return h.of > 0 ? { value: fill(L.multiples.of, { value: nf.format(h.value), of: nf.format(h.of) }), text: strip(h.label) } : null;
-  if (h.kind === 'top' || h.kind === 'next') return h.text ? { value: nf.format(h.value || 0), text: `${strip(h.label)}: ${String(h.text).split(' — ')[0]}` } : null;
-  if (h.kind === 'rising') return h.insufficient || h.value == null ? null : { value: nf.format(h.value), text: strip(h.label) };
-  return h.value ? { value: nf.format(h.value), text: strip(h.label) } : null;
-}
-async function loadMultiples() {
-  const idx = await getJson('/v1/observatories');
-  const withData = (idx?.items ?? []).filter((o) => o.published_items > 0 && !hiddenHref(`/observatories/${o.key}/`));
-  const out = await Promise.all(withData.map(async (o) => {
-    const [ov, sum, ind] = await Promise.all([getJson(`/v1/observatories/${o.key}`), getJson(`/v1/observatories/${o.key}/summary`), getJson(`/v1/observatories/${o.key}/indicators`)]);
-    const heads = Object.fromEntries((sum?.headlines ?? []).map((h) => [h.id, h])), charts = Object.fromEntries((ind?.charts ?? []).map((c) => [c.id, c]));
-    for (const q of ov?.questions ?? []) {
-      const fig = (q.headlines ?? []).map((id) => figure(heads[id])).find(Boolean);
-      if (!fig) continue;
-      const chart = (q.charts ?? []).map((id) => charts[id]).find((c) => c && Array.isArray(c.bars) && c.bars.some((b) => b.total > 0));
-      return { key: o.key, name: o.short_name ?? o.name, position: o.position, question: strip(q.question), fig, chart };
-    }
-    return null;
-  }));
-  return out.filter(Boolean).sort((a, b) => a.position - b.position);
-}
-
-const PALETTE = [C.c1, C.other, C.c3, C.c4];
-function barsOf(chart) {
-  const bars = chart.bars.filter((b) => b.total > 0).slice(0, 5), series = (chart.series ?? []).slice(0, 4).map((s, i) => ({ name: s.label, color: s.key === 'not_stated' ? C.other : PALETTE[i === 1 && s.key !== 'not_stated' ? 2 : i] ?? C.c1, key: s.key }));
-  const rows = bars.map((b) => ({ label: b.label, vals: series.map((s) => b.parts?.find((p) => p.key === s.key)?.n ?? 0) }));
-  return { svg: hbars(rows, series, { W: 320, labelW: 168, bh: 12, gap: 10, axis: false, fs: 13.5, right: 30, label: strip(chart.label) }), shown: bars.length, total: chart.bars.filter((b) => b.total > 0).length + (chart.other?.values ?? 0), legend: series.length > 1 ? series.map((s) => ({ label: s.name, color: s.color })) : null };
-}
-
 const lawTag = (law) => { const p = String(law.id).split('-'); return p[0] === 'us' && p[1]?.length === 2 ? `US-${p[1].toUpperCase()}` : law.country; };
 
 export default function HomeLive() {
@@ -102,12 +65,12 @@ export default function HomeLive() {
   useEffect(() => {
     if (!apiEnabled) return undefined;
     let on = true;
-    Promise.all([loadRecords(), loadDigest(), loadMatrix(), loadMultiples()].map((p) => p.catch(() => null))).then(([records, digest, matrix, multiples]) => { if (on) set({ records: records ?? [], digest, matrix, multiples: multiples ?? [] }); });
+    Promise.all([loadRecords(), loadDigest(), loadMatrix()].map((p) => p.catch(() => null))).then(([records, digest, matrix]) => { if (on) set({ records: records ?? [], digest, matrix }); });
     return () => { on = false; };
   }, []);
   // Without the API there is nothing to show: no section. While the answer is on its way the section holds its place.
   if (!apiEnabled) return null;
-  if (d && !d.records.length && !d.digest && !d.matrix && !d.multiples.length) return null;
+  if (d && !d.records.length && !d.digest && !d.matrix) return null;
   const M = L.matrix;
   return (
     <section class="ds-band ds-band--tint hm" id="live" aria-labelledby="live-h" aria-busy={d ? 'false' : 'true'} data-no-justify>
@@ -152,21 +115,6 @@ export default function HomeLive() {
                 </article>
               )}
             </div>
-            {d.multiples.length > 0 && (
-              <>
-                <div class="hm-sm-head"><h3>{L.multiples.title}</h3><p>{L.multiples.intro}</p></div>
-                <div class="hm-sm">
-                  {d.multiples.map((s) => {
-                    const b = s.chart ? barsOf(s.chart) : null;
-                    return (
-                      <Figure as="h4" no={String(s.position).padStart(2, '0')} kicker={s.name} title={s.question} headline={s.fig} legend={b?.legend}
-                        chart={b && <Chart svg={b.svg} />} foot={b && b.total > b.shown ? fill(L.multiples.shown, { n: b.shown, total: b.total }) : undefined}
-                        more={{ href: `/observatories/${s.key}/`, label: L.multiples.open }} />
-                    );
-                  })}
-                </div>
-              </>
-            )}
           </>
         )}
       </div>

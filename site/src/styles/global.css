@@ -13,6 +13,13 @@
   --teal: #2F5D62;
   --brown: #7A5C3E;
   --mono: 'SF Mono', 'Roboto Mono', monospace;
+  /* index cards that open a page (owner, 2 Dec 2026): the hover / keyboard-focus state, in the brand red family.
+     Used by the database cards (databases.css .dbc), the observatory cards (observatories.css .obs-product) and the
+     arm index cards (arms.css .arm-card). Contrast: ink and body text on the tint and the red title stay above 4.5:1. */
+  --card-hover-bg: #FBF0EC;
+  --card-hover-rule: #B23B2E;
+  --card-hover-shadow: 0 14px 28px -16px rgba(142,46,36,.45);
+  --card-hover-lift: translateY(-2px);
 }
 
 body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }

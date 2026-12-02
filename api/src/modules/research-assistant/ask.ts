@@ -13,7 +13,9 @@ export const ASK_LIMITS = { questionMaxChars: 500, questionMinChars: 8, maxTurns
 export type Channel = 'research' | 'hub';
 export const REFUSALS = ['signed_out', 'not_entitled', 'invalid', 'question_too_long', 'conversation_too_long', 'instruction_like', 'rate_limited_minute', 'rate_limited_hour',
   'rate_limited_day', 'rate_limited_address', 'daily_ceiling', 'allowance_exhausted', 'revenue_allocation', 'switched_off', 'model_price_unconfirmed', 'ai_unavailable',
-  'duplicate_request', 'concurrency'] as const;
+  'duplicate_request', 'concurrency',
+  // The one free question of a free account (owner, 2 Dec 2026; free.ts): already used, the daily overall cap, AI off.
+  'free_question_used', 'free_daily_cap', 'free_ai_off'] as const;
 export type Refusal = (typeof REFUSALS)[number];
 
 const uuid = (s: string | null | undefined) => (s && /^[0-9a-f-]{36}$/i.test(s) ? s : null);
@@ -21,9 +23,9 @@ const uuid = (s: string | null | undefined) => (s && /^[0-9a-f-]{36}$/i.test(s) 
 export async function logRefusal(db: Db, account: string | null | undefined, channel: Channel, reason: Refusal) {
   await db.query(`INSERT INTO ask_refusals (period, account_id, channel, reason) VALUES ($1, $2, $3, $4)`, [periodOf(), uuid(account), channel, reason]).catch(() => {});
 }
-export async function logRequest(db: Db, account: string, channel: Channel, mode: 'evidence_only' | 'ai', records: number, costUsd = 0) {
-  await db.query(`INSERT INTO ask_requests (period, account_id, channel, mode, records, cost_usd) VALUES ($1, $2, $3, $4, $5, $6::numeric)`,
-    [periodOf(), account, channel, mode, records, Math.max(0, costUsd)]).catch(() => {});
+export async function logRequest(db: Db, account: string, channel: Channel, mode: 'evidence_only' | 'ai', records: number, costUsd = 0, free = false) {
+  await db.query(`INSERT INTO ask_requests (period, account_id, channel, mode, records, cost_usd, free) VALUES ($1, $2, $3, $4, $5, $6::numeric, $7)`,
+    [periodOf(), account, channel, mode, records, Math.max(0, costUsd), free]).catch(() => {});
 }
 
 /** Requests of all accounts today (UTC), for the admin's "Ask questions per day" ceiling: answered requests plus AI runs

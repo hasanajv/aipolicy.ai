@@ -13,6 +13,8 @@
 //   operational  cap = the master control's monthly ceiling (ai.control.monthlyUsd; owner: US$40), minus the safety
 //                margin. Thresholds of the nominal cap: 50 % inform, 70 % warn and review, 85 % stop nonessential,
 //                95 % only essential tasks explicitly authorised, 100 % hard stop. An alert at each (sys_alerts).
+//                A free Ask question (owner, 2 Dec 2026; workflow 'ask_free') is charged HERE, share "manual", not to
+//                the Ask ledger (modules/research-assistant/free.ts: one per free account, a daily overall cap).
 //   ask          per account US$3 a calendar month (no rollover, no transfer, no negative balance; the counter belongs to
 //                the account and the month, not to a plan, so changing plans resets nothing), AND a global allocation
 //                funded by collected revenue: paid, not refunded payments of the month × (1 − reserve %) × AI share %.
@@ -159,8 +161,9 @@ export async function reserve(db: Db, i: ReserveInput): Promise<Reservation> {
   if (route.workflow === 'daily_news' && ctl.dailyNewsOff) throw new BudgetRefused('switched_off', 'Daily news generation is switched off in the Cost Control Centre; no AI call was made');
   if ((route.workflow === 'monthly_update' || route.workflow === 'newsletter') && ctl.monthlyUpdatePostponedUntil && ctl.monthlyUpdatePostponedUntil > new Date().toISOString().slice(0, 10))
     throw new BudgetRefused('switched_off', `The monthly update is postponed until ${ctl.monthlyUpdatePostponedUntil} (Cost Control Centre); no AI call was made`);
-  if (route.ledger === 'ask' && ctl.askOff) throw new BudgetRefused('switched_off', 'Ask aipolicy is switched off in the Cost Control Centre; no AI call was made');
-  if (route.ledger === 'operational' && ctl.requireManualApproval && !(route.approvedUntil && new Date(route.approvedUntil).getTime() > Date.now()))
+  if ((route.ledger === 'ask' || route.workflow === 'ask_free') && ctl.askOff) throw new BudgetRefused('switched_off', 'Ask aipolicy is switched off in the Cost Control Centre; no AI call was made');
+  // A free Ask question (workflow 'ask_free') is reader-triggered, not an operational task a person approves in advance.
+  if (route.ledger === 'operational' && route.workflow !== 'ask_free' && ctl.requireManualApproval && !(route.approvedUntil && new Date(route.approvedUntil).getTime() > Date.now()))
     throw new BudgetRefused('manual_approval', `Manual approval is required for operational AI and the task ${route.task} has no current approval (Cost Control Centre); no AI call was made`);
   let account: string | null = null;
   let allocationUsd = 0;
@@ -171,6 +174,8 @@ export async function reserve(db: Db, i: ReserveInput): Promise<Reservation> {
     if (!(await hasEntitlement(db, account, 'ask_aipolicy'))) throw new BudgetRefused('ask_not_entitled', 'Ask aipolicy is available only to paying subscribers; no AI call was made');
     allocationUsd = (await askAllocation(db, period, b)).allocationUsd;
   }
+  // A free question keeps its account on the entry (attribution only; it reserves on the operational counters).
+  if (route.workflow === 'ask_free') account = i.account ?? null;
   const cap = route.ledger === 'operational' ? await operationalCap(db, i.startPaused ?? true) : 0;
   const est = Math.max(0.000001, usd(i.estimateUsd));
 

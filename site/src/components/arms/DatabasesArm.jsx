@@ -20,6 +20,10 @@ import DB from '../../content/arms/databases.json';
 import { Status, databaseStatus } from '../home/Status.jsx';   // one status scale: Live only (owner, 1 Dec 2026)
 import { on, shown } from '../../lib/features.js';
 import '../../styles/databases.css';
+import XT from '../../content/explorer.json';
+import { EXPLORABLE } from '../explorer/ids.js';
+/** Databases with a full explorer (components/explorer/). */
+const EXPLORE = new Set(EXPLORABLE);
 
 const C = DB.cards, L = C.labels, O = C.overview;
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
@@ -118,7 +122,7 @@ function Card({ ds, color, series, juris }) {
         <span>{fill(L.kicker, { n: ds.number ?? '' })}</span>
         <Status s={databaseStatus(ds.id)} />
       </p>
-      <h3 class="dbc__name">{brandify(ds.name)}</h3>
+      <h3 class="dbc__name">{ds.page_url ? <a class="dbc__go" href={ds.page_url}>{brandify(ds.name)}</a> : brandify(ds.name)}</h3>
       <p class="dbc__what">{brandify(w.oneLine)}</p>
       <p class="dbc__big">
         {count != null ? <><b>{nf.format(count)}</b> <span>{w.count?.label ?? ds.record_unit}</span></>
@@ -139,7 +143,9 @@ function Card({ ds, color, series, juris }) {
         </Fact>
       </dl>
       <p class="dbc__actions">
-        {ds.page_url && <a class="dbc__btn" href={ds.page_url}>{aggregate ? L.viewStats : L.browse} <span aria-hidden="true">→</span></a>}
+        {/* "Explore all records →" opens the database's full explorer (owner, 2 Dec 2026); the page stays one click away. */}
+        {ds.page_url && !aggregate && EXPLORE.has(ds.id) && <a class="dbc__btn" href={`${ds.page_url}?fx=1`}>{XT.ui.open} <span aria-hidden="true">→</span></a>}
+        {ds.page_url && <a class={`dbc__btn${!aggregate && EXPLORE.has(ds.id) ? ' dbc__btn--ghost' : ''}`} href={ds.page_url}>{aggregate ? L.viewStats : L.browse} <span aria-hidden="true">→</span></a>}
         {ds.methodology_url && <a class="dbc__btn dbc__btn--ghost" href={ds.methodology_url}>{L.method}</a>}
         {(w.parts ?? []).filter(shown).map((p) => <a class="dbc__btn dbc__btn--ghost" href={p.href}>{p.label} <span aria-hidden="true">→</span></a>)}
       </p>
@@ -317,7 +323,7 @@ export default function DatabasesArm({ app = false }) {
             {g.href && <a class="arm-more" href={g.href}>{g.open} <span aria-hidden="true">→</span></a>}
           </div>
           {g.note && <p class="arm-note">{g.note}</p>}
-          <ul class="dbc-list" aria-busy={state === 'loading' ? 'true' : undefined}>
+          <ul class="dbc-list" data-no-justify aria-busy={state === 'loading' ? 'true' : undefined}>
             {g.list.map((ds) => <Card key={ds.id} ds={ds} color={g.color} series={series[ds.id]} juris={juris} />)}
           </ul>
         </section>

@@ -187,7 +187,45 @@ cost vs revenue (contribution after Ask AI cost, cost per paying account, unused
 pseudonym (keyed hash; never e-mail or id), accounts at their limit, requests by mode, refusals by reason. No question
 text exists to show (`ask_requests` stores counts only), so staff never read anyone's questions.
 
-**Site placement** (wording DRAFT: docs/WORDING-PACK-ASK.md). `AskBox.jsx` with `arm="research"` on `/research/` is the
+### 8a. One free question per free account, and the chat layout (owner decision of 2 Dec 2026)
+
+Amends the 30 Nov decision (paying subscribers only); docs/architecture/DECISIONS.md, last entry. CLAUDE.md rule 4 still
+says "paying subscribers only": the owner approves its new wording.
+
+**Access.** Signed out → 401 `unauthorized` with `free_question: "sign_in"`. A signed-in account without the paid
+entitlement has ONE free question (`modules/research-assistant/free.ts`, migration 374 `ask_free_questions`, one row per
+account, primary key = the account):
+1. already used → 403 `subscription_required`, `free_question: "used"` (the paywall; logged `free_question_used`);
+2. the same length, conversation, instruction and rate-limit checks as for subscribers;
+3. AI cannot answer (switched off, paused, task off, limit) → 503 `answers_not_started` with `ai_state`; the free
+   question is **not** used (logged `free_ai_off`). No evidence-only list is passed off as the free answer;
+4. the daily overall cap (settings `ask.free_questions.dailyCap`, default 13) reached → 429 `free_daily_cap` with the
+   message "Free questions are used up for today — try again tomorrow, or subscribe." (logged `free_daily_cap`);
+5. the claim (one `INSERT … WHERE today's count < cap ON CONFLICT DO NOTHING`), then the AI answer through the gateway
+   charged to the **operational** ledger, share "manual" (workflow `ask_free`; `forFreeQuestion` in ai/llm.ts), never to
+   the revenue-backed Ask ledger. Answer delivered → the row becomes `answered` with its cost and `ask_requests.free`
+   is set; the provider failed or the budget refused → the claim is withdrawn (503 `unavailable`), the reader keeps it.
+Paying subscribers are not affected (no cap, no free row; evidence-only answers while AI is off, as before).
+`GET /access` adds `free: { per_account, used, cap_reached, available }` and `history_key` (a pseudonym of the account).
+
+**The cap arithmetic** is in docs/COST-CONTROLS.md §3a (13 a day from half of the US$3 "manual" share at the Haiku list
+price). Admin: Cost Control Centre → Ask aipolicy usage shows free questions today against the cap, this month, by day,
+cost, refusals, and the derived figure from the current catalogue; only a Super Administrator changes the cap
+(`PUT /admin/api/cost-control/ask-usage/free {dailyCap, reason}`, written to the activity log).
+
+**The chat** (`site/src/components/ask/AskChat.jsx`, `site/src/styles/ask-chat.css`, page `/ask/`): conversations on
+the left (a drawer below 860 px), the chat in the middle (the reader's questions on the right, answers on the left with
+the aipolicy avatar, statements with numbered source chips linking to the records, Copy and Sources actions), the
+composer pinned at the bottom (auto-growing, Enter sends, Shift+Enter a new line), "Try asking" starter cards on an empty
+chat, a typing indicator while the API answers (the API does not stream). Cards stand in for an answer: "Sign in to ask
+your free question" (e-mail link back to `/ask/?ask=<question>`), the paywall (plan and price from
+`GET /v1/commerce/products`, Subscribe → `/pricing/`, the guided research page), the daily cap, and "Answers start when
+the service opens" (only while AI is off). **History is not stored on the server** (no question text is stored anywhere):
+conversations are kept in the browser's localStorage under `aipolicy_ask_chats:<history_key>` (at most 25), so another
+account on the same browser does not see them; signed out, nothing is kept. Wording DRAFT: `content/ask-chat.json`.
+The former `AskBox.jsx` is removed.
+
+**Site placement** (wording DRAFT: docs/WORDING-PACK-ASK.md; superseded for the chat by §8a). `AskBox.jsx` with `arm="research"` on `/research/` is the
 chat; on `/databases/`, `/observatories/`, `/analysis/` and the Hub's Ask page the same box sends the question to
 `/research/?ask=…#ask`. Non-subscribers see the box, examples, "Subscribe to ask" (→ `/pricing/`, built in Phase 6
 and reachable; it lists only published plans — "Subscriptions are not open yet" until the owner publishes one — and

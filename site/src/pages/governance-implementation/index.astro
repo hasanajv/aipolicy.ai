@@ -1,5 +1,6 @@
 ---
 // AI Governance Implementation Observatory — Home. Listed (migration 146): indexed, in the sitemap.
+import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import Shell from '../../components/observatory/GovernanceShell.astro';
 import Page from '../../components/observatory/GovernanceHome.jsx';
 import T from '../../content/governance-implementation.json';
@@ -13,5 +14,6 @@ import '../../styles/ds-method.css';
 <Shell title={T.home.title} lede={T.home.lede} pageTitle={T.home.pageTitle} description={T.home.description} jsonLd={[datasetLd]}>
   <div class="ds-plain-slot"><PlainWords page="governance-implementation" /></div>
   <DsRuntime />
+  <ExploreEntry client:load dataset="governance-implementation" />
   <Page client:load />
 </Shell>

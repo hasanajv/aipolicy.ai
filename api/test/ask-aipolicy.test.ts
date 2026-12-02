@@ -55,7 +55,7 @@ const ask = (ctx: Ctx, path: string, body: unknown, auth: Record<string, string>
 const ROUTES = ['/v1/research-assistant/answer', '/v1/intel/ask'];
 
 describe('Ask aipolicy: access (paying subscribers only, checked on the server)', () => {
-  it('401 signed out and 403 subscription_required without entitlement, on the chat and on the Hub alias; refusals logged without the question', async () => {
+  it('401 signed out; without entitlement the one free question, refused honestly while AI is off, on the chat and on the Hub alias; refusals logged without the question', async () => {
     const ctx = await setup();
     await seed(ctx.db);
     const free = await reader(ctx, undefined, false);
@@ -65,14 +65,17 @@ describe('Ask aipolicy: access (paying subscribers only, checked on the server)'
     const q = { question: 'Which AI laws exist in Germany?' };
     for (const p of ROUTES) {
       expect((await ask(ctx, p, q)).status, p).toBe(401);
+      // Owner, 2 Dec 2026: an account without a paid subscription has ONE free question. AI is off here, so the question
+      // is refused with the honest state (503 answers_not_started) and the free question is NOT used up.
       for (const r of [free, expired, unpaid, refunded]) {
         const res = await ask(ctx, p, q, r.auth);
-        expect(res.status, p).toBe(403);
-        expect((await res.json() as any).error).toBe('subscription_required');
+        expect(res.status, p).toBe(503);
+        expect(await res.json()).toMatchObject({ error: 'answers_not_started', free_question: 'available' });
       }
     }
+    expect((await ctx.db.query<any>(`SELECT count(*)::int AS n FROM ask_free_questions`)).rows[0].n).toBe(0);
     const log = (await ctx.db.query<any>(`SELECT * FROM ask_refusals ORDER BY id`)).rows;
-    expect(log.map((r) => r.reason)).toEqual(['signed_out', 'not_entitled', 'not_entitled', 'not_entitled', 'not_entitled', 'signed_out', 'not_entitled', 'not_entitled', 'not_entitled', 'not_entitled']);
+    expect(log.map((r) => r.reason)).toEqual(['signed_out', 'free_ai_off', 'free_ai_off', 'free_ai_off', 'free_ai_off', 'signed_out', 'free_ai_off', 'free_ai_off', 'free_ai_off', 'free_ai_off']);
     expect(new Set(log.map((r) => r.channel))).toEqual(new Set(['research', 'hub']));
     expect(JSON.stringify(log)).not.toContain('Germany');
     // /access is cosmetic and never refuses
@@ -354,7 +357,7 @@ describe('Ask aipolicy: no provider outside the gateway', () => {
     const importers = walk(path.join(root, 'src')).filter((f) => /\.ts$/.test(f) && /from ['"](@anthropic-ai\/sdk|openai)['"]/.test(fs.readFileSync(f, 'utf8')));
     expect(importers.map((f) => path.relative(root, f))).toEqual([path.join('src', 'ai', 'llm.ts')]);
     const site = path.resolve(root, '../site/src/components');
-    for (const f of [path.join(site, 'arms', 'AskBox.jsx'), ...walk(path.join(site, 'research-assistant'))]) {
+    for (const f of [path.join(site, 'ask', 'AskChat.jsx'), ...walk(path.join(site, 'research-assistant'))]) {
       const t = fs.readFileSync(f, 'utf8');
       expect(t, f).not.toMatch(/api\.anthropic\.com|api\.openai\.com|@anthropic-ai|from ['"]openai['"]/);
     }

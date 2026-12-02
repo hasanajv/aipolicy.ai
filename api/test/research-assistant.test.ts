@@ -98,7 +98,7 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     expect(CONTENT.badge).toBe('');
     expect(JSON.stringify(CONTENT)).not.toMatch(/\bin build\b/i);
     expect(CONTENT.notice).toMatch(/^This guided research page is free to use\./);
-    expect(CONTENT.notice).toMatch(/only to paying subscribers/);
+    expect(CONTENT.notice).toMatch(/one free question with a free account; after that, it is for paying subscribers/);   // owner, 2 Dec 2026
     expect(CONTENT.notice).not.toMatch(/not part of any subscription/i);
     expect(JSON.stringify(CONTENT)).not.toMatch(/countries tracked|peer-reviewed|ranking of|best|worst|score/i);
     for (const r of SECTOR_RULES) expect(SECTORS.some((s) => s.code === r.sector), r.sector).toBe(true);
@@ -289,7 +289,8 @@ describe('Ask aipolicy: AI answering mode (built, off)', () => {
       expect((await app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai' }, body: q })).status).toBe(401);
       const free = await newReader(ctx, undefined, false);
       const r0 = await app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...free.auth }, body: q });
-      expect([r0.status, await r0.json()]).toEqual([403, { error: 'subscription_required' }]);
+      // Owner, 2 Dec 2026: a free account has ONE free question; while AI is paused it is refused honestly and not used up.
+      expect([r0.status, await r0.json()]).toEqual([503, { error: 'answers_not_started', ai_state: 'paused', free_question: 'available' }]);
       const sub = await newReader(ctx);
       const ask = () => app.request('/v1/research-assistant/answer', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://aipolicy.ai', ...sub.auth }, body: q });
       const meta = async () => (await (await app.request('/v1/research-assistant/meta')).json() as any).ai_mode;

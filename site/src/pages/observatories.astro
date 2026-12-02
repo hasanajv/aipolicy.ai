@@ -2,11 +2,13 @@
 // Arm 2: Observatories (owner decision of 1 Dec 2026: observatories are monitoring products, not views of the databases;
 // docs/OBSERVATORIES.md §0). The six as distinct products — what each tracks and its latest activity — and one line on how
 // they differ from the databases. Below, a compact link to Ask aipolicy on its own page /ask/ (owner, 1 Dec 2026: the chat
-// window is not embedded here). Wording: content/arms/observatories.json (DRAFT).
+// window is not embedded here). Wording: content/arms/observatories.json (DRAFT). Below the six: "One key question per
+// observatory" (moved from the home page, owner 2 Dec 2026; components/arms/ObsKeyQuestions.jsx).
 // Review preview (PUBLIC_OBS_REVIEW_PREVIEW=1, never production): the counts are of collected candidates, labelled.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArmHero from '../components/arms/ArmHero.astro';
 import { ObservatoryCards, PreviewBanner } from '../components/arms/Observatories.jsx';
+import ObsKeyQuestions from '../components/arms/ObsKeyQuestions.jsx';   // moved here from the home page (owner, 2 Dec 2026)
 import O from '../content/arms/observatories.json';
 import F from '../content/arms/five-arms.json';
 import { isApp } from '../lib/app-mode.js';
@@ -30,6 +32,8 @@ const snap = previewSnapshot();
       <h2 class="arm-h2" id="obs-list-h" style="margin-bottom:18px">{O.listTitle}</h2>
       <ObservatoryCards client:load preview={snap ? snap.index : undefined} />
     </section>
+    {/* "One key question per observatory" (owner's home restructure, 2 Dec 2026): published figures only, read from the API */}
+    {!isApp && !snap && <ObsKeyQuestions client:visible />}
     {!isApp && on('ask') && (
       <aside class="obs-askcard is-dark" aria-label={F.ask.kicker}>
         <p class="obs-askcard__k">{F.ask.kicker}</p>

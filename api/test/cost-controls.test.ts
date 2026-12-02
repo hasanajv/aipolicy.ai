@@ -303,7 +303,7 @@ describe('XII.D Ask aipolicy ledger (paying subscribers, US$3 a month, revenue-b
     } finally { p.close(); }
   });
 
-  it('the routes: /v1/research-assistant/answer and /v1/intel/ask need a paying subscriber (401, 403); requests per account are limited', async () => {
+  it('the routes: /v1/research-assistant/answer and /v1/intel/ask need a paying subscriber (401; the one free question of a free account needs AI: 503 while it is off); requests per account are limited', async () => {
     const ctx = await setup();
     const free = await reader(ctx, undefined, false), sub = await reader(ctx);
     const post = (path: string, body: unknown, h: Record<string, string> = {}) => ctx.callAnon('POST', path, body, h);
@@ -311,7 +311,8 @@ describe('XII.D Ask aipolicy ledger (paying subscribers, US$3 a month, revenue-b
     for (const path of ['/v1/research-assistant/answer', '/v1/intel/ask']) {
       expect((await post(path, question)).status, path).toBe(401);
       const r = await post(path, question, free.auth);
-      expect([r.status, await r.json()], path).toEqual([403, { error: 'subscription_required' }]);
+      // A free account's one free question (owner, 2 Dec 2026): no AI here, so it is refused honestly and NOT used up.
+      expect([r.status, await r.json()], path).toEqual([503, { error: 'answers_not_started', ai_state: 'not_configured', free_question: 'available' }]);
       expect((await post(path, question, sub.auth)).status, path).toBe(200);                  // entitled; no AI client here: evidence-only answer (Phase 5)
     }
     // per-account hourly limit (rate limiter of ratelimit.ts, keyed by the account)

@@ -824,6 +824,10 @@
   {
    "file": "373_law_ledger_mirror_on.sql",
    "sha256": "a8dce16834a89548bccb05829ec7e28537daa82820dcd80c74bd8b3bdcde9fc7"
+  },
+  {
+   "file": "374_ask_free_question.sql",
+   "sha256": "060c6e69ccb3082f7ad7220fe5a47afcf4987e099445024206f186e901f8969c"
   }
  ]
 }

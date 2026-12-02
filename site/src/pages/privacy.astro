@@ -32,6 +32,7 @@ const v = { collectItems: privacy.items };
       {privacy.readerAccounts.paragraphs.map(([lead, text]) => (
         <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;">{lead && <strong style="color:#161A22;">{lead}</strong>}{lead && ' '}{text}</p>
       ))}
+      {on('ask') && <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{privacy.askChat.lead}</strong> {privacy.askChat.text}</p>}
     </div>
 
     <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">3. Legal basis (GDPR Art. 6)</h2>

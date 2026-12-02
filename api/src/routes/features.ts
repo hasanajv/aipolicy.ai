@@ -23,6 +23,9 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   biasReporting: ['registryOperator', 'hosting'],
   aiWriting: ['ai'],
   subscriptions: ['payments'],
+  // an owner decision, not a server prerequisite (2 Dec 2026): the Pricing page is hidden in every profile until the owner
+  // switches it on again in site/src/content/features.json; subscriptions themselves still follow 'payments'
+  pricingPage: [],
   monthlySignup: ['email'],
   accounts: ['email'],
   alerts: ['email', 'alertsOperator'],

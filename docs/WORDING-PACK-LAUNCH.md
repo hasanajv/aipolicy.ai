@@ -664,3 +664,236 @@ A dated Changelog entry for the launch (CLAUDE.md rule 7) and the removal of the
 DRAFT notes. The truth fixes that change an approved claim (methodology sections 02–03, the `/auth/` intro, the API
 page, the app page) each need their own line in that entry.
 
+
+## Home restructure (owner, 2 Dec 2026)
+
+The layout changes are the owner's own instructions (no DRAFT needed for layout). New wording is limited to the two
+action labels below, taken from the owner's words; they are DRAFT until approved. No approved text was deleted:
+sections that left the home page were moved, with their wording, as listed.
+
+### New strings (DRAFT) — `content/home-design.json` `heroFilm`
+
+| Where | Text | Leads to |
+|---|---|---|
+| Home hero, under the film | Download the app | `/get-app/` |
+| Home hero, under the film | Subscribe | `/pricing/` while plans are listed (launch build); else the aipolicy monthly sign-up (`/newsletter/#subscribe`) while it operates; else not shown (prelaunch build) |
+
+Reused unchanged (already in `content/home-design.json` `film`): the play button reads "Watch: aipolicy in two and a
+half minutes"; the monitor's chin reads "2:29 · text and music · captions"; the switch reads "Full film · 2½ minutes" /
+"Short version · 60 seconds".
+
+### What moved
+
+| Section | Before | Now |
+|---|---|---|
+| Intro film | small "Watch: aipolicy in two and a half minutes" card under the hero buttons (dialog player) | plays in the hero, in a drawn monitor (`components/home/HeroFilm.astro`). The card is gone from Home; About and Press keep it. |
+| Compact architecture drawing ("How aipolicy is built, as a drawing of a building") | hero, right column | removed from the hero only. The drawing stays on Home as the expanded "How aipolicy is built" section (`#built`) and on About (`#how-aipolicy-is-built`); "See how aipolicy is built ↓" in the hero still points to `#built`. The figure label `hero.figure` is kept in the JSON, unused. |
+| Four arms, one record | last section | first after the hero; each card opens its arm page (hover/focus state in the arm's colour) |
+| One key question per observatory (`live.multiples`) | Home, inside "What is new" | `/observatories/`, below "The six observatories" (`components/arms/ObsKeyQuestions.jsx`); wording unchanged |
+| Start here — "What brings you here?" | second section | last section |
+
+Home order now: hero (film) → Four arms, one record → In plain words → Why aipolicy → How aipolicy is built → What is
+new → Start here ("What brings you here?"). The app home is unchanged (the app has no film by design).
+
+### Index cards (owner, 2 Dec 2026)
+
+No wording change. The database cards (`/databases/`), the observatory cards (`/observatories/`) and the arm index
+cards (`/research/`, `/publications/`, Analysis tools) open their main page from anywhere on the card, with a red
+hover/focus state; their descriptions are no longer justified (left-aligned, no wide word gaps).
+
+## Ask aipolicy chat (owner, 2 Dec 2026)
+
+DRAFT, not approved. Owner decision of 2 Dec 2026 (docs/architecture/DECISIONS.md): Ask aipolicy as a full chat, and one
+free question per free account; a daily overall cap on free questions. CLAUDE.md rule 4 still reads "paying subscribers
+only": its new wording is for the owner to approve. Visible only in builds where Ask operates (`launch` profile).
+
+### Changed strings (old → new)
+
+| File, key | Old | New |
+|---|---|---|
+| `content/pricing.json` `ask.text` | Ask aipolicy, the research assistant, is available to paying subscribers. It answers from the published records, with a source for every statement. | Ask aipolicy, the research assistant, answers from the published records, with a source for every statement. One free question with a free account; after that, Ask aipolicy is for paying subscribers. |
+| `content/research-assistant.json` `notice` | This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat is available only to paying subscribers. | This guided research page is free to use. It works from published records only, maps your words with written keyword rules (no AI), and never adds records or sources of its own. The Ask aipolicy chat answers one free question with a free account; after that, it is for paying subscribers. |
+| `content/hub/ui.json` `ask.notice` | Ask aipolicy is available only to paying subscribers. Check every answer against the sources it cites. | Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers. Check every answer against the sources it cites. |
+| `content/hub/ui.json` `landing.inBuild` | E-mail alerts (daily or weekly) and Ask aipolicy: research assistant are available. Ask aipolicy is for paying subscribers only. | E-mail alerts (daily or weekly) and Ask aipolicy: research assistant are available. Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers. |
+| `content/architecture.json` `diagram label (Ask aipolicy)` | Ask aipolicy, for paying subscribers | Ask aipolicy: one free question, then for subscribers |
+| `content/architecture.json` `Ask aipolicy text` | The research assistant answers from the published records, with a source for every statement. For paying subscribers only. | The research assistant answers from the published records, with a source for every statement. One free question with a free account; after that, for paying subscribers. |
+| `content/arms/analysis.json` `ask.text` | Ask a research question of the published records, with a source for every statement. For paying subscribers. | Ask a research question of the published records, with a source for every statement. Your first question is free with a free account. |
+| `content/arms/five-arms.json` `ask.text` | Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement, for paying subscribers. | Ask aipolicy is a research assistant. It answers from the published records, with a source for every statement. One free question with a free account; after that, for paying subscribers. |
+| `content/arms/five-arms.json` `ask.note` | Ask aipolicy is for paying subscribers. Without a subscription, the guided research page works from the same published records without AI. | Ask aipolicy answers one free question with a free account; after that, it is for paying subscribers. The guided research page works from the same published records without AI. |
+| `content/pricing.json` `notes` (new item) | — | One free question with a free account: Ask aipolicy answers it in full. After that, Ask aipolicy is part of the paid plans. |
+| `content/privacy.json` `askChat` (new paragraph under Reader accounts, shown only while Ask operates) | — | **Ask aipolicy.** When you ask Ask aipolicy a question, we do not store the question or the answer. We record, for your account, that its one free question has been used and on which day, and, for each answered question, the date, the number of records shown and the AI cost, so that the free question and the subscription allowance can be counted. Your conversations are kept only in your browser's local storage on that device, under a code derived from your account, and you can delete each one in the chat. Deleting your account deletes these records; the AI cost ledger keeps only the amounts, under an account number that no longer leads to anyone. |
+| `pages/ask.astro` `<title>` / description (now `content/ask-chat.json` `pageTitle`, `metaDescription`) | Ask aipolicy — research assistant for subscribers / Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. For paying subscribers. | Ask aipolicy — research assistant / Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. One free question with a free account. |
+
+### New strings — `content/ask-chat.json` (the chat page `/ask/`)
+
+The "Paying subscribers only" pill, "Subscribe to ask" and the gate texts of the former box (`five-arms.json` `ask.chat.lock`, `gateTitle`, `gateText` …) no longer appear on the first view; the paywall card below appears only after the free question.
+
+| Key | Text |
+|---|---|
+| `pageTitle` | Ask aipolicy — research assistant |
+| `metaDescription` | Ask aipolicy answers questions from the published aipolicy records, with a source for every statement. One free question with a free account. |
+| `title` | Ask aipolicy |
+| `subtitle` | Research assistant · answers only from published records |
+| `intro` | Ask about AI laws, cases, enforcement or public-sector algorithms. Every statement in an answer links to the published record it comes from. |
+| `freeHint` | Your first question is free with a free account. |
+| `tryAsking` | Try asking |
+| `newChat` | New chat |
+| `history` | Conversations |
+| `historyEmpty` | Your conversations appear here. |
+| `historyNote` | Conversations are kept in this browser only, for your account. They are not stored on our servers. |
+| `historySignedOut` | Sign in to keep your conversations on this device. |
+| `deleteChat` | Delete conversation |
+| `openMenu` | Show conversations |
+| `closeMenu` | Hide conversations |
+| `untitled` | New conversation |
+| `today` | Today |
+| `earlier` | Earlier |
+| `you` | You |
+| `assistant` | Ask aipolicy |
+| `label` | Your question |
+| `placeholder` | Ask a research question |
+| `send` | Send |
+| `keys` | Enter to send · Shift+Enter for a new line |
+| `disclaimer` | Answers come from the published records only. Check each statement against its source. |
+| `thinking` | Searching the published records… |
+| `copy` | Copy answer |
+| `copied` | Copied |
+| `sources` | Sources |
+| `showSources` | Show sources ({n}) |
+| `hideSources` | Hide sources |
+| `sourceChip` | Source {n}: {title} |
+| `tooShort` | Please write a question of at least 8 characters. |
+| `aiOff.title` | Answers start when the service opens |
+| `aiOff.text` | AI answers are switched off at present, so Ask aipolicy cannot answer yet. Your free question stays unused. Meanwhile, the guided research page searches the same published records without AI. |
+| `signIn.title` | Sign in to ask your free question |
+| `signIn.text` | Every free account gets one question with a full answer. Enter your e-mail address and we send you a sign-in link; it brings you back here with your question. |
+| `signIn.email` | E-mail address |
+| `signIn.submit` | Send sign-in link |
+| `signIn.sending` | Sending… |
+| `signIn.sent` | Check your inbox: the link brings you back to this chat with your question. |
+| `signIn.failed` | The sign-in link could not be sent. Please check the address and try again. |
+| `signIn.notSent` | Your question has not been sent anywhere yet. |
+| `paywall.title` | Ask aipolicy continues for paying subscribers |
+| `paywall.text` | You have used the free question of your account. With a subscription you keep asking research questions, each answered from the published records with a source for every statement. |
+| `paywall.plan` | {name}: {price} {interval} |
+| `paywall.planFallback` | See the plans and prices |
+| `paywall.subscribe` | Subscribe |
+| `paywall.subscribeHref` | /pricing/ |
+| `paywall.guided` | Without a subscription, the guided research page searches the same published records without AI. |
+| `paywall.notSent` | Your question has not been sent anywhere. |
+| `paywall.noPlanTitle` | Ask aipolicy continues for paying subscribers |
+| `paywall.noPlanText` | You have used the free question of your account. No plan is on sale at the moment. The guided research page searches the same published records without AI. |
+| `cap.title` | Free questions are used up for today — try again tomorrow, or subscribe. |
+| `cap.text` | A limited number of free questions is answered each day. Your free question stays unused. |
+| `interval.month` | per month |
+| `interval.year` | per year |
+
+Server message (API, `free_daily_cap`): "Free questions are used up for today — try again tomorrow, or subscribe." (the same sentence as `cap.title`).
+
+### Proposed Changelog entry (not added to `content/changelog.json`)
+
+CLAUDE.md rule 7 asks for a dated Changelog entry when a claim changes ("for paying subscribers only" → one free
+question). The Changelog page is shown in both profiles and its entries have no `liveWhen`, so an entry about Ask would
+appear in a `prelaunch` build where Ask is hidden. Proposed text, to add on the launch day (owner to approve):
+"Ask aipolicy: one free question with a free account. Every free account can ask Ask aipolicy one question and gets a
+full answer with its sources; after that, Ask aipolicy is for paying subscribers. A daily limit on free questions keeps
+the AI cost within budget. The chat now keeps your conversations in your browser."
+
+
+## Full explorer (owner, 2 Dec 2026)
+
+DRAFT, not approved. Owner request of 2 Dec 2026: "when I go to a dataset, I do not have the option to fully open and well
+interact with a dataset or observatory. Improve this." One shared full explorer for every database and observatory
+(`site/src/components/explorer/`), with the owner rule "Show what exists first" (2 Dec 2026, docs/architecture/DECISIONS.md).
+All new wording is in `site/src/content/explorer.json`; the sentences below are DRAFT. Interface labels (`ui`, `tabs`,
+`columns`) are UI and listed for completeness only.
+
+### New sentences (DRAFT) — `content/explorer.json` `text`
+
+| Key | Text |
+|---|---|
+| `text.lede` | Every published record of this database: search, filter, sort and open each record with its sources. The view is in the address, so a link shows exactly what you see. |
+| `text.ledeObs` | Every published item of this observatory's trackers: search, filter, sort and open each item with its source. The view is in the address, so a link shows exactly what you see. |
+| `text.empty` | No published record matches these filters. Remove a filter or clear them all to see every record. |
+| `text.emptyDataset` | Nothing is published in this database yet. Records appear here once a person has reviewed and published them. |
+| `text.offline` | The records could not be loaded just now. Please try again in a moment. |
+| `text.downloadNote` | The download holds the records that match the current filters, with the licence and citation. Open to everyone, no account. |
+| `text.downloadLocal` | The download holds the records that match the current filters, built from the published data on this page. |
+| `text.noChartYears` | This database does not date its records by year in a way that can be counted here; choose a category instead. |
+| `text.chartNote` | Counts of the records that match the current filters. Values with no record are listed below the chart, not drawn. |
+| `text.zeroNote` | No record in: {list}. |
+| `text.mapNote` | Where the matching records are, by country. A country without a record may simply not be covered yet. |
+| `text.noMap` | These records are not tied to a single country, so there is no map view. |
+| `text.citeText` | aipolicy ({year}). “{title}”. {name}, record {id}. {url} (accessed {date}). |
+| `text.trackerLink` | The items of this tracker are records of a database: open them there. |
+| `text.noTrackers` | This observatory has no tracker with published items yet. |
+| `text.governanceNote` | Each indicator is shown on its own: there is no total, score or ranking across indicators or jurisdictions, and no chart of values. |
+| `text.phoneSheet` | Choose filters, then show the results. |
+| `text.emptyTracker` | Nothing is published in this tracker yet. Items appear here once a person has reviewed and published them. |
+
+### Show what exists first (DRAFT) — `content/explorer.json` `showFirst`
+
+Used by the explorer, the observatory tracker tables (`arms/obs/Trackers.jsx`), the commitments matrix
+(`observatories/Step2Charts.jsx`) and the duties of one law (`state-duties/LawDuties.jsx`).
+
+| Key | Text |
+|---|---|
+| `showFirst.notYet` | Not yet assessed ({n}) |
+| `showFirst.notYetChecked` | Not yet checked ({n}) |
+| `showFirst.showAll` | Show all ({n}) |
+| `showFirst.showFewer` | Show fewer |
+| `showFirst.sortLabel` | Order |
+| `showFirst.evidenceFirst` | Evidence first |
+| `showFirst.alphabetical` | A–Z |
+| `showFirst.statusFirst` | Status first |
+| `showFirst.articleOrder` | Article order |
+| `showFirst.noPromise` | · no promise under this instrument (not applicable) |
+| `showFirst.summary` | {parts} |
+| `showFirst.rule` | Rows with public evidence come first; rows not yet assessed are listed last. |
+| `showFirst.notApplicable` | Not applicable |
+
+### Interface labels (UI)
+
+`ui`: "Explore all records", "Open full explorer", "Close explorer", "Fullscreen", "Exit fullscreen", "Search", "Filters", "Clear all", "Show results", "Columns", "Download", "CSV", "JSON", "Table", "Chart", "Map", "Views", "Sort", "Rows", "Comfortable", "Compact", "Per page", "Previous page", "Next page", "Page {p} of {n}", "{shown} of {total} records", "1 record", "{total} records", "Loading…", "Years", "From", "To", "Any", "Show {n} more", "Show fewer", "By year", "By", "Records", "Copy link", "Link copied", "Cite this", "Copy citation", "Permalink", "Open full page", "Sources", "Quoted passage", "Related records", "All fields", "Close record", "Record", "Tracker", "Search {name}", "Show all ({n})", "Evidence first", "A–Z", "Remove filter". `tabs` (observatory pages): "Observatory sections", "Overview", "Explore records", "Trackers", "Method". Column names reuse the databases' own field labels from the API.
+
+### Where it appears
+
+| Place | Change |
+|---|---|
+| Every database page (12: Law & Standards, Enforcement, Evaluations, Impact Assessments, Standards Implementation, Accountability, Algorithm Register, Incident Map, Governance Implementation, Research Publications, AI Law Provision Matrix, Duties on the state) | a strip with `text.lede` and the button "Explore all records →", which opens the full explorer over the whole window (`?fx=1`) |
+| `/databases/` cards | "Explore all records →" first; "Browse records →" stays, as a secondary button |
+| `/observatories/` cards | "Explore all records →" (opens the observatory's Explore records tab) |
+| Each observatory page | four tabs: Overview, Explore records, Trackers, Method; the Explore records tab leads with `text.ledeObs` |
+| Commitments matrix (AI Safety) | the summary line leads with what exists ("5 done · 33 not yet assessed"); order control "Evidence first / A–Z"; rows not yet assessed last, under "Not yet assessed (n)", folded after three with "Show all (n)"; the key `showFirst.noPromise` says that "·" means not applicable; the table view writes "Not applicable" instead of "—" |
+| Duties of one law | order control "Status first / Article order" (default Status first) |
+
+### Changed strings (old → new, DRAFT) — the commitments matrix's written order
+
+| File, key | Old | New |
+|---|---|---|
+| `api/src/modules/observatories/trackers/safety-geopolitics.ts` `commitments_matrix.rule` and `site/src/content/methodology/ai-safety.json` (same sentence) | Rows in alphabetical order. | Rows with public evidence of delivery first, then the other stated states; rows not yet assessed last; alphabetical within each group (an A–Z order is one click away). |
+| `site/src/content/methodology/ai-safety.json` (the chart's rule line) | Rows are in name order. | Rows with public evidence first, rows not yet assessed last, name order within (A–Z on request). |
+
+- Moved (owner, 2 Dec 2026): "On the record this month — What is new, and what it shows" from the home page to the bottom of /news/ (no wording change).
+- Film labels (owner, 2 Dec 2026): "in two and a half minutes" → "in two minutes"; "Full film · 2½ minutes" → "Full film · 2 minutes" (approved by the owner).
+
+## Pricing hidden (owner, 2 Dec 2026)
+
+Owner: "delete the pricing category, I do not need it for now." The Pricing page (`/pricing/`) is hidden in every build profile by a new feature switch `pricingPage` (site/src/content/features.json); the page code and `content/pricing.json` stay, so it can come back. Paid subscriptions still operate at launch, so nothing below says plans are gone: links that led to the Pricing page now lead to a page that exists.
+
+### New string (DRAFT) — `content/ask-chat.json` `paywall`
+
+| Key | Text | Where |
+|---|---|---|
+| `paywall.contact` | Ask about a subscription | Ask aipolicy (`/ask/`): the button of the paywall card ("Ask aipolicy continues for paying subscribers") and of the daily-cap card, leading to `/contact/` (replaces "Subscribe" → `/pricing/`). The account page has no checkout of its own (checkout starts only on the Pricing page), so the button goes to the contact page. |
+
+### Removed while the page is hidden (no new wording)
+
+| Place | Before | Now |
+|---|---|---|
+| Ask aipolicy paywall card | "See the plans and prices" when no price could be read | left out; the plan's name and price still show when the API returns one |
+| aipolicy menu (header) and the app's More page | "Pricing" → `/pricing/` | not shown |
+| Account page, "Your plan" | "See plans" → `/pricing/` | not shown (the section appears for readers who hold a plan, a licence seat or a paid feature, or arrive from a checkout or licence link) |
+| Home, "Subscribe" under the film | → `/pricing/` | → `/newsletter/#subscribe` (aipolicy monthly sign-up) at launch; not shown before launch, as before |
+| Sitemap | (the page was noindex and unlisted before launch) | the page is not in the build; `/pricing/` forwards to `/` (302) |
+- Home hero line (owner, 2 Dec 2026, approved): "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source." → "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news."

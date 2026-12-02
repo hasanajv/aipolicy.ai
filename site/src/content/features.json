@@ -80,6 +80,15 @@
       ],
       "fallback": "/"
     },
+    "pricingPage": {
+      "on": false,
+      "label": "The Pricing page (/pricing/) and every link to it: the aipolicy menu, the app's More page, the sitemap, \"Subscribe\" under the home film, the Ask aipolicy paywall, \"See plans\" on the account page. Hidden in every profile (owner, 2 Dec 2026, \"delete the pricing category, I do not need it for now\"; docs/architecture/DECISIONS.md \"Pricing page hidden\"). The page code and content/pricing.json stay. Paid subscriptions (the switch above) still operate at launch; their links fall back to the contact page. To bring the page back: set \"on\": true, or add \"pricingPage\" to profiles.launch.on.",
+      "needs": [],
+      "routes": [
+        "/pricing/"
+      ],
+      "fallback": "/"
+    },
     "monthlySignup": {
       "on": false,
       "label": "aipolicy monthly: e-mail sign-up, confirmation, preferences, unsubscribe and the archive of sent editions",

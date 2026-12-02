@@ -1,18 +1,18 @@
 {
   "_status": "DRAFT, not approved (design pass, 1 Dec 2026; every line is listed in docs/WORDING-PACK-DESIGN-PASS.md for the owner's approval; CLAUDE.md working rule). The wording of the home page as redesigned in the design pass (components/HomePage.jsx, components/home/HomeLive.jsx). Lines taken from docs/WORDING-PACK-FRAMING.md are marked there; the four \"why\" texts are the public wording recommended by the competitor check (docs/competitor-check-2026-12/report.md). The hero's name, tag, buttons and the four arms' names and one-line texts stay in content/home.json. Every link leads to a page that operates: a door or link whose page belongs to a feature that is off (content/features.json) is left out by the code. No figure is typed in here: every number on the page is read from the public API in the browser.",
   "hero": {
-    "line": "aipolicy is the independent record of how AI is governed — and how AI is changing — with every fact linked to its source.",
+    "line": "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news.",
     "figure": "How aipolicy is built, as a drawing of a building",
     "seeBuilt": "See how aipolicy is built"
   },
   "film": {
-    "label": "Watch: aipolicy in two and a half minutes",
+    "label": "Watch: aipolicy in two minutes",
     "_note": "The slot is rendered only when the film file is in site/public/video/ at build time; until then nothing is shown.",
     "meta": "2:29 · text and music · captions",
-    "title": "aipolicy in two and a half minutes",
-    "poster": "Title card of the film “aipolicy in two and a half minutes”",
+    "title": "aipolicy in two minutes",
+    "poster": "Title card of the film “aipolicy in two minutes”",
     "close": "Close the film",
-    "full": "Full film · 2½ minutes",
+    "full": "Full film · 2 minutes",
     "short": "Short version · 60 seconds",
     "captionsLabel": "English",
     "fallback": "Your browser cannot play this film here.",
@@ -26,6 +26,14 @@
       "shortMp4": "/video/aipolicy-intro-60s.mp4",
       "shortCaptions": "/video/aipolicy-intro-60s.en.vtt"
     }
+  },
+  "heroFilm": {
+    "_status": "DRAFT (home restructure, owner 2 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Home restructure (owner, 2 Dec 2026)\"). The film plays in the hero inside a drawn monitor (components/home/HeroFilm.astro). The play button, the length line and the full / 60-second switch reuse the approved `film` wording above. New here: the two actions under the film, in the owner's words. \"Subscribe\" leads to the plans (/pricing/) while plans are listed (lib/features.js pricingListed), else to the aipolicy monthly sign-up while it operates, else it is not shown; \"Download the app\" leads to /get-app/.",
+    "download": "Download the app",
+    "subscribe": "Subscribe",
+    "downloadHref": "/get-app/",
+    "subscribeHref": "/pricing/",
+    "subscribeFallbackHref": "/newsletter/#subscribe"
   },
   "start": {
     "key": "Start here",

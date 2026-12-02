@@ -1,13 +1,12 @@
 ---
-// Home (design pass, 1 Dec 2026; design/design-pass/home.html). The website's home is rendered on the server
-// (components/HomePage.jsx, no client directive): hero with the compact Blueprint, Start here, Why aipolicy, the
-// expanded Blueprint with "peel a layer" and "follow one record", "What is new" (the one island, published data from
-// the API) and the four arms. The app build (PUBLIC_APP=1) keeps its own home screen (components/AppHome.jsx).
+// Home (design pass, 1 Dec 2026; restructured by the owner on 2 Dec 2026). The website's home is rendered on the server
+// (components/HomePage.jsx, no client directive): hero with the intro film in a drawn monitor, the four arms, In plain
+// words, Why aipolicy, the expanded Blueprint with "peel a layer" and "follow one record", and Start here, last. "What is new" (On the record this month) moved to the
+// News & Publications front page (owner, 2 Dec 2026). The app build (PUBLIC_APP=1) keeps its own home screen (components/AppHome.jsx).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomePage from '../components/HomePage.jsx';
-import HomeLive from '../components/home/HomeLive.jsx';
 import AppHome from '../components/AppHome.jsx';
-import Film from '../components/Film.astro';
+import HeroFilm from '../components/home/HeroFilm.astro';   // owner, 2 Dec 2026: the film plays in the hero
 import DsRuntime from '../components/ds/DsRuntime.astro';
 import BlueprintRuntime from '../components/ds/blueprint/BlueprintRuntime.astro';
 import { isApp } from '../lib/app-mode.js';
@@ -18,7 +17,7 @@ import { organization, website } from '../lib/seo/schema.js';   // WP-4: the pub
 {isApp ? <AppHome client:load /> : (
   <Fragment>
     <DsRuntime />
-    <HomePage><Film slot="film" /><HomeLive client:visible slot="live" /></HomePage>
+    <HomePage><HeroFilm slot="film" /></HomePage>
     <BlueprintRuntime />
   </Fragment>
 )}

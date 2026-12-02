@@ -9,3 +9,4 @@ export * from './export.js';
 export * from './answer.js';
 export * from './evidence.js';
 export * from './ask.js';
+export * from './free.js';

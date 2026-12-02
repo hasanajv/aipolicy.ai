@@ -2,6 +2,7 @@
 // AI Law Provision Matrix: major AI laws coded provision by provision (owner decision of 1 Dec 2026). Data: GET
 // /v1/law-provisions/* (approved answers only), read in the browser. Design pass of 1 Dec 2026: the matrix as marks,
 // Compare drawn on the matrix, the cell detail, "Compare definitions". Wording DRAFT: content/law-provisions.json.
+import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import Shell from '../../components/provisions/ProvisionsShell.astro';
 import Matrix from '../../components/provisions/ProvisionMatrix.jsx';
 import { PlainWords } from '../../components/ds/index.js';
@@ -13,6 +14,7 @@ const labels = { kindAi: M.lawLabels.kindAi, kindGeneral: M.lawLabels.kindGenera
 ---
 <Shell>
   <div class="ds-wrap ds-wrap--r mx-plain"><PlainWords page="ai-law-provisions" /></div>
+  <div class="ds-wrap ds-wrap--r"><ExploreEntry client:load dataset="law-provisions" /></div>
   <Matrix client:load labels={labels} />
   <noscript>
     <div class="ds-wrap ds-wrap--r"><p class="mx-noscript">{T.design.noscript}

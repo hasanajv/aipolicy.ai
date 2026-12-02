@@ -98,7 +98,8 @@ const intelRecordQ = [TEXT, COUNTRY_LIST, q('group', 'Country group code.'), q('
   q('ai', 'Relation to AI.', { type: 'string', enum: ['ai_specific', 'ai_provisions', 'indirect'] }), q('verification', 'Verification kind.', { type: 'string', enum: ['human', 'automatic'] }),
   q('outcome', 'Verification outcome(s), or the groups "verified", "unresolved", "not_verified".'), q('implementation', 'Implementation state.'), q('institution', 'Responsible institution (UUID).', { type: 'string', format: 'uuid' }),
   q('year_published', 'Year of official publication.', { type: 'string', pattern: '^\\d{4}$' }), q('year_adopted', 'Year of adoption.', { type: 'string', pattern: '^\\d{4}$' }), q('year_in_force', 'Year of entry into force.', { type: 'string', pattern: '^\\d{4}$' }),
-  q('in_force_on_or_before', 'In force on or before this day (recorded in-force date and status).', { type: 'string', format: 'date' }), q('since', 'Recorded date on or after.', { type: 'string', format: 'date' }), q('until', 'Recorded date on or before.', { type: 'string', format: 'date' })];
+  q('in_force_on_or_before', 'In force on or before this day (recorded in-force date and status).', { type: 'string', format: 'date' }), q('since', 'Recorded date on or after.', { type: 'string', format: 'date' }), q('until', 'Recorded date on or before.', { type: 'string', format: 'date' }),
+  q('year_from', 'Year of the main recorded date (adopted, else published, introduced, announced) from (YYYY).', { type: 'string' }), q('year_to', 'Year of the main recorded date up to (YYYY).', { type: 'string' })];
 
 // ------------------------------------------------------------------ the operations
 export function operations(): Op[] {
@@ -162,7 +163,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}', tag: T.obsv, summary: 'A tracker\'s published items with facets (each counted without its own filter); profiles trackers answer one profile per entity with its items; never ranked.',
       description: 'The filters are the tracker\'s own (see `filters` in GET /v1/observatories/{key}); an unknown filter or value answers 400.', query: [q('q', 'Text (2–120 characters).'), q('sort', 'A sort key of the tracker (date, name, title …).'), PAGE, PAGE_SIZE(100)] },
     { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/data', tag: T.obsv, summary: 'Open data of a table tracker (CC BY, no account): its published items as JSON, CSV (header row first) or a Frictionless data package; licence, method and citation in the answer (Link header for CSV).',
-      query: [q('format', 'json (default), csv or datapackage.', { type: 'string', enum: ['json', 'csv', 'datapackage'] })] },
+      query: [q('format', 'json (default), csv or datapackage.', { type: 'string', enum: ['json', 'csv', 'datapackage'] }), q('q', 'Search, as on the tracker list (2 to 120 characters). The tracker\'s own filters (as on the list) are accepted too: the file then holds the matching items only; an unknown filter or value is refused (400).')] },
     { method: 'get', path: '/v1/observatories/{key}/trackers/{tracker}/compare', tag: T.obsv, summary: 'Up to four items side by side, as each source states them (model tracker).', query: [q('ids', 'Item ids, comma-separated (at most 4).')] },
     { method: 'get', path: '/v1/observatories/{key}/indicators', tag: T.obsv, summary: 'The charts\' series (monthly columns, stacked series, small multiples, dot timelines, bars), computed by written rules from published items; each with its rule.' },
     { method: 'get', path: '/v1/observatories/{key}/briefing', tag: T.obsv, summary: 'The monthly briefing\'s status: `not_generated` while AI is switched off (no text).' },
@@ -242,7 +243,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/intel/countries', tag: T.law, summary: 'Jurisdictions with published records.' },
     { method: 'get', path: '/v1/intel/countries/{slug}', tag: T.law, summary: 'Profile of one jurisdiction: records, institutions, developments.' },
     { method: 'get', path: '/v1/intel/countries/{slug}/at', tag: T.law, summary: 'The jurisdiction\'s instruments as recorded on a given date.', query: [q('date', 'The day (YYYY-MM-DD).', { type: 'string', format: 'date' })] },
-    { method: 'get', path: '/v1/intel/records', tag: T.law, summary: 'Published records: filters, sorting and pagination.', query: [...intelRecordQ, q('sort', 'Sort key.'), PAGE, PAGE_SIZE(50)] },
+    { method: 'get', path: '/v1/intel/records', tag: T.law, summary: 'Published records: filters, sorting and pagination.', query: [...intelRecordQ, q('sort', 'Sort key.'), q('facets', '1: also answer counts per value of each filter (country, kind, status, ai, sector, theme, year), each counted without its own filter.'), PAGE, PAGE_SIZE(50)] },
     { method: 'get', path: '/v1/intel/records/{id}', tag: T.law, summary: 'One published record (UUID) with evidence, verification and implementation.' },
     { method: 'get', path: '/v1/intel/records/{id}/timeline', tag: T.law, summary: 'The legal timeline of a record (versions and dated events).' },
     { method: 'get', path: '/v1/intel/records/{id}/diff', tag: T.law, summary: 'Differences between two stored versions of a record\'s official text.', query: [q('document', 'Document id.'), q('from', 'Earlier version.'), q('to', 'Later version.')] },

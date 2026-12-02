@@ -24,7 +24,7 @@ import type { Deps, Env } from '../app.js';
 import { hit } from '../ratelimit.js';
 import { findReader } from '../account/downloads.js';
 import { hasEntitlement } from '../account/entitlements.js';
-import { forAccount, AiUnavailable, BudgetRefused, DuplicateRequest } from '../ai/llm.js';
+import { forAccount, forFreeQuestion, AiUnavailable, BudgetRefused, DuplicateRequest } from '../ai/llm.js';
 import { readAiLimits } from '../ai/limits.js';
 import { readAiControl } from '../ai/control.js';
 import { readBudget } from '../ai/budget.js';
@@ -33,7 +33,8 @@ import { SECTORS } from '../modules/intelligence/sectors.js';
 import { jurisdictionsInScope } from '../modules/intelligence/countries.js';
 import {
   TOPIC_RULES, SECTOR_RULES, catalogue, interpret, results, pageVisible, countUsage, listSessions, getSession, saveSession, deleteSession,
-  aiAvailability, answer, AnswerUnavailable, evidenceFor, evidenceAnswer, instructionLike, logRefusal, logRequest, askedToday, allowanceOf, ASK_LIMITS,
+  aiAvailability, answer, AnswerUnavailable, evidenceFor, evidenceAnswer, instructionLike, logRefusal, logRequest, askedToday, allowanceOf, ASK_LIMITS, pseudonym,
+  readFreeSettings, freeUsed, freeToday, claimFree, answeredFree, releaseFree,
   type Channel, type Refusal, EXPORT_FORMATS, rowsOf, file, MAX_JURISDICTIONS, MAX_SECTORS, MAX_WORDS, MAX_SESSIONS, type ExportFormat, type DictionaryOf,
 } from '../modules/research-assistant/index.js';
 
@@ -170,10 +171,18 @@ export function researchAssistantRoutes(deps: Deps) {
   app.get('/access', async (c) => {
     const r = await reader(c);
     const ai = await aiAvailability(db, deps.ai, startPaused);
-    if (!r) return c.json({ in_build: IN_BUILD, signed_in: false, entitled: false, ai_mode: ai.state, limits: ASK_LIMITS });
+    if (!r) return c.json({ in_build: IN_BUILD, signed_in: false, entitled: false, ai_mode: ai.state, limits: ASK_LIMITS, free: { per_account: 1 } });
     const entitled = await hasEntitlement(db, r.id, 'ask_aipolicy');
-    return c.json({ in_build: IN_BUILD, signed_in: true, entitled, ai_mode: ai.state, limits: ASK_LIMITS,
-      ...(entitled ? { allowance: await allowanceOf(db, r.id, (await readBudget(db)).ask.perUserUsd) } : {}) });
+    // The one free question (owner, 2 Dec 2026): whether this account still has it and whether today's cap is reached.
+    // history_key: a pseudonym of the account under which the page keeps this reader's conversations on this device
+    // (no conversation is stored on the server, docs/RESEARCH-ASSISTANT.md §8a).
+    const free = entitled ? null : await (async () => {
+      const used = await freeUsed(db, r.id);
+      const capReached = !used && (await freeToday(db)) >= (await readFreeSettings(db)).dailyCap;
+      return { per_account: 1, used, cap_reached: capReached, available: !used && !capReached && ai.available };
+    })();
+    return c.json({ in_build: IN_BUILD, signed_in: true, entitled, ai_mode: ai.state, limits: ASK_LIMITS, history_key: pseudonym(deps.cfg.hashSecret, r.id),
+      ...(entitled ? { allowance: await allowanceOf(db, r.id, (await readBudget(db)).ask.perUserUsd) } : { free }) });
   });
   app.post('/answer', askHandler(deps, 'research'));
 
@@ -204,6 +213,42 @@ export function askHandler(deps: Deps, channel: Channel) {
   const { db } = deps;
   const siteUrl = deps.cfg.publicSiteUrl;
   const startPaused = !!deps.cfg.ai.startPaused;
+  type Refuse = (account: string | null, reason: Refusal, status: 400 | 401 | 403 | 409 | 429 | 503, body: Record<string, unknown>) => Promise<Response>;
+  /**
+   * The ONE free question of a free account (owner, 2 Dec 2026; modules/research-assistant/free.ts). After the same
+   * checks as a subscriber's question: AI must be able to answer (else 503 answers_not_started, the question is NOT
+   * used: no evidence-only answer is passed off as the free answer); the daily overall cap (429 free_daily_cap); the
+   * claim (one per account, recorded before the AI call); the AI answer charged to the operational ledger (share
+   * "manual"). A claim whose answer could not be produced is withdrawn: the reader keeps the free question.
+   */
+  const freeQuestion = async (c: Context<Env>, account: string, body: z.infer<typeof askSchema>, question: string, history: string[], idem: string | undefined, refuse: Refuse) => {
+    const st = await aiAvailability(db, deps.ai, startPaused);
+    if (!st.available || !deps.ai) return refuse(account, 'free_ai_off', 503, { error: 'answers_not_started', ai_state: st.state, free_question: 'available' });
+    const claim = await claimFree(db, account, channel, (await readFreeSettings(db)).dailyCap);
+    if (claim === 'used') return refuse(account, 'free_question_used', 403, { error: 'subscription_required', free_question: 'used' });
+    if (claim === 'cap') return refuse(account, 'free_daily_cap', 429, { error: 'free_daily_cap', free_question: 'available',
+      message: 'Free questions are used up for today — try again tomorrow, or subscribe.' });
+    const f = body.filters;
+    const jurisdictions = [...(body.jurisdictions ?? []), ...(f?.country ?? []).map((x) => x.trim().toUpperCase()).filter((x) => /^([A-Z]{2}|EU|INT)$/.test(x))].slice(0, MAX_JURISDICTIONS);
+    const input = { question, history, datasets: body.datasets, jurisdictions, siteUrl };
+    try {
+      const ev = await evidenceFor(db, input);
+      const before = await freeSpent(db, account);
+      const a = await answer(db, forFreeQuestion(deps.ai, account, idem ? `ask-free:${account}:${idem}` : undefined), startPaused, input, ev);
+      const cost = Math.max(0, (await freeSpent(db, account)) - before);
+      await answeredFree(db, account, cost);
+      await logRequest(db, account, channel, 'ai', a.sources.length, cost, true);
+      await countUsage(db, 'answer');
+      return c.json({ in_build: IN_BUILD, ...a, free_question: 'answered', ...(channel === 'hub' ? { alias_of: '/v1/research-assistant/answer' } : {}) });
+    } catch (e) {
+      await releaseFree(db, account);
+      if (e instanceof DuplicateRequest) return refuse(account, 'duplicate_request', 409, { error: 'duplicate_request' });
+      const reason: Refusal = e instanceof BudgetRefused ? (e.code === 'switched_off' ? 'switched_off' : e.code === 'user_concurrency' || e.code === 'concurrency' ? 'concurrency' : 'ai_unavailable')
+        : e instanceof AnswerUnavailable ? 'free_ai_off' : e instanceof AiUnavailable && /no price set/i.test(e.message) ? 'model_price_unconfirmed' : 'ai_unavailable';
+      if (e instanceof AnswerUnavailable) return refuse(account, reason, 503, { error: 'answers_not_started', ai_state: e.state, free_question: 'available' });
+      return refuse(account, reason, 503, { error: 'unavailable', free_question: 'available' });
+    }
+  };
   return async (c: Context<Env>) => {
     const refuse = async (account: string | null, reason: Refusal, status: 400 | 401 | 403 | 409 | 429 | 503, body: Record<string, unknown>) => {
       await logRefusal(db, account, channel, reason);
@@ -213,8 +258,10 @@ export function askHandler(deps: Deps, channel: Channel) {
     const b = askSchema.safeParse(await c.req.json().catch(() => null));
     if (!b.success) return c.json({ error: 'invalid' }, 400);
     const r = await findReader(deps, c.req.header('authorization'));
-    if (!r) return refuse(null, 'signed_out', 401, { error: 'unauthorized', subscription_required: true });
-    if (!(await hasEntitlement(db, r.id, 'ask_aipolicy'))) return refuse(r.id, 'not_entitled', 403, { error: 'subscription_required' });
+    if (!r) return refuse(null, 'signed_out', 401, { error: 'unauthorized', subscription_required: true, free_question: 'sign_in' });
+    // A free account: its ONE free question (owner, 2 Dec 2026), else the paywall (403 subscription_required).
+    const entitled = await hasEntitlement(db, r.id, 'ask_aipolicy');
+    if (!entitled && (await freeUsed(db, r.id))) return refuse(r.id, 'free_question_used', 403, { error: 'subscription_required', free_question: 'used' });
     const question = b.data.question.trim();
     const history = (b.data.history ?? []).map((h) => h.trim()).filter(Boolean);
     if (question.length < ASK_LIMITS.questionMinChars) return c.json({ error: 'invalid', field: 'question' }, 400);
@@ -232,6 +279,7 @@ export function askHandler(deps: Deps, channel: Channel) {
     if ((await askedToday(db)) >= ceiling) return refuse(r.id, 'daily_ceiling', 429, { error: 'rate_limited', window: 'platform_day' });
     const idem = c.req.header('idempotency-key');
     if (idem != null && !/^[A-Za-z0-9_-]{8,100}$/.test(idem)) return c.json({ error: 'invalid', field: 'idempotency-key' }, 400);
+    if (!entitled) return freeQuestion(c, r.id, b.data, question, history, idem, refuse);
 
     const f = b.data.filters;
     const jurisdictions = [...(b.data.jurisdictions ?? []), ...(f?.country ?? []).map((x) => x.trim().toUpperCase()).filter((x) => /^([A-Z]{2}|EU|INT)$/.test(x))].slice(0, MAX_JURISDICTIONS);
@@ -277,6 +325,12 @@ export function askHandler(deps: Deps, channel: Channel) {
       return out(await evidenceOnly('failed'));
     }
   };
+}
+
+/** What the AI gateway has charged to free questions (operational ledger, workflow 'ask_free') — before/after one answer. */
+async function freeSpent(db: Deps['db'], account: string) {
+  const row = (await db.query<{ s: number }>(`SELECT coalesce(sum(coalesce(actual_usd, reserved_usd)), 0)::float AS s FROM ai_ledger_entries WHERE ledger = 'operational' AND workflow = 'ask_free' AND account_id = $1`, [account])).rows[0];
+  return Number(row?.s ?? 0);
 }
 
 async function ledgerSpent(db: Deps['db'], account: string) {

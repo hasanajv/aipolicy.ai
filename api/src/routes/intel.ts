@@ -79,7 +79,9 @@ const IMPLEMENTATION_STATES: Record<string, { label: string; definition: string 
   delayed:      { label: 'Delayed', definition: 'A milestone is recorded as delayed or missed, or a delay has been recorded as an implementation step.' },
   not_assessed: { label: 'Not assessed', definition: 'No milestone or implementation step has been recorded. This says nothing about whether the instrument is being implemented.' },
 };
-const csvCell = (v: unknown) => { const x = v == null ? '' : Array.isArray(v) ? v.join('; ') : v instanceof Date ? v.toISOString() : String(v); return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : /^[=+\-@]/.test(x) ? `'${x}` : x; };
+// Formula-safe (full explorer, 2 Dec 2026): a cell a spreadsheet would read as a formula gets an apostrophe BEFORE it is
+// quoted, so a value with a comma or a quote is guarded too (it used to be quoted unguarded).
+const csvCell = (v: unknown) => { let x = v == null ? '' : Array.isArray(v) ? v.join('; ') : v instanceof Date ? v.toISOString() : String(v); if (/^[=+\-@\t\r]/.test(x) && !/^[+-]?[\d.,]+$/.test(x)) x = `'${x}`; return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; };
 const codes = (s?: string) => (s ? s.split(',').map((x) => x.trim().toUpperCase()).filter((x) => /^([A-Z]{2}|EU|INT)$/.test(x)).slice(0, 40) : []);
 const list = (s?: string, re = /^[a-z_]{2,40}$/) => (s ? s.split(',').map((x) => x.trim()).filter((x) => re.test(x)).slice(0, 20) : []);
 const isDate = (s?: string) => (s && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(s) ? s : undefined);
@@ -203,6 +205,11 @@ function recordWhere(q: Record<string, string>, v?: Visibility | null) {
     w.push(`(r.in_force_on ~ '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$' AND r.status IN (${inList(APPLIES)}) AND ${IN_FORCE_DAY} <= $${params.length})`);
   }
   const d = `coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on)`;
+  // Year range of the full explorer (2 Dec 2026): the year of the record's main date (adopted, else published, introduced,
+  // announced). A record without any of these dates is never matched by a year filter.
+  const yr = (s?: string) => (s && /^(19|20)\d{2}$/.test(s) ? s : undefined);
+  if (yr(q.year_from)) add((n) => `left(${d}, 4) >= $${n}`, q.year_from);
+  if (yr(q.year_to)) add((n) => `left(${d}, 4) <= $${n}`, q.year_to);
   if (isDate(q.since)) add((n) => `${d} >= $${n}`, q.since);
   if (isDate(q.until)) add((n) => `${d} <= $${n}`, q.until);
   if (q.q && q.q.trim().length >= 2) {
@@ -561,8 +568,42 @@ export function intelRoutes(deps: Deps) {
     const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM intel_records r WHERE ${where}`, params)).rows[0]!.n;
     const rows = (await db.query<any>(`SELECT ${LIST_COLS} FROM intel_records r LEFT JOIN countries c ON c.code = r.country LEFT JOIN intel_institutions i ON i.id = r.institution_id WHERE ${where} ORDER BY ${sort} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`, params)).rows;
     cache(c, 120);
-    return c.json({ items: rows.map(shape), total, page, pageSize: PAGE });
+    // facets=1 (full explorer, 2 Dec 2026): counts per value of the explorer's filters, each counted under every other
+    // filter but not its own (so a reader sees what choosing another value would give). Fields the public does not see
+    // are left out (the completeness rule), as their filters are.
+    const facets = q.facets === '1' ? await recordFacets(q) : undefined;
+    return c.json({ items: rows.map(shape), total, page, pageSize: PAGE, ...(facets ? { facets } : {}) });
   });
+  const FACET_DEFS: { name: string; params: string[]; expr: string; field?: string; array?: boolean }[] = [
+    { name: 'country', params: ['country'], expr: 'r.country' },
+    { name: 'kind', params: ['kind'], expr: 'r.kind' },
+    { name: 'status', params: ['status'], expr: 'r.status' },
+    { name: 'ai', params: ['ai'], expr: 'r.ai_relation' },
+    { name: 'sector', params: ['sector'], expr: 'r.sectors', field: 'sectors', array: true },
+    { name: 'theme', params: ['theme'], expr: 'r.themes', array: true },
+    { name: 'year', params: ['year_from', 'year_to'], expr: `left(coalesce(r.adopted_on, r.published_on, r.introduced_on, r.announced_on), 4)` },
+  ];
+  async function recordFacets(q: Record<string, string>) {
+    const out: Record<string, { code: string; label: string; n: number }[]> = {};
+    const names = new Map((await db.query<{ code: string; name: string }>(`SELECT code, name FROM countries`)).rows.map((x) => [x.code, x.name]));
+    const sectorName = new Map(SECTORS.map(([code, name]) => [code, name] as [string, string]));
+    const themeName = new Map(THEMES.map(([code, name]) => [code, name] as [string, string]));
+    const statusName = (code: string) => { for (const k of KINDS) { const v = (statusesFor(k as Kind) as Record<string, string>)[code]; if (v) return v; } return code; };
+    const AI: Record<string, string> = { ai_specific: 'AI-specific', ai_provisions: 'AI provisions in a wider instrument', indirect: 'Indirectly relevant to AI' };
+    for (const f of FACET_DEFS) {
+      if (f.field && !V.records.shows(f.field)) continue;
+      const rest = Object.fromEntries(Object.entries(q).filter(([k]) => !f.params.includes(k)));
+      const { where, params } = recordWhere(rest, V.records);
+      const v = f.array ? `unnest(${f.expr})` : f.expr;
+      const rows = (await db.query<{ v: string; n: number }>(`SELECT v, count(*)::int AS n FROM (SELECT ${v} AS v FROM intel_records r WHERE ${where}) z WHERE v IS NOT NULL AND v <> '' GROUP BY v`, params)).rows;
+      const label = (code: string) => f.name === 'country' ? names.get(code) ?? code : f.name === 'kind' ? code.charAt(0).toUpperCase() + code.slice(1) : f.name === 'status' ? statusName(code)
+        : f.name === 'ai' ? AI[code] ?? code : f.name === 'sector' ? sectorName.get(code) ?? code : f.name === 'theme' ? themeName.get(code) ?? code : code;
+      // What exists first (owner, 2 Dec 2026): the largest counts first; years in calendar order.
+      out[f.name] = rows.map((x) => ({ code: x.v, label: label(x.v), n: x.n }))
+        .sort((a, b) => (f.name === 'year' ? a.code.localeCompare(b.code) : b.n - a.n || a.label.localeCompare(b.label)));
+    }
+    return out;
+  }
 
   app.get('/records/:id', async (c) => {
     const id = c.req.param('id');

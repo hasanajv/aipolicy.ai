@@ -7,9 +7,13 @@
 // script (components/Film.astro). The one island on the page is "What is new" (components/home/HomeLive.jsx), which
 // reads published data from the API in the browser.
 //
-// Sections: hero (name, one line, two buttons, film slot, compact Blueprint) · In plain words · Start here (six
-// doors) · Why aipolicy (four things you can check) · How aipolicy is built (expanded Blueprint, peel, stepper, list)
-// · [slot "live": What is new] · Four arms.
+// Sections (owner, 2 Dec 2026, "Home restructure"): hero (name, one line, two buttons, "See how aipolicy is built", and
+// the film slot: the intro film in a drawn monitor with "Download the app" and "Subscribe", components/home/HeroFilm.astro)
+// · Four arms, one record · In plain words · Why aipolicy (four things you can check) · How aipolicy is built (expanded
+// Blueprint, peel, stepper, list) · [slot "live": What is new] · Start here ("What brings you here?", six doors), last.
+// Moved off the home page on 2 Dec 2026: the compact Blueprint of the hero (the drawing stays here as #built and on About),
+// the small "Watch" film card (the film is in the hero), and "One key question per observatory" (now on /observatories/,
+// components/arms/ObsKeyQuestions.jsx).
 // Wording: content/home.json (name, tag, buttons, the four arms), content/home-design.json and content/blueprint.json
 // (DRAFT, docs/WORDING-PACK-DESIGN-PASS.md). A link to a page of a feature that is off is left out (lib/features.js).
 // The earlier home page's "Priority sectors" block is not part of the approved design; its wording stays in
@@ -55,53 +59,53 @@ export default function HomePage({ film, live }) {
   return (
     <div class="hm" data-no-justify>
       {/* ---------------------------------------------------------------- hero */}
+      {/* Owner, 2 Dec 2026: the intro film, playable in a drawn monitor, takes the right column (slot "film",
+          components/home/HeroFilm.astro, with "Download the app" and "Subscribe" under it). The architecture drawing is
+          lower on this page (#built, expanded, with peel and stepper) and on About (#how-aipolicy-is-built); the hero
+          links to it. Without the film files the slot is empty. */}
       <section class="hm-hero">
         <div class="ds-wrap hm-hero__g">
           <div class="hm-hero__copy">
-            <h1 class="hm-hero__brand"><Brand /></h1>
-            <p class="hm-hero__tag"><span class="hm-ai">{home.kineticWords[0]}</span> {P.hero.titleRest}</p>
+            {/* Owner, 2 Dec 2026: the large "aipolicy" wordmark above the line is removed (the name is already in the header and on
+                the film's screen); the line is the page's heading, with the name kept for screen readers and search. */}
+            <h1 class="hm-hero__tag"><span class="visually-hidden">aipolicy: </span><span class="hm-ai">{home.kineticWords[0]}</span> {P.hero.titleRest}</h1>
             <p class="hm-hero__l">{H.hero.line}</p>
             <div class="hm-hero__btns">
               {open(P.hero.primary) && <a class="ds-btn" href={P.hero.primary.href}>{P.hero.primary.label} <Arrow /></a>}
               {open(P.hero.secondary) && <a class="ds-btn ds-btn--ink" href={P.hero.secondary.href}>{P.hero.secondary.label} <Arrow /></a>}
             </div>
-            {/* the film slot (components/Film.astro): nothing until the film files are in public/video/ */}
-            {film}
+            <p class="hm-figfoot"><a href="#built">{H.hero.seeBuilt} <span aria-hidden="true">↓</span></a></p>
           </div>
-          <figure class="hm-hero__fig" aria-label={H.hero.figure}>
-            <Blueprint variant="compact" id="bp-hero" />
-            <figcaption class="hm-figfoot">
-              <a href="#built">{H.hero.seeBuilt} <span aria-hidden="true">↓</span></a>
-              <button class="ds-tb" type="button" data-bp-play data-pause={B.ui.pause} data-play={B.ui.play} hidden>{B.ui.pause}</button>
-            </figcaption>
-          </figure>
+          <div class="hm-hero__film">{film}</div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- four arms, one record (first after the hero, owner 2 Dec 2026) */}
+      {/* Each card opens its arm's page: the arm's name is a stretched link over the whole card; the card's own links
+          sit above it and keep working. Hover and keyboard focus tint the card in the arm's colour and lift it. */}
+      <section class="ds-band hm-arms-band" id="arms" aria-labelledby="arms-h">
+        <div class="ds-wrap ds-wrap--r">
+          <div class="ds-sec-head"><p class="ds-key">{H.arms.key}</p><h2 id="arms-h">{H.arms.title}</h2><p>{H.arms.intro}</p></div>
+          <ul class="hm-arms">
+            {P.hero.arms.filter(open).map((a) => {
+              const x = H.arms.items[a.href] ?? { links: [] };
+              return (
+                <li style={`--a:${a.color}`}>
+                  <span class="hm-arms__n ds-mono" aria-hidden="true">{a.num}</span>
+                  <h3><a class="hm-arms__go" href={a.href}>{a.name}</a></h3>
+                  <StatusChip live={ARM_LIVE[a.href]} />
+                  <p>{a.text}</p>
+                  <ul>{x.links.filter(open).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+                  {x.more && <a class="hm-more" href={a.href}>{x.more} <span aria-hidden="true">→</span></a>}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       {/* ---------------------------------------------------------------- in plain words */}
       <div class="hm-plain"><div class="ds-wrap ds-wrap--r"><PlainWords page="home" /></div></div>
-
-      {/* ---------------------------------------------------------------- start here: six doors */}
-      {doors.length > 0 && (
-        <section class="ds-band hm-start" id="start" aria-labelledby="start-h">
-          <div class="ds-wrap ds-wrap--r">
-            <div class="ds-sec-head"><p class="ds-key">{H.start.key}</p><h2 id="start-h">{H.start.title}</h2><p>{H.start.intro}</p></div>
-            <ul class="hm-tiles">
-              {doors.map((d) => (
-                <li>
-                  <a href={d.href} class="hm-tile">
-                    <span class="hm-tile__door" aria-hidden="true">{d.letter}</span>
-                    <span class="hm-tile__who">{d.who}</span>
-                    <b>{d.title}</b>
-                    <span class="hm-tile__l">{d.text}</span>
-                    <span class="hm-tile__go">{H.start.startsAt} {d.go} <span aria-hidden="true">→</span></span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {/* ---------------------------------------------------------------- why aipolicy */}
       <section class="ds-band ds-band--tint hm-why" aria-labelledby="why-h">
@@ -148,27 +152,27 @@ export default function HomePage({ film, live }) {
       {/* ---------------------------------------------------------------- what is new (island; nothing without the API) */}
       {live}
 
-      {/* ---------------------------------------------------------------- four arms, one record */}
-      <section class="ds-band hm-arms-band" id="arms" aria-labelledby="arms-h">
-        <div class="ds-wrap ds-wrap--r">
-          <div class="ds-sec-head"><p class="ds-key">{H.arms.key}</p><h2 id="arms-h">{H.arms.title}</h2><p>{H.arms.intro}</p></div>
-          <ul class="hm-arms">
-            {P.hero.arms.filter(open).map((a) => {
-              const x = H.arms.items[a.href] ?? { links: [] };
-              return (
-                <li style={`--a:${a.color}`}>
-                  <span class="hm-arms__n ds-mono" aria-hidden="true">{a.num}</span>
-                  <h3><a href={a.href}>{a.name}</a></h3>
-                  <StatusChip live={ARM_LIVE[a.href]} />
-                  <p>{a.text}</p>
-                  <ul>{x.links.filter(open).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-                  {x.more && <a class="hm-more" href={a.href}>{x.more} <span aria-hidden="true">→</span></a>}
+      {/* ---------------------------------------------------------------- start here: six doors ("What brings you here?"), the last section (owner 2 Dec 2026) */}
+      {doors.length > 0 && (
+        <section class="ds-band hm-start" id="start" aria-labelledby="start-h">
+          <div class="ds-wrap ds-wrap--r">
+            <div class="ds-sec-head"><p class="ds-key">{H.start.key}</p><h2 id="start-h">{H.start.title}</h2><p>{H.start.intro}</p></div>
+            <ul class="hm-tiles">
+              {doors.map((d) => (
+                <li>
+                  <a href={d.href} class="hm-tile">
+                    <span class="hm-tile__door" aria-hidden="true">{d.letter}</span>
+                    <span class="hm-tile__who">{d.who}</span>
+                    <b>{d.title}</b>
+                    <span class="hm-tile__l">{d.text}</span>
+                    <span class="hm-tile__go">{H.start.startsAt} {d.go} <span aria-hidden="true">→</span></span>
+                  </a>
                 </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

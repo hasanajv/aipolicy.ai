@@ -1,5 +1,6 @@
 ---
 // AI Incident Map — dashboard: the map, the timeline, key figures and breakdowns (live from /v1/incidents).
+import ExploreEntry from '../../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import IncidentShell from '../../../components/incident/IncidentShell.astro';
 import IncidentDashboard from '../../../components/incident/IncidentDashboard.jsx';
 import T from '../../../content/incident-map.json';
@@ -13,5 +14,6 @@ import '../../../styles/ds-method.css';
 <IncidentShell landing title={T.dash.title} lede={T.dash.lede} section="" pageTitle={T.dash.pageTitle} description={T.dash.description} jsonLd={[datasetLd]}>
   <div class="ds-plain-slot"><PlainWords page="incident-map" /></div>
   <DsRuntime />
+  <ExploreEntry client:load dataset="incident-map" />
   <IncidentDashboard client:load />
 </IncidentShell>

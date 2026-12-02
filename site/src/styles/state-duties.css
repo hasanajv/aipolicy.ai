@@ -108,3 +108,9 @@
 .sd-strip h2 { margin: 0 0 4px; font: 700 15px 'Sora', sans-serif; color: #161A22; }
 .sd-strip p { margin: 0 0 4px; font-size: 14px; line-height: 1.55; color: #3A3F4B; }
 .sd-strip a { color: #161A22; font-weight: 600; }
+/* Show what exists first (owner, 2 Dec 2026): the order control above the duties of one law */
+.sd-order { display:inline-flex; align-items:center; border:1px solid #DCD6C8; border-radius:6px; overflow:hidden; font-size:12.5px; margin:0 0 14px; }
+.sd-order__k { padding:0 10px; color:#4A4F5C; font-weight:600; }
+.sd-order button { border:0; border-left:1px solid #DCD6C8; background:#FDFBF7; padding:6px 10px; min-height:32px; font:inherit; font-weight:600; color:#161A22; cursor:pointer; }
+.sd-order button[aria-pressed="true"] { background:#161A22; color:#F6F3EC; }
+.sd-order button:hover:not([aria-pressed="true"]) { background:#FBF0EC; }

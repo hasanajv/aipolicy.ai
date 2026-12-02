@@ -2,6 +2,8 @@
 // (with counts), sort and pages, a details row with every field and its note ("as stated"), and — for the model tracker —
 // a side-by-side comparison the reader chooses (≤ 4). Profiles list one entity per card with its items over time; the
 // calendar lists conferences soonest first. Nothing is ranked: the sorts are the API's (date, name, title).
+import XP from '../../../content/explorer.json';
+import { hasNotYet } from '../../explorer/ids.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useGet, dateText, rangeText, num, fill, toCsv, download } from './data.js';
 import { API_BASE } from '../../../lib/api.js';
@@ -137,12 +139,21 @@ function Compare({ src, def, ids, O, onRemove }) {
   );
 }
 
+// Show what exists first (owner, 2 Dec 2026): a tracker whose rows can be "not yet assessed" opens on "Evidence first"
+// (the API's sort=content: Done, Partly, the rest, then the rows not yet assessed, alphabetical within); those rows are
+// set apart under a quiet separator and folded after a few. The tracker's own sorts stay in the sort control.
+const SF = XP.showFirst;
+const firstEmpty = (items) => items.findIndex((x) => x.empty);
 function TablePanel({ src, def, O, preview }) {
+  const content = hasNotYet(def);
+  const defSort = content ? 'content' : def.default_sort;
+  const sorts = content ? [{ key: 'content', label: SF.evidenceFirst }, ...def.sorts] : def.sorts;
+  const [showEmpty, setShowEmpty] = useState(false);
   const [p, setP] = useState(() => {
     const u = readUrl();
-    if (u.t !== def.key) return { q: '', sort: def.default_sort, page: 1 };
+    if (u.t !== def.key) return { q: '', sort: defSort, page: 1 };
     const f = Object.fromEntries(def.filters.filter((x) => u[x.field]).map((x) => [x.field, u[x.field]]));
-    return { q: u.q ?? '', sort: def.sorts.some((s) => s.key === u.sort) ? u.sort : def.default_sort, page: Math.max(1, Number(u.page) || 1), ...f };
+    return { q: u.q ?? '', sort: sorts.some((s) => s.key === u.sort) ? u.sort : defSort, page: Math.max(1, Number(u.page) || 1), ...f };
   });
   const [qIn, setQIn] = useState(p.q);
   const [busyCsv, setBusyCsv] = useState(false);
@@ -192,8 +203,8 @@ function TablePanel({ src, def, O, preview }) {
               </select></label>
           );
         })}
-        {def.sorts.length > 1 && <label class="obs-field"><span class="obs-field__label">{O.trackers.sort}</span>
-          <select value={p.sort} onChange={(e) => setP({ ...p, sort: e.currentTarget.value, page: 1 })}>{def.sorts.map((s) => <option value={s.key}>{s.label}</option>)}</select></label>}
+        {sorts.length > 1 && <label class="obs-field"><span class="obs-field__label">{O.trackers.sort}</span>
+          <select value={p.sort} onChange={(e) => setP({ ...p, sort: e.currentTarget.value, page: 1 })}>{sorts.map((s) => <option value={s.key}>{s.label}</option>)}</select></label>}
         <div class="obs-tools">
           {filtered && <button type="button" class="obs-tool" onClick={() => { setQIn(''); setP({ q: '', sort: p.sort, page: 1 }); }}>{O.trackers.reset}</button>}
           <button type="button" class="obs-tool" onClick={copyLink}>{copied ? O.trackers.copied : O.trackers.share}</button>
@@ -209,8 +220,9 @@ function TablePanel({ src, def, O, preview }) {
           {d.items.length > 0 && <div class="obs-table-wrap"><table class={`obs-table obs-table--rows${r.loading ? ' is-loading' : ''}`}>
             <thead><tr>{cols.map((c) => <th scope="col">{c.label}</th>)}<th scope="col"><span class="visually-hidden">{O.trackers.details}</span></th></tr></thead>
             <tbody>
-              {d.items.map((it) => [
-                <tr class={it.review_state ? `is-${it.review_state}` : ''}>
+              {d.items.filter((it, i) => !(p.sort === 'content' && it.empty && !showEmpty && i >= firstEmpty(d.items) + 3)).map((it, i) => [
+                p.sort === 'content' && i === firstEmpty(d.items) && <tr class="obs-sep"><th scope="rowgroup" colSpan={cols.length + 1}>{fill(SF.notYet, { n: num(d.items.filter((x) => x.empty).length) })}</th></tr>,
+                <tr class={`${it.review_state ? `is-${it.review_state}` : ''}${it.empty ? ' is-empty' : ''}`}>
                   {cols.map((c, i) => <td data-label={c.label} class={i === 0 ? 'obs-td-item' : `obs-td-${c.kind}`}>{i === 0 ? <ItemCell def={def} it={it} O={O} compare={def.compare && (
                     <input type="checkbox" class="obs-check" checked={cmp.includes(it.id)} disabled={!cmp.includes(it.id) && cmp.length >= def.compare.max} aria-label={`${O.trackers.compare}: ${nameOf(it)}`} onChange={() => toggle(it.id)} />)} /> : <Value f={c} it={it} compact O={O} />}</td>)}
                   <td class="obs-td-more"><button type="button" class="obs-linkbtn" aria-haspopup="dialog" onClick={() => setOpen(it)}>{O.trackers.details} →</button></td>
@@ -218,6 +230,8 @@ function TablePanel({ src, def, O, preview }) {
               ])}
             </tbody>
           </table></div>}
+          {p.sort === 'content' && d.items.filter((x) => x.empty).length > 3 && <p class="obs-small"><button type="button" class="obs-linkbtn" aria-expanded={showEmpty ? 'true' : 'false'} onClick={() => setShowEmpty(!showEmpty)}>
+            {showEmpty ? SF.showFewer : fill(SF.showAll, { n: num(d.items.filter((x) => x.empty).length) })}</button></p>}
           {(d.total > d.pageSize || size > SIZES[0]) && (
             <div class="obs-tablefoot">
               {d.total > d.page * d.pageSize && size < SIZES.at(-1) && <button type="button" class="obs-more-btn" onClick={() => { const next = SIZES[SIZES.indexOf(size) + 1]; setSize(next); setP({ ...p, page: 1 }); }}>

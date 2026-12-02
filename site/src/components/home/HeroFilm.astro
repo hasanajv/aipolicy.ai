@@ -1,0 +1,145 @@
+---
+// The intro film in the home hero (owner, 2 Dec 2026: "replace the architecture drawing with the intro film itself,
+// playable right there … framed so it does not look like a generic embed"). The film sits in a monitor drawn in the
+// Blueprint language (thin ink strokes on the warm paper, a stand, registration marks, the app's phone beside it);
+// under it, two actions: Download the app and Subscribe. The architecture drawing moved down the page (#built) and is
+// also on About (#how-aipolicy-is-built); the hero links to it.
+//
+// - Rendered only when the film file is in site/public/video/ at build time (like components/Film.astro).
+// - It never plays by itself. Without JavaScript the video element has its own controls and one MP4 source. With
+//   JavaScript a large play button covers the poster; pressing it chooses the file (720p on small screens, data-saver
+//   and slow connections; WebM, then the 1080p MP4 otherwise), turns the English captions on and plays with sound.
+// - preload="none": nothing of the film is fetched before the reader presses play.
+// - The full / 60-second switch appears only when the 60-second cut is in public/video/.
+// - The phone and the stand are decorative (aria-hidden) and are dropped on phones, where the frame is a plain bezel.
+// Wording: content/home-design.json `film` (approved player wording) and `heroFilm` (DRAFT: the two actions).
+import fs from 'node:fs';
+import path from 'node:path';
+import H from '../../content/home-design.json';
+import F5 from '../../content/arms/five-arms.json';
+import { isApp } from '../../lib/app-mode.js';
+import { on, hiddenHref, pricingListed } from '../../lib/features.js';
+import '../../styles/ds.css';
+import '../../styles/hero-film.css';
+
+const F = H.film, f = F.files, X = H.heroFilm;
+const has = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
+const available = !isApp && has(f.mp4);
+const small = has(f.mp4Small) ? f.mp4Small : f.mp4;
+const full = { mp4: f.mp4, small, webm: has(f.webm) ? f.webm : null, vtt: has(f.captions) ? f.captions : null };
+const short = has(f.shortMp4) ? { mp4: f.shortMp4, small: f.shortMp4, webm: null, vtt: has(f.shortCaptions) ? f.shortCaptions : null } : null;
+const poster = has(f.poster) ? f.poster : undefined;
+// the two actions, each only while its page operates (content/features.json)
+const download = !hiddenHref(X.downloadHref) ? X.downloadHref : null;
+const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHref) ? X.subscribeHref
+  : on('monthlySignup') && !hiddenHref(X.subscribeFallbackHref) ? X.subscribeFallbackHref : null;
+---
+{available && (
+  <div class="hf">
+    <figure class="hf__stage">
+      <span class="hf__reg hf__reg--tl" aria-hidden="true"></span><span class="hf__reg hf__reg--tr" aria-hidden="true"></span>
+      <span class="hf__reg hf__reg--bl" aria-hidden="true"></span><span class="hf__reg hf__reg--br" aria-hidden="true"></span>
+      <div class="hf__monitor">
+        <div class="hf__screen">
+          <video class="hf__v" controls playsinline preload="none" poster={poster} data-hf-video
+            data-full={JSON.stringify(full)} data-short={short ? JSON.stringify(short) : undefined} data-captions-label={F.captionsLabel}
+            aria-label={F.title}>
+            <source src={small} type="video/mp4" />
+            {full.vtt && <track kind="captions" srclang="en" label={F.captionsLabel} src={full.vtt} default />}
+            <p>{F.fallback} <a href={f.mp4}>{F.open}</a></p>
+          </video>
+          <button class="hf__play" type="button" data-hf-play aria-label={`${F.label} · ${F.meta}`} hidden>
+            <span class="hf__lbl"><span class="hf__disc" aria-hidden="true"></span><b>{F.label}</b></span>
+          </button>
+        </div>
+        <figcaption class="hf__chin">
+          <span class="hf__led" aria-hidden="true"></span>
+          <span class="hf__meta ds-mono">{F.meta}</span>
+          {short && (
+            <span class="hf__cuts hm-filmd__cuts" role="group" aria-label={F.title}>
+              <button class="hf__cut" type="button" data-hf-cut="full" aria-pressed="true">{F.full}</button>
+              <button class="hf__cut" type="button" data-hf-cut="short" aria-pressed="false">{F.short}</button>
+            </span>
+          )}
+        </figcaption>
+      </div>
+      <svg class="hf__stand" viewBox="0 0 240 46" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax meet">
+        <path d="M100 0 L92 34 H148 L140 0" fill="#EFEAE0" stroke="#161A22" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M60 44 Q60 34 76 34 H164 Q180 34 180 44 Z" fill="#FDFBF7" stroke="#161A22" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M104 8 H136" stroke="#B23B2E" stroke-width="1.4" />
+      </svg>
+      <svg class="hf__phone" viewBox="0 0 92 184" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="90" height="182" rx="13" fill="#FDFBF7" stroke="#161A22" stroke-width="1.5" />
+        <rect x="7" y="13" width="78" height="158" rx="3" fill="#F6F3EC" stroke="#161A22" stroke-width=".8" />
+        <rect x="36" y="6" width="20" height="3" rx="1.5" fill="#161A22" />
+        <rect x="7" y="13" width="78" height="20" fill="#161A22" />
+        <text x="13" y="27" font-family="Sora, sans-serif" font-size="9.5" font-weight="800" fill="#E8785A">ai<tspan fill="#F6F3EC">policy</tspan></text>
+        <rect x="13" y="41" width="44" height="5" fill="#161A22" /><rect x="13" y="50" width="62" height="3" fill="#9AA0AC" />
+        <g>
+          <rect x="13" y="60" width="66" height="18" fill="#fff" stroke="#DCD6C8" stroke-width=".8" /><rect x="13" y="60" width="66" height="2.4" fill="#8E2E24" /><rect x="17" y="67" width="34" height="3" fill="#161A22" />
+          <rect x="13" y="82" width="66" height="18" fill="#fff" stroke="#DCD6C8" stroke-width=".8" /><rect x="13" y="82" width="66" height="2.4" fill="#2F5D62" /><rect x="17" y="89" width="40" height="3" fill="#161A22" />
+          <rect x="13" y="104" width="66" height="18" fill="#fff" stroke="#DCD6C8" stroke-width=".8" /><rect x="13" y="104" width="66" height="2.4" fill="#7A5C3E" /><rect x="17" y="111" width="30" height="3" fill="#161A22" />
+          <rect x="13" y="126" width="66" height="18" fill="#fff" stroke="#DCD6C8" stroke-width=".8" /><rect x="13" y="126" width="66" height="2.4" fill="#B23B2E" /><rect x="17" y="133" width="36" height="3" fill="#161A22" />
+        </g>
+        <path d="M7 156 H85" stroke="#DCD6C8" stroke-width=".8" />
+        <g fill="#9AA0AC"><circle cx="20" cy="164" r="2.2" fill="#B23B2E" /><circle cx="37" cy="164" r="2.2" /><circle cx="54" cy="164" r="2.2" /><circle cx="71" cy="164" r="2.2" /></g>
+      </svg>
+    </figure>
+    {(download || subscribe) && (
+      <div class="hf__acts">
+        {download && (
+          <a class="hf__act" href={download}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="1.5" width="10" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M10 6v6M7.5 9.5 10 12l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <span>{X.download}</span><span class="hf__arr" aria-hidden="true">→</span>
+          </a>
+        )}
+        {subscribe && (
+          <a class="hf__act hf__act--red" href={subscribe}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="4.5" width="16" height="11" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M2.5 5 10 11l7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <span>{X.subscribe}</span><span class="hf__arr" aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  const v = document.querySelector('video[data-hf-video]') as HTMLVideoElement | null;
+  const btn = document.querySelector('[data-hf-play]') as HTMLButtonElement | null;
+  if (v && btn) {
+    const box = v.closest('.hf') as HTMLElement;
+    // the 720p file for small screens, data-saver and slow connections
+    const light = () => {
+      const c = (navigator as any).connection;
+      return matchMedia('(max-width: 760px)').matches || !!c?.saveData || /(^|-)(2g|3g)$/.test(c?.effectiveType || '');
+    };
+    const captionsOn = () => { for (const t of Array.from(v.textTracks)) if (t.kind === 'captions') t.mode = 'showing'; };
+    const load = (cut: string) => {
+      const f = JSON.parse((cut === 'short' ? v.dataset.short : v.dataset.full) || 'null');
+      if (!f) return;
+      v.pause();
+      v.querySelectorAll('source, track').forEach((n) => n.remove());
+      const add = (tag: string, attrs: Record<string, string>) => { const n = document.createElement(tag); Object.entries(attrs).forEach(([k, val]) => n.setAttribute(k, val)); v.prepend(n); };
+      // prepend keeps the fallback paragraph last; added in reverse order
+      if (f.vtt) add('track', { kind: 'captions', srclang: 'en', label: v.dataset.captionsLabel || 'English', src: f.vtt, default: '' });
+      if (light()) add('source', { src: f.small, type: 'video/mp4' });
+      else { add('source', { src: f.mp4, type: 'video/mp4' }); if (f.webm) add('source', { src: f.webm, type: 'video/webm' }); }
+      v.load();
+      captionsOn(); v.addEventListener('loadedmetadata', captionsOn, { once: true });
+      box.querySelectorAll('[data-hf-cut]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.hfCut === cut)));
+    };
+    let started = false;
+    const start = (cut = 'full') => {
+      load(cut); started = true;
+      btn.hidden = true; v.controls = true; v.removeAttribute('tabindex'); box.classList.add('is-playing');
+      v.play().catch(() => {});
+      v.focus({ preventScroll: true });
+    };
+    // with JavaScript: the poster with one large play button; the native controls come with the first press
+    v.controls = false; btn.hidden = false; v.tabIndex = -1;
+    btn.addEventListener('click', () => start('full'));
+    box.querySelectorAll('[data-hf-cut]').forEach((b) => b.addEventListener('click', () => start((b as HTMLElement).dataset.hfCut || 'full')));
+    v.addEventListener('ended', () => { if (started) box.classList.remove('is-playing'); });
+  }
+</script>

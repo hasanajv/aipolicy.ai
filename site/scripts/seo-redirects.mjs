@@ -80,6 +80,7 @@ for (const a of QUERY_REDIRECTS) {
 // TEMPORARY redirect (302), so the address comes back by itself once the feature is switched on.
 lines.push('', '# Features not yet operating (content/features.json): temporary redirects until switched on');
 for (const h of hiddenRoutes()) {
+  if (lines.some((l) => l.startsWith(`${h.prefix ? `${h.route}*` : h.route} `))) continue;   // two switches share the address (/pricing/: subscriptions, pricingPage)
   if (resolveInBuild(dist, h.route)) { skipped.push(`${h.route}: a page exists at that address (feature ${h.key})`); continue; }
   if (!resolveInBuild(dist, h.fallback)) { skipped.push(`${h.route}: fallback ${h.fallback} is not a page of this build`); continue; }
   rule(h.prefix ? `${h.route}*` : h.route, h.fallback, '302');

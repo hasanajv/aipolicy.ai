@@ -55,11 +55,22 @@
 
 /* Cards */
 .dbc-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap:16px; }
-.dbc { display:flex; flex-direction:column; gap:10px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid var(--c, #B23B2E); min-width:0; scroll-margin-top:96px; }
+.dbc { position:relative; display:flex; flex-direction:column; gap:10px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid var(--c, #B23B2E); min-width:0; scroll-margin-top:96px; text-align:left; transition:background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+/* The whole card opens the database's main page (owner, 2 Dec 2026): the name is a stretched link; the buttons, the
+   licence link and the year columns sit above it and keep working. Hover / keyboard focus: the red index-card state. */
+.dbc:has(.dbc__go) { cursor:pointer; }
+.dbc__go { color:inherit; text-decoration:none; }
+.dbc__go::after { content:""; position:absolute; inset:0; z-index:0; }
+.dbc__go:focus-visible { outline:none; }
+.dbc a:not(.dbc__go), .dbc__cols { position:relative; z-index:1; }
+.dbc:has(.dbc__go):hover, .dbc:has(.dbc__go:focus-visible) { background:var(--card-hover-bg); border-top-color:var(--card-hover-rule); box-shadow:var(--card-hover-shadow); transform:var(--card-hover-lift); }
+.dbc:has(.dbc__go):hover .dbc__name, .dbc:has(.dbc__go:focus-visible) .dbc__name { color:#B23B2E; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+.dbc:has(.dbc__go:focus-visible) { outline:2px solid #B23B2E; outline-offset:2px; }
+.dbc:has(.dbc__go):hover .dbc__fact { background:#FDF7F4; }
 .dbc__kicker { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin:0; font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#4A4F5C; }
 .dbc__status { border:1px solid #DCD6C8; background:#F6F3EC; padding:2px 7px; border-radius:2px; font-size:10px; font-weight:700; }
 .dbc__name { margin:0; font-family:'Sora',sans-serif; font-weight:700; font-size:18px; line-height:1.25; letter-spacing:-0.01em; color:#161A22; }
-.dbc__what { margin:0; font-size:14.5px; line-height:1.55; color:#3A3F4B; }
+.dbc__what { margin:0; font-size:14.5px; line-height:1.55; color:#3A3F4B; text-align:left; hyphens:manual; }
 .dbc__big { margin:2px 0 0; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
 .dbc__big b { font-family:'SF Mono','Roboto Mono',monospace; font-size:30px; font-weight:700; line-height:1; color:#161A22; font-variant-numeric:tabular-nums; }
 .dbc__big b.dbc__dash { color:#8890A0; }
@@ -103,6 +114,6 @@
   .dbc { padding:16px 16px 14px; }
   .dbc__btn { flex:1 1 auto; justify-content:center; }
 }
-@media (prefers-reduced-motion: reduce) { .dbc__btn, .dbo__map path { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .dbc, .dbc__btn, .dbo__map path { transition:none; } .dbc:has(.dbc__go):hover, .dbc:has(.dbc__go:focus-visible) { transform:none; } }
 .dba--app .dbo { margin-top:16px; }
 .dbc__fact:last-child:nth-child(odd) { grid-column:1 / -1; }

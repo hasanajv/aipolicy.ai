@@ -15,3 +15,5 @@ The site has been through a credibility pass. Every claim must stay inside what 
 ## Working rule
 
 Never change site copy without asking me first.
+
+Every finished change is always published (owner, 2 Dec 2026): as soon as a change is built and checked, the previews it affects (website, app, admin panel) are republished at their usual links, and the owner is told what is now visible. Changes are never left waiting unpublished; if two jobs touch the same pages, publish as soon as the first is finished and again after the second.

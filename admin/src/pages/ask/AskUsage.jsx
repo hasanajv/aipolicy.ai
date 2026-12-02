@@ -4,7 +4,7 @@
 // stored, so none can be shown. Finance area (Super, Platform and Finance Administrators). Live data from
 // GET /admin/api/cost-control/ask-usage; the demo build shows clearly labelled sample data.
 import { useState } from 'preact/hooks';
-import { useLoad, PageHeader, Loading, Empty, Pill } from '../../ui.jsx';
+import { useLoad, PageHeader, Loading, Empty, Pill, api } from '../../ui.jsx';
 
 const usd = (n, d = 2) => (n == null ? '—' : `$${Number(n).toFixed(d)}`);
 const REASON = {
@@ -12,6 +12,7 @@ const REASON = {
   instruction_like: 'Instruction aimed at the system', rate_limited_minute: 'Rate limit (minute)', rate_limited_hour: 'Rate limit (hour)', rate_limited_day: 'Rate limit (day)',
   rate_limited_address: 'Rate limit (address)', daily_ceiling: 'Platform daily ceiling', allowance_exhausted: 'Monthly allowance used up', revenue_allocation: 'Revenue-backed allocation used up',
   switched_off: 'Ask switched off', model_price_unconfirmed: 'Model price not confirmed (catalogue)', ai_unavailable: 'AI unavailable', duplicate_request: 'Duplicate request', concurrency: 'Too many at once',
+  free_question_used: 'Free question already used (paywall)', free_daily_cap: 'Daily cap on free questions', free_ai_off: 'Free question while AI is off',
 };
 const CHANNEL = { research: 'Ask aipolicy', hub: 'Hub alias (/v1/intel/ask)' };
 
@@ -24,15 +25,52 @@ function Stat({ label, value, note }) {
   return <div class="card" style="padding:14px 16px; display:flex; flex-direction:column; gap:4px"><span class="muted" style="font-size:12.5px">{label}</span><strong style="font-size:20px">{value}</strong>{note && <span class="muted" style="font-size:12px">{note}</span>}</div>;
 }
 
+/** One free question per free account (owner, 2 Dec 2026): usage and the daily overall cap. Only a Super Administrator
+ *  changes the cap (with a reason; activity log). The estimate shows the cap the budget arithmetic gives today. */
+function FreeQuestions({ f, canEdit, onSaved }) {
+  const [cap, setCap] = useState(String(f.daily_cap));
+  const [reason, setReason] = useState('');
+  const [msg, setMsg] = useState(null);
+  const e = f.estimate || {};
+  const save = async (ev) => {
+    ev.preventDefault();
+    const r = await api('PUT', '/cost-control/ask-usage/free', { dailyCap: Number(cap), reason });
+    setMsg(r.ok ? { ok: true, text: `Saved: ${r.data.daily_cap} free questions a day.` } : { ok: false, text: r.data?.error === 'super_admin_only' ? 'Only a Super Administrator can change the cap.' : 'Not saved: give a whole number and a reason.' });
+    if (r.ok) { setReason(''); onSaved?.(); }
+  };
+  return (
+    <>
+      <h2 class="h2" style="margin:18px 0 8px">Free questions (one per free account)</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px">
+        <Stat label="Today (UTC)" value={`${f.today} / ${f.daily_cap}`} note={f.today >= f.daily_cap ? 'Cap reached: "Free questions are used up for today"' : 'free questions against the daily cap'} />
+        <Stat label="This month" value={f.month.questions} note={`${f.month.answered} answered · cost ${usd(f.month.cost_usd, 4)} (operational ledger, share "manual")`} />
+        <Stat label="Accounts that used theirs" value={f.accounts_used_ever} note="all time; no account is shown" />
+        <Stat label="Derived cap from the budget" value={e.derived_daily_cap == null ? '—' : e.derived_daily_cap}
+          note={e.reserved_usd == null ? `No price for ${e.model} in the catalogue` : `${usd(e.free_budget_usd)} a month ÷ ${e.days} days ÷ ${usd(e.reserved_usd, 4)} reserved per answer (${e.model}${e.price_confirmed ? '' : ', price not confirmed'})`} />
+      </div>
+      <div class="card" style="margin-top:10px; display:flex; flex-direction:column; gap:10px">
+        <p class="muted" style="margin:0">Arithmetic: half of the operational "manual" share ({usd(e.manual_share_usd)} → {usd(e.free_budget_usd)} a month) ÷ {e.days} days ÷ the gateway's reservation for one answer
+          (≈{e.input_tokens} input + {e.output_tokens} output tokens × {e.attempts} attempt(s){e.price_per_mtok ? ` at ${usd(e.price_per_mtok.input)} / ${usd(e.price_per_mtok.output)} per million tokens` : ''}). Default {e.default_daily_cap} a day (docs/COST-CONTROLS.md §4a). Paying subscribers are not affected.</p>
+        {canEdit ? <form onSubmit={save} style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end">
+          <label class="field" style="margin:0"><span>Daily cap (free questions a day)</span><input type="number" min="0" max="10000" step="1" value={cap} onInput={(ev) => setCap(ev.currentTarget.value)} /></label>
+          <label class="field" style="margin:0; flex:1 1 260px"><span>Reason (activity log)</span><input type="text" minLength={3} maxLength={500} required value={reason} onInput={(ev) => setReason(ev.currentTarget.value)} /></label>
+          <button class="btn btn--primary" type="submit">Save the cap</button>
+        </form> : <p class="muted" style="margin:0">Only a Super Administrator changes the cap.{f.updated_by ? ` Last set by ${f.updated_by}.` : ''}</p>}
+        {msg && <p role="status" style={`margin:0; color:${msg.ok ? 'var(--ok, #2F5D62)' : 'var(--bad, #B23B2E)'}`}>{msg.text}</p>}
+      </div>
+    </>
+  );
+}
+
 export default function AskUsage() {
   const [period, setPeriod] = useState(new Date().toISOString().slice(0, 7));
-  const { data: d, loading } = useLoad(`/cost-control/ask-usage?period=${period}`);
+  const { data: d, loading, reload } = useLoad(`/cost-control/ask-usage?period=${period}`);
   if (loading && !d) return <div class="card"><Loading rows={6} /></div>;
   if (!d) return <div class="card"><Empty title="Could not load the Ask aipolicy usage" /></div>;
   const L = d.ledger, C = d.cost_vs_revenue;
   return (
     <>
-      <PageHeader title="Ask aipolicy usage" sub="The research assistant chat (in build): paying subscribers only, US$3 of AI cost per account a month, funded by collected revenue. Read-only." />
+      <PageHeader title="Ask aipolicy usage" sub="The research assistant chat: paying subscribers (US$3 of AI cost per account a month, funded by collected revenue) and one free question per free account (operational ledger, daily cap). Read-only except the cap." />
       {d.demo && <p class="muted" role="note" style="margin:0 0 12px"><strong>Sample data</strong> (demo build): invented figures, nothing is live.</p>}
       <div class="card" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
         <label class="field" style="margin:0"><span>Month (UTC)</span><input type="month" value={period} onInput={(e) => e.currentTarget.value && setPeriod(e.currentTarget.value)} /></label>
@@ -52,6 +90,7 @@ export default function AskUsage() {
         <Stat label="Cost per paying account" value={C.cost_per_paying_account_usd == null ? '—' : usd(C.cost_per_paying_account_usd, 4)} />
         <Stat label="Unused allowances" value={usd(C.unused_allowances_usd)} note={`${d.users_at_limit} account(s) at their limit`} />
       </div>
+      {d.free && <FreeQuestions f={d.free} canEdit={!!d.can_edit_free} onSaved={reload} />}
       <h2 class="h2" style="margin:18px 0 8px">Usage per account (pseudonymous)</h2>
       <div class="card">
         <Table empty="No Ask aipolicy use this month." rows={d.users} cols={[

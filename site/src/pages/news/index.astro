@@ -5,6 +5,7 @@ import NewsLayout from '../../layouts/NewsLayout.astro';
 import NewsHome from '../../components/news/NewsHome.jsx';
 import StudyNews from '../../components/StudyNews.jsx';
 import ExperimentCard from '../../components/ExperimentCard.astro';
+import HomeLive from '../../components/home/HomeLive.jsx';   // "On the record this month", moved here from the home page (owner, 2 Dec 2026)
 import U from '../../content/news/ui.json';
 import N from '../../content/newsroom.json';
 import { buildFetch } from '../../lib/news.js';
@@ -25,4 +26,5 @@ const digestPreview = previewDigest();
     <StudyNews client:idle />
     <NewsHome client:load initial={front} digestPreview={digestPreview} digest={digest?.items?.length ? digest : null} />
   </div>
+  <HomeLive client:visible />
 </NewsLayout>

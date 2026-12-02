@@ -57,6 +57,17 @@ changes, change the text with it.
 > **Who processes it.** Our hosting and database provider and our e-mail delivery provider, as listed in this
 > policy. No one else receives account data.
 
+## Ask aipolicy: the free question and the chat history (owner decision of 2 Dec 2026, DRAFT)
+
+Shown on the privacy page under "Reader accounts" only while Ask aipolicy operates (`site/src/content/privacy.json`
+`askChat`, DRAFT; docs/WORDING-PACK-LAUNCH.md "Ask aipolicy chat (owner, 2 Dec 2026)"). What is stored: one row per
+account that used its free question (`ask_free_questions`: account, date, channel, state, cost; migration 374, deleted
+with the account) and, as before, one row per answered request (`ask_requests`: date, mode, number of records, cost,
+now also whether it was the free question). No question text, answer or address. The AI cost ledger
+(`ai_ledger_entries`) keeps the amount of each answer under the account id, which no longer leads to anyone once the
+account is deleted. Conversations are kept only in the reader's browser (localStorage `aipolicy_ask_chats:<pseudonym>`),
+never on the server.
+
 ## Things the owner must fill in or confirm before publishing
 
 1. **Processors.** Name the actual hosting/database provider and e-mail provider in the last paragraph (the

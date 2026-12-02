@@ -60,6 +60,9 @@ export interface Metering {
   account?: string | null;
   /** The same key twice: the second request is refused and neither run nor billed again. */
   idempotencyKey?: string;
+  /** Ask aipolicy's one free question of a free account (owner, 2 Dec 2026): charged to the OPERATIONAL ledger, share
+   *  "manual" (workflow 'ask_free'), never to the revenue-backed Ask ledger of paying accounts. */
+  free?: boolean;
 }
 export interface AiRequest<T> extends Metering {
   task: string;                 // e.g. "news.draft" — for the usage log
@@ -237,7 +240,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
   };
 
   // Steps 1–5 of the header (no provider has been contacted when any of them refuses).
-  const gate = async (models: (string | null | undefined)[] = [], task?: string, account?: string | null): Promise<Gate> => {
+  const gate = async (models: (string | null | undefined)[] = [], task?: string, account?: string | null, free = false): Promise<Gate> => {
     if (!cfg.enabled) throw new AiUnavailable('AI is switched off (AI_ENABLED=0)');
     const control = await readAiControl(db, !!cfg.startPaused);
     if (control.paused) throw new AiUnavailable('AI is paused in the admin panel (Settings, AI & automation); no AI call was made');
@@ -247,7 +250,10 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     const base = routeOf(task ?? 'unknown', t);
     // A request made for an authenticated account (forAccount: Ask aipolicy) is always charged to the Ask ledger, whatever
     // task it serves (e.g. the search embedding behind an answer): reader-triggered AI never touches the operational budget.
-    const route: Route = account && base.ledger === 'operational' ? { ...base, ledger: 'ask', workflow: 'ask_aipolicy', agent: base.agent ?? 'research_assistant' } : base;
+    // A free question (forFreeQuestion) is the exception: it is charged to the operational ledger, share "manual", as
+    // nonessential work (modules/research-assistant/free.ts; owner, 2 Dec 2026), whatever ledger the task row names.
+    const route: Route = free ? { ...base, ledger: 'operational', workflow: 'ask_free', agent: base.agent ?? 'research_assistant', essential: false, essentialAuthorised: false }
+      : account && base.ledger === 'operational' ? { ...base, ledger: 'ask', workflow: 'ask_aipolicy', agent: base.agent ?? 'research_assistant' } : base;
     if (route.ledger === 'operational') {
       if (control.dailyUsd != null && (await aiSpentToday(db)) >= control.dailyUsd) throw new AiUnavailable(`The daily AI limit of $${control.dailyUsd} is reached; AI resumes tomorrow (UTC)`);
       if (control.monthlyUsd != null && (await aiSpentThisMonth(db)) >= control.monthlyUsd) throw new AiUnavailable(`The monthly AI limit of $${control.monthlyUsd} is reached; AI resumes next month (UTC)`);
@@ -324,7 +330,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     status: () => ({ enabled: cfg.enabled, providers: providers.map(({ name, model, configured }) => ({ name, model, configured })) }),
     embed: embedClient ? async (req) => {
       const model = cfg.openai.embedModel!;
-      const g = await gate([model], req.task, req.account);
+      const g = await gate([model], req.task, req.account, !!req.free);
       const inTok = estimateTokens(...req.texts);
       checkInput(g, inTok, req.texts.map((t) => t.length), req.texts.length);
       const r = await metered<number[][]>(g, req, { task: req.task, provider: 'openai', model, version: 'embed', inTok, outMax: 0, perAttemptUsd: costOf(g.prices, model, inTok, 0) ?? 0 }, async (o) => {
@@ -335,7 +341,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     } : undefined,
     image: imageClient ? async (req) => {
       const model = cfg.openai.imageModel!;
-      const g = await gate([model], req.task, req.account);
+      const g = await gate([model], req.task, req.account, !!req.free);
       const inTok = estimateTokens(req.prompt);
       checkInput(g, inTok);
       const p = priceOf(g.prices, model);
@@ -353,7 +359,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
     } : undefined,
     async raw(req: RawRequest): Promise<RawResult> {
       if (req.provider === 'fake') throw new AiUnavailable('The fake provider exists only in tests (fakeAi); no AI call was made');
-      const g = await gate([req.model], req.task, req.account);
+      const g = await gate([req.model], req.task, req.account, !!req.free);
       const fixed = REASONING.test(req.model);
       const inTok = estimateTokens(req.system, req.user);
       checkInput(g, inTok, [req.user.length]);
@@ -378,7 +384,7 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
       return { text: r.value!.text, provider: req.provider, model: r.out.model, temperatureApplied: r.value!.temperatureApplied, usage: { input: r.out.inTok, output: r.out.outTok, costUsd: r.cost, ms: Date.now() - t0 } };
     },
     async json<T>(req0: AiRequest<T>): Promise<AiResult<T>> {
-      const g = await gate([], req0.task, req0.account);
+      const g = await gate([], req0.task, req0.account, !!req0.free);
       const t = g.task;
       // The task registry's output-token cap applies to this call, then the gateway's output limit.
       const want = Math.min(req0.maxTokens ?? 8000, t?.max_output_tokens ?? Infinity, g.limits.maxOutputTokens);
@@ -449,6 +455,20 @@ export function createAi(cfg: AiConfig, db: Db): Ai {
 export function forAccount(ai: Ai, account: string, idempotencyKey?: string): Ai {
   let n = 0;
   const m = (task: string): Metering => ({ account, ...(idempotencyKey ? { idempotencyKey: `${idempotencyKey}:${task}:${++n}` } : {}) });
+  return {
+    status: () => ai.status(),
+    json: (req) => ai.json({ ...req, ...m(req.task) }),
+    ...(ai.raw ? { raw: (req: RawRequest) => ai.raw!({ ...req, ...m(req.task) }) } : {}),
+    ...(ai.embed ? { embed: (req: { task: string; texts: string[] }) => ai.embed!({ ...req, ...m(req.task) }) } : {}),
+    ...(ai.image ? { image: (req: { task: string; prompt: string }) => ai.image!({ ...req, ...m(req.task) }) } : {}),
+  };
+}
+
+/** The same gateway for ONE free question of a free account (Ask aipolicy, owner 2 Dec 2026): every call carries the
+ *  account (for the usage log) and is charged to the operational ledger, share "manual" (gate above). */
+export function forFreeQuestion(ai: Ai, account: string, idempotencyKey?: string): Ai {
+  let n = 0;
+  const m = (task: string): Metering => ({ account, free: true, ...(idempotencyKey ? { idempotencyKey: `${idempotencyKey}:${task}:${++n}` } : {}) });
   return {
     status: () => ai.status(),
     json: (req) => ai.json({ ...req, ...m(req.task) }),

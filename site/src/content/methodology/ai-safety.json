@@ -688,9 +688,9 @@
               [
                 "Commitments and the public evidence of delivery, by developer (opens the page)",
                 "matrix",
-                "Rows = values of \"Developer\"; columns = values of \"Instrument\" (list order, only values present). A cell counts the published items of the row that have the column's value; a row total counts its items once. Rows are in name order. Each cell is split by \"Evidence of delivery\".",
+                "Rows = values of \"Developer\"; columns = values of \"Instrument\" (list order, only values present). A cell counts the published items of the row that have the column's value; a row total counts its items once. Rows with public evidence first, rows not yet assessed last, name order within (A–Z on request). Each cell is split by \"Evidence of delivery\".",
                 "",
-                "One row per developer, one column per instrument; each cell shows the developer's promise under that instrument by its evidence of delivery (done; done after the stated date; partial; no public evidence found; not yet due; not yet assessed). Rows in alphabetical order. Not a score and not a ranking: a status says what a public source shows."
+                "One row per developer, one column per instrument; each cell shows the developer's promise under that instrument by its evidence of delivery (done; done after the stated date; partial; no public evidence found; not yet due; not yet assessed). Rows with public evidence of delivery first, then the other stated states; rows not yet assessed last; alphabetical within each group (an A–Z order is one click away). Not a score and not a ranking: a status says what a public source shows."
               ],
               [
                 "Commitments by instrument and evidence of delivery",

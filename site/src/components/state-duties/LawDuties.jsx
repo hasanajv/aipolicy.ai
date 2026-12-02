@@ -4,11 +4,19 @@
 // searched with the date each was read. A duty on each member of a group folds its units into a table. The history of a
 // duty opens on demand (GET /v1/state-duties/duties/{id}/history). Every row carries the correction route for the
 // responsible authority. Wording DRAFT: content/state-duties.json.
+import XP from '../../content/explorer.json';
 import { useState } from 'preact/hooks';
 import { API_BASE } from '../../lib/api.js';
 import { apiEnabled, getJson, useJson } from '../dbviz/lib.js';
 import T from '../../content/state-duties.json';
 import StatusLine, { deadlineSentence, fill, fmtPartial, statusSentence } from './StatusLine.jsx';
+// Show what exists first (owner, 2 Dec 2026): done, partly and "as reported" first; then a notice not found; not yet due
+// next; "Not yet checked" last. A stable sort, so the article order stays the tiebreak. "Article order" keeps the law's order.
+const SF = XP.showFirst;
+const TIER = { done: 0, done_after_deadline: 0, partly: 1, as_reported_by_commission: 1, no_official_notice_found: 2, not_yet_due: 3, not_assessed: 4 };
+const tierOf = (st) => TIER[st] ?? 2;
+const byStatus = (units) => [...units].sort((a, b) => tierOf(a.status) - tierOf(b.status));
+const dutyRank = (d) => Math.min(9, ...d.units.map((u) => tierOf(u.status)));
 
 const L = T.law;
 const corrHref = (id, kind = 'organisation_response') => `/corrections/?dataset=state-duties&id=${encodeURIComponent(id)}&kind=${kind}`;
@@ -89,13 +97,13 @@ function Duty({ d }) {
         <p class="sd-ev__src"><a href={d.source_url} target="_blank" rel="noopener noreferrer">{L.words} ↗</a></p>
       </div>
       {d.note && <p class="sd-duty__note"><span class="ds-key ds-key--ink">{L.note}</span>{d.note}</p>}
-      {!group ? d.units.map((u) => <UnitLine u={u} d={d} open />) : (
+      {!group ? byStatus(d.units).map((u) => <UnitLine u={u} d={d} open />) : (
         <details class="sd-group" open={d.units.length <= 3}>
           <summary>{fill(L.units, { n: d.units.length })} · {fill(L.unitsTracked, { n: tracked })}</summary>
           <div class="ds-scroll" tabindex="0" role="region" aria-label={d.what}>
             <table class="ds-table sd-group__t">
               <thead><tr><th scope="col">{L.unit}</th><th scope="col">{L.status}</th></tr></thead>
-              <tbody>{d.units.map((u) => <tr><th scope="row">{u.unit_name}</th><td><UnitLine u={u} d={d} open={u.status !== 'not_assessed'} /></td></tr>)}</tbody>
+              <tbody>{byStatus(d.units).map((u) => <tr><th scope="row">{u.unit_name}</th><td><UnitLine u={u} d={d} open={u.status !== 'not_assessed'} /></td></tr>)}</tbody>
             </table>
           </div>
         </details>
@@ -107,6 +115,7 @@ function Duty({ d }) {
 
 export default function LawDuties() {
   const law = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('law') : null;
+  const [order, setOrder] = useState('status');
   const meta = useJson('/v1/state-duties/meta');
   const one = useJson(law ? `/v1/state-duties/laws/${encodeURIComponent(law)}` : null);
   if (!apiEnabled) return <p class="sd-state">{T.board.notConnected}</p>;
@@ -134,7 +143,12 @@ export default function LawDuties() {
           {' '}· <a href={`${API_BASE}/v1/state-duties/deadlines?law=${encodeURIComponent(d.law.id)}`}>{T.board.downloads.json}</a>
         </p>
       </header>
-      <div class="sd-law__list">{d.duties.map((x) => <Duty d={x} />)}</div>
+      <div class="sd-order" role="group" aria-label={SF.sortLabel}>
+        <span class="sd-order__k" aria-hidden="true">{SF.sortLabel}</span>
+        <button type="button" aria-pressed={order === 'status' ? 'true' : 'false'} onClick={() => setOrder('status')}>{SF.statusFirst}</button>
+        <button type="button" aria-pressed={order === 'article' ? 'true' : 'false'} onClick={() => setOrder('article')}>{SF.articleOrder}</button>
+      </div>
+      <div class="sd-law__list">{(order === 'status' ? [...d.duties].sort((a, b) => dutyRank(a) - dutyRank(b)) : d.duties).map((x) => <Duty d={x} />)}</div>
       <p class="ds-note sd-corrnote">{L.correctionNote}</p>
       {pick}
     </div>

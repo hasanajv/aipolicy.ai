@@ -71,7 +71,7 @@ operational message.
 
 | Prerequisite missing on the server | What the launch build shows |
 |---|---|
-| AI is off or paused | Ask aipolicy answers with the matching published records only ("AI answers are switched off at present…"), which is its real evidence-only mode; no new AI article, briefing or observatory briefing appears ("No article is published at the moment.", "No briefing is published for this observatory at the moment.") |
+| AI is off or paused | Ask aipolicy answers subscribers with the matching published records only ("AI answers are switched off at present…"), which is its real evidence-only mode; everyone else sees "Answers start when the service opens" and keeps the free question; no new AI article, briefing or observatory briefing appears ("No article is published at the moment.", "No briefing is published for this observatory at the moment.") |
 | No payment account, or no published plan | `/pricing/`: "No plan is on sale at the moment…" or "Online payment is not available at the moment…"; Ask leads to Subscribe as usual |
 | No e-mail sending | Sign-up and sign-in forms answer with their normal confirmation or error message; no e-mail arrives — **never launch in this state** |
 | No registry operator / keys | The report form's own error message; `/report-bias/status/`: "Reports cannot be checked online at the moment…" |
@@ -139,7 +139,7 @@ build in which the feature is off).
 
 | # | Feature (`features.json` key) | Prerequisite (to switch on, provide…) | Server flag (`GET /v1/features`) | Hidden while off |
 |---|---|---|---|---|
-| 1 | **Ask aipolicy** — research assistant chat (`ask`) | AI switched on in the admin panel (AI control → not paused) with a provider key (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`), **and** subscriptions open (row 4): Ask is for paying subscribers only (CLAUDE.md rule 4) | `ai` and `payments` | `/ask/`, `/research-assistant/`, `/intelligence-hub/ask/`; header button "Ask aipolicy"; Ask cards on Databases, Observatories, Research & Analysis; Hub menu item; "Ask aipolicy" in the architecture diagram, About and the app's More tab |
+| 1 | **Ask aipolicy** — research assistant chat (`ask`) | AI switched on in the admin panel (AI control → not paused) with a provider key (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`), **and** subscriptions open (row 4): Ask is for paying subscribers, plus ONE free question per free account (owner, 2 Dec 2026; daily overall cap, docs/COST-CONTROLS.md §4a); CLAUDE.md rule 4's new wording awaits the owner | `ai` and `payments` | `/ask/`, `/research-assistant/`, `/intelligence-hub/ask/`; header button "Ask aipolicy"; Ask cards on Databases, Observatories, Research & Analysis; Hub menu item; "Ask aipolicy" in the architecture diagram, About and the app's More tab |
 | 2 | **Bias Registry intake** — Report AI bias (`biasReporting`) | A named registry operator who triages reports (a responsible person), the report-encryption keys on the production server and production hosting with backups | `registryOperator` (`FEATURE_REGISTRY_OPERATOR=1`), `hosting` (`FEATURE_HOSTING=1`) | `/report-bias/`, `/report-bias/status/`, `/registry/delete/`, the Bias Registry page `/registry/`; header and phone-menu "Report AI bias" buttons; Report buttons on Databases, Home sectors, Contact; the Bias Registry database card; Methodology sections 02–03 (report → finding, verification levels); the app shortcut |
 | 3 | **AI-written content** — AIPolicy News articles, the Daily Briefing, observatory monthly briefings (`aiWriting`) | AI switched on (as row 1) and a person who approves every AI draft in the admin panel before publication | `ai` | `/news/briefing/`, `/news/search/`, `/news/bookmarks/`, `/news/article/`, `/news/section/*`, `/news/region/*`, built article pages; the news masthead's search and section menu; article lists on country profiles, search and Publications (the site answers "no articles" for every article request, `site/src/lib/news.js`); the observatory "Monthly briefing" section; "Reports and briefs" in the architecture; what About and the architecture say about AI ("AI off" ↔ "AI", two wordings) |
 | 4 | **Subscriptions** — pricing, subscribe, checkout (`subscriptions`) | A Stripe account with a live key (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_ALLOW_LIVE=1`) and published plans in the admin panel (Commerce) | `payments` | `/pricing/`; the Pricing item of the "aipolicy" menu, the app's More page and the sitemap list it in the `launch` profile, and in any other build once `five-arms.json pricing.listed` is true (`pricingListed()` in `site/src/lib/features.js`) |
@@ -167,8 +167,12 @@ that no version is available.
 4. In a browser at 1440 px and 390 px: the header/menus show the feature's buttons, the pages load without console
    errors and without horizontal overflow.
 5. Feature-specific:
-   - **ask** — a subscriber asks a question and gets an answer with sources; a non-subscriber is led to Subscribe; the
-     AI cost cap refuses a request over the cap (`api/test/research-assistant.test.ts`).
+   - **ask** — a subscriber asks a question and gets an answer with sources; a free account gets ONE full answer, its
+     second question shows the paywall card (plan and price, Subscribe); a signed-out visitor gets "Sign in to ask your
+     free question"; the AI cost cap refuses a request over the cap (`api/test/research-assistant.test.ts`,
+     `api/test/ask-free-question.test.ts`). Before switching AI on: confirm the Haiku price in the model catalogue and
+     check the free-question cap and its "derived" figure (admin → Ask aipolicy usage → Free questions). While AI is off,
+     non-subscribers see "Answers start when the service opens" and their free question stays unused.
    - **biasReporting** — submit a test report (`/report-bias/`), read its status with the claim code
      (`/report-bias/status/`), delete it (`/registry/delete/`); the report is encrypted at rest; triage appears in the
      admin panel (`api/test/report-form.test.ts`, registry tests).

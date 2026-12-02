@@ -133,6 +133,34 @@ depends on a provider package.
   `GET /v1/intel/search` stays public but is **keyword/index only**; semantic re-ranking (an embedding per query) runs
   only if an administrator switches "public semantic search" on (default off), on the operational ledger.
 
+## 4a. Free Ask questions: one per free account, a daily overall cap (owner, 2 Dec 2026)
+
+Every free account gets ONE Ask aipolicy question with a full AI answer (docs/RESEARCH-ASSISTANT.md §8a). Its cost is
+**not** in the revenue-backed Ask ledger (that belongs to paying accounts): the gateway charges it to the **operational
+ledger, share "manual"** (workflow `ask_free`, nonessential; exempt from the manual-approval rule, stopped by the
+"Ask off" switch). The share and the master cap bound the money in any case; the daily cap bounds the number of answers.
+
+**Default cap: 13 free questions a day** (`DEFAULT_FREE_DAILY_CAP`, `api/src/modules/research-assistant/free.ts`;
+setting `ask.free_questions.dailyCap`, migration 374; changed only by a Super Administrator):
+
+| Step | Figure |
+|---|---|
+| Operational cap | US$40 a month − safety margin US$2 = US$38, in shares: daily news 20, monthly cycle 14, newsletter 1, manual 3 |
+| Budget for free questions | half of the manual share: **US$1.50 a month** ÷ 31 days = US$0.048 a day |
+| One answer, input | prompt ≈2,700 characters + up to 10 records × ≈1,200 characters ≈ 15,000 characters ÷ 3 (the gateway's estimate) ≈ **5,000 tokens** |
+| One answer, output | at most **2,500 tokens** (`answer.ts` maxTokens) |
+| Routed model | `ask_aipolicy` is routine → `claude-haiku-5-5`, list price **US$0.10 / US$0.50** per million tokens (to be confirmed in the model catalogue before AI is switched on) |
+| Per attempt | 5,000 × 0.10/10⁶ + 2,500 × 0.50/10⁶ = US$0.0005 + US$0.00125 = **US$0.00175** |
+| Reserved by the gateway | × (1 + maxRetries 1) = **US$0.0035** |
+| Daily cap | floor(US$1.50 ÷ 31 ÷ US$0.0035) = floor(13.8) = **13** |
+| Worst case a month | 13 × 31 × US$0.0035 ≈ US$1.41 reserved; actual cost about half (one attempt, shorter answers) |
+
+If an administrator marks the task complex (`claude-sonnet-5-5`, US$2 / US$10): US$0.035 per attempt, US$0.07 reserved,
+and the same arithmetic gives **0 a day**. The admin page (Ask aipolicy usage → Free questions) recomputes this "derived"
+figure from the current catalogue, routing and limits next to the setting, so a change of model or price is visible.
+When the cap is reached the API answers 429 `free_daily_cap`: "Free questions are used up for today — try again
+tomorrow, or subscribe." The account keeps its free question. Paying subscribers are not affected.
+
 ## 5. Model catalogue
 
 `ai_models` (migration 276, 279, 280) is the only price source of the gateway: provider, model, input/output (and

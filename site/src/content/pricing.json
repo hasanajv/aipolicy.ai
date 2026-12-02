@@ -1,4 +1,5 @@
 {
+  "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): ask.text and the note \"One free question with a free account\" (notes) changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
   "_status": "DRAFT (aipolicy 2.0 Phase 6, 1 Dec 2026) — not approved. Every string below is new wording for the /pricing/ page, listed old → new in docs/WORDING-PACK-COMMERCE.md §E, and reuses the backend's draft lines (§C, §D) where one exists. No price, plan name or plan content is written here: they come only from GET /v1/commerce/products (the owner sets and publishes them in Commerce → Catalogue). The page is built but not listed: it stays out of the menu, the sitemap and search engines (noindex) until content/arms/five-arms.json pricing.listed is true (owner decision). Ask aipolicy keeps \"in build\" (CLAUDE.md rule 4); Intelligence Hub real-time alerts are not part of any plan and are not mentioned.",
   "pageTitle": "Pricing — aipolicy",
   "metaDescription": "Plans and licences for aipolicy: individual plans, institutional licences, data licences and API access, with what each plan includes and what it costs.",
@@ -37,7 +38,7 @@
   "ask": {
     "kicker": "Ask aipolicy",
     "badge": "",
-    "text": "Ask aipolicy, the research assistant, is available to paying subscribers. It answers from the published records, with a source for every statement."
+    "text": "Ask aipolicy, the research assistant, answers from the published records, with a source for every statement. One free question with a free account; after that, Ask aipolicy is for paying subscribers."
   },
   "institutions": {
     "title": "Institutions and data licences",
@@ -49,6 +50,7 @@
     "Cancel any time: your plan runs until the end of the period you paid for.",
     "Payments are handled by Stripe; aipolicy never sees your card details.",
     "The aipolicy monthly newsletter stays free.",
+    "One free question with a free account: Ask aipolicy answers it in full. After that, Ask aipolicy is part of the paid plans.",
     "Prices in US dollars."
   ],
   "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."

@@ -107,9 +107,10 @@ const inactiveStyle = 'font-weight:500;';
     </nav>
 
     <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
-      <a href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} class="icon-btn hdr-search" aria-current={path === nav.search.href ? 'page' : undefined} style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
+      {/* Owner, 2 Dec 2026: no search icon in the header of the home page. */}
+      {!isHome && <a href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} class="icon-btn hdr-search" aria-current={path === nav.search.href ? 'page' : undefined} style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
         <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-      </a>
+      </a>}
       {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
       </a>}
@@ -121,9 +122,9 @@ const inactiveStyle = 'font-weight:500;';
 
     <div class="hdr-phone">
       {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report hdr-report--phone">{nav.report.label}</a>}
-      <a href={nav.search.href} aria-label={nav.search.label} class="hdr-phone__search">
+      {!isHome && <a href={nav.search.href} aria-label={nav.search.label} class="hdr-phone__search">
         <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-      </a>
+      </a>}
     </div>
 
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">

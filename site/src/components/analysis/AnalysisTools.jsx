@@ -14,7 +14,7 @@ export default function AnalysisTools() {
   }, []);
   const tools = A.tools.filter((t) => !on || on[t.feature] !== false);
   return (
-    <ul class="arm-cards" data-tools>
+    <ul class="arm-cards" data-tools data-no-justify>
       {tools.map((t) => (
         <li class="arm-card" style="--c:#7A5C3E" data-tool={t.id}>
           <p class="an-toolcard__st"><StatusChip /></p>

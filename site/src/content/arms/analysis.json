@@ -1,4 +1,5 @@
 {
+  "_ask_chat_2dec": "DRAFT (Ask aipolicy chat, owner decision of 2 Dec 2026: one free question per free account; docs/WORDING-PACK-LAUNCH.md \"Ask aipolicy chat (owner, 2 Dec 2026)\"): ask.text changed from \"for paying subscribers (only)\" to the free-question wording. Not approved yet.",
   "_status": "DRAFT — not approved. Wording of the merged arm \"Research & Analysis\" (owner decision of 1 Dec 2026: Analysis and Research become one arm) and of its four analysis tools (Compare jurisdictions, Timeline, Trends, Signals) and their plain-language method page. Every string is listed old → new in docs/WORDING-PACK-RESEARCH-ANALYSIS.md for the owner's approval. The page /analysis/ now forwards to /research/ (301). The research parts of /research/ keep their approved wording (content/arms/research.json). No figure is written here: every number on these pages is counted from published records by the API (/v1/analysis/*) and links back to them.",
   "page": {
     "pageTitle": "Research & Analysis: AI policy research and data analysis — aipolicy",
@@ -28,7 +29,7 @@
       "moreNote": "Country profiles, the world map, coverage and governance indicators keep their pages in the Intelligence Hub."
     },
     "ask": {
-      "text": "Ask a research question of the published records, with a source for every statement. For paying subscribers.",
+      "text": "Ask a research question of the published records, with a source for every statement. Your first question is free with a free account.",
       "open": "Ask aipolicy",
       "href": "/ask/"
     }

@@ -2,7 +2,7 @@
 // (obs_records + the dataset's own table). The same functions serve the public API (mode 'public': PUBLISHED items only —
 // each with a recorded approval: a person's review, the owner's decision or the first release's AI check), the admin review list and the owner's review preview (mode 'preview':
 // candidates, items in review and published items; never served by the public API). Deterministic: the same data give
-// the same answer; orders by date, name or title only — never by a count or a score. No AI. Reads tables in SQL only (R4).
+// the same answer; orders by date, name or title — or, with sort=content, by the tier of its stated values (Done, Partly, other, not yet assessed; owner, 2 Dec 2026) — never by a count or a score. No AI. Reads tables in SQL only (R4).
 import type { Db } from '../../../db.js';
 import { observatory as scaffold } from '../../observatory/registry.js';
 import type { VocabMap } from '../../observatory/types.js';
@@ -125,17 +125,40 @@ function rowOut(def: TrackerDef, r: any, mode: Mode) {
     ...(mode !== 'public' ? { review_state: r.state, collected_at: iso(r.created_at) } : {}) };
 }
 
-/** The items of a tracker: filters, search, sort, pagination and facets (each counted without its own filter). */
+/** "Show what exists first" (owner, 2 Dec 2026). Codes that say a row has not been assessed or checked yet: such a row
+ *  is an EMPTY row (it says nothing yet). "Not stated" is not one of them: that the source does not state something is a
+ *  finding about the source. */
+export const NOT_YET_CODES = ['not_assessed', 'not_yet_assessed', 'not_checked', 'not_yet_checked'];
+/** Codes of a decided or evidenced state: Done-like first, then Partly-like. */
+const DONE_CODES = ['done', 'delivered', 'fulfilled', 'completed', 'met'];
+const PARTLY_CODES = ['partly', 'partial', 'partially', 'partly_done', 'in_progress'];
+const lit = (xs: string[]) => xs.map((x) => `'${x}'`).join(', ');
+/** The order of `sort=content`, as SQL: the tier of a row — 0 when a coded field is Done-like, 1 when Partly-like,
+ *  2 for any other row, 3 for an empty row (a coded field not yet assessed or checked, and nothing Done or Partly).
+ *  A tier, never a score: within a tier the tracker's own default order (alphabetical where that is the default). */
+export function contentTierSql(def: TrackerDef) {
+  const enums = def.fields.filter((f) => f.kind === 'enum').map((f) => `(${f.sql})::text`);
+  if (!enums.length) return { tier: '2', empty: 'false' };
+  const any = (codes: string[]) => `(${enums.map((e) => `${e} IN (${lit(codes)})`).join(' OR ')})`;
+  return { tier: `(CASE WHEN ${any(DONE_CODES)} THEN 0 WHEN ${any(PARTLY_CODES)} THEN 1 WHEN ${any(NOT_YET_CODES)} THEN 3 ELSE 2 END)`,
+    empty: `(NOT coalesce(${any(DONE_CODES)}, false) AND NOT coalesce(${any(PARTLY_CODES)}, false) AND coalesce(${any(NOT_YET_CODES)}, false))` };
+}
+
+/** The items of a tracker: filters, search, sort, pagination and facets (each counted without its own filter).
+ *  sort=content (every tracker, 2 Dec 2026): Done first, then Partly, then the other rows, the rows not yet assessed
+ *  last; within each tier the tracker's default order (contentTierSql). */
 export async function trackerRows(db: Db, def: TrackerDef, p: Record<string, string | undefined>, mode: Mode = 'public') {
   const params: unknown[] = [];
   const where = filterSql(def, p, params);
   const sortKey = p.sort ?? def.defaultSort;
-  const s = def.sorts[sortKey] ?? bad('sort', `one of ${Object.keys(def.sorts).join(', ')}`);
+  const s = sortKey === 'content' ? def.sorts[def.defaultSort]! : def.sorts[sortKey] ?? bad('sort', `one of ${['content', ...Object.keys(def.sorts)].join(', ')}`);
   const { page, size, offset } = paging(p);
   const base = `${baseSql(def, mode)}${where}`;
   const total = (await db.query<{ n: number }>(`SELECT count(*)::int AS n ${base}`, params)).rows[0]!.n;
-  const rows = (await db.query<any>(`SELECT ${selectList(def)} ${withEvidence(baseSql(def, mode))}${where}
-    ORDER BY ${s.sql} ${s.dir === 'desc' ? 'DESC NULLS LAST' : 'ASC NULLS LAST'}, lower(${def.title}), o.id LIMIT ${size} OFFSET ${offset}`, params)).rows;
+  const ct = contentTierSql(def);
+  const lead = sortKey === 'content' ? `${ct.tier}, ` : '';
+  const rows = (await db.query<any>(`SELECT ${selectList(def)}, ${ct.empty} AS content_empty ${withEvidence(baseSql(def, mode))}${where}
+    ORDER BY ${lead}${s.sql} ${s.dir === 'desc' ? 'DESC NULLS LAST' : 'ASC NULLS LAST'}, lower(${def.title}), o.id LIMIT ${size} OFFSET ${offset}`, params)).rows;
   const facets: Record<string, { value: string; label: string; n: number }[]> = {};
   for (const x of def.filters) {
     const fp: unknown[] = [];
@@ -147,7 +170,11 @@ export async function trackerRows(db: Db, def: TrackerDef, p: Record<string, str
     const order = cb ? Object.keys(cb) : null;
     facets[x.field] = fr.map((r) => ({ value: r.v, label: labelOf(f, r.v) ?? r.v, n: r.n })).sort((a, b) => (order ? order.indexOf(a.value) - order.indexOf(b.value) : a.label.localeCompare(b.label)));
   }
-  return { observatory: def.observatory, tracker: def.key, mode, total, page, pageSize: size, sort: sortKey, facets, items: rows.map((r) => rowOut(def, r, mode)) };
+  // `empty`: the row is not yet assessed or checked (contentTierSql), so a page can set such rows apart under a quiet
+  // separator; only on a tracker whose codebook has such a state.
+  const hasNotYet = def.fields.some((f) => f.kind === 'enum' && Object.keys(codebookOf(f) ?? {}).some((k) => NOT_YET_CODES.includes(k)));
+  return { observatory: def.observatory, tracker: def.key, mode, total, page, pageSize: size, sort: sortKey, facets,
+    items: rows.map((r) => ({ ...rowOut(def, r, mode), ...(hasNotYet ? { empty: r.content_empty === true } : {}) })) };
 }
 
 /** Up to `compare.max` items side by side, as stated (the reader chooses them). */
@@ -458,15 +485,20 @@ export async function trackerLinkSummary(db: Db, def: TrackerDef, p: Record<stri
 
 /** Open data of a table tracker: every item (JSON or CSV) with the licence, the method and the citation (owner decision of
  *  1 Dec 2026: observatory trackers are also offered as open data). Published items only on the public API. */
-export async function trackerOpenData(db: Db, def: TrackerDef, mode: Mode = 'public') {
+export async function trackerOpenData(db: Db, def: TrackerDef, mode: Mode = 'public', filters: Record<string, string | undefined> = {}) {
+  // filters (full explorer, 2 Dec 2026): q and the tracker's own filters, validated as on the list ("download what you
+  // see"); without them, every item.
+  const f = Object.fromEntries(Object.entries(filters).filter(([k, v]) => v && (k === 'q' || def.filters.some((x) => x.field === k))));
+  for (const k of Object.keys(filters)) if (!['format', 'sort', 'page', 'pageSize'].includes(k) && !(k in f) && filters[k]) bad(k, 'not a filter of this tracker');
   const items: any[] = [];
   for (let page = 1; page <= 50; page++) {
-    const r = await trackerRows(db, def, { pageSize: '100', page: String(page) }, mode);
+    const r = await trackerRows(db, def, { ...f, pageSize: '100', page: String(page) }, mode);
     items.push(...r.items);
     if (items.length >= r.total) break;
   }
   return { observatory: def.observatory, tracker: def.key, label: def.label, scope: def.scopeText, inclusion: def.inclusion ?? [], notes: def.notes,
-    fields: def.fields.map((f) => ({ key: f.key, label: f.label, kind: f.kind, note: f.note ?? null })), generated_at: new Date().toISOString(), items };
+    fields: def.fields.map((x) => ({ key: x.key, label: x.label, kind: x.kind, note: x.note ?? null })), generated_at: new Date().toISOString(),
+    ...(Object.keys(f).length ? { filters: f } : {}), items: items.map(({ empty: _e, ...it }) => it) };
 }
 /** CSV of a tracker's open data: the first line is the column header (machine-readable); the licence, method and citation
  *  travel in the HTTP Link header, the JSON envelope and the data package (coordinator decision, 1 Dec 2026). A cell that
