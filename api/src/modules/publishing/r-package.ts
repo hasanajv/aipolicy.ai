@@ -12,6 +12,7 @@
 // module adds nothing to the data; it decides only how R reads each column, and only from what the values allow — a
 // column is numeric, a Date or a factor only when every value that occurs fits, otherwise it stays text (never a
 // silent NA in R). The writers are shared with the Research Lab's exports (core/stat-files.ts).
+import { scrubContactText } from '../../core/contact-scrub.js';
 import { FileBuilder, csvCell, csvOf, rLoadScript, sha256Sums, type Cell, type DataFile, type ValueLabel, type VarSpec, type VarType } from '../../core/stat-files.js';
 import { zipStore } from '../../core/zip.js';
 import type { Citation, Licence } from './datasets.js';
@@ -82,10 +83,17 @@ export function columnSpec(f: RField, cells: Cell[]): { type: VarType; values?: 
   return { type: 'string', ...(vals.length ? { values: vals.map((v) => ({ value: v.code, label: v.label, code: v.code })), complete: false } : {}), cell: asText };
 }
 
+/**
+ * Personal contact data never leaves in a download (owner decision of 1 Dec 2026; core/contact-scrub.ts). The ZIP is
+ * binary, so the /v1 text middleware does not see it: every text cell (a whole URL excepted) and every README line is
+ * scrubbed here, whatever dataset builds the package.
+ */
+const scrubCell = (v: unknown) => (typeof v === 'string' && !/^https?:\/\/\S+$/.test(v) ? scrubContactText(v) : v);
+
 /** The data file of one table: safe variable names, the type of each column, the rows. */
 export function rDataFile(t: RTable): DataFile & { fields: RField[] } {
   const b = new FileBuilder(t.file, t.title);
-  const raw = t.rows.map((r) => t.fields.map((f, i) => normalise(r[i], f.format)));
+  const raw = t.rows.map((r) => t.fields.map((f, i) => normalise(scrubCell(r[i]), f.format)));
   const specs = t.fields.map((f, i) => columnSpec(f, raw.map((r) => r[i]!)));
   t.fields.forEach((f, i) => {
     const s = specs[i]!;
@@ -147,11 +155,11 @@ export async function rPackageFiles(p: RPackageInput): Promise<RPackageFile[]> {
     'What the data are',
     '  The records published at the moment of the download, with the same rows, fields and rules as the CSV, Excel and',
     '  JSON downloads of the same filters. Fields that are withheld there are withheld here.',
-    ...(p.notes ?? []).map((n) => `  ${n}`),
+    ...(p.notes ?? []).map((n) => `  ${scrubContactText(n)}`),
     '',
     'Licence',
     lic ? `  aipolicy's own work in this dataset: ${lic.name ?? lic.id}${lic.url ? ` (${lic.url})` : ''}.${lic.scope ? ` ${lic.scope}` : ''}` : '  No licence is recorded for this dataset.',
-    ...p.sourceLicence.map((l) => `  ${l}`),
+    ...p.sourceLicence.map((l) => `  ${scrubContactText(l)}`),
     '',
     'How to cite',
     `  ${p.citation?.text ?? `aipolicy. ${p.name}${p.dataAsOf ? `, data as of ${p.dataAsOf.slice(0, 10)}` : ''}.`}`,

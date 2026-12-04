@@ -24,6 +24,7 @@ import { applyCodingProposals, CODING_PROPOSALS_FILE } from '../src/algorithms/c
 import { JOBS, runJob } from '../src/worker.js';
 import { unzipStore } from '../src/core/zip.js';
 import { WITHHELD_RULE } from '../src/algorithms/constants.js';
+import { hasEmail } from '../src/core/contact-scrub.js';
 import { checkLoadR } from './r-check.js';
 
 process.env.HUB_STORAGE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'algo-register-test-'));
@@ -1090,5 +1091,25 @@ describe('algorithm register: keyword-rule codes are public only once a person c
     expect(lvl('The decision is not fully automated; a caseworker reviews it.')).toBe('human_decides_with_support');
     expect(derive.status('En desuso')).toBe('decommissioned');
     expect(derive.status('En validación')).toBe('pilot');
+  });
+});
+
+describe('algorithm register: no e-mail address in the Excel and R downloads (binary files skip the /v1 text scrub)', () => {
+  it('a source licence that quotes an address is scrubbed in the workbook and the R package; web addresses stay whole', async () => {
+    const ctx = await ready();
+    // as the Estonian register's footer does ("© 2024 Kratid | andmed@justdigi.ee")
+    await ctx.db.query(`UPDATE algo_sources SET licence = 'No licence stated (footer "© 2024 X | data.office@register.example")' WHERE id IN ('xx-register', 'eu-jrc-pstw')`);
+    const zip = unzipStore(new Uint8Array(await (await ctx.callAnon('GET', '/v1/algorithms/export.r.zip')).arrayBuffer()));
+    const rtext = [...zip.values()].map((v) => new TextDecoder().decode(v)).join('\n');
+    expect(rtext).toContain('No licence stated');
+    expect(hasEmail(rtext)).toEqual([]);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(Buffer.from(await (await ctx.callAnon('GET', '/v1/algorithms/dataset')).arrayBuffer()) as any);
+    const all: string[] = [];
+    for (const ws of wb.worksheets) ws.eachRow((r) => r.eachCell((c) => { all.push(String(c.value ?? '')); }));
+    const text = all.join('\n');
+    expect(text).toContain('No licence stated');
+    expect(hasEmail(text)).toEqual([]);
+    expect(all.some((v) => /^https?:\/\/\S+$/.test(v))).toBe(true);   // URL cells are not rewritten
   });
 });

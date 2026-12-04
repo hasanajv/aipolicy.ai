@@ -15,6 +15,7 @@ import { computeVisibility, type Visibility } from '../modules/publishing/field-
 import { guardFormula } from './merge.js';
 import { currentSnapshot, type Snapshot } from './store.js';
 import { PUBLIC_COLS, PUBLIC_JOIN, withPublicCoding } from './public-coding.js';
+import { scrubContactText } from '../core/contact-scrub.js';
 import { datasetTerms } from '../modules/publishing/datasets.js';
 
 const INK = 'FF161A22', RED = 'FFB23B2E', TEAL = 'FF00707B';
@@ -25,6 +26,10 @@ export function cell(v: unknown): string | number | null {
   if (typeof v === 'boolean') return v ? 'yes' : 'no';
   if (v instanceof Date) return v.toISOString().replace(/\.\d{3}Z$/, 'Z');
   let s = (typeof v === 'string' ? v : JSON.stringify(v)).replace(ILLEGAL, ' ').trim();
+  // No e-mail address or telephone number in any cell of any sheet (owner decision of 1 Dec 2026, core/contact-scrub.ts):
+  // the Sources, World landscape and Coverage sheets are written from the source tables, which keep the registers' own
+  // words. A cell that is one whole URL is left as it is (a link, never a contact).
+  if (!/^https?:\/\/\S+$/.test(s)) s = scrubContactText(s);
   if (s.length > 32000) s = `${s.slice(0, 32000)} […]`;
   return guardFormula(s) || null;
 }
@@ -183,6 +188,8 @@ export async function storeRegisterFile(db: Db, f: { relDir: string; filename: s
     [f.snapshot ?? null, f.runId ?? null, f.kind, f.sourceId ?? null, safe(f.filename), rel, f.data.length, sha])).rows[0]!;
 }
 
+/** Raise when the content rules of a cell change, so files stored under the old rules are never served again. */
+const FILE_FORMAT = 'contact-scrub-1';
 export const workbookName = (snapshot: string) => `aipolicy-global-algorithm-register-${snapshot}.xlsx`;
 /**
  * The Excel export of the current snapshot: the stored file if it is there, otherwise it is built now and stored.
@@ -195,7 +202,9 @@ export async function ensureWorkbook(db: Db, o: { root?: string; rebuild?: boole
   // The columns follow the completeness rule: the stored file is kept in a folder named after the hidden columns, so a
   // file written under another set of shown columns is never served (it is written again).
   const v = await computeVisibility(db, REGISTER_FIELDS);
-  const cols = `cols-${crypto.createHash('sha256').update([...v.hidden].sort().join(',')).digest('hex').slice(0, 12)}`;
+  // FILE_FORMAT is part of the folder name too: a change to what a cell may hold (contact scrub, 4 Dec 2026) makes every
+  // stored file stale, so it is written again instead of served.
+  const cols = `cols-${crypto.createHash('sha256').update(`${FILE_FORMAT}|${[...v.hidden].sort().join(',')}`).digest('hex').slice(0, 12)}`;
   if (!o.rebuild) {
     const f = (await db.query<StoredFile>(`SELECT id::text AS id, snapshot, kind, filename, storage_path, bytes::int AS bytes, sha256, created_at FROM algo_files WHERE kind = 'workbook' AND snapshot = $1 AND storage_path LIKE $2 ORDER BY created_at DESC LIMIT 1`, [snap.id, `%/${cols}/%`])).rows[0];
     // A person's confirmation after the file was written changes what is public: the file is written again.
