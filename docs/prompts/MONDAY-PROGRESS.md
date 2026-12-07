@@ -38,6 +38,9 @@ Until 18:00 Zurich time only Opus 5.5 is available. Decision (owner, 7 Dec): **e
 - [ ] Phase 8
 - [ ] Phase 5
 
+## Running now (18:08)
+Workflow `monday-phase-2-4`, run id `wf_17265a0c-a95`, script `/root/.claude/projects/-home-user-aipolicy-ai/f7e7793b-d6d6-5cd2-b4c4-a4a8f9e3c5f6/workflows/scripts/monday-phase-2-4-wf_17265a0c-a95.js`. Build lane: agreements fix → Where to turn → Commitments → Procurement → Phase 4 build. Research lane (Fable): first batches + independent check, files in api/data/research-2026-12/. Then integrate (import, thresholds, tests, progress). If the session restarts: resume with Workflow({scriptPath, resumeFromRunId}); cached steps are reused.
+
 ## Next step
 Phase 2: build parts (Fable research steps go to the waiting list).
 
