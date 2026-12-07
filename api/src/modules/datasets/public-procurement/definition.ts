@@ -53,7 +53,7 @@ const FIELDS: FieldDef[] = [
   { name: 'value_currency', label: 'Currency', kind: 'currency', table: 'specific' },
   { name: 'value_label', label: 'What the value is', kind: 'text', table: 'specific', max: 200, help: 'The notice\'s label, e.g. "awarded value", "estimated value".' },
   { name: 'procedure_type', label: 'Procedure', kind: 'text', table: 'specific', max: 300 },
-  { name: 'notice_date', label: 'Notice date', kind: 'date', table: 'specific', required: true, visibility: 'identity' },
+  { name: 'notice_date', label: 'Notice date', kind: 'date', table: 'specific', visibility: 'identity', help: 'Not required for publication (docs/PROCUREMENT.md §2): a USAspending award has no notice; then "not stated".' },
   { name: 'award_date', label: 'Award date', kind: 'date', table: 'specific' },
   { name: 'contract_start', label: 'Contract start', kind: 'date', table: 'specific' },
   { name: 'contract_end', label: 'Contract end', kind: 'date', table: 'specific' },

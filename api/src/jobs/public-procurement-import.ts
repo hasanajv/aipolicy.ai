@@ -29,7 +29,7 @@ import '../modules/datasets/index.js';
 import { PUBLIC_PROCUREMENT, PORTAL, cpvFamilies, NOT_STATED } from '../modules/datasets/public-procurement/definition.js';
 import { createRecord, loadRecord, publishByOwnerDecision, ObservatoryError, type Actor, type OwnerDecision } from '../modules/observatory/store.js';
 import type { ObsClaim, ObsSource } from '../modules/observatory/types.js';
-import { addHold } from '../modules/publishing/holds.js';
+import { addHold, decideHold } from '../modules/publishing/holds.js';
 import { takeSnapshot } from '../modules/api/snapshots.js';
 import { readGate, readVerdicts, checkStatus, type Gate, type CheckStatus } from './where-to-turn-import.js';
 
@@ -254,6 +254,26 @@ export async function importPublicProcurement(db: Db, files = researchFiles(), o
   return { records_before: before, records_after: after, snapshot, files: outcomes };
 }
 
+/**
+ * Retries publication of records this importer held ONLY because the publication checklist failed ("not published:
+ * checklist_open: …") — the check passed, the gate passed and nothing else held them. Used after a checklist rule is
+ * corrected (7 Dec 2026: notice_date is not required for publication, docs/PROCUREMENT.md §2). A record that still fails
+ * stays held; a published one closes its hold as "published" with a dated note. Nothing is deleted. No AI.
+ */
+export async function recheckChecklistHolds(db: Db) {
+  const rows = (await db.query<{ id: number; subject_id: string; checked_on: string }>(`SELECT id, subject_id, checked_on::text AS checked_on FROM pub_holds WHERE dataset = 'public-procurement' AND state = 'held'
+      AND check_name = $1 AND reason LIKE 'not published: checklist_open:%' ORDER BY id`, [CHECK_NAME])).rows;
+  let published = 0, still = 0;
+  for (const h of rows) {
+    try {
+      await publishByOwnerDecision(db, PUBLIC_PROCUREMENT, h.subject_id, { ...DECISION, checkedOn: String(h.checked_on).slice(0, 10), note: 'Published under decision P after the independent check; held earlier only by a checklist rule since corrected (notice date not required).' });
+      await decideHold(db, Number(h.id), 'published', { name: SYSTEM.name, staffId: null }, 'checklist rule corrected (notice date not required for publication); published under decision P, not yet reviewed by a person');
+      published++;
+    } catch (e) { if (!(e instanceof ObservatoryError)) throw e; still++; }
+  }
+  return { holds: rows.length, published, still_held: still };
+}
+
 export const loadContract = (db: Db, id: string) => loadRecord(db, PUBLIC_PROCUREMENT, id);
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -265,6 +285,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (!url) { console.error('DATABASE_URL is required'); process.exit(2); }
   const db = await openDb(url);
   await migrate(db);
-  console.log(JSON.stringify(await importPublicProcurement(db, files.length ? files.map((f) => path.resolve(f)) : researchFiles(), { dryRun: args.includes('--dry-run') }), null, 1));
+  if (args.includes('--recheck-holds')) console.log(JSON.stringify(await recheckChecklistHolds(db)));
+  else console.log(JSON.stringify(await importPublicProcurement(db, files.length ? files.map((f) => path.resolve(f)) : researchFiles(), { dryRun: args.includes('--dry-run') }), null, 1));
   await db.close();
 }

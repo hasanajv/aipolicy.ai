@@ -10,7 +10,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { PUBLIC_PROCUREMENT, cpvFamilies } from '../src/modules/datasets/public-procurement/index.js';
-import { importFile, importPublicProcurement, mapLine, portalOf, noticeKind } from '../src/jobs/public-procurement-import.js';
+import { importFile, importPublicProcurement, mapLine, portalOf, noticeKind, recheckChecklistHolds } from '../src/jobs/public-procurement-import.js';
 import { applyLive, liveStatus } from '../src/jobs/public-procurement-live.js';
 import { checklist, loadRecord } from '../src/modules/observatory/store.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
@@ -107,6 +107,18 @@ describe('Public AI Procurement: import under decision P', () => {
     await expect(db.query(pub, [id])).rejects.toThrow(/ppr_contract_complete/);
     const items = checklist(PUBLIC_PROCUREMENT, (await loadRecord(db, PUBLIC_PROCUREMENT, id))!);
     expect(items.find((x) => x.id === 'why_ai')).toMatchObject({ ok: false, blocking: true });
+  });
+});
+
+describe('Public AI Procurement: an award without a notice date (USAspending)', () => {
+  it('is published (notice date not required, docs/PROCUREMENT.md §2); a checklist-only hold is re-checked once and closed', async () => {
+    const { db } = await setup();
+    const o = await importFile(db, batch([line('ua-1', { portal: 'usaspending', country: 'US', notice_date: 'not stated', quotes: {} })], 'passed'));
+    expect(o.published).toHaveLength(1);
+    const o2 = await importFile(db, batch([line('ua-2', { purpose_quote: null })], 'passed'));
+    expect(o2.held[0]!.reason).toMatch(/^not published: checklist_open/);
+    expect(await recheckChecklistHolds(db)).toEqual({ holds: 1, published: 0, still_held: 1 });   // still open: stays held
+    expect((await db.query(`SELECT state FROM pub_holds WHERE dataset = 'public-procurement'`)).rows).toEqual([{ state: 'held' }]);
   });
 });
 
