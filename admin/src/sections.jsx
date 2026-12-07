@@ -83,6 +83,9 @@ export const SECTIONS = {
   whereToTurn: db('where-to-turn', { label: 'Where to turn', icon: 'shield', prefixes: ['observatory/where-to-turn', 'where-to-turn'], about: `Who oversees AI where you live, and how to challenge a decision made about you by an automated system. One record is one route: one country, one kind of decision, one authority. Routes come from research runs; a route whose independent check passed is published under the owner's decision P and shows "not yet reviewed by a person" until you accept it; the others are held for you. The public pages stay hidden until 20 jurisdictions have at least 2 checked routes each.`,
     tools: [t('#/where-to-turn', 'Review queue', 'observatories'), t('#/observatory/where-to-turn', 'All routes', 'observatories')] }),
 
+  publicProcurement: db('public-procurement', { label: 'Public AI Procurement Database', icon: 'shield', prefixes: ['observatory/public-procurement', 'public-procurement'], about: `What governments buy: public contracts and tenders for AI systems, linked to the official notice. One record is one contract award or tender, as one official notice states it; it counts only when the notice itself describes an AI or automated-decision system. Records come from research runs with the written search rules; a record whose independent check passed is published under decision P and waits for your review. "Bought but not registered" leads are shown here only, never publicly.`,
+    tools: [t('#/public-procurement', 'Review, leads, search rules, coverage', 'observatories'), t('#/observatory/public-procurement', 'All contracts', 'observatories')] }),
+
   // ------------------------------------------------------------------ Intelligence Hub
   law: db('law-and-standards', {
     icon: 'book', count: 'policy', label: 'AI Law & Standards Database',
@@ -281,7 +284,7 @@ for (const s of Object.values(SECTIONS)) if (s.parts) s.parts.sort((a, b) => ord
 export const NAV = [
   { group: null, items: ['home', 'review', 'approvals', 'platform'] },
   { group: 'Databases', sub: 'The rules', items: ['law', 'rulesInPractice'] },
-  { group: 'Databases', sub: 'The systems', items: ['register', 'evaluations'] },
+  { group: 'Databases', sub: 'The systems', items: ['register', 'evaluations', 'publicProcurement'] },
   { group: 'Databases', sub: 'The harms', items: ['incidents', 'registry'] },
   { group: 'Databases', sub: 'The consequences', items: ['enforcement', 'accountability', 'whereToTurn'] },
   { group: 'Observatories', items: ['obsvFrontier', 'obsvPipeline', 'obsvSafetyRisk', 'obsvSocio'] },

@@ -1,0 +1,31 @@
+---
+// Public AI Procurement Database — methodology, which PUBLISHES THE SEARCH RULES (docs/PROCUREMENT.md §3): every version,
+// with its portals, period, keyword lists per notice language, classification codes and steps, and the rule-change log.
+// The go-live job (api/src/jobs/public-procurement-live.ts) reads methodology.searchRules[].version from the same file.
+import Shell from '../../components/observatory/ProcurementShell.astro';
+import T from '../../content/public-procurement.json';
+const M = T.methodology, RL = M.rulesLabels;
+---
+<Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle} section="methodology">
+  {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+  <section class="hb-card" id="rules" style="margin-bottom:16px" data-search-rules>
+    <h2>{M.rulesTitle}</h2>
+    <p>{M.rulesLede}</p>
+    {M.searchRules.map((r) => (
+      <div style="margin-top:20px" data-rules-version={r.version}>
+        <h3>{r.jurisdiction} · {r.version}</h3>
+        <dl class="hb-kv">
+          <div><dt>{RL.written}</dt><dd>{r.written}</dd></div>
+          <div><dt>{RL.portals}</dt><dd>{r.portals}</dd></div>
+          <div><dt>{RL.period}</dt><dd>{r.period}</dd></div>
+          <div><dt>{RL.kinds}</dt><dd>{r.kinds}</dd></div>
+          <div><dt>{RL.terms}</dt><dd>{r.terms.map((t) => <p style="margin:0 0 6px"><strong>{t.language}:</strong> <span lang={t.language.startsWith('English') ? 'en' : undefined}>{t.list}</span></p>)}</dd></div>
+          <div><dt>{RL.codes}</dt><dd>{r.codes}</dd></div>
+          <div><dt>{RL.steps}</dt><dd><ol style="margin:0;padding-left:18px">{r.steps.map((s) => <li>{s}</li>)}</ol></dd></div>
+        </dl>
+      </div>
+    ))}
+    <h3 style="margin-top:20px">{RL.changes}</h3>
+    {M.rulesChanges.length ? <ul>{M.rulesChanges.map((c) => <li>{c.date} · {c.version}: {c.reason}</li>)}</ul> : <p>{RL.noChanges}</p>}
+  </section>
+</Shell>

@@ -281,7 +281,9 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     // Database 9, Where to turn (Phase 2 A, 7 Dec 2026): in "The consequences" on the site, shown only once its go-live
     // threshold switches the site feature whereToTurn on; not yet one of grouping.ts's listed databases.
     expect((db.cards.groups as { id: string; items: string[] }[]).find((g) => g.id === 'consequences')!.items.at(-1)).toBe('where-to-turn');
-    const groups = (db.cards.groups as { id: string; title: string; items: string[] }[]).map((g) => ({ ...g, items: g.items.filter((id) => id !== 'where-to-turn') }));
+    // Database 10, Public AI Procurement Database (Phase 2 C): last in "The systems", shown only once publicProcurement is on.
+    expect((db.cards.groups as { id: string; items: string[] }[]).find((g) => g.id === 'systems')!.items.at(-1)).toBe('public-procurement');
+    const groups = (db.cards.groups as { id: string; title: string; items: string[] }[]).map((g) => ({ ...g, items: g.items.filter((id) => id !== 'where-to-turn' && id !== 'public-procurement') }));
     expect(groups.map((g) => g.title)).toEqual(DATABASE_GROUPS.map((g) => g.heading));
     expect(groups.map((g) => [g.id, g.items])).toEqual(DATABASE_GROUPS.map((g) => [g.key, DATABASES.filter((d) => d.group === g.key).map((d) => d.key)]));
     const grouped = groups.flatMap((g) => g.items);

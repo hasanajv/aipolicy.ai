@@ -161,7 +161,10 @@ describe('first release of the trackers: lead decisions of 1 Dec 2026', () => {
     const { OBSERVATORY_DEFS } = await import('../src/modules/datasets/index.js');
     const blank = { id: 'X', dataset: '', record_type: '', state: 'candidate', pub_state: '', title: 'T', summary: '', sources: [], events: [], links: [], claims: [] } as any;
     const trackers = ['ai-models', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents',
-      'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'];
+      'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai',
+      // Monday prompt Phase 2 (7 Dec 2026): databases whose records speak through their own fields, with no public summary
+      // (Where to turn: the route's fields; Public AI Procurement: the notice's purpose quote and the marked plain summary)
+      'where-to-turn', 'public-procurement', 'commitments-tracker'];
     for (const d of OBSERVATORY_DEFS) {
       const ids = checklist(d, blank).map((x) => x.id);
       if (trackers.includes(d.dataset)) { expect(d.publicSummary, d.dataset).toBe(false); expect(ids, d.dataset).not.toContain('summary'); }

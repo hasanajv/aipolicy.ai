@@ -21,6 +21,8 @@ export const DATABASES_8 = [
   { n: 3, key: 'register', group: 'systems', name: 'Global Algorithm Register', oneLine: 'The AI systems public bodies use, each with its impact assessment where one is published.',
     parts: [['algorithm-register', null], ['impact-assessments', 'Impact assessments']] },
   { n: 4, key: 'evaluations', group: 'systems', name: 'AI Evaluation & Audit Database', oneLine: 'Whether AI systems were tested, and what the tests found.', parts: [['evaluations', null]] },
+  // Database 10 (Monday prompt, Phase 2 C, 7 Dec 2026): approved name and description. Public pages stay hidden until the go-live threshold.
+  { n: 10, key: 'publicProcurement', group: 'systems', name: 'Public AI Procurement Database', oneLine: 'What governments buy: public contracts and tenders for AI systems, linked to the official notice.', parts: [['public-procurement', null]] },
   { n: 5, key: 'incidents', group: 'harms', name: 'AI Incident Map', oneLine: 'Documented cases where AI harmed people.', parts: [['incident-map', null]] },
   { n: 6, key: 'registry', group: 'harms', name: 'aipolicy Bias Registry', oneLine: 'What people report to us, as anonymous counts only.', parts: [['bias-registry', null]] },
   { n: 7, key: 'enforcement', group: 'consequences', name: 'AI Enforcement & Litigation Tracker', oneLine: 'What regulators and courts did.', parts: [['enforcement', null]] },

@@ -285,3 +285,131 @@ Name **"Commitments Tracker"** and description *"Every public promise AI compani
 | `methodology.sections[7].p` | Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic's records follow the same rules and checks as every other company's. | new, for review |
 
 API methodology rules (`/v1/commitments-tracker/methodology`, new, for review): one_promise, sources, status, history, disputes, review, same_rules (texts in definition.ts). Dataset row (ds_datasets, migration 378): coverage, update policy, licence scope, three limitations (new, for review).
+
+## Phase 2 C — Public AI Procurement Database (new, for review; 7 Dec 2026)
+
+File: `site/src/content/public-procurement.json`. Approved: the name "Public AI Procurement Database" and the description (common.name, common.description, explorer.lede/description/title). Everything else is new, published under decision P for this job, and listed here for review. Pages are hidden until the go-live threshold (docs/PROCUREMENT.md §8).
+
+| Key | Text | Status |
+|---|---|---|
+| `common.titleSuffix` | Public AI Procurement Database — aipolicy | new, for review |
+| `common.name` | Public AI Procurement Database | approved |
+| `common.description` | What governments buy: public contracts and tenders for AI systems, linked to the official notice. | approved |
+| `common.inDevelopment` | Living database · Searched monthly | new, for review |
+| `common.devNote` | A living database: the official portals are searched again every month with the same written search rules. | new, for review |
+| `common.methodologyLink` | How the database is built, and the search rules | new, for review |
+| `common.standingNote` | Each record says what the official notice says, on the date it was retrieved. A notice is not proof that a system was delivered or used. | new, for review |
+| `common.notReviewed` | Not yet reviewed by a person: published after an independent check against its notice. | new, for review |
+| `common.notStated` | not stated | new, for review |
+| `common.notStatedNote` | "not stated" means the notice does not say; it does not mean none. | new, for review |
+| `common.summaryMark` | summary: aipolicy | new, for review |
+| `common.offline` | The database could not be loaded. Please try again later. | new, for review |
+| `common.missing` | No record was requested, or it is no longer public. Choose a record from the list. | new, for review |
+| `common.toList` | All records | new, for review |
+| `common.empty` | No record has been published yet. | new, for review |
+| `panel.tag` | P | new, for review |
+| `panel.kicker` | Living database · Searched monthly | new, for review |
+| `panel.figures.records` | Records published | new, for review |
+| `panel.figures.countries` | Countries | new, for review |
+| `explorer.pageTitle` | Public AI Procurement Database — aipolicy | approved |
+| `explorer.title` | Public AI Procurement Database | approved |
+| `explorer.lede` | What governments buy: public contracts and tenders for AI systems, linked to the official notice. | approved |
+| `explorer.description` | What governments buy: public contracts and tenders for AI systems, linked to the official notice. | approved |
+| `explorer.searchLabel` | Search the contracts | new, for review |
+| `explorer.searchPlaceholder` | Buyer, supplier or notice | new, for review |
+| `explorer.standingNote` | One record is one contract award or tender, as one official notice states it. It counts only when the notice itself describes an AI or automated-decision system; the words that matched are quoted. | new, for review |
+| `explorer.filters.kind` | Kind of notice | new, for review |
+| `explorer.filters.portal` | Portal | new, for review |
+| `explorer.filters.level` | Level of the buyer | new, for review |
+| `explorer.filters.country` | Country | new, for review |
+| `explorer.filters.all` | All | new, for review |
+| `explorer.columns.buyer` | Buyer | new, for review |
+| `explorer.columns.kind` | Kind | new, for review |
+| `explorer.columns.suppliers` | Supplier(s) | new, for review |
+| `explorer.columns.value` | Value as stated | new, for review |
+| `explorer.columns.date` | Notice date | new, for review |
+| `explorer.columns.country` | Country | new, for review |
+| `explorer.count` | {n} published records | new, for review |
+| `explorer.download` | Download (CSV, Excel, JSON) — open data, no account needed | new, for review |
+| `explorer.useTitle` | Use the data | new, for review |
+| `explorer.formats.csv` | Download as CSV | new, for review |
+| `explorer.formats.xlsx` | Download as Excel | new, for review |
+| `explorer.formats.json` | Download as JSON | new, for review |
+| `explorer.licenceColumns` | Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the portal it quotes. | new, for review |
+| `explorer.charts.map` | Where the buyers are | new, for review |
+| `explorer.charts.mapSub` | Published records by the buyer's country; EU institutions are listed on their own. | new, for review |
+| `explorer.charts.byKind` | Awards and tenders | new, for review |
+| `explorer.charts.byKindSub` | Contract awards and open tenders among the published records. | new, for review |
+| `explorer.charts.method` | Each published record is counted once. Values are not added up: notices state different kinds of value (estimated, awarded, ceiling) in different currencies. | new, for review |
+| `record.title` | Contract | new, for review |
+| `record.lede` | One public contract award or tender for an AI system, as the official notice states it. | new, for review |
+| `record.buyerHead` | Who bought it | new, for review |
+| `record.whatHead` | What was bought | new, for review |
+| `record.moneyHead` | Money and process | new, for review |
+| `record.idHead` | The official notice | new, for review |
+| `record.registerHead` | In the Global Algorithm Register | new, for review |
+| `record.fields.buyer` | Buyer | new, for review |
+| `record.fields.level` | Level of the buyer | new, for review |
+| `record.fields.levelStated` | Kind of buyer (notice's words) | new, for review |
+| `record.fields.suppliers` | Supplier(s) | new, for review |
+| `record.fields.purpose` | Purpose (from the notice) | new, for review |
+| `record.fields.summary` | In plain words | new, for review |
+| `record.fields.whyAi` | Why it counts as AI (the notice's words) | new, for review |
+| `record.fields.value` | Value | new, for review |
+| `record.fields.valueLabel` | What the value is | new, for review |
+| `record.fields.procedure` | Procedure | new, for review |
+| `record.fields.noticeDate` | Notice date | new, for review |
+| `record.fields.awardDate` | Award date | new, for review |
+| `record.fields.period` | Contract period | new, for review |
+| `record.fields.noticeId` | Notice id | new, for review |
+| `record.fields.notice` | Official notice | new, for review |
+| `record.fields.portal` | Portal | new, for review |
+| `record.fields.kind` | Kind of notice | new, for review |
+| `record.fields.codes` | Classification codes (as stated) | new, for review |
+| `record.fields.related` | Related notices | new, for review |
+| `record.fields.rules` | Found with search rules | new, for review |
+| `record.fields.statusAsOf` | Date retrieved | new, for review |
+| `record.registerLink` | The same system in the Global Algorithm Register | new, for review |
+| `record.sources` | Sources | new, for review |
+| `record.official` | Official source | new, for review |
+| `record.licence` | Terms of the source content | new, for review |
+| `record.related` | Related records | new, for review |
+| `record.changes` | Changes to this record | new, for review |
+| `record.correction` | Something wrong or out of date? Write to us through the contact page; corrections are dated and public. | new, for review |
+| `methodology.pageTitle` | Methodology — Public AI Procurement Database — aipolicy | new, for review |
+| `methodology.title` | How the database is built | new, for review |
+| `methodology.lede` | What one record is, how notices are found, when a notice counts as AI, how it is checked, and the search rules themselves. | new, for review |
+| `methodology.sections[0].h` | One record | new, for review |
+| `methodology.sections[0].p` | One record is one contract award or one tender, as one official notice states it. It names the buyer, the supplier or suppliers, the purpose in the notice's own words, the value and currency as stated, the procedure and its dates, the official notice id and link, and the classification codes as stated. | new, for review |
+| `methodology.sections[1].h` | Where the notices come from | new, for review |
+| `methodology.sections[1].p` | Only the official public portals: Tenders Electronic Daily for the European Union, SAM.gov and USAspending for the United States federal government, and Contracts Finder and Find a Tender for the United Kingdom. Every record links to its official notice. Other trackers and news are never the source. | new, for review |
+| `methodology.sections[2].h` | When a notice counts as AI | new, for review |
+| `methodology.sections[2].p` | A notice counts only when the notice itself describes what is bought as an AI or automated-decision system, or as a service to build, supply, run, test or evaluate one. The words that matched are quoted in the record. Generic IT, products called smart or digital without AI words, and notices that mention AI only in passing are excluded. | new, for review |
+| `methodology.sections[3].h` | Written search rules | new, for review |
+| `methodology.sections[3].p` | Notices are found with written search rules: keyword lists in the language of the notice, together with classification codes such as the CPV families 48000000 (software) and 72000000 (IT services). The rules were written before the search, are published below, and are changed only by a new, dated version that says why. | new, for review |
+| `methodology.sections[4].h` | The notice's own words | new, for review |
+| `methodology.sections[4].p` | Every field is as the notice states it. A field the notice does not address reads "not stated"; it is never guessed. The plain summary is ours and is marked "summary: aipolicy". Values are shown as stated and are not converted or added up. | new, for review |
+| `methodology.sections[5].h` | Checks and review | new, for review |
+| `methodology.sections[5].p` | Each record is checked independently against its notice before it is published. A published record shows that it has not yet been reviewed by a person until a person has reviewed it. A record whose check is uncertain or failed is not published. | new, for review |
+| `methodology.sections[6].h` | Link to the Global Algorithm Register | new, for review |
+| `methodology.sections[6].p` | Where the same system is in the Global Algorithm Register, the record links to that entry. A record without a link says nothing about whether the system is registered. | new, for review |
+| `methodology.sections[7].h` | What it does not say | new, for review |
+| `methodology.sections[7].p` | A notice is not proof that a system was delivered, used or worked as described. Not every public purchase of AI is published as a notice, and a purchase described in other words is not found by the search rules. | new, for review |
+| `methodology.sections[8].h` | Changes and corrections | new, for review |
+| `methodology.sections[8].p` | Every change to a record is kept as a dated version, and the database is archived as dated snapshots. Corrections are dated and public. | new, for review |
+| `methodology.rulesTitle` | The search rules | new, for review |
+| `methodology.rulesLede` | Each version was written before the search it governs. A later change is a new version, with the date and the reason. | new, for review |
+| `methodology.rulesLabels.portals` | Portals | new, for review |
+| `methodology.rulesLabels.period` | Period | new, for review |
+| `methodology.rulesLabels.kinds` | Notices | new, for review |
+| `methodology.rulesLabels.terms` | Keywords | new, for review |
+| `methodology.rulesLabels.codes` | Classification codes | new, for review |
+| `methodology.rulesLabels.steps` | How the rules are applied | new, for review |
+| `methodology.rulesLabels.written` | Written | new, for review |
+| `methodology.rulesLabels.changes` | Changes to the rules | new, for review |
+| `methodology.rulesLabels.noChanges` | No change yet. | new, for review |
+
+The search rules themselves (`methodology.searchRules`: UK-1, EU-1, US-1 — portals, period, keyword lists per notice language, codes, steps) are published on the method page as written in docs/PROCUREMENT.md §3 (new, for review; the non-English keyword lists of EU-1 are to be checked by a native-language or Fable translation check before the EU search runs).
+API methodology rules (`/v1/public-procurement/methodology`, new, for review): one_notice, counts_as_ai, search_rules, sources, not_stated, review (texts in api/src/modules/datasets/public-procurement/definition.ts). Dataset row (ds_datasets, migration 379): coverage, update policy, licence scope, three limitations (new, for review).
+Rule-change log (`methodology.rulesChanges[0]`, new, for review): UK-2 of 7 Dec 2026 — the nine clarifications made during the first UK search (also `methodology.searchRules` UK-2 steps 5–12), from api/data/research-2026-12/procurement/SEARCH-RULES-batch1.md.
+Admin texts (not public): admin/src/pages/observatory/ProcurementReview.jsx, admin/src/sections.jsx (publicProcurement).

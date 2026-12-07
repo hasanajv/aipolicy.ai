@@ -1,0 +1,359 @@
+{
+  "_status": "DRAFT (Monday prompt of 7 Dec 2026, Phase 2 C). The name \"Public AI Procurement Database\" and the description (common.description, explorer.lede) are APPROVED by the owner. Every other text here is new (decision P: published for this job) and listed in docs/WORDING-PACK-MONDAY.md (\"Phase 2 C\"). The pages are hidden (site feature publicProcurement, content/features.json) until the go-live threshold is met: one jurisdiction complete for 2024-2026, with checked records and its search rules published (api/src/jobs/public-procurement-live.ts). methodology.searchRules is the published copy of docs/PROCUREMENT.md §3; the go-live job reads its versions.",
+  "common": {
+    "titleSuffix": "Public AI Procurement Database — aipolicy",
+    "name": "Public AI Procurement Database",
+    "description": "What governments buy: public contracts and tenders for AI systems, linked to the official notice.",
+    "inDevelopment": "Living database · Searched monthly",
+    "devNote": "A living database: the official portals are searched again every month with the same written search rules.",
+    "methodologyLink": "How the database is built, and the search rules",
+    "standingNote": "Each record says what the official notice says, on the date it was retrieved. A notice is not proof that a system was delivered or used.",
+    "notReviewed": "Not yet reviewed by a person: published after an independent check against its notice.",
+    "notStated": "not stated",
+    "notStatedNote": "\"not stated\" means the notice does not say; it does not mean none.",
+    "summaryMark": "summary: aipolicy",
+    "offline": "The database could not be loaded. Please try again later.",
+    "missing": "No record was requested, or it is no longer public. Choose a record from the list.",
+    "toList": "All records",
+    "empty": "No record has been published yet."
+  },
+  "panel": {
+    "tag": "P",
+    "kicker": "Living database · Searched monthly",
+    "figures": {
+      "records": "Records published",
+      "countries": "Countries"
+    }
+  },
+  "explorer": {
+    "pageTitle": "Public AI Procurement Database — aipolicy",
+    "title": "Public AI Procurement Database",
+    "lede": "What governments buy: public contracts and tenders for AI systems, linked to the official notice.",
+    "description": "What governments buy: public contracts and tenders for AI systems, linked to the official notice.",
+    "searchLabel": "Search the contracts",
+    "searchPlaceholder": "Buyer, supplier or notice",
+    "standingNote": "One record is one contract award or tender, as one official notice states it. It counts only when the notice itself describes an AI or automated-decision system; the words that matched are quoted.",
+    "filters": {
+      "kind": "Kind of notice",
+      "portal": "Portal",
+      "level": "Level of the buyer",
+      "country": "Country",
+      "all": "All"
+    },
+    "columns": {
+      "buyer": "Buyer",
+      "kind": "Kind",
+      "suppliers": "Supplier(s)",
+      "value": "Value as stated",
+      "date": "Notice date",
+      "country": "Country"
+    },
+    "count": "{n} published records",
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "useTitle": "Use the data",
+    "formats": {
+      "csv": "Download as CSV",
+      "xlsx": "Download as Excel",
+      "json": "Download as JSON"
+    },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the portal it quotes.",
+    "charts": {
+      "map": "Where the buyers are",
+      "mapSub": "Published records by the buyer's country; EU institutions are listed on their own.",
+      "byKind": "Awards and tenders",
+      "byKindSub": "Contract awards and open tenders among the published records.",
+      "method": "Each published record is counted once. Values are not added up: notices state different kinds of value (estimated, awarded, ceiling) in different currencies."
+    }
+  },
+  "record": {
+    "title": "Contract",
+    "lede": "One public contract award or tender for an AI system, as the official notice states it.",
+    "buyerHead": "Who bought it",
+    "whatHead": "What was bought",
+    "moneyHead": "Money and process",
+    "idHead": "The official notice",
+    "registerHead": "In the Global Algorithm Register",
+    "fields": {
+      "buyer": "Buyer",
+      "level": "Level of the buyer",
+      "levelStated": "Kind of buyer (notice's words)",
+      "suppliers": "Supplier(s)",
+      "purpose": "Purpose (from the notice)",
+      "summary": "In plain words",
+      "whyAi": "Why it counts as AI (the notice's words)",
+      "value": "Value",
+      "valueLabel": "What the value is",
+      "procedure": "Procedure",
+      "noticeDate": "Notice date",
+      "awardDate": "Award date",
+      "period": "Contract period",
+      "noticeId": "Notice id",
+      "notice": "Official notice",
+      "portal": "Portal",
+      "kind": "Kind of notice",
+      "codes": "Classification codes (as stated)",
+      "related": "Related notices",
+      "rules": "Found with search rules",
+      "statusAsOf": "Date retrieved"
+    },
+    "registerLink": "The same system in the Global Algorithm Register",
+    "sources": "Sources",
+    "official": "Official source",
+    "licence": "Terms of the source content",
+    "related": "Related records",
+    "changes": "Changes to this record",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and public."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — Public AI Procurement Database — aipolicy",
+    "title": "How the database is built",
+    "lede": "What one record is, how notices are found, when a notice counts as AI, how it is checked, and the search rules themselves.",
+    "sections": [
+      {
+        "h": "One record",
+        "p": "One record is one contract award or one tender, as one official notice states it. It names the buyer, the supplier or suppliers, the purpose in the notice's own words, the value and currency as stated, the procedure and its dates, the official notice id and link, and the classification codes as stated."
+      },
+      {
+        "h": "Where the notices come from",
+        "p": "Only the official public portals: Tenders Electronic Daily for the European Union, SAM.gov and USAspending for the United States federal government, and Contracts Finder and Find a Tender for the United Kingdom. Every record links to its official notice. Other trackers and news are never the source."
+      },
+      {
+        "h": "When a notice counts as AI",
+        "p": "A notice counts only when the notice itself describes what is bought as an AI or automated-decision system, or as a service to build, supply, run, test or evaluate one. The words that matched are quoted in the record. Generic IT, products called smart or digital without AI words, and notices that mention AI only in passing are excluded."
+      },
+      {
+        "h": "Written search rules",
+        "p": "Notices are found with written search rules: keyword lists in the language of the notice, together with classification codes such as the CPV families 48000000 (software) and 72000000 (IT services). The rules were written before the search, are published below, and are changed only by a new, dated version that says why."
+      },
+      {
+        "h": "The notice's own words",
+        "p": "Every field is as the notice states it. A field the notice does not address reads \"not stated\"; it is never guessed. The plain summary is ours and is marked \"summary: aipolicy\". Values are shown as stated and are not converted or added up."
+      },
+      {
+        "h": "Checks and review",
+        "p": "Each record is checked independently against its notice before it is published. A published record shows that it has not yet been reviewed by a person until a person has reviewed it. A record whose check is uncertain or failed is not published."
+      },
+      {
+        "h": "Link to the Global Algorithm Register",
+        "p": "Where the same system is in the Global Algorithm Register, the record links to that entry. A record without a link says nothing about whether the system is registered."
+      },
+      {
+        "h": "What it does not say",
+        "p": "A notice is not proof that a system was delivered, used or worked as described. Not every public purchase of AI is published as a notice, and a purchase described in other words is not found by the search rules."
+      },
+      {
+        "h": "Changes and corrections",
+        "p": "Every change to a record is kept as a dated version, and the database is archived as dated snapshots. Corrections are dated and public."
+      }
+    ],
+    "rulesTitle": "The search rules",
+    "rulesLede": "Each version was written before the search it governs. A later change is a new version, with the date and the reason.",
+    "rulesLabels": {
+      "portals": "Portals",
+      "period": "Period",
+      "kinds": "Notices",
+      "terms": "Keywords",
+      "codes": "Classification codes",
+      "steps": "How the rules are applied",
+      "written": "Written",
+      "changes": "Changes to the rules",
+      "noChanges": "No change yet."
+    },
+    "searchRules": [
+      {
+        "version": "UK-1",
+        "jurisdiction": "United Kingdom",
+        "written": "2026-12-07",
+        "portals": "Contracts Finder; Find a Tender",
+        "period": "Notices published from 1 January 2024 to the day of the search",
+        "kinds": "Contract awards; tenders",
+        "terms": [
+          {
+            "language": "English (any capitals)",
+            "list": "artificial intelligence; machine learning; deep learning; neural network; large language model; generative AI, GenAI, Gen AI; chatbot, chat bot; virtual assistant, virtual agent, conversational; natural language processing; computer vision; facial recognition, face recognition, image recognition; speech recognition, voice recognition, ambient voice, ambient scribe; automated decision, algorithmic; predictive analytics, predictive model; intelligent automation, robotic process automation; Copilot, ChatGPT"
+          },
+          {
+            "language": "English (whole word, capitals only)",
+            "list": "AI; LLM; LLMs; NLP; RPA"
+          }
+        ],
+        "codes": "CPV codes are recorded as stated, with whether they fall in 48000000 (software) or 72000000 (IT services). They are not used to exclude a notice: the notice's own words decide.",
+        "steps": [
+          "Contracts Finder: one search per keyword, every page read to the end; each result is tested again on its title and description with the same list.",
+          "Find a Tender: every notice of the period is read month by month and tested on its titles and descriptions with the same list.",
+          "A candidate becomes a record only when the notice itself describes an AI or automated-decision system; the others are kept in the exclusion list with the reason.",
+          "Borderline notices are held for a person to decide."
+        ]
+      },
+      {
+        "version": "UK-2",
+        "jurisdiction": "United Kingdom",
+        "written": "2026-12-07",
+        "portals": "Contracts Finder; Find a Tender",
+        "period": "Notices published from 1 January 2024 to the day of the search",
+        "kinds": "Contract awards; tenders",
+        "terms": [
+          {
+            "language": "English (any capitals)",
+            "list": "artificial intelligence; machine learning; deep learning; neural network; large language model; generative AI, GenAI, Gen AI; chatbot, chat bot; virtual assistant, virtual agent, conversational; natural language processing; computer vision; facial recognition, face recognition, image recognition; speech recognition, voice recognition, ambient voice, ambient scribe; automated decision, algorithmic; predictive analytics, predictive model; intelligent automation, robotic process automation; Copilot, ChatGPT"
+          },
+          {
+            "language": "English (whole word, capitals only)",
+            "list": "AI; LLM; LLMs; NLP; RPA"
+          }
+        ],
+        "codes": "CPV codes are recorded as stated, with whether they fall in 48000000 (software) or 72000000 (IT services). They are not used to exclude a notice: the notice's own words decide.",
+        "steps": [
+          "Contracts Finder: one search per keyword, every page read to the end; each result is tested again on its title and description with the same list.",
+          "Find a Tender: every notice of the period is read month by month and tested on its titles and descriptions with the same list.",
+          "A candidate becomes a record only when the notice itself describes an AI or automated-decision system; the others are kept in the exclusion list with the reason.",
+          "Borderline notices are held for a person to decide.",
+          "Speech recognition and digital dictation are excluded when the notice uses no AI or machine-learning words; ambient voice technology bought as the subject of the contract without AI words is held for a person to decide.",
+          "Discovery and readiness work (use cases, maturity assessments, roadmaps) is excluded as advice; a proof of concept, pilot or prototype is included.",
+          "Staff and project support for an AI programme is excluded; technical development, implementation and testing are included.",
+          "AI named only as a product or company name is excluded unless the notice describes the product as an AI system.",
+          "An award-stage notice with no award is recorded as a tender that closed without an award, and held for a person to decide.",
+          "Where the portal shows the publishing account instead of the buyer, the buyer is \"not stated\", the record is held, and a person's name is not copied.",
+          "Notices first published before 2024 are excluded as outside the period.",
+          "Find a Tender pages are read by moving the time window back when the portal's own next-page link repeats a page."
+        ]
+      },
+      {
+        "version": "EU-1",
+        "jurisdiction": "European Union",
+        "written": "2026-12-07",
+        "portals": "Tenders Electronic Daily (TED)",
+        "period": "Notices published from 1 January 2024 to the day of the search",
+        "kinds": "Contract awards; tenders",
+        "terms": [
+          {
+            "language": "English",
+            "list": "the UK-1 list"
+          },
+          {
+            "language": "German",
+            "list": "künstliche Intelligenz; maschinelles Lernen; neuronales Netz; Sprachmodell; Chatbot; automatisierte Entscheidung"
+          },
+          {
+            "language": "French",
+            "list": "intelligence artificielle; apprentissage automatique; réseau de neurones, réseau neuronal; modèle de langage; agent conversationnel, chatbot; décision automatisée"
+          },
+          {
+            "language": "Spanish",
+            "list": "inteligencia artificial; aprendizaje automático; red neuronal; modelo de lenguaje; asistente virtual, chatbot; decisión automatizada"
+          },
+          {
+            "language": "Italian",
+            "list": "intelligenza artificiale; apprendimento automatico; rete neurale; modello linguistico; assistente virtuale, chatbot; decisione automatizzata"
+          },
+          {
+            "language": "Dutch",
+            "list": "kunstmatige intelligentie, artificiële intelligentie; machine learning; neuraal netwerk; taalmodel; chatbot; geautomatiseerde besluitvorming"
+          },
+          {
+            "language": "Polish",
+            "list": "sztuczna inteligencja; uczenie maszynowe; sieć neuronowa; model językowy; czatbot, chatbot; zautomatyzowane podejmowanie decyzji"
+          },
+          {
+            "language": "Portuguese",
+            "list": "inteligência artificial; aprendizagem automática; rede neuronal, rede neural; modelo de linguagem; assistente virtual, chatbot; decisão automatizada"
+          },
+          {
+            "language": "Swedish",
+            "list": "artificiell intelligens; maskininlärning; neuralt nätverk; språkmodell; chattbot; automatiserat beslutsfattande"
+          },
+          {
+            "language": "Danish",
+            "list": "kunstig intelligens; maskinlæring; neuralt netværk; sprogmodel; chatbot; automatiseret afgørelse"
+          },
+          {
+            "language": "Finnish",
+            "list": "tekoäly; koneoppiminen; neuroverkko; kielimalli; chatbot, keskustelurobotti; automaattinen päätöksenteko"
+          },
+          {
+            "language": "Czech",
+            "list": "umělá inteligence; strojové učení; neuronová síť; jazykový model; chatbot; automatizované rozhodování"
+          },
+          {
+            "language": "Slovak",
+            "list": "umelá inteligencia; strojové učenie; neurónová sieť; jazykový model; chatbot; automatizované rozhodovanie"
+          },
+          {
+            "language": "Slovenian",
+            "list": "umetna inteligenca; strojno učenje; nevronska mreža; jezikovni model; klepetalni robot; avtomatizirano odločanje"
+          },
+          {
+            "language": "Croatian",
+            "list": "umjetna inteligencija; strojno učenje; neuronska mreža; jezični model; chatbot; automatizirano donošenje odluka"
+          },
+          {
+            "language": "Hungarian",
+            "list": "mesterséges intelligencia; gépi tanulás; neurális hálózat; nyelvi modell; chatbot; automatizált döntéshozatal"
+          },
+          {
+            "language": "Romanian",
+            "list": "inteligență artificială; învățare automată; rețea neuronală; model de limbaj; chatbot; decizie automatizată"
+          },
+          {
+            "language": "Bulgarian",
+            "list": "изкуствен интелект; машинно обучение; невронна мрежа; езиков модел; чатбот; автоматизирано вземане на решения"
+          },
+          {
+            "language": "Greek",
+            "list": "τεχνητή νοημοσύνη; μηχανική μάθηση; νευρωνικό δίκτυο; γλωσσικό μοντέλο; chatbot; αυτοματοποιημένη λήψη αποφάσεων"
+          },
+          {
+            "language": "Lithuanian",
+            "list": "dirbtinis intelektas; mašininis mokymasis; neuroninis tinklas; kalbos modelis; pokalbių robotas; automatizuotas sprendimų priėmimas"
+          },
+          {
+            "language": "Latvian",
+            "list": "mākslīgais intelekts; mašīnmācīšanās; neironu tīkls; valodas modelis; tērzēšanas robots; automatizēta lēmumu pieņemšana"
+          },
+          {
+            "language": "Estonian",
+            "list": "tehisintellekt; masinõpe; närvivõrk; keelemudel; vestlusrobot; automatiseeritud otsustamine"
+          },
+          {
+            "language": "Short forms (whole word, capitals only, only together with a CPV code in 48000000 or 72000000)",
+            "list": "AI; KI (German); IA (French, Spanish, Italian, Portuguese, Romanian); SI (Polish); UI (Czech, Slovak, Slovenian, Croatian); MI (Hungarian, Latvian); DI (Lithuanian); TI (Estonian); ΤΝ (Greek); ИИ (Bulgarian)"
+          }
+        ],
+        "codes": "CPV families 48000000 (software) and 72000000 (IT services): a short form counts only together with one of these codes. The long terms match whatever the codes. All codes are recorded as stated.",
+        "steps": [
+          "One search per term in the notice text, in the language the notice is published in, every page read to the end.",
+          "Short forms: one search per short form limited to notices with a CPV code in 48000000 or 72000000.",
+          "Irish and Maltese notices are searched with the English list, because TED publishes them with an English version.",
+          "A candidate becomes a record only when the notice itself describes an AI or automated-decision system; a translated quote is marked as our translation."
+        ]
+      },
+      {
+        "version": "US-1",
+        "jurisdiction": "United States (federal)",
+        "written": "2026-12-07",
+        "portals": "SAM.gov (contract opportunities and award notices); USAspending (contract awards)",
+        "period": "Notices and awards from 1 January 2024 to the day of the search",
+        "kinds": "Contract awards; tenders (solicitations)",
+        "terms": [
+          {
+            "language": "English",
+            "list": "the UK-1 list"
+          }
+        ],
+        "codes": "US notices use product and service codes (PSC) and industry codes (NAICS), not CPV. They are recorded as stated; the IT and software codes are noted in the record. They are not used to exclude a notice.",
+        "steps": [
+          "SAM.gov: one search per term, every page read to the end; each result is tested again on its title and description.",
+          "USAspending: one award search per term on the award description, every page read to the end.",
+          "The same award found on both portals is one record, with both links."
+        ]
+      }
+    ],
+    "rulesChanges": [
+      {
+        "date": "2026-12-07",
+        "version": "UK-2",
+        "reason": "Written during the first United Kingdom search, before any record was published: exclusions made explicit (dictation, discovery work, staff support, AI only in a product or company name, notices before 2024), held cases added (ambient voice without AI words, awards with no award, publishing accounts instead of buyers), and a way to read Find a Tender pages when its next-page link repeats a page."
+      }
+    ]
+  }
+}

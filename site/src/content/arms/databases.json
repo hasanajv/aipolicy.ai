@@ -141,7 +141,8 @@
         "title": "The systems",
         "items": [
           "algorithm-register",
-          "evaluations"
+          "evaluations",
+          "public-procurement"
         ],
         "color": "#2F5D62"
       },
@@ -330,6 +331,22 @@
         "page": "/where-to-turn/",
         "method": "/where-to-turn/methodology/",
         "_note": "Database 9 (Monday prompt of 7 Dec 2026, Phase 2 A): approved name and description. Shown only while the site feature whereToTurn is on (go-live threshold: 20 jurisdictions with at least 2 checked routes each); DatabasesArm.jsx hides it otherwise."
+      },
+      "public-procurement": {
+        "oneLine": "What governments buy: public contracts and tenders for AI systems, linked to the official notice.",
+        "count": {
+          "key": "records",
+          "label": "contracts and tenders"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "Public AI Procurement Database",
+        "n": 10,
+        "page": "/public-procurement/",
+        "method": "/public-procurement/methodology/",
+        "_note": "Database 10 (Monday prompt of 7 Dec 2026, Phase 2 C): approved name and description. Shown only while the site feature publicProcurement is on (go-live threshold: one jurisdiction complete for 2024-2026, with checked records and its search rules published); DatabasesArm.jsx hides it otherwise."
       }
     },
     "labels": {

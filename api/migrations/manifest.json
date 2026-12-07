@@ -844,6 +844,10 @@
   {
    "file": "378_commitments_tracker.sql",
    "sha256": "6e3810aee24d310bbf64a302bf2df52590bceb0a32e448651913408862598bdc"
+  },
+  {
+   "file": "379_public_procurement.sql",
+   "sha256": "ebad2e70625ce65cb9fa587512d2ff697fc84d1ab7454cbc55e05fe9b22252c5"
   }
  ]
 }

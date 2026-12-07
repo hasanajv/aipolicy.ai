@@ -114,6 +114,11 @@ export const TARGETS: readonly TargetDef[] = [
   scaffold('commitments-tracker', 'Commitments Tracker', 'ctr_promises', { kind: 'admin_entry' }, { run: false, gated: false, slaDays: 40, firstReleaseOpen: true,
     failClosed: false, failClosedNote: 'Promises arrive from research runs, not collector jobs; each is published only after the independent check passed (ctr_owner_decision_needs_passed_check) and waits for the owner in its review queue.',
     adminLabel: 'Commitments Tracker', adminExtra: { monthly: false } }),
+  // Public AI Procurement Database (database 10, The systems; Monday prompt Phase 2 C, migration 379): contracts come from
+  // research runs with the written search rules, checked independently and published under decision P.
+  scaffold('public-procurement', 'Public AI Procurement Database', 'ppr_contracts', { kind: 'admin_entry' }, { kind: 'database', run: false, gated: false, slaDays: 40, firstReleaseOpen: true,
+    failClosed: false, failClosedNote: 'Contracts arrive from research runs with the written search rules (docs/PROCUREMENT.md), not collector jobs; each is published only after the independent check passed (ppr_owner_decision_needs_passed_check) and waits for the owner in its review queue.',
+    adminLabel: 'Public AI Procurement', adminExtra: { monthly: false } }),
   { id: 'law-and-standards', label: 'AI Law & Standards Database', kind: 'database', dsDataset: true, recordTables: ['intel_records', 'intel_proposals'], collector: { kind: 'step', step: 'law-monitor' }, run: true, gated: true,
     failClosed: false, failClosedNote: 'The Intelligence Hub pipeline (hub-monthly, crawl and document processing) still runs outside the monthly update runs (review G5); every proposal is decided one by one by a person in Verify. Stamped proposals are gated by their run; set to fail closed once hub-monthly is a step of the run.',
     defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: false,

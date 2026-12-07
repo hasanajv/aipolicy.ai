@@ -47,6 +47,9 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // data-driven on the site (site/src/content/commitments-tracker-live.json, written by jobs/commitments-tracker-live.ts once
   // every promise of the 2023 and 2024 commitments is recorded and checked); ds_datasets.public decides the listing
   commitmentsTracker: [],
+  // data-driven on the site (site/src/content/public-procurement-live.json, written by jobs/public-procurement-live.ts once
+  // one jurisdiction is complete for 2024-2026 with checked records and its search rules published); ds_datasets.public decides the listing
+  publicProcurement: [],
 };
 export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {

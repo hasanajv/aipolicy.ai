@@ -478,3 +478,16 @@ Approved by the owner: the name "Commitments Tracker" and the description *"Ever
 - **Owner review:** queue sorted by risk, Accept / Reject / Fix, Approve / Decline, accept-not-kept / reject-not-kept, "Due soon" (60 days + overdue), Excel export.
 - The importer (`commitments-tracker:import`, research files `api/data/research-2026-12/commitments/*.jsonl`) is built but **not run** in Phase 2.
 - Record: `docs/COMMITMENTS-TRACKER.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 B — Commitments Tracker").
+
+## 7 Dec 2026 — Public AI Procurement Database, database 10 in "The systems" (Monday prompt, Phase 2 C)
+
+Approved by the owner: the name "Public AI Procurement Database" and the description *"What governments buy: public contracts and tenders for AI systems, linked to the official notice."*
+
+- **A new database, not the old one.** The AI Procurement & Vendor Database (`procurement`, `pr_procurements`) stays removed (25 Nov 2026, migrations 256/273). The new one has its own id `public-procurement`, table `ppr_contracts`, ids PP-…, pages `/public-procurement/`; migration 379 (reversible; nothing deleted).
+- **One record = one contract award or tender**, as one official notice states it; it counts only when the notice itself describes an AI or automated-decision system (`why_ai_quote` required by the trigger `ppr_contract_complete`); decision P publication only after a passed check (`ppr_owner_decision_needs_passed_check`).
+- **Written, versioned search rules** (`ppr_search_rules`: UK-1, EU-1, US-1, written before searching; a change is a new version with a required reason), published on the method page; keyword lists per notice language, CPV 48000000/72000000 recorded on every record and required with the ambiguous short forms (EU-1).
+- **Search coverage is recorded** (`ppr_search_coverage`), so "complete" is a fact in the database, not a claim. Go-live threshold: one jurisdiction with a complete run for every portal × award/tender for 2024–2026, at least one published record, none unchecked, and its rules version on the method page (`jobs/public-procurement-live.ts`; site feature `publicProcurement`, `onWhenData`).
+- **"Bought but not registered"** is the internal `register_status = not_found`: shown in admin only (Leads tab), never served publicly, never published as a finding. A Register link (`register_entry_id`, FK to `algo_systems`, plus an `obs_links` row) is shown publicly only when set.
+- Versions and dated snapshots from the first record (`SNAPSHOT_BEFORE_LISTING`). Importer built, **not run** in Phase 2.
+- Hub entrance: added the missing panel configuration for databases 9 and 10 (Where to turn would otherwise fail to render once its switch is on; no new wording for it).
+- Record: `docs/PROCUREMENT.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 C").

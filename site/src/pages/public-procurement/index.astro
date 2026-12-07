@@ -1,0 +1,9 @@
+---
+// Public AI Procurement Database — the database page (database 10, "The systems"). Hidden until the go-live threshold (site feature publicProcurement).
+import Shell from '../../components/observatory/ProcurementShell.astro';
+import Explorer from '../../components/observatory/ProcurementExplorer.jsx';
+import T from '../../content/public-procurement.json';
+---
+<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <Explorer client:load />
+</Shell>
