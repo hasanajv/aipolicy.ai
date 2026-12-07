@@ -49,6 +49,7 @@ export async function collect(db: Db) {
     for (const s of ind.sources) {
       if (!(await tableExists(db, s.needs))) { notUsed.push({ indicator: ind.id, source: s.label, reason: `table ${s.needs} does not exist on this database` }); continue; }
       if (s.dataset && pub.has(s.dataset) && !pub.get(s.dataset)) { notUsed.push({ indicator: ind.id, source: s.label, reason: `the public pages of ${s.dataset} are not live yet` }); continue; }
+      if (s.gate && !(await db.query<{ ok: boolean }>(s.gate).then((r) => r.rows[0]?.ok === true, () => false))) { notUsed.push({ indicator: ind.id, source: s.label, reason: 'its public pages are not live yet (public switch off)' }); continue; }
       let rows: { j: string; level: string | number | null; n: number; refs: Ref[] }[];
       try { rows = (await db.query<any>(s.sql)).rows; } catch (e) { notUsed.push({ indicator: ind.id, source: s.label, reason: `query failed: ${String((e as Error).message).slice(0, 160)}` }); continue; }
       for (const r of rows) {

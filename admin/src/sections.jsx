@@ -175,6 +175,11 @@ export const SECTIONS = {
     tabs: [t('#/research-drafts', 'Drafts (papers and reports)', 'experiments'), t('#/research-outputs', 'Research library', 'experiments'), t('#/research', 'Research data export', 'research')],
     prefixes: ['research-drafts', 'research-outputs', 'research'],
   },
+  index: {
+    label: 'AI Accountability Index', icon: 'chart', href: '#/accountability-index',
+    about: 'The aipolicy AI Accountability Index: scores computed each month from the published records only, with their evidence. The first public edition waits for the owner’s OK; until then the index pages stay hidden on the website.',
+    tabs: [t('#/accountability-index', 'Index', 'experiments')], prefixes: ['accountability-index'],
+  },
   assistant: {
     label: 'Research Assistant', icon: 'chat', href: '#/research-assistant',
     about: '“Ask aipolicy”, the research assistant on the website (in build): it maps a question to the platform’s databases with written rules and answers from their PUBLISHED records only. Guided mode is on; AI answers are off.',
@@ -289,7 +294,7 @@ export const NAV = [
   { group: 'Databases', sub: 'The consequences', items: ['enforcement', 'accountability', 'whereToTurn'] },
   { group: 'Observatories', items: ['obsvFrontier', 'obsvPipeline', 'obsvSafetyRisk', 'obsvSocio'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
-  { group: 'Research', items: ['lab', 'library', 'publications', 'obsvResearch', 'assistant'] },
+  { group: 'Research', items: ['lab', 'library', 'index', 'publications', 'obsvResearch', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
   { group: 'aipolicy App', items: ['app'] },

@@ -524,3 +524,17 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
 - **"Complete back to <date>"** per research dataset is stored in settings key `research.complete_back_to` (the earliest of
   the stored date and the batch's earliest time block, or --complete-back-to). Not yet read by the "Over time" charts or the
   coverage report: wiring it in is a later step.
+
+## 7 Dec 2026 — aipolicy AI Accountability Index (Monday prompt, Phase 6)
+- **A composite index, owner-ordered.** Governance Implementation stays "not a ranking, no overall score"; the index is a
+  separate product built on top of all databases (method `docs/INDEX-METHOD.md`, OECD/JRC handbook; operations
+  `docs/ACCOUNTABILITY-INDEX.md`). It reads only published records, and only from databases whose public pages are live
+  (`ds_datasets.public`, or the matrix's / duties' own public switch): a hidden database never leaks into a public score.
+- **Missing is never zero; threshold 80% per pillar**, never lowered to reach a number; ranks as ranges over 20 robustness
+  scenarios. Incidents are context only.
+- **Editions are records:** dated, versioned, never deleted or rewritten (trigger); corrections move the next edition.
+  Scores go into `ts_points` (`accountability-index`, kind b, snapshot `accountability-index@<id>`).
+- **Publishing:** the first public edition needs the owner's OK (super administrator, `owner_ok`); after it, each edition
+  computed when the owner approves a monthly update publishes itself (decision P, `aai_settings.auto_publish`); the owner
+  can withhold any edition. The public pages switch on through `accountability-index-live.json` (features.json `onWhenData`).
+- **Firewall:** Advisory never advises a government on its own score.

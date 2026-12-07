@@ -1,0 +1,12 @@
+# Phase 3, dataset 3: Global Algorithm Register — scan plan (7 Dec 2026)
+
+1. Starting point: 9,821 entries from 36 ingested sources, baseline snapshot 2026-11 (data as of 17 Nov 2026). Each source was taken in full then, so "newest first" here means: what the registers published after 17 Nov 2026, then registers not yet ingested.
+2. Block 2026-Q4, part A: machine-readable registers, compared by the source's own record id with the baseline: UK ATRS (GOV.UK search + content API), Dutch Algoritmeregister (bulk JSON), Government of Canada AI Register (CKAN), Socrata files (New York City, San Francisco, Connecticut, New York State, Catalonia). Expected: 20–60 new entries, mostly Dutch.
+3. Block 2026-Q4, part B: hand-collected registers read page by page: Scottish AI Register, Helsinki, Toronto. Expected: 0–5 new entries.
+4. Block 2026-Q4, part C (next round if time runs out): US federal 2025 inventory (GitHub), EU JRC PSTW (new edition?), Québec, Ontario, Estonia, France (data.gouv.fr: ODAP, Antibes, Nantes, Paris, La Rochelle, Île-de-France), Switzerland, Basque Country, Chile, Uruguay, Vermont, Maryland, Washington, California, New Zealand.
+5. Registers found but not ingested (leads to confirm): Germany MaKI (Marktplatz der KI-Möglichkeiten), Australia's central list of AI transparency statements (DTA), Canton of Zurich AES register (planned for 2026), Norway (Digdir overview), Amsterdam (folded into the national register), Lille, US state and city inventories (Virginia, Kentucky, Mississippi, Georgia, Boston, Long Beach, San José), a possible 2026 US federal inventory cycle.
+6. Rest of 2026 and 2025 blocks: not needed for ingested sources (taken in full at the baseline); they apply only to registers ingested for the first time.
+7. Impact assessments: kept as fields of each entry (impact_assessment, impact_assessment_detail) with the register's own words; Canada's published Algorithmic Impact Assessments (39 at baseline) to be re-compared next round.
+8. Fields: the 45 columns of the register's export (snake_case); derived codes (policy area, function, role in decisions) are left to the platform's rules and marked not_coded here.
+9. Held: entries whose source contradicts itself or that name a private person; contact mailboxes that are a person's own address are left out.
+10. Expected total this round: 30–70 new entries; leads and unreachable hosts logged; no change to existing rows (changes and withdrawals are the monthly refresh's job, counted in the coverage note).

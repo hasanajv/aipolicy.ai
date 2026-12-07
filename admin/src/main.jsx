@@ -23,6 +23,7 @@ import Engagements, { EngagementDetail } from './pages/Engagements.jsx';
 import Firewall from './pages/Firewall.jsx';
 import Research from './pages/Research.jsx';
 import ResearchOutputs from './pages/lab/ResearchOutputs.jsx';
+import AccountabilityIndex from './pages/lab/AccountabilityIndex.jsx';
 import ResearchDrafts from './pages/lab/ResearchDrafts.jsx';
 import DatabaseWorkspace from './pages/core/DatabaseWorkspace.jsx';
 import Platform from './pages/core/Platform.jsx';
@@ -425,6 +426,7 @@ function App() {
   else if (top === 'source-health') page = can('sources') ? <SourceHealth /> : <NotAllowed />;   // M6.4
   else if (top === 'search') page = <SearchPage />;   // M6.5 (every role; parts filtered by the API)
   else if (top === 'research') page = can('research') ? <Research /> : <NotAllowed />;
+  else if (top === 'accountability-index') page = can('experiments') ? <AccountabilityIndex me={me} /> : <NotAllowed />;   // the AI Accountability Index (Monday prompt Phase 6)
   else if (top === 'research-outputs') page = can('experiments') ? <ResearchOutputs me={me} /> : <NotAllowed />;   // M7.3 (moved from the Weekly area)
   else if (top === 'research-drafts') page = can('experiments') ? <ResearchDrafts key={`${id}/${route.split('/')[3]}`} id={id} sub={route.split('/')[3]} me={me} /> : <NotAllowed />;   // papers and reports written or uploaded here (25 Nov 2026)
   else if (top === 'team') page = can('team') ? <Team me={me} /> : <NotAllowed />;

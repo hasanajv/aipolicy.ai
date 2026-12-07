@@ -1,0 +1,100 @@
+{
+ "dataset": "enforcement",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 9,
+ "counts": {
+  "published": 4,
+  "held": 5,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "held": 5,
+   "published": 4
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-D6757696",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Unproven allegation and the respondents' position was not found in the sources read."
+  },
+  {
+   "line": 2,
+   "id": "EN-71AEB231",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Unproven allegation and the respondent's position was not found in the source read; the complaint itself was not opened (exact defendant entities, case number and relief not confirmed). Checker (7 Dec 2026): uncertain; the official pages could not be re-opened (HTTP 500), so no field was confirmed independently.; the independent check: uncertain (Could not re-open either source: oag.ca.gov returned HTTP 500 on four tries (node/632941, the press-release address and the complaint PDF). A search listing shows the release and complaint exist on oag.ca.gov and suggests the defendants are 'OpenAI Foundation' and 'OpenAI Group PBC' plus Does, and t)"
+  },
+  {
+   "line": 3,
+   "id": "EN-C9D00E95",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain: the court, case number and the outcome of the auction set for 1 December 2026 were not found in the sources read; an objection in a bankruptcy does not map cleanly onto the procedural statuses; allegations unproven.; the independent check: uncertain (Re-opened the Minnesota release (15 Oct 2026) and the Oregon release (23 Nov 2026). Confirmed: 40 attorneys general, notice filed the day before the release (14 Oct 2026), both quoted passages, USD 350,000 break-up fee, auction set for 1 Dec 2026, the company's statement that the bidder has no ties )"
+  },
+  {
+   "line": 4,
+   "id": "EN-D7BF4FC7",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EN-0520FECB",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EN-AE0CF364",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "EN-ED16476D",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "EN-D8718648",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 7 Dec 2026): the ANPD's own notice of 11 Feb 2026 now confirms the measure, but the decision text and technical note were not read (PDF text not returned), and nothing after February 2026 was found on official pages, so 'pending' as of December 2026 is not confirmed (the five-working-day deadline passed ten months ago).; the independent check: uncertain (Re-opened the MPF notice (published 11 Feb 2026) and, in addition, the ANPD's own notice of the same day on gov.br/anpd (added as a source: it is the deciding authority's page). Confirmed in both: preventive measure based on Articles 32, III, and 35 of the Regulamento de Fiscalização, five working d)"
+  },
+  {
+   "line": 9,
+   "id": "EN-A840D0B3",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "The action names three private individuals as defendants (left out of this record); the order was a proposed order when read (court entry not confirmed); whether AI is central or the case is mainly about earnings claims is a judgement call. Checker (7 Dec 2026): uncertain; the FTC case page still shows the case as pending with only the motion to enter the stipulated order filed on 24 Mar 2026, so 'settled' and the USD 18 million judgment are not confirmed as ordered by the court.; the independent check: uncertain (Re-opened the FTC release of 24 Mar 2026 and the FTC case page. Confirmed: proposed order, ban on selling or marketing business opportunities, 'a monetary judgment of $18 million, which will be largely suspended', USD 50,000 to be paid for consumer relief, 2-0 vote to file, U.S. District Court for t)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import-dry-run.json",
+ "written": "2026-12-07T23:44:34.591Z",
+ "dropped_or_not_imported": []
+}

@@ -15,6 +15,8 @@ export default class ContactPage extends Component {
   componentDidMount() {
     let q; try { q = new URLSearchParams(location.search); } catch { return; }
     // From the Advisory page (?topic=advisory): preselect "Advisory" (admin Enquiries files it under Advisory).
+    // From the AI Accountability Index (?topic=index-challenge&j=XX): "Challenge a score" (logged in admin Research → Index; Phase 6).
+    if (q.get('topic') === 'index-challenge' && on('accountabilityIndex')) { const sel = document.getElementById('c-5'); if (sel && !sel.value) sel.value = 'Challenge a score (AI Accountability Index)'; const j = String(q.get('j') ?? '').toUpperCase(); const c = document.getElementById('c-4'); if (c && !c.value && /^([A-Z]{2}|EU|US-[A-Z]{2})$/.test(j)) c.value = j; return; }
     if (q.get('topic') === 'advisory') { const sel = document.getElementById('c-5'); if (sel && !sel.value) sel.value = 'Advisory (analysis, reports, briefings)'; return; }
     if (q.get('topic') !== 'incident-map') return;
     const P = msgs.contactPrefill, id = String(q.get('case') ?? '').toUpperCase();
@@ -118,6 +120,7 @@ export default class ContactPage extends Component {
           <option>Intelligence Hub access</option>{" "}
           <option>Registry / data licensing</option>{" "}
           <option>Media or speaking</option>{" "}
+          {on('accountabilityIndex') && <option>Challenge a score (AI Accountability Index)</option>}{" "}
           <option>Something else</option>{" "}
         </select>{" "}
       </div>{" "}

@@ -29,17 +29,17 @@ export function accountabilityIndexRoutes(deps: Deps) {
   });
   app.get('/', async (c) => {
     const e = await latestPublished(db);
-    if (!e) return c.json({ error: 'not_found' }, 404);
+    if (!e) return c.json({ error: 'not_published' }, 404);
     cache(c);
     return c.json(publicEdition(e));
   });
   app.get('/editions', async (c) => {
-    if (!(await latestPublished(db))) return c.json({ error: 'not_found' }, 404);
+    if (!(await latestPublished(db))) return c.json({ error: 'not_published' }, 404);
     cache(c);
     return c.json({ items: (await listEditions(db, true)).map((e) => ({ edition: e.edition.slice(0, 7), version: e.version, label: e.label, method_version: e.method_version, published_at: e.published_at, status: e.status, summary: e.summary })) });
   });
   app.get('/corrections', async (c) => {
-    if (!(await latestPublished(db))) return c.json({ error: 'not_found' }, 404);
+    if (!(await latestPublished(db))) return c.json({ error: 'not_published' }, 404);
     cache(c);
     return c.json({ items: await listCorrections(db) });
   });
@@ -48,7 +48,8 @@ export function accountabilityIndexRoutes(deps: Deps) {
     if (!/^([A-Z]{2}|EU|US-[A-Z]{2})$/.test(code)) return c.json({ error: 'invalid' }, 400);
     const e = await latestPublished(db);
     const u = e?.data.units.find((x) => x.code === code);
-    if (!e || !u) return c.json({ error: 'not_found' }, 404);
+    if (!e) return c.json({ error: 'not_published' }, 404);
+    if (!u) return c.json({ error: 'not_found' }, 404);
     const series = (await db.query<{ measure: string; period: string; value: string }>(`SELECT measure, period::text AS period, value::text AS value FROM ts_points WHERE dataset = $1 AND breakdown = 'jurisdiction' AND breakdown_value = $2 ORDER BY measure, period`, [SERIES_KEY, code])).rows;
     cache(c);
     return c.json({ edition: e.edition.slice(0, 7), version: e.version, label: e.label, unit: { ...u, pillars: Object.fromEntries(PILLARS.map((p) => [p.id, { ...u.pillars[p.id], score: u.scored ? u.pillars[p.id].score : null }])) },
@@ -58,12 +59,12 @@ export function accountabilityIndexRoutes(deps: Deps) {
   });
   app.get('/download.csv', async (c) => {
     const e = await latestPublished(db);
-    if (!e) return c.json({ error: 'not_found' }, 404);
+    if (!e) return c.json({ error: 'not_published' }, 404);
     return new Response(editionCsv(e), { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="aipolicy-accountability-index-${e.edition.slice(0, 7)}-v${e.version}.csv"`, 'Cache-Control': 'public, max-age=600' } });
   });
   app.get('/download.xlsx', async (c) => {
     const e = await latestPublished(db);
-    if (!e) return c.json({ error: 'not_found' }, 404);
+    if (!e) return c.json({ error: 'not_published' }, 404);
     return new Response(new Uint8Array(await editionXlsx(e)), { headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition': `attachment; filename="aipolicy-accountability-index-${e.edition.slice(0, 7)}-v${e.version}.xlsx"`, 'Cache-Control': 'public, max-age=600' } });
   });
   return app;

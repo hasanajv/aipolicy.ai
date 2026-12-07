@@ -42,3 +42,41 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - www.nysenate.gov | HTTP 403, automated-access challenge page | phase 10 compare (New York RAISE Act text and status); row held, not read | 2026-12-07
 - www.mea.gov.in (bilateral-documents.htm?dtl/40809) | not blocked, but the declaration text is loaded by script and could not be read with a plain request; the official PIB release (pib.gov.in) was used for the summary facts | phase 10 debates (New Delhi declaration) | 2026-12-07
 - publications.europa.eu (resource/celex/32026R1744 and 32024L2853) | HTTP 404, no HTML content stream; eur-lex.europa.eu was reachable today and was used (OJ:L_202601744, OJ:L_202402853, consolidated 02024R1689-20260727) | phase 10 A0 | 2026-12-07
+- www.aph.gov.au | HTTP 403 on a Senate committee report chapter (/Parliamentary_Business/Committees/Senate/Community_Affairs/Agedcareservice/Report/Chapter_1_-_Introduction) | p3-incidents batch 1 (Australia, aged care assessment tool) | 2026-12-07
+- www.ombudsman.gov.au | already listed above; not retried, and the address without "www" was not tried | p3-incidents batch 1 (Commonwealth Ombudsman report on the Integrated Assessment Tool) | 2026-12-07
+- www.documentcloud.org | HTTP 403 on a court document page (/documents/28716247-siriusxm/) | p3-incidents batch 1 (Harper v. Sirius XM) | 2026-12-07
+- www.ag.ks.gov, dojmt.gov | HTTP 403 on the news pages | p3-incidents batch 1 (Kansas and Montana attorneys general, suits against OpenAI) | 2026-12-07
+- www.jurist.org | HTTP 403 (a news site, wanted only as a lead) | p3-incidents batch 1 | 2026-12-07
+- www.esafety.gov.au (/newsroom/media-releases) | HTTP 503 (not a block; not retried) ; www.garanteprivacy.it press list address returned HTTP 404 (wrong address, not a block); www.ftc.gov and www.azag.gov press lists reachable but only the newest page could be read | p3-incidents batch 1 | 2026-12-07
+- www.autoriteitpersoonsgegevens.nl | HTTP 403 on /actueel | p3-incidents batch 1 (Netherlands data protection authority news list) | 2026-12-07
+- www.ofcom.org.uk | HTTP 403 on an enforcement programme page | p3-incidents batch 1 | 2026-12-07
+- www.priv.gc.ca | no response (connection failed) on /en/opc-news/news-and-announcements/ | p3-incidents batch 1 (Canada privacy commissioner) | 2026-12-07
+- ico.org.uk (/about-the-ico/media-centre/news-and-blogs/) | not blocked; the list is loaded by script and could not be read with a plain page request (single news pages were readable) | p3-incidents batch 1 | 2026-12-07
+- www.digital.gov.au | no response (connection failed) on /policy/ai/list-of-transparency-statements | p3-algorithm-register batch 1 (Australia, list of AI transparency statements) | 2026-12-07
+- www.dta.gov.au | no response (connection failed; HTTP/2 stream error) | p3-algorithm-register batch 1 (Australia, DTA article on the central list) | 2026-12-07
+- www.data.gouv.fr | no response (connection failed) on /api/1/datasets/ | p3-algorithm-register batch 1 (French algorithm inventories) | 2026-12-07
+- www.kratid.ee | HTTP 403 on /en/ai-use-cases | p3-algorithm-register batch 1 (Estonia) | 2026-12-07
+- www.sanjoseca.gov | HTTP 403 | p3-algorithm-register batch 1 (San José AI inventory, lead) | 2026-12-07
+- github.com | HTTP 403 on the organisation page /ombegov (raw.githubusercontent.com not tried this round) | p3-algorithm-register batch 1 (US federal inventories, lead) | 2026-12-07
+- maki.beki.bund.de | not blocked; the page text is loaded by script (Grafana application) and could not be read with a plain request | p3-algorithm-register batch 1 (Germany MaKI) | 2026-12-07
+- www.servicesaustralia.gov.au, www.dewr.gov.au, ministers.ag.gov.au | HTTP 503 on each page tried (Robodebt settlement pages; Targeted Compliance Framework update; Attorney-General release); servicesaustralia tried on three addresses, not retried later | p3-remedy batch 1 (Australia) | 2026-12-07
+- www.judgments.fedcourt.gov.au | HTTP 403 on /judgments/Judgments/fca/single/2026/2026fca1029 | p3-remedy batch 1 (Federal Court of Australia, Robodebt settlement approval) | 2026-12-07
+- www.mass.gov | HTTP 403 on a news page (/news/ag-campbell-announces-25-million-settlement-...) | p3-remedy batch 1 (Massachusetts Attorney General, Earnest Operations) | 2026-12-07
+- decisions.civilresolutionbc.ca | HTTP 403 on /crt/crtd/en/item/525448/index.do | p3-remedy batch 1 (British Columbia Civil Resolution Tribunal, Moffatt v. Air Canada) | 2026-12-07
+- herstel.toeslagen.nl (/cijfers/), www.ftc.gov (a guessed Evolv press-release address), robodebtclassaction.com.au (a parked domain, not an official site) | HTTP 404 or no content: wrong addresses, not blocks | p3-remedy batch 1 | 2026-12-07
+- leginfo.legislature.ca.gov | HTTP 403 on bill pages (billNavClient), tried twice with two standard clients; California bill details were taken from the Governor's releases on www.gov.ca.gov instead, with text-dependent fields left "not stated" | p3-law-standards batch 1 | 2026-12-07
+- www.nysenate.gov | HTTP 403 on a bill page (/legislation/bills/2025/S9051/amendment/B); the Governor's release on www.governor.ny.gov was used | p3-law-standards batch 1 | 2026-12-07
+- www.aph.gov.au | HTTP 403 on the bills search | p3-law-standards batch 1 (Australia bills left as leads) | 2026-12-07
+- www.admin.ch | HTTP 403 on two press-release pages (/en/newnsb/...); www.kmu.admin.ch was reachable and was used | p3-law-standards batch 1 (Switzerland) | 2026-12-07
+- www.federalregister.gov (full-text pages /documents/full_text/...) | automated-access challenge page ("Request Access"); the site's official API (/api/v1/documents) was reachable and document texts were read on www.govinfo.gov (official) | p3-law-standards batch 1 | 2026-12-07
+- www.federalregister.gov (full-text addresses /documents/full_text/html/... and /text/...) | automated-access challenge page ("Request Access", CAPTCHA); not worked around. The site's official API (/api/v1/documents...) was reachable, and the order was read from www.govinfo.gov (official PDF) | p3-rules-in-practice batch 1 (Executive Order 14434) | 2026-12-07
+- www.msit.go.kr (English press release list /eng/bbs/list.do) | not blocked; the list is loaded by script and could not be read with a plain request | p3-rules-in-practice batch 1 (Korea) | 2026-12-07
+- cdt.ca.gov (/calcompute/), dir.texas.gov (/artificial-intelligence), digital-strategy.ec.europa.eu (/en/policies/guidelines-ai-act, /en/policies/ai-regulatory-sandboxes) | HTTP 404 on guessed addresses (not blocks; pages not found at the addresses tried) | p3-rules-in-practice batch 1 | 2026-12-07
+- www.gao.gov | HTTP 403 on /reports-testimonies (already noted in docs/EVALUATIONS.md as refused) | p3-evaluation-audit batch 1 (US GAO audits of federal AI systems) | 2026-12-07
+- www.inesia.gouv.fr | proxy refused the connection (CONNECT tunnel failed, response 502) | p3-evaluation-audit batch 1 (France, INESIA evaluations) | 2026-12-07
+- www.industry.gov.au | no response (connection failed; HTTP/2 stream error) on the artificial-intelligence page | p3-evaluation-audit batch 1 (Australian AI Safety Institute) | 2026-12-07
+- ico.org.uk (/action-weve-taken/audits-and-overview-reports/), www.imda.gov.sg (press releases) | not blocked; the lists are loaded by script and could not be read with a plain page request | p3-evaluation-audit batch 1 | 2026-12-07
+- www.federalregister.gov (/documents/full_text/text/...) | HTTP 429 "High endpoint volume", then an automated-access challenge page (CAPTCHA); not worked around. The site's official API (/api/v1/documents) was reachable; full texts were read from the official gazette copy at www.govinfo.gov instead | p3-observatories batch 1 | 2026-12-07
+- x.ai | HTTP 403 on /news | p3-observatories batch 1 (xAI newsroom) | 2026-12-07
+- about.fb.com (/news/category/technology/ai/feed/) | HTTP 404 (not a block; feed address not found) | p3-observatories batch 1 | 2026-12-07
+- www.aisi.gov.uk (two posts: letter to the Prime Minister of 29 Nov 2026; UK-Germany joint statement), deepmind.google (Genie 4 post) | not blocked; the page text could not be read with a plain request (body loaded by script, or returned compressed) | p3-observatories batch 1 | 2026-12-07

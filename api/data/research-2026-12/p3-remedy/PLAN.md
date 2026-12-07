@@ -1,0 +1,11 @@
+# AI Remedy Database: scan and plan, research round of 7 Dec 2026 (10 lines)
+1. Scope: outcomes for the people affected in cases of the Enforcement Tracker and the Incident Map: compensation, refund, reversal, withdrawal, apology, policy change, only where a primary source states it. Existing: 28 mechanism records (routes in law and complaint routes), 0 outcome records; 183 Incident Map cases (47 whose outcome text names a remedy) and 75 enforcement records are the pool (existing.tsv).
+2. Record shape: the spec (docs/ACCOUNTABILITY-REMEDY.md) and the importer put remedy lines into the mechanism table, so each outcome is written with the spec's fields (mechanism_type, institution, remedies_*, remedy_types, use_*, practical_*), plus related_case, outcome_date and people_covered as extra keys.
+3. Sub-area A, regulator refunds and redress (US FTC refunds pages, CFPB, state attorneys general): expected 5-10 in 2025-2026, about 20 in all.
+4. Sub-area B, court-approved class settlements and judgments (court or official settlement pages; face recognition, hiring, tenant screening, benefits): expected 5-8 in 2025-2026, about 40 in all.
+5. Sub-area C, government compensation schemes for automated public decisions (Australia Robodebt and income apportionment, Netherlands benefits and DUO, UK, Michigan MiDAS): expected 4-6 open schemes whose status can still change (done first), about 15 in all.
+6. Sub-area D, data protection authority orders that give people something back (deletion, stop of processing, reinstatement; EU, UK, CA, BR, KR, AU): expected 5-10 in 2025-2026, about 60 in all.
+7. Sub-area E, withdrawals, apologies and policy changes stated by the operator or a public body: expected 3-6 in 2025-2026, about 30 in all.
+8. Order: exceptions first (schemes still paying, deadlines in the next 60 days, landmark outcomes), then Sep-Dec 2026, then Jan-Aug 2026, then 2025; each block closed before the next.
+9. This round (one helper, about one hour): target 10-15 records; whole dataset is roughly 150-200 outcomes back to 2016, so older blocks go to "next round".
+10. Rules: primary source opened for every record; trackers and news are leads only; unproven matters and named private persons are held; unsupported field = "not stated"; blocked hosts go to ../BLOCKED.md and are not worked around.

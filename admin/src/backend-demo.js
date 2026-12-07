@@ -8,6 +8,7 @@ import { incidentsDemo, incidentsSummary } from './demo-incidents.js';
 import { newsDemo } from './demo-news.js';
 import { weeklyDemo } from './demo-weekly.js';
 import { researchOutputsDemo } from './demo-research-outputs.js';
+import { accountabilityIndexDemo } from './demo-accountability-index.js';
 import { correctionsDemo } from './demo-corrections.js';
 import { demoV3, workbook } from './demo-v3.js';
 import { seedRegistry, demoRegistry } from './demo-registry.js';
@@ -378,6 +379,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (nw) return nw;
   const ro = researchOutputsDemo({ method, seg, q, body, me, can, ok, bad, log });   // M7.3 research outputs (sample data)
   if (ro) return ro;
+  const aai = accountabilityIndexDemo({ method, seg, body, me, can, ok, bad, log });   // Research → Index (sample jurisdictions only, Phase 6)
+  if (aai) return aai;
   const wk = weeklyDemo({ method, p, seg, q, body, me, can, ok, bad, log, subscribers });
   if (wk) return wk;
   const hub = hubDemo({ method, p, seg, q, body, me, can, ok, bad, log, paged });

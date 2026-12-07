@@ -1,0 +1,12 @@
+---
+// The method of the aipolicy AI Accountability Index: the written method (content/accountability-index.json, same as
+// docs/INDEX-METHOD.md) and every indicator's coding rule (read from /v1/accountability-index/method). Hidden with the index.
+import Shell from '../../../components/accountability-index/IndexShell.astro';
+import IndexPage from '../../../components/accountability-index/IndexPage.jsx';
+import T from '../../../content/accountability-index.json';
+const M = T.method;
+---
+<Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle} section="method">
+  {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+  <IndexPage client:visible view="method" />
+</Shell>

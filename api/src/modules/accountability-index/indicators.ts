@@ -44,6 +44,8 @@ export interface Source {
   needs: string;
   /** returns j (unit), level (0..1), n (records), refs (jsonb array) */
   sql: string;
+  /** a query answering `ok` (boolean): the public switch of a database outside ds_datasets (matrix, duties on the state) */
+  gate?: string;
 }
 export interface Indicator {
   id: string; pillar: PillarId; name: string; question: string;
@@ -151,7 +153,10 @@ const no = (label: string, dataset: string | null, needs: string, sql: string): 
 const level = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'level', dataset, needs, sql });
 const gov = (id: string, name: string, o: { seenZero?: boolean; count?: boolean } = {}) =>
   yesNo(`Governance Implementation ${id} "${name}" (confirmed; yes 1, an official source stating no 0${o.seenZero ? ', a recorded search with no evidence found 0' : ''})`, 'governance-implementation', 'gov_observations', GOV(id, o));
-const lpm = (keys: string[], what: string) => yesNo(`AI Law Provision Matrix, ${what} (published cells of laws in force: present 1, partly 0.5, absent 0)`, null, 'lpm_cells', LPM(keys));
+const LPM_GATE = `SELECT coalesce((SELECT public_api FROM lpm_settings LIMIT 1), false) AS ok`;
+const SD_GATE = `SELECT coalesce((SELECT public_api FROM sd_settings LIMIT 1), false) AS ok`;
+const lpm = (keys: string[], what: string): Source => ({ ...yesNo(`AI Law Provision Matrix, ${what} (published cells of laws in force: present 1, partly 0.5, absent 0)`, null, 'lpm_cells', LPM(keys)), gate: LPM_GATE });
+const sd = (src: Source): Source => ({ ...src, gate: SD_GATE });
 
 const NR_DEFAULT = 'Not recorded when no published record of the sources gives a level. Not recorded is never counted as 0: it lowers coverage, not the score.';
 
@@ -182,19 +187,19 @@ export const INDICATORS: readonly Indicator[] = [
   { id: 'P1', pillar: 'practice', name: 'Regulator designated', question: 'Has the body the law requires been designated?',
     rule: 'For published "authority designation" duties whose deadline has passed: delivered (on time, late, or as reported by the European Commission) 1, partly 0.5, no official notice found 0; the highest over the unit\'s duties. Otherwise GOV-INS-01 (yes 1, no 0).',
     database: 'Rules in Practice Tracker (duties on the state); Governance Implementation', notRecorded: `${NR_DEFAULT} Duties not yet due and duties not yet assessed are not counted.`,
-    sources: [yesNo('Duties on the state: authority designation, due and assessed', 'state-duties', 'sd_delivery', SD_MAX(`t.duty_type = 'authority_designation'`)), gov('GOV-INS-01', 'Competent authority for AI designated in law')] },
+    sources: [sd(yesNo('Duties on the state: authority designation, due and assessed', 'state-duties', 'sd_delivery', SD_MAX(`t.duty_type = 'authority_designation'`))), gov('GOV-INS-01', 'Competent authority for AI designated in law')] },
   { id: 'P2', pillar: 'practice', name: 'Deadlines met', question: 'Of the duties on the state that are due, what share was delivered on time?',
     rule: 'Share of the unit\'s published, due and assessed duties delivered on time ("done"); delivered late, partly or no official notice found count 0; "as reported by the European Commission" is left out (its timing is not stated).',
     database: 'Rules in Practice Tracker (duties on the state)', notRecorded: `${NR_DEFAULT} A unit with no due, assessed duty is not recorded.`,
-    sources: [level('Duties on the state: share delivered on time', 'state-duties', 'sd_delivery', SD_SHARE(`CASE WHEN v.status = 'done' THEN 1 ELSE 0 END`, `v.status <> 'as_reported_by_commission'`))] },
+    sources: [sd(level('Duties on the state: share delivered on time', 'state-duties', 'sd_delivery', SD_SHARE(`CASE WHEN v.status = 'done' THEN 1 ELSE 0 END`, `v.status <> 'as_reported_by_commission'`)))] },
   { id: 'P3', pillar: 'practice', name: 'Guidance issued', question: 'Has the guidance or implementing rules the law requires been issued?',
     rule: 'For published "guidance" and "implementing rules" duties that are due: delivered 1, partly 0.5, no official notice found 0; the highest over the unit\'s duties.',
     database: 'Rules in Practice Tracker (duties on the state)', notRecorded: NR_DEFAULT,
-    sources: [yesNo('Duties on the state: guidance and implementing rules, due and assessed', 'state-duties', 'sd_delivery', SD_MAX(`t.duty_type IN ('guidance','implementing_rules')`))] },
+    sources: [sd(yesNo('Duties on the state: guidance and implementing rules, due and assessed', 'state-duties', 'sd_delivery', SD_MAX(`t.duty_type IN ('guidance','implementing_rules')`)))] },
   { id: 'P4', pillar: 'practice', name: 'Duties on the state fulfilled', question: 'Of all duties on the state that are due, how much has been delivered?',
     rule: 'Average over the unit\'s published, due and assessed duties: delivered (on time, late, or as reported by the European Commission) 1, partly 0.5, no official notice found 0.',
     database: 'Rules in Practice Tracker (duties on the state)', notRecorded: NR_DEFAULT,
-    sources: [level('Duties on the state: share delivered', 'state-duties', 'sd_delivery', SD_SHARE(DELIVERED))] },
+    sources: [sd(level('Duties on the state: share delivered', 'state-duties', 'sd_delivery', SD_SHARE(DELIVERED)))] },
   { id: 'P5', pillar: 'practice', name: 'Technical standard referenced', question: 'Is a technical standard for AI referenced in law or an official act?',
     rule: 'A published Standards Implementation record with an official reference and a kind of recognition 1; otherwise GOV-STD-01 (yes 1).',
     database: 'Rules in Practice Tracker (standards implementation); Governance Implementation', notRecorded: `${NR_DEFAULT} This indicator has no "no" source yet: it is recorded only where a reference exists.`,

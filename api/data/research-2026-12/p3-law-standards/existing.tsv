@@ -1,0 +1,286 @@
+id	country	kind	subtype	status	adopted_on	in_force_on	title	official_url
+1b29a6c4-3e32-4f2f-8e26-0b750b4c2502	US	legal	law	adopted	2026-07-06	2027-01-01	Illinois Artificial Intelligence Safety Measures Act (SB 315)	
+6b965b48-cb33-465d-a16a-c587932f493f	US	legal	law	adopted	2026-03-24	2027-01-01	Washington HB 2225 (AI companion chatbots)	https://app.leg.wa.gov/billsummary?BillNumber=2225&Year=2025
+3ce78951-8ff0-4674-a42c-69d9dc94dc3a	US	legal	law	in_force	2024-09-19	2026-08	California AI Transparency Act (SB 942, as amended by AB 853)	https://sd13.senate.ca.gov/news/press-release/september-19-2024/governor-signs-landmark-ai-transparency-bill-empowering
+25ad29c4-bae8-48db-a692-6c0e18d29924	AU	legal	law	adopted	2024-12-10	2026-12-10	Privacy and Other Legislation Amendment Act 2024: automated decision-making transparency (APP 1.7-1.9)	https://www.legislation.gov.au/C2024A00128/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html
+be0ba876-ddbd-4c1a-bbca-d3ed61745b2a	DE	legal	law	in_force	2026-06-11	2026-07-29	AI Market Surveillance and Innovation Promotion Act (KI-MIG)	https://bmds.bund.de/service/gesetzgebungsverfahren/gesetz-zur-durchfuehrung-der-ki-verordnung
+934a3a33-613d-43bb-ac79-b0fee60ef47d	EU	legal	law	in_force	2026-07-08	2026-07-27	Digital Omnibus on AI (Regulation (EU) 2026/1744 amending the AI Act)	https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+07ced5eb-61bb-43db-bb35-c0cbd3352d1f	CY	policy	national_ai_strategy	adopted	2026-11		National Artificial Intelligence Strategy (to 2032)	
+fc0bb33f-ce67-491b-8da1-75f7b4104799	EU	policy	guideline	adopted	2026-07-20		Commission Guidelines on the transparency obligations in Article 50 of the AI Act	https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems
+cf9e8436-9ce3-4e8f-af95-e2950d5ba6d1	IE	legal	law	adopted	2026-07-21		Regulation of Artificial Intelligence Act 2026 (No. 31 of 2026)	https://data.oireachtas.ie/ie/oireachtas/act/2026/31/eng/enacted/a3126.pdf
+26e96188-57e6-46d2-bbab-acc45aec4860	KR	legal	law	in_force		2026-07-21	Partial amendment to the AI Basic Act (2026)	
+58e57f07-3f12-49cc-80be-9f4854c6a716	PE	legal	regulation	in_force	2026-10-19		Directive on the profile and responsibilities of the Artificial Intelligence Officer in public entities	https://busquedas.elperuano.pe/dispositivo/NL/2566694-1
+4ff6a357-3d8e-4ebe-82db-116f5cf66635	CN	legal	regulation	in_force	2026-04-10	2026-07-15	Interim Measures for the Administration of Anthropomorphic AI Interaction Services	https://www.gov.cn/gongbao/2026/issue_12806/202606/content_7072472.html
+a702e774-135c-4623-ab5b-c1bcdb80cb64	JP	policy	action_plan	adopted	2026-07-14		Artificial Intelligence Basic Plan	https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_eng_20260714.pdf
+31edd0e0-0bf4-45ee-954e-5c80daa62ac7		agreement	treaty	adopted	2026-07-19		Revised ECOWAS Supplementary Act on the Protection of Personal Data	
+0a975cac-3ca0-4e79-8b16-3a653e9d6a77		agreement	treaty	adopted	2026-07-16		World Artificial Intelligence Cooperation Organization (WAICO)	
+3ee563ae-4af5-4aa4-9b29-6efa5d5b712d	SG	policy	guideline	adopted	2026-10-07		MAS Guidelines on Artificial Intelligence Risk Management	https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions
+54afe32c-80a4-4f84-8e7e-25a8a531addf	UZ	legal	regulation	in_force		2026-06-17	Rules of Ethics for the Development, Implementation and Use of AI-Based Solutions (Ministry of Justice registration No. 3787)	https://lex.uz/ru/docs/8083233
+7ed37390-bdd6-4e4a-b51a-270a40db668b	EU	policy	guideline	adopted	2026-06-10		Code of Practice on Transparency of AI-Generated Content (marking and labelling)	https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
+af97a637-5599-4ac8-b4a6-ad9ab8c0766e	CA	policy	national_ai_strategy	adopted	2026-06-04		AI for All: Canada's National Artificial Intelligence Strategy	
+f0b6cdb6-0e74-422e-8db3-e7de523f593b	TW	policy	guideline	adopted	2026-07-07		AI Risk Taxonomy and Assessment Framework (Artificial Intelligence Risk Classification Framework), v1.0	https://moda.gov.tw/en/major-policies/ai/governance/19244
+fc77f980-5da7-4a2c-bd56-f9f15b65704e	SG	legal	law	partially_applicable	2025-11-05	2026-06-29	Online Safety (Relief and Accountability) Act 2025	https://www.mlaw.gov.sg/online-safety-commission-and-online-safety-relief-and-accountability-act-2025-to-start-on-29-june-2026/
+cb0f9d4e-5bef-4c1a-a769-3e25ed828542	TR	policy	action_plan	adopted	2026-08-17		Türkiye Artificial Intelligence Action Plan (2026–2030)	https://www.resmigazete.gov.tr/eskiler/2026/08/20260818.htm
+f31d8bc0-6d70-4b9a-9e0e-ebd49f77bc5f	GB	legal	law	partially_applicable	2026-04-29		Crime and Policing Act 2026 (AI provisions)	https://www.legislation.gov.uk/ukpga/2026/20/section/72
+2dedb2f4-b83e-469c-95fb-27722a9eeccc	SA	policy	guideline	adopted	2026-04		National Artificial Intelligence Risk Management Framework	
+988d78cf-3eef-4cd6-ad01-00c28c5d6504	JP	policy	guideline	adopted	2026-03-31		AI Guidelines for Business (Ver. 1.2)	https://www.meti.go.jp/english/press/2026/pdf/0409_002a.pdf
+035c9a58-a63b-407f-a4b1-bbf617264768	BR	legal	law	in_force	2025-09-17	2026-03-17	Digital Statute of the Child and Adolescent (ECA Digital), Law 15.211/2025	https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm
+2f3a3798-551b-4d2b-b455-957102e6a2df	US	legal	law	adopted	2026-05-14		Colorado SB 26-189 (automated decision-making technology law replacing the Colorado AI Act)	https://leg.colorado.gov/bills/sb26-189
+f1defe38-4494-49db-80c1-57bf5b10b9ee	IL	policy	guideline	adopted	2026-05		Guide for Responsible AI Use in the Public Sector	
+be958005-9351-43c5-b5c9-5545890653ff	TR	legal	regulation	in_force		2026-08-01	Regulation amending the Regulation on Commercial Advertising and Unfair Commercial Practices (AI-generated characters)	https://ticaret.gov.tr/haberler/ticaret-bakanligi-tarafindan-ticari-reklam-ve-haksiz-ticari-uygulamalar-yonetmeliginde-yapilan-degisikliklerle-tuketicilerin-aldatici-reklam-ve-ticari-uygulamalara-karsi-korunmasi-guclendiriliyor
+c095e294-01bf-4b3d-8861-0cb3c02e8190	AU	legal	regulation	in_force	2025-09-09	2026-03-09	Online Safety Act industry codes: Age-Restricted Material Codes covering AI companion chatbots	https://esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids
+9aeecc1b-21cf-42d6-9c02-ad1d138e36ac	VN	legal	law	in_force	2025-12-10	2026-03-01	Law on Artificial Intelligence (No. 134/2025/QH15)	
+e161c991-b6e8-4a0a-ada7-703cfcf3049a	CN	legal	regulation	in_force	2025-12	2026-03-01	Measures for the Classification of Online Information that May Affect the Physical and Mental Health of Minors	
+cb130a22-e95a-4313-931a-93517a96a168	CY	legal	law	in_force	2026-03		Law 29(I)/2026 amending the Copyright and Related Rights Law (deepfakes)	
+b9cdefc4-7574-4ec7-b0d7-d1d7d09bd915	IN	legal	regulation	in_force	2026-02-10	2026-02-20	Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026	https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf
+53769170-f3c4-4a86-95ad-d1f749b0796d	EG	policy	guideline	adopted	2026-03-14		National Generative AI Guidelines	
+0c54bcc9-e3bc-4ade-bdbc-ac2bd8b194d6	EG	policy	guideline	adopted	2026-03-14		National Guidelines for Trustworthy and Responsible AI	
+fb122a56-ddfc-48ae-a62e-d6234b72b702		agreement	declaration	adopted	2026-02		REAIM 2026 summit outcome (A Coruna, Spain)	https://www.exteriores.gob.es/en/REAIM2026/Paginas/default.aspx
+18d8c5b4-8741-44f0-baaa-3899969020a0	SG	policy	guideline	adopted	2026-01-22		Model AI Governance Framework for Agentic AI	https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/new-model-ai-governance-framework-for-agentic-ai
+09ebb973-8219-43a7-b343-23d743982729	KR	legal	regulation	in_force		2026-01-22	Enforcement Decree of the AI Basic Act	https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법시행령
+a04da188-eff6-4b53-8df6-f736337ca540	KR	legal	law	in_force		2026-01-22	Framework Act on the Development of Artificial Intelligence and Establishment of a Foundation for Trust (AI Basic Act)	https://www.law.go.kr/법령/인공지능발전과신뢰기반조성등에관한기본법
+390f4efd-e54b-4467-9e29-311dd2c88c11	KZ	legal	law	in_force	2025-11-17	2026-01-18	Law of the Republic of Kazakhstan 'On Artificial Intelligence' (No. 230-VIII)	
+0cede388-0b53-4754-a20c-58a06e214f79	US	legal	regulation	in_force	2026-01-13	2026-01-15	BIS final rule revising licence review policy for advanced computing chips exported to China and Macau	https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china
+36d32aa3-7b4a-4aeb-ae6b-b0ad64b21b0c		agreement	declaration	adopted	2026-02		AI Impact Summit Declaration, New Delhi	https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231208&reg=48&lang=2
+4d3d5315-1fc2-413e-aac1-c88469fac197	GH	policy	national_ai_strategy	adopted	2026-02		Ghana National Artificial Intelligence Strategy	
+e215bfb4-76fc-45b9-8661-2bb05dcd0132	MA	policy	action_plan	adopted	2026-01-12		Morocco AI 2030 roadmap	
+3ac0ca42-d4fe-4149-a724-3c0af24bd2ca	FI	legal	law	in_force	2025-12-22	2026-01-01	Act on the supervision of certain artificial intelligence systems (1377/2025)	https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377
+b989d8ca-f278-487f-a64f-e10ffd8b5d6e	CN	legal	law	in_force	2025-10-28	2026-01-01	Decision amending the Cybersecurity Law (new Article 20 on artificial intelligence)	https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm
+7e4453f2-96dc-4fdf-8f36-56302ee549d9	US	legal	law	in_force	2025-10-13	2026-01-01	Companion chatbots law (SB 243)	https://sd18.senate.ca.gov/news/first-nation-ai-chatbot-safeguards-signed-law
+633f3283-0d73-434c-b005-a829d8981da2	US	legal	law	in_force	2025-09-29	2026-01-01	Transparency in Frontier Artificial Intelligence Act (SB 53)	https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53
+05824ba0-a1f4-4eb7-ab50-f3e718c2b34f	US	legal	regulation	partially_applicable	2025-07-24	2026-01-01	CCPA regulations on automated decision-making technology, risk assessments and cybersecurity audits	https://cppa.ca.gov/regulations/ccpa_updates.html
+6b429e24-35e0-4012-a388-95ef0e2c5925	TW	legal	law	in_force	2025-12-23	2026-01-14	Artificial Intelligence Basic Act	https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093
+e3e46644-0136-4997-b016-134981fe32dc	UZ	legal	law	in_force	2026-01-21	2026-01	Law No. ZRU-1115 on amendments to certain legislative acts in connection with the regulation of artificial intelligence	https://lex.uz/ru/docs/8011377
+889bbeb7-ab09-4cae-b680-b5b816bc731a	EG	legal	regulation	adopted	2026-01		Cabinet decision expanding and renaming the National Council for Artificial Intelligence, Quantum Computing and Emerging Technologies	https://mcit.gov.eg/en/Artificial_Intelligence
+d3e0f749-dfb4-41eb-8ed5-f642caf019c6	MX	policy	action_plan	adopted	2026		National Artificial Intelligence Plan (2026)	
+81cbf9b0-1323-44ca-af03-162f21c3be6c	US	legal	law	adopted	2025-12-19		Responsible AI Safety and Education (RAISE) Act	https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models
+6b03d0a8-8595-4276-87a6-7326585f17a4	AU	legal	guidance	in_force	2025-12	2025-12-15	Policy for the responsible use of AI in government (version 2.0)	https://www.digital.gov.au/ai/ai-in-government-policy
+c70665af-667c-4659-9485-b11b16e8b11d	SK	legal	law	in_force	2025	2026-01-01	Act No. 318/2025 Coll. amending Act No. 56/2018 Coll. on product conformity assessment	
+d7574c15-c7a4-4670-81d0-8338d251de57	US	legal	law	in_force		2026-01-01	Texas Responsible Artificial Intelligence Governance Act (TRAIGA, HB 149)	https://capitol.texas.gov/tlodocs/89R/billtext/pdf/HB00149F.pdf
+52832a94-0646-4edf-9c75-90ee6f90f82e	AU	policy	action_plan	adopted	2025-12-02		National AI Plan	https://www.industry.gov.au/publications/national-ai-plan
+c65ead03-0db6-4028-905d-e16cd075e2fa	KG	legal	regulation	adopted	2025-12		Cabinet resolution on requirements for the safety and quality of AI systems	
+140ccdca-b7eb-4753-83eb-043774655a1e	US	legal	executive_order	in_force	2025-11-24	2025-11-24	Executive Order 14363: Launching the Genesis Mission	https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/
+57fa43fd-bdef-4cc2-8bd2-48d819ce4761	IN	policy	guideline	adopted	2025-11-05		India AI Governance Guidelines	https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026215790801.pdf
+66bc5e7e-6865-4a71-b022-f88cf7441d93	SI	legal	law	in_force		2025-11	Act implementing the EU Regulation laying down harmonised rules on artificial intelligence	
+cb305b59-2f7b-4334-8fc6-40ecf2b90a1b		agreement	declaration	adopted	2025-12-12		Pax Silica Declaration	https://www.industry.gov.au/publications/pax-silica-declaration-countries-attending-pax-silica-summit-12-december-2025
+12dd0d72-633a-478f-bdc8-6c84bb5aa08a	US	legal	executive_order	in_force	2025-12-11	2025-12-11	Executive Order 14365: Ensuring a National Policy Framework for Artificial Intelligence	https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/
+06b517d7-8f43-4207-9cdd-b1d551e1bb5c	CN	legal	regulation	in_force	2025-03	2025-09-01	Measures for Labelling AI-Generated Synthetic Content	https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm
+c4c56e54-7012-4ee6-8400-407baf8c5903	PT	policy	policy_statement	adopted	2025-09		Designation of ANACOM as AI Act market surveillance authority and single point of contact	
+75198007-0183-4376-8468-c418b1f7ad52	NG	policy	national_ai_strategy	adopted	2025-09		National Artificial Intelligence Strategy (NAIS)	
+964416a2-e3ad-4598-97c8-471f077aae69		agreement	partnership	adopted	2025-08-26		Global Dialogue on AI Governance	
+d6ce45da-48ba-4ff6-a29d-7248b149daa3		agreement	partnership	adopted	2025-08-26		Independent International Scientific Panel on AI	
+9b29f56f-e02f-4e35-bf59-d53e02b0f1dd	IN	legal	law	partially_applicable		2025-11	Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025	https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014&reg=3&lang=2
+07d37b55-8c25-4413-aa28-58b1d16eda05	IT	legal	law	in_force	2025-09-23	2025-10-10	Law No. 132/2025: Provisions and delegations to the Government on artificial intelligence	https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132
+0fb25f11-720b-4469-b4c1-376cd11d09ef	NP	policy	policy_statement	adopted	2025-08		National Artificial Intelligence Policy, 2082 (2025)	
+f3d2bae7-14e9-4127-974d-89d296800dd4	CN	policy	policy_statement	adopted	2025-08		Opinions on Deepening the Implementation of the 'AI Plus' Action	https://www.gov.cn/zhengce/content/202508/content_7037861.htm
+98d8e328-8932-4edf-a17e-8f54a2509bc5	US	legal	law	in_force	2025-08	2025-08	Wellness and Oversight for Psychological Resources Act (HB 1806)	https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/news/2025/2025-08-04-idfpr-press-release-hb1806.pdf
+25908b97-ee30-444d-9b30-a24a9b2ea835	KG	legal	law	adopted	2025-07-31		Digital Code of the Kyrgyz Republic (Law No. 178), chapter on artificial intelligence	https://faolex.fao.org/en/documents/LEX-FAOC241874/law-no-178-digital-code-kgz-2025
+92440d89-aab7-4993-adfb-1dfda61bbf0b	PK	policy	policy_statement	adopted	2025-07-30		National Artificial Intelligence Policy 2025	
+246fef1e-c78f-4732-b8fa-967593661fa8	IN	policy	guideline	adopted	2025-08-13		Framework for Responsible and Ethical Enablement of AI (FREE-AI) Committee Report	https://www.rbi.org.in/scriptS/PublicationReportDetails.aspx?ID=1306
+96424dd7-a064-4a0a-b722-0228008e8dbf	DK	legal	law	in_force	2025-05	2025-08-02	Act on Supplementary Provisions to the AI Regulation (Law No. 467)	https://www.retsinformation.dk/eli/lta/2025/467
+8fe0b9ac-7fe5-404f-9d35-d501a43ef4e9	US	legal	executive_order	in_force	2025-07-23	2025-07-23	Executive Order 14318: Accelerating Federal Permitting of Data Center Infrastructure	https://www.whitehouse.gov/presidential-actions/2025/07/accelerating-federal-permitting-of-data-center-infrastructure/
+8bffa752-1664-4938-bb32-0b254c7a6718	US	legal	executive_order	in_force	2025-07-23	2025-07-23	Executive Order 14319: Preventing Woke AI in the Federal Government	https://www.whitehouse.gov/presidential-actions/2025/07/preventing-woke-ai-in-the-federal-government/
+ad858a8e-4541-4c7d-93a5-ffa7d5736142	US	legal	executive_order	in_force	2025-07-23	2025-07-23	Executive Order 14320: Promoting the Export of the American AI Technology Stack	https://www.whitehouse.gov/presidential-actions/2025/07/promoting-the-export-of-the-american-ai-technology-stack/
+9add8155-7b8c-4baf-a608-d85207d6d6af	EU	policy	guideline	adopted	2025-07-10		General-Purpose AI Code of Practice	https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
+a1a9c359-5856-44b0-82af-48e7307f9872		agreement	declaration	adopted	2025-07		BRICS Leaders' Statement on the Global Governance of Artificial Intelligence	
+d527d86e-3f3d-4cf6-88f1-b9c65495dd83		agreement	declaration	adopted	2025-07-26		China's Global AI Governance Initiative (2023), Shanghai Declaration (2024) and Global AI Governance Action Plan (2025)	https://www.fmprc.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html
+44fa008b-962b-4a4c-9ee5-de9ae9588e3d	IE	legal	regulation	in_force	2025-07-25		European Union (Artificial Intelligence) (Designation) Regulations 2025 (S.I. No. 366 of 2025)	https://www.irishstatutebook.ie/eli/2025/si/366/made/en/print
+daa5b4e5-b36d-4eee-abf2-542bcb324c61	GB	legal	law	partially_applicable	2025-06-19		Data (Use and Access) Act 2025	https://www.legislation.gov.uk/ukpga/2025/18/contents
+2341c658-474d-4d98-9571-a93df583118e	JP	legal	law	in_force		2025-06-04	Act on Promotion of Research and Development and Utilization of Artificial Intelligence-related Technologies (AI Promotion Act)	https://laws.e-gov.go.jp/law/507AC0000000053
+034cb02e-f70d-4a0f-9381-6bd82361d57d	CN	legal	regulation	in_force	2025-03	2025-06-01	Measures for the Security Management of Facial Recognition Technology Applications	https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm
+56d11dae-3c66-4663-848f-e7a478429fbf	LU	policy	national_ai_strategy	adopted	2025-05-19		Luxembourg's AI Strategy: Accelerating Digital Sovereignty 2030	
+f9af92fc-b2f6-4d0e-93b7-7863b21b41dc	US	legal	law	in_force	2025-05-19	2025-05-19	TAKE IT DOWN Act (Public Law 119-12)	https://www.govinfo.gov/content/pkg/PLAW-119publ12/pdf/PLAW-119publ12.pdf
+676099d2-584c-4ba7-a11b-76148da86e68	CM	policy	national_ai_strategy	adopted	2025-07		National Artificial Intelligence Strategy (SNIA)	
+7c22b37f-3abf-4cbd-9592-0c6aa526abb4	US	policy	action_plan	adopted	2025-07		Winning the Race: America's AI Action Plan	https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf
+1094ffce-cc8c-4a14-9f23-b592abb855ca	US	legal	guidance	in_force	2025-04-03	2025-04-03	OMB Memorandum M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust	https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf
+b9aab8b1-79c9-411a-a7f5-515525ee5b76	US	legal	guidance	in_force	2025-04-03	2025-04-03	OMB Memorandum M-25-22: Driving Efficient Acquisition of Artificial Intelligence in Government	https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf
+894f9f07-5777-4d30-8491-c1f882715c94	CA	policy	national_ai_strategy	adopted	2025-03-04		AI Strategy for the Federal Public Service 2025-2027	https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/gc-ai-strategy-overview.html
+5c389225-9210-4ee7-bf34-c271795196ea	AZ	policy	national_ai_strategy	adopted	2025-03		Artificial Intelligence Strategy of the Republic of Azerbaijan for 2025–2028	
+b525b5c9-7de5-40e3-87c4-1e0feafe561b	KE	policy	national_ai_strategy	adopted	2025-03		Kenya National Artificial Intelligence Strategy 2025-2030	
+5098d72c-20bf-405e-90a6-06b2fee7fbb4	CN	policy	guideline	adopted	2025-04-15		Hong Kong Generative Artificial Intelligence Technical and Application Guideline	https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/ethical_ai_framework/doc/HK_Generative_AI_Technical_and_Application_Guideline_en.pdf
+33f0ed90-6d4a-42ba-bd27-6267bccddc6b		agreement	declaration	adopted	2025-04-04		Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)	https://c4ir.rw/docs/Africa-Declaration-on-Artificial-Intelligence.pdf
+1b957b23-d72a-4e1d-b032-f669c0fd588e		agreement	declaration	adopted	2025-02-11		Statement on Inclusive and Sustainable Artificial Intelligence for People and the Planet (Paris AI Action Summit)	https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet
+512aa49a-864a-4cab-9c7b-22977cc4eddb	EU	policy	guideline	adopted	2025-02-04		Commission Guidelines on prohibited AI practices	https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
+2bdbad21-8d9e-45a9-89a0-3d69ea14c536	GB	policy	guideline	adopted	2025-02		AI Playbook for the UK Government	https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government
+d63b7cda-4647-407d-8d68-a8511a88e055	VA	policy	policy_statement	adopted	2025-01-28		Antiqua et Nova: Note on the Relationship Between Artificial Intelligence and Human Intelligence	https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html
+8bbdc99b-ebf3-4643-8cc9-c94fc1eb4f10	US	legal	executive_order	in_force	2025-01-23	2025-01-23	Executive Order 14179: Removing Barriers to American Leadership in Artificial Intelligence	https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence
+ba3775ac-0044-49b1-a6d5-dea76dbd033d	CN	legal	standard	published	2025-03		Mandatory national standard "Cybersecurity technology: Labelling method for content generated by artificial intelligence"	
+c45d722e-7e13-4275-823a-80518528a52c	SV	legal	law	in_force	2025-02-26	2025-03	Law for the Promotion of Artificial Intelligence and Technologies (Legislative Decree 234)	https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/03/108ABE.PDF
+8a49135c-f4ba-4d02-b31b-4b7b0d29e213	RS	policy	national_ai_strategy	adopted	2025-01-10		Strategy for the Development of Artificial Intelligence in the Republic of Serbia 2025-2030	https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php
+3e990e28-1bc5-4c50-b5f5-a0609c612aff	EG	policy	national_ai_strategy	adopted	2025-01		National Artificial Intelligence Strategy, second edition (2025-2030)	
+ce89adee-c046-4689-b758-4cfc6bbce0f4	NZ	policy	guideline	adopted	2025-01		Public Service AI Framework	https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-artificial-intelligence-framework
+67caf684-3ff5-49b0-8035-4525550dd89e	IS	policy	action_plan	adopted	2025		AI Action Plan 2025-2027	https://www.stjornarradid.is/frettir/grein/2025-07-01-Icelands-AI-Action-Plan-2025-2027
+28021149-d928-4f65-a6df-14c43280ca3b	SV	legal	regulation	in_force	2025		ANIA Resolution 0001/2025 (operational framework for the AI Promotion Law)	https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2025/08/10D107.PDF
+97add02f-9b4e-4bb7-8fd2-bd57741861d8	SG	legal	law	in_force	2024-10-15	2025-01-22	Elections (Integrity of Online Advertising) (Amendment) Act 2024	https://sso.agc.gov.sg/Acts-Supp/34-2024/Published/20241121?DocDate=20241121
+5d285abc-bddf-4c18-806f-d5f8d3e03d81	GB	policy	action_plan	adopted	2025-01-13		AI Opportunities Action Plan	https://www.gov.uk/government/publications/ai-opportunities-action-plan
+6a71b528-7d10-472e-b44a-afba08d88bac	HU	policy	national_ai_strategy	adopted	2025		Hungary's Artificial Intelligence Strategy 2025-2030	
+2db3f58c-84bf-405c-9a72-3301d0866dde	LY	policy	national_ai_strategy	adopted	2025		National Artificial Intelligence Strategy of Libya 2025-2030	
+ed1c624e-eb57-4f79-8037-c849d44364de	QA	policy	guideline	adopted	2025		Principles and Guidelines for the Ethical Development and Deployment of AI	
+5ce7904b-b296-477d-b0d0-5abec3b350fc	CH	policy	guideline	adopted	2024-12-18		FINMA Guidance 08/2024: Governance and risk management when using artificial intelligence	https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/
+0f02f1d3-1e6b-4fa2-992d-758ef74929b4	EU	legal	law	in_force	2024-10-23	2024-12-08	Product Liability Directive (Directive (EU) 2024/2853)	https://eur-lex.europa.eu/eli/dir/2024/2853/oj
+863344d9-5c1e-458d-8fdb-f50673350c27	HU	legal	law	in_force	2025	2025	Act LXXV of 2025 on the implementation in Hungary of the EU AI Regulation, with Government Decree 344/2025 (X.31.)	
+87aa9c88-1187-4a61-95bf-317c321d7e71	SA	policy	guideline	adopted	2025		Deepfakes Guidelines	
+0fb28831-85bd-4839-a770-cfc0aec4e57c	UY	policy	national_ai_strategy	adopted	2024-11-21		National Artificial Intelligence Strategy 2024-2030	https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-inteligencia-artificial-2024-2030
+1f3a4de2-e31a-4553-9ea5-04961faad85c	IE	policy	national_ai_strategy	adopted	2024-11		AI - Here for Good: National Artificial Intelligence Strategy (Refresh 2024)	https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/national-ai-strategy-refresh-2024/
+a68f312f-a86a-4a54-92cb-fb2738d6c84e		agreement	declaration	adopted	2024-09-22		Global Digital Compact (annex to the Pact for the Future, A/RES/79/1)	https://www.un.org/digital-emerging-technologies/global-digital-compact
+2bf41344-34fc-4e3b-8f22-ff0f6496e45a		agreement	declaration	adopted	2024-09-10		REAIM 2024 Blueprint for Action (Seoul)	https://www.korea.net/NewsFocus/policies/view?articleId=258173
+6f509c62-5d04-4cf8-b770-c46a6fd507ed	AU	legal	law	in_force	2024-09-02	2024-09-03	Criminal Code Amendment (Deepfake Sexual Material) Act 2024	https://www.legislation.gov.au/C2024A00078/asmade/2024-09-02/text/original/epub/OEBPS/document_1/document_1.html
+95a0a3d8-3a7b-444b-9d10-b90eff84fab4	CL	legal	law	adopted	2024-11-25		Law 21.719 on personal data protection and creating the Personal Data Protection Agency	https://www.diariooficial.interior.gob.cl/publicaciones/2024/12/13/44023/01/2583630.pdf
+d6061e41-fff9-4823-aa00-d7e8866ed8af	CA	legal	law	partially_applicable	2024-11-25		Ontario Bill 194, Strengthening Cyber Security and Building Trust in the Public Sector Act, 2024	https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-194
+f51814ed-8d2b-41a8-b418-f4609dcfafb9	EU	legal	law	partially_applicable	2024-06-13	2024-08-01	Artificial Intelligence Act (Regulation (EU) 2024/1689)	https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+7aa806b7-6ccf-4679-9373-318ddc2e6457	ZA	policy	guideline	adopted	2024-08		South Africa National Artificial Intelligence Policy Framework	
+0546d3da-56e7-4935-8b37-7320f309bc84	ET	legal	law	in_force	2024	2024-07-24	Personal Data Protection Proclamation No. 1321/2024	
+f7df03de-7672-4669-bdfc-5a6cb97f7a7b		agreement	declaration	adopted	2024-07-01		UNGA resolution 78/311: Enhancing international cooperation on capacity-building of artificial intelligence	https://docs.un.org/en/A/RES/78/311
+c86c589c-f9bd-4892-93e2-64127ecebbe5	US	legal	law	in_force	2024-03-21	2024-07-01	Ensuring Likeness, Voice, and Image Security (ELVIS) Act	https://publications.tnsosfiles.com/acts/113/pub/pc0588.pdf
+a91e0754-c933-49e6-9338-52e5d06633cc	QA	legal	regulation	in_force	2024-09	2024-09	Qatar Central Bank Artificial Intelligence Guideline	
+abe253b1-2f8f-40be-8888-899cbfccde45	LK	policy	national_ai_strategy	adopted	2024-08-26		AI Sri Lanka 2028: National Strategy on AI	https://mot.gov.lk/assets/files/National_AI_strategy_for_Sri_Lanka-08a88c78d541a0746aeb8c71ed312231.pdf
+b100e6f8-6885-4f02-aeaf-e3d7b974d652	CN	policy	guideline	adopted	2024-06		Artificial Intelligence: Model Personal Data Protection Framework	https://www.pcpd.org.hk/english/resources_centre/publications/files/ai_protection_framework.pdf
+f143dead-2dd3-471a-af1f-12b7c89a03c8	ET	policy	policy_statement	adopted	2024-06		National Artificial Intelligence Policy	
+5510519c-f75a-45c9-a144-9da0f647e607	UA	policy	guideline	adopted	2024-06		White Paper on Artificial Intelligence Regulation in Ukraine	
+5b7d97f9-b852-4099-906a-1da94948818e		agreement	declaration	adopted	2024-05-22		Seoul Ministerial Statement for Advancing AI Safety, Innovation and Inclusivity	
+b51b246c-d35e-4dc9-afd9-fe9f3e8a6596		agreement	declaration	adopted	2024-05-21		Seoul Declaration for Safe, Innovative and Inclusive AI (with Seoul Statement of Intent toward International Cooperation on AI Safety Science)	
+a8974c7b-1fe7-40a2-9a6e-607ced339223		policy	policy_statement	adopted	2024-07		African Union Continental Artificial Intelligence Strategy	https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy
+358324a4-b193-4fe7-87c7-27892ece86a9	CZ	policy	national_ai_strategy	adopted	2024-07		National Artificial Intelligence Strategy of the Czech Republic 2030	
+71586c1e-4e1d-40a3-8b6f-b2e5083341a9	ES	policy	national_ai_strategy	adopted	2024-05		Artificial Intelligence Strategy 2024	
+283bf38d-edee-4c60-959f-f4a2dfb4a81a		agreement	declaration	adopted	2024-03-21		UNGA resolution 78/265: Seizing the opportunities of safe, secure and trustworthy AI systems for sustainable development	https://docs.un.org/en/A/RES/78/265
+40b41be1-fb56-484b-bc8f-95ab4a5bcdb4	IN	policy	policy_statement	adopted	2024-03-07		IndiaAI Mission	https://www.pib.gov.in/PressReleasePage.aspx?PRID=2012355
+54d75827-6b8e-44ea-9813-9cac8f335822	SG	policy	guideline	adopted	2024-03-01		Advisory Guidelines on Use of Personal Data in AI Recommendation and Decision Systems	https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/advisory-guidelines/advisory-guidelines-on-the-use-of-personal-data-in-ai-recommendation-and-decision-systems.pdf
+987cb6b8-3709-4221-8a6c-130ba414d08a	BR	legal	regulation	in_force	2024-02-27	2024-03	TSE Resolution 23.732/2024 (AI and deepfakes in electoral advertising)	https://www.tse.jus.br/legislacao/compilada/res/2024/resolucao-no-23-732-de-27-de-fevereiro-de-2024
+4eb4d5c8-85bf-4b77-808e-6523f0618651	US	legal	law	in_force	2024-05-17	2024-05-17	Colorado Artificial Intelligence Act (SB 24-205)	https://leg.colorado.gov/bills/sb24-205
+a0e3a011-51dd-48f6-b029-d56f43903de3	US	legal	law	in_force	2024-03-13	2024-05-01	Utah Artificial Intelligence Policy Act (SB 149, 2024)	https://le.utah.gov/~2024/bills/static/SB0149.html
+91345bf9-d4a8-47f9-ac27-36d7b7658175	QA	policy	guideline	adopted	2024		Guidelines for Secure Adoption and Usage of Artificial Intelligence	
+fa54312b-037d-4d2f-9b7d-73d1ae9936eb	IT	policy	national_ai_strategy	adopted	2024		Italian Strategy for Artificial Intelligence 2024-2026	https://www.agid.gov.it/en/news/the-italian-strategy-for-artificial-intelligence
+695049a5-c325-418b-99e9-95bcd989d0a5	MR	policy	national_ai_strategy	adopted	2024		National Artificial Intelligence Strategy of Mauritania 2024-2029	https://www.mtnima.gov.mr/wp-content/uploads/2024/04/Mauritani-AI-Strategy-Draft-April-2024_.pdf
+c2113df0-8493-477e-8b12-95d2bf1be6a1	ZM	policy	national_ai_strategy	adopted	2024		National Artificial Intelligence Strategy of Zambia	
+276d56e7-3850-4aaa-8b49-42c66d101e4d	CU	policy	national_ai_strategy	adopted	2024		Strategy for the Development of Artificial Intelligence in Cuba	https://oecd.ai/en/dashboards/policy-initiatives/strategy-for-the-development-of-artificial-intelligence-in-cuba
+cfabd4ec-d4d0-44ed-b012-bdc73a90dd31	KZ	policy	policy_statement	adopted	2024		Concept for the Development of Artificial Intelligence for 2024–2029	
+1d59668a-f4da-4bd3-9696-33b02b5635b3	SA	policy	guideline	adopted	2024		Generative AI Guidelines (for government and for the public)	https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf
+51b201aa-9f28-452c-b624-e3a603ef508f	ID	policy	guideline	adopted	2023-12-19		Circular Letter No. 9 of 2023 on the Ethics of Artificial Intelligence	https://jdih.komdigi.go.id/produk_hukum/view/id/883/t/surat+edaran+menteri+komunikasi+dan+informatika+nomor+9+tahun+2023
+887def0c-a1cc-4d9e-b5e3-527db7f9bb8b	SG	policy	national_ai_strategy	adopted	2023-12-04		National AI Strategy 2.0	https://www.smartnation.gov.sg/initiatives/national-ai-strategy/
+13c82b9c-1bf9-4f4a-b81c-ed48a9647ba4	CN	legal	regulation	in_force	2023-09	2023-12-01	Measures for Science and Technology Ethics Review (Trial)	https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm
+7ce8df40-7a5b-4847-9cea-7f2352de4b6c	IL	policy	guideline	adopted	2023-12		Israel's Policy on Artificial Intelligence: Regulation and Ethics	
+ed1b5c8f-fd05-4764-a0de-dba69bd4f49e	ES	legal	regulation	in_force	2023-11-08		Royal Decree 817/2023 establishing a controlled test environment (AI regulatory sandbox)	https://www.boe.es/eli/es/rd/2023/11/08/817
+dd4760d0-bdf6-4b43-8eb1-16c5905225ff	AE	policy	guideline	adopted	2024		UAE Charter for the Development and Use of Artificial Intelligence	https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/Ai/The-UAE-Charter-for-the-Development-and-Use-of-Artificial-Intelligence
+151fffed-80ae-4a96-94bb-7635bf984ce6		agreement	declaration	adopted	2023-12-22		UNGA resolutions on lethal autonomous weapons systems (78/241 and successors)	https://documents.un.org/doc/undoc/gen/n23/431/11/pdf/n2343111.pdf
+64d38448-19e7-4f91-a3f4-a5633ff1d7dc	US	legal	executive_order	repealed	2023-10-30	2023-10-30	Executive Order 14110 on Safe, Secure, and Trustworthy Development and Use of AI	https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence
+906337f6-3154-4875-b988-e6ab04013d18	GB	legal	law	partially_applicable	2023-10-26	2023-10-26	Online Safety Act 2023	https://www.legislation.gov.uk/ukpga/2023/50/contents
+589b1a4c-ac19-4a5f-848b-6a737f8426b1	UA	policy	action_plan	adopted	2023-10		Roadmap for the Regulation of Artificial Intelligence in Ukraine	
+8fcf649e-51a7-44b9-ad20-fd913721ef67		agreement	declaration	adopted	2023-10		Santiago Declaration to Promote Ethical AI in Latin America and the Caribbean	https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/noticias/uruguay-participo-foro-altas-autoridades-sobre-etica-inteligencia-artificial
+6140be6f-4c73-4a83-b743-875b474e0c42	CA	legal	law	in_force	2021-09-22	2023-09-22	Quebec Law 25 (Act to modernize legislative provisions as regards the protection of personal information), automated decision provisions	https://www.legisquebec.gouv.qc.ca/fr/document/lc/p-39.1?langCont=en
+44c53fc6-84a9-4478-a937-e6e701b55963	UY	legal	law	in_force	2023-11-06		Law 20.212 (2023), Article 74: mandate for the national data and AI strategy	https://www.impo.com.uy/bases/leyes/20212-2023
+96d3e158-9599-4375-8540-f563f0984f89		agreement	declaration	adopted	2023-11-01		Bletchley Declaration by Countries Attending the AI Safety Summit	
+07ebe818-08c6-4630-9aef-e6c7787dd229	ES	legal	regulation	in_force	2023-08-22		Royal Decree 729/2023 approving the Statute of the Spanish Agency for the Supervision of Artificial Intelligence (AESIA)	https://www.boe.es/eli/es/rd/2023/08/22/729
+9c67ca24-a8ef-4a8b-9601-ad40e66370e5		agreement	treaty	in_force	2014-06-27	2023-06-08	African Union Convention on Cyber Security and Personal Data Protection (Malabo Convention)	https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection
+e72db2fa-719d-42b6-810f-7f788bad9d53	AR	policy	guideline	adopted	2023-06-01	2023-06-02	Recommendations for Trustworthy Artificial Intelligence (Disposicion 2/2023)	https://www.boletinoficial.gob.ar/detalleAviso/primera/287679/20230602
+9726a255-848e-4fdb-b077-c7f38ffd21b8	GB	policy	guideline	adopted	2023-03-29		A pro-innovation approach to AI regulation (White Paper and government response)	https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach
+4e3b443d-2917-43b6-b222-8652454d2cde		agreement	declaration	adopted	2023-02-16		REAIM 2023 Call to Action (The Hague)	https://www.rijksoverheid.nl/actueel/nieuws/2023/02/16/call-to-action-verantwoord-gebruik-ai-in-het-militaire-domein
+a06b2c31-272b-40a0-ad0b-5f0ba8c3bb51	AE	legal	regulation	in_force	2023-09	2023-09-01	DIFC Data Protection Regulations: Regulation 10 on processing personal data through autonomous and semi-autonomous systems	
+86da19d4-51ad-4433-8d77-14f6b9579ade	SA	policy	guideline	adopted	2023-09		AI Ethics Principles	https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf
+3b231f42-73df-4346-8174-5a583a5552a2	CN	legal	regulation	in_force	2022-11-25	2023-01-10	Provisions on the Administration of Deep Synthesis Internet Information Services	https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm
+962584dc-37d4-4ead-a251-ce8ae373e74c	RS	policy	guideline	adopted	2023		Ethical Guidelines for the Development, Application and Use of Reliable and Responsible Artificial Intelligence	
+4a9489c3-d147-4207-8b6f-14dad205923d	PS	policy	national_ai_strategy	adopted	2023		Palestinian National Strategy for Artificial Intelligence	
+86db1e05-e5d3-44ed-9538-6f72e7d406e9	SN	policy	national_ai_strategy	adopted	2023		Senegal National Artificial Intelligence Strategy and Roadmap	
+6b09b101-7308-4b71-80ae-098d08ae18ac	TH	policy	national_ai_strategy	adopted	2022-07-26		Thailand National AI Strategy and Action Plan (2022-2027)	https://ai.in.th/en/about-ai-thailand/
+6a1c1420-3a2b-44c2-8f97-dfeeacd56f54	US	policy	guideline	adopted	2023-01-26		NIST AI Risk Management Framework (AI RMF 1.0) and Generative AI Profile	https://www.nist.gov/itl/ai-risk-management-framework
+da26acdf-b704-44fa-85ad-7b3fe30c8218	BJ	policy	national_ai_strategy	adopted	2023-01-18		National Artificial Intelligence and Big Data Strategy 2023-2027	
+37b1b14c-3518-41c5-a251-e934244423b1		policy	guideline	adopted	2022		AU Data Policy Framework	https://au.int/en/documents/20220728/au-data-policy-framework
+653d93de-2f35-49d9-b871-6707b754c371	JO	policy	guideline	adopted	2022		National Artificial Intelligence Code of Ethics	https://modee.gov.jo/en/pages/aicustompage
+2598b40b-01ce-4f98-a32e-6b99b4bb5657	US	legal	law	in_force	2021-12-11		New York City Local Law 144 of 2021 (automated employment decision tools)	https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
+404d5020-5106-4201-b32e-093ba522429a		agreement	recommendation	adopted	2021-11		UNESCO Recommendation on the Ethics of Artificial Intelligence	https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+88115e01-132f-4412-9044-0671fb453c83	TR	policy	national_ai_strategy	expired	2021-08		National Artificial Intelligence Strategy 2021–2025	https://www.bilgem.tubitak.gov.tr/wp-content/uploads/sites/8/TR-UlusalYZStratejisi2021-2025-1.pdf
+990a6396-df32-4e9d-afcf-5ce75732daa3	SG	policy	guideline	adopted	2022-05		AI Verify testing framework and toolkit	https://aiverifyfoundation.sg/
+bdffe31f-09b7-4b4e-9e95-6234eba02e2c	CN	legal	regulation	in_force	2021-12-31	2022-03-01	Provisions on the Administration of Algorithmic Recommendation in Internet Information Services	https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm
+655f46b8-b7c2-4c65-ac84-8a0aaa97f7f7	CH	policy	guideline	adopted	2020-11		Guidelines on Artificial Intelligence for the Confederation	https://www.bakom.admin.ch/en/ai-guidelines
+52d915cf-411d-418d-936a-e4079ce9392a	BR	legal	law	in_force	2018-08-14	2020-09-18	General Data Protection Law (LGPD), Law 13.709/2018	https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+54b9e2cc-176c-4b75-a6dd-286844b39d1b	SG	policy	guideline	adopted	2020-01-21		Model Artificial Intelligence Governance Framework (Second Edition)	https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf
+f060922b-faa5-4c2d-a5b0-0613c7f73e87	SA	policy	national_ai_strategy	adopted	2020		National Strategy for Data and AI (NSDAI)	
+da474eab-78a5-4da3-a65e-38b9f8a7112c		agreement	recommendation	adopted	2019-05-22		OECD Recommendation of the Council on Artificial Intelligence (OECD AI Principles, OECD/LEGAL/0449)	
+b86bfe1d-ff5a-4678-ac5c-d94bd9382630	VN	policy	national_ai_strategy	adopted	2021-01-26		National Strategy on Research, Development and Application of Artificial Intelligence until 2030 (Decision 127/QD-TTg)	https://en.baochinhphu.vn/national-strategy-on-rd-and-application-of-artificial-intelligence-11140663.htm
+71c2fd44-d46a-49f6-83dd-68c5afc458a8	CL	policy	action_plan	adopted	2021		National Artificial Intelligence Policy (updated 2024) and Action Plan	https://minciencia.gob.cl/areas/inteligencia-artificial/politica-nacional-de-inteligencia-artificial/
+008b9678-b7fd-40db-a5fa-b1f3c1a0f1ec	FR	policy	national_ai_strategy	adopted	2018		National Strategy for Artificial Intelligence (SNIA)	https://www.info.gouv.fr/upload/media/content/0001/10/1e3304508d16af36727cd284ced41f53f9bfd346.pdf
+6fa4496c-4ab6-47b9-9a60-b70799749c74	CN	policy	action_plan	adopted	2017-07		New Generation Artificial Intelligence Development Plan	https://www.gov.cn/zhengce/content/2017-07/20/content_5211996.htm
+c3f9c966-5916-46d3-b692-4ffa7a5385a6	ET	policy	guideline	in_preparation			Draft AI Governance Framework	
+73291b58-fca6-463a-b86c-0601a97a8608	EC	legal	bill	drafted			Organic Law for the Development, Ethical Use and Governance of Artificial Intelligence (bill)	https://www.asambleanacional.gob.ec/es/noticia/118939-cecilia-baltazar-presenta-proyecto-de-ley-sobre-el-uso
+272d1f37-8140-4dad-aaaa-1e075168f134	MW	legal	bill	drafted			Draft AI bill on public-sector technology	
+bc95cfb8-4073-4c51-96fe-957fefaf17de	DE	policy	national_ai_strategy	adopted	2018-11		Artificial Intelligence Strategy of the Federal Government	https://www.ki-strategie-deutschland.de/
+f1d894bf-7ca4-4321-af99-0c76776e44cc	EU	legal	law	in_force	2016-04-27	2018-05-25	General Data Protection Regulation (Regulation (EU) 2016/679)	https://eur-lex.europa.eu/eli/reg/2016/679/oj
+2c353737-0387-4222-9186-ac6fe7e69b97	MY	legal	bill	announced			AI Governance Bill (proposed)	https://www.digital.gov.my/siaran/Kementerian-Digital-Mulakan-Libat-Urus-Cadangan-Rang-Undang-Undang-Tadbir-Urus-Kecerdasan-Buatan-(AI)
+265a0e3f-406b-49da-b478-44e5d7446dcc	TH	legal	bill	drafted			Draft Act on Artificial Intelligence	
+87c538ea-ffab-4501-ae0a-24beff456057	CA	legal	bill	drafted			Protecting Privacy and Consumer Data Act (Bill C-36)	https://www.parl.ca/legisinfo/en/bill/45-1/c-36
+2ba51549-d69a-4c4e-a08d-65996251cfa3	AE	legal	regulation	announced			Federal Authority for Artificial Intelligence and Data (announced)	
+6529e808-02ec-423a-8f9a-56387ee6aa77	US	legal	bill	drafted			Great American Artificial Intelligence Act of 2026 (House discussion draft)	
+fc87317d-b57c-4813-9c2e-a79fea36a692	CD	policy	national_ai_strategy	in_preparation			National Artificial Intelligence Strategy (SNIA) - validated draft	
+b096bf6b-4644-414b-b21f-3e391e2a5f51	IL	policy	action_plan	announced			National AI Plan (2026)	
+400fba51-4d25-45ff-b3bc-3e51323437f0	ZA	policy	policy_statement	withdrawn			Draft South Africa National Artificial Intelligence Policy	https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf
+c20914cf-5bef-4bc4-bd66-cad01faa7a00	BD	policy	policy_statement	in_preparation			Draft National Artificial Intelligence Policy 2026–2030	
+b2f18719-cdfe-4cf3-b988-6b662e34bb9b	CY	legal	bill	drafted			Draft Artificial Intelligence Law of 2026 (national implementation of the EU AI Act)	
+9002293c-1086-48df-9d73-3175a2be32aa	MW	policy	national_ai_strategy	in_preparation			National AI Strategy (draft)	
+abc5b98c-63a1-451e-9bad-e501ea0ef732	UG	policy	national_ai_strategy	in_preparation			National AI and Emerging Technologies Strategy (draft)	https://ict.go.ug/media/news/ministry-engages-stakeholders-on-ugandas-national-emerging-technologies-strategy
+d2b87cd4-7a28-4097-86ae-253dfd66a741	DZ	policy	national_ai_strategy	in_preparation			National Artificial Intelligence Strategy (draft)	
+5081da47-d3fd-4449-8d4f-3cee2c780f65	GB	legal	bill	announced			Regulating for Growth Bill (regulatory sandbox powers)	https://www.gov.uk/government/speeches/the-kings-speech-2026
+71a54990-bdbd-4046-9f2c-cc1c8b2be950	IN	policy	policy_statement	in_preparation			Working Paper on Generative AI and Copyright (Part 1)	
+c025ff64-5518-4415-aace-b590c33a1ef2	QA	policy	policy_statement	in_preparation			Draft National Artificial Intelligence Policy	
+feed6692-78a0-47a5-97fc-6c5f0eda8bd4	GH	legal	bill	drafted			Emerging Technologies Bill	
+f1e47caa-a4a2-4b33-93dc-f2fdd20c126f	MA	legal	bill	announced			Digital X.0 framework law (announced)	
+2abaf430-40e3-48ae-9215-3022ea2921dd	SE	policy	policy_statement	in_preparation			Inquiry report SOU 2025:101 on supplementary provisions to the AI Act	https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2025/10/sou-2025101/
+86f83a57-dbe7-40c0-baa9-ac951fe79b8a	GB	legal	bill	drafted			Private member's bill to prohibit artificial superintelligence	
+77fe315b-a0eb-4fd1-9600-d78385a19d6d		policy	policy_statement	in_preparation			WAEMU/UEMOA regional artificial intelligence strategy (draft)	
+b2fb65a0-5070-4347-8995-4059e6af2d93	PH	legal	bill	drafted			Senate Bill No. 852: Artificial Intelligence Regulation Act	
+50cea060-d813-4903-a4c5-e5419002a96d	KH	policy	national_ai_strategy	in_preparation			Draft National Artificial Intelligence Strategy 2025-2030	
+71c0610c-88a7-4972-a6f0-b702d88d80d7	LB	legal	bill	drafted			Draft law establishing a National Authority for Artificial Intelligence	
+e25b683d-29a0-4409-add5-92a52bcf89cf	PY	legal	bill	under_review			Bill regulating and promoting the creation, development, innovation and implementation of AI systems	
+725200e6-06be-4260-8099-74b5666c9b04	SA	legal	bill	drafted			Draft Global AI Hub Law	
+e960735a-4bb0-4f0b-9136-68b30d5b15da	MN	policy	national_ai_strategy	in_preparation			National Strategy for Big Data and Artificial Intelligence (draft)	https://cabinet.gov.mn/en/10843.html
+a9093b2d-b1af-4c19-a4a8-8d01e47ef442	AO	legal	bill	drafted			Draft Law on Artificial Intelligence	https://consultapublica.minttics.gov.ao/storage/docs/Proposta%20de%20Lei%20Sobre%20a%20Intelig%C3%AAncia%20Artificial.pdf
+3ab88253-ceae-46e5-bf11-02f7005c114f	AU	policy	policy_statement	adopted			Australian AI Safety Institute	https://www.minister.industry.gov.au/t-ayres/media/national-ai-plan-empowering-all-australians
+1f9c1ec3-e11c-4248-94fa-c1de7f214399	BO	legal	bill	drafted			Bill 178/2024-2025 on the promotion, management and use of artificial intelligence	
+1a8c3077-cc19-41d8-8ef3-e990da0678d3	US	legal	bill	drafted			GUARD Act (S. 3062), AI chatbots and minors	https://www.congress.gov/bill/119th-congress/senate-bill/3062
+55aa1c3e-867a-40ac-b5dd-d54a424ff1da	PK	legal	bill	withdrawn			Regulation of Artificial Intelligence Bill, 2024	https://www.senate.gov.pk/en/billsummary.php?bid=1544
+2bdb6ed5-6ec9-425c-9b7a-869f71fefd38	BR	policy	action_plan	adopted			Brazilian Artificial Intelligence Plan (PBIA) 2024-2028	https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2024/07/plano-brasileiro-de-ia-tera-supercomputador-e-investimento-de-r-23-bilhoes-em-quatro-anos
+65b9676e-f7c5-407c-8d26-e755014f6532	CI	policy	national_ai_strategy	in_preparation			National Strategy for Artificial Intelligence and Data Governance	
+1de3314c-693c-41ad-bbae-f70364b7779b	GB	legal	bill				Artificial Intelligence (Regulation) Bill [HL]	https://bills.parliament.uk/bills/3942
+8c95b38d-a160-42a3-b931-07a6e878829a	BR	legal	bill	drafted			Bill 2338/2023 (Legal Framework for Artificial Intelligence)	https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262
+7f767a1f-7634-4e85-a451-359818241bc6	EU	legal	bill	withdrawn			Proposal for an AI Liability Directive (COM(2022) 496)	https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:52022PC0496
+5908b70e-2261-4e4b-a952-ad38064b57da	CA	legal	bill				Artificial Intelligence and Data Act (AIDA), Part 3 of Bill C-27	https://www.parl.ca/legisinfo/en/bill/44-1/c-27
+22d1263a-4fac-4b55-ae97-de10866a5966	SA	policy	guideline	adopted			AI Adoption Framework	https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf
+6661bd4f-8651-4202-8f1f-8697e5546014	EU	policy	action_plan	adopted			AI Continent Action Plan	https://digital-strategy.ec.europa.eu/en/factpages/ai-continent-action-plan
+0cb31089-6475-4efd-b746-c8f92dae9d43	CL	legal	bill	drafted			Bill regulating artificial intelligence systems (Boletin 16821-19)	https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=16821-19
+6f2de2c8-93dc-4604-a136-12e65657b66a	VE	legal	bill	drafted			Artificial Intelligence Bill	
+dbe21557-9d67-4e18-8d3d-a7c5b0becf7b	BT	policy	guideline	adopted			AI guidelines for civil servants	
+26604f17-f3d8-4b5d-8912-5aa923c0e2ca	EU	policy	policy_statement	adopted			Apply AI Strategy	https://digital-strategy.ec.europa.eu/en/policies/apply-ai
+730835eb-a7f6-42cd-ae7b-de40ec693744	LS	policy	action_plan	in_preparation			Artificial Intelligence Policy and Implementation Plan	
+cc1aba98-4f73-4975-a37e-c500abb4aea3	CR	legal	bill	drafted			Bill 23.771, Law on the regulation of artificial intelligence in Costa Rica	
+9ad937ac-3347-4ecf-80f6-2074cea5556d	VE	policy	guideline	adopted			Code of Ethics for Artificial Intelligence of the Bolivarian Republic of Venezuela	https://mincyt.gob.ve/wp-content/uploads/2026/02/Codigo_de_Etica_de_Inteligencia_Artificial_de_la_Republica_Bolivariana-1.pdf
+cbff355c-f09e-49db-b91b-f69cc86429e5	EU	policy	policy_statement	adopted			AI Factories and AI Gigafactories (EuroHPC)	https://digital-strategy.ec.europa.eu/en/policies/ai-factories
+933ac8ee-7748-4406-b543-50d993ae19ac	AT	policy	policy_statement	adopted			AI Service Desk at RTR (KI-Servicestelle)	https://www.rtr.at/
+19d12bae-2a69-4bee-a7b7-688f9c7480ef	LT	policy	policy_statement	adopted			Designation of AI Act authorities (Communications Regulatory Authority; Innovation Agency)	
+90b802d2-0054-446c-ae31-23d19eef2078	NL	legal	bill	drafted			Draft AI Regulation Implementation Act	https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels
+30231b64-5ed9-4ab8-b043-34271ea511ae	CZ	legal	bill	drafted			Draft Act on Artificial Intelligence	
+4fbe7331-d7e2-42ef-8130-5df7ef25faa2	FR	legal	bill	drafted			EU-law adaptation bill (DDADUE), Article 24 and following: national authorities for the AI Act	https://www.senat.fr/dossier-legislatif/pjl25-118.html
+b0142c8e-98d0-43e5-b013-29b29a10dabc		agreement	recommendation	adopted			G7 Hiroshima AI Process: International Guiding Principles and International Code of Conduct for Organizations Developing Advanced AI Systems	https://www.soumu.go.jp/hiroshimaaiprocess/en/index.html
+4289ce44-c8be-471f-8368-39a9f9886978	RU	policy	guideline	adopted			Code of Ethics in the Field of Artificial Intelligence	https://ethics.a-ai.ru/
+0b881954-0c33-4166-a3e0-7693598977c5	UA	policy	action_plan	adopted			Concept for the Development of Artificial Intelligence in Ukraine and its implementation action plan	
+e9788d92-6d17-45de-8315-5f7a3ead9b92	AU	policy	guideline	adopted			Guidance for AI Adoption	https://www.ai.gov.au/staying-safe-and-responsible/essential-ai-practices/guidance-ai-adoption-implementation-guidance
+891ada07-7f93-40dc-9706-89a16a17bbcd	BN	policy	guideline	adopted			Guide on Artificial Intelligence Governance and Ethics for Brunei Darussalam	https://www.aiti.gov.bn/guide-books/guide-on-ai-governance-and-ethics-for-brunei-darussalam
+c2b5c586-b328-46df-8760-98d638151469	EU	policy	guideline	adopted			Guidelines on the scope of obligations for providers of general-purpose AI models	https://digital-strategy.ec.europa.eu/en/policies/guidelines-gpai-providers
+6be7665f-e831-485f-a4fa-bdf68657900a	EU	legal	standard	partially_applicable			Harmonised standards for the AI Act (CEN-CENELEC JTC 21), incl. prEN 18286 quality management system	https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation
+c0d0af08-5ead-4be7-a746-f60c7c0b427a		agreement	partnership	adopted			Hiroshima AI Process Friends Group	
+1162e583-4bfd-4571-85b2-61600b57928b	JP	policy	guideline	adopted			General Understanding on AI and Copyright in Japan	https://www.bunka.go.jp/english/policy/copyright/pdf/94055801_01.pdf
+907585a8-21ec-4592-b12a-85953b8dde1e		agreement	partnership	adopted			Global Partnership on Artificial Intelligence (GPAI), integrated partnership with the OECD	
+11dedb94-3062-49cb-8777-cdd10d261a1c	RW	policy	policy_statement	adopted			National Artificial Intelligence Policy	
+7457458d-044c-4c83-a639-96e83ec08010	DO	policy	national_ai_strategy	adopted			National Artificial Intelligence Strategy (ENIA)	
+02be4fc8-5a15-40ae-8de8-0bbf1095b2fe	CR	policy	national_ai_strategy	adopted			National Artificial Intelligence Strategy (ENIA) 2024-2027	
+4985edcf-6ee8-4134-8bbc-49d116b2ccd5	MZ	policy	national_ai_strategy	in_preparation			National Artificial Intelligence Strategy (draft)	
+c5a25fc3-b081-4959-8f2a-6ab756e05088	TZ	policy	national_ai_strategy	in_preparation			National Artificial Intelligence Strategy (in development)	
+095d21b5-a045-4a86-8b70-568d0c865919		agreement	partnership	adopted			International Network for Advanced AI Measurement, Evaluation and Science (formerly International Network of AI Safety Institutes)	https://www.gov.uk/government/news/efforts-to-share-best-practices-on-ai-measurement-and-evaluations-driven-forward-through-the-international-network-for-advanced-ai-measurement-evalua
+29c0d726-6e6a-4e40-93fa-c386171dac0c	PH	policy	national_ai_strategy	adopted			National AI Strategy Roadmap 2.0 (NAISR 2.0)	
+5ba458fb-925b-4228-810b-3b625c134f71	EC	legal	bill	withdrawn			Organic Law on the Regulation and Promotion of Artificial Intelligence (archived bill)	https://www.asambleanacional.gob.ec/es/noticia/119354-pleno-archiva-proyecto-de-ley-de-inteligencia
+1b50ca2b-4686-4bc0-9ee3-e10fbed56bc9	PL	policy	policy_statement	adopted			Policy for the Development of Artificial Intelligence in Poland until 2030	
+da5cbd22-51d7-4dcf-a9b6-0745103fe450	PG	policy	policy_statement	in_preparation			Proposed national AI framework (National AI Register and National Artificial Intelligence Act)	
+d360c1bd-8a89-4d1a-a03c-1aca5da3bd24	SG	policy	policy_statement	adopted			Singapore Consensus on Global AI Safety Research Priorities (2025; second edition 2026)	https://aisafetypriorities.org/
+e85cb90e-5d66-4fa9-a48c-e5a8703937df	UZ	policy	national_ai_strategy	adopted			Strategy for the Development of Artificial Intelligence Technologies until 2030	
+fca9da7f-6a09-4a6b-815f-a72a2313c011	PA	policy	national_ai_strategy	in_preparation			National Artificial Intelligence Strategy (in preparation)	
+5d7f7837-422d-4d9e-b292-07c70744f582	RO	policy	national_ai_strategy	adopted			National Strategy in the field of Artificial Intelligence 2024-2027	
+f106026a-502f-48d0-b544-204355da3419	ZW	policy	national_ai_strategy	adopted			Zimbabwe National Artificial Intelligence Strategy 2026-2030	
+5b0ee683-0cfa-4782-b4d9-84e77b7bb1ef	TJ	policy	national_ai_strategy	adopted			Strategy for the Development of Artificial Intelligence in the Republic of Tajikistan until 2040	
+6da9b884-a559-4e2a-8a57-e12495e625e8	CA	policy	guideline	adopted			Voluntary Code of Conduct on the Responsible Development and Management of Advanced Generative AI Systems	https://ised-isde.canada.ca/site/ised/en/voluntary-code-conduct-responsible-development-and-management-advanced-generative-ai-systems

@@ -130,6 +130,8 @@ describe('OpenAPI description (M8.4)', () => {
       // Duties on the state answer 404 not_published while their own switch is off (sd_settings.public_api; content rule 1).
       // So do the changes over time of the matrix while lpm_settings.public_api_history is off (S2; checked switched on below).
       if (res.status === 404 && (o.path.startsWith('/v1/state-duties/') || S2_PLAIN.includes(o.path)) && (await res.clone().json()).error === 'not_published') continue;
+      // Phase 6: the Accountability Index answers 404 not_published until the owner publishes the first edition (its method is always readable).
+      if (res.status === 404 && o.path.startsWith('/v1/accountability-index') && (await res.clone().json()).error === 'not_published') continue;
       if (res.status >= 500 || (res.status === 404 && !['/v1/intel/dataset', '/v1/registry/pulse', '/v1/news/briefing'].includes(o.path))) bad.push(`${o.path} → ${res.status}`);
     }
     expect(bad).toEqual([]);

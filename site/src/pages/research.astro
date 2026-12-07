@@ -18,6 +18,7 @@ import INT from '../content/hub/intelligence.json';
 import COV from '../content/hub/coverage.json';
 import GOV from '../content/governance-implementation.json';
 import { on } from '../lib/features.js';
+import AAI from '../content/accountability-index.json';   // Phase 6: the featured index (shown once the owner publishes the first edition)
 import '../styles/arms.css';
 import '../styles/arm-visuals.css';
 import '../styles/analysis.css';
@@ -45,7 +46,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 <div>
   <div class="arm-wrap">
     <ArmHero num={num} kicker={P.kicker} title={P.title} lede={P.lede}>
-      <nav class="an-jump" aria-label={P.jump.label}>{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
+      <nav class="an-jump" aria-label={P.jump.label}>{on('accountabilityIndex') && <a href="/research/index/">{AAI.jumpLabel}</a>}{on('ask') && <a href={P.ask.href}>{P.jump.ask}</a>}<a href="#our-research">{P.jump.research}</a><a href="#data-analysis">{P.jump.analysis}</a></nav>
     </ArmHero>
     {/* Owner, 2 Dec 2026: the "In plain words" box and the Ask aipolicy banner are deleted from this page (Ask aipolicy
         stays in the jump links above, the header and the app). The marker keeps old /research/#ask links forwarding. */}
@@ -54,6 +55,16 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 
   {/* Owner, 2 Dec 2026: the "Our research" heading and its line are deleted; the section keeps its anchor for the jump link. */}
   <section id="our-research" aria-label={P.research.title} style="padding-top:24px;">
+    {/* Phase 6 (7 Dec 2026): the aipolicy AI Accountability Index is the first, featured item (hidden until its first edition is published). */}
+    {on('accountabilityIndex') && <section id="accountability-index" class="rx" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:10px 32px 8px;">
+      <a href="/research/index/" class="hb-card" style="display:block; text-decoration:none; color:inherit; border-left:4px solid var(--accent, #1F4E79);">
+        <p class="hb-eyebrow" style="margin:0 0 4px;">{AAI.featured.eyebrow} · {AAI.label}</p>
+        <h2 style="margin:0 0 6px;">{AAI.name}</h2>
+        <p style="margin:0 0 6px; font-style:italic;">{AAI.question}</p>
+        <p style="margin:0 0 8px; text-align:justify;">{AAI.featured.text}</p>
+        <span>{AAI.featured.cta} →</span>
+      </a>
+    </section>}
     {on('researchLab') && <section id="experiments" class="rx" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:10px 32px 8px;">
       <OpenStudies client:load eyebrow={F.research.labEyebrow} />
     </section>}

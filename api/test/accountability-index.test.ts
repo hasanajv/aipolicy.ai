@@ -1,0 +1,268 @@
+// Phase 6 of the Monday prompt (7 Dec 2026): the aipolicy AI Accountability Index (migration 381; docs/INDEX-METHOD.md,
+// docs/ACCOUNTABILITY-INDEX.md). Under test: the arithmetic (pillars over recorded indicators, 80 % threshold, gap,
+// weightings × aggregations → rank ranges, Cronbach's alpha); coding from PUBLISHED records only, with the evidence
+// linked, "not recorded" never 0, databases whose public pages are not live not used; the edition lifecycle (draft →
+// the first public edition only with the owner's OK → later editions automatic under decision P; withhold; never
+// deleted or rewritten); ts_points of published editions; "what changed and why" when a record is unpublished; the
+// monthly step; the public API (404 before the first edition, then table, unit, CSV, Excel); the admin screen's API;
+// "Challenge a score" through the contact form. No network, no AI.
+import crypto from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { setup, staffCaller } from './helpers.js';
+import type { Db } from '../src/db.js';
+import { codedLaw, publishAll, q, type Ctx } from './state-duties-fixture.js';
+import { INDICATORS, PILLARS, THRESHOLD, needed, indicatorsOf } from '../src/modules/accountability-index/indicators.js';
+import { scoreUnit, robustness, cronbach, WEIGHTINGS, AGGREGATIONS, rankRange, aggregate } from '../src/modules/accountability-index/compute.js';
+import { computeEdition, publishEdition, withholdEdition, monthlyIndex, latestPublished, diff } from '../src/modules/accountability-index/edition.js';
+import { STEPS } from '../src/jobs/monthly-update.js';
+import { applyLive } from '../src/jobs/accountability-index-live.js';
+import { seedCodebook } from '../src/modules/datasets/governance-implementation/store.js';
+
+const all = (v: number | null) => Object.fromEntries(INDICATORS.map((i) => [i.id, v]));
+
+describe('Accountability Index: the arithmetic', () => {
+  it('has six equal pillars of 4–6 indicators, each with a coding rule, a source database and "not recorded" handling', () => {
+    expect(PILLARS.map((p) => p.id)).toEqual(['rules', 'practice', 'visible', 'tested', 'enforcement', 'redress']);
+    for (const p of PILLARS) expect(indicatorsOf(p.id).length).toBeGreaterThanOrEqual(4), expect(indicatorsOf(p.id).length).toBeLessThanOrEqual(6);
+    for (const i of INDICATORS) { expect(i.rule.length).toBeGreaterThan(20); expect(i.database).toBeTruthy(); expect(i.notRecorded).toMatch(/never counted as 0/); expect(i.sources.length).toBeGreaterThan(0); }
+    expect(THRESHOLD).toBe(0.8);
+    expect(needed('tested')).toBe(4);   // 4 indicators: all four; 5 indicators: four
+    expect(needed('rules')).toBe(4);
+    // no indicator is a raw count, and incidents are never part of the score
+    expect(INDICATORS.some((i) => i.sources.some((s) => /incident/i.test(s.sql)))).toBe(false);
+  });
+
+  it('scores a pillar over its RECORDED indicators; missing is never 0; below 80 % in any pillar: not yet scored, with what is missing', () => {
+    const v = all(1);
+    const full = scoreUnit(v);
+    expect(full.scored).toBe(true); expect(full.score).toBe(100); expect(full.gap).toBe(0);
+    const one = { ...v, R1: null };                   // one missing in a 5-indicator pillar: still 4/5 recorded
+    expect(scoreUnit(one).pillars.rules).toMatchObject({ score: 100, recorded: 4, complete: true });   // not 80
+    const two = { ...v, R1: null, R2: null };          // 3/5: below the threshold
+    const s = scoreUnit(two);
+    expect(s.scored).toBe(false); expect(s.score).toBeNull();
+    expect(s.missing).toEqual([{ pillar: 'rules', indicators: ['R1', 'R2'] }]);
+    // paper vs practice: Rules minus the mean of pillars 2–6
+    const g = scoreUnit({ ...v, ...Object.fromEntries(INDICATORS.filter((i) => i.pillar !== 'rules').map((i) => [i.id, 0.5])) });
+    expect(g.gap).toBe(50);
+  });
+
+  it('robustness: at least three alternative weightings and two aggregation methods; published as rank ranges; Cronbach per pillar', () => {
+    expect(WEIGHTINGS.filter((w) => w.id !== 'equal').length).toBeGreaterThanOrEqual(3);
+    expect(AGGREGATIONS.map((a) => a.id)).toEqual(['arithmetic', 'geometric']);
+    const mk = (r: number, rest: number) => { const v = { ...all(rest), R1: r, R2: r, R3: r, R4: r, R5: r }; const s = scoreUnit(v); return { pillars: s.pillars, values: v }; };
+    const units = new Map([['AA', mk(1, 0.2)], ['BB', mk(0, 0.6)], ['CC', mk(0.5, 0.4)]]);
+    const r = robustness(units);
+    expect(r.scenarios.length).toBe(WEIGHTINGS.length * 2);
+    expect(r.ranks.BB!.low).toBeLessThanOrEqual(r.ranks.BB!.central);
+    expect(r.ranks.AA!.high).toBeGreaterThan(r.ranks.AA!.low);   // AA leads only when Rules weigh
+    expect(rankRange(4, 7)).toBe('between 4th and 7th'); expect(rankRange(1, 1)).toBe('1st'); expect(rankRange(2, 3)).toBe('between 2nd and 3rd');
+    expect(aggregate({ rules: 0, practice: 100, visible: 100, tested: 100, enforcement: 100, redress: 100 }, WEIGHTINGS[0]!.w, 'geometric')).toBeLessThan(aggregate({ rules: 0, practice: 100, visible: 100, tested: 100, enforcement: 100, redress: 100 }, WEIGHTINGS[0]!.w, 'arithmetic'));
+    expect(cronbach(['a', 'b'], [{ a: 1, b: 1 }, { a: 0, b: 0 }])).toMatchObject({ alpha: null });   // fewer than 3 units
+    expect(cronbach(['a', 'b'], [{ a: 1, b: 1 }, { a: 0, b: 0 }, { a: 1, b: 1 }, { a: 0, b: 0 }]).alpha).toBe(1);
+  });
+});
+
+// ------------------------------------------------------------------ fixtures
+let n = 0;
+const rid = (p = 'EN') => `${p}-${crypto.createHash('sha1').update(`aai-${n++}-${Math.random()}`).digest('hex').slice(0, 10).toUpperCase()}`;
+async function staff(db: Db) {
+  return (await db.query<{ id: string }>(`INSERT INTO staff_users (email, name, role, password_hash, must_change_password) VALUES ($1,'Index tester','super_admin','x',false) RETURNING id`, [`aai-${crypto.randomBytes(4).toString('hex')}@staff.test`])).rows[0]!.id;
+}
+async function obs(db: Db, dataset: string, type: string, country: string, title: string, sid: string, prefix = 'EN') {
+  const id = rid(prefix);
+  await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, country, state, origin, created_by, created_by_kind, approval_basis, approved_by, published_by, approved_by_staff, published_by_staff, approved_at, published_at, first_published_at)
+    VALUES ($1,$2,$3,$1,$4,$5,'published','manual','test','person','person','test','test',$6,$6,now(),now(),now())`, [id, dataset, type, title, country, sid]);
+  return id;
+}
+async function approveGov(db: Db, sid: string) {
+  await db.query(`UPDATE gov_indicators SET status = 'approved', approved_by_staff = $1, approved_by_name = 'Index tester', approved_at = now(), approved_version = version, methodology_ref = 'docs/GOVERNANCE-IMPLEMENTATION.md (test)',
+    concept = CASE WHEN btrim(concept) = '' THEN 'c' ELSE concept END, operational_definition = CASE WHEN btrim(operational_definition) = '' THEN 'd' ELSE operational_definition END, unit = CASE WHEN btrim(unit) = '' THEN 'u' ELSE unit END`, [sid]);
+}
+async function gov(db: Db, sid: string, j: string, ind: string, v: 'yes' | 'no' | 'none' | number) {
+  const none = v === 'none';
+  await db.query(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, value_status, value_code, value_number, source_url, evidence_quote, search_note, searched_on, review_state, origin, created_by, confirmed_by_staff, confirmed_by_name, confirmed_at)
+    VALUES ($1, (SELECT version FROM gov_indicators WHERE id = $1), $2, '2026', $3, $4, $5, $6, $7, $8, $9, 'confirmed', 'person', 'test', $10, 'Index tester', now())`,
+    [ind, j, none ? 'no_evidence_found' : 'value', typeof v === 'string' && !none ? v : null, typeof v === 'number' ? v : null, none ? null : `https://official.example.org/${j}/${ind}`, none ? null : 'Quoted from the official source (test).',
+      none ? 'Searched the official gazette and the regulator site (test).' : null, none ? '2026-12-01' : null, sid]);
+}
+
+/** DE and FR: duties on the state (DE designated late, FR no notice), Governance values for the rest, one enforcement
+ *  decision and Remedy records. Both reach the data threshold in every pillar. */
+async function world(ctx: Ctx) {
+  const { db } = ctx;
+  const sid = await staff(db);
+  const f = await codedLaw(ctx);
+  await publishAll(ctx, f);
+  await seedCodebook(db);
+  await approveGov(db, sid);
+  const G = async (j: string, m: Record<string, 'yes' | 'no' | 'none' | number>) => { for (const [k, v] of Object.entries(m)) await gov(db, sid, j, k, v); };
+  await G('DE', { 'GOV-PST-01': 'yes', 'GOV-OVR-01': 'yes', 'GOV-CMP-01': 'yes', 'GOV-OVR-03': 'yes', 'GOV-IAS-01': 'yes', 'GOV-STD-01': 'yes', 'GOV-REG-01': 'yes', 'GOV-IAS-03': 'yes', 'GOV-PRC-02': 'yes', 'GOV-PST-02': 'yes',
+    'GOV-IND-02': 'yes', 'GOV-RES-02': 'yes', 'GOV-IND-01': 'yes', 'GOV-ENF-01': 'yes', 'GOV-ENF-03': 2, 'GOV-CMP-02': 'yes', 'GOV-CMP-03': 3, 'GOV-IND-03': 'yes' });
+  await G('FR', { 'GOV-PST-01': 'yes', 'GOV-OVR-01': 'yes', 'GOV-CMP-01': 'no', 'GOV-OVR-03': 'yes', 'GOV-IAS-01': 'no', 'GOV-STD-01': 'yes', 'GOV-REG-01': 'no', 'GOV-IAS-03': 'none', 'GOV-PRC-02': 'none', 'GOV-PST-02': 'none',
+    'GOV-IND-02': 'none', 'GOV-RES-02': 'no', 'GOV-IND-01': 'yes', 'GOV-ENF-02': 'none', 'GOV-ENF-01': 'yes', 'GOV-ENF-03': 0, 'GOV-CMP-02': 'none', 'GOV-CMP-03': 0, 'GOV-IND-03': 'yes' });
+  // a jurisdiction with one recorded value only: not yet scored
+  await G('JP', { 'GOV-OVR-03': 'no' });
+  // a de jure "no evidence found" is not a "no": not recorded
+  await G('IT', { 'GOV-OVR-01': 'none' });
+  const enf = await obs(db, 'enforcement', 'enf_actions', 'DE', 'Regulator decision on a scoring system (test)', sid);
+  await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,'regulatory','final_decision','2026-10-01','fine','https://regulator.example.de/decision')`, [enf]);
+  const accDE = await obs(db, 'accountability', 'acc_mechanisms', 'DE', 'Complaint to the authority (test)', sid, 'AC');
+  await db.query(`INSERT INTO acc_mechanisms (id, mechanism_type, practical_status, practical_source, practical_checked_on, guidance_url, remedies_status, remedies_text, remedies_source)
+    VALUES ($1,'administrative_complaint','documented_procedure','https://authority.example.de/complain','2026-12-01','https://authority.example.de/complain','stated','The authority can order the decision to be reviewed (test).','https://authority.example.de/remedies')`, [accDE]);
+  const accFR = await obs(db, 'accountability', 'acc_mechanisms', 'FR', 'Appeal route (test)', sid, 'AC');
+  await db.query(`INSERT INTO acc_mechanisms (id, mechanism_type, practical_status, practical_source, practical_checked_on) VALUES ($1,'administrative_appeal','reported_unavailable','https://ombudsman.example.fr/report','2026-12-01')`, [accFR]);
+  // Where to turn is not public yet: its source is listed as not used (sources_not_used)
+  // an unpublished enforcement record: not used
+  const draft = rid();
+  await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, country, state, origin, created_by, created_by_kind) VALUES ($1,'enforcement','enf_actions',$1,'Draft (test)','JP','candidate','manual','test','person')`, [draft]);
+  await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on) VALUES ($1,'regulatory','final_decision','2026-10-01')`, [draft]);
+  return { sid, enf, f };
+}
+
+describe('Accountability Index: editions from published records', () => {
+  it('codes indicators from published records with evidence, scores DE and FR, keeps JP "not yet scored", and never uses hidden or unpublished records', async () => {
+    const ctx = await setup();
+    const { enf } = await world(ctx);
+    const e = await computeEdition(ctx.db, { by: 'test', now: new Date('2026-12-07T10:00:00Z') });
+    expect(e.status).toBe('draft'); expect(e.edition).toBe('2026-12-01'); expect(e.version).toBe(1); expect(e.label).toBe('Pilot edition');
+    const de = e.data.units.find((u) => u.code === 'DE')!, fr = e.data.units.find((u) => u.code === 'FR')!;
+    expect(de.scored, JSON.stringify(de.missing)).toBe(true);
+    expect(fr.scored, JSON.stringify(fr.missing)).toBe(true);
+    expect(de.score!).toBeGreaterThan(fr.score!);
+    expect(de.rank).toBe(1); expect(de.rank_text).toMatch(/1st/);
+    // traceability: the score → indicator → the record and its official source
+    expect(de.indicators.E1!.value).toBe(1);
+    expect(de.indicators.E1!.evidence[0]).toMatchObject({ dataset: 'enforcement', id: enf, page: `/enforcement/record/?id=${enf}`, official_url: 'https://regulator.example.de/decision' });
+    expect(de.indicators.P1!.evidence[0]!.page).toMatch(/^\/ai-law-provisions\/state-duties\/law\/\?law=/);
+    expect(de.indicators.P1!.value).toBe(1); expect(fr.indicators.P1!.value).toBe(0);   // designated late / no official notice found
+    expect(de.indicators.P2!.value).toBe(0);                                              // delivered, but not on time
+    expect(fr.indicators.V3!.value).toBe(0);                                              // visibility: a recorded search found nothing
+    expect(fr.indicators.D2!.value).toBe(0);                                              // route reported unavailable
+    expect(fr.indicators.D3!.value).toBeNull();                                           // nothing recorded: not 0
+    const it_ = e.data.units.find((u) => u.code === 'IT');
+    expect(it_).toBeUndefined();                                                          // de jure "no evidence found" is not a "no"
+    const jp = e.data.units.find((u) => u.code === 'JP')!;
+    expect(jp.scored).toBe(false); expect(jp.score).toBeNull(); expect(jp.missing.length).toBe(6);
+    expect(jp.indicators.E1!.value).toBeNull();                                           // the candidate record is not used
+    expect(jp.indicators.D1!.value).toBeNull();                                           // Where to turn is not public yet
+    expect(e.data.sources_not_used.some((s) => /where-to-turn/.test(s.reason))).toBe(true);
+    // robustness: rank ranges and internal consistency are reported
+    expect(e.data.robustness.country!.scenarios.length).toBeGreaterThanOrEqual(8);
+    expect(e.data.robustness.country!.consistency.rules).toHaveProperty('alpha');
+    expect(e.summary).toMatchObject({ countries_scored: 2 });
+    // the matrix and the duties count only while their public pages are live
+    await q(ctx, `UPDATE sd_settings SET public_api = false`);
+    const e2 = await computeEdition(ctx.db, { by: 'test' });
+    expect(e2.data.units.find((u) => u.code === 'DE')!.indicators.P1!.evidence.every((r) => r.dataset !== 'state-duties')).toBe(true);
+    expect((await q(ctx, `SELECT status FROM aai_editions WHERE id = $1`, [e.id])).rows[0].status).toBe('superseded');   // the older draft
+  });
+
+  it('the first public edition only with the owner\'s OK; then ts_points; later monthly editions publish themselves; withhold; never deleted or rewritten; "what changed and why"', async () => {
+    const ctx = await setup();
+    const { enf } = await world(ctx);
+    const owner = { name: 'Owner', role: 'super_admin' }, admin = { name: 'Admin', role: 'admin' };
+    const r1 = await monthlyIndex(ctx.db, { runId: null, now: new Date('2026-12-07T10:00:00Z') });
+    expect(r1.published).toBe(false); expect(r1.summary).toMatch(/waits for the owner's OK/);
+    await expect(publishEdition(ctx.db, r1.edition_id, 'auto')).rejects.toThrow(/owner's OK/);
+    await expect(publishEdition(ctx.db, r1.edition_id, admin, { ownerOk: true })).rejects.toThrow(/only by the owner/);
+    await expect(publishEdition(ctx.db, r1.edition_id, owner)).rejects.toThrow(/only by the owner/);    // the OK must be explicit
+    expect(await latestPublished(ctx.db)).toBeNull();
+    const pub = await publishEdition(ctx.db, r1.edition_id, owner, { ownerOk: true });
+    expect(pub.status).toBe('published');
+    expect((await q(ctx, `SELECT first_edition_ok, ok_by FROM aai_settings`)).rows[0]).toEqual({ first_edition_ok: true, ok_by: 'Owner' });
+    const pts = (await q(ctx, `SELECT measure, breakdown_value AS j, period::text AS period, kind, snapshot_id FROM ts_points WHERE dataset = 'accountability-index' ORDER BY breakdown_value, measure`)).rows;
+    expect(pts.filter((p: any) => p.measure === 'score').map((p: any) => p.j)).toEqual(['DE', 'FR']);
+    expect(pts.every((p: any) => p.kind === 'b' && p.period === '2026-12-01' && p.snapshot_id === `accountability-index@${pub.id}`)).toBe(true);
+    expect(pts.filter((p: any) => p.j === 'DE').length).toBe(7);   // score + six pillars
+    // never rewritten, never deleted
+    await expect(q(ctx, `UPDATE aai_editions SET data = '{}'::jsonb WHERE id = $1`, [pub.id])).rejects.toThrow(/never rewritten/);
+    await expect(q(ctx, `DELETE FROM aai_editions WHERE id = $1`, [pub.id])).rejects.toThrow(/never deleted/);
+    // the owner later rejects a record: the next edition recomputes and says why
+    await q(ctx, `UPDATE obs_records SET state = 'unpublished', state_reason = 'rejected in review (test)' WHERE id = $1`, [enf]);
+    const r2 = await monthlyIndex(ctx.db, { runId: null, now: new Date('2026-12-08T10:00:00Z') });
+    expect(r2.published).toBe(true);                        // automatic after the first OK (decision P)
+    const e2 = (await latestPublished(ctx.db))!;
+    expect(e2.version).toBe(2);
+    const ch = e2.changes.find((c) => c.unit === 'DE' && c.indicator === 'E1')!;
+    expect(ch.removed.map((r) => r.id)).toEqual([enf]);
+    expect(ch.why).toMatch(/no longer published/);
+    expect((await q(ctx, `SELECT status FROM aai_editions WHERE id = $1`, [pub.id])).rows[0].status).toBe('superseded');
+    // the owner withholds an edition: kept, not shown; the reason is required
+    await expect(withholdEdition(ctx.db, e2.id, owner, '')).rejects.toThrow(/Say why/);
+    await expect(withholdEdition(ctx.db, e2.id, admin, 'x reason')).rejects.toThrow(/Only the owner/);
+    await withholdEdition(ctx.db, e2.id, owner, 'Checking a source first (test).');
+    expect(await latestPublished(ctx.db)).toBeNull();      // the superseded edition is not brought back by itself
+    expect((await q(ctx, `SELECT count(*)::int AS n FROM aai_editions`)).rows[0].n).toBe(2);
+    // the site switch lists published editions only
+    const live = await applyLive(ctx.db, { file: null });
+    expect(live.live).toBe(false);
+  });
+
+  it('diff: a value that rises with a new record says so', () => {
+    const base: any = { units: [{ code: 'NL', score: null, scored: false, indicators: Object.fromEntries(INDICATORS.map((i) => [i.id, { value: null, n: 0, evidence: [], sources: [] }])) }] };
+    const cur: any = JSON.parse(JSON.stringify(base));
+    cur.units[0].indicators.E1 = { value: 1, n: 1, evidence: [{ dataset: 'enforcement', id: 'EN-1', title: 't', page: '/enforcement/record/?id=EN-1', official_url: null }], sources: [] };
+    const d = diff(base, cur);
+    expect(d).toHaveLength(1); expect(d[0]).toMatchObject({ unit: 'NL', indicator: 'E1', from: null, to: 1, why: 'New or changed published records.' });
+  });
+
+  it('is a monthly-update step after the time series, and the approval recomputes it', () => {
+    const keys = STEPS.map((s) => s.key);
+    expect(keys.indexOf('accountability-index')).toBeGreaterThan(keys.indexOf('time-series'));
+    expect(keys.indexOf('accountability-index')).toBeLessThan(keys.indexOf('report'));
+  });
+});
+
+describe('Accountability Index: public API, admin and "Challenge a score"', () => {
+  it('404 before the first edition (the method is readable); then table, unit with evidence and history, CSV, Excel; the admin screen and its owner-only button; challenges logged and corrections public', async () => {
+    const ctx = await setup();
+    await world(ctx);
+    const get = (p: string) => ctx.app.request(`/v1/accountability-index${p}`);
+    expect((await get('')).status).toBe(404);
+    expect((await get('/unit/DE')).status).toBe(404);
+    expect((await get('/download.csv')).status).toBe(404);
+    const m = await (await get('/method')).json() as any;
+    expect(m.indicators).toHaveLength(INDICATORS.length); expect(m.threshold).toBe(0.8); expect(m.question).toMatch(/seen, tested, challenged and corrected/);
+
+    const asAdmin = await staffCaller(ctx, 'admin'), asOwner = await staffCaller(ctx, 'super_admin', 'The Owner'), asAdvisor = await staffCaller(ctx, 'advisor');
+    expect((await asAdvisor('GET', '/accountability-index')).status).toBe(403);           // firewall: Advisory never sees it here
+    const cr = await asAdmin('POST', '/accountability-index/compute'); const c = await cr.json() as any;
+    expect(cr.status, JSON.stringify(c).slice(0, 300)).toBe(200);
+    expect(c.status).toBe('draft'); expect(c.coverage.find((u: any) => u.code === 'DE').pillars.rules).toMatchObject({ recorded: 5, of: 5, complete: true });
+    expect(c.top5[0].code).toBe('DE'); expect(c.bottom5[0].code).toBe('FR'); expect(c.top5[0].evidence.length).toBe(INDICATORS.length);
+    expect((await asAdmin('POST', `/accountability-index/editions/${c.id}/publish`, { owner_ok: true })).status).toBe(403);
+    expect((await asOwner('POST', `/accountability-index/editions/${c.id}/publish`, {})).status).toBe(403);
+    const p = await asOwner('POST', `/accountability-index/editions/${c.id}/publish`, { owner_ok: true });
+    expect(p.status).toBe(200);
+    const view = await (await asOwner('GET', '/accountability-index')).json() as any;
+    expect(view.settings.first_edition_ok).toBe(true); expect(view.edition.status).toBe('published');
+    expect((await asOwner('GET', `/accountability-index/editions/${c.id}.csv`)).status).toBe(200);
+
+    const t = await (await get('')).json() as any;
+    expect(t.label).toBe('Pilot edition');
+    expect(t.units.find((u: any) => u.code === 'JP')).toMatchObject({ scored: false, score: null });
+    expect(t.units.find((u: any) => u.code === 'JP').pillars.rules.score).toBeNull();   // no partial pillar scores for an unscored unit
+    expect(t.robustness.scenarios.length).toBeGreaterThanOrEqual(8);
+    const de = await (await get('/unit/de')).json() as any;
+    expect(de.unit.indicators.E1.evidence[0].dataset).toBe('enforcement');
+    expect(de.over_time.find((x: any) => x.measure === 'score')).toMatchObject({ period: '2026-12' });
+    const csv = await (await get('/download.csv')).text();
+    expect(csv.split('\r\n')[0]).toContain('paper_vs_practice_gap'); expect(csv).toContain('not yet scored'); expect(csv).toContain('not recorded');
+    const x = await get('/download.xlsx');
+    expect(x.headers.get('content-type')).toMatch(/spreadsheetml/);
+    expect((await (await get('/editions')).json() as any).items).toHaveLength(1);
+
+    // "Challenge a score": a contact category, logged in admin; an accepted one becomes a dated public correction
+    const sent = await ctx.app.request('/v1/contact', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: 'A Reader', email: 'reader@example.org', country: 'FR', interest: 'Challenge a score', message: 'Indicator D2: the route works since November (test).' }) });
+    expect(sent.status).toBeLessThan(300);
+    const ch = (await (await asOwner('GET', '/accountability-index')).json() as any).challenges;
+    expect(ch).toHaveLength(1); expect(ch[0]).toMatchObject({ unit: 'FR', status: 'received' }); expect(JSON.stringify(ch[0])).not.toContain('reader@example.org');
+    expect((await asOwner('POST', `/accountability-index/challenges/${ch[0].id}/decide`, { decision: 'accepted', note: 'Checked the official page.' })).status).toBe(400);   // needs the public text
+    expect((await asOwner('POST', `/accountability-index/challenges/${ch[0].id}/decide`, { decision: 'accepted', note: 'Checked the official page.', correction: 'France, D2: the route is documented as working; corrected in the next edition.' })).status).toBe(200);
+    const corr = await (await get('/corrections')).json() as any;
+    expect(corr.items[0]).toMatchObject({ unit: 'FR', corrected_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+    await expect(q(ctx, `DELETE FROM aai_challenges`)).rejects.toThrow(/never deleted/);
+  });
+});

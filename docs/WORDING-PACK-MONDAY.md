@@ -481,3 +481,90 @@ Admin texts (not public): admin/src/pages/observatory/ProcurementReview.jsx, adm
   - label: 'Records published after the independent source check, and not yet reviewed by a person, carry that label on their page until they are reviewed.',
   - corrections: 'If we correct a record, the change is listed on our public Corrections page.',
   - method: 'This note was written from a fixed template using only our published records; it is not reporting on outside events.',
+
+## Phase 6 — aipolicy AI Accountability Index (new, for review; 7 Dec 2026)
+Source: `site/src/content/accountability-index.json` (pages `/research/index/`, `/research/index/jurisdiction/`,
+`/research/index/method/`, the featured card and jump link on Research & Analysis). The name ("aipolicy AI Accountability
+Index") and the question ("When AI is used on people here, can it be seen, tested, challenged and corrected?") are
+APPROVED (prompt). Everything below is new under decision P and is not visible: the pages are hidden until the owner
+publishes the first edition. Indicator names, questions and coding rules shown on the method page come from
+`api/src/modules/accountability-index/indicators.ts` (listed in `docs/INDEX-METHOD.md` §9).
+- Contact form topic (`ContactPage.jsx`, shown only with the index): "Challenge a score (AI Accountability Index)".
+
+- `label`: Pilot edition
+- `titleSuffix`: aipolicy AI Accountability Index
+- `crumb.label`: Research & Analysis
+- `crumb.href`: /research/
+- `featured.eyebrow`: Featured
+- `featured.text`: A composite index computed only from aipolicy's own published records. Every score links to the records behind it.
+- `featured.cta`: Open the index
+- `jumpLabel`: Accountability Index
+- `page.pageTitle`: aipolicy AI Accountability Index
+- `page.description`: When AI is used on people here, can it be seen, tested, challenged and corrected? A pilot index computed only from aipolicy's published records, with every score linked to its evidence.
+- `page.lede`: Six pillars, equal weight: rules, rules in practice, visible systems, tested systems, enforcement and redress. Computed only from aipolicy's own published records; every score links down to the indicator and the records behind it. Built for peer review.
+- `page.standingNote`: Pilot edition. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows "not yet scored" with what is missing. Missing data never counts as zero. Ranks are shown as ranges because they change with reasonable choices of weights and aggregation.
+- `page.incidentsNote`: Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them.
+- `page.mapTitle`: Where the index is scored
+- `page.mapSub`: Scored jurisdictions are shaded; the others are not yet scored.
+- `page.mapYes`: Scored
+- `page.mapNo`: Not yet scored
+- `page.tableTitle`: Scores
+- `page.usStatesTitle`: US states (separate table)
+- `page.columns.jurisdiction`: Jurisdiction
+- `page.columns.score`: Score (0–100)
+- `page.columns.rank`: Rank range
+- `page.columns.gap`: Paper vs practice
+- `page.columns.coverage`: Indicators recorded
+- `page.notScored`: not yet scored
+- `page.gapHelp`: Paper vs practice: pillar 1 (Rules) minus the average of pillars 2 to 6. A large positive number means the rules on paper are ahead of what can be seen in practice.
+- `page.changesTitle`: What changed this month and why
+- `page.noChanges`: No change since the last edition.
+- `page.downloadsTitle`: Downloads
+- `page.csv`: All indicators and scores (CSV)
+- `page.xlsx`: All indicators, scores and evidence (Excel)
+- `page.historyTitle`: Version history
+- `page.correctionsTitle`: Corrections
+- `page.noCorrections`: No corrections so far.
+- `page.challenge`: Challenge a score
+- `page.challengeText`: If you think a score or an indicator is wrong, tell us with the record or official source that shows it. Accepted challenges are corrected and listed here with their date.
+- `page.methodLink`: How the index is built
+- `page.loading`: Loading the index…
+- `page.unavailable`: The index could not be loaded. Please try again later.
+- `jurisdiction.pageTitle`: Jurisdiction — aipolicy AI Accountability Index
+- `jurisdiction.pillarsTitle`: The six pillars
+- `jurisdiction.indicatorsTitle`: Indicators and the records behind them
+- `jurisdiction.notRecorded`: not recorded
+- `jurisdiction.records`: records
+- `jurisdiction.officialSource`: official source
+- `jurisdiction.overTimeTitle`: Changes over time
+- `jurisdiction.overTimeNote`: What our record shows each month: the score of each published edition. A past month is never rewritten.
+- `jurisdiction.missingTitle`: Not yet scored: what is missing
+- `jurisdiction.back`: All jurisdictions
+- `method.pageTitle`: Method — aipolicy AI Accountability Index
+- `method.title`: How the index is built
+- `method.lede`: The method follows the OECD/JRC Handbook on Constructing Composite Indicators: indicators on a common scale, equal-weight aggregation of six pillars, and published robustness and sensitivity checks. Built for peer review; not audited.
+- `method.sections.0.h`: What it measures
+- `method.sections.0.p`: When AI is used on people in a jurisdiction, can it be seen, tested, challenged and corrected? The unit is a jurisdiction: a country, the European Union as its own unit, and US states in a separate table.
+- `method.sections.1.h`: Only our own published records
+- `method.sections.1.p`: Every indicator is coded from records aipolicy has published in its databases, each resting on an official primary source. A record that is unpublished after review drops out at the next edition, and the change is listed. Records of a database whose public pages are not live yet are not used.
+- `method.sections.2.h`: Indicators
+- `method.sections.2.p`: Each indicator is a yes/no or a level between 0 and 1, never a raw count that favours big countries. A "no" needs a published record that shows the absence: a law coded article by article that does not contain the provision, a duty whose deadline passed with no official notice found, an official search that found no register, or an official source stating it. For what can be seen in practice, a recorded search that found nothing also counts as 0. Anything else is "not recorded".
+- `method.sections.3.h`: Missing data
+- `method.sections.3.p`: "Not recorded" never counts as zero. A pillar score is the average of the indicators that are recorded. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows "not yet scored" with what is missing. The threshold is not lowered to reach a number of jurisdictions.
+- `method.sections.4.h`: Scores
+- `method.sections.4.p`: Pillar scores run from 0 to 100. The index is the equal-weight average of the six pillars. The paper-vs-practice gap is pillar 1 (Rules) minus the average of pillars 2 to 6, shown as its own figure.
+- `method.sections.5.h`: Robustness
+- `method.sections.5.p`: Ranks are recomputed under alternative weightings (Rules at half weight; visible and tested systems at double weight; enforcement and redress at double weight; each pillar left out in turn) and two aggregation methods (arithmetic and geometric mean). Each jurisdiction's rank is published as the range it takes across these checks, for example "between 4th and 7th". How well the indicators of each pillar hang together is reported as Cronbach's alpha.
+- `method.sections.6.h`: Incidents
+- `method.sections.6.p`: Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them.
+- `method.sections.7.h`: Editions and updates
+- `method.sections.7.p`: The index is recomputed after every approved monthly update and kept as a dated, versioned edition. Its scores form a time series per jurisdiction (what our record shows each month; a past month is never rewritten). Each edition lists what changed and why. It is labelled "Pilot edition" until a full annual edition is published.
+- `method.sections.8.h`: Corrections and right of reply
+- `method.sections.8.p`: Anyone can challenge a score through the contact form ("Challenge a score"). Accepted challenges are corrected and listed publicly with their date.
+- `method.sections.9.h`: Independence
+- `method.sections.9.p`: aipolicy Advisory never advises any government on its own score in this index.
+- `method.indicatorsTitle`: Every indicator and its coding rule
+- `method.columns.id`: Indicator
+- `method.columns.rule`: Coding rule
+- `method.columns.source`: Source database
+- `method.columns.missing`: When not recorded

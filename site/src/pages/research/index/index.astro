@@ -1,0 +1,11 @@
+---
+// The aipolicy AI Accountability Index — the featured page of Research & Analysis (Phase 6). Hidden until the owner
+// publishes the first edition (features.json accountabilityIndex). Reads /v1/accountability-index.
+import Shell from '../../../components/accountability-index/IndexShell.astro';
+import IndexPage from '../../../components/accountability-index/IndexPage.jsx';
+import T from '../../../content/accountability-index.json';
+const P = T.page;
+---
+<Shell title={T.name} lede={P.lede} pageTitle={P.pageTitle} description={P.description}>
+  <IndexPage client:load view="table" />
+</Shell>

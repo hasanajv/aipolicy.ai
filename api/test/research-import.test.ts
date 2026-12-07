@@ -10,8 +10,9 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, type ResearchLine,
 } from '../src/jobs/research-import.js';
+import { readGate } from '../src/jobs/where-to-turn-import.js';
 
 const DEC = 'https://dpa.example.org/decisions/2026-17.pdf';
 const enf = (id: string, o: Record<string, unknown> = {}): ResearchLine => ({
@@ -214,5 +215,40 @@ describe('research importer: import under decision P', () => {
     await runResearchImport(db, 'enforcement', batch([enf('c2', { block: '2026-09-07..2026-12-07' })], 'passed'), { report: false });
     const v = (await db.query<any>(`SELECT value FROM settings WHERE key = $1`, [COMPLETE_BACK_TO_KEY])).rows[0].value;
     expect((typeof v === 'string' ? JSON.parse(v) : v).enforcement.date).toBe('2026-01-01');
+  });
+});
+
+describe('research importer: enforcement batch as the checker writes it (Phase 3, dataset 1)', () => {
+  it('reads "Gate: PASSED. 0 of 9 checked records failed" as a pass, and an explicit failed gate as a fail', () => {
+    const f = batch([enf('g1')], null);
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 9 checked records failed (0%; the limit is 10%).\n');
+    expect(readGate(f)).toBe('passed');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\nGate: FAILED. 3 of 9 checked records failed; 6 passed.\n');
+    expect(readGate(f)).toBe('failed');
+  });
+  it('maps free-text sanctions to one code (the heaviest measure), "not stated" to empty, and main_date to the main date', () => {
+    expect(sanctionCode('administrative fine; compliance order')).toBe('fine');
+    expect(sanctionCode('reprimand; processing ban')).toBe('ban');
+    expect(sanctionCode('monetary payment for consumer redress (consent order)')).toBe('settlement_payment');
+    expect(sanctionCode('none (recommendations only)')).toBe('none');
+    expect(sanctionCode('something else entirely')).toBeNull();
+    const t = targetOf('enforcement', {} as ResearchLine);
+    const x = enf('m1', { decision_date: 'not stated', main_date: '2026-02-11', procedural_status: 'preliminary_finding', finding: 'none', official_decision_url: 'not stated',
+      sanction_type: 'not stated', sanction_amount: 'not stated', appeal_status: 'not stated' });
+    const cl = cleanLine(aliased(t, x), requiredOf(t));
+    expect(cl.errors).toEqual([]);
+    expect(cl.issues).toEqual([]);
+    const m = mapScaffold(t.def!, cl.line);
+    expect(m.issues).toEqual([]);
+    expect(m.fields.date_key).toBe('2026-02-11');
+    expect(m.fields.sanction_type).toBeUndefined();
+    expect(m.fields.appeal_status).toBe('none_known');
+    expect(mapScaffold(t.def!, { ...cl.line, appeal_status: 'pending', sanction_type: 'reprimand; processing ban' }).fields).toMatchObject({ appeal_status: 'lodged', sanction_type: 'ban' });
+  });
+  it('types untyped enforcement sources: the decision address, official hosts as announcements, others as other', () => {
+    const src = [{ url: 'https://news.example.com/a', source_type: 'other', role: 'supporting' }, { url: 'https://www.ftc.gov/news/release', source_type: 'other', role: 'supporting' },
+      { url: 'https://dpa.example.org/decisions/9.pdf', source_type: 'other', role: 'supporting' }] as any[];
+    inferEnforcementSources({ official_decision_url: 'https://dpa.example.org/decisions/9.pdf', action_type: 'regulatory' } as ResearchLine, src);
+    expect(src.map((s) => `${s.source_type}/${s.role}`)).toEqual(['other/supporting', 'authority_announcement/supporting', 'official_decision/establishes_status']);
   });
 });

@@ -852,6 +852,10 @@
   {
    "file": "380_monthly_series_and_update_articles.sql",
    "sha256": "17ad3aac1bc5b3171737d0772e433f6d36cdcbfac50ef2585be26af917c88689"
+  },
+  {
+   "file": "381_accountability_index.sql",
+   "sha256": "f97ef86ad0ee4994fbcf17eb7fdd055e892ca55c8d1e32c5cd104e8668545809"
   }
  ]
 }

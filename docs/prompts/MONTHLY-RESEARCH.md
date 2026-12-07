@@ -46,8 +46,11 @@ MONDAY-PROGRESS.md: scope done; before → published (awaiting review) → held 
 next-round scope.
 
 ## 3. End of the run
-1. **AI Accountability Index:** recompute the edition (Phase 6, once it exists) and save it as a dated edition; its scores
-   go into `ts_points`. Then research the indicators that keep jurisdictions "not yet scored", closest to the threshold first.
+1. **AI Accountability Index** (`docs/ACCOUNTABILITY-INDEX.md`): recompute the edition and save it as a dated edition
+   (`cd api && npm run accountability-index:compute`; the approved monthly update does this by itself and, after the
+   owner's OK of the first edition, publishes it with its scores in `ts_points`). Then research the indicators that keep
+   jurisdictions "not yet scored", closest to the threshold first (admin → Research → AI Accountability Index lists the
+   missing indicators per pillar; "sources not used" names the databases still hidden). Never lower the threshold.
 2. **Update articles** (AIPolicy News, label "aipolicy update"; `docs/AIPOLICY-NEWS.md` §11.2). From `api/`:
    - after the owner approves the update, the round-up is written automatically; by hand: `npm run news:update-article -- roundup [YYYY-MM]`;
    - a launch, a new Index edition, a promise status (kept, extended), a bill stage, a correction of a figure or date:

@@ -1,7 +1,7 @@
 // Generic importer of the Phase 3 research files (Monday prompt of 7 Dec 2026, Phase 3, "Method for each dataset", steps
 // 4 and 5): ONE importer for the eight research datasets, each mapped into its existing tables.
 //
-//   npm run research:import -- --dataset <id> --file <path> [--dry-run] [--complete-back-to YYYY-MM-DD] [--no-after]
+//   npm run research:import -- --dataset <id> --file <path> [--dry-run] [--complete-back-to YYYY-MM-DD|none] [--recheck] [--no-after]
 //   ids: enforcement · incidents · algorithm-register · remedy · law-standards · rules-in-practice · evaluation-audit · observatories
 //   (the files: api/data/research-2026-12/p3-<id>/batch-N.jsonl; the batch's 10% check gate in batch-N-check.md / .json beside it,
 //   per-record verdicts optionally in batch-N-check.jsonl, as for the Phase 2 importers)
@@ -136,6 +136,7 @@ export function cleanDate(v: unknown): string | null {
 }
 const isUrlField = (k: string) => k === 'url' || /(_url|_source|_link)$/.test(k);
 const isDateField = (k: string) => k === 'date' || k === 'period' || k === 'status_as_of' || /(_on|_date|^date_|_from|_to|_as_of)$/.test(k) || k === 'date_key' || k === 'date_start' || k === 'retrieved';
+const NOT_STATED = ['not stated', 'not recorded', 'unknown', 'n/a'];
 const SKIP_CLEAN = new Set(['quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'id', 'timeline', 'related', 'translation']);
 
 export interface Cleaned { line: ResearchLine; issues: string[]; errors: string[] }
@@ -146,11 +147,13 @@ export function cleanLine(raw: ResearchLine, required: readonly (string | string
   for (const [k, v] of Object.entries(raw)) {
     if (SKIP_CLEAN.has(k) || v == null || v === '') continue;
     if (isUrlField(k) && typeof v === 'string') {
+      // "not stated" is the honest value for an address the source does not give (rule 7): left empty, not a clean issue
+      if (NOT_STATED.includes(v.trim().toLowerCase())) { line[k] = null; continue; }
       const c = cleanUrl(v);
       if (!c) { issues.push(`${k}: "${v.slice(0, 80)}" is not a usable web address`); line[k] = null; } else line[k] = c;
     } else if (isDateField(k) && (typeof v === 'string' || typeof v === 'number')) {
       const s = String(v).trim().toLowerCase();
-      if (['not stated', 'not recorded', 'unknown', 'n/a'].includes(s)) { line[k] = null; continue; }
+      if (NOT_STATED.includes(s)) { line[k] = null; continue; }
       const c = cleanDate(v);
       if (!c) { issues.push(`${k}: "${String(v).slice(0, 40)}" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)`); line[k] = null; } else line[k] = c;
     }
@@ -203,7 +206,7 @@ export function targetOf(dataset: ResearchDataset, x: ResearchLine): Target {
 /** Per target: research field names that differ from the record's field names (the spec's synonyms). */
 export const ALIASES: Record<string, Record<string, string>> = {
   enforcement: { authority: 'authority_name', regulator: 'authority_name', respondent: 'respondent_name', decision_date: 'decided_on', date_of_decision: 'decided_on', decision_url: 'official_decision_url',
-    source_url: 'official_decision_url', fine_amount: 'sanction_amount', amount: 'sanction_amount', currency: 'sanction_currency', fine_currency: 'sanction_currency', case_number: 'case_reference', status: 'procedural_status', laws: 'legal_frameworks' },
+    source_url: 'official_decision_url', fine_amount: 'sanction_amount', amount: 'sanction_amount', currency: 'sanction_currency', fine_currency: 'sanction_currency', case_number: 'case_reference', status: 'procedural_status', laws: 'legal_frameworks', main_date: 'date_key' },
   accountability: { institution: 'institution_name', legal_basis: 'legal_basis_instrument', remedies: 'remedy_types' },
   evaluations: { evaluator: 'evaluator_name', system: 'system_name', developer: 'developer_name', deployer: 'deployer_name', report_date: 'published_on', publication_date: 'published_on', url: 'report_url' },
   'impact-assessments': { authority: 'authority_name', system: 'ai_system_name', url: 'document_url' },
@@ -318,6 +321,50 @@ export function decide(x: ResearchLine, o: { gate: Gate; verdict?: { status: str
 }
 
 // ------------------------------------------------------------------ mapping into the scaffold
+/** A free-text sanction ("administrative fine; compliance order") → the one SANCTION_TYPE code: each measure (";"-separated,
+ *  brackets ignored) is matched by keyword and the heaviest wins (fine > ban > order > damages > settlement payment > reprimand >
+ *  warning > none). No keyword: null (left out and reported, so a person decides; never guessed). The researcher's full text stays
+ *  in the record's outcome. */
+const SANCTION_ORDER: [string, RegExp][] = [
+  ['fine', /\b(fine|fined|civil penalt(y|ies)|administrative penalt(y|ies))\b/], ['ban', /\b(ban|bans|banned|suspension|suspend(ed)?|prohibit(ion|ed)?)\b/],
+  ['order', /\b(order|orders|compliance order|cease and desist|injunction)\b/], ['damages', /\b(damages|compensation)\b/],
+  ['settlement_payment', /\b(settlement payment|payment|redress)\b/], ['reprimand', /\breprimand\b/], ['warning', /\bwarning\b/], ['none', /^(none|no sanction)\b/],
+];
+export function sanctionCode(v: string): string | null {
+  const parts = v.toLowerCase().replace(/\([^)]*\)/g, ' ').split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean);
+  for (const [code, re] of SANCTION_ORDER) if (parts.some((p) => re.test(p))) return code;
+  return null;
+}
+/** Official hosts (governments, courts, EU bodies, US state sites): a page there is the authority's own publication. */
+const OFFICIAL_HOST = /(\.gov|\.gov\.[a-z]{2,3}|\.gob\.[a-z]{2}|\.gouv\.[a-z]{2}|\.gc\.ca|\.europa\.eu|\.state\.[a-z]{2}\.us|\.mp\.br|\.admin\.ch|\.bund\.de|\.go\.(jp|kr))$/i;
+const hostOf = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return null; } };
+/**
+ * Enforcement sources the research left untyped: the page at the official decision address is the decision (a court
+ * judgment for litigation); another page on the same host or on an official host is the authority's announcement; anything
+ * else stays "other" (never counted as official). The first decision, else the first announcement, establishes the status.
+ * Typed sources are kept as the research gave them.
+ */
+export function inferEnforcementSources(x: ResearchLine, sources: ObsSource[]) {
+  const dec = urlKey(x.official_decision_url), decHost = hostOf(x.official_decision_url);
+  for (const s of sources) {
+    if (s.source_type && s.source_type !== 'other') continue;
+    const h = hostOf(s.url);
+    s.source_type = dec && urlKey(s.url) === dec ? (x.action_type === 'litigation' ? 'court_judgment' : 'official_decision')
+      : h && (h === decHost || OFFICIAL_HOST.test(`.${h}`)) ? 'authority_announcement' : 'other';
+  }
+  if (!sources.some((s) => s.role === 'establishes_status' || s.role === 'official_decision')) {
+    const first = sources.find((s) => s.source_type === 'official_decision' || s.source_type === 'court_judgment') ?? sources.find((s) => s.source_type === 'authority_announcement');
+    if (first) first.role = 'establishes_status';
+  }
+}
+/** Per record definition: research values that name a code in other words (applied before the vocabulary check). */
+const VALUE_SYNONYMS: Record<string, Record<string, (v: string) => string | null>> = {
+  enforcement: {
+    sanction_type: (v) => sanctionCode(v),
+    // "not stated" for a decided matter: no appeal is known from the sources read ("No appeal known"); "pending": an appeal is lodged
+    appeal_status: (v) => ({ 'not stated': 'none_known', 'not recorded': 'none_known', pending: 'lodged', 'appeal pending': 'lodged', 'court challenge pending': 'lodged' } as Record<string, string>)[v.trim().toLowerCase()] ?? null,
+  },
+};
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : typeof v === 'number' ? String(v) : null);
 /** One line → the scaffold record input: known fields only (an unusable value is left out and reported), sources, claims. */
 export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
@@ -326,6 +373,9 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
   for (const f of def.fields) {
     if (!(f.name in x) || x[f.name] == null) continue;
     let v = x[f.name];
+    const syn = VALUE_SYNONYMS[def.dataset]?.[f.name];
+    if (syn && typeof v === 'string' && !(f.vocab && v in f.vocab)) v = syn(v) ?? v;
+    if (typeof v === 'string' && !(f.vocab && v in f.vocab) && NOT_STATED.includes(v.trim().toLowerCase())) continue;   // "not stated": the field stays empty (rule 7)
     if ((f.kind === 'list' || f.kind === 'countries') && typeof v === 'string') v = v.split(/\s*[;,]\s*/).filter(Boolean);
     if (f.kind === 'enum' && typeof v === 'string' && !(f.vocab && v in f.vocab)) { const k = v.trim().toLowerCase().replace(/\s+/g, '_'); v = f.vocab && k in f.vocab ? k : k.replace(/-/g, '_'); }
     try { fields[f.name] = cleanValue(f, v); } catch (e) { issues.push(`${f.name}: ${(e as any).extra?.why ?? (e as Error).message}`.slice(0, 200)); }
@@ -337,6 +387,7 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
   const sources: ObsSource[] = (x.sources ?? []).map((s) => ({ url: s.url, title: str(s.title), publisher: str(s.publisher), source_type: str(s.source_type) ?? 'other',
     role: ['official_decision', 'establishes_status', 'supporting', 'background'].includes(String(s.role)) ? s.role : 'supporting', quote: str(s.quote), date: s.date ?? null, language: str(s.language),
     ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
+  if (def.dataset === 'enforcement') inferEnforcementSources(x, sources);
   const known = new Set(def.fields.map((f) => f.name));
   const a = ALIASES[def.dataset] ?? {};
   const claims: ObsClaim[] = [];
@@ -537,8 +588,35 @@ async function writeGovernance(c: Ctx, x: ResearchLine, d: Decision, extraIssues
   } catch (e) { return hold(`not published: ${(e as Error).message}`); }
 }
 
+/**
+ * --recheck: a record this importer created and still holds (a candidate with an open hold of this check) is re-mapped from
+ * its research line after a mapping fix: the corrected fields and sources are written as a system correction (named in the
+ * record's trail; never a person's edit), and when decision P now allows it, it is published and its hold closed with a dated
+ * note. Dry run: reports what would happen. Anything a person touched (another state, or no open hold) is left alone (null).
+ */
+async function recheckHeld(db: Db, t: Target, x: ResearchLine, d: Decision, id: string, file: string, n: number, dryRun = false) {
+  const rec = (await db.query<{ state: string }>(`SELECT state FROM obs_records WHERE id = $1`, [id])).rows[0];
+  const holds = (await db.query<{ id: number; checked_on: string }>(`SELECT id, checked_on::text AS checked_on FROM pub_holds WHERE subject_type = 'obs_records' AND subject_id = $1 AND state = 'held' AND check_name = $2`, [id, CHECK_NAME])).rows;
+  if (!rec || rec.state !== 'candidate' || !holds.length) return null;
+  const m = mapScaffold(t.def!, x);
+  const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`)];
+  if (dryRun) return { outcome: reasons.length ? 'held' as const : 'published' as const, reason: reasons.join('; ') || null };
+  const { applyCheckCorrections } = await import('../modules/observatory/store.js');
+  const { decideHold } = await import('../modules/publishing/holds.js');
+  await applyCheckCorrections(db, t.def!, id, { fields: m.fields, sources: m.sources }, SYSTEM.name, `Research import re-mapped from ${path.basename(file)} line ${n} after an importer mapping fix (source types, "not stated" values, sanction and appeal codes).`);
+  if (reasons.length) return { outcome: 'held' as const, reason: reasons.join('; ') };
+  try {
+    await publishByOwnerDecision(db, t.def!, id, { ...DECISION, checkedOn: String(holds[0]!.checked_on).slice(0, 10), note: `Published under decision P after the independent check (${path.basename(file)}, line ${n}); held earlier only by an importer mapping fault since corrected.` });
+    for (const h of holds) await decideHold(db, h.id, 'published', { name: SYSTEM.name, staffId: null }, 'importer mapping corrected; published under decision P, not yet reviewed by a person');
+    return { outcome: 'published' as const, reason: null };
+  } catch (e) {
+    if (!(e instanceof ObservatoryError)) throw e;
+    return { outcome: 'held' as const, reason: `not published: ${e.code}: ${((e.extra as any)?.open ?? []).join(' | ') || e.message}` };
+  }
+}
+
 // ------------------------------------------------------------------ one file
-export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; completeBackTo?: string | null; log?: (s: string) => void } = {}): Promise<FileOutcome> {
+export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; log?: (s: string) => void } = {}): Promise<FileOutcome> {
   if (!RESEARCH_DATASETS.includes(dataset)) throw new Error(`unknown research dataset "${dataset}" (${RESEARCH_DATASETS.join(', ')})`);
   const log = o.log ?? (() => {});
   const gate = readGate(file), verdicts = readVerdicts(file);
@@ -573,6 +651,10 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     const idx = indexes.get(t.dataset)!;
     // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.
     const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id : null;
+    if (already && o.recheck && t.kind === 'scaffold') {
+      const r = await recheckHeld(db, t, x, d, already, file, n, !!o.dryRun);
+      if (r) { push({ id: already, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason }); log(`${t.dataset} ${already} ${r.outcome} (recheck)`); continue; }
+    }
     if (already) { push({ id: already, research_id: rid, target: t.dataset, outcome: 'existing', reason: null }); continue; }
     const dup = findDuplicate(idx, x, t);
     if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
@@ -587,7 +669,8 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
       log(`${t.dataset} ${r.id} ${r.outcome}`);
     } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
   }
-  out.complete_back_to = o.completeBackTo ?? earliest;
+  // "none": the newest block is still open, so the dataset is not complete back to any date yet (nothing is recorded)
+  out.complete_back_to = o.completeBackTo === 'none' ? null : o.completeBackTo ?? earliest;
   return out;
 }
 
@@ -632,7 +715,7 @@ export function writeReport(out: FileOutcome, file: string) {
   return f;
 }
 
-export async function runResearchImport(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; completeBackTo?: string | null; after?: boolean; report?: boolean; log?: (s: string) => void } = {}) {
+export async function runResearchImport(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; after?: boolean; report?: boolean; log?: (s: string) => void } = {}) {
   const out = await importResearchFile(db, dataset, file, o);
   if (!o.dryRun && o.after !== false) out.after = await afterImport(db, out);
   if (o.report !== false) out.report = writeReport(out, file);
@@ -646,10 +729,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const file = val('--file');
   const completeBackTo = val('--complete-back-to');
   if (!dataset || !RESEARCH_DATASETS.includes(dataset) || !file) {
-    console.error(`usage: npm run research:import -- --dataset <${RESEARCH_DATASETS.join('|')}> --file <batch.jsonl> [--dry-run] [--complete-back-to YYYY-MM-DD] [--no-after]`);
+    console.error(`usage: npm run research:import -- --dataset <${RESEARCH_DATASETS.join('|')}> --file <batch.jsonl> [--dry-run] [--complete-back-to YYYY-MM-DD|none] [--recheck] [--no-after]`);
     process.exit(2);
   }
-  if (completeBackTo && !/^\d{4}-\d{2}-\d{2}$/.test(completeBackTo)) { console.error('--complete-back-to wants YYYY-MM-DD'); process.exit(2); }
+  if (completeBackTo && completeBackTo !== 'none' && !/^\d{4}-\d{2}-\d{2}$/.test(completeBackTo)) { console.error('--complete-back-to wants YYYY-MM-DD or none'); process.exit(2); }
   const url = process.env.DATABASE_URL;
   if (!url) { console.error('DATABASE_URL is required'); process.exit(2); }
   process.env.AI_ENABLED = '0';   // the platform's AI stays off
@@ -657,7 +740,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const { migrate } = await import('../migrate.js');
   const db = await openDb(url);
   await migrate(db);   // pending migrations first, always
-  const r = await runResearchImport(db, dataset, path.resolve(file), { dryRun: args.includes('--dry-run'), completeBackTo, after: !args.includes('--no-after') });
+  const r = await runResearchImport(db, dataset, path.resolve(file), { dryRun: args.includes('--dry-run'), recheck: args.includes('--recheck'), completeBackTo, after: !args.includes('--no-after') });
   const { results, ...summary } = r;
   console.log(JSON.stringify(summary, null, 1));
   await db.close();

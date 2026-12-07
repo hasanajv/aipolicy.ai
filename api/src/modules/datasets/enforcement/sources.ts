@@ -27,6 +27,12 @@ export const TRACKER_SOURCES: TrackerSource[] = [
   { id: 'us-courtlistener-api', role: 'court_portal', collect: false, note: 'needs free account — owner creates (API token)' },
   { id: 'us-ftc-cases-proceedings', role: 'official', collect: false }, { id: 'fr-cnil-sanctions', role: 'official', collect: false },
   { id: 'es-aepd-resoluciones', role: 'official', collect: false }, { id: 'ca-opc-investigations', role: 'official', collect: false },
+  // Phase 3 research, batch 1 (7 Dec 2026): sources the research read, searched in the monthly research run (SEARCH-RULES.md ENF-1..ENF-6)
+  { id: 'us-or-doj-news', role: 'official', collect: false }, { id: 'us-ca-oag-news', role: 'official', collect: false }, { id: 'us-mn-ag-news', role: 'official', collect: false },
+  { id: 'us-co-ag-news', role: 'official', collect: false }, { id: 'us-tx-oag-news', role: 'official', collect: false, note: 'refused automated requests on 7 Dec 2026 (HTTP 402)' },
+  { id: 'us-fl-ag-news', role: 'official', collect: false, note: 'refused automated requests on 7 Dec 2026 (HTTP 403)' },
+  { id: 'br-anpd-noticias', role: 'official', collect: false }, { id: 'br-mpf-noticias', role: 'official', collect: false }, { id: 'it-garante', role: 'official', collect: false },
+  { id: 'us-doj-press', role: 'official', collect: true, note: 'US Department of Justice press feed (Incident Map intake); filtered by the tracker keyword rules' },
   { id: 'int-commercial-legal-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

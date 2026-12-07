@@ -83,6 +83,9 @@ export function readGate(file: string): Gate {
   try {
     const md = fs.readFileSync(`${base}-check.md`, 'utf8');
     const line = md.split('\n').find((l) => /\bgate\b/i.test(l) && /\b(pass(ed)?|fail(ed)?)\b/i.test(l));
+    // "Gate: PASSED. 0 of 9 checked records failed" is a pass: an explicit "gate: <result>" wins over other words on the line
+    const explicit = line?.match(/\bgate\b[*_\s]*[:=-]?[*_\s]*(pass(?:ed)?|fail(?:ed)?)\b/i);
+    if (explicit) return /^fail/i.test(explicit[1]!) ? 'failed' : 'passed';
     if (line) return /\bfail(ed)?\b/i.test(line) ? 'failed' : 'passed';
   } catch { /* no md */ }
   return 'not_recorded';
