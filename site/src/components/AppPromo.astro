@@ -12,6 +12,8 @@ import QRCode from 'qrcode';
 import promo from '../content/app-promo.json';
 import home from '../content/home.json';
 import ScanFeed from './ScanFeed.jsx';
+import KineticWord from './home/KineticWord.jsx';
+import '../styles/kinetic.css';
 import Logo from './Logo.astro';
 import { API_BASE, apiEnabled } from '../lib/api.js';
 
@@ -83,7 +85,7 @@ const SWEEP = 8; // seconds per revolution
           </div>
           <div class="ap__appbody">
             <p class="ap__appeyebrow">{P.hero.eyebrow}</p>
-            <p class="ap__apptitle"><span>{home.kineticWords[0]}</span> {P.hero.titleRest}</p>
+            <p class="ap__apptitle"><span class="visually-hidden">{home.kineticStill} {P.hero.titleRest}</span><span aria-hidden="true"><KineticWord /> {P.hero.titleRest}</span></p>
             <ScanFeed client:visible compact />
             <span class="ap__appbtn">{P.hero.primary.label}</span>
           </div>
@@ -195,7 +197,7 @@ const SWEEP = 8; // seconds per revolution
   .ap__appbody { flex:1; padding:12px 14px 0; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
   .ap__appeyebrow { font-size:8px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#B23B2E; margin:0; }
   .ap__apptitle { font-family:'Sora'; font-weight:800; font-size:26px; line-height:1; letter-spacing:-.03em; margin:0; }
-  .ap__apptitle span { color:#B23B2E; }
+  .ap__apptitle :global(.kw) { color:#B23B2E; }
   .ap__appbtn { display:block; background:#B23B2E; color:#F6F3EC; font-size:12px; font-weight:700; padding:11px 12px; border-radius:11px; }
   .ap__tabs { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; justify-items:center; padding:8px 6px 18px; border-top:1px solid #DCD6C8; background:rgba(246,243,236,.96); color:#4A4F5C; }
   .ap__tabs .is-on { color:#B23B2E; }

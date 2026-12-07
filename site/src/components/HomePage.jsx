@@ -32,6 +32,8 @@ import { Stepper } from './ds/Stepper.jsx';
 import { StatusChip } from './ds/StatusChip.jsx';
 import '../styles/ds.css';
 import '../styles/home-ds.css';
+import '../styles/kinetic.css';
+import KineticWord from './home/KineticWord.jsx';
 import '../styles/home-bg.css';   // the page's background: drafting grid, paper bands, red section marks, arm glows (owner 2 Dec 2026)
 
 const P = home.page, B = blueprintData();
@@ -76,7 +78,7 @@ export default function HomePage({ film, live, noHero }) {
           <div class="hm-hero__copy">
             {/* Owner, 2 Dec 2026: the large "aipolicy" wordmark above the line is removed (the name is already in the header and on
                 the film's screen); the line is the page's heading, with the name kept for screen readers and search. */}
-            <h1 class="hm-hero__tag"><span class="visually-hidden">aipolicy: </span><span class="hm-ai">{home.kineticWords[0]}</span> {P.hero.titleRest}</h1>
+            <h1 class="hm-hero__tag"><span class="visually-hidden">aipolicy: {home.kineticStill} {P.hero.titleRest}</span><span aria-hidden="true"><KineticWord class="hm-ai" /> {P.hero.titleRest}</span></h1>
             <p class="hm-hero__l">{H.hero.line}</p>
             <div class="hm-hero__btns">
               {/* Owner, 2 Dec 2026: Ask aipolicy (red) and Report AI bias (black) take the places of the two Explore buttons and

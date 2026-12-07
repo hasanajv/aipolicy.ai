@@ -15,6 +15,8 @@ import H from '../content/home-design.json';
 import ARCH from '../content/architecture.json';
 import { on, hiddenHref } from '../lib/features.js';
 import '../styles/app-home.css';
+import '../styles/kinetic.css';
+import KineticWord from './home/KineticWord.jsx';
 import { brandify } from './Brand.jsx';
 import HomePage from './HomePage.jsx';
 
@@ -41,10 +43,10 @@ export default function AppHome({ film }) {
           space between the top bar and the tab bar, on the website hero's drafting grid, with its red rule and the red
           section mark at the foot. */}
       <section class="hx-first">
-        {/* 1. The heading, centred: "Fair AI," (with "Fair" in red), then "for all." underlined in red */}
+        {/* 1. The heading, centred: "Fair AI," (the red word turns to "Safe" and back, components/home/KineticWord.jsx), then "for all." underlined in red */}
         <div class="hx-hero">
-          <h1 class="hx-title hx-title--poster"><span class="visually-hidden">aipolicy: </span><span class="hx-ai">{home.kineticWords[0]}</span>{' '}
-            {P.hero.titleRest.split(/(?<=,)\s+/).map((w, i) => <>{i > 0 && <br />}<span class={`hx-title__w hx-title__w--${i}`}>{w}</span>{' '}</>)}</h1>
+          <h1 class="hx-title hx-title--poster"><span class="visually-hidden">aipolicy: {home.kineticStill} {P.hero.titleRest}</span><span aria-hidden="true"><KineticWord class="hx-ai" />{' '}
+            {P.hero.titleRest.split(/(?<=,)\s+/).map((w, i) => <>{i > 0 && <br />}<span class={`hx-title__w hx-title__w--${i}`}>{w}</span>{' '}</>)}</span></h1>
           <p class="hx-line">{brandify(H.hero.line)}</p>
         </div>
         {/* 2. The film as a clean screen, the silent loop starting by itself (components/home/HeroFilm.astro) */}

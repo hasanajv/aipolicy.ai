@@ -1,0 +1,34 @@
+/* The changing word of the home heading (components/home/KineticWord.jsx). Both words sit in one grid cell, starting
+   on the left edge. The cell's width eases between the two words' widths (--kw-a, --kw-b, from content/home.json) during
+   each change, so the rest of the line glides by the difference instead of jumping, and no gap is left. A 10-second
+   cycle: Fair for about 4.6 s, a 0.4 s change, Safe for about 4.6 s, a 0.4 s change back. */
+.kw { display: inline; }
+.kw__turn { display: inline-grid; vertical-align: baseline; width: var(--kw-a); animation: kw-width 10s cubic-bezier(.4, 0, .2, 1) infinite; }
+.kw__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; will-change: transform, opacity; }
+.kw__w--a { animation: kw-a 10s cubic-bezier(.4, 0, .2, 1) infinite; }
+.kw__w--b { animation: kw-b 10s cubic-bezier(.4, 0, .2, 1) infinite; opacity: 0; }
+.kw__still { display: none; }
+@keyframes kw-width {
+  0%, 46% { width: var(--kw-a); }
+  50%, 96% { width: var(--kw-b); }
+  100% { width: var(--kw-a); }
+}
+@keyframes kw-a {
+  0%, 46% { opacity: 1; transform: none; }
+  50% { opacity: 0; transform: translateY(-.28em); }
+  50.01%, 96% { opacity: 0; transform: translateY(.28em); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes kw-b {
+  0%, 46% { opacity: 0; transform: translateY(.28em); }
+  50%, 96% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-.28em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw__turn { display: none; }
+  .kw__still { display: inline; }
+}
+@media print {
+  .kw__turn { display: none; }
+  .kw__still { display: inline; }
+}
