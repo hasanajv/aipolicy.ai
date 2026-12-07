@@ -44,8 +44,9 @@ Until 18:00 Zurich time only Opus 5.5 is available. Decision (owner, 7 Dec): **e
 - [ ] Phase 8
 - [ ] Phase 5
 
-## Running now (18:08)
-Workflow `monday-phase-2-4`, run id `wf_17265a0c-a95`, script `/root/.claude/projects/-home-user-aipolicy-ai/f7e7793b-d6d6-5cd2-b4c4-a4a8f9e3c5f6/workflows/scripts/monday-phase-2-4-wf_17265a0c-a95.js`. Build lane: agreements fix → Where to turn → Commitments → Procurement → Phase 4 build. Research lane (Fable): first batches + independent check, files in api/data/research-2026-12/. Then integrate (import, thresholds, tests, progress). If the session restarts: resume with Workflow({scriptPath, resumeFromRunId}); cached steps are reused.
+## Published (7 Dec, 22:55)
+Phases 2 and 4 republished: website v67, app v75, admin v32. New database pages stay hidden (switches off); the admin panel shows the new review screens (Where to turn, Commitments review queue and due soon, procurement review) with sample data marked "(sample)".
+Scratchpad folders the publishing needs, never delete: publish/ (page files), publish3/data-src (preview data), publish4/app, publish13, publish14.
 
 ## Next step
 Phase 3: deep research, one dataset at a time (first: more Where to turn routes to reach 20 jurisdictions × 2; the 8 missing Commitments pairs; a complete procurement jurisdiction with its batch-N-coverage.json).
