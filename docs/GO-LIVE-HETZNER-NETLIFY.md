@@ -1,5 +1,11 @@
 # Going live: Hetzner (server) and Netlify (website), step by step
 
+> **Owner note, 7 Dec 2026 — read before choosing hosting.** On 7 Dec the owner compared providers in chat and asked to be reminded of this when setting up the platform live:
+> - **Render alone can run all of aipolicy**: website (Static Sites, free), API (Web Service), background jobs (Background Worker / Cron Jobs) and database (Render Postgres). One account, one bill, servers in Europe. Estimate about **$50–60/month** at launch (lean ≈ $20–35, comfortable ≈ $95); news pictures and exports need a disk (small extra) or later a file store (Cloudflare R2 / Amazon S3).
+> - **Netlify, Supabase and Vercel are optional upgrades, not needed.** Netlify / Vercel = website only (~$0–20/month); Supabase = database only (Pro $25/month; use only its database, not its log-in, which aipolicy already has). None of the three runs the API or background jobs. Vercel not recommended (free plan not allowed for this use; paid plan per person).
+> - **This guide's Hetzner + Netlify plan** is cheaper (about €5–8 + €4 backups a month) but needs more hands-on server care. Decide between "Hetzner + Netlify" (cheapest) and "everything on Render" (simplest) at go-live. Check current prices first; AI usage (OpenAI, Claude) is billed separately.
+> - Credit programs (apply 1–2 months before "switch AI on" / "go live"): OpenAI Researcher Access, Anthropic AI for Science, then AWS Activate (covers hosting + Claude via Bedrock) once aipolicy is a registered organisation.
+
 Written 2 Dec 2026 for the owner. Plain words; every step says who does it. It builds on the existing checklist
 `docs/LAUNCH-CHECKLIST.md` (the full detail of each step is there; numbers like "3.4" refer to it) and on the server
 scripts in `deploy/` (`deploy/README.md` is the engineer's reference).

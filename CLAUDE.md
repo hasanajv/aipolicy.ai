@@ -17,3 +17,5 @@ The site has been through a credibility pass. Every claim must stay inside what 
 Never change site copy without asking me first.
 
 Every finished change is always published (owner, 2 Dec 2026): as soon as a change is built and checked, the previews it affects (website, app, admin panel) are republished at their usual links, and the owner is told what is now visible. Changes are never left waiting unpublished; if two jobs touch the same pages, publish as soon as the first is finished and again after the second.
+
+Going live (owner, 7 Dec 2026): whenever work on setting the platform live starts, first remind the owner of the hosting note at the top of `docs/GO-LIVE-HETZNER-NETLIFY.md` (Render alone can run everything; Netlify, Supabase, Vercel are optional; Hetzner + Netlify is the cheaper existing plan; credit programs).
