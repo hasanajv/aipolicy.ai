@@ -25,6 +25,30 @@ const SAMPLE = {
   'algorithm-register': [13, 13, 21, 37, 0, 0, []], 'impact-assessments': [1, 1, 2, 0, 0, 2, []],
   'governance-implementation': [0, 0, 6, 0, 0, 6, []],
 };
+// Phase 4 sample: [key, name, type, how updated, sources, automatic, research run, new waiting, held, changed in 31 days, next round, failing status]
+const P4_ENTRIES = [
+  ['law-and-standards', 'Law & Standards', 'database', 'Collectors of the monthly update', 214, 210, 4, 31, 2, 12, 'New laws, bills and standards since the last run.', 'robots: closed to automated reading'],
+  ['rules-in-practice', 'Rules in Practice', 'database', 'Collectors of the monthly update', 18, 18, 0, 7, 0, 3, 'Deadlines falling due in the next 60 days.', null],
+  ['algorithm-register', 'Global Algorithm Register', 'database', 'Collectors of the monthly update (compared only)', 13, 13, 0, 0, 0, 0, 'Every official register re-downloaded.', null],
+  ['evaluations', 'Evaluations & Audits', 'database', 'Collectors of the monthly update', 2, 2, 0, 5, 0, 1, 'Evaluations published since the last run; then earlier years.', null],
+  ['incident-map', 'AI Incident Map', 'database', 'Collectors of the monthly update', 17, 17, 0, 9, 1, 2, 'Cases documented since the last run.', 'http_4xx: HTTP 404'],
+  ['bias-registry', 'Bias Registry', 'database', 'Reports from people (no collection).', 0, 0, 0, 3, 3, 0, 'Reports come from people; nothing is researched.', null],
+  ['enforcement', 'Enforcement & Litigation', 'database', 'Collectors of the monthly update', 11, 11, 0, 7, 0, 2, 'Decisions since the last run; then earlier years.', 'http_5xx: HTTP 503'],
+  ['accountability', 'Accountability & Remedy', 'database', 'Collectors of the monthly update', 4, 4, 0, 4, 0, 1, 'Outcomes for the people affected since the last run.', null],
+  ['where-to-turn', 'Where to turn', 'database', 'Research run; complaint pages re-read automatically for changes.', 22, 21, 1, 3, 0, 1, 'Jurisdictions with fewer than two checked routes.', null],
+  ['public-procurement', 'Public AI Procurement Database', 'database', 'Research run with the written search rules (UK-2, EU-1, US-1).', 5, 0, 5, 2, 1, 0, 'Notices since the last search per portal.', null],
+  ['frontier-ai-commitments', 'Frontier AI Commitments', 'observatory', 'Research run', 8, 7, 1, 4, 1, 0, 'Evidence for promises "not yet assessed".', null],
+  ['policy-pipeline', 'Policy Pipeline', 'observatory', 'Derived from the databases\u2019 records', 0, 0, 0, 0, 0, 0, 'Strategies, consultations and deadlines since the last run.', null],
+  ['safety-risk', 'Safety & Risk', 'observatory', 'Derived from the databases\u2019 records', 0, 0, 0, 0, 0, 0, 'Safety frameworks and risk records since the last run.', null],
+  ['ai-society', 'AI & Society', 'observatory', 'Derived from the databases\u2019 records', 0, 0, 0, 0, 0, 0, 'Socioeconomic evidence published since the last run.', null],
+];
+const p4Pending = [
+  { id: 'EN-0A1B2C3D', dataset: 'enforcement', title: 'Sample regulator decision with a fine (sample)', country: 'FR', published_at: '2026-12-01T09:00:00Z', risk: 'high', risk_rank: 0, risk_reasons: ['fine of 250,000 EUR', 'a legal outcome'], money: 250000, currency: 'EUR' },
+  { id: 'PP-1A2B3C4D', dataset: 'public-procurement', title: 'Sample council contract for an AI triage tool (sample)', country: 'GB', published_at: '2026-12-02T09:00:00Z', risk: 'high', risk_rank: 10, risk_reasons: ['contract value stated'], money: 480000, currency: 'GBP' },
+  { id: 'AC-2B3C4D5E', dataset: 'accountability', title: 'Sample remedy outcome after an appeal (sample)', country: 'NL', published_at: '2026-12-02T10:00:00Z', risk: 'high', risk_rank: 20, risk_reasons: ['published under decision P, not yet reviewed by a person'], money: null, currency: null },
+  { id: 'WT-3C4D5E6F', dataset: 'where-to-turn', title: 'Sample data protection complaint route (sample)', country: 'IE', published_at: '2026-12-03T09:00:00Z', risk: 'medium', risk_rank: 31, risk_reasons: ['complaint page checked by the program only'], money: null, currency: null },
+  { id: 'EV-4D5E6F70', dataset: 'evaluations', title: 'Sample published audit of a hiring system (sample)', country: 'US', published_at: '2026-12-03T11:00:00Z', risk: 'low', risk_rank: 65, risk_reasons: ['published under decision P, not yet reviewed by a person'], money: null, currency: null },
+];
 const runs = [];
 let nextId = 3;
 const iso = (ms) => new Date(ms).toISOString();
@@ -108,6 +132,24 @@ export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body }) 
     runs.push(r); log('started the monthly update', `run ${r.id}`);
     return ok({ created: true, run: shape(r), message: 'The monthly update is queued; the worker starts it within a minute. (Demo: it moves one step each time the page reads it.)' }, 201);
   }
+  // Phase 4 (7 Dec 2026): the 14 datasets, "Published, awaiting your review" and the monthly series. SAMPLE DATA ONLY.
+  if (seg[1] === 'datasets' && method === 'GET') return ok({ items: P4_ENTRIES.map(([key, name, type, method, total, auto, research, wait, held, changed, next, failing]) => ({ key, name: `${name} (sample)`, type, members: [key], method, steps: [],
+    sources: { total, automatic: auto, research_run: research, failing: failing ? [{ id: `sample-${key}`, name: 'Sample source', last_status: failing, failures: 2 }] : [], names: [] },
+    new_awaiting_review: wait, held, changed_last_31_days: changed, next_round: next })), count: P4_ENTRIES.length });
+  if (seg[1] === 'review' && !seg[2] && method === 'GET') return ok({ items: p4Pending, left: p4Pending.length, per_dataset: {}, can_decide: me.accountRole === 'super_admin',
+    own_screens: [{ dataset: 'law-and-standards', label: 'Law & Standards', href: '#/hub/law-review', awaiting_review: 31 }, { dataset: 'incident-map', label: 'Incident Map', href: '#/incident-map/cases', awaiting_review: 9 }, { dataset: 'algorithm-register', label: 'Algorithm Register', href: '#/hub/register', awaiting_review: 0 }],
+    rules: ['Sorted by risk: money and legal outcomes first.', 'Accept marks a record reviewed by a person: it may then show as Verified.', 'Reject unpublishes a record and keeps it, with your reason.', 'Nothing expires: review across several months.', 'Demo: sample records, nothing is saved.'] });
+  if (seg[1] === 'review' && seg[2] && seg[3] && method === 'POST') {
+    if (me.accountRole !== 'super_admin') return bad(403, 'owner_only');
+    const i = p4Pending.findIndex((x) => x.id === decodeURIComponent(seg[2]));
+    if (i < 0) return bad(404, 'not_found');
+    if (seg[3] === 'reject' && !(body?.reason ?? '').trim()) return bad(400, 'reason_required');
+    log(`monthly review: ${seg[3]}`, p4Pending[i].id); p4Pending.splice(i, 1);
+    return ok({ ok: true });
+  }
+  if (seg[1] === 'series' && method === 'GET') return ok({ items: P4_ENTRIES.filter((e) => e[0] !== 'bias-registry').map(([key, name, type], i) => ({ key, name: `${name} (sample)`, type, not_counted: [],
+    measures: [{ measure: 'records', kind: 'b', kind_label: 'What our record shows each month', label: type === 'observatory' ? 'Published records, per tracker' : 'Published records', this_month: 40 + i * 7, last_month: 36 + i * 6, per_currency: null, months: 1 },
+      ...(type === 'database' ? [{ measure: 'events', kind: 'a', kind_label: 'When it happened', label: 'Records by the date of the event', this_month: (i % 4) + 1, last_month: (i % 3) + 1, per_currency: null, months: 2 }] : [])] })) });
   const r = runs.find((x) => String(x.id) === seg[2]);
   if (seg[1] !== 'runs' || !r) return bad(404, 'not_found');
   if (seg[3] === 'cancel' && method === 'POST') {

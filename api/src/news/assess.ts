@@ -144,7 +144,7 @@ export async function selectStories(db: Db, s: NewsSettings, by = 'editorial eng
   const q = `SELECT s.id, s.editorial_score, s.priority, s.category, s.jurisdictions, s.regions, s.assessment, s.headline, s.confidence, $1::real AS breaking_score,
       NOT EXISTS (SELECT 1 FROM news_items i JOIN news_sources x ON x.id = i.source_id WHERE i.story_id = s.id AND coalesce(x.category, '') <> 'company') AS company_only
     FROM news_stories s`;
-  const already = (await db.query<any>(`${q} WHERE (s.selected_at >= date_trunc('day', now()) OR s.published_at >= date_trunc('day', now())) AND s.status NOT IN ('rejected','duplicate')`, [s.thresholds.breakingScore])).rows.map(toPick);
+  const already = (await db.query<any>(`${q} WHERE (s.selected_at >= date_trunc('day', now()) OR s.published_at >= date_trunc('day', now())) AND s.status NOT IN ('rejected','duplicate') AND s.category IS DISTINCT FROM 'aipolicy-update'`, [s.thresholds.breakingScore])).rows.map(toPick);
   const cands = (await db.query<any>(`${q} WHERE s.status = 'assessed' AND s.editorial_score IS NOT NULL AND s.assessed_at > now() - interval '48 hours'
       AND CASE s.confidence WHEN 'high' THEN 3 WHEN 'medium' THEN 2 ELSE 1 END >= $2
     ORDER BY s.editorial_score + s.priority * 3 DESC LIMIT 60`, [s.thresholds.breakingScore, min])).rows.map(toPick);

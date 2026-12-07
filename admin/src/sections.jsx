@@ -152,7 +152,7 @@ export const SECTIONS = {
   news: {
     label: 'aipolicy News', icon: 'news', count: 'stories', href: '#/aipolicy-news/dashboard',
     about: 'The newsroom. The crawler reads the news sources; rules drop weak items and duplicates; stories wait for an editor here. “Dataset updates” offers newly published database records as story ideas. AI is paused, so nothing is written automatically.',
-    tabs: [['dashboard', 'Dashboard'], ['daily-runs', 'Daily runs'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
+    tabs: [['dashboard', 'Dashboard'], ['daily-runs', 'Daily runs'], ['control', 'Control centre'], ['candidates', 'Story ideas'], ['dataset-updates', 'Dataset updates'], ['update-articles', 'aipolicy updates'], ['articles', 'Articles'], ['calendar', 'Calendar'], ['images', 'Images'], ['sources', 'News sources'], ['prompts', 'Prompts'], ['costs', 'AI costs'], ['settings', 'Settings']]
       .map(([k, label]) => t(`#/aipolicy-news/${k}`, label, 'news')),
     prefixes: ['aipolicy-news', 'newsroom', 'desk'],
   },

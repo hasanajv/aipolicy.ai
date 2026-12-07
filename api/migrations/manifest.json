@@ -848,6 +848,10 @@
   {
    "file": "379_public_procurement.sql",
    "sha256": "ebad2e70625ce65cb9fa587512d2ff697fc84d1ab7454cbc55e05fe9b22252c5"
+  },
+  {
+   "file": "380_monthly_series_and_update_articles.sql",
+   "sha256": "17ad3aac1bc5b3171737d0772e433f6d36cdcbfac50ef2585be26af917c88689"
   }
  ]
 }

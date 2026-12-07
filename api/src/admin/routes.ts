@@ -77,6 +77,7 @@ import { commitmentsTrackerAdmin } from './commitments-tracker.js';
 import { publicProcurementAdmin } from './public-procurement.js';
 import { correctionsAdmin } from './corrections.js';
 import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
+import { newsUpdateArticlesAdmin } from './news-update-articles.js';
 import { newsDailyAdmin } from '../news/daily-admin.js';
 import { enforceRouteCapabilities, can, matrix, ROLES, UNPRIVILEGED_ROLE } from './permissions.js';
 
@@ -229,7 +230,8 @@ export function adminApi(deps: Deps) {
   app.use('/readers', requireArea('audience'));
   app.route('/readers', readersAdmin(deps));   // reader accounts, counts only (finishing package item 6)
   app.use('/news/*', requireArea('news'));
-  app.route('/news/dataset-updates', newsDatasetUpdatesAdmin(deps));   // M7.6 newly published records offered to the newsroom (news area)
+  app.route('/news/dataset-updates', newsDatasetUpdatesAdmin(deps));
+  app.route('/news/update-articles', newsUpdateArticlesAdmin(deps));   // Phase 4: "aipolicy update" articles (Accept, Edit, Unpublish; never delete)   // M7.6 newly published records offered to the newsroom (news area)
   app.route('/news/daily-runs', newsDailyAdmin(deps));   // aipolicy 2.0 WP4.3 Mode A: the daily AI window's runs (news area; changes: administrators)
   app.route('/news', newsAdmin(deps));
   app.use('/newsletter/*', requireArea('newsletter'));

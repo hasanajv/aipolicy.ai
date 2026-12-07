@@ -23,7 +23,7 @@ export async function makeDailyBriefing(db: Db, ai: Ai, day = new Date().toISOSt
   if (!(await briefingEnabled(db))) return { skipped: 'The Daily Briefing is switched off (aipolicy 2.0: one daily AI window for news only)' };
   const exists = (await db.query(`SELECT 1 FROM news_briefings WHERE day = $1`, [day])).rows.length;
   if (exists) return { skipped: 'exists' };
-  const arts = (await db.query<any>(`SELECT id, headline, dek, category, jurisdictions, body FROM news_stories WHERE status = 'published' AND published_at > ($1::date + interval '1 day' - interval '24 hours') AND published_at <= $1::date + interval '1 day'
+  const arts = (await db.query<any>(`SELECT id, headline, dek, category, jurisdictions, body FROM news_stories WHERE status = 'published' AND category IS DISTINCT FROM 'aipolicy-update' AND published_at > ($1::date + interval '1 day' - interval '24 hours') AND published_at <= $1::date + interval '1 day'
     ORDER BY editorial_score DESC NULLS LAST LIMIT 10`, [day])).rows;
   if (arts.length < 2) return { skipped: 'fewer than two articles published' };
   const s = await newsSettings(db);

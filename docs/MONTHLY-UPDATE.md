@@ -259,3 +259,23 @@ never held. The automation centre shows held jobs without a next run. Switched o
 - The run is not in the automation centre's `automation_runs` view (its step jobs and the worker job's ticks are).
 - No full run against the live sources has been made from this sandbox (no outbound network here); the first one
   happens on the server.
+
+## 9. Phase 4 (Monday prompt, 7 Dec 2026): 14 datasets, owner review, series, update articles
+- **Sources.** Migration 380 registers the Phase 2 sources: the 5 procurement portals (TED, Contracts Finder, Find a Tender,
+  SAM.gov, USAspending) and the GDPR text as `collection = 'manual'` with `connector_config.method = 'research_run'` and their
+  search rules (a record needs the notice's own AI words and the independent check, so they are searched in the research
+  run, docs/prompts/MONTHLY-RESEARCH.md); the Seoul and 2023 voluntary-commitment texts as automatic sources. The new
+  step **new-dataset-sources** (phase 1) registers the complaint pages of published Where to turn routes and the instruments
+  of published Commitments as automatic sources (`api/src/modules/sources/phase2.ts`), re-read by registry-collect.
+- **Admin page** (`api/src/admin/monthly-review.ts`, `admin/src/pages/core/MonthlyReview.jsx`): "The 14 datasets and their
+  sources" (method, sources automatic / research run, new waiting, held, changed in 31 days, failing sources, next round),
+  "Published, awaiting your review" (risk order: enforcement and money first; Accept / Reject with reason / Fix = correct
+  then accept; owner only; counter) and "Over time: this month vs last month".
+- **Series.** Step **time-series** (phase 11) fills `ts_points` (module `api/src/modules/series`). After every approval the
+  snapshots of all datasets and the kind (b) count run again (`monthly-update-approve.ts`).
+- **Round-up.** When the last approval is decided and at least one was approved, the "New in our records this month"
+  article is written (`api/src/news/update-articles.ts`); `POST /admin/api/monthly-update/runs/:id/roundup` writes it by hand.
+- **Test run, 7 Dec 2026** on a copy of the preview database: 8 registry sources; `ts_points` filled for every dataset with
+  published records (kind a for law, rules in practice, register, evaluations, incident map, enforcement; kind b for all
+  with records; the Bias Registry is not counted by rule; the three new datasets have no published records yet); 349
+  records in "Published, awaiting your review"; the November round-up was written, checked (172 words) and published.

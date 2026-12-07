@@ -81,4 +81,14 @@ The same award can appear on both portals. Records are not merged in this batch;
 
 ## Rule changes
 
-(none yet)
+All made on 7 Dec 2026, during the first run.
+
+1. **Find a Tender paging.** The API's "next page" link returned the same page again for February 2026 (it pointed to itself). From February 2026 back to January 2024 the pages were therefore read by moving the `updatedTo` time back to the oldest release of the previous page (no cursor). Both ways were run for November 2026 and gave the same 815 releases. No month ended incomplete.
+2. **Speech recognition and digital dictation** (for example Dragon, BigHand) are excluded when the notice uses no AI or machine-learning words. **Ambient voice technology** bought as the subject of the contract with no AI words is kept as a record on hold ("uncertain"), because the notice itself does not call it AI.
+3. **"Discovery" and readiness work** (finding use cases, maturity assessments, roadmaps) is excluded as advice: no system is built, supplied or tested. A proof of concept, pilot or prototype is included.
+4. **Staff and project support** (contingent labour, project management, procurement or change support for an AI programme) is excluded. Technical development, implementation and testing services are included.
+5. **AI named only as a product or company name** (for example "WeChange.AI", "Copilot+ PC" laptops, a firewall's "Precision AI" bundle) is excluded unless the notice describes the product as an AI system.
+6. **Award-stage notices with no award** (award status "unsuccessful" on Find a Tender) are written as records of kind "tender closed without an award" and held for the owner.
+7. **Publishing accounts.** Where Contracts Finder shows the publishing account instead of the buyer (a tendering-service company, or a person's name), the buyer is "not stated", the record is held, and a person's name is not copied.
+8. **Period filter.** Contracts Finder returned three notices first published before 2024; they are in the exclusion list as "published outside the period".
+9. **Notice pages.** The human-readable notice pages on both portals answered HTTP 403 from this environment; the official APIs of the same portals were used for every field. Record links point to the public notice page (the address is given in the Find a Tender data itself; for Contracts Finder it is built from the notice id) and should be confirmed by the link check.

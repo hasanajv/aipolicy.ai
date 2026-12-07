@@ -1,4 +1,5 @@
 ---
+import OverTime from '../../components/dbviz/OverTime.jsx';
 // AI Enforcement & Litigation Tracker — explorer. Listed (owner, 18 Nov 2026, evening).
 import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import Shell from '../../components/observatory/EnforcementShell.astro';
@@ -16,4 +17,5 @@ import '../../styles/ds-method.css';
   <DsRuntime />
   <ExploreEntry client:load dataset="enforcement" />
   <Explorer client:load />
+  <OverTime client:idle dataset="enforcement" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

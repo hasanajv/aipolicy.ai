@@ -89,3 +89,11 @@ indicators to `gov_indicator_versions`. Versions themselves stay internal; the p
 * New code should call the shared `publishing` helper; switching each dataset's own history table to read from
   `rec_versions` (and a public change log fed by `pub_events`) is later work.
 * Field-level change suggestions from source changes (M2.7, M4.8) will write review tasks that reference versions.
+
+## Monthly series and status history (Phase 4, 7 Dec 2026)
+`ts_points` (migration 380) holds the monthly series: kind (a) "When it happened" (by the date the source states; recounted
+monthly, so a rejected record drops out; never a month that has not come yet) and kind (b) "What our record shows each month"
+(counted at each snapshot, never backfilled; a trigger refuses changing a past month). `ts_notes` records published records
+later unpublished, so the chart can note the correction. `rip_status_history` keeps every status change of Rules in Practice
+items (standards adoptions, confirmed governance observations); Commitments use `ctr_status_history`. Public:
+`GET /v1/series/:key`, `/v1/series/:key.csv`, `/v1/series/status-history/:dataset/:id`.

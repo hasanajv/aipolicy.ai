@@ -1,0 +1,35 @@
+# How the monthly updates work
+
+One page, plain words (7 Dec 2026).
+
+## What runs by itself
+- **The monthly update** (admin → Settings → Monthly update → "Run monthly update"): reads every official source in the
+  source registry for all 14 datasets (the 8 databases, Where to turn, the Public AI Procurement Database and the 4
+  observatories), checks pages for changes, re-checks published records, finds possible duplicates, counts coverage, takes
+  a dated snapshot of each dataset and counts the monthly series ("Over time"). It publishes nothing by itself.
+- **The research run** (docs/prompts/MONTHLY-RESEARCH.md): a Claude Code session researches what is new since last month,
+  then older material, newest first. Records that pass the independent check are published with the label "not yet
+  reviewed by a person" (decision P). Sensitive kinds are held for you, never published.
+- **After you approve a dataset**: a dated snapshot of every dataset is taken, the monthly series are recounted and, once
+  every dataset is decided, a short "New in our records this month" article is written for AIPolicy News.
+- **"Over time" charts** appear on a database page by themselves once a series has 3 monthly points.
+
+## What you do each month
+1. Approve or decline each dataset's changes (Monthly update page, "Your approval, database by database").
+2. Work through **"Published, awaiting your review"** on the same page: Accept (it may then show as Verified), Reject (it is
+   unpublished and kept, with your reason) or Fix (correct, then it is accepted). Highest risk first: money and legal outcomes.
+   The counter shows how many are left; nothing expires, so this can be spread over several months.
+3. Decide the **held** records in each dataset's review list (private individuals, "not kept", procurement leads,
+   uncertain records, failed batches, the Bias Registry).
+4. Look at **AIPolicy News → aipolicy updates**: accept, edit or unpublish the update articles; held ones wait for you.
+
+## Expected review time
+About 30 records an hour. The Monthly update page shows the count; e.g. 60 published and 15 held is about 2.5 hours. The
+first months, after the large first batches, take longer; a normal month should take 1-3 hours.
+
+## How to pause or stop
+- **Pause one update:** "Cancel the update" on its page (nothing collected is removed).
+- **Pause all automatic collection:** admin → AI & automation → pause the job "monthly-update".
+- **Pause the research run:** once its schedule exists, pause or delete the scheduled task in claude.ai (Scheduled tasks);
+  until you say yes, no schedule exists.
+- **Stop update articles:** unpublish any article; a round-up is only written after you approve.

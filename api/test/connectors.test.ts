@@ -227,6 +227,8 @@ describe('queue, scheduler and admin', () => {
     await addSource(db, { id: 'later', connector: 'html_page', website: 'https://min.example/page', next_run_at: new Date(Date.now() + 864e5).toISOString() });
     await addSource(db, { id: 'untrusted', connector: 'html_page', website: 'https://min.example/page', trusted: false });
     await addSource(db, { id: 'off', connector: 'html_page', website: 'https://min.example/page', enabled: false });
+    // the registry's own automatic sources (e.g. migration 380's commitment texts) are not part of this test: not due now
+    await db.query(`UPDATE src_sources SET next_run_at = now() + interval '1 day' WHERE id NOT IN ('due','later','untrusted','off')`);
     expect(await scheduleDueCollections(db)).toEqual({ due: 1, queued: 1 });
     expect(await scheduleDueCollections(db)).toEqual({ due: 1, queued: 0 });   // idempotent within the hour
     expect(await runRegisteredQueue(db, { fetcher }, { types: ['collect_source'] })).toMatchObject({ jobs: 1, done: { collect_source: 1 } });

@@ -18,6 +18,8 @@ import { readAiControl } from '../ai/control.js';
 import { collectorsGated, GATE_KEY, getRun, MU_JOB, openRun, plan, requestCancel, startRun, stepsOf, TERMINAL, type RunRow, type StepRow } from '../jobs/monthly-update.js';
 import { buildReport, type RunReport } from '../jobs/monthly-update-report.js';
 import { approvalsOf, decideDataset, ApprovalError } from '../jobs/monthly-update-approve.js';
+import { monthlyReviewRoutes } from './monthly-review.js';
+import { writeRoundup } from '../news/update-articles.js';
 
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const iso = (d: unknown) => (d == null ? null : new Date(d as string).toISOString());
@@ -77,15 +79,35 @@ export function monthlyUpdateAdmin(deps: Deps) {
     const s = c.get('staff');
     const note = typeof b.note === 'string' && b.note.trim() ? b.note.trim().slice(0, 1000) : null;
     try {
-      const outcome = await decideDataset(db, run.id, c.req.param('dataset'), b.decision, { id: s.id, name: s.name, role: s.accountRole }, note);
+      const outcome = await decideDataset(db, run.id, c.req.param('dataset'), b.decision, { id: s.id, name: s.name, role: s.accountRole }, note, { registryPublicMin: deps.cfg.registryPublicMin, registryCellMin: deps.cfg.registryCellMin });
       await audit(deps, s, b.decision === 'approve' ? 'approved the monthly update for a database' : 'declined the monthly update for a database', `run ${run.id}: ${c.req.param('dataset')}`,
         { published: outcome.published.length, left_in_review: outcome.left_in_review.length, released: outcome.released });
-      return c.json({ ok: true, outcome, approvals: await approvalsOf(db, run.id) });
+      // Phase 4: once every database of the run has a decision and at least one was approved, the monthly round-up
+      // "New in our records this month" is written (one per month; aipolicy update, docs/AIPOLICY-NEWS.md §11.2).
+      const approvals = await approvalsOf(db, run.id);
+      let roundup: unknown = null;
+      if (approvals.length && approvals.every((a) => a.decision) && approvals.some((a) => a.decision?.decision === 'approved')) {
+        try { const r = await writeRoundup(db, { by: `monthly update #${run.id}`, runId: run.id }); roundup = r.article ? { id: r.article.id, state: r.article.state, slug: r.article.slug } : { skipped: r.skipped }; }
+        catch (e) { roundup = { error: String((e as Error).message).slice(0, 200) }; }
+      }
+      return c.json({ ok: true, outcome, approvals, roundup });
     } catch (e) {
       if (e instanceof ApprovalError) return c.json({ error: e.code, message: e.message }, e.status);
       throw e;
     }
   });
+
+  // The owner writes the round-up by hand (e.g. when a database stays undecided): one per month.
+  app.post('/runs/:id/roundup', async (c) => {
+    const run = await runOf(c.req.param('id'));
+    if (!run) return c.json({ error: 'not_found' }, 404);
+    if (c.get('staff').accountRole !== 'super_admin') return c.json({ error: 'owner_only' }, 403);
+    const r = await writeRoundup(db, { by: c.get('staff').name, runId: run.id });
+    await audit(deps, c.get('staff'), 'wrote the monthly round-up', `run ${run.id}`, { skipped: r.skipped });
+    return c.json({ created: r.created, skipped: r.skipped, article: r.article ? { id: r.article.id, state: r.article.state, slug: r.article.slug, held_reason: r.article.held_reason } : null });
+  });
+
+  monthlyReviewRoutes(app, deps);
 
   app.post('/runs/:id/cancel', async (c) => {
     const run = await runOf(c.req.param('id'));

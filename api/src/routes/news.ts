@@ -154,6 +154,7 @@ export function newsRoutes(deps: Deps) {
       [s.id, s.category, s.jurisdictions ?? [], s.tags ?? []])).rows;
     const prev = (await db.query<any>(`SELECT slug, headline FROM news_stories s WHERE ${PUBLISHED} AND s.published_at < $1 ORDER BY s.published_at DESC LIMIT 1`, [s.published_at])).rows[0] ?? null;
     const next = (await db.query<any>(`SELECT slug, headline FROM news_stories s WHERE ${PUBLISHED} AND s.published_at > $1 ORDER BY s.published_at LIMIT 1`, [s.published_at])).rows[0] ?? null;
+    const upd = s.category === 'aipolicy-update' ? (await db.query<any>(`SELECT links FROM news_update_articles WHERE story_id = $1`, [s.id])).rows[0] ?? null : null;
     const OFFICIAL = ['government', 'regulator', 'parliament', 'court', 'multilateral', 'standards', 'hub'];
     return {
       id: s.id, slug: s.slug, path: `/news/${s.slug}/`, headline: s.headline, subtitle: s.dek, body: (s.body ?? '').split(/\n{2,}/).filter(Boolean),
@@ -162,7 +163,9 @@ export function newsRoutes(deps: Deps) {
       corrections: s.corrections ?? [], breaking: !!s.breaking, readingMinutes: readMin(s.body), words: s.words,
       image: await publicImageOf(db, s.image_asset_id),
       sources: sources.map((x) => ({ publisher: x.name, url: x.url, title: x.title, titleEn: x.title_en && x.title_en !== x.title ? x.title_en : null, language: x.language, official: OFFICIAL.includes(x.category), publishedAt: iso(x.published_at), cited: used.has(x.url) })),
-      disclosure: { aiAssisted: true, reviewedBy: s.approved_by === 'automatic publication' ? 'automatic' : 'editor' },
+      disclosure: upd ? { aiAssisted: false, reviewedBy: 'automatic', update: true } : { aiAssisted: true, reviewedBy: s.approved_by === 'automatic publication' ? 'automatic' : 'editor' },
+      // "aipolicy update" (Phase 4): the records the article is written from, each linked (the official source is on the record page)
+      updateLinks: upd ? (upd.links ?? []).map((l: any) => ({ label: String(l.label), path: String(l.path) })) : [],
       related: await Promise.all(related.map((r) => card(r, { cats: cm }))),
       relatedIntelligence: { countries, records: records.map((r) => ({ id: r.id, title: r.title, kind: r.kind, subtype: r.subtype, status: r.status, country: r.country, countryName: r.country_name, path: `/intelligence-hub/record/?id=${r.id}` })),
         developments: [...devs, ...more].map((d) => ({ id: d.id, headline: d.headline, country: d.country, date: d.event_on ? iso(d.event_on)!.slice(0, 10) : null, sourceUrl: d.source_url })) },
@@ -189,7 +192,8 @@ export function newsRoutes(deps: Deps) {
     const countries = (await db.query<any>(`SELECT k AS code, c.name, count(*)::int AS n FROM news_stories s, unnest(s.jurisdictions) k LEFT JOIN countries c ON c.code = k WHERE ${PUBLISHED} GROUP BY k, c.name ORDER BY 3 DESC`)).rows;
     const byCat = (await db.query<any>(`SELECT category, count(*)::int AS n FROM news_stories s WHERE ${PUBLISHED} GROUP BY 1`)).rows;
     cache(c, 600);
-    return c.json({ categories: (await cats()).map((x) => ({ ...x, count: byCat.find((b) => b.category === x.slug)?.n ?? 0 })), tags, countries, regions: Object.entries(REGIONS).map(([slug, name]) => ({ slug, name })) });
+    // "aipolicy update" (Phase 4) is listed only once it has a published article (only show what operates)
+    return c.json({ categories: (await cats()).map((x) => ({ ...x, count: byCat.find((b) => b.category === x.slug)?.n ?? 0 })).filter((x) => x.slug !== 'aipolicy-update' || x.count > 0), tags, countries, regions: Object.entries(REGIONS).map(([slug, name]) => ({ slug, name })) });
   });
 
   // ---------------------------------------------------------------- daily briefing

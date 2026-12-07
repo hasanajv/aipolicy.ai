@@ -167,3 +167,14 @@ Earlier runs found and led to fixes for: malformed model fields failing a whole 
   Public: `GET /v1/corrections/records/news/{slug}`. Page section DRAFT (`site/src/components/CorrectionsHistory.astro`,
   shown only on the unlisted `/corrections/record/`); the article page itself is unchanged. See `docs/CORRECTIONS.md`.
 
+
+### 11.2 aipolicy updates (Phase 4, 7 Dec 2026)
+Short articles about aipolicy's own records, category `aipolicy-update` (label "aipolicy update"; the section and the app
+filter appear once there is one). Kinds: launch, Index edition, monthly round-up, promise status, bill stage, correction;
+one fixed template each (`api/src/news/update-articles.ts`), written by Claude Code in the monthly session or automatically
+for the round-up, never by the platform AI. Check before saving: every number is among the facts read from the records,
+120-250 words, links to aipolicy pages only, no claim words ("first", "biggest", ...). Passed → published (decision P);
+failed, "not kept", a named private individual or held → waits for the owner. Limits: one round-up a month, one per launch,
+other kinds 3 in 7 days. Not counted in the daily target and excluded from the daily selection and briefing. Admin: AIPolicy
+News → aipolicy updates (Accept, Edit with re-check, Unpublish with reason; never delete). CLI: `npm run news:update-article`.
+Newsletter and push links: when those channels are switched on, they link to the article (not built yet; proposal).

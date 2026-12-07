@@ -413,3 +413,71 @@ The search rules themselves (`methodology.searchRules`: UK-1, EU-1, US-1 — por
 API methodology rules (`/v1/public-procurement/methodology`, new, for review): one_notice, counts_as_ai, search_rules, sources, not_stated, review (texts in api/src/modules/datasets/public-procurement/definition.ts). Dataset row (ds_datasets, migration 379): coverage, update policy, licence scope, three limitations (new, for review).
 Rule-change log (`methodology.rulesChanges[0]`, new, for review): UK-2 of 7 Dec 2026 — the nine clarifications made during the first UK search (also `methodology.searchRules` UK-2 steps 5–12), from api/data/research-2026-12/procurement/SEARCH-RULES-batch1.md.
 Admin texts (not public): admin/src/pages/observatory/ProcurementReview.jsx, admin/src/sections.jsx (publicProcurement).
+
+## Phase 4 — monthly updates, Over time, aipolicy updates (new, published under decision P; 7 Dec 2026)
+
+### Over time (website and app: database and observatory pages; `site/src/content/dbviz.json` → `overTime`)
+- `title`: Over time
+- `intro`: Month by month, counted from published records only. Shown once a series has at least three monthly points.
+- `currencyTitle`: {label} ({currency})
+- `month`: Month
+- `method`: “When it happened” counts records by the date of the event; it can change when older records are found or a record is withdrawn. “What our record shows each month” is what the published dataset held at the end of each month; earlier months are never rewritten, and a withdrawal is noted below. More records reflect what has been published and collected, not how often something happens.
+- `csv`: Download these series (CSV)
+- `window`: The chart shows the latest {n} months. The table and the CSV hold every month from {from}, the earliest date our records state.
+
+### Series kinds (API `api/src/modules/series/index.ts`, shown as the chart tag and in "How this is counted")
+- Labels: a: 'When it happened', b: 'What our record shows each month'
+- Note a: 'Counted by the date the official source gives for the event. Records without a stated date are not counted. Recounted every month from published records, so a record withdrawn after review drops out.',
+- Note b: 'Counted from our published records at each monthly snapshot. Starts with the first snapshot and is never backfilled; a past month keeps the count it had.',
+
+### Series titles
+- Laws and standards adopted (kind a)
+- Laws and standards entering into force (kind a)
+- Published records (kind b)
+- Deadlines on the state falling due (kind a)
+- Competent authorities for AI designated in law (kind a)
+- Standards adopted or recognised (effective date) (kind a)
+- Jurisdictions with a competent authority designated in law (kind b)
+- Standards adoptions recorded (kind b)
+- Duties on the state recorded (kind b)
+- Systems put into use (start date stated by the register) (kind a)
+- Impact assessments published (kind a)
+- Systems listed (kind b)
+- Systems withdrawn by their register (kind b)
+- Evaluations published (kind a)
+- Evaluations recorded (kind b)
+- Documented cases (kind a)
+- Cases recorded (kind b)
+- Decisions (kind a)
+- Decisions with a fine (kind a)
+- Fines (amount as stated) (kind a)
+- Actions recorded (kind b)
+- Remedy routes by the outcome they can give (kind b)
+- Routes (kind b)
+- Contracts and tenders (kind a)
+- Contract value (as stated) (kind a)
+- Contracts and tenders recorded (kind b)
+- Promises made (date of the instrument) (kind a)
+- Promises by status (kind b)
+- Published records, per tracker (observatories, kind b)
+
+### News: category and article page (`site/src/content/news/ui.json` → `article`; migration 380)
+- Category name: aipolicy update
+- Category description: Short notes on what changed in aipolicy's own records: a database going live, the monthly round-up, a promise reaching a status, a bill moving a stage, a correction. Facts from our published records only, each linked.
+- `updateShort`: aipolicy update: written from our own records, no AI
+- `disclosureUpdate`: This is an aipolicy update: a short article written from a fixed template when one of our databases changes. No AI wrote it; every figure in it comes from the published records and was checked against them automatically before publication. Records published under our monthly update are marked "not individually reviewed" until a person accepts them.
+- `updateLinksTitle`: In the databases
+- `updateLinksIntro`: The records this update is about.
+
+### Update article templates (`api/src/news/update-articles.ts`; headline / standfirst / paragraphs per kind, fixed)
+- `roundup`: Monthly round-up: "New in our records this month"
+- `launch`: A database, observatory view or tool goes live
+- `index_edition`: A new edition of the AI Accountability Index
+- `promise_status`: A promise reaches a status (kept, extended; "not kept" only after the owner accepts it)
+- `bill_stage`: A followed bill moves a stage (passed a chamber, enacted, dropped)
+- `correction`: A public correction that changes a figure or date people may have used
+- Full template text: see TEMPLATES in the file; each ends with these fixed sentences:
+  - sources: 'Every record links to its official primary source, with the date it was retrieved.',
+  - label: 'Records published after the independent source check, and not yet reviewed by a person, carry that label on their page until they are reviewed.',
+  - corrections: 'If we correct a record, the change is listed on our public Corrections page.',
+  - method: 'This note was written from a fixed template using only our published records; it is not reporting on outside events.',

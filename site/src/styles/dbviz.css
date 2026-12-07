@@ -330,3 +330,6 @@ g.is-hot .dv-hit { fill: rgba(22,26,34,.05); }
 @media (max-width: 560px) { .dv-glance__links { padding: 12px 14px; } }
 .dv-srcs { grid-template-columns: minmax(0, 1fr); }
 .dv-srcs > li, .dv-srcs__m { min-width: 0; overflow-wrap: anywhere; }
+/* Phase 4 (7 Dec 2026): "Over time" — the monthly series (components/dbviz/OverTime.jsx); shown only with 3+ monthly points. */
+.dv-overtime { margin: 36px 0 0; display: grid; gap: 12px; }
+.dv-grid2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: stretch; }

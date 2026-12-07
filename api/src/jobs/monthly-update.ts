@@ -71,6 +71,8 @@ import { runStateDutiesCheck, STATE_DUTIES_CHECK_UNIT } from './state-duties-che
 import { runWaitingVerification } from '../intel/verify.js';
 import { verifierFetcher } from '../intel/verify-fetch.js';
 import { manualTargets } from '../modules/automation/schedules.js';
+import { registerPhase2Sources, PHASE2_DATASETS } from '../modules/sources/phase2.js';
+import { countSeries } from '../modules/series/index.js';
 import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 
 export const MU_JOB = 'monthly-update';
@@ -423,6 +425,15 @@ export const STEPS: StepDef[] = [
     const result: StepResult = { summary: r.summary, counts: r.counts, notes: r.notes, errors: r.errors, raw: r.raw };
     return r.done || c.final ? done(result) : { done: false, result, recheckMinutes: r.recheckMinutes ?? 5 };
   } },
+  // Phase 4 (Monday prompt, 7 Dec 2026): the three new datasets are updated by the monthly RESEARCH RUN
+  // (docs/prompts/MONTHLY-RESEARCH.md); this step registers the official pages of their published records for automatic
+  // change detection (re-read by "registry-collect" just after) and lists their sources. Nothing is published.
+  { key: 'new-dataset-sources', phase: 1, dataset: null, datasets: [...PHASE2_DATASETS], label: 'Where to turn, Commitments Tracker, Public AI Procurement: register the official pages of published records for change detection (re-read in the next step); new records come from the research run with the written search rules', kind: 'collect', run: async (c) => {
+    try {
+      const r = await registerPhase2Sources(c.db, 'monthly update');
+      return done({ summary: `${plural(r.pages, 'official page')} of published records; ${plural(r.added, 'newly registered source')}. New routes, promises and contracts come from the monthly research run (docs/prompts/MONTHLY-RESEARCH.md).`, counts: { pages: r.pages, added: r.added } });
+    } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
+  } },
   { key: 'registry-collect', phase: 1, dataset: null, label: 'Source registry: collect every source added in the registry through its connector (generic connectors)', kind: 'collect', run: async (c) => {
     if (!c.state.queued) {
       const rows = (await c.db.query<{ id: string }>(`SELECT id FROM src_sources WHERE origin = 'registry' AND enabled AND trusted AND collection = 'automatic'
@@ -538,6 +549,13 @@ export const STEPS: StepDef[] = [
     const r = await snapshotAll(c.db, { registryPublicMin: c.deps.cfg.registryPublicMin, registryCellMin: c.deps.cfg.registryCellMin }, [], 'monthly update');
     const made = r.filter((x) => x.created);
     return done({ summary: `${plural(made.length, 'new snapshot')} (${r.length - made.length} datasets unchanged since their last snapshot). A snapshot records what was already public; it publishes nothing.`, counts: { created: made.length }, raw: r });
+  } },
+  { key: 'time-series', phase: 11, dataset: null, label: 'Monthly series (ts_points): "when it happened" recounted from the dates the sources state, and this month\'s "what our record shows" from the snapshots (published records only)', kind: 'snapshot', run: async (c) => {
+    try {
+      const r = await countSeries(c.db, { runId: c.runId });
+      const a = r.reduce((n, x) => n + x.a, 0), b = r.reduce((n, x) => n + x.b, 0);
+      return done({ summary: `${plural(r.filter((x) => !x.skipped).length, 'database and observatory', 'databases and observatories')} counted: ${plural(a, 'point')} of kind (a), ${plural(b, 'point')} of kind (b).`, counts: { a, b }, raw: r });
+    } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
   } },
   { key: 'report', phase: 12, dataset: null, label: 'Run report: per dataset, what was read, what is new and what waits for review; e-mail notice', kind: 'report', run: async (c) => {
     const report = await buildReport(c.db, c.runId);

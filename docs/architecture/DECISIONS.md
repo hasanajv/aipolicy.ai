@@ -491,3 +491,18 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
 - Versions and dated snapshots from the first record (`SNAPSHOT_BEFORE_LISTING`). Importer built, **not run** in Phase 2.
 - Hub entrance: added the missing panel configuration for databases 9 and 10 (Where to turn would otherwise fail to render once its switch is on; no new wording for it).
 - Record: `docs/PROCUREMENT.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 C").
+
+## 7 Dec 2026 — Monthly updates for all 14 datasets, Over time, aipolicy updates (Monday prompt, Phase 4)
+- **Extend, not a second system.** The existing monthly update gets two steps ("new-dataset-sources", "time-series"); the
+  approval now re-takes snapshots of every dataset and the kind (b) count; the Monthly update page gets three sections.
+- **Procurement portals are a research run, not a collector.** A record needs the notice's own AI words quoted and the
+  independent check, so the 5 portals are registered with `collection = 'manual'` and their search rules; the pages behind
+  published routes and commitments are collected automatically for change detection only.
+- **Owner review = Accept / Reject / Fix**, owner only (Super Administrator), sorted by dataset risk (enforcement, procurement,
+  remedy first; then money). Commitments are accepted on their own screen ("not kept" needs its own acceptance).
+- **Two kinds of series kept apart** (`ts_points`): (a) by the source's event date, recounted monthly, never a future month;
+  (b) at each snapshot, frozen by trigger. Bias Registry not counted. The three new datasets' series stay hidden until the
+  dataset is public. Public sections only with 3+ monthly points; chart = latest 36 months, table and CSV = all months.
+- **aipolicy updates** are template articles in their own news category, checked number by number against facts read from
+  the records; zero-record round-ups are not written; held kinds wait for the owner. Not part of the daily target.
+- **No schedule created** for the research run: waits for the owner (MONDAY-PROGRESS.md).

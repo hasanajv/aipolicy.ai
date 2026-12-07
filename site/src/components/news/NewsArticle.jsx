@@ -71,7 +71,7 @@ export default function NewsArticle({ initial = null, app = false }) {
         {a.subtitle && <p class="np-article__dek">{a.subtitle}</p>}
         <div class="np-byline">
           {a.designPreview ? <p class="np-byline__who"><a href="#np-how" class="np-byline__ai">{a.byline}</a></p>
-            : <p class="np-byline__who"><strong>{brandify(A.byline)}</strong> <a href="#np-how" class="np-byline__ai">{A.disclosureShort}</a></p>}
+            : <p class="np-byline__who"><strong>{brandify(A.byline)}</strong> <a href="#np-how" class="np-byline__ai">{a.disclosure?.update ? brandify(A.updateShort) : A.disclosureShort}</a></p>}
           <p class="np-byline__when">
             <span>{U.published} <time datetime={a.publishedAt}>{dateTime(a.publishedAt)}</time></span>
             {a.updatedAt && <span> · {U.updated} <time datetime={a.updatedAt}>{dateTime(a.updatedAt)}</time></span>}
@@ -113,10 +113,19 @@ export default function NewsArticle({ initial = null, app = false }) {
       <aside class="np-article__aside">
         <section id="np-how" class="np-how" aria-labelledby="np-how-h">
           <h2 id="np-how-h" class="np-h3">{A.disclosureTitle}</h2>
-          <p data-news-design-preview={a.designPreview ? '' : undefined}>{a.designPreview ? a.banner : brandify(a.disclosure?.reviewedBy === 'automatic' ? A.disclosureAutomatic : A.disclosureEditor)}</p>
+          <p data-news-design-preview={a.designPreview ? '' : undefined}>{a.designPreview ? a.banner : brandify(a.disclosure?.update ? A.disclosureUpdate : a.disclosure?.reviewedBy === 'automatic' ? A.disclosureAutomatic : A.disclosureEditor)}</p>
         </section>
 
-        <section class="np-sources" aria-labelledby="np-src-h">
+        {/* Phase 4 (7 Dec 2026): an aipolicy update links to the records it is about (aipolicy pages only). */}
+        {a.updateLinks?.length > 0 && (
+          <section class="np-sources" aria-labelledby="np-upd-h">
+            <h2 id="np-upd-h" class="np-h2">{A.updateLinksTitle}</h2>
+            <p class="np-muted">{A.updateLinksIntro}</p>
+            <ul>{a.updateLinks.filter((l) => /^\/[^/]/.test(l.path)).map((l) => <li><a href={l.path}>{l.label}</a></li>)}</ul>
+          </section>
+        )}
+
+        {(!a.disclosure?.update || a.sources?.length > 0) && <section class="np-sources" aria-labelledby="np-src-h">
           <h2 id="np-src-h" class="np-h2">{A.sourcesTitle}</h2>
           <p class="np-muted">{A.sourcesIntro}</p>
           <ol>
@@ -129,7 +138,7 @@ export default function NewsArticle({ initial = null, app = false }) {
               </li>
             ))}
           </ol>
-        </section>
+        </section>}
 
         {hasIntel ? (
           <section class="np-intel" aria-labelledby="np-intel-h">

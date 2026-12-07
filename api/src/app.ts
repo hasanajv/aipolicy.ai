@@ -15,6 +15,7 @@ import { reportRoutes } from './routes/reports.js';
 import { subscriptionRoutes } from './routes/subscriptions.js';
 import { contactRoutes } from './routes/contact.js';
 import { correctionRoutes } from './routes/corrections.js';
+import { seriesRoutes } from './routes/series.js';
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
 import { registryRoutes, registryDownloadRoutes } from './routes/registry.js';
@@ -191,6 +192,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/research', researchRoutes(deps));
   app.route('/v1/registry', registryRoutes(deps));
   app.route('/v1/news', newsRoutes(deps));
+  app.route('/v1/series', seriesRoutes(deps));   // Phase 4: monthly series ("Over time"), kinds a and b
   app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));

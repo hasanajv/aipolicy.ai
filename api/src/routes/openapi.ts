@@ -113,6 +113,10 @@ export function operations(): Op[] {
     // the API itself, datasets, dictionaries, snapshots
     { method: 'get', path: '/v1/openapi.json', tag: T.meta, summary: 'This description (OpenAPI 3.1).' },
     { method: 'get', path: '/v1/datasets', tag: T.meta, summary: 'Every publicly listed dataset with live counts, update policy, version, licence, citation, limitations and links.', returns: 'DatasetList' },
+    // Phase 4 (7 Dec 2026): monthly series ("Over time") and status histories
+    { method: 'get', path: '/v1/series/{key}', tag: T.meta, summary: 'The monthly series of a database or observatory with at least 3 monthly points, each with its kind: (a) "When it happened" (by the date the source states) or (b) "What our record shows each month" (frozen at each snapshot), plus correction notes. Published records only; 404 while a database is hidden. {key}.csv returns the same as CSV.' },
+    { method: 'get', path: '/v1/commitments-tracker/records/{id}/status-history', tag: T.meta, summary: 'Commitments Tracker (Phase 2 B): the dated public status history of one published promise; 404 while the tracker is hidden.' },
+    { method: 'get', path: '/v1/series/status-history/{dataset}/{id}', tag: T.meta, summary: 'The dated status history of a Commitments promise or a Rules in Practice item (public statuses of published items only).' },
     { method: 'get', path: '/v1/datasets/{id}', tag: T.meta, summary: 'One listed dataset (404 for planned or internal ones).', returns: 'Dataset' },
     { method: 'get', path: '/v1/datasets/{id}/fields', tag: T.meta, summary: 'Which fields of a listed dataset the public sees (the completeness rule: shown when filled for at least the threshold share of the published records; identity fields always; subset fields within their subset): per table, each field with its class, fill rate and shown flag. Values are never returned.' },
     { method: 'get', path: '/v1/datasets/{id}/snapshots', tag: T.meta, summary: 'Versioned snapshot metadata of a dataset: version, date, record counts, data date, dictionary version, SHA-256 checksum.', returns: 'SnapshotList' },

@@ -62,13 +62,41 @@
     "global": "Global"
   },
   "categories": [
-    { "slug": "policy", "name": "AI Policy & Regulation", "description": "AI laws, regulation, national strategies, regulators, governance frameworks, accountability, transparency, public administration." },
-    { "slug": "politics", "name": "Global AI Politics", "description": "Government decisions, international competition, US–China, European governance, AI diplomacy, defence and national security, cooperation." },
-    { "slug": "technology", "name": "Technology & Innovation", "description": "Major model releases, infrastructure and compute, chips, generative AI, robotics, agents, breakthroughs, partnerships and acquisitions." },
-    { "slug": "research", "name": "AI Research", "description": "Academic research, scientific discoveries, evaluation, fundamental capabilities, AI in science." },
-    { "slug": "business", "name": "AI Business", "description": "Investment, start-ups, markets, infrastructure investment, adoption, corporate strategy, economic developments." },
-    { "slug": "society", "name": "AI & Society", "description": "Employment, inequality, education, healthcare, democracy, human rights, public services, social protection, development." },
-    { "slug": "safety", "name": "AI Safety & Ethics", "description": "AI safety research and regulation, alignment, algorithmic discrimination, incidents, ethics." }
+    {
+      "slug": "policy",
+      "name": "AI Policy & Regulation",
+      "description": "AI laws, regulation, national strategies, regulators, governance frameworks, accountability, transparency, public administration."
+    },
+    {
+      "slug": "politics",
+      "name": "Global AI Politics",
+      "description": "Government decisions, international competition, US–China, European governance, AI diplomacy, defence and national security, cooperation."
+    },
+    {
+      "slug": "technology",
+      "name": "Technology & Innovation",
+      "description": "Major model releases, infrastructure and compute, chips, generative AI, robotics, agents, breakthroughs, partnerships and acquisitions."
+    },
+    {
+      "slug": "research",
+      "name": "AI Research",
+      "description": "Academic research, scientific discoveries, evaluation, fundamental capabilities, AI in science."
+    },
+    {
+      "slug": "business",
+      "name": "AI Business",
+      "description": "Investment, start-ups, markets, infrastructure investment, adoption, corporate strategy, economic developments."
+    },
+    {
+      "slug": "society",
+      "name": "AI & Society",
+      "description": "Employment, inequality, education, healthcare, democracy, human rights, public services, social protection, development."
+    },
+    {
+      "slug": "safety",
+      "name": "AI Safety & Ethics",
+      "description": "AI safety research and regulation, alignment, algorithmic discrimination, incidents, ethics."
+    }
   ],
   "international": "International",
   "europeanUnion": "European Union",
@@ -99,7 +127,11 @@
     "saveNote": "Saved articles are kept on this device only.",
     "imageLicence": "Licence",
     "imageSource": "Image source",
-    "coverLabel": "Section cover"
+    "coverLabel": "Section cover",
+    "updateShort": "aipolicy update: written from our own records, no AI",
+    "disclosureUpdate": "This is an aipolicy update: a short article written from a fixed template when one of our databases changes. No AI wrote it; every figure in it comes from the published records and was checked against them automatically before publication. Records published under our monthly update are marked \"not individually reviewed\" until a person accepts them.",
+    "updateLinksTitle": "In the databases",
+    "updateLinksIntro": "The records this update is about."
   },
   "search": {
     "title": "Search",
@@ -128,7 +160,13 @@
     "offlineNote": "Saved articles can be read without a connection in the aipolicy app."
   },
   "app": {
-    "tabs": { "top": "Top", "latest": "Latest", "sections": "Sections", "saved": "Saved", "search": "Search" },
+    "tabs": {
+      "top": "Top",
+      "latest": "Latest",
+      "sections": "Sections",
+      "saved": "Saved",
+      "search": "Search"
+    },
     "countryFilter": "Country",
     "allCountries": "All countries",
     "notifications": "Notifications",

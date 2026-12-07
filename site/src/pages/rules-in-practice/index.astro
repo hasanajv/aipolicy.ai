@@ -1,4 +1,5 @@
 ---
+import OverTime from '../../components/dbviz/OverTime.jsx';
 // Rules in Practice Tracker (database 2, Phase 1 regrouping, owner 7 Dec 2026): its first part, governance implementation
 // (moved from /governance-implementation/, which forwards here; docs/REDIRECTS-2026-12.md). Record addresses are unchanged.
 // AI Governance Implementation Observatory — Home. Listed (migration 146): indexed, in the sitemap.
@@ -22,4 +23,5 @@ const parts = dbParts('rules-in-practice');
   <DsRuntime />
   <ExploreEntry client:load dataset="governance-implementation" />
   <Page client:load />
+  <OverTime client:idle dataset="rules-in-practice" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

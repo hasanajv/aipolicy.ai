@@ -1,4 +1,5 @@
 ---
+import OverTime from '../../components/dbviz/OverTime.jsx';
 // AI System Evaluation & Audit Observatory — explorer. Listed (owner, 18 Nov 2026, evening; migration 130).
 import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import Shell from '../../components/observatory/EvaluationShell.astro';
@@ -16,4 +17,5 @@ import '../../styles/ds-method.css';
   <DsRuntime />
   <ExploreEntry client:load dataset="evaluations" />
   <Explorer client:load />
+  <OverTime client:idle dataset="evaluations" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

@@ -49,12 +49,13 @@ describe('source registry: backfill and sync', () => {
       { table: 'algo_sources', legacy_rows: 6, linked_rows: 6, registry_rows: 6, ok: true },
       { table: 'im_feeds', legacy_rows: FEED_SEEDS.length, linked_rows: FEED_SEEDS.length, registry_rows: FEED_SEEDS.length, ok: true },
     ]);
-    expect(first.total).toBe(news - 3 + 6 + FEED_SEEDS.length + CODE_SOURCES.length);
+    // + 8: the Phase 2 sources registered in the registry by migration 380 (procurement portals, GDPR text, commitment texts)
+    expect(first.total).toBe(news - 3 + 6 + FEED_SEEDS.length + CODE_SOURCES.length + 8);
     expect(first.family_members).toMatchObject({ 'gdelt-country-news': 1, 'gdelt-country-policy': 1, 'gdelt-eu-ai-act': 1, 'gdelt-country-debate': 0 });
     expect((await ctx.db.query(`SELECT registry_id FROM news_sources WHERE id = 'gdelt-de-eu'`)).rows[0]).toEqual({ registry_id: 'gdelt-eu-ai-act' });
     for (const t of ['news_sources', 'algo_sources', 'im_feeds']) expect((await ctx.db.query(`SELECT count(*)::int AS n FROM ${t} WHERE registry_id IS NULL`)).rows[0]).toEqual({ n: 0 });
     const again = await runSourcesSync(ctx.db, 'test');
-    expect(again.stats).toEqual({ created: 0, updated: 0, unchanged: first.total, missing: 0, switched_off_by_access: 0 });
+    expect(again.stats).toEqual({ created: 0, updated: 0, unchanged: first.total - 8, missing: 0, switched_off_by_access: 0 });   // the 8 registry-managed sources of migration 380 are not synced
     expect(again.seeds.imported_now).toBe(false);
   });
 

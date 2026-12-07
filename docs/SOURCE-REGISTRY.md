@@ -454,3 +454,9 @@ Report: `SOURCE-AUDIT-REGISTER-SOURCES-2026-11-24.md` (owner\'s report archive, 
 - **`eu-eurlex-rss`**: the EUR-Lex RSS help page moved (404); website is now
   `https://eur-lex.europa.eu/content/help/search/predefined-rss.html`.
 Test: `test/sources.test.ts` ("classes a listed-but-not-ingested Register source by its audited publisher …").
+
+## Phase 2 sources (Phase 4, 7 Dec 2026)
+Migration 380 adds 8 sources (added_by "Monday prompt, Phase 4"): 5 procurement portals and the GDPR text as
+`collection = 'manual'` ("research run", with their search rules in `connector_config`), and 2 commitment texts as automatic.
+The monthly step "new-dataset-sources" registers the official pages behind published Where to turn routes and Commitments
+(ids `p2-wtt-…`, `p2-ctr-…`) for change detection.

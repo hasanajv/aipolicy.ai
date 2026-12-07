@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, ago, fmtDateTime, saveBlob } from '../../ui.jsx';
 import { regroup, newName } from '../../grouping.js';
+import { DatasetsAndSources, AwaitingYourReview, SeriesThisVsLast } from './MonthlyReview.jsx';
 
 const RUN = { queued: ['info', 'Queued'], running: ['work', 'Running'], cancelling: ['work', 'Cancelling'], cancelled: ['off', 'Cancelled'], completed: ['ok', 'Finished'], partial: ['new', 'Finished with problems'], failed: ['bad', 'Failed'] };
 const STEP = { pending: ['off', 'Not started'], queued: ['info', 'Queued'], running: ['work', 'Working'], waiting: ['work', 'Waiting'], succeeded: ['ok', 'Done'], failed: ['bad', 'Failed'],
@@ -31,7 +32,7 @@ export default function MonthlyUpdate({ id }) {
   const workerSeen = d.worker.last_tick_at && Date.now() - new Date(d.worker.last_tick_at).getTime() < 5 * 60_000;
   return (
     <div class="stack">
-      <PageHeader title="Monthly update" sub="Updates all 8 databases when you ask: every collector, document change detection, verification re-checks, deduplication, relationships, data quality, coverage, the reconciliations and the dataset snapshots. New and changed items go to the review lists; nothing is published by the update."
+      <PageHeader title="Monthly update" sub="Updates all 8 databases, the 2 new databases and the 4 observatories when you ask: every collector, document change detection, verification re-checks, deduplication, relationships, data quality, coverage, the reconciliations and the dataset snapshots. New and changed items go to the review lists; nothing is published by the update."
         actions={<><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button><Button variant="primary" disabled={!!d.open} onClick={() => setConfirm(true)}>{d.open ? 'An update is running' : 'Run monthly update'}</Button></>} />
 
       <section class="card"><div class="card__pad"><dl class="kv">
@@ -41,6 +42,10 @@ export default function MonthlyUpdate({ id }) {
       </dl><ul class="muted" style="margin:10px 0 0; font-size:13px">{d.rules.map((r) => <li>{r}</li>)}</ul></div></section>
 
       {shown ? <RunView key={shown} id={shown} onChange={reload} /> : <section class="card"><div class="card__head"><h2>The steps of an update</h2></div><Plan plan={d.plan} /></section>}
+
+      <AwaitingYourReview />
+      <DatasetsAndSources />
+      <SeriesThisVsLast />
 
       {d.runs.length > 0 && <section class="card"><div class="card__head"><h2>Earlier updates</h2></div>
         <div class="table-wrap"><table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Started by</th><th scope="col">Asked for</th><th scope="col">Finished</th><th scope="col">Result</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Waiting for review</th></tr></thead>

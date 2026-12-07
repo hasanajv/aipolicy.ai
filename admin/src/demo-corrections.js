@@ -28,7 +28,24 @@ const updates = [
   { id: 3, dataset: 'enforcement', title: 'Sample enforcement action (sample)', country: 'IE', page_url: '/enforcement/record/?id=EN-0000A1B2', published_at: ago(3), state: 'dismissed', reason: 'Routine decision (sample).', decided_by: 'Sample Editor', item_count: 1 },
 ];
 
+// Phase 4 (7 Dec 2026): aipolicy updates, the template articles (admin/news-update-articles.ts). SAMPLE DATA ONLY.
+const updArticles = [
+  { id: 1, kind: 'roundup', kind_label: 'Monthly round-up', state: 'published', headline: 'aipolicy update: what changed in the databases in November 2026 (sample)', dek: 'Sample round-up written from the approved monthly update.', body: 'Sample text.', created_at: ago(1), held_reason: null },
+  { id: 2, kind: 'promise_status', kind_label: 'Promise status', state: 'held', headline: 'aipolicy update: a sample promise is now recorded as not kept (sample)', dek: 'Held until the owner accepts the status.', body: 'Sample text.', created_at: ago(2), held_reason: 'a "not kept" status waits for the owner' },
+  { id: 3, kind: 'bill_stage', kind_label: 'Bill stage', state: 'accepted', headline: 'aipolicy update: a sample bill moved to its second reading (sample)', dek: null, body: 'Sample text.', created_at: ago(4), held_reason: null, decided_by: 'Sample Owner' },
+];
 export function correctionsDemo({ method, seg, q, body, me, can, ok, bad, log }) {
+  if (seg[0] === 'news' && seg[1] === 'update-articles') {
+    if (!can('news')) return bad(403, 'not_allowed');
+    if (!seg[2]) { const st = q.state; return ok({ items: updArticles.filter((a) => !st || a.state === st), counts: updArticles.reduce((a, u) => ({ ...a, [u.state]: (a[u.state] ?? 0) + 1 }), {}),
+      limits: { roundup_per_month: 1, launch: 'one article per launch', others_per_week: 3, others_this_week: 1 }, label: 'aipolicy update', templates: [], can_accept: me.accountRole === 'super_admin' }); }
+    const a = updArticles.find((x) => String(x.id) === seg[2]);
+    if (!a) return bad(404, 'not_found');
+    if (seg[3] === 'accept') { if (me.accountRole !== 'super_admin') return bad(403, 'owner_only'); Object.assign(a, { state: 'accepted', decided_by: me.name }); log('accepted an aipolicy update (demo)'); return ok({ ok: true }); }
+    if (seg[3] === 'edit') { Object.assign(a, { headline: body?.headline ?? a.headline, dek: body?.dek ?? a.dek, body: body?.body ?? a.body }); return ok({ ok: true }); }
+    if (seg[3] === 'unpublish') { if ((body?.reason ?? '').trim().length < 3) return bad(400, 'reason_required'); Object.assign(a, { state: 'unpublished', decision_note: body.reason, decided_by: me.name }); return ok({ ok: true }); }
+    return bad(404, 'not_found');
+  }
   if (seg[0] === 'news' && seg[1] === 'dataset-updates') {
     if (!can('news')) return bad(403, 'not_allowed');
     if (!seg[2]) { const st = q.state ?? 'new'; return ok({ items: updates.filter((u) => st === 'all' || u.state === st), counts: updates.reduce((a, u) => ({ ...a, [u.state]: (a[u.state] ?? 0) + 1 }), {}), since: ago(10) }); }

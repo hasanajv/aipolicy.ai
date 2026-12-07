@@ -1,0 +1,59 @@
+# Monthly research run (one month, self-contained)
+
+Written 7 Dec 2026 (Monday prompt, Phase 4 item 3). A short version of Phase 3 for one month. Start a fresh session with
+this file. **No schedule is created yet:** the schedule (first Monday of each month, Europe/Zurich, outside 15:00-18:00
+Zurich time) waits for the owner's OK (docs/prompts/MONDAY-PROGRESS.md, "Waiting for owner").
+
+## 0. Rules for the whole run
+- **Platform AI stays off.** You (Claude Code) research and write; the platform's own AI switch is never turned on.
+- **Public primary sources only.** No record from a search snippet: open and read the source. No secrets in files. The
+  owner's name and e-mail are never sent to outside services.
+- **Never delete a record.** Wrong records are unpublished with a reason; a substantive public change gets a dated entry
+  on the Corrections page.
+- **Never guess.** A field without support is "not stated" / "not recorded"; a promise without evidence is "not yet assessed".
+- **Token rules.** At the start read only CLAUDE.md, the last 40 entries of docs/architecture/DECISIONS.md, this file and
+  docs/prompts/MONDAY-PROGRESS.md. Read a dataset's spec only when you work on it; grep before opening. Never paste whole
+  files or long logs. Fable 5.2 only for finding/reading sources, checking research and hard judgement calls; Haiku for
+  link, format and duplicate pre-checks; the normal model for code and publishing. Helpers write JSON-lines files under
+  `api/data/research-<yyyy-mm>/<dataset>/` and report in at most 15 lines. At most 10 agents per workflow. Export the
+  dataset's existing records (id, title, source URL) first and give helpers that file.
+- **Usage guard.** If remaining usage looks under about 15%: finish the current dataset, commit and push, write the exact
+  next step and every item not yet done in MONDAY-PROGRESS.md, and stop with "Continue from docs/prompts/MONDAY-PROGRESS.md".
+  Never leave work half-imported.
+- **Decision P.** Records that pass the independent check are published with the label "not yet reviewed by a person" and
+  appear in admin → Settings → Monthly update → "Published, awaiting your review". **Held, never auto-published:** records
+  naming a private individual; a commitment status "not kept"; procurement "bought but not registered" leads; records the
+  checker marked uncertain; every record of a batch that failed the 10% gate; anything in the Bias Registry.
+
+## 1. Run the monthly update
+Admin → Settings → Monthly update → **Run monthly update** (or `npm run monthly:update -- start` in api/). It collects from
+every source in the registry (incl. the Phase 2 pages registered by the step "new-dataset-sources"), runs change
+detection, checks, deduplication, coverage, snapshots and the monthly series (step "time-series"). Read its report: failed
+sources and the "next round" scope per dataset (page section "The 14 datasets and their sources").
+
+## 2. Research, per dataset (newest first)
+Scope per dataset = **everything new since the last run**, then the **next-round backlog**, continuing backwards in time
+(last 3 months, rest of the year, previous year, then one year at a time) until the sources run out; then the dataset says
+"complete back to <date>". First regardless of age: laws still in force, landmark decisions later records cite, anything
+with a date in the next 60 days. Status datasets (Rules in Practice, Commitments, bills): items that can still change first.
+For the procurement portals use the written search rules (`ppr_search_rules`: UK-1/UK-2, EU-1, US-1) and record coverage.
+
+For each dataset: **Scan** (one helper, 10-line plan) → **Research** (at most 6 helpers; quote for every non-trivial field)
+→ **Check** (one independent checker: 100% of records with money, a legal outcome, a named person or "not kept"; 20% of the
+rest; batch fails above 10%) → **Clean** (Haiku: links, dates, duplicate pre-check; then the platform's deduplication) →
+**Import under decision P** → **Register** every new source and search rule in the source registry → **Log** in
+MONDAY-PROGRESS.md: scope done; before → published (awaiting review) → held → dropped (reasons); unreachable sources;
+next-round scope.
+
+## 3. End of the run
+1. **AI Accountability Index:** recompute the edition (Phase 6, once it exists) and save it as a dated edition; its scores
+   go into `ts_points`. Then research the indicators that keep jurisdictions "not yet scored", closest to the threshold first.
+2. **Update articles** (AIPolicy News, label "aipolicy update"; `docs/AIPOLICY-NEWS.md` §11.2). From `api/`:
+   - after the owner approves the update, the round-up is written automatically; by hand: `npm run news:update-article -- roundup [YYYY-MM]`;
+   - a launch, a new Index edition, a promise status (kept, extended), a bill stage, a correction of a figure or date:
+     `npm run news:update-article -- <kind> <subject_key> <facts.json>` (`templates` lists the kinds).
+   Every figure is checked against the facts, 120-250 words, links to aipolicy pages only, no "first/biggest" claims.
+   Limits: one round-up a month, one per launch, other kinds at most 3 in 7 days. "Not kept", a named private individual
+   or anything held waits for the owner (admin → AIPolicy News → aipolicy updates).
+3. Commit, push (only the working branch), update MONDAY-PROGRESS.md with counts and the owner's review estimate:
+   (published awaiting review + held) / about 30 per hour.

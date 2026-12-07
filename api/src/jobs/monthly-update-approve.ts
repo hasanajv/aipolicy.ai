@@ -19,6 +19,8 @@ import { observatory } from '../modules/observatory/registry.js';
 import { moveRecord, publishRecord, submitRecord, ObservatoryError } from '../modules/observatory/store.js';
 import { rejectProposal } from '../intel/records.js';
 import { decideObservation } from '../modules/datasets/governance-implementation/store.js';
+import { snapshotAll } from './dataset-snapshots.js';
+import { countSeries } from '../modules/series/index.js';
 import { GATED_DATASETS } from '../modules/publishing/monthly-gate.js';
 /** The statuses of a finished run (migration 210). */
 const TERMINAL_RUN = ['completed', 'partial', 'failed', 'cancelled'];
@@ -88,7 +90,8 @@ export async function approvalsOf(db: Db, runId: number) {
 export class ApprovalError extends Error { constructor(public code: string, public status: 400 | 403 | 404 | 409, message: string) { super(message); } }
 
 /** The owner approves or declines one database's changes of one finished run. */
-export async function decideDataset(db: Db, runId: number, dataset: string, decision: 'approve' | 'decline', staff: Staff, note: string | null) {
+export async function decideDataset(db: Db, runId: number, dataset: string, decision: 'approve' | 'decline', staff: Staff, note: string | null,
+  o: { registryPublicMin?: number; registryCellMin?: number } = {}) {
   if (staff.role !== 'super_admin') throw new ApprovalError('owner_only', 403, 'Only the owner (a Super Administrator) approves a monthly update per database.');
   if (!(GATED_DATASETS as readonly string[]).includes(dataset)) throw new ApprovalError('not_gated', 400, 'This database publishes nothing a run brings in by itself.');
   const w = await windowOf(db, runId);
@@ -124,6 +127,16 @@ export async function decideDataset(db: Db, runId: number, dataset: string, deci
         outcome.left_in_review.push({ id, reason: (extra || (e as Error).message).slice(0, 300) });
       }
     }
+  }
+  // Phase 4 (Monday prompt, 7 Dec 2026): a dated snapshot after every approval — every dataset (a dataset whose published
+  // records did not change keeps its latest snapshot), then this month's kind (b) series from it. A failure here never
+  // undoes the approval; it is recorded in the outcome and the next approval or monthly step repeats it.
+  if (decision === 'approve') {
+    try {
+      const snaps = await snapshotAll(db, { registryPublicMin: o.registryPublicMin ?? 50, registryCellMin: o.registryCellMin ?? 10 }, [], `monthly update #${runId} approval`);
+      const series = await countSeries(db, { runId, kinds: ['b'] });
+      Object.assign(outcome, { snapshots: snaps.filter((x) => x.created).length, series_points: series.reduce((n, x) => n + x.b, 0) });
+    } catch (e) { Object.assign(outcome, { snapshot_error: String((e as Error).message).slice(0, 300) }); }
   }
   await db.query(`UPDATE mu_dataset_approvals SET outcome = $3::jsonb WHERE run_id = $1 AND dataset = $2`, [runId, dataset, JSON.stringify(outcome)]);
   return outcome;

@@ -1,4 +1,5 @@
 ---
+import OverTime from '../../../components/dbviz/OverTime.jsx';
 // AI Incident Map — dashboard: the map, the timeline, key figures and breakdowns (live from /v1/incidents).
 import ExploreEntry from '../../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import IncidentShell from '../../../components/incident/IncidentShell.astro';
@@ -16,4 +17,5 @@ import '../../../styles/ds-method.css';
   <DsRuntime />
   <ExploreEntry client:load dataset="incident-map" />
   <IncidentDashboard client:load />
+  <OverTime client:idle dataset="incident-map" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </IncidentShell>

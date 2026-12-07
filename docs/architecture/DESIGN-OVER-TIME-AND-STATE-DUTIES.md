@@ -637,3 +637,9 @@ Not verified (no live web access was used, and no database was opened):
 - The duty counts in 3.9 (program search of saved texts; a full reading will change them).
 - The per-text coding cost; the strategy memo could not verify it either.
 - The shape of earlier published states in `lpm_cell_history` in the live database: the backfill rule in 2.3 is written from the schema and `store.ts`, and must be run on a copy of the golden database first.
+
+## Built in Phase 4 (7 Dec 2026)
+The two kinds of series of this design are stored in `ts_points` and shown as "Over time" on the database and observatory
+pages (`site/src/components/dbviz/OverTime.jsx`) only for series with at least 3 monthly points; each chart names its kind,
+has a table view and a CSV download; the chart shows the latest 36 months, the table and CSV every month. See
+docs/RECORD-VERSIONS.md and docs/MONTHLY-UPDATE.md §9.

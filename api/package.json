@@ -70,6 +70,7 @@
     "search:sync": "tsx src/jobs/search-sync.ts",
     "monthly:update": "tsx src/jobs/monthly-update.ts",
     "monthly:cycle": "tsx src/jobs/monthly-update-cycle.ts",
+    "news:update-article": "tsx src/news/update-article-cli.ts",
     "changes:detect": "tsx src/jobs/change-detect.ts",
     "sources:discover": "tsx src/jobs/source-discovery.ts",
     "coverage:compute": "tsx src/jobs/coverage.ts",

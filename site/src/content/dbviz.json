@@ -245,5 +245,14 @@
     "trends": "Trends of this database",
     "timeline": "This database on the timeline",
     "compare": "Compare jurisdictions"
+  },
+  "overTime": {
+    "title": "Over time",
+    "intro": "Month by month, counted from published records only. Shown once a series has at least three monthly points.",
+    "currencyTitle": "{label} ({currency})",
+    "month": "Month",
+    "method": "“When it happened” counts records by the date of the event; it can change when older records are found or a record is withdrawn. “What our record shows each month” is what the published dataset held at the end of each month; earlier months are never rewritten, and a withdrawal is noted below. More records reflect what has been published and collected, not how often something happens.",
+    "csv": "Download these series (CSV)",
+    "window": "The chart shows the latest {n} months. The table and the CSV hold every month from {from}, the earliest date our records state."
   }
 }
