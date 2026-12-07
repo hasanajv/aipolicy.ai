@@ -410,7 +410,7 @@ describe('workbook, archive and public dataset', () => {
     // Licence (migration 065) and the citation of this file's own version and date; the day of access is left to the reader.
     const coverRows = coverLines(pub);
     expect(coverRows.find(([k]) => k === 'Licence')?.[1]).toBe('aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources. Creative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/');
-    expect(pub.citation).toBe(`aipolicy (2026). Global AI Law & Standards Database, version t-1, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed [date of access]).`);
+    expect(pub.citation).toBe(`aipolicy (2026). AI Law & Standards Database, version t-1, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed [date of access]).`);
     expect(cover).toContain(pub.citation);
     expect(wbP.getWorksheet('Source Registry')!.views[0]).toMatchObject({ state: 'frozen', ySplit: 1 });
     expect(wbP.getWorksheet('Source Registry')!.autoFilter).toBeTruthy();
@@ -469,7 +469,7 @@ describe('workbook, archive and public dataset', () => {
       verification_coverage: { denominator: 0, verified: 0, not_yet_verified: 0 }, download: { xlsx: '/v1/intel/dataset/download?period=2026-10&format=xlsx' } });
     expect(meta.licence).toMatchObject({ id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/' });
     expect(meta.citation).toMatchObject({ version: '2026-10-r1' });
-    expect(meta.citation.text).toMatch(/^aipolicy \(\d{4}\)\. Global AI Law & Standards Database, version 2026-10-r1, data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
+    expect(meta.citation.text).toMatch(/^aipolicy \(\d{4}\)\. AI Law & Standards Database, version 2026-10-r1, data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
     const files = (await ctx.db.query<any>(`SELECT * FROM intel_archives WHERE run_id = $1`, [id])).rows;
     const pubWb = files.find((f) => f.kind === 'workbook' && !f.internal), intWb = files.find((f) => f.kind === 'workbook' && f.internal);
     // The files are open without an account (owner, 1 Dec 2026: open downloads); a signed-in reader's ticket still works.

@@ -9,8 +9,8 @@
     }
   },
   "common": {
-    "titleSuffix": "AI System Evaluation & Audit Database — aipolicy",
-    "name": "AI System Evaluation & Audit Database",
+    "titleSuffix": "AI Evaluation & Audit Database — aipolicy",
+    "name": "AI Evaluation & Audit Database",
     "inDevelopment": "Living database · Updated monthly",
     "devNote": "A living database: it is updated every month, and new evaluations are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the database is built",
@@ -25,8 +25,8 @@
     "empty": "No evaluation has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
-    "pageTitle": "AI System Evaluation & Audit Database — aipolicy",
-    "title": "AI System Evaluation & Audit Database",
+    "pageTitle": "AI Evaluation & Audit Database — aipolicy",
+    "title": "AI Evaluation & Audit Database",
     "lede": "Evaluations, audits, peer reviews and tests of AI systems and models published by AI safety and security institutes, regulators, public auditors, public bodies and researchers — who evaluated which version of which system, when, how, whether they are independent, and what the report found.",
     "description": "Published evaluations and audits of AI systems and models, with the version, configuration and date tested, the evaluator and its independence, each with its source. A living database, updated monthly.",
     "searchLabel": "Search the database",
@@ -111,7 +111,7 @@
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {
-    "pageTitle": "Methodology — AI System Evaluation & Audit Database — aipolicy",
+    "pageTitle": "Methodology — AI Evaluation & Audit Database — aipolicy",
     "title": "How the database is built",
     "lede": "What one record is, where the records come from, how they are checked, and what the version tested, independence and results mean.",
     "sections": [

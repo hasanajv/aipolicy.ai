@@ -87,9 +87,12 @@ describe('XII.A existing platform', () => {
   it('A1/A4: every database listed before 2.0 is still listed and answers; every pre-2.0 public path still answers (no 404, no 5xx)', async () => {
     const ctx = await setup();
     const listed = (await (await ctx.call('GET', '/v1/datasets')).json() as { items: { id: string }[] }).items.map((d) => d.id);
-    // The ten databases public before 2.0 (datasets.test.ts PUBLIC) are all still listed, in their order.
+    // The ten databases public before 2.0 (datasets.test.ts PUBLIC) are all still listed, since Phase 1 (7 Dec 2026) in the
+    // order of the 8 + 4 grouping (modules/datasets/grouping.ts).
     const BEFORE = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
-    expect(listed.filter((id) => BEFORE.includes(id))).toEqual(BEFORE);
+    const GROUPED = ['law-and-standards', 'governance-implementation', 'standards-implementation', 'algorithm-register', 'impact-assessments', 'evaluations', 'incident-map', 'bias-registry', 'enforcement', 'accountability'];
+    expect([...GROUPED].sort()).toEqual([...BEFORE].sort());
+    expect(listed.filter((id) => BEFORE.includes(id))).toEqual(GROUPED);
     for (const id of BEFORE) {
       expect((await ctx.call('GET', `/v1/datasets/${id}`)).status, id).toBe(200);
       expect((await ctx.call('GET', `/v1/datasets/${id}/fields`)).status, `${id}/fields`).toBeLessThan(500);

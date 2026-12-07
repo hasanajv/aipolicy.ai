@@ -3,7 +3,8 @@
 // and its own trackers; it never re-lists database records (the "Related in our databases" box gives counts and links).
 // Read-only; PUBLISHED items only (a person approved and published each one: obs_published_by_a_person); no AI.
 //
-//   GET /v1/observatories                               the six: key, name, stage, tagline, trackers with counts, latest activity
+//   GET /v1/observatories                               the six: key, name, stage, tagline, trackers with counts, latest activity,
+//                                                       placement in the 4 observatories (Phase 1); plus `observatories` (the 4)
 //   GET /v1/observatories/{key}                         one: texts, what it follows, trackers (definitions), charts, briefing
 //                                                       status, counts; DRAFT wording
 //   GET /v1/observatories/{key}/feed?month=YYYY-MM      What's new: its developments and tracker items of the month, the most
@@ -27,6 +28,17 @@ import { product } from '../modules/observatories/trackers/registry.js';
 import { feed, headlines, indicators, openDataCsv, openDataPackage, trackerCompare, trackerLinkSummary, trackerOpenData, trackerProfiles, trackerRows, TrackerError } from '../modules/observatories/trackers/query.js';
 import { observatoryMethod, observatoryRelated, briefingStatus } from '../modules/observatories/trackers/method.js';
 import { dsRow, indexItem, liveCounts, overview, type Live } from '../modules/observatories/trackers/overview.js';
+import { observatoryOfSlug, publicGrouping, researchPlaceOf } from '../modules/datasets/grouping.js';
+
+/** Phase 1 (7 Dec 2026): where an old observatory is shown in the 4-observatory grouping (modules/datasets/grouping.ts). */
+export function placementOf(slug: string) {
+  const r = researchPlaceOf(slug);
+  if (r) return { kind: 'research' as const, key: r.key, name: r.name, page: r.page, part: null };
+  const o = observatoryOfSlug(slug);
+  if (!o) return null;
+  const part = o.parts.find((p) => (p.slugs ?? []).includes(slug) || (p.draws ?? []).some((d) => d.slug === slug));
+  return { kind: 'observatory' as const, key: o.key, name: o.name, page: o.page, part: part?.id ?? null };
+}
 /**
  * How long GET /v1/observatories reuses the six observatories' counts (ms). The answer already says
  * `Cache-Control: public, max-age=300`; only the counts are reused, the texts and the rollback switch are read every time.
@@ -63,10 +75,11 @@ export function observatoriesRoutes(deps: Deps) {
     for (const [i, o] of INTEL_OBSERVATORIES.entries()) {
       const ds = rows[i];
       if (!ds || ds.status !== 'in_development') continue;
-      items.push(indexItem(o, ds, live6.get(o.slug)!));
+      items.push({ ...indexItem(o, ds, live6.get(o.slug)!), placement: placementOf(o.slug) });
     }
     cache(c);
-    return c.json({ items, wording: 'draft', note: 'DRAFT wording. An observatory follows what is changing in its field with its own sources and trackers; the databases are separate archives. Only items a person has reviewed and published are counted.' });
+    // `observatories`: the four observatories of the Phase 1 grouping (approved names), each with the old keys it shows.
+    return c.json({ items, observatories: publicGrouping().observatories, research: publicGrouping().research, wording: 'draft', note: 'DRAFT wording. An observatory follows what is changing in its field with its own sources and trackers; the databases are separate archives. Only items a person has reviewed and published are counted.' });
   });
 
   app.get('/:key', async (c) => {

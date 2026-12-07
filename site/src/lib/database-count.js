@@ -11,9 +11,11 @@ const C = DB.cards;
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const word = (n) => WORDS[n] ?? String(n);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);   // "Laws and rules" → "laws and rules"; "AI in government" stays
+const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);   // "The rules" → "the rules"; "AI in government" stays
 
 const hidden = new Set(on('biasReporting') ? [] : ['bias-registry']);
+// Phase 1 regrouping (7 Dec 2026): the databases are the cards of `cards.items` (8); the parts of a merged database
+// (`cards.partItems`) are not counted on their own.
 const ids = Object.keys(C.items).filter((id) => !hidden.has(id));
 const named = C.groups.map((g) => ({ title: g.title, n: g.items.filter((id) => ids.includes(id)).length })).filter((g) => g.n > 0);
 const inGroup = new Set(C.groups.flatMap((g) => g.items));

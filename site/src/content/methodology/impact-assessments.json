@@ -6,7 +6,7 @@
   "name": "AI Impact Assessment Registry",
   "title": "How the AI Impact Assessment Registry is made, and how every figure is calculated",
   "lede": "What one record is, which assessments are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
-  "page": "/impact-assessments/",
+  "page": "/intelligence-hub/algorithm-register/impact-assessments/",
   "codebook": {
     "page": "docs/codebooks/impact-assessments.md",
     "data": "docs/codebooks/json/impact-assessments.json",

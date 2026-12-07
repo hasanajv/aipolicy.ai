@@ -5,6 +5,7 @@ import type { IntelObservatory } from '../definitions.js';
 import { product } from './registry.js';
 import { productCounts, publicTracker, type Mode } from './query.js';
 import { briefingStatus } from './method.js';
+import { developmentsHidden } from '../../datasets/grouping.js';
 
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 export const dsRow = async (db: Db, o: IntelObservatory) => (await db.query<any>(`SELECT id, name, short_name, status, description, coverage, update_policy, limitations, licence, licence_name, licence_url, citation, updated_at
@@ -16,7 +17,7 @@ export async function liveCounts(db: Db, o: IntelObservatory, mode: Mode = 'publ
   const trackers = await productCounts(db, p, mode);
   const states = mode === 'public' ? `('published')` : `('candidate','in_review','published')`;
   const dev = (await db.query<{ n: number; last: string | null }>(`SELECT count(*)::int AS n, max(t.event_date) FILTER (WHERE t.event_date <= to_char(now(), 'YYYY-MM-DD')) AS last FROM obs_records o JOIN obd_developments t ON t.id = o.id
-    WHERE o.dataset = 'observatory-developments' AND o.state IN ${states} AND t.observatory = $1`, [o.slug])).rows[0]!;
+    WHERE o.dataset = 'observatory-developments' AND o.state IN ${states} AND t.observatory = $1 AND NOT $2::boolean`, [o.slug, mode === 'public' && developmentsHidden(o.slug)])).rows[0]!;
   const latest = [dev.last, ...trackers.map((t) => t.latest)].filter((x): x is string => !!x).sort().at(-1) ?? null;
   return { trackers, latest_activity: latest, developments: dev.n };
 }

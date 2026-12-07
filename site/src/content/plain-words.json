@@ -156,7 +156,7 @@
     },
     "evaluations": {
       "route": "/evaluations/",
-      "name": "AI System Evaluation & Audit Database",
+      "name": "AI Evaluation & Audit Database",
       "kind": "database",
       "what": "Published tests and audits of AI systems and models, and who carried them out.",
       "do": "See which version was tested, when and how, and whether a source says the tester was independent.",
@@ -177,7 +177,7 @@
     },
     "accountability": {
       "route": "/accountability/",
-      "name": "AI Accountability & Remedy Database",
+      "name": "AI Remedy Database",
       "kind": "database",
       "what": "Ways to get an explanation or a human review, to complain, or to appeal when AI is used in a decision about people.",
       "do": "Look up routes by country and body, with the law behind each one and what sources say about how it works in practice.",
@@ -217,7 +217,7 @@
     },
     "law-and-standards": {
       "route": "/intelligence-hub/law-and-standards/",
-      "name": "Global AI Law & Standards Database",
+      "name": "AI Law & Standards Database",
       "kind": "database",
       "what": "AI laws, rules, strategies and the bodies in charge of them, around the world.",
       "do": "Find a law, see its status and key dates, and check its sources and how far it has been verified.",
@@ -280,7 +280,7 @@
       }
     },
     "impact-assessments": {
-      "route": "/impact-assessments/",
+      "route": "/intelligence-hub/algorithm-register/impact-assessments/",
       "name": "AI Impact Assessment Registry",
       "kind": "database",
       "what": "Published reviews of how an AI system may affect people, such as rights, privacy or equality reviews.",
@@ -299,7 +299,7 @@
       }
     },
     "standards-implementation": {
-      "route": "/standards-implementation/",
+      "route": "/rules-in-practice/standards/",
       "name": "Standards Implementation Tracker",
       "kind": "database",
       "what": "Proof of what happens to AI standards after they come out: use in law, uptake by other bodies, and use that named bodies state.",
@@ -319,7 +319,7 @@
       }
     },
     "governance-implementation": {
-      "route": "/governance-implementation/",
+      "route": "/rules-in-practice/",
       "name": "AI Governance Implementation Database",
       "kind": "database",
       "what": "Measures of how each place puts AI rules into practice: in law, in public bodies and in what they do.",
@@ -360,7 +360,7 @@
       }
     },
     "research-publications": {
-      "route": "/research-publications/",
+      "route": "/research/library/publications/",
       "name": "Research Publications",
       "kind": "database",
       "what": "Research papers, reports and preprints on AI policy, with authors, venue and date as published.",
@@ -380,8 +380,8 @@
       }
     },
     "obs-frontier-ai": {
-      "route": "/observatories/frontier-ai/",
-      "name": "Frontier AI & Models Observatory",
+      "route": "/observatories/frontier-ai-commitments/",
+      "name": "Frontier AI & Commitments Observatory",
       "kind": "observatory",
       "what": "Follows new AI models: who released them, what the developer says they can do, whether the weights are open, and news on computing power.",
       "do": "Compare models side by side as stated, and see what each developer discloses, such as model cards and test results.",
@@ -402,8 +402,8 @@
       }
     },
     "obs-ai-safety": {
-      "route": "/observatories/ai-safety/",
-      "name": "AI Safety & Alignment Observatory",
+      "route": "/observatories/safety-risk/",
+      "name": "AI Safety & Risk Observatory: Safety",
       "kind": "observatory",
       "what": "Follows the safety promises AI developers have made, the public proof that they kept them, and how their safety frameworks change.",
       "do": "Read each promise in its own words, and the proof found, with sources.",
@@ -422,8 +422,8 @@
       }
     },
     "obs-ai-risk": {
-      "route": "/observatories/ai-risk/",
-      "name": "AI Risk Intelligence Observatory",
+      "route": "/observatories/safety-risk/risk/",
+      "name": "AI Safety & Risk Observatory: Risk",
       "kind": "observatory",
       "what": "Tracks AI risks as official sources describe them, and keeps real harm apart from possible and speculative risks.",
       "do": "See each risk type, how official sources define it, and attacks on or with AI as sources report them.",
@@ -444,8 +444,8 @@
       }
     },
     "obs-ai-geopolitics": {
-      "route": "/observatories/ai-geopolitics/",
-      "name": "AI Geopolitics & Strategy Observatory",
+      "route": "/observatories/policy-pipeline/",
+      "name": "AI Policy Pipeline Observatory: National strategies",
       "kind": "observatory",
       "what": "How states compete and work together on AI: limits written in law, such as for computing power, and export controls and chip policy.",
       "do": "See each measure with its legal text, status and date.",
@@ -464,8 +464,8 @@
       }
     },
     "obs-ai-socioeconomic": {
-      "route": "/observatories/ai-socioeconomic/",
-      "name": "AI Socioeconomic Impact Observatory",
+      "route": "/observatories/ai-society/",
+      "name": "AI & Society Observatory",
       "kind": "observatory",
       "what": "What studies, official figures and polls say about how AI affects jobs, pay, schools and public services.",
       "do": "See how each study was done and what it found, and read figures and poll results just as they were published.",
@@ -485,8 +485,8 @@
       }
     },
     "obs-ai-research": {
-      "route": "/observatories/ai-research/",
-      "name": "AI Research Intelligence Observatory",
+      "route": "/research/intelligence/",
+      "name": "AI Research Intelligence",
       "kind": "observatory",
       "what": "What AI research is published, where, by whom and on which topics, and when the main conferences meet.",
       "do": "Follow topics month by month and open each paper in Research Publications.",

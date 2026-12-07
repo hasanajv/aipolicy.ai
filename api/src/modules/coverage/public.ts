@@ -14,6 +14,8 @@
 // A cell with no published record reads "no records published yet" — never "no activity": an empty cell is a gap in our
 // collection, not evidence that nothing happened.
 import type { Db } from '../../db.js';
+import { coverageGroupOf } from './report.js';
+import { publicGrouping } from '../datasets/grouping.js';
 
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 export const NO_RECORDS_PUBLISHED = 'no records published yet';
@@ -27,8 +29,11 @@ export async function publicCoverage(db: Db, o: PublicCoverageOptions) {
   const run = (await db.query<any>(`SELECT finished_at FROM cov_runs WHERE ok ORDER BY id DESC LIMIT 1`)).rows[0];
   // Public databases and observatories, plus the Bias Registry's aggregate column; publications (News, Weekly) are not databases.
   const datasets = (await db.query<any>(`SELECT id, name, short_name, kind, aggregate_only, page_url FROM ds_datasets
-      WHERE public AND status <> 'planned' AND kind IN ('database','observatory','registry_aggregate') ORDER BY number NULLS LAST, id`)).rows;
-  const base = { generated_at: iso(run?.finished_at), cell_min: o.registryCellMin, no_records_label: NO_RECORDS_PUBLISHED };
+      WHERE public AND status <> 'planned' AND kind IN ('database','observatory','registry_aggregate') ORDER BY number NULLS LAST, id`)).rows
+    // Phase 1 (7 Dec 2026): in the order of the 8 + 4 grouping, each column with the database it is part of
+    .map((d: any) => ({ ...d, grouping: coverageGroupOf(d.id) }))
+    .sort((a: any, b: any) => (a.grouping?.database_number ?? 99) - (b.grouping?.database_number ?? 99));
+  const base = { generated_at: iso(run?.finished_at), cell_min: o.registryCellMin, no_records_label: NO_RECORDS_PUBLISHED, groups: publicGrouping().database_groups };
   if (!run) return { ...base, computed: false, datasets: datasets.map((d) => ({ ...d, published: null, jurisdictions_with_records: null, jurisdictions_with_primary_source_coverage: null })), rows: [] };
 
   const juris = (await db.query<any>(`SELECT j.code, j.name, j.kind, c.region, c.subregion FROM cov_jurisdictions j JOIN countries c ON c.code = j.code

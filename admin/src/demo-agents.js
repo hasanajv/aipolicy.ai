@@ -3,6 +3,7 @@
 // and the pages say so. Nothing is live, published or saved beyond this browser tab. Shapes follow
 // api/src/admin/agents.ts and api/src/admin/update-approvals.ts. AI is shown as OFF (as it is on the platform): switching
 // an agent on is refused here exactly as the API refuses it.
+import { newName } from './grouping.js';
 const now = () => new Date().toISOString();
 const daysAgo = (d) => new Date(Date.now() - d * 86_400_000).toISOString();
 const AI = { paused: true, capUsd: 40, spentUsd: 0, reservedUsd: 0, where: '#/cost-control' };
@@ -21,7 +22,7 @@ const SPEC = [
   ['intel.extract', 'Law & Standards: extract a proposal from a document (always reviewed)', 'B', 'collection_extraction', 'hub', '1', true, 'intel-extractor', 'Mode B: within the monthly cycle', 'Extracts a proposal from an official document; always verified by a person.'],
   ['intel.verify', 'Law & Standards: verification against the source', 'B', 'verification_classification', 'hub', '1', true, 'intel-verify', 'Mode B: within the monthly cycle', 'Verifies a record against its official source.'],
   ['weekly.write', 'aipolicy Monthly: draft the edition', 'B', 'monthly_newsletter', 'newsletter', '6', true, 'weekly-editor', 'Mode B: once a month, within the monthly cycle', 'Drafts the aipolicy Monthly edition; the owner publishes it.'],
-  ['observatories.ai_risk.summary', 'AI Risk Intelligence Observatory: monthly emerging-risk summary (draft for a person)', 'B', 'intelligence_analysis', 'observatories', '2', false, null, 'Mode B: once a month, within the monthly cycle', 'Monthly summary of the observatory\'s published records, with citations. Draft for a person.'],
+  ['observatories.ai_risk.summary', 'AI Safety & Risk Observatory: monthly emerging-risk summary (draft for a person)', 'B', 'intelligence_analysis', 'observatories', '2', false, null, 'Mode B: once a month, within the monthly cycle', 'Monthly summary of the observatory\'s published records, with citations. Draft for a person.'],
   ['analysis.summary', 'Analysis engine: monthly evidence summary (draft for a person)', 'B', 'intelligence_analysis', 'analysis', '4', false, null, 'Mode B: once a month, within the monthly cycle', 'Describes the month\'s deterministic analysis outputs with the records they cite.'],
   ['intel.search', 'Law & Standards: search assistance', 'manual', 'knowledge_engine', 'hub', '3', false, null, 'Manual (switched off)', 'Embedding of a search query. Switched off: a free path to AI spend.'],
   ['ask_aipolicy', 'Ask aipolicy (in build): answers from published records with citations', 'C', 'research_assistant', 'assistant', '5', false, 'ask-aipolicy', 'Mode C: on a paying subscriber\'s question', 'Answers a paying subscriber\'s question from published records, with citations.'],
@@ -51,7 +52,7 @@ const estimateOf = (a, model) => {
 };
 
 // ---------------------------------------------------------------- Update Approval Centre sample items
-const DB = { enforcement: 'AI Enforcement & Litigation Tracker', 'law-and-standards': 'Law & Standards', 'impact-assessments': 'AI Impact Assessment Registry', 'ai-models': 'AI Models' };
+const DB = Object.fromEntries(['enforcement', 'law-and-standards', 'impact-assessments', 'ai-models'].map((id) => [id, newName(id)]));   // names of the 8 + 4 (Phase 1)
 let items = [
   ['database', 'enforcement', 'update', 'enf-s1', 'Sample regulator decision on automated credit scoring (sample)', 'candidate', 3, 41, true, true, null],
   ['database', 'enforcement', 'update', 'enf-s2', 'Sample court ruling on an algorithmic welfare check (sample)', 'candidate', 3, 41, true, true, null],
@@ -79,7 +80,7 @@ function approvalsView(me) {
     by_kind: Object.entries(xs.reduce((m, i) => ({ ...m, [i.source]: (m[i.source] ?? 0) + 1 }), {})).map(([source, n]) => ({ source, label: SRC[source], n })), run_id: k.startsWith('run:') ? Number(k.slice(4)) : null, link: k.startsWith('run:') ? `#/monthly-update/${k.slice(4)}` : null }; }).sort((a, b) => b.count - a.count);
   return { demo: true, live: false, generated_at: now(), items: its,
     sources: Object.entries(SRC).map(([key, label]) => ({ key, label, status: 'ok', count: its.filter((i) => i.source === key).length })),
-    observatories: [['frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory', 1], ['ai-research-observatory', 'AI Research Intelligence Observatory', 0]].map(([id, label, n]) => ({ id, label, waiting: n, points_to: ['AI Models', 'Research Publications'], link: `#/db/${id}/approvals` })),
+    observatories: [['frontier-ai-observatory', 1], ['ai-research-observatory', 0]].map(([id, n]) => ({ id, label: newName(id), waiting: n, points_to: [newName('ai-models'), newName('research-publications')], link: `#/db/${id}/approvals` })),
     groups: { byCycle: group(cycleKey, cycleLabel), byDatabase: group((i) => i.database ?? `source:${i.source}`, (k) => (k.startsWith('source:') ? SRC[k.slice(7)] : DB[k] ?? k)) },
     totals: { waiting: its.length, batchable: its.filter((i) => i.batch.approve || i.batch.reject).length, oldest_days: Math.max(0, ...its.map((i) => i.age_days)), older_than_14_days: its.filter((i) => i.age_days > 14).length },
     can: { decide: me.accountRole !== 'reviewer' }, batch_max: 100,

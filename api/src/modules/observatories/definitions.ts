@@ -10,6 +10,9 @@
 //               (mode B) registered SWITCHED OFF (migration 292) and never run here.
 // The `id` is the observatory's ds_datasets row (migration 290: kind intelligence_observatory, status in_development,
 // not listed) which holds its public texts; the `slug` is its address (/v1/observatories/<slug>).
+// Phase 1 (7 Dec 2026): the six are shown as FOUR observatories (modules/datasets/grouping.ts); slugs and ids stay. The
+// three that map one to one carry the new approved names (as ds_datasets after migration 375); ai-safety and ai-risk are
+// the two parts of the AI Safety & Risk Observatory and keep their own names; ai-research is a tool of Research & Analysis.
 import type { ObservatoryKey } from './taxonomy.js';
 
 export interface DrawDef { id: string; dataset: string; label: string; rule: string }
@@ -34,7 +37,7 @@ const summary = (id: string, label: string): OutputDef => ({ id, label, kind: 's
 
 export const INTEL_OBSERVATORIES: IntelObservatory[] = [
   {
-    slug: 'frontier-ai', id: 'frontier-ai-observatory', position: 1, name: 'Frontier AI & Model Intelligence Observatory', short: 'Frontier AI & Models', wording: 'draft',
+    slug: 'frontier-ai', id: 'frontier-ai-observatory', position: 1, name: 'Frontier AI & Commitments Observatory', short: 'Frontier AI & Commitments', wording: 'draft',
     monitors: ['Frontier AI models', 'Model releases', 'Model developers', 'Technical capabilities', 'Performance benchmarks', 'Open-source developments', 'Multimodal systems', 'AI infrastructure', 'Compute developments', 'Significant technical advances'],
     inclusion: [
       'DRAFT — Every AI model record (AI Models): models announced by their developers through the registered sources, with what those sources state.',
@@ -108,7 +111,7 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
     aiTask: 'observatories.ai_risk.summary', aiOutputs: ['Emerging-risk summaries'], own: ['ai-models', 'research-publications'],
   },
   {
-    slug: 'ai-geopolitics', id: 'ai-geopolitics-observatory', position: 4, name: 'AI Geopolitics & Strategic Intelligence Observatory', short: 'AI Geopolitics & Strategy', wording: 'draft',
+    slug: 'ai-geopolitics', id: 'ai-geopolitics-observatory', position: 4, name: 'AI Policy Pipeline Observatory', short: 'AI Policy Pipeline', wording: 'draft',
     monitors: ['US–China AI competition', 'European AI strategy', 'AI developments in other major economies', 'International AI diplomacy', 'AI export controls', 'Semiconductor and compute policy', 'AI industrial policy', 'Strategic AI investments', 'International cooperation', 'National AI strategies'],
     inclusion: [
       'DRAFT — Law & Standards national AI strategies and action plans: "national AI strategies"; also "European AI strategy" for the EU and its member states, "AI in other major economies" for the other G20 economies.',
@@ -130,7 +133,7 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
     aiTask: 'observatories.ai_geopolitics.summary', aiOutputs: ['International policy summaries', 'Strategic intelligence briefings'], own: ['research-publications'],
   },
   {
-    slug: 'ai-socioeconomic', id: 'ai-socioeconomic-observatory', position: 5, name: 'AI Socioeconomic Impact Observatory', short: 'AI Socioeconomic Impact', wording: 'draft',
+    slug: 'ai-socioeconomic', id: 'ai-socioeconomic-observatory', position: 5, name: 'AI & Society Observatory', short: 'AI & Society', wording: 'draft',
     monitors: ['AI and employment', 'Productivity', 'Inequality', 'Education', 'Welfare states', 'Public administration', 'Labour markets', 'Economic growth', 'Public services', 'Social protection', 'Political and societal consequences'],
     inclusion: [
       'DRAFT — Algorithm Register entries whose policy area the official register STATES (or a person confirmed) is social benefits, employment, education, administration, public services, health, tax, housing or the economy; keyword-rule codes are not used.',

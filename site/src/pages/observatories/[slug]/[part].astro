@@ -1,0 +1,13 @@
+---
+// A further part of one of the four observatories (Phase 1 regrouping, owner 7 Dec 2026): /observatories/<slug>/<part>/.
+// Only parts that show a former observatory view have a page here; a part that links to an existing page (What changed,
+// Deadlines for governments) is reached from the part row. See observatories/[slug].astro.
+import ObsPage from '../../../components/arms/obs/ObsPage.astro';
+import O from '../../../content/arms/observatories.json';
+export function getStaticPaths() {
+  return O.items.flatMap((o) => o.parts.slice(1).filter((p) => p.api && !p.href).map((p) => ({ params: { slug: o.slug, part: p.key } })));
+}
+const o = O.items.find((x) => x.slug === Astro.params.slug)!;
+const part = o.parts.find((p) => p.key === Astro.params.part)!;
+---
+<ObsPage o={o} part={part} />

@@ -1,0 +1,25 @@
+---
+// Rules in Practice Tracker (database 2, Phase 1 regrouping, owner 7 Dec 2026): its first part, governance implementation
+// (moved from /governance-implementation/, which forwards here; docs/REDIRECTS-2026-12.md). Record addresses are unchanged.
+// AI Governance Implementation Observatory — Home. Listed (migration 146): indexed, in the sitemap.
+import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
+import Shell from '../../components/observatory/GovernanceShell.astro';
+import Page from '../../components/observatory/GovernanceHome.jsx';
+import T from '../../content/governance-implementation.json';
+import { datasetNode } from '../../lib/seo/pages.js';
+// Dataset JSON-LD (WP-4): name, licence, citation and date of the data from /v1/datasets; the description is the lede shown here.
+const datasetLd = await datasetNode('governance-implementation', Astro.url.pathname, T.home.lede);
+import { PlainWords } from '../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
+import DsRuntime from '../../components/ds/DsRuntime.astro';
+import '../../styles/ds-method.css';
+import PartNav from '../../components/ds/PartNav.astro';
+import { dbParts } from '../../lib/db-parts.js';
+const parts = dbParts('rules-in-practice');
+---
+<Shell title={T.home.title} lede={T.home.lede} pageTitle={T.home.pageTitle} description={T.home.description} jsonLd={[datasetLd]}>
+  <PartNav named of={parts.of} items={parts.items} current="/rules-in-practice/" />
+  <div class="ds-plain-slot"><PlainWords page="governance-implementation" /></div>
+  <DsRuntime />
+  <ExploreEntry client:load dataset="governance-implementation" />
+  <Page client:load />
+</Shell>

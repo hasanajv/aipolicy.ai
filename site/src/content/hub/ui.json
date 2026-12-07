@@ -1127,7 +1127,7 @@
     "methodology": "Read the methodology",
     "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "cite": "Suggested citation",
-    "citation": "aipolicy ({year}). Global AI Law & Standards Database, data as of {date}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed})."
+    "citation": "aipolicy ({year}). AI Law & Standards Database, data as of {date}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed})."
   },
   "changes": {
     "title": "What changed in the last update",

@@ -1,0 +1,32 @@
+---
+// The parts of a merged database or observatory (Phase 1 regrouping, owner 7 Dec 2026; docs/PHASE1-PLAN.md "How the merges
+// work"): one row of links, the current part marked. Each part keeps its own records and record addresses; this row only
+// shows what the database or observatory is made from, so nothing becomes unreachable. Parts of a feature that is off
+// are left out (everything visible is Live).
+// Props: `of` (the database or observatory name), `items` [{ label, href, liveWhen? }], `current` (the href of this page),
+// `named` (show `of` in the row: on part pages whose own heading is the part's name, so the database's approved name is visible).
+import { shown } from '../../lib/features.js';
+import DB from '../../content/arms/databases.json';
+import O from '../../content/arms/observatories.json';
+interface Props { of: string; items: { label: string; href: string; liveWhen?: string }[]; current: string; named?: boolean }
+const { of, items, current, named = false } = Astro.props;
+const list = items.filter((p) => shown(p));
+const label = DB.cards.labels.parts ?? O.partsLabel;
+---
+{list.length > 1 && (
+  <nav class="partnav" aria-label={`${of}: ${label}`} data-no-justify>
+    <span class="partnav__k">{named ? <><span class="partnav__of">{of}</span> · {label}</> : label}</span>
+    <ul class="partnav__list">
+      {list.map((p) => <li><a href={p.href} aria-current={p.href === current ? 'page' : undefined}>{p.label}</a></li>)}
+    </ul>
+  </nav>
+)}
+<style>
+  .partnav { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 22px; padding:10px 0; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8; }
+  .partnav__k { font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#4A4F5C; }
+  .partnav__of { text-transform:none; letter-spacing:0; font-size:13px; color:#161A22; }
+  .partnav__list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+  .partnav__list a { display:inline-flex; align-items:center; min-height:36px; box-sizing:border-box; padding:6px 12px; border:1px solid #C9C2B2; border-radius:2px; color:#161A22; text-decoration:none; font-size:13.5px; font-weight:600; background:#F6F3EC; overflow-wrap:anywhere; }
+  .partnav__list a:hover { border-color:#161A22; }
+  .partnav__list a[aria-current="page"] { background:#161A22; border-color:#161A22; color:#F6F3EC; }
+</style>

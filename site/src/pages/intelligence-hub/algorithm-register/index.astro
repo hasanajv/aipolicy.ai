@@ -10,8 +10,12 @@ const datasetLd = await datasetNode('algorithm-register', Astro.url.pathname, U.
 import { PlainWords } from '../../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
 import DsRuntime from '../../../components/ds/DsRuntime.astro';
 import '../../../styles/ds-method.css';
+import PartNav from '../../../components/ds/PartNav.astro';   // Phase 1 regrouping (7 Dec 2026): Systems · Impact assessments
+import { dbParts } from '../../../lib/db-parts.js';
+const parts = dbParts('algorithm-register');
 ---
 <HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description} jsonLd={[datasetLd]}>
+  <PartNav of={parts.of} items={parts.items} current="/intelligence-hub/algorithm-register/" />
   <div class="ds-plain-slot"><PlainWords page="algorithm-register" /></div>
   <DsRuntime />
   <ExploreEntry client:load dataset="algorithm-register" />

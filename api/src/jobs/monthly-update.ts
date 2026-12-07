@@ -170,10 +170,10 @@ const stillOpen = (jobs: { status: string }[]) => jobs.filter((j) => ['queued', 
 // ---------------------------------------------------------------- the observatory collectors
 interface ObsCollector { key: string; dataset: string; label: string; job: RegisteredJob<any, any>; prepare: (db: Db) => Promise<unknown>; prepareLabel: string }
 const OBSERVATORIES: ObsCollector[] = [
-  { key: 'enforcement-collect', dataset: 'enforcement', label: 'Enforcement & Litigation Tracker: link sources, candidates from the Incident Map and Law & Standards, collect every linked source', job: ENFORCEMENT_COLLECT, prepare: prepareTracker, prepareLabel: 'candidates from our own data' },
-  { key: 'impact-assessments-collect', dataset: 'impact-assessments', label: 'AI Impact Assessment Registry: link sources, candidates from the Algorithm Register, collect every linked source', job: ASSESSMENT_COLLECT, prepare: prepareAssessments, prepareLabel: 'candidates from our own data' },
-  { key: 'evaluations-collect', dataset: 'evaluations', label: 'AI System Evaluation & Audit Observatory: link sources, candidates from the Algorithm Register, collect every linked source', job: EVALUATION_COLLECT, prepare: prepareEvaluations, prepareLabel: 'candidates from our own data' },
-  { key: 'standards-collect', dataset: 'standards-implementation', label: 'Standards Implementation Tracker: link sources, write the catalogue, collect every linked source', job: STANDARDS_COLLECT, prepare: prepareStandards, prepareLabel: 'catalogue and candidates' },
+  { key: 'enforcement-collect', dataset: 'enforcement', label: 'AI Enforcement & Litigation Tracker: link sources, candidates from the Incident Map and Law & Standards, collect every linked source', job: ENFORCEMENT_COLLECT, prepare: prepareTracker, prepareLabel: 'candidates from our own data' },
+  { key: 'impact-assessments-collect', dataset: 'impact-assessments', label: 'Global Algorithm Register: AI Impact Assessment Registry: link sources, candidates from the Algorithm Register, collect every linked source', job: ASSESSMENT_COLLECT, prepare: prepareAssessments, prepareLabel: 'candidates from our own data' },
+  { key: 'evaluations-collect', dataset: 'evaluations', label: 'AI Evaluation & Audit Database: link sources, candidates from the Algorithm Register, collect every linked source', job: EVALUATION_COLLECT, prepare: prepareEvaluations, prepareLabel: 'candidates from our own data' },
+  { key: 'standards-collect', dataset: 'standards-implementation', label: 'Rules in Practice Tracker: Standards Implementation Tracker: link sources, write the catalogue, collect every linked source', job: STANDARDS_COLLECT, prepare: prepareStandards, prepareLabel: 'catalogue and candidates' },
 ];
 // Each tracker step works exactly the job types the Target Registry gives its dataset (checked here and in test/target-registry.test.ts).
 for (const o of OBSERVATORIES) {
@@ -405,7 +405,7 @@ export const STEPS: StepDef[] = [
   } },
   ...OBSERVATORIES.map(observatoryStep),
   observatoryDatasetsStep,
-  { key: 'accountability-collect', phase: 1, dataset: 'accountability', label: 'AI Accountability & Remedy Observatory: link sources, candidates from official institution pages, Law & Standards and the official legal texts, propose related records', kind: 'collect', run: async (c) => {
+  { key: 'accountability-collect', phase: 1, dataset: 'accountability', label: 'AI Remedy Database: link sources, candidates from official institution pages, Law & Standards and the official legal texts, propose related records', kind: 'collect', run: async (c) => {
     let r: any;
     try { r = await prepareAccountability(c.db, { fetcher: c.deps.fetcher, legalTexts: true, now: nowOf(c.deps) }); }
     catch (e) { return done({ summary: `Could not run: ${errText(e)}`, errors: [errText(e)] }, true); }
@@ -519,7 +519,7 @@ export const STEPS: StepDef[] = [
     const created = Object.values(r.rules ?? {}).reduce((n: number, x: any) => n + (Number(x?.created) || 0), 0);
     return { summary: `${plural(created, 'new relationship proposal')}; nothing is confirmed automatically.`, counts: { created }, raw: r.rules };
   }),
-  simple('governance-derive', 7, 'AI Governance Implementation Observatory: propose indicator values from the platform\'s published data (a researcher confirms each)', 'relationships', async (db) => {
+  simple('governance-derive', 7, 'Rules in Practice Tracker: AI Governance Implementation Database: propose indicator values from the platform\'s published data (a researcher confirms each)', 'relationships', async (db) => {
     const r: any = await prepareGovernance(db, 'monthly update');
     return { summary: 'Codebook kept in step; values proposed from published data (proposals only).', raw: r };
   }, 'governance-implementation'),

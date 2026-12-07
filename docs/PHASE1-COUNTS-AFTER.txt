@@ -1,0 +1,68 @@
+# Phase 1 record counts (2026-12-07T10:20:36.297Z)
+Database: PGlite copy of the preview database; migrations applied first.
+
+## Per old dataset (rows of its own table)
+dataset | table | total | published reviewed | published awaiting review | other states
+law-and-standards | intel_records | 366 | 0 | 285 | archived (merged) 3, awaiting_verification 78
+law-provisions | lpm_cells | 775 | n/a | 770 | candidate 5
+state-duties | sd_duties | 91 | n/a | 87 | candidate 2, rejected 2
+state-duties | sd_delivery | 403 | n/a | 122 | candidate 279, rejected 2
+governance-implementation | gov_observations | 132 | 76 | 0 | proposed 31, withdrawn 25
+algorithm-register | algo_systems | 9821 | 0 | 9821 | -
+incident-map | im_cases | 185 | 0 | 183 | in_review 2
+bias-registry | reports | 0 | n/a | 0 | -
+accountability | obs_records | 33 | 0 | 28 | candidate 3, in_review 2
+ai-models | obs_records | 150 | 10 | 0 | candidate 140
+ai-risk-assessments | obs_records | 10 | 9 | 0 | candidate 1
+ai-risk-register | obs_records | 44 | 34 | 0 | candidate 10
+ai-security-incidents | obs_records | 66 | 12 | 0 | candidate 54
+enforcement | obs_records | 133 | 0 | 75 | candidate 57, in_review 1
+evaluations | obs_records | 16 | 0 | 14 | candidate 2
+impact-assessments | obs_records | 273 | 0 | 192 | candidate 81
+observatory-developments | obs_records | 44 | 22 | 0 | candidate 22
+public-opinion-ai | obs_records | 75 | 75 | 0 | -
+research-publications | obs_records | 160 | 0 | 0 | candidate 160
+safety-commitments | obs_records | 44 | 38 | 0 | candidate 6
+safety-frameworks | obs_records | 27 | 25 | 0 | candidate 2
+socioeconomic-evidence | obs_records | 16 | 0 | 0 | candidate 16
+socioeconomic-indicators | obs_records | 106 | 106 | 0 | -
+standards-implementation | obs_records | 41 | 0 | 40 | candidate 1
+strategic-measures | obs_records | 3 | 0 | 0 | candidate 3
+Total rows: 13014 (intel_records 366, lpm_cells 775, sd_duties 91, sd_delivery 403, gov_observations 132, algo_systems 9821, im_cases 185, reports 0, obs_records 1241)
+
+## The new grouping (same rows)
+place | name | made from | total | published reviewed | published awaiting review | not published
+law-and-standards | AI Law & Standards Database | law-and-standards, law-provisions | 1141 | 0 | 1055 | 86
+rules-in-practice | Rules in Practice Tracker | state-duties, governance-implementation, standards-implementation | 667 | 76 | 249 | 342
+algorithm-register | Global Algorithm Register | algorithm-register, impact-assessments | 10094 | 0 | 10013 | 81
+evaluations | AI Evaluation & Audit Database | evaluations | 16 | 0 | 14 | 2
+incident-map | AI Incident Map | incident-map | 185 | 0 | 183 | 2
+bias-registry | aipolicy Bias Registry | bias-registry | 0 | 0 | 0 | 0
+enforcement | AI Enforcement & Litigation Tracker | enforcement | 133 | 0 | 75 | 58
+accountability | AI Remedy Database | accountability | 33 | 0 | 28 | 5
+frontier-ai-commitments | Frontier AI & Commitments Observatory | ai-models, observatory-developments:frontier-ai | 186 | 32 | 0 | 154
+policy-pipeline | AI Policy Pipeline Observatory | - | 0 | 0 | 0 | 0
+safety-risk | AI Safety & Risk Observatory | ai-risk-assessments, ai-risk-register, ai-security-incidents, safety-commitments, safety-frameworks | 191 | 118 | 0 | 73
+ai-society | AI & Society Observatory | public-opinion-ai, socioeconomic-evidence, socioeconomic-indicators | 197 | 181 | 0 | 16
+research-library | Research Publications | research-publications | 160 | 0 | 0 | 160
+research-intelligence | AI Research Intelligence | observatory-developments:ai-research | 8 | 0 | 0 | 8
+hidden-geopolitics | hidden-geopolitics | strategic-measures:investment | 3 | 0 | 0 | 3
+Total rows: 13014 (before the mapping: 13014) EQUAL
+
+## Observatory views (records drawn; not added to totals)
+frontier-ai-commitments / export-controls / ai-geopolitics:instruments | 15 public records
+policy-pipeline / strategies / ai-geopolitics:strategies | 65 public records
+
+## Geopolitics records shown in neither observatory 1 nor 2 (stored; for the owner's decision): agreements 37, strategic-measures:investment 3, observatory-developments:ai-geopolitics 0
+
+Compare intel_records: before 366, now 366 EQUAL
+Compare lpm_cells: before 775, now 775 EQUAL
+Compare sd_duties: before 91, now 91 EQUAL
+Compare sd_delivery: before 403, now 403 EQUAL
+Compare gov_observations: before 132, now 132 EQUAL
+Compare algo_systems: before 9821, now 9821 EQUAL
+Compare im_cases: before 185, now 185 EQUAL
+Compare reports: before 0, now 0 EQUAL
+Compare obs_records: before 1241, now 1241 EQUAL
+
+JSON: {"per_table":{"intel_records":366,"lpm_cells":775,"sd_duties":91,"sd_delivery":403,"gov_observations":132,"algo_systems":9821,"im_cases":185,"reports":0,"obs_records":1241},"rows":[{"dataset":"law-and-standards","table":"intel_records","total":366,"reviewed":0,"awaiting":285,"other":{"archived (merged)":3,"awaiting_verification":78}},{"dataset":"law-provisions","table":"lpm_cells","total":775,"reviewed":null,"awaiting":770,"other":{"candidate":5}},{"dataset":"state-duties","table":"sd_duties","total":91,"reviewed":null,"awaiting":87,"other":{"candidate":2,"rejected":2}},{"dataset":"state-duties","table":"sd_delivery","total":403,"reviewed":null,"awaiting":122,"other":{"rejected":2,"candidate":279}},{"dataset":"governance-implementation","table":"gov_observations","total":132,"reviewed":76,"awaiting":0,"other":{"proposed":31,"withdrawn":25}},{"dataset":"algorithm-register","table":"algo_systems","total":9821,"reviewed":0,"awaiting":9821,"other":{}},{"dataset":"incident-map","table":"im_cases","total":185,"reviewed":0,"awaiting":183,"other":{"in_review":2}},{"dataset":"bias-registry","table":"reports","total":0,"reviewed":null,"awaiting":0,"other":{}},{"dataset":"accountability","table":"obs_records","total":33,"reviewed":0,"awaiting":28,"other":{"candidate":3,"in_review":2}},{"dataset":"ai-models","table":"obs_records","total":150,"reviewed":10,"awaiting":0,"other":{"candidate":140}},{"dataset":"ai-risk-assessments","table":"obs_records","total":10,"reviewed":9,"awaiting":0,"other":{"candidate":1}},{"dataset":"ai-risk-register","table":"obs_records","total":44,"reviewed":34,"awaiting":0,"other":{"candidate":10}},{"dataset":"ai-security-incidents","table":"obs_records","total":66,"reviewed":12,"awaiting":0,"other":{"candidate":54}},{"dataset":"enforcement","table":"obs_records","total":133,"reviewed":0,"awaiting":75,"other":{"candidate":57,"in_review":1}},{"dataset":"evaluations","table":"obs_records","total":16,"reviewed":0,"awaiting":14,"other":{"candidate":2}},{"dataset":"impact-assessments","table":"obs_records","total":273,"reviewed":0,"awaiting":192,"other":{"candidate":81}},{"dataset":"observatory-developments","table":"obs_records","total":44,"reviewed":22,"awaiting":0,"other":{"candidate":22}},{"dataset":"public-opinion-ai","table":"obs_records","total":75,"reviewed":75,"awaiting":0,"other":{}},{"dataset":"research-publications","table":"obs_records","total":160,"reviewed":0,"awaiting":0,"other":{"candidate":160}},{"dataset":"safety-commitments","table":"obs_records","total":44,"reviewed":38,"awaiting":0,"other":{"candidate":6}},{"dataset":"safety-frameworks","table":"obs_records","total":27,"reviewed":25,"awaiting":0,"other":{"candidate":2}},{"dataset":"socioeconomic-evidence","table":"obs_records","total":16,"reviewed":0,"awaiting":0,"other":{"candidate":16}},{"dataset":"socioeconomic-indicators","table":"obs_records","total":106,"reviewed":106,"awaiting":0,"other":{}},{"dataset":"standards-implementation","table":"obs_records","total":41,"reviewed":0,"awaiting":40,"other":{"candidate":1}},{"dataset":"strategic-measures","table":"obs_records","total":3,"reviewed":0,"awaiting":0,"other":{"candidate":3}}]}

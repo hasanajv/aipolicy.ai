@@ -6,7 +6,7 @@
   "name": "AI Governance Implementation Database",
   "title": "How the AI Governance Implementation Database is made, and how every figure is calculated",
   "lede": "What an indicator and an observation are, when a value is recorded, how values are confirmed, and the exact rule behind every figure.",
-  "page": "/governance-implementation/",
+  "page": "/rules-in-practice/",
   "codebook": {
     "page": "docs/codebooks/governance-implementation.md",
     "data": "docs/codebooks/json/governance-implementation.json",

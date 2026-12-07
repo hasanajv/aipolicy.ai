@@ -3,6 +3,7 @@
 // observatory that has published items: its first key question that has a figure, with the figure and, where the API
 // returns one, its bar chart (GET /v1/observatories, then /{key}, /{key}/summary and /{key}/indicators). PUBLISHED data
 // only; nothing is typed in. Without the API, or when no observatory has a figure, nothing is shown.
+import { obsHref, obsPartName, obsPartShows } from '../../lib/obs-address.js';   // Phase 1 regrouping: new observatory addresses
 import { useEffect, useState } from 'preact/hooks';
 import H from '../../content/home-design.json';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
@@ -27,15 +28,18 @@ function figure(h) {
 }
 async function loadMultiples() {
   const idx = await getJson('/v1/observatories');
-  const withData = (idx?.items ?? []).filter((o) => o.published_items > 0 && !hiddenHref(`/observatories/${o.key}/`));
+  const withData = (idx?.items ?? []).filter((o) => o.published_items > 0 && !hiddenHref(obsHref(o.key)));
   const out = await Promise.all(withData.map(async (o) => {
     const [ov, sum, ind] = await Promise.all([getJson(`/v1/observatories/${o.key}`), getJson(`/v1/observatories/${o.key}/summary`), getJson(`/v1/observatories/${o.key}/indicators`)]);
     const heads = Object.fromEntries((sum?.headlines ?? []).map((h) => [h.id, h])), charts = Object.fromEntries((ind?.charts ?? []).map((c) => [c.id, c]));
     for (const q of ov?.questions ?? []) {
-      const fig = (q.headlines ?? []).map((id) => figure(heads[id])).find(Boolean);
+      const fh = (q.headlines ?? []).map((id) => heads[id]).find((h) => figure(h));
+      const fig = fh && figure(fh);
       if (!fig) continue;
+      // a view split between parts (Phase 1): the question belongs to the part that shows the figure's tracker
+      if (!obsPartShows(o.key, fh.tracker)) continue;
       const chart = (q.charts ?? []).map((id) => charts[id]).find((c) => c && Array.isArray(c.bars) && c.bars.some((b) => b.total > 0));
-      return { key: o.key, name: o.short_name ?? o.name, position: o.position, question: strip(q.question), fig, chart };
+      return { key: o.key, tracker: fh.tracker, name: obsPartName(o.key, fh.tracker) ?? o.short_name ?? o.name, position: o.position, question: strip(q.question), fig, chart };
     }
     return null;
   }));
@@ -69,7 +73,7 @@ export default function ObsKeyQuestions() {
             return (
               <Figure as="h3" no={String(s.position).padStart(2, '0')} kicker={s.name} title={s.question} headline={s.fig} legend={b?.legend}
                 chart={b && <Chart svg={b.svg} />} foot={b && b.total > b.shown ? fill(L.multiples.shown, { n: b.shown, total: b.total }) : undefined}
-                more={{ href: `/observatories/${s.key}/`, label: L.multiples.open }} />
+                more={{ href: obsHref(s.key, s.tracker), label: L.multiples.open }} />
             );
           })}
         </div>

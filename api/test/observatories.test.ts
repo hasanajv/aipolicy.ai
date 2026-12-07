@@ -57,7 +57,7 @@ describe('migrations 290–293: two record types, six observatories, the renamed
     for (const t of tasks) expect(t).toMatchObject({ enabled: false, mode: 'B', ledger: 'operational' });
     for (const o of INTEL_OBSERVATORIES) expect(tasks.map((t) => t.task)).toContain(o.aiTask);
     expect((await db.query<any>(`SELECT id, name FROM ds_datasets WHERE id IN ('evaluations','accountability','governance-implementation') ORDER BY id`)).rows).toEqual([
-      { id: 'accountability', name: 'AI Accountability & Remedy Database' }, { id: 'evaluations', name: 'AI System Evaluation & Audit Database' }, { id: 'governance-implementation', name: 'AI Governance Implementation Database' }]);
+      { id: 'accountability', name: 'AI Remedy Database' }, { id: 'evaluations', name: 'AI Evaluation & Audit Database' }, { id: 'governance-implementation', name: 'AI Governance Implementation Database' }]);
     expect((await db.query(`SELECT 1 FROM ds_datasets WHERE kind <> 'intelligence_observatory' AND (name || coalesce(citation, '')) ILIKE '%Observatory%'`)).rows).toHaveLength(0);
     expect(GATED_DATASETS).toEqual(expect.arrayContaining(['ai-models', 'research-publications']));
   });
@@ -160,7 +160,7 @@ describe('the observatories: views over published records only', () => {
     const pub = await papers();
     expect(pub.total).toBe(1);
     // the observatory counts, the database lists (owner decision of 1 Dec 2026): no paper list here
-    expect(pub).toMatchObject({ view: 'link', database: { dataset: 'research-publications', href: '/research-publications/' } });
+    expect(pub).toMatchObject({ view: 'link', database: { dataset: 'research-publications', href: '/research/library/' } });
     expect(pub.items).toBeUndefined();
     expect((await ctx.call('GET', '/v1/observatories/ai-research/trackers/papers/data')).status).toBe(404);
     // the linking contract: the database answers the observatory's filters (topics, institution, from, to; type on the page)

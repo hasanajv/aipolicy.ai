@@ -6,7 +6,7 @@
   "name": "Research Publications",
   "title": "How the Research Publications database is made, and how every figure is calculated",
   "lede": "Which publications are included, where they are found, how they are checked, and the exact rule behind every number and chart.",
-  "page": "/research-publications/",
+  "page": "/research/library/publications/",
   "codebook": {
     "page": "docs/codebooks/research-publications.md",
     "data": "docs/codebooks/json/research-publications.json",

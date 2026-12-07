@@ -86,6 +86,16 @@ for (const h of hiddenRoutes()) {
   rule(h.prefix ? `${h.route}*` : h.route, h.fallback, '302');
 }
 
+// Phase 1 regrouping (owner, 7 Dec 2026; content/redirects-2026-12.json = docs/REDIRECTS-2026-12.md): every old index
+// address of a database or observatory that moved. A forward page is built at each old address (pages/[...moved].astro,
+// for hosts without _redirects), so the rule is forced (301!): the server answers with the 301, not with that page.
+lines.push('', '# Phase 1 regrouping, 7 Dec 2026 (content/redirects-2026-12.json)');
+const REGROUP = JSON.parse(fs.readFileSync(path.join(siteDir, 'src/content/redirects-2026-12.json'), 'utf8')).forwards;
+for (const a of REGROUP) {
+  if (!resolveInBuild(dist, a.to)) { skipped.push(`${a.from}: target ${a.to} is not a page of this build`); continue; }
+  rule(a.from, a.to, '301!');
+}
+
 lines.push('', '# Short addresses (owner decision D7, 24 Nov 2026)');
 for (const a of SHORT_ADDRESSES) {
   if (a.onlyWhenIndexable) continue;   // /ai-governance/ is the page's own address: nothing to redirect (listed for the record)

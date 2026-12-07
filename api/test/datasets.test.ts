@@ -1,4 +1,5 @@
 // M1.4 — dataset metadata registry and GET /v1/datasets.
+import { DATABASE_GROUPS, DATABASES } from '../src/modules/datasets/grouping.js';
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { setup, staffCaller, codeReports } from './helpers.js';
@@ -16,6 +17,8 @@ import { UNLISTED_BY_DESIGN } from '../src/routes/dictionary.js';
 // retired row of ds_datasets stays.
 const REMOVED = ['procurement'];
 const PUBLIC = ['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register', 'impact-assessments', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
+// Phase 1 (owner, 7 Dec 2026): GET /v1/datasets lists them in the order of the 8 + 4 grouping (modules/datasets/grouping.ts).
+const PUBLIC_GROUPED = ['law-and-standards', 'governance-implementation', 'standards-implementation', 'algorithm-register', 'impact-assessments', 'evaluations', 'incident-map', 'bias-registry', 'enforcement', 'accountability'];
 // No observatory is planned any more (governance-implementation left 'planned' with migration 145).
 const PLANNED: string[] = [];
 // In development but not listed publicly: none since migration 146 (the Governance Implementation Observatory is listed).
@@ -28,7 +31,7 @@ describe('GET /v1/datasets', () => {
     const res = await ctx.call('GET', '/v1/datasets');
     expect(res.status).toBe(200);
     const body = await res.json() as { items: any[]; total: number };
-    expect(body.items.map((d) => d.id)).toEqual(PUBLIC);
+    expect(body.items.map((d) => d.id)).toEqual(PUBLIC_GROUPED);
     for (const d of body.items) {
       expect(d.name).toBeTruthy();
       expect(d.description).toBeTruthy();
@@ -273,13 +276,12 @@ describe('Database placement (owner, 24 Nov 2026; the Explore menu of M8.6 remov
     expect(siteJson('research-assistant.json').pageTitle.startsWith(ra.label)).toBe(true);
     expect(ra.inBuild).toBe('');
     expect(JSON.stringify(nav.main)).not.toContain(ra.href);
-    // IA review change 1 (1 Dec 2026): the Databases arm lists the databases in four subject groups, the AI Law Provision
-    // Matrix under Laws and rules; every public dataset appears in exactly one group or under "Other databases"
+    // Phase 1 (owner, 7 Dec 2026; replaces IA review change 1 of 1 Dec 2026): the Databases arm lists the 8 databases in
+    // four groups, in the order and with the keys of api/src/modules/datasets/grouping.ts; each entry once
     const groups = db.cards.groups as { id: string; title: string; items: string[] }[];
-    expect(groups.map((g) => g.title)).toEqual(['Laws and rules', 'AI in government', 'Oversight and enforcement', 'Harm and remedy']);
-    expect(groups[0]!.items).toContain('law-provisions');
+    expect(groups.map((g) => g.title)).toEqual(DATABASE_GROUPS.map((g) => g.heading));
+    expect(groups.map((g) => [g.id, g.items])).toEqual(DATABASE_GROUPS.map((g) => [g.key, DATABASES.filter((d) => d.group === g.key).map((d) => d.key)]));
     const grouped = groups.flatMap((g) => g.items);
-    expect(new Set(grouped).size).toBe(grouped.length);
-    for (const id of grouped.filter((x) => x !== 'law-provisions')) expect(PUBLIC, id).toContain(id);
+    expect(new Set(grouped).size).toBe(8);
   });
 });

@@ -1,0 +1,19 @@
+---
+// Research & Analysis library: Research Publications (Phase 1 regrouping, owner 7 Dec 2026: the database moves into Research &
+// Analysis as its library; moved from /research-publications/, which forwards here; docs/REDIRECTS-2026-12.md).
+// Research Publications — the database page (1 Dec 2026, DRAFT, noindex). The AI Research and AI Safety observatories link
+// here with their filters: ?topics=a,b (any of) · institution=<name> · type=<publication type> · open_access · from/to=YYYY-MM.
+import ExploreEntry from '../../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
+import Shell from '../../../components/observatory/ResearchPublicationsShell.astro';
+import Explorer from '../../../components/observatory/ResearchPublicationsExplorer.jsx';
+import T from '../../../content/research-publications.json';
+import { PlainWords } from '../../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
+import DsRuntime from '../../../components/ds/DsRuntime.astro';
+import '../../../styles/ds-method.css';
+---
+<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <div class="ds-plain-slot"><PlainWords page="research-publications" /></div>
+  <DsRuntime />
+  <ExploreEntry client:load dataset="research-publications" />
+  <Explorer client:load />
+</Shell>

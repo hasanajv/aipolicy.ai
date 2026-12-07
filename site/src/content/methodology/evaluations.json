@@ -3,8 +3,8 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "evaluations",
   "kind": "database",
-  "name": "AI System Evaluation & Audit Database",
-  "title": "How the AI System Evaluation & Audit Database is made, and how every figure is calculated",
+  "name": "AI Evaluation & Audit Database",
+  "title": "How the AI Evaluation & Audit Database is made, and how every figure is calculated",
   "lede": "What one record is, which evaluations are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
   "page": "/evaluations/",
   "codebook": {
@@ -865,7 +865,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI System Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
+          "text": "aipolicy ({year}). AI Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

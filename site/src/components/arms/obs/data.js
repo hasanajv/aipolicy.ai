@@ -19,6 +19,75 @@ export function sourceFor(key, preview) {
   };
 }
 
+/**
+ * A part of an observatory that shows only some records of a former observatory view (Phase 1 regrouping, 7 Dec 2026;
+ * content/arms/observatories.json part `scope`, mirroring api/src/modules/datasets/grouping.ts): the view's answers narrowed
+ * to the part's trackers (with their charts, figures, questions, feed items and method entries) and to the part's links
+ * under "Related in our databases". A part without trackers counts the records of its links. Anything outside the scope
+ * (e.g. the geopolitics agreements, held for the owner's decision) is never shown on the part.
+ */
+export function scopedSource(src, scope) {
+  if (!scope) return src;
+  const T = new Set(scope.trackers ?? []);
+  const R = new Set(scope.related ?? []);
+  let chartTracker = null;   // chart id → tracker (the overview lists charts without their tracker; the indicators say it)
+  const chartsOk = async () => {
+    if (chartTracker) return chartTracker;
+    const ind = T.size ? await src.get('/indicators') : { data: null };
+    chartTracker = Object.fromEntries((ind.data?.charts ?? []).map((c) => [c.id, c.tracker]));
+    return chartTracker;
+  };
+  const chartIn = (ct, id) => T.size > 0 && (ct[id] == null || T.has(ct[id]));
+  const narrowQuestions = (qs, ct, heads) => (qs ?? []).map((q) => ({ ...q, charts: (q.charts ?? []).filter((id) => chartIn(ct, id)),
+    headlines: (q.headlines ?? []).filter((id) => !heads || heads.has(id)) })).filter((q) => q.charts.length || q.headlines.length);
+  return {
+    mode: src.mode,
+    scope,
+    get: async (path) => {
+      const [route] = path.split('?');
+      const r = await src.get(path);
+      const d = r.data;
+      if (!d) return r;
+      const ok = (data) => ({ ...r, data });
+      if (route === '' || route === '/') {
+        const ct = await chartsOk();
+        const trackers = (d.trackers ?? []).filter((t) => T.has(t.key));
+        const charts = (d.charts ?? []).filter((c) => chartIn(ct, c.id));
+        let published = trackers.reduce((n, t) => n + (t.items ?? 0), 0);
+        if (!trackers.length && R.size) {
+          const rel = await src.get('/related');
+          published = (rel.data?.items ?? []).filter((x) => R.has(x.href)).reduce((n, x) => n + (x.published_records ?? 0), 0);
+        }
+        const sum = T.size ? await src.get('/summary') : { data: null };
+        const heads = sum.data ? new Set((sum.data.headlines ?? []).filter((h) => T.has(h.tracker)).map((h) => h.id)) : null;
+        return ok({ ...d, trackers, charts, published_items: published, latest_activity: trackers.length ? d.latest_activity : null,
+          lead_chart: charts.some((c) => c.id === d.lead_chart) ? d.lead_chart : null, questions: narrowQuestions(d.questions, ct, heads), planned: [] });
+      }
+      if (route === '/summary') {
+        const ct = await chartsOk();
+        return ok({ ...d, headlines: (d.headlines ?? []).filter((h) => T.has(h.tracker)), lead_chart: chartIn(ct, d.lead_chart) ? d.lead_chart : null });
+      }
+      if (route === '/indicators') return ok({ ...d, charts: (d.charts ?? []).filter((c) => T.has(c.tracker)) });
+      if (route === '/related') return ok({ ...d, items: (d.items ?? []).filter((x) => R.has(x.href)) });
+      if (route === '/method') {
+        const ct = await chartsOk();
+        return ok({ ...d, sources: T.size ? d.sources : [], trackers: (d.trackers ?? []).filter((t) => T.has(t.key)),
+          charts: (d.charts ?? []).filter((c) => chartIn(ct, c.id)), questions: narrowQuestions(d.questions, ct, null) });
+      }
+      if (route === '/feed') {
+        // the feed of a view lists its developments and its trackers' items; a part keeps its own trackers' items only
+        const keep = (it) => T.has(it.tracker);
+        const items = (d.items ?? []).filter(keep), recent = (d.recent ?? []).filter(keep);
+        const all = items.length === (d.items ?? []).length && recent.length === (d.recent ?? []).length;
+        return ok({ ...d, items, recent, months: all ? d.months : [], total: all ? d.total : recent.length, month_total: items.length, not_listed: all ? d.not_listed : 0 });
+      }
+      const m = /^\/trackers\/([a-z_-]+)/.exec(route);
+      if (m && !T.has(m[1])) return { status: 404, data: null };
+      return r;
+    },
+  };
+}
+
 /** GET a path of the source → { state: offline | loading | ok | empty | failed, data }. 404 = not public (yet). */
 export function useGet(src, path) {
   const [r, set] = useState({ state: src.mode === 'offline' ? 'offline' : 'loading', data: null, path: null });

@@ -2,6 +2,7 @@
 // (admin/research-drafts.ts). SAMPLE DATA ONLY: every figure, text and draft below is invented for the demo build and
 // marked "(demo)" or "Sample"; nothing is fetched, saved or sent, and reloading resets everything.
 import { monthlyRunsFor, MONTHLY_GATED } from './demo-monthly-update.js';
+import { newName } from './grouping.js';
 
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 // [id, name, area, kind, published, held, candidates, in review, review tasks, open corrections]
@@ -16,7 +17,7 @@ const DBS = [
   ['standards-implementation', 'Standards Implementation Tracker', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],
   ['accountability', 'AI Accountability & Remedy Database', 'observatories', 'observatory', 5, 1, 2, 1, 8, 0],
   ['governance-implementation', 'AI Governance Implementation Database', 'observatories', 'governance', 6, 2, 4, 0, 4, 0],
-  // aipolicy 2.0 Pillar 2: the observatories' two record datasets and the six observatories (views; sample counts)
+  // aipolicy 2.0 Pillar 2: the observatories' two record datasets (the 4 observatories are views; sample counts)
   ['ai-models', 'AI Models', 'observatories', 'observatory', 0, 0, 3, 0, 3, 0],
   ['research-publications', 'Research Publications', 'observatories', 'observatory', 0, 0, 5, 0, 5, 0],
   ['observatory-developments', 'Field Developments', 'observatories', 'observatory', 0, 0, 4, 0, 4, 0],
@@ -35,7 +36,7 @@ const DBS = [
   ['ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory', 'observatories', 'lens', 9, 0, 1, 0, 0, 0],
   ['ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'observatories', 'lens', 30, 0, 1, 0, 0, 0],
   ['ai-research-observatory', 'AI Research Intelligence Observatory', 'observatories', 'lens', 0, 0, 5, 0, 0, 0],
-].map(([id, name, area, kind, published, held, candidates, in_review, tasks, corrections]) => ({ id, name: `${name} (demo)`, area, kind, published, held, candidates, in_review, tasks, corrections }));
+].map(([id, name, area, kind, published, held, candidates, in_review, tasks, corrections]) => ({ id, name: `${newName(id, name)} (demo)`, area, kind, published, held, candidates, in_review, tasks, corrections }));
 const LABEL = { description: 'Description', coverage: 'Coverage note', update_policy: 'How it is updated', limitations: 'Limitations (one per line)', citation: 'How to cite' };
 const texts = Object.fromEntries(DBS.map((d) => [d.id, {
   description: `Sample description of the ${d.name} (demo text, not the real one).`,

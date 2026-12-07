@@ -28,13 +28,13 @@ function charts({ stats, pick, active }) {
 }
 
 const CFG = {
-  dataset: 'research-publications', api: '/v1/research-publications', base: '/research-publications/', T, dated: true,
+  dataset: 'research-publications', api: '/v1/research-publications', base: '/research/library/publications/', method: '/research-publications/methodology/', T, dated: true,
   standingNote: E.standingNote,
   noSummary: true,   // not yet listed in /v1/datasets (DRAFT): the at-a-glance header would only find nothing
   filters: [{ name: 'publication_type', label: F.type }, { name: 'open_access', label: F.openAccess }, { name: 'topics_basis', label: F.topicsBasis }],
   linkFilters: [{ name: 'topics', label: F.topics, show: words }, { name: 'institution', label: F.institution }, { name: 'from', label: F.from, show: month }, { name: 'to', label: F.to, show: month }],
   aliases: { type: 'publication_type' },
-  recordHref: (id) => `/research-publications/?q=${encodeURIComponent(id)}`,
+  recordHref: (id) => `/research/library/publications/?q=${encodeURIComponent(id)}`,
   columns: [
     { label: E.columns.publication, cell: (r) => (r.publication_type === 'preprint' ? <div class="dv-rows__note">{C.preprintNote}</div> : null) },
     { label: E.columns.type, cell: (r) => r.publication_type_label },

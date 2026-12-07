@@ -52,7 +52,7 @@
           },
           {
             "dataset": "impact-assessments",
-            "href": "/impact-assessments/"
+            "href": "/intelligence-hub/algorithm-register/impact-assessments/"
           }
         ]
       },
@@ -62,11 +62,11 @@
         "items": [
           {
             "dataset": "standards-implementation",
-            "href": "/standards-implementation/"
+            "href": "/rules-in-practice/standards/"
           },
           {
             "dataset": "governance-implementation",
-            "href": "/governance-implementation/"
+            "href": "/rules-in-practice/"
           }
         ]
       }
@@ -128,109 +128,46 @@
     "intro": "Each database is a separate, sourced collection. Each card shows what the database holds, how much of it is published today and the date of its data. The figures are read live from the aipolicy API.",
     "groups": [
       {
-        "id": "laws",
-        "title": "Laws and rules",
-        "note": "AI laws, regulations and strategies, the major AI laws compared clause by clause, and the technical standards that laws rely on.",
+        "id": "rules",
+        "title": "The rules",
         "items": [
           "law-and-standards",
-          "law-provisions",
-          "standards-implementation"
+          "rules-in-practice"
         ],
         "color": "#008C99"
       },
       {
-        "id": "government",
-        "title": "AI in government",
-        "note": "AI and algorithms that public bodies say they use, and published assessments of what those systems could do to people.",
+        "id": "systems",
+        "title": "The systems",
         "items": [
           "algorithm-register",
-          "impact-assessments"
+          "evaluations"
         ],
         "color": "#2F5D62"
       },
       {
-        "id": "oversight",
-        "title": "Oversight and enforcement",
-        "note": "Published tests and audits of AI systems, and the fines, orders and court cases about them.",
-        "items": [
-          "evaluations",
-          "enforcement"
-        ],
-        "color": "#7A5C3E"
-      },
-      {
-        "id": "harm",
-        "title": "Harm and remedy",
-        "note": "Documented cases where an AI system harmed people, and your rights and routes to remedy when AI decides about you.",
+        "id": "harms",
+        "title": "The harms",
         "items": [
           "incident-map",
-          "accountability",
           "bias-registry"
         ],
         "color": "#B23B2E"
+      },
+      {
+        "id": "consequences",
+        "title": "The consequences",
+        "items": [
+          "enforcement",
+          "accountability"
+        ],
+        "color": "#7A5C3E"
       }
     ],
     "otherTitle": "Other databases",
     "items": {
-      "incident-map": {
-        "oneLine": "Documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so, each with its public sources.",
-        "count": {
-          "key": "cases",
-          "label": "documented cases"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "AI Incident Map",
-        "n": 1,
-        "page": "/registry/incident-map/",
-        "method": "/registry/incident-map/methodology/"
-      },
-      "evaluations": {
-        "oneLine": "Published evaluations and audits of AI systems and models, with the version and date tested and the evaluator's independence.",
-        "count": {
-          "key": "records",
-          "label": "evaluations"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "AI System Evaluation & Audit Database",
-        "n": 7,
-        "page": "/evaluations/",
-        "method": "/evaluations/methodology/"
-      },
-      "accountability": {
-        "oneLine": "Rights to explanation and human review, complaint routes, appeals and other remedies for AI decisions, each with its legal basis.",
-        "count": {
-          "key": "records",
-          "label": "mechanisms"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "AI Accountability & Remedy Database",
-        "n": 9,
-        "page": "/accountability/",
-        "method": "/accountability/methodology/"
-      },
-      "bias-registry": {
-        "oneLine": "Confidential reports from people who experienced unfair treatment by an AI system. Only aggregate statistics are ever published.",
-        "count": {
-          "key": "reports_in_public_statistics",
-          "label": "reports in the public statistics"
-        },
-        "places": null,
-        "name": "aipolicy Bias Registry",
-        "n": 2,
-        "page": "/registry/",
-        "method": "/methodology/"
-      },
       "law-and-standards": {
-        "oneLine": "AI laws, regulations, strategies and institutions around the world, each record with its sources.",
+        "oneLine": "What the rules on AI say, law by law and article by article.",
         "count": {
           "key": "records",
           "label": "records"
@@ -239,28 +176,50 @@
           "key": "jurisdictions",
           "label": "jurisdictions"
         },
-        "name": "Global AI Law & Standards Database",
-        "n": 3,
+        "name": "AI Law & Standards Database",
+        "n": 1,
         "page": "/intelligence-hub/law-and-standards/",
-        "method": "/intelligence-hub/methodology/"
+        "method": "/intelligence-hub/methodology/",
+        "partsLabel": "Records",
+        "parts": [
+          {
+            "dataset": "law-provisions",
+            "label": "Compare article by article",
+            "href": "/ai-law-provisions/"
+          }
+        ]
       },
-      "enforcement": {
-        "oneLine": "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status.",
-        "count": {
-          "key": "records",
-          "label": "actions and cases"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "AI Enforcement & Litigation Tracker",
-        "n": 8,
-        "page": "/enforcement/",
-        "method": "/enforcement/methodology/"
+      "rules-in-practice": {
+        "oneLine": "Whether the rules are applied: regulators named, deadlines met, guidance issued, duties on the state.",
+        "count": null,
+        "places": null,
+        "name": "Rules in Practice Tracker",
+        "n": 2,
+        "page": "/rules-in-practice/",
+        "method": "/governance-implementation/codebook/",
+        "combined": true,
+        "parts": [
+          {
+            "dataset": "governance-implementation",
+            "label": "Governance implementation",
+            "href": "/rules-in-practice/",
+            "method": "/governance-implementation/codebook/"
+          },
+          {
+            "dataset": "standards-implementation",
+            "label": "Standards implementation",
+            "href": "/rules-in-practice/standards/",
+            "method": "/standards-implementation/methodology/"
+          },
+          {
+            "label": "Deadlines for governments",
+            "href": "/ai-law-provisions/state-duties/",
+            "liveWhen": "stateDuties"
+          }
+        ]
       },
       "algorithm-register": {
-        "oneLine": "Algorithmic and AI systems that public bodies themselves have declared in official registers and inventories.",
+        "oneLine": "The AI systems public bodies use, each with its impact assessment where one is published.",
         "count": {
           "key": "systems",
           "label": "declared systems"
@@ -270,74 +229,90 @@
           "label": "jurisdictions"
         },
         "name": "Global Algorithm Register",
-        "n": 4,
+        "n": 3,
         "page": "/intelligence-hub/algorithm-register/",
-        "method": "/intelligence-hub/algorithm-register/methodology/"
-      },
-      "impact-assessments": {
-        "oneLine": "Impact assessments of AI and algorithmic systems, with their framework, completion and availability.",
-        "count": {
-          "key": "records",
-          "label": "assessments"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "AI Impact Assessment Registry",
-        "n": 5,
-        "page": "/impact-assessments/",
-        "method": "/impact-assessments/methodology/"
-      },
-      "standards-implementation": {
-        "oneLine": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version.",
-        "count": {
-          "key": "records",
-          "label": "pieces of evidence"
-        },
-        "places": {
-          "key": "countries",
-          "label": "countries"
-        },
-        "name": "Standards Implementation Tracker",
-        "n": 11,
-        "page": "/standards-implementation/",
-        "method": "/standards-implementation/methodology/"
-      },
-      "governance-implementation": {
-        "oneLine": "Indicators on AI governance approved by a researcher and observed per jurisdiction, each with its source. Not a ranking.",
-        "count": {
-          "key": "observations",
-          "label": "confirmed observations"
-        },
-        "places": {
-          "key": "jurisdictions",
-          "label": "jurisdictions"
-        },
-        "name": "AI Governance Implementation Database",
-        "n": 10,
-        "page": "/governance-implementation/",
-        "method": "/governance-implementation/codebook/"
-      },
-      "law-provisions": {
-        "oneLine": "Major AI laws compared clause by clause, with the exact words of each law.",
-        "count": {
-          "key": "cells",
-          "label": "coded provisions"
-        },
-        "places": null,
-        "name": "AI Law Provision Matrix",
-        "n": null,
-        "page": "/ai-law-provisions/",
-        "method": "/ai-law-provisions/#method",
+        "method": "/intelligence-hub/algorithm-register/methodology/",
+        "partsLabel": "Systems",
         "parts": [
           {
-            "label": "Deadlines for governments",
-            "href": "/ai-law-provisions/state-duties/",
-            "liveWhen": "stateDuties",
-            "_note": "DRAFT (docs/WORDING-PACK-PROVISIONS.md, \"Duties on the state\"): a part of the matrix (lead decision D4), shown next to it only while it operates."
+            "dataset": "impact-assessments",
+            "label": "Impact assessments",
+            "href": "/intelligence-hub/algorithm-register/impact-assessments/",
+            "method": "/impact-assessments/methodology/"
           }
         ]
+      },
+      "evaluations": {
+        "oneLine": "Whether AI systems were tested, and what the tests found.",
+        "count": {
+          "key": "records",
+          "label": "evaluations"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Evaluation & Audit Database",
+        "n": 4,
+        "page": "/evaluations/",
+        "method": "/evaluations/methodology/"
+      },
+      "incident-map": {
+        "oneLine": "Documented cases where AI harmed people.",
+        "count": {
+          "key": "cases",
+          "label": "documented cases"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Incident Map",
+        "n": 5,
+        "page": "/registry/incident-map/",
+        "method": "/registry/incident-map/methodology/"
+      },
+      "bias-registry": {
+        "oneLine": "What people report to us, as anonymous counts only.",
+        "count": {
+          "key": "reports_in_public_statistics",
+          "label": "reports in the public statistics"
+        },
+        "places": null,
+        "name": "aipolicy Bias Registry",
+        "n": 6,
+        "page": "/registry/",
+        "method": "/methodology/"
+      },
+      "enforcement": {
+        "oneLine": "What regulators and courts did.",
+        "count": {
+          "key": "records",
+          "label": "actions and cases"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Enforcement & Litigation Tracker",
+        "n": 7,
+        "page": "/enforcement/",
+        "method": "/enforcement/methodology/"
+      },
+      "accountability": {
+        "oneLine": "Whether the people affected got anything back: compensation, a decision reversed, a system withdrawn.",
+        "count": {
+          "key": "records",
+          "label": "mechanisms"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Remedy Database",
+        "n": 8,
+        "page": "/accountability/",
+        "method": "/accountability/methodology/"
       }
     },
     "labels": {
@@ -362,7 +337,8 @@
       "byYear": "Entries by year",
       "byYearTip": "{year}: {n}",
       "coverageBar": "{n} of {total} jurisdictions on the aipolicy list",
-      "peak": "peak {year}: {n}"
+      "peak": "peak {year}: {n}",
+      "parts": "Parts"
     },
     "overview": {
       "title": "At a glance",
@@ -375,7 +351,7 @@
         "next": "next monthly update {date}"
       },
       "mapTitle": "Where the databases have published entries",
-      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The AI Governance Implementation Database and the AI Law Provision Matrix are not mapped here: they have no country breakdown on this page yet.",
+      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The Rules in Practice Tracker and the article-by-article comparison of the AI Law & Standards Database are not mapped here: they have no country breakdown on this page yet.",
       "mapLegend": "Databases with entries",
       "mapNone": "none yet",
       "mapTip": "{name}: {n} of the databases",
@@ -399,7 +375,66 @@
       "href": "/ask/",
       "liveWhen": "ask"
     },
-    "_groups_note": "DRAFT (IA review change 1, 1 Dec 2026; docs/architecture/IA-REVIEW-2026-12-01.md §2.2, §4.3): four subject groups replace the \"AI Bias\" and \"Intelligence Hub\" groupings. Group titles and notes are DRAFT, listed in docs/WORDING-PACK-DATABASES.md (\"Subject groups\"). The Bias Registry is shown only once its intake operates (content/features.json biasReporting). The AI Law Provision Matrix is listed under Laws and rules. Databases the API lists that no group names (the AI Governance Implementation Database, which the review moves to Research & Analysis as indicators) appear under otherTitle."
+    "_groups_note": "DRAFT (IA review change 1, 1 Dec 2026; docs/architecture/IA-REVIEW-2026-12-01.md §2.2, §4.3): four subject groups replace the \"AI Bias\" and \"Intelligence Hub\" groupings. Group titles and notes are DRAFT, listed in docs/WORDING-PACK-DATABASES.md (\"Subject groups\"). The Bias Registry is shown only once its intake operates (content/features.json biasReporting). The AI Law Provision Matrix is listed under Laws and rules. Databases the API lists that no group names (the AI Governance Implementation Database, which the review moves to Research & Analysis as indicators) appear under otherTitle.",
+    "partItems": {
+      "law-provisions": {
+        "oneLine": "Major AI laws compared clause by clause, with the exact words of each law.",
+        "count": {
+          "key": "cells",
+          "label": "coded provisions"
+        },
+        "places": null,
+        "name": "AI Law Provision Matrix",
+        "page": "/ai-law-provisions/",
+        "method": "/ai-law-provisions/#method"
+      },
+      "governance-implementation": {
+        "oneLine": "Indicators on AI governance approved by a researcher and observed per jurisdiction, each with its source. Not a ranking.",
+        "count": {
+          "key": "observations",
+          "label": "confirmed observations"
+        },
+        "places": {
+          "key": "jurisdictions",
+          "label": "jurisdictions"
+        },
+        "name": "AI Governance Implementation Database",
+        "page": "/rules-in-practice/",
+        "method": "/governance-implementation/codebook/"
+      },
+      "standards-implementation": {
+        "oneLine": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version.",
+        "count": {
+          "key": "records",
+          "label": "pieces of evidence"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "Standards Implementation Tracker",
+        "page": "/rules-in-practice/standards/",
+        "method": "/standards-implementation/methodology/"
+      },
+      "impact-assessments": {
+        "oneLine": "Impact assessments of AI and algorithmic systems, with their framework, completion and availability.",
+        "count": {
+          "key": "records",
+          "label": "assessments"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "AI Impact Assessment Registry",
+        "page": "/intelligence-hub/algorithm-register/impact-assessments/",
+        "method": "/impact-assessments/methodology/"
+      }
+    },
+    "elsewhere": [
+      "research-publications"
+    ],
+    "_regroup_2026_12": "Phase 1 regrouping (owner, Monday prompt of 7 Dec 2026; docs/PHASE1-PLAN.md): 8 databases in four groups (The rules, The systems, The harms, The consequences) with the approved names and one-line descriptions. Presentation only: dataset ids, tables and record addresses are kept. A merged database shows the databases it was made from as parts (`parts`; their own card wording is in `partItems`). Research Publications moved to Research & Analysis (`elsewhere`: not shown here). Old wording in docs/WORDING-PACK-MONDAY.md."
   },
-  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old \u2192 new in the pack. Not approved yet."
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
 }

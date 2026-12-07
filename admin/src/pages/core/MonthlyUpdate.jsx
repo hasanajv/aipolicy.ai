@@ -1,10 +1,11 @@
-// Settings → Monthly update (owner, 24 Nov 2026): one button that runs every update step of the eleven datasets, in
+// Settings → Monthly update (owner, 24 Nov 2026): one button that runs every update step of all databases, in
 // order, on the shared job queue; live progress while it runs; cancel; and the run report per dataset with links into
 // the review lists, downloadable as Excel. Nothing is published by a run; AI steps wait for the AI switch. After a run, the
 // owner approves (or declines) its changes database by database (migration 258): only then can that database's new items
 // be published.
 import { useEffect, useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, ago, fmtDateTime, saveBlob } from '../../ui.jsx';
+import { regroup, newName } from '../../grouping.js';
 
 const RUN = { queued: ['info', 'Queued'], running: ['work', 'Running'], cancelling: ['work', 'Cancelling'], cancelled: ['off', 'Cancelled'], completed: ['ok', 'Finished'], partial: ['new', 'Finished with problems'], failed: ['bad', 'Failed'] };
 const STEP = { pending: ['off', 'Not started'], queued: ['info', 'Queued'], running: ['work', 'Working'], waiting: ['work', 'Waiting'], succeeded: ['ok', 'Done'], failed: ['bad', 'Failed'],
@@ -30,7 +31,7 @@ export default function MonthlyUpdate({ id }) {
   const workerSeen = d.worker.last_tick_at && Date.now() - new Date(d.worker.last_tick_at).getTime() < 5 * 60_000;
   return (
     <div class="stack">
-      <PageHeader title="Monthly update" sub="Updates all eleven datasets when you ask: every collector, document change detection, verification re-checks, deduplication, relationships, data quality, coverage, the reconciliations and the dataset snapshots. New and changed items go to the review lists; nothing is published by the update."
+      <PageHeader title="Monthly update" sub="Updates all 8 databases when you ask: every collector, document change detection, verification re-checks, deduplication, relationships, data quality, coverage, the reconciliations and the dataset snapshots. New and changed items go to the review lists; nothing is published by the update."
         actions={<><Button onClick={reload}><Icon name="refresh" size={15} />Refresh</Button><Button variant="primary" disabled={!!d.open} onClick={() => setConfirm(true)}>{d.open ? 'An update is running' : 'Run monthly update'}</Button></>} />
 
       <section class="card"><div class="card__pad"><dl class="kv">
@@ -48,7 +49,7 @@ export default function MonthlyUpdate({ id }) {
 
       <Dialog open={confirm} title="Run the monthly update now?" onClose={() => setConfirm(false)}
         footer={<><Button variant="ghost" onClick={() => setConfirm(false)}>Not now</Button><Button variant="primary" loading={busy} onClick={start}>Start the update</Button></>}>
-        <div class="stack" style="gap:8px"><p style="margin:0">The update reads the official sources of all eleven datasets and then runs change detection, the verification re-checks, deduplication, relationships, the data-quality report, coverage, the reconciliations and the dataset snapshots, in that order. It can take hours; you can leave this page and come back.</p>
+        <div class="stack" style="gap:8px"><p style="margin:0">The update reads the official sources of all 8 databases and then runs change detection, the verification re-checks, deduplication, relationships, the data-quality report, coverage, the reconciliations and the dataset snapshots, in that order. It can take hours; you can leave this page and come back.</p>
           <p style="margin:0">Nothing is published: every new or changed item waits in its review list. The Algorithm Register is compared only. {d.ai.paused ? 'AI is paused, so the AI steps wait for the AI switch.' : ''}</p>
           <p class="muted" style="margin:0; font-size:13px">At the end you get the report here (and as Excel); an e-mail notice is sent if an e-mail service is configured.</p></div>
       </Dialog>
@@ -96,7 +97,7 @@ function RunView({ id, onChange }) {
       </section>
 
       {report && <Report report={report} />}
-      {approvals && <Approvals id={id} approvals={approvals} canApprove={canApprove} finished={!OPEN.includes(run.status)} names={Object.fromEntries((report?.datasets ?? []).map((x) => [x.id, x.name]))} onDone={reload} />}
+      {approvals && <Approvals id={id} approvals={approvals} canApprove={canApprove} finished={!OPEN.includes(run.status)} names={Object.fromEntries((report?.datasets ?? []).map((x) => [x.id, newName(x.id, x.name)]))} onDone={reload} />}
 
       <section class="card"><div class="card__head"><h2>Steps</h2><Button size="sm" variant="ghost" onClick={() => setShowSteps(!showSteps)}>{showSteps ? 'Hide details' : 'Show details'}</Button></div>
         <div class="table-wrap"><table class="t"><thead><tr><th scope="col">No.</th><th scope="col">Step</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
@@ -117,7 +118,7 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
   const decide = async (a, decision) => {
     let note = '';
     if (decision === 'decline') { note = prompt('Why do you decline the changes of this database? (kept with the decision)') ?? ''; if (!note.trim()) return; }
-    else if (!confirm(`Approve the changes of ${names[a.dataset] ?? a.dataset} from update #${id}? ${a.effect}`)) return;
+    else if (!confirm(`Approve the changes of ${names[a.dataset] ?? newName(a.dataset)} from update #${id}? ${a.effect}`)) return;
     setBusy(a.dataset);
     const r = await api('POST', `/monthly-update/runs/${id}/approvals/${encodeURIComponent(a.dataset)}`, { decision, note });
     setBusy('');
@@ -131,7 +132,7 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
       <div class="card__pad"><p class="muted" style="margin:0; font-size:13px">Nothing this update found can be published until you approve its database here. You can approve one database and leave the others. {canApprove ? '' : 'Only the owner (a Super Administrator) decides here.'}{finished ? '' : ' Decide when the update has finished.'}</p></div>
       <div class="table-wrap"><table class="t"><thead><tr><th scope="col">Database</th><th scope="col" style="text-align:right">From this update, waiting</th><th scope="col">Decision</th><th scope="col"><span class="sr">Decide</span></th></tr></thead>
         <tbody>{approvals.map((a) => <tr>
-          <td><strong>{names[a.dataset] ?? a.dataset}</strong><div class="muted" style="font-size:12.5px">{a.effect}</div></td>
+          <td><strong>{names[a.dataset] ?? newName(a.dataset)}</strong><div class="muted" style="font-size:12.5px">{a.effect}</div></td>
           <td style="text-align:right">{num(a.waiting)}</td>
           <td style="font-size:13px">{a.decision ? <><span class={`pill pill--${a.decision.decision === 'approved' ? 'ok' : 'off'}`}>{a.decision.decision === 'approved' ? 'Approved' : 'Declined'}</span> by {a.decision.staff_name}, {fmtDateTime(a.decision.decided_at)}
             {a.decision.outcome?.published && <div class="muted">{a.decision.outcome.published.length} published{a.decision.outcome.left_in_review?.length ? `, ${a.decision.outcome.left_in_review.length} left in review` : ''}{a.decision.outcome.released ? `, ${a.decision.outcome.released} released to Verify` : ''}</div>}
@@ -144,7 +145,9 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
   );
 }
 
-function Report({ report: r }) {
+function Report({ report: raw }) {
+  // Datasets under the names of the 8 databases, in their order (Phase 1, 7 Dec 2026; grouping.js). Ids and figures unchanged.
+  const r = { ...raw, datasets: regroup(raw.datasets) };
   return (
     <section class="card"><div class="card__head"><h2>Report</h2><Pill map={RUN} s={r.status} /></div>
       <div class="card__pad stack" style="gap:12px">
@@ -161,7 +164,7 @@ function Report({ report: r }) {
       <div class="table-wrap"><table class="t"><thead><tr><th scope="col" style="min-width:260px">Dataset</th><th scope="col" style="text-align:right">Sources read / tried</th><th scope="col" style="text-align:right">New candidates</th><th scope="col" style="text-align:right">Proposed changes</th>
         <th scope="col" style="text-align:right">Possible duplicates</th><th scope="col" style="text-align:right">Waiting for review</th><th scope="col">Review lists</th></tr></thead>
         <tbody>{r.datasets.map((d) => <tr>
-          <td><strong>{d.name}</strong><div class="muted" style="font-size:12.5px">{d.summary}</div>{d.note && <div class="muted" style="font-size:12.5px">{d.note}</div>}
+          <td>{d.place && <div class="muted" style="font-size:12px">{d.place}</div>}<strong>{d.name}</strong><div class="muted" style="font-size:12.5px">{d.summary}</div>{d.note && <div class="muted" style="font-size:12.5px">{d.note}</div>}
             {d.sources.failures.length > 0 && <details style="font-size:12.5px"><summary>{d.sources.failures.length} failed {d.sources.failures.length === 1 ? 'source' : 'sources'}</summary><ul>{d.sources.failures.slice(0, 40).map((f) => <li><strong>{f.name}</strong>: {f.reason}</li>)}</ul></details>}
             {d.sources.not_collected.length > 0 && <details style="font-size:12.5px"><summary>{d.sources.not_collected.length} linked sources not collected automatically</summary><ul>{d.sources.not_collected.map((f) => <li><strong>{f.name}</strong>: {f.reason}</li>)}</ul></details>}
             {d.errors.map((e) => <div class="err-text" style="font-size:12.5px">{e}</div>)}</td>

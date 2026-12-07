@@ -1,8 +1,8 @@
 // The Databases arm (/databases/, also the app's Databases tab). Owner requests of 1 Dec 2026 ("it has to be super clear";
 // "more advanced visuals and presentation of databases"):
 //   1. "At a glance": live totals, a world coverage map, published entries by database, the latest date of the data;
-//   2. four subject groups (IA review change 1, 1 Dec 2026: Laws and rules · AI in government · Oversight and enforcement ·
-//      Harm and remedy; they replace the AI Bias and Intelligence Hub groupings), each with one card per database: what it holds, how much is published,
+//   2. four groups (Phase 1 regrouping, owner 7 Dec 2026: The rules · The systems · The harms · The consequences; 8 databases,
+//      docs/PHASE1-PLAN.md), each with one card per database: what it holds, how much is published,
 //      a live mini-visual (entries by year where the database dates its entries, and its coverage bar), places covered,
 //      cadence, date of the data, open licence, and the buttons "Browse records" and "Method".
 // Every figure is read live from the API: GET /v1/datasets (counts, dates, licence, addresses), and each database's own
@@ -11,6 +11,9 @@
 // `cards.groups` is shown under "Other databases"; a named one it does not list is left out.
 // The AI Law Provision Matrix is not one of /v1/datasets: its card reads GET /v1/law-provisions/meta. The Bias Registry is
 // left out until its intake operates (content/features.json biasReporting; everything visible is Live).
+// A merged database lists the databases it was made from as its parts (content `cards.items[id].parts`, wording of each
+// part in `cards.partItems`), each with its own live count and address: nothing becomes unreachable. The Rules in Practice
+// Tracker has no dataset of its own (`combined`): its card shows its parts only. Dataset ids are unchanged.
 // Colours: one per group from content `cards.groups`; the map uses one red ramp, light to dark. Wording: `cards` (DRAFT).
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApi } from '../observatory/lib.js';
@@ -65,12 +68,23 @@ function useBreakdowns(ids) {
   return state;
 }
 
+/** Card wording of a database or of a part of a merged database. */
+const wordingOf = (id) => C.items[id] ?? C.partItems?.[id];
+/** parent card id of a part dataset ('impact-assessments' → 'algorithm-register'). */
+const PARENT = Object.fromEntries(Object.entries(C.items).flatMap(([id, w]) => (w.parts ?? []).filter((p) => p.dataset).map((p) => [p.dataset, id])));
+/** The name shown for a dataset: the database's approved name, or "<database>: <part>" for a part. */
+const nameOf = (d) => {
+  if (C.items[d.id]) return C.items[d.id].name;
+  const parent = PARENT[d.id];
+  const part = parent && C.items[parent].parts.find((p) => p.dataset === d.id);
+  return part ? `${C.items[parent].name}: ${part.label}` : d.short_name || d.name;
+};
 const primary = (ds) => {
-  const w = C.items[ds.id], rec = ds.records ?? {};
+  const w = wordingOf(ds.id), rec = ds.records ?? {};
   const k = w?.count?.key ?? Object.keys(rec)[0];
   return k != null && typeof rec[k] === 'number' ? rec[k] : null;
 };
-const placesOf = (ds) => { const w = C.items[ds.id]; return w?.places ? ds.records?.[w.places.key] ?? null : null; };
+const placesOf = (ds) => { const w = wordingOf(ds.id); return w?.places ? ds.records?.[w.places.key] ?? null : null; };
 
 /* ---------- mini visuals on a card ---------- */
 
@@ -110,7 +124,25 @@ function Fact({ label, children }) {
   return <div class="dbc__fact"><dt>{label}</dt><dd>{children}</dd></div>;
 }
 
-function Card({ ds, color, series, juris }) {
+function Parts({ w, byId }) {
+  const parts = (w.parts ?? []).filter(shown);
+  if (!parts.length) return null;
+  return (
+    <div class="dbc__parts">
+      <p class="dbc__parts-k">{L.parts}</p>
+      <ul>
+        {w.partsLabel && <li><span class="dbc__part-name">{w.partsLabel}</span></li>}
+        {parts.map((p) => {
+          const d = p.dataset && byId?.[p.dataset];
+          const n = d ? primary(d) : null, pw = p.dataset ? wordingOf(p.dataset) : null;
+          return <li><a class="dbc__part-name" href={p.href}>{p.label}</a>{n != null && <span class="dbc__part-n"><b>{nf.format(n)}</b> {pw?.count?.label ?? ''}</span>}</li>;
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Card({ ds, color, series, juris, byId }) {
   const w = C.items[ds.id] ?? { oneLine: ds.description, count: null, places: null };
   const count = primary(ds), places = placesOf(ds);
   const withheld = ds.records_withheld;
@@ -119,16 +151,17 @@ function Card({ ds, color, series, juris }) {
   return (
     <li class="dbc" id={`db-card-${ds.id}`} style={`--c:${color}`}>
       <p class="dbc__kicker">
-        <span>{fill(L.kicker, { n: ds.number ?? '' })}</span>
+        <span>{fill(L.kicker, { n: w.n ?? ds.number ?? '' })}</span>
         <Status s={databaseStatus(ds.id)} />
       </p>
-      <h3 class="dbc__name">{ds.page_url ? <a class="dbc__go" href={ds.page_url}>{brandify(ds.name)}</a> : brandify(ds.name)}</h3>
+      <h3 class="dbc__name">{ds.page_url ? <a class="dbc__go" href={ds.page_url}>{brandify(w.name ?? ds.name)}</a> : brandify(w.name ?? ds.name)}</h3>
       <p class="dbc__what">{brandify(w.oneLine)}</p>
-      <p class="dbc__big">
+      {!w.combined && <p class="dbc__big">
         {count != null ? <><b>{nf.format(count)}</b> <span>{w.count?.label ?? ds.record_unit}</span></>
           : withheld ? <span class="dbc__muted">{fill(L.withheld, { k: withheld.threshold ?? '' })}</span>
           : <><b class="dbc__dash">—</b> <span>{w.count?.label ?? ''}</span></>}
-      </p>
+      </p>}
+      <Parts w={w} byId={byId} />
       {years.length > 1 && <YearColumns years={years} color={color} />}
       {w.places && <CoverageBar n={places} total={juris?.summary?.jurisdictions} color={color} />}
       <dl class="dbc__facts">
@@ -147,7 +180,6 @@ function Card({ ds, color, series, juris }) {
         {ds.page_url && !aggregate && EXPLORE.has(ds.id) && <a class="dbc__btn" href={`${ds.page_url}?fx=1`}>{XT.ui.open} <span aria-hidden="true">→</span></a>}
         {ds.page_url && <a class={`dbc__btn${!aggregate && EXPLORE.has(ds.id) ? ' dbc__btn--ghost' : ''}`} href={ds.page_url}>{aggregate ? L.viewStats : L.browse} <span aria-hidden="true">→</span></a>}
         {ds.methodology_url && <a class="dbc__btn dbc__btn--ghost" href={ds.methodology_url}>{L.method}</a>}
-        {(w.parts ?? []).filter(shown).map((p) => <a class="dbc__btn dbc__btn--ghost" href={p.href}>{p.label} <span aria-hidden="true">→</span></a>)}
       </p>
     </li>
   );
@@ -182,7 +214,7 @@ function CoverageMap({ shapes, perCountry, names }) {
   );
 }
 
-function Overview({ items, series, juris, shapes, groupOf }) {
+function Overview({ items, series, juris, shapes, groupOf, cards }) {
   const named = items.filter((d) => primary(d) != null);
   const total = named.reduce((a, d) => a + primary(d), 0);
   const names = useMemo(() => new Map((juris?.items ?? []).map((j) => [j.code, j.name])), [juris]);
@@ -191,7 +223,7 @@ function Overview({ items, series, juris, shapes, groupOf }) {
     const m = new Map();
     const add = (code, db) => { if (!code) return; const a = m.get(code) ?? []; if (!a.includes(db)) a.push(db); m.set(code, a); };
     for (const d of items) {
-      const short = d.short_name || d.name;
+      const short = nameOf(d);
       if (d.id === 'law-and-standards') (juris?.items ?? []).filter((j) => j.records > 0).forEach((j) => add(j.code, short));
       else (series[d.id]?.countries ?? []).forEach((c) => add(c, short));
     }
@@ -210,7 +242,7 @@ function Overview({ items, series, juris, shapes, groupOf }) {
       <div class="dbo__tiles">
         <div class="dbo__tile">
           <b>{nf.format(total)}</b>
-          <span>{fill(O.tiles.entries, { n: items.length })}</span>
+          <span>{fill(O.tiles.entries, { n: cards })}</span>
           <small>{O.tiles.entriesNote}</small>
         </div>
         <div class="dbo__tile">
@@ -255,15 +287,15 @@ function Overview({ items, series, juris, shapes, groupOf }) {
           <ul class="dbo__bars">
             {byCount.map((d) => (
               <li>
-                <a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(d.short_name || d.name)}</a>
-                <span class="dbo__bar-track" title={`${d.name}: ${nf.format(primary(d))}`}>
+                <a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a>
+                <span class="dbo__bar-track" title={`${nameOf(d)}: ${nf.format(primary(d))}`}>
                   <i style={`width:${Math.max(0.6, (primary(d) / max) * 100)}%; background:${GROUP_COLOR[groupOf(d.id)] ?? OTHER};`}></i>
                 </span>
                 <span class="dbo__bar-val">{nf.format(primary(d))}</span>
               </li>
             ))}
             {items.filter((d) => primary(d) == null).map((d) => (
-              <li class="is-muted"><a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(d.short_name || d.name)}</a><span class="dbo__bar-track"></span><span class="dbo__bar-val">{O.withheld}</span></li>
+              <li class="is-muted"><a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a><span class="dbo__bar-track"></span><span class="dbo__bar-val">{O.withheld}</span></li>
             ))}
           </ul>
           <p class="dbo__note">{O.barsNote}</p>
@@ -273,7 +305,7 @@ function Overview({ items, series, juris, shapes, groupOf }) {
               <table class="dbo__table">
                 <thead><tr><th scope="col">{O.table.database}</th><th scope="col">{O.table.group}</th><th scope="col">{O.table.entries}</th><th scope="col">{O.table.places}</th><th scope="col">{O.table.date}</th></tr></thead>
                 <tbody>{items.map((d) => (
-                  <tr><th scope="row">{brandify(d.name)}</th><td>{C.groups.find((g) => g.id === groupOf(d.id))?.title ?? C.otherTitle}</td><td>{primary(d) != null ? nf.format(primary(d)) : O.withheld}</td><td>{placesOf(d) != null ? nf.format(placesOf(d)) : '—'}</td><td>{day(d.data_as_of) ?? '—'}</td></tr>
+                  <tr><th scope="row">{brandify(nameOf(d))}</th><td>{C.groups.find((g) => g.id === groupOf(PARENT[d.id] ?? d.id))?.title ?? C.otherTitle}</td><td>{primary(d) != null ? nf.format(primary(d)) : O.withheld}</td><td>{placesOf(d) != null ? nf.format(placesOf(d)) : '—'}</td><td>{day(d.data_as_of) ?? '—'}</td></tr>
                 ))}</tbody>
               </table>
             </div>
@@ -286,7 +318,7 @@ function Overview({ items, series, juris, shapes, groupOf }) {
 
 // Databases that are shown only while their feature operates (everything visible is Live).
 const HIDDEN = new Set(on('biasReporting') ? [] : ['bias-registry']);
-const MATRIX = C.items['law-provisions'];
+const MATRIX = C.partItems['law-provisions'];
 /** The Provision Matrix as a database card, from its own meta (approved cells only). */
 const matrixItem = (m) => m && ({
   id: 'law-provisions', name: MATRIX.name, short_name: MATRIX.name, number: MATRIX.n, page_url: MATRIX.page, methodology_url: MATRIX.method,
@@ -299,23 +331,31 @@ export default function DatabasesArm({ app = false }) {
   const mx = useApi('/v1/law-provisions/meta');
   const items = [...(s.data?.items ?? []).filter((d) => !HIDDEN.has(d.id)), ...(s.data && mx.data ? [matrixItem(mx.data)] : [])];
   const byId = Object.fromEntries(items.map((d) => [d.id, d]));
-  const named = new Set(C.groups.flatMap((g) => g.items));
-  const others = items.filter((d) => !named.has(d.id));
+  const named = new Set([...C.groups.flatMap((g) => g.items), ...Object.keys(PARENT), ...(C.elsewhere ?? [])]);
+  const shownItems = items.filter((d) => !(C.elsewhere ?? []).includes(d.id));
+  const others = shownItems.filter((d) => !named.has(d.id));
   const state = !apiEnabled ? 'notConnected' : s.loading ? 'loading' : s.error ? 'offline' : 'ok';
   const { series, juris, shapes } = useBreakdowns(items.map((d) => d.id));
-  const groupOf = (id) => C.groups.find((g) => g.items.includes(id))?.id ?? 'other';
+  const groupOf = (id) => C.groups.find((g) => g.items.includes(PARENT[id] ?? id))?.id ?? 'other';
   // Until the API answers (and without it), each card shows its name, what it holds and its two buttons from the
   // build-time fallback in content, with every figure as "—": no number is ever typed in.
   const fallback = (id) => { const w = C.items[id]; return w && { id, name: w.name, number: w.n, page_url: w.page, methodology_url: w.method, status: 'in_development', records: null, update: null, licence: null, fallback: true }; };
+  // A merged database with no dataset of its own: its date, licence and next update are those of its parts.
+  const combined = (id) => {
+    const w = C.items[id], ps = (w.parts ?? []).map((p) => p.dataset && byId[p.dataset]).filter(Boolean);
+    if (!ps.length) return fallback(id);
+    const latest = (k) => ps.map(k).filter(Boolean).sort().pop() ?? null;
+    return { ...fallback(id), fallback: false, records: null, data_as_of: latest((d) => d.data_as_of), update: ps.find((d) => d.update)?.update ?? null, licence: ps.find((d) => d.licence)?.licence ?? null, counted_at: ps[0].counted_at };
+  };
   const groups = [
-    ...C.groups.map((g) => ({ ...g, list: g.items.filter((id) => !HIDDEN.has(id)).map((id) => (state === 'ok' ? byId[id] ?? (id === 'law-provisions' ? fallback(id) : null) : fallback(id))).filter(Boolean) })),
+    ...C.groups.map((g) => ({ ...g, list: g.items.filter((id) => !HIDDEN.has(id)).map((id) => (state === 'ok' ? (C.items[id]?.combined ? combined(id) : byId[id]) : fallback(id))).filter(Boolean) })),
     ...(others.length ? [{ id: 'other', title: C.otherTitle, color: OTHER, list: others }] : []),
   ];
   return (
     <div class={app ? 'dba dba--app' : 'dba'}>
       {!app && <p class="arm-note dba__intro">{brandify(C.intro)}</p>}
       {state !== 'ok' && <p class="dba__state" role="status">{L[state]}</p>}
-      {state === 'ok' && items.length > 0 && <Overview items={items} series={series} juris={juris} shapes={shapes} groupOf={groupOf} />}
+      {state === 'ok' && shownItems.length > 0 && <Overview items={shownItems} series={series} juris={juris} shapes={shapes} groupOf={groupOf} cards={groups.reduce((n, g) => n + g.list.length, 0)} />}
       {groups.map((g) => (
         <section class="arm-section dba__group" aria-labelledby={`db-${g.id}`} data-group={g.id} key={g.id} style={`--c:${g.color}`}>
           <div class="arm-section__head">
@@ -324,7 +364,7 @@ export default function DatabasesArm({ app = false }) {
           </div>
           {g.note && <p class="arm-note">{g.note}</p>}
           <ul class="dbc-list" data-no-justify aria-busy={state === 'loading' ? 'true' : undefined}>
-            {g.list.map((ds) => <Card key={ds.id} ds={ds} color={g.color} series={series[ds.id]} juris={juris} />)}
+            {g.list.map((ds) => <Card key={ds.id} ds={ds} color={g.color} series={series[ds.id]} juris={juris} byId={byId} />)}
           </ul>
         </section>
       ))}

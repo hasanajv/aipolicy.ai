@@ -50,9 +50,9 @@
     "algorithm-register": "Global Algorithm Register",
     "enforcement": "Enforcement & Litigation Tracker",
     "impact-assessments": "AI Impact Assessment Registry",
-    "evaluations": "AI System Evaluation & Audit Database",
+    "evaluations": "AI Evaluation & Audit Database",
     "standards-implementation": "Standards Implementation Tracker",
-    "accountability": "AI Accountability & Remedy Database",
+    "accountability": "AI Remedy Database",
     "governance-implementation": "AI Governance Implementation Database", "state-duties": "Duties on the state (AI Law Provision Matrix)",
     "news": "aipolicy News"
   },

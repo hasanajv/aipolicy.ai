@@ -1,6 +1,7 @@
 // Demo backend for Settings → Automation: Monthly cycle and Schedules & modes (aipolicy 2.0 Phase 4; docs/AUTOMATION.md).
 // SAMPLE DATA ONLY: invented figures (every response carries `demo: true` and the pages say so); nothing is live and
 // nothing is saved beyond this browser tab. Shapes follow api/src/admin/automation-schedules.ts.
+import { newName } from './grouping.js';
 const now = () => new Date().toISOString();
 const period = () => now().slice(0, 7);
 const AGENTS = { collection_extraction: 6, verification_classification: 3, intelligence_analysis: 2, monthly_newsletter: 1, knowledge_engine: 0.5 };
@@ -18,10 +19,10 @@ const state = {
     ...[['law-and-standards', 'Law & Standards'], ['algorithm-register', 'Global Algorithm Register'], ['incident-map', 'AI Incident Map'], ['enforcement', 'Enforcement & Litigation Tracker'],
       ['impact-assessments', 'AI Impact Assessment Registry'], ['evaluations', 'AI System Evaluation & Audit Database'], ['standards-implementation', 'Standards Implementation Tracker'],
       ['accountability', 'AI Accountability & Remedy Database'], ['governance-implementation', 'AI Governance Implementation Database'], ['ai-models', 'AI Models'], ['research-publications', 'Research Publications']]
-      .map(([id, n]) => t('database', id, n)),
+      .map(([id, n]) => t('database', id, newName(id, n))),
     ...[['frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory'], ['ai-safety-observatory', 'AI Safety & Alignment Observatory'], ['ai-risk-observatory', 'AI Risk Intelligence Observatory'],
       ['ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory'], ['ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory'], ['ai-research-observatory', 'AI Research Intelligence Observatory']]
-      .map(([id, n]) => t('observatory', id, n)),
+      .map(([id, n]) => t('observatory', id, newName(id, n))),
     ...Object.entries(AGENTS).map(([id, usd]) => t('agent', id, id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), { share: SHARE_OF[id], enabled: id !== 'intelligence_analysis',
       perRun: { aiUsd: usd, externalUsd: 0, infraUsd: 0, basis: `Planning figure (US$${usd.toFixed(2)} a cycle). Projection, not a measurement.` } })),
     ...['hub-schedule', 'hub-recheck', 'hub-oecd', 'hub-discovery', 'law-monitor', 'collect-sources', 'source-discovery', 'enforcement-collect', 'impact-assessments-collect', 'evaluations-collect', 'standards-collect']

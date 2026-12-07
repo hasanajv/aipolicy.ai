@@ -9,13 +9,13 @@ import '../../styles/hub.css';
 interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'methodology' }
 const { title, lede, pageTitle, description, section = '' } = Astro.props;
 const C = T.common;
-const trail = [{ name: C.crumb.label, href: C.crumb.href }, { name: C.name, href: '/research-publications/' }, ...(section === '' ? [] : [{ name: title }])];
+const trail = [{ name: C.crumb.label, href: C.crumb.href }, { name: C.name, href: '/research/library/publications/' }, ...(section === '' ? [] : [{ name: title }])];
 ---
-<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="observatories" noindex breadcrumbs={trail}>
+<BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="research" noindex breadcrumbs={trail}>
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="research-publications">
       <div class="hb-wrap hb-head__top">
-        <p class="hb-eyebrow hb-crumb"><a href={C.crumb.href}>{C.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/research-publications/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <p class="hb-eyebrow hb-crumb"><a href={C.crumb.href}>{C.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/research/library/publications/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
       </div>

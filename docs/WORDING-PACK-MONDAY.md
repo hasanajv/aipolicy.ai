@@ -1,0 +1,70 @@
+# Wording pack — Monday prompt (7 Dec 2026)
+
+Every public wording change of the Monday prompt (`docs/prompts/MONDAY-2026-12-07.md`), old → new, for the owner's review at the
+next monthly update (rule 1). Names and one-line descriptions marked *approved* come verbatim from Phase 1 (approved by the prompt);
+everything marked *NEW, for review* was published under decision P and may be changed or removed. Other phases add their own sections.
+
+## Phase 1 — website and app (site/): regrouping into 8 databases and 4 observatories
+
+Renaming and counts only; Changelog entries are written in Phase 5. Addresses that moved: `docs/REDIRECTS-2026-12.md`.
+
+| Where (site/src/…) | Old | New |
+|---|---|---|
+| content/arms/databases.json cards.groups | Laws and rules · AI in government · Oversight and enforcement · Harm and remedy (with a note each) | The rules · The systems · The harms · The consequences (approved; group notes removed) |
+| content/arms/databases.json cards.items law-and-standards | Global AI Law & Standards Database — "AI laws, regulations, strategies and institutions around the world, each record with its sources." | AI Law & Standards Database — "What the rules on AI say, law by law and article by article." (approved) |
+| content/arms/databases.json cards.items rules-in-practice | (new card; made from AI Governance Implementation Database, Standards Implementation Tracker, Duties on the state) | Rules in Practice Tracker — "Whether the rules are applied: regulators named, deadlines met, guidance issued, duties on the state." (approved) |
+| content/arms/databases.json cards.items algorithm-register | "Algorithmic and AI systems that public bodies themselves have declared in official registers and inventories." | "The AI systems public bodies use, each with its impact assessment where one is published." (approved) |
+| content/arms/databases.json cards.items evaluations | AI System Evaluation & Audit Database — "Published evaluations and audits of AI systems and models, with the version and date tested and the evaluator's independence." | AI Evaluation & Audit Database — "Whether AI systems were tested, and what the tests found." (approved) |
+| content/arms/databases.json cards.items incident-map | "Documented cases in which an automated or AI system harmed people, or is alleged in legal proceedings to have done so, each with its public sources." | "Documented cases where AI harmed people." (approved) |
+| content/arms/databases.json cards.items bias-registry | "Confidential reports from people who experienced unfair treatment by an AI system. Only aggregate statistics are ever published." | "What people report to us, as anonymous counts only." (approved) |
+| content/arms/databases.json cards.items enforcement | "Regulatory enforcement and court cases concerning AI systems, with official sources and procedural status." | "What regulators and courts did." (approved) |
+| content/arms/databases.json cards.items accountability | AI Accountability & Remedy Database — "Rights to explanation and human review, complaint routes, appeals and other remedies for AI decisions, each with its legal basis." | AI Remedy Database — "Whether the people affected got anything back: compensation, a decision reversed, a system withdrawn." (approved) |
+| content/arms/databases.json cards parts (new labels) | (none) | "Parts" · "Records" · "Compare article by article" (approved) · "Governance implementation" · "Standards implementation" · "Systems" · "Impact assessments" (NEW, for review); "Deadlines for governments" reused |
+| content/arms/databases.json cards.overview.mapNote | "… The AI Governance Implementation Database and the AI Law Provision Matrix are not mapped here: …" | "… The Rules in Practice Tracker and the article-by-article comparison of the AI Law & Standards Database are not mapped here: …" |
+| content/arms/observatories.json description | "Six aipolicy observatories: …" | "Four aipolicy observatories: …" |
+| content/arms/observatories.json title | "Six observatories. Each follows one field as it changes." | "Four observatories. Each follows one field as it changes." |
+| content/arms/observatories.json listTitle | "The six observatories" | "The four observatories" |
+| content/arms/observatories.json items | Frontier AI & Models · AI Safety & Alignment · AI Risk Intelligence · AI Geopolitics & Strategy · AI Socioeconomic Impact · AI Research Intelligence Observatory (former six kept as `views`) | Frontier AI & Commitments Observatory — "What AI companies release and promise." · AI Policy Pipeline Observatory — "What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines." · AI Safety & Risk Observatory — "How serious risks develop." · AI & Society Observatory — "What AI does to people's lives: work, wages, public services, rights." (approved) |
+| content/arms/observatories.json part labels (NEW, for review) | (none) | "Parts" · "Models" · "Chips and export controls" · "National strategies" · "What changed" · "Safety" · "Risk" · "Work, public services and society"; "Deadlines for governments" reused |
+| components/ds/PartNav.astro on the part pages /rules-in-practice/, /rules-in-practice/standards/ and /intelligence-hub/algorithm-register/impact-assessments/ (NEW layout, verification 7 Dec) | "Parts" | "<database name> · Parts" (approved database name shown above the part row, since these pages carry the part's own heading) |
+| content/arms/observatories.json researchTool (NEW, for review) | "AI Research Intelligence Observatory" (observatory 2.6) | "AI Research Intelligence", kicker "Research & Analysis" (a tool of Research & Analysis, /research/intelligence/) |
+| content/research-publications.json common.crumb | "Observatories" → /observatories/ | "Research & Analysis" → /research/ |
+| content/research-publications.json common.observatoryLink | "AI Research Intelligence Observatory" | "AI Research Intelligence" |
+| content/research-publications.json common.empty | "… the AI Research observatory shows what is collected." | "… AI Research Intelligence shows what is collected." |
+| content/services.json | "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research." | "Four observatories: frontier AI and commitments, the policy pipeline, safety and risk, and AI and society." |
+| content/arms/five-arms.json | "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research." | "Four observatories: frontier AI and commitments, the policy pipeline, safety and risk, and AI and society." |
+| content/home.json | "Six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research." | "Four observatories: frontier AI and commitments, the policy pipeline, safety and risk, and AI and society." |
+| content/about.json | "six observatories on frontier AI, safety, risk, geopolitics, socioeconomic impact and research." | "four observatories: frontier AI and commitments, the policy pipeline, safety and risk, and AI and society." |
+| content/home-design.json | ""All six observatories"" | ""All four observatories"" |
+| content/architecture.json | ""fallback": "Six observatories"" | ""fallback": "Four observatories"" |
+| content/architecture.json | ""6 observatories"" | ""4 observatories"" |
+| content/about.json | "are changing: four observatories: frontier AI" | "are changing: four observatories, on frontier AI" |
+| content/home-design.json | ""label": "Frontier AI & Models"" | ""label": "Frontier AI & Commitments"" |
+| content/home-design.json | ""label": "AI Safety & Alignment"" | ""label": "AI Safety & Risk"" |
+| content/home-design.json | ""label": "AI Geopolitics & Strategy"" | ""label": "AI Policy Pipeline"" |
+| content/methodology/frontier-ai.json name, title | "Frontier AI & Model Intelligence Observatory" · "How the Frontier AI & Model Intelligence Observatory is made, …" | "Frontier AI & Commitments Observatory: Models" · "How the models part of the Frontier AI & Commitments Observatory is made, …" |
+| content/methodology/ai-safety.json name, title | "AI Safety & Alignment Observatory" · "How the AI Safety & Alignment Observatory is made, …" | "AI Safety & Risk Observatory: Safety" · "How the safety part of the AI Safety & Risk Observatory is made, …" |
+| content/methodology/ai-risk.json name, title | "AI Risk Intelligence Observatory" · "How the AI Risk Intelligence Observatory is made, …" | "AI Safety & Risk Observatory: Risk" · "How the risk part of the AI Safety & Risk Observatory is made, …" |
+| content/methodology/ai-geopolitics.json name, title | "AI Geopolitics & Strategic Intelligence Observatory" · "How the AI Geopolitics & Strategic Intelligence Observatory is made, …" | "AI Policy Pipeline Observatory: National strategies" · "How the national strategies part of the AI Policy Pipeline Observatory is made, …" |
+| content/methodology/ai-socioeconomic.json name, title | "AI Socioeconomic Impact Observatory" | "AI & Society Observatory" |
+| content/methodology/ai-research.json name, title | "AI Research Intelligence Observatory" · "How the AI Research Intelligence Observatory is made, …" | "AI Research Intelligence" · "How AI Research Intelligence is made, …" |
+| content/plain-words.json obs-* names | "AI Safety & Alignment Observatory", "AI Risk Intelligence Observatory", "AI Geopolitics & Strategy Observatory", "Frontier AI & Models Observatory", "AI Socioeconomic Impact Observatory", "AI Research Intelligence Observatory" | "AI Safety & Risk Observatory: Safety", "AI Safety & Risk Observatory: Risk", "AI Policy Pipeline Observatory: National strategies", "Frontier AI & Commitments Observatory", "AI & Society Observatory", "AI Research Intelligence" |
+| everywhere in site/src (renaming, 1:1, all occurrences) | "Global AI Law & Standards Database" · "AI System Evaluation & Audit Database" · "AI Accountability & Remedy Database" · "Frontier AI & Models Observatory" · "AI Socioeconomic Impact Observatory" · "AI Research Intelligence Observatory" | "AI Law & Standards Database" · "AI Evaluation & Audit Database" · "AI Remedy Database" · "Frontier AI & Commitments Observatory" · "AI & Society Observatory" · "AI Research Intelligence" — files: accountability.json, evaluations.json, dbviz.json, corrections.json, arms/advisory.json, hub/ui.json, hub/ui-register.json, search/ui.json, standards-implementation.json, methodology/{accountability,evaluations,law-and-standards}.json, plain-words.json, components hub/HubEntrance.jsx, hub/HubShell.astro, observatory/{Accountability,Evaluation}Explorer.jsx, pages intelligence-hub.astro, intelligence-hub/law-and-standards.astro |
+| content/redirects-2026-12.json (NEW, for review) | (none) | Forward page: "This page has moved to {title}." · "Open {title}" |
+
+Not changed in Phase 1 (names of parts, still shown on their own part pages): AI Law Provision Matrix, AI Impact Assessment
+Registry, Standards Implementation Tracker, AI Governance Implementation Database. Counts that are computed (`{Count}`, `{groups}`,
+`{groupList}` in five-arms.json via lib/database-count.js) now read eight databases in four groups: the rules, the systems, the harms, the consequences.
+The Intelligence Hub's own entrance keeps its six panels ("each of its six databases", hub/ui-register.json): not a count of the Databases page.
+
+## Approved by owner 7 Dec 2026 (Phase 1 follow-up)
+
+Both changes below are **approved by owner 7 Dec 2026** (published as approved, not for review).
+
+| Where | Old | New |
+|---|---|---|
+| content/hub/ui-register.json `entrance.living.text` (Intelligence Hub entrance, website) | "… It is updated periodically: each of its six databases is built to be updated every month. …" | "… It is updated periodically: each of its eight databases is built to be updated every month. …" |
+| Intelligence Hub entrance panels and "A living database" table (components/hub/HubEntrance.jsx; website and the app's AI Hub tab) | six panels in three groups ("Laws and enforcement", "Public-sector AI", "Implementation in practice"), each with its old name and text; Impact assessments, Standards implementation and Governance implementation as panels of their own | the 8 databases in their 4 groups (The rules, The systems, The harms, The consequences), each panel with its number, its approved name and its approved one-line description (Phase 1; content/arms/databases.json `cards`); merged parts named on their database's panel only ("Parts: Compare article by article" · "Parts: Governance implementation · Standards implementation" · "Parts: Impact assessments"); the table lists the 8 databases by their approved names; the aipolicy Bias Registry stays hidden until it operates |
+| content/arms/observatories.json `pageTitle` (Observatories page title) | "AI Observatories: what is changing in frontier AI, safety, risk and research — aipolicy" | "AI Observatories: what is changing in frontier AI, safety and risk — aipolicy" |
+
+The note above ("The Intelligence Hub's own entrance keeps its six panels") is superseded by these changes.

@@ -10,7 +10,7 @@ import { brandify } from '../Brand.jsx';
 import { API_BASE } from '../../lib/api.js';
 import AU from '../../content/account/ui.json';
 
-export default function UseData({ T, api, base, qs = "" }) {
+export default function UseData({ T, api, base, method, qs = "" }) {
   const E = T.explorer, C = T.common;
   const licence = T.methodology.sections.find((s) => /^Licence/.test(s.h))?.p;
   const q = qs ? `?${qs}` : '';
@@ -30,7 +30,7 @@ export default function UseData({ T, api, base, qs = "" }) {
             <DownloadLink class="hd-btn hd-btn--line" data-json href={`${API_BASE}${api}/export.json${q}`}>{E.formats.json}</DownloadLink>
             <DownloadLink class="hd-btn hd-btn--line" data-r href={`${API_BASE}${api}/export.r.zip${q}`}>{AU.download.formats.r}</DownloadLink>
           </p>
-          <p class="hd-use__a"><a class="hd-btn hd-btn--line" href={`${base}methodology/`}>{C.methodologyLink}</a></p>
+          <p class="hd-use__a"><a class="hd-btn hd-btn--line" href={method ?? `${base}methodology/`}>{C.methodologyLink}</a></p>
         </div>
       </div>
     </section>

@@ -42,6 +42,7 @@ import { automationDemo } from './demo-automation.js';   // aipolicy 2.0 WP4.1/4
 import { agentsDemo } from './demo-agents.js';   // aipolicy 2.0 WP4.4 AI agents and Update approvals (sample data, labelled)
 import { dbWorkspaceDemo } from './demo-db-workspace.js';
 import { ownerDemo } from './demo-owner.js';
+import { newName } from './grouping.js';
 
 // The seven-role matrix (M6.6) is generated from the API's permission table: demo-roles.js.
 const FRAMEWORKS = ['EU AI Act', 'GDPR', 'ISO/IEC 42001', 'NIST AI RMF', 'OECD AI Principles', 'Council of Europe AI Convention', 'UNESCO Recommendation'];
@@ -303,15 +304,15 @@ export async function request(method, path, body, { file = false, text = false, 
       return { schedule: { enabled: s.enabled, day: s.day, hour_utc: s.hour, next_scheduled: next, note: 'One schedule for the three databases. It is carried out by the worker service; if the worker is not running, nothing starts.' },
         downloads,
         databases: [
-          { key: 'hub', name: 'Global AI Law & Standards Database', arm: 'Intelligence Hub', href: '#/hub/monthly', what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',
+          { key: 'hub', name: newName('law-and-standards'), arm: 'Databases · The rules', href: '#/hub/monthly', what: 'Laws, regulations, strategies and institutions on AI, country by country.', mode: 'candidates', mode_label: 'Candidates for review',
             mode_text: 'The monthly run re-checks the official sources of every jurisdiction and proposes changes. An editor verifies each one before it is public. It uses AI only when AI is switched on.',
             data_as_of: hub.last?.finished_at ?? null, figures: [{ label: 'published records', n: hubDash().published ?? 0 }, { label: 'waiting for verification', n: hubPending() }],
             last_run: hub.last ? { id: hub.last.id, period: hub.last.period, status: hub.last.status, requested_by: hub.last.requested_by, requested_at: hub.last.created_at, started_at: hub.last.started_at, finished_at: hub.last.finished_at, error: hub.last.error, stats: {} } : null,
             running: hub.running, next_scheduled: next, worker_last_tick: tick, job_paused: false },
-          { key: 'register', name: 'Global Algorithm Register', arm: 'Intelligence Hub', href: '#/hub/register', what: 'Algorithmic and AI systems that public bodies have declared in official registers and inventories.', mode: 'automatic', mode_label: 'Automatic refresh',
+          { key: 'register', name: newName('algorithm-register'), arm: 'Databases · The systems', href: '#/hub/register', what: 'Algorithmic and AI systems that public bodies have declared in official registers and inventories.', mode: 'automatic', mode_label: 'Automatic refresh',
             mode_text: 'Official registers are downloaded again and compared. New, changed and withdrawn entries become public with the refresh; an entry can be hidden by hand. No AI.',
             data_as_of: reg.last?.finished_at ?? null, figures: [{ label: 'systems', n: reg.systems }, { label: 'hidden by an admin', n: reg.hidden }], last_run: reg.last, running: reg.running, next_scheduled: next, worker_last_tick: tick, job_paused: false, imported: true },
-          { key: 'incidents', name: 'AI Incident Map', arm: 'Bias Registry', href: '#/incident-map', what: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, inquiries and press reports.', mode: 'candidates', mode_label: 'Candidates for review',
+          { key: 'incidents', name: newName('incident-map'), arm: 'Databases · The harms', href: '#/incident-map', what: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, inquiries and press reports.', mode: 'candidates', mode_label: 'Candidates for review',
             mode_text: 'The monthly check reads official feeds for candidate cases, tests source links and flags old statuses. It never publishes: a person reviews and publishes every case. No AI.',
             data_as_of: im.last_run?.finished_at ?? null, figures: [{ label: 'published cases', n: im.published }, { label: 'in review', n: im.in_review }, { label: 'candidates waiting', n: im.candidates }],
             last_run: im.last_run.status === 'queued' ? null : im.last_run, running: im.running, next_scheduled: next, worker_last_tick: tick, job_paused: false },

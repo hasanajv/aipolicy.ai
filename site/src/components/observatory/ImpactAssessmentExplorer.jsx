@@ -54,7 +54,7 @@ const compChip = (r) => {
   return label ? { label, tone: r.completion_status === 'completed' ? 'ok' : 'pending', note: r.completion_status !== 'completed' ? C.notCompletedNote : null } : null;
 };
 const CFG = {
-  dataset: 'impact-assessments', api: '/v1/impact-assessments', base: '/impact-assessments/', T, dated: true,
+  dataset: 'impact-assessments', api: '/v1/impact-assessments', base: '/intelligence-hub/algorithm-register/impact-assessments/', method: '/impact-assessments/methodology/', recordHref: (id) => `/impact-assessments/record/?id=${encodeURIComponent(id)}`, T, dated: true,
   standingNote: E.standingNote, tableNote: C.notProofNote,
   filters: [{ name: 'assessment_type', label: E.filters.type }, { name: 'completion_status', label: E.filters.completion }, { name: 'document_availability', label: E.filters.availability }],
   columns: [

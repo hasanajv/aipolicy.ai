@@ -1,4 +1,4 @@
-// AI Accountability & Remedy Database — the database page (Dec 2026): at-a-glance header, its charts (where the
+// AI Remedy Database — the database page (Dec 2026): at-a-glance header, its charts (where the
 // mechanisms are recorded, kinds of mechanism, who handles it, legal basis, practical availability) and the explorer
 // (dbviz/ObsDatabase.jsx). Reads /v1/accountability/stats and /records, published only. A right in law is not evidence
 // that it is available or effective in practice; the database is not legal advice. Its main date is a date of our own

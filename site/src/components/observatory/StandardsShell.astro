@@ -17,13 +17,13 @@ interface Props { title: string; lede?: string; pageTitle?: string; description?
 const { title, lede, pageTitle, description, section = '', noindex = false, robots, jsonLd, sitemapGroup, lastmod } = Astro.props;
 const C = T.common;
 // The breadcrumb as the page shows it, ending with the page's h1 (BreadcrumbList JSON-LD; existing labels only).
-const trail = [{ name: TL.common.eyebrow, href: '/intelligence-hub/' }, { name: C.name, href: '/standards-implementation/' }, ...(section === '' ? [] : [{ name: title }])];
+const trail = [{ name: TL.common.eyebrow, href: '/intelligence-hub/' }, { name: C.name, href: '/rules-in-practice/standards/' }, ...(section === '' ? [] : [{ name: title }])];
 ---
 <BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex} robots={robots} jsonLd={jsonLd} breadcrumbs={trail} sitemapGroup={sitemapGroup} lastmod={lastmod}>
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="standards-implementation">
       <div class="hb-wrap hb-head__top">
-        <p class="hb-eyebrow hb-crumb"><a href="/intelligence-hub/">{TL.common.eyebrow}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/standards-implementation/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <p class="hb-eyebrow hb-crumb"><a href="/intelligence-hub/">{TL.common.eyebrow}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/rules-in-practice/standards/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
       </div>

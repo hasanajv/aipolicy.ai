@@ -1,4 +1,4 @@
-// AI System Evaluation & Audit Database — the database page (Dec 2026; listed by the owner 18 Nov 2026, evening;
+// AI Evaluation & Audit Database — the database page (Dec 2026; listed by the owner 18 Nov 2026, evening;
 // migration 130): at-a-glance header, its charts (kinds of evaluation, independence of the evaluator, where the evaluated
 // systems are used, evaluations over time) and the explorer (dbviz/ObsDatabase.jsx). Reads /v1/evaluations/stats and
 // /records, published only. Every row shows the evaluator's independence in words ("self-reported by the developer",

@@ -1,7 +1,7 @@
 ---
-// The Intelligence Hub's entrance: the Hub's six databases as large panels in two headed groups ("Laws and
+// The Intelligence Hub's entrance: the 8 databases in their 4 groups (Phase 1, owner 7 Dec 2026; earlier: six panels, "Laws and
 // enforcement", "Public-sector AI"; content/arms/databases.json), and the living-database note with the coverage,
-// profiles and research-assistant links. The databases are separate: among them the Global AI Law & Standards Database
+// profiles and research-assistant links. The databases are separate: among them the AI Law & Standards Database
 // (/intelligence-hub/law-and-standards/, the dashboard that used to be on this address) and the Global Algorithm
 // Register (/intelligence-hub/algorithm-register/).
 import HubShell from '../components/hub/HubShell.astro';
@@ -9,7 +9,7 @@ import HubEntrance from '../components/hub/HubEntrance.jsx';
 import U from '../content/hub/ui-register.json';
 import { isApp } from '../lib/app-mode.js';
 const E = U.entrance;
-// App build: this page is the AI Hub tab, with the same six databases (the AI Incident Map is on the AI Bias tab).
+// App build: this page is the AI Hub tab, with the same 8 databases in 4 groups.
 ---
 <HubShell entrance title="aipolicy Intelligence Hub" lede={E.lede} section="" pageTitle={isApp ? E.appPageTitle : E.pageTitle} description={E.description}>
   <HubEntrance client:load app={isApp} />

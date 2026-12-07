@@ -1,6 +1,7 @@
 // Demo backend for the six intelligence observatories (aipolicy 2.0 Pillar 2; admin/intel-observatories.ts): SAMPLE DATA
 // ONLY. Titles end in "(sample)", addresses are on example.org, counts are sample shapes, not live data. Nothing is saved or
 // sent; reloading resets everything. Real figures come from /admin/api/intel-observatories (written rules, no AI).
+import { newName } from './grouping.js';
 const T = (code, label) => ({ code, label, definition: `${label} (sample definition).`, keywords: [] });
 const OBS = {
   'frontier-ai': ['frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory', [T('model_releases', 'Model releases'), T('benchmarks', 'Performance benchmarks'), T('open_weight_models', 'Open-source and open-weight developments')], [['models', 'ai-models', 'AI models', 0, 3], ['publications', 'research-publications', 'Research publications', 0, 4]]],
@@ -11,6 +12,8 @@ const OBS = {
   'ai-research': ['ai-research-observatory', 'AI Research Intelligence Observatory', [T('academic_publications', 'Academic publications'), T('working_papers', 'Working papers and preprints')], [['publications', 'research-publications', 'Research publications', 0, 5]]],
 };
 const EVIDENCE = { documented_event: { label: 'Documented event', definition: 'Something that happened, documented by the record’s sources (sample definition).' }, potential_risk: { label: 'Potential risk', definition: 'A risk a source states or a test shows could occur (sample definition).' }, speculative_scenario: { label: 'Speculative scenario', definition: 'A possible future scenario; only a person assigns it (sample definition).' } };
+// Phase 1 (7 Dec 2026): each view under the name of the observatory (or Research tool) it now belongs to (grouping.js).
+for (const o of Object.values(OBS)) o[1] = newName(o[0], o[1]);
 const decisions = {};
 const TRACKERS = { 'frontier-ai': [['models', 'Model tracker', 'ai-models', 'table'], ['compute', 'Compute & infrastructure', 'observatory-developments', 'table'], ['developers', 'Developer profiles', 'ai-models', 'profiles']],
   'ai-research': [['papers', 'Paper tracker', 'research-publications', 'table'], ['institutions', 'Institution profiles', 'research-publications', 'profiles'], ['conferences', 'Conference calendar', 'observatory-developments', 'calendar']],

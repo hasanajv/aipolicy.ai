@@ -4,6 +4,7 @@
 // and reloading resets everything. No real person or organisation appears.
 import { monthlyRunsFor, MONTHLY_GATED } from './demo-monthly-update.js';
 import { draftReady } from './demo-weekly.js';
+import { newName } from './grouping.js';
 
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation', 'impact-assessments': 'Impact Assessments',
@@ -15,6 +16,8 @@ const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & S
   'observatory-developments': 'Field Developments', 'safety-commitments': 'Safety Commitments', 'safety-frameworks': 'Safety Frameworks', 'strategic-measures': 'Strategic Measures',
   'ai-risk-register': 'AI Risk Register', 'ai-security-incidents': 'AI Security Incidents', 'ai-risk-assessments': 'AI Risk Assessments', 'socioeconomic-evidence': 'Socioeconomic Evidence',
   'socioeconomic-indicators': 'Socioeconomic Indicators', 'public-opinion-ai': 'Public Opinion on AI' };
+// Phase 1 (7 Dec 2026): the names of the 8 databases and 4 observatories (grouping.js); ids unchanged.
+for (const k of Object.keys(NAMES)) NAMES[k] = newName(k, NAMES[k]);
 const AREA = { 'incident-map': 'incidents', 'law-and-standards': 'hub', 'algorithm-register': 'hub', 'bias-registry': 'reports' };
 const areaOf = (id) => AREA[id] ?? 'observatories';
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
@@ -125,10 +128,10 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] === 'dashboard' && seg[1] === 'today') {
     const needs = [];
     const add = (x) => needs.push(x);
-    if (can('datasets') && can('observatories')) for (const id of [...OBS, 'governance-implementation']) { const s = seed(id); const n = s.items.filter((x) => x.kind !== 'correction').length; if (n) add({ key: `db:${id}`, group: ['evaluations', 'accountability'].includes(id) ? 'AI Bias' : 'Intelligence Hub', label: `${NAMES[id]}: waiting for approval`, n, link: `#/db/${id}/approvals`, hint: '1 held by the source check' }); }
-    if (can('datasets') && can('hub')) add({ key: 'db:law-and-standards', group: 'Intelligence Hub', label: 'Law & Standards: proposals to verify', n: seed('law-and-standards').items.length, link: '#/db/law-and-standards/approvals' });
-    if (can('datasets') && can('incidents')) add({ key: 'db:incident-map', group: 'AI Bias', label: 'Incident Map: new candidates and cases in review', n: 2, link: '#/db/incident-map/approvals' });
-    if (can('reports')) { add({ key: 'registry:new', group: 'AI Bias', label: 'Bias Registry: new reports to look at', n: 3, link: '#/db/bias-registry/incoming', urgent: true }); add({ key: 'registry:messages', group: 'AI Bias', label: 'Bias Registry: unread messages from reporters', n: 1, link: '#/db/bias-registry/messages', urgent: true }); }
+    if (can('datasets') && can('observatories')) for (const id of [...OBS, 'governance-implementation']) { const s = seed(id); const n = s.items.filter((x) => x.kind !== 'correction').length; if (n) add({ key: `db:${id}`, group: 'Databases', label: `${NAMES[id]}: waiting for approval`, n, link: `#/db/${id}/approvals`, hint: '1 held by the source check' }); }
+    if (can('datasets') && can('hub')) add({ key: 'db:law-and-standards', group: 'Databases', label: 'Law & Standards: proposals to verify', n: seed('law-and-standards').items.length, link: '#/db/law-and-standards/approvals' });
+    if (can('datasets') && can('incidents')) add({ key: 'db:incident-map', group: 'Databases', label: 'Incident Map: new candidates and cases in review', n: 2, link: '#/db/incident-map/approvals' });
+    if (can('reports')) { add({ key: 'registry:new', group: 'Databases', label: 'Bias Registry: new reports to look at', n: 3, link: '#/db/bias-registry/incoming', urgent: true }); add({ key: 'registry:messages', group: 'Databases', label: 'Bias Registry: unread messages from reporters', n: 1, link: '#/db/bias-registry/messages', urgent: true }); }
     if (can('news')) add({ key: 'news', group: 'News & Newsletter', label: 'aipolicy News: articles waiting for an editor', n: 2, link: '#/aipolicy-news/articles' });
     if (can('automation') && owner) add({ key: 'monthly', group: 'Updates', label: 'Update #2: databases waiting for your decision', n: 7, link: '#/monthly-update/2', urgent: true });
     // aipolicy Monthly: drafted by itself, published by the owner (25 Nov 2026). The sample draft waits for "read, edit and publish".
@@ -149,16 +152,16 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] === 'dashboard' && seg[1] === 'platform') {
     const F = (group, feature, pub, admin, monitor, unit, how = 'managed') => ({ group, feature, public: pub, how, unit, monitor, admin: admin.map(([href, label, area]) => ({ href, label, allowed: can(area) })) });
     return ok({ note: 'Sample figures (demo). Website texts are kept in the website’s content files and change only with the owner’s approval; everything else has a page here.', features: [
-      F('AI Bias', 'Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v2/reports, /v1/reports (status, messages, deletion)', [['#/db/bias-registry', 'AI Bias → Bias Registry', 'reports']], 23, 'reports received'),
-      F('AI Bias', 'AI Incident Map', '/registry/incident-map/, /v1/incidents', [['#/db/incident-map', 'AI Bias → AI Incident Map', 'incidents']], 36, 'cases published'),
-      F('AI Bias', 'Evaluations', '/evaluations/, /v1/evaluations', [['#/db/evaluations', 'AI Bias → Evaluations', 'observatories']], 3, 'records published'),
-      F('AI Bias', 'Accountability & Remedy', '/accountability/, /v1/accountability', [['#/db/accountability', 'AI Bias → Accountability', 'observatories']], 5, 'records published'),
-      F('Intelligence Hub', 'Law & Standards', '/intelligence-hub/…, /v1/intel', [['#/db/law-and-standards', 'Intelligence Hub → Law & Standards', 'hub']], 110, 'records published'),
-      F('Intelligence Hub', 'Enforcement & Litigation', '/enforcement/, /v1/enforcement', [['#/db/enforcement', 'Intelligence Hub → Enforcement', 'observatories']], 4, 'records published'),
-      F('Intelligence Hub', 'Algorithm Register', '/intelligence-hub/algorithm-register/, /v1/algorithms', [['#/db/algorithm-register', 'Intelligence Hub → Algorithm Register', 'hub']], 900, 'entries listed'),
-      F('Intelligence Hub', 'Impact Assessments', '/impact-assessments/, /v1/impact-assessments', [['#/db/impact-assessments', 'Intelligence Hub → Impact Assessments', 'observatories']], 9, 'records published'),
-      F('Intelligence Hub', 'Standards Implementation', '/standards-implementation/', [['#/db/standards-implementation', 'Intelligence Hub → Standards Implementation', 'observatories']], 2, 'records published'),
-      F('Intelligence Hub', 'Governance Implementation', '/governance-implementation/', [['#/db/governance-implementation', 'Intelligence Hub → Governance Implementation', 'observatories']], 6, 'values public'),
+      F('Databases · The harms', 'aipolicy Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v2/reports, /v1/reports (status, messages, deletion)', [['#/db/bias-registry', 'Databases → aipolicy Bias Registry', 'reports']], 23, 'reports received'),
+      F('Databases · The harms', 'AI Incident Map', '/registry/incident-map/, /v1/incidents', [['#/db/incident-map', 'Databases → AI Incident Map', 'incidents']], 36, 'cases published'),
+      F('Databases · The systems', 'AI Evaluation & Audit Database', '/evaluations/, /v1/evaluations', [['#/db/evaluations', 'Databases → AI Evaluation & Audit Database', 'observatories']], 3, 'records published'),
+      F('Databases · The consequences', 'AI Remedy Database', '/accountability/, /v1/accountability', [['#/db/accountability', 'Databases → AI Remedy Database', 'observatories']], 5, 'records published'),
+      F('Databases · The rules', 'AI Law & Standards Database', '/intelligence-hub/…, /v1/intel', [['#/db/law-and-standards', 'Databases → AI Law & Standards Database', 'hub']], 110, 'records published'),
+      F('Databases · The consequences', 'AI Enforcement & Litigation Tracker', '/enforcement/, /v1/enforcement', [['#/db/enforcement', 'Databases → AI Enforcement & Litigation Tracker', 'observatories']], 4, 'records published'),
+      F('Databases · The systems', 'Global Algorithm Register', '/intelligence-hub/algorithm-register/, /v1/algorithms', [['#/db/algorithm-register', 'Databases → Global Algorithm Register', 'hub']], 900, 'entries listed'),
+      F('Databases · The systems', 'Global Algorithm Register: Impact assessments', '/impact-assessments/, /v1/impact-assessments', [['#/db/impact-assessments', 'Databases → Global Algorithm Register → Impact assessments', 'observatories']], 9, 'records published'),
+      F('Databases · The rules', 'Rules in Practice Tracker: Standards implementation', '/standards-implementation/', [['#/db/standards-implementation', 'Databases → Rules in Practice Tracker → Standards implementation', 'observatories']], 2, 'records published'),
+      F('Databases · The rules', 'Rules in Practice Tracker: Governance implementation', '/governance-implementation/', [['#/db/governance-implementation', 'Databases → Rules in Practice Tracker → Governance implementation', 'observatories']], 6, 'values public'),
       F('News & Newsletter', 'aipolicy News', '/news/…, /v1/news', [['#/aipolicy-news/dashboard', 'News & Newsletter → aipolicy News', 'news']], 42, 'articles published'),
       F('News & Newsletter', 'aipolicy Monthly (sign-up, preferences, archive)', '/newsletter/…, /v1/subscriptions, /v1/newsletter', [['#/newsletter/dashboard', 'News & Newsletter → aipolicy Monthly', 'newsletter']], 41, 'confirmed subscribers'),
       F('Research', 'Research Lab studies', '/experiments/, /v1/experiments', [['#/experiments', 'Research → Research Lab studies', 'experiments']], 1, 'studies live'),

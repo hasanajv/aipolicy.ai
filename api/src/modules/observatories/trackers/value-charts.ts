@@ -1,4 +1,4 @@
-// Charts of PUBLISHED VALUES (step 2, docs/OBSERVATORIES.md §30): the AI Socioeconomic Impact observatory shows official
+// Charts of PUBLISHED VALUES (step 2, docs/OBSERVATORIES.md §30): the AI & Society Observatory (API slug ai-socioeconomic) shows official
 // statistics and survey results, not counts. Values are the producer's own (read from the stored strings), never
 // estimated, filled, combined or ranked; rows are in name order.
 //   lines  — every item is one series of published values over periods (`column` = the periods list field, `value` = the

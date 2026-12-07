@@ -3,6 +3,27 @@
 // (compute.ts); nothing is computed from estimates.
 import type { Db } from '../../db.js';
 import { biasCellMin } from './compute.js';
+import { DATABASE_GROUPS, DATABASES, databaseOf, groupOf, memberOf, observatoryOfSlug, researchPlaceOf } from '../datasets/grouping.js';
+
+/** Phase 1 (7 Dec 2026): where a dataset of the matrix sits in the 8 + 4 grouping (modules/datasets/grouping.ts). */
+export function coverageGroupOf(id: string) {
+  const d = databaseOf(id), g = groupOf(id), m = memberOf(id);
+  if (d && g && m) return { group: g.key, group_heading: g.heading, database: d.key, database_name: d.name, database_number: d.number, part: m.part };
+  const o = observatoryOfSlug(id);
+  if (o) return { group: 'observatories', group_heading: 'Observatories', database: o.key, database_name: o.name, database_number: null, part: null };
+  const r = researchPlaceOf(id);
+  return r ? { group: 'research', group_heading: 'Research & Analysis', database: r.key, database_name: r.name, database_number: null, part: null } : null;
+}
+const rankOf = (id: string) => { const d = databaseOf(id); return d ? d.number * 10 + d.members.findIndex((m) => m.id === id) : 1000; };
+const SUMMED = ['records_collected', 'published', 'awaiting_review', 'rejected', 'verified_human'] as const;
+/** Per new database: its parts' headline figures added up (a figure that applies to no part stays null, never 0). */
+export function groupedTotals(reports: any[]) {
+  return DATABASE_GROUPS.map((g) => ({ key: g.key, heading: g.heading, databases: DATABASES.filter((d) => d.group === g.key).map((d) => {
+    const parts = reports.filter((r) => d.members.some((m) => m.id === r?.dataset));
+    return { key: d.key, number: d.number, name: d.name, datasets: d.members.map((m) => m.id), parts_reported: parts.map((r) => r.dataset),
+      ...Object.fromEntries(SUMMED.map((k) => { const xs = parts.map((r) => r[k]).filter((v) => typeof v === 'number'); return [k, xs.length ? xs.reduce((a, b) => a + b, 0) : null]; })) };
+  }) }));
+}
 
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 export const NO_RECORDS = 'no records collected yet';
@@ -83,7 +104,9 @@ export async function populationReport(db: Db) {
   // History of the headline figures per dataset (last 60 run days).
   const history = (await db.query<any>(`SELECT day::text AS day, dataset, report->'records_collected' AS records, report->'published' AS published, report->'countries_covered' AS countries,
       report->'countries_with_primary_source_coverage' AS primary FROM cov_dataset_days WHERE day > current_date - 60 ORDER BY day, dataset`)).rows;
-  return { ...(await latestRun(db)), day, datasets: rows, history };
+  const datasets = rows.map((r, i) => ({ r, i })).sort((a, b) => rankOf(a.r?.dataset) - rankOf(b.r?.dataset) || a.i - b.i)
+    .map(({ r }) => ({ ...r, grouping: coverageGroupOf(r?.dataset) }));
+  return { ...(await latestRun(db)), day, datasets, groups: groupedTotals(datasets), history };
 }
 
 export async function setLimitation(db: Db, jurisdiction: string, dataset: string, text: string, actor: string) {
@@ -96,7 +119,7 @@ export async function setLimitation(db: Db, jurisdiction: string, dataset: strin
 // ------------------------------------------------------------------ export rows (CSV and Excel)
 
 export const REPORT_COLUMNS: [string, string][] = [
-  ['dataset', 'Dataset id'], ['name', 'Dataset'], ['status', 'Status'], ['sources_identified', 'Sources identified'], ['sources_suggested', 'Sources suggested (pending review)'],
+  ['dataset', 'Dataset id'], ['name', 'Dataset'], ['group_heading', 'Group'], ['database_name', 'Shown in'], ['status', 'Status'], ['sources_identified', 'Sources identified'], ['sources_suggested', 'Sources suggested (pending review)'],
   ['sources_registered', 'Sources registered'], ['sources_official', 'Official sources'], ['sources_collected', 'Sources collected (successful attempt)'],
   ['sources_success_recorded', 'Sources with a success recorded by their collector'], ['sources_not_collected', 'Sources not collected'], ['sources_paid', 'Not collected: paid access'],
   ['languages', 'Source languages'], ['candidates', 'Candidates'], ['records_collected', 'Records collected'], ['extracted', 'Extracted'], ['valid', 'Passing validation'],
@@ -116,7 +139,7 @@ export const MATRIX_COLUMNS: [string, string][] = [
 const NA = 'not applicable';
 export async function exportRows(db: Db) {
   const rep = await populationReport(db);
-  const report = rep.datasets.map((r: any) => ({ ...r, languages: (r.languages ?? []).join('; '), known_gaps: (r.known_gaps ?? []).join(' | '),
+  const report = rep.datasets.map((r: any) => ({ ...r, group_heading: r.grouping?.group_heading ?? '', database_name: r.grouping?.database_name ?? '', languages: (r.languages ?? []).join('; '), known_gaps: (r.known_gaps ?? []).join(' | '),
     verified_dimensions: Object.entries(r.verified ?? {}).map(([k, n]) => `${k}: ${n}`).join('; '),
     ...Object.fromEntries(['candidates', 'records_collected', 'extracted', 'valid', 'verified_human', 'published', 'awaiting_review', 'rejected', 'unresolved_duplicates', 'records_without_jurisdiction'].map((k) => [k, r[k] ?? NA])) }));
   const limits = new Map((await db.query<any>(`SELECT jurisdiction || '|' || dataset AS k, text FROM cov_limitations`)).rows.map((r) => [r.k, r.text]));

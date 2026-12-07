@@ -1,39 +1,16 @@
 ---
-// One of the six observatories (owner decision of 1 Dec 2026; docs/OBSERVATORIES.md §0, §9). The same six parts for every
-// observatory: What's new this month · Trackers · Indicators & timelines · Monthly briefing · Sources & method · Related in
-// our databases. Published items only, read in the browser from the API; honest empty states until a person has published
-// one. Kept noindex while the wording is DRAFT and nothing is published.
-// Review preview (PUBLIC_OBS_REVIEW_PREVIEW=1, never production): the collected candidates are baked in at build time and
-// labelled "Review preview — collected, not yet reviewed or published".
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArmHero from '../../components/arms/ArmHero.astro';
-import { ObservatoryView } from '../../components/arms/Observatories.jsx';
+// One of the four observatories (Phase 1 regrouping, owner 7 Dec 2026; docs/PHASE1-PLAN.md; observatories are views over
+// records, docs/OBSERVATORIES.md §0). This address shows the observatory's first part; its other parts are at
+// /observatories/<slug>/<part>/ (observatories/[slug]/[part].astro). A part shows one of the former observatory views
+// (content/arms/observatories.json `views`, by API slug) or links to a page that already exists. The same parts for every
+// view: What's new this month · Trackers · Indicators & timelines · Monthly briefing · Sources & method · Related in our
+// databases. Published items only, read in the browser from the API. Kept noindex while the wording is DRAFT.
+// Review preview (PUBLIC_OBS_REVIEW_PREVIEW=1, never production): the collected candidates are baked in at build time.
+import ObsPage from '../../components/arms/obs/ObsPage.astro';
 import O from '../../content/arms/observatories.json';
-import { previewSnapshot } from '../../lib/obs-review-preview.js';
-import MethodLayers from '../../components/arms/obs/MethodLayers.astro';
-import DsRuntime from '../../components/ds/DsRuntime.astro';
-import '@fontsource/source-serif-4/400-italic.css';
-import '../../styles/arms.css';
-import '../../styles/observatories.css';
-import '../../styles/ds.css';
-import '../../styles/observatories-ds.css';
-// the method as five peelable layers: content/methodology/<key>.json (DRAFT), one file per observatory
-const METHODS = import.meta.glob('../../content/methodology/*.json', { eager: true }) as Record<string, any>;
 export function getStaticPaths() {
   return O.items.map((o) => ({ params: { slug: o.slug } }));
 }
 const o = O.items.find((x) => x.slug === Astro.params.slug)!;
-const snap = previewSnapshot();
-const method = METHODS[`../../content/methodology/${o.api}.json`]?.default ?? METHODS[`../../content/methodology/${o.api}.json`];
-const preview = snap ? { ...snap.observatories[o.api], generated_at: snap.generated_at } : undefined;
 ---
-<BaseLayout title={`${o.name} — ${O.pageTitleSuffix}`} description={`${o.name}: ${o.short}`} active="observatories" noindex>
-  <DsRuntime />
-  <div class="arm-wrap">
-    <ArmHero num={o.num} kicker={O.kicker} badge={O.badge} title={o.name} lede={o.short} crumb={{ label: O.back, href: '/observatories/' }} />
-    <p class="obs-armline"><span class="obs-armline__k">{O.kicker}</span> {O.armExplainer} <a href={O.difference.href}>{O.difference.link} →</a></p>
-    <ObservatoryView client:load slug={o.slug} preview={preview}>
-      {method?.sections && <MethodLayers slot="method" m={method} />}
-    </ObservatoryView>
-  </div>
-</BaseLayout>
+<ObsPage o={o} part={o.parts[0]} />

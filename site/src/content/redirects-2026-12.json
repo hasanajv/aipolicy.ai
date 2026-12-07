@@ -1,0 +1,17 @@
+{
+  "_status": "Phase 1 regrouping (owner, Monday prompt of 7 Dec 2026; docs/PHASE1-PLAN.md §3): every old page address and where it forwards. The same list is docs/REDIRECTS-2026-12.md (scripts/check-redirects-2026-12.mjs checks they agree and that every forward works in the build). Record, method, codebook and change pages keep their addresses (record ids are unchanged), so they need no forward. Used by pages/[...moved].astro (a forward page at each old address, for hosts without _redirects such as the preview artifacts) and scripts/seo-redirects.mjs (one 301 per address in dist/_redirects).",
+  "moved": "This page has moved to {title}.",
+  "open": "Open {title}",
+  "forwards": [
+    { "from": "/governance-implementation/", "to": "/rules-in-practice/", "title": "Rules in Practice Tracker" },
+    { "from": "/standards-implementation/", "to": "/rules-in-practice/standards/", "title": "Rules in Practice Tracker" },
+    { "from": "/impact-assessments/", "to": "/intelligence-hub/algorithm-register/impact-assessments/", "title": "Global Algorithm Register" },
+    { "from": "/research-publications/", "to": "/research/library/publications/", "title": "Research Publications" },
+    { "from": "/observatories/frontier-ai/", "to": "/observatories/frontier-ai-commitments/", "title": "Frontier AI & Commitments Observatory" },
+    { "from": "/observatories/ai-geopolitics/", "to": "/observatories/policy-pipeline/", "title": "AI Policy Pipeline Observatory" },
+    { "from": "/observatories/ai-safety/", "to": "/observatories/safety-risk/", "title": "AI Safety & Risk Observatory" },
+    { "from": "/observatories/ai-risk/", "to": "/observatories/safety-risk/risk/", "title": "AI Safety & Risk Observatory" },
+    { "from": "/observatories/ai-socioeconomic/", "to": "/observatories/ai-society/", "title": "AI & Society Observatory" },
+    { "from": "/observatories/ai-research/", "to": "/research/intelligence/", "title": "AI Research Intelligence" }
+  ]
+}

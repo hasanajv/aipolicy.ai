@@ -10,6 +10,7 @@
 // indicator is never a prediction; a relationship is never a causal claim; no country ranking is published until the owner
 // approves the benchmark methodology (switch 'benchmark_ranking', OFF). All labels are DRAFT wording.
 
+import { observatoryOfSlug } from '../datasets/grouping.js';
 export const ENGINE_VERSION = 2;
 
 export const OUTPUTS = ['signals', 'early_warning', 'benchmark', 'effectiveness', 'policy_tech_gap', 'comparison', 'timelines', 'trends'] as const;
@@ -146,10 +147,12 @@ export const DEV_KIND_LABELS: Record<string, string> = {
 export const DEV_EVIDENCE_LABELS: Record<string, string> = {
   announced_by_actor: 'Announced by the actor itself', official_record: 'Official record', reported_by_third_party: 'Reported by a third party', scheduled_by_organiser: 'Scheduled by its organiser',
 };
-export const OBSERVATORY_NAMES: Record<string, string> = {
+// Phase 1 (7 Dec 2026): each old observatory slug is labelled with the short name of the observatory it is now shown in
+// (modules/datasets/grouping.ts); AI Research Intelligence is a tool in Research & Analysis and keeps its name. Slugs unchanged.
+export const OBSERVATORY_NAMES: Record<string, string> = Object.fromEntries(Object.entries({
   'frontier-ai': 'Frontier AI & Models', 'ai-safety': 'AI Safety & Alignment', 'ai-risk': 'AI Risk Intelligence', 'ai-geopolitics': 'AI Geopolitics & Strategy',
   'ai-socioeconomic': 'AI Socioeconomic Impact', 'ai-research': 'AI Research Intelligence',
-};
+}).map(([slug, old]) => [slug, observatoryOfSlug(slug)?.short ?? old]));
 /** Institution types (labels of intel/taxonomy.ts INSTITUTION_TYPES, copied: shared modules read dataset tables in SQL only). */
 export const INSTITUTION_TYPE_LABELS: Record<string, string> = {
   ministry: 'Ministry', ai_regulator: 'AI regulatory authority', data_protection_authority: 'Data protection authority', digital_regulator: 'Digital regulator',

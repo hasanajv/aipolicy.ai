@@ -140,7 +140,7 @@ export default function ObsDatabase({ cfg }) {
           </div>
         </div>
       </section>
-      <UseData T={cfg.T} api={cfg.api} base={cfg.base} qs={exportQs} />
+      <UseData T={cfg.T} api={cfg.api} base={cfg.base} method={cfg.method} qs={exportQs} />
       <Drawer id={open} api={cfg.api} dataset={cfg.dataset} href={recordHref} facts={cfg.facts} chips={cfg.chips} onClose={() => setOpen(null)} />
     </div>
   );

@@ -117,3 +117,11 @@
 @media (prefers-reduced-motion: reduce) { .dbc, .dbc__btn, .dbo__map path { transition:none; } .dbc:has(.dbc__go):hover, .dbc:has(.dbc__go:focus-visible) { transform:none; } }
 .dba--app .dbo { margin-top:16px; }
 .dbc__fact:last-child:nth-child(odd) { grid-column:1 / -1; }
+/* Parts of a merged database (Phase 1 regrouping, 7 Dec 2026): the databases it was made from, each with its live count. */
+.dbc__parts { border-top:1px solid #DCD6C8; padding-top:8px; }
+.dbc__parts-k { margin:0 0 4px; font-size:10.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#4A4F5C; }
+.dbc__parts ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.dbc__parts li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; font-size:13.5px; line-height:1.4; min-width:0; }
+.dbc__part-name { color:#161A22; font-weight:700; overflow-wrap:anywhere; }
+.dbc__part-n { color:#4A4F5C; font-size:12.5px; }
+.dbc__part-n b { font-family:'SF Mono','Roboto Mono',monospace; font-variant-numeric:tabular-nums; color:#161A22; }

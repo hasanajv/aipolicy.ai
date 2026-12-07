@@ -3,10 +3,10 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "frontier-ai",
   "kind": "observatory",
-  "name": "Frontier AI & Model Intelligence Observatory",
-  "title": "How the Frontier AI & Model Intelligence Observatory is made, and how every figure is calculated",
+  "name": "Frontier AI & Commitments Observatory: Models",
+  "title": "How the models part of the Frontier AI & Commitments Observatory is made, and how every figure is calculated",
   "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
-  "page": "/observatories/frontier-ai/",
+  "page": "/observatories/frontier-ai-commitments/",
   "codebook": {
     "page": "docs/codebooks/observatory-frontier-ai.md",
     "data": "docs/codebooks/json/observatory-frontier-ai.json",
@@ -60,7 +60,7 @@
         },
         {
           "h": "Related databases",
-          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: AI System Evaluation & Audit Database.",
+          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: AI Evaluation & Audit Database.",
           "source": "api/src/modules/observatories/trackers/registry.ts (related); api/src/modules/observatories/trackers/method.ts (observatoryRelated)"
         },
         {

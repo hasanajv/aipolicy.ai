@@ -40,7 +40,7 @@
       "one": "Enforcement action"
     },
     "accountability": {
-      "name": "AI Accountability & Remedy Database",
+      "name": "AI Remedy Database",
       "one": "Remedy mechanism"
     },
     "impact-assessments": {
@@ -48,7 +48,7 @@
       "one": "Impact assessment"
     },
     "evaluations": {
-      "name": "AI System Evaluation & Audit Database",
+      "name": "AI Evaluation & Audit Database",
       "one": "Evaluation or audit"
     },
     "standards-implementation": {

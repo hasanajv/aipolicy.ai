@@ -170,7 +170,7 @@
       "color": "#2F5D62",
       "status": "live",
       "text": "Six monitoring products on how AI develops: frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
-      "fallback": "Six observatories",
+      "fallback": "Four observatories",
       "count": "{n} observatories · {running} with trackers running",
       "published": "{n} published items"
     },
@@ -461,7 +461,7 @@
         ""
       ],
       "observatories": [
-        "6 observatories",
+        "4 observatories",
         ""
       ],
       "research": [
@@ -892,7 +892,7 @@
             },
             {
               "label": "Impact Assessments",
-              "href": "/impact-assessments/"
+              "href": "/intelligence-hub/algorithm-register/impact-assessments/"
             },
             {
               "label": "Compare jurisdictions",
@@ -909,7 +909,7 @@
             },
             {
               "label": "Standards Implementation",
-              "href": "/standards-implementation/"
+              "href": "/rules-in-practice/standards/"
             },
             {
               "label": "Enforcement & litigation",
@@ -930,7 +930,7 @@
             },
             {
               "label": "Governance Implementation",
-              "href": "/governance-implementation/"
+              "href": "/rules-in-practice/"
             },
             {
               "label": "Corrections and responses",

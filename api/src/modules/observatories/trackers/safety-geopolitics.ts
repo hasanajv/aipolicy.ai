@@ -1,15 +1,19 @@
-// The trackers of AI Safety & Alignment (2.2) and AI Geopolitics & Strategic Intelligence (2.4) — step 2 of the
+// The trackers of AI Safety & Alignment (API slug ai-safety; part "Safety" of the AI Safety & Risk Observatory) and of
+// the former AI Geopolitics view (API slug ai-geopolitics; its thresholds and export controls are the part "Chips and export
+// controls" of the Frontier AI & Commitments Observatory, its national strategies the part "National strategies" of the AI
+// Policy Pipeline Observatory; Phase 1 regrouping, 7 Dec 2026) — step 2 of the
 // observatories as products (owner decisions of 1 Dec 2026: products, not databases; no repetition; maintainable; no
 // garbage; organise and analyse; docs/OBSERVATORIES.md §25–§27). Definitions only: registry.ts places them in the two
 // products; query.ts turns them into SQL. All public wording is DRAFT.
 //
 // No repetition: safety research is a VIEW of Research Publications (no copy); evaluations of named models belong to the
-// AI System Evaluation & Audit Database (UK AISI and NIST CAISSI are collected there), so this observatory links to it and
-// has no evaluation tracker of its own; national AI strategies, action plans and agreements are records of the Global AI
+// AI Evaluation & Audit Database (UK AISI and NIST CAISSI are collected there), so this observatory links to it and
+// has no evaluation tracker of its own; national AI strategies, action plans and agreements are records of the AI
 // Law & Standards Database, linked with counts from "Related in our databases", never re-listed.
 import type { VocabMap } from '../../observatory/types.js';
 import type { ChartSpec, HeadlineSpec, KeyQuestion, ObservatoryProduct, TrackerDef } from './types.js';
 import { inLastMonthsSql, PRECISION_RULE_TEXT } from './dates.js';
+import { databaseLink } from '../../datasets/grouping.js';
 import { RISK_DOMAINS } from '../../datasets/safety-frameworks/frameworks.js';
 import { DEVELOPER_ALIASES } from '../../datasets/safety-commitments/instruments.js';
 
@@ -57,7 +61,7 @@ const COMMITMENTS: TrackerDef = {
     'DRAFT — A candidate is created only when the promise\'s words and the developer\'s name are still on the official page.'],
   upkeep: { path: 'collector_and_manual', sources: ['int-obs-safety-commitment-pages'], load: { items: '0–5 new items a month (a new signatory or instrument); statuses re-checked when a framework is added', minutes: 20 },
     onBreak: 'A page that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin\'s source health; nothing is created from it. The page states when the sources were last checked.',
-    maintainer: 'An analyst of the observatories (admin: AI Safety observatory → Approvals; Safety Commitments → Records), who also adds new instruments to instruments.ts.' },
+    maintainer: 'An analyst of the observatories (admin: AI Safety & Risk Observatory → Safety → Approvals; Safety Commitments → Records), who also adds new instruments to instruments.ts.' },
 };
 
 const DOMAINS_CB = RISK_DOMAINS as unknown as VocabMap;
@@ -100,7 +104,7 @@ const FRAMEWORKS: TrackerDef = {
     'DRAFT — A candidate is created only when every quoted word is still in the document.'],
   upkeep: { path: 'collector_and_manual', sources: ['int-obs-safety-framework-documents'], load: { items: '1–3 new versions a month', minutes: 30 },
     onBreak: 'A document that cannot be read, or whose words changed (usually a new version), is noted in the collection run and the admin\'s source health; a person adds the new version to frameworks.ts. The page states when the sources were last checked.',
-    maintainer: 'An analyst of the observatories (admin: AI Safety observatory → Approvals; Safety Frameworks → Records).' },
+    maintainer: 'An analyst of the observatories (admin: AI Safety & Risk Observatory → Safety → Approvals; Safety Frameworks → Records).' },
 };
 
 export const SAFETY_TOPICS = ['alignment', 'safety_research', 'interpretability', 'robustness', 'evaluation_methods', 'model_evaluations', 'evaluations_and_audits', 'control_oversight', 'human_supervision', 'agentic_risks'];
@@ -108,24 +112,24 @@ export const SAFETY_TOPICS = ['alignment', 'safety_research', 'interpretability'
  *  of which about a third were about safety on a manual check of 25; with this written title rule 41 remain, most of them on
  *  AI safety). Whole words, any case, in the paper's own title. */
 export const SAFETY_TITLE_RULE = String.raw`\m(AI safety|safety|alignment|aligned|misalign\w*|interpretab\w*|mechanistic|red[- ]?team\w*|jailbreak\w*|adversarial|oversight|deceptive|sabotage|reward hacking|dangerous capabilit\w*|guardrails?|harmful|unfaithful|activation patching|backdoor\w*|corrigib\w*|evals?|robustness)\M`;
-/** Safety research: a VIEW of Research Publications (the same records as the AI Research observatory; nothing is copied). */
+/** Safety research: a VIEW of Research Publications (the same records as AI Research Intelligence; nothing is copied). */
 export function safetyResearch(papers: TrackerDef): TrackerDef {
   const arr = `ARRAY[${SAFETY_TOPICS.map(lit).join(',')}]::text[]`;
   return {
     ...papers, observatory: 'ai-safety', key: 'research', label: 'Safety research',
-    description: 'DRAFT — Research publications on AI alignment, interpretability, robustness, evaluation, oversight and agentic risks: the papers of the Research Publications record type with one of these topics. The same records as the AI Research observatory — nothing is copied.',
+    description: 'DRAFT — Research publications on AI alignment, interpretability, robustness, evaluation, oversight and agentic risks: the papers of the Research Publications record type with one of these topics. The same records as AI Research Intelligence — nothing is copied.',
     scope: `t.topics && ${arr} AND o.title ~* ${lit(SAFETY_TITLE_RULE)}`, scopeText: 'Research Publications items with at least one safety topic (alignment, safety research, interpretability, robustness, evaluation methods, model evaluations, evaluations and audits, control and oversight, human supervision, agentic risks) by the written keyword rules of the topic taxonomy, AND a safety term in their own title (the written relevance rule shown in Sources & method).',
     fields: papers.fields.map((f) => (f.key === 'topics' ? { ...f, label: 'Safety topics', sql: `ARRAY(SELECT x FROM unnest(t.topics) x WHERE x = ANY(${arr}))` } : f)),
     filters: papers.filters.filter((f) => f.field !== 'open_access'),
     feed: undefined, compare: undefined,
     // a linked view (owner decision of 1 Dec 2026): the papers open in the Research Publications database with the safety topics
     database: papers.database ? { ...papers.database, params: { topics: SAFETY_TOPICS.join(',') } } : undefined,
-    notes: ['DRAFT — A view of the Research Publications record type: the same papers appear in the AI Research observatory. Inclusion follows written keyword rules; it says nothing about a paper\'s quality.', 'DRAFT — A preprint is not peer-reviewed as such.'],
+    notes: ['DRAFT — A view of the Research Publications record type: the same papers appear in AI Research Intelligence. Inclusion follows written keyword rules; it says nothing about a paper\'s quality.', 'DRAFT — A preprint is not peer-reviewed as such.'],
     inclusion: ['DRAFT — A paper is in this view when the taxonomy\'s written keyword rules give it at least one of the safety topics; "responsible AI" alone is not enough.',
       'DRAFT — Relevance threshold: its own title also names a safety term (AI safety, alignment, misalignment, interpretability, mechanistic, red-teaming, jailbreak, adversarial, oversight, deceptive, sabotage, reward hacking, dangerous capabilities, guardrails, harmful, unfaithful, activation patching, backdoors, corrigibility, evals, robustness).'],
     upkeep: { path: 'monthly_collector', sources: ['int-openalex-api', 'int-arxiv-rss'], load: { items: 'reviewed in Research Publications (no separate review)', minutes: 0 },
       onBreak: 'As for Research Publications: the admin\'s source health shows a failed collection; the page states when the sources were last checked.',
-      maintainer: 'The Research Publications reviewers (admin: AI Research observatory → Approvals).' },
+      maintainer: 'The Research Publications reviewers (admin: Research → AI Research Intelligence (tool) → Approvals).' },
   };
 }
 
@@ -147,7 +151,7 @@ const SAFETY_HEADLINES: HeadlineSpec[] = [
   { id: 'commitments', label: 'Promises tracked', tracker: 'commitments', kind: 'count', basis: 'DRAFT — Promises of the curated instruments, one per developer and instrument.' },
   { id: 'developers', label: 'Developers with a published framework', tracker: 'frameworks', kind: 'distinct', field: 'developer', basis: 'DRAFT — Developers with at least one dated framework version in the tracker.' },
   { id: 'versions', label: 'Framework versions', tracker: 'frameworks', kind: 'count', basis: 'DRAFT — Dated versions, each with its document and words.' },
-  { id: 'papers', label: 'Safety research papers', tracker: 'research', kind: 'count', basis: 'DRAFT — Research Publications items with a safety topic and a safety term in their title (a view; the same records as the AI Research observatory).' },
+  { id: 'papers', label: 'Safety research papers', tracker: 'research', kind: 'count', basis: 'DRAFT — Research Publications items with a safety topic and a safety term in their title (a view; the same records as AI Research Intelligence).' },
 ];
 const SAFETY_QUESTIONS: KeyQuestion[] = [
   { id: 'delivery', question: 'DRAFT — Which developers\' safety commitments have public evidence of delivery?', charts: ['commitments_by_status'], headlines: ['seoul_done'],
@@ -158,7 +162,11 @@ const SAFETY_QUESTIONS: KeyQuestion[] = [
     method: 'DRAFT — Every dated version is a dot at the date its document states; the first version in the tracker is marked apart from revisions.' },
 ];
 
-// ------------------------------------------------------------------ AI Geopolitics & Strategic Intelligence (2.4)
+// ------------------------------------------------------------------ the former AI Geopolitics view (API slug ai-geopolitics)
+// Shown since 7 Dec 2026 as the part "Chips and export controls" of the Frontier AI & Commitments Observatory (THRESHOLDS,
+// EXPORT_CONTROLS, their charts, figures and questions) and the part "National strategies" of the AI Policy Pipeline
+// Observatory (the national-strategies link below). Its agreements, investments and own developments fit neither: stored,
+// not shown publicly, listed for the owner (docs/PHASE1-HIDDEN-GEOPOLITICS.md).
 export const JURISDICTIONS: VocabMap = {
   EU: { label: 'European Union' }, US: { label: 'United States' }, CN: { label: 'China' }, GB: { label: 'United Kingdom' }, JP: { label: 'Japan' }, KR: { label: 'South Korea' },
   NL: { label: 'Netherlands' }, DE: { label: 'Germany' }, FR: { label: 'France' }, CA: { label: 'Canada' }, BR: { label: 'Brazil' }, IN: { label: 'India' }, TW: { label: 'Taiwan' },
@@ -180,10 +188,10 @@ const common = (extra: TrackerDef['fields']): TrackerDef['fields'] => [
 ];
 const GEO_UPKEEP_PAGES = { path: 'collector_and_manual' as const, sources: ['int-obs-geopolitics-official-pages'],
   onBreak: 'A page that cannot be read, or whose quoted words changed, is noted in the collection run and the admin\'s source health; nothing is created from it. The page states when the sources were last checked.',
-  maintainer: 'An analyst of the observatories (admin: AI Geopolitics observatory → Approvals; Strategic Measures → Records), who adds new entries to curated.ts.' };
+  maintainer: 'An analyst of the observatories (admin: AI Policy Pipeline Observatory → Geopolitics records → Approvals; Strategic Measures → Records), who adds new entries to curated.ts.' };
 
 // The dividing rule (owner, 1 Dec 2026; migration 355): thresholds in law and export controls are GOVERNANCE INSTRUMENTS. They
-// live in the Global AI Law & Standards Database — thresholds as values of the AI Law Provision Matrix's threshold provision
+// live in the AI Law & Standards Database — thresholds as values of the AI Law Provision Matrix's threshold provision
 // (lpm_threshold_values), export controls and chip measures as Law & Standards records (subtypes export_control,
 // chip_policy) — and are reviewed there. These two trackers are VIEWS over that database (obsv_ls_thresholds,
 // obsv_ls_export_controls): every row links to its database record; nothing is stored in the observatory.
@@ -194,7 +202,7 @@ const LS_UPKEEP = { path: 'collector_and_manual' as const,
   maintainer: 'The Law & Standards reviewers: thresholds in Law & Standards → Provision Matrix → Threshold values; export controls in Law & Standards → Verification queue (new record candidates).' };
 const THRESHOLDS: TrackerDef = {
   observatory: 'ai-geopolitics', key: 'thresholds', label: 'Compute & capability thresholds in law', evidence: true, fromView: true, evidenceSql: VIEW_EVIDENCE,
-  description: 'DRAFT — Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the Global AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument\'s record.',
+  description: 'DRAFT — Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument\'s record.',
   dataset: 'law-and-standards', target: 'law-thresholds', table: 'obsv_ls_thresholds', scopeText: 'Threshold values of the AI Law Provision Matrix (provision "threshold for the most capable models"), attached to Law & Standards records; shown publicly once a person published the value and its record.',
   view: 'table', title: `o.title`, date: `coalesce(t.event_date, t.effective_date)`,
   fields: [
@@ -221,7 +229,7 @@ const THRESHOLDS: TrackerDef = {
   search: [`t.value_text`, `t.article`, `t.instrument_title`, `t.quote`],
   sorts: { jurisdiction: { label: 'Jurisdiction (A–Z)', sql: `t.jurisdiction`, dir: 'asc' }, date: { label: 'Date (newest first)', sql: `coalesce(t.event_date, t.effective_date)`, dir: 'desc' } },
   defaultSort: 'jurisdiction',
-  notes: ['DRAFT — A view of the Global AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix\'s threshold provision, attached to its instrument\'s record, and reviewed there.',
+  notes: ['DRAFT — A view of the AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix\'s threshold provision, attached to its instrument\'s record, and reviewed there.',
     'DRAFT — Values and articles as the instrument or its authority writes them; a revoked or rescinded threshold stays with the source that says so. Thresholds in different units are not comparable.'],
   inclusion: ['DRAFT — A number written in a law, regulation, executive order or official guidance that triggers obligations or a legal presumption, quoted from the instrument or its issuing authority.',
     'DRAFT — Its status (in force, applies from, guidance, revoked, rescinded) only with the words of a source that states it.'],
@@ -230,7 +238,7 @@ const THRESHOLDS: TrackerDef = {
 
 const EXPORT_CONTROLS: TrackerDef = {
   observatory: 'ai-geopolitics', key: 'export_controls', label: 'Export controls & chip policy', evidence: true, fromView: true, evidenceSql: VIEW_EVIDENCE,
-  description: 'DRAFT — Export-control rules and entity listings affecting AI chips and chip-making equipment, and chip subsidies and industrial-policy acts. A view of the Global AI Law & Standards Database (record types "export-control rule or listing" and "chip subsidy or industrial-policy act"): each row links to its record.',
+  description: 'DRAFT — Export-control rules and entity listings affecting AI chips and chip-making equipment, and chip subsidies and industrial-policy acts. A view of the AI Law & Standards Database (record types "export-control rule or listing" and "chip subsidy or industrial-policy act"): each row links to its record.',
   dataset: 'law-and-standards', table: 'obsv_ls_export_controls', scopeText: 'Law & Standards records of the subtypes export_control and chip_policy (and their candidates in the Law & Standards intake); shown publicly once a person published the record.',
   view: 'table', title: `o.title`, date: `t.event_date`,
   fields: [
@@ -251,7 +259,7 @@ const EXPORT_CONTROLS: TrackerDef = {
   search: [`t.instrument_title`, `t.quote`, `t.gazette_ref`],
   sorts: { date: { label: 'Date (newest first)', sql: `t.event_date`, dir: 'desc' }, jurisdiction: { label: 'Jurisdiction (A–Z)', sql: `t.country`, dir: 'asc' } },
   defaultSort: 'date',
-  notes: ['DRAFT — A view of the Global AI Law & Standards Database. US rules come from the Federal Register\'s own data by a written rule; their words are the Federal Register\'s abstract. Japan\'s and China\'s official notices could not be read automatically (see Sources & method).',
+  notes: ['DRAFT — A view of the AI Law & Standards Database. US rules come from the Federal Register\'s own data by a written rule; their words are the Federal Register\'s abstract. Japan\'s and China\'s official notices could not be read automatically (see Sources & method).',
     'DRAFT — A list of measures, not an assessment of their effect.'],
   feed: { kind: 'framework_or_policy', label: 'Export control or chip policy', quote: 't.quote' },
   inclusion: ['DRAFT — US: a BIS final or interim final rule whose title or abstract names advanced computing, AI, semiconductors, integrated circuits, supercomputers, data centres or model weights; entity listings only when their own abstract does.',
@@ -334,14 +342,15 @@ export function safetyProduct(papers: TrackerDef): ObservatoryProduct {
   return { key: 'ai-safety', stage: 'active', tagline: 'DRAFT — Which safety commitments AI developers made and what public evidence shows of their delivery, how their safety frameworks change, and what safety research is published.',
     trackers: [COMMITMENTS, FRAMEWORKS, safetyResearch(papers)], charts: SAFETY_CHARTS, headlines: SAFETY_HEADLINES, leadChart: 'commitments_matrix', planned: [], questions: SAFETY_QUESTIONS,
     feedKinds: ['framework_or_policy', 'evaluation', 'research_milestone'],
-    related: [{ dataset: 'evaluations', label: 'AI System Evaluation & Audit Database', href: '/evaluations/' }, { dataset: 'standards-implementation', label: 'Standards Implementation Tracker', href: '/standards-implementation/' },
-      { dataset: 'law-and-standards', label: 'Global AI Law & Standards Database', href: '/intelligence-hub/law-and-standards/' }] };
+    related: ([['evaluations', 'AI System Evaluation & Audit Database', '/evaluations/'], ['standards-implementation', 'Standards Implementation Tracker', '/standards-implementation/'],
+      ['law-and-standards', 'Global AI Law & Standards Database', '/intelligence-hub/law-and-standards/']] as const).map(([dataset, label, href]) => ({ dataset, ...databaseLink(dataset, { label, href }) })) };
 }
 export function geopoliticsProduct(): ObservatoryProduct {
   return { key: 'ai-geopolitics', stage: 'active', tagline: 'DRAFT — How states compete and cooperate on AI: the thresholds their laws set and their export controls and chip policy.',
     trackers: [THRESHOLDS, EXPORT_CONTROLS], charts: GEO_CHARTS, headlines: GEO_HEADLINES,   /* INVESTMENTS: not public until INVESTMENTS_PUBLIC_RULE is met */ leadChart: 'threshold_scale', planned: [], questions: GEO_QUESTIONS,
     feedKinds: ['strategy_or_investment', 'framework_or_policy'],
-    related: [{ dataset: 'law-and-standards', label: 'National AI strategies and action plans (Global AI Law & Standards Database)', href: '/intelligence-hub/policies/', where: `x.kind = 'policy' AND x.subtype IN ('national_ai_strategy','action_plan')` },
-      { dataset: 'law-and-standards', label: 'International agreements and declarations (Global AI Law & Standards Database)', href: '/intelligence-hub/international/', where: `x.kind = 'agreement'` },
-      { dataset: 'law-and-standards', label: 'Global AI Law & Standards Database', href: '/intelligence-hub/law-and-standards/' }] };
+    // Phase 1 (7 Dec 2026): the link to international agreements is not shown (agreements fit neither observatory 1 nor 2;
+    // docs/PHASE1-HIDDEN-GEOPOLITICS.md). The agreements stay records of the AI Law & Standards Database.
+    related: [{ dataset: 'law-and-standards', label: 'National AI strategies and action plans (AI Law & Standards Database)', href: '/intelligence-hub/policies/', where: `x.kind = 'policy' AND x.subtype IN ('national_ai_strategy','action_plan')` },
+      { dataset: 'law-and-standards', ...databaseLink('law-and-standards', { label: 'Global AI Law & Standards Database', href: '/intelligence-hub/law-and-standards/' }) }] };
 }

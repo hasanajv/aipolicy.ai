@@ -2,7 +2,7 @@
   "entrance": {
     "appPageTitle": "AI Hub — aipolicy",
     "pageTitle": "aipolicy Intelligence Hub — open databases on AI governance",
-    "description": "Open, sourced databases on AI governance, updated monthly: the Global AI Law & Standards Database (110+ jurisdictions in scope) and the Global Algorithm Register.",
+    "description": "Open, sourced databases on AI governance, updated monthly: the AI Law & Standards Database (110+ jurisdictions in scope) and the Global Algorithm Register.",
     "eyebrow": "Open databases",
     "lede": "Open databases on how artificial intelligence is governed and used, kept apart and never mixed. Each database records one kind of evidence, with its own sources and method. All are living databases, updated monthly.",
     "panelsLabel": "The databases of the Intelligence Hub",
@@ -17,7 +17,7 @@
     "law": {
       "tag": "A",
       "kicker": "Living database · Updated monthly",
-      "name": "Global AI Law & Standards Database",
+      "name": "AI Law & Standards Database",
       "short": "AI Law & Standards",
       "text": "AI laws, regulations, strategies and institutions around the world. Every record shows its sources and whether it has been checked against the official text.",
       "figures": {
@@ -46,7 +46,7 @@
     },
     "living": {
       "title": "A living database",
-      "text": "The Intelligence Hub is a living database. It is updated periodically: each of its six databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
+      "text": "The Intelligence Hub is a living database. It is updated periodically: each of its eight databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
       "asOf": "Data as of",
       "next": "Next update",
       "cadenceLabel": "Update schedule",
@@ -67,7 +67,7 @@
     "devNote": "The Intelligence Hub is a living database, updated every month. Coverage in its databases is still being built and is uneven between countries."
   },
   "lawDashboard": {
-    "title": "Global AI Law & Standards Database",
+    "title": "AI Law & Standards Database",
     "pageTitle": "AI Regulation Around the World — aipolicy"
   },
   "common": {

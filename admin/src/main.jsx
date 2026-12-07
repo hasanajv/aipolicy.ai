@@ -88,7 +88,8 @@ import SearchPage from './pages/core/Search.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
 import IntelObservatory from './pages/observatory/Intel.jsx';
 import GovernanceArea from './pages/observatory/Governance.jsx';
-import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible } from './sections.jsx';
+import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible, visibleParts } from './sections.jsx';
+import { DATABASES_8, OBSERVATORIES_4, idsOf } from './grouping.js';
 import Readers from './pages/Readers.jsx';
 import { RegisterCodingReview } from './pages/intel/RegisterAdmin.jsx';
 
@@ -115,6 +116,24 @@ function GlobalSearch() {
   </form>;
 }
 
+/** Record counts of one of the 8 databases or 4 observatories (Phase 1, 7 Dec 2026): reviewed / published awaiting
+ *  review / held for review, added up over the datasets it was made from. Read from GET /grouping/counts
+ *  ({ items: { <dataset id>: { reviewed, awaiting_review, held } } }); where the API has no figure, nothing is shown. */
+const ENTRIES = Object.fromEntries([...DATABASES_8, ...OBSERVATORIES_4].map((e) => [e.key, e]));
+function entryCounts(key, byId) {
+  const e = ENTRIES[key];
+  if (!e || !byId) return null;
+  const rows = idsOf(e).map((id) => byId[id]).filter(Boolean);
+  if (!rows.length) return null;
+  const sum = (k) => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0);
+  return { reviewed: sum('reviewed'), awaiting: sum('awaiting_review'), held: sum('held') };
+}
+function NavCounts({ c }) {
+  if (!c) return null;
+  const full = `${c.reviewed} reviewed, ${c.awaiting} published awaiting review, ${c.held} held for review`;
+  return <span class="nav__counts" title={full} aria-label={full}>{c.reviewed} reviewed · {c.awaiting} awaiting · {c.held} held</span>;
+}
+
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */
 class PageGuard extends Component {
   state = { error: null };
@@ -132,7 +151,13 @@ class PageGuard extends Component {
 function Shell({ me, onSignOut, children, route }) {
   const [open, setOpen] = useState(false);
   const [counts, setCounts] = useState({});
+  const [recCounts, setRecCounts] = useState(null);
   useEffect(() => { setOpen(false); }, [route]);
+  useEffect(() => {
+    let alive = true;
+    api('GET', '/grouping/counts').then((r) => { if (alive && r.ok && r.data?.items) setRecCounts(r.data.items); });
+    return () => { alive = false; };
+  }, [route]);
   useEffect(() => {
     let alive = true;
     const load = async () => {
@@ -172,16 +197,28 @@ function Shell({ me, onSignOut, children, route }) {
         <aside class={`side${open ? ' is-open' : ''}`} aria-label="Main menu" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <a class="brand" href="#/"><span class="brand__mark">a</span><span class="brand__name">aipolicy<small>Admin</small></span></a>
           <nav class="nav">
-            {NAV.map((g) => {
+            {(() => { let lastGroup; const cur = sectionOf(route); return NAV.map((g) => {
               const items = g.items.filter((k) => k === 'home' || sectionVisible(k, me)).map((k) => (k === 'home' ? HOME : { key: k, ...SECTIONS[k] }));
               if (!items.length) return null;
+              // The four database groups share one "Databases" heading, each with its own sub-heading (Phase 1).
+              const head = g.group && g.group !== lastGroup;
+              lastGroup = g.group;
               return <>
-                {g.group && <div class="nav__group" role="presentation">{g.group}</div>}
-                {items.map((i) => <a href={i.key === 'home' ? '#/' : sectionHref(i.key, me)} title={i.about}
-                  aria-current={(i.key === 'home' ? route === '/' : sectionOf(route) === i.key) ? 'page' : undefined}>
-                  <Icon name={i.icon} size={19} />{i.label}{i.count && counts[i.count] > 0 && <span class="count" aria-label={`${counts[i.count]} waiting`}>{counts[i.count]}</span>}</a>)}
+                {head && <div class="nav__group" role="presentation">{g.group}</div>}
+                {g.sub && <div class="nav__sub" role="presentation">{g.sub}</div>}
+                {items.map((i) => {
+                  const parts = i.key === 'home' ? [] : visibleParts(i.key, me);
+                  const inside = parts.includes(cur);
+                  return <>
+                    <a href={i.key === 'home' ? '#/' : sectionHref(i.key, me)} title={i.about}
+                      aria-current={(i.key === 'home' ? route === '/' : cur === i.key) ? 'page' : inside ? 'true' : undefined}>
+                      <Icon name={i.icon} size={19} /><span class="nav__label">{i.label}<NavCounts c={entryCounts(i.key, recCounts)} /></span>
+                      {i.count && counts[i.count] > 0 && <span class="count" aria-label={`${counts[i.count]} waiting`}>{counts[i.count]}</span>}</a>
+                    {parts.map((k) => <a class="nav__part" href={sectionHref(k, me)} title={SECTIONS[k].about} aria-current={cur === k ? 'page' : undefined}>{SECTIONS[k].label}</a>)}
+                  </>;
+                })}
               </>;
-            })}
+            }); })()}
           </nav>
           <div class="side__foot">
             <span class="avatar" aria-hidden="true">{initials(me.name)}</span>

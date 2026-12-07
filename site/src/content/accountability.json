@@ -9,8 +9,8 @@
     }
   },
   "common": {
-    "titleSuffix": "AI Accountability & Remedy Database — aipolicy",
-    "name": "AI Accountability & Remedy Database",
+    "titleSuffix": "AI Remedy Database — aipolicy",
+    "name": "AI Remedy Database",
     "inDevelopment": "Living database · Updated monthly",
     "devNote": "A living database: it is updated every month, and new records are added only after they have been checked against their sources. It is not a complete list.",
     "methodologyLink": "How the database is built",
@@ -25,8 +25,8 @@
     "empty": "No mechanism has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
-    "pageTitle": "AI Accountability & Remedy Database — aipolicy",
-    "title": "AI Accountability & Remedy Database",
+    "pageTitle": "AI Remedy Database — aipolicy",
+    "title": "AI Remedy Database",
     "lede": "Ways to obtain an explanation, a human review, to complain, appeal or seek a remedy when AI or automated systems are used — per country and institution, with the legal basis and the practical availability each shown with its own source.",
     "description": "Rights to explanation and human review, complaint routes and remedies for automated decisions, each with its legal basis and source. A living database, updated monthly.",
     "searchLabel": "Search the database",
@@ -103,7 +103,7 @@
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
   },
   "methodology": {
-    "pageTitle": "Methodology — AI Accountability & Remedy Database — aipolicy",
+    "pageTitle": "Methodology — AI Remedy Database — aipolicy",
     "title": "How the database is built",
     "lede": "What one record is, where the records come from, how they are checked, and why a right in law and its availability in practice are shown apart.",
     "sections": [
@@ -133,7 +133,7 @@
       },
       {
         "h": "Where the records come from",
-        "p": "From free public sources only: the official texts of laws (for EU law, as the Publications Office of the European Union publishes them), the complaint and help pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the Global AI Law & Standards Database. Candidates are selected by written rules, without AI. Paid legal databases are not used."
+        "p": "From free public sources only: the official texts of laws (for EU law, as the Publications Office of the European Union publishes them), the complaint and help pages of data protection authorities, ombuds institutions and equality bodies, and laws already described in the AI Law & Standards Database. Candidates are selected by written rules, without AI. Paid legal databases are not used."
       },
       {
         "h": "How a record is checked",

@@ -3,10 +3,10 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-socioeconomic",
   "kind": "observatory",
-  "name": "AI Socioeconomic Impact Observatory",
-  "title": "How the AI Socioeconomic Impact Observatory is made, and how every figure is calculated",
+  "name": "AI & Society Observatory",
+  "title": "How the AI & Society Observatory is made, and how every figure is calculated",
   "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
-  "page": "/observatories/ai-socioeconomic/",
+  "page": "/observatories/ai-society/",
   "codebook": {
     "page": "docs/codebooks/observatory-ai-socioeconomic.md",
     "data": "docs/codebooks/json/observatory-ai-socioeconomic.json",

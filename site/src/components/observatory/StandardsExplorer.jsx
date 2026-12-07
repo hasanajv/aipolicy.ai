@@ -42,7 +42,7 @@ function charts({ stats, pick, active }) {
 }
 
 const CFG = {
-  dataset: 'standards-implementation', api: '/v1/standards-implementation', base: '/standards-implementation/', T, dated: true,
+  dataset: 'standards-implementation', api: '/v1/standards-implementation', base: '/rules-in-practice/standards/', method: '/standards-implementation/methodology/', recordHref: (id) => `/standards-implementation/record/?id=${encodeURIComponent(id)}`, T, dated: true,
   standingNote: E.standingNote, tableNote: C.standingNote,
   filters: [{ name: 'standard_kind', label: E.filters.kind }, { name: 'standard_scope', label: E.filters.scope }, { name: 'evidence_type', label: E.filters.type }, { name: 'adoption_status', label: E.filters.status }, { name: 'text_access', label: T.record.fields.textAccess }, { name: 'version_status', label: T.record.fields.version }],
   columns: [

@@ -110,11 +110,11 @@
     "datasetNames": {
       "incident-map": "AI Incident Map",
       "enforcement": "AI Enforcement & Litigation Tracker",
-      "law-and-standards": "Global AI Law & Standards Database",
+      "law-and-standards": "AI Law & Standards Database",
       "algorithm-register": "Global Algorithm Register",
       "impact-assessments": "AI Impact Assessment Registry",
-      "evaluations": "AI System Evaluation & Audit Database",
-      "accountability": "AI Accountability & Remedy Database",
+      "evaluations": "AI Evaluation & Audit Database",
+      "accountability": "AI Remedy Database",
       "standards-implementation": "Standards Implementation Tracker",
       "governance-implementation": "AI Governance Implementation Database"
     },

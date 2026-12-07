@@ -101,9 +101,9 @@ export const TARGETS: readonly TargetDef[] = [
   { id: 'incident-map', label: 'AI Incident Map', kind: 'database', dsDataset: true, recordTables: ['im_cases'], collector: { kind: 'step', step: 'incident-map-check' }, run: true, gated: false,
     defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: null, firstReleaseOpen: false,
     admin: { key: 'incidents', label: 'Incident Map', area: 'incidents', records: '#/incident-map/cases', recordsLabel: 'Cases', kind: 'native', held: false, monthly: true, fields: true, corrections: true } },
-  scaffold('evaluations', 'AI System Evaluation & Audit Database', 'evo_evaluations', trackerJobs('evaluations-collect', 'evaluation_collect_source'), { kind: 'database', firstReleaseOpen: false, adminLabel: 'Evaluations' }),
-  scaffold('accountability', 'AI Accountability & Remedy Database', 'acc_mechanisms', { kind: 'step', step: 'accountability-collect' }, { kind: 'database', firstReleaseOpen: false, adminLabel: 'Accountability & Remedy' }),
-  { id: 'law-and-standards', label: 'Global AI Law & Standards Database', kind: 'database', dsDataset: true, recordTables: ['intel_records', 'intel_proposals'], collector: { kind: 'step', step: 'law-monitor' }, run: true, gated: true,
+  scaffold('evaluations', 'AI Evaluation & Audit Database', 'evo_evaluations', trackerJobs('evaluations-collect', 'evaluation_collect_source'), { kind: 'database', firstReleaseOpen: false, adminLabel: 'Evaluations' }),
+  scaffold('accountability', 'AI Remedy Database', 'acc_mechanisms', { kind: 'step', step: 'accountability-collect' }, { kind: 'database', firstReleaseOpen: false, adminLabel: 'Accountability & Remedy' }),
+  { id: 'law-and-standards', label: 'AI Law & Standards Database', kind: 'database', dsDataset: true, recordTables: ['intel_records', 'intel_proposals'], collector: { kind: 'step', step: 'law-monitor' }, run: true, gated: true,
     failClosed: false, failClosedNote: 'The Intelligence Hub pipeline (hub-monthly, crawl and document processing) still runs outside the monthly update runs (review G5); every proposal is decided one by one by a person in Verify. Stamped proposals are gated by their run; set to fail closed once hub-monthly is a step of the run.',
     defaultFrequency: 'monthly', labelFollowsSchedule: true, slaDays: 10, expectedItemsPerRun: null, minPrecision: 0.95, firstReleaseOpen: false,
     admin: { key: 'law', label: 'Law & Standards', area: 'hub', records: '#/hub/records', recordsLabel: 'Records', kind: 'native', held: false, monthly: true, fields: true, corrections: true } },
@@ -154,9 +154,10 @@ export const TARGETS: readonly TargetDef[] = [
   scaffold('socioeconomic-evidence', 'AI Socioeconomic Evidence', 'sev_studies', jobs('socioeconomic_collect_source'), { adminLabel: 'Socioeconomic Evidence', adminExtra: { corrections: false } }),
   scaffold('socioeconomic-indicators', 'AI Socioeconomic Indicators', 'sei_series', jobs('socioeconomic_collect_source'), { adminLabel: 'Socioeconomic Indicators', adminExtra: { corrections: false } }),
   scaffold('public-opinion-ai', 'Public Opinion on AI', 'spo_findings', jobs('socioeconomic_collect_source'), { adminExtra: { corrections: false } }),
-  // ------------------------------------------------------------------ the six observatories: views over the record datasets
-  lens('frontier-ai-observatory', 'Frontier AI & Model Intelligence Observatory', 'frontier-ai', ['ai-models', 'observatory-developments']),
-  lens('ai-safety-observatory', 'AI Safety & Alignment Observatory', 'ai-safety', ['research-publications', 'safety-commitments', 'safety-frameworks']),
+  // ------------------------------------------------------------------ the six observatory views (API slugs kept) over the record datasets;
+  // labelled as the Phase 1 grouping shows them (7 Dec 2026; datasets/grouping.ts, admin sections.jsx)
+  lens('frontier-ai-observatory', 'Frontier AI & Commitments Observatory', 'frontier-ai', ['ai-models', 'observatory-developments']),
+  lens('ai-safety-observatory', 'AI Safety & Risk Observatory: Safety', 'ai-safety', ['research-publications', 'safety-commitments', 'safety-frameworks']),
   // The list of each view is EXACTLY the targets its public trackers read (methodology audit D2, 1 Dec 2026; checked by
   // test/target-registry.test.ts against the tracker registry): the view's stale flag follows these targets and no other.
   //   AI Risk: its three own record types (it has no tracker over AI Models or Research Publications).
@@ -165,10 +166,10 @@ export const TARGETS: readonly TargetDef[] = [
   //     its rule is met) and is added back here when that tracker is shown.
   //   AI Socioeconomic: its three own record types (an evidence study links a Research Publications record, but the
   //     tracker reads the study's own table).
-  lens('ai-risk-observatory', 'AI Risk Intelligence Observatory', 'ai-risk', ['ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments']),
-  lens('ai-geopolitics-observatory', 'AI Geopolitics & Strategic Intelligence Observatory', 'ai-geopolitics', ['law-thresholds', 'law-and-standards']),
-  lens('ai-socioeconomic-observatory', 'AI Socioeconomic Impact Observatory', 'ai-socioeconomic', ['socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai']),
-  lens('ai-research-observatory', 'AI Research Intelligence Observatory', 'ai-research', ['research-publications', 'observatory-developments']),
+  lens('ai-risk-observatory', 'AI Safety & Risk Observatory: Risk', 'ai-risk', ['ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments']),
+  lens('ai-geopolitics-observatory', 'Geopolitics records (strategies, export controls)', 'ai-geopolitics', ['law-thresholds', 'law-and-standards']),
+  lens('ai-socioeconomic-observatory', 'AI & Society Observatory', 'ai-socioeconomic', ['socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai']),
+  lens('ai-research-observatory', 'AI Research Intelligence (tool)', 'ai-research', ['research-publications', 'observatory-developments']),
   // ------------------------------------------------------------------ publications and retired entries of the catalogue
   { id: 'news', label: 'aipolicy News', kind: 'publication', dsDataset: true, recordTables: ['news_stories'], collector: { kind: 'none' }, run: false, gated: false, defaultFrequency: 'daily',
     labelFollowsSchedule: false, labelNote: 'Mode A: the daily news window is set on the News pages.', slaDays: 3, expectedItemsPerRun: null, minPrecision: null, firstReleaseOpen: false, admin: null },

@@ -20,11 +20,14 @@ import { loadRecord, moveRecord, publishRecord, submitRecord, updateRecord, Obse
 import { DECISION_RELAXED_ITEMS, DECISION_RELAXED_REQUIRED, TEMPLATE_MARK, templateSummary } from '../modules/observatory/template-summary.js';
 import { correctObservation, decideObservation, recordObservation, GovError, OBSERVATION_EDITABLE } from '../modules/datasets/governance-implementation/store.js';
 import { decideHold, getHold, listHolds, type Hold } from '../modules/publishing/holds.js';
+import { databaseOf, memberOf } from '../modules/datasets/grouping.js';
 import { patchFor } from '../jobs/initial-collections-2026-11.js';
 import type { FullRecord } from '../modules/observatory/types.js';
 
-const DATASET_LABEL: Record<string, string> = { 'impact-assessments': 'AI Impact Assessment Registry', enforcement: 'AI Enforcement & Litigation Tracker', accountability: 'AI Accountability & Remedy Observatory',
-  evaluations: 'AI System Evaluation & Audit Observatory', 'standards-implementation': 'Standards Implementation Tracker', 'governance-implementation': 'AI Governance Implementation Observatory' };
+// Phase 1 (7 Dec 2026): labelled by the 8-database grouping (modules/datasets/grouping.ts); a part of a merged database
+// reads "<database>: <part>". Ids unchanged.
+const DATASET_LABEL: Record<string, string> = Object.fromEntries(['impact-assessments', 'enforcement', 'accountability', 'evaluations', 'standards-implementation', 'governance-implementation']
+  .map((id) => { const d = databaseOf(id)!; const m = memberOf(id)!; return [id, d.members.length === 1 ? d.name : `${d.name}: ${m.label}`]; }));
 
 export function heldAdmin(deps: Deps) {
   const { db } = deps;

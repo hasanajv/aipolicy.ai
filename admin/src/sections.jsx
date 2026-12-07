@@ -1,12 +1,14 @@
 // The admin menu, by arm and owner-first (owner, 25 Nov 2026: "this has to be fully reshuffled … super intuitive and user
 // friendly UX because I will be working in the admin a lot"; docs/ADMIN-CONTROL-CENTRE.md §13). Groups, in order:
 //   Home (Today), Everything to review, Update approvals (aipolicy 2.0 WP4.4), Platform map
-//   AI BIAS            Bias Registry reports, AI Incident Map, Evaluations, Accountability
-//   INTELLIGENCE HUB   Law & Standards, Enforcement, Algorithm Register, Impact Assessments, Standards Implementation,
-//                      Governance Implementation
-//   OBSERVATORIES      the six intelligence observatories (views), AI Models, Research Publications (aipolicy 2.0)
+//   DATABASES          the 8 databases in four groups (Phase 1, 7 Dec 2026; grouping.js): The rules (AI Law & Standards,
+//                      Rules in Practice Tracker [governance, standards, duties on the state]), The systems (Global
+//                      Algorithm Register [+ impact assessments], AI Evaluation & Audit), The harms (AI Incident Map,
+//                      Bias Registry), The consequences (AI Enforcement & Litigation, AI Remedy Database)
+//   OBSERVATORIES      the 4 observatories (views over records), each with the trackers it is made from as parts
 //   NEWS & NEWSLETTER  AI Policy News, aipolicy Monthly
-//   RESEARCH           Research Lab studies, Research drafts & library, Research Assistant
+//   RESEARCH           Research Lab studies, Research drafts & library, Research Publications (library), AI Research
+//                      Intelligence (tool), Research Assistant
 //   ADVISORY           Engagements (and the independence register), Enquiries
 //   READERS & API      Audience, Reader accounts, Public API
 //   aipolicy APP       App versions
@@ -16,16 +18,23 @@
 // Each menu item is one SECTION: a header with breadcrumbs, a plain-language "what is this", and its tabs. Every database
 // has the SAME tabs in the same order (databases.js). Every address (hash route) that existed before still opens its
 // screen (or is redirected, main.jsx); a section is found by the longest route prefix that matches.
+// A merged database or observatory is a PARENT section (`parts`): the menu shows its parts indented under it, and each
+// part keeps its own section, tabs and addresses (presentation only: no table, id or route changed). A part names its
+// parent (`parent`) for the breadcrumbs. A parent without screens of its own (`pure`) opens its first part.
 import { Icon } from './ui.jsx';
 import { databaseById, workspaceTabs } from './databases.js';
+import { DATABASES_8, OBSERVATORIES_4, orderOf } from './grouping.js';
 
 /** A tab: its address, label, the area it needs, a special capability that also opens it, and further areas all required. */
 const t = (href, label, area, cap, need) => ({ href, label, area, ...(cap ? { cap } : {}), ...(need?.length ? { need } : {}) });
 /** A database's menu item: its tabs, its own specialised screens ("tools"), and every address that belongs to it. */
-const db = (id, { label, icon, count = null, about, tools = [], prefixes = [] }) => {
+const db = (id, { label, icon, count = null, about, tools = [], prefixes = [], parent }) => {
   const d = databaseById(id);
-  return { label: label ?? d.label, icon, count, href: `#/db/${id}`, about, tabs: workspaceTabs(d, t), tools, prefixes: [`db/${id}`, ...prefixes], database: id };
+  return { label: label ?? d.label, icon, count, href: `#/db/${id}`, about, tabs: workspaceTabs(d, t), tools, prefixes: [`db/${id}`, ...prefixes], database: id, ...(parent ? { parent } : {}) };
 };
+/** A merged database or observatory with no screens of its own: the menu opens its first part. */
+const pure = (entry, icon) => ({ label: entry.name, icon, href: null, pure: true, about: entry.oneLine, tabs: [], prefixes: [] });
+const entryOf = (key) => [...DATABASES_8, ...OBSERVATORIES_4].find((e) => e.key === key);
 /** One observatory database. */
 const obs = (slug, label, about, tools = []) => db(slug, { label, icon: 'shield', about, prefixes: [`observatory/${slug}`], tools });
 const OBS_ABOUT = 'A person completes each record from its official sources; new records from updates wait in Approvals until you approve them.';
@@ -58,7 +67,7 @@ export const SECTIONS = {
 
   // ------------------------------------------------------------------ AI Bias
   registry: db('bias-registry', {
-    icon: 'flag', count: 'reports',
+    icon: 'flag', count: 'reports', label: 'aipolicy Bias Registry',
     about: 'Reports of unfair treatment by AI that people send anonymously through the website or the app. A report moves from incoming to in review to approved for the public statistics (or is held, combined or declined), with a full history. The reporter’s own words stay encrypted; only aggregate figures are ever published.',
     tools: [t('#/reports-overview', 'Case statistics', 'reports'), t('#/research', 'Research data export', 'research'), t('#/db/bias-registry/downloads', 'Downloads', 'datasets', null, ['reports']), t('#/db/bias-registry/settings', 'Texts & settings', 'datasets', null, ['reports'])],
     prefixes: ['reports', 'reports-overview', 'inbox', 'registry-public'],
@@ -69,57 +78,68 @@ export const SECTIONS = {
     tools: [t('#/incident-map', 'Map overview', 'incidents'), t('#/incident-map/candidates', 'Candidates from feeds', 'incidents'), t('#/incident-map/feeds', 'Feeds and settings', 'incidents')],
     prefixes: ['incident-map'],
   }),
-  evaluations: obs('evaluations', 'Evaluations', `Published evaluations and audits of AI systems. ${OBS_ABOUT}`),
-  accountability: obs('accountability', 'Accountability', `Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. ${OBS_ABOUT}`),
+  evaluations: obs('evaluations', 'AI Evaluation & Audit Database', `Published evaluations and audits of AI systems. ${OBS_ABOUT}`),
+  accountability: obs('accountability', 'AI Remedy Database', `Whether the people affected got anything back (compensation, a decision reversed, a system withdrawn); until 7 Dec 2026 the AI Accountability & Remedy Database. Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. ${OBS_ABOUT}`),
 
   // ------------------------------------------------------------------ Intelligence Hub
   law: db('law-and-standards', {
-    icon: 'book', count: 'policy',
+    icon: 'book', count: 'policy', label: 'AI Law & Standards Database',
     about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
-    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Provision Matrix', 'hub'), t('#/state-duties', 'Duties on the state', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
+    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Compare article by article (Provision Matrix)', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
       t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
-    prefixes: ['hub', 'provision-matrix', 'provision-history', 'state-duties'],   // the last two: S2/S3 screens (packages P4, P9)
+    prefixes: ['hub', 'provision-matrix', 'provision-history'],   // provision-history: S2 screen (package P4); Duties on the state moved to the Rules in Practice Tracker (Phase 1)
   }),
-  enforcement: obs('enforcement', 'Enforcement', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
+  enforcement: obs('enforcement', 'AI Enforcement & Litigation Tracker', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {
-    icon: 'list',
+    icon: 'list', label: 'Global Algorithm Register',
     about: 'Algorithmic and AI systems that public bodies have declared in official registers. An update downloads the official registers again and compares them; you apply the refresh. Codes our keyword rules assigned stay off the public site until a person checks them.',
     tools: [t('#/hub/register-codes', 'Codes to check', 'hub'), t('#/register-systems', 'Canonical systems', 'hub'), t('#/databases', 'Apply the refresh', 'automation')],
     prefixes: ['hub/register', 'hub/register-codes', 'register-systems'],
   }),
-  impact: obs('impact-assessments', 'Impact Assessments', `Published algorithmic and AI impact assessments. ${OBS_ABOUT}`),
-  standards: obs('standards-implementation', 'Standards Implementation', `How AI standards are taken up in practice. ${OBS_ABOUT}`),
+  impact: { ...obs('impact-assessments', 'Impact assessments', `Published algorithmic and AI impact assessments, part of the Global Algorithm Register since 7 Dec 2026. ${OBS_ABOUT}`), parent: 'register' },
+  standards: { ...obs('standards-implementation', 'Standards implementation', `How AI standards are taken up in practice; part of the Rules in Practice Tracker. ${OBS_ABOUT}`), parent: 'rulesInPractice' },
   governance: db('governance-implementation', {
-    icon: 'shield',
+    icon: 'shield', label: 'Governance implementation', parent: 'rulesInPractice',
     about: 'Indicators of how jurisdictions put AI governance into practice. A researcher approves each indicator and its methodology; values are confirmed one by one. It is not a ranking and has no overall score.',
     prefixes: ['governance'],
   }),
+  // The duties public bodies have under AI laws (S3 screens, package P9); a part of the Rules in Practice Tracker since 7 Dec 2026.
+  stateDuties: {
+    label: 'Duties on the state', icon: 'calendar', href: '#/state-duties', parent: 'rulesInPractice', dataset: 'state-duties',
+    about: 'Duties AI laws place on public bodies, with their deadlines and whether they were delivered. Part of the Rules in Practice Tracker. Hidden on the public site until it operates.',
+    tabs: [t('#/state-duties', 'Duties on the state', 'hub')], prefixes: ['state-duties'],
+  },
+
+  // The parents without screens of their own (Phase 1, 7 Dec 2026): Rules in Practice Tracker, and two observatories.
+  rulesInPractice: pure(entryOf('rulesInPractice'), 'check'),
+  obsvPipeline: pure(entryOf('obsvPipeline'), 'globe'),
+  obsvSafetyRisk: pure(entryOf('obsvSafetyRisk'), 'shield'),
 
   // ------------------------------------------------------------------ Observatories (aipolicy 2.0 Pillar 2; docs/OBSERVATORIES.md)
-  ...Object.fromEntries([['obsvFrontier', 'frontier-ai-observatory', 'Frontier AI & model releases, capabilities and benchmarks as stated, developers, compute.'],
-    ['obsvSafety', 'ai-safety-observatory', 'Alignment and safety research, interpretability, evaluations, safety frameworks.'],
-    ['obsvRisk', 'ai-risk-observatory', 'AI risks and incidents; every record is a documented event, a potential risk or a speculative scenario — by written rules or your decision, never AI.'],
-    ['obsvGeo', 'ai-geopolitics-observatory', 'National AI strategies, international cooperation, export controls, compute and industrial policy.'],
-    ['obsvSocio', 'ai-socioeconomic-observatory', 'AI in employment, welfare, public administration and services; socioeconomic research.'],
-    ['obsvResearch', 'ai-research-observatory', 'Research publications with their bibliographic metadata, topics and institutions.']]
-    .map(([k, id, about]) => [k, db(id, { icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] })])),
-  aiModels: obs('ai-models', 'AI Models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`),
-  developments: obs('observatory-developments', 'Developments', `Dated developments the observatories follow (compute announcements, conferences …), each with its source and the source's own words. ${OBS_ABOUT}`),
+  ...Object.fromEntries([['obsvFrontier', 'frontier-ai-observatory', 'Frontier AI & Commitments Observatory', null, 'Frontier AI & model releases, capabilities and benchmarks as stated, developers, compute.'],
+    ['obsvSafety', 'ai-safety-observatory', 'Safety', 'obsvSafetyRisk', 'Alignment and safety research, interpretability, evaluations, safety frameworks.'],
+    ['obsvRisk', 'ai-risk-observatory', 'Risk', 'obsvSafetyRisk', 'AI risks and incidents; every record is a documented event, a potential risk or a speculative scenario — by written rules or your decision, never AI.'],
+    ['obsvGeo', 'ai-geopolitics-observatory', 'Geopolitics records (strategies, export controls)', 'obsvPipeline', 'National AI strategies, international cooperation, export controls, compute and industrial policy. Strategies feed the AI Policy Pipeline Observatory, chips and export controls the Frontier AI & Commitments Observatory; records that fit neither stay stored and are not shown.'],
+    ['obsvSocio', 'ai-socioeconomic-observatory', 'AI & Society Observatory', null, 'AI in employment, welfare, public administration and services; socioeconomic research.'],
+    ['obsvResearch', 'ai-research-observatory', 'AI Research Intelligence (tool)', null, 'Research publications with their bibliographic metadata, topics and institutions; a tool inside Research & Analysis since 7 Dec 2026.']]
+    .map(([k, id, label, parent, about]) => [k, { ...db(id, { label, icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] }), ...(parent ? { parent } : {}) }])),
+  aiModels: { ...obs('ai-models', 'AI models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`), parent: 'obsvFrontier' },
+  developments: { ...obs('observatory-developments', 'Developments (all four observatories)', `Dated developments the observatories follow (compute announcements, conferences …), each with its source and the source's own words. ${OBS_ABOUT}`), parent: 'obsvFrontier' },
   // step 2 (docs/OBSERVATORIES.md §25–§26): the AI Safety and AI Geopolitics trackers' own items (workspaces added 1 Dec 2026, review P2)
-  safetyCommitments: obs('safety-commitments', 'Safety Commitments', `Public safety commitments by AI developers, each in the commitment's own words with its official source; delivery is read from the developers' own frameworks. ${OBS_ABOUT}`),
-  safetyFrameworks: obs('safety-frameworks', 'Safety Frameworks', `Developers' published safety frameworks, one record per version, with the document's own words and date. ${OBS_ABOUT}`),
-  strategicMeasures: obs('strategic-measures', 'Strategic Measures', `Public AI investments announced by governments (the observatory's own track; thresholds and export controls live in Law & Standards). ${OBS_ABOUT}`),
+  safetyCommitments: { ...obs('safety-commitments', 'Safety commitments', `Public safety commitments by AI developers, each in the commitment's own words with its official source; delivery is read from the developers' own frameworks. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
+  safetyFrameworks: { ...obs('safety-frameworks', 'Safety frameworks', `Developers' published safety frameworks, one record per version, with the document's own words and date. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
+  strategicMeasures: { ...obs('strategic-measures', 'Strategic measures', `Public AI investments announced by governments (the observatory's own track; thresholds and export controls live in Law & Standards). ${OBS_ABOUT}`), parent: 'obsvPipeline' },
   // step 2 (docs/OBSERVATORIES.md §29–§30): the AI Risk and AI Socioeconomic trackers' own items
-  riskRegister: obs('ai-risk-register', 'AI Risk Register', `Statements of official assessments about each AI risk category, in their own words, with the evidence level a person confirms (documented events, potential risk, speculative scenario). ${OBS_ABOUT}`),
-  securityIncidents: obs('ai-security-incidents', 'AI Security Incidents', `Reports of attacks on and misuse of AI systems (developers' threat reports, government advisories, MITRE ATLAS incidents): complete actor, technique and system from the report before publishing. ${OBS_ABOUT}`),
-  riskAssessments: obs('ai-risk-assessments', 'AI Risk Assessments', `Official national and international AI risk assessments; add new ones here with their register statements. ${OBS_ABOUT}`),
-  socioEvidence: obs('socioeconomic-evidence', 'Socioeconomic Evidence', `The evidence coding (method, outcomes, countries, sample, finding) of empirical studies held in Research Publications: check it against the paper. ${OBS_ABOUT}`),
-  socioIndicators: obs('socioeconomic-indicators', 'Socioeconomic Indicators', `Official statistics as Eurostat publishes them; a new release arrives as a batch of candidates once a year. ${OBS_ABOUT}`),
-  publicOpinion: obs('public-opinion-ai', 'Public Opinion on AI', `Survey results exactly as published (question wording, answer, country, result). ${OBS_ABOUT}`),
-  publications: obs('research-publications', 'Research Publications', `Research publications with their bibliographic metadata as published and a topic classification by written rules or a person. ${OBS_ABOUT}`),
+  riskRegister: { ...obs('ai-risk-register', 'Risk register', `Statements of official assessments about each AI risk category, in their own words, with the evidence level a person confirms (documented events, potential risk, speculative scenario). ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
+  securityIncidents: { ...obs('ai-security-incidents', 'Security incidents', `Reports of attacks on and misuse of AI systems (developers' threat reports, government advisories, MITRE ATLAS incidents): complete actor, technique and system from the report before publishing. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
+  riskAssessments: { ...obs('ai-risk-assessments', 'Risk assessments', `Official national and international AI risk assessments; add new ones here with their register statements. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
+  socioEvidence: { ...obs('socioeconomic-evidence', 'Evidence', `The evidence coding (method, outcomes, countries, sample, finding) of empirical studies held in Research Publications: check it against the paper. ${OBS_ABOUT}`), parent: 'obsvSocio' },
+  socioIndicators: { ...obs('socioeconomic-indicators', 'Indicators', `Official statistics as Eurostat publishes them; a new release arrives as a batch of candidates once a year. ${OBS_ABOUT}`), parent: 'obsvSocio' },
+  publicOpinion: { ...obs('public-opinion-ai', 'Public opinion', `Survey results exactly as published (question wording, answer, country, result). ${OBS_ABOUT}`), parent: 'obsvSocio' },
+  publications: { ...obs('research-publications', 'Research Publications (library)', `Research publications with their bibliographic metadata as published and a topic classification by written rules or a person. ${OBS_ABOUT}`) },
 
   // ------------------------------------------------------------------ News & Newsletter
   news: {
@@ -248,22 +268,29 @@ export const SECTIONS = {
   },
 };
 
-/** The menu groups, in order. `null` = no heading. */
+// Each part lists under its parent, in the order of grouping.js (the parts a database was made from).
+for (const [k, s] of Object.entries(SECTIONS)) if (s.parent) (SECTIONS[s.parent].parts ??= []).push(k);
+for (const s of Object.values(SECTIONS)) if (s.parts) s.parts.sort((a, b) => orderOf(SECTIONS[a].database ?? SECTIONS[a].dataset) - orderOf(SECTIONS[b].database ?? SECTIONS[b].dataset));
+
+/** The menu groups, in order. `null` = no heading; `sub` = a heading inside the group (the four database groups).
+ *  The 8 databases and 4 observatories follow grouping.js (Phase 1, 7 Dec 2026); their parts show indented under them. */
 export const NAV = [
   { group: null, items: ['home', 'review', 'approvals', 'platform'] },
-  { group: 'AI Bias', items: ['registry', 'incidents', 'evaluations', 'accountability'] },
-  { group: 'Intelligence Hub', items: ['law', 'enforcement', 'register', 'impact', 'standards', 'governance'] },
-  { group: 'Observatories', items: ['obsvFrontier', 'obsvSafety', 'obsvRisk', 'obsvGeo', 'obsvSocio', 'obsvResearch', 'aiModels', 'publications', 'developments', 'safetyCommitments', 'safetyFrameworks', 'strategicMeasures', 'riskRegister', 'securityIncidents', 'riskAssessments', 'socioEvidence', 'socioIndicators', 'publicOpinion'] },
+  { group: 'Databases', sub: 'The rules', items: ['law', 'rulesInPractice'] },
+  { group: 'Databases', sub: 'The systems', items: ['register', 'evaluations'] },
+  { group: 'Databases', sub: 'The harms', items: ['incidents', 'registry'] },
+  { group: 'Databases', sub: 'The consequences', items: ['enforcement', 'accountability'] },
+  { group: 'Observatories', items: ['obsvFrontier', 'obsvPipeline', 'obsvSafetyRisk', 'obsvSocio'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
-  { group: 'Research', items: ['lab', 'library', 'assistant'] },
+  { group: 'Research', items: ['lab', 'library', 'publications', 'obsvResearch', 'assistant'] },
   { group: 'Advisory', items: ['advisory', 'enquiries'] },
   { group: 'Readers & API', items: ['audience', 'readers', 'api'] },
   { group: 'aipolicy App', items: ['app'] },
   { group: 'Commerce', items: ['commerce'] },   // aipolicy 2.0 Phase 6 (Finance and Super Administrators)
   { group: 'Settings', items: ['team', 'config', 'automation', 'agents', 'finance', 'monthly', 'data', 'health', 'activity'] },
 ];
-/** The menu group a section sits in (for the breadcrumbs). */
-export const groupOf = (key) => NAV.find((g) => g.items.includes(key))?.group ?? null;
+/** The menu group a section sits in (for the breadcrumbs); a part sits in its parent's group. */
+export const groupOf = (key) => { const g = NAV.find((x) => x.items.includes(SECTIONS[key]?.parent ?? key)); return g ? (g.sub ? `${g.group} · ${g.sub}` : g.group) : null; };
 
 /** Whether a tab may be shown to this person: its area, or the special capability it names. */
 export const tabVisible = (tab, me) => (me.areas.includes(tab.area) && (tab.need ?? []).every((a) => me.areas.includes(a))) || (!!tab.cap && (me.capabilities ?? []).includes(tab.cap));
@@ -276,10 +303,17 @@ export function sectionOf(route) {
   }
   return best;
 }
-/** Where a menu item goes for this person: its first tab they may open. */
-export const sectionHref = (key, me) => [...SECTIONS[key].tabs, ...(SECTIONS[key].tools ?? [])].find((x) => tabVisible(x, me))?.href ?? SECTIONS[key].href;
+/** Where a menu item goes for this person: its first tab they may open (a parent without screens: its first part). */
+export const sectionHref = (key, me) => {
+  const s = SECTIONS[key];
+  if (s.pure) { const p = (s.parts ?? []).find((k) => sectionVisible(k, me)); return p ? sectionHref(p, me) : '#/'; }
+  return [...s.tabs, ...(s.tools ?? [])].find((x) => tabVisible(x, me))?.href ?? s.href;
+};
 /** Whether the menu shows a section to this person. Search is for everybody (the API filters what it finds). */
-export const sectionVisible = (key, me) => key === 'search' || [...SECTIONS[key].tabs, ...(SECTIONS[key].tools ?? [])].some((x) => tabVisible(x, me));
+export const sectionVisible = (key, me) => key === 'search' || (SECTIONS[key].pure ? (SECTIONS[key].parts ?? []).some((k) => sectionVisible(k, me))
+  : [...SECTIONS[key].tabs, ...(SECTIONS[key].tools ?? [])].some((x) => tabVisible(x, me)));
+/** The visible parts of a section, for the menu. */
+export const visibleParts = (key, me) => (SECTIONS[key].parts ?? []).filter((k) => sectionVisible(k, me));
 /** The tab (or tool) of a section that is the current one for a route: the longest address that is a prefix of it. */
 export function currentTab(section, route, me) {
   const s = SECTIONS[section];
@@ -310,6 +344,7 @@ export function SectionBar({ section, route, me }) {
       <nav class="crumbs" aria-label="You are here"><ol>
         <li><a href="#/">Home</a></li>
         {group && <li><span>{group}</span></li>}
+        {s.parent && <li><a href={sectionHref(s.parent, me)}>{SECTIONS[s.parent].label}</a></li>}
         <li>{(cur && cur.href !== first) || sub ? <a href={first}>{s.label}</a> : <span aria-current={!cur || cur.href === first ? 'page' : undefined}>{s.label}</span>}</li>
         {cur && cur.href !== first && <li><span aria-current="page">{cur.label}</span></li>}
         {subParent && <li><a href={subParent.href}>{subParent.label}</a></li>}

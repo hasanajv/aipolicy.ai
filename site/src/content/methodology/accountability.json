@@ -3,8 +3,8 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "accountability",
   "kind": "database",
-  "name": "AI Accountability & Remedy Database",
-  "title": "How the AI Accountability & Remedy Database is made, and how every figure is calculated",
+  "name": "AI Remedy Database",
+  "title": "How the AI Remedy Database is made, and how every figure is calculated",
   "lede": "What one record is, which mechanisms are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
   "page": "/accountability/",
   "codebook": {
@@ -112,7 +112,7 @@
         "Records come from free public sources.",
         "These are the official texts of laws. For EU law we use the texts of the Publications Office of the European Union.",
         "We also read the complaint and help pages of data protection authorities, ombuds institutions and equality bodies.",
-        "Some records start from laws already described in the Global AI Law & Standards Database.",
+        "Some records start from laws already described in the AI Law & Standards Database.",
         "The collection runs once a month by default."
       ],
       "shared": [
@@ -778,7 +778,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Accountability & Remedy Database, {edition}. A Swiss-based research project. https://aipolicy.ai/accountability/ (accessed {accessed}).",
+          "text": "aipolicy ({year}). AI Remedy Database, {edition}. A Swiss-based research project. https://aipolicy.ai/accountability/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

@@ -1,0 +1,27 @@
+---
+// Forward pages for the old addresses of the Phase 1 regrouping (owner, 7 Dec 2026; content/redirects-2026-12.json,
+// docs/REDIRECTS-2026-12.md). On aipolicy.ai each old address is answered by a 301 in dist/_redirects
+// (scripts/seo-redirects.mjs); hosts that do not read _redirects (the preview artifacts, the app) get this page: noindex,
+// canonical to the new address, an immediate refresh, and a script that keeps the query and the #section of the old link.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import R from '../content/redirects-2026-12.json';
+export function getStaticPaths() {
+  return R.forwards.map((f) => ({ params: { moved: f.from.replace(/^\/|\/$/g, '') }, props: { f } }));
+}
+const { f } = Astro.props as { f: { from: string; to: string; title: string } };
+const fill = (t: string) => t.replace('{title}', f.title);
+const target = new URL(f.to, Astro.site ?? Astro.url).href;
+---
+<BaseLayout title={`${f.title} — aipolicy`} description={fill(R.moved)} noindex>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0; url=${f.to}`} />
+    <link rel="alternate" href={target} />
+    <script is:inline define:vars={{ to: f.to }}>
+      (function () { var u = new URL(to, location.href); new URLSearchParams(location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); u.hash = location.hash; location.replace(u.pathname + u.search + u.hash); })();
+    </script>
+  </Fragment>
+  <div class="arm-wrap moved" data-forward-to={f.to} style="padding:64px 0 96px">
+    <h1 style="font-family:'Sora',sans-serif;font-size:28px;margin:0 0 12px">{f.title}</h1>
+    <p>{fill(R.moved)} <a href={f.to}>{fill(R.open)} →</a></p>
+  </div>
+</BaseLayout>

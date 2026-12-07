@@ -1,0 +1,44 @@
+---
+// The page of one part of an observatory (Phase 1 regrouping, owner 7 Dec 2026): the observatory's name and approved
+// one-line description, its part row (components/ds/PartNav.astro), and the former observatory view the part shows
+// (ObservatoryView, by API slug, unchanged), with that view's method layers. Also used by /research/intelligence/
+// (the AI Research Intelligence tool of Research & Analysis) with `tool`.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArmHero from '../ArmHero.astro';
+import { ObservatoryView } from '../Observatories.jsx';
+import O from '../../../content/arms/observatories.json';
+import { previewSnapshot } from '../../../lib/obs-review-preview.js';
+import { OBS_PARTS } from '../../../lib/obs-address.js';
+import MethodLayers from './MethodLayers.astro';
+import PartNav from '../../ds/PartNav.astro';
+import DsRuntime from '../../ds/DsRuntime.astro';
+import '@fontsource/source-serif-4/400-italic.css';
+import '../../../styles/arms.css';
+import '../../../styles/observatories.css';
+import '../../../styles/ds.css';
+import '../../../styles/observatories-ds.css';
+interface Props { o: { slug: string; num: string; name: string; short: string; parts: any[] }; part: { key: string; label: string; api: string; scope?: { trackers?: string[]; related?: string[] } }; tool?: { title: string; kicker: string; lede: string; crumb: { label: string; href: string } } }
+const { o, part, tool } = Astro.props;
+// the method as five peelable layers: content/methodology/<api>.json (DRAFT), one file per former observatory view
+const METHODS = import.meta.glob('../../../content/methodology/*.json', { eager: true }) as Record<string, any>;
+// a part narrowed to some records of a view (`scope`, Phase 1) shows the view's method layers only when it shows its trackers
+const method = part.scope && !(part.scope.trackers ?? []).length ? undefined
+  : METHODS[`../../../content/methodology/${part.api}.json`]?.default ?? METHODS[`../../../content/methodology/${part.api}.json`];
+const snap = previewSnapshot();
+const preview = snap ? { ...snap.observatories[part.api], generated_at: snap.generated_at } : undefined;
+const items = tool ? [] : OBS_PARTS.filter((p) => p.obs.slug === o.slug).map((p) => ({ label: p.part.label, href: p.href, liveWhen: p.part.liveWhen }));
+const here = tool ? '' : OBS_PARTS.find((p) => p.obs.slug === o.slug && p.part.key === part.key)!.href;
+const title = tool ? tool.title : o.name;
+const multi = !tool && o.parts.length > 1 && part !== o.parts[0];
+---
+<BaseLayout title={`${title}${multi ? `: ${part.label}` : ''} — ${tool ? tool.kicker : O.pageTitleSuffix}`} description={`${title}: ${tool ? tool.lede : o.short}`} active={tool ? 'research' : 'observatories'} noindex>
+  <DsRuntime />
+  <div class="arm-wrap">
+    <ArmHero num={tool ? undefined : o.num} kicker={tool ? tool.kicker : O.kicker} badge={O.badge} title={title} lede={tool ? tool.lede : o.short} crumb={tool ? tool.crumb : { label: O.back, href: '/observatories/' }} />
+    {!tool && <p class="obs-armline"><span class="obs-armline__k">{O.kicker}</span> {O.armExplainer} <a href={O.difference.href}>{O.difference.link} →</a></p>}
+    {!tool && <PartNav of={o.name} items={items} current={here} />}
+    <ObservatoryView client:load slug={part.api} num={tool ? undefined : o.num} preview={preview} scope={part.scope}>
+      {method?.sections && <MethodLayers slot="method" m={method} />}
+    </ObservatoryView>
+  </div>
+</BaseLayout>

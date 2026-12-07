@@ -1,20 +1,20 @@
 {
-  "_status": "DRAFT — not approved. Wording of the Research Publications database page (/research-publications/), added 1 Dec 2026 for the owner's dividing rule (docs/architecture/DECISIONS.md: \"Databases vs observatories\"): the AI Research and AI Safety observatories count papers; this database lists them, and every count there opens this page with the same filter (topics, institution, type, open_access, from, to). Listed old → new in docs/WORDING-PACK-OBSERVATORIES.md §6.6. Not in the navigation and noindex while DRAFT.",
+  "_status": "DRAFT — not approved. Wording of the Research Publications database page (/research/library/publications/), added 1 Dec 2026 for the owner's dividing rule (docs/architecture/DECISIONS.md: \"Databases vs observatories\"): the AI Research and AI Safety observatories count papers; this database lists them, and every count there opens this page with the same filter (topics, institution, type, open_access, from, to). Listed old → new in docs/WORDING-PACK-OBSERVATORIES.md §6.6. Not in the navigation and noindex while DRAFT.",
   "common": {
     "titleSuffix": "Research Publications — aipolicy",
     "name": "Research Publications",
     "crumb": {
-      "label": "Observatories",
-      "href": "/observatories/"
+      "label": "Research & Analysis",
+      "href": "/research/"
     },
     "inDevelopment": "Updated monthly",
     "devNote": "Publications are added monthly, each checked by a person before it is published. It is not a complete bibliography.",
     "methodologyLink": "How the database is built",
     "offline": "The database could not be loaded. Please try again later.",
-    "empty": "No publication matches yet. Publications appear here once a person has checked them; the AI Research observatory shows what is collected.",
+    "empty": "No publication matches yet. Publications appear here once a person has checked them; AI Research Intelligence shows what is collected.",
     "preprintNote": "Preprint: not peer-reviewed as such.",
-    "observatoryLink": "AI Research Intelligence Observatory",
-    "observatoryHref": "/observatories/ai-research/"
+    "observatoryLink": "AI Research Intelligence",
+    "observatoryHref": "/research/intelligence/"
   },
   "explorer": {
     "pageTitle": "Research Publications — aipolicy",

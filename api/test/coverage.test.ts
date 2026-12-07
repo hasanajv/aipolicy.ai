@@ -146,7 +146,7 @@ describe('coverage matrix and population report', () => {
     const csv = await admin('GET', '/coverage/export.csv');
     expect(csv.headers.get('content-type')).toMatch(/text\/csv/);
     const text = await csv.text();
-    expect(text.split('\r\n')[0]).toMatch(/^Dataset id,Dataset,Status,Sources identified/);
+    expect(text.split('\r\n')[0]).toMatch(/^Dataset id,Dataset,Group,Shown in,Status,Sources identified/);   // Phase 1: group and new database
     expect(text).toMatch(/No procurement portal is collected yet/);
     const mcsv = await (await admin('GET', '/coverage/export.csv?part=matrix')).text();
     expect(mcsv).toMatch(/Only the national register and one municipality are read\./);
@@ -175,7 +175,10 @@ describe('public coverage view (/v1/coverage)', () => {
     expect(d).toMatchObject({ computed: true, jurisdictions_in_scope: countries });
     // Only public databases (never planned observatories, never News or the Weekly).
     const pub = (await ctx.db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE public AND status <> 'planned' AND kind IN ('database','observatory','registry_aggregate') ORDER BY number NULLS LAST, id`)).rows.map((r) => r.id);
-    expect(d.datasets.map((x: any) => x.id)).toEqual(pub);
+    // Phase 1 (7 Dec 2026): in the order of the 8 + 4 grouping, each column with its database and group
+    expect([...d.datasets.map((x: any) => x.id)].sort()).toEqual([...pub].sort());
+    expect(d.datasets.map((x: any) => x.grouping?.database_number ?? 99)).toEqual([...d.datasets.map((x: any) => x.grouping?.database_number ?? 99)].sort((a: number, b: number) => a - b));
+    expect(d.groups.map((g: any) => g.heading)).toEqual(['The rules', 'The systems', 'The harms', 'The consequences']);
     expect(pub).toEqual(expect.arrayContaining(['incident-map', 'bias-registry', 'law-and-standards', 'algorithm-register']));
     for (const x of d.datasets) expect(x.id).not.toMatch(/^(news|weekly)$/);
     const row = (code: string) => d.rows.find((r: any) => r.code === code);

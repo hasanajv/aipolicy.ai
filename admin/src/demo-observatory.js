@@ -2,6 +2,7 @@
 // Impact Assessment Registry, the Evaluation Observatory, the Standards Implementation Tracker and the Accountability & Remedy Observatory workspaces with SAMPLE records only.
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
+import { newName } from './grouping.js';
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
 const STATUS = V({ investigation: ['Investigation', 'An authority has opened an investigation. Nothing has been decided. An investigation is not a finding of wrongdoing.'], complaint: ['Complaint or lawsuit filed', 'The claims are allegations that have not been proven.'],
   preliminary_finding: 'Preliminary finding', final_decision: 'Decision or judgment', under_appeal: 'Decision under appeal', overturned: 'Overturned or annulled', settled: ['Settled', 'A settlement is not a finding of wrongdoing.'], closed_without_finding: 'Closed without a finding' });
@@ -255,13 +256,13 @@ const amCheck = (r) => {
   ];
 };
 const DATASETS = {
-  enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: 'AI Regulatory Enforcement & Litigation Tracker (sample data)', enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
+  enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: `${newName('enforcement')} (sample data)`, enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
     sources: [{ source_id: 'sample-authority-feed', name: 'Sample authority: press releases (sample)', category: 'regulator', country: 'FR', collect: true, connector: 'rss', access: 'public' },
       { source_id: 'sample-court-portal', name: 'Sample court portal (sample)', category: 'court', country: 'NL', collect: false, connector: 'manual', access: 'public' },
       { source_id: 'sample-paid-database', name: 'Sample subscription database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:incident-map', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, incident_map: { created: 0 }, law_and_standards: { created: 0 } } },
-  'impact-assessments': { records: IA_RECORDS, fields: IA_FIELDS, check: iaCheck, label: 'Impact assessment', plural: 'Impact Assessments', prefix: 'IA', name: 'AI Impact Assessment Registry (sample data)', enums: { completion_status: IA_COMPLETION, assessment_type: IA_TYPE },
+  'impact-assessments': { records: IA_RECORDS, fields: IA_FIELDS, check: iaCheck, label: 'Impact assessment', plural: 'Impact assessments', prefix: 'IA', name: `${newName('impact-assessments')} (sample data)`, enums: { completion_status: IA_COMPLETION, assessment_type: IA_TYPE },
     sourceTypes: IA_SOURCE_TYPES, eventTypes: [],
     rules: [{ id: 'not_proof', text: 'An assessment documents; it does not show that a system is lawful, safe or fair. Levels only as stated; a planned assessment is not a completed one.' }],
     official: ['assessment_document', 'official_register', 'authority_publication'], prepareLabel: 'Link sources, create candidates from the Algorithm Register and propose related records',
@@ -269,7 +270,7 @@ const DATASETS = {
       { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'NL', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
       { source_id: 'sample-paid-audit-database', name: 'Sample audit database (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:algorithm-register', n: 2 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 2 }, links: { register: { proposed: 0 } } } },
-  evaluations: { records: EV_RECORDS, fields: EV_FIELDS, check: evCheck, label: 'Evaluation', plural: 'Evaluations', prefix: 'EV', name: 'AI System Evaluation & Audit Observatory (sample data)', enums: { evaluation_type: EV_TYPE, independence: EV_INDEP },
+  evaluations: { records: EV_RECORDS, fields: EV_FIELDS, check: evCheck, label: 'Evaluation', plural: 'Evaluations', prefix: 'EV', name: `${newName('evaluations')} (sample data)`, enums: { evaluation_type: EV_TYPE, independence: EV_INDEP },
     sourceTypes: EV_SOURCE_TYPES, eventTypes: [],
     rules: [{ id: 'scope', text: 'A result applies only to the version, configuration and date tested. Nothing is inferred; who evaluated and independence only with a source; self-reports labelled.' }],
     official: ['evaluation_report', 'official_register', 'developer_publication'], prepareLabel: 'Link sources, create candidates from the Algorithm Register and propose related records',
@@ -277,7 +278,7 @@ const DATASETS = {
       { source_id: 'sample-algorithm-register', name: 'Sample algorithm register (sample)', category: 'register', country: 'CA', collect: false, connector: 'manual', access: 'public', access_note: 'read through the Algorithm Register' },
       { source_id: 'sample-paid-benchmark-service', name: 'Sample benchmark subscription (sample)', category: 'company', country: null, collect: false, connector: 'manual', access: 'not_collected_paid', access_note: 'not collected: paid access' }],
     origins: [{ origin: 'seed:algorithm-register', n: 1 }, { origin: 'collector:sample-institute-sitemap', n: 1 }, { origin: 'manual', n: 1 }], prepared: { sources: { total: 3 }, algorithm_register: { created: 0, existing: 1 }, links: { register: { proposed: 0 }, impact_assessments: { proposed: 0 }, procurement: { proposed: 0 } } } },
-  'standards-implementation': { records: ST_RECORDS, fields: ST_FIELDS, check: stCheck, label: 'Implementation record', plural: 'Standards Implementation', prefix: 'ST', name: 'Standards Implementation Tracker (sample data)', enums: { evidence_type: ST_TYPE, adoption_status: ST_STATUS },
+  'standards-implementation': { records: ST_RECORDS, fields: ST_FIELDS, check: stCheck, label: 'Implementation record', plural: 'Standards implementation', prefix: 'ST', name: `${newName('standards-implementation')} (sample data)`, enums: { evidence_type: ST_TYPE, adoption_status: ST_STATUS },
     sourceTypes: ST_SOURCE_TYPES, eventTypes: [],
     rules: [{ id: 'not_adoption', text: 'A standard’s publication is not its adoption. Claims only with the body a source names; recognition in law only with the official reference; versions separate; never "complies".' }],
     official: ['official_journal', 'official_register', 'standards_body_publication'], prepareLabel: 'Link sources, write the catalogue of standard versions, create candidates from Official Journal acts and the Algorithm Register and propose related records',

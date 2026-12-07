@@ -3,6 +3,8 @@
 // figure for the demo build, and nothing is fetched, registered or computed. Real data come from
 // GET /admin/api/sources/suggestions and /admin/api/coverage.
 
+import { newName, shortName } from './grouping.js';
+
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const METHODS = { hub_link: 'Official site linked from a page the Hub crawler read', hub_wikidata: 'Country institution, press or AI organisation found on Wikidata', hub_press: "Outlet that keeps appearing in a country's press-search results",
   news_discovery: 'Domain that keeps reporting assessed news stories', document_link: 'Address named in a document collected from an official source', rss_autodiscovery: 'Feed declared by a site (<link rel="alternate">)',
@@ -33,14 +35,13 @@ const suggestions = [
 ];
 
 // ------------------------------------------------------------------ coverage (sample figures)
+// Phase 1 (7 Dec 2026): the names of the 8 databases (grouping.js), in their order; ids unchanged.
 const DS = [
-  { id: 'incident-map', name: 'Global AI Incident Map', short_name: 'Incident Map', status: 'in_development' }, { id: 'bias-registry', name: 'Anonymous AI Bias Registry', short_name: 'Bias Registry', status: 'in_development' },
-  { id: 'law-and-standards', name: 'Global AI Law & Standards Database', short_name: 'Law & Standards', status: 'in_development' }, { id: 'algorithm-register', name: 'Global Algorithm Register', short_name: 'Algorithm Register', status: 'in_development' },
-  { id: 'impact-assessments', name: 'AI Impact Assessment Registry', short_name: 'Impact Assessments', status: 'planned' },
-  { id: 'evaluations', name: 'AI System Evaluation & Audit Observatory', short_name: 'Evaluations', status: 'planned' }, { id: 'enforcement', name: 'AI Regulatory Enforcement & Litigation Tracker', short_name: 'Enforcement', status: 'in_development' },
-  { id: 'accountability', name: 'AI Accountability & Remedy Observatory', short_name: 'Accountability', status: 'planned' }, { id: 'governance-implementation', name: 'AI Governance Implementation Observatory', short_name: 'Governance', status: 'planned' },
-  { id: 'standards-implementation', name: 'Standards Implementation Tracker', short_name: 'Standards', status: 'planned' },
-];
+  { id: 'law-and-standards', status: 'in_development' }, { id: 'governance-implementation', status: 'planned' }, { id: 'standards-implementation', status: 'planned' },
+  { id: 'algorithm-register', status: 'in_development' }, { id: 'impact-assessments', status: 'planned' }, { id: 'evaluations', status: 'planned' },
+  { id: 'incident-map', status: 'in_development' }, { id: 'bias-registry', status: 'in_development' },
+  { id: 'enforcement', status: 'in_development' }, { id: 'accountability', status: 'planned' },
+].map((d) => ({ ...d, name: newName(d.id), short_name: shortName(d.id) }));
 const J = [['EU', 'European Union (sample)', 'supranational', 'Europe'], ['DE', 'Sample country A', 'country', 'Europe'], ['NL', 'Sample country B', 'country', 'Europe'], ['BR', 'Sample country C', 'country', 'Americas'], ['KE', 'Sample country D', 'country', 'Africa'], ['JP', 'Sample country E', 'country', 'Asia']];
 const seedN = (s) => { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) % 997; return x; };
 const sampleCell = (j, d) => {

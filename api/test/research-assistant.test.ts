@@ -196,7 +196,7 @@ describe('Ask aipolicy: guided research (no AI)', () => {
     expect([...zip.keys()].sort()).toEqual(['aipolicy-research/README.txt', 'aipolicy-research/load.R', 'aipolicy-research/research_records.csv']);
     expect(new TextDecoder().decode(zip.get('aipolicy-research/load.R'))).toContain('attr(d[["citation"]], "label")');
     const js = await (await post(ctx, '/export?format=json', { query }, auth(t1))).json() as any;
-    expect(js.datasets.map((d: any) => d.dataset)).toEqual(['incident-map', 'algorithm-register']);
+    expect(js.datasets.map((d: any) => d.dataset)).toEqual(['algorithm-register', 'incident-map']);   // Phase 1: in the order of the grouping
     expect((await post(ctx, '/export?format=pdf', { query }, auth(t1))).status).toBe(400);
 
     // sessions

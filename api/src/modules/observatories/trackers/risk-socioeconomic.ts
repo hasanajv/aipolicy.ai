@@ -1,4 +1,5 @@
-// The trackers of AI Risk Intelligence (2.3) and AI Socioeconomic Impact (2.5) — step 2 of the observatories as products
+// The trackers of AI Risk Intelligence (API slug ai-risk; part "Risk" of the AI Safety & Risk Observatory) and AI
+// Socioeconomic Impact (API slug ai-socioeconomic; the AI & Society Observatory; Phase 1 regrouping, 7 Dec 2026) — step 2 of the observatories as products
 // (owner decisions of 1 Dec 2026: products, not databases; no repetition; maintainable; no garbage; organise and analyse;
 // docs/OBSERVATORIES.md §29–§30). Definitions only: registry.ts places them in the two products; query.ts turns them into
 // SQL. All public wording is DRAFT.
@@ -66,7 +67,7 @@ const REGISTER: TrackerDef = {
     'DRAFT — One definition per category; assessment statements only where the words support an evidence level by the written rule.'],
   upkeep: { path: 'collector_and_manual', sources: ['int-ai-risk-curated-sources'], load: { items: '0–6 statements a month (when an official assessment is published); every statement re-checked automatically', minutes: 30 },
     onBreak: 'A source that cannot be read, or whose quoted words changed, is noted in the collection run and shown in the admin\'s source health; the statement is not proposed again until a person checks it. The page states the date of the last check.',
-    maintainer: 'An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Register → Records), who adds statements of new assessments to ai-risk/curated.ts or in the admin.',
+    maintainer: 'An analyst of the observatories (admin: AI Safety & Risk Observatory → Risk → Approvals; AI Risk Register → Records), who adds statements of new assessments to ai-risk/curated.ts or in the admin.',
     pointInTime: { asOf: RISK_AS_OF, reviewAfterDays: 120 } },
 };
 
@@ -107,7 +108,7 @@ const INCIDENTS: TrackerDef = {
   upkeep: { path: 'collector_and_manual', sources: ['int-mitre-atlas-data', 'openai', 'anthropic', 'microsoft-ai', 'google-gtig-blog', 'int-ai-risk-curated-sources'],
     load: { items: '3–10 reports a month (ATLAS releases, developers\' case pages); government advisories added by a person', minutes: 45 },
     onBreak: 'A source that fails (an ATLAS release that cannot be read, a feed that answers an error) is recorded in the collection run and shown in the admin\'s source health with its last success; nothing is created from it. The page shows the date of the last collection.',
-    maintainer: 'An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Security Incidents & Attacks → Records). The analyst completes actor, technique and system from the report before publishing.' },
+    maintainer: 'An analyst of the observatories (admin: AI Safety & Risk Observatory → Risk → Approvals; AI Security Incidents & Attacks → Records). The analyst completes actor, technique and system from the report before publishing.' },
   feed: { kind: 'incident', label: 'Security incident report', quote: 'first_source_title' },
 };
 
@@ -144,7 +145,7 @@ const ASSESSMENTS: TrackerDef = {
     'DRAFT — Included with at least one register statement quoted from it; re-checked against its official page every month.'],
   upkeep: { path: 'collector_and_manual', sources: ['int-ai-risk-curated-sources', 'int-ai-safety-report', 'eu-enisa'], load: { items: '0–2 a month', minutes: 20 },
     onBreak: 'An official page that cannot be read, or whose quoted words changed, is noted in the collection run and the admin\'s source health; the page states the date of the last check.',
-    maintainer: 'An analyst of the observatories (admin: AI Risk Intelligence observatory → Approvals; AI Risk Assessments → Records).',
+    maintainer: 'An analyst of the observatories (admin: AI Safety & Risk Observatory → Risk → Approvals; AI Risk Assessments → Records).',
     pointInTime: { asOf: RISK_AS_OF, reviewAfterDays: 120 } },
   feed: { kind: 'framework_or_policy', label: 'Official assessment', quote: 'first_source_title' },
 };
@@ -236,7 +237,7 @@ const EVIDENCE: TrackerDef = {
     'DRAFT — Measured on 1 Dec 2026: of 515 publications screened by the rules (the Research Publications records and a sample of 200 OpenAlex works), 3 were admitted, and all 3 met the criteria on a manual check.'],
   upkeep: { path: 'monthly_collector', sources: ['int-socio-key-studies', 'int-openalex-api'], load: { items: '0–10 candidates a month (rule-coded from the Research Publications collected that month; cap 40)', minutes: 45 },
     onBreak: 'If OpenAlex or the Research Publications collection fails, no study is coded that month; the run and the source health in the admin show it, and the page states the last collection.',
-    maintainer: 'An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Evidence → Records), who checks the coding against the paper and adds key studies to socioeconomic/curated.ts.' },
+    maintainer: 'An analyst of the observatories (admin: AI & Society Observatory → Approvals; AI Socioeconomic Evidence → Records), who checks the coding against the paper and adds key studies to socioeconomic/curated.ts.' },
 };
 
 const SERIES_CB: VocabMap = Object.fromEntries(EUROSTAT_SERIES.map((s) => [s.key, { label: s.label, definition: `Eurostat, dataset ${s.dataset}` }]));
@@ -278,7 +279,7 @@ const INDICATORS: TrackerDef = {
     'DRAFT — Every geography Eurostat publishes for these series, except the euro-area aggregates (the EU-27 aggregate is kept). A series with no published value is left out.'],
   upkeep: { path: 'monthly_collector', sources: ['eu-eurostat-isoc-eb-ai'], load: { items: 'none most months; about 107 series once a year when Eurostat publishes a new release (June), approved as a batch', minutes: 30 },
     onBreak: 'If Eurostat\'s API fails or changes, the run records the error and the admin\'s source health shows it; the page keeps the last approved release and states its release date.',
-    maintainer: 'An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; AI Socioeconomic Indicators → Records). New series are added to EUROSTAT_SERIES in socioeconomic/curated.ts.' },
+    maintainer: 'An analyst of the observatories (admin: AI & Society Observatory → Approvals; AI Socioeconomic Indicators → Records). New series are added to EUROSTAT_SERIES in socioeconomic/curated.ts.' },
 };
 
 const QUESTIONS_CB: VocabMap = Object.fromEntries(SURVEYS.flatMap((s) => s.questions.map((q) => [q.key, { label: `${q.key === 'pew25-heard-ai' ? 'Heard or read a lot about AI' : 'How the increased use of AI in daily life makes people feel'} (${s.organisation}, ${s.published_on.slice(0, 4)})`, definition: q.wording }])));
@@ -314,7 +315,7 @@ const OPINION: TrackerDef = {
     'DRAFT — A result is proposed only when the published table reads cleanly (each country label paired with its row of values); the row is kept as the source\'s words.'],
   upkeep: { path: 'collector_and_manual', sources: ['int-socio-survey-toplines'], load: { items: 'about 75 results when a survey is added (about twice a year); none otherwise', minutes: 30 },
     onBreak: 'A topline that cannot be read, or whose table no longer reads cleanly, is noted in the collection run and the admin\'s source health; nothing is proposed from it.',
-    maintainer: 'An analyst of the observatories (admin: AI Socioeconomic Impact observatory → Approvals; Public Opinion on AI → Records), who adds new surveys to socioeconomic/curated.ts.',
+    maintainer: 'An analyst of the observatories (admin: AI & Society Observatory → Approvals; Public Opinion on AI → Records), who adds new surveys to socioeconomic/curated.ts.',
     pointInTime: { asOf: SOCIO_AS_OF, reviewAfterDays: 240 } },
 };
 

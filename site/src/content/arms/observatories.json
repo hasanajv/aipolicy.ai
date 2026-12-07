@@ -1,10 +1,10 @@
 {
   "_status": "DRAFT — not approved. Wording for the Observatories arm (/observatories/ and the six /observatories/<slug>/ pages), rewritten after the owner's decision of 1 Dec 2026 (\"observatories need to be different products\", not a remake of the databases). Every changed line is listed old → new in docs/WORDING-PACK-OBSERVATORIES.md for the owner's approval. The pages read only published items from GET /v1/observatories… (docs/OBSERVATORIES.md §9) and show honest empty states until a person has published one. `slug` (the page address) and `api` are the observatory's key.",
-  "pageTitle": "AI Observatories: what is changing in frontier AI, safety, risk and research — aipolicy",
-  "description": "Six aipolicy observatories: each follows one field of AI as it changes — model releases, compute, research, conferences, safety, risk, geopolitics and socioeconomic impact — with its own sources and trackers. Every item is checked against its source before it is published.",
+  "pageTitle": "AI Observatories: what is changing in frontier AI, safety and risk — aipolicy",
+  "description": "Four aipolicy observatories: each follows one field of AI as it changes — model releases, compute, research, conferences, safety, risk, geopolitics and socioeconomic impact — with its own sources and trackers. Every item is checked against its source before it is published.",
   "kicker": "Observatories",
   "badge": "",
-  "title": "Six observatories. Each follows one field as it changes.",
+  "title": "Four observatories. Each follows one field as it changes.",
   "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked against its source before it is published. Items of the first release were checked by an independent AI check; every monthly update is approved by a person.",
   "armExplainer": "Observatories watch how AI itself, and its effects, are changing.",
   "difference": {
@@ -16,7 +16,7 @@
     "link": "Go to the databases",
     "href": "/databases/"
   },
-  "listTitle": "The six observatories",
+  "listTitle": "The four observatories",
   "card": {
     "tracks": "Tracks",
     "plannedTracks": "Follows",
@@ -195,6 +195,89 @@
   },
   "items": [
     {
+      "slug": "frontier-ai-commitments",
+      "num": "2.1",
+      "name": "Frontier AI & Commitments Observatory",
+      "short": "What AI companies release and promise.",
+      "parts": [
+        {
+          "key": "models",
+          "label": "Models",
+          "api": "frontier-ai"
+        },
+        {
+          "key": "export-controls",
+          "label": "Chips and export controls",
+          "api": "ai-geopolitics",
+          "scope": {
+            "trackers": ["thresholds", "export_controls"],
+            "related": ["/intelligence-hub/law-and-standards/"]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "policy-pipeline",
+      "num": "2.2",
+      "name": "AI Policy Pipeline Observatory",
+      "short": "What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines.",
+      "parts": [
+        {
+          "key": "strategies",
+          "label": "National strategies",
+          "api": "ai-geopolitics",
+          "scope": {
+            "trackers": [],
+            "related": ["/intelligence-hub/policies/"]
+          }
+        },
+        {
+          "key": "changes",
+          "label": "What changed",
+          "href": "/intelligence-hub/changes/"
+        },
+        {
+          "key": "deadlines",
+          "label": "Deadlines for governments",
+          "href": "/ai-law-provisions/state-duties/",
+          "liveWhen": "stateDuties"
+        }
+      ]
+    },
+    {
+      "slug": "safety-risk",
+      "num": "2.3",
+      "name": "AI Safety & Risk Observatory",
+      "short": "How serious risks develop.",
+      "parts": [
+        {
+          "key": "safety",
+          "label": "Safety",
+          "api": "ai-safety"
+        },
+        {
+          "key": "risk",
+          "label": "Risk",
+          "api": "ai-risk"
+        }
+      ]
+    },
+    {
+      "slug": "ai-society",
+      "num": "2.4",
+      "name": "AI & Society Observatory",
+      "short": "What AI does to people's lives: work, wages, public services, rights.",
+      "parts": [
+        {
+          "key": "society",
+          "label": "Work, public services and society",
+          "api": "ai-socioeconomic"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
       "slug": "frontier-ai",
       "api": "frontier-ai",
       "num": "2.1",
@@ -244,7 +327,7 @@
         "Compute and capability thresholds written in law",
         "Export controls, entity listings and chip policy",
         "Public AI investments, as stated and per currency (shown once enough official sources are read)",
-        "National strategies and agreements: in the Global AI Law & Standards Database"
+        "National strategies and agreements: in the AI Law & Standards Database"
       ]
     },
     {
@@ -415,5 +498,16 @@
     "live": "Sources and rules, read live",
     "liveIntro": "The source list and the written rules as the API serves them today."
   },
-  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."
+  "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
+  "_regroup_2026_12": "Phase 1 regrouping (owner, Monday prompt of 7 Dec 2026; docs/PHASE1-PLAN.md): four observatories (`items`, approved names and one-line descriptions), each a view over records made from parts. A part either shows one of the former observatory views (`views`, keyed by their API slug, which is unchanged) or links to a page that already exists. The AI Research Intelligence view became a tool of Research & Analysis (/research/intelligence/). Old addresses forward (docs/REDIRECTS-2026-12.md).",
+  "partsLabel": "Parts",
+  "researchTool": {
+    "slug": "ai-research",
+    "title": "AI Research Intelligence",
+    "kicker": "Research & Analysis",
+    "crumb": {
+      "label": "Research & Analysis",
+      "href": "/research/"
+    }
+  }
 }

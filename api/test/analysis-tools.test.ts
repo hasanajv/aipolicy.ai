@@ -134,7 +134,7 @@ describe('Compare jurisdictions: each count is the database list with the same f
     expect(us.items[0]!.note).toMatch(/Matched: .*export controls/);
     const nl = cellsOf(r, 'NL').obs_developments!, de = cellsOf(r, 'DE').obs_developments!;
     expect([nl.n, de.n]).toEqual([2, 1]);
-    expect(nl.items.find((x) => x.key === 'obs_records:OD-2')).toMatchObject({ href: '/observatories/frontier-ai/', source_url: 'https://gov.example.org/OD-2', note: 'Frontier AI & Models · Compute and infrastructure · Government' });
+    expect(nl.items.find((x) => x.key === 'obs_records:OD-2')).toMatchObject({ href: '/observatories/frontier-ai/', source_url: 'https://gov.example.org/OD-2', note: 'Frontier AI & Commitments · Compute and infrastructure · Government' });
     expect(r.coverage.observatory_developments).toBe(2);
   });
 
@@ -226,7 +226,7 @@ describe('Signals: each with its record, rule and source; observatory developmen
       dev('OD-4', { kind: 'evaluation', event_date: '2026-12-01' })];
     const s = computeSignals(i, DEFAULT_CONFIG, REF).data.signals;
     expect(s.map((x) => x.id)).toEqual(['SIG-OBS-DEV:obs_records:OD-1']);   // conference: not a signal kind; undated; after the reference month
-    expect(s[0]).toMatchObject({ href: '/observatories/ai-geopolitics/', source_url: 'https://gov.example.org/OD-1', jurisdictions: ['NL'], detail: { observatory_name: 'AI Geopolitics & Strategy', kind_label: 'Framework or policy' } });
+    expect(s[0]).toMatchObject({ href: '/observatories/ai-geopolitics/', source_url: 'https://gov.example.org/OD-1', jurisdictions: ['NL'], detail: { observatory_name: 'AI Policy Pipeline', kind_label: 'Framework or policy' } });
   });
   it('every record kind links to its page', () => {
     expect(hrefOf('obs_records:EN-1', 'enforcement')).toBe('/enforcement/record/?id=EN-1');

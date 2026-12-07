@@ -140,7 +140,7 @@ function EvaluationLinks({ output }) {
   };
   return (
     <fieldset class="wk-fieldset"><legend>Evaluation observatory records</legend>
-      <p class="muted" style="margin:0 0 8px; font-size:13px">Records of the AI System Evaluation &amp; Audit Observatory this output relates to. A link is proposed — by you, or by the rule “the record cites this output’s address or DOI” — and counts only once a person confirms it (name and date are kept). Links are internal: no public page shows them.</p>
+      <p class="muted" style="margin:0 0 8px; font-size:13px">Records of the AI Evaluation &amp; Audit Database this output relates to. A link is proposed — by you, or by the rule “the record cites this output’s address or DOI” — and counts only once a person confirms it (name and date are kept). Links are internal: no public page shows them.</p>
       {!data ? <Loading rows={2} /> : data.items.length ? <div class="table-wrap"><table class="t t--mini"><thead><tr><th>Record</th><th>Relation</th><th>State</th><th>Proposed</th><th><span class="sr">Decide</span></th></tr></thead>
         <tbody>{data.items.map((l) => <tr>
           <td><a href={`#/observatory/evaluations/record/${l.record_id}`}>{l.record_id}</a><div style="font-size:12.5px">{l.record_title}</div><div class="muted" style="font-size:12px">{[l.record_country, l.record_date, l.record_state].filter(Boolean).join(' · ')}</div></td>

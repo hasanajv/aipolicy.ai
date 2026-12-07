@@ -10,6 +10,7 @@ import { TOPIC_INDEX } from '../taxonomy.js';
 import { product } from './registry.js';
 import type { ChartSpec, HeadlineSpec, ObservatoryProduct, TrackerDef, TrackerField } from './types.js';
 import { valueChartData } from './value-charts.js';
+import { developmentsHidden } from '../../datasets/grouping.js';
 import { fromTodaySql, onOrBeforeSql, sharePercent, SHARE_ROUNDING_RULE, TODAY_SQL } from './dates.js';
 
 export type Mode = 'public' | 'preview' | 'review';
@@ -234,10 +235,12 @@ export async function feed(db: Db, key: string, p: { month?: string }, mode: Mod
   if (p.month && !/^\d{4}-\d{2}$/.test(p.month)) bad('month', 'YYYY-MM');
   const parts: string[] = [];
   const params: unknown[] = [key, prod.feedKinds];
+  // Phase 1 (7 Dec 2026): the developments of AI Geopolitics fit neither observatory 1 nor 2: stored, not shown publicly.
+  const hideDevs = mode === 'public' && developmentsHidden(key);
   parts.push(`SELECT o.id, o.title, CASE WHEN t.kind = 'conference' THEN to_char(coalesce(o.published_at, o.created_at), 'YYYY-MM-DD') ELSE t.event_date END AS feed_date,
       t.kind, t.actors, t.source_url, t.source_quote, t.evidence_status, t.event_date, t.end_date, t.location, o.state, o.created_at, 'developments' AS tracker
     FROM obs_records o JOIN obd_developments t ON t.id = o.id JOIN ds_datasets dd ON dd.id = o.dataset AND ${SERVED_STATUS_SQL()}
-    WHERE o.dataset = 'observatory-developments' AND ${vis(mode)} AND t.observatory = $1 AND t.kind = ANY($2::text[])`);
+    WHERE o.dataset = 'observatory-developments' AND ${vis(mode)} AND t.observatory = $1 AND t.kind = ANY($2::text[])${hideDevs ? ' AND false' : ''}`);
   for (const t of prod.trackers.filter((x) => x.feed && x.view === 'table')) {
     parts.push(`SELECT o.id, ${t.title}, ${t.date}, '${t.feed!.kind}', ARRAY[${t.fields.find((f) => f.key === 'developer')?.sql ?? 'NULL::text'}]::text[],
         ${t.fields.find((f) => f.key === 'source_url' || f.key === 'url')?.sql ?? 'NULL::text'}, ${t.feed!.quote === 'none' ? 'NULL::text' : t.fields.find((f) => f.key === 'quote')?.sql ?? SRC_TITLE_SQL}, ${t.feed!.quote === 'none' ? 'NULL::text' : t.fields.find((f) => f.key === 'evidence_status')?.sql ?? `'announced_by_actor'`}, ${t.date}, NULL::text, NULL::text, o.state, o.created_at, '${t.key}'

@@ -7,7 +7,7 @@ import { Pill } from './common.jsx';
 
 const STATE = { new: ['new', 'New'], offered: ['ok', 'Added to the stories'], dismissed: ['off', 'Set aside'], withdrawn: ['off', 'No longer public'] };
 const DATASET = { 'incident-map': 'Incident Map', 'law-and-standards': 'Law & Standards', 'algorithm-register': 'Algorithm Register', enforcement: 'Enforcement & Litigation',
-  'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'Accountability & Remedy', 'governance-implementation': 'Governance Implementation' };
+  'impact-assessments': 'Impact Assessments', evaluations: 'Evaluations', 'standards-implementation': 'Standards Implementation', accountability: 'AI Remedy Database', 'governance-implementation': 'Governance Implementation' };
 
 export default function DatasetUpdates() {
   const [state, setState] = useState('new');

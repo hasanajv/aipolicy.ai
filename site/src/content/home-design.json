@@ -74,9 +74,9 @@
       "more": { "label": "All databases", "href": "/databases/" },
       "datasets": [
         { "id": "enforcement", "api": "/v1/enforcement", "base": "/enforcement/" },
-        { "id": "impact-assessments", "api": "/v1/impact-assessments", "base": "/impact-assessments/" },
+        { "id": "impact-assessments", "api": "/v1/impact-assessments", "base": "/intelligence-hub/algorithm-register/impact-assessments/" },
         { "id": "evaluations", "api": "/v1/evaluations", "base": "/evaluations/" },
-        { "id": "standards-implementation", "api": "/v1/standards-implementation", "base": "/standards-implementation/" },
+        { "id": "standards-implementation", "api": "/v1/standards-implementation", "base": "/rules-in-practice/standards/" },
         { "id": "accountability", "api": "/v1/accountability", "base": "/accountability/" }
       ]
     },
@@ -121,11 +121,11 @@
         ]
       },
       "/observatories/": {
-        "more": "All six observatories",
+        "more": "All four observatories",
         "links": [
-          { "label": "Frontier AI & Models", "href": "/observatories/frontier-ai/" },
-          { "label": "AI Safety & Alignment", "href": "/observatories/ai-safety/" },
-          { "label": "AI Geopolitics & Strategy", "href": "/observatories/ai-geopolitics/" }
+          { "label": "Frontier AI & Commitments", "href": "/observatories/frontier-ai-commitments/" },
+          { "label": "AI Safety & Risk", "href": "/observatories/safety-risk/" },
+          { "label": "AI Policy Pipeline", "href": "/observatories/policy-pipeline/" }
         ]
       },
       "/research/": {

@@ -11,7 +11,7 @@ export const armOf = (p) =>
   : ANALYSIS.some((r) => p.startsWith(r)) ? 'research'
   : ['/publications/', '/news/', '/newsletter/', '/newsroom/', '/intelligence-hub/reports/', '/app/news/'].some((r) => p.startsWith(r)) ? 'publications'
   : ['/research/', '/research-assistant/', '/experiments/', '/app/experiments/', '/ask/'].some((r) => p.startsWith(r)) ? 'research'
-  : ['/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/intelligence-hub/', '/enforcement/', '/impact-assessments/',
-     '/standards-implementation/', '/governance-implementation/', '/ai-law-provisions/'].some((r) => p.startsWith(r)) ? 'databases'
+  : ['/databases/', '/registry/', '/report-bias/', '/evaluations/', '/accountability/', '/intelligence-hub/', '/enforcement/', '/intelligence-hub/algorithm-register/impact-assessments/',
+     '/rules-in-practice/', '/governance-implementation/', '/standards-implementation/', '/impact-assessments/', '/ai-law-provisions/'].some((r) => p.startsWith(r)) ? 'databases'
   : ['/about/', '/advisory/', '/contact/', '/services/'].some((r) => p.startsWith(r)) ? 'services'
   : undefined;

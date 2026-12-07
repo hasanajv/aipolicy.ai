@@ -2,9 +2,12 @@
 // with drill-down, and the per-dataset population report of the brief (§27), exportable as CSV or Excel. Every figure
 // comes from the daily coverage run over the platform's own tables; nothing is estimated. A jurisdiction without a record
 // reads "no records collected yet" — never "no activity". Internal view: there is no public coverage page.
+// Datasets show under the names of the 8 databases and 4 observatories, in that order (Phase 1, 7 Dec 2026; grouping.js);
+// a part of a merged database reads "<database>: <part>". The ids, figures and exports are unchanged.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Field, Search, useDebounced, toast, errText, saveBlob, fmtDate, fmtDateTime } from '../../ui.jsx';
 import { Select, num } from '../intel/common.jsx';
+import { regroup, newName } from '../../grouping.js';
 
 const KIND = { country: 'Countries', supranational: 'Supranational (EU)', international: 'International', subnational: 'Sub-national units in the data', unrecorded: 'Records without a jurisdiction' };
 const SHOW = { with_records: 'With records', no_records: 'No records collected yet', no_primary: 'Without primary-source coverage' };
@@ -48,7 +51,8 @@ export default function Coverage() {
 }
 
 function Report() {
-  const { data, loading, reload } = useLoad('/coverage/report');
+  const { data: raw, loading, reload } = useLoad('/coverage/report');
+  const data = raw && { ...raw, datasets: regroup(raw.datasets, raw.datasets?.[0]?.id !== undefined ? 'id' : 'dataset') };
   const [edit, setEdit] = useState(null);
   if (loading && !data) return <div class="card"><Loading /></div>;
   if (!data?.datasets?.length) return <div class="card"><Empty icon="globe" title="No coverage run yet" text="Compute now, or wait for the nightly run (04:50 UTC)." /></div>;
@@ -69,7 +73,7 @@ function Report() {
         <tr><td>Verified, per dimension</td>{data.datasets.map((d) => <td style="font-size:12px">{Object.keys(d.verified ?? {}).length ? Object.entries(d.verified).map(([k, v]) => <div>{DIM[k] ?? k}: {num(v)}</div>) : <span class="muted">none recorded</span>}</td>)}</tr>
         <tr><td>Last collection</td>{data.datasets.map((d) => <td>{d.last_collection_at ? fmtDate(d.last_collection_at) : <span class="muted">none recorded</span>}</td>)}</tr>
       </tbody></table></div></div>
-    <div class="grid grid--2">{data.datasets.map((d) => <section class="card card__pad"><h2 class="nr-h">{d.name}</h2>
+    <div class="grid grid--2">{data.datasets.map((d) => <section class="card card__pad">{d.place && <div class="muted" style="font-size:12px">{d.place}</div>}<h2 class="nr-h">{d.name}</h2>
       <h3 style="font-size:13px; margin:8px 0 4px">Known gaps (computed)</h3><ul style="margin:0; padding-left:18px; font-size:13px">{d.known_gaps.map((g) => <li>{g}</li>)}</ul>
       <h3 style="font-size:13px; margin:12px 0 4px">Limitations (written by a person)</h3>
       <p style="margin:0; font-size:13px">{d.limitations ?? <span class="muted">None written.</span>}</p>
@@ -95,7 +99,8 @@ function Matrix() {
   const [f, setF] = useState({ q: '', kind: '', region: '', show: '', dataset: '' });
   const q = useDebounced(f.q);
   const qs = new URLSearchParams(Object.entries({ ...f, q }).filter(([, v]) => v !== '')).toString();
-  const { data, loading } = useLoad(`/coverage${qs ? `?${qs}` : ''}`);
+  const { data: raw, loading } = useLoad(`/coverage${qs ? `?${qs}` : ''}`);
+  const data = raw && { ...raw, datasets: regroup(raw.datasets) };
   const [open, setOpen] = useState(null);
   const set = (p) => setF({ ...f, ...p });
   if (loading && !data) return <div class="card"><Loading /></div>;
@@ -125,7 +130,7 @@ function CellDialog({ open, onClose }) {
   const [edit, setEdit] = useState(null);
   const c = data?.cell;
   const own = data?.limitations?.find((l) => l.dataset === open?.dataset);
-  return <Dialog open={!!open} wide title={data ? `${data.jurisdiction.name} · ${data.dataset.name}` : 'Coverage'} onClose={onClose}>
+  return <Dialog open={!!open} wide title={data ? `${data.jurisdiction.name} · ${newName(data.dataset.id, data.dataset.name)}` : 'Coverage'} onClose={onClose}>
     {loading || !data ? <Loading /> : <div class="stack">
       {c?.label && <p class="muted" style="margin:0"><strong>{c.label[0].toUpperCase() + c.label.slice(1)}</strong>{c.label.startsWith('no records') ? ' — this is not evidence that nothing happened.' : ''}</p>}
       {c && <dl class="kv">

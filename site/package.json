@@ -5,13 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/require-feature-profile.mjs && astro build && node scripts/drop-app-pages.mjs && node scripts/drop-hidden-pages.mjs && node scripts/seo-thin-guard.mjs && node scripts/seo-sitemaps.mjs && node scripts/seo-redirects.mjs && node scripts/og-images.mjs && node scripts/security-headers.mjs && node scripts/check-no-internal.mjs && node scripts/check-public-build.mjs && node scripts/check-direction-words.mjs && node scripts/seo-check.mjs && npm run build:app",
+    "build": "node scripts/require-feature-profile.mjs && astro build && node scripts/drop-app-pages.mjs && node scripts/drop-hidden-pages.mjs && node scripts/seo-thin-guard.mjs && node scripts/seo-sitemaps.mjs && node scripts/seo-redirects.mjs && node scripts/og-images.mjs && node scripts/security-headers.mjs && node scripts/check-no-internal.mjs && node scripts/check-public-build.mjs && node scripts/check-direction-words.mjs && node scripts/seo-check.mjs && node scripts/check-redirects-2026-12.mjs && npm run build:app",
     "seo:check": "node scripts/seo-check.mjs",
     "seo:check:app": "node scripts/seo-check.mjs app-dist --app",
     "preview": "astro preview",
     "check:internal": "node scripts/check-no-internal.mjs",
-    "build:app": "node scripts/require-feature-profile.mjs && PUBLIC_APP=1 astro build --outDir app-dist && node scripts/drop-hidden-pages.mjs app-dist && node scripts/app-postbuild.mjs && node scripts/check-no-internal.mjs app-dist && node scripts/check-public-build.mjs app-dist",
-    "check:public": "node scripts/check-public-build.mjs"
+    "build:app": "node scripts/require-feature-profile.mjs && PUBLIC_APP=1 astro build --outDir app-dist && node scripts/drop-hidden-pages.mjs app-dist && node scripts/app-postbuild.mjs && node scripts/check-no-internal.mjs app-dist && node scripts/check-public-build.mjs app-dist && node scripts/check-redirects-2026-12.mjs app-dist --app",
+    "check:public": "node scripts/check-public-build.mjs",
+    "check:redirects": "node scripts/check-redirects-2026-12.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.5",

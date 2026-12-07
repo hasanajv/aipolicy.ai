@@ -10,7 +10,7 @@ export default function GovernanceJurisdiction({ code: given, initial } = {}) {
   const code = pageParam(given, 'code');
   const { data, error } = useApi(code ? `/v1/governance-implementation/jurisdictions/${encodeURIComponent(code)}` : null, initial);
   // No code, or nothing public for it (404): a calm message with the list; a network error keeps the retry message.
-  if (!code || [400, 404, 410].includes(error)) return <p class="hb-empty" data-empty data-not-found>{C.missingJurisdiction} <a href="/governance-implementation/">{C.toList} →</a></p>;
+  if (!code || [400, 404, 410].includes(error)) return <p class="hb-empty" data-empty data-not-found>{C.missingJurisdiction} <a href="/rules-in-practice/">{C.toList} →</a></p>;
   if (error) return <p role="alert">{C.offline}</p>;
   if (!data) return <p aria-busy="true">…</p>;
   if (typeof document !== 'undefined') document.title = `${data.jurisdiction.name} — ${C.titleSuffix}`;

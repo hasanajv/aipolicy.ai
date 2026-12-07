@@ -6,7 +6,7 @@
   "name": "Standards Implementation Tracker",
   "title": "How the Standards Implementation Tracker is made, and how every figure is calculated",
   "lede": "What one record is, which evidence is included, where it comes from, how it is checked, and the exact rule behind every number and chart on the page.",
-  "page": "/standards-implementation/",
+  "page": "/rules-in-practice/standards/",
   "codebook": {
     "page": "docs/codebooks/standards-implementation.md",
     "data": "docs/codebooks/json/standards-implementation.json",

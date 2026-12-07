@@ -21,7 +21,7 @@
       "status": "available",
       "name": "AI governance and regulatory analysis",
       "text": "Which AI laws, regulations, standards and enforcement decisions apply in the jurisdictions you work in, and what they require, mapped from sourced records.",
-      "basis": "Global AI Law & Standards Database · AI Enforcement & Litigation Tracker"
+      "basis": "AI Law & Standards Database · AI Enforcement & Litigation Tracker"
     },
     {
       "id": "briefings",
@@ -42,7 +42,7 @@
       "status": "available",
       "name": "Training and briefing sessions",
       "text": "Sessions for teams, boards and public bodies on AI regulation, algorithmic bias and accountability, built on documented cases.",
-      "basis": "AI Incident Map · AI Accountability & Remedy Database"
+      "basis": "AI Incident Map · AI Remedy Database"
     },
     {
       "id": "public-sector",
@@ -57,7 +57,7 @@
       "status": "available",
       "name": "AI bias and accountability review",
       "text": "A structured review of an AI system's documentation, decision process and routes to remedy, set against documented cases and accountability mechanisms. It ends with a report, never a certificate.",
-      "basis": "AI Incident Map · AI System Evaluation & Audit Database · AI Accountability & Remedy Database",
+      "basis": "AI Incident Map · AI Evaluation & Audit Database · AI Remedy Database",
       "liveWhen": "advisoryReviews"
     }
   ],

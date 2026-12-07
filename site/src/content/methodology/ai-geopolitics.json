@@ -3,10 +3,10 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-geopolitics",
   "kind": "observatory",
-  "name": "AI Geopolitics & Strategic Intelligence Observatory",
-  "title": "How the AI Geopolitics & Strategic Intelligence Observatory is made, and how every figure is calculated",
+  "name": "AI Policy Pipeline Observatory: National strategies",
+  "title": "How the national strategies part of the AI Policy Pipeline Observatory is made, and how every figure is calculated",
   "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
-  "page": "/observatories/ai-geopolitics/",
+  "page": "/observatories/policy-pipeline/",
   "codebook": {
     "page": "docs/codebooks/observatory-ai-geopolitics.md",
     "data": "docs/codebooks/json/observatory-ai-geopolitics.json",
@@ -36,12 +36,12 @@
             "rows": [
               [
                 "Compute & capability thresholds in law",
-                "Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the Global AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument's record.",
+                "Thresholds written in law, regulation, executive orders or official guidance that trigger obligations — training compute, computing capacity, users, revenue — with the value as written, what it triggers, the article and the status. A view of the AI Law & Standards Database (the threshold provision of the AI Law Provision Matrix): each row links to the instrument's record.",
                 "a table of items (a view over a database: nothing is stored in the observatory)"
               ],
               [
                 "Export controls & chip policy",
-                "Export-control rules and entity listings affecting AI chips and chip-making equipment, and chip subsidies and industrial-policy acts. A view of the Global AI Law & Standards Database (record types \"export-control rule or listing\" and \"chip subsidy or industrial-policy act\"): each row links to its record.",
+                "Export-control rules and entity listings affecting AI chips and chip-making equipment, and chip subsidies and industrial-policy acts. A view of the AI Law & Standards Database (record types \"export-control rule or listing\" and \"chip subsidy or industrial-policy act\"): each row links to its record.",
                 "a table of items (a view over a database: nothing is stored in the observatory)"
               ]
             ]
@@ -50,7 +50,7 @@
         },
         {
           "h": "Related databases",
-          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: National AI strategies and action plans (Global AI Law & Standards Database); International agreements and declarations (Global AI Law & Standards Database); Global AI Law & Standards Database.",
+          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: National AI strategies and action plans (AI Law & Standards Database); International agreements and declarations (AI Law & Standards Database); AI Law & Standards Database.",
           "source": "api/src/modules/observatories/trackers/safety-geopolitics.ts (related); api/src/modules/observatories/trackers/method.ts (observatoryRelated)"
         },
         {
@@ -361,7 +361,7 @@
         {
           "h": "Compute & capability thresholds in law: the item's date and what to read beside it",
           "list": [
-            "A view of the Global AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
+            "A view of the AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
             "Values and articles as the instrument or its authority writes them; a revoked or rescinded threshold stays with the source that says so. Thresholds in different units are not comparable."
           ],
           "code": "date = coalesce(t.event_date, t.effective_date)",
@@ -370,7 +370,7 @@
         {
           "h": "Export controls & chip policy: the item's date and what to read beside it",
           "list": [
-            "A view of the Global AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
+            "A view of the AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
             "A list of measures, not an assessment of their effect."
           ],
           "code": "date = t.event_date",
@@ -652,18 +652,18 @@
         "The trackers count what the registered sources published and what the written rules found. They do not count everything that happened.",
         "A new tracker has little history. Comparisons over time are made only once the earlier period holds enough items.",
         "The current month is always incomplete.",
-        "A view of the Global AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
+        "A view of the AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
         "Values and articles as the instrument or its authority writes them; a revoked or rescinded threshold stays with the source that says so. Thresholds in different units are not comparable.",
-        "A view of the Global AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
+        "A view of the AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
         "A list of measures, not an assessment of their effect."
       ],
       "details": [
         {
           "h": "Notes shown beside the trackers and charts (verbatim)",
           "list": [
-            "A view of the Global AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
+            "A view of the AI Law & Standards Database: each threshold is a value of the AI Law Provision Matrix's threshold provision, attached to its instrument's record, and reviewed there.",
             "Values and articles as the instrument or its authority writes them; a revoked or rescinded threshold stays with the source that says so. Thresholds in different units are not comparable.",
-            "A view of the Global AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
+            "A view of the AI Law & Standards Database. US rules come from the Federal Register's own data by a written rule; their words are the Federal Register's abstract. Japan's and China's official notices could not be read automatically (see Sources & method).",
             "A list of measures, not an assessment of their effect.",
             "The European Union and the United States only, so far. California (SB 53), New York (RAISE Act) and South Korea (AI Basic Act) are to be added by a person: their official texts block automated reading."
           ],

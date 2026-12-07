@@ -1,6 +1,7 @@
 // Demo backend for Sources & datasets (the central source registry and the dataset metadata registry).
 // SAMPLE DATA ONLY: every source below is invented for the demo build ("sample" in its name), every count is a sample
 // figure, and nothing is fetched, saved or sent. Real data come from GET /admin/api/sources and /admin/api/datasets.
+import { newName } from './grouping.js';
 
 const CATEGORIES = { government: 'Government or ministry', regulator: 'Regulator or supervisory authority', parliament: 'Parliament', court: 'Court or tribunal', gazette: 'Official journal or gazette',
   register: 'Official register or inventory', procurement_portal: 'Procurement portal', standards_body: 'Standards body', igo: 'Intergovernmental organisation', research: 'Research institution or academic',
@@ -62,7 +63,7 @@ const DS = [
   ['accountability', 9, 'AI Accountability & Remedy Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['governance-implementation', 10, 'AI Governance Implementation Observatory', 'observatory', 'planned', false, null, null, null],
   ['standards-implementation', 11, 'Standards Implementation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
-].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name, short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',
+].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name: newName(id, name), short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',
   description: status === 'planned' ? 'Planned observatory (brief §4). Not listed publicly; no counts.' : 'Sample description for the demo build. The real panel shows the dataset’s published description.',
   coverage: null, update: { frequency, policy: null, next_update: frequency === 'monthly' ? new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1)).toISOString() : null },
   version: id === 'algorithm-register' ? '2026-11' : null, data_as_of: records ? ago(24 * 3) : null, records, record_unit: null, counted_at: new Date().toISOString(),

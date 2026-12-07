@@ -1,5 +1,5 @@
 ---
-// The Global AI Law & Standards Database: its dashboard, in the site's paper-and-ink design (moved here from
+// The AI Law & Standards Database: its dashboard, in the site's paper-and-ink design (moved here from
 // /intelligence-hub/, which is now the entrance to the Hub's two databases). Every figure is read from the public
 // API when the page opens (/v1/intel/stats and /v1/intel/dashboard).
 import ExploreEntry from '../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
@@ -15,8 +15,12 @@ const datasetLd = await datasetNode('law-and-standards', Astro.url.pathname, L.l
 import { PlainWords } from '../../components/ds/PlainWords.jsx';   // "In plain words" (content/plain-words.json, DRAFT), with tap-to-define glossary words
 import DsRuntime from '../../components/ds/DsRuntime.astro';
 import '../../styles/ds-method.css';
+import PartNav from '../../components/ds/PartNav.astro';   // Phase 1 regrouping (7 Dec 2026): Records · Compare article by article
+import { dbParts } from '../../lib/db-parts.js';
+const parts = dbParts('law-and-standards');
 ---
 <HubShell landing title={U.lawDashboard.title} lede={L.lede} section="" pageTitle={U.lawDashboard.pageTitle} description={L.description} jsonLd={[datasetLd]}>
+  <PartNav of={parts.of} items={parts.items} current="/intelligence-hub/law-and-standards/" />
   <div class="ds-plain-slot"><PlainWords page="law-and-standards" /></div>
   <DsRuntime />
   <ExploreEntry client:load dataset="law-and-standards" />

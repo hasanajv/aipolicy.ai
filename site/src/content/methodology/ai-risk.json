@@ -3,10 +3,10 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "ai-risk",
   "kind": "observatory",
-  "name": "AI Risk Intelligence Observatory",
-  "title": "How the AI Risk Intelligence Observatory is made, and how every figure is calculated",
+  "name": "AI Safety & Risk Observatory: Risk",
+  "title": "How the risk part of the AI Safety & Risk Observatory is made, and how every figure is calculated",
   "lede": "What the observatory follows, the written rules of each tracker, how items are checked, and the exact rule behind every headline figure, chart and key question.",
-  "page": "/observatories/ai-risk/",
+  "page": "/observatories/safety-risk/risk/",
   "codebook": {
     "page": "docs/codebooks/observatory-ai-risk.md",
     "data": "docs/codebooks/json/observatory-ai-risk.json",
@@ -55,7 +55,7 @@
         },
         {
           "h": "Related databases",
-          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: AI Incident Map; AI Enforcement & Litigation Tracker; AI Accountability & Remedy Database.",
+          "text": "The page links to these databases and shows how many published records each holds. It never lists their records: AI Incident Map; AI Enforcement & Litigation Tracker; AI Remedy Database.",
           "source": "api/src/modules/observatories/trackers/risk-socioeconomic.ts (related); api/src/modules/observatories/trackers/method.ts (observatoryRelated)"
         },
         {

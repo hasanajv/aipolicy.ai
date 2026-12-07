@@ -828,6 +828,14 @@
   {
    "file": "374_ask_free_question.sql",
    "sha256": "060c6e69ccb3082f7ad7220fe5a47afcf4987e099445024206f186e901f8969c"
+  },
+  {
+   "file": "375_phase1_names.sql",
+   "sha256": "4a46e19eedbda94c6955bfdace12e85a5bdc970e387e5c03a0d4aaef4cad597f"
+  },
+  {
+   "file": "376_hub_living_text_eight.sql",
+   "sha256": "7d05110f5480aa5b5af2e58c9639fcc057941ca2104b9721aaba38b8a78d4c51"
   }
  ]
 }

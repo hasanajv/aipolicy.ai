@@ -1,5 +1,7 @@
-// The registry of observatory trackers (docs/OBSERVATORIES.md §3). Stage 1 (1 Dec 2026): Frontier AI & Models and AI
-// Research Intelligence are built; the other four are "in build" with their planned trackers named, and step 2 adds their
+// The registry of observatory trackers (docs/OBSERVATORIES.md §3). Keyed by the API slugs, which stay (frontier-ai, ai-safety,
+// ai-risk, ai-geopolitics, ai-socioeconomic, ai-research); since the Phase 1 regrouping (7 Dec 2026) each is shown in one of
+// the four observatories or in Research & Analysis (datasets/grouping.ts), and public names and addresses are the new ones.
+// Stage 1 (1 Dec 2026): Frontier AI & Models and AI Research Intelligence were built; the other four are "in build" with their planned trackers named, and step 2 adds their
 // definitions here (plus a collector per new record type). All public wording is DRAFT.
 //
 // Rules every definition keeps: an item is the observatory's OWN record (AI Models, Research Publications, Observatory
@@ -9,6 +11,7 @@ import type { VocabMap } from '../../observatory/types.js';
 import type { ObservatoryKey } from '../taxonomy.js';
 import type { ChartSpec, HeadlineSpec, KeyQuestion, ObservatoryProduct, TrackerDef } from './types.js';
 import { geopoliticsProduct, safetyProduct } from './safety-geopolitics.js';
+import { databaseLink, researchPlaceOf } from '../../datasets/grouping.js';
 import { riskProduct, socioeconomicProduct } from './risk-socioeconomic.js';
 import { rpDateSql, inLastMonthsSql, inMonthsBeforeSql, fromTodaySql, PRECISION_RULE_TEXT } from './dates.js';
 import { DISCLOSURE_ITEMS, DISCLOSURE_STATE, EVAL_DOMAINS, DISCLOSED_SQL, COMPUTE_STATE, disclosureState } from '../../datasets/ai-models/disclosure.js';
@@ -86,7 +89,7 @@ const COMPUTE: TrackerDef = {
   observatory: 'frontier-ai', key: 'compute', label: 'Compute & infrastructure', evidence: true,
   description: 'DRAFT — Announcements about chips, accelerators, data centres, supercomputers and compute capacity, from the companies\' own newsrooms, each with the announcement\'s own words.',
   dataset: 'observatory-developments', table: 'obd_developments', scope: `t.observatory = 'frontier-ai' AND t.kind = 'compute_infrastructure'`,
-  scopeText: 'Developments of the Frontier AI observatory of the kind "compute & infrastructure".',
+  scopeText: 'Developments of the Frontier AI & Commitments Observatory of the kind "compute & infrastructure".',
   view: 'table', title: `o.title`, date: `t.event_date`,
   fields: [
     { key: 'actor', label: 'Company', sql: `array_to_string(${ACTORS}, '; ')`, kind: 'text' },
@@ -191,7 +194,7 @@ const FRONTIER_CHARTS: ChartSpec[] = [
 // ------------------------------------------------------------------ AI Research Intelligence (2.6)
 /** Research Publications is a DATABASE (owner decision of 1 Dec 2026, "databases vs observatories"): the observatory counts
  *  its records by written rules and opens the database with the same filter; it never lists the papers itself. */
-export const RESEARCH_PUBLICATIONS_DB = { dataset: 'research-publications', label: 'Research Publications', href: '/research-publications/' };
+export const RESEARCH_PUBLICATIONS_DB = { dataset: 'research-publications', label: 'Research Publications', href: researchPlaceOf('research-publications')?.page ?? '/research/library/' };
 const PAPERS: TrackerDef = {
   observatory: 'ai-research', key: 'papers', label: 'Research Publications (database)', evidence: true, database: RESEARCH_PUBLICATIONS_DB,
   description: 'DRAFT — The papers are records of the Research Publications database. The observatory counts them by topic, institution and month and opens the database with the same filter; it does not list them.',
@@ -238,7 +241,7 @@ const CONFERENCES: TrackerDef = {
   observatory: 'ai-research', key: 'conferences', label: 'Conference calendar', evidence: true,
   description: 'DRAFT — Major AI and AI-policy conferences from a small curated list, with the dates and place their official page states. Checked against the official page every month.',
   dataset: 'observatory-developments', table: 'obd_developments', scope: `t.observatory = 'ai-research' AND t.kind = 'conference'`,
-  scopeText: 'Developments of the AI Research observatory of the kind "conference" (the curated list).',
+  scopeText: 'Developments of AI Research Intelligence of the kind "conference" (the curated list).',
   view: 'calendar', title: `o.title`, date: `t.event_date`,
   fields: [
     { key: 'name', label: 'Conference', sql: `o.title`, kind: 'text', link: 'official_url' },
@@ -332,7 +335,8 @@ const RESEARCH_QUESTIONS: KeyQuestion[] = [
 ];
 
 // ------------------------------------------------------------------ the six products
-const RELATED = (xs: [string, string, string][]) => xs.map(([dataset, label, href]) => ({ dataset, label, href }));
+/** Links to databases under their names and addresses of the Phase 1 grouping (old addresses forward; docs/REDIRECTS-2026-12.md). */
+export const RELATED = (xs: [string, string, string][]) => xs.map(([dataset, label, href]) => ({ dataset, ...databaseLink(dataset, { label, href }) }));
 export const OBSERVATORY_PRODUCTS: Record<ObservatoryKey, ObservatoryProduct> = {
   'frontier-ai': { key: 'frontier-ai', stage: 'active', tagline: 'DRAFT — Which models are released, by whom, with what they are stated to do — and the compute behind them.',
     trackers: [MODELS, DISCLOSURES, COMPUTE, DEVELOPERS], charts: FRONTIER_CHARTS, headlines: FRONTIER_HEADLINES, leadChart: 'capability_timeline', questions: FRONTIER_QUESTIONS, planned: [], feedKinds: ['model_release', 'compute_infrastructure', 'research_milestone', 'framework_or_policy', 'evaluation'],

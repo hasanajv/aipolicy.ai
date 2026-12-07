@@ -1,7 +1,7 @@
 // The search index (M2.12; docs/SEARCH.md; migrations 061, 281–283).
 //
 // search_documents holds one row per public record of every registered search source (search_sources, migration 281:
-// the ten databases through their own public filters, country profiles, news, newsletter editions, research outputs,
+// the databases through their own public filters (labelled by the Phase 1 grouping: searchLabelOf), country profiles, news, newsletter editions, research outputs,
 // the knowledge-graph entities, and any later source that registers itself with aip_search_register). Row triggers keep
 // it in step with each source table (publish, unpublish, edit, delete, hide). This step — job "search-sync", CLI
 // `npm run search:sync` — is the full rebuild: it catches what triggers cannot see: names of canonical entities
@@ -12,6 +12,7 @@
 // run back. A second run changes nothing. Reads the dataset tables in SQL only (rule R4), through the registry
 // (aip_search_build_new). No AI.
 import type { Db } from '../../db.js';
+import { RESEARCH_PLACES, databaseOf, groupOf, observatoryByKey, observatoryOfSlug, placeOf, researchPlaceOf } from '../datasets/grouping.js';
 
 /** The result groups of the grouped /v1/search (the website's groups); every other registered type is listed on request. */
 export const SEARCH_TYPES = ['record', 'institution', 'country', 'news', 'newsletter', 'research', 'incident', 'algorithm'] as const;
@@ -21,6 +22,22 @@ export const TYPE_DATASET: Record<SearchType, string> = {
   record: 'law-and-standards', institution: 'law-and-standards', country: 'countries', news: 'news', newsletter: 'weekly', research: 'research', incident: 'incident-map', algorithm: 'algorithm-register',
 };
 export const SEARCH_DATASETS = [...new Set(Object.values(TYPE_DATASET))];
+
+/**
+ * The search label of a dataset under the Phase 1 grouping (7 Dec 2026; modules/datasets/grouping.ts): the database
+ * (and its group heading) or the observatory or Research & Analysis place where its records are shown. The dataset id
+ * stays the filter value; this is the label only. Null for datasets outside the grouping (news, countries, entities).
+ */
+export function searchLabelOf(dataset: string | null | undefined): { key: string; name: string; group: string | null } | null {
+  if (!dataset) return null;
+  const d = databaseOf(dataset);
+  if (d) return { key: d.key, name: d.name, group: groupOf(dataset)!.heading };
+  const home = placeOf(dataset);
+  const o = observatoryOfSlug(dataset) ?? observatoryByKey(home);
+  if (o) return { key: o.key, name: o.name, group: 'Observatories' };
+  const r = researchPlaceOf(dataset) ?? RESEARCH_PLACES.find((x) => x.key === home);
+  return r ? { key: r.key, name: r.name, group: 'Research & Analysis' } : null;
+}
 
 const COLS = 'doc_type, doc_id, dataset, title, title_original, title_en, aliases, related, ids, body, summary, country, countries, date, url_path, attrs, names_list, names_fold, name_tsv, tsv, arm, record_key, evidence_class, regions, date_start, date_end, content_hash';
 

@@ -3,8 +3,8 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "law-and-standards",
   "kind": "database",
-  "name": "Global AI Law & Standards Database",
-  "title": "How the Global AI Law & Standards Database is made, and how every figure is calculated",
+  "name": "AI Law & Standards Database",
+  "title": "How the AI Law & Standards Database is made, and how every figure is calculated",
   "lede": "What one record is, what is included, how records are verified, and the exact rule behind every figure on the database pages.",
   "page": "/intelligence-hub/law-and-standards/",
   "codebook": {
@@ -21,7 +21,7 @@
       "id": "what",
       "h": "1. What it is, and what it is not",
       "plain": [
-        "The Global AI Law & Standards Database records AI laws, regulations, strategies, guidance, standards, agreements and the institutions that govern AI, around the world.",
+        "The AI Law & Standards Database records AI laws, regulations, strategies, guidance, standards, agreements and the institutions that govern AI, around the world.",
         "One record is one instrument, document or event in one jurisdiction. Institutions are kept in a separate list.",
         "It is the one place where a legal or official governance instrument is stored. Observatories only link to it.",
         "It is not a complete list of AI regulation, and it is not legal advice. A summary is not the legal text.",
@@ -506,7 +506,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). Global AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
+          "text": "aipolicy ({year}). AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

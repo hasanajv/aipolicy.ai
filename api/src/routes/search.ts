@@ -35,7 +35,7 @@ import { scan } from '../weekly/confidential.js';
 import { LEGAL_STATUSES, STATUS_GROUPS, countryName as caseCountry, labelOf as caseLabel } from '../incidents/constants.js';
 import { countryName as registerCountry, kindLabel } from '../algorithms/constants.js';
 import { extensions } from '../core/extensions.js';
-import { SEARCH_TYPES, searchSources, type SearchType } from '../modules/search/sync.js';
+import { SEARCH_TYPES, searchLabelOf, searchSources, type SearchType } from '../modules/search/sync.js';
 import { highlightOf, queryWords } from '../modules/search/highlight.js';
 import { relatedOf } from '../modules/search/related.js';
 import { approvedSynonyms, expandQuery } from '../modules/search/synonyms.js';
@@ -205,7 +205,7 @@ function shapeAny(r: any, match: Match, qw: string[]) {
   const base: any = legacy ? shapeOf[r.doc_type as SearchType](r)
     : { id: r.doc_id, title: r.title, snippet: snippet(r.summary), url_path: r.url_path, country: r.country ?? null, country_name: r.country_name ?? null, date: r.date ?? null,
       source_kind: r.doc_type === 'entity' ? 'graph_entity' : 'original_record', attrs: r.attrs ?? {} };
-  return { type: r.doc_type, ...base, dataset: r.dataset, arm: r.arm ?? null, countries: r.countries ?? [], regions: r.regions ?? [], evidence_class: r.evidence_class ?? null,
+  return { type: r.doc_type, ...base, dataset: r.dataset, database: searchLabelOf(r.dataset), arm: r.arm ?? null, countries: r.countries ?? [], regions: r.regions ?? [], evidence_class: r.evidence_class ?? null,
     match, highlight: highlightOf(base.title ?? '', [r.summary, r.body], base.snippet, qw), ...(r.record_key ? { record_key: r.record_key } : {}) };
 }
 
@@ -218,7 +218,7 @@ export function searchRoutes(deps: Deps) {
     const rows = (await db.query<any>(`SELECT s.doc_type, s.dataset, s.arm, s.subject_type, (SELECT count(*) FROM search_documents d WHERE d.doc_type = s.doc_type)::int AS documents
       FROM search_sources s WHERE s.enabled ORDER BY s.position, s.doc_type`)).rows;
     c.header('Cache-Control', 'public, max-age=300');
-    return c.json({ arms: ARMS, sources: rows.map((r) => ({ type: r.doc_type, dataset: r.dataset, arm: r.arm, record_layer: !!r.subject_type && r.subject_type !== 'ent_entities', documents: r.documents })),
+    return c.json({ arms: ARMS, sources: rows.map((r) => ({ type: r.doc_type, dataset: r.dataset, database: searchLabelOf(r.dataset), arm: r.arm, record_layer: !!r.subject_type && r.subject_type !== 'ent_entities', documents: r.documents })),
       evidence_classes: (await db.query<any>(`SELECT code FROM ke_evidence_classes ORDER BY position`).catch(() => ({ rows: [] }))).rows.map((r: any) => r.code).concat('not_classified') });
   });
 
@@ -331,7 +331,7 @@ export function searchRoutes(deps: Deps) {
       q, type: type ?? null, dataset: p.data.dataset?.length === 1 ? p.data.dataset[0] : p.data.dataset ?? null, country: p.data.country?.length === 1 ? p.data.country[0] : p.data.country ?? null,
       layout, filters: filtersOut(f), total: res.out.reduce((n, g) => n + g.count, 0), counts, groups, fuzzy,
       facets: {
-        dataset: Object.entries(byDataset).map(([id, n]) => ({ id, count: n })),
+        dataset: Object.entries(byDataset).map(([id, n]) => ({ id, count: n, database: searchLabelOf(id) })),
         country: fx?.country ?? [], year: anyHit ? fx?.year ?? [] : [], type: anyHit ? fx?.type ?? [] : [],
         arm: fx?.arm ?? [], region: fx?.region ?? [], evidence_class: fx?.evidence_class ?? [],
       },

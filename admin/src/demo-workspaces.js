@@ -2,6 +2,8 @@
 // SAMPLE DATA ONLY: every dataset figure, source, record and title below is invented for the demo build and marked
 // "(demo)" or "Sample"; nothing is fetched, saved or sent. Real data come from /admin/api/workspaces, /source-health
 // and /search.
+import { newName } from './grouping.js';
+
 const ago = (h) => new Date(Date.now() - h * 3600e3).toISOString();
 const STATES = ['draft', 'in_review', 'published', 'unpublished', 'withdrawn', 'archived'];
 const STATE_LABEL = { draft: 'Draft', in_review: 'In review', published: 'Published', unpublished: 'Unpublished', withdrawn: 'Withdrawn', archived: 'Archived' };
@@ -24,7 +26,7 @@ const DS = [
     ['ai-risk-assessments', 'AI Risk Assessments by Governments', 2, 1], ['socioeconomic-evidence', 'AI Socioeconomic Evidence', 3, 1], ['socioeconomic-indicators', 'AI Socioeconomic Indicators', 3, 1], ['public-opinion-ai', 'Public Opinion on AI', 3, 2]]
     .map(([id, name, tasks, sources]) => [id, name, 'observatories', 'observatory', tasks, 0, tasks, 0, 0, sources, 0, 0, 0, 0, `#/observatory/${id}`]),
 ].map(([id, name, area, kind, total, published, tasks, high, overdue, registered, failing, errors, warnings, duplicates, records]) =>
-  ({ id, name: `${name} (demo)`, area, kind, total, published, tasks, high, overdue, registered, failing, errors, warnings, duplicates, records }));
+  ({ id, name: `${newName(id, name)} (demo)`, area, kind, total, published, tasks, high, overdue, registered, failing, errors, warnings, duplicates, records }));
 
 const listItem = (d) => ({ id: d.id, name: d.name, kind: d.kind, status: 'in_development', public: d.id !== 'governance-implementation', records: { total: d.total, published: d.published },
   review: { tasks: d.tasks, high: d.high, overdue: d.overdue }, sources: { registered: d.registered, failing: d.failing }, last_success_at: d.registered ? ago(30) : null,
@@ -105,6 +107,15 @@ const saved = [{ id: 1, name: 'Sample: open enforcement candidates (demo)', quer
 let nextId = 2;
 
 export function workspacesDemo({ method, seg, q, body, can, caps, ok, bad, log }) {
+  // Record counts per dataset for the menu's 8 + 4 entries (Phase 1, 7 Dec 2026): reviewed / published awaiting review /
+  // held for review. SAMPLE FIGURES derived from the sample datasets above; the Bias Registry's are all held (decision P).
+  if (seg[0] === 'grouping' && seg[1] === 'counts' && method === 'GET') {
+    const items = Object.fromEntries(DS.filter((d) => can(d.area)).map((d) => {
+      const awaiting = d.id === 'bias-registry' ? 0 : Math.ceil(d.tasks / 2);
+      return [d.id, { reviewed: d.published, awaiting_review: awaiting, held: d.tasks - awaiting }];
+    }));
+    return ok({ items, note: 'Sample figures (demo).', generated_at: new Date().toISOString() });
+  }
   if (seg[0] === 'workspaces') {
     if (!can('datasets')) return bad(403, 'not_allowed');
     const visible = DS.filter((d) => can(d.area));

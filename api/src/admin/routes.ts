@@ -71,6 +71,7 @@ import { workspacesAdmin } from './workspaces.js';
 import { databaseWorkspaceAdmin } from './database-workspace.js';
 import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
+import { groupingCountsAdmin } from './grouping-counts.js';
 import { correctionsAdmin } from './corrections.js';
 import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
 import { newsDailyAdmin } from '../news/daily-admin.js';
@@ -265,6 +266,7 @@ export function adminApi(deps: Deps) {
   app.route('/workspaces', workspacesAdmin(deps));
   app.route('/source-health', sourceHealthAdmin(deps));
   app.route('/search', adminSearchApi(deps));
+  app.route('/grouping', groupingCountsAdmin(deps));   // Phase 1 (7 Dec 2026): menu counts per dataset of the 8 + 4 grouping (every signed-in role; counts only)
   // M7.5 corrections and organisation responses: every role with Home; requests, entries and responses limited inside to
   // the datasets of the person's areas (view to read, edit to decide)
   app.use('/corrections', requireArea('dashboard'));

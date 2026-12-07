@@ -9,21 +9,36 @@ import type { Mailer } from '../mailer.js';
 import { log } from '../core/log.js';
 import type { SourceRow, StepResult } from './monthly-update.js';
 import { TARGETS, type TargetDef } from '../modules/targets/registry.js';
+import { databaseOf, groupOf, memberOf } from '../modules/datasets/grouping.js';
 
-/** The eleven datasets (docs/DATASETS.md), in the order of the owner's arms (DECISIONS 24 Nov 2026, item 1). */
-export const MU_DATASETS: { id: string; name: string; links: { label: string; href: string }[]; note?: string }[] = [
-  { id: 'bias-registry', name: 'Bias Registry', links: [{ label: 'Case queue', href: '#/reports' }], note: 'Nothing is collected: reports come only from people, through the website and the app. Shown for its review queue.' },
-  { id: 'incident-map', name: 'AI Incident Map', links: [{ label: 'Incident Map: candidates and cases', href: '#/incident-map' }] },
-  { id: 'evaluations', name: 'AI System Evaluation & Audit Observatory', links: [{ label: 'Evaluations', href: '#/observatory/evaluations' }] },
-  { id: 'accountability', name: 'AI Accountability & Remedy Observatory', links: [{ label: 'Accountability & Remedy', href: '#/observatory/accountability' }] },
-  { id: 'law-and-standards', name: 'Global AI Law & Standards Database', links: [{ label: 'Verify (proposals)', href: '#/hub/verify' }, { label: 'Change detection', href: '#/changes' }] },
-  { id: 'enforcement', name: 'AI Regulatory Enforcement & Litigation Tracker', links: [{ label: 'Enforcement & Litigation', href: '#/observatory/enforcement' }] },
-  { id: 'standards-implementation', name: 'Standards Implementation Tracker', links: [{ label: 'Standards Implementation', href: '#/observatory/standards-implementation' }] },
-  { id: 'algorithm-register', name: 'Global Algorithm Register', links: [{ label: 'Apply the refresh (Databases: updates)', href: '#/databases' }, { label: 'Algorithm Register', href: '#/hub/register' }],
+/**
+ * The datasets of the monthly update (docs/DATASETS.md), in the order of the Phase 1 grouping (owner, 7 Dec 2026;
+ * modules/datasets/grouping.ts): the 8 databases in their 4 groups, each part of a merged database under its database's
+ * name ("<database>: <part>"). Ids, links and notes are unchanged; only the names and the order follow the grouping.
+ */
+const MU_ENTRIES: { id: string; links: { label: string; href: string }[]; note?: string }[] = [
+  { id: 'bias-registry', links: [{ label: 'Case queue', href: '#/reports' }], note: 'Nothing is collected: reports come only from people, through the website and the app. Shown for its review queue.' },
+  { id: 'incident-map', links: [{ label: 'Incident Map: candidates and cases', href: '#/incident-map' }] },
+  { id: 'evaluations', links: [{ label: 'Evaluations', href: '#/observatory/evaluations' }] },
+  { id: 'accountability', links: [{ label: 'AI Remedy Database', href: '#/observatory/accountability' }] },
+  { id: 'law-and-standards', links: [{ label: 'Verify (proposals)', href: '#/hub/verify' }, { label: 'Change detection', href: '#/changes' }] },
+  { id: 'enforcement', links: [{ label: 'Enforcement & Litigation', href: '#/observatory/enforcement' }] },
+  { id: 'standards-implementation', links: [{ label: 'Standards Implementation', href: '#/observatory/standards-implementation' }] },
+  { id: 'algorithm-register', links: [{ label: 'Apply the refresh (Databases: updates)', href: '#/databases' }, { label: 'Algorithm Register', href: '#/hub/register' }],
     note: 'Compared only: the register\'s changes become public when a refresh is applied, so the monthly update does not apply it. A person applies it in Settings → Databases: updates.' },
-  { id: 'impact-assessments', name: 'AI Impact Assessment Registry', links: [{ label: 'Impact Assessments', href: '#/observatory/impact-assessments' }] },
-  { id: 'governance-implementation', name: 'AI Governance Implementation Observatory', links: [{ label: 'Governance Implementation (proposals)', href: '#/governance' }] },
+  { id: 'impact-assessments', links: [{ label: 'Impact Assessments', href: '#/observatory/impact-assessments' }] },
+  { id: 'governance-implementation', links: [{ label: 'Governance Implementation (proposals)', href: '#/governance' }] },
 ];
+/** A dataset's name in the run report: its database's approved name, or "<database>: <part>" for a part of a merged database. */
+export function monthlyNameOf(id: string): string {
+  const d = databaseOf(id), m = memberOf(id);
+  if (!d || !m) return id;
+  return d.members.length === 1 ? d.name : `${d.name}: ${m.label}`;
+}
+const rank = (id: string) => { const d = databaseOf(id); return d ? d.number * 10 + d.members.findIndex((m) => m.id === id) : 1000; };
+export const MU_DATASETS: { id: string; name: string; group: string | null; links: { label: string; href: string }[]; note?: string }[] = MU_ENTRIES
+  .map((e) => ({ ...e, name: monthlyNameOf(e.id), group: groupOf(e.id)?.heading ?? null }))
+  .sort((a, b) => rank(a.id) - rank(b.id));
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
 /**
  * Every other target a monthly run works (Target Registry, `run: true`): the observatories' trackers and the Provision
@@ -71,7 +86,7 @@ export async function takeBaseline(db: Db) {
 }
 
 interface DatasetReport {
-  id: string; name: string; note: string | null;
+  id: string; name: string; group: string | null; note: string | null;
   sources: { tried: number; succeeded: number; failed: number; waiting: number; failures: { id: string; name: string; reason: string }[]; not_collected: { id: string; name: string; reason: string }[] };
   new_candidates: number; proposed_changes: number; relationships_proposed: number; duplicates: number; awaiting_review: number; awaiting_review_new: number;
   published_at_start: number; published_now: number; errors: string[]; steps: { key: string; label: string; status: string; summary: string }[];
@@ -129,7 +144,7 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
     const relationships = Number(rels[d.id] ?? 0) + Number(obsLinks[d.id] ?? 0);
     const awaiting = Number(review[d.id] ?? 0);
     const r: DatasetReport = {
-      id: d.id, name: names.get(d.id) ?? d.name, note: d.note ?? null,
+      id: d.id, name: d.name, group: d.group, note: d.note ?? null,
       sources: { tried: tally.tried, succeeded: tally.ok, failed: tally.failed, waiting: tally.pending,
         failures: rows.filter((x) => x.ok === false).slice(0, 200).map((x) => ({ id: x.id, name: x.name, reason: x.reason ?? 'failed' })),
         not_collected: own.flatMap((s) => (s.result as StepResult)?.not_collected ?? []) },
@@ -166,7 +181,7 @@ export async function buildReport(db: Db, runId: number): Promise<RunReport> {
       ...(stepBad ? [`${step.label.split(':')[0]}: ${step.status === 'failed' ? step.error ?? 'failed' : step.status === 'timed_out' ? 'stopped waiting at its time limit (still finishing in the background)' : 'cancelled'}`] : [])];
     const relationships = Number(rels[t.id] ?? 0) + Number(obsLinks[t.id] ?? 0);
     const r: DatasetReport = {
-      id: t.id, name: names.get(t.id) ?? t.label,
+      id: t.id, name: names.get(t.id) ?? t.label, group: null,
       note: [types.length ? null : t.collector.kind === 'step' ? 'No sources of its own are read: a step of the run checks it.' : 'No collector: items come from a person\'s entry.',
         shared.length ? `Its sources are read once for ${shared.join(', ')} as well: the same sources are listed there, and the totals count them once.` : null,
         step && !step.dataset ? `Collected by the step “${step.label.split(':')[0]}”.` : null].filter(Boolean).join(' ') || null,

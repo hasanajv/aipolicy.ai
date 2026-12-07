@@ -4,7 +4,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Field, toast, errText, ago, fmtDateTime, fmtDate } from '../ui.jsx';
 
 const RUN = { queued: ['info', 'Queued'], running: ['work', 'Running'], paused: ['work', 'Paused'], completed: ['ok', 'Completed'], partial: ['new', 'Partial'], failed: ['bad', 'Failed'], cancelled: ['off', 'Cancelled'] };
-const DL_NAMES = { intel: 'Global AI Law & Standards Database', algorithms: 'Global Algorithm Register', incidents: 'AI Incident Map' };
+const DL_NAMES = { intel: 'AI Law & Standards Database', algorithms: 'Global Algorithm Register', incidents: 'AI Incident Map' };
 const num = (n) => (typeof n === 'number' ? n.toLocaleString('en-GB') : n ?? '—');
 const n = (v, one, many) => `${num(v ?? 0)} ${(v ?? 0) === 1 ? one : many}`;
 const result = (key, s = {}) => key === 'register' ? `${n(s.ok, 'source', 'sources')} refreshed, ${num(s.failed ?? 0)} failed · ${num(s.new ?? 0)} new, ${num(s.changed ?? 0)} changed, ${num(s.withdrawn ?? 0)} withdrawn`

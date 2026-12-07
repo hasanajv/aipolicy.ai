@@ -6,10 +6,10 @@
 // Data: the public API (published items only) or, in the owner's review preview build (PUBLIC_OBS_REVIEW_PREVIEW=1, never
 // production), the collected candidates baked in at build time, under a prominent label. Nothing is invented: no sample
 // items, no placeholder numbers; empty states say honestly what happens next. Wording: content/arms/observatories.json (DRAFT).
-import { on } from '../../lib/features.js';
+import { on, shown } from '../../lib/features.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import O from '../../content/arms/observatories.json';
-import { sourceFor, useGet, dateText, monthText, num, rangeText, fill } from './obs/data.js';
+import { sourceFor, scopedSource, useGet, dateText, monthText, num, rangeText, fill } from './obs/data.js';
 import { ChartCard } from './obs/Charts.jsx';
 import { TrackersSection } from './obs/Trackers.jsx';
 import { QuestionFigure } from './obs/Figures.jsx';
@@ -33,7 +33,29 @@ export function PreviewBanner({ generated }) {
 }
 
 // ------------------------------------------------------------------ /observatories/
-/** The six as distinct products. In the review preview the counts are of collected items (labelled). */
+/** The four observatories (Phase 1 regrouping, 7 Dec 2026). Each is made from parts; a part that shows a former observatory
+ *  view reads that view's API entry (slug unchanged). The card adds up the parts: published items, latest activity, trackers.
+ *  In the review preview the counts are of collected items (labelled). */
+// A part with a `scope` shows only its own trackers of the view (e.g. the AI Geopolitics view is split between two parts).
+const scoped = (x, p) => {
+  if (!x || !p.scope) return x;
+  const trackers = (x.trackers ?? []).filter((t) => (p.scope.trackers ?? []).includes(t.key));
+  return { ...x, trackers, planned: [], published_items: trackers.reduce((n, t) => n + (t.items ?? 0), 0), latest_activity: trackers.length ? x.latest_activity : null };
+};
+const mergeParts = (o, byKey) => {
+  const ps = (o.parts ?? []).filter((p) => p.api && shown(p));
+  const xs = ps.map((p) => scoped(byKey[p.api], p)).filter(Boolean).filter((x, i, a) => a.findIndex((y) => y === x) === i);
+  if (!xs.length) return undefined;
+  const latest = xs.map((x) => x.latest_activity).filter(Boolean).sort().pop() ?? null;
+  return {
+    stage: xs.some((x) => x.stage === 'active') ? 'active' : xs[0].stage,
+    trackers: xs.flatMap((x) => x.trackers ?? []),
+    planned: xs.flatMap((x) => x.planned ?? []),
+    latest_activity: latest,
+    published_items: xs.reduce((n, x) => n + (x.published_items ?? 0), 0),
+  };
+};
+
 export function ObservatoryCards({ preview }) {
   const [s, set] = useState(preview ? { state: 'ok', data: preview } : { state: apiEnabled ? 'loading' : 'offline', data: null });
   useEffect(() => {
@@ -47,7 +69,7 @@ export function ObservatoryCards({ preview }) {
   return (
     <ul class="obs-products" data-observatories={s.state} data-no-justify>
       {O.items.map((o) => {
-        const x = byKey[o.api];
+        const x = mergeParts(o, byKey);
         const active = x?.stage === 'active';
         const trackers = x?.trackers ?? [];
         return (
@@ -58,8 +80,9 @@ export function ObservatoryCards({ preview }) {
             <p class="obs-product__text">{o.short}</p>
             <div class="obs-product__tracks">
               <p class="obs-product__k">{active ? O.card.tracks : O.card.plannedTracks}</p>
-              <ul>{active ? [...trackers].sort((a, b) => (b.items > 0) - (a.items > 0)).map((t) => <li>{t.label}{t.items != null && <span class="obs-product__n">{num(t.items)}</span>}</li>)
-                : (x?.planned?.length ? x.planned : o.monitors).map((t) => <li>{t}</li>)}</ul>
+              <ul>{active && !trackers.length ? (o.parts ?? []).filter(shown).map((p) => <li>{p.label}</li>)
+                : active ? [...trackers].sort((a, b) => (b.items > 0) - (a.items > 0)).map((t) => <li>{t.label}{t.items != null && <span class="obs-product__n">{num(t.items)}</span>}</li>)
+                : (x?.planned?.length ? x.planned : (o.parts ?? []).flatMap((p) => O.views.find((v) => v.api === p.api)?.monitors ?? [])).map((t) => <li>{t}</li>)}</ul>
             </div>
             <p class="obs-product__foot">
               <span class="obs-product__activity">
@@ -81,7 +104,11 @@ export function ObservatoryCards({ preview }) {
 // The monthly briefing is written with AI: its section is shown only once AI-written content operates (content/features.json).
 const SECTIONS = ['summary', 'feed', 'trackers', 'indicators', ...(on('aiWriting') ? ['briefing'] : []), 'method', 'related'];
 /** The page's parts: "Key questions" follows "At a glance" when the observatory defines questions (step 2). */
-const sectionsOf = (ov) => (ov?.questions?.length ? ['summary', 'questions', ...SECTIONS.slice(1)] : SECTIONS);
+const sectionsOf = (ov, scope) => {
+  const all = ov?.questions?.length ? ['summary', 'questions', ...SECTIONS.slice(1)] : SECTIONS;
+  // a part of a view without trackers of its own (Phase 1 scope): its links and method only
+  return scope && !(scope.trackers ?? []).length ? all.filter((k) => ['method', 'related'].includes(k)) : all;
+};
 
 function SectionHead({ id, title, intro, n }) {
   return (
@@ -368,14 +395,19 @@ const tabFromUrl = () => {
   return TAB_OF[location.hash.slice(1)] ?? 'overview';
 };
 
-export function ObservatoryView({ slug, preview, method }) {
-  const o = O.items.find((x) => x.slug === slug);
-  const src = useMemo(() => sourceFor(o.api, preview), [o.api]);
+export function ObservatoryView({ slug, preview, method, num: obsNum, scope }) {
+  // `slug` names one of the former observatory views (O.views, = the API slug); `num` is the number of the observatory that shows it.
+  const v = O.views.find((x) => x.slug === slug);
+  // (the observatory's number arrives as `num`; renamed here so the number formatter num() is not shadowed)
+  const o = obsNum ? { ...v, num: obsNum } : v;
+  const src = useMemo(() => scopedSource(sourceFor(o.api, preview), scope), [o.api]);
+  const tabs = scope && !(scope.trackers ?? []).length ? TABS.filter((t) => t !== 'explore' && t !== 'trackers') : TABS;
   const r = useGet(src, '');
   const ov = r.data;
   const [active, setActive] = useState('summary');
   const [tab, setTabState] = useState('overview');
-  useEffect(() => { setTabState(tabFromUrl()); const pop = () => setTabState(tabFromUrl()); addEventListener('popstate', pop); addEventListener('hashchange', pop); return () => { removeEventListener('popstate', pop); removeEventListener('hashchange', pop); }; }, []);
+  const fromUrl = () => { const t = tabFromUrl(); return tabs.includes(t) ? t : 'overview'; };
+  useEffect(() => { setTabState(fromUrl()); const pop = () => setTabState(fromUrl()); addEventListener('popstate', pop); addEventListener('hashchange', pop); return () => { removeEventListener('popstate', pop); removeEventListener('hashchange', pop); }; }, []);
   const setTab = (t) => {
     const u = new URL(location.href);
     for (const k of [...u.searchParams.keys()]) if (/^(x|fx$)/.test(k) && t !== 'explore') u.searchParams.delete(k);
@@ -385,20 +417,20 @@ export function ObservatoryView({ slug, preview, method }) {
     setTabState(t);
   };
   const onTabKey = (e) => {
-    const i = TABS.indexOf(tab);
-    const go = (j) => { e.preventDefault(); const t = TABS[(j + TABS.length) % TABS.length]; setTab(t); setTimeout(() => document.getElementById(`obs-tab-${t}`)?.focus(), 0); };
-    if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(TABS.length - 1);
+    const i = tabs.indexOf(tab);
+    const go = (j) => { e.preventDefault(); const t = tabs[(j + tabs.length) % tabs.length]; setTab(t); setTimeout(() => document.getElementById(`obs-tab-${t}`)?.focus(), 0); };
+    if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'Home') go(0); else if (e.key === 'End') go(tabs.length - 1);
   };
-  const inTab = (k) => (tab === 'overview' ? !['trackers', 'method'].includes(k) : tab === k);
+  const inTab = (k) => sections.includes(k) && (tab === 'overview' ? !['trackers', 'method'].includes(k) : tab === k);
   useEffect(() => {
     const head = document.querySelector('header.site-header');
     const set = () => document.documentElement.style.setProperty('--obs-top', `${head?.offsetHeight ?? 0}px`);
     set(); addEventListener('resize', set);
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setActive(e.target.id); }, { rootMargin: '-30% 0px -60% 0px' });
-    for (const k of sectionsOf(ov)) { const el = document.getElementById(k); if (el) io.observe(el); }
+    for (const k of sectionsOf(ov, scope)) { const el = document.getElementById(k); if (el) io.observe(el); }
     return () => { io.disconnect(); removeEventListener('resize', set); };
   }, [ov?.questions?.length]);
-  const sections = sectionsOf(ov);
+  const sections = sectionsOf(ov, scope);
   const n = (k) => sections.indexOf(k);
   const stage = ov?.stage ?? 'in_build';
   return (
@@ -417,7 +449,7 @@ export function ObservatoryView({ slug, preview, method }) {
       {r.state === 'offline' && <p class="obs-offline">{O.offline}</p>}
       {r.state === 'empty' && <p class="obs-offline">{O.failed}</p>}
       <div class="obs-tabs" role="tablist" aria-label={XT.tabs.label} onKeyDown={onTabKey}>
-        {TABS.map((t) => <button type="button" role="tab" id={`obs-tab-${t}`} aria-selected={tab === t ? 'true' : 'false'} aria-controls="obs-tabpanel" tabindex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{XT.tabs[t]}</button>)}
+        {tabs.map((t) => <button type="button" role="tab" id={`obs-tab-${t}`} aria-selected={tab === t ? 'true' : 'false'} aria-controls="obs-tabpanel" tabindex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{XT.tabs[t]}</button>)}
       </div>
       {tab === 'explore' ? (
         <div id="obs-tabpanel" role="tabpanel" aria-labelledby="obs-tab-explore">

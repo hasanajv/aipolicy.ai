@@ -13,6 +13,7 @@
 //     note: text | null }
 // Large databases are paged by the API; small ones (≤ a few hundred rows: governance observations, provisions, duties)
 // are read once and filtered here.
+import { obsHref } from '../../lib/obs-address.js';   // Phase 1 regrouping: new observatory addresses
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { getJson, fmtDate, W as DV } from '../dbviz/lib.js';
 import X from '../../content/explorer.json';
@@ -43,6 +44,8 @@ function filterParams(state, adapter, { multiJoin = ',', yearKeys = ['year_from'
 const facetList = (arr) => (arr ?? []).map((x) => ({ code: String(x.code ?? x.value), label: x.label ?? String(x.code ?? x.value), n: x.n }));
 
 // ---------------------------------------------------------------- observatory-scaffold databases (/v1/<dataset>)
+// Phase 1 regrouping (7 Dec 2026): databases whose page moved into a merged database; their record pages keep the old address.
+const MOVED_HOME = { 'standards-implementation': '/rules-in-practice/standards/', 'impact-assessments': '/intelligence-hub/algorithm-register/impact-assessments/', 'research-publications': '/research/library/publications/' };
 function scaffold(dataset, opt = {}) {
   const api = `/v1/${dataset}`;
   return async () => {
@@ -58,7 +61,7 @@ function scaffold(dataset, opt = {}) {
     const facetFields = fields.filter((f) => f.facet);
     const dated = (meta.sorts ?? []).includes('date');
     const a = {
-      id: dataset, name: meta.name, base: meta.page_url ?? `/${dataset}/`, recordHref: (id) => `${meta.page_url ?? `/${dataset}/`}record/?id=${enc(id)}`,
+      id: dataset, name: meta.name, base: MOVED_HOME[dataset] ?? meta.page_url ?? `/${dataset}/`, recordHref: (id) => `${MOVED_HOME[dataset] ? `/${dataset}/` : meta.page_url ?? `/${dataset}/`}record/?id=${enc(id)}`,
       facets: [{ name: 'country', label: C.country, multi: true }, ...facetFields.map((f) => ({ name: f.name, label: f.label, multi: true }))],
       years: dated, map: true, chart: true,
       sorts: [...(dated ? [{ key: '-date', label: DV.explorer.sorts['-date'] }, { key: 'date', label: DV.explorer.sorts.date }] : []), { key: 'title', label: DV.explorer.sorts.title }, { key: 'country', label: DV.explorer.sorts.country }, { key: '-published', label: DV.explorer.sorts['-published'] }],
@@ -296,7 +299,7 @@ const cmpText = (f) => (x, y) => String(f(x) ?? '￿').localeCompare(String(f(y)
 // AI Governance Implementation: the confirmed observations (open export, 76 rows). Each indicator on its own: no value
 // chart, no map, never an order by value (GovernanceHome.jsx).
 const governance = local({
-  id: 'governance-implementation', name: 'AI Governance Implementation Database', base: '/governance-implementation/', chart: true, map: false,
+  id: 'governance-implementation', name: 'AI Governance Implementation Database', base: '/rules-in-practice/', chart: true, map: false,
   async load() { const d = await getJson('/v1/governance-implementation/observations.json'); return (d.observations ?? []).map((o) => ({ ...o, id: `${o.indicator_id}·${o.jurisdiction}·${o.period}` })); },
   recordHref: null, rowHref: (r) => `/governance-implementation/indicator/?id=${enc(r.indicator_id)}`,
   facets: [{ name: 'jurisdiction', label: 'Jurisdiction', multi: true, get: (r) => r.jurisdiction_name }, { name: 'indicator', label: 'Indicator', multi: true, get: (r) => r.indicator },
@@ -430,7 +433,7 @@ export function trackerAdapter(obs, def) {
   const colKeys = (def.columns ?? []).map((c) => c.key ?? c);
   const content = hasNotYet(def);
   const a = {
-    id: `${obs.key}-${def.key}`, name: `${obs.short_name ?? obs.name}: ${def.label}`, base: `/observatories/${obs.key}/`, recordHref: null,
+    id: `${obs.key}-${def.key}`, name: `${obs.short_name ?? obs.name}: ${def.label}`, base: obsHref(obs.key, def.key), recordHref: null,
     facets: (def.filters ?? []).map((x) => ({ name: x.field, label: x.label, multi: false })),
     years: false, map: false, chart: true, chartFacets: (def.filters ?? []).map((x) => x.field),
     sorts: [...(content ? [{ key: 'content', label: X.showFirst.evidenceFirst }] : []), ...(def.sorts ?? []).map((s) => ({ key: s.key, label: s.label }))],

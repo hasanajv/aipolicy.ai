@@ -1,0 +1,7 @@
+-- Owner approval of 7 Dec 2026 (Phase 1 follow-up; docs/WORDING-PACK-MONDAY.md "Approved by owner 7 Dec 2026"): the
+-- Intelligence Hub entrance shows the 8 databases in their 4 groups, so its living-database note says "eight databases"
+-- (it said "six"). Keeps GET /v1/datasets equal to the site text (site/src/content/hub/ui-register.json
+-- entrance.living.text; api/test/datasets.test.ts). Labels only. Only rows that still hold the earlier text change, so an
+-- owner edit made in the dataset workspace is kept. Rollback: the same UPDATE with the two texts swapped.
+UPDATE ds_datasets SET update_policy = $t$The Intelligence Hub is a living database. It is updated periodically: each of its eight databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.$t$, updated_by = 'migration 376', updated_at = now()
+  WHERE id IN ('law-and-standards', 'algorithm-register') AND update_policy = $t$The Intelligence Hub is a living database. It is updated periodically: each of its six databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.$t$;

@@ -10,6 +10,7 @@
 // All SQL fragments are constants of this file; no request value is ever spliced into them.
 import type { Db } from '../../db.js';
 import { fieldVisibility } from '../publishing/field-visibility.js';
+import { databaseOf, groupOf, memberOf, pageOf } from '../datasets/grouping.js';
 
 export interface Adapter {
   id: string;
@@ -116,12 +117,28 @@ export async function publicAdapter(db: Db, a: Adapter): Promise<Adapter> {
 export const publicAdapterOf = async (db: Db, id: string) => { const a = adapterOf(id); return a ? publicAdapter(db, a) : undefined; };
 export const publicAdapters = async (db: Db) => Promise.all(ADAPTERS.map((a) => publicAdapter(db, a)));
 
-export interface PublicDataset { id: string; number: number | null; name: string; short_name: string | null; kind: string; page_url: string | null; methodology_url: string | null; record_unit: string | null }
+export interface PublicDataset {
+  id: string; number: number | null; name: string; short_name: string | null; kind: string; page_url: string | null; methodology_url: string | null; record_unit: string | null;
+  /** Phase 1 grouping (modules/datasets/grouping.ts): the database this dataset is part of, and its group. */
+  database?: { key: string; number: number; name: string; group: string; group_heading: string; part: string | null } | null;
+}
 
-/** The public databases (listed, not planned), in the order of their numbers; News and the Weekly are publications, not databases. */
+/** Order of the grouping: the 8 databases in their order, each member in its order; anything else after them by number. */
+export const groupingRank = (id: string) => {
+  const d = databaseOf(id);
+  return d ? d.number * 10 + d.members.findIndex((m) => m.id === id) : 1000;
+};
+/** The grouping block of one dataset id (null when it is no database member, e.g. an observatory row). */
+export function groupingOf(id: string): PublicDataset['database'] {
+  const d = databaseOf(id), g = groupOf(id), m = memberOf(id);
+  return d && g && m ? { key: d.key, number: d.number, name: d.name, group: g.key, group_heading: g.heading, part: m.part } : null;
+}
+
+/** The public databases (listed, not planned), in the order of the 8 + 4 grouping (Phase 1); News and the Weekly are publications, not databases. */
 export async function publicDatasets(db: Db): Promise<PublicDataset[]> {
-  return (await db.query<PublicDataset>(`SELECT id, number, name, short_name, kind, page_url, methodology_url, record_unit FROM ds_datasets
+  const rows = (await db.query<PublicDataset>(`SELECT id, number, name, short_name, kind, page_url, methodology_url, record_unit FROM ds_datasets
     WHERE public AND status <> 'planned' AND kind IN ('database','observatory','registry_aggregate') ORDER BY number NULLS LAST, id`)).rows;
+  return rows.map((r, i) => ({ r, i })).sort((a, b) => groupingRank(a.r.id) - groupingRank(b.r.id) || a.i - b.i).map(({ r }) => ({ ...r, page_url: pageOf(r.id, r.page_url), database: groupingOf(r.id) }));
 }
 
 export const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
