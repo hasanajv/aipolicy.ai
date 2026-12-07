@@ -506,3 +506,21 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
 - **aipolicy updates** are template articles in their own news category, checked number by number against facts read from
   the records; zero-record round-ups are not written; held kinds wait for the owner. Not part of the daily target.
 - **No schedule created** for the research run: waits for the owner (MONDAY-PROGRESS.md).
+
+## 7 Dec 2026 — Phase 3: one generic research importer (Monday prompt, Phase 3 steps 4-5)
+- **`npm run research:import -- --dataset <id> --file <batch.jsonl> [--dry-run]`** (api/src/jobs/research-import.ts) maps the
+  eight research datasets into their EXISTING tables: enforcement, remedy (accountability), evaluation-audit, impact
+  assessments, standards (rules in practice) and the observatory record datasets through the record scaffold; incidents into
+  im_cases (validated by validateCase); register entries into algo_systems (a new official register is added to algo_sources
+  with refresh_mode 'none'; entries take the latest register snapshot as first_seen); law into intel_proposals applied by
+  applyProposal with the bulk actor "Snapshot research-2026-12 publication"; governance values into gov_observations
+  (origin 'derived:research_import', confirmed by owner decision). Duties on the state are not imported by it (they need their
+  codebook release); such lines are reported as unsupported.
+- **Decision P** as in Phase 2: passed (or not_sampled in a passed batch) → published, label "not yet reviewed by a person";
+  uncertain / held_reason / gate failed / clean issue / open checklist → imported unpublished with the reason (pub_holds,
+  im_cases.hold_reason, pending proposal, hidden register entry); failed → not imported, reported as dropped
+  (batch-N-import.json beside the file). Duplicates (same primary source address, or title + date + jurisdiction) are not
+  imported; the platform's dedup engine then runs.
+- **"Complete back to <date>"** per research dataset is stored in settings key `research.complete_back_to` (the earliest of
+  the stored date and the batch's earliest time block, or --complete-back-to). Not yet read by the "Over time" charts or the
+  coverage report: wiring it in is a later step.

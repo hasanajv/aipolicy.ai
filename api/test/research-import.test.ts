@@ -1,0 +1,218 @@
+// Phase 3 research importer (Monday prompt of 7 Dec 2026, Phase 3, Method steps 4-5; src/jobs/research-import.ts).
+// Under test: the field mapping of every research dataset into its existing tables; the clean step (links, dates, required
+// fields); decision P (published with the not-yet-reviewed label / held unpublished with the reason / failed = dropped and
+// reported, never imported); the duplicate pre-check (same source address, or title + date + jurisdiction); idempotency.
+// No network: research files are written to a temporary folder. All names and addresses are samples.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { setup } from './helpers.js';
+import {
+  RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, type ResearchLine,
+} from '../src/jobs/research-import.js';
+
+const DEC = 'https://dpa.example.org/decisions/2026-17.pdf';
+const enf = (id: string, o: Record<string, unknown> = {}): ResearchLine => ({
+  id, title: `Sample DPA fines Sample company ${id} over automated scoring`, country: 'NL', authority: 'Sample DPA', respondent_name: `Sample company ${id}`, action_type: 'regulatory',
+  procedural_status: 'final_decision', finding: 'violation', alleged_violation: 'Automated decisions without human review (sample).', decision_date: '4 May 2026', status_as_of: '2026-06-01',
+  outcome: 'Order to comply (sample).', appeal_status: 'none_known', final_status: 'final', official_decision_url: `https://dpa.example.org/decisions/${id}.pdf?utm_source=x`,
+  summary: 'A sample decision of the sample authority on automated credit scoring, recorded for this test of the Phase 3 research importer.',
+  quotes: { outcome: 'The authority orders the company to comply (sample).' },
+  sources: [{ url: `https://dpa.example.org/decisions/${id}.pdf`, title: 'Decision (sample)', source_type: 'official_decision', role: 'establishes_status', retrieved: '2026-12-07', quote: 'The authority orders the company to comply (sample).' }],
+  check: { status: 'passed', notes: 'quotes found (sample)', date: '2026-12-07' }, block: '2026-09-07..2026-12-07', ...o });
+const incident = (id: string, o: Record<string, unknown> = {}): ResearchLine => ({
+  id, title: `Case ${id}`, summary: 'A public body used an automated system to select people for checks. A court found that the selection was unlawful and ordered the body to stop using it in that form.',
+  what_the_system_did: 'It scored claimants for risk and selected files for manual checks.', country: 'NL', date_start: '2014', date_key: '2021-03-01', sector: 'social_benefits',
+  system_type: 'risk_scoring_or_fraud_detection', ai_involved: 'rule_based_automation', deployer: 'Example Benefits Office', deployer_type: 'public_body', harm_types: ['discrimination'],
+  legal_status: 'final_court_ruling', status_as_of: '2021-03-01', evidence_grade: 'A', timeline: [{ date: '2021-03-01', event: 'The court rules.', source: 0 }],
+  sources: [{ url: `https://court.example.org/doc-${id}`, title: 'Ruling (sample)', publisher: 'Example Court', type: 'court_ruling', retrieved: '2026-12-07', quote: 'The selection was unlawful (sample).' }],
+  check: { status: 'passed' }, block: '2025', ...o });
+const register = (id: string, o: Record<string, unknown> = {}): ResearchLine => ({
+  id, jurisdiction: 'NL', level: 'national', public_body: 'Sample Ministry', name_original: `Sample system ${id}`, entry_url: `https://register.example.org/entries/${id}`,
+  register_name: 'Sample algorithm register', status: 'in_use', sources: [{ url: `https://register.example.org/entries/${id}`, retrieved: '2026-12-07' }], check: { status: 'passed' }, ...o });
+const law = (id: string, o: Record<string, unknown> = {}): ResearchLine => ({
+  id, title: `Sample AI Act ${id}`, country: 'SE', kind: 'legal', subtype: 'law', status: 'in_force', official_url: `https://gazette.example.org/acts/${id}`, adopted_on: '2026-03-01',
+  quotes: { status: 'This act enters into force on 1 March 2026 (sample).' }, sources: [{ url: `https://gazette.example.org/acts/${id}`, title: 'Act (sample)', quote: 'This act enters into force on 1 March 2026 (sample).', retrieved: '2026-12-07' }],
+  check: { status: 'passed', date: '2026-12-07' }, ...o });
+
+function batch(lines: unknown[], gate: string | null): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-'));
+  const f = path.join(dir, 'batch-1.jsonl');
+  fs.writeFileSync(f, lines.map((l) => (typeof l === 'string' ? l : JSON.stringify(l))).join('\n') + '\n');
+  if (gate) fs.writeFileSync(path.join(dir, 'batch-1-check.md'), `# Check of batch 1\n\n10% check gate: ${gate}.\n`);
+  return f;
+}
+
+describe('research importer: mapping of each dataset into its existing tables', () => {
+  it('routes every research dataset to an existing target', () => {
+    expect(RESEARCH_DATASETS).toHaveLength(8);
+    const t = (d: any, x: ResearchLine = {}) => { const r = targetOf(d, x); return `${r.kind}:${r.dataset}`; };
+    expect(t('enforcement')).toBe('scaffold:enforcement');
+    expect(t('remedy')).toBe('scaffold:accountability');
+    expect(t('evaluation-audit')).toBe('scaffold:evaluations');
+    expect(t('incidents')).toBe('incident:incident-map');
+    expect(t('law-standards')).toBe('law:law-and-standards');
+    expect(t('algorithm-register', { name_original: 'x' })).toBe('register:algorithm-register');
+    expect(t('algorithm-register', { record_dataset: 'impact-assessments' })).toBe('scaffold:impact-assessments');
+    expect(t('algorithm-register', { assessment_type: 'dpia' })).toBe('scaffold:impact-assessments');
+    expect(t('rules-in-practice', { part: 'standards' })).toBe('scaffold:standards-implementation');
+    expect(t('rules-in-practice', { standard_reference: 'ISO/IEC 42001' })).toBe('scaffold:standards-implementation');
+    expect(t('rules-in-practice', { indicator_id: 'GOV-1' })).toBe('governance:governance-implementation');
+    expect(t('rules-in-practice', { part: 'state-duties' })).toBe('unsupported:state-duties');   // reported, never guessed
+    expect(t('rules-in-practice', {})).toBe('unsupported:rules-in-practice');
+    expect(t('observatories')).toBe('scaffold:observatory-developments');
+    expect(t('observatories', { record_dataset: 'safety-frameworks' })).toBe('scaffold:safety-frameworks');
+    expect(t('observatories', { record_dataset: 'commitments-tracker' })).toBe('unsupported:commitments-tracker');
+  });
+
+  it('maps spec field names and synonyms, keeps quotes as claims, and reports values a field cannot take', () => {
+    const tE = targetOf('enforcement', {});
+    const x = cleanLine(aliased(tE, enf('a', { country: 'US-CA', procedural_status: 'Final decision', finding: 'maybe' })), requiredOf(tE)).line;
+    expect(x).toMatchObject({ authority_name: 'Sample DPA', decided_on: '2026-05-04', country: 'US', jurisdiction: 'US-CA' });
+    expect(x.official_decision_url).toBe('https://dpa.example.org/decisions/a.pdf');
+    const m = mapScaffold(tE.def!, x);
+    expect(m.fields).toMatchObject({ authority_name: 'Sample DPA', decided_on: '2026-05-04', procedural_status: 'final_decision', date_key: '2026-05-04', status_as_of: '2026-06-01' });
+    expect(m.fields.finding).toBeUndefined();
+    expect(m.issues.join()).toMatch(/finding/);
+    expect(m.claims).toEqual([expect.objectContaining({ field: 'outcome', source_index: 0 })]);
+    for (const [d, extra] of [['remedy', { mechanism_type: 'human_review', institution: 'Sample ombuds' }], ['evaluation-audit', { evaluator: 'Sample institute', system: 'Sample model', evaluation_type: 'audit' }],
+      ['observatories', { observatory: 'ai-safety', kind: 'evaluation', date: '2026-11-02', url: 'https://ai.example.org/note' }]] as const) {
+      const t = targetOf(d as any, extra as any);
+      const y = cleanLine(aliased(t, { title: 'Sample', country: 'GB', ...extra } as any), requiredOf(t)).line;
+      const mm = mapScaffold(t.def!, y);
+      expect(Object.keys(mm.fields).length, d).toBeGreaterThan(2);
+      expect(mm.issues, d).toEqual([]);
+    }
+  });
+
+  it('cleans links and dates, and refuses lines without required fields or a usable source', () => {
+    expect(cleanUrl('https://user:pw@example.org/x')).toBeNull();
+    expect(cleanUrl('ftp://example.org/x')).toBeNull();
+    expect(cleanUrl('https://example.org/a?utm_source=n&id=3#top')).toBe('https://example.org/a?id=3');
+    expect(urlKey('http://www.Example.org/a/')).toBe(urlKey('https://example.org/a'));
+    expect(cleanDate('7 December 2026')).toBe('2026-12-07');
+    expect(cleanDate('December 7, 2026')).toBe('2026-12-07');
+    expect(cleanDate('2026-12-07T10:00:00Z')).toBe('2026-12-07');
+    expect(cleanDate('2026-02-30')).toBeNull();
+    expect(cleanDate('2025')).toBe('2025');
+    expect(blockStart('2026-09-07..2026-12-07')).toBe('2026-09-07');
+    expect(blockStart('2025')).toBe('2025-01-01');
+    expect(blockStart('2026-Q3')).toBe('2026-07-01');
+    const t = targetOf('enforcement', {});
+    const bad = cleanLine(aliased(t, enf('b', { respondent_name: null, sources: [{ url: 'not a link' }], decision_date: 'soon' })), requiredOf(t));
+    expect(bad.errors.join()).toMatch(/respondent_name/);
+    expect(bad.errors.join()).toMatch(/usable web address/);
+    expect(bad.issues.join()).toMatch(/decided_on.*not a date/);
+  });
+
+  it('decides under decision P: passed → published; uncertain, held reason, private person, gate → held; failed → dropped', () => {
+    expect(decide(enf('a'), { gate: 'passed' })).toMatchObject({ publish: true, drop: null });
+    expect(decide(enf('a', { check: { status: 'not_sampled' } }), { gate: 'passed' }).publish).toBe(true);
+    expect(decide(enf('a', { check: { status: 'not_sampled' } }), { gate: 'not_recorded' }).publish).toBe(false);
+    expect(decide(enf('a', { check: { status: 'uncertain', notes: 'amount unclear' } }), { gate: 'passed' }).holdReasons.join()).toMatch(/uncertain.*amount unclear/);
+    expect(decide(enf('a', { held_reason: 'pending appeal' }), { gate: 'passed' }).holdReasons).toContain('pending appeal');
+    expect(decide(enf('a', { names_private_individual: true }), { gate: 'passed' }).holdReasons.join()).toMatch(/private individual/);
+    expect(decide(enf('a'), { gate: 'failed' }).holdReasons.join()).toMatch(/GATE FAILED/);
+    expect(decide(enf('a', { held_reason: 'GATE FAILED' }), { gate: 'passed' }).publish).toBe(false);
+    expect(decide(enf('a', { check: { status: 'failed', notes: 'no such decision' } }), { gate: 'passed' }).drop).toMatch(/no such decision/);
+    expect(decide(enf('a', { check: null }), { gate: 'passed' }).holdReasons.join()).toMatch(/no result of the independent check/);
+    expect(decide(enf('a'), { gate: 'passed', issues: ['x: not a date'] }).publish).toBe(false);
+  });
+
+  it('pre-checks duplicates by source address or by title + date + jurisdiction', () => {
+    const t = targetOf('enforcement', {});
+    const idx = { urls: new Map([[urlKey(DEC)!, 'EN-1']]), keys: new Map([[dupKey('Same title', '2026-05-04', 'NL')!, 'EN-2']]) };
+    expect(findDuplicate(idx, { official_decision_url: 'http://www.dpa.example.org/decisions/2026-17.pdf' }, t)).toBe('EN-1');
+    expect(findDuplicate(idx, { title: 'Same  title!', decided_on: '2026-05-04', country: 'NL', sources: [{ url: 'https://other.example.org/' }] }, t)).toBe('EN-2');
+    expect(findDuplicate(idx, { title: 'Same title', decided_on: '2026-05-04', country: 'BE', sources: [{ url: 'https://other.example.org/' }] }, t)).toBeNull();
+  });
+});
+
+describe('research importer: import under decision P', () => {
+  it('enforcement: publishes passed records with the not-yet-reviewed label, holds the rest with the reason, drops failed ones into the report; dedupe and idempotency', async () => {
+    const { db } = await setup();
+    const f = batch([enf('e1'), enf('e2', { check: { status: 'uncertain', notes: 'amount unclear' } }), enf('e3', { check: { status: 'failed', notes: 'no such decision' } }),
+      enf('e4', { held_reason: 'pending appeal: unproven' }), enf('e5', { official_decision_url: 'https://dpa.example.org/decisions/e1.pdf', sources: [{ url: 'https://dpa.example.org/decisions/e1.pdf', retrieved: '2026-12-07' }] }),
+      enf('e6', { respondent_name: null }), 'not json', enf('e7', { finding: 'maybe' })], 'passed');
+    const r = await runResearchImport(db, 'enforcement', f, { after: false });
+    expect(r.counts).toMatchObject({ published: 1, held: 3, dropped: 1, duplicate: 1, invalid: 2 });
+    const pub = r.results.find((x) => x.outcome === 'published')!;
+    const row = (await db.query<any>(`SELECT state, approval_basis, approved_by_staff FROM obs_records WHERE id = $1`, [pub.id])).rows[0];
+    expect(row).toMatchObject({ state: 'published', approval_basis: 'owner_decision', approved_by_staff: null });
+    expect((await db.query(`SELECT value FROM ev_verification WHERE current AND subject_id = $1 AND dimension = 'human_review'`, [pub.id])).rows[0]).toEqual({ value: 'bulk_published_no_individual_review' });
+    // held: imported unpublished, in the review list with the reason
+    const holds = (await db.query<any>(`SELECT h.reason, o.state FROM pub_holds h JOIN obs_records o ON o.id = h.subject_id WHERE h.dataset = 'enforcement' AND h.state = 'held' ORDER BY h.reason`)).rows;
+    expect(holds).toHaveLength(3);
+    expect(holds.every((h) => h.state !== 'published')).toBe(true);
+    expect(holds.map((h) => h.reason).join(' | ')).toMatch(/uncertain/);
+    expect(holds.map((h) => h.reason).join(' | ')).toMatch(/pending appeal/);
+    expect(holds.map((h) => h.reason).join(' | ')).toMatch(/finding/);
+    // failed: never imported, in the report with the reason; the duplicate names the record it repeats
+    const rep = JSON.parse(fs.readFileSync(r.report!, 'utf8'));
+    expect(rep.dropped_or_not_imported.find((x: any) => x.outcome === 'dropped').reason).toMatch(/no such decision/);
+    expect(rep.dropped_or_not_imported.find((x: any) => x.outcome === 'duplicate').reason).toMatch(/already there/);
+    expect((await db.query(`SELECT 1 FROM obs_records WHERE key = 'research:enforcement:e3'`)).rows).toHaveLength(0);
+    // a second run creates nothing; an existing record is found as a duplicate from a new line
+    const again = await importResearchFile(db, 'enforcement', f);
+    expect(again.counts).toMatchObject({ published: 0, held: 0, existing: 4 });
+    const dupe = await importResearchFile(db, 'enforcement', batch([enf('e9', { official_decision_url: 'https://www.dpa.example.org/decisions/e1.pdf', sources: [{ url: 'https://dpa.example.org/decisions/e1.pdf' }] })], 'passed'));
+    expect(dupe.counts.duplicate).toBe(1);
+  });
+
+  it('holds every record of a batch whose gate failed or is not recorded; a dry run writes nothing', async () => {
+    const { db } = await setup();
+    const failed = await importResearchFile(db, 'enforcement', batch([enf('g1'), enf('g2')], 'FAILED'));
+    expect(failed).toMatchObject({ gate: 'failed' });
+    expect(failed.counts).toMatchObject({ published: 0, held: 2 });
+    const dry = await importResearchFile(db, 'enforcement', batch([enf('d1')], 'passed'), { dryRun: true });
+    expect(dry.counts.published).toBe(1);
+    expect((await db.query(`SELECT 1 FROM obs_records WHERE key = 'research:enforcement:d1'`)).rows).toHaveLength(0);
+    expect((await db.query(`SELECT 1 FROM obs_records WHERE dataset = 'enforcement' AND state = 'published'`)).rows).toHaveLength(0);
+  });
+
+  it('incidents: im_cases published by the import actor (bulk label) or held in review with the reason', async () => {
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'incidents', batch([incident('i1'), incident('i2', { check: { status: 'uncertain' } }), incident('i3', { harm_types: [] })], 'passed'));
+    expect(r.counts).toMatchObject({ published: 1, held: 1, invalid: 1 });
+    const rows = (await db.query<any>(`SELECT state, published_by, hold_reason FROM im_cases ORDER BY key`)).rows;
+    expect(rows[0]).toMatchObject({ state: 'published', published_by: expect.stringMatching(/^import/) });
+    expect(rows[1].state).toBe('in_review');
+    expect(rows[1].hold_reason).toMatch(/uncertain/);
+    expect(r.complete_back_to).toBe('2025-01-01');
+  });
+
+  it('algorithm register: registers a new source, lists checked entries, hides held ones with the reason', async () => {
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'algorithm-register', batch([register('r1'), register('r2', { held_reason: 'entry text not read' })], 'passed'));
+    expect(r.counts).toMatchObject({ published: 1, held: 1 });
+    const rows = (await db.query<any>(`SELECT name_original, hidden_at IS NOT NULL AS hidden, hidden_reason, source_id FROM algo_systems WHERE notes LIKE '%Phase 3 research%' ORDER BY name_original`)).rows;
+    expect(rows.map((x) => x.hidden)).toEqual([false, true]);
+    expect(rows[1].hidden_reason).toMatch(/entry text not read/);
+    expect((await db.query(`SELECT 1 FROM algo_sources WHERE id = $1`, [rows[0].source_id])).rows).toHaveLength(1);
+    expect((await importResearchFile(db, 'algorithm-register', batch([register('r1')], 'passed'))).counts.duplicate).toBe(1);
+  });
+
+  it('law & standards: a proposal applied by the bulk publication actor, or left pending with its review reasons', async () => {
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'law-standards', batch([law('l1'), law('l2', { check: { status: 'uncertain' } }), law('l3', { subtype: 'novel' })], 'passed'));
+    expect(r.counts).toMatchObject({ published: 1, held: 2 });
+    const pub = r.results.find((x) => x.outcome === 'published')!;
+    expect((await db.query<any>(`SELECT state, verified_by, analysis_origin FROM intel_records WHERE id = $1`, [pub.id])).rows[0]).toMatchObject({ state: 'published', verified_by: 'Snapshot research-2026-12 publication', analysis_origin: 'editor' });
+    const pending = (await db.query<any>(`SELECT review_reasons FROM intel_proposals WHERE origin = 'import:research-2026-12' AND status = 'pending'`)).rows;
+    expect(pending).toHaveLength(2);
+    expect(pending.flatMap((p) => p.review_reasons).join(' ')).toMatch(/uncertain.*subtype|subtype.*uncertain/);
+  });
+
+  it('records "complete back to <date>" per dataset, keeping the earliest', async () => {
+    const { db } = await setup();
+    const first = await runResearchImport(db, 'enforcement', batch([enf('c1', { block: '2026' })], 'passed'), { report: false });
+    // afterwards: verification, search sync, deduplication, coverage and the dataset snapshot ran without an error
+    expect(Object.keys(first.after!).sort()).toEqual(['complete_back_to', 'coverage', 'dedup', 'search', 'snapshot', 'verification']);
+    expect(JSON.stringify(first.after)).not.toMatch(/"error"/);
+    await runResearchImport(db, 'enforcement', batch([enf('c2', { block: '2026-09-07..2026-12-07' })], 'passed'), { report: false });
+    const v = (await db.query<any>(`SELECT value FROM settings WHERE key = $1`, [COMPLETE_BACK_TO_KEY])).rows[0].value;
+    expect((typeof v === 'string' ? JSON.parse(v) : v).enforcement.date).toBe('2026-01-01');
+  });
+});

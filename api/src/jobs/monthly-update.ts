@@ -73,6 +73,7 @@ import { verifierFetcher } from '../intel/verify-fetch.js';
 import { manualTargets } from '../modules/automation/schedules.js';
 import { registerPhase2Sources, PHASE2_DATASETS } from '../modules/sources/phase2.js';
 import { countSeries } from '../modules/series/index.js';
+import { monthlyIndex } from '../modules/accountability-index/edition.js';
 import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 
 export const MU_JOB = 'monthly-update';
@@ -555,6 +556,15 @@ export const STEPS: StepDef[] = [
       const r = await countSeries(c.db, { runId: c.runId });
       const a = r.reduce((n, x) => n + x.a, 0), b = r.reduce((n, x) => n + x.b, 0);
       return done({ summary: `${plural(r.filter((x) => !x.skipped).length, 'database and observatory', 'databases and observatories')} counted: ${plural(a, 'point')} of kind (a), ${plural(b, 'point')} of kind (b).`, counts: { a, b }, raw: r });
+    } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
+  } },
+  // Phase 6 (Monday prompt, 7 Dec 2026): the aipolicy AI Accountability Index. A draft edition from the records published
+  // now; after the owner approves the databases it is recomputed and (once the first edition had the owner's OK)
+  // published by itself (monthly-update-approve.ts). docs/ACCOUNTABILITY-INDEX.md.
+  { key: 'accountability-index', phase: 11, dataset: null, label: 'aipolicy AI Accountability Index: compute this month\'s edition from published records (a draft; recomputed and published after the owner\'s approvals)', kind: 'snapshot', run: async (c) => {
+    try {
+      const r = await monthlyIndex(c.db, { runId: c.runId, publish: false });
+      return done({ summary: r.summary, counts: { scored: r.scored, units: r.units, changes: r.changes }, raw: r });
     } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
   } },
   { key: 'report', phase: 12, dataset: null, label: 'Run report: per dataset, what was read, what is new and what waits for review; e-mail notice', kind: 'report', run: async (c) => {

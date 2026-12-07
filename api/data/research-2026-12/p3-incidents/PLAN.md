@@ -1,0 +1,11 @@
+# Phase 3, dataset 2 (AI Incident Map): scan and plan, 7 Dec 2026
+1. Existing: 183 published cases plus 2 held (185 collected, keys in research_notes/Incident map/*/cases.jsonl; published list in existing.tsv: id, country, start, key date, deployer, title). Newest published key date: 21 Aug 2026. New records must not repeat these; a new step in an existing case is written as an update (field "update_to").
+2. Scope (worldwide, 2015-today) is far bigger than one round: estimated 700-1,200 qualifying cases in official sources in total. This round does the newest blocks; older blocks are "next round".
+3. Block A (exceptions, first): open matters whose status can change, landmark cases, dates in the next 60 days (state lawsuits over chatbots and minors, open safety investigations of driver-assistance systems, pending appeals in existing cases). Expected 3-6.
+4. Block B, Sep-Dec 2026, generative AI and chatbots: court records, attorney-general complaints, regulator decisions (Garante, CNIL, ICO, Ofcom, eSafety, FTC). Expected 5-10.
+5. Block B, public-sector algorithms (benefits, tax, migration, policing): ombudsman, audit office, inquiry and court documents (NL, UK, FR, SE, DK, AU, CA, US states). Expected 4-8.
+6. Block B, biometric and facial recognition (wrongful arrests, retail, schools): court records, data protection authorities, police oversight bodies. Expected 4-8.
+7. Block B, physical harm (automated driving, robots, medical algorithms): NHTSA, NTSB, FDA, coroners, court verdicts. Expected 2-5.
+8. Block C, Jan-Aug 2026, same four sub-areas, newest first: expected 30-50; done only as far as the hour allows, stopping at a block boundary.
+9. Block D, 2025, then one year per block back to 2015 and earlier: next round (expected 60-90 for 2025; 500+ for 2015-2024 beyond the 170 held today).
+10. Method: every record from an opened primary source, with quotes; AIID, AIAAIC, OECD AIM and news are leads only (news as a secondary source only as SPEC rule 3 allows, grade B or C). Everything in this dataset is held for the owner (Bias Registry arm); held_reason also names: private individual, unproven allegation without the subject's position, uncertain. Output: batch-1.jsonl, leads.jsonl, batch-1.md.

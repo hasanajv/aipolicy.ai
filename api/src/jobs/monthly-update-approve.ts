@@ -21,6 +21,7 @@ import { rejectProposal } from '../intel/records.js';
 import { decideObservation } from '../modules/datasets/governance-implementation/store.js';
 import { snapshotAll } from './dataset-snapshots.js';
 import { countSeries } from '../modules/series/index.js';
+import { monthlyIndex } from '../modules/accountability-index/edition.js';
 import { GATED_DATASETS } from '../modules/publishing/monthly-gate.js';
 /** The statuses of a finished run (migration 210). */
 const TERMINAL_RUN = ['completed', 'partial', 'failed', 'cancelled'];
@@ -137,6 +138,12 @@ export async function decideDataset(db: Db, runId: number, dataset: string, deci
       const series = await countSeries(db, { runId, kinds: ['b'] });
       Object.assign(outcome, { snapshots: snaps.filter((x) => x.created).length, series_points: series.reduce((n, x) => n + x.b, 0) });
     } catch (e) { Object.assign(outcome, { snapshot_error: String((e as Error).message).slice(0, 300) }); }
+    // Phase 6: the Accountability Index is recomputed from the records now published and kept as a dated, versioned
+    // edition; once the first edition had the owner's OK it is published by itself (decision P). Never undoes the approval.
+    try {
+      const ix = await monthlyIndex(db, { runId });
+      Object.assign(outcome, { index_edition: ix.edition_id, index_published: ix.published });
+    } catch (e) { Object.assign(outcome, { index_error: String((e as Error).message).slice(0, 300) }); }
   }
   await db.query(`UPDATE mu_dataset_approvals SET outcome = $3::jsonb WHERE run_id = $1 AND dataset = $2`, [runId, dataset, JSON.stringify(outcome)]);
   return outcome;

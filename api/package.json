@@ -79,6 +79,7 @@
     "where-to-turn:import": "tsx src/jobs/where-to-turn-import.ts",
     "where-to-turn:live": "tsx src/jobs/where-to-turn-live.ts",
     "commitments-tracker:import": "tsx src/jobs/commitments-tracker-import.ts",
+    "research:import": "tsx src/jobs/research-import.ts",
     "commitments-tracker:live": "tsx src/jobs/commitments-tracker-live.ts",
     "public-procurement:import": "tsx src/jobs/public-procurement-import.ts",
     "public-procurement:live": "tsx src/jobs/public-procurement-live.ts",
@@ -94,7 +95,9 @@
     "state-duties:site-switch": "tsx src/jobs/state-duties-release.ts",
     "observatories:publish-initial": "tsx src/jobs/initial-collections-cli.ts",
     "data:release": "tsx src/jobs/data-release.ts",
-    "news:first-release": "tsx src/jobs/news-first-release.ts"
+    "news:first-release": "tsx src/jobs/news-first-release.ts",
+    "accountability-index:compute": "tsx src/jobs/accountability-index-compute.ts",
+    "accountability-index:live": "tsx src/jobs/accountability-index-live.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

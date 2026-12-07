@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { guard, readJson, type Deps, type Env } from '../app.js';
 import { log } from '../core/log.js';
+import { logChallenge } from '../modules/accountability-index/edition.js';
 
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -28,6 +29,12 @@ export function contactRoutes(deps: Deps) {
       `INSERT INTO contact_enquiries (name, email, organisation, country, interest, message)
        VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
       [d.name, d.email, d.organisation || null, d.country || null, d.interest || null, d.message || '']);
+    // Phase 6: "Challenge a score" of the Accountability Index is a contact category, logged for Research → Index
+    // (the sender's details stay in the enquiry only).
+    if (/^challenge a score/i.test(d.interest ?? '')) {
+      await logChallenge(db, { enquiryId: Number(rows[0]!.id), unit: d.country || null, message: d.message || '' })
+        .catch((e) => log('error', 'index challenge not logged', { component: 'contact', error: (e as Error).name }));
+    }
     try {
       await mail({
         to: cfg.mail.contactInbox,

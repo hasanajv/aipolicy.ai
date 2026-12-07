@@ -1,0 +1,664 @@
+// Generic importer of the Phase 3 research files (Monday prompt of 7 Dec 2026, Phase 3, "Method for each dataset", steps
+// 4 and 5): ONE importer for the eight research datasets, each mapped into its existing tables.
+//
+//   npm run research:import -- --dataset <id> --file <path> [--dry-run] [--complete-back-to YYYY-MM-DD] [--no-after]
+//   ids: enforcement · incidents · algorithm-register · remedy · law-standards · rules-in-practice · evaluation-audit · observatories
+//   (the files: api/data/research-2026-12/p3-<id>/batch-N.jsonl; the batch's 10% check gate in batch-N-check.md / .json beside it,
+//   per-record verdicts optionally in batch-N-check.jsonl, as for the Phase 2 importers)
+//
+// One JSON line = one candidate record in the dataset's own spec field names (snake_case), plus
+//   quotes { field: supporting quote } · sources [{ url, title?, publisher?, retrieved?, quote?, source_type?, role?, licence_or_terms? }]
+//   check { status: passed | not_sampled | uncertain | failed, notes?, date?, gate? } · held_reason · block (the time block, e.g.
+//   "2026-09-07..2026-12-07" or "2025") · notes · names_private_individual · record_dataset / part (routing inside a dataset)
+//
+// Where each dataset goes (the existing tables; nothing new is created):
+//   enforcement        → obs_records / enf_actions (scaffold ENFORCEMENT)
+//   remedy             → obs_records / acc_mechanisms (scaffold ACCOUNTABILITY)
+//   evaluation-audit   → obs_records / evo_evaluations (scaffold EVALUATIONS)
+//   observatories      → obs_records of the observatory record datasets (record_dataset; default observatory-developments)
+//   algorithm-register → algo_systems (register entries; the register source is registered in algo_sources when new), or
+//                        obs_records / ia_assessments for impact assessments (record_dataset impact-assessments, or assessment_type)
+//   incidents          → im_cases (+ im_sources, im_timeline), validated by the Incident Map's own validateCase
+//   law-standards      → intel_proposals, applied into intel_records by applyProposal (the Law & Standards path)
+//   rules-in-practice  → part "standards": obs_records / std_adoptions; part "governance": gov_observations (an approved
+//                        indicator is needed); part "state-duties": not imported here (the duties need the codebook release
+//                        format of state-duties-release) — reported, never guessed
+//
+// STEP 4, CLEAN (mechanical, no AI): links (http/https only, no user:password, tracking parameters and #fragments removed),
+// dates (YYYY, YYYY-MM or YYYY-MM-DD; "7 December 2026" and timestamps are rewritten), the dataset's required fields, and
+// a DUPLICATE PRE-CHECK against the records already in the target (same source address, or the same title + date +
+// jurisdiction) and inside the batch. A duplicate is not imported (the report names the record it repeats). After the
+// import the platform's own deduplication runs (dedup engine: it proposes pairs; nothing is merged).
+//
+// STEP 5, DECISION P (owner, 2 Dec 2026): a record is PUBLISHED with the label "not yet reviewed by a person" (human_review
+// = bulk_published_no_individual_review; it is then in "Published, awaiting your review" or its dataset's own review screen)
+// only when ALL hold: check status "passed" (or "not_sampled" in a batch whose gate passed); the batch gate passed; no
+// held_reason; no private individual named; the clean step raised nothing a person must decide; the dataset's own blocking
+// checklist is closed. Otherwise:
+//   uncertain / held_reason / gate failed or not recorded / clean issue → imported UNPUBLISHED into the review list, with the
+//     reason (pub_holds for the scaffold and governance; hold_reason in the Incident Map queue; a pending proposal with its
+//     review reasons for Law & Standards; hidden with its reason for the Register);
+//   failed (the checker contradicted it) → NOT imported: recorded as DROPPED with the reason in the report. Nothing is ever
+//     deleted: the research line stays in its file.
+// Afterwards (unless --dry-run or --no-after): coverage, search sync, verification sync, deduplication, the dataset snapshot,
+// and "complete back to <date>" per dataset (settings key research.complete_back_to; Phase 3 "Honest charts").
+// Idempotent: each line has a stable key (research:<dataset>:<id>); a line already imported is counted as existing.
+// The platform's AI is never called.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Db } from '../db.js';
+import '../modules/datasets/index.js';
+import { observatory } from '../modules/observatory/registry.js';
+import { cleanValue, createRecord, publishByOwnerDecision, ObservatoryError, type Actor, type OwnerDecision } from '../modules/observatory/store.js';
+import type { ObservatoryDef } from '../modules/observatory/types.js';
+import type { ObsClaim, ObsSource } from '../modules/observatory/types.js';
+import { addHold } from '../modules/publishing/holds.js';
+import { readGate, readVerdicts, type Gate } from './where-to-turn-import.js';
+
+export const RESEARCH_DATASETS = ['enforcement', 'incidents', 'algorithm-register', 'remedy', 'law-standards', 'rules-in-practice', 'evaluation-audit', 'observatories'] as const;
+export type ResearchDataset = (typeof RESEARCH_DATASETS)[number];
+export const RESEARCH_ROOT = fileURLToPath(new URL('../../data/research-2026-12/', import.meta.url));
+export const CHECK_NAME = 'independent source check 2026-12 (Phase 3 research)';
+export const IMPORT_ACTOR = 'import (research 2026-12, decision P)';        // a bulk actor: never shown as a person's review
+export const LAW_ACTOR = 'Snapshot research-2026-12 publication';            // the Law & Standards bulk-publication actor pattern
+export const DECISION: Omit<OwnerDecision, 'checkedOn' | 'note'> = {
+  approver: 'Owner decision P of 2 December 2026 (publish first, review later)',
+  publisher: 'Phase 3 research publication',
+  reference: 'docs/architecture/DECISIONS.md, 2 Dec 2026, "Publish first, review later (decision P, owner)"; independent check of the research batch (Phase 3)',
+};
+const SYSTEM: Actor = { name: 'research importer (Phase 3)', kind: 'system' };
+
+/** The observatory record datasets an "observatories" line may name (commitments-tracker has its own importer). */
+export const OBSERVATORY_RECORD_DATASETS = ['observatory-developments', 'ai-models', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents',
+  'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'];
+
+// ------------------------------------------------------------------ the line
+export type CheckStatus = 'passed' | 'not_sampled' | 'uncertain' | 'failed';
+export interface ResearchSource { url: string; title?: string; publisher?: string; retrieved?: string; retrieved_at?: string; quote?: string; source_type?: string; type?: string; role?: string; date?: string; language?: string; licence_or_terms?: string; [k: string]: unknown }
+export interface ResearchLine {
+  id?: string; quotes?: Record<string, string>; sources?: ResearchSource[];
+  check?: { status?: string; notes?: string; date?: string; gate?: string } | null; held_reason?: string | null; block?: string | null; notes?: string | null;
+  names_private_individual?: boolean; record_dataset?: string; part?: string; date_retrieved?: string;
+  [field: string]: unknown;
+}
+
+export function checkStatus(v: unknown): CheckStatus | null {
+  const s = String(v ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (['passed', 'pass', 'confirmed', 'ok', 'supported', 'verified'].includes(s)) return 'passed';
+  if (['not_sampled', 'unsampled', 'not_checked_sampled_out', 'not_in_sample'].includes(s)) return 'not_sampled';
+  if (['uncertain', 'unclear', 'partly_supported', 'partial'].includes(s)) return 'uncertain';
+  if (['failed', 'fail', 'rejected', 'contradicted', 'not_supported', 'dropped'].includes(s)) return 'failed';
+  return null;
+}
+
+// ------------------------------------------------------------------ clean step (links, dates, required fields)
+const TRACKING = /^(utm_[a-z]+|fbclid|gclid|mc_cid|mc_eid|ref_src|_hsenc|_hsmi)$/i;
+/** A clean web address, or null: http(s) only, no user name or password, tracking parameters and the #fragment removed. */
+export function cleanUrl(v: unknown): string | null {
+  if (typeof v !== 'string' || !v.trim()) return null;
+  let u: URL;
+  try { u = new URL(v.trim()); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password || !u.hostname.includes('.')) return null;
+  for (const k of [...u.searchParams.keys()]) if (TRACKING.test(k)) u.searchParams.delete(k);
+  u.hash = '';
+  return u.toString();
+}
+/** The address used to compare two records: scheme, www., trailing slash and letter case of the host ignored. */
+export function urlKey(v: unknown): string | null {
+  const c = cleanUrl(v);
+  if (!c) return null;
+  const u = new URL(c);
+  return `${u.hostname.replace(/^www\./, '').toLowerCase()}${u.pathname.replace(/\/+$/, '')}${u.search}`;
+}
+const MONTHS: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+/** YYYY, YYYY-MM or YYYY-MM-DD, or null. Timestamps are cut to their day; "7 December 2026", "December 7, 2026", "07/12/2026" (day first) are rewritten. */
+export function cleanDate(v: unknown): string | null {
+  if (v == null) return null;
+  const s = String(v).trim();
+  if (!s) return null;
+  const valid = (y: string, m?: string, d?: string) => {
+    if (m && (Number(m) < 1 || Number(m) > 12)) return null;
+    if (d) { const t = new Date(`${y}-${m}-${d}T00:00:00Z`); if (Number.isNaN(t.getTime()) || t.getUTCDate() !== Number(d)) return null; }
+    return [y, m, d].filter(Boolean).join('-');
+  };
+  let m = s.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?$/);
+  if (m) return valid(m[1]!, m[2], m[3]);
+  m = s.match(/^(\d{1,2})\.?\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})$/);
+  if (m && MONTHS[m[2]!.toLowerCase()]) return valid(m[3]!, MONTHS[m[2]!.toLowerCase()], m[1]!.padStart(2, '0'));
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})$/);
+  if (m && MONTHS[m[1]!.toLowerCase()]) return valid(m[3]!, MONTHS[m[1]!.toLowerCase()], m[2]!.padStart(2, '0'));
+  m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/);
+  if (m && MONTHS[m[1]!.toLowerCase()]) return valid(m[2]!, MONTHS[m[1]!.toLowerCase()]);
+  m = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
+  if (m) return valid(m[3]!, m[2]!.padStart(2, '0'), m[1]!.padStart(2, '0'));
+  return null;
+}
+const isUrlField = (k: string) => k === 'url' || /(_url|_source|_link)$/.test(k);
+const isDateField = (k: string) => k === 'date' || k === 'period' || k === 'status_as_of' || /(_on|_date|^date_|_from|_to|_as_of)$/.test(k) || k === 'date_key' || k === 'date_start' || k === 'retrieved';
+const SKIP_CLEAN = new Set(['quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'id', 'timeline', 'related', 'translation']);
+
+export interface Cleaned { line: ResearchLine; issues: string[]; errors: string[] }
+/** The mechanical clean: links and dates rewritten or reported; the dataset's required fields checked. */
+export function cleanLine(raw: ResearchLine, required: readonly (string | string[])[]): Cleaned {
+  const line: ResearchLine = { ...raw };
+  const issues: string[] = [], errors: string[] = [];
+  for (const [k, v] of Object.entries(raw)) {
+    if (SKIP_CLEAN.has(k) || v == null || v === '') continue;
+    if (isUrlField(k) && typeof v === 'string') {
+      const c = cleanUrl(v);
+      if (!c) { issues.push(`${k}: "${v.slice(0, 80)}" is not a usable web address`); line[k] = null; } else line[k] = c;
+    } else if (isDateField(k) && (typeof v === 'string' || typeof v === 'number')) {
+      const s = String(v).trim().toLowerCase();
+      if (['not stated', 'not recorded', 'unknown', 'n/a'].includes(s)) { line[k] = null; continue; }
+      const c = cleanDate(v);
+      if (!c) { issues.push(`${k}: "${String(v).slice(0, 40)}" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)`); line[k] = null; } else line[k] = c;
+    }
+  }
+  const sources: ResearchSource[] = [];
+  for (const [i, s] of (Array.isArray(raw.sources) ? raw.sources : []).entries()) {
+    const url = cleanUrl(s?.url);
+    if (!url) { issues.push(`sources[${i}]: no usable web address, left out`); continue; }
+    if (sources.some((x) => urlKey(x.url) === urlKey(url))) continue;
+    const retrieved = cleanDate(s.retrieved ?? s.retrieved_at);
+    sources.push({ ...s, url, retrieved: retrieved && retrieved.length === 10 ? retrieved : undefined, date: cleanDate(s.date) ?? undefined });
+  }
+  line.sources = sources;
+  if (!sources.length) errors.push('no source with a usable web address (every record links to its official primary source)');
+  for (const r of required) {
+    const alts = Array.isArray(r) ? r : [r];
+    if (!alts.some((f) => line[f] != null && String(line[f]).trim() !== '')) errors.push(`required field missing: ${alts.join(' or ')}`);
+  }
+  return { line, issues, errors };
+}
+
+// ------------------------------------------------------------------ targets
+export type TargetKind = 'scaffold' | 'incident' | 'register' | 'law' | 'governance' | 'unsupported';
+export interface Target { kind: TargetKind; dataset: string; def?: ObservatoryDef; why?: string }
+
+/** Which existing table a line of a research dataset goes to. */
+export function targetOf(dataset: ResearchDataset, x: ResearchLine): Target {
+  const scaffold = (id: string): Target => { const def = observatory(id); return def ? { kind: 'scaffold', dataset: id, def } : { kind: 'unsupported', dataset: id, why: `no record definition ${id}` }; };
+  const part = String(x.part ?? x.record_dataset ?? '').trim().toLowerCase();
+  switch (dataset) {
+    case 'enforcement': return scaffold('enforcement');
+    case 'remedy': return scaffold('accountability');
+    case 'evaluation-audit': return scaffold('evaluations');
+    case 'incidents': return { kind: 'incident', dataset: 'incident-map' };
+    case 'law-standards': return { kind: 'law', dataset: 'law-and-standards' };
+    case 'algorithm-register':
+      return part === 'impact-assessments' || part === 'impact_assessment' || (x.assessment_type != null && x.name_original == null) ? scaffold('impact-assessments') : { kind: 'register', dataset: 'algorithm-register' };
+    case 'rules-in-practice':
+      if (part === 'standards' || part === 'standards-implementation' || (!part && x.standard_reference != null)) return scaffold('standards-implementation');
+      if (part === 'governance' || part === 'governance-implementation' || (!part && x.indicator_id != null)) return { kind: 'governance', dataset: 'governance-implementation' };
+      if (part === 'state-duties' || part === 'state_duties' || (!part && x.duty_id != null)) return { kind: 'unsupported', dataset: 'state-duties', why: 'duties on the state are imported through their codebook release (npm run state-duties:release), not this importer' };
+      return { kind: 'unsupported', dataset: 'rules-in-practice', why: 'the line names no part (standards, governance or state-duties) and has none of their key fields' };
+    case 'observatories': {
+      const id = String(x.record_dataset ?? 'observatory-developments');
+      return OBSERVATORY_RECORD_DATASETS.includes(id) ? scaffold(id) : { kind: 'unsupported', dataset: id, why: `"${id}" is not an observatory record dataset (${OBSERVATORY_RECORD_DATASETS.join(', ')})` };
+    }
+  }
+}
+
+/** Per target: research field names that differ from the record's field names (the spec's synonyms). */
+export const ALIASES: Record<string, Record<string, string>> = {
+  enforcement: { authority: 'authority_name', regulator: 'authority_name', respondent: 'respondent_name', decision_date: 'decided_on', date_of_decision: 'decided_on', decision_url: 'official_decision_url',
+    source_url: 'official_decision_url', fine_amount: 'sanction_amount', amount: 'sanction_amount', currency: 'sanction_currency', fine_currency: 'sanction_currency', case_number: 'case_reference', status: 'procedural_status', laws: 'legal_frameworks' },
+  accountability: { institution: 'institution_name', legal_basis: 'legal_basis_instrument', remedies: 'remedy_types' },
+  evaluations: { evaluator: 'evaluator_name', system: 'system_name', developer: 'developer_name', deployer: 'deployer_name', report_date: 'published_on', publication_date: 'published_on', url: 'report_url' },
+  'impact-assessments': { authority: 'authority_name', system: 'ai_system_name', url: 'document_url' },
+  'standards-implementation': { standard: 'standard_reference', body: 'standard_body', adopting_body: 'adopting_body_name' },
+  'observatory-developments': { url: 'source_url', date: 'event_date', quote: 'source_quote', publisher: 'source_publisher' },
+};
+/** Per target: the fields without which the record cannot be built (alternatives in an inner list). */
+export const REQUIRED: Record<string, (string | string[])[]> = {
+  enforcement: ['title', 'country', 'authority_name', 'respondent_name', ['decided_on', 'date_key', 'opened_on']],
+  accountability: ['title', 'country', 'mechanism_type'],
+  evaluations: ['title', 'country', 'system_name', 'evaluator_name'],
+  'impact-assessments': ['title', 'country', 'authority_name'],
+  'standards-implementation': ['title', 'country', 'standard_reference'],
+  'observatory-developments': ['title', 'observatory', 'kind', ['event_date', 'date_key']],
+  'incident-map': ['title', 'country', 'summary', ['date_key', 'date_start']],
+  'algorithm-register': ['jurisdiction', 'public_body', 'name_original', 'entry_url'],
+  'law-and-standards': ['title', 'country', 'kind'],
+  'governance-implementation': ['indicator_id', 'jurisdiction', 'period', 'value_status'],
+};
+export const requiredOf = (t: Target) => REQUIRED[t.dataset] ?? ['title'];
+
+/** Rename synonyms and split "US-CA" style jurisdictions into country + jurisdiction. */
+export function aliased(t: Target, x: ResearchLine): ResearchLine {
+  const a = ALIASES[t.dataset] ?? {};
+  const out: ResearchLine = { ...x };
+  for (const [from, to] of Object.entries(a)) if (out[from] != null && out[to] == null) { out[to] = out[from]; delete out[from]; }
+  if (t.kind === 'scaffold' || t.kind === 'incident' || t.kind === 'law') {
+    const c = String(out.country ?? out.jurisdiction ?? '').trim().toUpperCase();
+    if (/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(c)) { out.country = c.slice(0, 2); if (t.kind === 'scaffold' && out.jurisdiction == null) out.jurisdiction = c; }
+    else if (out.country == null && /^([A-Z]{2}|EU|INT)$/.test(c)) out.country = c;
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ duplicate pre-check
+const normTitle = (s: unknown) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim();
+export const dupKey = (title: unknown, date: unknown, jurisdiction: unknown) => {
+  const t = normTitle(title), d = cleanDate(date) ?? '', j = String(jurisdiction ?? '').trim().toUpperCase();
+  return t && d ? `${t}|${d}|${j}` : null;
+};
+export interface DupIndex { urls: Map<string, string>; keys: Map<string, string> }
+/** The primary source address of a line (the field the spec names for it, else its first source). */
+export function primaryUrl(x: ResearchLine): string | null {
+  for (const f of ['official_decision_url', 'official_url', 'entry_url', 'report_url', 'document_url', 'source_url', 'official_reference_url', 'status_source_url', 'complaint_page_url'])
+    if (typeof x[f] === 'string' && cleanUrl(x[f])) return cleanUrl(x[f]);
+  return x.sources?.[0]?.url ?? null;
+}
+export const lineDate = (x: ResearchLine) => x.date_key ?? x.decided_on ?? x.event_date ?? x.published_on ?? x.adopted_on ?? x.start_date ?? x.period ?? x.date_start ?? null;
+export const lineJurisdiction = (x: ResearchLine) => x.jurisdiction ?? x.country ?? null;
+export const lineTitle = (x: ResearchLine) => x.title ?? x.name_original ?? null;
+
+/** The existing records of a target, by source address and by title + date + jurisdiction. */
+export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
+  const idx: DupIndex = { urls: new Map(), keys: new Map() };
+  const put = (rows: { id: string; url?: string | null; title?: string | null; d?: string | null; j?: string | null }[]) => {
+    for (const r of rows) {
+      const u = urlKey(r.url); if (u && !idx.urls.has(u)) idx.urls.set(u, r.id);
+      const k = dupKey(r.title, r.d, r.j); if (k && !idx.keys.has(k)) idx.keys.set(k, r.id);
+    }
+  };
+  const has = async (tb: string) => (await db.query<{ t: string | null }>(`SELECT to_regclass($1)::text AS t`, [tb])).rows[0]?.t != null;
+  if (t.kind === 'scaffold') {
+    // the primary source of each record (its first source): a shared supporting page (a law text) is not a duplicate
+    put((await db.query<any>(`SELECT DISTINCT ON (r.id) r.id, s.url FROM obs_sources s JOIN obs_records r ON r.id = s.record_id WHERE r.dataset = $1 ORDER BY r.id, s.position, s.id`, [t.dataset])).rows);
+    const tb = t.def!.recordType;
+    const cols = new Set((await db.query<{ c: string }>(`SELECT column_name AS c FROM information_schema.columns WHERE table_name = $1`, [tb])).rows.map((r) => r.c));
+    const dcol = ['date_key', 'event_date', 'decided_on', 'published_on'].find((c) => cols.has(c));
+    const jcol = cols.has('jurisdiction') ? `coalesce(t.jurisdiction, t.country)` : cols.has('country') ? 't.country' : 'NULL';
+    put((await db.query<any>(`SELECT r.id, r.title, ${dcol ? `t.${dcol}::text` : 'NULL'} AS d, ${jcol} AS j FROM obs_records r JOIN ${tb} t ON t.id = r.id WHERE r.dataset = $1`, [t.dataset])).rows);
+  } else if (t.kind === 'incident' && await has('im_cases')) {
+    put((await db.query<any>(`SELECT case_id AS id, url FROM im_sources`)).rows);
+    put((await db.query<any>(`SELECT id, title, date_key AS d, country AS j FROM im_cases`)).rows);
+  } else if (t.kind === 'register' && await has('algo_systems')) {
+    put((await db.query<any>(`SELECT id, entry_url AS url, name_original AS title, start_date AS d, jurisdiction AS j FROM algo_systems`)).rows);
+  } else if (t.kind === 'law' && await has('intel_records')) {
+    put((await db.query<any>(`SELECT id::text AS id, official_url AS url, title, coalesce(adopted_on, introduced_on, published_on, announced_on)::text AS d, country AS j FROM intel_records WHERE deleted_at IS NULL`)).rows);
+    put((await db.query<any>(`SELECT 'proposal:' || id::text AS id, fields->>'official_url' AS url, title, NULL AS d, country AS j FROM intel_proposals WHERE action = 'create' AND status IN ('pending','needs_research')`)).rows);
+  } else if (t.kind === 'governance' && await has('gov_observations')) {
+    put((await db.query<any>(`SELECT 'gov:' || id AS id, source_url AS url, indicator_id AS title, period AS d, jurisdiction AS j FROM gov_observations WHERE review_state IN ('proposed','confirmed')`)).rows);
+  }
+  return idx;
+}
+/** The record a line repeats, or null. Same source address, or the same title + date + jurisdiction. */
+export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string | null {
+  const u = urlKey(primaryUrl(x));
+  if (u && idx.urls.has(u)) return idx.urls.get(u)!;
+  const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x));
+  return k ? idx.keys.get(k) ?? null : null;
+}
+const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
+  const u = urlKey(primaryUrl(x)); if (u) idx.urls.set(u, id);
+  const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
+};
+
+// ------------------------------------------------------------------ decision
+export interface Decision { publish: boolean; drop: string | null; holdReasons: string[]; status: CheckStatus | null }
+/** Decision P: published, held (imported unpublished with the reasons) or dropped (failed check; reported, not imported). */
+export function decide(x: ResearchLine, o: { gate: Gate; verdict?: { status: string | null; notes: string | null }; issues?: string[] }): Decision {
+  const status = checkStatus(x.check?.status) ?? checkStatus(o.verdict?.status) ?? null;
+  const gateFailed = o.gate === 'failed' || /fail/i.test(String(x.check?.gate ?? '')) || /GATE FAILED/i.test(`${x.held_reason ?? ''} ${x.check?.notes ?? ''}`);
+  if (status === 'failed') return { publish: false, drop: `the independent check failed it${x.check?.notes ? `: ${String(x.check.notes).slice(0, 300)}` : o.verdict?.notes ? `: ${o.verdict.notes.slice(0, 300)}` : ''}`, holdReasons: [], status };
+  const r: string[] = [];
+  if (typeof x.held_reason === 'string' && x.held_reason.trim()) r.push(x.held_reason.trim());
+  if (x.names_private_individual) r.push('names a private individual');
+  if (gateFailed) r.push('GATE FAILED: the batch failed the 10% check gate');
+  else if (o.gate !== 'passed') r.push('the batch\'s 10% check gate is not recorded');
+  if (status === 'uncertain') r.push(`the independent check: uncertain${x.check?.notes ? ` (${String(x.check.notes).slice(0, 300)})` : ''}`);
+  else if (status === 'not_sampled' && o.gate !== 'passed') r.push('not in the checked sample, and the batch gate did not pass');
+  else if (!status) r.push('no result of the independent check is recorded');
+  for (const i of o.issues ?? []) r.push(`clean step: ${i}`);
+  return { publish: r.length === 0, drop: null, holdReasons: r, status };
+}
+
+// ------------------------------------------------------------------ mapping into the scaffold
+const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : typeof v === 'number' ? String(v) : null);
+/** One line → the scaffold record input: known fields only (an unusable value is left out and reported), sources, claims. */
+export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
+  const fields: Record<string, unknown> = {};
+  const issues: string[] = [];
+  for (const f of def.fields) {
+    if (!(f.name in x) || x[f.name] == null) continue;
+    let v = x[f.name];
+    if ((f.kind === 'list' || f.kind === 'countries') && typeof v === 'string') v = v.split(/\s*[;,]\s*/).filter(Boolean);
+    if (f.kind === 'enum' && typeof v === 'string' && !(f.vocab && v in f.vocab)) { const k = v.trim().toLowerCase().replace(/\s+/g, '_'); v = f.vocab && k in f.vocab ? k : k.replace(/-/g, '_'); }
+    try { fields[f.name] = cleanValue(f, v); } catch (e) { issues.push(`${f.name}: ${(e as any).extra?.why ?? (e as Error).message}`.slice(0, 200)); }
+  }
+  if (!fields.date_key && def.fields.some((f) => f.name === 'date_key')) { const d = cleanDate(lineDate(x)); if (d) fields.date_key = d; }
+  if (!fields.status_as_of && def.fields.some((f) => f.name === 'status_as_of')) {
+    const d = cleanDate(x.check?.date ?? x.date_retrieved ?? x.sources?.[0]?.retrieved); if (d && d.length === 10) fields.status_as_of = d;
+  }
+  const sources: ObsSource[] = (x.sources ?? []).map((s) => ({ url: s.url, title: str(s.title), publisher: str(s.publisher), source_type: str(s.source_type) ?? 'other',
+    role: ['official_decision', 'establishes_status', 'supporting', 'background'].includes(String(s.role)) ? s.role : 'supporting', quote: str(s.quote), date: s.date ?? null, language: str(s.language),
+    ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
+  const known = new Set(def.fields.map((f) => f.name));
+  const a = ALIASES[def.dataset] ?? {};
+  const claims: ObsClaim[] = [];
+  for (const [k, q] of Object.entries(x.quotes ?? {})) {
+    const field = a[k] ?? k;
+    if (!known.has(field) || !str(q)) continue;
+    const head = String(q).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const i = sources.findIndex((s) => (s.quote ?? '').replace(/\s+/g, ' ').includes(head));
+    claims.push({ field, quote: String(q).trim(), source_index: i >= 0 ? i : sources.length ? 0 : null } as ObsClaim);
+  }
+  return { fields, sources, claims, issues };
+}
+
+// ------------------------------------------------------------------ outcome
+export interface LineResult { line: number; id: string | null; research_id: string | null; target: string; outcome: 'published' | 'held' | 'dropped' | 'duplicate' | 'existing' | 'invalid' | 'unsupported'; reason: string | null }
+export interface FileOutcome {
+  dataset: ResearchDataset; file: string; gate: Gate; dry_run: boolean; lines: number;
+  counts: Record<LineResult['outcome'], number>; per_target: Record<string, Partial<Record<LineResult['outcome'], number>>>; results: LineResult[];
+  complete_back_to: string | null; report: string | null; after?: Record<string, unknown>;
+}
+
+/** The earliest start of the time blocks a batch covers ("2026-09-07..2026-12-07" → 2026-09-07, "2025" → 2025-01-01). */
+export function blockStart(block: unknown): string | null {
+  const s = String(block ?? '').trim();
+  if (!s) return null;
+  const first = s.split(/\s*(?:\.\.|\/|–|—| to )\s*/)[0]!;
+  const d = cleanDate(first.replace(/^(\d{4})-Q([1-4])$/, (_, y, q) => `${y}-${String((Number(q) - 1) * 3 + 1).padStart(2, '0')}`));
+  if (!d) return null;
+  return d.length === 4 ? `${d}-01-01` : d.length === 7 ? `${d}-01` : d;
+}
+
+// ------------------------------------------------------------------ writers per target
+type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string };
+
+async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, extraIssues: string[]): Promise<LineResult['outcome'] | { outcome: LineResult['outcome']; id: string; reason: string | null }> {
+  const def = t.def!;
+  const m = mapScaffold(def, x);
+  const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`), ...extraIssues];
+  const { id, created } = await createRecord(c.db, def, { key: c.key, fields: m.fields, sources: m.sources, claims: m.claims, origin: 'research:2026-12', origin_ref: String(x.id ?? '') }, SYSTEM);
+  if (!created) return { outcome: 'existing', id, reason: null };
+  const hold = async (reason: string) => {
+    await addHold(c.db, { subject_type: 'obs_records', subject_id: id, dataset: t.dataset, title: String(m.fields.title ?? x.title ?? id), check_name: CHECK_NAME, checked_on: c.checkedOn,
+      verdict: d.status ?? 'not_recorded', reason: reason.slice(0, 2000), checked_urls: m.sources.map((s) => s.url), evidence: str(x.check?.notes), report: path.basename(c.file) });
+    return { outcome: 'held' as const, id, reason };
+  };
+  if (reasons.length) return hold(reasons.join('; '));
+  try {
+    await publishByOwnerDecision(c.db, def, id, { ...DECISION, checkedOn: c.checkedOn, note: `Published under decision P after the independent check (${path.basename(c.file)}, line ${c.n}).` });
+    return { outcome: 'published', id, reason: null };
+  } catch (e) {
+    const why = e instanceof ObservatoryError ? `${e.code}: ${((e.extra as any)?.open ?? []).join(' | ') || e.message}` : (e as Error).message;
+    return hold(`not published: ${why}`);
+  }
+}
+
+async function writeIncident(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
+  const { validateCase, publicId } = await import('../incidents/validate.js');
+  const { addHistory, addChange, setFields, replaceSources, replaceTimeline, checklist, ensureFeeds } = await import('../incidents/store.js');
+  const { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, INTERNAL_FIELDS } = await import('../incidents/constants.js');
+  const slug = `research-${String(x.id ?? `${path.basename(c.file, '.jsonl')}-${c.n}`)}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').slice(0, 110);
+  const v = validateCase({ ...x, key: slug, sources: (x.sources ?? []).map((s) => ({ ...s, retrieved_at: s.retrieved ?? s.retrieved_at ?? null })),
+    review_note: x.held_reason ?? null }, 'research 2026-12');
+  if (!v.case) return { outcome: 'invalid' as const, id: null, reason: v.errors.join('; ') };
+  const row = v.case;
+  const existing = (await c.db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [row.key])).rows[0];
+  if (existing) return { outcome: 'existing' as const, id: existing.id, reason: null };
+  const reasons = [...d.holdReasons, ...extraIssues];
+  await ensureFeeds(c.db);
+  return c.db.transaction(async (tx) => {
+    let id = publicId(row.key);
+    if ((await tx.query(`SELECT 1 FROM im_cases WHERE id = $1`, [id])).rows.length) id = publicId(row.key, 8);
+    await tx.query(`INSERT INTO im_cases (id, key, title, country, year, collector, state, import_snapshot, imported_at, created_by, status_source_url) VALUES ($1,$2,$3,$4,$5,$6,'in_review',$7,now(),$8,$9)`,
+      [id, row.key, row.title, row.country, Number(String(row.date_key ?? row.date_start).slice(0, 4)) || null, row.collector, `research-2026-12:${path.basename(c.file)}`, IMPORT_ACTOR,
+        cleanUrl(x.status_source_url) ?? row.sources[0]?.url ?? null]);
+    await setFields(tx, id, Object.fromEntries([...TEXT_FIELDS, ...ARRAY_FIELDS, ...NUMBER_FIELDS, 'related', ...INTERNAL_FIELDS].map((f) => [f, (row as any)[f]])));
+    await replaceSources(tx, id, row.sources);
+    await replaceTimeline(tx, id, row.timeline);
+    await addHistory(tx, id, IMPORT_ACTOR, 'imported', [], `From the Phase 3 research file ${path.basename(c.file)}, line ${c.n}.`);
+    // The case's own checklist: blocking items keep it in review (the review note is not a blocker here: it is the held reason)
+    const cur = (await tx.query<any>(`SELECT * FROM im_cases WHERE id = $1`, [id])).rows[0];
+    const open = checklist({ ...cur, sources: row.sources.map((s) => ({ ...s, ok: true })), state: 'in_review', review_note: null }).filter((i) => !i.ok && !i.warn).map((i) => i.text);
+    const all = [...reasons, ...open.map((t) => `checklist: ${t}`)];
+    if (all.length) {
+      await tx.query(`UPDATE im_cases SET hold_reason = $2 WHERE id = $1`, [id, `Held for the owner's review (Phase 3 research, decision P): ${all.join('; ')}`.slice(0, 2000)]);
+      await addHistory(tx, id, IMPORT_ACTOR, 'flag', [], `Held for the owner's review: ${all.join('; ')}`.slice(0, 2000));
+      return { outcome: 'held' as const, id, reason: all.join('; ') };
+    }
+    await tx.query(`UPDATE im_cases SET state = 'published', published_at = now(), published_by = $2, first_published_at = now(), public_updated_at = now() WHERE id = $1`, [id, IMPORT_ACTOR]);
+    await addHistory(tx, id, IMPORT_ACTOR, 'published', [{ field: 'state', from: 'in_review', to: 'published' }], 'Published under decision P (owner, 2 Dec 2026) after the independent check: not yet reviewed by a person.');
+    await addChange(tx, id, 'added', null, IMPORT_ACTOR);
+    return { outcome: 'published' as const, id, reason: null };
+  });
+}
+
+async function writeRegister(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
+  const { stableId, norm } = await import('../algorithms/merge.js');
+  const { SPEC_FIELDS, kindOf } = await import('../algorithms/constants.js');
+  const { insertSystems } = await import('../algorithms/store.js');
+  const entry = cleanUrl(x.entry_url)!;
+  const host = new URL(entry).hostname.replace(/^www\./, '');
+  // The register source: the one named, else the one whose address shares the host; a new official register is registered.
+  let sourceId = str(x.source_id);
+  if (!sourceId || !(await c.db.query(`SELECT 1 FROM algo_sources WHERE id = $1`, [sourceId])).rows.length) {
+    const known = (await c.db.query<{ id: string }>(`SELECT id FROM algo_sources WHERE url ILIKE $1 OR data_url ILIKE $1 ORDER BY position, id LIMIT 1`, [`%${host}%`])).rows[0]?.id;
+    if (known && !sourceId) sourceId = known;
+    else {
+      sourceId = sourceId ?? `research-${host.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`.slice(0, 80);
+      await c.db.query(`INSERT INTO algo_sources (id, name, owner, jurisdiction, level, kind, url, collector, notes, refresh_mode) VALUES ($1,$2,$3,$4,$5,'official_register',$6,'research 2026-12',$7,'none') ON CONFLICT (id) DO NOTHING`,
+        [sourceId, str(x.register_name) ?? host, str(x.register_owner), str(x.jurisdiction), str(x.level), str(x.register_url) ?? `https://${host}/`, 'Registered by the Phase 3 research import (7 Dec 2026); monthly collection not set up.']);
+    }
+  }
+  const snap = (await c.db.query<{ id: string }>(`SELECT id FROM algo_snapshots ORDER BY imported_at DESC, id DESC LIMIT 1`)).rows[0]?.id
+    ?? (await c.db.query<{ id: string }>(`INSERT INTO algo_snapshots (id, kind, data_as_of, manifest, created_by) VALUES ('research-2026-12','baseline',now(),'{"research":"Phase 3, 7 Dec 2026"}'::jsonb,$1) ON CONFLICT (id) DO UPDATE SET id = EXCLUDED.id RETURNING id`, [IMPORT_ACTOR])).rows[0]!.id;
+  const recordId = str(x.source_record_id) ?? `${norm(str(x.public_body))}|${norm(str(x.name_original))}`;
+  const id = stableId(sourceId, recordId);
+  if ((await c.db.query(`SELECT 1 FROM algo_systems WHERE id = $1`, [id])).rows.length) return { outcome: 'existing' as const, id, reason: null };
+  const NS = new Set(['status', 'developer_type', 'impact_assessment', 'personal_data', 'technology', 'automation_level']);
+  const NC = new Set(['policy_area', 'policy_area_basis', 'function', 'function_basis', 'technology_basis', 'automation_basis']);
+  const row: Record<string, unknown> = { id, kind: kindOf(sourceId) };
+  for (const f of SPEC_FIELDS) row[f] = x[f] ?? (NS.has(f) ? 'not_stated' : NC.has(f) ? 'not_coded' : null);
+  Object.assign(row, { source_id: sourceId, source_record_id: recordId, entry_url: entry, level: str(x.level) ?? 'other_public',
+    retrieved_at: `${cleanDate(x.retrieved_at ?? x.date_retrieved ?? x.sources?.[0]?.retrieved) ?? new Date().toISOString().slice(0, 10)}T00:00:00Z`,
+    notes: [str(x.notes), `Phase 3 research ${path.basename(c.file)} line ${c.n}`].filter(Boolean).join(' · ') });
+  const inserted = await insertSystems(c.db, [row as any], snap);
+  if (!inserted.length) return { outcome: 'existing' as const, id, reason: null };
+  const reasons = [...d.holdReasons, ...extraIssues];
+  if (reasons.length) {
+    await c.db.query(`UPDATE algo_systems SET hidden_at = now(), hidden_reason = $2 WHERE id = $1`, [id, `Held for the owner's review (Phase 3 research, decision P): ${reasons.join('; ')}`.slice(0, 2000)]);
+    return { outcome: 'held' as const, id, reason: reasons.join('; ') };
+  }
+  return { outcome: 'published' as const, id, reason: null };
+}
+
+async function writeLaw(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
+  const { EDITABLE, applyProposal } = await import('../intel/records.js');
+  const { KINDS, SUBTYPES } = await import('../intel/taxonomy.js');
+  const { ensureLawReviews } = await import('../intel/review.js');
+  const prior = (await c.db.query<{ id: string; target_id: string | null }>(`SELECT id::text AS id, target_id::text AS target_id FROM intel_proposals WHERE extras->'research'->>'key' = $1 LIMIT 1`, [c.key])).rows[0];
+  if (prior) return { outcome: 'existing' as const, id: prior.target_id ?? `proposal:${prior.id}`, reason: null };
+  const fields: Record<string, unknown> = {};
+  for (const f of EDITABLE) if (x[f] != null && f !== 'institution_id' && f !== 'country') fields[f] = x[f];
+  if (!fields.official_url) fields.official_url = primaryUrl(x);
+  fields.analysis_origin = 'editor';   // written by the research helpers from the sources, not by the platform's AI
+  const reasons = [...d.holdReasons, ...extraIssues];
+  const kind = String(fields.kind ?? '');
+  if (!(KINDS as readonly string[]).includes(kind)) reasons.push(`kind "${kind}" is not one of ${KINDS.join(', ')}`);
+  else if (!fields.subtype || !(String(fields.subtype) in (SUBTYPES as any)[kind])) reasons.push(`subtype "${fields.subtype ?? ''}" is not a subtype of ${kind}`);
+  const evidence = [
+    ...Object.entries(x.quotes ?? {}).filter(([, q]) => str(q)).map(([field, quote]) => {
+      const s = (x.sources ?? []).find((y) => (y.quote ?? '').includes(String(quote).slice(0, 60))) ?? x.sources?.[0];
+      return { field, quote, url: s?.url, source_title: str(s?.title), publisher: str(s?.publisher), published_on: s?.date && s.date.length === 10 ? s.date : null };
+    }),
+    ...(x.sources ?? []).filter((s) => s.quote && !Object.values(x.quotes ?? {}).includes(s.quote)).map((s) => ({ field: 'record', quote: s.quote, url: s.url, source_title: str(s.title), publisher: str(s.publisher), published_on: null })),
+  ].filter((e) => e.url);
+  const p = (await c.db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin)
+    VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,$8,'normal',$9,'pending','import:research-2026-12') RETURNING id::text AS id`,
+    [str(x.country)?.toUpperCase() ?? null, kind || 'legal', String(x.title).slice(0, 500), JSON.stringify(fields),
+      JSON.stringify({ research: { key: c.key, dataset: 'law-standards', file: path.basename(c.file), line: c.n, id: x.id ?? null, block: x.block ?? null, held_reason: x.held_reason ?? null } }),
+      JSON.stringify(evidence), JSON.stringify({ independent_check: d.status ?? 'not_recorded', notes: x.check?.notes ?? null, checked_on: c.checkedOn }),
+      d.status === 'passed' ? 'high' : 'medium', reasons.length ? reasons.map((r) => r.slice(0, 500)) : ['Phase 3 research (decision P)']])).rows[0]!.id;
+  if (reasons.length) return { outcome: 'held' as const, id: `proposal:${p}`, reason: reasons.join('; ') };
+  try {
+    const id = await applyProposal(c.db, p, { actor: LAW_ACTOR, publish: true, note: `Published under decision P after the independent check (Phase 3 research ${path.basename(c.file)}, line ${c.n}): not yet reviewed by a person.` });
+    await c.db.query(`UPDATE intel_records SET last_verified_at = $2::date WHERE id = $1`, [id, c.checkedOn]);
+    await ensureLawReviews(c.db);
+    return { outcome: 'published' as const, id: String(id), reason: null };
+  } catch (e) {
+    await c.db.query(`UPDATE intel_proposals SET review_reasons = review_reasons || $2::text[] WHERE id = $1::uuid`, [p, [`not published: ${(e as Error).message.slice(0, 300)}`]]);
+    return { outcome: 'held' as const, id: `proposal:${p}`, reason: `not published: ${(e as Error).message}` };
+  }
+}
+
+async function writeGovernance(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
+  const { confirmObservationByOwnerDecision } = await import('../modules/datasets/governance-implementation/store.js');
+  const ind = (await c.db.query<any>(`SELECT id, value_type, status FROM gov_indicators WHERE id = $1`, [x.indicator_id])).rows[0];
+  if (!ind) return { outcome: 'invalid' as const, id: null, reason: `indicator "${x.indicator_id}" does not exist` };
+  const prior = (await c.db.query<{ id: number }>(`SELECT id FROM gov_observations WHERE coding_note LIKE $1 LIMIT 1`, [`%[${c.key}]%`])).rows[0];
+  if (prior) return { outcome: 'existing' as const, id: `gov:${prior.id}`, reason: null };
+  const status = String(x.value_status);
+  const quote = str(x.evidence_quote) ?? str(Object.values(x.quotes ?? {})[0]) ?? str(x.sources?.[0]?.quote);
+  const r = (await c.db.query<{ id: number }>(`INSERT INTO gov_observations (indicator_id, indicator_version, jurisdiction, period, as_of, value_status, value_code, value_number, value_currency, value_date, value_text,
+      source_url, source_title, source_publisher, evidence_quote, coding_note, search_note, searched_on, review_state, origin, created_by)
+    SELECT i.id, i.version, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, 'proposed', 'derived:research_import', $18 FROM gov_indicators i WHERE i.id = $1 RETURNING id`,
+    [ind.id, x.jurisdiction, x.period, cleanDate(x.as_of)?.length === 10 ? x.as_of : null, status, str(x.value_code), x.value_number ?? null, str(x.value_currency), cleanDate(x.value_date), str(x.value_text),
+      primaryUrl(x), str(x.source_title) ?? str(x.sources?.[0]?.title), str(x.source_publisher) ?? str(x.sources?.[0]?.publisher), quote,
+      `${str(x.coding_note) ?? ''} [${c.key}]`.trim(), str(x.search_note), cleanDate(x.searched_on), IMPORT_ACTOR])).rows[0]!.id;
+  const reasons = [...d.holdReasons, ...extraIssues];
+  if (ind.status !== 'approved') reasons.push(`indicator ${ind.id} is not approved`);
+  const hold = async (reason: string) => {
+    await addHold(c.db, { subject_type: 'gov_observations', subject_id: String(r), dataset: 'governance-implementation', title: `${ind.id} · ${x.jurisdiction} · ${x.period}`, check_name: CHECK_NAME,
+      checked_on: c.checkedOn, verdict: d.status ?? 'not_recorded', reason: reason.slice(0, 2000), checked_urls: (x.sources ?? []).map((s) => s.url), evidence: str(x.check?.notes), report: path.basename(c.file) });
+    return { outcome: 'held' as const, id: `gov:${r}`, reason };
+  };
+  if (reasons.length) return hold(reasons.join('; '));
+  try {
+    await confirmObservationByOwnerDecision(c.db, r, { name: DECISION.publisher, reference: DECISION.reference, note: `Phase 3 research ${path.basename(c.file)}, line ${c.n}: confirmed under decision P, not yet reviewed by a person.` });
+    return { outcome: 'published' as const, id: `gov:${r}`, reason: null };
+  } catch (e) { return hold(`not published: ${(e as Error).message}`); }
+}
+
+// ------------------------------------------------------------------ one file
+export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; completeBackTo?: string | null; log?: (s: string) => void } = {}): Promise<FileOutcome> {
+  if (!RESEARCH_DATASETS.includes(dataset)) throw new Error(`unknown research dataset "${dataset}" (${RESEARCH_DATASETS.join(', ')})`);
+  const log = o.log ?? (() => {});
+  const gate = readGate(file), verdicts = readVerdicts(file);
+  const out: FileOutcome = { dataset, file: path.basename(file), gate, dry_run: !!o.dryRun, lines: 0, counts: { published: 0, held: 0, dropped: 0, duplicate: 0, existing: 0, invalid: 0, unsupported: 0 },
+    per_target: {}, results: [], complete_back_to: null, report: null };
+  const indexes = new Map<string, DupIndex>();
+  const text = fs.readFileSync(file, 'utf8').split('\n');
+  let earliest: string | null = null;
+  for (let i = 0; i < text.length; i++) {
+    if (!text[i]!.trim()) continue;
+    out.lines++;
+    const n = i + 1;
+    const push = (r: Omit<LineResult, 'line'>) => {
+      out.results.push({ line: n, ...r });
+      out.counts[r.outcome]++;
+      (out.per_target[r.target] ??= {})[r.outcome] = ((out.per_target[r.target]![r.outcome] ?? 0) + 1);
+    };
+    let raw: ResearchLine;
+    try { raw = JSON.parse(text[i]!); if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a JSON object'); }
+    catch (e) { push({ id: null, research_id: null, target: dataset, outcome: 'invalid', reason: `line is not JSON: ${(e as Error).message.slice(0, 200)}` }); continue; }
+    const b = blockStart(raw.block); if (b && (!earliest || b < earliest)) earliest = b;
+    const rid = str(raw.id);
+    const t = targetOf(dataset, raw);
+    if (t.kind === 'unsupported') { push({ id: null, research_id: rid, target: t.dataset, outcome: 'unsupported', reason: t.why ?? 'not supported' }); continue; }
+    const cl = cleanLine(aliased(t, raw), requiredOf(t));
+    const x = cl.line;
+    if (cl.errors.length) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: cl.errors.join('; ') }); continue; }
+    const d = decide(x, { gate, verdict: rid ? verdicts.get(rid) as any : undefined, issues: cl.issues });
+    if (d.drop) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'dropped', reason: d.drop }); continue; }
+    const key = `research:${dataset}:${rid ?? `${path.basename(file)}:${n}`}`;
+    if (!indexes.has(t.dataset)) indexes.set(t.dataset, await existingIndex(db, t));
+    const idx = indexes.get(t.dataset)!;
+    // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.
+    const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id : null;
+    if (already) { push({ id: already, research_id: rid, target: t.dataset, outcome: 'existing', reason: null }); continue; }
+    const dup = findDuplicate(idx, x, t);
+    if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
+    remember(idx, x, t, rid ?? key);
+    if (o.dryRun) { push({ id: null, research_id: rid, target: t.dataset, outcome: d.publish ? 'published' : 'held', reason: d.publish ? null : d.holdReasons.join('; ') }); continue; }
+    const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
+    const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };
+    try {
+      const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, x, d, []) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
+        : t.kind === 'law' ? await writeLaw(c, x, d, []) : await writeGovernance(c, x, d, []);
+      push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
+      log(`${t.dataset} ${r.id} ${r.outcome}`);
+    } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
+  }
+  out.complete_back_to = o.completeBackTo ?? earliest;
+  return out;
+}
+
+// ------------------------------------------------------------------ afterwards: coverage, search, verification, dedup, snapshot, complete-back-to
+export const COMPLETE_BACK_TO_KEY = 'research.complete_back_to';
+/** Stores "complete back to <date>" per database (the earlier of the stored and the new date wins: research goes backwards). */
+export async function recordCompleteBackTo(db: Db, dataset: ResearchDataset, date: string, by: string) {
+  const cur = (await db.query<{ value: any }>(`SELECT value FROM settings WHERE key = $1`, [COMPLETE_BACK_TO_KEY])).rows[0]?.value ?? {};
+  const value = typeof cur === 'string' ? JSON.parse(cur) : cur;
+  const prev = value[dataset]?.date as string | undefined;
+  value[dataset] = { date: prev && prev < date ? prev : date, updated_on: new Date().toISOString().slice(0, 10), note: 'research complete back to this date; older years are the next round (Phase 3, Honest charts)' };
+  await db.query(`INSERT INTO settings (key, value, updated_by, updated_at) VALUES ($1, $2::jsonb, $3, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = now()`,
+    [COMPLETE_BACK_TO_KEY, JSON.stringify(value), by]);
+  return value[dataset];
+}
+
+export async function afterImport(db: Db, out: FileOutcome, o: { snapshotCounts?: { registryPublicMin: number; registryCellMin: number } } = {}) {
+  const targets = Object.keys(out.per_target).filter((t) => (out.per_target[t]!.published ?? 0) + (out.per_target[t]!.held ?? 0) > 0);
+  const after: Record<string, unknown> = {};
+  const step = async (name: string, f: () => Promise<unknown>) => { try { after[name] = await f(); } catch (e) { after[name] = { error: (e as Error).message.slice(0, 300) }; } };
+  if (targets.length) {
+    await step('verification', async () => { const { runVerificationSync } = await import('./verification-sync.js'); const r: any = await runVerificationSync(db, 'research-import'); return { ok: true, ...(r?.reconciliation ? { checks: r.reconciliation.length } : {}) }; });
+    await step('search', async () => { const { runSearchSync } = await import('./search-sync.js'); const r: any = await runSearchSync(db, 'research-import'); return { ok: true, documents: r?.documents ?? r?.total ?? null }; });
+    await step('dedup', async () => { const { runDedupJob } = await import('./dedup.js'); const r = await runDedupJob(db, 'research-import', targets); return r.datasets.map((x) => ({ dataset: x.dataset, proposed: x.proposed, open: x.open })); });
+    await step('coverage', async () => { const { runCoverage } = await import('./coverage.js'); await runCoverage(db, 'research-import'); return { ok: true }; });
+    await step('snapshot', async () => {
+      const { snapshotAll } = await import('./dataset-snapshots.js');
+      const ids = (await db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE id = ANY($1::text[])`, [targets])).rows.map((r) => r.id);
+      return ids.length ? (await snapshotAll(db, o.snapshotCounts ?? { registryPublicMin: 50, registryCellMin: 10 }, ids, 'research-import')).map((s) => ({ dataset: s.dataset, version: s.version, created: s.created })) : [];
+    });
+  }
+  if (out.complete_back_to) await step('complete_back_to', () => recordCompleteBackTo(db, out.dataset, out.complete_back_to!, 'research-import'));
+  return after;
+}
+
+/** The report beside the research file (never replaces the research file; one per run kind). */
+export function writeReport(out: FileOutcome, file: string) {
+  const base = file.replace(/\.jsonl$/, '');
+  const f = `${base}-import${out.dry_run ? '-dry-run' : ''}.json`;
+  const dropped = out.results.filter((r) => ['dropped', 'invalid', 'unsupported', 'duplicate'].includes(r.outcome));
+  fs.writeFileSync(f, JSON.stringify({ ...out, report: path.basename(f), written: new Date().toISOString(), dropped_or_not_imported: dropped.map((r) => ({ line: r.line, research_id: r.research_id, outcome: r.outcome, reason: r.reason, repeats: r.outcome === 'duplicate' ? r.id : undefined })) }, null, 1));
+  return f;
+}
+
+export async function runResearchImport(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; completeBackTo?: string | null; after?: boolean; report?: boolean; log?: (s: string) => void } = {}) {
+  const out = await importResearchFile(db, dataset, file, o);
+  if (!o.dryRun && o.after !== false) out.after = await afterImport(db, out);
+  if (o.report !== false) out.report = writeReport(out, file);
+  return out;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const args = process.argv.slice(2);
+  const val = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] ?? null : (args.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) ?? null); };
+  const dataset = val('--dataset') as ResearchDataset | null;
+  const file = val('--file');
+  const completeBackTo = val('--complete-back-to');
+  if (!dataset || !RESEARCH_DATASETS.includes(dataset) || !file) {
+    console.error(`usage: npm run research:import -- --dataset <${RESEARCH_DATASETS.join('|')}> --file <batch.jsonl> [--dry-run] [--complete-back-to YYYY-MM-DD] [--no-after]`);
+    process.exit(2);
+  }
+  if (completeBackTo && !/^\d{4}-\d{2}-\d{2}$/.test(completeBackTo)) { console.error('--complete-back-to wants YYYY-MM-DD'); process.exit(2); }
+  const url = process.env.DATABASE_URL;
+  if (!url) { console.error('DATABASE_URL is required'); process.exit(2); }
+  process.env.AI_ENABLED = '0';   // the platform's AI stays off
+  const { openDb } = await import('../open-db.js');
+  const { migrate } = await import('../migrate.js');
+  const db = await openDb(url);
+  await migrate(db);   // pending migrations first, always
+  const r = await runResearchImport(db, dataset, path.resolve(file), { dryRun: args.includes('--dry-run'), completeBackTo, after: !args.includes('--no-after') });
+  const { results, ...summary } = r;
+  console.log(JSON.stringify(summary, null, 1));
+  await db.close();
+}
