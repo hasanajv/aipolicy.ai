@@ -442,3 +442,26 @@ The owner asked for a built-in, credible composite index, placed prominently in 
 - After that, monthly editions publish automatically under decision P.
 
 **Plan:** `docs/prompts/MONDAY-2026-12-07.md`, Phase 6.
+
+## 7 Dec 2026 — International agreements shown in the AI Policy Pipeline Observatory (owner)
+
+The owner decided (7 Dec 2026, 13:50: "as you think best fits") where the international agreements of the former AI Geopolitics & Strategy view go after the Phase 1 split.
+
+- The 37 Law & Standards records of kind `agreement` are shown in the **AI Policy Pipeline Observatory** as an observatory view: the link and count "International agreements and declarations (AI Law & Standards Database)" to `/intelligence-hub/international/`. The count is of published records only.
+- They stay records of database 1 (AI Law & Standards Database): nothing moved, ids unchanged.
+- The 3 Strategic Measures of the track "investment" stay out of public view. Their tracker returns, in the Policy Pipeline Observatory, once it passes its own public rule (INVESTMENTS_PUBLIC_RULE).
+- Code: `HIDDEN_GEOPOLITICS_DRAWS` is empty; the draw `agreements` is in the policy-pipeline part `strategies` (`api/src/modules/datasets/grouping.ts`); the link in `geopoliticsProduct` (`api/src/modules/observatories/trackers/safety-geopolitics.ts`); the part's `scope.related` in `site/src/content/arms/observatories.json`.
+
+Record: `docs/PHASE1-HIDDEN-GEOPOLITICS.md`.
+
+## 7 Dec 2026 — Where to turn: database 9 (Monday prompt, Phase 2 A)
+
+Approved by the owner: the name "Where to turn" and the description *"Who oversees AI where you live, and how to challenge a decision made about you by an automated system."*, in the group "The consequences".
+
+- **One record = one route** (one country or sub-national unit, one kind of decision, one authority), on the shared observatory scaffold: `obs_records` + `wtt_routes`, migration 377 (reversible; nothing is deleted). Field keys are the research file's own snake_case keys (`docs/WHERE-TO-TURN.md` §2). Every field has a supporting quote (one claim per field); a field the sources do not address reads "not stated".
+- **Publication under decision P** (2 Dec 2026): the importer publishes a route only when its independent check passed and the batch gate is recorded as passed; it then shows "not yet reviewed by a person" until the owner accepts it. Uncertain or failed routes, routes with a held reason and routes naming a private individual are held (`pub_holds`, rule 6). Two database triggers enforce this (`wtt_route_complete`, `wtt_owner_decision_needs_passed_check`).
+- **History from the first record:** record versions through the scaffold; dated snapshots after each import run that published something and in the monthly snapshot job before the dataset is listed (`SNAPSHOT_BEFORE_LISTING`); snapshots are served publicly only once the dataset is public.
+- **Hidden until the go-live threshold** (20 jurisdictions with at least 2 checked routes each): `ds_datasets.public = false`, unlisted in the data dictionary, site feature `whereToTurn` driven by `site/src/content/where-to-turn-live.json`, which the job `where-to-turn:live` writes. The Databases page, the Hub entrance, the "How it is built" list and the computed database count leave it out while it is off.
+- **Owner review:** admin review queue sorted by risk with Accept / Reject (unpublish with a reason; public Corrections entry) / Fix, Approve / Decline for held routes, and an Excel export for review.
+- The first batch is **not imported yet**: `batch-1.jsonl` has no check results or gate file, so every route would be held.
+- Record: `docs/WHERE-TO-TURN.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 A — Where to turn").

@@ -1,0 +1,4 @@
+{
+  "_note": "Written by the API job where-to-turn:live (api/src/jobs/where-to-turn-live.ts). The site feature whereToTurn is on exactly while `jurisdictions` has an entry, which the job writes only once the go-live threshold is met (20 jurisdictions with at least 2 published, checked routes each). Empty: the threshold is not met yet.",
+  "jurisdictions": []
+}

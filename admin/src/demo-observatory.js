@@ -3,6 +3,7 @@
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 import { newName } from './grouping.js';
+import { WT_RECORDS, WT_FIELDS, WT_TYPE } from './demo-where-to-turn.js';   // Where to turn (sample routes, demo)
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
 const STATUS = V({ investigation: ['Investigation', 'An authority has opened an investigation. Nothing has been decided. An investigation is not a finding of wrongdoing.'], complaint: ['Complaint or lawsuit filed', 'The claims are allegations that have not been proven.'],
   preliminary_finding: 'Preliminary finding', final_decision: 'Decision or judgment', under_appeal: 'Decision under appeal', overturned: 'Overturned or annulled', settled: ['Settled', 'A settlement is not a finding of wrongdoing.'], closed_without_finding: 'Closed without a finding' });
@@ -255,7 +256,16 @@ const amCheck = (r) => {
     { id: 'notes', ok: true, text: 'Shown publicly with the note: "A right in law is not evidence that it is available or effective in practice. This is not legal advice; for a specific situation, the official body concerned is the place to ask."' },
   ];
 };
+const wtCheck = (r) => [
+  { id: 'way_to_complain', ok: !!(r.complaint_page_url || (r.channel && r.channel !== 'not stated')), text: 'A way to complain is recorded (the complaint page or the channel)' },
+  { id: 'legal_basis', ok: !!(r.legal_basis_law && r.legal_basis_quote), text: 'The law and its quoted words are recorded' },
+  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
+];
 const DATASETS = {
+  'where-to-turn': { records: WT_RECORDS, fields: WT_FIELDS, check: wtCheck, label: 'Route', plural: 'Where to turn', prefix: 'WT', name: 'Where to turn (sample data)', enums: { authority_type: WT_TYPE },
+    sourceTypes: [{ code: 'authority_page', label: 'Official page of the authority' }, { code: 'legal_text', label: 'Official text of the law' }, { code: 'official_guidance', label: 'Official guidance' }], eventTypes: [],
+    rules: [{ id: 'one_route', text: 'One route: one country, one kind of decision, one authority. Every field keeps its source\'s words, or reads "not stated".' }],
+    official: ['authority_page', 'legal_text', 'official_guidance', 'official_register'], prepareLabel: 'Routes come from research runs (npm run where-to-turn:import)', sources: [], origins: [{ origin: 'research:where-to-turn', n: 3 }], prepared: { sources: { total: 0 } } },
   enforcement: { records, fields: FIELDS, check, label: 'Enforcement action', plural: 'Enforcement & Litigation', prefix: 'EN', name: `${newName('enforcement')} (sample data)`, enums: { procedural_status: STATUS }, sourceTypes: SOURCE_TYPES, eventTypes: EVENT_TYPES, rules: RULES,
     official: ['official_decision', 'court_judgment', 'court_filing', 'authority_announcement', 'official_register', 'official_report'], prepareLabel: 'Link sources and create candidates from our data',
     sources: [{ source_id: 'sample-authority-feed', name: 'Sample authority: press releases (sample)', category: 'regulator', country: 'FR', collect: true, connector: 'rss', access: 'public' },

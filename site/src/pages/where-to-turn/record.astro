@@ -1,0 +1,11 @@
+---
+// Where to turn — one route (?id=WT-…). noindex and not in the sitemap (its address carries the id), like every record page.
+import Shell from '../../components/observatory/WhereToTurnShell.astro';
+import RecordPage from '../../components/observatory/WhereToTurnRecord.jsx';
+import T from '../../content/where-to-turn.json';
+import CorrectionRoute from '../../components/CorrectionRoute.astro';
+---
+<Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
+  <RecordPage client:load />
+  <CorrectionRoute dataset="where-to-turn" />
+</Shell>

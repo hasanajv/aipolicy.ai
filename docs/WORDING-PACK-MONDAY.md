@@ -68,3 +68,104 @@ Both changes below are **approved by owner 7 Dec 2026** (published as approved, 
 | content/arms/observatories.json `pageTitle` (Observatories page title) | "AI Observatories: what is changing in frontier AI, safety, risk and research — aipolicy" | "AI Observatories: what is changing in frontier AI, safety and risk — aipolicy" |
 
 The note above ("The Intelligence Hub's own entrance keeps its six panels") is superseded by these changes.
+
+## Phase 2 A — Where to turn (new, for review; 7 Dec 2026)
+
+Name **"Where to turn"** and description *"Who oversees AI where you live, and how to challenge a decision made about you by an automated system."* are **approved by owner** and are the only texts added to approved files (content/arms/databases.json `cards` item and group "The consequences"; content/dbviz.json `datasetNames`). Every other text below is **new, published under decision P, for review**. The pages are hidden until the go-live threshold (20 jurisdictions with at least 2 checked routes each), so none of it is visible yet. Source: site/src/content/where-to-turn.json; also the admin texts in admin/src/pages/observatory/WhereToTurnReview.jsx and admin/src/sections.jsx (admin only).
+
+| Key | Text | Status |
+|---|---|---|
+| `common.titleSuffix` | Where to turn — aipolicy | approved |
+| `common.name` | Where to turn | approved |
+| `common.description` | Who oversees AI where you live, and how to challenge a decision made about you by an automated system. | approved |
+| `common.inDevelopment` | Living database · Checked monthly | new, for review |
+| `common.devNote` | A living database: each route is read again from the authority's own pages every month. | new, for review |
+| `common.methodologyLink` | How the database is built | new, for review |
+| `common.standingNote` | Each route says what the authority's own pages and the law say, on the date they were retrieved. It is not legal advice. The authority itself is the place to ask. | new, for review |
+| `common.notReviewed` | Not yet reviewed by a person: published after an independent check against its sources. | new, for review |
+| `common.notStated` | not stated | new, for review |
+| `common.notStatedNote` | "not stated" means the sources do not address it; it does not mean the answer is no. | new, for review |
+| `common.offline` | The database could not be loaded. Please try again later. | new, for review |
+| `common.missing` | No route was requested, or it is no longer public. Choose a route from the list. | new, for review |
+| `common.toList` | All routes | new, for review |
+| `common.empty` | No route has been published yet. | new, for review |
+| `explorer.pageTitle` | Where to turn — aipolicy | approved |
+| `explorer.title` | Where to turn | approved |
+| `explorer.lede` | Who oversees AI where you live, and how to challenge a decision made about you by an automated system. | approved |
+| `explorer.description` | Who oversees AI where you live, and how to challenge a decision made about you by an automated system. | approved |
+| `explorer.searchLabel` | Search the routes | new, for review |
+| `explorer.searchPlaceholder` | Authority, law or country | new, for review |
+| `explorer.standingNote` | One route is one place to complain: one country, one kind of decision, one authority. Each route shows the law it rests on in the law's own words. | new, for review |
+| `explorer.filters.type` | Kind of authority | new, for review |
+| `explorer.filters.area` | Kind of decision | new, for review |
+| `explorer.filters.country` | Country | new, for review |
+| `explorer.filters.all` | All | new, for review |
+| `explorer.columns.route` | Authority | new, for review |
+| `explorer.columns.type` | Kind of authority | new, for review |
+| `explorer.columns.channel` | How to complain | new, for review |
+| `explorer.columns.cost` | Cost | new, for review |
+| `explorer.columns.country` | Country | new, for review |
+| `explorer.count` | {n} published routes | new, for review |
+| `explorer.download` | Download (CSV, Excel, JSON) — open data, no account needed | new, for review |
+| `explorer.useTitle` | Use the data | new, for review |
+| `explorer.formats.csv` | Download as CSV | new, for review |
+| `explorer.formats.xlsx` | Download as Excel | new, for review |
+| `explorer.formats.json` | Download as JSON | new, for review |
+| `explorer.licenceColumns` | Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the source it quotes. | new, for review |
+| `explorer.charts.map` | Where the routes are | new, for review |
+| `explorer.charts.mapSub` | Published routes by country; the European Union level is listed on its own. | new, for review |
+| `explorer.charts.byType` | Kinds of authority | new, for review |
+| `explorer.charts.byTypeSub` | The kind of authority each route leads to. | new, for review |
+| `explorer.charts.method` | Each published route is counted once. A country with more routes has more routes recorded, not necessarily more ways to complain. | new, for review |
+| `record.title` | Route | new, for review |
+| `record.lede` | One place to complain about a decision made by an automated system: the authority, the law, and how to do it. | new, for review |
+| `record.authorityHead` | Who to contact | new, for review |
+| `record.lawHead` | The law it rests on | new, for review |
+| `record.howHead` | How to complain | new, for review |
+| `record.fields.authority` | Authority | new, for review |
+| `record.fields.authorityOriginal` | Name in the official language | new, for review |
+| `record.fields.website` | Website | new, for review |
+| `record.fields.type` | Kind of authority | new, for review |
+| `record.fields.covers` | What it covers | new, for review |
+| `record.fields.areas` | Kinds of decision | new, for review |
+| `record.fields.unit` | Region | new, for review |
+| `record.fields.right` | Right relied on | new, for review |
+| `record.fields.law` | Law | new, for review |
+| `record.fields.article` | Article | new, for review |
+| `record.fields.lawQuote` | The law's words | new, for review |
+| `record.fields.channel` | How to complain | new, for review |
+| `record.fields.complaintPage` | Official complaint page | new, for review |
+| `record.fields.languages` | Languages accepted | new, for review |
+| `record.fields.cost` | Cost | new, for review |
+| `record.fields.deadline` | Deadline to complain | new, for review |
+| `record.fields.lawyer` | Lawyer needed | new, for review |
+| `record.fields.outcomes` | Possible outcomes | new, for review |
+| `record.fields.statusAsOf` | Date retrieved | new, for review |
+| `record.fields.quote` | Source | new, for review |
+| `record.sources` | Sources | new, for review |
+| `record.official` | Official source | new, for review |
+| `record.licence` | Terms of the source content | new, for review |
+| `record.steps` | Steps | new, for review |
+| `record.related` | Related records | new, for review |
+| `record.changes` | Changes to this route | new, for review |
+| `record.correction` | Something wrong or out of date? Write to us through the contact page; corrections are dated and public. | new, for review |
+| `methodology.pageTitle` | Methodology — Where to turn — aipolicy | new, for review |
+| `methodology.title` | How the database is built | new, for review |
+| `methodology.lede` | What one route is, where it comes from, how it is checked, and what it does not say. | new, for review |
+| `methodology.sections[0].h` | One route | new, for review |
+| `methodology.sections[0].p` | One record is one route: one country or region, one kind of decision, one authority. It names the authority, what it covers, the law the complaint rests on, and how to complain: the channel, the official complaint page, the languages accepted, the cost, the deadline, whether a lawyer is needed and the possible outcomes. | new, for review |
+| `methodology.sections[1].h` | Sources | new, for review |
+| `methodology.sections[1].p` | Every route comes from public primary sources only: the authority's own pages, the text of the law, official guidance and official registers. Each source is listed with its address and the date it was retrieved. | new, for review |
+| `methodology.sections[2].h` | The sources' own words | new, for review |
+| `methodology.sections[2].p` | Every field keeps a supporting quote from its source. A field the sources do not address reads "not stated"; it does not mean the answer is no, and it is never guessed. Where a quote was translated, the route says so. | new, for review |
+| `methodology.sections[3].h` | Checks and review | new, for review |
+| `methodology.sections[3].p` | Each route is checked independently against its sources before it is published. A published route shows that it has not yet been reviewed by a person until a person has reviewed it. A route whose check is uncertain or failed is not published. | new, for review |
+| `methodology.sections[4].h` | Not legal advice | new, for review |
+| `methodology.sections[4].p` | A route says what the authority's own pages and the law say on the date retrieved. It is not legal advice, and it does not say whether a complaint will succeed. The authority itself is the place to ask. | new, for review |
+| `methodology.sections[5].h` | Changes and corrections | new, for review |
+| `methodology.sections[5].p` | Every change to a route is kept as a dated version, and the database is archived as dated snapshots. Corrections are dated and public. | new, for review |
+| content/arms/databases.json `cards.items.where-to-turn` count/places labels | "routes" · "countries" | new, for review |
+| content/dbviz.json `datasetNames.where-to-turn` | "Where to turn" | approved |
+
+Computed counts: once the database is switched on, `{Count}`/`{count}` (lib/database-count.js) read **nine** databases. The Hub entrance sentence "each of its eight databases" (content/hub/ui-register.json, approved 7 Dec 2026) is typed and will need the owner's OK to read "nine" at go-live.
+

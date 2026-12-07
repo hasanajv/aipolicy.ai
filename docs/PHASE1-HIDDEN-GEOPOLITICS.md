@@ -11,9 +11,18 @@ Source: `api/scripts/phase1-counts.mts` run on a copy of the preview database (`
 Code: `api/src/modules/datasets/grouping.ts` (`HIDDEN_GEOPOLITICS`, `developmentsHidden`), `api/src/modules/observatories/trackers/safety-geopolitics.ts`
 (`geopoliticsProduct`), `site/src/content/arms/observatories.json` (each part's `scope`).
 
+> **Decision (owner, 7 Dec 2026, done the same day).** Group 1 (international agreements, 37) is shown in the
+> **AI Policy Pipeline Observatory** (`/observatories/policy-pipeline/`) as an observatory view of the AI Law & Standards
+> records: the link and count "International agreements and declarations (AI Law & Standards Database)" to
+> `/intelligence-hub/international/` (the count is of published records). They stay records of database 1.
+> Group 2 (3 investment measures) stays hidden: the investments tracker returns, in the Policy Pipeline Observatory, once it
+> passes INVESTMENTS_PUBLIC_RULE. Group 3 (none today) stays held back. Code: `HIDDEN_GEOPOLITICS_DRAWS` is now empty; the
+> draw `agreements` belongs to the policy-pipeline part `strategies`. Entry in `docs/architecture/DECISIONS.md`.
+> The text below is the record as written before the decision.
+
 Totals: **40 records** — international agreements 37, Strategic Measures of the track "investment" 3, observatory developments filed under AI Geopolitics 0.
 
-## 1. International agreements (draw `agreements`, 37)
+## 1. International agreements (draw `agreements`, 37) — decided 7 Dec 2026: shown in the AI Policy Pipeline Observatory
 
 Law & Standards records of kind `agreement` (treaties, declarations, partnerships, recommendations). **Point to decide:** they are
 also records of database 1 (AI Law & Standards Database). They were not removed from that database, from its record pages or
@@ -61,7 +70,7 @@ and declarations" link and count). If you want them hidden from the database too
 | 36 | `fb122a56-ddfc-48ae-a62e-d6234b72b702` | REAIM 2026 summit outcome (A Coruna, Spain) | — | yes |
 | 37 | `fe691414-68c0-4a3c-ae23-818579af2eb8` | not published (title not in the public data) | — | no |
 
-## 2. Strategic Measures, track "investment" (3)
+## 2. Strategic Measures, track "investment" (3) — decided 7 Dec 2026: stay hidden until INVESTMENTS_PUBLIC_RULE
 
 Public AI investments announced by governments (dataset `strategic-measures`, table `ogm_measures`). All three are **candidates**
 (never published), so no public page, API listing (`/v1/strategic-measures`), export or search shows them; the investments

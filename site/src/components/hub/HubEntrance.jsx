@@ -117,7 +117,7 @@ function HubPanel({ dataset: key, level, law, reg }) {
   return <ObservatoryPanel id={key} level={level} name={key} parts={parts} />;
 }
 /** The groups and databases of the entrance; the Bias Registry only once it operates (content rule 1). */
-const HUB_GROUPS = C.groups.map((g) => ({ id: g.id, title: g.title, items: g.items.filter((k) => k !== 'bias-registry' || on('biasReporting')) }));
+const HUB_GROUPS = C.groups.map((g) => ({ id: g.id, title: g.title, items: g.items.filter((k) => (k !== 'bias-registry' || on('biasReporting')) && (k !== 'where-to-turn' || on('whereToTurn'))) }));
 /** The dataset whose date of the data and next update a database's row shows (its main or first part). */
 const ROW_DATASET = { 'rules-in-practice': 'governance-implementation' };
 

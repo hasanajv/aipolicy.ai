@@ -634,6 +634,30 @@ export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: s
 }
 
 /**
+ * The owner ACCEPTS a record published by an owner decision (decision P, 2 Dec 2026: "publish first, review later"): the
+ * record stays published and from now on counts as reviewed by a person (approval basis 'person', the person's staff
+ * account; human_review = individually_reviewed, so it may show as Verified). The server checklist must have no open
+ * blocking item. A trail line, the verification dimensions and a record version are written (afterWrite).
+ */
+export async function acceptOwnerDecisionRecord(outer: Db, d: ObservatoryDef, id: string, actor: Actor, o: { note?: string | null } = {}) {
+  needPerson(actor);
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    const basis = (await db.query<{ approval_basis: string }>(`SELECT approval_basis FROM obs_records WHERE id = $1`, [id])).rows[0]?.approval_basis;
+    if (s.state !== 'published' || basis !== 'owner_decision') throw new ObservatoryError('wrong_state', 409, { state: s.state, basis, message: 'Only a record published by an owner decision and not yet reviewed can be accepted.' });
+    const r = (await loadRecord(db, d, id))!;
+    const items = checklist(d, r);
+    const blocking = openBlocking(items);
+    if (blocking.length) throw new ObservatoryError('checklist_open', 409, { open: blocking.map((x) => x.text), items: blocking });
+    await db.query(`UPDATE obs_records SET approval_basis = 'person', approval_decision = NULL, approved_by = $2, approved_by_staff = $3, approved_at = now(), published_by_staff = $3,
+        approval_checklist = $4::jsonb, reviewer = $2, reviewed_at = now(), last_checked_at = now(), updated_at = now() WHERE id = $1`,
+      [id, actor.name, actor.staffId, JSON.stringify({ items, acknowledged: openWarnings(items).map((x) => x.id), basis: 'accepted_after_owner_decision', at: new Date().toISOString() })]);
+    await afterWrite(db, d, id, actor, 'accepted', [{ field: 'approval_basis', from: 'owner_decision', to: 'person' }], cleanText(o.note) ?? 'Accepted by the owner after publication under decision P.');
+    return { id, state: 'published', reviewed: true };
+  });
+}
+
+/**
  * Apply corrections from an independent check to a record that is not yet published (the system writes them, with the
  * check named in the trail; a person's edit uses updateRecord). Same cleaning, normalisation, trail, claims and version as
  * an edit. `fields`: values by field name; `sources`: the full new source list, when the check corrected a source.

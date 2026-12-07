@@ -1,0 +1,9 @@
+---
+// Where to turn — methodology. Static text from content/where-to-turn.json; the vocabularies are served by /v1/where-to-turn/methodology.
+import Shell from '../../components/observatory/WhereToTurnShell.astro';
+import T from '../../content/where-to-turn.json';
+const M = T.methodology;
+---
+<Shell title={M.title} lede={M.lede} pageTitle={M.pageTitle} section="methodology">
+  {M.sections.map((s) => <section class="hb-card" style="margin-bottom:16px"><h2>{s.h}</h2><p>{s.p}</p></section>)}
+</Shell>

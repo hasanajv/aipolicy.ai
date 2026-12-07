@@ -28,14 +28,14 @@ export function publicApiRoutes(deps: Deps) {
 
   app.get('/datasets/:id/snapshots', async (c) => {
     const ds = await snapshotDataset(db, c.req.param('id'));
-    if (!ds) return c.json({ error: 'not_found' }, 404);
+    if (!ds || !ds.public) return c.json({ error: 'not_found' }, 404);   // snapshots of a database not yet listed stay internal
     c.header('Cache-Control', 'public, max-age=300');
     const items = (await listSnapshots(db, ds.id)).map(({ created_by: _by, dataset: _d, ...s }) => ({ ...s, manifest_url: `/v1/datasets/${ds.id}/snapshots/${s.version}` }));
     return c.json({ dataset: ds.id, items });
   });
   app.get('/datasets/:id/snapshots/:version', async (c) => {
     const ds = await snapshotDataset(db, c.req.param('id'));
-    const m = ds ? await snapshotManifest(db, ds.id, c.req.param('version')) : null;
+    const m = ds?.public ? await snapshotManifest(db, ds.id, c.req.param('version')) : null;
     if (!m) return c.json({ error: 'not_found' }, 404);
     c.header('Cache-Control', 'public, max-age=86400, immutable');
     c.header('Content-Type', 'application/json; charset=utf-8');

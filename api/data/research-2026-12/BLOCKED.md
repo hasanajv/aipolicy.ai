@@ -1,0 +1,26 @@
+# Hosts that could not be reached during the December 2026 research
+
+One line per host: host | what happened | dataset and helper | date. Blocks are recorded, never worked around.
+
+- cpdp.bg | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | where-to-turn batch 1 (Bulgaria DPA) | 2026-12-07
+- uodo.gov.pl | TLS certificate could not be verified through the session proxy (curl error 60) | where-to-turn batch 1 (Poland DPA) | 2026-12-07
+- www.gov.cy (redirect target of dataprotection.gov.cy) | HTTP 403 from the site's web application firewall | where-to-turn batch 1 (Cyprus DPA) | 2026-12-07
+- tietosuoja.fi | HTTP 403, automated-access challenge page | where-to-turn batch 1 (Finland DPA) | 2026-12-07
+- vdai.lrv.lt | HTTP 403, automated-access challenge page | where-to-turn batch 1 (Lithuania DPA) | 2026-12-07
+- eur-lex.europa.eu | HTTP 202 with an empty body (automated-access challenge) | where-to-turn batch 1; EU law texts were read from the Publications Office instead (publications.europa.eu, official) | 2026-12-07
+- www.antidiskriminierungsstelle.de | no response (connection failed) | where-to-turn batch 1 (Germany equality route) | 2026-12-07
+- calcivilrights.ca.gov | HTTP 403 | where-to-turn batch 2 (California Civil Rights Department) | 2026-12-07
+- www.oaic.gov.au | HTTP 403 | where-to-turn batch 2 (Australia privacy regulator) | 2026-12-07
+- humanrights.gov.au | HTTP 403 | where-to-turn batch 2 (Australian Human Rights Commission) | 2026-12-07
+- www.ombudsman.gov.au | HTTP 403 | where-to-turn batch 2 (Commonwealth Ombudsman) | 2026-12-07
+- www.afca.org.au | HTTP 403 | where-to-turn batch 2 (Australian Financial Complaints Authority) | 2026-12-07
+- www.12377.cn | HTTP 403 | where-to-turn batch 2 (China, CAC reporting centre) | 2026-12-07
+- www.dpb.gov.in and dpb.gov.in | proxy could not connect (CONNECT tunnel failed, HTTP 502) | where-to-turn batch 2 (Data Protection Board of India) | 2026-12-07
+- www.meity.gov.in | HTTP 403 | where-to-turn batch 2 (India) | 2026-12-07
+- www.indiacode.nic.in | HTTP 403 | where-to-turn batch 2 (India, DPDP Act text) | 2026-12-07
+- cms.rbi.org.in | connection reset | where-to-turn batch 2 (India, RBI complaint system); www.rbi.org.in was reachable | 2026-12-07
+- www.ilga.gov | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | where-to-turn batch 2 (Illinois Public Act 103-0804) | 2026-12-07
+- www.ecfr.gov | redirected to an automated-access challenge at unblock.federalregister.gov | where-to-turn batch 2 (US Regulation B) | 2026-12-07
+- uscode.house.gov | HTTP 404 on section view addresses | where-to-turn batch 2; U.S. Code read from www.govinfo.gov (official, 2023 edition) instead | 2026-12-07
+- www.pipc.go.kr (page /eng/user/lgp/ntp/reportingInfringement.do) | connection reset, twice; the English home page was reachable | where-to-turn batch 2 (Korea) | 2026-12-07
+- www.law.go.kr, www.fedlex.admin.ch, www.diskrimineringsnemnda.no, reportfraud.ftc.gov | not blocked, but the page text is loaded by script and could not be read with a plain request (Swiss law was read from fedlex.data.admin.ch, official) | where-to-turn batch 2 | 2026-12-07

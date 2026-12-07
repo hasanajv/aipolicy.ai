@@ -13,10 +13,11 @@ import F from '../content/features.json';
 import COVERAGE from '../content/press-coverage.json';
 import HISTORY_LIVE from '../content/law-provisions-history-live.json';
 import SD_LIVE from '../content/state-duties-live.json';
+import WTT_LIVE from '../content/where-to-turn-live.json';
 import { resolveProfile } from './feature-profile.mjs';
 
 // Data-driven features ("onWhenData": { file, list }): on exactly while that list of that content file has an entry.
-const DATA = { 'press-coverage.json': COVERAGE, 'state-duties-live.json': SD_LIVE, 'law-provisions-history-live.json': HISTORY_LIVE };
+const DATA = { 'press-coverage.json': COVERAGE, 'state-duties-live.json': SD_LIVE, 'law-provisions-history-live.json': HISTORY_LIVE, 'where-to-turn-live.json': WTT_LIVE };
 const byData = (f) => (f?.onWhenData ? (DATA[f.onWhenData.file]?.[f.onWhenData.list]?.length ?? 0) > 0 : null);
 
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};

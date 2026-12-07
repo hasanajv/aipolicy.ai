@@ -77,7 +77,7 @@ try {
   try { grouping = await import('../src/modules/datasets/grouping.js'); } catch { /* before the regrouping */ }
   let ok = true;
   if (grouping) {
-    const { DATABASES, OBSERVATORIES, RESEARCH_PLACES, placeOf } = grouping;
+    const { DATABASES, OBSERVATORIES, RESEARCH_PLACES, placeOf, HIDDEN_GEOPOLITICS_DRAWS = [] } = grouping;
     say('');
     say('## The new grouping (same rows)');
     say('place | name | made from | total | published reviewed | published awaiting review | not published');
@@ -125,7 +125,10 @@ try {
     }
     // geopolitics records that fit neither observatory 1 nor 2: stored, not shown, listed for the owner's decision
     const hidden: Record<string, string[]> = {};
-    try { hidden.agreements = (await q(`SELECT DISTINCT record_key FROM (${drawSql('ai-geopolitics', 'agreements')}) x ORDER BY 1`)).map((x) => String(x.record_key)); } catch { /* draw not available */ }
+    // draws still hidden (none since the owner's decision of 7 Dec 2026: the agreements are counted above under policy-pipeline)
+    for (const d of HIDDEN_GEOPOLITICS_DRAWS) {
+      try { hidden[d.draw] = (await q(`SELECT DISTINCT record_key FROM (${drawSql(d.slug, d.draw)}) x ORDER BY 1`)).map((x) => String(x.record_key)); } catch { /* draw not available */ }
+    }
     if (sm.length) hidden['strategic-measures:investment'] = (await q(`SELECT o.id FROM obs_records o JOIN ogm_measures m ON m.id = o.id WHERE o.dataset = 'strategic-measures' AND m.track = 'investment' ORDER BY 1`)).map((x) => String(x.id));
     if (devs.length) hidden['observatory-developments:ai-geopolitics'] = (await q(`SELECT o.id FROM obs_records o JOIN obd_developments d ON d.id = o.id WHERE o.dataset = 'observatory-developments' AND d.observatory = 'ai-geopolitics' ORDER BY 1`)).map((x) => String(x.id));
     say('');

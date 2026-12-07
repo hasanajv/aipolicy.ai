@@ -183,6 +183,7 @@
       ],
       "fallback": "/press/"
     },
-    "stateDuties": {"on": false, "onWhenData": {"file": "state-duties-live.json", "list": "laws"}, "label": "Duties on the state: Deadlines for governments, the per-law pages, the method page, the strips on the matrix and on Law & Standards record pages (shown by itself while the public API of the duties on the state is on: content/state-duties-live.json, written by the data release)", "needs": ["firstRelease"], "routes": ["/ai-law-provisions/state-duties/", "/ai-law-provisions/state-duties/law/", "/ai-law-provisions/state-duties/methodology/"], "fallback": "/ai-law-provisions/"}
+    "stateDuties": {"on": false, "onWhenData": {"file": "state-duties-live.json", "list": "laws"}, "label": "Duties on the state: Deadlines for governments, the per-law pages, the method page, the strips on the matrix and on Law & Standards record pages (shown by itself while the public API of the duties on the state is on: content/state-duties-live.json, written by the data release)", "needs": ["firstRelease"], "routes": ["/ai-law-provisions/state-duties/", "/ai-law-provisions/state-duties/law/", "/ai-law-provisions/state-duties/methodology/"], "fallback": "/ai-law-provisions/"},
+    "whereToTurn": {"on": false, "onWhenData": {"file": "where-to-turn-live.json", "list": "jurisdictions"}, "label": "Where to turn (database 9, The consequences): the database page, the route pages and the method page (shown by itself once the go-live threshold is met: 20 jurisdictions with at least 2 checked routes each; content/where-to-turn-live.json, written by the API job where-to-turn:live)", "needs": ["firstRelease"], "routes": ["/where-to-turn/", "/where-to-turn/record/", "/where-to-turn/methodology/"], "fallback": "/databases/"}
   }
 }

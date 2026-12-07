@@ -3,7 +3,7 @@
 // table and observatory slug stays and is reachable through the grouping.
 import { describe, it, expect } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
-import { DATABASE_GROUPS, DATABASES, OBSERVATORIES, RESEARCH_PLACES, HIDDEN_GEOPOLITICS, databaseOf, observatoryOfSlug, placeOf, publicGrouping, databaseLink, developmentsHidden, partOfTracker } from '../src/modules/datasets/grouping.js';
+import { DATABASE_GROUPS, DATABASES, OBSERVATORIES, RESEARCH_PLACES, HIDDEN_GEOPOLITICS, HIDDEN_GEOPOLITICS_DRAWS, databaseOf, observatoryOfSlug, placeOf, publicGrouping, databaseLink, developmentsHidden, partOfTracker } from '../src/modules/datasets/grouping.js';
 import { product } from '../src/modules/observatories/trackers/registry.js';
 import { INTEL_OBSERVATORIES } from '../src/modules/observatories/definitions.js';
 import { MU_DATASETS } from '../src/jobs/monthly-update-report.js';
@@ -68,13 +68,16 @@ describe('Phase 1 grouping: 8 databases in 4 groups, 4 observatories', () => {
     expect(observatoryOfSlug('ai-risk')!.key).toBe('safety-risk');
     // the geopolitics observatory is split: its strategies go to the Policy Pipeline, its export-control instruments to Frontier AI & Commitments
     expect(OBSERVATORIES.find((o) => o.key === 'policy-pipeline')!.parts.flatMap((p) => p.draws ?? [])).toContainEqual({ slug: 'ai-geopolitics', draw: 'strategies' });
+    // owner decision 7 Dec 2026: the international agreements are shown in the AI Policy Pipeline Observatory; no draw stays hidden
+    expect(OBSERVATORIES.find((o) => o.key === 'policy-pipeline')!.parts.flatMap((p) => p.draws ?? [])).toContainEqual({ slug: 'ai-geopolitics', draw: 'agreements' });
+    expect(HIDDEN_GEOPOLITICS_DRAWS).toEqual([]);
     expect(OBSERVATORIES.find((o) => o.key === 'frontier-ai-commitments')!.parts.flatMap((p) => p.draws ?? [])).toContainEqual({ slug: 'ai-geopolitics', draw: 'instruments' });
     // the renamed definitions carry the approved names
     expect(INTEL_OBSERVATORIES.find((o) => o.slug === 'frontier-ai')!.name).toBe('Frontier AI & Commitments Observatory');
     expect(INTEL_OBSERVATORIES.find((o) => o.slug === 'ai-socioeconomic')!.name).toBe('AI & Society Observatory');
   });
 
-  it('maps record datasets to where they are shown; geopolitics records fitting neither observatory 1 nor 2 stay stored, hidden', () => {
+  it('maps record datasets to where they are shown; investment measures and geopolitics developments stay stored, hidden', () => {
     expect(placeOf('ai-models')).toBe('frontier-ai-commitments');
     expect(placeOf('ai-risk-register')).toBe('safety-risk');
     expect(placeOf('public-opinion-ai')).toBe('ai-society');
@@ -95,9 +98,10 @@ describe('Phase 1 grouping: 8 databases in 4 groups, 4 observatories', () => {
     expect(databaseLink('accountability', { label: 'x', href: '/x/' })).toEqual({ label: 'AI Remedy Database', href: '/accountability/' });
     expect(databaseLink('impact-assessments', { label: 'x', href: '/impact-assessments/' }).href).toBe('/intelligence-hub/algorithm-register/impact-assessments/');
     expect(databaseLink('research-publications', { label: 'x', href: '/research-publications/' }).href).toBe('/research/library/');
-    // the geopolitics view links its national strategies and the database, never the agreements (hidden for the owner's decision)
+    // the geopolitics view links its national strategies, the international agreements (owner decision 7 Dec 2026) and the database
     const geo = product('ai-geopolitics')!;
-    expect(geo.related.map((r) => r.href)).toEqual(['/intelligence-hub/policies/', '/intelligence-hub/law-and-standards/']);
+    expect(geo.related.map((r) => r.href)).toEqual(['/intelligence-hub/policies/', '/intelligence-hub/international/', '/intelligence-hub/law-and-standards/']);
+    expect(geo.related[1]).toMatchObject({ dataset: 'law-and-standards', label: 'International agreements and declarations (AI Law & Standards Database)', where: "x.kind = 'agreement'" });
     const old = / \/(impact-assessments|governance-implementation|standards-implementation|research-publications)\/|Global AI Law|System Evaluation|Accountability & Remedy/;
     for (const k of ['frontier-ai', 'ai-safety', 'ai-risk', 'ai-geopolitics', 'ai-socioeconomic', 'ai-research'])
       for (const r of product(k)!.related) expect(`${r.label} ${r.href}`, k).not.toMatch(old);

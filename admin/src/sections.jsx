@@ -80,6 +80,8 @@ export const SECTIONS = {
   }),
   evaluations: obs('evaluations', 'AI Evaluation & Audit Database', `Published evaluations and audits of AI systems. ${OBS_ABOUT}`),
   accountability: obs('accountability', 'AI Remedy Database', `Whether the people affected got anything back (compensation, a decision reversed, a system withdrawn); until 7 Dec 2026 the AI Accountability & Remedy Database. Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. ${OBS_ABOUT}`),
+  whereToTurn: db('where-to-turn', { label: 'Where to turn', icon: 'shield', prefixes: ['observatory/where-to-turn', 'where-to-turn'], about: `Who oversees AI where you live, and how to challenge a decision made about you by an automated system. One record is one route: one country, one kind of decision, one authority. Routes come from research runs; a route whose independent check passed is published under the owner's decision P and shows "not yet reviewed by a person" until you accept it; the others are held for you. The public pages stay hidden until 20 jurisdictions have at least 2 checked routes each.`,
+    tools: [t('#/where-to-turn', 'Review queue', 'observatories'), t('#/observatory/where-to-turn', 'All routes', 'observatories')] }),
 
   // ------------------------------------------------------------------ Intelligence Hub
   law: db('law-and-standards', {
@@ -122,7 +124,7 @@ export const SECTIONS = {
   ...Object.fromEntries([['obsvFrontier', 'frontier-ai-observatory', 'Frontier AI & Commitments Observatory', null, 'Frontier AI & model releases, capabilities and benchmarks as stated, developers, compute.'],
     ['obsvSafety', 'ai-safety-observatory', 'Safety', 'obsvSafetyRisk', 'Alignment and safety research, interpretability, evaluations, safety frameworks.'],
     ['obsvRisk', 'ai-risk-observatory', 'Risk', 'obsvSafetyRisk', 'AI risks and incidents; every record is a documented event, a potential risk or a speculative scenario — by written rules or your decision, never AI.'],
-    ['obsvGeo', 'ai-geopolitics-observatory', 'Geopolitics records (strategies, export controls)', 'obsvPipeline', 'National AI strategies, international cooperation, export controls, compute and industrial policy. Strategies feed the AI Policy Pipeline Observatory, chips and export controls the Frontier AI & Commitments Observatory; records that fit neither stay stored and are not shown.'],
+    ['obsvGeo', 'ai-geopolitics-observatory', 'Geopolitics records (strategies, export controls)', 'obsvPipeline', 'National AI strategies, international cooperation, export controls, compute and industrial policy. Strategies and international agreements feed the AI Policy Pipeline Observatory, chips and export controls the Frontier AI & Commitments Observatory; investment measures stay stored and are not shown until their tracker passes its public rule.'],
     ['obsvSocio', 'ai-socioeconomic-observatory', 'AI & Society Observatory', null, 'AI in employment, welfare, public administration and services; socioeconomic research.'],
     ['obsvResearch', 'ai-research-observatory', 'AI Research Intelligence (tool)', null, 'Research publications with their bibliographic metadata, topics and institutions; a tool inside Research & Analysis since 7 Dec 2026.']]
     .map(([k, id, label, parent, about]) => [k, { ...db(id, { label, icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] }), ...(parent ? { parent } : {}) }])),
@@ -279,7 +281,7 @@ export const NAV = [
   { group: 'Databases', sub: 'The rules', items: ['law', 'rulesInPractice'] },
   { group: 'Databases', sub: 'The systems', items: ['register', 'evaluations'] },
   { group: 'Databases', sub: 'The harms', items: ['incidents', 'registry'] },
-  { group: 'Databases', sub: 'The consequences', items: ['enforcement', 'accountability'] },
+  { group: 'Databases', sub: 'The consequences', items: ['enforcement', 'accountability', 'whereToTurn'] },
   { group: 'Observatories', items: ['obsvFrontier', 'obsvPipeline', 'obsvSafetyRisk', 'obsvSocio'] },
   { group: 'News & Newsletter', items: ['news', 'newsletter'] },
   { group: 'Research', items: ['lab', 'library', 'publications', 'obsvResearch', 'assistant'] },

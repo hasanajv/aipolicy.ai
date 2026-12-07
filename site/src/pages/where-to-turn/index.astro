@@ -1,0 +1,9 @@
+---
+// Where to turn — the database page (database 9, "The consequences"). Hidden until the go-live threshold (site feature whereToTurn).
+import Shell from '../../components/observatory/WhereToTurnShell.astro';
+import Explorer from '../../components/observatory/WhereToTurnExplorer.jsx';
+import T from '../../content/where-to-turn.json';
+---
+<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <Explorer client:load />
+</Shell>

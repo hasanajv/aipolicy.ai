@@ -72,6 +72,7 @@ import { databaseWorkspaceAdmin } from './database-workspace.js';
 import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
 import { groupingCountsAdmin } from './grouping-counts.js';
+import { whereToTurnAdmin } from './where-to-turn.js';
 import { correctionsAdmin } from './corrections.js';
 import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
 import { newsDailyAdmin } from '../news/daily-admin.js';
@@ -255,6 +256,9 @@ export function adminApi(deps: Deps) {
   app.route('/governance', governanceAdmin(deps));
   app.use('/held', requireArea('observatories'));
   app.use('/held/*', requireArea('observatories'));
+  app.use('/where-to-turn', requireArea('observatories'));
+  app.use('/where-to-turn/*', requireArea('observatories'));
+  app.route('/where-to-turn', whereToTurnAdmin(deps));   // Where to turn (database 9): the owner's review of decision P — Accept, Reject, Fix; held routes; Excel
   app.route('/held', heldAdmin(deps));   // records held by the independent source check of 24 Nov 2026 (approve and publish, edit then publish, keep held, reject)   // M3.25 Governance Implementation (guards: permission table — approval for researchers, the rest observatories)
   app.use('/system-health', requireArea('health'));
   app.use('/system-health/*', requireArea('health'));

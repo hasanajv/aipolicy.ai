@@ -836,6 +836,10 @@
   {
    "file": "376_hub_living_text_eight.sql",
    "sha256": "7d05110f5480aa5b5af2e58c9639fcc057941ca2104b9721aaba38b8a78d4c51"
+  },
+  {
+   "file": "377_where_to_turn.sql",
+   "sha256": "a01cfcdcfcb62f6c28f6ce056d2316b7661cc3cf55c55286a1580c669189241b"
   }
  ]
 }

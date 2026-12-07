@@ -41,6 +41,9 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // state-duties-first-release once a first release is approved); the API's own switch sd_settings.public_api decides
   // whether its routes answer
   stateDuties: [],
+  // data-driven on the site (site/src/content/where-to-turn-live.json, written by jobs/where-to-turn-live.ts once the go-live
+  // threshold is met: 20 jurisdictions with at least 2 checked routes each); ds_datasets.public decides whether its routes are listed
+  whereToTurn: [],
 };
 export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {

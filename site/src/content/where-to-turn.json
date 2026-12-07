@@ -1,0 +1,124 @@
+{
+  "_status": "DRAFT (Monday prompt of 7 Dec 2026, Phase 2 A). The name \"Where to turn\" and the description (common.description, explorer.lede) are APPROVED by the owner. Every other text here is new and listed for approval in docs/WORDING-PACK-MONDAY.md (\"Where to turn\"). The pages are hidden (site feature whereToTurn, content/features.json) until the go-live threshold is met: 20 jurisdictions with at least 2 checked routes each (api/src/jobs/where-to-turn-live.ts).",
+  "common": {
+    "titleSuffix": "Where to turn — aipolicy",
+    "name": "Where to turn",
+    "description": "Who oversees AI where you live, and how to challenge a decision made about you by an automated system.",
+    "inDevelopment": "Living database · Checked monthly",
+    "devNote": "A living database: each route is read again from the authority's own pages every month.",
+    "methodologyLink": "How the database is built",
+    "standingNote": "Each route says what the authority's own pages and the law say, on the date they were retrieved. It is not legal advice. The authority itself is the place to ask.",
+    "notReviewed": "Not yet reviewed by a person: published after an independent check against its sources.",
+    "notStated": "not stated",
+    "notStatedNote": "\"not stated\" means the sources do not address it; it does not mean the answer is no.",
+    "offline": "The database could not be loaded. Please try again later.",
+    "missing": "No route was requested, or it is no longer public. Choose a route from the list.",
+    "toList": "All routes",
+    "empty": "No route has been published yet."
+  },
+  "explorer": {
+    "pageTitle": "Where to turn — aipolicy",
+    "title": "Where to turn",
+    "lede": "Who oversees AI where you live, and how to challenge a decision made about you by an automated system.",
+    "description": "Who oversees AI where you live, and how to challenge a decision made about you by an automated system.",
+    "searchLabel": "Search the routes",
+    "searchPlaceholder": "Authority, law or country",
+    "standingNote": "One route is one place to complain: one country, one kind of decision, one authority. Each route shows the law it rests on in the law's own words.",
+    "filters": {
+      "type": "Kind of authority",
+      "area": "Kind of decision",
+      "country": "Country",
+      "all": "All"
+    },
+    "columns": {
+      "route": "Authority",
+      "type": "Kind of authority",
+      "channel": "How to complain",
+      "cost": "Cost",
+      "country": "Country"
+    },
+    "count": "{n} published routes",
+    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "useTitle": "Use the data",
+    "formats": {
+      "csv": "Download as CSV",
+      "xlsx": "Download as Excel",
+      "json": "Download as JSON"
+    },
+    "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the source it quotes.",
+    "charts": {
+      "map": "Where the routes are",
+      "mapSub": "Published routes by country; the European Union level is listed on its own.",
+      "byType": "Kinds of authority",
+      "byTypeSub": "The kind of authority each route leads to.",
+      "method": "Each published route is counted once. A country with more routes has more routes recorded, not necessarily more ways to complain."
+    }
+  },
+  "record": {
+    "title": "Route",
+    "lede": "One place to complain about a decision made by an automated system: the authority, the law, and how to do it.",
+    "authorityHead": "Who to contact",
+    "lawHead": "The law it rests on",
+    "howHead": "How to complain",
+    "fields": {
+      "authority": "Authority",
+      "authorityOriginal": "Name in the official language",
+      "website": "Website",
+      "type": "Kind of authority",
+      "covers": "What it covers",
+      "areas": "Kinds of decision",
+      "unit": "Region",
+      "right": "Right relied on",
+      "law": "Law",
+      "article": "Article",
+      "lawQuote": "The law's words",
+      "channel": "How to complain",
+      "complaintPage": "Official complaint page",
+      "languages": "Languages accepted",
+      "cost": "Cost",
+      "deadline": "Deadline to complain",
+      "lawyer": "Lawyer needed",
+      "outcomes": "Possible outcomes",
+      "statusAsOf": "Date retrieved",
+      "quote": "Source"
+    },
+    "sources": "Sources",
+    "official": "Official source",
+    "licence": "Terms of the source content",
+    "steps": "Steps",
+    "related": "Related records",
+    "changes": "Changes to this route",
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and public."
+  },
+  "methodology": {
+    "pageTitle": "Methodology — Where to turn — aipolicy",
+    "title": "How the database is built",
+    "lede": "What one route is, where it comes from, how it is checked, and what it does not say.",
+    "sections": [
+      {
+        "h": "One route",
+        "p": "One record is one route: one country or region, one kind of decision, one authority. It names the authority, what it covers, the law the complaint rests on, and how to complain: the channel, the official complaint page, the languages accepted, the cost, the deadline, whether a lawyer is needed and the possible outcomes."
+      },
+      {
+        "h": "Sources",
+        "p": "Every route comes from public primary sources only: the authority's own pages, the text of the law, official guidance and official registers. Each source is listed with its address and the date it was retrieved."
+      },
+      {
+        "h": "The sources' own words",
+        "p": "Every field keeps a supporting quote from its source. A field the sources do not address reads \"not stated\"; it does not mean the answer is no, and it is never guessed. Where a quote was translated, the route says so."
+      },
+      {
+        "h": "Checks and review",
+        "p": "Each route is checked independently against its sources before it is published. A published route shows that it has not yet been reviewed by a person until a person has reviewed it. A route whose check is uncertain or failed is not published."
+      },
+      {
+        "h": "Not legal advice",
+        "p": "A route says what the authority's own pages and the law say on the date retrieved. It is not legal advice, and it does not say whether a complaint will succeed. The authority itself is the place to ask."
+      },
+      {
+        "h": "Changes and corrections",
+        "p": "Every change to a route is kept as a dated version, and the database is archived as dated snapshots. Corrections are dated and public."
+      }
+    ]
+  }
+}

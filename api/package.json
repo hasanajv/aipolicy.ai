@@ -75,6 +75,8 @@
     "coverage:compute": "tsx src/jobs/coverage.ts",
     "dedup:run": "tsx src/jobs/dedup.ts",
     "datasets:snapshot": "tsx src/jobs/dataset-snapshots.ts",
+    "where-to-turn:import": "tsx src/jobs/where-to-turn-import.ts",
+    "where-to-turn:live": "tsx src/jobs/where-to-turn-live.ts",
     "relationships:run": "tsx src/jobs/relationships.ts",
     "knowledge:sync": "tsx src/jobs/knowledge-sync.ts",
     "analysis:refresh": "tsx src/jobs/analysis-refresh.ts",

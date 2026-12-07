@@ -349,8 +349,9 @@ export function geopoliticsProduct(): ObservatoryProduct {
   return { key: 'ai-geopolitics', stage: 'active', tagline: 'DRAFT — How states compete and cooperate on AI: the thresholds their laws set and their export controls and chip policy.',
     trackers: [THRESHOLDS, EXPORT_CONTROLS], charts: GEO_CHARTS, headlines: GEO_HEADLINES,   /* INVESTMENTS: not public until INVESTMENTS_PUBLIC_RULE is met */ leadChart: 'threshold_scale', planned: [], questions: GEO_QUESTIONS,
     feedKinds: ['strategy_or_investment', 'framework_or_policy'],
-    // Phase 1 (7 Dec 2026): the link to international agreements is not shown (agreements fit neither observatory 1 nor 2;
-    // docs/PHASE1-HIDDEN-GEOPOLITICS.md). The agreements stay records of the AI Law & Standards Database.
+    // Owner decision 7 Dec 2026 (docs/PHASE1-HIDDEN-GEOPOLITICS.md): the international agreements are shown in the AI Policy
+    // Pipeline Observatory as this link and its count. They stay records of the AI Law & Standards Database.
     related: [{ dataset: 'law-and-standards', label: 'National AI strategies and action plans (AI Law & Standards Database)', href: '/intelligence-hub/policies/', where: `x.kind = 'policy' AND x.subtype IN ('national_ai_strategy','action_plan')` },
+      { dataset: 'law-and-standards', label: 'International agreements and declarations (AI Law & Standards Database)', href: '/intelligence-hub/international/', where: `x.kind = 'agreement'` },
       { dataset: 'law-and-standards', ...databaseLink('law-and-standards', { label: 'Global AI Law & Standards Database', href: '/intelligence-hub/law-and-standards/' }) }] };
 }

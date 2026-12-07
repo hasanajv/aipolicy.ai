@@ -159,7 +159,8 @@
         "title": "The consequences",
         "items": [
           "enforcement",
-          "accountability"
+          "accountability",
+          "where-to-turn"
         ],
         "color": "#7A5C3E"
       }
@@ -313,6 +314,22 @@
         "n": 8,
         "page": "/accountability/",
         "method": "/accountability/methodology/"
+      },
+      "where-to-turn": {
+        "oneLine": "Who oversees AI where you live, and how to challenge a decision made about you by an automated system.",
+        "count": {
+          "key": "records",
+          "label": "routes"
+        },
+        "places": {
+          "key": "countries",
+          "label": "countries"
+        },
+        "name": "Where to turn",
+        "n": 9,
+        "page": "/where-to-turn/",
+        "method": "/where-to-turn/methodology/",
+        "_note": "Database 9 (Monday prompt of 7 Dec 2026, Phase 2 A): approved name and description. Shown only while the site feature whereToTurn is on (go-live threshold: 20 jurisdictions with at least 2 checked routes each); DatabasesArm.jsx hides it otherwise."
       }
     },
     "labels": {

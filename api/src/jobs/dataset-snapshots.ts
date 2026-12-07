@@ -5,9 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
 import { snapshotNow } from '../admin/snapshots.js';
+import { SNAPSHOT_BEFORE_LISTING } from '../modules/api/snapshots.js';
 
 export async function snapshotAll(db: Db, cfg: { registryPublicMin: number; registryCellMin: number }, ids: string[] = [], by = 'cli') {
-  const all = ids.length ? ids : (await db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE public AND status <> 'planned' AND kind <> 'publication' ORDER BY position, id`)).rows.map((r) => r.id);
+  const all = ids.length ? ids : (await db.query<{ id: string }>(`SELECT id FROM ds_datasets WHERE (public OR (id = ANY($1::text[]) AND status = 'in_development')) AND status <> 'planned' AND kind <> 'publication' ORDER BY position, id`, [SNAPSHOT_BEFORE_LISTING])).rows.map((r) => r.id);
   const out = [];
   for (const id of all) { const r = await snapshotNow({ db, cfg: cfg as never }, id, by); out.push({ dataset: id, version: r.snapshot.version, created: r.created, checksum: r.snapshot.checksum }); }
   return out;

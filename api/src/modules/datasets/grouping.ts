@@ -110,7 +110,8 @@ export const OBSERVATORIES: readonly ObservatoryEntry[] = [
     one_line: 'What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines.',
     page: '/observatories/policy-pipeline/', row: 'ai-geopolitics-observatory', from: ['ai-geopolitics'],
     parts: [
-      { id: 'strategies', label: 'National AI strategies and action plans', draws: [{ slug: 'ai-geopolitics', draw: 'strategies' }] },
+      // owner decision 7 Dec 2026: the international agreements are shown here too, as a view of AI Law & Standards records
+      { id: 'strategies', label: 'National AI strategies and action plans', draws: [{ slug: 'ai-geopolitics', draw: 'strategies' }, { slug: 'ai-geopolitics', draw: 'agreements' }] },
       { id: 'deadlines', label: 'Upcoming deadlines', feature: 'stateDuties' },
       { id: 'changes', label: 'What changed' },
     ] },
@@ -131,9 +132,11 @@ export const RESEARCH_PLACES: readonly { key: string; name: string; page: string
   { key: 'research-intelligence', name: 'AI Research Intelligence', page: '/research/intelligence/', members: [], from: ['ai-research'] },
 ];
 
-/** Geopolitics records that fit neither observatory 1 nor 2: stored, not shown, listed for the owner's decision. */
+/** Geopolitics records that fit neither observatory 1 nor 2: stored, not shown, listed for the owner's decision.
+ *  Owner decision 7 Dec 2026: the international agreements (draw `agreements`) moved to the AI Policy Pipeline Observatory;
+ *  no draw stays hidden. Strategic measures of the track "investment" stay hidden (placeOf) until INVESTMENTS_PUBLIC_RULE. */
 export const HIDDEN_GEOPOLITICS = 'hidden-geopolitics';
-export const HIDDEN_GEOPOLITICS_DRAWS: readonly ObservatoryDraw[] = [{ slug: 'ai-geopolitics', draw: 'agreements' }];
+export const HIDDEN_GEOPOLITICS_DRAWS: readonly ObservatoryDraw[] = [];
 
 /** Old observatory slug → the new observatory (or research place) that shows it as a whole; ai-geopolitics is split. */
 const SLUG_HOME: Record<string, string> = {

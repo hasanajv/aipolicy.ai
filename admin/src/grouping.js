@@ -25,6 +25,8 @@ export const DATABASES_8 = [
   { n: 6, key: 'registry', group: 'harms', name: 'aipolicy Bias Registry', oneLine: 'What people report to us, as anonymous counts only.', parts: [['bias-registry', null]] },
   { n: 7, key: 'enforcement', group: 'consequences', name: 'AI Enforcement & Litigation Tracker', oneLine: 'What regulators and courts did.', parts: [['enforcement', null]] },
   { n: 8, key: 'accountability', group: 'consequences', name: 'AI Remedy Database', oneLine: 'Whether the people affected got anything back: compensation, a decision reversed, a system withdrawn.', parts: [['accountability', null]] },
+  // Database 9 (Monday prompt, Phase 2 A, 7 Dec 2026): approved name and description. Public pages stay hidden until the go-live threshold.
+  { n: 9, key: 'whereToTurn', group: 'consequences', name: 'Where to turn', oneLine: 'Who oversees AI where you live, and how to challenge a decision made about you by an automated system.', parts: [['where-to-turn', null]] },
 ];
 
 export const OBSERVATORIES_4 = [

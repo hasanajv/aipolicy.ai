@@ -16,6 +16,12 @@ import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
 import { ADAPTERS } from '../intelligence/datasets.js';
 import { liveFacts, type CountOptions, type DatasetRow } from '../publishing/datasets.js';
+import { SCAFFOLD_DATASETS } from '../targets/registry.js';
+
+/** Databases built in development whose dated snapshots start with their first record, before they are listed publicly
+ *  (Monday prompt of 7 Dec 2026, Phase 2: "record versions and dated snapshots from the first record"). A snapshot is
+ *  internal until the database is listed (GET /v1/datasets/:id/snapshots answers only for listed datasets). */
+export const SNAPSHOT_BEFORE_LISTING: string[] = ['where-to-turn'];
 
 export class SnapshotError extends Error { constructor(public code: string, public status: 400 | 404 = 400) { super(code); } }
 
@@ -29,6 +35,11 @@ async function publishedRecords(db: Pick<Db, 'query'>, dataset: string): Promise
     rows = (await db.query<any>(`SELECT o.id::text AS id, o.confirmed_at AS updated FROM gov_public_observations o`)).rows;
   } else {
     const a = ADAPTERS.find((x) => x.id === dataset);
+    if (!a && SCAFFOLD_DATASETS.includes(dataset)) {
+      // a scaffold database not yet in the intelligence layer (e.g. unlisted until its go-live threshold): the same public rule
+      rows = (await db.query<any>(`SELECT r.id AS id, greatest(r.published_at, coalesce(r.public_updated_at, r.published_at)) AS updated FROM obs_records r WHERE r.dataset = $1 AND r.state = 'published'`, [dataset])).rows;
+      return rows.map((r): [string, string | null] => [String(r.id), iso(r.updated)]).sort((x, y) => byteOrder(x[0], y[0]));
+    }
     if (!a) return null;
     rows = (await db.query<any>(`SELECT ${a.idExpr} AS id, ${a.updatedExpr} AS updated FROM ${a.from} WHERE ${a.where}`)).rows;
   }
@@ -43,7 +54,7 @@ const shape = (r: any): SnapshotRow => ({ dataset: r.dataset, version: r.version
 
 /** The datasets that may have snapshots: listed publicly (ds_datasets.public) and not planned. */
 export async function snapshotDataset(db: Pick<Db, 'query'>, id: string): Promise<DatasetRow | null> {
-  return (await db.query<DatasetRow>(`SELECT * FROM ds_datasets WHERE id = $1 AND public AND status <> 'planned' AND kind <> 'publication'`, [id])).rows[0] ?? null;
+  return (await db.query<DatasetRow>(`SELECT * FROM ds_datasets WHERE id = $1 AND (public OR (id = ANY($2::text[]) AND status = 'in_development')) AND status <> 'planned' AND kind <> 'publication'`, [id, SNAPSHOT_BEFORE_LISTING])).rows[0] ?? null;
 }
 
 export async function listSnapshots(db: Pick<Db, 'query'>, dataset?: string): Promise<SnapshotRow[]> {

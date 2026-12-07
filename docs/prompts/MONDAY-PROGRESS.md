@@ -17,10 +17,10 @@ Until 18:00 Zurich time only Opus 5.5 is available. Decision (owner, 7 Dec): **e
 "No pause in execution": from 18:05 run every remaining phase to the end without stopping to ask. Items that need the owner's OK (copy changes, ASK items, licence, outward-facing or hard-to-undo steps, merges, go-live, AI switch) are built behind a switch or as a proposal, keep the current live wording, and are listed under "Waiting for owner" below; then carry on. Commit/push and republish the previews after every phase. Finish with a plain-language morning report.
 
 ## Waiting for owner
-(none yet)
+- Phase 2 A (Where to turn): the new public texts (pages hidden until go-live; docs/WORDING-PACK-MONDAY.md "Phase 2 A") and, at go-live, the typed Hub sentence "each of its eight databases" → "nine"; switching the database on needs the threshold (20 jurisdictions × 2 checked routes), then `npm run where-to-turn:live` and a rebuild.
 
 ## Do first at 18:05 (owner decision, 7 Dec 2026, 13:50: "as you think best fits")
-- Show the 37 international agreements in the **AI Policy Pipeline Observatory** (link + count "International agreements and declarations"), as an observatory view of the Law & Standards records (they stay records of database 1). Code: `HIDDEN_GEOPOLITICS_DRAWS` in `api/src/modules/datasets/grouping.ts` (move draw `agreements` to policy-pipeline), the link in `api/src/modules/observatories/trackers/safety-geopolitics.ts` (~line 352), the policy-pipeline `scope` in `site/src/content/arms/observatories.json`. Update tests, `docs/PHASE1-HIDDEN-GEOPOLITICS.md` and counts; rebuild; republish website, app and admin.
+- [x] (done 7 Dec, overnight run; republish with the next phase) Show the 37 international agreements in the **AI Policy Pipeline Observatory** (link + count "International agreements and declarations"), as an observatory view of the Law & Standards records (they stay records of database 1). Code: `HIDDEN_GEOPOLITICS_DRAWS` in `api/src/modules/datasets/grouping.ts` (move draw `agreements` to policy-pipeline), the link in `api/src/modules/observatories/trackers/safety-geopolitics.ts` (~line 352), the policy-pipeline `scope` in `site/src/content/arms/observatories.json`. Update tests, `docs/PHASE1-HIDDEN-GEOPOLITICS.md` and counts; rebuild; republish website, app and admin.
 - The 3 "investment" records stay out of public view: their tracker was already held back from public pages until it passes its own public rule (INVESTMENTS_PUBLIC_RULE). They return with that tracker, in the Policy Pipeline Observatory.
 
 ## Waiting for Fable (after 18:00)
@@ -45,7 +45,7 @@ Workflow `monday-phase-2-4`, run id `wf_17265a0c-a95`, script `/root/.claude/pro
 Phase 2: build parts (Fable research steps go to the waiting list).
 
 ## Open problems (for the owner's report)
-- 37 international agreements and 3 investment records are hidden from the observatories (docs/PHASE1-HIDDEN-GEOPOLITICS.md) but stay visible as published records in the AI Law & Standards Database. One filter line hides them everywhere if the owner wants that.
+- Decided 7 Dec: the 37 international agreements are shown in the AI Policy Pipeline Observatory (link and count of the published ones); the 3 investment records stay hidden until INVESTMENTS_PUBLIC_RULE (docs/PHASE1-HIDDEN-GEOPOLITICS.md).
 - Some part pages keep their part's old name as the heading (e.g. AI Law Provision Matrix). Renaming them is copy: ask the owner.
 - The preview data snapshot is from 2 Dec, so some data labels in the previews still show old names; the live data has the new names.
 - The app has one broken link to /video/aipolicy-intro.mp4 (Phase 7 item).
