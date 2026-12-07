@@ -38,7 +38,7 @@ export interface Dictionary { dataset: string; api: string; tables: DictTable[] 
 
 /** The datasets with a dictionary: ds_datasets id → public API root. The Bias Registry: its published aggregate tables only. */
 /** Datasets on the scaffold that are not listed publicly yet, by design (owner's approval pending; docs/OBSERVATORIES.md §11). */
-export const UNLISTED_BY_DESIGN = ['ai-models', 'research-publications', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai', 'where-to-turn'];   // where-to-turn: listed at its go-live threshold (jobs/where-to-turn-live.ts). + Field Developments (migration 310): shown on the observatory pages only
+export const UNLISTED_BY_DESIGN = ['ai-models', 'research-publications', 'observatory-developments', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents', 'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai', 'where-to-turn', 'commitments-tracker'];   // where-to-turn: listed at its go-live threshold (jobs/where-to-turn-live.ts). + Field Developments (migration 310): shown on the observatory pages only
 export const DICTIONARY_DATASETS: { dataset: string; api: string }[] = [
   { dataset: 'incident-map', api: '/v1/incidents' },
   { dataset: 'law-and-standards', api: '/v1/intel' },

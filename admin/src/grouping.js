@@ -31,7 +31,7 @@ export const DATABASES_8 = [
 
 export const OBSERVATORIES_4 = [
   { n: 1, key: 'obsvFrontier', name: 'Frontier AI & Commitments Observatory', oneLine: 'What AI companies release and promise.',
-    parts: [['frontier-ai-observatory', null], ['ai-models', 'AI models'], ['observatory-developments', 'Developments (all four observatories)']] },
+    parts: [['frontier-ai-observatory', null], ['ai-models', 'AI models'], ['observatory-developments', 'Developments (all four observatories)'], ['commitments-tracker', 'Commitments Tracker']] },
   { n: 2, key: 'obsvPipeline', name: 'AI Policy Pipeline Observatory', oneLine: 'What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines.',
     parts: [['ai-geopolitics-observatory', 'Strategies and export controls (geopolitics records)'], ['strategic-measures', 'Strategic measures']] },
   { n: 3, key: 'obsvSafetyRisk', name: 'AI Safety & Risk Observatory', oneLine: 'How serious risks develop.',

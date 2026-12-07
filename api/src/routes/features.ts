@@ -44,6 +44,9 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // data-driven on the site (site/src/content/where-to-turn-live.json, written by jobs/where-to-turn-live.ts once the go-live
   // threshold is met: 20 jurisdictions with at least 2 checked routes each); ds_datasets.public decides whether its routes are listed
   whereToTurn: [],
+  // data-driven on the site (site/src/content/commitments-tracker-live.json, written by jobs/commitments-tracker-live.ts once
+  // every promise of the 2023 and 2024 commitments is recorded and checked); ds_datasets.public decides the listing
+  commitmentsTracker: [],
 };
 export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {

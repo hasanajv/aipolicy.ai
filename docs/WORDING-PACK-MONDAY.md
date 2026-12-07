@@ -169,3 +169,119 @@ Name **"Where to turn"** and description *"Who oversees AI where you live, and h
 
 Computed counts: once the database is switched on, `{Count}`/`{count}` (lib/database-count.js) read **nine** databases. The Hub entrance sentence "each of its eight databases" (content/hub/ui-register.json, approved 7 Dec 2026) is typed and will need the owner's OK to read "nine" at go-live.
 
+
+## Phase 2 B — Commitments Tracker (new, for review; 7 Dec 2026)
+
+Name **"Commitments Tracker"** and description *"Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept."* are **approved by owner**. The only text added to an approved file is the part label "Commitments Tracker" in content/arms/observatories.json (Frontier AI & Commitments Observatory, shown only while the feature commitmentsTracker is on). Every other text below is **new, published under decision P, for review**. The pages are hidden until the go-live threshold (every promise of the 2023 and 2024 commitments recorded and checked), so none of it is visible yet. Source: site/src/content/commitments-tracker.json; the API methodology rules and the dataset row (api/src/modules/datasets/commitments-tracker/definition.ts, migration 378); admin texts in admin/src/pages/observatory/CommitmentsReview.jsx and admin/src/sections.jsx (admin only).
+
+**For the owner's check (Phase 10 A):** the sentence *"Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic's records follow the same rules and checks as every other company's."* (methodology section "Same rules for every company" and API methodology rule `same_rules`).
+
+| Key | Text | Status |
+|---|---|---|
+| `common.titleSuffix` | Commitments Tracker — aipolicy | approved |
+| `common.name` | Commitments Tracker | approved |
+| `common.observatory` | Frontier AI & Commitments Observatory | approved |
+| `common.observatoriesLabel` | Observatories | approved |
+| `common.description` | Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept. | approved |
+| `common.inDevelopment` | Living dataset · Checked monthly | new, for review |
+| `common.devNote` | A living dataset: promises whose check-by date is near are checked first, every month. | new, for review |
+| `common.methodologyLink` | How the tracker is built | new, for review |
+| `common.standingNote` | Each status says what public primary sources show, on the date assessed. "Not yet assessed" means no evidence has been assessed yet; it does not mean the promise was not kept. | new, for review |
+| `common.notReviewed` | Not yet reviewed by a person: published after an independent check against its sources. | new, for review |
+| `common.ours` | our summary | new, for review |
+| `common.noneStated` | none stated | new, for review |
+| `common.notRecorded` | not recorded | new, for review |
+| `common.offline` | The tracker could not be loaded. Please try again later. | new, for review |
+| `common.missing` | No promise was requested, or it is no longer public. Choose a promise from the list. | new, for review |
+| `common.toList` | All promises | new, for review |
+| `common.empty` | No promise has been published yet. | new, for review |
+| `explorer.pageTitle` | Commitments Tracker — aipolicy | approved |
+| `explorer.title` | Commitments Tracker | approved |
+| `explorer.lede` | Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept. | approved |
+| `explorer.description` | Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept. | approved |
+| `explorer.searchLabel` | Search the promises | new, for review |
+| `explorer.searchPlaceholder` | Organisation, instrument or words of the promise | new, for review |
+| `explorer.standingNote` | One record is one single promise of one organisation, quoted in its own words, with the evidence of whether it was kept. | new, for review |
+| `explorer.filters.status` | Status | new, for review |
+| `explorer.filters.topic` | Topic | new, for review |
+| `explorer.filters.orgType` | Kind of organisation | new, for review |
+| `explorer.filters.instrumentType` | Kind of instrument | new, for review |
+| `explorer.filters.country` | Country | new, for review |
+| `explorer.filters.all` | All | new, for review |
+| `explorer.columns.promise` | Promise | new, for review |
+| `explorer.columns.organisation` | Who made it | new, for review |
+| `explorer.columns.status` | Status | new, for review |
+| `explorer.columns.checkBy` | Check by | new, for review |
+| `explorer.columns.country` | Country | new, for review |
+| `explorer.count` | {n} published promises | new, for review |
+| `explorer.download` | Download (CSV, Excel, JSON) — open data, no account needed | new, for review |
+| `explorer.useTitle` | Use the data | new, for review |
+| `explorer.formats.csv` | Download as CSV | new, for review |
+| `explorer.formats.xlsx` | Download as Excel | new, for review |
+| `explorer.formats.json` | Download as JSON | new, for review |
+| `explorer.licenceColumns` | Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the source it quotes. | new, for review |
+| `explorer.charts.status` | Status of the promises | new, for review |
+| `explorer.charts.statusSub` | The status each published promise has today. | new, for review |
+| `explorer.charts.topic` | Topics | new, for review |
+| `explorer.charts.topicSub` | What the promises are about. | new, for review |
+| `explorer.charts.method` | Each published promise is counted once. A status of "not kept" is counted only after a person has accepted it; until then the promise counts as "not yet assessed". | new, for review |
+| `record.title` | Promise | new, for review |
+| `record.lede` | One single promise: who made it, where, its own words, and the evidence of whether it was kept. | new, for review |
+| `record.whoHead` | Who made it, and where | new, for review |
+| `record.promiseHead` | The promise | new, for review |
+| `record.statusHead` | Was it kept? | new, for review |
+| `record.historyHead` | Status history | new, for review |
+| `record.historyNote` | Every change of status, dated, with its evidence. | new, for review |
+| `record.disputeHead` | Disputed | new, for review |
+| `record.fields.organisation` | Who made it | new, for review |
+| `record.fields.orgType` | Kind of organisation | new, for review |
+| `record.fields.instrument` | Instrument | new, for review |
+| `record.fields.instrumentType` | Kind of instrument | new, for review |
+| `record.fields.item` | Item | new, for review |
+| `record.fields.instrumentDate` | Date of the instrument | new, for review |
+| `record.fields.instrumentLink` | Official text | new, for review |
+| `record.fields.quote` | In its own words | new, for review |
+| `record.fields.summary` | In one line | new, for review |
+| `record.fields.topic` | Topic | new, for review |
+| `record.fields.due` | Due date | new, for review |
+| `record.fields.checkBy` | Check by | new, for review |
+| `record.fields.checkByBasis` | What the check-by date is | new, for review |
+| `record.fields.keptIf` | What would show it was kept | new, for review |
+| `record.fields.status` | Status | new, for review |
+| `record.fields.evidence` | Evidence | new, for review |
+| `record.fields.evidenceType` | Kind of evidence | new, for review |
+| `record.fields.evidenceDate` | Date of the evidence | new, for review |
+| `record.fields.assessed` | Date assessed | new, for review |
+| `record.fields.extendedFrom` | Original date | new, for review |
+| `record.fields.extendedTo` | Later date announced | new, for review |
+| `record.fields.announcement` | The announcement | new, for review |
+| `record.fields.position` | The organisation's position | new, for review |
+| `record.fields.statusAsOf` | Date retrieved | new, for review |
+| `record.sources` | Sources | new, for review |
+| `record.official` | Official source | new, for review |
+| `record.licence` | Terms of the source content | new, for review |
+| `record.steps` | Steps | new, for review |
+| `record.related` | Related records | new, for review |
+| `record.changes` | Changes to this promise | new, for review |
+| `record.correction` | Something wrong or out of date? Write to us through the contact page; corrections are dated and public. | new, for review |
+| `methodology.pageTitle` | Methodology — Commitments Tracker — aipolicy | new, for review |
+| `methodology.title` | How the tracker is built | new, for review |
+| `methodology.lede` | What one promise is, where it comes from, how its status is decided, and what a status does not say. | new, for review |
+| `methodology.sections[0].h` | One promise | new, for review |
+| `methodology.sections[0].p` | One record is one single promise: who made it (a company, a government or an international group), where it was made (a voluntary commitment, a safety framework or a summit declaration, with its date and official link), the promise in its own words, a plain one-line summary marked as ours, its topic and its due date, or "none stated". | new, for review |
+| `methodology.sections[1].h` | Sources | new, for review |
+| `methodology.sections[1].p` | Every promise links to the official text of its instrument. Its status rests on public primary sources only: the organisation's own reports, official evaluations and regulators' findings. Other trackers and news reports are leads only; they are never cited as the source. | new, for review |
+| `methodology.sections[2].h` | Statuses | new, for review |
+| `methodology.sections[2].p` | A promise is kept, partly kept, not kept, withdrawn, not yet due, extended, or not yet assessed. With no evidence, the status is "not yet assessed". "Not yet due" means the check-by date has not been reached and there is no evidence yet. "Extended" means the organisation itself announced a later date; both dates are shown with the announcement, and an extended promise is never counted as not kept. | new, for review |
+| `methodology.sections[3].h` | "Not kept" | new, for review |
+| `methodology.sections[3].p` | "Not kept" needs a primary source that shows it, never an inference. It is shown only after a person has reviewed it; until then the promise shows "not yet assessed". A disputed status is marked as disputed, with the organisation's own position. | new, for review |
+| `methodology.sections[4].h` | Check-by date | new, for review |
+| `methodology.sections[4].p` | Each promise has a check-by date: the due date it states; otherwise the date by which the organisation said it would report or decide; otherwise "none stated". Promises whose check-by date is near are checked first each month. | new, for review |
+| `methodology.sections[5].h` | History | new, for review |
+| `methodology.sections[5].p` | Every change of status is kept, dated, with the evidence for it. Every change to a record is kept as a dated version, and the tracker is archived as dated snapshots. Corrections are dated and public. | new, for review |
+| `methodology.sections[6].h` | Checks and review | new, for review |
+| `methodology.sections[6].p` | Each promise is checked independently against its sources before it is published. A published promise shows that it has not yet been reviewed by a person until a person has reviewed it. A promise whose check is uncertain or failed is not published. | new, for review |
+| `methodology.sections[7].h` | Same rules for every company | new, for review |
+| `methodology.sections[7].p` | Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic's records follow the same rules and checks as every other company's. | new, for review |
+
+API methodology rules (`/v1/commitments-tracker/methodology`, new, for review): one_promise, sources, status, history, disputes, review, same_rules (texts in definition.ts). Dataset row (ds_datasets, migration 378): coverage, update policy, licence scope, three limitations (new, for review).

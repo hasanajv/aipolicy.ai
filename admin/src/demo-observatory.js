@@ -3,7 +3,8 @@
 // Every name is generic ("Sample authority", "Sample company A"); no real organisation, person or enforcement case is
 // named, and every record says "(sample)". Nothing is saved; reloading resets it.
 import { newName } from './grouping.js';
-import { WT_RECORDS, WT_FIELDS, WT_TYPE } from './demo-where-to-turn.js';   // Where to turn (sample routes, demo)
+import { WT_RECORDS, WT_FIELDS, WT_TYPE } from './demo-where-to-turn.js';
+import { CT_RECORDS, CT_FIELDS, CT_STATUS, CT_TOPIC } from './demo-commitments.js';   // Commitments Tracker (sample promises, demo)   // Where to turn (sample routes, demo)
 const V = (o) => Object.entries(o).map(([code, label]) => ({ code, label: Array.isArray(label) ? label[0] : label, definition: Array.isArray(label) ? label[1] : undefined }));
 const STATUS = V({ investigation: ['Investigation', 'An authority has opened an investigation. Nothing has been decided. An investigation is not a finding of wrongdoing.'], complaint: ['Complaint or lawsuit filed', 'The claims are allegations that have not been proven.'],
   preliminary_finding: 'Preliminary finding', final_decision: 'Decision or judgment', under_appeal: 'Decision under appeal', overturned: 'Overturned or annulled', settled: ['Settled', 'A settlement is not a finding of wrongdoing.'], closed_without_finding: 'Closed without a finding' });
@@ -261,7 +262,17 @@ const wtCheck = (r) => [
   { id: 'legal_basis', ok: !!(r.legal_basis_law && r.legal_basis_quote), text: 'The law and its quoted words are recorded' },
   { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
 ];
+const ctCheck = (r) => [
+  { id: 'promise', ok: !!(r.promise_quote && r.instrument_url), text: 'The promise is quoted, with its instrument and official link' },
+  { id: 'evidence', ok: ['not_yet_assessed', 'not_yet_due'].includes(r.assessed_status) || !!r.assessed_evidence_url, text: 'The status has its evidence (or none is needed)' },
+  ...(r.assessed_status === 'not_kept' ? [{ id: 'not_kept', ok: !!r.not_kept_accepted_at, warn: true, text: r.not_kept_accepted_at ? '"Not kept" was accepted by the owner' : '"Not kept" waits for the owner: shown as "not yet assessed" until accepted' }] : []),
+  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
+];
 const DATASETS = {
+  'commitments-tracker': { records: CT_RECORDS, fields: CT_FIELDS, check: ctCheck, label: 'Promise', plural: 'Commitments Tracker', prefix: 'CT', name: 'Commitments Tracker (sample data)', enums: { status: CT_STATUS, assessed_status: CT_STATUS, topic: CT_TOPIC },
+    sourceTypes: [{ code: 'instrument', label: 'The instrument itself (official page)' }, { code: 'organisation_document', label: 'The organisation\'s own document or page' }, { code: 'official_evaluation', label: 'Official evaluation' }, { code: 'regulator', label: 'Regulator\'s decision or finding' }], eventTypes: [],
+    rules: [{ id: 'one_promise', text: 'One record is one single promise. "Not kept" needs a primary source and is shown only after the owner accepts it; with no evidence, the status is "not yet assessed".' }],
+    official: ['instrument', 'organisation_document', 'official_evaluation', 'regulator', 'official_record'], prepareLabel: 'Promises come from research runs (npm run commitments-tracker:import)', sources: [], origins: [{ origin: 'research:commitments-tracker', n: 4 }], prepared: { sources: { total: 0 } } },
   'where-to-turn': { records: WT_RECORDS, fields: WT_FIELDS, check: wtCheck, label: 'Route', plural: 'Where to turn', prefix: 'WT', name: 'Where to turn (sample data)', enums: { authority_type: WT_TYPE },
     sourceTypes: [{ code: 'authority_page', label: 'Official page of the authority' }, { code: 'legal_text', label: 'Official text of the law' }, { code: 'official_guidance', label: 'Official guidance' }], eventTypes: [],
     rules: [{ id: 'one_route', text: 'One route: one country, one kind of decision, one authority. Every field keeps its source\'s words, or reads "not stated".' }],

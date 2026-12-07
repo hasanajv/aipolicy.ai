@@ -213,6 +213,12 @@
             "trackers": ["thresholds", "export_controls"],
             "related": ["/intelligence-hub/law-and-standards/"]
           }
+        },
+        {
+          "key": "commitments",
+          "label": "Commitments Tracker",
+          "href": "/observatories/frontier-ai-commitments/commitments/",
+          "liveWhen": "commitmentsTracker"
         }
       ]
     },

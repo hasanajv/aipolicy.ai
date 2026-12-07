@@ -27,7 +27,8 @@ import { stateDutiesDemo } from './demo-state-duties.js';   // S3 duties on the 
 import { intelObservatoriesDemo } from './demo-intel-observatories.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
-import { whereToTurnDemo } from './demo-where-to-turn.js';   // Where to turn review queue (sample routes only, marked demo)
+import { whereToTurnDemo } from './demo-where-to-turn.js';
+import { commitmentsDemo } from './demo-commitments.js';   // Commitments Tracker review queue (sample promises only, marked demo)   // Where to turn review queue (sample routes only, marked demo)
 import { governanceDemo } from './demo-governance.js';
 import { coverageDemo } from './demo-coverage.js';
 import { apiDemo } from './demo-api.js';
@@ -330,6 +331,8 @@ export async function request(method, path, body, { file = false, text = false, 
   }
   const wtt = whereToTurnDemo({ method, seg, body, can, ok, bad, log, me });   // Where to turn (sample routes only)
   if (wtt) return wtt;
+  const ctr = commitmentsDemo({ method, seg, body, can, ok, bad, log, me });   // Commitments Tracker (sample promises only)
+  if (ctr) return ctr;
   const obs = observatoryDemo({ method, seg, q, body, me, can, ok, bad, log });   // observatories (sample records only)
   if (obs) return obs;
   const gov = governanceDemo({ method, seg, q, body, me, caps: ROLE_CAPABILITIES[me.accountRole] ?? [], can, ok, bad, log });   // Governance Implementation (sample indicators and proposals only)

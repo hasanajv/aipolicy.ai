@@ -16,7 +16,8 @@ const DBS = [
   ['evaluations', 'AI System Evaluation & Audit Database', 'observatories', 'observatory', 3, 1, 2, 1, 6, 0],
   ['standards-implementation', 'Standards Implementation Tracker', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],
   ['accountability', 'AI Accountability & Remedy Database', 'observatories', 'observatory', 5, 1, 2, 1, 8, 0],
-  ['where-to-turn', 'Where to turn', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],   // sample routes (demo-where-to-turn.js)
+  ['where-to-turn', 'Where to turn', 'observatories', 'observatory', 2, 1, 1, 0, 3, 0],
+  ['commitments-tracker', 'Commitments Tracker', 'observatories', 'observatory', 3, 2, 1, 0, 4, 0],   // sample promises (demo-commitments.js)   // sample routes (demo-where-to-turn.js)
   ['governance-implementation', 'AI Governance Implementation Database', 'observatories', 'governance', 6, 2, 4, 0, 4, 0],
   // aipolicy 2.0 Pillar 2: the observatories' two record datasets (the 4 observatories are views; sample counts)
   ['ai-models', 'AI Models', 'observatories', 'observatory', 0, 0, 3, 0, 3, 0],

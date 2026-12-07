@@ -24,3 +24,9 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - uscode.house.gov | HTTP 404 on section view addresses | where-to-turn batch 2; U.S. Code read from www.govinfo.gov (official, 2023 edition) instead | 2026-12-07
 - www.pipc.go.kr (page /eng/user/lgp/ntp/reportingInfringement.do) | connection reset, twice; the English home page was reachable | where-to-turn batch 2 (Korea) | 2026-12-07
 - www.law.go.kr, www.fedlex.admin.ch, www.diskrimineringsnemnda.no, reportfraud.ftc.gov | not blocked, but the page text is loaded by script and could not be read with a plain request (Swiss law was read from fedlex.data.admin.ch, official) | where-to-turn batch 2 | 2026-12-07
+- www.g42.ai | HTTP 403 on the framework PDF address | commitments batch 1 (G42 safety framework, Seoul commitments) | 2026-12-07
+- ai.meta.com | HTTP 500 on /static-resource/meta-frontier-ai-framework/ (not a block; the document could not be opened; Meta's announcement on about.fb.com was reachable) | commitments batch 1 | 2026-12-07
+- x.ai | the framework address redirected to spacexsi.com and returned HTTP 404 (not a block; document not found at the address tried) | commitments batch 1 (xAI, Seoul commitments) | 2026-12-07
+- x.ai | HTTP 403 on /safety (the framework PDF address tried in batch 1 still redirects to spacexsi.com and returns HTTP 404) | commitments batch 2 (xAI safety framework) | 2026-12-07
+- ai.meta.com | HTTP 500 again on /static-resource/meta-frontier-ai-framework (first version, February 2025; not a block). Version 2 at /static-resource/Meta_Advanced-AI-Scaling-Framework-v2 was reachable | commitments batch 2 | 2026-12-07
+- www.gov.uk | HTTP 404 on a guessed address for the AI safety institutes network mission statement (not a block; the NIST fact sheet was used instead) | commitments batch 2 | 2026-12-07

@@ -13,6 +13,8 @@ import './standards-implementation/collect.js';
 import { ACCOUNTABILITY } from './accountability/definition.js';
 // Monday prompt Phase 2 A (7 Dec 2026): Where to turn, database 9 (docs/WHERE-TO-TURN.md)
 import { WHERE_TO_TURN } from './where-to-turn/definition.js';
+// Monday prompt Phase 2 B (7 Dec 2026): Commitments Tracker, inside the Frontier AI & Commitments Observatory (docs/COMMITMENTS-TRACKER.md)
+import { COMMITMENTS_TRACKER } from './commitments-tracker/definition.js';
 // aipolicy 2.0 Phase 3: the two record types of the intelligence observatories (docs/OBSERVATORIES.md)
 import { AI_MODELS } from './ai-models/definition.js';
 import './ai-models/collect.js';
@@ -40,7 +42,7 @@ import { fromOpenAlex } from './research-publications/connectors.js';
 import { candidatesFromItems as holdPublications } from './research-publications/collect.js';
 setPublicationPort({ fromOpenAlex, hold: (db, sourceId, items, stats) => holdPublications(db as any, sourceId, items as any, stats as any) });
 
-const DEFINED = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, WHERE_TO_TURN, AI_MODELS, RESEARCH_PUBLICATIONS, OBSERVATORY_DEVELOPMENTS,
+const DEFINED = [ENFORCEMENT, IMPACT_ASSESSMENTS, EVALUATIONS, STANDARDS_IMPLEMENTATION, ACCOUNTABILITY, WHERE_TO_TURN, COMMITMENTS_TRACKER, AI_MODELS, RESEARCH_PUBLICATIONS, OBSERVATORY_DEVELOPMENTS,
   SAFETY_COMMITMENTS, SAFETY_FRAMEWORKS, STRATEGIC_MEASURES,
   AI_RISK_REGISTER, AI_SECURITY_INCIDENTS, AI_RISK_ASSESSMENTS, SOCIOECONOMIC_EVIDENCE, SOCIOECONOMIC_INDICATORS, PUBLIC_OPINION_AI];
 /** Every scaffold dataset, in Target Registry order (modules/targets/registry.ts): a definition the registry does not list,

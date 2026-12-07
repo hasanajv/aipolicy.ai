@@ -1,0 +1,10 @@
+---
+// Commitments Tracker — the tracker page (inside the Frontier AI & Commitments Observatory). Hidden until the go-live
+// threshold (site feature commitmentsTracker).
+import Shell from '../../../../components/observatory/CommitmentsShell.astro';
+import Explorer from '../../../../components/observatory/CommitmentsExplorer.jsx';
+import T from '../../../../content/commitments-tracker.json';
+---
+<Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <Explorer client:load />
+</Shell>

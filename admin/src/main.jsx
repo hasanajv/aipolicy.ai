@@ -88,7 +88,8 @@ import SearchPage from './pages/core/Search.jsx';
 import ObservatoryArea from './pages/observatory/index.jsx';
 import IntelObservatory from './pages/observatory/Intel.jsx';
 import GovernanceArea from './pages/observatory/Governance.jsx';
-import WhereToTurnReview from './pages/observatory/WhereToTurnReview.jsx';   // Where to turn: the owner's review queue (Phase 2 A, 7 Dec 2026)
+import WhereToTurnReview from './pages/observatory/WhereToTurnReview.jsx';
+import CommitmentsReview from './pages/observatory/CommitmentsReview.jsx';   // Commitments Tracker: the owner's review queue (Phase 2 B, 7 Dec 2026)   // Where to turn: the owner's review queue (Phase 2 A, 7 Dec 2026)
 import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible, visibleParts } from './sections.jsx';
 import { DATABASES_8, OBSERVATORIES_4, idsOf } from './grouping.js';
 import Readers from './pages/Readers.jsx';
@@ -399,6 +400,7 @@ function App() {
   else if (top === 'corrections') page = <Corrections key={id ?? 'list'} id={id ?? null} />;   // M7.5 (each list limited to the person's datasets by the API)
   else if (top === 'changes') page = can('sources') ? <Changes key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'where-to-turn') page = can('observatories') ? <WhereToTurnReview /> : <NotAllowed />;
+  else if (top === 'commitments-tracker') page = can('observatories') ? <CommitmentsReview /> : <NotAllowed />;
   else if (top === 'observatory') { const [, , slug, sub, item] = route.split('/'); page = can('observatories') ? <ObservatoryArea key={`${slug}/${sub}/${item}`} slug={slug} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'governance') { const [, , sub, item] = route.split('/'); page = can('observatories') || (me.capabilities ?? []).includes('observatories:approve_indicators') ? <GovernanceArea key={`${sub}/${item}`} sub={sub} item={item} me={me} /> : <NotAllowed />; }
   else if (top === 'data-quality') page = can('datasets') ? <Quality /> : <NotAllowed />;

@@ -840,6 +840,10 @@
   {
    "file": "377_where_to_turn.sql",
    "sha256": "a01cfcdcfcb62f6c28f6ce056d2316b7661cc3cf55c55286a1580c669189241b"
+  },
+  {
+   "file": "378_commitments_tracker.sql",
+   "sha256": "6e3810aee24d310bbf64a302bf2df52590bceb0a32e448651913408862598bdc"
   }
  ]
 }

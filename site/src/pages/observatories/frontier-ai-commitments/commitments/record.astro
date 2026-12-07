@@ -1,0 +1,11 @@
+---
+// Commitments Tracker — one promise (?id=CT-…). noindex and not in the sitemap (its address carries the id).
+import Shell from '../../../../components/observatory/CommitmentsShell.astro';
+import RecordPage from '../../../../components/observatory/CommitmentsRecord.jsx';
+import T from '../../../../content/commitments-tracker.json';
+import CorrectionRoute from '../../../../components/CorrectionRoute.astro';
+---
+<Shell title={T.record.title} lede={T.record.lede} section="record" noindex>
+  <RecordPage client:load />
+  <CorrectionRoute dataset="commitments-tracker" />
+</Shell>

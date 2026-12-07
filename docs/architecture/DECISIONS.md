@@ -465,3 +465,16 @@ Approved by the owner: the name "Where to turn" and the description *"Who overse
 - **Owner review:** admin review queue sorted by risk with Accept / Reject (unpublish with a reason; public Corrections entry) / Fix, Approve / Decline for held routes, and an Excel export for review.
 - The first batch is **not imported yet**: `batch-1.jsonl` has no check results or gate file, so every route would be held.
 - Record: `docs/WHERE-TO-TURN.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 A — Where to turn").
+
+## 7 Dec 2026 — Commitments Tracker, inside the Frontier AI & Commitments Observatory (Monday prompt, Phase 2 B + Phase 10 A statuses)
+
+Approved by the owner: the name "Commitments Tracker" and the description *"Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept."*
+
+- **One record = one single promise**, on the shared observatory scaffold: `obs_records` + `ctr_promises`, migration 378 (reversible; nothing is deleted). A new dataset (`commitments-tracker`, ids CT-…), not an extension of the older Safety Commitments tracker (migration 311), which stays unchanged; carrying its records over is a proposal for the owner.
+- **Final status schema now** (Phase 10 A built in): kept, partly kept, not kept, withdrawn, not yet assessed, not yet due, extended; check-by date with its basis and "what would show it was kept"; extended keeps both dates and the announcement. Database checks: no evidenced status without the evidence's address and words; extended needs the announcement; not yet due needs a check-by date.
+- **Two status layers.** The assessed status is internal; the public status is written by the trigger `ctr_promise_status`. An assessed "not kept" without the owner's acceptance is shown as "not yet assessed" with no evidence (rule 6); the record itself is published under decision P. Accept / do not accept in the review queue; a later change clears an acceptance.
+- **Status history from the first change:** `ctr_status_history`, append-only, written by a trigger (dated, with the evidence); public endpoint `/v1/commitments-tracker/records/:id/status-history` shows each entry as it was shown at the time.
+- **Hidden until the go-live threshold** (every signatory × each of the 8 items of the 2023 White House and 2024 Seoul commitments: 280 pairs, published and checked): `ds_datasets.public = false`, unlisted in the dictionary, site feature `commitmentsTracker` driven by `site/src/content/commitments-tracker-live.json` (job `commitments-tracker:live`); the observatory's part link "Commitments Tracker" carries `liveWhen`.
+- **Owner review:** queue sorted by risk, Accept / Reject / Fix, Approve / Decline, accept-not-kept / reject-not-kept, "Due soon" (60 days + overdue), Excel export.
+- The importer (`commitments-tracker:import`, research files `api/data/research-2026-12/commitments/*.jsonl`) is built but **not run** in Phase 2.
+- Record: `docs/COMMITMENTS-TRACKER.md`; wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 2 B — Commitments Tracker").

@@ -145,7 +145,7 @@ const SLUG_HOME: Record<string, string> = {
 };
 /** The observatory record datasets (obs_records.dataset) and where their records are shown. */
 const RECORD_DATASET_HOME: Record<string, string> = {
-  'ai-models': 'frontier-ai-commitments',
+  'ai-models': 'frontier-ai-commitments', 'commitments-tracker': 'frontier-ai-commitments',   // Commitments Tracker (Phase 2 B, 7 Dec 2026)
   'safety-commitments': 'safety-risk', 'safety-frameworks': 'safety-risk',
   'ai-risk-register': 'safety-risk', 'ai-security-incidents': 'safety-risk', 'ai-risk-assessments': 'safety-risk',
   'socioeconomic-evidence': 'ai-society', 'socioeconomic-indicators': 'ai-society', 'public-opinion-ai': 'ai-society',

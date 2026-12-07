@@ -21,7 +21,7 @@ import { SCAFFOLD_DATASETS } from '../targets/registry.js';
 /** Databases built in development whose dated snapshots start with their first record, before they are listed publicly
  *  (Monday prompt of 7 Dec 2026, Phase 2: "record versions and dated snapshots from the first record"). A snapshot is
  *  internal until the database is listed (GET /v1/datasets/:id/snapshots answers only for listed datasets). */
-export const SNAPSHOT_BEFORE_LISTING: string[] = ['where-to-turn'];
+export const SNAPSHOT_BEFORE_LISTING: string[] = ['where-to-turn', 'commitments-tracker'];
 
 export class SnapshotError extends Error { constructor(public code: string, public status: 400 | 404 = 400) { super(code); } }
 

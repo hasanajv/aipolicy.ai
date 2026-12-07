@@ -172,7 +172,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/evidence(\/|$)/, rw('sources')],
   [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],
-  [/^\/where-to-turn(\/|$)/, rw('observatories')],       // Where to turn (database 9): the owner's review of decision P (admin/where-to-turn.ts)
+  [/^\/where-to-turn(\/|$)/, rw('observatories')],
+  [/^\/commitments-tracker(\/|$)/, rw('observatories')],   // Commitments Tracker: the owner's review (admin/commitments-tracker.ts)       // Where to turn (database 9): the owner's review of decision P (admin/where-to-turn.ts)
   [/^\/held(\/|$)/, rw('observatories')],                // records held by the independent source check (migration 257): approve and publish, edit, keep held, reject
   // M3.25–M3.27 AI Governance Implementation Observatory: the researchers' decisions, then the workspace
   [/^\/governance\/approval(\/|$)/, { read: 'observatories:approve_indicators', write: 'observatories:approve_indicators' }],
