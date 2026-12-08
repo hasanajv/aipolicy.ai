@@ -77,6 +77,11 @@
             "flag"
           ],
           [
+            "Look up a public office",
+            "/public-offices/",
+            "pin"
+          ],
+          [
             "Check a report you sent",
             "/report-bias/status/",
             "check"
@@ -318,6 +323,11 @@
             "Report AI bias",
             "/report-bias/",
             "flag"
+          ],
+          [
+            "Look up a public office",
+            "/public-offices/",
+            "pin"
           ],
           [
             "Check a report you sent",

@@ -35,7 +35,7 @@
       "status": "available",
       "name": "Research reports from the databases",
       "text": "Bespoke reports drawn from the published records of the aipolicy databases: comparisons across jurisdictions, trends over time and sector overviews.",
-      "basis": "The ten aipolicy databases"
+      "basis": "The aipolicy databases"
     },
     {
       "id": "training",

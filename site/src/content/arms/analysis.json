@@ -6,7 +6,7 @@
     "description": "aipolicy Research & Analysis: aipolicy's research programme, built for peer review, and data analysis tools that compare jurisdictions, chart records over time and list significant developments, counted from published records.",
     "kicker": "Research & Analysis",
     "title": "Research and data analysis, from the published records.",
-    "lede": "Our own research programme, built for peer review, and tools that analyse the published records of the aipolicy databases and observatories: compare jurisdictions side by side, follow events on a timeline, read trends and significant developments. Every number links to the records behind it; none is a score or a ranking.",
+    "lede": "Our own research programme, built for peer review, and tools that analyse the published records of the aipolicy databases and observatories: compare jurisdictions side by side, follow events on a timeline, read trends and significant developments. Every number links to the records behind it. The analysis tools count and never score; the AI Accountability Index scores a jurisdiction only where enough evidence is recorded.",
     "jump": {
       "label": "On this page",
       "ask": "Ask aipolicy",

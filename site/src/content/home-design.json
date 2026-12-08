@@ -58,9 +58,9 @@
     "title": "Four things you can check for yourself",
     "items": [
       { "glyph": "text", "title": "Exact text, not summaries", "text": "Many trackers tell you a law exists. aipolicy shows what it says: each law is read against the same list of questions, and every answer gives the article, the exact words of the official text and the date it was read." },
-      { "glyph": "gate", "title": "Every fact linked to its source", "text": "Every record links to its source, and says what kind of evidence stands behind it. Monthly updates are approved by a person before they are published. Corrections are public and dated." },
+      { "glyph": "gate", "title": "Every fact linked to its source", "text": "Every record links to its source, and says what kind of evidence stands behind it. Each record says whether a person has reviewed it. Corrections are public and dated." },
       { "glyph": "linked", "title": "Governance and AI, connected", "text": "The rules, the cases, the incidents and the government uses of AI are kept as linked records in one place, next to a watch on how AI itself is changing." },
-      { "glyph": "noscore", "title": "No scores", "text": "aipolicy does not score or rank countries or companies. It says what it covers and what it does not." }
+      { "glyph": "noscore", "title": "No score without evidence", "text": "aipolicy counts what it has recorded and says what it covers and what it does not. Its one index, the AI Accountability Index, scores a jurisdiction only where enough evidence is recorded." }
     ]
   },
   "live": {

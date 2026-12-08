@@ -273,6 +273,8 @@ main:has(> .hb) { padding-bottom: 64px; min-height: 50vh; }
 @media (max-width: 760px) {
   html body :is(.dv-csv, .dv-panel a[download], .dbo__bar-name, .obs-product__explore, .obs-linkbtn, .hm-more, .hf__cut, .footer-link, .hdr-report--phone) { min-height: 44px; display: inline-flex; align-items: center; }
   html body .dv-more summary { min-height: 44px; display: flex; }
+  /* footer links stay inline blocks: as flex boxes they dropped the spaces around the brand name ("How aipolicy is built") */
+  html body a.footer-link[href] { display: inline-block; box-sizing: border-box; line-height: 20px; padding-block: 12px !important; }
 }
 /* #36: no text under 11 px (mono labels) or 12 px (everything else) on phones */
 @media (max-width: 760px) {

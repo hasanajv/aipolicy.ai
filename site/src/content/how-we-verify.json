@@ -76,14 +76,14 @@
           "Program",
           "Independent AI check (first release)"
         ],
-        "fail": "In the first release, an item whose quotation is not found is not released. It stays in the review queue for a person."
+        "fail": "An item whose quotation is not found is not published by the check. Two independent judges decide it; what they reject stays unpublished, with its reason."
       },
       {
         "title": "Date checked",
         "text": "The date in the record is compared with the source. It is kept as precisely as the source gives it: a year, a month or a day.",
         "by": [
           "Independent AI check (first release)",
-          "Person (monthly updates)"
+          "Independent check (monthly updates)"
         ],
         "fail": "A date the source does not give stays empty. It is never filled in."
       },
@@ -100,7 +100,7 @@
         "text": "Nothing is public unless it was approved and published, and the database stores on what basis. Before approval the server runs a fixed checklist.",
         "by": [
           "Server checklist",
-          "Person, or the stored basis"
+          "Independent check, two judges, or the stored basis"
         ],
         "fail": "A blocking item on the checklist stops publication. What fails stays in the review queue and is not shown."
       },
@@ -159,15 +159,15 @@
         "Quotation found word for word",
         "Date and facts confirmed"
       ],
-      "foot": "An item is released only when every field that was checked was confirmed and the quotation was found. Everything else stays in the review queue for a person. These approvals are recorded under a separate, clearly named account, “aipolicy first release — AI-checked”, and can be reversed. No person read these items one by one."
+      "foot": "An item is released only when every field that was checked was confirmed and the quotation was found. Everything else was held and is decided by two independent judges, as for monthly updates. These approvals are recorded under a separate, clearly named account, “aipolicy first release — AI-checked”, and can be reversed. No person read these items one by one."
     },
     "monthly": {
       "key": "Every monthly update",
-      "title": "Approved by a person",
-      "text": "From the first monthly update on, every new or changed item goes to the review queue and is approved by a person in the admin. There is no automatic approval.",
+      "title": "Checked independently, then published",
+      "text": "Since 2 December 2026, records added by monthly updates are published after an independent check against their sources, and carry a label saying that a person has not reviewed them. A record the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
       "ticks": [
         "Sources are read again on the schedule, monthly by default",
-        "The server checklist runs before approval",
+        "The server checklist runs before publication",
         "Every change is kept as a dated version on the record"
       ],
       "foot": "The record page shows the version history and the public changes."

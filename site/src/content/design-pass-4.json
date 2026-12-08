@@ -196,8 +196,8 @@
     "founder": "Founder. Research on algorithmic fairness, AI governance and the EU AI Act."
   },
   "independence": {
-    "withRegistry": "We are building a paid advisory service. We also run a registry of algorithmic harm. Those two facts have to be separated by structure, not by good intentions.",
+    "withRegistry": "We run a paid advisory service. We also run a registry of algorithmic harm. Those two facts have to be separated by structure, not by good intentions.",
     "withRegistryLiveWhen": "biasReporting",
-    "withoutRegistry": "We are building a paid advisory service next to our public work. The two have to be separated by structure, not by good intentions."
+    "withoutRegistry": "We run a paid advisory service next to our public work. The two have to be separated by structure, not by good intentions."
   }
 }

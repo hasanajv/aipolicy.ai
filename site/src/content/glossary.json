@@ -1898,7 +1898,7 @@
       "term": "Not a ranking",
       "aliases": [],
       "category": "How aipolicy is organised",
-      "plain": "aipolicy counts and lists; it does not score, rate or rank countries, companies or systems. A bigger count means more has been recorded.",
+      "plain": "aipolicy counts and lists; its databases and analysis tools do not score, rate or rank countries, companies or systems. A bigger count means more has been recorded. The one exception is the AI Accountability Index, which scores a jurisdiction only where enough evidence is recorded and shows ranks as ranges.",
       "related": [
         "coverage",
         "indicator"

@@ -214,12 +214,11 @@ export default function SignIn({ next = '', onSignedIn, idPrefix = 'si' }) {
   const wa = Boolean(methods?.whatsapp);
   return (
     <div class="acct__signin" data-signin>
-      <div class="acct__choice" role="group" aria-label={T.chooseLabel}>
+      {/* Everything shown is Live (CLAUDE.md rule 1): the e-mail / WhatsApp choice appears only once WhatsApp sign-in operates */}
+      {wa && <div class="acct__choice" role="group" aria-label={T.chooseLabel}>
         <button type="button" class="acct__choice-btn" aria-pressed={choice === 'email'} data-choose="email" onClick={() => setChoice('email')}>{T.chooseEmail}</button>
-        <button type="button" class="acct__choice-btn" aria-pressed={choice === 'whatsapp'} data-choose="whatsapp" disabled={!wa}
-          aria-describedby={wa ? undefined : `${idPrefix}-wa-off`} onClick={() => setChoice('whatsapp')}>{T.chooseWhatsApp}</button>
-      </div>
-      {methods && !wa && <p class="acct__muted" id={`${idPrefix}-wa-off`} data-whatsapp-off>{T.whatsappOff}</p>}
+        <button type="button" class="acct__choice-btn" aria-pressed={choice === 'whatsapp'} data-choose="whatsapp" onClick={() => setChoice('whatsapp')}>{T.chooseWhatsApp}</button>
+      </div>}
       {choice === 'whatsapp' && wa
         ? <><p class="acct__muted">{T.howWhatsApp}</p><PhoneCode idPrefix={`${idPrefix}-wa`} onDone={() => onSignedIn?.()} /></>
         : <EmailLink idPrefix={`${idPrefix}-em`} next={next} />}

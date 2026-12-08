@@ -258,7 +258,10 @@ html.is-app main details > summary { min-height: 44px; box-sizing: border-box; d
 .hx-film:empty { display: none; }
 .hx-film .hf { --hf-side: 0px; }
 .hx-film .hf__stage { padding: 0; }
-.hx-film .hf__stand, .hx-film .hf__phone, .hx-film .hf__chin, .hx-film .hf__acts { display: none !important; }
+.hx-film .hf__stand, .hx-film .hf__phone, .hx-film .hf__acts { display: none !important; }
+/* the live count under the film, as on the website (owner, 8 Dec 2026); only once the number has been read */
+.hx-film .hf__chin { border: 0; min-height: 0; padding: 10px 4px 0; justify-content: center; background: transparent; }
+.hx-film .hf__chin:not(:has(.hf__meta:not([hidden]))), .hx-film .hf__cuts { display: none !important; }
 .hx-film .hf__monitor { background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; overflow: visible; }
 .hx-film .hf__monitor::before, .hx-film .hf__monitor::after { content: none; }
 .hx-film .hf__screen { border: 0; border-radius: 18px; box-shadow: 0 0 0 1px rgba(22,26,34,.85), 0 22px 40px -24px rgba(22,26,34,.55); }

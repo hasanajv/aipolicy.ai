@@ -85,9 +85,8 @@ const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-b
 const inactiveStyle = 'font-weight:500;';
 ---
 <header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
-  {/* Desktop header (owner, 8 Dec 2026, design "L"): the logo in the very middle with "The open record ◆ {n} jurisdictions"
-      under it; Databases and Observatories to its left, Research & Analysis and News & Publications to its right; Search in
-      the left corner; the account and a round menu button (About, How we verify, Advisory, Contact) in the right corner.
+  {/* Desktop header (owner, 8 Dec 2026, design "L"): the logo in the very middle; Databases and Observatories to its left,
+      Research & Analysis and News & Publications to its right (no search: owner, 8 Dec 2026); the account and a round menu button (About, How we verify, Advisory, Contact) in the right corner.
       Report AI bias, Look up an office and the red button keep their place in a slim row above (not on Home, where they sit
       in the hero). Same links and wording as before; only the layout changed. Below 1240 px the phone menu is used. */}
   {!isHome && (showLookup || showReport || !hideCta) && (
@@ -175,10 +174,7 @@ const inactiveStyle = 'font-weight:500;';
         ))}
       </ul>
       <div class="mobile-menu__actions">
-        <a href={nav.search.href} class="mobile-menu__account">
-          <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-          {nav.search.label}
-        </a>
+        {/* owner, 8 Dec 2026: "no search" in the header, and none in its menu (the phone menu included) */}
         {showAccount && <a href={nav.account.href} class="mobile-menu__account">
           <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
           {nav.account.label}
