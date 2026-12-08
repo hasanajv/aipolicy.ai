@@ -48,3 +48,4 @@ Owner's words are quoted; the "Applied as" line is how Claude carries them out.
    - Private individuals are not "held": their names are removed and the record is judged on the rest. Allegations are published marked alleged/unproven with the subject's position, as before.
    - The label "not yet reviewed by a person" stays on research records (it is true). It is not a request to the owner.
    - Owner-review screens in the admin no longer list anything as waiting for the owner.
+18. **Header search and the two held Law & Standards records (owner, same day):** "no search" — the desktop header has no search button (removed 8 Dec) and none is added to the menu. On the two held Law & Standards round 2 records: "as u think is best" — the EN 18228/18229/18285 drafts are merged into published record 6be7665f as a new version; the NIST AI agent standards initiative stays out (rejected as out of scope, kept unpublished, not deleted).
