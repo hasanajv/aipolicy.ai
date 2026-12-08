@@ -383,7 +383,7 @@ describe('short quotations at entry (decision of 23 Nov 2026, migration 142)', (
     const r = await createRecord(ctx.db, ACCOUNTABILITY, { key: 'test:q2', fields: { ...COMPLETE, practical_text: LONG.slice(0, 300) }, sources: SOURCES }, P);
     const analyst = await staffCaller(ctx, 'analyst');
     const meta = await (await analyst('GET', '/observatories/accountability/meta')).json() as any;
-    expect(meta.all_fields.filter((f: any) => f.quote_limit).map((f: any) => f.name).sort()).toEqual(['accessibility_text', 'appeal_text', 'costs_text', 'eligibility_text', 'human_review_text', 'languages_text', 'practical_text', 'procedure_text', 'remedies_text', 'time_limits_text', 'use_text'].sort());
+    expect(meta.all_fields.filter((f: any) => f.quote_limit).map((f: any) => f.name).sort()).toEqual(['accessibility_text', 'appeal_text', 'costs_text', 'eligibility_text', 'human_review_text', 'languages_text', 'outcome_source_quote', 'practical_text', 'procedure_text', 'remedies_text', 'time_limits_text', 'use_text'].sort());
     expect(meta.all_fields.find((f: any) => f.name === 'legal_basis_text').quote_limit).toBeNull();   // the official text of a law is not limited
     const res = await analyst('PUT', `/observatories/accountability/records/${r.id}`, { fields: { use_text: `${COMPLETE.use_text} ${'x'.repeat(300)}` } });
     expect(res.status).toBe(400);

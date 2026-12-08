@@ -33,3 +33,23 @@ Related tools (run from `api/`):
 - `npx tsx scripts/research-lint.mts --dir data/research-<yyyy-mm>`: checks research files against collection rules C1–C8 and prints a coverage line per batch.
 - `npx tsx scripts/research-release.mts --input <export.json> --dataset <id> --name "<name>" --out <dir>`: builds a versioned release package (tidy CSV, country-year panel, datapackage.json, checksums, CITATION.cff/.bib).
 - Sub-national codes: `resolveJurisdiction()` in `api/src/modules/research-data/jurisdictions.ts` reads text such as "California (state)" into `US-CA` (first-level ISO 3166-2 subdivisions of 19 countries, generated from the iso-codes lists into `subdivisions-data.ts`).
+
+## Backfill: filling empty fields with field-level provenance (Track B1, 8 Dec 2026)
+
+A backfill file (`api/data/research-<yyyy-mm>/<dataset>/backfill-*.jsonl`) has one line per field of one existing record:
+`id`, `record_id`, `field`, `value` (or `missing_reason`, a code of `missing-codes.json`), a short verbatim `quote`, `source_url`,
+`archive_url` (or `archive_note` saying archive.org has no snapshot), `retrieved`, and the independent check's `check_result`
+(`pending`, `pass`, `fail`, `verified_via_proxy`; a proxy line also gives `official_url` and `proxy_name`).
+
+- `api/scripts/research-lint.mts` lints these lines in backfill mode (rules C1, C3–C6, C8).
+- `api/scripts/backfill-import.mts --db <url> --file <backfill.jsonl> [--dry]` imports only when the check file
+  `<file>-check.md` states the gate PASSED and the lint finds no error, and only `pass` / `verified_via_proxy` values. It fills
+  EMPTY fields only (a filled field is never overwritten: listed as a conflict), never bends a dataset rule to fit a value
+  (listed as blocked), writes through the dataset's own write path so the record gets a new version whose reason names the line,
+  source, quotation, archived copy and check, and stores the evidence per field in `rec_field_provenance` (migration 388) with the
+  version it created. Every value carries the label "not yet reviewed by a person". Idempotent.
+- The record answers (`/v1/algorithms/systems/:id`, every observatory's `/records/:id`) list `field_provenance`; the record pages
+  show it as "Values added from the source", with the proxy note where the official site could not be opened automatically.
+- Supported so far: Algorithm Register entries (`start_date`, `end_date`, `source_updated`, `first_published`) and Impact
+  Assessments (`risks_text`, `mitigation_text`, `conclusion_stated`, `assessed_on`, `published_on`, `document_url`). Other datasets
+  are added as targets in the importer.

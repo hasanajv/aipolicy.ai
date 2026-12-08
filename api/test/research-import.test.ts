@@ -379,6 +379,17 @@ describe('research importer: remedy outcome lines (Phase 3, dataset 4; outcome f
       const s = (await db.query<any>(`SELECT source_type FROM obs_sources WHERE record_id = $1 AND url = $2`, [x.id, x.outcome_source_url])).rows[0];
       expect(['decision', 'official_guidance', 'institution_page']).toContain(s?.source_type);
     }
+    // the public record page and the downloads carry the outcome (the completeness rule judges it within outcome records)
+    const { publicRecord, exportRows, PUB } = await import('../src/modules/observatory/public.js');
+    const { ACCOUNTABILITY } = await import('../src/modules/datasets/accountability/definition.js');
+    const pub: any = await publicRecord(db, ACCOUNTABILITY, by('iTutorGroup').id);
+    expect(pub).toMatchObject({ outcome_type: 'settlement', outcome_currency: 'USD', outcome_date: '2023-09-11', outcome_source_quote: 'iTutorGroup to Pay $365,000 to Settle EEOC Discriminatory Hiring Suit' });
+    expect(pub.labels.outcome_type).toBe('Settlement');
+    const ex = await exportRows(db, ACCOUNTABILITY, `${PUB} AND o.dataset = 'accountability'`, []);
+    for (const c of ['outcome_type', 'outcome_amount', 'outcome_currency', 'outcome_amount_note', 'outcome_people_covered', 'outcome_date', 'outcome_source_url', 'outcome_source_quote']) expect(ex.head).toContain(c);
+    const row = ex.data.find((x) => x[0] === by('iTutorGroup').id)!;
+    expect(row[ex.head.indexOf('outcome_type')]).toBe('Settlement');
+    expect(row[ex.head.indexOf('outcome_amount')]).toBe(365000);
     // the database refuses an outcome value without its type, and an amount without its currency
     const id = by('Social Insurance Agency').id;
     await expect(db.query(`UPDATE acc_mechanisms SET outcome_amount = 5 WHERE id = $1`, [id])).rejects.toThrow(/acc_outcome_amount_currency/);

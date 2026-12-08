@@ -1,0 +1,51 @@
+{
+ "records_before": 59,
+ "records_after": 59,
+ "snapshot": null,
+ "files": [
+  {
+   "file": "deep-r2-where-to-turn.jsonl",
+   "gate": "passed",
+   "lines": 21,
+   "published": [
+    "wtt-2026-12-r2-01",
+    "wtt-2026-12-r2-02",
+    "wtt-2026-12-r2-03",
+    "wtt-2026-12-r2-04",
+    "wtt-2026-12-r2-05",
+    "wtt-2026-12-r2-06",
+    "wtt-2026-12-r2-07",
+    "wtt-2026-12-r2-08",
+    "wtt-2026-12-r2-09",
+    "wtt-2026-12-r2-10",
+    "wtt-2026-12-r2-11",
+    "wtt-2026-12-r2-12",
+    "wtt-2026-12-r2-13",
+    "wtt-2026-12-r2-14",
+    "wtt-2026-12-r2-15",
+    "wtt-2026-12-r2-16",
+    "wtt-2026-12-r2-19"
+   ],
+   "held": [
+    {
+     "id": "wtt-2026-12-r2-17",
+     "reason": "uncertain: the official complaint page could not be read by the researcher or by the check (browser check), so the link is not confirmed; the Act is quoted from the 2019 gazetted text and later amendments were not checked. The legal content itself is confirmed from the Regulations and the Act on the authority's site.; the independent check: uncertain"
+    },
+    {
+     "id": "wtt-2026-12-r2-18",
+     "reason": "uncertain: no official complaint page is confirmed. The address given is the Commission's contact page, which does not describe a complaint route. The portal at services.ndpc.gov.ng/breach/ is titled 'Report a Breach in Data Protection and Privacy Violation' but it was not confirmed as the complaint platform named in the Directive. The legal content itself is confirmed.; the independent check: uncertain"
+    },
+    {
+     "id": "wtt-2026-12-r2-20",
+     "reason": "uncertain: the Privacy Act 2020 could not be read (www.legislation.govt.nz answered with an automated-access challenge), so no legal basis is quoted, and the pages read do not mention automated decisions. Same rule as Japan and Singapore in batch 2.; the independent check: uncertain"
+    },
+    {
+     "id": "wtt-2026-12-r2-21",
+     "reason": "uncertain: the law text was not read, so no right is quoted, and the page does not mention automated decisions. Same rule as Japan and Singapore in batch 2.; the independent check: uncertain"
+    }
+   ],
+   "existing": 0,
+   "invalid": []
+  }
+ ]
+}

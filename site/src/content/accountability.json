@@ -103,7 +103,7 @@
     "related": "Related records",
     "changes": "Changes to this record",
     "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record.",
-    "outcomeHead": "Outcome: what the people affected got",
+    "outcomeHead": "Outcome",
     "outcomeNote": "Recorded only with its official source and a quotation from it. Amounts are shown as the source states them, never converted or added together.",
     "outcome": {
       "type": "Outcome",
@@ -113,7 +113,16 @@
       "date": "Date of the outcome",
       "status": "Where it stands",
       "quote": "From the source",
-      "translation": "Translation (aipolicy)"
+      "translation": "Translation (aipolicy)",
+      "types": {
+        "compensation": "Compensation",
+        "settlement": "Settlement",
+        "refund": "Refund or repayment",
+        "reinstatement": "Reinstatement",
+        "apology": "Apology",
+        "policy_change": "Policy change",
+        "other": "Other outcome"
+      }
     }
   },
   "methodology": {

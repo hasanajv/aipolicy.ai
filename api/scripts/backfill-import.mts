@@ -1,7 +1,7 @@
 // Backfill importer (Track B1 of docs/prompts/DATASET-EXCELLENCE-PLAN.md): fills EMPTY fields of existing records from a
 // checked backfill file, one field per line, with field-level provenance (migration 388).
 //
-//   npx tsx scripts/backfill-import.mts --db <DATABASE_URL> --file data/research-2026-12/<dataset>/backfill-<...>.jsonl [--dry] [--report <file.json>]
+//   npx tsx scripts/backfill-import.mts --db <DATABASE_URL> --file data/research-2026-12/<dataset>/backfill-<...>.jsonl [--dry] [--report <file.json>] [--no-migrate]
 //
 // Before anything is written:
 //   - the independent check file <file>-check.md must exist and state that the batch PASSED (a HELD batch is refused);
@@ -17,7 +17,8 @@
 //   - one rec_field_provenance row per filled field carries the evidence and the version it created. Every value is
 //     labelled "not yet reviewed by a person" until a person confirms it.
 // Datasets: Algorithm Register entries (AR-, algo_systems), Impact Assessments (IA-, observatory records) and
-// Accountability & Remedy mechanisms (AM-, observatory records; rules in modules/research-data/backfill-accountability.ts). Other record
+// Accountability & Remedy mechanisms (AM-, observatory records; rules in modules/research-data/backfill-accountability.ts) and
+// Evaluations (EV-, observatory records; rules in modules/research-data/backfill-evaluations.ts). Other record
 // types are reported as "unsupported" and left alone. Idempotent: a line already imported (provenance row exists) is skipped.
 // Runs the pending migrations first (388 creates the provenance table). PGlite: openDb takes the folder's lock.
 import fs from 'node:fs';
@@ -34,6 +35,8 @@ import { IMPACT_ASSESSMENTS } from '../src/modules/datasets/impact-assessments/d
 import { applyCheckCorrections, loadRecord } from '../src/modules/observatory/store.js';
 import { ACCOUNTABILITY } from '../src/modules/datasets/accountability/definition.js';
 import { ACC_FIELDS, applyAccountabilityFill, type AccLine } from '../src/modules/research-data/backfill-accountability.js';
+import { EVALUATIONS } from '../src/modules/datasets/evaluations/definition.js';
+import { EV_FIELDS, applyEvaluationFill, type EvLine } from '../src/modules/research-data/backfill-evaluations.js';
 
 const API = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -46,6 +49,7 @@ interface Line {
   retrieved?: string | null; official_url?: string | null; proxy_name?: string | null;
   // spellings of other research files: "checked" for checked_on, "date_basis" for basis, "language" of the source
   checked?: string | null; date_basis?: string | null; language?: string | null; missing_reason?: string | null;
+  check_date?: string | null; check_by?: string | null; proxy_note?: string | null;
 }
 const isEmpty = (v: unknown) => v == null || (typeof v === 'string' && v.trim() === '') || (Array.isArray(v) && !v.length);
 const translationOf = (t: Line['translation']) => (t == null ? null : typeof t === 'string' ? t : t.text ?? null);
@@ -147,7 +151,19 @@ const MECHANISMS: Target = {
       version: plan.filled.length ? await latestVersion(db, ACCOUNTABILITY.recordType, id) : null };
   },
 };
-const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS };
+/** Evaluation & Audit records: content texts, version and test date with their status and source, developer,
+ *  independence, publication date (rules in modules/research-data/backfill-evaluations.ts; outcomes wait for a person). */
+const EVALUATION_RECORDS: Target = {
+  subjectType: EVALUATIONS.recordType,
+  fields: EV_FIELDS,
+  async apply(db, id, lines, note) {
+    const plan = await applyEvaluationFill(db, id, lines as unknown as EvLine[], ACTOR, note);
+    if (!plan) return null;
+    return { filled: plan.filled as unknown as Fill[], conflicts: plan.conflicts as unknown as Outcome['conflicts'], blocked: plan.blocked as unknown as Outcome['blocked'], derived: plan.derived,
+      version: plan.filled.length ? await latestVersion(db, EVALUATIONS.recordType, id) : null };
+  },
+};
+const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS, EV: EVALUATION_RECORDS };
 
 // ------------------------------------------------------------------ the run
 async function main() {
@@ -162,7 +178,11 @@ async function main() {
   const lint = lintBatch(rel, lines as unknown as Record<string, unknown>[]);
   if (lint.summary.errors) { console.error(`NOT IMPORTED: research lint found ${lint.summary.errors} errors ${JSON.stringify(lint.summary.byRule)}`); process.exit(4); }
 
-  for (const l of lines) { l.checked_on ??= l.checked ?? null; l.basis ??= l.date_basis ?? null; }
+  for (const l of lines) {
+    l.checked_on ??= l.checked ?? l.check_date ?? null; l.checked_by ??= l.check_by ?? null; l.basis ??= l.date_basis ?? null;
+    // the proxy named in the researcher's own reader note ("... checked via <proxy>. Readers can verify it at ...")
+    l.proxy_name ??= (l.check_result === 'verified_via_proxy' && l.proxy_note ? /checked via (.+?)\. Readers can verify/.exec(l.proxy_note)?.[1] ?? null : null);
+  }
   const take = lines.filter((l) => (BACKFILL_CHECK_RESULTS as readonly string[]).includes(l.check_result) && !isEmpty(l.value) && !l.missing_reason);
   const unsupported = take.filter((l) => !TARGETS[l.record_id.slice(0, 2)]?.fields[l.field]);
   const byRecord = new Map<string, Line[]>();
@@ -172,8 +192,13 @@ async function main() {
   const report = { file: rel, gate: gate.reason, dry: DRY, lines: lines.length, eligible: take.length, unsupported: unsupported.map((l) => ({ id: l.id, record_id: l.record_id, field: l.field })),
     records: 0, filled: {} as Record<string, number>, conflicts: [] as unknown[], blocked: [] as unknown[], not_found: [] as string[], already: 0, derived: [] as unknown[], versions: 0 };
   try {
-    const applied = await migrate(db);
-    if (applied.length) console.log(`migrations applied: ${applied.join(', ')}`);
+    // --no-migrate: leave pending migrations to the job that writes them (a migration is frozen once applied); the
+    // provenance table of migration 388 must exist
+    if (process.argv.includes('--no-migrate')) await db.query(`SELECT 1 FROM rec_field_provenance LIMIT 1`);
+    else {
+      const applied = await migrate(db);
+      if (applied.length) console.log(`migrations applied: ${applied.join(', ')}`);
+    }
     const done = new Set((await db.query<{ research_line: string }>(`SELECT research_line FROM rec_field_provenance WHERE research_file = $1`, [rel])).rows.map((r) => r.research_line));
     for (const [id, all] of byRecord) {
       const pending = all.filter((l) => !done.has(l.id));

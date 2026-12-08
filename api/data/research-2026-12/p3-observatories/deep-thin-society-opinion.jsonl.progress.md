@@ -3,6 +3,7 @@ Output: deep-thin-society-opinion.jsonl (ids obs-2026-12-b3-tso-NNN; one survey 
 Tools: scratchpad/tso/tools (fetch.sh saves page text; add.py checks every quote word for word against saved text, dedups by dedup_key, looks up archive.org availability, appends one line).
 Dedup: DB copy (spo_findings = 75 Pew Global Attitudes 2025-10-15 results; obs_sources URLs) + grep of all research-2026-12 files (r2 society holds 20 Pew/Gallup/ONS opinion items).
 ## Done
-(nothing yet)
+- Ipsos AI Monitor 2026 (32 countries; pub. 2026-06-02): 206 records (6 questions x 33 rows + 8 averages). tso-001..206.
+- KPMG/University of Melbourne global trust study 2025 (47 countries; pub. 2025-04-29): 190 records (Fig 24 regulation needed 48, Fig 23 benefits>risks 48, Fig 25 regulation adequate 47, Fig 13 willing to trust 47). tso-207..396.
 ## Next
 Ipsos AI Monitor; KPMG/Melbourne trust study 2025; Eurobarometer; UK DSIT tracker; Reuters Institute; Edelman; Gallup (beyond r2); YouGov; OECD; Afrobarometer; Latinobarometro; national statistics offices.

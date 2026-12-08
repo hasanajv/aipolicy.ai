@@ -7,7 +7,8 @@ import RecordFrame from '../dbviz/RecordFrame.jsx';
 import T from '../../content/accountability.json';
 import { useApi, pageParam, safeUrl } from './lib.js';
 
-const R = T.record, F = R.fields, C = T.common;
+const R = T.record, F = R.fields, C = T.common, O = R.outcome;
+const num = (v) => (v == null || v === '' ? null : Number(v).toLocaleString('en-GB'));
 const Row = ({ k, v, a }) => (v == null || v === '' || (Array.isArray(v) && !v.length) ? null : <div data-anchor={a}><dt>{k}</dt><dd>{Array.isArray(v) ? v.join('; ') : v}</dd></div>);
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
 const KEYS = ['eligibility', 'procedure', 'time_limits', 'costs', 'human_review', 'appeal', 'remedies', 'languages', 'accessibility'];
@@ -21,7 +22,20 @@ export default function AccountabilityRecord({ id: given, initial } = {}) {
   if (typeof document !== 'undefined') document.title = `${r.title} — ${C.titleSuffix}`;
   const L = r.labels;
   return (
-    <RecordFrame r={r} T={T} dataset="accountability" base="/accountability/" chips={[{ label: L.mechanism_type }, { label: L.legal_basis_status, tone: r.legal_basis_status === 'quoted' ? 'ok' : 'plain' }, r.country_name && { label: r.country_name }]} notes={[C.standingNote]}>
+    <RecordFrame r={r} T={T} dataset="accountability" base="/accountability/" chips={[r.outcome_type && { label: L.outcome_type ?? O.types[r.outcome_type], tone: 'ok' }, { label: L.mechanism_type }, { label: L.legal_basis_status, tone: r.legal_basis_status === 'quoted' ? 'ok' : 'plain' }, r.country_name && { label: r.country_name }]} notes={[C.standingNote]}>
+      {r.outcome_type && <>
+        <h3>{R.outcomeHead}</h3>
+        <dl class="hb-kv" data-outcome>
+          <Row k={O.type} v={L.outcome_type ?? O.types[r.outcome_type]} />
+          <Row k={O.otherTypes} v={(r.outcome_other_types ?? []).map((c) => O.types[c] ?? c)} />
+          {r.outcome_amount != null && <div><dt>{O.amount}</dt><dd>{r.outcome_currency} {num(r.outcome_amount)}{r.outcome_amount_note && <div><small>{r.outcome_amount_note}</small></div>}</dd></div>}
+          {r.outcome_people_covered != null && <div><dt>{O.people}</dt><dd>{num(r.outcome_people_covered)}{r.outcome_people_note && <div><small>{r.outcome_people_note}</small></div>}</dd></div>}
+          <Row k={O.date} v={r.outcome_date} a="date" />
+          <Row k={O.status} v={r.outcome_status} />
+          {r.outcome_source_quote && <div><dt>{O.quote}</dt><dd><blockquote>{r.outcome_source_quote}</blockquote>{r.outcome_quote_translation && <p><small>{O.translation}: {r.outcome_quote_translation}</small></p>}<Link u={r.outcome_source_url} /></dd></div>}
+        </dl>
+        <p><small>{R.outcomeNote}</small></p>
+      </>}
       <dl class="hb-kv">
         <Row k={F.type} v={L.mechanism_type} />
         {r.institution_status === 'named' ? <div><dt>{F.institution}</dt><dd>{r.institution_name} · <Link u={r.institution_source} /></dd></div> : <Row k={F.institution} v={L.institution_status} />}

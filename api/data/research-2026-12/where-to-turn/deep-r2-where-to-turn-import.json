@@ -1,0 +1,51 @@
+{
+ "records_before": 59,
+ "records_after": 80,
+ "snapshot": "2026-12-08",
+ "files": [
+  {
+   "file": "deep-r2-where-to-turn.jsonl",
+   "gate": "passed",
+   "lines": 21,
+   "published": [
+    "WT-1DDB3567",
+    "WT-DD903501",
+    "WT-EB667C41",
+    "WT-9B055341",
+    "WT-F7EF2416",
+    "WT-3232C74C",
+    "WT-6B64C969",
+    "WT-4CCD1B95",
+    "WT-C35245C9",
+    "WT-B96D2072",
+    "WT-3F9FB095",
+    "WT-282EED30",
+    "WT-FA5A7049",
+    "WT-1F26AD32",
+    "WT-0C02F852",
+    "WT-599541B1",
+    "WT-336F3171"
+   ],
+   "held": [
+    {
+     "id": "WT-11C11BE0",
+     "reason": "uncertain: the official complaint page could not be read by the researcher or by the check (browser check), so the link is not confirmed; the Act is quoted from the 2019 gazetted text and later amendments were not checked. The legal content itself is confirmed from the Regulations and the Act on the authority's site.; the independent check: uncertain"
+    },
+    {
+     "id": "WT-55818AB8",
+     "reason": "uncertain: no official complaint page is confirmed. The address given is the Commission's contact page, which does not describe a complaint route. The portal at services.ndpc.gov.ng/breach/ is titled 'Report a Breach in Data Protection and Privacy Violation' but it was not confirmed as the complaint platform named in the Directive. The legal content itself is confirmed.; the independent check: uncertain"
+    },
+    {
+     "id": "WT-AEFF47F0",
+     "reason": "uncertain: the Privacy Act 2020 could not be read (www.legislation.govt.nz answered with an automated-access challenge), so no legal basis is quoted, and the pages read do not mention automated decisions. Same rule as Japan and Singapore in batch 2.; the independent check: uncertain"
+    },
+    {
+     "id": "WT-8C8B03EC",
+     "reason": "uncertain: the law text was not read, so no right is quoted, and the page does not mention automated decisions. Same rule as Japan and Singapore in batch 2.; the independent check: uncertain"
+    }
+   ],
+   "existing": 0,
+   "invalid": []
+  }
+ ]
+}

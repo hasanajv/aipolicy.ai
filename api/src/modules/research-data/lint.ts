@@ -49,9 +49,12 @@ export function lintBackfillLine(x: Record<string, unknown>, line: number, seenI
     seenIds.add(x.id);
   }
   if (!/^[A-Z]{2}-[0-9A-F]{6,16}$/.test(String(x.record_id))) add('C1_id', 'error', 'record_id', `"${String(x.record_id).slice(0, 30)}" is not a record id`);
-  // a placeholder spelling of the same standard code as "missing_reason" (value "not stated", missing_reason "not_stated")
-  // is a missing-value line, not a filled value
-  const placeholder = typeof x.missing_reason === 'string' && MISSING_CODE_SET.has(x.missing_reason) && readMissing(x.value).code === x.missing_reason;
+  // a placeholder spelling of a missing value next to a standard code in "missing_reason" (value "not stated",
+  // missing_reason "not_stated" or "withheld") is a missing-value line, not a filled value; the code in missing_reason is
+  // the reason kept, and a spelling that names another code is a warning
+  const spelled = readMissing(x.value).code;
+  const placeholder = typeof x.missing_reason === 'string' && MISSING_CODE_SET.has(x.missing_reason) && typeof x.value === 'string' && spelled != null;
+  if (placeholder && spelled !== x.missing_reason) add('C4_missing', 'warning', 'missing_reason', `the value "${String(x.value).slice(0, 30)}" reads as ${spelled}; the reason kept is missing_reason "${String(x.missing_reason)}"`);
   const filled = x.value != null && x.value !== '' && !placeholder;
   const field = String(x.field);
   if (filled) {
@@ -66,7 +69,9 @@ export function lintBackfillLine(x: Record<string, unknown>, line: number, seenI
     if (x.check_result === 'verified_via_proxy' && (typeof x.official_url !== 'string' || !/^https?:\/\//.test(x.official_url))) add('C5_source', 'error', 'official_url', 'verified_via_proxy without the official address readers can open');
   } else {
     if (typeof x.missing_reason !== 'string' || !MISSING_CODE_SET.has(x.missing_reason)) add('C4_missing', 'error', 'missing_reason', `no value and "${String(x.missing_reason)}" is not a standard missing-value code`);
-    if (x.check_result === 'pass' || x.check_result === 'verified_via_proxy') add('C8_check', 'error', 'check_result', 'a check verdict of pass on a line without a value');
+    if (x.check_result === 'pass') add('C8_check', 'error', 'check_result', 'a check verdict of pass on a line without a value');
+    // the proxy source was read and does not give the value: a statement about the reading, never imported as a value
+    else if (x.check_result === 'verified_via_proxy') add('C8_check', 'warning', 'check_result', 'verified_via_proxy on a line without a value (the proxy source does not give it; nothing is imported)');
   }
   if (typeof x.check_result !== 'string' || !BACKFILL_RESULTS.has(x.check_result)) add('C8_check', 'error', 'check_result', `"${String(x.check_result)}" is not pending, pass, fail or verified_via_proxy`);
   else if (x.check_result === 'pending' && filled) add('C8_check', 'info', 'check_result', 'filled value not yet checked independently');
