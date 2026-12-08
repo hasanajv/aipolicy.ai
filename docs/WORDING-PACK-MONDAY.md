@@ -798,3 +798,95 @@ No approved copy changed. New or applied texts:
   - Due soon: the "Due soon" note (from `debates.json`) and the Commitments Tracker's approved description.
 - Monthly guides (internal, not public): new paragraphs on risk-profile link checks, chart embeds and key-text cards in `docs/prompts/MONTHLY-RESEARCH.md` and `docs/HOW-MONTHLY-UPDATES-WORK.md`.
 - Phase 5 design checks (8 Dec): style and markup fixes only, no wording: header "Look up an office" shown from 1340 px; chart labels and dots get roles and readable label colours; observatory menu numbers darker (`docs/DESIGN-REVIEW-MONDAY.md`).
+
+## Phase 5 — Changelog (new wording, published under decision P; 8 Dec 2026)
+
+`site/src/content/changelog.json`: eleven new entries, dated 8 December 2026, newest first on the page. No earlier entry was changed; the file's `_status` line notes the new entries. Every entry carries `_status` "Published under decision P …". Text of each entry (title, description, bullets):
+
+### v1.17.0 · site · app · home · About · Home and About: changes of 2 December 2026
+- Description: Changes the owner made on 2 December 2026 that were not yet logged, and the home heading of 7 December 2026.
+- About: the principles section ("Six rules we never bend.") was removed. Its wording is kept in the site's content files.
+- "How aipolicy is built" moved from About to How we verify. On wide screens the five kinds of sources are shown in one line.
+- Home: under "Fair AI, for all." the line now reads "We keep the record that holds AI to account." It replaces "aipolicy: Know the rules. Watch the risks. Read the evidence. Follow the news." The footer uses the same line.
+- Home: the intro film is shown in an app window on a stand: a top bar with three dots and the address, thin edges and a soft shadow. The red corner marks were removed. On phones the window is shown without the stand.
+- Home: the heading alternates between "Fair AI, for all." and "Safe AI, for all." (owner, 7 December 2026). Screen readers, search engines and readers who turn animations off get one line: "Fair and safe AI, for all."
+
+### v1.18.0 · site · app · API · databases · observatories · Eight databases in four groups, and four observatories
+- Description: The databases and observatories were regrouped. No record was added, changed or removed by the regrouping: 13,014 records before and after. The ten old addresses forward to the new pages.
+- Database groups: "Laws and rules", "AI in government", "Oversight and enforcement", "Harm and remedy" → "The rules", "The systems", "The harms", "The consequences".
+- Global AI Law & Standards Database → AI Law & Standards Database. The AI Law Provision Matrix is now its part "Compare article by article".
+- AI Governance Implementation Database, Standards Implementation Tracker and Duties on the state → Rules in Practice Tracker, with the parts "Governance implementation" and "Standards implementation".
+- Global Algorithm Register: name unchanged. The AI Impact Assessment Registry is now its part "Impact assessments".
+- AI System Evaluation & Audit Database → AI Evaluation & Audit Database.
+- AI Accountability & Remedy Database → AI Remedy Database.
+- AI Incident Map, AI Enforcement & Litigation Tracker and aipolicy Bias Registry: names unchanged. The Bias Registry stays hidden until it operates.
+- Six observatories → four. Frontier AI & Models Observatory → Frontier AI & Commitments Observatory (parts: Models; Chips and export controls).
+- AI Geopolitics & Strategy Observatory → AI Policy Pipeline Observatory (parts: National strategies; What changed; Deadlines for governments). Its chips and export controls moved to the Frontier AI & Commitments Observatory. The 37 international agreements and declarations, records of the AI Law & Standards Database, are listed in the AI Policy Pipeline Observatory.
+- AI Safety & Alignment Observatory and AI Risk Intelligence Observatory → AI Safety & Risk Observatory (parts: Safety; Risk).
+- AI Socioeconomic Impact Observatory → AI & Society Observatory.
+- AI Research Intelligence Observatory → AI Research Intelligence, a tool of Research & Analysis.
+- Counts written on pages, in the drawings of how aipolicy is built and in the film now read eight databases and four observatories; older entries of this Changelog keep the counts of their day.
+
+### v1.18.1 · databases · observatories · Three new datasets built, not yet shown
+- Description: Three new datasets are built and hold their first checked records. Each stays switched off until it reaches its go-live threshold; until then none of it is shown.
+- Where to turn (The consequences): who oversees AI in a jurisdiction and how to challenge an automated decision. Threshold: 20 jurisdictions with at least two checked routes each.
+- Commitments Tracker (in the Frontier AI & Commitments Observatory): the promises AI companies made in the 2023 and 2024 commitments, each with its status and evidence, with check-by dates, the new statuses and a "Due soon" list. Threshold: every promise of those commitments recorded and checked.
+- Public AI Procurement Database (The systems): AI systems public bodies bought, from official procurement records. Threshold: one jurisdiction searched completely for 2024 to 2026, with its search rules published.
+
+### v1.18.2 · site · app · API · data · Changes over time: time series and "Over time" charts
+- Description: Each record keeps its earlier versions, each dataset is saved monthly, and the main counts are kept as monthly series.
+- Two kinds of series are kept apart: counts by the date of the event, and what our database held at the end of each month. A month that has ended is never rewritten.
+- "Over time" charts appear on a database or observatory page once its series has three monthly points, with a table view and the numbers as CSV.
+- Short "aipolicy update" articles in AI Policy News report changes in our own records (a database going live, the monthly round-up, a correction). They are written from fixed templates, with no AI, and every figure is checked against the published records.
+
+### v1.18.3 · site · app · API · databases · observatories · "In numbers" on database and observatory pages
+- Description: An "In numbers" block with figures and charts, counted from the published records when the page opens.
+- Shown on the AI Law & Standards Database, Rules in Practice Tracker, Global Algorithm Register, AI Evaluation & Audit Database, AI Incident Map, AI Enforcement & Litigation Tracker and AI Remedy Database, and on the four observatories.
+- The figures describe our records, not the world. Percentages are shown only from a base of 20 records; a note says when 10% or more of the counted records are not yet reviewed by a person; each chart has a table view and its numbers as CSV.
+- "Not counted, and why" lists measures we do not count because no record field holds them reliably.
+- The AI Law & Standards Database adds "Bills followed step by step", by stage reached.
+
+### v1.18.4 · site · app · API · Law & Standards · Follow the big debates: Bills step by step and Compare proposals
+- Description: Two new views of the AI Law & Standards Database, published after the independent source check and labelled "not yet reviewed by a person".
+- Bills step by step: 11 bills (EU and US federal), each step dated and linked to the official record. Also linked from the AI Policy Pipeline Observatory.
+- Compare proposals: 8 laws, bills and proposals on frontier and general-purpose AI, side by side on 11 fixed questions, each answer quoted and linked, with key-text cards and the table as CSV. Also linked from the Frontier AI & Commitments Observatory. Two more rows are held because their source has not yet been read.
+- Where the debates stand (debate pages) is built and switched off until four debates are complete and have passed a balance check.
+
+### v1.18.5 · site · app · API · Built, switched off until they can operate
+- Description: These are built and tested but not shown. Each is switched on only when its condition is met; this Changelog will say so.
+- aipolicy AI Accountability Index: off until the owner approves a first edition. In the latest draft no jurisdiction has enough recorded indicators to be scored, and the threshold was not lowered.
+- Risk profiles (AI Safety & Risk Observatory): off until a profile passes its link check.
+- "Was an algorithm used on me?" (working name "Look up a public office"): off until the checks of its name merges and letter templates are complete and the owner approves the launch.
+- Charts others can embed, with a "Use our charts" page: off until the owner sets the licence named in the credit line.
+
+### v1.18.6 · data · Law & Standards · Corrections found, not yet made
+- Description: A check of the official records found later changes that some of our records do not yet show. The records will be corrected after a second check, each correction with its own dated entry here and on the Corrections page.
+- EU AI Act: Regulation (EU) 2026/1744 (the Digital Omnibus) sets 2 December 2026 for the marking duty of Article 50(2) for systems placed on the market before 2 August 2026, and adds two prohibitions from 2 December 2026.
+- xAI v. Colorado: two records say the US Justice Department "intervened" on 24 April 2026; its own release says it moved to intervene.
+
+### v1.18.7 · site · app · film · A new intro film
+- Description: Version 4 of the intro film follows the new structure. The earlier version is kept in the archive.
+- Cuts: the main film (2:07), a 60-second cut (0:51) and the short loop on the home page, each with English captions.
+- Chapters: how aipolicy is built; the databases in their four groups, with "Compare proposals"; the four observatories; Research & Analysis; News & Publications; what you can use. It ends on "Fair AI, for all." and "Safe AI, for all."
+- Every line was checked against the site. "Every later change is approved by a person." became "Every record passes a review gate. What fails is held for review.", since records can now be published after the independent source check, before a person reviews them.
+- Features that are switched off are not shown in the film; their scenes appear only once they are live.
+
+### v1.18.8 · site · app · design · Design pass
+- Description: Layout and readability fixes across database, observatory and tool pages. No approved wording changed.
+- "In numbers": long figures no longer break; figures in two-by-two grids; "not recorded" rows muted and last; year labels never overlap.
+- Red is used only for ended, repealed or overturned; a key-question card on each observatory; compact bill stages; the first column of Compare proposals stays in view when scrolling.
+- On phones: tap targets of at least 44 pixels and minimum text sizes; chart labels readable for colour-blind readers and screen readers.
+
+### v1.18.9 · code · Code clean-up
+- Description: Unused code was removed after a tool search and an independent check; nothing that switched-off features need was removed.
+- 29 unused exports removed from 23 files (65 lines); no file and no package removed.
+- Code of features that are built but switched off, records, migrations, snapshots and the film archive were kept.
+- Every removal is listed with its reason and can be undone on its own.
+
+## Phase 5 — aipolicy update articles (8 Dec 2026)
+
+Written from the fixed Phase 4 templates (no new template text). Files: `api/data/monthly/2026-12/update-articles/*.json` (loaded by the monthly import, `bash deploy/monthly-import.sh`; in the preview database on 8 Dec 2026). New wording is only the facts each file gives the template:
+- Launch "The new grouping of aipolicy's databases" (`/databases/`): one-line "The databases are now shown in four groups: the rules, the systems, the harms and the consequences. Four observatories follow how AI and its effects change, and the old addresses forward to the new pages."; 10,722 published records (the public databases, counted on 8 Dec 2026). **Held for the owner** (the launch template describes a database page, not a regrouping).
+- Launch "Bills step by step" (`/intelligence-hub/law-and-standards/bills/`): one-line = the page lede (debates.json, Phase 10 wording); 11 records, 2 jurisdictions. **Scheduled 10 Dec 2026.**
+- Launch "Compare proposals" (`/intelligence-hub/law-and-standards/compare-proposals/`): one-line "Laws, bills and proposals on frontier and general-purpose AI, side by side, on the same fixed questions. Each answer quotes the text and links to it." (the page lede's "most capable" is a word the check refuses); 8 records. **Scheduled 15 Dec 2026.**
+- Admin label for the new state: "Scheduled" (AIPolicy News → aipolicy updates).

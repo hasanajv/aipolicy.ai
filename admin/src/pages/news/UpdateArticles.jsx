@@ -6,7 +6,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, fmtDateTime, toast, errText } from '../../ui.jsx';
 import { Pill } from './common.jsx';
 
-const STATE = { published: ['new', 'Published, not yet accepted'], held: ['info', 'Held for you'], accepted: ['ok', 'Accepted'], unpublished: ['off', 'Unpublished'] };
+const STATE = { published: ['new', 'Published, not yet accepted'], scheduled: ['info', 'Scheduled'], held: ['info', 'Held for you'], accepted: ['ok', 'Accepted'], unpublished: ['off', 'Unpublished'] };
 
 export default function UpdateArticles() {
   const [state, setState] = useState('');

@@ -1,0 +1,13 @@
+{
+  "_note": "aipolicy update (Phase 5 step 4b): Compare proposals (Phase 10 C), a view of the AI Law & Standards Database. Facts read on 8 Dec 2026 from the preview database: 8 published rows (p10_items kind compare_row, current versions; 2 more held: California SB 53 and New York RAISE, source not read). One-line description adapted from debates.json (the page lede says 'most capable', a word the check refuses). Template: launch.",
+  "kind": "launch",
+  "subject_key": "launch:compare-proposals",
+  "publish_at": "2026-12-15T08:40:00Z",
+  "facts": {
+    "name": "Compare proposals",
+    "path": "/intelligence-hub/law-and-standards/compare-proposals/",
+    "one_line": "Laws, bills and proposals on frontier and general-purpose AI, side by side, on the same fixed questions. Each answer quotes the text and links to it.",
+    "records": 8,
+    "jurisdictions": null
+  }
+}

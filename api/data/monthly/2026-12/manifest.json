@@ -1,0 +1,5 @@
+{ "month": "2026-12",
+  "steps": [
+    { "id": "update-launch-regrouping", "importer": "update-article", "file": "update-articles/launch-new-grouping.json" },
+    { "id": "update-launch-bills", "importer": "update-article", "file": "update-articles/launch-bills-step-by-step.json" },
+    { "id": "update-launch-compare", "importer": "update-article", "file": "update-articles/launch-compare-proposals.json" } ] }

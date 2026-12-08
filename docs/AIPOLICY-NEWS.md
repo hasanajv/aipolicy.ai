@@ -178,3 +178,9 @@ failed, "not kept", a named private individual or held → waits for the owner. 
 other kinds 3 in 7 days. Not counted in the daily target and excluded from the daily selection and briefing. Admin: AIPolicy
 News → aipolicy updates (Accept, Edit with re-check, Unpublish with reason; never delete). CLI: `npm run news:update-article`.
 Newsletter and push links: when those channels are switched on, they link to the article (not built yet; proposal).
+Scheduling (Phase 5, 8 Dec 2026): an article may carry a publication time (`scheduledFor`; CLI `npm run news:update-article --
+<kind> <subject_key> <facts.json> <publish-at>`; in a committed file `publish_at`). It then waits as "scheduled" (not public)
+and the news publisher (worker job news-publish) releases it when due, so the articles of one job are spread over the
+following weeks. The weekly limit counts each article on the date it appears. Committed files in `api/data/monthly/<YYYY-MM>/`
+(importer `update-article`, optional `hold` reason) are written by the monthly import, so the live server gets them
+without a database password.

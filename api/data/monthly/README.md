@@ -32,3 +32,24 @@ api/data/monthly/2027-01/
 - Never put a password, an API key or a private person's details in these files. The session needs no database access.
 - Decision P is applied by the importers: checked records are published as "not yet reviewed by a person"; uncertain
   and sensitive ones are held for the owner; contradicted ones are dropped and reported.
+
+## aipolicy update articles (importer `update-article`)
+
+Short "aipolicy update" articles about the session's own work (docs/AIPOLICY-NEWS.md §11.2) are committed here too, one JSON
+file each, and written by the same monthly import (no database password, no AI, nothing e-mailed):
+
+```json
+{ "kind": "launch", "subject_key": "launch:bills-step-by-step", "publish_at": "2026-12-10T08:40:00Z", "hold": null,
+  "facts": { "name": "…", "path": "/…/", "one_line": "…", "records": 11, "jurisdictions": 2 } }
+```
+
+- `kind`: launch, index_edition, promise_status, bill_stage or correction (the round-up is written when the owner approves
+  the update, never from a file). `facts`: what the kind's template needs (`npm run news:update-article -- templates`),
+  read from the published records.
+- The text is built from the fixed template and checked against `facts`. Passed: published, or **scheduled** when
+  `publish_at` is still ahead (the news publisher releases it then); `hold` (a reason), a held kind or a failed check:
+  waits for the owner in AIPolicy News → aipolicy updates.
+- Limits: one article per launch; the other kinds together at most 3 in any 7 days around the date they appear. A file the
+  limit refuses is recorded with that reason; commit it again under a new `id` with a later `publish_at`.
+- 2026-12: the three articles of the Monday prompt (Phase 5 step 4b).
+

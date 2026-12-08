@@ -97,7 +97,9 @@ next-round scope.
 2. **Update articles** (AIPolicy News, label "aipolicy update"; `docs/AIPOLICY-NEWS.md` §11.2). From `api/`:
    - after the owner approves the update, the round-up is written automatically; by hand: `npm run news:update-article -- roundup [YYYY-MM]`;
    - a launch, a new Index edition, a promise status (kept, extended), a bill stage, a correction of a figure or date:
-     `npm run news:update-article -- <kind> <subject_key> <facts.json>` (`templates` lists the kinds).
+     `npm run news:update-article -- <kind> <subject_key> <facts.json>` (`templates` lists the kinds). For the live server,
+     commit each as a file in `api/data/monthly/<YYYY-MM>/update-articles/` with a manifest step (importer `update-article`,
+     optional `publish_at` to spread several over the weeks, optional `hold` reason); see `api/data/monthly/README.md`.
    Every figure is checked against the facts, 120-250 words, links to aipolicy pages only, no "first/biggest" claims.
    Limits: one round-up a month, one per launch, other kinds at most 3 in 7 days. "Not kept", a named private individual
    or anything held waits for the owner (admin → AIPolicy News → aipolicy updates).

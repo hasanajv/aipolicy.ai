@@ -10,7 +10,13 @@
 //       { "id": "enforcement-1", "importer": "research", "dataset": "enforcement", "file": "enforcement/batch-1.jsonl" },
 //       { "id": "commitments-1", "importer": "commitments-tracker", "file": "commitments/batch-1.jsonl" },
 //       { "id": "where-to-turn-1", "importer": "where-to-turn", "file": "where-to-turn/batch-1.jsonl" },
-//       { "id": "procurement-1", "importer": "public-procurement", "file": "procurement/batch-1.jsonl" } ] }
+//       { "id": "procurement-1", "importer": "public-procurement", "file": "procurement/batch-1.jsonl" },
+//       { "id": "update-launch-x", "importer": "update-article", "file": "update-articles/launch-x.json" } ] }
+//
+// An "update-article" step writes one "aipolicy update" article (api/src/news/update-articles.ts) from a JSON file
+// { "kind", "subject_key", "publish_at"?, "hold"?, "facts" }: built from its fixed template and checked against the facts;
+// passed → published, or scheduled when "publish_at" is still ahead (the news publisher releases it then); held kinds, and
+// an article with a "hold" reason (the session's own doubt), wait for the owner. A step the weekly limit refuses is recorded with that reason (choose a later "publish_at" under a new id).
 //
 // Each file keeps its independent check beside it (batch-N-check.md / .json / .jsonl), exactly as for the research
 // importers. This command loads every step that has not been loaded yet, ONCE: a step is recorded in the ledger (settings
@@ -32,7 +38,7 @@ import type { Db } from '../db.js';
 
 export const MONTHLY_DIR = fileURLToPath(new URL('../../data/monthly', import.meta.url));
 export const LEDGER_KEY = 'monthly_import.ledger';
-export const IMPORTERS = ['research', 'commitments-tracker', 'where-to-turn', 'public-procurement'] as const;
+export const IMPORTERS = ['research', 'commitments-tracker', 'where-to-turn', 'public-procurement', 'update-article'] as const;
 type Importer = (typeof IMPORTERS)[number];
 export type Step = { id: string; importer: Importer; dataset?: string; file: string };
 export type MonthManifest = { month: string; steps: Step[] };
@@ -98,6 +104,18 @@ async function runStep(db: Db, file: string, s: Step, log: (s: string) => void):
     case 'commitments-tracker': return (await import('./commitments-tracker-import.js')).importCommitments(db, [file], { log });
     case 'where-to-turn': return (await import('./where-to-turn-import.js')).importWhereToTurn(db, [file], { log });
     case 'public-procurement': return (await import('./public-procurement-import.js')).importPublicProcurement(db, [file], { log });
+    case 'update-article': {
+      const { writeUpdateArticle, UPDATE_KINDS } = await import('../news/update-articles.js');
+      const a = JSON.parse(fs.readFileSync(file, 'utf8')) as { kind: string; subject_key: string; publish_at?: string | null; hold?: string | null; facts: unknown };
+      if (!(UPDATE_KINDS as readonly string[]).includes(a.kind) || a.kind === 'roundup') throw new Error(`${s.id}: "kind" must be one of ${UPDATE_KINDS.filter((k) => k !== 'roundup').join(', ')} (the round-up is written when the owner approves the update)`);
+      if (!a.subject_key || !a.facts) throw new Error(`${s.id}: "subject_key" and "facts" are required`);
+      const at = a.publish_at ? new Date(a.publish_at) : null;
+      if (at && Number.isNaN(at.getTime())) throw new Error(`${s.id}: "publish_at" is not a date`);
+      const r = await writeUpdateArticle(db, a.kind as never, a.subject_key, a.facts, { by: 'monthly import', scheduledFor: at, heldReason: a.hold?.trim() || null });
+      const state = r.article ? (r.article.state === 'published' && at && at.getTime() > Date.now() ? 'scheduled' : r.article.state) : null;
+      log(`  ${a.subject_key}: ${r.created ? state : r.skipped ?? `already written (${state})`}`);
+      return { created: r.created, state, held_reason: r.article?.held_reason ?? null, skipped: r.skipped };
+    }
   }
 }
 

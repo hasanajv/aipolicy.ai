@@ -12,6 +12,9 @@
 //   * Limits: one round-up per month, one article per launch, the other kinds together at most 3 in 7 days. They never
 //     count toward the daily outside-news target (assess.ts leaves the category out).
 //   * Never deleted: unpublished with a reason (the story goes back to review; the row stays).
+//   * May be scheduled (`scheduledFor`): the story waits as "scheduled" and the news publisher (worker job news-publish)
+//     publishes it when due, so the articles of one job can be spread over the following weeks. The weekly limit is
+//     counted around the date it will appear. Nothing is e-mailed or pushed.
 import type { Db } from '../db.js';
 import { slugFor, saveVersion } from './publish.js';
 import { DATABASES, OBSERVATORIES } from '../modules/datasets/grouping.js';
@@ -177,7 +180,10 @@ export async function roundupFacts(db: Db, monthKey: string) {
 }
 
 // ------------------------------------------------------------------ writing and publishing
-export interface WriteOptions { by: string; runId?: number | null; now?: Date; heldReason?: string | null }
+export interface WriteOptions { by: string; runId?: number | null; now?: Date; heldReason?: string | null; scheduledFor?: Date | null }
+
+/** The date an article appears on: its scheduled time, its publication, or when it was written. */
+const APPEARS = `coalesce(s.scheduled_for, s.published_at, a.created_at)`;
 
 /** Why an article of this kind with these facts waits for the owner (null: it may publish after the check). */
 export function heldReasonOf(kind: UpdateKind, facts: any): string | null {
@@ -190,6 +196,7 @@ export function heldReasonOf(kind: UpdateKind, facts: any): string | null {
 /** Write one update article. Idempotent per subject: a second call returns the first article. */
 export async function writeUpdateArticle(db: Db, kind: UpdateKind, subjectKey: string, facts: any, o: WriteOptions) {
   const now = o.now ?? new Date();
+  const at = o.scheduledFor && o.scheduledFor.getTime() > now.getTime() ? o.scheduledFor : null;
   const existing = (await db.query<any>(`SELECT a.*, s.slug FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id WHERE a.subject_key = $1`, [subjectKey])).rows[0];
   if (existing) return { created: false, article: existing, skipped: null as string | null };
   // limits
@@ -198,8 +205,12 @@ export async function writeUpdateArticle(db: Db, kind: UpdateKind, subjectKey: s
     const same = (await db.query(`SELECT 1 FROM news_update_articles WHERE kind = 'roundup' AND to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM') = $1 AND state <> 'unpublished'`, [month])).rows.length;
     if (same) return { created: false, article: null, skipped: 'monthly_limit: one round-up per month' };
   } else if (kind !== 'launch') {
-    const week = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM news_update_articles WHERE kind NOT IN ('roundup','launch') AND state <> 'unpublished' AND created_at > $1::timestamptz - interval '7 days'`, [now.toISOString()])).rows[0]!.n;
-    if (week >= WEEKLY_LIMIT) return { created: false, article: null, skipped: `weekly_limit: at most ${WEEKLY_LIMIT} update articles of this kind in 7 days` };
+    // the 7 days before and the 7 days after the day it appears (a scheduled article counts on its own date)
+    const ref = (at ?? now).toISOString();
+    const r = (await db.query<{ before: number; after: number }>(`SELECT count(*) FILTER (WHERE ${APPEARS} > $1::timestamptz - interval '7 days' AND ${APPEARS} <= $1::timestamptz)::int AS before,
+        count(*) FILTER (WHERE ${APPEARS} >= $1::timestamptz AND ${APPEARS} < $1::timestamptz + interval '7 days')::int AS after
+      FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id WHERE a.kind NOT IN ('roundup','launch') AND a.state <> 'unpublished'`, [ref])).rows[0]!;
+    if (Math.max(r.before, r.after) >= WEEKLY_LIMIT) return { created: false, article: null, skipped: `weekly_limit: at most ${WEEKLY_LIMIT} update articles of this kind in 7 days` };
   }
   const draft = TEMPLATES[kind].build(facts);
   const check = checkDraft(draft, facts);
@@ -207,12 +218,12 @@ export async function writeUpdateArticle(db: Db, kind: UpdateKind, subjectKey: s
   return db.transaction(async (tx) => {
     const slug = await slugFor(tx, draft.headline);
     const body = draft.paragraphs.join('\n\n');
-    const sid = (await tx.query<{ id: string }>(`INSERT INTO news_stories (status, headline, dek, body, slug, category, tags, jurisdictions, words, published_at, approved_by, approved_at, review_reasons, research_note)
-      VALUES ($1,$2,$3,$4,$5,$6,'{}',$7,$8,$9,$10,$11,$12,$13) RETURNING id`,
-      [held ? 'awaiting_verification' : 'published', draft.headline, draft.dek, body, slug, UPDATE_CATEGORY, facts?.jurisdictions ?? [], check.words,
-        held ? null : now.toISOString(), held ? null : 'decision P (aipolicy update, check passed)', held ? null : now.toISOString(), held ? ['aipolicy update: held for the owner'] : [],
-        `aipolicy update (${kind}), template v${TEMPLATE_VERSION}, written by ${o.by}`])).rows[0]!.id;
-    await saveVersion(tx, sid, 'system', o.by, `aipolicy update (${kind})`);
+    const sid = (await tx.query<{ id: string }>(`INSERT INTO news_stories (status, headline, dek, body, slug, category, tags, jurisdictions, words, published_at, approved_by, approved_at, review_reasons, research_note, scheduled_for)
+      VALUES ($1,$2,$3,$4,$5,$6,'{}',$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
+      [held ? 'awaiting_verification' : at ? 'scheduled' : 'published', draft.headline, draft.dek, body, slug, UPDATE_CATEGORY, Array.isArray(facts?.jurisdictions) ? facts.jurisdictions : [], check.words,   // a launch's `jurisdictions` is a count
+        held || at ? null : now.toISOString(), held ? null : 'decision P (aipolicy update, check passed)', held ? null : now.toISOString(), held ? ['aipolicy update: held for the owner'] : [],
+        `aipolicy update (${kind}), template v${TEMPLATE_VERSION}, written by ${o.by}`, held ? null : at?.toISOString() ?? null])).rows[0]!.id;
+    await saveVersion(tx, sid, 'system', o.by, `aipolicy update (${kind})${!held && at ? `, scheduled for ${at.toISOString()}` : ''}`);
     const a = (await tx.query<any>(`INSERT INTO news_update_articles (story_id, kind, subject_key, template_version, facts, links, check_result, held, held_reason, state, run_id, written_by)
       VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7::jsonb,$8,$9,$10,$11,$12) RETURNING *`,
       [sid, kind, subjectKey, TEMPLATE_VERSION, JSON.stringify(facts), JSON.stringify(draft.links), JSON.stringify(check), !!held, held, held ? 'held' : 'published', o.runId ?? null, o.by])).rows[0];
@@ -233,10 +244,13 @@ export async function writeRoundup(db: Db, o: WriteOptions & { month?: string })
 // ------------------------------------------------------------------ admin: list, accept, edit, unpublish (never delete)
 export async function listUpdateArticles(db: Db, o: { state?: string } = {}) {
   const rows = (await db.query<any>(`SELECT a.id::int AS id, a.kind, a.subject_key, a.state, a.held, a.held_reason, a.check_result, a.links, a.facts, a.created_at, a.decided_by, a.decided_at, a.decision_note, a.run_id,
-      s.id AS story_id, s.slug, s.headline, s.dek, s.body, s.status AS story_status, s.published_at
-    FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id WHERE ($1::text IS NULL OR a.state = $1) ORDER BY a.created_at DESC LIMIT 200`, [o.state ?? null])).rows;
-  const week = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM news_update_articles WHERE kind NOT IN ('roundup','launch') AND state <> 'unpublished' AND created_at > now() - interval '7 days'`)).rows[0]!.n;
-  return { items: rows.map((r) => ({ ...r, kind_label: TEMPLATES[r.kind as UpdateKind]?.label ?? r.kind })), counts: Object.fromEntries(['published', 'held', 'accepted', 'unpublished'].map((s) => [s, rows.filter((r) => r.state === s).length])),
+      s.id AS story_id, s.slug, s.headline, s.dek, s.body, s.status AS story_status, s.published_at, s.scheduled_for
+    FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id
+    WHERE ($1::text IS NULL OR (CASE WHEN a.state = 'published' AND s.status = 'scheduled' THEN 'scheduled' ELSE a.state END) = $1) ORDER BY a.created_at DESC LIMIT 200`, [o.state ?? null])).rows
+    // a checked article waiting for its date shows as "scheduled" (stored as published; the news publisher releases it)
+    .map((r) => (r.state === 'published' && r.story_status === 'scheduled' ? { ...r, state: 'scheduled' } : r));
+  const week = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id WHERE a.kind NOT IN ('roundup','launch') AND a.state <> 'unpublished' AND ${APPEARS} > now() - interval '7 days' AND ${APPEARS} <= now()`)).rows[0]!.n;
+  return { items: rows.map((r) => ({ ...r, kind_label: TEMPLATES[r.kind as UpdateKind]?.label ?? r.kind })), counts: Object.fromEntries(['published', 'scheduled', 'held', 'accepted', 'unpublished'].map((s) => [s, rows.filter((r) => r.state === s).length])),
     limits: { roundup_per_month: 1, launch: 'one article per launch', others_per_week: WEEKLY_LIMIT, others_this_week: week }, label: UPDATE_LABEL,
     templates: UPDATE_KINDS.map((k) => ({ kind: k, label: TEMPLATES[k].label })) };
 }
@@ -277,7 +291,7 @@ export async function unpublishUpdateArticle(db: Db, id: number, by: string, rea
   if (!reason?.trim() || reason.trim().length < 3) throw new UpdateArticleError('reason_required', 'Say why it is unpublished.', 400);
   const a = await one(db, id);
   await db.transaction(async (tx) => {
-    await tx.query(`UPDATE news_stories SET status = 'awaiting_verification', approved_by = NULL, approved_at = NULL, review_reasons = array_append(review_reasons, 'aipolicy update unpublished'), updated_at = now() WHERE id = $1`, [a.story_id]);
+    await tx.query(`UPDATE news_stories SET status = 'awaiting_verification', approved_by = NULL, approved_at = NULL, scheduled_for = NULL, review_reasons = array_append(review_reasons, 'aipolicy update unpublished'), updated_at = now() WHERE id = $1`, [a.story_id]);
     await tx.query(`UPDATE news_update_articles SET state = 'unpublished', decided_by = $2, decided_at = now(), decision_note = $3 WHERE id = $1`, [id, by, reason.trim()]);
   });
   return { id, state: 'unpublished' };

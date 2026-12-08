@@ -1,0 +1,24 @@
+{
+  "_note": "aipolicy update (Monday prompt of 7 Dec 2026, Phase 5 step 4b): the regrouping of Phase 1. Facts read on 8 Dec 2026 from the preview database (published records of the public databases, counted as the monthly round-up counts them; observatory records not included). Template: launch (api/src/news/update-articles.ts).",
+  "kind": "launch",
+  "subject_key": "launch:regrouping-2026-12",
+  "publish_at": null,
+  "hold": "Held for the owner: the launch template fits a new database better than a regrouping. Two of its fixed sentences (\"It opens with ... published records\" and \"The page explains what each record contains, how records were found and checked\") describe a database page, not the Databases overview, and the count covers the public databases only (not the observatories). Accept as written, edit, or unpublish.",
+  "facts": {
+    "name": "The new grouping of aipolicy's databases",
+    "path": "/databases/",
+    "one_line": "The databases are now shown in four groups: the rules, the systems, the harms and the consequences. Four observatories follow how AI and its effects change, and the old addresses forward to the new pages.",
+    "records": 10722,
+    "jurisdictions": null,
+    "counted": {
+      "date": "2026-12-08",
+      "law-and-standards": 309,
+      "rules-in-practice": 40,
+      "algorithm-register": 10048,
+      "evaluations": 27,
+      "incident-map": 189,
+      "enforcement": 81,
+      "accountability": 28
+    }
+  }
+}
