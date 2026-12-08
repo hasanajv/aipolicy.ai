@@ -33,7 +33,7 @@
     "pageTitle": "Research library — aipolicy Research",
     "description": "Research outputs released for publication by aipolicy Research: publications, working papers, reports and datasets, each with its review status.",
     "title": "Research library",
-    "lede": "Publications, working papers, reports and datasets that have been released for publication. Entries are added one by one, after an editor has cleared them.",
+    "lede": "Publications, working papers, reports and datasets that have been released for publication. Entries are added one by one, after an independent check against their sources.",
     "statusNote": "Each entry shows the review status recorded for it. An entry is described as peer-reviewed only when that is its recorded status; working papers and preprints have not been peer-reviewed.",
     "searchLabel": "Search the library",
     "searchPlaceholder": "Title, author, institution or topic",
