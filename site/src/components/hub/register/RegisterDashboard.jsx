@@ -4,7 +4,7 @@
 // Colour: teal bars are our own classifications (assigned by rule), ink bars are facts from the sources; every bar
 // has its label and value as text, and every chart has its figures as a table or a list.
 import { useEffect, useState } from 'preact/hooks';
-import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
+import { U, AR, useAr, useArMeta, fill, num, pct, pct1, pctText, longDate, arUrl, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindShort, isBlank, readQuery, writeQuery, ArState } from './lib.jsx';
 import RegisterMap from './RegisterMap.jsx';
 import DbSummary from '../../dbviz/Summary.jsx';
 import { Panel, Treemap, Heat } from '../../dbviz/Charts.jsx';
@@ -121,18 +121,6 @@ function Transparency({ t, total }) {
           </li>
         );
       })}
-    </ul>
-  );
-}
-
-function ChangeList({ items, meta }) {
-  return (
-    <ul class="hd-news ar-chglist">{items.map((x) => (
-      <li data-change={x.change}>
-        <span class="hd-news__m"><span class={`ar-chg ar-chg--${x.change}`}>{U.changes.types[x.change] ?? enumLabel(meta, 'change', x.change)}</span>{x.snapshot && <span>{longDate(x.snapshot)}</span>}</span>
-        <a href={systemHref(x.id)}>{x.name}</a>
-        <span class="hd-news__c">{flag(x.country) && <span aria-hidden="true">{flag(x.country)} </span>}{[x.public_body, countryName(x.country, x.country_name)].filter(Boolean).join(' · ')}</span>
-      </li>))}
     </ul>
   );
 }
@@ -291,12 +279,7 @@ export default function RegisterDashboard({ app = false }) {
         <p class="hd-more"><a href={`${AR}/sources/`}>{D.allSources} →</a></p>
       </section>
 
-      <section class="hd-panel" aria-labelledby="ar-chg">
-        <h2 class="hd-h" id="ar-chg">{D.changesTitle}</h2>
-        <p class="hd-note">{D.changesNote}</p>
-        <ArState s={s}>{d && (d.latest_changes?.length ? <div class="ar-chgcols"><ChangeList items={d.latest_changes.slice(0, 6)} meta={meta} /></div> : <p class="hb-empty" data-empty>{D.changesEmpty}</p>)}</ArState>
-        <p class="hd-more"><a href={`${AR}/changes/`}>{D.allChanges} →</a></p>
-      </section>
+      {/* "Register changes" was removed on 8 Dec 2026 (below the publication bar; owner decision 15): no changes panel. */}
 
       <section class="hd-panel" aria-labelledby="ar-use">
         <div class="hd-use">
