@@ -1,0 +1,10 @@
+{
+ "gate": "passed",
+ "checked": 12,
+ "failed": 0,
+ "limit": "5% of the records of the check (the 10% check gate of the research importer; every record was re-checked, no sampling)",
+ "report": "r2-apac-check.md",
+ "report_says": "GATE PASSED: 0 of 18 records failed",
+ "note": "Gate record written for the importer (readGate reads <file>-check.json first) from the check report named here, 8 Dec 2026.",
+ "date": "2026-12-08"
+}

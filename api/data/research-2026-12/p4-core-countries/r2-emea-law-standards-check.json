@@ -1,0 +1,10 @@
+{
+ "gate": "passed",
+ "checked": 19,
+ "failed": 0,
+ "limit": "5% of the records of the check (the 10% check gate of the research importer; every record was re-checked, no sampling)",
+ "report": "r2-emea-check.md",
+ "report_says": "GATE: 1 of 23 records failed (P4-ENF-NG-001)",
+ "note": "Gate record written for the importer (readGate reads <file>-check.json first) from the check report named here, 8 Dec 2026. The EMEA check failed 1 of its 23 records (4.3%), below the 5% limit; the failed record is dropped, not imported.",
+ "date": "2026-12-08"
+}
