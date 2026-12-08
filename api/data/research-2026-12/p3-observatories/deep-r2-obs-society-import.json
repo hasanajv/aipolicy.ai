@@ -1,0 +1,595 @@
+{
+ "dataset": "observatories",
+ "file": "deep-r2-obs-society.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 68,
+ "counts": {
+  "published": 66,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 66,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "OD-EE90E992",
+   "research_id": "obs-2026-12-r2s-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "OD-DCB42F65",
+   "research_id": "obs-2026-12-r2s-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "OD-A68AB44B",
+   "research_id": "obs-2026-12-r2s-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "OD-80B9E2E4",
+   "research_id": "obs-2026-12-r2s-004",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-5CA123EA",
+   "research_id": "obs-2026-12-r2s-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-924B38EB",
+   "research_id": "obs-2026-12-r2s-006",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "OD-1C31E649",
+   "research_id": "obs-2026-12-r2s-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "OD-CCEA1D35",
+   "research_id": "obs-2026-12-r2s-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "OD-8C65C613",
+   "research_id": "obs-2026-12-r2s-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "OD-2926AB50",
+   "research_id": "obs-2026-12-r2s-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "OD-D73541D6",
+   "research_id": "obs-2026-12-r2s-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-D113C6D7",
+   "research_id": "obs-2026-12-r2s-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "OD-BF7D67AE",
+   "research_id": "obs-2026-12-r2s-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-43114755",
+   "research_id": "obs-2026-12-r2s-014",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "OD-F2F64878",
+   "research_id": "obs-2026-12-r2s-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "OD-9BE3F889",
+   "research_id": "obs-2026-12-r2s-016",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "OD-64CE7249",
+   "research_id": "obs-2026-12-r2s-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "OD-2A2E3BA7",
+   "research_id": "obs-2026-12-r2s-018",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "OD-5A000700",
+   "research_id": "obs-2026-12-r2s-019",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "OD-3A1E01EE",
+   "research_id": "obs-2026-12-r2s-020",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "OD-857D39F8",
+   "research_id": "obs-2026-12-r2s-021",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "OD-3DCFC2E2",
+   "research_id": "obs-2026-12-r2s-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "OD-6318B524",
+   "research_id": "obs-2026-12-r2s-023",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "OD-77F93949",
+   "research_id": "obs-2026-12-r2s-024",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "OD-61D9B268",
+   "research_id": "obs-2026-12-r2s-025",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "OD-20FF869C",
+   "research_id": "obs-2026-12-r2s-026",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "OD-A8D943D2",
+   "research_id": "obs-2026-12-r2s-027",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "OD-AB38D25E",
+   "research_id": "obs-2026-12-r2s-028",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "OD-54AA98A3",
+   "research_id": "obs-2026-12-r2s-029",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "OD-BCC9D220",
+   "research_id": "obs-2026-12-r2s-030",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "OD-467F6313",
+   "research_id": "obs-2026-12-r2s-031",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "OD-451986B3",
+   "research_id": "obs-2026-12-r2s-032",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "OD-E211D4AD",
+   "research_id": "obs-2026-12-r2s-033",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "OD-D8D9171F",
+   "research_id": "obs-2026-12-r2s-034",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "OD-4DA553D7",
+   "research_id": "obs-2026-12-r2s-035",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "OD-092D54E2",
+   "research_id": "obs-2026-12-r2s-036",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope (not clearly): a method article about a planned statistic; it gives no indicator value, survey result or research finding. Keep as a standing item to re-check when the ONS publishes experimental estimates (after Quarter 1 2027); the independent check: uncertain (Held: not in scope (not clearly): a method article about a planned statistic; it gives no indicator value, survey result or research finding. Keep as a standing item to re-check when the ONS publishes experimental estimates (after Quarter 1 2027). The fields themselves were confirmed against the sou)"
+  },
+  {
+   "line": 37,
+   "id": "OD-0350780C",
+   "research_id": "obs-2026-12-r2s-037",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "OD-85968BD5",
+   "research_id": "obs-2026-12-r2s-038",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "OD-7C9CC308",
+   "research_id": "obs-2026-12-r2s-039",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "OD-63310845",
+   "research_id": "obs-2026-12-r2s-040",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "OD-E4A35189",
+   "research_id": "obs-2026-12-r2s-041",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "OD-8D05EECB",
+   "research_id": "obs-2026-12-r2s-042",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "OD-A84A818A",
+   "research_id": "obs-2026-12-r2s-043",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "OD-92BB8A47",
+   "research_id": "obs-2026-12-r2s-044",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "OD-8AE2F599",
+   "research_id": "obs-2026-12-r2s-045",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "OD-89581773",
+   "research_id": "obs-2026-12-r2s-046",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "OD-3D2F4790",
+   "research_id": "obs-2026-12-r2s-047",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-36E0AF40",
+   "research_id": "obs-2026-12-r2s-048",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "OD-F24F8E4B",
+   "research_id": "obs-2026-12-r2s-049",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "OD-041B69F0",
+   "research_id": "obs-2026-12-r2s-050",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "OD-61A59D81",
+   "research_id": "obs-2026-12-r2s-051",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "OD-4684DAB9",
+   "research_id": "obs-2026-12-r2s-052",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "OD-7104E3DE",
+   "research_id": "obs-2026-12-r2s-053",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "OD-AC546E78",
+   "research_id": "obs-2026-12-r2s-054",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": "OD-8138A11C",
+   "research_id": "obs-2026-12-r2s-055",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": "OD-ED6C3AF5",
+   "research_id": "obs-2026-12-r2s-056",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": "OD-ABD9AB8B",
+   "research_id": "obs-2026-12-r2s-057",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": "OD-1D1D6896",
+   "research_id": "obs-2026-12-r2s-058",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": "OD-924D9D60",
+   "research_id": "obs-2026-12-r2s-059",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": "OD-BA3B08BF",
+   "research_id": "obs-2026-12-r2s-060",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope (not clearly): the survey question is about technology in general making jobs obsolete, not AI; the article mentions generative AI once as context; the independent check: uncertain (Held: not in scope (not clearly): the survey question is about technology in general making jobs obsolete, not AI; the article mentions generative AI once as context. The fields themselves were confirmed against the source. Source re-opened 8 Dec 2026 (HTTP 200); every quote found word for word (spa)"
+  },
+  {
+   "line": 61,
+   "id": "OD-2062A080",
+   "research_id": "obs-2026-12-r2s-061",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": "OD-D0801224",
+   "research_id": "obs-2026-12-r2s-062",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": "OD-96145DC7",
+   "research_id": "obs-2026-12-r2s-063",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 64,
+   "id": "OD-D02522D0",
+   "research_id": "obs-2026-12-r2s-064",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": "OD-EA583359",
+   "research_id": "obs-2026-12-r2s-065",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": "OD-F3504E5D",
+   "research_id": "obs-2026-12-r2s-066",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": "OD-BC824D07",
+   "research_id": "obs-2026-12-r2s-067",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": "OD-CA1394E8",
+   "research_id": "obs-2026-12-r2s-068",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-obs-society-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 51,
+    "open": 51
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T12:11:52.189Z",
+ "dropped_or_not_imported": []
+}
