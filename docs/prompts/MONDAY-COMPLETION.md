@@ -192,7 +192,7 @@ Design (binding):
 - **P6.D.4** Pillar 4, Tested systems (Evaluation & Audit): DONE (same).
 - **P6.D.5** Pillar 5, Enforcement (Enforcement & Litigation): DONE (same).
 - **P6.D.6** Pillar 6, Redress (Where to turn, Remedy): DONE (same; Where to turn is only 3 of 20 jurisdictions, see P2.A.2).
-- **P6.D.7** Other design bullets (coding rules, 80% per pillar, robustness, edition rules, the "no evidence found" rule): DONE for those in progress line 72 (80% threshold per pillar; 20 robustness scenarios; evidence links). Rule for "no evidence found" still a decision: ASK (PHASE6-CHECK question 1).
+- **P6.D.7** Other design bullets (coding rules, 80% per pillar, robustness, edition rules, the "no evidence found" rule): DONE (8 Dec, owner decision 1): no evidence = not recorded, never 0 (also a matrix "absent" in one law); 80% per pillar kept, not lowered; method 1.1 in `docs/INDEX-METHOD.md` and on the method page.
 
 Pages, admin and monthly updates:
 - **P6.PA.1** Public pages (`/research/index/`, jurisdiction, method), featured first card, "Challenge a score" contact topic: DONE as built; public pages behind the switch (progress line 72). (checked: pages in `site/src/pages/research/`; removed from the launch build while the switch is off)
@@ -200,15 +200,15 @@ Pages, admin and monthly updates:
 - **P6.PA.3** Monthly update step (draft on run, recompute on approval, owner can withhold): DONE (progress line 72). (checked: step `accountability-index` in the monthly update)
 
 ASK (once):
-- **P6.ASK** Owner reads the method, scored jurisdictions, top and bottom five, robustness results, then "Publish this month's index" with the OK box: ASK. Also the three decisions in `docs/checks/PHASE6-CHECK.md` (no-evidence-as-zero, EU laws for member-state Rules pillar, US state actions).
+- **P6.ASK** Owner reads the method, scored jurisdictions, top and bottom five, robustness results, then "Publish this month's index" with the OK box: DONE (8 Dec). The owner answered the three questions (decision 1: no evidence = NA; EU regulations count for every member state, "via EU law"; US federal only, state laws as subnational activity) and gave the OK in advance ("no further OK is needed"); the first edition was published on that basis.
 
 Done when (Phase 6):
 - **P6.DW1** `docs/INDEX-METHOD.md` and the public methodology page exist with every indicator's coding rule: DONE (`docs/INDEX-METHOD.md` exists; public method page built behind the switch). (checked: `docs/INDEX-METHOD.md` has "Pilot edition", "built for peer review" and the firewall line)
-- **P6.DW2** Index computed and robustness-tested; every score traces to records: ASK (was BLOCKED; checked). Built and tested (`api/test/accountability-index.test.ts`, 12 tests pass: pillars, 80% rule, robustness, evidence). Open, doable now: no edition has been computed on the preview database (`aai_editions` has 0 rows), so it is not known how many jurisdictions score after the Phase 8 B fixes; findings 8, 12, 14, 19, 20, 22 and 23 of `docs/checks/PHASE6-CHECK.md` are not applied. ASK: the three owner questions in that file. **Phase 5 (8 Dec):** a draft edition was computed on a copy of the preview database: 50 units, 0 scored (closest: Italy 9 values missing, Netherlands 11, United States 12, EU 15). The check findings 8, 12, 14, 19, 20, 22 and 23 were not applied in this run (next index run). The three owner questions stay ASK.
+- **P6.DW2** Index computed and robustness-tested; every score traces to records: DONE (8 Dec). Method 1.1 applies the owner's decisions and PHASE6-CHECK findings 8, 12, 14, 19, 20, 22, 23 (one fact one indicator, shares need 3 records, D3 removed, absent not 0, quotes in evidence, data today per indicator, 3 enforcement records corrected). Edition 2026-12 v1 computed on the preview DB: 49 jurisdictions with values, 0 reach 80% in every pillar (closest IT and NL, 16 of 28); robustness is computed for scored units only, so none yet. Tests: `api/test/accountability-index.test.ts` 12/12.
 - **P6.DW3** Jurisdictions below the threshold show "not yet scored": DONE (checked). Test "below 80 % in any pillar: not yet scored, with what is missing" passes (`api/test/accountability-index.test.ts` line 35).
 - **P6.DW4** Featured page in Research & Analysis (website and app) and admin Index screen exist: DONE (progress line 72; behind the switch that stays off until a published edition exists). (checked: built, behind the switch)
 - **P6.DW5** Monthly update recomputes the index; a test run produces a dated edition and ts_points: DONE (checked). The monthly step `accountability-index` exists and the tests prove a dated edition and `ts_points` (lines 167 and 216). Open, doable now: a test run on a copy of the preview database (0 editions there today); Phase 5 step 1 needs it. **Phase 5 (8 Dec):** test run on a copy of the preview database produced edition 2026-12 (50 units, 239 indicator values, 0 scored); the copy was deleted.
-- **P6.DW6** First edition shown to owner and published on OK, or waiting for it, as recorded: ASK. Waiting for owner (progress "Waiting for owner": Phase 6 ASK). Not published.
+- **P6.DW6** First edition shown to owner and published on OK, or waiting for it, as recorded: DONE (8 Dec). Published under owner decision 1 (edition 2026-12 v1); the website and app show it with "not enough evidence to score yet" and each jurisdiction's coverage; nothing hidden, nothing invented.
 - **P6.X1** Labels "Pilot edition" and "built for peer review"; firewall line in the method (added by the check): DONE (checked). `docs/INDEX-METHOD.md`; `site/src/content/accountability-index.json` (3 uses of "Pilot edition").
 - **P6.X2** Downloads as CSV and Excel, version history (added by the check): DONE as built (checked by the test "table, unit with evidence and history, CSV, Excel").
 
@@ -415,7 +415,7 @@ The first half reported 249 items: 156 DONE, 9 PARTLY, 11 BLOCKED, 11 ASK, 14 OP
 **Phase 5 (8 Dec 2026), the "missing and doable now" work:** every OPEN and PARTLY item now ends as DONE, BLOCKED (with its reason) or ASK. 20 moved to DONE, 31 to BLOCKED and 7 to ASK. Nearly all BLOCKED items are research or checks that need the Fable research and check helpers, which this run did not have (no helper or agent tool); they go to the next research run. The four sub-parts that were UNCLEAR are settled (P7.DW5 DONE; P2.G3, P2.X6, P4.2 BLOCKED: they need a signed-in admin with real records). Lists after Phase 5:
 
 - BLOCKED (33): BS.1, P1.7.10, P2.A.2, P2.A.3, P2.A.4, P2.B.3, P2.B.4, P2.C.3, P2.C.4, P2.X1, P2.X2, P2.X3, P3.B.5, P3.B.6, P3.B.8, P3.X1, P7.X2, P8.A2.7, P8.B.3, P8.DW6, P9.DW3, P9.DW4, P10.A.4, P10.A.5, P10.B.3, P10.C.3, P10.D.1, P10.D.2, P10.D.5, P10.X.4, P10.DW3, P10.DW4, P10.DW6
-- ASK (20): P1.DW1, P2.A.5, P2.B.5, P2.C.6, P3.X2, P4.DW4, P6.ASK, P6.DW2, P6.DW6, P8.A.7, P8.DW5, P8.DW7, P8.DW8, P9.B.7, P9.DW7, P9.DW8, P10.A0.2, P10.D.3, P10.DW2, P10.DW5
+- ASK (17; P6.ASK, P6.DW2, P6.DW6 DONE on 8 Dec under owner decision 1): P1.DW1, P2.A.5, P2.B.5, P2.C.6, P3.X2, P4.DW4, P8.A.7, P8.DW5, P8.DW7, P8.DW8, P9.B.7, P9.DW7, P9.DW8, P10.A0.2, P10.D.3, P10.DW2, P10.DW5
 - OPEN, PARTLY, UNCLEAR: none.
 
 Before Phase 5 (kept for the record):

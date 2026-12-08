@@ -1,4 +1,10 @@
 {
  "_note": "Written by api/src/jobs/accountability-index-live.ts from the database: the published editions of the aipolicy AI Accountability Index (newest first); empty until the owner publishes the first edition. features.json \"accountabilityIndex\" is on exactly while this list has an entry (onWhenData). Do not edit by hand.",
- "editions": []
+ "editions": [
+  {
+   "edition": "2026-12",
+   "version": 1,
+   "published_at": "2026-12-08T09:23:50.271Z"
+  }
+ ]
 }

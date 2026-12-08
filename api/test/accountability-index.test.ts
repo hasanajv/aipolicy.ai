@@ -99,7 +99,7 @@ async function world(ctx: Ctx) {
   await publishAll(ctx, f);
   for (let k = 0; k < 2; k++) await publishAll(ctx, await codedLaw(ctx));
   // the fixture's later FR rows come in as not assessed (its search place is shared): FR designated late under those laws
-  await q(ctx, `UPDATE sd_delivery SET status = 'done_after_deadline', as_of = '2026-12-01', delivered_on = '2026-09-15', delivered_on_basis = 'Date of the decree (test).', evidence_url = 'https://gazette.example.fr/decree', evidence_title = 'Decree', evidence_publisher = 'Journal officiel', evidence_kind = 'official_gazette', evidence_quote = 'The authority is designated (test).', evidence_language = 'en', evidence_retrieved_at = '2026-12-01T10:00:00Z' WHERE unit_code = 'FR' AND status = 'not_assessed'`);
+  await q(ctx, `UPDATE sd_delivery SET status = 'done_after_deadline', as_of = '2026-12-01', delivered_on = '2026-09-15', delivered_on_basis = 'stated_in_document', evidence_url = 'https://gazette.example.fr/decree', evidence_title = 'Decree', evidence_publisher = 'Journal officiel', evidence_kind = 'official_gazette', evidence_quote = 'The authority is designated (test).', evidence_language = 'en', evidence_retrieved_at = '2026-12-01T10:00:00Z' WHERE unit_code = 'FR' AND status = 'not_assessed'`);
   await seedCodebook(db);
   await approveGov(db, sid);
   const G = async (j: string, m: Record<string, 'yes' | 'no' | 'none' | number>) => { for (const [k, v] of Object.entries(m)) await gov(db, sid, j, k, v); };
@@ -154,9 +154,9 @@ describe('Accountability Index: editions from published records', () => {
     expect(de.rank).toBe(1); expect(de.rank_text).toMatch(/1st/);
     // traceability: the score → indicator → the record and its official source
     expect(de.indicators.E1!.value).toBe(1);
-    expect(de.indicators.E1!.evidence[0]).toMatchObject({ dataset: 'enforcement', id: enf, page: `/enforcement/record/?id=${enf}`, official_url: 'https://regulator.example.de/decision' });
+    expect(de.indicators.E1!.evidence.find((r) => r.id === enf)).toMatchObject({ dataset: 'enforcement', id: enf, page: `/enforcement/record/?id=${enf}`, official_url: 'https://regulator.example.de/decision' });
     expect(de.indicators.P1!.evidence[0]!.page).toMatch(/^\/ai-law-provisions\/state-duties\/law\/\?law=/);
-    expect(de.indicators.P1!.value).toBe(1); expect(fr.indicators.P1!.value).toBe(0);   // designated late / no official notice found
+    expect(de.indicators.P1!.value).toBe(1); expect(fr.indicators.P1!.value).toBe(1);   // designated (late) under two of the three laws
     expect(de.indicators.P2!.value).toBe(0);                                              // delivered, but not on time (3 duties)
     expect(de.indicators.P2!.n).toBe(3); expect(de.indicators.P4!.value).toBe(1); expect(fr.indicators.P4!.value).toBeCloseTo(0.6667, 3);
     expect(de.indicators.P1!.evidence[0]!.quote).toMatch(/guidelines|Act/);                // the quote travels with the evidence (finding 22)
@@ -211,8 +211,10 @@ describe('Accountability Index: editions from published records', () => {
     expect(r2.published).toBe(true);                        // automatic after the first OK (decision P)
     const e2 = (await latestPublished(ctx.db))!;
     expect(e2.version).toBe(2);
-    const ch = e2.changes.find((c) => c.unit === 'DE' && c.indicator === 'E1')!;
-    expect(ch.removed.map((r) => r.id)).toEqual([enf]);
+    // E1 stays 1 (another regulator decision); E3 falls below 3 decided records and is not recorded any more
+    expect(e2.changes.find((c) => c.unit === 'DE' && c.indicator === 'E1')).toBeUndefined();
+    const ch = e2.changes.find((c) => c.unit === 'DE' && c.indicator === 'E3')!;
+    expect(ch.to).toBeNull(); expect(ch.removed.map((r) => r.id)).toContain(enf);
     expect(ch.why).toMatch(/no longer published/);
     expect((await q(ctx, `SELECT status FROM aai_editions WHERE id = $1`, [pub.id])).rows[0].status).toBe('superseded');
     // the owner withholds an edition: kept, not shown; the reason is required

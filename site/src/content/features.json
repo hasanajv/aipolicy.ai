@@ -257,12 +257,12 @@
       "fallback": "/databases/"
     },
     "accountabilityIndex": {
-      "on": false,
+      "on": true,
       "onWhenData": {
         "file": "accountability-index-live.json",
         "list": "editions"
       },
-      "label": "aipolicy AI Accountability Index (Research & Analysis; Monday prompt Phase 6): the featured index page, the jurisdiction pages, the method page and the \"Challenge a score\" contact category (shown by itself once the owner has published the first edition in Research → Index; content/accountability-index-live.json, written by the API job accountability-index:live)",
+      "label": "aipolicy AI Accountability Index (Research & Analysis; Monday prompt Phase 6): the featured index page, the jurisdiction pages, the method page and the \"Challenge a score\" contact category (on since 8 Dec 2026: the first edition was published under the owner's decision 1 of 8 Dec 2026; it stays on while content/accountability-index-live.json, written by the API job accountability-index:live, lists a published edition)",
       "needs": [
         "firstRelease"
       ],

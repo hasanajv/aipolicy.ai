@@ -3,20 +3,32 @@
 Monday prompt of 7 Dec 2026, Phase 6. The method (units, indicators with their coding rules, threshold, aggregation,
 robustness) is `docs/INDEX-METHOD.md`; this file is how the index is computed, reviewed, published and corrected.
 
-## Status on 7 Dec 2026
-- **Built, hidden.** The public pages exist but are switched off: `site/src/content/features.json` → `accountabilityIndex`
-  is on only while `site/src/content/accountability-index-live.json` lists a published edition (`onWhenData`). It lists none.
-- **Waiting for the owner (ASK, once):** the first public edition is published only on the owner's OK, after reading the
-  method, the scored jurisdictions, the top and bottom five with their evidence and the robustness results in
-  admin → Research → AI Accountability Index. Listed under "Waiting for owner" in `MONDAY-PROGRESS.md`.
-- Under the switches of 7 Dec 2026 few jurisdictions can be scored: Duties on the state, Where to turn and the Public AI
-  Procurement Database are not public yet, so their indicators are "not recorded". The threshold is not lowered.
+## Status on 8 Dec 2026
+- **On and published.** The first edition (2026-12, version 1, method 1.1) was computed on the preview database and
+  published on 8 Dec 2026 under the owner's decision 1 of 8 Dec 2026 ("compute the first edition and publish it; no
+  further OK is needed"; `docs/prompts/OWNER-DECISIONS-2026-12-08.md`). `accountability-index-live.json` lists it, so
+  `features.json` → `accountabilityIndex` is on in the website and the app.
+- **Result: 49 jurisdictions with at least one value (45 countries incl. the EU, 4 US states), 0 scored.** No jurisdiction
+  reaches 80% in every pillar; the threshold is not lowered. The pages show every jurisdiction with "not enough evidence to
+  score yet" and how many indicators are recorded (closest: Italy and the Netherlands, 16 of 28). Nothing is filled in.
+- Duties on the state are public (switch on) and count for P1–P4 (Phase 6 check, finding 19: the earlier sentence that
+  they were not public is no longer true). Where to turn and the Public AI Procurement Database give no values yet.
+- **Rules of version 1.1** (owner decisions and Phase 6 check findings 8, 12, 14, 20, 22, 23): see `docs/INDEX-METHOD.md` §3.
+- **Records corrected (finding 23, 8 Dec 2026):** EN-11B6A1D8 (Texas AG press release: typed as an announcement, "official
+  decision" cleared, jurisdiction Texas), EN-2A4534BD (EEOC press release: typed as an announcement, "official decision"
+  cleared), EN-B45C6608 (judgment linked as a CYRILLA copy: "official decision" cleared until the Kenya Law copy is linked).
+  Each change is in the record's history (`obs_changes`, versions); nothing was deleted.
 
-- **Phase 6 check applied (8 Dec 2026, Phase 8):** coding fixes 1–7, 9–11, 13, 15–18, 21 are in the code (see
-  `docs/checks/PHASE6-CHECK.md`); "no evidence found" is not recorded until the owner decides (`NO_EVIDENCE_COUNTS_AS_ZERO`);
-  withholding an edition no longer deletes its `ts_points` months; each edition lists, per source, rows returned, used and
-  dropped (`source_report`). The owner questions (no evidence = 0?, EU laws for member states?, US state actions for the US?)
-  are under "Waiting for owner".
+## Monthly research list (findings 20, 22, 29)
+Jurisdictions with a value per indicator in the first edition: R1 36, R2 31, R3 36, R4 31, R5 31; P1 28, P2 3, P3 3, P4 3,
+P5 0; V1 18, V2 3, V3 3, V4 0, V5 0; T1 3, T2 4, T3 0, T4 0; E1 11, E2 12, E3 6, E4 35, E5 15; D1 0, D2 4, D4 0, D5 0.
+To research each month, in this order:
+1. Governance Implementation observations with an official source for the indicators with no value: GOV-STD-01 (P5),
+   GOV-PRC-02 (V4), GOV-PST-02 (V5), GOV-RES-02 (T3), GOV-IND-01 (T4), GOV-CMP-02 (D1), GOV-CMP-03 (D4), GOV-IND-03 (D5);
+   then GOV-IAS-03 (V3) and GOV-IND-02 (T1). Only GOV-REG-01 has confirmed observations today.
+2. Where to turn routes (D1) and Public AI Procurement records (V4) once their public pages are live.
+3. Quotes for the first source of Remedy, Evaluation and Impact Assessment records (evidence shows "no quote recorded").
+4. The Kenya Law (official) address of the judgment in EN-B45C6608, and the consent decree of EN-2A4534BD.
 
 ## Pieces
 | Piece | Where |

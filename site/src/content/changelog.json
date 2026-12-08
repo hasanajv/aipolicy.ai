@@ -1,6 +1,22 @@
 {
-  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update.",
+  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entry v1.19.0 (8 Dec 2026) is published under the owner's decisions of 8 Dec 2026.",
   "entries": [
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions 1 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md); wording decided by Claude under decision 3.",
+      "version": "v1.19.0",
+      "date": "2026-12-08",
+      "tag": "research · data",
+      "title": "AI Accountability Index: first edition",
+      "desc": "The first edition of the aipolicy AI Accountability Index (Pilot edition, December 2026, method 1.1) is published. No jurisdiction has enough evidence to be scored yet; every jurisdiction is listed with how much is recorded.",
+      "bullets": [
+        "No evidence means not recorded, never 0: a search that found nothing, or a provision missing from one coded law, no longer counts as 0.",
+        "EU regulations such as the EU AI Act and the GDPR count for the Rules pillar of every EU member state, marked \"via EU law\".",
+        "The United States score uses federal measures only; state laws are listed beside it as subnational activity and count for each state in the US-states table.",
+        "One fact counts for one indicator only; shares need at least three records; the indicator \"Remedies documented\" was removed because it could only be yes or not recorded (28 indicators).",
+        "Evidence links show the quoted passage of their source where one is recorded; the method page shows how many jurisdictions have a value for each indicator.",
+        "Three enforcement records corrected: two press releases (Texas Attorney General, EEOC) are no longer shown as the official decision text, and the Texas case counts for Texas; a Kenyan judgment linked through a third-party copy is no longer shown as the official text."
+      ]
+    },
     {
       "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.9",
