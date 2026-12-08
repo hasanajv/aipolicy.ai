@@ -299,3 +299,19 @@ main:has(> .hb) { padding-bottom: 64px; min-height: 50vh; }
   :is(.arm-cards, .bal-grid):has(> :nth-child(4):last-child),
   :is(.arm-cards, .bal-grid):has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* No half-empty last row (owner, 8 Dec 2026: "I hate when you leave blank space"). Three-across card grids switch to a
+   six-part grid: every card takes two parts, and the cards of an incomplete last row widen to fill it (4 → 2+2,
+   5 → 3+2, 7 → 3+2+2, 10 → 3+3+2+2). */
+@media (min-width: 1100px) {
+  :is(.dv-grid2, .hb-grid--3, .p10-cards):has(> :nth-child(4)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is(.dv-grid2, .hb-grid--3, .p10-cards):has(> :nth-child(4)) > * { grid-column: span 2; max-width: none; }
+  :is(.dv-grid2, .hb-grid--3, .p10-cards):has(> :nth-child(4)):has(> :last-child:nth-child(3n+1)) > :nth-last-child(-n+4),
+  :is(.dv-grid2, .hb-grid--3, .p10-cards):has(> :nth-child(4)):has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2) { grid-column: span 3; }
+}
+/* Five headline figures sit in one row of five, not four and one. */
+@media (min-width: 901px) { .dv-glance__figs:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* The list of ten method pages: two even columns of five. */
+@media (min-width: 900px) { .hv-methods:has(> :nth-child(10):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A card that is alone in its group runs the full width instead of leaving two empty spaces beside it. */
+@media (min-width: 1100px) { :is(.hb-grid--3, .p10-cards) > :only-child { grid-column: 1 / -1; } }
