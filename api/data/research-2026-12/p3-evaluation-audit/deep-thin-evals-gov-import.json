@@ -1,0 +1,343 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "deep-thin-evals-gov.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 36,
+ "counts": {
+  "published": 31,
+  "held": 5,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "published": 31,
+   "held": 5
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EV-7972BE32",
+   "research_id": "eva-2026-12-b3-gov-001",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EV-7F522B8D",
+   "research_id": "eva-2026-12-b3-gov-002",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EV-22BC4B89",
+   "research_id": "eva-2026-12-b3-gov-003",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EV-A3AB859D",
+   "research_id": "eva-2026-12-b3-gov-004",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EV-C6C229D1",
+   "research_id": "eva-2026-12-b3-gov-005",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EV-8E2F0068",
+   "research_id": "eva-2026-12-b3-gov-006",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "EV-CD0976AC",
+   "research_id": "eva-2026-12-b3-gov-007",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "EV-F5710D45",
+   "research_id": "eva-2026-12-b3-gov-008",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "EV-30A475C8",
+   "research_id": "eva-2026-12-b3-gov-009",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "scope question for the judge panel: an audit of AI use across 70 organisations rather than an evaluation of one system (SEARCH-RULES.md lists evaluations of organisations rather than systems as an open question); the independent check: uncertain (Hold confirmed: an audit of AI use across 70 government organisations (433 systems), not an evaluation of one system; SEARCH-RULES.md keeps evaluations of organisations for an owner decision. Quotes and figures (35%, 5%, 433, 70) confirmed.)"
+  },
+  {
+   "line": 10,
+   "id": "EV-52E3BA40",
+   "research_id": "eva-2026-12-b3-gov-010",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "EV-CA827676",
+   "research_id": "eva-2026-12-b3-gov-011",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "EV-E9DA6CBF",
+   "research_id": "eva-2026-12-b3-gov-012",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "EV-139F5A02",
+   "research_id": "eva-2026-12-b3-gov-013",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "EV-3CDB0E31",
+   "research_id": "eva-2026-12-b3-gov-014",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "EV-8DDD0A26",
+   "research_id": "eva-2026-12-b3-gov-015",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "EV-73A38AAB",
+   "research_id": "eva-2026-12-b3-gov-016",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "EV-480B6F45",
+   "research_id": "eva-2026-12-b3-gov-017",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "EV-9923BFA5",
+   "research_id": "eva-2026-12-b3-gov-018",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "EV-DEEF3253",
+   "research_id": "eva-2026-12-b3-gov-019",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "EV-B62C9322",
+   "research_id": "eva-2026-12-b3-gov-020",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "EV-D5042200",
+   "research_id": "eva-2026-12-b3-gov-021",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "EV-1084E918",
+   "research_id": "eva-2026-12-b3-gov-022",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "EV-01547F2B",
+   "research_id": "eva-2026-12-b3-gov-023",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held: the post does not name any model or system it tested. SEARCH-RULES.md EVA-1 covers publications that test a named model or system; a study of unnamed models is out of that scope (could go to the safety-research observatory instead). Quotes and fields otherwise confirmed.; the independent check: uncertain (Held: the post does not name any model or system it tested. SEARCH-RULES.md EVA-1 covers publications that test a named model or system; a study of unnamed models is out of that scope (could go to the safety-research observatory instead). Quotes and fields otherwise confirmed.)"
+  },
+  {
+   "line": 24,
+   "id": "EV-2FB55A70",
+   "research_id": "eva-2026-12-b3-gov-024",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "EV-F358BEB9",
+   "research_id": "eva-2026-12-b3-gov-025",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held: the post does not name any model or system it tested. SEARCH-RULES.md EVA-1 covers publications that test a named model or system; a study of unnamed models is out of that scope (could go to the safety-research observatory instead). Quotes and fields otherwise confirmed.; the independent check: uncertain (Held: the post does not name any model or system it tested. SEARCH-RULES.md EVA-1 covers publications that test a named model or system; a study of unnamed models is out of that scope (could go to the safety-research observatory instead). Quotes and fields otherwise confirmed.)"
+  },
+  {
+   "line": 26,
+   "id": "EV-47B67C21",
+   "research_id": "eva-2026-12-b3-gov-026",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "EV-5BC2501A",
+   "research_id": "eva-2026-12-b3-gov-027",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "EV-043CFF1B",
+   "research_id": "eva-2026-12-b3-gov-028",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "EV-A73C42F9",
+   "research_id": "eva-2026-12-b3-gov-029",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: The title or summary reports a pass/fail, a score or a rating, but no outcome stated by the report is recorded"
+  },
+  {
+   "line": 30,
+   "id": "EV-54EEFF7A",
+   "research_id": "eva-2026-12-b3-gov-030",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "EV-767C1561",
+   "research_id": "eva-2026-12-b3-gov-031",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "EV-F16AD175",
+   "research_id": "eva-2026-12-b3-gov-032",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "scope question for the judge panel: an audit of AI use across central government rather than an evaluation of one system (SEARCH-RULES.md lists evaluations of organisations rather than systems as an open question); the independent check: uncertain (Hold confirmed: an audit of AI use across Norwegian central government (just under 200 systems, four case projects), not an evaluation of one system; organisation-level audits await the owner decision. Quotes (period 2018-2023, delivered 2 September 2024) confirmed.)"
+  },
+  {
+   "line": 33,
+   "id": "EV-29431910",
+   "research_id": "eva-2026-12-b3-gov-033",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "EV-5BA5C63B",
+   "research_id": "eva-2026-12-b3-gov-034",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "EV-714E793B",
+   "research_id": "eva-2026-12-b3-gov-035",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "EV-C8882272",
+   "research_id": "eva-2026-12-b3-gov-036",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-evals-gov-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "evaluations",
+    "proposed": 5,
+    "open": 5
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "evaluations",
+    "version": "2026-12-08.4",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T16:25:26.937Z",
+ "dropped_or_not_imported": []
+}

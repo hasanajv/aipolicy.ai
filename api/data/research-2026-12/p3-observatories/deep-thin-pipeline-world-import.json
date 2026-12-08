@@ -5,18 +5,17 @@
  "dry_run": false,
  "lines": 155,
  "counts": {
-  "published": 152,
+  "published": 153,
   "held": 2,
   "dropped": 0,
   "duplicate": 0,
   "existing": 0,
-  "invalid": 1,
+  "invalid": 0,
   "unsupported": 0
  },
  "per_target": {
   "observatory-developments": {
-   "published": 152,
-   "invalid": 1,
+   "published": 153,
    "held": 2
   }
  },
@@ -743,11 +742,11 @@
   },
   {
    "line": 91,
-   "id": null,
+   "id": "OD-35E9D074",
    "research_id": "obs-2026-12-b3-tpw-091",
    "target": "observatory-developments",
-   "outcome": "invalid",
-   "reason": "Never a ranking: our own title and summary describe a development neutrally; the source's words are quoted in source_quote. (obd_never_ranks)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 92,
@@ -1264,13 +1263,34 @@
  ],
  "complete_back_to": "2024-04-01",
  "report": "deep-thin-pipeline-world-import.json",
- "written": "2026-12-08T16:13:54.590Z",
- "dropped_or_not_imported": [
-  {
-   "line": 91,
-   "research_id": "obs-2026-12-b3-tpw-091",
-   "outcome": "invalid",
-   "reason": "Never a ranking: our own title and summary describe a development neutrally; the source's words are quoted in source_quote. (obd_never_ranks)"
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 69,
+    "open": 69
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  },
+  "complete_back_to": {
+   "date": "2024-04-01",
+   "updated_on": "2026-12-08",
+   "note": "research complete back to this date; older years are the next round (Phase 3, Honest charts)"
   }
- ]
+ },
+ "written": "2026-12-08T16:17:49.569Z",
+ "dropped_or_not_imported": []
 }
