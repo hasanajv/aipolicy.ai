@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "dry": true,
+  "reason": "section removed (owner decision 15)",
+  "reference": "owner decision 15 of 8 Dec 2026; bar of decision 14 measured in api/data/research-2026-12/adjudication/section-bar-final.txt",
+  "public_procurement": {
+    "published_before": 977,
+    "unpublished": 0
+  },
+  "p10": {
+    "unpublished": 0,
+    "by_kind": {
+      "bill": 11,
+      "compare_row": 8,
+      "debate": 6,
+      "key_text": 7
+    },
+    "keys": [
+      "p10-bill-eu-2025-0359-cod",
+      "p10-bill-us-hr1-moratorium",
+      "p10-bill-us-hr3447",
+      "p10-bill-us-hr5388",
+      "p10-bill-us-hr6875",
+      "p10-bill-us-hr8170",
+      "p10-bill-us-hr8800",
+      "p10-bill-us-s1705",
+      "p10-bill-us-s2937",
+      "p10-bill-us-s2938",
+      "p10-bill-us-s4784",
+      "p10-cmp-amodei-part2",
+      "p10-cmp-cn-genai-measures",
+      "p10-cmp-eu-ai-act-gpai",
+      "p10-cmp-uk-stated-approach",
+      "p10-cmp-us-hr5388",
+      "p10-cmp-us-s2937",
+      "p10-cmp-us-s2938",
+      "p10-cmp-us-wh-framework-2026",
+      "p10-debate-chips",
+      "p10-debate-eu-simplification",
+      "p10-debate-international",
+      "p10-debate-liability",
+      "p10-debate-pace",
+      "p10-debate-us-preemption",
+      "p10-kt-amodei-part1",
+      "p10-kt-amodei-part2",
+      "p10-kt-eu-omnibus",
+      "p10-kt-eu-pld",
+      "p10-kt-us-hr5388",
+      "p10-kt-us-s2937",
+      "p10-kt-wh-framework"
+    ]
+  }
+}
