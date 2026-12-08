@@ -5,7 +5,7 @@
   "kicker": "Observatories",
   "badge": "",
   "title": "Four observatories. Each follows one field as it changes.",
-  "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked against its source before it is published. Items of the first release were checked by an independent AI check; every monthly update is approved by a person.",
+  "lede": "An observatory is a monitoring service for one field of AI: it follows what is new — model releases, compute, papers, conferences, frameworks — with its own sources and trackers, and shows what is happening. Every item is found by written rules in free sources and checked against its source before it is published. Items of the first release were checked by an independent AI check; every monthly update is checked independently, then published, and an item the check does not pass is decided by two independent judges, with a third reading when they disagree.",
   "armExplainer": "Observatories watch how AI itself, and its effects, are changing.",
   "difference": {
     "label": "Observatories and databases",
@@ -39,7 +39,7 @@
     "latest": "Latest activity",
     "collection": "Last collection",
     "notYet": "not yet",
-    "schedule": "Collected every month; first items checked by an independent AI check against their sources; monthly changes approved by a person"
+    "schedule": "Collected every month; first items checked by an independent AI check against their sources; monthly changes checked independently, then published"
   },
   "nav": {
     "label": "On this page",
@@ -112,7 +112,7 @@
     "notFoundAsOf": "Not found (as of {date})",
     "checkedOn": "checked {date}",
     "upkeepPath": {
-      "monthly_collector": "Collected every month; monthly updates approved by a person",
+      "monthly_collector": "Collected every month; monthly updates checked independently, then published",
       "manual_admin": "Entered by a person in the admin",
       "collector_and_manual": "Collected every month and completed by a person"
     },

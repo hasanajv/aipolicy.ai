@@ -41,7 +41,9 @@ function filterParams(state, adapter, { multiJoin = ',', yearKeys = ['year_from'
   if (adapter.years && state.y2) p.set(yearKeys[1], state.y2);
   return p;
 }
-const facetList = (arr) => (arr ?? []).map((x) => ({ code: String(x.code ?? x.value), label: x.label ?? String(x.code ?? x.value), n: x.n }));
+// A facet value without a code (the Register's "keyword-rule code not yet checked by a person") gets the code 'null', which
+// the adapters leave out; before, it became 'undefined' and showed as a filter that returned nothing (final review 8 Dec 2026).
+const facetList = (arr) => (arr ?? []).map((x) => { const code = String(x.code ?? x.value ?? 'null'); return { code, label: x.label ?? code, n: x.n }; });
 
 // ---------------------------------------------------------------- observatory-scaffold databases (/v1/<dataset>)
 // Phase 1 regrouping (7 Dec 2026): databases whose page moved into a merged database; their record pages keep the old address.

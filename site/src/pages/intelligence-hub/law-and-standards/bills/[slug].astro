@@ -14,6 +14,9 @@ export function getStaticPaths() {
 }
 const { bill: b } = Astro.props;
 const B = T.bills, C = T.common;
+// The words of an official record as written, without the XML field tags some records carry ("<vote_result_text>…"):
+// final review 8 Dec 2026. The words are unchanged.
+const words = (q: string) => String(q ?? '').replace(/<\/?[a-z][a-z0-9_]*>/gi, '').trim();
 const cards = keyTextsFor(b.slug);
 const rows = on('compareProposals') ? compareRowsFor(b.slug) : [];
 const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: B.title, href: BILLS_BASE }, { name: b.bill_number }];
@@ -33,7 +36,7 @@ const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: B.title, href: BIL
         <div class="hb-card p10-card" style="margin-bottom:12px">
           <p><span class="p10-pill">{LIVE.side_states[s.state]}</span>{s.date && <> · {fmtDate(s.date)}</>}</p>
           {s.what && <p class="p10-text">{s.what}</p>}
-          {s.sources?.map((x) => <p class="p10-quote">“{x.quote}” <a href={x.url} rel="noopener" target="_blank">{C.officialLink}</a></p>)}
+          {s.sources?.map((x) => <p class="p10-quote">“{words(x.quote)}” <a href={x.url} rel="noopener" target="_blank">{C.officialLink}</a></p>)}
         </div>
       ))}
     </section>
@@ -47,7 +50,7 @@ const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: B.title, href: BIL
         <li class={s.main ? 'is-main' : ''}>
           <p class="p10-when">{fmtDate(s.date)} · {s.main ? s.label : `${B.otherStep}: ${s.label}`}</p>
           {s.body && <p class="p10-meta">{s.body}</p>}
-          {s.quote && <p class="p10-quote">“{s.quote}”</p>}
+          {s.quote && <p class="p10-quote">“{words(s.quote)}”</p>}
           {s.url && <p class="p10-meta"><a href={s.url} rel="noopener" target="_blank">{C.officialLink}</a>{s.sources?.[0]?.retrieved && <> · {C.retrieved} {fmtDate(s.sources[0].retrieved)}</>}</p>}
         </li>
       ))}

@@ -479,7 +479,7 @@
   "changes": {
     "title": "Changes",
     "lede": "What was added, updated, corrected or withdrawn in the Incident Map, most recent first.",
-    "note": "The Incident Map is built to be reviewed and updated monthly. A case is published only after a person has reviewed it. A change of legal status, for example when a pending case is decided or a ruling is overturned, is recorded here and on the case page.",
+    "note": "The Incident Map is built to be reviewed and updated monthly. A case is published only after it passes an independent check against its sources; a case the check does not pass is decided by two independent judges, with a third reading when they disagree. A change of legal status, for example when a pending case is decided or a ruling is overturned, is recorded here and on the case page.",
     "types": {
       "added": "Added",
       "updated": "Updated",
@@ -585,7 +585,7 @@
         "id": "review",
         "title": "Review before publication",
         "body": [
-          "Nothing is published automatically. Cases are collected as candidates with their sources. A person then reviews each candidate against its first source: the title, the dates, the legal status and every number in the summary. Only after that review is a case published.",
+          "Nothing is published without passing the independent check. Cases are collected as candidates with their sources. Each candidate is then checked independently against its first source: the title, the dates, the legal status and every number in the summary. Only a case that passes the check is published; a case the check does not pass is decided by two independent judges, with a third reading when they disagree.",
           "Every publication, edit and withdrawal is recorded with its date. A published case always shows its legal status, its evidence grade, its sources and, where the matter has not been decided, the organisation's position."
         ]
       },
@@ -593,7 +593,7 @@
         "id": "updates",
         "title": "Monthly update",
         "body": [
-          "The Incident Map is built to be reviewed and updated monthly. The monthly run looks for new cases and for developments in published ones, and creates candidates and flags for a person to review. It does not publish anything itself.",
+          "The Incident Map is built to be reviewed and updated monthly. The monthly run looks for new cases and for developments in published ones, and creates candidates and flags for the independent check. It does not publish anything itself.",
           "The date of the data and the date of the next update are shown at the top of the overview. What changed in each update is listed on the Changes page."
         ]
       },

@@ -5,7 +5,7 @@
 import XP from '../../../content/explorer.json';
 import { hasNotYet } from '../../explorer/ids.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { useGet, dateText, rangeText, num, fill, toCsv, download } from './data.js';
+import { useGet, dateText, rangeText, num, fill, toCsv, download, plainQuote } from './data.js';
 import { API_BASE } from '../../../lib/api.js';
 import { RiskRegister } from '../../observatories/RiskRegister.jsx';   // the risk register's category cards (step 2, §29)
 
@@ -338,7 +338,7 @@ function CalendarPanel({ src, def, O }) {
         <div class="obs-cal__body">
           <p class="obs-item__title"><a href={it.values.official_url} target="_blank" rel="noopener noreferrer">{it.title}</a></p>
           <p class="obs-small"><strong>{rangeText(it.date, it.values.end_date)}</strong>{it.values.location && ` · ${it.values.location}`}{it.values.organiser && ` · ${it.values.organiser}`}</p>
-          <blockquote class="obs-quote obs-quote--small"><span class="obs-quote__label">{def.fields.find((f) => f.key === 'quote')?.label}</span> “{it.values.quote}”</blockquote>
+          <blockquote class="obs-quote obs-quote--small"><span class="obs-quote__label">{def.fields.find((f) => f.key === 'quote')?.label}</span> “{plainQuote(it.values.quote)}”</blockquote>
           <p class="obs-item__meta"><Evidence code={it.evidence_class} O={O} /><StateChip it={it} O={O} /></p>
         </div>
       </li>

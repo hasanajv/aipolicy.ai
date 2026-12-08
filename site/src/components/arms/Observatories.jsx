@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import O from '../../content/arms/observatories.json';
 import EMPTY from '../../content/empty-states.json';   // honest empty states (Track A, 8 Dec 2026)
 const emptyNote = (map, key) => (map[key] ? EMPTY.notes[map[key]] : null);
-import { sourceFor, scopedSource, useGet, dateText, monthText, num, rangeText, fill } from './obs/data.js';
+import { sourceFor, scopedSource, useGet, dateText, monthText, num, rangeText, fill, plainQuote } from './obs/data.js';
 import { ChartCard } from './obs/Charts.jsx';
 import { TrackersSection } from './obs/Trackers.jsx';
 import { QuestionFigure } from './obs/Figures.jsx';
@@ -23,6 +23,8 @@ import ObsExplore from '../explorer/ObsExplore.jsx';   // "Explore records": the
 import XT from '../../content/explorer.json';
 import '../../styles/explorer.css';
 
+import DV from '../../content/dbviz.json';
+const RENAMED = DV.record.renamed ?? {};   // approved names of merged databases (final review 8 Dec 2026)
 const strip = (s) => String(s ?? '').replace(/^DRAFT — /, '');
 
 export function PreviewBanner({ generated }) {
@@ -137,7 +139,7 @@ function FeedItem({ it }) {
         <h3 class="obs-feed__title">{it.title}</h3>
         {it.actors?.length > 0 && <p class="obs-small">{it.actors.join(', ')}</p>}
         {it.event && <p class="obs-small"><strong>{O.feed.event}:</strong> {rangeText(it.event.start, it.event.end)}{it.event.location ? ` · ${it.event.location}` : ''}</p>}
-        {it.quote && <blockquote class="obs-quote"><span class="obs-quote__label">{O.feed.inWords}</span>“{it.quote}”</blockquote>}
+        {it.quote && <blockquote class="obs-quote"><span class="obs-quote__label">{O.feed.inWords}</span>“{plainQuote(it.quote)}”</blockquote>}
         <p class="obs-item__meta">
           {it.source_url && <a href={it.source_url} target="_blank" rel="noopener noreferrer" class="obs-ext">{O.feed.source}: {(() => { try { return new URL(it.source_url).hostname.replace(/^www\./, ''); } catch { return it.source_url; } })()}</a>}
           {it.evidence_label && <span class="obs-evidence" title={it.evidence_status === 'announced_by_actor' ? O.feed.announcedNote : undefined}>{it.evidence_label}</span>}
@@ -242,7 +244,7 @@ function Summary({ src, overview, preview, o }) {
           {items.length ? <ol class="obs-glance__list">{items.slice(0, 4).map((it) => (
             <li><span class="obs-kind">{it.kind_label}</span><span class="obs-glance__date">{dateText(it.date)}</span>
               {it.kind === 'conference' ? <p class="obs-glance__t obs-glance__t--plain">{String(it.title).split(' — ')[0]}{it.event ? ` · ${rangeText(it.event.start, it.event.end)}` : ''}</p>
-                : <p class="obs-glance__t">{it.quote ? `“${it.quote.length > 140 ? `${it.quote.slice(0, 137)}…` : it.quote}”` : it.title}</p>}
+                : <p class="obs-glance__t">{it.quote ? ((q) => `“${q.length > 140 ? `${q.slice(0, 137)}…` : q}”`)(plainQuote(it.quote)) : it.title}</p>}
               <p class="obs-small">{it.actors?.join(', ')}</p></li>))}</ol> : <p class="obs-small">{f.data?.recent?.length ? O.feed.nothingNew : O.feed.empty}</p>}
           <a class="obs-glance__more" href="#feed">{O.summary.seeAll} →</a>
         </aside>
@@ -382,7 +384,7 @@ function Related({ src, o }) {
   return (
     <div class="obs-related">
       <p class="obs-small">{O.related.note}</p>
-      {items ? <ul class="obs-related__list">{items.map((x) => <li><a href={x.href}><span class="obs-related__name">{x.label}</span><span class="obs-related__n">{num(x.published_records)} {O.related.records}</span><span aria-hidden="true">→</span></a></li>)}</ul>
+      {items ? <ul class="obs-related__list">{items.map((x) => <li><a href={x.href}><span class="obs-related__name">{RENAMED[x.label] ?? x.label}</span><span class="obs-related__n">{num(x.published_records)} {O.related.records}</span><span aria-hidden="true">→</span></a></li>)}</ul>
         : r.state === 'offline' ? null : <p class="obs-small">{r.state === 'failed' ? O.failed : O.loading}</p>}
       {o.note && <p class="obs-note">{o.note}</p>}
     </div>

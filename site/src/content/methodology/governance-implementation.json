@@ -3,8 +3,8 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "governance-implementation",
   "kind": "database",
-  "name": "AI Governance Implementation Database",
-  "title": "How the AI Governance Implementation Database is made, and how every figure is calculated",
+  "name": "Rules in Practice Tracker: Governance implementation",
+  "title": "How the governance implementation part of the Rules in Practice Tracker is made, and how every figure is calculated",
   "lede": "What an indicator and an observation are, when a value is recorded, how values are confirmed, and the exact rule behind every figure.",
   "page": "/rules-in-practice/",
   "codebook": {
@@ -18,7 +18,7 @@
       "id": "what",
       "h": "1. What it is, and what it is not",
       "plain": [
-        "The AI Governance Implementation Database holds indicators of how AI governance is put into practice in each jurisdiction. Each observation has its source.",
+        "The governance implementation part of the Rules in Practice Tracker holds indicators of how AI governance is put into practice in each jurisdiction. Each observation has its source.",
         "One observation is one indicator, for one jurisdiction, for one year.",
         "It is not a ranking, a score or an index. Each indicator stands on its own. The database refuses an indicator whose name or unit contains such words.",
         "Jurisdictions in scope are not all covered. A jurisdiction without an observation has nothing collected yet."
@@ -349,7 +349,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "AIPolicy ({year}). AI Governance Implementation Database, {edition}. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). Rules in Practice Tracker: Governance implementation, {edition}. https://aipolicy.ai/rules-in-practice/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

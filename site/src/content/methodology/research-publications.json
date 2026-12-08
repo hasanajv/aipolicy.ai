@@ -42,14 +42,14 @@
         "A publication is admitted by a written relevance rule, version 2: it is in English, it names AI in its title or abstract, and it is about AI policy.",
         "\"About AI policy\" means a policy term in the title, or at least two different policy terms in the abstract of a paper whose title names AI.",
         "Words with technical meanings, such as risk, bias, policy, safety, transparent and explainable, do not count on their own.",
-        "Papers in other languages are not admitted by rule. They wait for a person."
+        "Papers in other languages are not admitted by rule."
       ],
       "details": [
         {
           "h": "Inclusion criteria (verbatim from the tracker registry; DRAFT wording in the code)",
           "list": [
             "AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
-            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; each paper is checked independently against its source. Papers in other languages are not admitted by rule (the rules are written in English)."
           ],
           "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\", inclusion)"
         },
@@ -75,7 +75,7 @@
               ],
               [
                 "inclusion",
-                "Inclusion rule (AI-policy relevance v2): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages wait for a person."
+                "Inclusion rule (AI-policy relevance v2): a paper in English that names AI in its title or abstract and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own. Papers in other languages are not admitted by rule."
               ],
               [
                 "not_quality",
@@ -83,7 +83,7 @@
               ],
               [
                 "review",
-                "Every record is checked against its source before it is published. Records of the first release may be approved after an independent AI check of each record against its official source; those approvals are recorded under the account \"aipolicy first release — AI-checked\", and no person read those records one by one. A record the AI check did not confirm waits for a person. Every monthly update is approved by a person. Nothing is published without a recorded approval."
+                "Every record is checked against its source before it is published. Records of the first release may be approved after an independent AI check of each record against its official source; those approvals are recorded under the account \"aipolicy first release — AI-checked\", and no person read those records one by one. A record the AI check did not confirm is decided by two independent judges, with a third reading when they disagree. Every monthly update is checked independently, then published; what the judges reject stays unpublished with its reason."
               ]
             ]
           },
@@ -259,8 +259,8 @@
       "plain": [
         "A collector proposes candidates. A candidate is never public.",
         "The server checks that the publication is identified (a DOI, an arXiv identifier or a source record), that its topics are known, and that the abstract's licence allows it to be shown.",
-        "The first release of this dataset is open in the Target Registry. But the first-release route needs a stored verification campaign for the dataset, and the files of the independent check of 1 Dec 2026 hold none for Research Publications. Without a campaign the first-release job refuses, and each item is approved by a person.",
-        "Monthly updates are approved by a person, and the run waits for the owner's approval."
+        "The first release of this dataset is open in the Target Registry. But the first-release route needs a stored verification campaign for the dataset, and the files of the independent check of 1 Dec 2026 hold none for Research Publications. Without a campaign the first-release job refuses, and each item goes through the independent check of the monthly updates instead.",
+        "Every monthly update after the first release is checked independently, then published: each item is checked against its source, and published items carry the label \"not yet reviewed by a person\". An item the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason."
       ],
       "shared": [
         "programChecks",

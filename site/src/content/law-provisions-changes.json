@@ -57,7 +57,7 @@
     "grouping": "aipolicy shows these two together because they deal with the same subject in the same legislature. No official document links them."
   },
   "beingCoded": "A newer text of this law exists. It is being coded. The answers shown are for {text}.",
-  "methodSentence": "The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is approved by a person at aipolicy.",
+  "methodSentence": "The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is checked independently, then published.",
   "ui": {
     "timeline": "The texts of this law",
     "compare": "Compare",

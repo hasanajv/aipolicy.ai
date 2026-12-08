@@ -72,7 +72,7 @@
           "list": [
             "Every Research Publications record (found through OpenAlex and the arXiv listings by written topic queries and keyword rules).",
             "AI-policy relevance rule v2: a paper in English that names AI (in its title or abstract) and is about AI policy — a policy term in its title, or at least two different policy terms in the abstract of a paper whose title names AI. Words with technical meanings (risk, bias, policy, safety, transparent, explainable) do not count on their own.",
-            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; a person confirms each paper. Papers in other languages wait for a person (the rules are written in English)."
+            "Found by written OpenAlex queries and the arXiv listings of cs.AI, cs.CL, cs.CY, cs.LG; each paper is checked independently against its source. Papers in other languages are not admitted by rule (the rules are written in English)."
           ],
           "source": "api/src/modules/observatories/trackers/registry.ts (tracker \"papers\": scopeText, inclusion, scope)"
         },
@@ -368,9 +368,9 @@
       "id": "checks",
       "h": "6. How records are checked and approved",
       "plain": [
-        "Collectors only propose candidates. Nothing is published automatically.",
-        "For the first release, items of a tracker could be released without a person only under the narrow \"AI-checked\" rule described below. Items that did not pass, or that no check covered, wait for a person.",
-        "Every monthly update after the first release is approved by a person in the admin, and the run also waits for the owner's approval."
+        "Collectors only propose candidates. Nothing is published without passing the independent check.",
+        "For the first release, items of a tracker could be released without a person only under the narrow \"AI-checked\" rule described below. Items that did not pass, or that no check covered, are decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
+        "Every monthly update after the first release is checked independently, then published: each item is checked against its source, and published items carry the label \"not yet reviewed by a person\". An item the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason."
       ],
       "shared": [
         "programChecks",
@@ -412,7 +412,7 @@
           "list": [
             "An observatory follows what is changing in its field. Its items are its own (models, papers, developments) found in registered free sources by written rules — never by AI, and never a copy of a database record.",
             "Every item carries its source, and the source's own words where it states something; what a developer states is shown as stated, not as verified.",
-            "Collectors only propose candidates. Each one is checked against its source before it is published. Items of the first release may be approved after an independent AI check of each item against its official source (recorded under the account \"aipolicy first release — AI-checked\"; no person read those items one by one); an item that check did not confirm waits for a person. Items of a monthly update are approved by a person and wait for the owner's approval of the update. Nothing is published without a recorded approval.",
+            "Collectors only propose candidates. Each one is checked against its source before it is published. Items of the first release may be approved after an independent AI check of each item against its official source (recorded under the account \"aipolicy first release — AI-checked\"; no person read those items one by one); an item that check did not confirm is decided by two independent judges, with a third reading when they disagree. Items of a monthly update are checked independently, then published; an item the check does not pass is decided by two independent judges, with a third reading when they disagree, and what they reject stays unpublished with its reason.",
             "Orders are by date, name or title. Nothing is ranked, scored or combined into an index.",
             "Topics follow the written keyword rules of the observatories' taxonomy or a person's decision."
           ],

@@ -110,7 +110,7 @@
       "One codebook of 31 provisions in six themes. Every law is read against the same questions.",
       "Cells are coded from the official text only (official journal, government gazette or legislature site), never from summaries. The text version and the language read are named for each law.",
       "First release: the cells were coded by an AI model (Claude Fable 5.2) in two passes. A program checked that each quotation occurs word for word inside the article cited. A second, independent run of the AI model then coded every cell again from the official texts. Cells on which the two agreed were approved for publication by aipolicy's lead engineer; the others wait for a person.",
-      "Later updates and re-checks are approved by a person at aipolicy, cell by cell.",
+      "Later updates and re-checks are checked independently against the official text, cell by cell, then published. A change the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
       "\"Not found\" means not found in the text on the coding date. It is never a judgement about the law in practice, and it does not cover decrees, guidance or other laws.",
       "Where the official text is not in English, the quotation is given in the original language with a working translation by aipolicy, marked as not official.",
       "When a law's record changes (an amendment, a new date), the cells concerned are marked \"under re-check\" until a person has read them against the text again."
@@ -121,7 +121,7 @@
     "loading": "Loading the matrix…",
     "offline": "The matrix is read live from the aipolicy API, which is not connected in this preview.",
     "notPublished": "The matrix is not published at the moment.",
-    "empty": "No cell has been published yet. Cells appear here once a person has approved them.",
+    "empty": "No cell has been published yet. Cells appear here once they have passed the independent check.",
     "error": "The matrix could not be loaded. Please try again."
   },
   "recordBox": {
@@ -150,7 +150,7 @@
     },
     "notes": {
       "checkedTitle": "How it was checked.",
-      "checked": "The first release of each law was coded and re-checked by AI against the official text, and a program tested every quotation. Every later change is approved by a person.",
+      "checked": "The first release of each law was coded and re-checked by AI against the official text, and a program tested every quotation. Every later change is checked independently, then published.",
       "methodLink": "How the matrix is made"
     },
     "compare": {
@@ -197,7 +197,7 @@
       "checkText": "Text read: {text}",
       "approved": "Approved on {date}",
       "basis": "Approval basis",
-      "basisText": "First release of a law: an answer is approved on the AI check, and only if a second AI reading confirmed it. No person reads each answer at that stage. Every later change is approved by a person.",
+      "basisText": "First release of a law: an answer is approved on the AI check, and only if a second AI reading confirmed it. No person reads each answer at that stage. Every later change is checked independently, then published.",
       "codebook": "Codebook version {v}",
       "codedOn": "Read on {date}"
     },

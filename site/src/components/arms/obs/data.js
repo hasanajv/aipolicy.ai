@@ -232,3 +232,7 @@ export function download(name, text, type = 'text/csv;charset=utf-8') {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+// A quote copied from a source page written in Markdown ("[Hugging Face Hub](https://…)") shows the link text only, never
+// the raw Markdown (final review 8 Dec 2026). The words are unchanged; the source link stays on the item.
+export const plainQuote = (q) => String(q ?? '').replace(/\[([^\]]+)\]\((?:https?:\/\/|\/)[^)\s]*\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');

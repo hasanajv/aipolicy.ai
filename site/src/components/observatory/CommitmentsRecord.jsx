@@ -13,7 +13,12 @@ const R = T.record, F = R.fields, C = T.common;
 const BASE = '/observatories/frontier-ai-commitments/commitments/';
 const Row = ({ k, v, a, empty = C.notRecorded }) => <div data-anchor={a}><dt>{k}</dt><dd>{v == null || v === '' ? <span class="dv-muted">{empty}</span> : v}</dd></div>;
 const Link = ({ u, t }) => (safeUrl(u) ? <a href={safeUrl(u)} rel="noopener noreferrer">{t ?? u}</a> : null);
-const day = (d) => (d ? (/^\d{4}-\d{2}-\d{2}/.test(d) ? fmtDate(d) : d) : null);
+const day = (d) => (d ? (/^\d{4}-\d{2}(-\d{2})?/.test(d) ? fmtDate(d) : d) : null);
+// A stated date (YYYY, YYYY-MM or YYYY-MM-DD) or null: "none stated" in the data shows the page's own "None stated".
+const stated = (d) => (d && /^\d{4}(-\d{2}){0,2}$/.test(String(d)) ? String(d) : null);
+// The check-by date: the record's own where served, else its stated due date when that is what sets it (final review
+// 8 Dec 2026: the row read "None stated" for promises whose due date is stated).
+const checkByOf = (r) => r.check_by_date ?? (r.check_by_basis === 'due_date' ? stated(r.due_date) : null);
 
 export default function CommitmentsRecord({ id: given, initial } = {}) {
   const id = pageParam(given, 'id');
@@ -43,8 +48,8 @@ export default function CommitmentsRecord({ id: given, initial } = {}) {
         <div><dt>{F.quote}</dt><dd><blockquote>{r.promise_quote}</blockquote></dd></div>
         {r.promise_summary && <div><dt>{F.summary}</dt><dd>{r.promise_summary} <span class="dv-muted">({C.ours})</span></dd></div>}
         <Row k={F.topic} v={L.topic} />
-        <Row k={F.due} v={day(r.due_date)} empty={C.noneStated} />
-        <Row k={F.checkBy} v={day(r.check_by_date)} empty={C.noneStated} />
+        <Row k={F.due} v={day(stated(r.due_date))} empty={C.noneStated} />
+        <Row k={F.checkBy} v={day(checkByOf(r))} empty={r.check_by_basis && r.check_by_basis !== 'none_stated' ? C.notRecorded : C.noneStated} />
         {r.what_would_show_kept && <Row k={F.keptIf} v={r.what_would_show_kept} />}
       </dl>
       <h3>{R.statusHead}</h3>

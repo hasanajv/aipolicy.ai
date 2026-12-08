@@ -476,8 +476,10 @@
       }
     },
     "elsewhere": [
-      "research-publications"
+      "research-publications",
+      "commitments-tracker"
     ],
+    "_elsewhere_ct": "Final review 8 Dec 2026: the Commitments Tracker is a dataset inside the Frontier AI & Commitments Observatory (Monday prompt of 7 Dec 2026, Phase 2 B), not one of the databases; listed here so it is not shown as an unnumbered tenth card under \"Other databases\" (the page heading counts nine). Its page is reached from the observatory.",
     "_regroup_2026_12": "Phase 1 regrouping (owner, Monday prompt of 7 Dec 2026; docs/PHASE1-PLAN.md): 8 databases in four groups (The rules, The systems, The harms, The consequences) with the approved names and one-line descriptions. Presentation only: dataset ids, tables and record addresses are kept. A merged database shows the databases it was made from as parts (`parts`; their own card wording is in `partItems`). Research Publications moved to Research & Analysis (`elsewhere`: not shown here). Old wording in docs/WORDING-PACK-MONDAY.md."
   },
   "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet."

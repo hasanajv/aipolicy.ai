@@ -3,8 +3,8 @@
   "_truth_fixes": "DRAFT (launch truth fixes, follow-up, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes — follow-up\"): public detail texts no longer show repository file paths; the paths moved to the editor-only `source` part. Old → new in the pack. Not approved yet.",
   "key": "impact-assessments",
   "kind": "database",
-  "name": "AI Impact Assessment Registry",
-  "title": "How the AI Impact Assessment Registry is made, and how every figure is calculated",
+  "name": "Global Algorithm Register: Impact assessments",
+  "title": "How the impact assessments part of the Global Algorithm Register is made, and how every figure is calculated",
   "lede": "What one record is, which assessments are included, where they come from, how they are checked, and the exact rule behind every number and chart on the page.",
   "page": "/intelligence-hub/algorithm-register/impact-assessments/",
   "codebook": {
@@ -79,7 +79,7 @@
               ],
               [
                 "selection",
-                "Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — found by written collection and search rules. Every candidate is checked against its sources before it is published; nothing is published automatically."
+                "Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — found by written collection and search rules. Every candidate is checked against its sources before it is published; nothing is published without passing the independent check."
               ],
               [
                 "review_basis (DRAFT entry beside the approved rule)",
@@ -472,7 +472,7 @@
       "plain": [
         "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 192 records were published and 81 were held back for a person.",
         "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
-        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "Records added by monthly updates are also published after an independent check against their sources and carry the same label. A record the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
         "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
       ],
       "shared": [
@@ -719,7 +719,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "AIPolicy ({year}). AI Impact Assessment Registry, {edition}. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). Global Algorithm Register: Impact assessments, {edition}. https://aipolicy.ai/intelligence-hub/algorithm-register/impact-assessments/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

@@ -9,8 +9,8 @@
     }
   },
   "common": {
-    "titleSuffix": "AI Governance Implementation Database — aipolicy",
-    "name": "AI Governance Implementation Database",
+    "titleSuffix": "Rules in Practice Tracker — aipolicy",
+    "name": "Rules in Practice Tracker",
     "inDevelopment": "Living database · Updated monthly",
     "standingNote": "This database is a framework of indicators defined and approved by researchers. Each indicator is shown on its own, per jurisdiction. It is not a ranking, and it has no overall score or index.",
     "devNote": "A living database: it is updated every month, and new values are added only for indicators a researcher has approved, and only after they have been checked against their sources. Jurisdictions in scope are not all covered.",
@@ -25,7 +25,7 @@
   },
   "home": {
     "pageTitle": "Rules in Practice Tracker — aipolicy",
-    "title": "AI Governance Implementation Database",
+    "title": "Rules in Practice Tracker",
     "lede": "How AI governance is put into practice — in law, in institutions and in what public bodies actually do — observed indicator by indicator, per jurisdiction, each value with its source.",
     "description": "Indicators of how AI governance is implemented in each jurisdiction, each observation with its source. Not a ranking. A living database, updated monthly.",
     "layersTitle": "Three layers",

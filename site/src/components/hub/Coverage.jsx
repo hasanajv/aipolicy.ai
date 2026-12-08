@@ -3,6 +3,7 @@
 // published records and whether the jurisdiction has primary-source coverage; the Bias Registry under its own public
 // rule. Nothing is estimated here. An empty cell reads "No records published yet", never "no activity".
 // Same building blocks as the countries index (hd-panel, ci-filters, cy-table): no new colours.
+import { currentUrl } from '../../lib/current-url.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import { fill, countryHref, flagOf, num } from './lib.js';
@@ -11,6 +12,8 @@ import X from '../../content/hub/coverage.json';
 import { links as PFL } from '../../content/hub/intelligence.json';   // link to Profiles and comparisons (owner approval 24 Nov 2026, A1.2)
 import COUNTRIES from '../../data/hub-countries.json';
 import { brandify } from '../Brand.jsx';
+import DV from '../../content/dbviz.json';
+const shownName = (n) => DV.record.renamed?.[n] ?? n;   // approved names of merged databases (final review 8 Dec 2026)
 
 const REGIONS = ['Europe', 'Americas', 'Asia', 'Africa', 'Oceania'];
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
@@ -70,7 +73,7 @@ export default function Coverage() {
           <div class="hd-scroll"><table class="cy-table cv-sum" data-coverage-summary>
             <thead><tr><th scope="col">{X.colDatabase}</th><th scope="col" class="n">{X.summary.published}</th><th scope="col" class="n">{X.summary.jurisdictions}</th><th scope="col" class="n">{X.summary.primary}</th></tr></thead>
             <tbody>{datasets.map((x) => <tr data-dataset={x.id}>
-              <th scope="row">{x.page_url ? <a href={x.page_url}>{x.name}</a> : x.name}</th>
+              <th scope="row">{x.page_url ? <a href={currentUrl(x.page_url)}>{shownName(x.name)}</a> : shownName(x.name)}</th>
               <td class="n" data-th={X.summary.published}>{x.published == null ? <span class="cy-none">{X.summary.withheld}</span> : num(x.published)}</td>
               <td class="n" data-th={X.summary.jurisdictions}>{x.jurisdictions_with_records == null ? '—' : num(x.jurisdictions_with_records)}</td>
               <td class="n" data-th={X.summary.primary}>{x.jurisdictions_with_primary_source_coverage == null ? '—' : num(x.jurisdictions_with_primary_source_coverage)}</td>

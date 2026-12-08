@@ -112,13 +112,19 @@
       "enforcement": "AI Enforcement & Litigation Tracker",
       "law-and-standards": "AI Law & Standards Database",
       "algorithm-register": "Global Algorithm Register",
-      "impact-assessments": "AI Impact Assessment Registry",
+      "impact-assessments": "Global Algorithm Register: Impact assessments",
       "evaluations": "AI Evaluation & Audit Database",
       "accountability": "AI Remedy Database",
       "where-to-turn": "Where to turn",
       "public-procurement": "Public AI Procurement Database",
-      "standards-implementation": "Standards Implementation Tracker",
-      "governance-implementation": "AI Governance Implementation Database"
+      "standards-implementation": "Rules in Practice Tracker: Standards implementation",
+      "governance-implementation": "Rules in Practice Tracker: Governance implementation"
+    },
+    "renamed": {
+      "_note": "Final review 8 Dec 2026: names the API still serves for databases merged in the Phase 1 regrouping (7 Dec 2026), shown with their approved names (coverage table, an observatory's related databases).",
+      "AI Governance Implementation Database": "Rules in Practice Tracker: Governance implementation",
+      "Standards Implementation Tracker": "Rules in Practice Tracker: Standards implementation",
+      "AI Impact Assessment Registry": "Global Algorithm Register: Impact assessments"
     },
     "_usability": "1 Dec 2026 (usability wave A, fix 17): datasetNames are the databases' registered names (GET /v1/datasets), shown beside a related record instead of the internal dataset id (for example \"incident-map\")."
   },

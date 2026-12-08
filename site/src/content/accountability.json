@@ -160,7 +160,7 @@
       },
       {
         "h": "How a record is checked",
-        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are also published after an independent check against their sources and carry the same label."
+        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published without passing the independent check. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are also published after an independent check against their sources and carry the same label."
       },
       {
         "h": "What it is not",

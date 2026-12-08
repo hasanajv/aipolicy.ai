@@ -511,3 +511,7 @@ tr.is-candidate > td:first-child, tr.is-in_review > td:first-child, .obs-feed__i
 main .dv-in:last-child { margin-bottom: 64px; }
 /* Phase 8 B #24: the short contrast box is not running text: left-aligned on phones */
 @media (max-width: 560px) { .obs-diff p { text-align: left; hyphens: manual; } }
+/* Final review (8 Dec 2026): the observatory cards and the key-question figures are narrow (four across): justified text
+   opened wide gaps between words and spread the mono kicker ("2.1 · FRONTIER AI & …") across the line. Their texts are
+   short labels and one-line descriptions, which keep their own (left) alignment (global.css, justified running text). */
+.obs-products p, .okq__grid p { text-align: left; }

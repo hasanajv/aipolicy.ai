@@ -1,6 +1,7 @@
 // /intelligence-hub/profiles/country/?code=XX (DRAFT, unlisted): what each public database holds for one jurisdiction in
 // scope (GET /v1/intelligence/countries/:code) — published records, latest update, primary-source coverage, the latest
 // published records; governance indicators approved by a researcher, each on its own; and the missing coverage, stated.
+import { currentUrl } from '../../../lib/current-url.js';
 import { useEffect, useMemo } from 'preact/hooks';
 import { Ext } from '../ui.jsx';
 import { X, C, ROOT, fill, num, day, pub, useQuery, useIntel, Status, Standing, Provenance, How, None } from './lib.jsx';
@@ -39,7 +40,7 @@ export default function JurisdictionProfile() {
           <div class="hd-scroll"><table class="cy-table pf-table" data-pf-holds>
             <thead><tr><th scope="col">{T.colDatabase}</th><th scope="col" class="n">{T.colPublished}</th><th scope="col">{T.colLatest}</th><th scope="col">{T.colPrimary}</th></tr></thead>
             <tbody>{d.datasets.map((b) => <tr data-dataset={b.dataset}>
-              <th scope="row">{b.page_url ? <a href={b.page_url}>{b.name}</a> : b.name}{b.aggregate_only && <span class="pf-sub">{T.aggregateOnly}</span>}</th>
+              <th scope="row">{b.page_url ? <a href={currentUrl(b.page_url)}>{b.name}</a> : b.name}{b.aggregate_only && <span class="pf-sub">{T.aggregateOnly}</span>}</th>
               <td class="n" data-th={T.colPublished}><Cell b={b} cellMin={b.cell_min} /></td>
               <td data-th={T.colLatest}>{b.latest_update ? day(b.latest_update) : '—'}</td>
               <td data-th={T.colPrimary}>{b.primary_source_coverage == null ? (b.aggregate_only ? '—' : <span class="cy-none">{C.notComputed}</span>) : b.primary_source_coverage ? T.primaryYes : <span class="cy-none">{T.primaryNo}</span>}</td>
@@ -64,7 +65,7 @@ export default function JurisdictionProfile() {
               <td>{i.observations.map((o) => <span style="display:block">{o.value_label}{o.period ? ` (${o.period})` : ''}{o.source?.url ? <> · <Ext href={o.source.url}>{o.source.title ?? o.source.url}</Ext></> : null}</span>)}</td>
             </tr>)}</tbody>
           </table></div> : <p class="cy-line">{T.governanceNone}</p>}
-          <p class="hd-note" style="margin:8px 0 0"><a href={d.governance.page_url}>{T.governanceLink}</a></p>
+          <p class="hd-note" style="margin:8px 0 0"><a href={currentUrl(d.governance.page_url)}>{T.governanceLink}</a></p>
         </section>}
 
         <section class="hd-panel" aria-labelledby="pf-missing-h" data-pf-missing>

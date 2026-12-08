@@ -145,7 +145,7 @@
       },
       {
         "h": "How a record is checked",
-        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are also published after an independent check against their sources and carry the same label. Links to a system in the Algorithm Register or to an impact assessment are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
+        "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published without passing that check. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are also published after an independent check against their sources and carry the same label. A record the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason. Links to a system in the Algorithm Register or to an impact assessment are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
       },
       {
         "h": "What it is not",

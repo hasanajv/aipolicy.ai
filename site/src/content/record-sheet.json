@@ -66,7 +66,7 @@
       },
       "first_release_ai_checked": {
         "head": "First release, AI-checked",
-        "text": "Approved for the first release because an independent AI check confirmed it against its official source. Later changes are approved by a person."
+        "text": "Approved for the first release because an independent AI check confirmed it against its official source. Later changes are checked independently, then published."
       },
       "migration_carry_over": {
         "head": "Carried over with its earlier decision",
@@ -84,7 +84,7 @@
         "head": "Not recorded",
         "text": "The basis of approval is not recorded for this record."
       },
-      "monthly": "Every monthly update after the first release is approved by a person."
+      "monthly": "Every monthly update after the first release is checked independently, then published. A record the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason."
     }
   },
   "sheet": {

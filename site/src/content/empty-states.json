@@ -6,7 +6,7 @@
     "safetyResearch": "No safety research paper is published yet. These counts read the Research Publications records, and every collected paper is still waiting for review; each one is counted here once it is published.",
     "evidence": "No empirical study is published yet. The studies collected so far are still waiting for review against their source; each one is counted here once it is published.",
     "research": "No research publication is published yet. Every collected paper is still waiting for review; papers and conferences appear here once they are published.",
-    "pipeline": "Its own trackers (bills in progress, consultations, deadlines) hold no published item yet. The page links to the national strategies and international agreements held in the AI Law & Standards Database."
+    "pipeline": "This observatory has no tracker of its own with a published item yet. Its parts open records held in the databases: national strategies and international agreements in the AI Law & Standards Database, bills step by step, and the deadlines for governments."
   },
   "trackers": {
     "thresholds": "exportControls",

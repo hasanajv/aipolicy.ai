@@ -85,7 +85,7 @@
       "h": "3. Sources and how they are collected",
       "plain": [
         "Cases rest on court rulings, regulator decisions, official inquiries and audits, the organisation's own statements, peer-reviewed studies, and press or civil-society reporting.",
-        "A monthly check looks for new decisions on official feeds, tests that every source link still works, and flags cases whose status needs a new look. It only prepares work for a person. It publishes nothing.",
+        "A monthly check looks for new decisions on official feeds, tests that every source link still works, and flags cases whose status needs a new look. It only prepares work for the independent check. It publishes nothing.",
         "No AI is used to select, write or publish cases."
       ],
       "shared": [
@@ -272,7 +272,7 @@
               [
                 "in_review",
                 "In review",
-                "Waiting for a person to check it against its sources. Not public."
+                "Waiting for the independent check against its sources. Not public."
               ],
               [
                 "published",
@@ -331,7 +331,7 @@
       "id": "checks",
       "h": "6. How records are checked and approved",
       "plain": [
-        "Nothing is published automatically. Every case is checked against its sources before it appears.",
+        "Nothing is published without passing the independent check. Every case is checked against its sources before it appears.",
         "Every publication, edit and withdrawal is recorded with the name of the person and the time.",
         "Cases are looked at again at fixed intervals, because appeals are decided and investigations are closed: alleged or pending cases every 6 months, established and reported cases every 12, cases not upheld every 24.",
         "Any organisation named in a case can ask for a correction or add its position, by writing to info@aipolicy.ai with the case id."
@@ -344,7 +344,7 @@
         {
           "h": "Publication rule (verbatim)",
           "list": [
-            "Nothing is published automatically. Every case is checked against its sources before it appears, and every publication, edit and withdrawal is recorded with the name of the person and the time. A monthly check looks for new decisions on official feeds, tests that every source link still works and flags cases whose status needs a new look; it only prepares work for a person and publishes nothing."
+            "Nothing is published without passing the independent check. Every case is checked against its sources before it appears, and every publication, edit and withdrawal is recorded with the account that made it and the time. A monthly check looks for new decisions on official feeds, tests that every source link still works and flags cases whose status needs a new look; it only prepares work for the independent check and publishes nothing."
           ],
           "source": "api/src/incidents/constants.ts (METHODOLOGY.publication)"
         },

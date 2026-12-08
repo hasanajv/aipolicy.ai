@@ -161,7 +161,7 @@
       "plain": [
         "Nothing is public unless it was approved and published, and the database stores on what basis. The database itself refuses a published record without that.",
         "There are four bases. \"Person\": a staff member checked and approved the record. \"Owner decision\": a whole batch was published by a recorded decision of the owner after a source check; these records are labelled \"bulk-published, not individually reviewed\". \"First release, AI-checked\": see below. \"Carried over\": moved by a database migration from an earlier store with its earlier decision.",
-        "From the first monthly update on, every new or changed item goes to the review queue and is approved by a person in the admin. There is no automatic approval."
+        "From the first monthly update on, every new or changed item is checked independently against its source, then published with the label \"not yet reviewed by a person\". An item the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason."
       ],
       "details": [
         {

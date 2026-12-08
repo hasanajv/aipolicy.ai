@@ -244,7 +244,7 @@
       "If every required place was read and nothing was found, it proposes renewing \"No official notice found as of [date]\" with the new date.",
       "If a required place could not be reached, nothing is proposed: the old date stays, and the page keeps showing it."
      ],
-     "note": "A person approves every change, after the owner has approved the month's update for this database.",
+     "note": "Every change is checked independently, then published. A change the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
      "order": [
       "paragraphs",
       "list",
@@ -314,7 +314,7 @@
     "Only duties written in the coded law are listed. Duties set in implementing rules or other laws are not, unless that text is coded too.",
     "For EU countries, \"As reported by the European Commission\" is the Commission's statement, not the country's own notice.",
     "Sources in other languages are read in the original. Quotations carry an aipolicy working translation, which is not official.",
-    "The first release of each law was checked by a program and an independent AI reading. Every later change is approved by a person. No lawyer of the jurisdiction has reviewed the rows.",
+    "The first release of each law was checked by a program and an independent AI reading. Every later change is checked independently, then published. No lawyer of the jurisdiction has reviewed the rows.",
     "Coverage is the laws listed on the page, not every law of a jurisdiction.",
     "Dates are compared at their own precision."
    ]
@@ -325,7 +325,7 @@
    "title": "Approval",
    "plain": [
     "The first release of each law was approved by aipolicy's lead engineer, an AI system (Claude), under a decision of aipolicy's owner, only for rows an independent AI check confirmed against the official source: the source fetched, the words found, the date and facts confirmed. Rows the check could not confirm, or corrected in a way that changes what the row says, wait for a person.",
-    "Every later change, including each month's renewal of \"No official notice found as of [date]\", is approved by a person at aipolicy. Approver names are kept internally; each row shows the basis and the date of its approval."
+    "Every later change, including each month's renewal of \"No official notice found as of [date]\", is checked independently, then published; a change the check does not pass is decided by two independent judges, with a third reading when they disagree. Approver names are kept internally; each row shows the basis and the date of its approval."
    ]
   },
   {

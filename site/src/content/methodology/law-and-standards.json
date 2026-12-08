@@ -46,7 +46,7 @@
         "A document is considered only if it contains AI terms in one of the languages the rules cover. Short tokens such as AI, KI or IA count only as whole words.",
         "A document is then classified: is it about AI governance, and how does it relate to AI.",
         "Every factual field needs a word-for-word quote found in the document. A value that fails this check is removed and listed for the reviewer.",
-        "A proposal becomes a record only when a person approves it in the verification queue. Automatic publication is off.",
+        "A proposal becomes a record only after it passes an independent check against its sources. A proposal the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
         "Weak secondary sources (grade E) are used only to find developments, never to establish a legal status."
       ],
       "details": [
@@ -56,7 +56,7 @@
             "Pre-filter without AI: AI terms of one of the languages in the taxonomy (LANGUAGES).",
             "Extraction step (the written extraction prompt): \"relevant\" and \"relevance\" (0–1), and \"ai_relation\" with the codes ai_specific, ai_provisions, indirect.",
             "Every factual field needs a verbatim quote found in the document (extraction prompt, rule 28); values that fail the code checks are removed and listed.",
-            "A person approves each proposal in the verification queue.",
+            "Each proposal is checked independently against its sources before it becomes a record.",
             "Grade E sources never establish legal status."
           ],
           "source": "docs/codebooks/law-and-standards.md §1; api/src/intel/taxonomy.ts; api/src/intel/process.ts; extraction prompt: api/prompts/intel-extractor.md"

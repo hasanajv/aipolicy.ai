@@ -24,18 +24,25 @@ function charts({ stats, pick, active }) {
 }
 
 const F = T.record.fields;
+// The check-by date: the record's own check_by_date where the API serves it, else the due date the promise states (a
+// record serves due_date, not check_by_date). "None stated" only where the source states none (final review 8 Dec 2026:
+// it showed "None stated" for every promise, also for the 66 whose check-by date is their stated due date).
+const DATE = /^\d{4}(-\d{2}){0,2}$/;
+const checkBy = (r) => (r.check_by_date ? fmtDate(r.check_by_date)
+  : r.check_by_basis === 'due_date' && DATE.test(String(r.due_date ?? '')) ? fmtDate(r.due_date)
+  : !r.check_by_basis || r.check_by_basis === 'none_stated' ? C.noneStated : null);
 export const CFG = {
   dataset: 'commitments-tracker', api: '/v1/commitments-tracker', base: '/observatories/frontier-ai-commitments/commitments/', T, dated: true,
   standingNote: E.standingNote, tableNote: C.standingNote,
   filters: [{ name: 'status', label: E.filters.status }, { name: 'topic', label: E.filters.topic }, { name: 'organisation_type', label: E.filters.orgType }, { name: 'instrument_type', label: E.filters.instrumentType }],
   columns: [
     { label: E.columns.organisation, cell: (r) => r.organisation_name && <div class="dv-rows__sub">{r.organisation_name}</div> },
-    { label: E.columns.status, when: (has) => has('status'), cell: (r) => r.labels?.status ?? r.status },
+    { label: E.columns.status, when: (has) => has('status'), cell: (r) => r.labels?.status ?? r.status_label ?? r.status },   // list rows carry status_label, a record carries labels (final review 8 Dec 2026)
     { label: E.columns.checkBy, when: (has) => has('check_by_date'), cell: (r) => (r.check_by_date ? fmtDate(r.check_by_date) : C.noneStated) },
   ],
-  chips: (r) => [r.labels?.status && { label: r.labels.status }, r.labels?.topic && { label: r.labels.topic }].filter(Boolean),
+  chips: (r) => [(r.labels?.status ?? r.status_label) && { label: r.labels?.status ?? r.status_label }, (r.labels?.topic ?? r.topic_label) && { label: r.labels?.topic ?? r.topic_label }].filter(Boolean),
   facts: (r) => [[F.organisation, r.organisation_name], [F.instrument, r.instrument_name], [F.status, r.labels?.status], [F.topic, r.labels?.topic],
-    [F.checkBy, r.check_by_date ? fmtDate(r.check_by_date) : C.noneStated], [F.assessed, r.date_assessed && fmtDate(r.date_assessed)]],
+    [F.checkBy, checkBy(r)], [F.assessed, r.date_assessed && fmtDate(r.date_assessed)]],
   charts,
 };
 export default function CommitmentsExplorer() { return <ObsDatabase cfg={CFG} />; }

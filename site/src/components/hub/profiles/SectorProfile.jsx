@@ -1,5 +1,6 @@
 // /intelligence-hub/profiles/sector/?code=…[&j=XX] (DRAFT, unlisted): one sector across the databases that record a sector
 // (GET /v1/intelligence/sectors/:code), the jurisdictions with published records in it (by name), and its codes.
+import { currentUrl } from '../../../lib/current-url.js';
 import { useEffect, useMemo } from 'preact/hooks';
 import { X, C, ROOT, fill, num, useQuery, useIntel, Status, Standing, Provenance, How } from './lib.jsx';
 import { SectorCell, Crosswalk } from './Sectors.jsx';
@@ -30,7 +31,7 @@ export default function SectorProfile() {
           <div class="hd-scroll"><table class="cy-table pf-table">
             <thead><tr><th scope="col">{X.country.colDatabase}</th><th scope="col" class="n">{X.country.colPublished}</th><th scope="col">{X.country.latestTitle}</th></tr></thead>
             <tbody>{d.datasets.map((b) => <tr data-dataset={b.dataset}>
-              <th scope="row">{b.page_url ? <a href={b.page_url}>{b.name}</a> : b.name}</th>
+              <th scope="row">{b.page_url ? <a href={currentUrl(b.page_url)}>{b.name}</a> : b.name}</th>
               <td class="n" data-th={X.country.colPublished}><SectorCell c={b.counted ? b : null} /></td>
               <td data-th={X.country.latestTitle}>{b.latest_records.length ? <ul class="pf-list" style="margin:0">{b.latest_records.map((r) => <li><a href={r.url}>{r.title}</a>{r.country ? ` (${r.country})` : ''}</li>)}</ul> : '—'}</td>
             </tr>)}</tbody>

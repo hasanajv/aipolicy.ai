@@ -74,7 +74,7 @@
               ],
               [
                 "review",
-                "Every record is checked against its sources before it is published. Nothing is published automatically, and no AI publishes anything."
+                "Every record is checked against its sources before it is published. Nothing is published without passing the independent check."
               ],
               [
                 "review_basis (DRAFT entry beside the approved rule)",
@@ -437,7 +437,7 @@
       "plain": [
         "The first collection was published on 24 November 2026 by a recorded decision of the owner, after an independent check of every waiting record against its sources: 76 records were published and 57 were held back for a person. 34 of the held records had no official source and were refused by the platform's own publication checklist.",
         "Those records are labelled \"bulk-published, not individually reviewed\". They are not labelled as reviewed one by one by a person.",
-        "Records added by monthly updates are different: each one is checked and approved by a person in the admin, and the run also waits for the owner's approval.",
+        "Records added by monthly updates are also published after an independent check against their sources and carry the same label. A record the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
         "The first release of this database is closed, so the \"first release, AI-checked\" route cannot be used for it."
       ],
       "shared": [

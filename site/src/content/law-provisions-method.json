@@ -984,7 +984,7 @@
       "Program check: code written for the matrix (section 5).",
       "Second reading: separate runs of Claude Fable 5.2, set up as independent of the coder. Their reports state what each run read and what it did not.",
       "Rules for disputed points: decided by aipolicy's engineering lead and written into the codebook. The engineering lead is itself an AI system (Claude) working under the owner's decisions.",
-      "People: a person approves every later change (section 7) and decides the answers that are held."
+      "People: no person approves later changes one by one; they are checked independently (section 7), and the answers that are held are decided by two independent judges, with a third reading when they disagree."
      ],
      "order": [
       "list"
@@ -1000,7 +1000,7 @@
    "plain": [
     "Nothing is shown without an approval recorded in the database. There are two kinds of approval.",
     "First release of a law. When a law enters the matrix for the first time, an answer is approved on the AI check, and only if the check confirmed it. This follows a decision of aipolicy's owner of 1 December 2026. No person reads each answer at this stage. The approval is recorded under an account named \"aipolicy first release — AI-checked\", so the record always shows what kind of approval it was.",
-    "Every later change. After a law's first release, each new or changed answer is approved by a person at aipolicy, who reads it against the official text.",
+    "Every later change. After a law's first release, each new or changed answer is checked independently against the official text, then published. An answer the check does not pass is decided by two independent judges, with a third reading when they disagree; what they reject stays unpublished with its reason.",
     "When a law's record changes in Law & Standards, for example through an amendment or a new date, the answers that may be affected are marked \"under re-check\". They stay visible with that mark until a person has read them against the text again.",
     "An answer that is more than 365 days old is listed for a routine re-check by a person. Nothing changes by itself."
    ],
@@ -1466,7 +1466,7 @@
       "Where an answer is the same as before and its quotation is found again by a program inside the cited article of the new text, it is marked \"carried forward\". The review screen shows a person five of these, drawn at random, to read before they are approved together; every answer that differs is shown one by one, beside the answer for the old text.",
       "When the last answer is approved, the new text becomes the current text. The answers for the old text stay in the history."
      ],
-     "note": "Until then the matrix shows the answers for the old text. The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is approved by a person at aipolicy."
+     "note": "Until then the matrix shows the answers for the old text. The first answers for each text were checked by a program and by a second, independent AI reading, under a decision of aipolicy's owner. Every later change is checked independently, then published."
     },
     {
      "id": "reading-history",
