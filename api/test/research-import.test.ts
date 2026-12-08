@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, cveKey, inferSecuritySources, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -747,5 +747,96 @@ describe('research import: a development whose first source is another copy (Fro
     fs.appendFileSync(f, JSON.stringify(base('fr-2', 'United States: sample rule, second provision')) + '\n');
     const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
     expect(r.counts).toMatchObject({ existing: 1, duplicate: 1, published: 0 });
+  });
+});
+
+describe('research import: AI Security Incidents thin section (re-checks of candidates; one KEV catalog page)', () => {
+  const KEV = 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog';
+  const si = (id: string, o: Record<string, unknown> = {}) => ({ id, observatory: 'ai-risk', record_dataset: 'ai-security-incidents', title: `Sample incident ${id}`, country: 'US', jurisdiction: 'US',
+    source_kind: 'government_advisory', issuer: 'Sample agency', reported_on: '2026-11-18', actor_stated: 'not stated', actor_type: 'not_stated', techniques: ['other'], affected_system: 'Sample AI gateway',
+    categories: ['cyber_risk'], status: 'confirmed_by_source', source_url: KEV, source_publisher: 'Sample agency', source_quote: 'The sample gateway contains a vulnerability (sample).',
+    sources: [{ url: KEV, retrieved: '2026-12-08', quote: 'The sample gateway contains a vulnerability (sample).' }], check: { status: 'pass', date: '2026-12-08' }, check_result: 'pass', ...o });
+
+  it('entries of one catalog page are told apart by their CVE id; the same page and CVE is a duplicate', () => {
+    const t = targetOf('observatories', { record_dataset: 'ai-security-incidents' } as ResearchLine);
+    expect(t.dataset).toBe('ai-security-incidents');
+    const idx = { urls: new Map([[urlKey(KEV)!, 'SI-1']]), keys: new Map<string, string>(), refs: new Map([['SI-1', cveKey(['CVE-2026-40217', 'CWE-420'])!]]) };
+    expect(findDuplicate(idx, si('a', { instrument_ids: ['CVE-2026-59822'] }) as ResearchLine, t)).toBeNull();
+    expect(findDuplicate(idx, si('b', { title: 'CISA adds cve-2026-40217 to the catalog' }) as ResearchLine, t)).toBe('SI-1');
+    expect(findDuplicate(idx, si('c') as ResearchLine, t)).toBe('SI-1');   // no CVE named: never guessed apart
+    expect(cveKey('no id here')).toBeNull();
+  });
+
+  it('maps the research\'s source words to the dataset\'s source types; a security company\'s report is never official', () => {
+    const src = ['atlas_case_study', 'government_advisory', 'developer_threat_report', 'vendor_security_bulletin', 'primary_threat_report', 'reliable_secondary', 'official_page'].map((t) => ({ url: 'https://x.example/', source_type: t }));
+    inferSecuritySources(src as any, { official_report: {}, official_page: {}, developer_report: {}, knowledge_base: {}, other: {} });
+    expect(src.map((s) => s.source_type)).toEqual(['knowledge_base', 'official_page', 'developer_report', 'developer_report', 'other', 'other', 'official_page']);
+  });
+
+  it('a re-check of a collector candidate corrects and publishes that record (or holds it), never creates a second one', async () => {
+    const { db } = await setup();
+    const { createRecord } = await import('../src/modules/observatory/store.js');
+    const { observatory } = await import('../src/modules/observatory/registry.js');
+    const def = observatory('ai-security-incidents')!;
+    const mk = async (n: number) => (await createRecord(db, def, { key: `sample:si-${n}`, fields: { title: `Collector candidate ${n}`, source_kind: 'atlas_case_study', issuer: 'MITRE ATLAS', reported_on: '2026-11-01',
+      actor_type: 'state_linked', techniques: ['reconnaissance'], categories: ['cyber_risk'], status: 'confirmed_by_source', source_url: `https://atlas.example.org/studies/${n}`, source_quote: 'Sample words.' },
+      sources: [{ url: `https://atlas.example.org/studies/${n}`, source_type: 'knowledge_base', quote: 'Sample words.' } as any] }, { name: 'collector (test)', kind: 'system' })).id;
+    const a = await mk(1), b = await mk(2);
+    const url = (n: number) => `https://atlas.example.org/studies/${n}`;
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-si-'));
+    const f = path.join(dir, 'si.jsonl');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 2 failed.\n');
+    const lines = [
+      si('r-1', { recheck_of: a, recheck_decision: 'publish', possible_duplicate_of: a, source_kind: 'atlas_case_study', source_url: url(1), sources: [{ url: url(1), retrieved: '2026-12-08', quote: 'Sample words.', source_type: 'atlas_case_study' }, { url: 'https://developer.example.org/threat-report', retrieved: '2026-12-08', quote: 'Sample words.', source_type: 'developer_threat_report' }], title: 'Re-checked case 1' }),
+      si('r-2', { recheck_of: b, recheck_decision: 'keep_held', possible_duplicate_of: b, source_url: url(2), sources: [{ url: url(2), retrieved: '2026-12-08', quote: 'Sample words.' }], held_reason: 'primary source not readable (sample)', check: { status: 'hold' }, check_result: 'hold' }),
+    ];
+    fs.writeFileSync(f, lines.map((l) => JSON.stringify(l)).join('\n') + '\n');
+    const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    expect(r.results.map((x) => x.reason)).toEqual([null, expect.any(String)]);
+    expect(r.counts).toMatchObject({ published: 1, held: 1, duplicate: 0 });
+    expect(r.results.map((x) => x.id)).toEqual([a, b]);
+    const row = async (id: string) => (await db.query<any>(`SELECT r.state, r.title, r.approval_decision, t.actor_type FROM obs_records r JOIN asi_incidents t ON t.id = r.id WHERE r.id = $1`, [id])).rows[0];
+    expect(await row(a)).toMatchObject({ state: 'published', title: 'Re-checked case 1', actor_type: 'not_stated' });
+    expect((await row(a)).approval_decision).toMatch(/decision Q/);
+    expect((await row(b)).state).toBe('candidate');
+    expect((await db.query(`SELECT reason FROM pub_holds WHERE subject_id = $1 AND state = 'held'`, [b])).rows[0]!.reason).toMatch(/not readable/);
+    expect((await db.query(`SELECT count(*)::int AS n FROM obs_records WHERE dataset = 'ai-security-incidents'`)).rows[0]!.n).toBe(2);
+    const again = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    expect(again.counts).toMatchObject({ existing: 2, published: 0, held: 0 });
+  });
+});
+
+describe('research import: safety research outputs → Research Publications (deep research, Safety research thin section)', () => {
+  const line = (id: string, o: Record<string, unknown> = {}) => ({
+    id, observatory: 'AI Safety & Risk', tracker: 'research', record_type: 'observatory-developments', sub_area: 'research outputs', kind: 'research publication',
+    title: `UK AISI research: Sample jailbreak robustness study ${id}`, actors: ['UK AI Security Institute (AISI)'], event_date: '2026-04-10', country: 'GB', jurisdiction: 'GB',
+    evidence_status: 'official record', source_url: `https://www.aisi.gov.uk/research/sample-${id}`, source_publisher: 'UK AI Security Institute',
+    source_quote: 'We study jailbreak robustness of language models (sample).',
+    bibliographic: { title_as_published: `Sample jailbreak robustness study ${id}`, authors: 'withheld', author_organisations: ['UK AI Security Institute (as listed on its research page)'],
+      aisi_category: 'Safeguards', landing_url: `https://www.aisi.gov.uk/research/sample-${id}`, arxiv_id: '2602.99999', publication_type: 'preprint', venue: 'arXiv' },
+    sources: [{ url: `https://www.aisi.gov.uk/research/sample-${id}`, title: 'Sample', publisher: 'UK AI Security Institute', retrieved: '2026-12-08', quote: 'We study jailbreak robustness of language models (sample).', language: 'en' }],
+    missing: { authors: 'withheld' }, check: { status: 'pass', date: '2026-12-08' }, check_result: 'pass', ...o }) as ResearchLine;
+  it('routes a publication with its title as published to Research Publications; other research lines stay developments', () => {
+    expect(targetOf('observatories', line('a')).dataset).toBe('research-publications');
+    expect(targetOf('observatories', line('b', { bibliographic: { authors: 'not stated' } })).dataset).toBe('observatory-developments');
+    expect(targetOf('observatories', line('c', { kind: 'research funding call' })).dataset).toBe('observatory-developments');
+    const x = aliased(targetOf('observatories', line('d')), line('d'));
+    expect(x).toMatchObject({ title: 'Sample jailbreak robustness study d', publication_type: 'preprint', arxiv_id: '2602.99999', authors: [], affiliations: ['UK AI Security Institute'],
+      landing_url: 'https://www.aisi.gov.uk/research/sample-d', source_categories: ['Safeguards'], topics_basis: 'keyword_rule', published_on: '2026-04-10' });
+    expect((x.sources as any[])[0].source_type).toBe('institution_page');
+  });
+  it('publishes under decision Q with the withheld authors waived; the same arXiv id is a duplicate', async () => {
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-rp-'));
+    const f = path.join(dir, 'rp.jsonl');
+    fs.writeFileSync(f, [line('r1'), line('r2', { source_url: 'https://www.aisi.gov.uk/research/other', sources: [{ url: 'https://www.aisi.gov.uk/research/other', retrieved: '2026-12-08', quote: 'x' }] })].map((l) => JSON.stringify(l)).join('\n') + '\n');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 2 failed.\n');
+    const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    expect(r.results.map((x) => x.outcome)).toEqual(['published', 'duplicate']);
+    const row = (await db.query<any>(`SELECT o.state, o.approval_decision, t.authors, t.arxiv_id, o.approval_checklist FROM obs_records o JOIN rp_publications t ON t.id = o.id WHERE o.id = $1`, [r.results[0]!.id])).rows[0];
+    expect(row.state).toBe('published');
+    expect(row.approval_decision).toMatch(/decision Q/);
+    expect(row.authors).toEqual([]);
+    expect(JSON.stringify(row.approval_checklist)).toMatch(/"waived_required":\["authors"\]/);
   });
 });

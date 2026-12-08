@@ -62,6 +62,7 @@ import type { ObsClaim, ObsSource } from '../modules/observatory/types.js';
 import { addHold } from '../modules/publishing/holds.js';
 import { readGate, readVerdicts, type Gate } from './where-to-turn-import.js';
 import { MISSING_CODE_SET } from '../modules/research-data/missing.js';
+import { classifyText, TAXONOMY_VERSION } from '../modules/observatories/taxonomy.js';
 
 export const RESEARCH_DATASETS = ['enforcement', 'incidents', 'algorithm-register', 'remedy', 'law-standards', 'rules-in-practice', 'evaluation-audit', 'observatories'] as const;
 export type ResearchDataset = (typeof RESEARCH_DATASETS)[number];
@@ -87,7 +88,7 @@ const SYSTEM: Actor = { name: 'research importer (Phase 3)', kind: 'system' };
 
 /** The observatory record datasets an "observatories" line may name (commitments-tracker has its own importer). */
 export const OBSERVATORY_RECORD_DATASETS = ['observatory-developments', 'ai-models', 'safety-commitments', 'safety-frameworks', 'strategic-measures', 'ai-risk-register', 'ai-security-incidents',
-  'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai'];
+  'ai-risk-assessments', 'socioeconomic-evidence', 'socioeconomic-indicators', 'public-opinion-ai', 'research-publications'];
 
 // ------------------------------------------------------------------ the line
 export type CheckStatus = 'passed' | 'not_sampled' | 'uncertain' | 'failed';
@@ -308,6 +309,7 @@ export function observatoryRecordDataset(x: ResearchLine): string {
   // (deep research, Frontier AI chips: an investment line that states no amount and currency, e.g. a law creating a special
   // account, cannot be an investment record, database rule ogm_track_fields; it is kept as a dated development)
   if (rt === 'strategic-measures' && code(x.track) === 'investment' && str(x.amount_text ?? x.amount_stated) && str(x.currency)) return 'strategic-measures';
+  if (isPublicationLine(x)) return 'research-publications';
   return 'observatory-developments';
 }
 /** The observatory key of a line: the public name and its tracker → the observatory the records are kept under (grouping.ts). */
@@ -387,9 +389,63 @@ const SUMMARY_FACTS: [string, string][] = [
   ['subject_position', 'Position of the subject'], ['framework_name', 'Framework'], ['version', 'Version'], ['model', 'Model'], ['indicator', 'Indicator'], ['value', 'Value'], ['fieldwork', 'Fieldwork'],
   ['sample_size', 'Sample'], ['method', 'Method'], ['data_source', 'Data source'], ['source_survey', 'Survey'], ['outcome', 'Outcome'], ['countries', 'Countries'], ['also_in', 'Also in'],
 ];
+/** Deep research, Safety research thin section (8 Dec 2026): a research OUTPUT of a safety institute or a lab (tracker
+ *  "research", a publication kind) that carries its bibliographic record with the title as published is a Research
+ *  Publications record (the Safety research view of the AI Safety Observatory reads that record type; as a dated
+ *  development it would never reach the view). A line without the title as published (an item whose page gives only a
+ *  title in another language, or a blog summary) and the non-publication kinds (a funding call, an evaluation programme)
+ *  stay developments: a title is never written for it. */
+const PUBLICATION_KINDS = /^(research publication|technical report|risk management report|research agenda|evaluation (method|report)|guidance)$/;
+export function isPublicationLine(x: ResearchLine): boolean {
+  const b = x.bibliographic as Record<string, unknown> | undefined;
+  return code(x.tracker) === 'research' && !!b && typeof b === 'object' && !!str(b.title_as_published) && PUBLICATION_KINDS.test(String(x.kind ?? '').trim().toLowerCase());
+}
+/** The research's publication type in words → the record's vocabulary. A blog post is "other" (never called a report). */
+export function publicationType(v: unknown): string {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (/blog/.test(s)) return 'other';
+  if (/^preprint/.test(s)) return 'preprint';
+  if (/^(technical )?report$/.test(s)) return 'report';
+  if (/^working[ _]paper/.test(s)) return 'working_paper';
+  if (/^journal/.test(s)) return 'journal_article';
+  if (/^conference/.test(s)) return 'conference_paper';
+  return 'other';
+}
+/** A research line → a Research Publications record: bibliographic metadata as the research recorded it from the page
+ *  (title as published, venue, identifiers, the institution page as the publication's address), topics by the taxonomy's
+ *  written keyword rules over the title and the quoted words (basis keyword_rule), the source's own category kept as its
+ *  category. Authors withheld by the research (no individuals named) stay empty; the importer publishes such a record
+ *  with that required field waived and its reason (missing.authors). */
+export function publicationShape(x: ResearchLine): ResearchLine {
+  const b = (x.bibliographic ?? {}) as Record<string, unknown>;
+  const out: ResearchLine = {};
+  for (const k of LINE_META) if (x[k] !== undefined) out[k] = x[k];
+  const title = str(b.title_as_published)!;
+  const topics = classifyText(`${title} ${str(x.source_quote) ?? ''}`);
+  const arxiv = str(b.arxiv_id)?.replace(/^arxiv:/i, '') ?? null;
+  const doi = str(b.doi)?.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '') ?? null;
+  const landing = cleanUrl(b.landing_url) ?? cleanUrl(x.source_url) ?? x.sources?.[0]?.url ?? null;
+  const orgs = Array.isArray(b.author_organisations) ? (b.author_organisations as unknown[]).map((o) => String(o).replace(/\s*\(.*\)\s*$/, '').trim()).filter(Boolean) : [];
+  Object.assign(out, {
+    title, country: x.country ?? null, published_on: x.event_date ?? null, venue: str(b.venue), publication_type: publicationType(b.publication_type),
+    authors: [], affiliations: orgs, landing_url: landing, arxiv_id: arxiv && /^\d{4}\.\d{4,5}(v\d+)?$/.test(arxiv) ? arxiv : null, doi: doi && /^10\.\d{4,9}\/\S+$/.test(doi) ? doi : null,
+    source_categories: str(b.aisi_category) ? [str(b.aisi_category)] : [], topics: topics.map((t) => t.code), topics_basis: topics.length ? 'keyword_rule' : null,
+    language: str(x.sources?.[0]?.language) ?? 'en', missing: x.missing ?? null,
+    selection_basis: `Phase 3 research 2026-12 (${[x.observatory, x.tracker, str(x.kind)].filter(Boolean).join(' · ')}); research output listed by ${str(x.source_publisher) ?? 'its publisher'}; taxonomy v${TAXONOMY_VERSION}${topics.length ? `: ${topics.map((t) => `${t.code} (${t.matched.slice(0, 3).join(', ')})`).join('; ')}` : ': no topic rule matched'}`.slice(0, 1000),
+  });
+  if (str(x.title) && str(x.title) !== title) out.summary = String(x.title).slice(0, 2000);
+  const hostType = (u: string) => { const h = hostOfUrl(u); return h === 'arxiv.org' ? 'repository_record' : h === 'doi.org' ? 'publisher_record' : 'institution_page'; };
+  out.sources = (x.sources ?? []).map((s, i) => ({ ...s, source_type: hostType(s.url), role: s.role ?? (i === 0 ? 'establishes_status' : 'supporting') }));
+  for (const k of ['proxy_note', 'check_result', 'source_access']) if (x[k] != null && out[k] == null) out[k] = x[k];
+  for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
+  return out;
+}
+/** Research Publications: the identifiers that make two records the same publication (unique in the table). */
+export const publicationKeys = (x: { arxiv_id?: unknown; doi?: unknown }) => [str(x.arxiv_id) ? `arxiv|${String(x.arxiv_id).replace(/v\d+$/, '')}` : null, str(x.doi) ? `doi|${String(x.doi).toLowerCase()}` : null].filter(Boolean) as string[];
 /** The meta fields of a research line, kept whatever the target. */
 const LINE_META = ['id', 'quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'translation', 'names_private_individual', 'possible_duplicate_of', 'record_dataset', 'date_retrieved', 'title', 'jurisdiction', 'country'];
 export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine {
+  if (dataset === 'research-publications') return publicationShape(x);
   const out: ResearchLine = {};
   for (const k of LINE_META) if (x[k] !== undefined) out[k] = x[k];
   const used = new Set<string>(LINE_META);
@@ -515,10 +571,17 @@ const isModels = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-model
  *  record; the same report address with a different system name is a different evaluation (deep research, thin sections,
  *  8 Dec 2026: three false duplicates in deep-thin-evals-gov). The same report and system stays a duplicate. */
 const isEvaluations = (t: Target) => t.kind === 'scaffold' && t.dataset === 'evaluations';
+/** AI Security Incidents: CISA's Known Exploited Vulnerabilities catalog is one page listing many entries, so the address
+ *  alone does not make two entries the same; the CVE id does (deep research, thin sections, 8 Dec 2026: eleven KEV entries
+ *  were "duplicates" of the first). The same page and CVE stays a duplicate. */
+const isSecurityIncidents = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-security-incidents';
+export const cveKey = (...v: unknown[]) => { const m = /\bCVE-\d{4}-\d{4,}\b/i.exec(v.map((x) => (Array.isArray(x) ? x.join(' ') : String(x ?? ''))).join(' ')); return m ? `cve|${m[0].toUpperCase()}` : null; };
 export const systemKey = (name: unknown) => { const n = normTitle(name); return n && !['not stated', 'not recorded', 'unknown', 'n a'].includes(n) ? `system|${n}` : null; };
 /** Field Developments: one official page (the AI Act implementation timeline, a bill's stage page) holds several dated steps;
  *  the same page with a different step date is a different development (deep research, thin sections, 8 Dec 2026). */
 const isDevelopments = (t: Target) => t.kind === 'scaffold' && t.dataset === 'observatory-developments';
+/** Research Publications: the same arXiv identifier or DOI is the same publication (unique indexes of rp_publications). */
+const isPublications = (t: Target) => t.kind === 'scaffold' && t.dataset === 'research-publications';
 export const stepKey = (d: unknown) => { const s = String(d ?? '').trim().slice(0, 10); return /^\d{4}(-\d{2}){0,2}$/.test(s) ? `step|${s}` : null; };
 /** A dated step of one instrument: the step date plus the bill or file number where the line gives one. One official page (a
  *  parliamentary gazette) can carry the same day's step for several bills (world slice: two Mexican AI initiatives, files 7550
@@ -581,6 +644,13 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     if (isDevelopments(t) && cols.has('source_url')) put((await db.query<any>(`SELECT t.id, t.source_url AS url FROM ${tb} t`)).rows);
     if (isEvaluations(t) && cols.has('system_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.system_name FROM ${tb} t`)).rows) { const sk = systemKey(r.system_name); if (sk) idx.refs!.set(r.id, sk); }
+    if (isSecurityIncidents(t))
+      for (const r of (await db.query<any>(`SELECT id, title FROM obs_records WHERE dataset = $1`, [t.dataset])).rows) { const ck = cveKey(r.title); if (ck) idx.refs!.set(r.id, ck); }
+    if (isPublications(t))
+      for (const r of (await db.query<any>(`SELECT t.id, t.arxiv_id, t.doi, t.landing_url AS url FROM ${tb} t`)).rows) {
+        for (const k of publicationKeys(r)) if (!idx.urls.has(k)) idx.urls.set(k, r.id);
+        const u = urlKey(r.url); if (u && !idx.urls.has(u)) idx.urls.set(u, r.id);
+      }
     if (isModels(t) && cols.has('model_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.model_name FROM ${tb} t`)).rows) {
         const mk = modelKey(r.model_name); if (mk) idx.refs!.set(r.id, mk);
@@ -619,15 +689,19 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     // the same source record imported before is "existing" (writeRegister), not a duplicate
     return id && idx.refs?.get(id) !== `${str(x.source_id)}|${str(x.source_record_id)}` ? id : null;
   }
+  if (isPublications(t)) {
+    for (const k of publicationKeys(x)) if (idx.urls.has(k)) return idx.urls.get(k)!;
+    const lu = urlKey(x.landing_url); if (lu && idx.urls.has(lu)) return idx.urls.get(lu)!;
+  }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : isSecurityIncidents(t) ? cveKey(x.instrument_ids, x.title) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
-    else if (isModels(t) || isEvaluations(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
+    else if (isModels(t) || isEvaluations(t) || isSecurityIncidents(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
     else if (isDevelopments(t)) { const a = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number), b = idx.refs?.get(id); if (!stepsDiffer(a, b)) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
@@ -639,10 +713,12 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
 const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   if (t.kind === 'register') { const k = registerKey(x as any); if (k) { idx.keys.set(k, id); (idx.refs ??= new Map()).set(id, `${str(x.source_id)}|${str(x.source_record_id)}`); } return; }
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
+  if (isPublications(t)) { for (const k of publicationKeys(x)) idx.urls.set(k, id); const lu = urlKey(x.landing_url); if (lu && !idx.urls.has(lu)) idx.urls.set(lu, id); }
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
   if (isEvaluations(t)) { const sk = systemKey(x.system_name); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
   if (isDevelopments(t)) { const sk = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number); if (sk) (idx.refs ??= new Map()).set(id, sk); }
+  if (isSecurityIncidents(t)) { const ck = cveKey(x.instrument_ids, x.title); if (ck) { (idx.refs ??= new Map()).set(id, ck); if (u) idx.urls.set(`${u}#${ck}`, id); } }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
@@ -726,6 +802,24 @@ export function inferEvaluationSources(x: ResearchLine, sources: ObsSource[]) {
   if (!sources.some((s) => s.role === 'establishes_status' || s.role === 'official_decision')) {
     const first = sources.find((s) => s.source_type === 'evaluation_report');
     if (first) first.role = 'establishes_status';
+  }
+}
+/**
+ * AI Security Incidents: the research names its sources in its own words (deep research, thin sections, 8 Dec 2026); the
+ * dataset has five source types. A MITRE ATLAS case study is the knowledge base; a government advisory, report or
+ * vulnerability record is the public body's own publication; a statement, bulletin or disclosure by the developer or
+ * operator of the affected AI system (or of the misused one) is its own report; anything else (a security company's threat
+ * report, the press) stays "other" and never counts as official. A type already in the dataset's list is kept.
+ */
+export const SECURITY_SOURCE_TYPE: Record<string, string> = {
+  atlas_case_study: 'knowledge_base', government_advisory: 'official_page', government_vulnerability_record: 'official_page', government_report: 'official_report',
+  developer_threat_report: 'developer_report', developer_statement: 'developer_report', developer_index_page: 'developer_report', vendor_security_bulletin: 'developer_report',
+  vendor_statement: 'developer_report', victim_disclosure: 'developer_report',
+};
+export function inferSecuritySources(sources: ObsSource[], known: Record<string, unknown>) {
+  for (const s of sources) {
+    const t = String(s.source_type ?? '');
+    if (!(t in known)) s.source_type = SECURITY_SOURCE_TYPE[t] ?? 'other';
   }
 }
 /** A source role as the research wrote it ("establishes the status", "official decision") → the role code; else supporting. */
@@ -816,6 +910,7 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     role: sourceRole(s.role), quote: str(s.quote), date: s.date ?? null, language: str(s.language),
     ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
   if (def.dataset === 'enforcement') inferEnforcementSources(x, sources);
+  if (def.dataset === 'ai-security-incidents') inferSecuritySources(sources, def.sourceTypes);
   if (def.dataset === 'accountability') { inferRemedySources(x, sources, def.officialSourceTypes ?? []); normaliseInstitution(fields); normaliseLegalBasis(fields, sources); }
   if (def.dataset === 'evaluations') {
     inferEvaluationSources(x, sources);
@@ -968,6 +1063,12 @@ async function writeProxyProvenance(c: Ctx, def: ObservatoryDef, id: string, x: 
 // ------------------------------------------------------------------ writers per target
 type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string; recheck?: boolean; decision?: DecisionCode };
 
+/** Required fields a line may leave empty when it gives the reason (rule C4): Research Publications authors withheld by the
+ *  research (no individuals named) or not stated by the page. Every other blocking checklist item still blocks. */
+export function relaxedFor(t: Target, x: ResearchLine): { relaxRequired?: string[] } {
+  const why = (x.missing as Record<string, unknown> | undefined)?.authors;
+  return isPublications(t) && str(why) && !(Array.isArray(x.authors) && x.authors.length) ? { relaxRequired: ['authors'] } : {};
+}
 async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, extraIssues: string[]): Promise<LineResult['outcome'] | { outcome: LineResult['outcome']; id: string; reason: string | null }> {
   const def = t.def!;
   const m = mapScaffold(def, x);
@@ -982,7 +1083,7 @@ async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, ex
   };
   if (reasons.length) return hold(reasons.join('; '));
   try {
-    await publishByOwnerDecision(c.db, def, id, { ...decisionOf(c.decision), checkedOn: c.checkedOn, note: `Published under decision ${c.decision ?? 'P'} after the independent check (${path.basename(c.file)}, line ${c.n}).` });
+    await publishByOwnerDecision(c.db, def, id, { ...decisionOf(c.decision), ...relaxedFor(t, x), checkedOn: c.checkedOn, note: `Published under decision ${c.decision ?? 'P'} after the independent check (${path.basename(c.file)}, line ${c.n}).` });
     return { outcome: 'published', id, reason: null };
   } catch (e) {
     const why = e instanceof ObservatoryError ? `${e.code}: ${((e.extra as any)?.open ?? []).join(' | ') || e.message}` : (e as Error).message;
@@ -1256,6 +1357,47 @@ async function recheckHeld(db: Db, t: Target, x: ResearchLine, d: Decision, id: 
   }
 }
 
+/**
+ * A line that re-checks a record already in the dataset (recheck_of: its id). Only a CANDIDATE nobody has decided on is
+ * touched: the re-checked fields and sources are written as a system correction (named in the record's trail), then it is
+ * published under the decision (the "not yet reviewed by a person" label) or held with the reasons (a line marked hold, a
+ * re-check decision other than publish). A published record, one in review or archived, or one already held by this check
+ * is left alone ("existing", so a re-run changes nothing). Null when recheck_of names no record of this dataset (the line
+ * then goes the normal way, held as a possible duplicate).
+ */
+async function recheckExisting(c: Ctx, t: Target, x: ResearchLine, d: Decision, target: string, dryRun: boolean): Promise<{ outcome: LineResult['outcome']; id: string; reason: string | null } | null> {
+  const rec = (await c.db.query<{ id: string; state: string }>(`SELECT id, state FROM obs_records WHERE id = $1 AND dataset = $2`, [target, t.dataset])).rows[0];
+  if (!rec) return null;
+  if (rec.state !== 'candidate') return { outcome: 'existing', id: rec.id, reason: rec.state === 'published' ? null : `the record is ${rec.state}: left to the person handling it` };
+  const open = (await c.db.query(`SELECT 1 FROM pub_holds WHERE subject_type = 'obs_records' AND subject_id = $1 AND state = 'held' AND check_name = $2`, [rec.id, CHECK_NAME])).rows.length;
+  if (open) return { outcome: 'existing', id: rec.id, reason: 'already held by this check' };
+  const def = t.def!;
+  const m = mapScaffold(def, x);
+  const decision = str(x.recheck_decision);
+  const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`), ...(decision && decision.toLowerCase() !== 'publish' ? [`re-check decision: ${decision}`] : [])];
+  if (dryRun) return { outcome: reasons.length ? 'held' : 'published', id: rec.id, reason: reasons.join('; ') || null };
+  const { applyCheckCorrections } = await import('../modules/observatory/store.js');
+  await applyCheckCorrections(c.db, def, rec.id, { fields: m.fields, sources: m.sources, claims: m.claims }, SYSTEM.name, `Re-checked against its sources by the research of ${path.basename(c.file)} (line ${c.n}); the re-checked fields and sources replace the collector's.`);
+  await writeProxyProvenance(c, def, rec.id, x);
+  const hold = async (reason: string) => {
+    await addHold(c.db, { subject_type: 'obs_records', subject_id: rec.id, dataset: t.dataset, title: String(m.fields.title ?? x.title ?? rec.id), check_name: CHECK_NAME, checked_on: c.checkedOn,
+      verdict: d.status ?? 'not_recorded', reason: reason.slice(0, 2000), checked_urls: m.sources.map((s) => s.url), evidence: str(x.check?.notes), report: path.basename(c.file) });
+    return { outcome: 'held' as const, id: rec.id, reason };
+  };
+  if (reasons.length) return hold(reasons.join('; '));
+  try {
+    await publishByOwnerDecision(c.db, def, rec.id, { ...decisionOf(c.decision), checkedOn: c.checkedOn, note: `Published under decision ${c.decision ?? 'P'} after the independent re-check (${path.basename(c.file)}, line ${c.n}).` });
+    return { outcome: 'published', id: rec.id, reason: null };
+  } catch (e) {
+    // the monthly run-stamp gate (migration 358, fail closed) is never passed by an import: a collector's candidate without a
+    // run stamp waits, corrected, for the owner's approval of a monthly update
+    if (e instanceof ObservatoryError && e.code === 'run_stamp_missing')
+      return hold('not published: the monthly run-stamp gate (migration 358) refuses it, a collector\'s candidate without a run stamp; re-checked and corrected here, it waits for the owner\'s approval of a monthly update (or an owner decision letting decision Q pass the gate)');
+    const why = e instanceof ObservatoryError ? `${e.code}: ${((e.extra as any)?.open ?? []).join(' | ') || e.message}` : (e as Error).message;
+    return hold(`not published: ${why}`);
+  }
+}
+
 // ------------------------------------------------------------------ one file
 export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; decision?: DecisionCode; log?: (s: string) => void } = {}): Promise<FileOutcome> {
   if (!RESEARCH_DATASETS.includes(dataset)) throw new Error(`unknown research dataset "${dataset}" (${RESEARCH_DATASETS.join(', ')})`);
@@ -1311,6 +1453,13 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
       const r: any = await writeLaw({ db, file, n, key, checkedOn: checkedOnL.length === 10 ? checkedOnL : new Date().toISOString().slice(0, 10), recheck: true }, x, d, outcomeIssues(t, x));
       push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
       continue;
+    }
+    // A re-check of a record already in the dataset (recheck_of names it, e.g. a collector's candidate): that record is
+    // corrected and published or held, never created a second time (deep research, thin sections, 8 Dec 2026)
+    if (t.kind === 'scaffold' && str(x.recheck_of)) {
+      const checkedOnR = cleanDate(x.check?.date) ?? new Date().toISOString().slice(0, 10);
+      const r = await recheckExisting({ db, file, n, key, checkedOn: checkedOnR.length === 10 ? checkedOnR : new Date().toISOString().slice(0, 10), decision: o.decision }, t, x, d, str(x.recheck_of)!, !!o.dryRun);
+      if (r) { push({ id: r.id, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason }); log(`${t.dataset} ${r.id} ${r.outcome} (re-check)`); continue; }
     }
     const dup = findDuplicate(idx, x, t);
     if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
