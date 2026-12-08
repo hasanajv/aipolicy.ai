@@ -507,7 +507,9 @@ describe('research importer: observatory lines in the shared research shape (Pha
   it('routes by record_type: models with a model name, strategic measures with a known track, everything else to Field Developments', () => {
     expect(run(base({ observatory: 'Frontier AI & Commitments', tracker: 'models', record_type: 'ai-models', model_name: 'Sample 2' })).t.dataset).toBe('ai-models');
     expect(run(base({ observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'export_control' })).t.dataset).toBe('observatory-developments');
-    expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures', track: 'investment' })).t.dataset).toBe('strategic-measures');
+    expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures', track: 'investment', amount_text: 'EUR 1 billion', currency: 'EUR' })).t.dataset).toBe('strategic-measures');
+    // an investment line with no amount and currency stated (a law creating a special account) is a dated development (ogm_track_fields)
+    expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures', track: 'investment' })).t.dataset).toBe('observatory-developments');
     expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures' })).t.dataset).toBe('observatory-developments');
     expect(run(base({ observatory: 'AI & Society', tracker: 'opinion', record_type: 'socioeconomic' })).t.dataset).toBe('observatory-developments');
   });
@@ -531,11 +533,11 @@ describe('research importer: observatory lines in the shared research shape (Pha
     expect(m.m.fields.licence_stated).toBeUndefined();
     expect(m.m.fields.model_card_url).toBeUndefined();
     expect(m.m.sources[0]!.source_type).toBe('developer_announcement');
-    const s = run(base({ observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'investment', status: 'proposed (comment period closed)',
+    const s = run(base({ observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'investment', amount_text: 'USD 2 billion', amount_value: 2000000000, currency: 'USD', status: 'proposed (comment period closed)',
       evidence_status: 'official record', actors: ['Office of Sample, US Department of the Treasury'], document_number: '2026-1', source_url: 'https://www.federalregister.gov/documents/2026/10/26/x',
       sources: [{ url: 'https://www.federalregister.gov/documents/2026/10/26/x', retrieved: '2026-12-07' }] }));
     expect(s.m.issues).toEqual([]);
-    expect(s.m.fields).toMatchObject({ track: 'investment', jurisdiction: 'US', fr_document_number: '2026-1', evidence_status: 'official_record' });
+    expect(s.m.fields).toMatchObject({ track: 'investment', jurisdiction: 'US', fr_document_number: '2026-1', evidence_status: 'official_record', amount_text: 'USD 2 billion', amount_value: 2000000000, currency: 'USD' });
     expect(s.m.fields.status).toBeUndefined();   // "proposed" is not a coded status: kept as written in the summary, never guessed
     expect(String(s.m.fields.summary)).toMatch(/Status: proposed/);
     expect(s.m.sources[0]!.source_type).toBe('official_record');
@@ -585,6 +587,14 @@ describe('research import: AI Models releases on one page (deep research round 2
     expect(developmentKind('government-commissioned evidence review')).toBe('research_milestone');
     expect(developmentKind('international research agenda')).toBe('research_milestone');
     expect(developmentKind('official experiment report')).toBe('evaluation');
+    // deep research, Frontier AI chips and compute
+    for (const k of ['threshold (reporting requirement, proposed)', 'threshold (investment notification)', 'entity listing (export licence requirement)', 'import tariff on AI chips (Section 232)'])
+      expect(developmentKind(k)).toBe('framework_or_policy');
+    expect(developmentKind('chip and AI export promotion')).toBe('strategy_or_investment');
+    expect(developmentKind('chip export licence (approval)')).toBe('other');
+    expect(developmentKind('technology transfer control (prior reporting)')).toBe('framework_or_policy');
+    expect(developmentKind('chip deal (government-to-government investment)')).toBe('strategy_or_investment');
+    expect(developmentKind('trade investigation (anti-discrimination)')).toBe('other');
     for (const k of ['official explainer / position', 'partnership', 'international cooperation (network meeting)', 'international cooperation (network statement)', 'official status report'])
       expect(developmentKind(k)).toBe('other');
     expect(developmentKind('official risk assessment / statement')).toBe('evaluation');   // earlier rules still win
@@ -717,5 +727,25 @@ describe('research import: one gazette page, the same day, two bills (Field Deve
     expect(findDuplicate(idx, line('Mexico: an initiative, no number'), t)).toBe('OD-1');
     // an existing record without a bill number (the database stores none): the same date stays a duplicate
     expect(findDuplicate({ ...idx, refs: new Map([['OD-1', stepKey('2026-07-09')!]]) }, line('Other', 'Expediente 8135'), t)).toBe('OD-1');
+  });
+});
+
+describe('research import: a development whose first source is another copy (Frontier AI chips)', () => {
+  it('a re-run finds the same page and date by the record\'s own source address, not only its first source', async () => {
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-fr-copy-'));
+    const FR = 'https://www.federalregister.gov/documents/2024/11/15/2024-99999/sample-rule';
+    const GI = 'https://www.govinfo.gov/content/pkg/FR-2024-11-15/html/2024-99999.htm';
+    const base = (id: string, title: string) => ({ id, observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'export_control',
+      kind: 'export control', title, event_date: '2024-11-15', country: 'US', jurisdiction: 'US', evidence_status: 'official record', actors: ['Sample Office'],
+      source_publisher: 'Federal Register', summary: `${title}.`, source_url: FR, source_quote: 'The sample rule takes effect.',
+      sources: [{ url: GI, quote: 'The sample rule takes effect.', retrieved: '2026-12-08' }], check: { status: 'passed', date: '2026-12-08' } });
+    const f = path.join(dir, 'fr.jsonl');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 2 failed.\n');
+    fs.writeFileSync(f, JSON.stringify(base('fr-1', 'United States: sample rule, first provision')) + '\n');
+    expect((await importResearchFile(db, 'observatories', f, { decision: 'Q' })).counts.published).toBe(1);
+    fs.appendFileSync(f, JSON.stringify(base('fr-2', 'United States: sample rule, second provision')) + '\n');
+    const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    expect(r.counts).toMatchObject({ existing: 1, duplicate: 1, published: 0 });
   });
 });

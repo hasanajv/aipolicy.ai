@@ -305,7 +305,9 @@ export function observatoryRecordDataset(x: ResearchLine): string {
   if (rt === 'ai-models' && str(x.model_name)) return 'ai-models';
   // Strategic Measures holds public AI investments only (migration 355): thresholds and export controls are governance
   // instruments of AI Law & Standards, so such a line is kept as a dated development of its observatory (never forced in)
-  if (rt === 'strategic-measures' && code(x.track) === 'investment') return 'strategic-measures';
+  // (deep research, Frontier AI chips: an investment line that states no amount and currency, e.g. a law creating a special
+  // account, cannot be an investment record, database rule ogm_track_fields; it is kept as a dated development)
+  if (rt === 'strategic-measures' && code(x.track) === 'investment' && str(x.amount_text ?? x.amount_stated) && str(x.currency)) return 'strategic-measures';
   return 'observatory-developments';
 }
 /** The observatory key of a line: the public name and its tracker → the observatory the records are kept under (grouping.ts). */
@@ -342,6 +344,15 @@ const DEVELOPMENT_KIND: [RegExp, string][] = [
   [/^government measure|agreement|memorandum|joint statement|^call for (information|evidence|input)|recommendation|best[- ]practice/, 'framework_or_policy'],
   [/evidence review|research agenda/, 'research_milestone'], [/experiment report/, 'evaluation'],
   [/^(official explainer|technical primer|partnership|international cooperation|official status report)/, 'other'],
+  // deep research, Frontier AI chips and compute: a compute threshold in a rule (reporting requirement, investment
+  // notification), an entity listing and an import tariff on AI chips are policy instruments a public body publishes; an
+  // export-promotion programme is a public programme; a single export licence approval has no kind of its own: "other"
+  // (the research's own kind stays in selection_basis)
+  [/^threshold|entity listing|tariff/, 'framework_or_policy'], [/export promotion/, 'strategy_or_investment'], [/licen[cs]e \(approval\)|licen[cs]e approval/, 'other'],
+  // (held lines need a kind too, or the database refuses them before they reach the review list, obd_quoted): a
+  // technology-transfer control is a rule; a government-to-government chip deal is a stated investment; a trade
+  // investigation has no kind of its own
+  [/technology transfer control/, 'framework_or_policy'], [/^chip deal/, 'strategy_or_investment'], [/^trade investigation/, 'other'],
 ];
 export function developmentKind(v: unknown): string | null {
   const s = String(v ?? '').trim().toLowerCase();
@@ -404,6 +415,7 @@ export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine
     Object.assign(out, { track: code(take('track')), jurisdiction: x.jurisdiction ?? null, event_date: take('event_date'), effective_date: take('effective_on') ?? take('effective_date'),
       measure_type: /entity list/i.test(title) ? 'entity_listing' : bis ? 'export_rule' : null, issuing_body: actors.length === 1 ? actors[0] : null,
       status: status === 'in_force' ? 'in_force' : null, status_quote: status === 'in_force' ? str(x.quotes?.status) : null, status_url: status === 'in_force' && str(x.quotes?.status) ? primary : null,
+      amount_text: take('amount_text') ?? take('amount_stated'), amount_value: typeof x.amount_value === 'number' ? x.amount_value : null, currency: take('currency'),
       fr_document_number: take('document_number'), source_url: take('source_url'), source_publisher: take('source_publisher'), source_quote: take('source_quote'), evidence_status: evidence });
     if (out.status) used.add('status');
     used.add('evidence_status');
@@ -563,6 +575,10 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
       }
     if (isDevelopments(t) && dcol)
       for (const r of (await db.query<any>(`SELECT t.id, t.${dcol}::text AS d FROM ${tb} t`)).rows) { const sk = stepKey(r.d); if (sk) idx.refs!.set(r.id, sk); }
+    // a development's own source address (its source_url) when its first listed source is another copy (a govinfo copy of a
+    // Federal Register page): without it a re-run compared a line only with the first source, and a second line on the same
+    // page and date was published twice (deep research, Frontier AI chips, tfc-021/022)
+    if (isDevelopments(t) && cols.has('source_url')) put((await db.query<any>(`SELECT t.id, t.source_url AS url FROM ${tb} t`)).rows);
     if (isEvaluations(t) && cols.has('system_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.system_name FROM ${tb} t`)).rows) { const sk = systemKey(r.system_name); if (sk) idx.refs!.set(r.id, sk); }
     if (isModels(t) && cols.has('model_name'))

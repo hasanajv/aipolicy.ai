@@ -480,5 +480,14 @@
   }
  },
  "written": "2026-12-08T16:42:13.527Z",
- "dropped_or_not_imported": []
+ "dropped_or_not_imported": [],
+ "post_import": [
+  {
+   "research_id": "obs-2026-12-b3-tfc-022",
+   "id": "OD-9CF96C24",
+   "outcome": "held",
+   "reason": "Unpublished after the import run (state candidate, history entry \"unpublished\"): the first run counted it a duplicate of tfc-021 (OD-92676AC1, same FR page and date); the re-run published it because the duplicate index read only the first source (govinfo copy). Importer fixed (existingIndex also reads obd_developments.source_url) with a test."
+  }
+ ],
+ "runs": "run1: 35 published, 12 held, 1 duplicate (022), 6 refused by the database (031-033, 045: kind not coded; 034: obd_never_ranks \"leading\" in the summary; 048: ogm_track_fields, investment without amount). Format fixes and importer extension, then run2 (this report)."
 }
