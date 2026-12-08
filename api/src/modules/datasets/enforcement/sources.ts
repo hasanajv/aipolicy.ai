@@ -33,6 +33,10 @@ export const TRACKER_SOURCES: TrackerSource[] = [
   { id: 'us-fl-ag-news', role: 'official', collect: false, note: 'refused automated requests on 7 Dec 2026 (HTTP 403)' },
   { id: 'br-anpd-noticias', role: 'official', collect: false }, { id: 'br-mpf-noticias', role: 'official', collect: false }, { id: 'it-garante', role: 'official', collect: false },
   { id: 'us-doj-press', role: 'official', collect: true, note: 'US Department of Justice press feed (Incident Map intake); filtered by the tracker keyword rules' },
+  // Deep research round 2, Europe (8 Dec 2026): new sources (SEARCH-RULES.md ENF-2, ENF-6, ENF-7)
+  { id: 'de-hmbbfdi-news', role: 'official', collect: false }, { id: 'it-agcm-press', role: 'official', collect: false }, { id: 'eu-commission-presscorner', role: 'official', collect: false },
+  { id: 'uk-find-case-law', role: 'court_portal', collect: false }, { id: 'de-nrwe-rechtsprechung', role: 'court_portal', collect: false },
+  { id: 'de-olg-koeln-presse', role: 'court_portal', collect: false }, { id: 'de-lg-muenchen1-presse', role: 'court_portal', collect: false }, { id: 'de-gesetze-bayern', role: 'court_portal', collect: false },
   { id: 'int-commercial-legal-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

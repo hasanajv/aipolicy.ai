@@ -12,6 +12,20 @@ const fmt = (v) => (v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString
 const signed = (v) => (v == null ? '—' : `${v > 0 ? '+' : ''}${fmt(v)}`);
 const recorded = (u) => Object.values(u.pillars).reduce((a, p) => a + p.recorded, 0);
 const total = (u) => Object.values(u.pillars).reduce((a, p) => a + p.of, 0);
+const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, k) => String(o[k] ?? ''));
+
+/** United States: state laws beside the federal-only score (owner decision, 8 Dec 2026). */
+function Subnational({ s }) {
+  if (!s) return null;
+  return (
+    <section class="hb-card" style="margin-bottom:16px">
+      <h2>{P.subnationalTitle}</h2>
+      <p class="aai-muted">{s.note}</p>
+      <p><strong>{s.count}</strong> {fill(P.subnationalLaws, { states: s.states })}</p>
+      {s.laws.length > 0 && <ul class="aai-refs">{s.laws.map((l) => <li key={l.id}><a href={l.page}>{l.title}</a> ({l.place}){l.official_url && <> · <a href={l.official_url} rel="noopener">{J.officialSource}</a></>}</li>)}</ul>}
+    </section>
+  );
+}
 
 function useData(path) {
   const [s, set] = useState({ loading: true });
@@ -52,6 +66,7 @@ function Overview() {
   return (
     <>
       <p class="aai-muted">{d.label} · {d.edition} (version {d.version})</p>
+      <p class="aai-state">{d.units.some((u) => u.scored) ? fill(P.summary, { scored: d.units.filter((u) => u.scored).length, units: d.units.length }) : P.noneScored}</p>
       <section class="hb-card" style="margin-bottom:16px">
         <h2>{P.mapTitle}</h2><p class="aai-muted">{P.mapSub}</p>
         <CountMap items={countries.map((u) => ({ code: u.code, label: u.name, n: u.scored ? 1 : 0 }))} binary={{ yes: P.mapYes, no: P.mapNo }}
@@ -63,6 +78,7 @@ function Overview() {
         <p class="aai-muted">{P.gapHelp}</p>
         <p class="aai-muted">{P.incidentsNote}</p>
       </section>
+      <Subnational s={countries.find((u) => u.code === 'US')?.subnational} />
       {states.length > 0 && <section class="hb-card" style="margin-bottom:16px"><h2>{P.usStatesTitle}</h2><Table units={states} /></section>}
       <section class="hb-card" style="margin-bottom:16px">
         <h2>{P.changesTitle}</h2>
@@ -97,7 +113,8 @@ function Unit() {
   return (
     <>
       <h2>{x.name}</h2>
-      <p>{x.scored ? <>{P.columns.score}: <strong>{fmt(x.score)}</strong> · {P.columns.rank}: {x.rank_text} · {P.columns.gap}: {signed(x.gap)}</> : <span class="aai-muted">{P.notScored}</span>}</p>
+      <p>{x.scored ? <>{P.columns.score}: <strong>{fmt(x.score)}</strong> · {P.columns.rank}: {x.rank_text} · {P.columns.gap}: {signed(x.gap)}</> : <><span class="aai-muted">{P.notScored}</span> · {P.columns.coverage}: {recorded(x)} / {total(x)}</>}</p>
+      <Subnational s={x.subnational} />
       {!x.scored && <section class="hb-card" style="margin-bottom:16px"><h3>{J.missingTitle}</h3><ul>{x.missing.map((m) => <li key={m.pillar}>{names[m.pillar]}: {m.indicators.join(', ')}</li>)}</ul></section>}
       <h3>{J.pillarsTitle}</h3>
       <div class="aai-pillars">{pillars.map(([k, p]) => <div class="hb-card" key={k}><strong>{names[k]}</strong><p>{p.score == null ? <span class="aai-muted">{x.scored ? '—' : P.notScored}</span> : fmt(p.score)} · {p.recorded} / {p.of}</p></div>)}</div>
@@ -108,7 +125,7 @@ function Unit() {
           <div class="aai-ind" key={i.id}>
             <h3>{i.id} · {i.name}: {v.value == null ? <span class="aai-muted">{J.notRecorded}</span> : fmt(v.value)}</h3>
             <p class="aai-muted">{i.rule}</p>
-            {v.evidence.length > 0 && <ul class="aai-refs">{v.evidence.map((r) => <li key={`${r.dataset}:${r.id}`}><a href={r.page}>{r.title}</a>{r.official_url && <> · <a href={r.official_url} rel="noopener">{J.officialSource}</a></>}</li>)}</ul>}
+            {v.evidence.length > 0 && <ul class="aai-refs">{v.evidence.map((r) => <li key={`${r.dataset}:${r.id}`}><a href={r.page}>{r.title}</a>{r.via && <> · <em>{P.viaEu}</em></>}{r.official_url && <> · <a href={r.official_url} rel="noopener">{J.officialSource}</a></>}<br /><span class="aai-muted">{r.quote ? `“${r.quote.length > 400 ? r.quote.slice(0, 400) + '…' : r.quote}”` : P.noQuote}</span></li>)}</ul>}
             {v.n > v.evidence.length && <p class="aai-muted">{v.n} {J.records}</p>}
           </div>
         );
@@ -130,8 +147,8 @@ function Method() {
       <h2>{M.indicatorsTitle}</h2>
       <div class="aai-wrap">
         <table class="aai-table">
-          <thead><tr><th>{C.id}</th><th>{C.rule}</th><th>{C.source}</th><th>{C.missing}</th></tr></thead>
-          <tbody>{m.data.indicators.map((i) => <tr key={i.id}><td><strong>{i.id}</strong> {i.name}</td><td>{i.rule}</td><td>{i.database}</td><td>{i.not_recorded}</td></tr>)}</tbody>
+          <thead><tr><th>{C.id}</th><th>{C.rule}</th><th>{C.source}</th><th>{C.missing}</th>{m.data.data_today_edition && <th class="num">{C.dataToday} ({m.data.data_today_edition})</th>}</tr></thead>
+          <tbody>{m.data.indicators.map((i) => <tr key={i.id}><td><strong>{i.id}</strong> {i.name}</td><td>{i.rule}</td><td>{i.database}</td><td>{i.not_recorded}</td>{m.data.data_today_edition && <td class="num">{i.data_today ?? '—'}</td>}</tr>)}</tbody>
         </table>
       </div>
     </section>

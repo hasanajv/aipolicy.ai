@@ -20,11 +20,14 @@ export function accountabilityIndexRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono();
   const cache = (c: any) => c.header('Cache-Control', 'public, max-age=600');
-  app.get('/method', (c) => {
+  app.get('/method', async (c) => {
+    // "data today" (Phase 6 check, findings 20 and 29): per indicator, the jurisdictions with a value in the latest published edition
+    const latest = await latestPublished(db).catch(() => null);
+    const cov = latest?.data.indicator_coverage ?? null;
     cache(c);
-    return c.json({ index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, threshold: THRESHOLD,
+    return c.json({ index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, threshold: THRESHOLD, data_today_edition: latest ? `${latest.edition.slice(0, 7)} v${latest.version}` : null,
       pillars: PILLARS.map((p) => ({ ...p, indicators: INDICATORS.filter((i) => i.pillar === p.id).map((i) => i.id), needed: needed(p.id) })),
-      indicators: INDICATORS.map((i) => ({ id: i.id, pillar: i.pillar, name: i.name, question: i.question, rule: i.rule, database: i.database, not_recorded: i.notRecorded, sources: i.sources.map((s) => ({ label: s.label, kind: s.kind })) })),
+      indicators: INDICATORS.map((i) => ({ id: i.id, pillar: i.pillar, name: i.name, question: i.question, rule: i.rule, database: i.database, not_recorded: i.notRecorded, data_today: cov ? (cov[i.id] ?? 0) : null, sources: i.sources.map((s) => ({ label: s.label, kind: s.kind })) })),
       weightings: WEIGHTINGS.map((w) => ({ id: w.id, label: w.label, weights: w.w })), aggregations: AGGREGATIONS });
   });
   app.get('/', async (c) => {
@@ -55,7 +58,7 @@ export function accountabilityIndexRoutes(deps: Deps) {
     return c.json({ edition: e.edition.slice(0, 7), version: e.version, label: e.label, unit: { ...u, pillars: Object.fromEntries(PILLARS.map((p) => [p.id, { ...u.pillars[p.id], score: u.scored ? u.pillars[p.id].score : null }])) },
       indicators: INDICATORS.map((i) => ({ id: i.id, pillar: i.pillar, name: i.name, rule: i.rule })),
       changes: e.changes.filter((x) => x.unit === code), over_time: series.map((s) => ({ measure: s.measure, period: s.period.slice(0, 7), value: Number(s.value) })),
-      over_time_note: 'What our record shows each month: the score of each published edition. A past month is never rewritten.' });
+      over_time_note: 'What our record shows each month: the score of each published edition. A published month is changed only when its edition is withheld or replaced, and this is listed.' });
   });
   app.get('/download.csv', async (c) => {
     const e = await latestPublished(db);

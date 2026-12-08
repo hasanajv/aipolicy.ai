@@ -1,5 +1,5 @@
 {
-  "_status": "Monday prompt of 7 Dec 2026, Phase 6. The name and the question are APPROVED (owner, by sending the prompt). Every other text here is new public wording under decision P, listed in docs/WORDING-PACK-MONDAY.md \"Phase 6\" for the owner's review at the next monthly update. The pages are hidden (features.json accountabilityIndex) until the owner publishes the first edition.",
+  "_status": "Monday prompt of 7 Dec 2026, Phase 6. The name and the question are APPROVED (owner, by sending the prompt). The scoring rules (no evidence = not recorded; EU regulations for every member state; US federal only, state laws as subnational activity) are the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, item 1); wording decided by Claude under item 3. The pages are on while a published edition exists (features.json accountabilityIndex); the first edition was published on 8 Dec 2026 under the owner's decision 1.",
   "name": "aipolicy AI Accountability Index",
   "question": "When AI is used on people here, can it be seen, tested, challenged and corrected?",
   "label": "Pilot edition",
@@ -7,7 +7,7 @@
   "crumb": { "label": "Research & Analysis", "href": "/research/" },
   "featured": {
     "eyebrow": "Featured",
-    "text": "A composite index computed only from aipolicy's own published records. Every score links to the records behind it.",
+    "text": "A composite index computed only from aipolicy's own published records. Every value links to the records behind it; where there is not enough evidence, the index says so instead of guessing.",
     "cta": "Open the index"
   },
   "jumpLabel": "Accountability Index",
@@ -15,7 +15,7 @@
     "pageTitle": "aipolicy AI Accountability Index",
     "description": "When AI is used on people here, can it be seen, tested, challenged and corrected? A pilot index computed only from aipolicy's published records, with every score linked to its evidence.",
     "lede": "Six pillars, equal weight: rules, rules in practice, visible systems, tested systems, enforcement and redress. Computed only from aipolicy's own published records; every score links down to the indicator and the records behind it. Built for peer review.",
-    "standingNote": "Pilot edition. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows \"not yet scored\" with what is missing. Missing data never counts as zero. Ranks are shown as ranges because they change with reasonable choices of weights and aggregation.",
+    "standingNote": "Pilot edition. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows \"not enough evidence to score yet\" with how much is recorded. No evidence means not recorded, never zero. Ranks are shown as ranges because they change with reasonable choices of weights and aggregation.",
     "incidentsNote": "Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them.",
     "mapTitle": "Where the index is scored",
     "mapSub": "Scored jurisdictions are shaded; the others are not yet scored.",
@@ -24,7 +24,14 @@
     "tableTitle": "Scores",
     "usStatesTitle": "US states (separate table)",
     "columns": { "jurisdiction": "Jurisdiction", "score": "Score (0–100)", "rank": "Rank range", "gap": "Paper vs practice", "coverage": "Indicators recorded" },
-    "notScored": "not yet scored",
+    "notScored": "not enough evidence to score yet",
+    "summary": "{scored} of {units} jurisdictions have enough evidence to be scored. The others are listed with how many indicators are recorded; nothing is filled in to reach a score.",
+    "noneScored": "No jurisdiction has enough evidence to be scored yet: every pillar needs at least 80% of its indicators recorded, and the threshold is not lowered. The table shows how much is recorded for each jurisdiction.",
+    "notScoredTitle": "Not enough evidence to score yet",
+    "subnationalTitle": "United States: subnational activity",
+    "subnationalLaws": "state laws coded in the AI Law Provision Matrix, in {states} states",
+    "viaEu": "via EU law",
+    "noQuote": "no quote recorded",
     "gapHelp": "Paper vs practice: pillar 1 (Rules) minus the average of pillars 2 to 6. A large positive number means the rules on paper are ahead of what can be seen in practice.",
     "changesTitle": "What changed this month and why",
     "noChanges": "No change since the last edition.",
@@ -48,8 +55,8 @@
     "records": "records",
     "officialSource": "official source",
     "overTimeTitle": "Changes over time",
-    "overTimeNote": "What our record shows each month: the score of each published edition. A past month is never rewritten.",
-    "missingTitle": "Not yet scored: what is missing",
+    "overTimeNote": "What our record shows each month: the score of each published edition. A published month is changed only when its edition is withheld or replaced, and this is listed.",
+    "missingTitle": "Not enough evidence to score yet: what is missing",
     "back": "All jurisdictions"
   },
   "method": {
@@ -58,17 +65,21 @@
     "lede": "The method follows the OECD/JRC Handbook on Constructing Composite Indicators: indicators on a common scale, equal-weight aggregation of six pillars, and published robustness and sensitivity checks. Built for peer review; not audited.",
     "sections": [
       { "h": "What it measures", "p": "When AI is used on people in a jurisdiction, can it be seen, tested, challenged and corrected? The unit is a jurisdiction: a country, the European Union as its own unit, and US states in a separate table." },
-      { "h": "Only our own published records", "p": "Every indicator is coded from records aipolicy has published in its databases, each resting on an official primary source. A record that is unpublished after review drops out at the next edition, and the change is listed. Records of a database whose public pages are not live yet are not used." },
-      { "h": "Indicators", "p": "Each indicator is a yes/no or a level between 0 and 1, never a raw count that favours big countries. A \"no\" needs a published record that shows the absence: a law coded article by article that does not contain the provision, a duty whose deadline passed with no official notice found, an official search that found no register, or an official source stating it. For what can be seen in practice, a recorded search that found nothing also counts as 0. Anything else is \"not recorded\"." },
-      { "h": "Missing data", "p": "\"Not recorded\" never counts as zero. A pillar score is the average of the indicators that are recorded. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows \"not yet scored\" with what is missing. The threshold is not lowered to reach a number of jurisdictions." },
+      { "h": "Only our own published records", "p": "Every indicator is coded from records aipolicy has published in its databases, each linked to its source; most are official primary sources, and each evidence link shows the quoted passage where one is recorded. A record that is unpublished after review drops out at the next edition, and the change is listed. Records of a database whose public pages are not live yet are not used." },
+      { "h": "Indicators", "p": "Each indicator is a yes/no or a level between 0 and 1, never a raw count that favours big countries. A \"no\" (0) needs a published record that states the absence: an official source saying so, a duty on the state whose deadline passed with no official notice found, or a complaint route reported unavailable. One fact counts for one indicator only, and a share (such as deadlines met or decisions published in full) needs at least three records behind it." },
+      { "h": "No evidence means not recorded", "p": "Where we found no evidence, the indicator is \"not recorded\", never 0. This includes a search that found nothing, and a provision missing from one coded law, because the jurisdiction's other laws may not be coded yet. \"Not recorded\" lowers how much of a pillar is covered; it never lowers the score." },
+      { "h": "EU law and the member states", "p": "An EU regulation applies directly in every EU member state. Its coded provisions (for example the EU AI Act and the GDPR) therefore count for the Rules pillar of each member state as well as for the European Union, and are marked \"via EU law\" in the evidence. EU directives, which need national law first, are not counted this way." },
+      { "h": "United States: federal measures only", "p": "The United States score uses federal measures only. State laws bind only their state, so they do not raise the national score. They count for each state in the separate US-states table, and are listed beside the United States score as subnational activity, with their number and links." },
+      { "h": "Missing data", "p": "\"Not recorded\" never counts as zero. A pillar score is the average of the indicators that are recorded. A jurisdiction is scored only when at least 80% of the indicators in every pillar are recorded; otherwise it shows \"not enough evidence to score yet\" with how much is recorded and what is missing. The threshold is not lowered to reach a number of jurisdictions." },
+      { "h": "Sources without data yet", "p": "Many indicators can also be coded from Governance Implementation observations. Most of these have no confirmed observation yet, so they give no values today; they are on the monthly research list. The table below shows, for each indicator, how many jurisdictions have a value in the latest edition." },
       { "h": "Scores", "p": "Pillar scores run from 0 to 100. The index is the equal-weight average of the six pillars. The paper-vs-practice gap is pillar 1 (Rules) minus the average of pillars 2 to 6, shown as its own figure." },
       { "h": "Robustness", "p": "Ranks are recomputed under alternative weightings (Rules at half weight; visible and tested systems at double weight; enforcement and redress at double weight; each pillar left out in turn) and two aggregation methods (arithmetic and geometric mean). Each jurisdiction's rank is published as the range it takes across these checks, for example \"between 4th and 7th\". How well the indicators of each pillar hang together is reported as Cronbach's alpha." },
       { "h": "Incidents", "p": "Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them." },
-      { "h": "Editions and updates", "p": "The index is recomputed after every approved monthly update and kept as a dated, versioned edition. Its scores form a time series per jurisdiction (what our record shows each month; a past month is never rewritten). Each edition lists what changed and why. It is labelled \"Pilot edition\" until a full annual edition is published." },
+      { "h": "Editions and updates", "p": "The index is recomputed after every approved monthly update and kept as a dated, versioned edition. Its scores form a time series per jurisdiction (what our record shows each month; a published month is changed only when its edition is withheld or replaced, and this is listed). Each edition lists what changed and why. It is labelled \"Pilot edition\" until a full annual edition is published." },
       { "h": "Corrections and right of reply", "p": "Anyone can challenge a score through the contact form (\"Challenge a score\"). Accepted challenges are corrected and listed publicly with their date." },
       { "h": "Independence", "p": "aipolicy Advisory never advises any government on its own score in this index." }
     ],
     "indicatorsTitle": "Every indicator and its coding rule",
-    "columns": { "id": "Indicator", "rule": "Coding rule", "source": "Source database", "missing": "When not recorded" }
+    "columns": { "id": "Indicator", "rule": "Coding rule", "source": "Source database", "missing": "When not recorded", "dataToday": "Jurisdictions with a value" }
   }
 }

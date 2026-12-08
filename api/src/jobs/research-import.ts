@@ -565,6 +565,11 @@ export function sanctionCode(v: string): string | null {
 /** Official hosts (governments, courts, EU bodies, US state sites): a page there is the authority's own publication. */
 const OFFICIAL_HOST = /(\.gov|\.gov\.[a-z]{2,3}|\.gob\.[a-z]{2}|\.gouv\.[a-z]{2}|\.gc\.ca|\.europa\.eu|\.state\.[a-z]{2}\.us|\.mp\.br|\.admin\.ch|\.bund\.de|\.go\.(jp|kr))$/i;
 const hostOf = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return null; } };
+/** Named official hosts whose domain does not say so (European regulators and court publication services; each the authority's
+ *  own site, checked by hand, deep research round 2 Europe, 8 Dec 2026). A subdomain of a listed host counts too. */
+export const NAMED_OFFICIAL_HOSTS = ['garanteprivacy.it', 'agcm.it', 'aepd.es', 'dataprotection.ie', 'datenschutz-hamburg.de', 'autoriteitpersoonsgegevens.nl',
+  'justiz.bayern.de', 'gesetze-bayern.de', 'justiz.nrw.de', 'olg-koeln.nrw.de'];
+export const isOfficialHost = (h: string | null) => !!h && (OFFICIAL_HOST.test(`.${h}`) || NAMED_OFFICIAL_HOSTS.some((n) => h === n || h.endsWith(`.${n}`)));
 /**
  * Enforcement sources the research left untyped: the page at the official decision address is the decision (a court
  * judgment for litigation); another page on the same host or on an official host is the authority's announcement; anything
@@ -577,7 +582,7 @@ export function inferEnforcementSources(x: ResearchLine, sources: ObsSource[]) {
     if (s.source_type && s.source_type !== 'other') continue;
     const h = hostOf(s.url);
     s.source_type = dec && urlKey(s.url) === dec ? (x.action_type === 'litigation' ? 'court_judgment' : 'official_decision')
-      : h && (h === decHost || OFFICIAL_HOST.test(`.${h}`)) ? 'authority_announcement' : 'other';
+      : h && (h === decHost || isOfficialHost(h)) ? 'authority_announcement' : 'other';
   }
   if (!sources.some((s) => s.role === 'establishes_status' || s.role === 'official_decision')) {
     const first = sources.find((s) => s.source_type === 'official_decision' || s.source_type === 'court_judgment') ?? sources.find((s) => s.source_type === 'authority_announcement');
@@ -602,15 +607,22 @@ export function inferEvaluationSources(x: ResearchLine, sources: ObsSource[]) {
   }
 }
 /** Per record definition: research values that name a code in other words (applied before the vocabulary check). */
-const VALUE_SYNONYMS: Record<string, Record<string, (v: string) => string | null>> = {
+const VALUE_SYNONYMS: Record<string, Record<string, (v: string, x: ResearchLine) => string | null>> = {
   enforcement: {
+    // a matter not yet decided needs the respondent's position; "not stated" there means none was found in the sources read,
+    // which the tracker records in its own words (definition help); on a decided matter the field stays empty as before
+    respondent_position: (v, x) => (NOT_STATED.includes(v.trim().toLowerCase()) && NOT_FINAL_STATUSES.includes(String(x.procedural_status ?? '')) ? 'No public statement found in the sources consulted.' : null),
     sanction_type: (v) => sanctionCode(v),
     // "not stated" for a decided matter: no appeal is known from the sources read ("No appeal known"); "pending": an appeal is lodged
-    appeal_status: (v) => ({ 'not stated': 'none_known', 'not recorded': 'none_known', pending: 'lodged', 'appeal pending': 'lodged', 'court challenge pending': 'lodged' } as Record<string, string>)[v.trim().toLowerCase()] ?? null,
+    // "none" (e.g. the respondent accepted the decision or said it will not appeal; the quote stays in appeal_note): no appeal is
+    // known ("No appeal known", never guessed as "not applicable"); "possible (the court says the ruling is not final …)": "possible"
+    appeal_status: (v) => ({ 'not stated': 'none_known', 'not recorded': 'none_known', none: 'none_known', pending: 'lodged', 'appeal pending': 'lodged', 'court challenge pending': 'lodged' } as Record<string, string>)[v.trim().toLowerCase()]
+      ?? (/^possible\b/i.test(v.trim()) ? 'possible' : null),
   },
   // the sector list has no life-sciences code: such evaluations (e.g. biological protein models) are "other", never a guessed sector
   evaluations: { sector: (v) => (/^(life[_ -]?sciences?|biology|biosciences?|biotech(nology)?)$/i.test(v.trim()) ? 'other' : null) },
 };
+const NOT_FINAL_STATUSES = ['investigation', 'complaint', 'preliminary_finding', 'under_appeal'];   // enforcement definition NOT_FINAL
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : typeof v === 'number' ? String(v) : null);
 /** One line → the scaffold record input: known fields only (an unusable value is left out and reported), sources, claims. */
 export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
@@ -620,7 +632,7 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     if (!(f.name in x) || x[f.name] == null) continue;
     let v = x[f.name];
     const syn = VALUE_SYNONYMS[def.dataset]?.[f.name];
-    if (syn && typeof v === 'string' && !(f.vocab && v in f.vocab)) v = syn(v) ?? v;
+    if (syn && typeof v === 'string' && !(f.vocab && v in f.vocab)) v = syn(v, x) ?? v;
     if (typeof v === 'string' && !(f.vocab && v in f.vocab) && NOT_STATED.includes(v.trim().toLowerCase())) continue;   // "not stated": the field stays empty (rule 7)
     if ((f.kind === 'list' || f.kind === 'countries') && typeof v === 'string') v = v.split(/\s*[;,]\s*/).filter(Boolean);
     if (f.kind === 'enum' && typeof v === 'string' && !(f.vocab && v in f.vocab)) { const k = v.trim().toLowerCase().replace(/\s+/g, '_'); v = f.vocab && k in f.vocab ? k : k.replace(/-/g, '_'); }

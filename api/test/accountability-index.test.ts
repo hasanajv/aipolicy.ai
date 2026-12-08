@@ -11,7 +11,9 @@ import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { codedLaw, publishAll, q, type Ctx } from './state-duties-fixture.js';
-import { INDICATORS, PILLARS, THRESHOLD, needed, indicatorsOf, UNIT_OF_NAME } from '../src/modules/accountability-index/indicators.js';
+import { INDICATORS, PILLARS, THRESHOLD, needed, indicatorsOf, UNIT_OF_NAME, EU_MEMBERS, METHOD_VERSION } from '../src/modules/accountability-index/indicators.js';
+import { importRelease, decideCells } from '../src/modules/datasets/law-provisions/store.js';
+import { CURRENT_CODEBOOK } from '../src/modules/datasets/law-provisions/codebook.js';
 import { scoreUnit, robustness, cronbach, WEIGHTINGS, AGGREGATIONS, rankRange, aggregate } from '../src/modules/accountability-index/compute.js';
 import { computeEdition, publishEdition, withholdEdition, monthlyIndex, latestPublished, diff } from '../src/modules/accountability-index/edition.js';
 import { STEPS } from '../src/jobs/monthly-update.js';
@@ -92,8 +94,12 @@ async function gov(db: Db, sid: string, j: string, ind: string, v: 'yes' | 'no' 
 async function world(ctx: Ctx) {
   const { db } = ctx;
   const sid = await staff(db);
+  // three coded laws, so DE and FR each have three due duties (a share needs at least 3: finding 8)
   const f = await codedLaw(ctx);
   await publishAll(ctx, f);
+  for (let k = 0; k < 2; k++) await publishAll(ctx, await codedLaw(ctx));
+  // the fixture's later FR rows come in as not assessed (its search place is shared): FR designated late under those laws
+  await q(ctx, `UPDATE sd_delivery SET status = 'done_after_deadline', as_of = '2026-12-01', delivered_on = '2026-09-15', delivered_on_basis = 'Date of the decree (test).', evidence_url = 'https://gazette.example.fr/decree', evidence_title = 'Decree', evidence_publisher = 'Journal officiel', evidence_kind = 'official_gazette', evidence_quote = 'The authority is designated (test).', evidence_language = 'en', evidence_retrieved_at = '2026-12-01T10:00:00Z' WHERE unit_code = 'FR' AND status = 'not_assessed'`);
   await seedCodebook(db);
   await approveGov(db, sid);
   const G = async (j: string, m: Record<string, 'yes' | 'no' | 'none' | number>) => { for (const [k, v] of Object.entries(m)) await gov(db, sid, j, k, v); };
@@ -112,6 +118,16 @@ async function world(ctx: Ctx) {
   await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,'litigation','final_decision','2026-09-01','none','https://court.example.fr/decision')`, [enfFR]);
   const enf = await obs(db, 'enforcement', 'enf_actions', 'DE', 'Regulator decision on a scoring system (test)', sid);
   await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,'regulatory','final_decision','2026-10-01','fine','https://regulator.example.de/decision')`, [enf]);
+  // DE: a court decision and a third decided record, so E2 and the E3 share (3 decided records) are recorded
+  for (const [t, kind] of [['Court ruling on an automated decision (test)', 'litigation'], ['Second regulator decision (test)', 'regulatory']] as const) {
+    const x = await obs(db, 'enforcement', 'enf_actions', 'DE', t, sid);
+    await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,$2,'final_decision','2026-08-01','none',$3)`, [x, kind, `https://court.example.de/${x}`]);
+  }
+  // an evaluation of a public-sector system for DE and FR (T2 has no Governance fallback any more: one fact, one indicator)
+  for (const c of ['DE', 'FR']) {
+    const x = await obs(db, 'evaluations', 'evo_evaluations', c, `Audit of a public-sector scoring system (${c}, test)`, sid, 'EV');
+    await db.query(`INSERT INTO evo_evaluations (id, evaluation_type, category, independence, independence_source, published_on, system_kind) VALUES ($1,'audit','bias_fairness','not_stated',NULL,'2026-05-01','public_sector_algorithm')`, [x]);
+  }
   const accDE = await obs(db, 'accountability', 'acc_mechanisms', 'DE', 'Complaint to the authority (test)', sid, 'AC');
   await db.query(`INSERT INTO acc_mechanisms (id, mechanism_type, practical_status, practical_source, practical_checked_on, guidance_url, remedies_status, remedies_text, remedies_source)
     VALUES ($1,'administrative_complaint','documented_procedure','https://authority.example.de/complain','2026-12-01','https://authority.example.de/complain','stated','The authority can order the decision to be reviewed (test).','https://authority.example.de/remedies')`, [accDE]);
@@ -141,11 +157,16 @@ describe('Accountability Index: editions from published records', () => {
     expect(de.indicators.E1!.evidence[0]).toMatchObject({ dataset: 'enforcement', id: enf, page: `/enforcement/record/?id=${enf}`, official_url: 'https://regulator.example.de/decision' });
     expect(de.indicators.P1!.evidence[0]!.page).toMatch(/^\/ai-law-provisions\/state-duties\/law\/\?law=/);
     expect(de.indicators.P1!.value).toBe(1); expect(fr.indicators.P1!.value).toBe(0);   // designated late / no official notice found
-    expect(de.indicators.P2!.value).toBe(0);                                              // delivered, but not on time
+    expect(de.indicators.P2!.value).toBe(0);                                              // delivered, but not on time (3 duties)
+    expect(de.indicators.P2!.n).toBe(3); expect(de.indicators.P4!.value).toBe(1); expect(fr.indicators.P4!.value).toBeCloseTo(0.6667, 3);
+    expect(de.indicators.P1!.evidence[0]!.quote).toMatch(/guidelines|Act/);                // the quote travels with the evidence (finding 22)
+    expect(de.indicators.E3!.value).toBe(1); expect(fr.indicators.E3!.value).toBeNull();   // a share needs 3 decided records (finding 8)
+    expect(de.indicators.T2!.value).toBe(1); expect(de.indicators.T2!.sources.some((x) => /GOV-IND-02/.test(x))).toBe(false);
     expect(fr.indicators.V1!.value).toBe(0);                                              // an official source states "no"
     expect(e.data.units.find((u) => u.code === 'ES')).toBeUndefined();                     // "no evidence found": not recorded (finding 7)
     expect(fr.indicators.D2!.value).toBe(0);                                              // route reported unavailable
-    expect(fr.indicators.D3!.value).toBeNull();                                           // nothing recorded: not 0
+    expect(fr.indicators.D3).toBeUndefined();                                              // D3 removed (finding 12)
+    expect(de.indicators.D1!.sources.some((x) => /Remedy/.test(x))).toBe(false);           // Remedy records count for D2 only
     const it_ = e.data.units.find((u) => u.code === 'IT');
     expect(it_).toBeUndefined();                                                          // de jure "no evidence found" is not a "no"
     const jp = e.data.units.find((u) => u.code === 'JP')!;
@@ -289,5 +310,79 @@ describe('Accountability Index: units from the names real records use', () => {
     // the coverage check's "none found" (our own search) is not coded at all; V2 has no "none found" zero
     expect(INDICATORS.find((i) => i.id === 'V2')!.sources.some((s) => /none_found/.test(s.sql))).toBe(false);
     expect(INDICATORS.find((i) => i.id === 'V1')!.sources.some((s) => /'none_found'/.test(s.sql))).toBe(false);
+  });
+});
+
+// Owner decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, item 1) and Phase 6 check findings 8, 12, 14, 20, 22.
+async function matrixLaw(ctx: Ctx, sid: string, o: { country: string; jurisdiction: string; url: string; cells: Record<string, 'present' | 'absent'> }) {
+  const key = `aai-law-${crypto.randomBytes(3).toString('hex')}`;
+  const rec = (await q(ctx, `INSERT INTO intel_records (kind, subtype, country, title, status, binding, state, published_at, official_url) VALUES ('legal','law',$1,$2,'in_force',true,'published', now(), $3) RETURNING id`, [o.country, `Act ${key}`, o.url])).rows[0].id;
+  const rep = await importRelease(ctx.db, { release: 'aai-test', codebook_version: CURRENT_CODEBOOK.version, coded_on: '2026-12-01', coder: 'Test coder',
+    laws: [{ law: { key, record_id: rec, short: `Test law ${key}`, jurisdiction: o.jurisdiction, text_version: 'As enacted', language: 'en', source_url: 'https://law.example.org/' + key },
+      cells: Object.entries(o.cells).map(([provision, value]) => (value === 'present' ? { provision, value, articles: 'Article 1', quote: `Providers shall comply with ${provision} (test).` } : { provision, value, note: 'Not found in the text (test).' })) }] } as any);
+  expect(rep.cells_refused, JSON.stringify(rep.cells_refused)).toEqual([]);
+  const ids = (await q(ctx, `SELECT id::text AS id FROM lpm_cells WHERE law_id = $1`, [key])).rows.map((r: any) => r.id);
+  await decideCells(ctx.db, ids, 'approve', { kind: 'person', name: 'Index tester', staffId: sid } as any);
+  await q(ctx, `UPDATE lpm_settings SET public_api = true`);
+  return key;
+}
+
+describe('Accountability Index: owner decisions of 8 Dec 2026', () => {
+  it('no evidence is not recorded, never 0: no "no evidence found" zero and no matrix "absent" zero anywhere', () => {
+    for (const i of INDICATORS) {
+      expect(i.rule).not.toMatch(/no evidence found 0|absent 0/);
+      for (const s of i.sources) expect(s.sql).not.toMatch(/no_evidence_found' THEN 0|WHEN 'absent'/);
+    }
+    expect(INDICATORS.map((i) => i.id)).not.toContain('D3');   // finding 12: an indicator that could only be 1 is removed
+    expect(INDICATORS).toHaveLength(28);
+    expect(METHOD_VERSION).toMatch(/^1\.1/);
+    expect(EU_MEMBERS).toHaveLength(27);
+  });
+
+  it('an EU regulation counts for every member state (via EU law); "absent" in one law is not recorded; US state laws count for the state and are listed beside the federal-only US score', async () => {
+    const ctx = await setup();
+    const sid = await staff(ctx.db);
+    await seedCodebook(ctx.db); await approveGov(ctx.db, sid);
+    await matrixLaw(ctx, sid, { country: 'EU', jurisdiction: 'European Union', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', cells: { transparency_users: 'present', human_oversight: 'absent' } });
+    await matrixLaw(ctx, sid, { country: 'EU', jurisdiction: 'European Union', url: 'https://eur-lex.europa.eu/eli/dir/2019/882/oj', cells: { prohibited_practices: 'present' } });   // a directive: EU only
+    await matrixLaw(ctx, sid, { country: 'US', jurisdiction: 'United States — California', url: 'https://leginfo.legislature.ca.gov/test', cells: { transparency_users: 'present' } });
+    await gov(ctx.db, sid, 'US', 'GOV-OVR-03', 'no');   // a federal value, so the US is a unit
+    const e = await computeEdition(ctx.db, { by: 'test', now: new Date('2026-12-08T10:00:00Z') });
+    const u = (c: string) => e.data.units.find((x) => x.code === c);
+    expect(u('EU')!.indicators.R1!.value).toBe(1);
+    expect(u('EU')!.indicators.R4!.value).toBe(1);
+    expect(u('EU')!.indicators.R2!.value).toBeNull();                         // absent in one law: not recorded (finding 14)
+    for (const m of ['DE', 'FR', 'SE', 'GR']) {
+      expect(u(m)!.indicators.R1!.value).toBe(1);
+      expect(u(m)!.indicators.R1!.evidence[0]).toMatchObject({ via: 'EU law', official_url: expect.stringContaining('law.example.org') });
+      expect(u(m)!.indicators.R1!.evidence[0]!.title).toMatch(/via EU law/);
+      expect(u(m)!.indicators.R1!.evidence[0]!.quote).toMatch(/transparency_users/);
+      expect(u(m)!.indicators.R4!.value).toBeNull();                          // a directive does not apply directly
+    }
+    expect(u('CH')).toBeUndefined();                                          // not a member state
+    expect(u('US-CA')!.indicators.R1!.value).toBe(1);
+    expect(u('US')!.indicators.R1!.value).toBeNull();                         // federal measures only
+    expect(u('US')!.subnational).toMatchObject({ count: 1, states: 1 });
+    expect(u('US')!.subnational!.laws[0]).toMatchObject({ unit: 'US-CA', page: expect.stringMatching(/^\/ai-law-provisions\/\?law=/) });
+    expect(e.data.indicator_coverage!.R1).toBeGreaterThanOrEqual(29);         // EU + 27 members + US-CA
+    // not enough evidence: listed with coverage, not scored, never filled in
+    expect(u('DE')!.scored).toBe(false); expect(u('DE')!.score).toBeNull();
+  });
+
+  it('the public edition shows scored counts, subnational activity and per-indicator data today on the method', async () => {
+    const ctx = await setup();
+    const sid = await staff(ctx.db);
+    await seedCodebook(ctx.db); await approveGov(ctx.db, sid);
+    await matrixLaw(ctx, sid, { country: 'US', jurisdiction: 'United States — Texas', url: 'https://capitol.texas.gov/test', cells: { transparency_users: 'present' } });
+    await gov(ctx.db, sid, 'US', 'GOV-OVR-03', 'yes');
+    const e = await computeEdition(ctx.db, { by: 'test' });
+    await publishEdition(ctx.db, e.id, { name: 'Owner', role: 'super_admin' }, { ownerOk: true });
+    const t = await (await ctx.app.request('/v1/accountability-index')).json() as any;
+    expect(t.counts).toMatchObject({ scored: 0 });
+    expect(t.units.find((x: any) => x.code === 'US').subnational.count).toBe(1);
+    const m = await (await ctx.app.request('/v1/accountability-index/method')).json() as any;
+    expect(m.data_today_edition).toMatch(/^\d{4}-\d{2} v1$/);
+    expect(m.indicators.find((i: any) => i.id === 'R4').data_today).toBe(1);
+    expect(m.indicators.find((i: any) => i.id === 'R1').data_today).toBe(1);   // US-TX
   });
 });

@@ -14,7 +14,9 @@ The site has been through a credibility pass. Every claim must stay inside what 
 
 ## Working rule
 
-Never change site copy without asking me first.
+Never change site copy without asking me first. Exception (owner, 8 Dec 2026): the wording and layout proposals listed in `docs/prompts/OWNER-DECISIONS-2026-12-08.md` may be decided and applied by Claude.
+
+Main branch until 31 Dec 2026 (owner, 8 Dec 2026): every piece of work Claude has approved and fully tested is merged to `main` without asking. Nothing is left waiting for confirmation or hidden on the platform, except what cannot operate (AI off until "switch AI on", payments, e-mail sending). Decisions: `docs/prompts/OWNER-DECISIONS-2026-12-08.md`.
 
 Every finished change is always published (owner, 2 Dec 2026): as soon as a change is built and checked, the previews it affects (website, app, admin panel) are republished at their usual links, and the owner is told what is now visible. Changes are never left waiting unpublished; if two jobs touch the same pages, publish as soon as the first is finished and again after the second.
 

@@ -6,7 +6,7 @@
 // jurisdiction). Never deletes anything. No AI.
 import ExcelJS from 'exceljs';
 import type { Db } from '../../db.js';
-import { INDICATORS, PILLARS, METHOD_VERSION, INDEX_NAME, INDEX_QUESTION, THRESHOLD, type PillarId } from './indicators.js';
+import { INDICATORS, PILLARS, METHOD_VERSION, INDEX_NAME, INDEX_QUESTION, THRESHOLD, US_SUBNATIONAL, type PillarId } from './indicators.js';
 import { scoreUnit, robustness, rankRange, type Values, type PillarScore, type Robustness } from './compute.js';
 
 export const SERIES_KEY = 'accountability-index';
@@ -16,7 +16,11 @@ export const PUBLIC_SNAPSHOT = `snapshot_id IN (SELECT 'accountability-index@' |
 export const MAX_REFS = 25;
 const UNIT_RE = /^([A-Z]{2}|EU|US-[A-Z]{2})$/;
 
-export interface Ref { dataset: string; id: string; title: string; page: string; official_url: string | null }
+/** An evidence link; `quote` is the passage of the source behind it (null: no quote recorded), `via` "EU law" where an EU
+ *  regulation counts for a member state. */
+export interface Ref { dataset: string; id: string; title: string; page: string; official_url: string | null; quote?: string | null; via?: string | null }
+/** United States: state laws shown beside the federal-only score (owner decision, 8 Dec 2026). */
+export interface Subnational { note: string; count: number; states: number; laws: { id: string; title: string; unit: string; place: string; status: string; page: string; official_url: string | null }[] }
 export interface IndicatorValue { value: number | null; n: number; evidence: Ref[]; sources: string[] }
 export interface UnitData {
   code: string; kind: 'country' | 'us_state'; name: string;
@@ -25,6 +29,8 @@ export interface UnitData {
   scored: boolean; score: number | null; gap: number | null;
   rank: number | null; rank_low: number | null; rank_high: number | null; rank_text: string | null;
   missing: { pillar: PillarId; indicators: string[] }[];
+  /** only on US: state laws beside the federal-only score */
+  subnational?: Subnational;
 }
 export interface EditionData {
   index: string; question: string; method_version: string; label: string; threshold: number;
@@ -34,6 +40,8 @@ export interface EditionData {
   /** Phase 6 check, finding 3: per source, the rows returned, the rows used and the rows dropped (with their unit text) */
   source_report?: { indicator: string; source: string; returned: number; used: number; dropped: number; dropped_units: string[] }[];
   incidents_note: string;
+  /** per indicator, the number of jurisdictions with a recorded value in this edition ("data today"; findings 20, 29) */
+  indicator_coverage?: Record<string, number>;
 }
 export interface Change { unit: string; indicator?: string; from: number | null; to: number | null; added: Ref[]; removed: Ref[]; why: string }
 
@@ -91,6 +99,12 @@ export async function computeData(db: Db): Promise<EditionData> {
     units.push({ code, kind: code.startsWith('US-') ? 'us_state' : 'country', name: names.get(code) ?? (code.startsWith('US-') ? `United States: ${code.slice(3)}` : code), indicators,
       pillars: s.pillars, scored: s.scored, score: s.score, gap: s.gap, rank: null, rank_low: null, rank_high: null, rank_text: null, missing: s.missing });
   }
+  const us = units.find((u) => u.code === 'US');
+  if (us) {
+    const laws = (await db.query<any>(US_SUBNATIONAL).catch(() => ({ rows: [] }))).rows;
+    us.subnational = { note: 'The United States score uses federal measures only. State laws bind only their state, so they do not raise the national score; they are listed here as subnational activity and count for each state in the US-states table.',
+      count: laws.length, states: new Set(laws.map((l: any) => l.unit)).size, laws };
+  }
   const rob: EditionData['robustness'] = { country: null, us_state: null };
   for (const kind of ['country', 'us_state'] as const) {
     const scored = units.filter((u) => u.kind === kind && u.scored);
@@ -99,7 +113,8 @@ export async function computeData(db: Db): Promise<EditionData> {
     rob[kind] = r;
     for (const u of scored) { const x = r.ranks[u.code]!; Object.assign(u, { rank: x.central, rank_low: x.low, rank_high: x.high, rank_text: rankRange(x.low, x.high) }); }
   }
-  return { index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, label: 'Pilot edition', threshold: THRESHOLD, units, robustness: rob, sources_not_used: notUsed, source_report: report,
+  const indicator_coverage = Object.fromEntries(INDICATORS.map((i) => [i.id, units.filter((u) => u.indicators[i.id]!.value != null).length]));
+  return { index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, label: 'Pilot edition', threshold: THRESHOLD, units, robustness: rob, sources_not_used: notUsed, source_report: report, indicator_coverage,
     incidents_note: 'Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them.' };
 }
 
@@ -260,7 +275,7 @@ export function editionCsv(e: EditionRow) {
 }
 export function evidenceRows(e: EditionRow) {
   const out: (string | number | null)[][] = [];
-  for (const u of e.data.units) for (const i of INDICATORS) { const v = u.indicators[i.id]!; for (const r of v.evidence) out.push([u.code, i.id, fmtV(v.value), r.dataset, r.id, r.title, `https://aipolicy.ai${r.page}`, r.official_url]); }
+  for (const u of e.data.units) for (const i of INDICATORS) { const v = u.indicators[i.id]!; for (const r of v.evidence) out.push([u.code, i.id, fmtV(v.value), r.dataset, r.id, r.title, `https://aipolicy.ai${r.page}`, r.official_url, r.quote ?? 'no quote recorded', r.via ?? '']); }
   return out;
 }
 export async function editionXlsx(e: EditionRow): Promise<Buffer> {
@@ -269,7 +284,8 @@ export async function editionXlsx(e: EditionRow): Promise<Buffer> {
   const rm = wb.addWorksheet('Read me');
   rm.addRows([[INDEX_NAME], [`${e.label}, ${e.edition.slice(0, 7)} (version ${e.version}). Method ${e.method_version}.`], [INDEX_QUESTION],
     ['Computed only from aipolicy\'s own published records; every value links to the records behind it (sheet Evidence).'],
-    ['"not recorded" is missing data, never 0. A jurisdiction is scored only when at least 80% of the indicators of every pillar are recorded.'],
+    ['"not recorded" is missing data, never 0: no evidence means not recorded. A jurisdiction is scored only when at least 80% of the indicators of every pillar are recorded; the others are "not enough evidence to score yet".'],
+    ['EU regulations count for every EU member state (via EU law). The United States score uses federal measures only; state laws are listed as subnational activity.'],
     ['Built for peer review. Method: https://aipolicy.ai/research/index/method/']]);
   const s = wb.addWorksheet('Scores'); const { head, body } = rows(e);
   s.addRow(head); for (const r of body) s.addRow(r.map((x) => (typeof x === 'string' && /^[=+\-@]/.test(x) ? `'${x}` : x)));
@@ -277,7 +293,7 @@ export async function editionXlsx(e: EditionRow): Promise<Buffer> {
   ind.addRow(['id', 'pillar', 'name', 'question', 'coding rule', 'source database', 'not recorded']);
   for (const i of INDICATORS) ind.addRow([i.id, i.pillar, i.name, i.question, i.rule, i.database, i.notRecorded]);
   const ev = wb.addWorksheet('Evidence');
-  ev.addRow(['jurisdiction', 'indicator', 'value', 'dataset', 'record', 'title', 'aipolicy page', 'official source']);
+  ev.addRow(['jurisdiction', 'indicator', 'value', 'dataset', 'record', 'title', 'aipolicy page', 'official source', 'quote', 'via']);
   for (const r of evidenceRows(e)) ev.addRow(r.map((x) => (typeof x === 'string' && /^[=+\-@]/.test(x) ? `'${x}` : x)));
   return Buffer.from(await wb.xlsx.writeBuffer());
 }
@@ -289,7 +305,9 @@ export function publicEdition(e: EditionRow) {
     pillars: PILLARS.map((p) => ({ id: p.id, n: p.n, name: p.name, measures: p.measures })),
     units: e.data.units.map((u) => ({ code: u.code, kind: u.kind, name: u.name, scored: u.scored, score: u.score, gap: u.gap, rank: u.rank, rank_low: u.rank_low, rank_high: u.rank_high, rank_text: u.rank_text,
       pillars: Object.fromEntries(PILLARS.map((p) => [p.id, { score: u.scored ? u.pillars[p.id].score : null, recorded: u.pillars[p.id].recorded, of: u.pillars[p.id].of, needed: u.pillars[p.id].needed }])),
-      missing: u.missing })),
+      missing: u.missing, ...(u.subnational ? { subnational: u.subnational } : {}) })),
+    counts: { units: e.data.units.length, scored: e.data.units.filter((u) => u.scored).length, countries: e.data.units.filter((u) => u.kind === 'country').length, countries_scored: e.data.units.filter((u) => u.kind === 'country' && u.scored).length },
+    indicator_coverage: e.data.indicator_coverage ?? null,
     robustness: { scenarios: e.data.robustness.country?.scenarios ?? e.data.robustness.us_state?.scenarios ?? [], consistency: { country: e.data.robustness.country?.consistency ?? null, us_state: e.data.robustness.us_state?.consistency ?? null } },
     changes: e.changes.map((c) => ({ unit: c.unit, indicator: c.indicator ?? null, from: c.from, to: c.to, why: c.why, added: c.added.length, removed: c.removed.length })) };
 }

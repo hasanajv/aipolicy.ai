@@ -1,0 +1,236 @@
+{
+ "dataset": "enforcement",
+ "file": "deep-r2-enforcement-europe.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 26,
+ "counts": {
+  "published": 21,
+  "held": 5,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 21,
+   "held": 5
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (PS-00431-2024, 84 pages). Confirmed: Expediente EXP202304532, AENA S.M.E. S.A., infringement of GDPR Art. 35, fine EUR 10,043,002, confirmation of the temporary suspension of all biometric processing until an impact assessment is done, complaint of 22 March 2023, B)"
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (PS-00450-2024, 139 pages) and the AEPD's summary page of 17 November 2026. Confirmed: Fútbol Club Barcelona, infringement of GDPR Art. 35, fine EUR 500,000, Art. 9 charge closed (archivo), first complaint received 21 April 2023, 1:1 facial authentication for the me)"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD's legal-criteria summary of 3 June 2025. Everything in the record matches that page: Universitat Internacional Valenciana, mandatory exam monitoring with AI facial recognition and a second camera, no valid exception under Art. 9(2), the university's arguments, and the remark that )"
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (AI-00059-2024, 8 pages) and the AEPD's summary of 25 November 2025. Confirmed: complaint of 26 November 2023 against SOCIAL LINKS, INC (New York) over a demonstration at a security conference in Paris on 14 November 2023, scraping of public posts and sentiment clas)"
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not in scope: the respondent is a private individual who, according to the resolution, acts through legal representatives (apparently a minor); the tracker covers companies and public bodies. Researcher's reason: The respondent is a private individual (anonymised in the source) and the published text suggests minors are affected; the tracker's respondent types are companies and public bodies. Held for the owner to decide whether such cases belong in the dataset."
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-enforcement-europe-import-dry-run.json",
+ "written": "2026-12-08T09:07:57.056Z",
+ "dropped_or_not_imported": []
+}

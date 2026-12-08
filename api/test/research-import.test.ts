@@ -294,12 +294,27 @@ describe('research importer: enforcement batch as the checker writes it (Phase 3
     expect(m.fields.sanction_type).toBeUndefined();
     expect(m.fields.appeal_status).toBe('none_known');
     expect(mapScaffold(t.def!, { ...cl.line, appeal_status: 'pending', sanction_type: 'reprimand; processing ban' }).fields).toMatchObject({ appeal_status: 'lodged', sanction_type: 'ban' });
+    expect(mapScaffold(t.def!, { ...cl.line, appeal_status: 'none' }).fields.appeal_status).toBe('none_known');
+    expect(mapScaffold(t.def!, { ...cl.line, appeal_status: 'possible (the court says the ruling is not final)' }).fields.appeal_status).toBe('possible');
   });
   it('types untyped enforcement sources: the decision address, official hosts as announcements, others as other', () => {
     const src = [{ url: 'https://news.example.com/a', source_type: 'other', role: 'supporting' }, { url: 'https://www.ftc.gov/news/release', source_type: 'other', role: 'supporting' },
       { url: 'https://dpa.example.org/decisions/9.pdf', source_type: 'other', role: 'supporting' }] as any[];
     inferEnforcementSources({ official_decision_url: 'https://dpa.example.org/decisions/9.pdf', action_type: 'regulatory' } as ResearchLine, src);
     expect(src.map((s) => `${s.source_type}/${s.role}`)).toEqual(['other/supporting', 'authority_announcement/supporting', 'official_decision/establishes_status']);
+  });
+  it('deep research round 2 (Europe): named European authority and court hosts count as official; "not stated" position of an undecided matter', () => {
+    const src = [{ url: 'https://www.olg-koeln.nrw.de/behoerde/presse/pm.html', source_type: 'other', role: 'supporting' }, { url: 'https://garanteprivacy.it.example.com/x', source_type: 'other', role: 'supporting' }] as any[];
+    inferEnforcementSources({ official_decision_url: 'https://nrwe.justiz.nrw.de/olgs/koeln/j2025/u.html', action_type: 'litigation' } as ResearchLine, src);
+    expect(src.map((s) => `${s.source_type}/${s.role}`)).toEqual(['authority_announcement/establishes_status', 'other/supporting']);
+    const one = [{ url: 'https://en.agcm.it/en/media/press-releases/2025/12/A576', source_type: 'other', role: 'supporting' }] as any[];
+    inferEnforcementSources({ action_type: 'regulatory' } as ResearchLine, one);
+    expect(one[0].source_type).toBe('authority_announcement');
+    const t = targetOf('enforcement', {} as ResearchLine);
+    const x = enf('rp1', { procedural_status: 'investigation', finding: 'none', respondent_position: 'not stated' });
+    const cl = cleanLine(aliased(t, x), requiredOf(t));
+    expect(mapScaffold(t.def!, cl.line).fields.respondent_position).toBe('No public statement found in the sources consulted.');
+    expect(mapScaffold(t.def!, { ...cl.line, procedural_status: 'final_decision', finding: 'violation' }).fields.respondent_position).toBeUndefined();
   });
 });
 

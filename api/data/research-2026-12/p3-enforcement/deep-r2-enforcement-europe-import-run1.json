@@ -1,0 +1,263 @@
+{
+ "dataset": "enforcement",
+ "file": "deep-r2-enforcement-europe.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 26,
+ "counts": {
+  "published": 10,
+  "held": 16,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 10,
+   "held": 16
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-16F76F83",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EN-DA398243",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EN-4981728E",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-D9BC48C8",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EN-23CBDAC0",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Position of the respondent | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 6,
+   "id": "EN-7FE74AEB",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Position of the respondent | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 7,
+   "id": "EN-41B20018",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Decided | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 8,
+   "id": "EN-435A00C0",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (PS-00431-2024, 84 pages). Confirmed: Expediente EXP202304532, AENA S.M.E. S.A., infringement of GDPR Art. 35, fine EUR 10,043,002, confirmation of the temporary suspension of all biometric processing until an impact assessment is done, complaint of 22 March 2023, B)"
+  },
+  {
+   "line": 9,
+   "id": "EN-33B93C36",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (PS-00450-2024, 139 pages) and the AEPD's summary page of 17 November 2026. Confirmed: Fútbol Club Barcelona, infringement of GDPR Art. 35, fine EUR 500,000, Art. 9 charge closed (archivo), first complaint received 21 April 2023, 1:1 facial authentication for the me)"
+  },
+  {
+   "line": 10,
+   "id": "EN-F9EF1BED",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Decided"
+  },
+  {
+   "line": 11,
+   "id": "EN-15FC30C8",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD's legal-criteria summary of 3 June 2025. Everything in the record matches that page: Universitat Internacional Valenciana, mandatory exam monitoring with AI facial recognition and a second camera, no valid exception under Art. 9(2), the university's arguments, and the remark that )"
+  },
+  {
+   "line": 12,
+   "id": "EN-CF13833F",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "the independent check: uncertain (Re-opened the AEPD resolution PDF (AI-00059-2024, 8 pages) and the AEPD's summary of 25 November 2025. Confirmed: complaint of 26 November 2023 against SOCIAL LINKS, INC (New York) over a demonstration at a security conference in Paris on 14 November 2023, scraping of public posts and sentiment clas)"
+  },
+  {
+   "line": 13,
+   "id": "EN-7BF6CEE1",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not in scope: the respondent is a private individual who, according to the resolution, acts through legal representatives (apparently a minor); the tracker covers companies and public bodies. Researcher's reason: The respondent is a private individual (anonymised in the source) and the published text suggests minors are affected; the tracker's respondent types are companies and public bodies. Held for the owner to decide whether such cases belong in the dataset."
+  },
+  {
+   "line": 14,
+   "id": "EN-C87AB4E7",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 15,
+   "id": "EN-5F0B25B8",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "EN-EB0CA097",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 17,
+   "id": "EN-536E42B8",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 18,
+   "id": "EN-06209FA4",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Decided | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 19,
+   "id": "EN-B950CFBA",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "EN-9767E0F1",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "EN-3F5E596F",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "EN-52B853A8",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 23,
+   "id": "EN-B3DDDA89",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Decided | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 24,
+   "id": "EN-FD19F4F7",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Position of the respondent | No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 25,
+   "id": "EN-F0A64E39",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "EN-871B802F",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-enforcement-europe-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T09:09:31.076Z",
+ "dropped_or_not_imported": []
+}
