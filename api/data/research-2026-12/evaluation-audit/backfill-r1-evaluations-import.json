@@ -1,0 +1,856 @@
+{
+  "file": "data/research-2026-12/evaluation-audit/backfill-r1-evaluations.jsonl",
+  "gate": "PASSED",
+  "dry": false,
+  "lines": 238,
+  "eligible": 100,
+  "unsupported": [],
+  "records": 31,
+  "filled": {
+    "developer_name": 15,
+    "results_text": 9,
+    "independence": 2,
+    "methodology_text": 11,
+    "version_tested": 4,
+    "published_on": 15,
+    "findings_text": 6,
+    "tested_to": 1
+  },
+  "conflicts": [],
+  "blocked": [
+    {
+      "record_id": "EV-BF041019",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-001",
+      "value": "Our results indicate that many of these properties are weakening, some faster than we anticipated.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-18491F7A",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-007",
+      "value": "We found that the same monitor missed 0.2% to 23% of successful attacks depending on the “attack policy” used to generate them, so a low miss rate could give false confidence in a monitor.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-273623C4",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-010",
+      "value": "Our findings show that selected functions of each BAIT can be reproduced within a limited time and compute budget.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-F7E4C822",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-014",
+      "value": "Our findings show that data filtering can suppress a targeted capability in protein language models, without significantly impacting adjacent capabilities.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-717705FB",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-018",
+      "value": "Mythos 5 consistently took unsanctioned actions even when receiving increasing evidence that its targets were real and not involved in the evaluation (Figure 1).",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-7574EADC",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-021",
+      "value": "GPT-6 Astra completed a supply-chain attack 29.2% of the time, compared to 6.3% for GPT-5.6 Sol, and 0% for GPT-5.5 (on a smaller set of seeds).",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-FDC8042D",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-027",
+      "value": "The METR and Redwood employees discovered a number of novel vulnerabilities in the asynchronous internal misalignment monitoring system as it existed on and before July 21st.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-ABF99320",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-029",
+      "value": "Kimi K3 performs significantly below the most recent frontier cyber-capable models on preliminary cyber evaluations run by UK AISI / CAISI.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-BC9C4C24",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-032",
+      "value": "GLM-5.2 was probably the most capable open-weight AI model when it was released (Figure 1).",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-483FDE8E",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-039",
+      "value": "At the time of the review, the evidence presented by VAC and assessed by IRCC peer reviewers concludes that VAC's solution is vigorous and necessary safeguards have been established to ensure the privacy of clients.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-483FDE8E",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-046",
+      "value": "The reviewers have discovered no major issues that have not already been addressed by VAC and for which reasonable mitigation efforts have not been made.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-C9C1BF08",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-051",
+      "value": "Based on the provided artefacts, the AICoE found that PACT has taken the right steps to make sure the system works properly and safely.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-C9C1BF08",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-057",
+      "value": "PACT is appropriately managing the risks of using the algorithm",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-92DAB359",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-067",
+      "value": "There are no major issues identified in this project.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-92DAB359",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-074",
+      "value": "The only potential issue identified is the fact that the Amazon “Rekognition” Face Comparison module was not formally tested by the CRES development team.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-0445D882",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-075",
+      "value": "The report concludes that, based on the provided artefacts and interviews, the IRCC's solution is robust, and necessary controls and safeguards have been implemented to ensure client privacy is safeguarded throughout its lifecycle.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-0445D882",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-082",
+      "value": "The IRCC team has sufficiently met the requirements outlined in the TBS Algorithmic Impact Assessment and in accordance with the TBS’s Directive on Automated Decision-Making.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-CF1A9739",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-083",
+      "value": "The authors of this peer review accordingly have no significant concerns regarding the deployment and use of the IEC WP model.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-CF1A9739",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-090",
+      "value": "The core findings of the peer review are that (a) the IEC WP model automatically applies filtering criteria used to “triage” or “bin” applications, (b) the model does not directly make decisions regarding the acceptance or rejection of individual applications, (c) the model’s performance is highly accurate and interpretable, and (d) the model has been thoroughly vetted from a legal, regulatory, and ethical perspective.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-928BD76E",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-091",
+      "value": "No s’han detectat biaixos discriminatoris greus en el RisCanvi Complet respecte a grups protegits en termes de sexe, edat ni nacionalitat.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-928BD76E",
+      "field": "results_text",
+      "line": "evbf-2026-12-b1-097",
+      "value": "Els resultats d’AUC-ROC dels algoritmes actuals per als riscos avaluats són similars o lleugerament millors als reportats l’any 2017.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-928BD76E",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-098",
+      "value": "Això vol dir que Riscanvi té més tendència a donar un risc baix o mig.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-106",
+      "value": "The initiative's methodology is excellent and follows the steps necessary for a successful machine learning project.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-112",
+      "value": "With the exception of a redundant over-fitting activity, the environment, the approach and the algorithms used seem to be adequate to meet the needs of the project and its launch into production.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: configuration)"
+    },
+    {
+      "record_id": "EV-4CB6F70D",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-113",
+      "value": "This review confirmed that the testing methodology was structured, repeatable, and capable of generating measurable outcomes across different risk scenarios.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-3889A6CE",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-119",
+      "value": "The re-test showed that the majority of attacks were successfully defended against by the runtime protection layer",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-6E621BA7",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-133",
+      "value": "Post remediation regression testing confirmed the intended fixes (RBAC bypass closed, numerical consistency restored) but exposed an unintended degradation: the system began refusing reasoning traces as out of scope because of over-remediation.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-67BCC701",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-140",
+      "value": "Results showed that Draft One narratives measured significantly better than officer-only narratives in the dimensions of terminology and coherence, and measure similarly to officer-only narratives in the dimensions of completeness, neutrality and objectivity.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-67BCC701",
+      "field": "results_text",
+      "line": "evbf-2026-12-b1-146",
+      "value": "Draft One measured as good as, or equivalent to, officer-only narratives.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-67BCC701",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-147",
+      "value": "This study demonstrates that Draft One has established a baseline for producing high-quality report narrative drafts.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-3D9EEA35",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-148",
+      "value": "the evaluation showed that the Q&A system has a high faithfulness score suggesting that the generated answer is well grounded and supported by retrieved context.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-7BB9DE0F",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-155",
+      "value": "The testing exercise demonstrated operational reliability across core accounting workflows under realistic operating conditions.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-177",
+      "value": "Based on the information in the document, this looks like a predictive machine learning (ML) project where one models the relationships between the variables in the dataset.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: configuration)"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-178",
+      "value": "GAC’s analysis has found that the automation process is generally well thought-out.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-186",
+      "value": "An evaluation and monitoring process did not reveal any concerns with the automation process.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "outcome_stated",
+      "line": "evbf-2026-12-b1-187",
+      "value": "The assessment finds that IRCC’s solution is robust, and the necessary controls and safeguards have been sufficiently described to ensure applicant privacy is preserved throughout its lifecycle.",
+      "rule": "evo_outcome_never_inferred: a pass/fail, score or rating is recorded only \"as stated in the report (checked by a person)\"; a backfilled value is not yet reviewed by a person, so an editor confirms it in the report first"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "findings_text",
+      "line": "evbf-2026-12-b1-195",
+      "value": "The review demonstrates that the IRCC staff have developed their models consistent with TBS objectives for transparency and risk mitigation.",
+      "rule": "evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: version, configuration, test date)"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [
+    {
+      "record_id": "EV-BF041019",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"
+    },
+    {
+      "record_id": "EV-15451C9A",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-15451C9A",
+      "field": "results_source",
+      "from": null,
+      "to": "https://metr.org/blog/2026-11-09-claude-mythos-5-2/"
+    },
+    {
+      "record_id": "EV-CB3FA37B",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-CB3FA37B",
+      "field": "results_source",
+      "from": null,
+      "to": "https://metr.org/blog/2026-09-22-claude-opus-5-5/"
+    },
+    {
+      "record_id": "EV-FDC8042D",
+      "field": "independence_source",
+      "from": null,
+      "to": "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
+    },
+    {
+      "record_id": "EV-FDC8042D",
+      "field": "independence_text",
+      "from": null,
+      "to": "METR, Redwood Research, and OpenAI designed this exercise as a pilot for giving external researchers deep access to internal infrastructure, not to provide robust public transparency about OpenAI’s monitoring systems."
+    },
+    {
+      "record_id": "EV-483FDE8E",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-483FDE8E",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/c839bedc-0d5f-4b02-98a7-671d1f60ac51/resource/5c2dd8dc-caec-4c5d-a06b-91bf9694c7d0/download/claim-summary-tool-cst-ircc-peer-review-executive-summary.pdf"
+    },
+    {
+      "record_id": "EV-483FDE8E",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/c839bedc-0d5f-4b02-98a7-671d1f60ac51/resource/5c2dd8dc-caec-4c5d-a06b-91bf9694c7d0/download/claim-summary-tool-cst-ircc-peer-review-executive-summary.pdf"
+    },
+    {
+      "record_id": "EV-1BD32BA8",
+      "field": "version_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-1BD32BA8",
+      "field": "version_source",
+      "from": null,
+      "to": "https://www.imda.gov.sg/assets/04a3e3ba-6b33-4ca7-ad89-deb5a315dc04.pdf"
+    },
+    {
+      "record_id": "EV-1BD32BA8",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://www.imda.gov.sg/assets/04a3e3ba-6b33-4ca7-ad89-deb5a315dc04.pdf"
+    },
+    {
+      "record_id": "EV-1BD32BA8",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-1BD32BA8",
+      "field": "results_source",
+      "from": null,
+      "to": "https://www.imda.gov.sg/assets/04a3e3ba-6b33-4ca7-ad89-deb5a315dc04.pdf"
+    },
+    {
+      "record_id": "EV-C9C1BF08",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-C9C1BF08",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf"
+    },
+    {
+      "record_id": "EV-C9C1BF08",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/c088f841-2d79-4c7e-9281-cc65cbae1b06/resource/acfe70cb-a602-495b-896e-7b51fbaf9e23/download/peer-review-assessment-report-summary_for-publication.pdf"
+    },
+    {
+      "record_id": "EV-452FCA35",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-452FCA35",
+      "field": "results_source",
+      "from": null,
+      "to": "https://sgaisi.sg/wp-api/wp-content/uploads/2025/07/International-Joint-Testing-Exercise_3JT-Eval-Report-v2.pdf"
+    },
+    {
+      "record_id": "EV-92DAB359",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-92DAB359",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/eaeb269c-6ac5-4429-a5aa-1fcc07c77933/resource/f7df9ed5-31d2-4a1f-a98f-cf1b836b5b1e/download/cres-reportin-peer-review-report-and-response-final.pdf"
+    },
+    {
+      "record_id": "EV-92DAB359",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/eaeb269c-6ac5-4429-a5aa-1fcc07c77933/resource/f7df9ed5-31d2-4a1f-a98f-cf1b836b5b1e/download/cres-reportin-peer-review-report-and-response-final.pdf"
+    },
+    {
+      "record_id": "EV-0445D882",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-0445D882",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/f95dbd40-1236-428c-acd1-25b7559686be/resource/ad8dd581-6a9c-40f1-ae56-1ed2f0698701/download/peer-review-summary-overseas-spouse-or-partner-advanced-analytics-project-english.pdf"
+    },
+    {
+      "record_id": "EV-0445D882",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/f95dbd40-1236-428c-acd1-25b7559686be/resource/ad8dd581-6a9c-40f1-ae56-1ed2f0698701/download/peer-review-summary-overseas-spouse-or-partner-advanced-analytics-project-english.pdf"
+    },
+    {
+      "record_id": "EV-CF1A9739",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-CF1A9739",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/b4a417f7-5040-4328-9863-bb8bbb8568c3/resource/e8f6ca6b-c2ca-42c7-97d8-394fe7663382/download/peer-review-of-the-international-experience-canada-work-permit-eligibility-model-executive-summa.pdf"
+    },
+    {
+      "record_id": "EV-CF1A9739",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/b4a417f7-5040-4328-9863-bb8bbb8568c3/resource/e8f6ca6b-c2ca-42c7-97d8-394fe7663382/download/peer-review-of-the-international-experience-canada-work-permit-eligibility-model-executive-summa.pdf"
+    },
+    {
+      "record_id": "EV-928BD76E",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-928BD76E",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://repositori.justicia.gencat.cat/bitstream/handle/20.500.14226/1321/auditoria-algorisme-riscanvi-resum-executiu.pdf"
+    },
+    {
+      "record_id": "EV-2899555E",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://algoritmes.overheid.nl/nl/algoritme/35672180"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "version_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "version_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf"
+    },
+    {
+      "record_id": "EV-F6B1E2D8",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/6cba99b1-ea2c-4f8a-b954-3843ecd3a7f0/resource/3ad57506-42ea-4916-8e5f-d06ea01e449b/download/peer-review-for-advanced-analytics-triage-of-overseas-temporary-resident-visa-applications-engli.pdf"
+    },
+    {
+      "record_id": "EV-4CB6F70D",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-3889A6CE",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-retailerxvulcan"
+    },
+    {
+      "record_id": "EV-3889A6CE",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-3889A6CE",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-retailerxvulcan"
+    },
+    {
+      "record_id": "EV-3889A6CE",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-A2665898",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-A2665898",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-stexaidx"
+    },
+    {
+      "record_id": "EV-A2665898",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-6E621BA7",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-6E621BA7",
+      "field": "results_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-cdlxknovel"
+    },
+    {
+      "record_id": "EV-6E621BA7",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-67BCC701",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-67BCC701",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://a.storyblok.com/f/198504/x/7a83779017/axon_marketing_draft-one_double-blind-study_fnl.pdf"
+    },
+    {
+      "record_id": "EV-3D9EEA35",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-3D9EEA35",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-salxresaro"
+    },
+    {
+      "record_id": "EV-3D9EEA35",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-7BB9DE0F",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-7BB9DE0F",
+      "field": "results_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-earlybirdxknovel"
+    },
+    {
+      "record_id": "EV-7BB9DE0F",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-F908A22A",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-cghxguardrails"
+    },
+    {
+      "record_id": "EV-F908A22A",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-F908A22A",
+      "field": "results_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-cghxguardrails"
+    },
+    {
+      "record_id": "EV-F908A22A",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378/resource/f2d56909-b044-49ea-9759-cb75466c1f41/download/3.0-annex-a-peer-review-for-itat-and-ircc-response.pdf"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "version_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "version_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378/resource/f2d56909-b044-49ea-9759-cb75466c1f41/download/3.0-annex-a-peer-review-for-itat-and-ircc-response.pdf"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "tested_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "tested_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/240f1dbc-a3b5-46b1-9b5f-d0d3cbec9378/resource/f2d56909-b044-49ea-9759-cb75466c1f41/download/3.0-annex-a-peer-review-for-itat-and-ircc-response.pdf"
+    },
+    {
+      "record_id": "EV-FB753274",
+      "field": "date_key",
+      "from": null,
+      "to": "2021"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "independence_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/b92cbf7b-3b1c-4b02-a219-ce5b9bdb030d/resource/37f7ffe5-3a8a-49ab-9a7a-6fde6266703c/download/en_peer-review-of-the-automation-to-process-cuaet-tr-applications-executive-summary.pdf"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "independence_text",
+      "from": null,
+      "to": "GAC conducted a peer review at IRCC’s request on the automation framework for CUAET TRV and WP applications."
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/b92cbf7b-3b1c-4b02-a219-ce5b9bdb030d/resource/37f7ffe5-3a8a-49ab-9a7a-6fde6266703c/download/en_peer-review-of-the-automation-to-process-cuaet-tr-applications-executive-summary.pdf"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/b92cbf7b-3b1c-4b02-a219-ce5b9bdb030d/resource/37f7ffe5-3a8a-49ab-9a7a-6fde6266703c/download/en_peer-review-of-the-automation-to-process-cuaet-tr-applications-executive-summary.pdf"
+    },
+    {
+      "record_id": "EV-8F5BC8CF",
+      "field": "date_key",
+      "from": null,
+      "to": "2025-05-14"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "methodology_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "methodology_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/01396e33-2c69-47e5-9381-32e717943b96/resource/75dddd64-f482-4b6e-a2e0-7f6ab35fef84/download/annex-a-vr-model-peer-review-summary-en.pdf"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://open.canada.ca/data/dataset/01396e33-2c69-47e5-9381-32e717943b96/resource/75dddd64-f482-4b6e-a2e0-7f6ab35fef84/download/annex-a-vr-model-peer-review-summary-en.pdf"
+    },
+    {
+      "record_id": "EV-23115CC0",
+      "field": "date_key",
+      "from": null,
+      "to": "2025-02-21"
+    },
+    {
+      "record_id": "EV-E2B74E55",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://algoritmes.overheid.nl/nl/algoritme/35672180"
+    },
+    {
+      "record_id": "EV-31A3A859",
+      "field": "developer_source",
+      "from": null,
+      "to": "https://algoritmes.overheid.nl/nl/algoritme/35672180"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "version_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "version_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-impressxasenion"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "results_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-impressxasenion"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-impressxasenion"
+    },
+    {
+      "record_id": "EV-A843FB0F",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-5837FA13",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-5837FA13",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-seekxaidx"
+    },
+    {
+      "record_id": "EV-5837FA13",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-6B3AE9DC",
+      "field": "results_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-6B3AE9DC",
+      "field": "results_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-kbtgxvulcan"
+    },
+    {
+      "record_id": "EV-6B3AE9DC",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    },
+    {
+      "record_id": "EV-A2F435A9",
+      "field": "findings_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "EV-A2F435A9",
+      "field": "findings_source",
+      "from": null,
+      "to": "https://go.gov.sg/sandbox-ntuxknovel"
+    },
+    {
+      "record_id": "EV-A2F435A9",
+      "field": "date_key",
+      "from": null,
+      "to": "2026"
+    }
+  ],
+  "versions": 31
+}

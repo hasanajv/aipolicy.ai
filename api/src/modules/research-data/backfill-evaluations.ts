@@ -85,7 +85,7 @@ export function planEvaluationFill(cur: FullRecord & Record<string, any>, lines:
     if (f === 'independence' && !(value in INDEPENDENCE)) { plan.blocked.push({ line: l, rule: `not an independence code: ${value}` }); continue; }
     if (f === 'independence' && value === 'not_stated') { plan.blocked.push({ line: l, rule: 'not_stated is the missing-value answer, not a value' }); continue; }
     if ((f === 'results_text' || f === 'findings_text') && ['version_status', 'configuration_status', 'tested_status'].some((k) => isEmpty(now(k)))) {
-      const open3 = ['version_status', 'configuration_status', 'tested_status'].filter((k) => isEmpty(now(k))).map((k) => k.replace('_status', ''));
+      const open3 = ['version_status', 'configuration_status', 'tested_status'].filter((k) => isEmpty(now(k))).map((k) => (k === 'tested_status' ? 'test date' : k.replace('_status', '')));
       plan.blocked.push({ line: l, rule: `evo_result_bound_to_scope: a result or finding is recorded only once the record says, for the version, configuration and test date, what the report states or that it does not state it (unanswered: ${open3.join(', ')})` });
       continue;
     }
