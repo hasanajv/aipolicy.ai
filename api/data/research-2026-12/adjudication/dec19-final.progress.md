@@ -7,7 +7,12 @@ Panel under decision 17: judge A (first pass, sources re-opened into fetchA), ju
 - [x] Judge B: all 221 items (sources re-fetched into fetchB, ATLAS release re-downloaded, law texts re-fetched)
 - [x] Judge C: no ties (A and B agree on all 221)
 - [x] dec19-final.jsonl (221 lines)
-- [ ] Apply (publish, reject, adopt into the December 2026 update, December approval under decision 19)
+- [x] Apply (scripts/dec19-apply-2026-12-08.mts; report dec19-apply-report.json), 8 Dec 2026:
+  - observatory records: 133 published (basis owner_decision, "not yet reviewed by a person"), 73 rejected (kept, never deleted); every hold settled
+  - after the panel, the publication checklist (a blocking system rule) refused 16 records in a test run on a copy of the database: 14 ATLAS incidents have no official primary source (only the ATLAS knowledge base, press or security-vendor blogs) and end rejected with that reason; SF-727ADDAE gets its stated date (2025-08, "Applicable from August 2025"); AM-CDA296BD's Ofqual statement is marked as establishing the mechanism (both then published). Listed in the script (AFTER_CHECKLIST)
+  - December 2026 update: monthly update #1, opened for the six gated databases and cancelled before any step (no collection); approval recorded per database by the account "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)" (inactive, cannot sign in) with the note "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update)"; then the 69 items the panel decided to publish adopted into it and published
+  - Law Provision Matrix: 4 laws, 124 cells published (first_release_ai_checked); first releases closed
+  - state duties: 10 duties and 10 delivery records published (owner_decision_batch); Texas SB 1964 (RIP-R2-022) rejected
 - [ ] Preview data refresh
 
 Resume: verdict files are append-only; a judge skips ids already in its file.

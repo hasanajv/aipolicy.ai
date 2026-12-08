@@ -1,0 +1,3036 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (owner decision 19, 8 Dec 2026: panel of two independent judges; approved by Claude, AI model, for the December 2026 update)",
+ "input": "data/research-2026-12/adjudication/dec19-final.jsonl",
+ "totals": {
+  "publish": 133,
+  "published": 133,
+  "decided_publish_not_published": [],
+  "reject": 73,
+  "rejected": 73,
+  "by_set": {
+   "1-incidents publish → published": 39,
+   "1-incidents reject → rejected": 21,
+   "1-observatory-gate publish → published": 30,
+   "4-uncertain-scope reject → rejected": 49,
+   "4-uncertain-scope publish → published": 49,
+   "5-enforcement reject → rejected": 2,
+   "2-where-to-turn publish → published": 15,
+   "2-where-to-turn reject → rejected": 1
+  }
+ },
+ "run": 1,
+ "approvals": {
+  "ai-risk-assessments": {
+   "run": 1,
+   "adopted": 1,
+   "published": 1,
+   "left": []
+  },
+  "ai-risk-register": {
+   "run": 1,
+   "adopted": 10,
+   "published": 10,
+   "left": []
+  },
+  "ai-security-incidents": {
+   "run": 1,
+   "adopted": 39,
+   "published": 39,
+   "left": []
+  },
+  "observatory-developments": {
+   "run": 1,
+   "adopted": 11,
+   "published": 11,
+   "left": []
+  },
+  "safety-commitments": {
+   "run": 1,
+   "adopted": 6,
+   "published": 6,
+   "left": []
+  },
+  "safety-frameworks": {
+   "run": 1,
+   "adopted": 2,
+   "published": 2,
+   "left": []
+  }
+ },
+ "matrix": {
+  "import": {
+   "laws_added": 4,
+   "laws_existing": 0,
+   "laws_skipped": [],
+   "cells_added": 124,
+   "cells_existing": 0,
+   "cells_refused": []
+  },
+  "laws": {
+   "us-eo-14365": {
+    "approved": 31,
+    "skipped": []
+   },
+   "us-eo-14409": {
+    "approved": 31,
+    "skipped": []
+   },
+   "us-ca-eo-n-9-26": {
+    "approved": 31,
+    "skipped": []
+   },
+   "gb-data-use-and-access-act-2025": {
+    "approved": 31,
+    "skipped": []
+   }
+  }
+ },
+ "duties": {
+  "import": {
+   "release": "dec19-2026-12-08",
+   "duties": {
+    "laws_in_scope_added": 4,
+    "duties_added": 10,
+    "duties_unchanged": 0,
+    "units_added": 10
+   },
+   "delivery": {
+    "rows": 10,
+    "added": 10,
+    "unchanged": 0,
+    "searches_added": 0,
+    "ids_loaded": 10
+   }
+  },
+  "duties": {
+   "done": [
+    "SD-gb-data-use-and-access-act-2025-001",
+    "SD-gb-data-use-and-access-act-2025-002",
+    "SD-gb-data-use-and-access-act-2025-003",
+    "SD-us-ca-eo-n-9-26-001",
+    "SD-us-ca-eo-n-9-26-002",
+    "SD-us-eo-14365-002",
+    "SD-us-eo-14365-003",
+    "SD-us-eo-14365-004",
+    "SD-us-eo-14365-001",
+    "SD-us-eo-14409-001"
+   ],
+   "refused": []
+  },
+  "delivery": {
+   "done": [
+    "406",
+    "407",
+    "408",
+    "409",
+    "410",
+    "411",
+    "412",
+    "413",
+    "414",
+    "415"
+   ],
+   "refused": []
+  }
+ },
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts_before": {
+  "obs": [
+   {
+    "dataset": "accountability",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "accountability",
+    "state": "published",
+    "n": 108
+   },
+   {
+    "dataset": "accountability",
+    "state": "rejected",
+    "n": 1
+   },
+   {
+    "dataset": "accountability",
+    "state": "unpublished",
+    "n": 2
+   },
+   {
+    "dataset": "ai-models",
+    "state": "candidate",
+    "n": 150
+   },
+   {
+    "dataset": "ai-models",
+    "state": "published",
+    "n": 44
+   },
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "published",
+    "n": 11
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "candidate",
+    "n": 10
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "published",
+    "n": 34
+   },
+   {
+    "dataset": "ai-security-incidents",
+    "state": "candidate",
+    "n": 60
+   },
+   {
+    "dataset": "ai-security-incidents",
+    "state": "published",
+    "n": 36
+   },
+   {
+    "dataset": "enforcement",
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "dataset": "enforcement",
+    "state": "published",
+    "n": 164
+   },
+   {
+    "dataset": "enforcement",
+    "state": "rejected",
+    "n": 26
+   },
+   {
+    "dataset": "enforcement",
+    "state": "unpublished",
+    "n": 1
+   },
+   {
+    "dataset": "evaluations",
+    "state": "candidate",
+    "n": 26
+   },
+   {
+    "dataset": "evaluations",
+    "state": "published",
+    "n": 118
+   },
+   {
+    "dataset": "evaluations",
+    "state": "rejected",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 71
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 1002
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "rejected",
+    "n": 11
+   },
+   {
+    "dataset": "public-opinion-ai",
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "dataset": "public-opinion-ai",
+    "state": "published",
+    "n": 806
+   },
+   {
+    "dataset": "research-publications",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "research-publications",
+    "state": "published",
+    "n": 168
+   },
+   {
+    "dataset": "research-publications",
+    "state": "rejected",
+    "n": 76
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "candidate",
+    "n": 6
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "published",
+    "n": 38
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "candidate",
+    "n": 3
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "published",
+    "n": 31
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "candidate",
+    "n": 16
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "published",
+    "n": 57
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "rejected",
+    "n": 7
+   }
+  ],
+  "file_records": [
+   {
+    "state": "candidate",
+    "n": 206
+   }
+  ],
+  "holds_still_held": 176,
+  "lpm_cells": [
+   {
+    "state": "candidate",
+    "n": 5
+   },
+   {
+    "state": "published",
+    "n": 770
+   }
+  ],
+  "sd_duties": [
+   {
+    "state": "published",
+    "n": 91
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery": [
+   {
+    "state": "published",
+    "n": 403
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "runs": [],
+  "approvals": []
+ },
+ "counts": {
+  "obs": [
+   {
+    "dataset": "accountability",
+    "state": "published",
+    "n": 109
+   },
+   {
+    "dataset": "accountability",
+    "state": "rejected",
+    "n": 1
+   },
+   {
+    "dataset": "accountability",
+    "state": "unpublished",
+    "n": 2
+   },
+   {
+    "dataset": "ai-models",
+    "state": "candidate",
+    "n": 140
+   },
+   {
+    "dataset": "ai-models",
+    "state": "published",
+    "n": 47
+   },
+   {
+    "dataset": "ai-models",
+    "state": "rejected",
+    "n": 7
+   },
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "published",
+    "n": 12
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "published",
+    "n": 44
+   },
+   {
+    "dataset": "ai-security-incidents",
+    "state": "published",
+    "n": 75
+   },
+   {
+    "dataset": "ai-security-incidents",
+    "state": "rejected",
+    "n": 21
+   },
+   {
+    "dataset": "enforcement",
+    "state": "published",
+    "n": 164
+   },
+   {
+    "dataset": "enforcement",
+    "state": "rejected",
+    "n": 28
+   },
+   {
+    "dataset": "enforcement",
+    "state": "unpublished",
+    "n": 1
+   },
+   {
+    "dataset": "evaluations",
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "dataset": "evaluations",
+    "state": "published",
+    "n": 136
+   },
+   {
+    "dataset": "evaluations",
+    "state": "rejected",
+    "n": 7
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 1037
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "rejected",
+    "n": 46
+   },
+   {
+    "dataset": "public-opinion-ai",
+    "state": "published",
+    "n": 808
+   },
+   {
+    "dataset": "research-publications",
+    "state": "published",
+    "n": 168
+   },
+   {
+    "dataset": "research-publications",
+    "state": "rejected",
+    "n": 77
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "published",
+    "n": 44
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "published",
+    "n": 34
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "published",
+    "n": 72
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "rejected",
+    "n": 8
+   }
+  ],
+  "file_records": [
+   {
+    "state": "published",
+    "n": 133
+   },
+   {
+    "state": "rejected",
+    "n": 73
+   }
+  ],
+  "holds_still_held": 0,
+  "lpm_cells": [
+   {
+    "state": "candidate",
+    "n": 5
+   },
+   {
+    "state": "published",
+    "n": 894
+   }
+  ],
+  "sd_duties": [
+   {
+    "state": "published",
+    "n": 101
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery": [
+   {
+    "state": "published",
+    "n": 413
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "runs": [
+   {
+    "id": 1,
+    "status": "cancelled",
+    "requested_by": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   }
+  ],
+  "approvals": [
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-assessments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 1 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-register",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 10 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-security-incidents",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 39 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   },
+   {
+    "run_id": 1,
+    "dataset": "observatory-developments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 11 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-commitments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 6 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-frameworks",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)",
+    "note": "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update). Items: the 2 records the decision-19 panel decided to publish, adopted into this update right after this approval (data/research-2026-12/adjudication/dec19-final.jsonl)."
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "SI-0265D047",
+   "dataset": "ai-security-incidents",
+   "line": 1,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-0382F49F",
+   "dataset": "ai-security-incidents",
+   "line": 2,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; the official ref"
+  },
+  {
+   "id": "SI-058BAAD6",
+   "dataset": "ai-security-incidents",
+   "line": 3,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and security vend"
+  },
+  {
+   "id": "SI-07D0D0B0",
+   "dataset": "ai-security-incidents",
+   "line": 4,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-099868B6",
+   "dataset": "ai-security-incidents",
+   "line": 5,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; its references a"
+  },
+  {
+   "id": "SI-173534F6",
+   "dataset": "ai-security-incidents",
+   "line": 6,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope. Re-opened the MSRC entry (a script app; the NVD/CVE text is what the record quotes): a vendor vulnerability disclosure (CVE), not a documented attack or misuse. The inclusion rule (OBSERVATORIES.md 29.2) takes ATLAS case studies of type Incident, developer threat reports whose title ma"
+  },
+  {
+   "id": "SI-18C4BB1C",
+   "dataset": "ai-security-incidents",
+   "line": 7,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-1CD82FE7",
+   "dataset": "ai-security-incidents",
+   "line": 8,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: vendor CVE disclosure (MSRC), no attack or misuse documented, no exploitation stated; not a government advisory (inclusion rule 29.2)."
+  },
+  {
+   "id": "SI-30833B12",
+   "dataset": "ai-security-incidents",
+   "line": 9,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-3224AEF3",
+   "dataset": "ai-security-incidents",
+   "line": 10,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and a security ve"
+  },
+  {
+   "id": "SI-3452A183",
+   "dataset": "ai-security-incidents",
+   "line": 11,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-3B286541",
+   "dataset": "ai-security-incidents",
+   "line": 12,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-3E51DFF3",
+   "dataset": "ai-security-incidents",
+   "line": 13,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and Microsoft's s"
+  },
+  {
+   "id": "SI-46647F4C",
+   "dataset": "ai-security-incidents",
+   "line": 14,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and a security ve"
+  },
+  {
+   "id": "SI-47BE9E03",
+   "dataset": "ai-security-incidents",
+   "line": 15,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate under the codebook rule (29.2: \"a report already referenced by an ATLAS case study ... is never created\"): CERT-UA#16039 is a reference of ATLAS AML.CS0044, already held as SI-BAA9F3D1, which also cites the CERT-UA article as a source."
+  },
+  {
+   "id": "SI-4C644D7E",
+   "dataset": "ai-security-incidents",
+   "line": 16,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-53E9DBB8",
+   "dataset": "ai-security-incidents",
+   "line": 17,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-574ED0B9",
+   "dataset": "ai-security-incidents",
+   "line": 18,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-6160FDB6",
+   "dataset": "ai-security-incidents",
+   "line": 19,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-618E8029",
+   "dataset": "ai-security-incidents",
+   "line": 20,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-624EBE0B",
+   "dataset": "ai-security-incidents",
+   "line": 21,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-6CE8C80B",
+   "dataset": "ai-security-incidents",
+   "line": 22,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-728AA84C",
+   "dataset": "ai-security-incidents",
+   "line": 23,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate under the codebook rule (29.2): the Taiwan ACS release is a reference of ATLAS AML.CS0071 and is already a source of SI-B0ED4C2D. Kept unpublished, not deleted."
+  },
+  {
+   "id": "SI-72E8132C",
+   "dataset": "ai-security-incidents",
+   "line": 24,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-74233E82",
+   "dataset": "ai-security-incidents",
+   "line": 25,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and a security ve"
+  },
+  {
+   "id": "SI-7747C579",
+   "dataset": "ai-security-incidents",
+   "line": 26,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-7AC9D62D",
+   "dataset": "ai-security-incidents",
+   "line": 27,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-7C913364",
+   "dataset": "ai-security-incidents",
+   "line": 28,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-81C6B892",
+   "dataset": "ai-security-incidents",
+   "line": 29,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-8231F2A8",
+   "dataset": "ai-security-incidents",
+   "line": 30,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: vendor CVE disclosure (MSRC), no attack or misuse documented, no exploitation stated; not a government advisory (inclusion rule 29.2)."
+  },
+  {
+   "id": "SI-8554EEB1",
+   "dataset": "ai-security-incidents",
+   "line": 31,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-8DC305F9",
+   "dataset": "ai-security-incidents",
+   "line": 32,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-950D1772",
+   "dataset": "ai-security-incidents",
+   "line": 33,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-97DF408D",
+   "dataset": "ai-security-incidents",
+   "line": 34,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; its one referenc"
+  },
+  {
+   "id": "SI-9BE0401C",
+   "dataset": "ai-security-incidents",
+   "line": 35,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-9C9628CE",
+   "dataset": "ai-security-incidents",
+   "line": 36,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-9C9906D3",
+   "dataset": "ai-security-incidents",
+   "line": 37,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-A26DDE41",
+   "dataset": "ai-security-incidents",
+   "line": 38,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-A2D0BE20",
+   "dataset": "ai-security-incidents",
+   "line": 39,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-A8BAF751",
+   "dataset": "ai-security-incidents",
+   "line": 40,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and a security ve"
+  },
+  {
+   "id": "SI-B0454C79",
+   "dataset": "ai-security-incidents",
+   "line": 41,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base and a security ve"
+  },
+  {
+   "id": "SI-B0ED4C2D",
+   "dataset": "ai-security-incidents",
+   "line": 42,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-B2E4B68A",
+   "dataset": "ai-security-incidents",
+   "line": 43,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-B3AF33CA",
+   "dataset": "ai-security-incidents",
+   "line": 44,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: vendor CVE disclosure (MSRC), no attack or misuse documented, no exploitation stated; not a government advisory (inclusion rule 29.2)."
+  },
+  {
+   "id": "SI-B9FE66D0",
+   "dataset": "ai-security-incidents",
+   "line": 45,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-BAA9F3D1",
+   "dataset": "ai-security-incidents",
+   "line": 46,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-BD3DB078",
+   "dataset": "ai-security-incidents",
+   "line": 47,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; its references a"
+  },
+  {
+   "id": "SI-BE96C32C",
+   "dataset": "ai-security-incidents",
+   "line": 48,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-C0A64098",
+   "dataset": "ai-security-incidents",
+   "line": 49,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-D25F57BF",
+   "dataset": "ai-security-incidents",
+   "line": 50,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-D2D234FE",
+   "dataset": "ai-security-incidents",
+   "line": 51,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; ATLAS lists no r"
+  },
+  {
+   "id": "SI-DC259C11",
+   "dataset": "ai-security-incidents",
+   "line": 52,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-DD3F1450",
+   "dataset": "ai-security-incidents",
+   "line": 53,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-DF729DCD",
+   "dataset": "ai-security-incidents",
+   "line": 54,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-E4435B71",
+   "dataset": "ai-security-incidents",
+   "line": 55,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base; its reference is"
+  },
+  {
+   "id": "SI-E97340E6",
+   "dataset": "ai-security-incidents",
+   "line": 56,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-F5ADAD48",
+   "dataset": "ai-security-incidents",
+   "line": 57,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-F88386EA",
+   "dataset": "ai-security-incidents",
+   "line": 58,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SI-FA077AED",
+   "dataset": "ai-security-incidents",
+   "line": 59,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not published: the publication checklist requires at least one official primary source (a public body's own publication or the AI developer's own report) for an incident that names an organisation, a blocking rule of the system. This record cites only the MITRE ATLAS knowledge base, the impersonated"
+  },
+  {
+   "id": "SI-FFE00C8B",
+   "dataset": "ai-security-incidents",
+   "line": 60,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate under the codebook rule (29.2): this GTIG tracker report is a reference of ATLAS AML.CS0075 and already a source of SI-7747C579."
+  },
+  {
+   "id": "RA-75332C1E",
+   "dataset": "ai-risk-assessments",
+   "line": 61,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-1554F17E",
+   "dataset": "ai-risk-register",
+   "line": 62,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-2A6C546B",
+   "dataset": "ai-risk-register",
+   "line": 63,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-33607BA4",
+   "dataset": "ai-risk-register",
+   "line": 64,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-437D3180",
+   "dataset": "ai-risk-register",
+   "line": 65,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-491DD4B1",
+   "dataset": "ai-risk-register",
+   "line": 66,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-53ED1CA1",
+   "dataset": "ai-risk-register",
+   "line": 67,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-86A20744",
+   "dataset": "ai-risk-register",
+   "line": 68,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-A222C1C8",
+   "dataset": "ai-risk-register",
+   "line": 69,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-B18DC26D",
+   "dataset": "ai-risk-register",
+   "line": 70,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "RR-E24122DE",
+   "dataset": "ai-risk-register",
+   "line": 71,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-13374711",
+   "dataset": "observatory-developments",
+   "line": 72,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-3710E9A5",
+   "dataset": "observatory-developments",
+   "line": 73,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-3D159EEF",
+   "dataset": "observatory-developments",
+   "line": 74,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-3D3CA147",
+   "dataset": "observatory-developments",
+   "line": 75,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-520E303A",
+   "dataset": "observatory-developments",
+   "line": 76,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-761A4A45",
+   "dataset": "observatory-developments",
+   "line": 77,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-868670C7",
+   "dataset": "observatory-developments",
+   "line": 78,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-CE34E593",
+   "dataset": "observatory-developments",
+   "line": 79,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-D584284C",
+   "dataset": "observatory-developments",
+   "line": 80,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-E4C24FE2",
+   "dataset": "observatory-developments",
+   "line": 81,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "OD-FB27CCAC",
+   "dataset": "observatory-developments",
+   "line": 82,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-0683E99B",
+   "dataset": "safety-commitments",
+   "line": 83,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-2DE815FB",
+   "dataset": "safety-commitments",
+   "line": 84,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-685D673C",
+   "dataset": "safety-commitments",
+   "line": 85,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-6CC02D87",
+   "dataset": "safety-commitments",
+   "line": 86,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-96C10BC7",
+   "dataset": "safety-commitments",
+   "line": 87,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SC-F1C25851",
+   "dataset": "safety-commitments",
+   "line": 88,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "SF-727ADDAE",
+   "dataset": "safety-frameworks",
+   "line": 89,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "date_basis",
+    "date_evidence"
+   ],
+   "fixes": [
+    "published_on = 2025-08",
+    "date_basis = stated_in_document",
+    "date_evidence = The document states \"Applicable from August 2025\" and no publication date; the date shown is that stated month (the PDF file's creation date, February 2025, is not used)."
+   ],
+   "adopted_run": 1
+  },
+  {
+   "id": "SF-819A5446",
+   "dataset": "safety-frameworks",
+   "line": 90,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-64017BB0",
+   "dataset": "ai-models",
+   "line": 91,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Size variant of GLM-4.7 (already tracked, MD-D4621510): the card calls it \"a 30B-A3B MoE model\" of the GLM-4.7 line and there is no launch post of its own; rule v3 excludes size or format variants of a release already tracked."
+  },
+  {
+   "id": "MD-696B6701",
+   "dataset": "ai-models",
+   "line": 92,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The developer's own post calls them \"two new model variants\" of tracked models and says MAI Voice 2 Flash was first introduced earlier; rule v3 excludes variants and a later re-announcement."
+  },
+  {
+   "id": "MD-6F24E4A5",
+   "dataset": "ai-models",
+   "line": 93,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The developer calls it a fine-tune of Cohere Transcribe; rule v3 excludes fine-tunes and derivatives of the developer's own earlier model."
+  },
+  {
+   "id": "MD-6FF1A410",
+   "dataset": "ai-models",
+   "line": 94,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Announced in the same post as Gemini 3.8 Flash (MD-9DF9BED6), not in a launch post of its own; rule v3 counts task variants only when announced as a distinct new model in their own launch post. It belongs to the Gemini 3.8 Flash record."
+  },
+  {
+   "id": "MD-70B58316",
+   "dataset": "ai-models",
+   "line": 95,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "weights_access"
+   ],
+   "fixes": [
+    "weights_access = open_weights"
+   ]
+  },
+  {
+   "id": "MD-7A3C6172",
+   "dataset": "ai-models",
+   "line": 96,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The card says it is \"built upon Kimi K2.6\" (tracked, MD-413A4823): a derivative of the developer's own earlier model (rule v3), dated only by the repository."
+  },
+  {
+   "id": "MD-8467266E",
+   "dataset": "ai-models",
+   "line": 97,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Weights re-published for a model already tracked and published (Mistral Large 4, MD-2461B8E7, announced 6 Oct 2026); rule v3 excludes weights re-published for a model released before. It is an update of that record's weights field, not a new model."
+  },
+  {
+   "id": "MD-A242C2D9",
+   "dataset": "ai-models",
+   "line": 98,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Only an API release-notes line (\"Grok 4.20 and Grok 4.20 multi-agent are live\"); the developer's own release timeline on x.ai/news (re-opened 8 Dec 2026) lists Grok 4.1 (Nov 2025) then Grok 4.5 (Jul 2026) and no Grok 4.20 launch. Rule v3 excludes availability and API changes; the first public announ"
+  },
+  {
+   "id": "MD-ADC70CF9",
+   "dataset": "ai-models",
+   "line": 99,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "MD-D5B2B21F",
+   "dataset": "ai-models",
+   "line": 100,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-01547F2B",
+   "dataset": "evaluations",
+   "line": 101,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The post tests 23 models it does not name; EVA-1 covers publications that test a named model or system. A lead for the safety-research observatory."
+  },
+  {
+   "id": "EV-F358BEB9",
+   "dataset": "evaluations",
+   "line": 102,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The post does not name the models tested; EVA-1 requires a named model or system."
+  },
+  {
+   "id": "EV-1584CB73",
+   "dataset": "evaluations",
+   "line": 103,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A study of 77 model variants from eight developers, not tied to one model; EVA-7: such studies are leads, not records."
+  },
+  {
+   "id": "EV-F5D81A67",
+   "dataset": "evaluations",
+   "line": 104,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A benchmark study of six models on Epoch's own tasks, not tied to one model; EVA-7 keeps these as leads."
+  },
+  {
+   "id": "EV-197ABB27",
+   "dataset": "evaluations",
+   "line": 105,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "An assessment of an organisation's AI R&D process (\"no single model\"), not an evaluation of a named AI system; the database records evaluations of systems (EVALUATIONS.md; EVA-3 names \"evaluations of named models\")."
+  },
+  {
+   "id": "EV-4F15A24E",
+   "dataset": "evaluations",
+   "line": 106,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The post publishes no results, figures or stated scope (only that areas for improvement were found and recommendations implemented); the same ground on which the comparable Apollo and Irregular pages were rejected."
+  },
+  {
+   "id": "EV-30A475C8",
+   "dataset": "evaluations",
+   "line": 107,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-F16AD175",
+   "dataset": "evaluations",
+   "line": 108,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-2352A2B4",
+   "dataset": "evaluations",
+   "line": 109,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-4A6018D6",
+   "dataset": "evaluations",
+   "line": 110,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-C6FAE134",
+   "dataset": "evaluations",
+   "line": 111,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-A4C8E3D2",
+   "dataset": "evaluations",
+   "line": 112,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "EV-A73C42F9",
+   "dataset": "evaluations",
+   "line": 113,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    "summary reworded"
+   ]
+  },
+  {
+   "id": "EV-11B792A8",
+   "dataset": "evaluations",
+   "line": 114,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-C08166C4",
+   "dataset": "evaluations",
+   "line": 115,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-326C4715",
+   "dataset": "evaluations",
+   "line": 116,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-43C6CF23",
+   "dataset": "evaluations",
+   "line": 117,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-D6288BF8",
+   "dataset": "evaluations",
+   "line": 118,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-47041A05",
+   "dataset": "evaluations",
+   "line": 119,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-5F70161F",
+   "dataset": "evaluations",
+   "line": 120,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-C5A61D7A",
+   "dataset": "evaluations",
+   "line": 121,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-767E970B",
+   "dataset": "evaluations",
+   "line": 122,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-8E4BAABC",
+   "dataset": "evaluations",
+   "line": 123,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "EV-C60F997D",
+   "dataset": "evaluations",
+   "line": 124,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    "country = US"
+   ]
+  },
+  {
+   "id": "OD-2F675D06",
+   "dataset": "observatory-developments",
+   "line": 125,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-35C862E2",
+   "dataset": "observatory-developments",
+   "line": 126,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-49732F49",
+   "dataset": "observatory-developments",
+   "line": 127,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-E643182A",
+   "dataset": "observatory-developments",
+   "line": 128,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-8557E9E6",
+   "dataset": "observatory-developments",
+   "line": 129,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-CFDC2C1B",
+   "dataset": "observatory-developments",
+   "line": 130,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-F13F8C22",
+   "dataset": "observatory-developments",
+   "line": 131,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-874DA8AA",
+   "dataset": "observatory-developments",
+   "line": 132,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-8A0325C1",
+   "dataset": "observatory-developments",
+   "line": 133,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-98AE642B",
+   "dataset": "observatory-developments",
+   "line": 134,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-C768A8DF",
+   "dataset": "observatory-developments",
+   "line": 135,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-A25AB1D4",
+   "dataset": "observatory-developments",
+   "line": 136,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-DC2ADF33",
+   "dataset": "observatory-developments",
+   "line": 137,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-E51B6C29",
+   "dataset": "observatory-developments",
+   "line": 138,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-F3CD449C",
+   "dataset": "observatory-developments",
+   "line": 139,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-0A861944",
+   "dataset": "observatory-developments",
+   "line": 140,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-2857E15E",
+   "dataset": "observatory-developments",
+   "line": 141,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-459BC775",
+   "dataset": "observatory-developments",
+   "line": 142,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-8A1CD5DC",
+   "dataset": "observatory-developments",
+   "line": 143,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-C4770FB0",
+   "dataset": "observatory-developments",
+   "line": 144,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-CBA3500C",
+   "dataset": "observatory-developments",
+   "line": 145,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-9D5347AB",
+   "dataset": "observatory-developments",
+   "line": 146,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the official title and the text name facial recognition technology but not artificial intelligence, algorithms or automated systems; search rule OBS-15 (bills) and OBS-16 (a consultation is in scope only where its paper names AI) do not take it."
+  },
+  {
+   "id": "OD-341FC8A2",
+   "dataset": "observatory-developments",
+   "line": 147,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-397E17B7",
+   "dataset": "observatory-developments",
+   "line": 148,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-3B0104A6",
+   "dataset": "observatory-developments",
+   "line": 149,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-84BFD089",
+   "dataset": "observatory-developments",
+   "line": 150,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-9D19D721",
+   "dataset": "observatory-developments",
+   "line": 151,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-ACCB5EDD",
+   "dataset": "observatory-developments",
+   "line": 152,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-C0FA3346",
+   "dataset": "observatory-developments",
+   "line": 153,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope: the measure controls rare-earth / critical-mineral items and names no chip, chip-making equipment or AI; the strategic-measures inclusion rule (OBSERVATORIES.md §26 point 2) takes export controls that name advanced computing, AI, semiconductors, integrated circuits, supercomputers, dat"
+  },
+  {
+   "id": "OD-1AC0BE42",
+   "dataset": "observatory-developments",
+   "line": 154,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope here: an international agreement; strategic-measures inclusion rule §26 point 4 puts agreements in AI Law & Standards, not in this tracker."
+  },
+  {
+   "id": "OD-C31C73A8",
+   "dataset": "observatory-developments",
+   "line": 155,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Out of scope here: an international agreement (§26 point 4: agreements are Law & Standards records)."
+  },
+  {
+   "id": "OD-64A3AC76",
+   "dataset": "observatory-developments",
+   "line": 156,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate: the same Federal Register document (2026-06952) is already published as OD-F42B73F2 in the Policy Pipeline."
+  },
+  {
+   "id": "OD-777554F0",
+   "dataset": "observatory-developments",
+   "line": 157,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate: the same Federal Register document (2026-24107) is already published as OD-5AA319DA."
+  },
+  {
+   "id": "OD-B05011C2",
+   "dataset": "observatory-developments",
+   "line": 158,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "kind"
+   ],
+   "fixes": [
+    "observatory, kind as on OD-F42B73F2 (ai-geopolitics, framework_or_policy)"
+   ]
+  },
+  {
+   "id": "OD-80B30256",
+   "dataset": "observatory-developments",
+   "line": 159,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-040063B8",
+   "dataset": "observatory-developments",
+   "line": 160,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-D9479A7C",
+   "dataset": "observatory-developments",
+   "line": 161,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-7CF1F9BD",
+   "dataset": "observatory-developments",
+   "line": 162,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-0C2B0932",
+   "dataset": "observatory-developments",
+   "line": 163,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate: the AI Law & Standards record d360c1bd (\"Singapore Consensus ... (2025; second edition 2026)\") already holds the 2026 edition and its date."
+  },
+  {
+   "id": "OD-4EA5D1FF",
+   "dataset": "observatory-developments",
+   "line": 164,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate: the AI Law & Standards record 964416a2 (\"Global Dialogue on AI Governance\") already states the inaugural dialogue in Geneva on 6-7 July 2026 (OBS-15/17: a stage already stated by an existing record is not added again)."
+  },
+  {
+   "id": "OD-7CBA8333",
+   "dataset": "observatory-developments",
+   "line": 165,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Duplicate: the AI Law & Standards record c422f41e (Bill C-34) already states second reading on 29 October 2026 and committee stage."
+  },
+  {
+   "id": "OD-3111D12D",
+   "dataset": "observatory-developments",
+   "line": 166,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "OD-B98F24D6",
+   "dataset": "observatory-developments",
+   "line": 167,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Not a compute & infrastructure development under the compute rule: a model-distribution and credits partnership; no tracker covers it."
+  },
+  {
+   "id": "OD-BA1EF91D",
+   "dataset": "observatory-developments",
+   "line": 168,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "An API and platform change; rule v3 excludes availability, pricing or API changes, and no tracker covers it."
+  },
+  {
+   "id": "OD-BC56C469",
+   "dataset": "observatory-developments",
+   "line": 169,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A product made available in a new region (EU): not a model release, compute development or commitment."
+  },
+  {
+   "id": "OD-D8448B66",
+   "dataset": "observatory-developments",
+   "line": 170,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A product made available in a new region (UK): out of scope as OD-BC56C469."
+  },
+  {
+   "id": "OD-CFCD4325",
+   "dataset": "observatory-developments",
+   "line": 171,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A product launch on an existing tracked model (Muse Spark), not a model release."
+  },
+  {
+   "id": "OD-092D54E2",
+   "dataset": "observatory-developments",
+   "line": 172,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "OBS-18: a method article about a planned statistic, with no value; held out of scope until estimates are published."
+  },
+  {
+   "id": "OD-BA3B08BF",
+   "dataset": "observatory-developments",
+   "line": 173,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "The survey question is about technology in general making jobs obsolete, not AI (AI is mentioned once as context); not an AI opinion result."
+  },
+  {
+   "id": "OD-1BFC2218",
+   "dataset": "observatory-developments",
+   "line": 174,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    "source added: http://www.imf.org/external/pubs/cat/longres.aspx?sk=578491",
+    "summary: official address noted"
+   ]
+  },
+  {
+   "id": "OD-1EC60D41",
+   "dataset": "observatory-developments",
+   "line": 175,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. IMF Working Paper 2026/220: the IMF RePEc page gives no IMF address for it and imf.org refuses automated access. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand in on"
+  },
+  {
+   "id": "OD-D4476BC4",
+   "dataset": "observatory-developments",
+   "line": 176,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. IMF Working Paper 2026/204: no IMF address on its RePEc page; imf.org refuses automated access. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand in only when the offic"
+  },
+  {
+   "id": "OD-A4E85E11",
+   "dataset": "observatory-developments",
+   "line": 177,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. Bank of Canada Staff Analytical Paper 2026-22: bankofcanada.ca refuses automated access and the RePEc page gives no Bank address. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a prox"
+  },
+  {
+   "id": "OD-F1714398",
+   "dataset": "observatory-developments",
+   "line": 178,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    "source added: https://doi.org/10.1787/2d7de510-en",
+    "summary: official address noted"
+   ]
+  },
+  {
+   "id": "OD-172D628D",
+   "dataset": "observatory-developments",
+   "line": 179,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. TurkStat bulletin: data.tuik.gov.tr loads its bulletins by script and the bulletin address was not found. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand in only when"
+  },
+  {
+   "id": "OD-6B999AE8",
+   "dataset": "observatory-developments",
+   "line": 180,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. IBGE release: agenciadenoticias.ibge.gov.br refuses automated access; only a Forbes Brasil article was read. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand in only w"
+  },
+  {
+   "id": "OD-26FEF8DF",
+   "dataset": "observatory-developments",
+   "line": 181,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. China, Ministry of Education guide: no page of moe.gov.cn carrying the guide was found (search 8 Dec 2026); only eol.cn and chinanews. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a"
+  },
+  {
+   "id": "OD-1792B244",
+   "dataset": "observatory-developments",
+   "line": 182,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. Ghana Ministry of Health: only a Ghana News Agency report of a presentation; no Ministry page found. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand in only when the "
+  },
+  {
+   "id": "OD-CC247FE2",
+   "dataset": "observatory-developments",
+   "line": 183,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Rejected: no official source. Bank of Ghana: bog.gov.gh news list (re-opened) shows no notice on an AI directive; only a Ghana News Agency report. The record's only sources are press or secondary pages, and the checklist requires the authority's own publication; under decision 11 a proxy can stand i"
+  },
+  {
+   "id": "AM-CDA296BD",
+   "dataset": "accountability",
+   "line": 184,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    "source https://www.gov.uk/government/news/statement-from-roger-taylor-chair-ofqual typed institution_page",
+    "source https://www.gov.uk/government/news/statement-from-roger-taylor-chair-ofqual marked establishes_status"
+   ]
+  },
+  {
+   "id": "PO-8A1D8590",
+   "dataset": "public-opinion-ai",
+   "line": 185,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "PO-99806F5B",
+   "dataset": "public-opinion-ai",
+   "line": 186,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "id": "RP-46E183B2",
+   "dataset": "research-publications",
+   "line": 187,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Misattributed duplicate: the page is UK AISI's listing of NIST AI 100-2 E2025, a NIST (US) report already held as a Law & Standards record; publishing it as a GB research publication would misattribute it."
+  },
+  {
+   "id": "SF-EE8E4988",
+   "dataset": "safety-frameworks",
+   "line": 188,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    "source added: https://www.g42.ai/resources/publications/g42-frontier-ai-safety-framework",
+    "editor note"
+   ]
+  },
+  {
+   "id": "EN-1B17CA5D",
+   "dataset": "enforcement",
+   "line": 189,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "No usable official source: the regulator's statement (the only official source) carries the solicitor's surname in its web address, and a private individual's name may not appear anywhere public (decision 17); without it the record rests on one press article and fails the official-source rule. Kept "
+  },
+  {
+   "id": "EN-C8546642",
+   "dataset": "enforcement",
+   "line": 190,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "No official source that can be shown: the only source is the signed settlement agreement as posted by the plaintiffs' counsel (typed respondent statement, not a decision, judgment or filing); the court docket's addresses and the case name carry private plaintiffs' names (decision 17). Kept unpublish"
+  },
+  {
+   "id": "WT-005D877F",
+   "dataset": "where-to-turn",
+   "line": 191,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "channel",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "channel",
+    "EDPB members list typed official_register",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-21E095B4",
+   "dataset": "where-to-turn",
+   "line": 192,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "channel",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "channel",
+    "EDPB members list typed official_register",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-3226AE52",
+   "dataset": "where-to-turn",
+   "line": 193,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "channel",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "channel",
+    "EDPB members list typed official_register",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-6AE429CA",
+   "dataset": "where-to-turn",
+   "line": 194,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "channel",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "channel",
+    "EDPB members list typed official_register",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-95EEF67E",
+   "dataset": "where-to-turn",
+   "line": 195,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "channel",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "channel",
+    "EDPB members list typed official_register",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-EAC7A954",
+   "dataset": "where-to-turn",
+   "line": 196,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Financial Services and Markets Act 2000, section 225(1)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-CD9A3B4D",
+   "dataset": "where-to-turn",
+   "line": 197,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Canadian Human Rights Act (R.S.C. 1985, c. H-6), section 40(1)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-EA11C686",
+   "dataset": "where-to-turn",
+   "line": 198,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Reserve Bank - Integrated Ombudsman Scheme, 2021, clause 9",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-41CF69EB",
+   "dataset": "where-to-turn",
+   "line": 199,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Colorado Revised Statutes, title 24, article 34 (Colorado Anti-Discrimination Act), section 24-34-306(1)(a)(I)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-A9C5BC9E",
+   "dataset": "where-to-turn",
+   "line": 200,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Decreto nº 8.573, de 19 de novembro de 2015, Art. 1º",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-B37DE097",
+   "dataset": "where-to-turn",
+   "line": 201,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: New York State Human Rights Law (Executive Law, article 15), section 297(1)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-88D5D0E5",
+   "dataset": "where-to-turn",
+   "line": 202,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Act on the Protection of Personal Information (個人情報の保護に関する法律, Act No. 57 of 2003), Article 132(ii)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-60FB91ED",
+   "dataset": "where-to-turn",
+   "line": 203,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Accord de coopération du 12 juin 2013 visant à créer un Centre interfédéral pour l'égalité des chances et la lutte contre le racisme et les discriminations, Article 6, § 2",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-7D497FCE",
+   "dataset": "where-to-turn",
+   "line": 204,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Personal Data Protection Act 2012, section 48G(1) (as stated in PDPC Advisory Guidelines on Enforcement, para 4.1.1)",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-477BEC77",
+   "dataset": "where-to-turn",
+   "line": 205,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "legal_basis_article",
+    "legal_basis_quote",
+    "check_status",
+    "held_reason",
+    "check_notes",
+    "sources"
+   ],
+   "fixes": [
+    "legal basis: Financial Services and Markets Act 2022 (Singapore), section 31(1)",
+    "source added: https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/pd/2026/oct2026_consultation-paper-on-expanding-fidrec-membership-to-psps/16oct2026_consultation-paper-on-expanding-fidrec-membership-to-psps.pdf",
+    "check_status = passed"
+   ]
+  },
+  {
+   "id": "WT-E452C31A",
+   "dataset": "where-to-turn",
+   "line": 206,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Incomplete: the legal basis must be quoted from the official law text, and the Illinois General Assembly site (www.ilga.gov), the only official source of 775 ILCS 5/7A-102, failed TLS verification and then answered HTTP 503 on every address tried on 8 Dec 2026; IDHR's own pages name the Act but quot"
+  }
+ ]
+}
