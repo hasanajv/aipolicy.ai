@@ -582,6 +582,14 @@ const isModels = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-model
  *  record; the same report address with a different system name is a different evaluation (deep research, thin sections,
  *  8 Dec 2026: three false duplicates in deep-thin-evals-gov). The same report and system stays a duplicate. */
 const isEvaluations = (t: Target) => t.kind === 'scaffold' && t.dataset === 'evaluations';
+/** Enforcement & Litigation: an authority's annual report describes several matters, each its own action; the same report
+ *  address (a primary source typed official_report) with a different named respondent is a different action (core-countries round 2, 8 Dec 2026: the FDPIC's
+ *  33rd annual report covers both the X/Grok preliminary inquiry and a formal investigation of another company). The same
+ *  address and respondent, or no respondent named on either side, stays a duplicate. */
+const isEnforcement = (t: Target) => t.kind === 'scaffold' && t.dataset === 'enforcement';
+/** The line's primary source is an official report (an annual or activity report), not a decision of one matter. */
+const fromOfficialReport = (x: ResearchLine) => { const u = urlKey(primaryUrl(x)); return !!u && (x.sources ?? []).some((s) => urlKey(s.url) === u && s.source_type === 'official_report'); };
+export const respondentKey = (name: unknown) => { const k = systemKey(name); return k ? `respondent|${k.slice(7)}` : null; };
 /** AI Security Incidents: CISA's Known Exploited Vulnerabilities catalog is one page listing many entries, so the address
  *  alone does not make two entries the same; the CVE id does (deep research, thin sections, 8 Dec 2026: eleven KEV entries
  *  were "duplicates" of the first). The same page and CVE stays a duplicate. */
@@ -686,6 +694,8 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
       }
     if (isEvaluations(t) && cols.has('system_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.system_name FROM ${tb} t`)).rows) { const sk = systemKey(r.system_name); if (sk) idx.refs!.set(r.id, sk); }
+    if (isEnforcement(t) && cols.has('respondent_name'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.respondent_name FROM ${tb} t`)).rows) { const rk = respondentKey(r.respondent_name); if (rk) idx.refs!.set(r.id, rk); }
     if (isSecurityIncidents(t))
       for (const r of (await db.query<any>(`SELECT id, title FROM obs_records WHERE dataset = $1`, [t.dataset])).rows) { const ck = cveKey(r.title); if (ck) idx.refs!.set(r.id, ck); }
     if (isPublications(t))
@@ -736,14 +746,14 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     const lu = urlKey(x.landing_url); if (lu && idx.urls.has(lu)) return idx.urls.get(lu)!;
   }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : isSecurityIncidents(t) ? cveKey(x.instrument_ids, x.title) : isOpinion(t) ? findingKey(x.question_key, lineJurisdiction(x), x.answer) : isIndicators(t) ? seriesKey(x.series_key, x.release_date) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : isEnforcement(t) ? (fromOfficialReport(x) ? respondentKey(x.respondent_name) : null) : isSecurityIncidents(t) ? cveKey(x.instrument_ids, x.title) : isOpinion(t) ? findingKey(x.question_key, lineJurisdiction(x), x.answer) : isIndicators(t) ? seriesKey(x.series_key, x.release_date) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
-    else if (isModels(t) || isEvaluations(t) || isSecurityIncidents(t) || isOpinion(t) || isIndicators(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
+    else if (isModels(t) || isEvaluations(t) || (isEnforcement(t) && xr) || isSecurityIncidents(t) || isOpinion(t) || isIndicators(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
     else if (isDevelopments(t)) { const a = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number), b = idx.refs?.get(id); if (!stepsDiffer(a, b)) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
@@ -759,6 +769,7 @@ const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
   if (isEvaluations(t)) { const sk = systemKey(x.system_name); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
+  if (isEnforcement(t) && fromOfficialReport(x)) { const rk = respondentKey(x.respondent_name); if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); } }
   if (isOpinion(t)) { const fk = findingKey(x.question_key, lineJurisdiction(x), x.answer); if (fk) { (idx.refs ??= new Map()).set(id, fk); if (u) idx.urls.set(`${u}#${fk}`, id); } }
   if (isIndicators(t)) { const sk = seriesKey(x.series_key, x.release_date); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
   if (isDevelopments(t)) { const sk = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number); if (sk) (idx.refs ??= new Map()).set(id, sk); }

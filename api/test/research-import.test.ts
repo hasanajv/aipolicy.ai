@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, cveKey, findingKey, inferSecuritySources, inferObservatorySources, seriesKey, refusalReason, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, respondentKey, cveKey, findingKey, inferSecuritySources, inferObservatorySources, seriesKey, refusalReason, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -563,6 +563,21 @@ describe('research import: several evaluations in one report (deep research, thi
     expect(findDuplicate(idx, line(null), t)).toBe('EV-1');                              // no system named: never guessed apart
     expect(findDuplicate(idx, line('iTrechter (Dutch police)', 'https://other.example/x'), t)).toBeNull();   // another report
     expect(systemKey('not stated')).toBeNull();
+  });
+});
+
+describe('research import: several enforcement matters in one annual report (core-countries round 2, 8 Dec 2026)', () => {
+  it('the same report address with another respondent is not a duplicate; the same respondent, none named, or a decision address is', () => {
+    const t = targetOf('enforcement', {} as ResearchLine);
+    expect(t.dataset).toBe('enforcement');
+    const REPORT = 'https://www.example-dpa.ch/annual-report-2026.pdf';
+    const idx = { urls: new Map([[urlKey(REPORT)!, 'EN-1']]), keys: new Map<string, string>(), refs: new Map([['EN-1', respondentKey('Twitter International Unlimited Company')!]]) };
+    const line = (name: string | null, url = REPORT, source_type = 'official_report') => ({ respondent_name: name, official_decision_url: url, sources: [{ url, source_type }] }) as ResearchLine;
+    expect(findDuplicate(idx, line('Not named: a company operating an AI service'), t)).toBeNull();
+    expect(findDuplicate(idx, line('Not named: a company operating an AI service', REPORT, 'official_decision'), t)).toBe('EN-1');   // one decision, one matter
+    expect(findDuplicate(idx, line('Twitter International  Unlimited Company'), t)).toBe('EN-1');
+    expect(findDuplicate(idx, line(null), t)).toBe('EN-1');
+    expect(respondentKey('not stated')).toBeNull();
   });
 });
 
