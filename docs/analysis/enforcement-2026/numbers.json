@@ -1,0 +1,179 @@
+{
+ "input": {
+  "file": "api/data/analysis/enforcement-published-2026-12-08.json",
+  "sha256": "78c20d170389983117aea03cbbb2d7bf7673630ddd6f3517a8ca59a4e86f6a40",
+  "exported_at": "2026-12-08T10:32:58.017Z",
+  "published_records": 117
+ },
+ "rules": {
+  "year": "main date (decision date, else opening date) in 2026",
+  "stage": {
+   "Investigation": "open: not decided",
+   "Complaint or lawsuit filed": "open: not decided",
+   "Preliminary finding": "open: not decided",
+   "Decision under appeal": "decided, not final (under appeal)",
+   "Decision or judgment": "decided",
+   "Settled": "settled (no finding)",
+   "Closed without finding": "closed without finding",
+   "Overturned": "overturned"
+  },
+  "body_rules": [
+   [
+    "US state attorney general",
+    "/attorneys? general|statewide prosecution/i"
+   ],
+   [
+    "US Federal Trade Commission",
+    "/federal trade commission/i"
+   ],
+   [
+    "Data protection authority",
+    "/protezione dei dati|autoriteit persoonsgegevens|privacy commissioner|data protection (authority|commission)|datenschutz|information commissioner|\\bCNIL\\b|\\bAEPD\\b/i"
+   ],
+   [
+    "Competition or consumer authority",
+    "/concorrenza|competition (and markets )?authority|consumer (protection )?authority/i"
+   ],
+   [
+    "European Commission",
+    "/european commission/i"
+   ]
+  ],
+  "court_rule": "/court|gericht|tribunal|circuit/i",
+  "respondent_rules": [
+   [
+    "OpenAI (any OpenAI entity)",
+    "/openai/i"
+   ]
+  ],
+  "system_rules": [
+   [
+    "ChatGPT",
+    "/chatgpt/i"
+   ],
+   [
+    "Grok",
+    "/grok/i"
+   ],
+   [
+    "Suno",
+    "/suno/i"
+   ]
+  ]
+ },
+ "year_records": 28,
+ "year_share_of_published": "28 of 117",
+ "decided_on_in_year": 12,
+ "date_only_year": 0,
+ "no_date_all": 14,
+ "by_year_all": {
+  "2018": 2,
+  "2019": 3,
+  "2020": 4,
+  "2021": 7,
+  "2022": 10,
+  "2023": 10,
+  "2024": 11,
+  "2025": 28,
+  "2026": 28,
+  "no date": 14
+ },
+ "published_on": {
+  "2026-11-24": 75,
+  "2026-12-07": 4,
+  "2026-12-08": 38
+ },
+ "by_quarter": {
+  "2026-Q1": 3,
+  "2026-Q2": 11,
+  "2026-Q3": 6,
+  "2026-Q4": 8
+ },
+ "by_action_type": {
+  "Regulatory or supervisory action": 15,
+  "Court proceedings": 12,
+  "Other proceedings": 1
+ },
+ "by_country": {
+  "US": 14,
+  "IT": 5,
+  "CA": 2,
+  "DE": 2,
+  "EU": 2,
+  "AT": 1,
+  "GB": 1,
+  "NL": 1
+ },
+ "by_body_type": {
+  "US state attorney general": 11,
+  "Data protection authority": 7,
+  "Court (claimant not named in the record)": 3,
+  "US Federal Trade Commission": 3,
+  "Court (claimant not a public body)": 2,
+  "Competition or consumer authority": 1,
+  "European Commission": 1
+ },
+ "us_by_body_type": {
+  "US state attorney general": 11,
+  "US Federal Trade Commission": 3
+ },
+ "non_us_by_body_type": {
+  "Data protection authority": 7,
+  "Court (claimant not named in the record)": 3,
+  "Court (claimant not a public body)": 2,
+  "Competition or consumer authority": 1,
+  "European Commission": 1
+ },
+ "by_stage": {
+  "open: not decided": 16,
+  "decided": 8,
+  "decided, not final (under appeal)": 2,
+  "settled (no finding)": 2
+ },
+ "by_finding": {
+  "No finding": 18,
+  "Violation found": 6,
+  "(empty)": 2,
+  "Decided; finding not stated in the sources": 1,
+  "No violation found or claim rejected": 1
+ },
+ "by_sanction_type": {
+  "(not recorded)": 11,
+  "No sanction": 5,
+  "Fine": 3,
+  "Warning": 3,
+  "Order to comply, stop or change": 2,
+  "Settlement payment": 2,
+  "Ban or suspension": 1,
+  "Other sanction or measure": 1
+ },
+ "respondents_named": {
+  "OpenAI (any OpenAI entity)": 6
+ },
+ "ai_systems_named": {
+  "ChatGPT": 5,
+  "Grok": 5,
+  "Suno": 2
+ },
+ "open_matters": 16,
+ "open_respondent_position": {
+  "none found in the sources consulted": 15,
+  "position recorded": 1
+ },
+ "year_published_on": {
+  "2026-12-08": 20,
+  "2026-11-24": 4,
+  "2026-12-07": 4
+ },
+ "year_review_state": {
+  "bulk_published_no_individual_review / owner_decision / official_unverified": 28
+ },
+ "all_review_state": {
+  "bulk_published_no_individual_review": 117
+ },
+ "all_respondent_position": {
+  "none found in the sources consulted": 16,
+  "position recorded": 9,
+  "field empty": 3
+ }
+}

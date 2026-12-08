@@ -1,0 +1,704 @@
+{
+ "EN-13281669": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-147DFD07": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-9A0B509C": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-80D3C254": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-C19C244A": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-4DF102F7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-B0FA33A3": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-0FE66EE7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-2DD97D29": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-4548ED22": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-E6553C48": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-ED16476D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-76B51630": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-C87AB4E7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-EB0CA097": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-536E42B8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-5F0B25B8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-C4988D5D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-B4AA46BF": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-9767E0F1": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-3F5E596F": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-E602BCA1": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-871B802F": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-6E9278B1": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-DCB74577": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-B9C506D7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-730D02DF": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-3A56592B": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-7FF89607": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-A279A683": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-4D0283E0": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-B950CFBA": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-79B20D75": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-02F6CE61": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-7FA45BAA": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-783DD990": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-7FE74AEB": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-3FA2D998": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-F9431C9A": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-FE7437CB": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-0BDF9EB0": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-67E3EA81": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-969BDCEE": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-ECC1A6EF": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-D2A15FAC": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-4981728E": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-B6987673": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-DA398243": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-D7E882B9": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-16F76F83": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-52B853A8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-D9BC48C8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-23CBDAC0": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-AE0CF364": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-0520FECB": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-FD19F4F7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-B45C6608": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-C90CFD6D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-97EB3829": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-F500A251": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-143273E8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-7D9C3B9A": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-EB0F15C0": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-814D7E0C": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-58C4FD50": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-F0A64E39": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-DD66E265": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-919AC1B8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-FE2593C3": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-CDB22D29": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-5FC13670": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-D201BEE5": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-268E0FE0": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-9F1D7A03": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-FFD571FD": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-665C01A9": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-359E0F36": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-0FA7A173": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-697B8246": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-2CCD9AFF": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-53E516EA": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-2A4534BD": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-3C1A5B8D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-11B6A1D8": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-D6CDD721": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-ED2376CA": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-590C2E7B": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-A650D8D1": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-AD7A7DE9": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-601259E2": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-5851B62D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-4245FBAF": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-55EDE090": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-694B1092": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-D6973DD9": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-3D9730F9": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-02BA80D4": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-293E3B3D": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-9EEF1284": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-A5D4FFE5": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-D7BF4FC7": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-22682FE5": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-97A3B045": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-32FD4F21": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-71AEB231": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-038228EC": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-D6757696": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "research:2026-12"
+ },
+ "EN-479B78F5": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-4986C513": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-5F541939": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-76D0811A": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-7E004A4B": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-824B91EB": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-9B4AFD71": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-CED10B49": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-DE241282": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ },
+ "EN-F83B24C1": {
+  "human_review": "bulk_published_no_individual_review",
+  "approval_basis": "owner_decision",
+  "evidence_class": "official_unverified",
+  "origin": "seed:incident-map"
+ }
+}
