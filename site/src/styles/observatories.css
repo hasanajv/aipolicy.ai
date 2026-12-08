@@ -29,6 +29,9 @@
 
 /* Index: the six products */
 .obs-products { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+/* Phase 8 B #19: four observatories: 2 × 2, or one row of four on wide screens (no orphan card) */
+@media (min-width: 700px) { .obs-products, .okq__grid { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 1280px) { .obs-products { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; } .okq__grid { grid-template-columns:none !important; grid-auto-flow:column; grid-auto-columns:minmax(0, 1fr); } }
 .obs-product { position:relative; display:flex; flex-direction:column; gap:10px; padding:22px 22px 16px; background:#F6F3EC; border:1px solid #DCD6C8; border-top:4px solid #DCD6C8; transition:box-shadow .16s ease, background-color .16s ease, border-color .16s ease, transform .16s ease; cursor:pointer; text-align:left; }
 .obs-product.is-active { background:#FFFFFF; border-top-color:#00707B; }
 /* hover / keyboard focus: the red index-card state (owner, 2 Dec 2026; tokens in global.css) */
@@ -493,6 +496,9 @@ tr.is-candidate > td:first-child, tr.is-in_review > td:first-child, .obs-feed__i
 .okq__head { display:flex; gap:8px 24px; align-items:baseline; flex-wrap:wrap; margin:0 0 16px; border-top:1.5px solid #161A22; padding-top:16px; }
 .okq__head p { margin:0; font-size:14.5px; line-height:1.55; color:#3A3F4B; max-width:680px; }
 .okq__wait { min-height:320px; font-size:14px; color:#4A4F5C; }
+/* Phase 8 B #21: grey card outlines in the reserved space while the figures load */
+.okq__skel { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:16px; }
+.okq__skel i { display:block; height:300px; border:1px solid #DCD6C8; border-top:3px solid #DCD6C8; background:#FBFAF6; }
 .okq__grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
 .okq .ds-figure { padding:16px 18px 12px; display:flex; flex-direction:column; background:#fff; }
 .okq .ds-figure__title { font-size:15px; line-height:1.3; min-height:58px; margin:0 0 8px; }
@@ -501,3 +507,7 @@ tr.is-candidate > td:first-child, tr.is-in_review > td:first-child, .obs-feed__i
 .okq .ds-chart { margin-top:auto; max-width:340px; }
 @media (max-width:1100px) { .okq__grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 @media (max-width:760px) { .okq__grid { grid-template-columns:1fr; } .okq .ds-figure__title { min-height:0; } }
+/* Phase 8 B #18: "In numbers" as the last block of an observatory page keeps its distance from the footer */
+main .dv-in:last-child { margin-bottom: 64px; }
+/* Phase 8 B #24: the short contrast box is not running text: left-aligned on phones */
+@media (max-width: 560px) { .obs-diff p { text-align: left; hyphens: manual; } }

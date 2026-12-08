@@ -14,7 +14,7 @@ import { Hono } from 'hono';
 import type { Deps } from '../app.js';
 import { INDICATORS, PILLARS, METHOD_VERSION, INDEX_NAME, INDEX_QUESTION, THRESHOLD, needed } from '../modules/accountability-index/indicators.js';
 import { WEIGHTINGS, AGGREGATIONS } from '../modules/accountability-index/compute.js';
-import { latestPublished, listEditions, listCorrections, publicEdition, editionCsv, editionXlsx, SERIES_KEY } from '../modules/accountability-index/edition.js';
+import { latestPublished, listEditions, listCorrections, publicEdition, editionCsv, editionXlsx, SERIES_KEY, PUBLIC_SNAPSHOT } from '../modules/accountability-index/edition.js';
 
 export function accountabilityIndexRoutes(deps: Deps) {
   const { db } = deps;
@@ -50,7 +50,7 @@ export function accountabilityIndexRoutes(deps: Deps) {
     const u = e?.data.units.find((x) => x.code === code);
     if (!e) return c.json({ error: 'not_published' }, 404);
     if (!u) return c.json({ error: 'not_found' }, 404);
-    const series = (await db.query<{ measure: string; period: string; value: string }>(`SELECT measure, period::text AS period, value::text AS value FROM ts_points WHERE dataset = $1 AND breakdown = 'jurisdiction' AND breakdown_value = $2 ORDER BY measure, period`, [SERIES_KEY, code])).rows;
+    const series = (await db.query<{ measure: string; period: string; value: string }>(`SELECT measure, period::text AS period, value::text AS value FROM ts_points WHERE dataset = $1 AND breakdown = 'jurisdiction' AND breakdown_value = $2 AND ${PUBLIC_SNAPSHOT} ORDER BY measure, period`, [SERIES_KEY, code])).rows;
     cache(c);
     return c.json({ edition: e.edition.slice(0, 7), version: e.version, label: e.label, unit: { ...u, pillars: Object.fromEntries(PILLARS.map((p) => [p.id, { ...u.pillars[p.id], score: u.scored ? u.pillars[p.id].score : null }])) },
       indicators: INDICATORS.map((i) => ({ id: i.id, pillar: i.pillar, name: i.name, rule: i.rule })),

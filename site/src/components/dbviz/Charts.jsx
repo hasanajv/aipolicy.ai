@@ -13,7 +13,8 @@ const C = W.chart;
 
 // ------------------------------------------------------------------ panel: title, chart, table view, method note
 /** `embed` ({ id, title, dataset, dataDate, fixedAvailable }): an Embed button under the chart while chartEmbeds is on. */
-export function Panel({ id, title, sub, method, table, children, wide = false, tag, foot, embed }) {
+/** `csv` ({ href, label }): a download link in the footer row, styled like the other footer items. */
+export function Panel({ id, title, sub, method, table, children, wide = false, tag, foot, embed, csv }) {
   return (
     <section class={`dv-panel${wide ? ' dv-panel--wide' : ''}`} aria-labelledby={id} data-chart={id}>
       <header class="dv-panel__head">
@@ -23,10 +24,11 @@ export function Panel({ id, title, sub, method, table, children, wide = false, t
       {sub && <p class="dv-sub">{sub}</p>}
       <div class="dv-panel__body">{children}</div>
       {foot}
-      {(table || method) && (
+      {(table || method || csv) && (
         <div class="dv-panel__foot" data-no-print>
           {table && <TableView title={title} {...table} />}
           {method && <details class="dv-more"><summary>{C.method}</summary><p>{method}</p></details>}
+          {csv && <a class="dv-csv" href={csv.href} download>{csv.label}</a>}
         </div>
       )}
       {embed && featureOn('chartEmbeds') && <EmbedButton embed={embed} />}
@@ -192,11 +194,25 @@ export function YearColumns({ years, segs, height = 220, onPick, unit = C.record
   }, [years]);
   const tot = (y) => segs.reduce((n, s) => n + (y.parts[s.code] ?? 0), 0);
   const max = niceMax(Math.max(1, ...ys.map(tot)));
-  const padL = 34, padR = 6, padT = 10, padB = 26, ih = height - padT - padB, iw = Math.max(40, w - padL - padR);
+  const ticks = [0, max / 2, max].map((t) => Math.round(t * 10) / 10);
+  // Phase 8 B #3: the left padding follows the longest axis label (about 7 px a character), so "1,000" is never cut
+  const padL = Math.max(34, Math.max(...ticks.map((t) => compact(t).length)) * 7 + 8), padR = 6, padT = 10, padB = 26, ih = height - padT - padB, iw = Math.max(40, w - padL - padR);
   const band = iw / Math.max(1, ys.length), bw = Math.min(24, Math.max(3, band * 0.66));
   const y = (v) => padT + ih - (v / max) * ih;
-  const ticks = [0, max / 2, max].map((t) => Math.round(t * 10) / 10);
   const every = Math.ceil(ys.length / Math.max(2, Math.floor(iw / 44)));
+  // year labels: every n-th and the last; a label that would start under 28 px after the previous one is dropped
+  // (the last year wins over the one before it)
+  const labelled = useMemo(() => {
+    const want = ys.map((_, i) => i % every === 0 || i === ys.length - 1);
+    const out = new Set(); let prev = -Infinity;
+    const idx = want.map((on, i) => (on ? i : -1)).filter((i) => i >= 0);
+    idx.forEach((i, k) => {
+      const x = band * i;
+      if (x - prev >= 28 + 14) { out.add(i); prev = x; }
+      else if (k === idx.length - 1) { out.delete(idx[k - 1]); out.add(i); prev = x; }
+    });
+    return out;
+  }, [ys, every, band]);
   const used = segs.filter((s) => ys.some((yy) => yy.parts[s.code]));
   return (
     <div class="dv-rel" ref={tip.box} onMouseLeave={() => { tip.hide(); setHot(null); }}>
@@ -221,7 +237,7 @@ export function YearColumns({ years, segs, height = 220, onPick, unit = C.record
                     ? <path d={`M${cx - bw / 2},${y1 + h}V${y1 + 3}q0,-3 3,-3h${bw - 6}q3,0 3,3V${y1 + h}Z`} fill={s.color} />
                     : <rect x={cx - bw / 2} y={y1} width={bw} height={h} fill={s.color} />;
                 })}
-                {(i % every === 0 || i === ys.length - 1) && <text x={cx} y={height - 8} class="dv-axis" text-anchor="middle">{yy.year}</text>}
+                {labelled.has(i) && <text x={cx + 15 > w ? w - 1 : cx} y={height - 8} class="dv-axis" text-anchor={cx + 15 > w ? 'end' : 'middle'}>{yy.year}</text>}
                 <rect x={cx - band / 2} y={padT} width={band} height={ih} fill="transparent" tabindex={t ? 0 : -1} class="dv-hit" role={t ? (onPick ? 'button' : 'img') : 'presentation'} aria-label={t ? `${yy.year}: ${num(t)}` : undefined}
                   onPointerMove={(e) => { setHot(i); tip.at(e, body); }} onFocus={(e) => { setHot(i); tip.at(e, body); }} onBlur={() => { setHot(null); tip.hide(); }}
                   onClick={onPick && t ? () => onPick(yy.year) : undefined}

@@ -7,10 +7,10 @@ import '../../styles/hub.css';
 const P = E.page;
 ---
 <BaseLayout title={`${P.title} — aipolicy`} description={P.lede} active="services" breadcrumbs={[{ name: P.title }]}>
-  <div class="hb">
+  <div class="hb hb--charts">
     <header class="hb-head hb-head--sub"><div class="hb-wrap hb-head__top"><h1 class="hb-title">{P.title}</h1><p class="hb-lede is-open">{P.lede}</p></div></header>
     <div class="hb-wrap hb-body">
-      {P.sections.map((s) => <section class="hb-section"><h2 class="hb-h2">{s.h}</h2><p class="hb-sub" style="text-align:justify">{s.p}</p></section>)}
+      {P.sections.map((s) => <section class="hb-section"><h2 class="hb-h2">{s.h}</h2><p class="hb-sub">{s.p}</p></section>)}
     </div>
   </div>
 </BaseLayout>

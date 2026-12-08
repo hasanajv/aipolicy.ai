@@ -10,6 +10,8 @@ import { INDICATORS, PILLARS, METHOD_VERSION, INDEX_NAME, INDEX_QUESTION, THRESH
 import { scoreUnit, robustness, rankRange, type Values, type PillarScore, type Robustness } from './compute.js';
 
 export const SERIES_KEY = 'accountability-index';
+/** SQL condition on ts_points.snapshot_id: points of editions that are or were public (finding 15). */
+export const PUBLIC_SNAPSHOT = `snapshot_id IN (SELECT 'accountability-index@' || id FROM aai_editions WHERE status = 'published' OR (status = 'superseded' AND published_at IS NOT NULL))`;
 /** Evidence links kept per indicator and unit (the count says how many records there are in all). */
 export const MAX_REFS = 25;
 const UNIT_RE = /^([A-Z]{2}|EU|US-[A-Z]{2})$/;
@@ -29,6 +31,8 @@ export interface EditionData {
   units: UnitData[];
   robustness: { country: Robustness | null; us_state: Robustness | null };
   sources_not_used: { indicator: string; source: string; reason: string }[];
+  /** Phase 6 check, finding 3: per source, the rows returned, the rows used and the rows dropped (with their unit text) */
+  source_report?: { indicator: string; source: string; returned: number; used: number; dropped: number; dropped_units: string[] }[];
   incidents_note: string;
 }
 export interface Change { unit: string; indicator?: string; from: number | null; to: number | null; added: Ref[]; removed: Ref[]; why: string }
@@ -44,16 +48,21 @@ async function tableExists(db: Pick<Db, 'query'>, t: string) {
 export async function collect(db: Db) {
   const values = new Map<string, Record<string, IndicatorValue>>();
   const notUsed: EditionData['sources_not_used'] = [];
+  const report: NonNullable<EditionData['source_report']> = [];
   const pub = new Map((await db.query<{ id: string; public: boolean }>(`SELECT id, public FROM ds_datasets`)).rows.map((r) => [r.id, r.public]));
   for (const ind of INDICATORS) {
     for (const s of ind.sources) {
       if (!(await tableExists(db, s.needs))) { notUsed.push({ indicator: ind.id, source: s.label, reason: `table ${s.needs} does not exist on this database` }); continue; }
+      if (s.dataset && !s.gate && !pub.has(s.dataset)) { notUsed.push({ indicator: ind.id, source: s.label, reason: `${s.dataset} is not a known database (ds_datasets)` }); continue; }   // finding 16
       if (s.dataset && pub.has(s.dataset) && !pub.get(s.dataset)) { notUsed.push({ indicator: ind.id, source: s.label, reason: `the public pages of ${s.dataset} are not live yet` }); continue; }
       if (s.gate && !(await db.query<{ ok: boolean }>(s.gate).then((r) => r.rows[0]?.ok === true, () => false))) { notUsed.push({ indicator: ind.id, source: s.label, reason: 'its public pages are not live yet (public switch off)' }); continue; }
       let rows: { j: string; level: string | number | null; n: number; refs: Ref[] }[];
       try { rows = (await db.query<any>(s.sql)).rows; } catch (e) { notUsed.push({ indicator: ind.id, source: s.label, reason: `query failed: ${String((e as Error).message).slice(0, 160)}` }); continue; }
+      let used = 0; const dropped: string[] = [];
       for (const r of rows) {
-        if (!r.j || !UNIT_RE.test(r.j) || r.level == null) continue;
+        if (r.level == null) continue;
+        if (!r.j || !UNIT_RE.test(r.j)) { dropped.push(String(r.j ?? '(none)')); continue; }
+        used++;
         const lvl = Math.max(0, Math.min(1, Number(r.level)));
         const u = values.get(r.j) ?? {};
         const cur = u[ind.id];
@@ -62,14 +71,17 @@ export async function collect(db: Db) {
         else if (lvl === cur.value) { cur.n += Number(r.n) || refs.length; cur.evidence = [...cur.evidence, ...refs].slice(0, MAX_REFS); if (!cur.sources.includes(s.label)) cur.sources.push(s.label); }
         values.set(r.j, u);
       }
+      report.push({ indicator: ind.id, source: s.label, returned: rows.length, used, dropped: dropped.length, dropped_units: [...new Set(dropped)].slice(0, 20) });
+      // a source that gives nothing usable is not silent: it is listed with the reason (finding 3)
+      if (!used) notUsed.push({ indicator: ind.id, source: s.label, reason: rows.length ? `${rows.length} rows returned, none usable (unit not recognised: ${[...new Set(dropped)].slice(0, 5).join(', ') || 'no level'})` : 'no published record gives a value yet' });
     }
   }
-  return { values, notUsed };
+  return { values, notUsed, report };
 }
 
 /** Computes the edition's data (not stored). */
 export async function computeData(db: Db): Promise<EditionData> {
-  const { values, notUsed } = await collect(db);
+  const { values, notUsed, report } = await collect(db);
   const names = new Map((await db.query<{ code: string; name: string }>(`SELECT code, name FROM countries`)).rows.map((r) => [r.code, r.name]));
   const units: UnitData[] = [];
   for (const [code, ind] of [...values.entries()].sort(([a], [b]) => a.localeCompare(b))) {
@@ -87,7 +99,7 @@ export async function computeData(db: Db): Promise<EditionData> {
     rob[kind] = r;
     for (const u of scored) { const x = r.ranks[u.code]!; Object.assign(u, { rank: x.central, rank_low: x.low, rank_high: x.high, rank_text: rankRange(x.low, x.high) }); }
   }
-  return { index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, label: 'Pilot edition', threshold: THRESHOLD, units, robustness: rob, sources_not_used: notUsed,
+  return { index: INDEX_NAME, question: INDEX_QUESTION, method_version: METHOD_VERSION, label: 'Pilot edition', threshold: THRESHOLD, units, robustness: rob, sources_not_used: notUsed, source_report: report,
     incidents_note: 'Incidents are context, never part of the score: more documented incidents often reflect more transparency, so no jurisdiction is marked down for them.' };
 }
 
@@ -182,8 +194,8 @@ export async function withholdEdition(db: Db, id: number, who: Staff, reason: st
   if (!e) throw new IndexError('not_found', 404, 'No such edition.');
   if (!['draft', 'published'].includes(e.status)) throw new IndexError('not_open', 409, `This edition is ${e.status}.`);
   await db.query(`UPDATE aai_editions SET status = 'withheld', withheld_at = now(), withheld_by = $2, withheld_reason = $3 WHERE id = $1`, [id, who.name, reason.trim()]);
-  // this month's points of a withheld edition are taken back (a past month is never rewritten: migration 380)
-  await db.query(`DELETE FROM ts_points WHERE dataset = $1 AND snapshot_id = $2 AND period >= date_trunc('month', now())::date`, [SERIES_KEY, `${SERIES_KEY}@${id}`]).catch(() => {});
+  // Phase 6 check, finding 15: nothing is deleted. The points of a withheld edition stay in ts_points and are no longer
+  // shown: the public series reads only points whose snapshot is a published (or published, then superseded) edition.
   return (await getEdition(db, id))!;
 }
 
@@ -235,7 +247,7 @@ export async function decideChallenge(db: Db, id: number, who: Staff, d: { decis
 // ---------------------------------------------------------------- downloads (CSV and Excel of all indicators and scores)
 const csvCell = (v: unknown) => { let s = v == null ? '' : String(v); if (/^[=+\-@]/.test(s)) s = `'${s}`; return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 export function rows(e: EditionRow) {
-  const head = ['edition', 'version', 'jurisdiction', 'name', 'table', 'scored', 'score', 'rank', 'rank_range', 'paper_vs_practice_gap', ...PILLARS.map((p) => `pillar_${p.n}_${p.id}`),
+  const head = ['edition', 'version', 'jurisdiction', 'name', 'table', 'scored', 'score', 'central_rank_see_range', 'rank_range', 'paper_vs_practice_gap', ...PILLARS.map((p) => `pillar_${p.n}_${p.id}`),
     ...INDICATORS.map((i) => i.id), 'missing'];
   const body = e.data.units.map((u) => [e.edition.slice(0, 7), e.version, u.code, u.name, u.kind === 'us_state' ? 'US states' : 'countries', u.scored ? 'yes' : 'not yet scored', u.score, u.rank, u.rank_text, u.gap,
     ...PILLARS.map((p) => u.pillars[p.id].score), ...INDICATORS.map((i) => (u.indicators[i.id]!.value == null ? 'not recorded' : u.indicators[i.id]!.value)),

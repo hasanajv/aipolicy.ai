@@ -3,23 +3,33 @@
 // as "not yet assessed"). Nothing is shown while the API is not reachable. Same rules for every organisation.
 import T from '../../content/debates.json';
 import { useApi } from './lib.js';
-import { fmtDate } from '../dbviz/lib.js';
+import { useState } from 'preact/hooks';
+import { fmtDate, fill, W } from '../dbviz/lib.js';
 
 const D = T.commitments;
 const BASE = '/observatories/frontier-ai-commitments/commitments/';
 const day = (d) => (d ? (/^\d{4}-\d{2}-\d{2}$/.test(d) ? fmtDate(d) : d) : '');
 
+// Phase 8 B #27: compact rows (organisation, promise in ink, status chip, date), five shown, "Show n more" for the rest.
+const SHOW = 5;
 function List({ items, kind }) {
+  const [all, setAll] = useState(false);
   if (!items?.length) return <p class="dv-muted">{D.none}</p>;
+  const shown = all ? items : items.slice(0, SHOW);
   return (
-    <ul class="ct-due" data-due={kind}>
-      {items.map((r) => (
-        <li key={r.id}>
-          <a href={`${BASE}record/?id=${encodeURIComponent(r.id)}`}>{r.organisation_name}: {r.promise_summary || r.instrument_name}</a>
-          <span class="dv-muted"> · {r.status_label}{kind === 'due' ? ` · ${D.checkBy} ${day(r.check_by_date)}${r.overdue ? ` (${D.overdue})` : ''}` : ` · ${D.assessed} ${day(r.date_assessed)}`}{r.extended_to ? ` · ${D.extendedTo} ${day(r.extended_to)}` : ''}</span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul class="ct-due" data-due={kind}>
+        {shown.map((r) => (
+          <li key={r.id}>
+            <span class="ct-due__org">{r.organisation_name}</span>
+            <a class="ct-due__p" href={`${BASE}record/?id=${encodeURIComponent(r.id)}`}>{r.promise_summary || r.instrument_name}</a>
+            <span class="ct-due__chip">{r.status_label}</span>
+            <span class="ct-due__d">{kind === 'due' ? `${D.checkBy} ${day(r.check_by_date)}${r.overdue ? ` (${D.overdue})` : ''}` : `${D.assessed} ${day(r.date_assessed)}`}{r.extended_to ? ` · ${D.extendedTo} ${day(r.extended_to)}` : ''}</span>
+          </li>
+        ))}
+      </ul>
+      {items.length > SHOW && <button type="button" class="dv-link" onClick={() => setAll(!all)}>{all ? W.explorer.less : fill(W.explorer.more, { n: items.length - SHOW })}</button>}
+    </>
   );
 }
 

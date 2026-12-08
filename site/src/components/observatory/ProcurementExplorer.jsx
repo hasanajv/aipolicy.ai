@@ -13,14 +13,16 @@ export const money = (r) => (r.value_amount == null ? C.notStated : `${Number(r.
 
 function charts({ stats, pick, active }) {
   const kind = fieldOf(stats, 'notice_kind');
+  // Phase 8 B #29: no chart of a single category (one bar at 100%); the summary strip already gives the count
+  const kinds = (kind?.values ?? []).filter((v) => v.n).length;
   return (
-    <div class="dv-row dv-row--map">
+    <div class={kinds > 1 ? 'dv-row dv-row--map' : 'dv-row'}>
       <Panel id="pp-map" title={V.map} sub={V.mapSub} method={`${CH.absenceNote} ${CH.coverageNote}`} table={{ head: [CH.country, CH.count], rows: stats.by_country.map((c) => [c.label, c.n]) }}>
         <CountMap items={countryItems(stats)} onPick={(c) => pick('country', c)} active={active('country')} />
       </Panel>
-      <Panel id="pp-kind" title={V.byKind} sub={V.byKindSub} method={`${V.method} ${C.standingNote}`} table={t(kind)}>
+      {kinds > 1 && <Panel id="pp-kind" title={V.byKind} sub={V.byKindSub} method={`${V.method} ${C.standingNote}`} table={t(kind)}>
         <Bars items={(kind?.values ?? []).filter((v) => v.n).sort((a, b) => b.n - a.n)} total={stats.total} onPick={(c) => pick('notice_kind', c)} active={active('notice_kind')} />
-      </Panel>
+      </Panel>}
     </div>
   );
 }

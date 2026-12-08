@@ -57,6 +57,13 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   officeLookup: [],
   // Phase 9 B: charts others can embed; an owner decision (the credit line's licence), not a server prerequisite
   chartEmbeds: [],
+  // Phase 10: Bills step by step, Compare proposals and the debate pages are data-driven on the site (each shown once its
+  // records pass their check); owner decisions, not server prerequisites
+  billsStepByStep: [],
+  compareProposals: [],
+  debatePages: [],
+  // Phase 8 A2: risk profiles are shown by themselves once a profile passes its link check (rp_link_checks)
+  riskProfiles: [],
 };
 export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {

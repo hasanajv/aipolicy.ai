@@ -13,7 +13,7 @@ import { Hono } from 'hono';
 import type { Deps } from '../app.js';
 import { CHART_ID, IN_CHART_ID, countLoad, creditLine, embedChart as seriesEmbed, embedSvg, hostOf } from '../modules/embeds/index.js';
 import { inNumbersEmbed } from './numbers.js';   // Phase 8 A7: "In numbers" charts (always latest)
-import { EMBED_PAGE_CSP, backLink, embedPage } from '../modules/embeds/page.js';
+import { EMBED_PAGE_CSP, backLink, dateText, embedPage } from '../modules/embeds/page.js';
 import { compareEmbedHtml, liveFromDb } from '../modules/debates/index.js';
 
 /** Over time (ot.*) or In numbers (in.*). */
@@ -44,7 +44,7 @@ export function embedRoutes(deps: Deps) {
       if (burst.size > 5000) burst.clear();
       await countLoad(db, id, hostOf(c.req.header('referer') ?? ''));
     }
-    const html = embedPage(r, { credit: r.published ? creditLine(r.dataset, r.form === 'bars' ? r.data_date : monthName(r.data_date)) : undefined, back });
+    const html = embedPage(r, { credit: r.published ? creditLine(r.dataset, r.form === 'bars' ? dateText(r.data_date) : monthName(r.data_date)) : undefined, back });
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': EMBED_PAGE_CSP,
       'Cache-Control': r.published && r.mode === 'fixed' ? 'public, max-age=86400' : 'public, max-age=600', 'Referrer-Policy': 'no-referrer' } });
   };
@@ -60,7 +60,7 @@ export function embedRoutes(deps: Deps) {
     // a fixed edition never changes; "always latest" is re-read at most every 10 minutes
     c.header('Cache-Control', e.published && e.mode === 'fixed' ? 'public, max-age=86400' : 'public, max-age=600');
     if (!e.published) return svg ? c.body(null, 404) : c.json(e);
-    const credit = creditLine(e.dataset, e.form === 'bars' ? e.data_date : monthName(e.data_date));
+    const credit = creditLine(e.dataset, e.form === 'bars' ? dateText(e.data_date) : monthName(e.data_date));
     if (svg) return new Response(embedSvg(e, credit), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': c.res.headers.get('Cache-Control') ?? 'public, max-age=600', 'Cross-Origin-Resource-Policy': 'cross-origin' } });
     return c.json({ ...e, credit });
   });

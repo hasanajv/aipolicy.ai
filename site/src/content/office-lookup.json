@@ -4,7 +4,7 @@
   "name": "Look up a public office",
   "titleSuffix": "Look up a public office — aipolicy",
   "description": "Find a public office and see which automated systems it has published, your rights regarding decisions about you, where to complain, and a letter to ask the office for information.",
-  "eyebrow": "Global Algorithm Register · Updated monthly",
+  "eyebrow": "Updated monthly",
   "standingNote": "Every statement on these pages comes from a published record with its source. It is not legal advice.",
   "offline": "The office could not be loaded. Please try again later.",
   "notFound": "This office is not in the published index.",

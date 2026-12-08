@@ -13,8 +13,9 @@ const P = T.compare, C = T.common;
 const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: P.title }];
 const bills = on('billsStepByStep');
 const embedCode = `<iframe src="https://aipolicy.ai/embed/compare-proposals/" title="${P.title} (aipolicy)" width="100%" height="640" style="border:0;max-width:100%" loading="lazy"></iframe>`;
-const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: `${P.title} — aipolicy`, description: P.description, isAccessibleForFree: true,
-  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://aipolicy.ai/intelligence-hub/law-and-standards/compare-proposals/compare-proposals.csv' }] };
+// Phase 8 (8 Dec 2026): a WebPage, not a Dataset, until the owner names this table's licence (a Dataset must state one;
+// seo-check jsonld-dataset). Listed under "Waiting for owner" in docs/prompts/MONDAY-PROGRESS.md.
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${P.title} — aipolicy`, description: P.description, isAccessibleForFree: true };
 ---
 <Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} trail={trail}>
   <section class="p10-section">

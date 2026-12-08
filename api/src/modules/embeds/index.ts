@@ -14,6 +14,7 @@
 import type { Db } from '../../db.js';
 import { readSeries, seriesPublic, MIN_POINTS } from '../series/index.js';
 import { profiles } from '../numbers/risk-profiles.js';   // Phase 8 A2: a risk profile's lines are embeddable while its page is live
+import { dateText } from './page.js';   // Phase 8 B #34: dates as the site writes them
 
 /** The licence named in the credit line. NULL until the owner approves the CC BY 4.0 credit for embeds (Waiting for owner,
  *  Monday prompt Phase 9 B): the credit line then reads "Source: aipolicy, [dataset], data as of [date], CC BY 4.0, …". */
@@ -122,6 +123,6 @@ function barsSvg(e: Extract<EmbedResult, { published: true }>, credit: string, w
   const label = `${e.title}: ${rows.map((p) => `${p.period} ${p.value.toLocaleString('en')}`).join('; ')}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="system-ui, sans-serif">`
     + `<rect width="${w}" height="${h}" fill="#ffffff"/><text x="${padL}" y="24" font-size="16" font-weight="600" fill="#1a1a1a">${esc(e.title)}</text>`
-    + `<text x="${padL}" y="44" font-size="12" fill="#555">${esc(e.dataset)} · ${esc(e.kind_label)} · data as of ${esc(e.data_date)}</text>${bars}`
+    + `<text x="${padL}" y="44" font-size="12" fill="#555">${esc(e.dataset)} · ${esc(e.kind_label)} · data as of ${esc(dateText(e.data_date))}</text>${bars}`
     + `<text x="${padL}" y="${h - 14}" font-size="11" fill="#333">${esc(credit)}</text></svg>`;
 }

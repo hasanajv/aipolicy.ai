@@ -35,8 +35,10 @@
 .dbo__legend--bars { margin:0 0 10px; }
 .dbo__note { margin:10px 0 0; font-size:12.5px; line-height:1.5; color:#4A4F5C; }
 .dbo__bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
-.dbo__bars li { display:grid; grid-template-columns:minmax(0, 11.5em) minmax(0,1fr) auto; gap:10px; align-items:center; font-size:13px; }
-.dbo__bar-name { color:#161A22; text-decoration:none; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dbo__bars li { display:grid; grid-template-columns:minmax(0, 17em) minmax(0,1fr) auto; gap:10px; align-items:start; font-size:13px; }
+/* Phase 8 B #4: names wrap instead of being cut to the same stem */
+.dbo__bar-name { color:#161A22; text-decoration:none; font-weight:600; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25; }
+.dbo__bars li > .dbo__bar-track { margin-top:1px; }
 .dbo__bar-name:hover { text-decoration:underline; }
 .dbo__bar-track { height:14px; display:block; position:relative; border-left:1px solid #C9C2B2; }
 .dbo__bar-track i { display:block; height:100%; border-radius:0 4px 4px 0; }
@@ -54,7 +56,7 @@
 .dbo__table td:nth-child(3), .dbo__table td:nth-child(4) { font-family:'SF Mono','Roboto Mono',monospace; text-align:right; }
 
 /* Cards */
-.dbc-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap:16px; }
+.dbc-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:16px; }
 .dbc { position:relative; display:flex; flex-direction:column; gap:10px; padding:20px 22px 18px; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid var(--c, #B23B2E); min-width:0; scroll-margin-top:96px; text-align:left; transition:background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 /* The whole card opens the database's main page (owner, 2 Dec 2026): the name is a stretched link; the buttons, the
    licence link and the year columns sit above it and keep working. Hover / keyboard focus: the red index-card state. */
@@ -125,3 +127,6 @@
 .dbc__part-name { color:#161A22; font-weight:700; overflow-wrap:anywhere; }
 .dbc__part-n { color:#4A4F5C; font-size:12.5px; }
 .dbc__part-n b { font-family:'SF Mono','Roboto Mono',monospace; font-variant-numeric:tabular-nums; color:#161A22; }
+
+/* Phase 8 B #36: no label under 11 px on phones */
+@media (max-width: 760px) { .dbc dt, .dbc__fact dt { font-size: 11px; } }

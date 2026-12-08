@@ -256,3 +256,17 @@ a .brand.brand { color:inherit; }
    wide gaps between words; the last line stays ragged. Anything that sets its own alignment (centred titles and intro
    lines, buttons, labels, tables) keeps it, since a class rule outranks this element rule. */
 main p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty; }
+
+/* ---------- Phase 8 B (design pass, 8 Dec 2026) ---------- */
+/* #31: short pages (risk profiles, debates, Index) keep space above the footer */
+main:has(> .hb) { padding-bottom: 64px; min-height: 50vh; }
+/* #35: tap targets of at least 44 px on phones */
+@media (max-width: 760px) {
+  html body :is(.dv-csv, .dv-panel a[download], .dbo__bar-name, .obs-product__explore, .obs-linkbtn, .hm-more, .hf__cut, .footer-link, .hdr-report--phone) { min-height: 44px; display: inline-flex; align-items: center; }
+  html body .dv-more summary { min-height: 44px; display: flex; }
+}
+/* #36: no text under 11 px (mono labels) or 12 px (everything else) on phones */
+@media (max-width: 760px) {
+  .im-year__short, .arch-st { font-size: 11px; }
+  main small { font-size: max(12px, 1em); }
+}

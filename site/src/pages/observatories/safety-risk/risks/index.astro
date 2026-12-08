@@ -3,17 +3,23 @@
 // riskProfiles is on (content/risk-profiles-live.json lists a profile that passed its link check); the list itself is read
 // from /v1/risk-profiles (live profiles only).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
-import ArmHero from '../../../../components/arms/ArmHero.astro';
 import RiskProfiles from '../../../../components/dbviz/RiskProfiles.jsx';
-import O from '../../../../content/arms/observatories.json';
 import N from '../../../../content/in-numbers.json';
-import '../../../../styles/arms.css';
+import '../../../../styles/hub.css';   // Phase 8 B #30: the Hub document head, as on the database pages
 import '../../../../styles/dbviz.css';
 ---
 <BaseLayout title={`${N.risk.indexTitle} — ${N.risk.kicker}`} description={N.risk.indexLede} active="observatories">
-  <div class="arm-wrap">
-    <ArmHero kicker={N.risk.kicker} badge={O.badge} title={N.risk.indexTitle} lede={N.risk.indexLede} crumb={{ label: N.risk.kicker, href: '/observatories/safety-risk/' }} />
-    <RiskProfiles client:load />
-    <p class="dv-sub dv-sub--small">{N.risk.noRanking}</p>
+  <div class="hb">
+    <header class="hb-head hb-head--sub">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb"><a href="/observatories/safety-risk/">{N.risk.kicker}</a></p>
+        <h1 class="hb-title">{N.risk.indexTitle}</h1>
+        <p class="hb-lede is-open">{N.risk.indexLede}</p>
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <RiskProfiles client:load />
+      <p class="dv-sub dv-sub--small">{N.risk.noRanking}</p>
+    </div>
   </div>
 </BaseLayout>

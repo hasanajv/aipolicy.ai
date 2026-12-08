@@ -789,3 +789,6 @@ th[aria-sort="ascending"] .hb-sort, th[aria-sort="descending"] .hb-sort { color:
 .hd-bars__l a, .rp-links a, .hd-more a, .im-cl a, .hd-note a, .rp-foot a, .ar-rest a, .hb-map-def a, .hb-devnote a { padding-block: 4px; }
 /* ---- the note shown when a link carries a filter the database does not know */
 .rx-invalid { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+/* Phase 8 B #30: "Use our charts" gets the spacing of the other Hub document pages */
+.hb--charts .hb-section { margin-top: 28px; }
+.hb--charts .hb-h2 { margin-bottom: 8px; }

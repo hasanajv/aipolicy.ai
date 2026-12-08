@@ -47,7 +47,7 @@ function Overview() {
   const eds = useData('/editions');
   const cor = useData('/corrections');
   if (ix.loading) return <p class="aai-muted">{P.loading}</p>;
-  if (ix.error) return <p class="aai-muted">{P.unavailable}</p>;
+  if (ix.error) return <p class="aai-muted aai-state">{P.unavailable}</p>;
   const d = ix.data, countries = d.units.filter((u) => u.kind === 'country'), states = d.units.filter((u) => u.kind === 'us_state');
   return (
     <>
@@ -89,7 +89,7 @@ function Unit() {
   const u = useData(code ? `/unit/${encodeURIComponent(code)}` : null);
   if (code === '') return <p><a href="/research/index/">{J.back}</a></p>;
   if (u.loading) return <p class="aai-muted">{P.loading}</p>;
-  if (u.error) return <p class="aai-muted">{P.unavailable} <a href="/research/index/">{J.back}</a></p>;
+  if (u.error) return <p class="aai-muted aai-state">{P.unavailable} <a href="/research/index/">{J.back}</a></p>;
   const d = u.data, x = d.unit;
   const pillars = Object.entries(x.pillars);
   const names = { rules: '1. Rules', practice: '2. Rules in practice', visible: '3. Visible systems', tested: '4. Tested systems', enforcement: '5. Enforcement', redress: '6. Redress' };

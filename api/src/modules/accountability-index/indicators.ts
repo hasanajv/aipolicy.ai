@@ -11,8 +11,8 @@
 //     (an official source states it) — or, for indicators of what can be SEEN (de facto visibility), a confirmed
 //     observation "no evidence found" (a person searched the named official places on a recorded date);
 //   * a "level" source returns a share between 0 and 1 (e.g. the share of due duties delivered on time).
-// The indicator's value for a unit is the highest level any source supports (a "yes" outweighs an older "no"), with the
-// records that gave it. A unit without any such record is "not recorded": MISSING DATA NEVER COUNTS AS ZERO.
+// The indicator's value for a unit is the highest level any of its sources supports, with the records that gave it
+// (Phase 6 check, finding 13: this is what the code does; the dates of the records are not compared). A unit without any such record is "not recorded": MISSING DATA NEVER COUNTS AS ZERO.
 //
 // SQL only (boundary rule R1: no import of another dataset module). A table that does not exist on a database gives
 // nothing (not recorded). Records of a database whose public pages are not live yet (ds_datasets.public = false) are
@@ -59,8 +59,37 @@ export interface Indicator {
 }
 
 // ---------------------------------------------------------------- unit and query helpers
-/** A US state where the record names one ("US-CA"), else the country (ISO alpha-2 or EU). */
-const UNIT = (country: string, jurisdiction: string) => `(CASE WHEN ${jurisdiction} ~ '^US-[A-Z]{2}$' THEN ${jurisdiction} ELSE ${country} END)`;
+/** US states by name (Phase 6 check, findings 1, 2, 4): records name states in words ("Connecticut",
+ *  "United States — California", "San Francisco, California"); the index needs "US-XX". */
+export const US_STATES: Record<string, string> = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia',
+  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine',
+  MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada',
+  NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon',
+  PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia',
+  WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+};
+/** Country names as records write them where they differ from the countries table. */
+const ALIASES: Record<string, string> = {
+  'european union': 'EU', 'republic of korea': 'KR', 'korea': 'KR', 'korea, republic of': 'KR', 'uk': 'GB', 'great britain': 'GB', 'usa': 'US',
+  'united states of america': 'US', "people's republic of china": 'CN', 'türkiye': 'TR', 'turkey': 'TR', 'russian federation': 'RU', 'viet nam': 'VN',
+  'czech republic': 'CZ', 'the netherlands': 'NL',
+};
+const sqlStr = (v: string) => `'${v.replace(/'/g, "''")}'`;
+const VALUES = (m: Record<string, string>, swap = false) => Object.entries(m).map(([k, v]) => `(${sqlStr(swap ? v.toLowerCase() : k)}, ${sqlStr(swap ? k : v)})`).join(', ');
+/** The state named in a text ("United States — California", "San Francisco, California", "Connecticut"), as US-XX, or NULL. */
+const STATE_OF = (e: string) => `(SELECT 'US-' || s.c FROM (VALUES ${VALUES(US_STATES, true)}) s(n, c)
+    WHERE s.n = lower(btrim(regexp_replace(regexp_replace(${e}, '^United States( of America)?\\s*[—–:-]\\s*', '', 'i'), '^.*,\\s*', ''))) LIMIT 1)`;
+/** A jurisdiction written as a code or a name, as a unit code: a code as it is; "European Union" EU; a country by name
+ *  (the countries table, then the aliases); "United States — <state>" the state. NULL when nothing matches. */
+export const UNIT_OF_NAME = (e: string) => `(CASE WHEN ${e} ~ '^(US-[A-Z]{2}|[A-Z]{2}|EU)$' THEN ${e}
+    WHEN ${e} ~* '^United States( of America)?\\s*[—–:-]' THEN ${STATE_OF(e)}
+    ELSE coalesce((SELECT a.c FROM (VALUES ${VALUES(ALIASES)}) a(n, c) WHERE a.n = lower(btrim(${e})) LIMIT 1),
+                  (SELECT k.code FROM countries k WHERE lower(k.name) = lower(btrim(${e})) LIMIT 1), ${STATE_OF(e)}) END)`;
+/** A record's unit: "US-XX" where it names a US state (as a code or, for a US record, in words: such records count for
+ *  the state, not for the United States as a country), else the country (ISO alpha-2 or EU). */
+const UNIT = (country: string, jurisdiction: string) => `(CASE WHEN ${jurisdiction} ~ '^US-[A-Z]{2}$' THEN ${jurisdiction}
+    WHEN ${country} = 'US' AND ${jurisdiction} IS NOT NULL AND ${STATE_OF(jurisdiction)} IS NOT NULL THEN ${STATE_OF(jurisdiction)} ELSE ${country} END)`;
 const ref = (dataset: string, id: string, title: string, page: string, url: string) =>
   `jsonb_build_object('dataset', '${dataset}', 'id', ${id}, 'title', ${title}, 'page', ${page}, 'official_url', ${url})`;
 const firstSource = (o = 'o') => `(SELECT s.url FROM obs_sources s WHERE s.record_id = ${o}.id ORDER BY s.position LIMIT 1)`;
@@ -87,7 +116,7 @@ const IN_FORCE = `('in_force','partially_applicable','fully_applicable','amended
 /** AI Law Provision Matrix: published cells of laws in force, coded article by article. present 1, partial 0.5, absent 0
  *  (the highest over the jurisdiction's coded laws in force; "unclear" and "not applicable" are not recorded). */
 function LPM(keys: string[]): string {
-  return `SELECT ${UNIT('l.jurisdiction', 'l.jurisdiction')} AS j,
+  return `SELECT coalesce(${UNIT_OF_NAME('l.jurisdiction')}, r.country) AS j,
       (CASE c.value WHEN 'present' THEN 1 WHEN 'partial' THEN 0.5 ELSE 0 END)::numeric AS level, count(*)::int AS n,
       jsonb_agg(${ref('law-provisions', `l.id || ':' || c.provision_key`, `l.short_name || ' (' || coalesce(c.articles, 'article not stated') || ')'`, `'/ai-law-provisions/?law=' || l.id`, 'c.source_url')} ORDER BY l.id, c.provision_key) AS refs
     FROM lpm_cells c JOIN lpm_laws l ON l.id = c.law_id AND l.codebook_version = c.codebook_version
@@ -100,7 +129,11 @@ function LPM(keys: string[]): string {
 /** Governance Implementation: the latest CONFIRMED observation of an APPROVED indicator per jurisdiction.
  *  yes → 1; no (an official source states it) → 0; for a count, > 0 → 1 and 0 stated → 0;
  *  "no evidence found" → 0 only where `seenZero` (indicators of what can be seen); otherwise not recorded. */
+/** Phase 6 check, finding 7: until the owner decides whether a recorded search with "no evidence found" counts as 0,
+ *  it is NOT recorded (missing data never counts as zero). Set to true only on the owner's decision. */
+export const NO_EVIDENCE_COUNTS_AS_ZERO = false;
 function GOV(indicator: string, o: { seenZero?: boolean; count?: boolean } = {}): string {
+  if (!NO_EVIDENCE_COUNTS_AS_ZERO) o = { ...o, seenZero: false };
   const lvl = o.count
     ? `CASE WHEN g.value_status = 'value' AND g.value_number > 0 THEN 1 WHEN g.value_status = 'value' AND g.value_number = 0 THEN 0 ${o.seenZero ? `WHEN g.value_status = 'no_evidence_found' THEN 0` : ''} END`
     : `CASE WHEN g.value_status = 'value' AND g.value_code = 'yes' THEN 1 WHEN g.value_status = 'value' AND g.value_code = 'no' THEN 0 ${o.seenZero ? `WHEN g.value_status = 'no_evidence_found' THEN 0` : ''} END`;
@@ -115,7 +148,8 @@ function GOV(indicator: string, o: { seenZero?: boolean; count?: boolean } = {})
 /** Duties on the state: published delivery rows of published duties, per tracked unit, whose due date has passed. */
 const SD_BASE = `FROM sd_delivery v JOIN sd_duties t ON t.id = v.duty_id JOIN sd_units u ON u.duty_id = v.duty_id AND u.unit_code = v.unit_code
     WHERE v.state = 'published' AND t.state = 'published' AND v.status NOT IN ('not_yet_due','not_assessed') AND coalesce(u.country, u.jurisdiction) IS NOT NULL`;
-const SD_UNIT = UNIT('coalesce(u.country, u.jurisdiction)', 'u.jurisdiction');
+// 'self' units have no country: their jurisdiction is a name ("European Union", "Italy", "California") (finding 2)
+const SD_UNIT = `(CASE WHEN u.country IS NOT NULL THEN ${UNIT('u.country', 'u.jurisdiction')} ELSE ${UNIT_OF_NAME('u.jurisdiction')} END)`;
 const SD_REF = ref('state-duties', `v.duty_id || ':' || v.unit_code`, `t.what || ' (' || u.unit_name || ')'`, `'/ai-law-provisions/state-duties/law/?law=' || t.law_id`, 'coalesce(v.evidence_url, t.source_url)');
 const DELIVERED = `CASE WHEN v.status IN ('done','done_after_deadline','as_reported_by_commission') THEN 1 WHEN v.status = 'partly' THEN 0.5 ELSE 0 END`;
 function SD_MAX(cond: string): string {
@@ -132,27 +166,37 @@ const REGISTER = `SELECT s.jurisdiction AS j, (CASE WHEN s.level IN ('national',
   FROM algo_sources s JOIN LATERAL (SELECT count(*)::int AS n FROM algo_systems a WHERE a.source_id = s.id AND a.withdrawn_at IS NULL AND a.hidden_at IS NULL) x ON true
   WHERE s.kind = 'official_register' AND s.ingested AND s.url IS NOT NULL AND x.n > 0 AND s.jurisdiction ~ '^([A-Z]{2}|EU|US-[A-Z]{2})$'
   GROUP BY 1, 2`;
-/** The Register's coverage list at national level: "none found" (searched, no official register) → 0; found but not
- *  held → 0.5. */
-const REGISTER_COVERAGE = `SELECT c.iso2 AS j, (CASE c.result WHEN 'none_found' THEN 0 ELSE 0.5 END)::numeric AS level, count(*)::int AS n,
-    jsonb_agg(${ref('algorithm-register', `'coverage:' || c.id`, `coalesce(c.register_name, 'Coverage check: ' || c.country) || ' (' || c.result || ')'`, `'/intelligence-hub/algorithm-register/country/?code=' || c.iso2`, 'c.url')} ORDER BY c.id) AS refs
-  FROM algo_coverage c WHERE c.iso2 ~ '^([A-Z]{2}|EU)$' AND c.result IN ('none_found','found_not_ingested') AND coalesce(c.level, 'national') IN ('national','supranational')
+/** The Register's coverage list (Phase 6 check, findings 5 and 9): an official register FOUND at national or Union level
+ *  counts 1 with its URL, whether or not the Register holds its entries yet (our backlog is not the jurisdiction's).
+ *  "None found" is aipolicy's own search, not an official statement: it is not recorded (missing data never counts as
+ *  zero). A level is normalised ("national (federal; …)" is national); a missing level is not taken as national. */
+const REGISTER_COVERAGE = `SELECT c.iso2 AS j, 1::numeric AS level, count(*)::int AS n,
+    jsonb_agg(${ref('algorithm-register', `'coverage:' || c.id`, `coalesce(c.register_name, 'Register: ' || c.country)`, `'/intelligence-hub/algorithm-register/country/?code=' || c.iso2`, 'c.url')} ORDER BY c.id) AS refs
+  FROM algo_coverage c WHERE c.iso2 ~ '^([A-Z]{2}|EU)$' AND c.result = 'found_not_ingested' AND c.url ~ '^https?://' AND lower(btrim(coalesce(c.level, ''))) ~ '^(national|supranational|union)'
   GROUP BY 1, 2`;
-/** Share of the held register entries of a jurisdiction that state whether an impact assessment was made. */
-const REGISTER_IA_SHARE = `SELECT a.jurisdiction AS j, round(avg(CASE WHEN a.impact_assessment <> 'not_stated' THEN 1 ELSE 0 END)::numeric, 4) AS level, count(*)::int AS n,
-    jsonb_build_array(${ref('algorithm-register', `'entries:' || a.jurisdiction`, `count(*) || ' register entries held'`, `'/intelligence-hub/algorithm-register/country/?code=' || a.jurisdiction`, 'NULL::text')}) AS refs
-  FROM algo_systems a JOIN algo_sources s ON s.id = a.source_id
-  WHERE s.kind = 'official_register' AND a.withdrawn_at IS NULL AND a.hidden_at IS NULL AND a.jurisdiction ~ '^([A-Z]{2}|EU|US-[A-Z]{2})$'
-  GROUP BY 1`;
+/** Share of the held register entries of a jurisdiction that state whether an impact assessment was made (Phase 6
+ *  check, findings 6 and 21): only for official registers that publish an impact-assessment field (fields_available
+ *  names "impact_assessment"), so the share measures the register, not our ingestion. The evidence is the register
+ *  source record(s) with their official URL, never an aggregate without a source. */
+const REGISTER_IA_SHARE = `WITH e AS (
+    SELECT a.jurisdiction AS j, a.source_id, a.impact_assessment FROM algo_systems a JOIN algo_sources s ON s.id = a.source_id
+    WHERE s.kind = 'official_register' AND s.url IS NOT NULL AND a.withdrawn_at IS NULL AND a.hidden_at IS NULL AND a.jurisdiction ~ '^([A-Z]{2}|EU|US-[A-Z]{2})$'
+      AND jsonb_typeof(s.fields_available) = 'array' AND s.fields_available ? 'impact_assessment')
+  SELECT e.j, round(avg(CASE WHEN e.impact_assessment <> 'not_stated' THEN 1 ELSE 0 END)::numeric, 4) AS level, count(*)::int AS n,
+    (SELECT jsonb_agg(${ref('algorithm-register', 's.id', `s.name || ' (register entries held)'`, `'/intelligence-hub/algorithm-register/country/?code=' || e.j`, 's.url')} ORDER BY s.id)
+       FROM algo_sources s WHERE s.id IN (SELECT DISTINCT e2.source_id FROM e e2 WHERE e2.j = e.j)) AS refs
+  FROM e GROUP BY e.j`;
 
-const ENF_DECIDED = `x.decided_on IS NOT NULL AND x.procedural_status IN ('preliminary_finding','final_decision','under_appeal','overturned','settled','closed_without_finding')`;
+/** Phase 6 check, finding 11: a regulator or court "decided" a case = a final decision, a settlement, or a decision under
+ *  appeal (preliminary findings, overturned and closed-without-finding records are not decisions on the case). */
+const ENF_DECIDED = `x.decided_on IS NOT NULL AND x.procedural_status IN ('final_decision','under_appeal','settled')`;
 
 const yes = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'yes', dataset, needs, sql });
 const yesNo = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'yes_no', dataset, needs, sql });
 const no = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'no', dataset, needs, sql });
 const level = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'level', dataset, needs, sql });
 const gov = (id: string, name: string, o: { seenZero?: boolean; count?: boolean } = {}) =>
-  yesNo(`Governance Implementation ${id} "${name}" (confirmed; yes 1, an official source stating no 0${o.seenZero ? ', a recorded search with no evidence found 0' : ''})`, 'governance-implementation', 'gov_observations', GOV(id, o));
+  yesNo(`Governance Implementation ${id} "${name}" (confirmed; yes 1, an official source stating no 0${o.seenZero && NO_EVIDENCE_COUNTS_AS_ZERO ? ', a recorded search with no evidence found 0' : ''})`, 'governance-implementation', 'gov_observations', GOV(id, o));
 const LPM_GATE = `SELECT coalesce((SELECT public_api FROM lpm_settings LIMIT 1), false) AS ok`;
 const SD_GATE = `SELECT coalesce((SELECT public_api FROM sd_settings LIMIT 1), false) AS ok`;
 const lpm = (keys: string[], what: string): Source => ({ ...yesNo(`AI Law Provision Matrix, ${what} (published cells of laws in force: present 1, partly 0.5, absent 0)`, null, 'lpm_cells', LPM(keys)), gate: LPM_GATE });
@@ -160,7 +204,7 @@ const sd = (src: Source): Source => ({ ...src, gate: SD_GATE });
 
 const NR_DEFAULT = 'Not recorded when no published record of the sources gives a level. Not recorded is never counted as 0: it lowers coverage, not the score.';
 
-export const INDICATORS: readonly Indicator[] = [
+const INDICATORS_AS_WRITTEN: readonly Indicator[] = [
   // ------------------------------------------------------------------ 1. Rules
   { id: 'R1', pillar: 'rules', name: 'Transparency towards people affected', question: 'Does binding law require that people are told when AI is used on them?',
     rule: 'Highest level among the published Provision Matrix cells "transparency towards users" of the jurisdiction\'s coded laws in force (present 1, partly 0.5, absent 0); otherwise a confirmed Governance Implementation value of GOV-PST-01 (yes 1, no 0).',
@@ -189,9 +233,9 @@ export const INDICATORS: readonly Indicator[] = [
     database: 'Rules in Practice Tracker (duties on the state); Governance Implementation', notRecorded: `${NR_DEFAULT} Duties not yet due and duties not yet assessed are not counted.`,
     sources: [sd(yesNo('Duties on the state: authority designation, due and assessed', 'state-duties', 'sd_delivery', SD_MAX(`t.duty_type = 'authority_designation'`))), gov('GOV-INS-01', 'Competent authority for AI designated in law')] },
   { id: 'P2', pillar: 'practice', name: 'Deadlines met', question: 'Of the duties on the state that are due, what share was delivered on time?',
-    rule: 'Share of the unit\'s published, due and assessed duties delivered on time ("done"); delivered late, partly or no official notice found count 0; "as reported by the European Commission" is left out (its timing is not stated).',
+    rule: 'Share of the unit\'s published, due and assessed duties delivered on time ("done"); delivered late, partly (with a recorded delivery date) or no official notice found count 0; "as reported by the European Commission" and "partly" without a delivery date are left out (their timing is not stated).',
     database: 'Rules in Practice Tracker (duties on the state)', notRecorded: `${NR_DEFAULT} A unit with no due, assessed duty is not recorded.`,
-    sources: [sd(level('Duties on the state: share delivered on time', 'state-duties', 'sd_delivery', SD_SHARE(`CASE WHEN v.status = 'done' THEN 1 ELSE 0 END`, `v.status <> 'as_reported_by_commission'`)))] },
+    sources: [sd(level('Duties on the state: share delivered on time', 'state-duties', 'sd_delivery', SD_SHARE(`CASE WHEN v.status = 'done' THEN 1 ELSE 0 END`, `v.status <> 'as_reported_by_commission' AND (v.status <> 'partly' OR v.delivered_on IS NOT NULL)`)))] },
   { id: 'P3', pillar: 'practice', name: 'Guidance issued', question: 'Has the guidance or implementing rules the law requires been issued?',
     rule: 'For published "guidance" and "implementing rules" duties that are due: delivered 1, partly 0.5, no official notice found 0; the highest over the unit\'s duties.',
     database: 'Rules in Practice Tracker (duties on the state)', notRecorded: NR_DEFAULT,
@@ -208,15 +252,14 @@ export const INDICATORS: readonly Indicator[] = [
 
   // ------------------------------------------------------------------ 3. Visible systems
   { id: 'V1', pillar: 'visible', name: 'Official algorithm register exists and is populated', question: 'Can the public look up which AI and algorithmic systems public bodies use?',
-    rule: 'An official register at national or Union level whose entries the Global Algorithm Register holds 1; regional or local registers only, or a register found whose entries are not held, 0.5; the Register\'s coverage check found none at national level 0. Otherwise GOV-REG-01 (yes 1, no 0).',
+    rule: 'An official register at national or Union level 1, whether or not the Global Algorithm Register holds its entries yet (linked to the register); regional or local registers only 0.5. Otherwise GOV-REG-01 (yes 1, no 0). aipolicy\'s own search that found no register is not recorded.',
     database: 'Global Algorithm Register; Governance Implementation', notRecorded: NR_DEFAULT,
-    sources: [yes('Global Algorithm Register: official registers held', null, 'algo_sources', REGISTER), no('Global Algorithm Register coverage check (none found 0, found but not held 0.5)', null, 'algo_coverage', REGISTER_COVERAGE),
+    sources: [yes('Global Algorithm Register: official registers held', null, 'algo_sources', REGISTER), yes('Global Algorithm Register coverage list: official national register found (with its address)', null, 'algo_coverage', REGISTER_COVERAGE),
       gov('GOV-REG-01', 'Official public register of algorithmic or AI systems at national or Union level')] },
   { id: 'V2', pillar: 'visible', name: 'Register entries say whether an impact assessment was made', question: 'Do the register entries tell the public whether the system was assessed?',
-    rule: 'Share of the jurisdiction\'s held official-register entries whose impact-assessment field is stated (not "not stated"). Where the Register\'s coverage check found no register at national level: 0.',
+    rule: 'Share of the jurisdiction\'s held official-register entries whose impact-assessment field is stated (not "not stated"), only for registers that publish an impact-assessment field. Where no such register is held, the indicator does not apply and is not recorded.',
     database: 'Global Algorithm Register', notRecorded: NR_DEFAULT,
-    sources: [level('Global Algorithm Register: share of entries stating an impact assessment', null, 'algo_systems', REGISTER_IA_SHARE),
-      no('Global Algorithm Register coverage check: none found', null, 'algo_coverage', REGISTER_COVERAGE.replace(`c.result IN ('none_found','found_not_ingested')`, `c.result = 'none_found'`))] },
+    sources: [level('Global Algorithm Register: share of entries stating an impact assessment', null, 'algo_systems', REGISTER_IA_SHARE)] },
   { id: 'V3', pillar: 'visible', name: 'Impact assessments published', question: 'Has at least one completed AI impact assessment been published?',
     rule: 'A published Impact Assessment Registry record of a completed assessment whose document or summary is published 1; otherwise GOV-IAS-03 (yes 1; a recorded search with no evidence found 0).',
     database: 'Impact Assessment Registry (Global Algorithm Register); Governance Implementation', notRecorded: NR_DEFAULT,
@@ -224,9 +267,8 @@ export const INDICATORS: readonly Indicator[] = [
       gov('GOV-IAS-03', 'Completed impact assessment published', { seenZero: true })] },
   { id: 'V4', pillar: 'visible', name: 'AI procurement findable', question: 'Can the public find what AI public bodies buy?',
     rule: 'A published procurement record of an AI contract award or tender, linked to its official notice, 1; otherwise GOV-PRC-02 (yes 1; a recorded search with no evidence found 0).',
-    database: 'Public AI Procurement Database; Procurement & Vendor Database; Governance Implementation', notRecorded: NR_DEFAULT,
+    database: 'Public AI Procurement Database; Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [yes('Public AI Procurement Database: published contract or tender', 'public-procurement', 'ppr_contracts', OBS('public-procurement', 'ppr_contracts', `x.notice_url IS NOT NULL`, { url: 'x.notice_url' })),
-      yes('Procurement & Vendor Database: published award or contract', 'procurement', 'pr_procurements', OBS('procurement', 'pr_procurements', `x.procurement_stage IN ('award','contract')`)),
       gov('GOV-PRC-02', 'Award of an AI-related public contract published', { seenZero: true })] },
   { id: 'V5', pillar: 'visible', name: 'Public bodies publish statements on their AI use', question: 'Do public bodies tell the public how they use AI?',
     rule: 'GOV-PST-02: yes 1; a recorded search with no evidence found 0.',
@@ -253,7 +295,7 @@ export const INDICATORS: readonly Indicator[] = [
 
   // ------------------------------------------------------------------ 5. Enforcement
   { id: 'E1', pillar: 'enforcement', name: 'Regulator decision on AI', question: 'Has a regulator decided at least one case concerning AI?',
-    rule: 'A published Enforcement record of a regulatory action with a decision date and a decision (preliminary finding, final decision, appeal, settlement or closure) 1; otherwise GOV-ENF-02 (yes 1; a recorded search with no evidence found 0).',
+    rule: 'A published Enforcement record of a regulatory action with a decision date and a final decision, a settlement or a decision under appeal 1; otherwise GOV-ENF-02 (yes 1; a recorded search with no evidence found 0).',
     database: 'AI Enforcement & Litigation Tracker; Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [yes('Enforcement: regulatory decision', 'enforcement', 'enf_actions', OBS('enforcement', 'enf_actions', `x.action_type = 'regulatory' AND ${ENF_DECIDED}`, { url: 'x.official_decision_url' })),
       gov('GOV-ENF-02', 'Final decision by a regulator or court concerning an AI system published', { seenZero: true })] },
@@ -302,6 +344,12 @@ export const INDICATORS: readonly Indicator[] = [
     sources: [gov('GOV-IND-03', 'Data protection authority with powers over automated decisions')] },
 ];
 
+/** While "no evidence found" is not recorded (finding 7), the rule texts say so instead of "… 0". */
+const NO_EVIDENCE_NOTE = ' A recorded search with no evidence found is not recorded until the owner decides how it counts.';
+export const INDICATORS: readonly Indicator[] = NO_EVIDENCE_COUNTS_AS_ZERO ? INDICATORS_AS_WRITTEN : INDICATORS_AS_WRITTEN.map((i) => {
+  const rule = i.rule.replace(/;? ?a recorded search with no evidence found 0/g, '').replace(/ \(\)/g, '').replace(/ Where a recorded search found no decision \(GOV-ENF-02, no evidence found\): 0\./, '');
+  return rule === i.rule ? i : { ...i, rule: rule + NO_EVIDENCE_NOTE, sources: i.sources.map((x) => ({ ...x, label: x.label.replace(/: a recorded search with no evidence found$/, ': a recorded search with no evidence found (not recorded until the owner decides)') })) };
+});
 export const indicatorsOf = (p: PillarId) => INDICATORS.filter((i) => i.pillar === p);
 /** The number of recorded indicators a pillar needs (ceil(80 %)). */
 export const needed = (p: PillarId) => Math.ceil(THRESHOLD * indicatorsOf(p).length - 1e-9);

@@ -12,6 +12,12 @@ robustness) is `docs/INDEX-METHOD.md`; this file is how the index is computed, r
 - Under the switches of 7 Dec 2026 few jurisdictions can be scored: Duties on the state, Where to turn and the Public AI
   Procurement Database are not public yet, so their indicators are "not recorded". The threshold is not lowered.
 
+- **Phase 6 check applied (8 Dec 2026, Phase 8):** coding fixes 1–7, 9–11, 13, 15–18, 21 are in the code (see
+  `docs/checks/PHASE6-CHECK.md`); "no evidence found" is not recorded until the owner decides (`NO_EVIDENCE_COUNTS_AS_ZERO`);
+  withholding an edition no longer deletes its `ts_points` months; each edition lists, per source, rows returned, used and
+  dropped (`source_report`). The owner questions (no evidence = 0?, EU laws for member states?, US state actions for the US?)
+  are under "Waiting for owner".
+
 ## Pieces
 | Piece | Where |
 |---|---|

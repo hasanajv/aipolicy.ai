@@ -39,3 +39,6 @@
   .ofl-printing .ofl-letter__text.is-printing, .ofl-printing .ofl-letter__text.is-printing * { visibility: visible; }
   .ofl-printing .ofl-letter__text.is-printing { position: absolute; left: 0; top: 0; background: none; }
 }
+/* Phase 8 B #33: the placeholder fits a phone field; a long one ends with an ellipsis instead of a cut */
+.ofl-row input { text-overflow: ellipsis; }
+.ofl-row input::placeholder { font-size: 14px; }

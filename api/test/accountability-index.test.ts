@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { codedLaw, publishAll, q, type Ctx } from './state-duties-fixture.js';
-import { INDICATORS, PILLARS, THRESHOLD, needed, indicatorsOf } from '../src/modules/accountability-index/indicators.js';
+import { INDICATORS, PILLARS, THRESHOLD, needed, indicatorsOf, UNIT_OF_NAME } from '../src/modules/accountability-index/indicators.js';
 import { scoreUnit, robustness, cronbach, WEIGHTINGS, AGGREGATIONS, rankRange, aggregate } from '../src/modules/accountability-index/compute.js';
 import { computeEdition, publishEdition, withholdEdition, monthlyIndex, latestPublished, diff } from '../src/modules/accountability-index/edition.js';
 import { STEPS } from '../src/jobs/monthly-update.js';
@@ -99,12 +99,17 @@ async function world(ctx: Ctx) {
   const G = async (j: string, m: Record<string, 'yes' | 'no' | 'none' | number>) => { for (const [k, v] of Object.entries(m)) await gov(db, sid, j, k, v); };
   await G('DE', { 'GOV-PST-01': 'yes', 'GOV-OVR-01': 'yes', 'GOV-CMP-01': 'yes', 'GOV-OVR-03': 'yes', 'GOV-IAS-01': 'yes', 'GOV-STD-01': 'yes', 'GOV-REG-01': 'yes', 'GOV-IAS-03': 'yes', 'GOV-PRC-02': 'yes', 'GOV-PST-02': 'yes',
     'GOV-IND-02': 'yes', 'GOV-RES-02': 'yes', 'GOV-IND-01': 'yes', 'GOV-ENF-01': 'yes', 'GOV-ENF-03': 2, 'GOV-CMP-02': 'yes', 'GOV-CMP-03': 3, 'GOV-IND-03': 'yes' });
-  await G('FR', { 'GOV-PST-01': 'yes', 'GOV-OVR-01': 'yes', 'GOV-CMP-01': 'no', 'GOV-OVR-03': 'yes', 'GOV-IAS-01': 'no', 'GOV-STD-01': 'yes', 'GOV-REG-01': 'no', 'GOV-IAS-03': 'none', 'GOV-PRC-02': 'none', 'GOV-PST-02': 'none',
-    'GOV-IND-02': 'none', 'GOV-RES-02': 'no', 'GOV-IND-01': 'yes', 'GOV-ENF-02': 'none', 'GOV-ENF-01': 'yes', 'GOV-ENF-03': 0, 'GOV-CMP-02': 'none', 'GOV-CMP-03': 0, 'GOV-IND-03': 'yes' });
+  await G('FR', { 'GOV-PST-01': 'yes', 'GOV-OVR-01': 'yes', 'GOV-CMP-01': 'no', 'GOV-OVR-03': 'yes', 'GOV-IAS-01': 'no', 'GOV-STD-01': 'yes', 'GOV-REG-01': 'no', 'GOV-IAS-03': 'yes', 'GOV-PRC-02': 'yes', 'GOV-PST-02': 'yes',
+    'GOV-IND-02': 'yes', 'GOV-RES-02': 'no', 'GOV-IND-01': 'yes', 'GOV-ENF-02': 'yes', 'GOV-ENF-01': 'yes', 'GOV-ENF-03': 0, 'GOV-CMP-02': 'yes', 'GOV-CMP-03': 0, 'GOV-IND-03': 'yes' });
   // a jurisdiction with one recorded value only: not yet scored
   await G('JP', { 'GOV-OVR-03': 'no' });
   // a de jure "no evidence found" is not a "no": not recorded
   await G('IT', { 'GOV-OVR-01': 'none' });
+  // Phase 6 check, finding 7: until the owner decides, a recorded search with "no evidence found" is not recorded either
+  await G('ES', { 'GOV-IAS-03': 'none', 'GOV-ENF-02': 'none' });
+  // FR: a court decision (litigation) with its official text, so its enforcement pillar rests on records, not on searches
+  const enfFR = await obs(db, 'enforcement', 'enf_actions', 'FR', 'Court decision on an automated decision (test)', sid);
+  await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,'litigation','final_decision','2026-09-01','none','https://court.example.fr/decision')`, [enfFR]);
   const enf = await obs(db, 'enforcement', 'enf_actions', 'DE', 'Regulator decision on a scoring system (test)', sid);
   await db.query(`INSERT INTO enf_actions (id, action_type, procedural_status, decided_on, sanction_type, official_decision_url) VALUES ($1,'regulatory','final_decision','2026-10-01','fine','https://regulator.example.de/decision')`, [enf]);
   const accDE = await obs(db, 'accountability', 'acc_mechanisms', 'DE', 'Complaint to the authority (test)', sid, 'AC');
@@ -137,7 +142,8 @@ describe('Accountability Index: editions from published records', () => {
     expect(de.indicators.P1!.evidence[0]!.page).toMatch(/^\/ai-law-provisions\/state-duties\/law\/\?law=/);
     expect(de.indicators.P1!.value).toBe(1); expect(fr.indicators.P1!.value).toBe(0);   // designated late / no official notice found
     expect(de.indicators.P2!.value).toBe(0);                                              // delivered, but not on time
-    expect(fr.indicators.V3!.value).toBe(0);                                              // visibility: a recorded search found nothing
+    expect(fr.indicators.V1!.value).toBe(0);                                              // an official source states "no"
+    expect(e.data.units.find((u) => u.code === 'ES')).toBeUndefined();                     // "no evidence found": not recorded (finding 7)
     expect(fr.indicators.D2!.value).toBe(0);                                              // route reported unavailable
     expect(fr.indicators.D3!.value).toBeNull();                                           // nothing recorded: not 0
     const it_ = e.data.units.find((u) => u.code === 'IT');
@@ -264,5 +270,24 @@ describe('Accountability Index: public API, admin and "Challenge a score"', () =
     const corr = await (await get('/corrections')).json() as any;
     expect(corr.items[0]).toMatchObject({ unit: 'FR', corrected_on: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
     await expect(q(ctx, `DELETE FROM aai_challenges`)).rejects.toThrow(/never deleted/);
+  });
+});
+
+// Phase 6 check (8 Dec 2026), findings 1, 2 and 4: records name jurisdictions in words; the index needs unit codes.
+describe('Accountability Index: units from the names real records use', () => {
+  it('maps law, duty and state names to unit codes; a state record counts for the state, not the United States', async () => {
+    const ctx = await setup();
+    const unit = async (name: string | null) => (await ctx.db.query<{ u: string | null }>(`SELECT ${UNIT_OF_NAME('$1::text')} AS u`, [name])).rows[0]!.u;
+    expect(await unit('European Union')).toBe('EU');
+    expect(await unit('Italy')).toBe('IT');
+    expect(await unit('Republic of Korea')).toBe('KR');
+    expect(await unit('United States — California')).toBe('US-CA');
+    expect(await unit('Texas')).toBe('US-TX');
+    expect(await unit('DE')).toBe('DE');
+    expect(await unit('US-NY')).toBe('US-NY');
+    expect(await unit('Atlantis')).toBeNull();
+    // the coverage check's "none found" (our own search) is not coded at all; V2 has no "none found" zero
+    expect(INDICATORS.find((i) => i.id === 'V2')!.sources.some((s) => /none_found/.test(s.sql))).toBe(false);
+    expect(INDICATORS.find((i) => i.id === 'V1')!.sources.some((s) => /'none_found'/.test(s.sql))).toBe(false);
   });
 });

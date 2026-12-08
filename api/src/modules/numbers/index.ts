@@ -183,14 +183,18 @@ export const NUMBERS: readonly Def[] = [
       count('delivery_checks', 'Delivery checks recorded (duty × jurisdiction or body)', dn, { headline: true }),
       share('done', 'Checks showing the duty done (on time or late)', d('done') + d('done_after_deadline'), assessed, { note: 'Base: checks with an assessed status (not "not yet due" and not "not assessed").' }),
       count('deadlines_ahead', 'Deadlines in the next 12 months', await one(db, `SELECT count(*) AS n ${SETS.duties} AND d.deadline_on ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND d.deadline_on::date BETWEEN $1::date AND ($1::date + interval '12 months')`, [today(now)]), { headline: true }),
-      count('designated', 'Jurisdictions with a competent authority for AI designated in law', await one(db, `SELECT count(DISTINCT g.jurisdiction) AS n FROM gov_observations g WHERE g.review_state = 'confirmed' AND g.indicator_id = 'GOV-INS-01' AND g.value_code = 'yes'`), { unit: 'jurisdictions', headline: true }),
     ];
+    // Phase 8 B #7: with no confirmed observation of GOV-INS-01 at all, a 0 would be an empty field shown as a finding:
+    // the figure is then not shown and is listed under "Not counted, and why".
+    const insObs = await one(db, `SELECT count(*) AS n FROM gov_observations g WHERE g.review_state = 'confirmed' AND g.indicator_id = 'GOV-INS-01'`);
+    if (insObs > 0) figures.push(count('designated', 'Jurisdictions with a competent authority for AI designated in law', await one(db, `SELECT count(DISTINCT g.jurisdiction) AS n FROM gov_observations g WHERE g.review_state = 'confirmed' AND g.indicator_id = 'GOV-INS-01' AND g.value_code = 'yes'`), { unit: 'jurisdictions', headline: true }));
     const charts: Chart[] = [
       seg('delivery_status', 'Delivery checks by status', ['done', 'done_after_deadline', 'partly', 'as_reported_by_commission', 'no_official_notice_found', 'not_yet_due', 'not_assessed'], delivery),
       await years(db, 'deadlines_per_year', 'Deadlines on the state falling due, per year', SETS.duties, 'd.deadline_on'),
       await bars(db, 'duties_by_type', 'Duties by kind', SETS.duties, 'd.duty_type'),
     ];
     return { base, figures, charts, not_counted: [
+      ...(insObs > 0 ? [] : ['Jurisdictions with a competent authority for AI designated in law: no confirmed observation of this indicator is recorded yet, so a count would show an empty field as 0.']),
       '"Missed" is not counted as such: a check without an official notice says "no official notice found", which is not proof that a deadline was missed.',
       'Guidance issued per year: guidance is not recorded with a common date field yet.',
     ] };

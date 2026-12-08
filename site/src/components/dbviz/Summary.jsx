@@ -47,7 +47,7 @@ export default function DbSummary({ id, total, jurisdictions, jurisdictionsRule 
       <h2 class="visually-hidden">{S.label}</h2>
       <dl class="dv-glance__figs">
         {!compact && <div><dt>{recordsLabel ?? S.records}</dt><dd>{t != null ? num(t) : '…'}</dd></div>}
-        {!compact && <div><dt>{S.jurisdictions}</dt><dd>{j != null ? num(j) : '…'}{inScope ? <small>{fill(S.jurisdictionsNote, { n: num(inScope) })}</small> : null}{rule && S.jurisdictionsRule ? <small class="dv-glance__rule">{S.jurisdictionsRule}</small> : null}</dd></div>}
+        {!compact && j !== 0 && <div><dt>{S.jurisdictions}</dt><dd>{j != null ? num(j) : '…'}{inScope ? <small>{fill(S.jurisdictionsNote, { n: num(inScope) })}</small> : null}{rule && S.jurisdictionsRule ? <small class="dv-glance__rule">{S.jurisdictionsRule}</small> : null}</dd></div>}
         {!(compact && span === null) && <div><dt>{S.span}</dt>
           {noDate ? <dd class="dv-glance__txt">{S.spanNone}<small>{S.spanNoneNote}</small></dd>
             : span?.from ? <dd class="dv-glance__txt">{fmtDate(span.from)} – {fmtDate(span.to)}{span.earlier ? <small>{fill(S.spanEarlier, { n: num(span.earlier) })}</small> : null}{span.undated ? <small>{fill(S.spanUndated, { n: num(span.undated) })}</small> : null}</dd>

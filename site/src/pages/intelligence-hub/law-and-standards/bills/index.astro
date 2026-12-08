@@ -25,7 +25,7 @@ const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: B.title }];
             <h3><a href={billHref(b.slug)}>{b.short_title}</a></h3>
             <p class="p10-meta">{B.stageReached}: <strong>{stageLabel(b.stage_reached)}</strong>{b.stage_reached_date && <> ({B.since} {fmtDate(b.stage_reached_date)})</>}</p>
             {b.side_states?.map((s) => <p class="p10-meta"><span class="p10-pill">{LIVE.side_states[s.state]}</span> {s.what && <span>{s.what}</span>}{s.date && <> · {fmtDate(s.date)}</>}</p>)}
-            <Stages reached={b.stage_reached} label={`${b.bill_number}: ${B.stageReached}`} />
+            <Stages reached={b.stage_reached} label={`${b.bill_number}: ${B.stageReached}`} compact />
           </article>
         ))}
       </div>

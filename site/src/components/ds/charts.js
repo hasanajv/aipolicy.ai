@@ -17,14 +17,26 @@ const fit = (t, w, fs) => { const n = Math.max(4, Math.floor(w / (fs * 0.56))); 
  * Stacked horizontal bars. rows: [{ label, vals: [n, …], suffix? }]; series: [{ name, color }];
  * o: { W, labelW, bh, gap, max, ticks, axis, values, fs, label (aria), ann: [{ row, at, key, text: [..], x }] }.
  */
+/** Up to two lines: as many words as fit on the first, the rest (cut if needed) on the second. */
+function wrap2(label, w, fs) {
+  const t = String(label ?? '');
+  if (fit(t, w, fs) === t) return [t];
+  const words = t.split(' ');
+  let k = 1;
+  while (k < words.length && fit(words.slice(0, k + 1).join(' '), w, fs) === words.slice(0, k + 1).join(' ')) k++;
+  return [fit(words.slice(0, k).join(' '), w, fs), fit(words.slice(k).join(' '), w, fs)].filter(Boolean);
+}
 export function hbars(rows, series, o = {}) {
-  const W = o.W || 720, lw = o.labelW || 150, bh = o.bh || 16, gap = o.gap || 12, top = o.top ?? 6, rw = o.right || 40, pw = W - lw - rw, fs = o.fs || 12.5;
+  // o.wrap (Phase 8 B #22): a label too long for one line wraps once at a space instead of being cut
+  const W = o.W || 720, lw = o.labelW || 150, bh = o.bh || 16, top = o.top ?? 6, gap = o.wrap ? Math.max(o.gap || 12, Math.ceil((o.fs || 12.5) * 2.5 - (o.bh || 16))) : (o.gap || 12), rw = o.right || 40, pw = W - lw - rw, fs = o.fs || 12.5;
   const max = o.max || Math.max(1, ...rows.map((r) => r.vals.reduce((a, b) => a + b, 0))), H = top + rows.length * (bh + gap) + (o.axis === false ? 0 : 22);
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || 'Bar chart')}">`;
   if (o.axis !== false) (o.ticks || [0, max]).forEach((t) => { const x = lw + pw * t / max; s += `<line x1="${x}" y1="${top - 2}" x2="${x}" y2="${H - 20}" stroke="${C.grid}"/><text class="ax" x="${x}" y="${H - 5}" text-anchor="middle" font-size="${fs}">${t}</text>`; });
   rows.forEach((r, i) => {
     const y = top + i * (bh + gap); let x = lw; const tot = r.vals.reduce((a, b) => a + b, 0);
-    s += `<text class="lab" x="${lw - 10}" y="${y + bh / 2 + fs * 0.34}" text-anchor="end" font-size="${fs}">${esc(fit(r.label, lw - 14, fs))}</text>`;
+    const lines = o.wrap ? wrap2(r.label, lw - 14, fs) : [fit(r.label, lw - 14, fs)];
+    const ly = y + bh / 2 + fs * 0.34 - (lines.length - 1) * fs * 0.6;
+    s += `<text class="lab" x="${lw - 10}" y="${ly}" text-anchor="end" font-size="${fs}">${lines.length > 1 ? lines.map((t, k) => `<tspan x="${lw - 10}" dy="${k ? fs * 1.2 : 0}">${esc(t)}</tspan>`).join('') : esc(lines[0])}</text>`;
     const last = r.vals.map((v, j) => (v > 0 ? j : -1)).filter((j) => j >= 0).pop();
     r.vals.forEach((v, j) => {
       if (!v) return;
