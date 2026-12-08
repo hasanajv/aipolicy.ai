@@ -1,0 +1,886 @@
+{
+ "release": "dec19-2026-12-08",
+ "codebook_version": 4,
+ "coded_on": "2026-12-08",
+ "coder": "Claude Opus 5.5 (AI model), from the official texts; two passes (owner decision 19 panel)",
+ "method": "Added under owner decision 19 (8 Dec 2026): the laws the state duties of the December round need. Each law is coded on all 31 provisions of codebook 3.1 from its saved official text; every quotation was checked against the saved text by program (word for word after joining line breaks). Judged by the decision-17 panel (judge A codes, judge B re-opens the text and re-checks each cell) and approved for the December 2026 update under decision 19.",
+ "laws": [
+  {
+   "law": {
+    "key": "us-eo-14365",
+    "record_id_prefix": "12dd0d72",
+    "short": "US Executive Order 14365 (national AI policy framework)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States",
+    "text_version": "Executive Order 14365 of December 11, 2025, \"Ensuring a National Policy Framework for Artificial Intelligence\", as published in the Federal Register, 90 FR 58499-58501 (16 December 2025), FR Doc. 2025-23092.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/pdf/2025-23092.pdf",
+    "source_note": "Federal Register PDF on govinfo.gov (U.S. Government Publishing Office), retrieved 8 December 2026; text extracted with pdftotext and saved. Amendment check, 8 December 2026: no later order amending it was found in the Law & Standards record.",
+    "texts": [
+     "us-eo-14365-fr.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "absent",
+     "note": "The order does not define artificial intelligence or an AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "The order directs federal officials and agencies; it says nothing about where, or to whom by place, rules on AI apply.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Nothing excludes military, defence or national-security uses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Nothing excludes research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Nothing on open-source AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The order places no duties on developers of general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No route for an affected person; the order states that it does not create any right or benefit enforceable at law (Sec. 9(c)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "absent",
+     "note": "No body supervises or enforces rules on AI under the order. It directs the Attorney General to set up an AI Litigation Task Force that challenges State AI laws (Sec. 3), which is a litigation duty of the federal government, not supervision of AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Federal preemption policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "absent",
+     "note": "The order states no date on which it takes effect. It is dated 11 December 2025 and was published on 16 December 2025; its deadlines run from \"the date of this order\".",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No part of the order applies on another stated date; its deadlines (30 and 90 days from the date of the order) are duties of federal officials.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-eo-14409",
+    "record_id_prefix": "ae37b065",
+    "short": "US Executive Order 14409 (AI innovation and security)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States",
+    "text_version": "Executive Order 14409 of June 2, 2026, \"Promoting Advanced Artificial Intelligence Innovation and Security\", as published in the Federal Register, 91 FR 34565-34567 (5 June 2026), FR Doc. 2026-11415.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-06-05/pdf/2026-11415.pdf",
+    "source_note": "Federal Register PDF on govinfo.gov, retrieved 8 December 2026; text extracted with pdftotext and saved.",
+    "texts": [
+     "us-eo-14409-fr.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "absent",
+     "note": "The order does not define artificial intelligence or an AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "The order directs federal officials and agencies; it says nothing about where, or to whom by place, rules on AI apply.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Nothing excludes military, defence or national-security uses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Nothing excludes research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Nothing on open-source AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "No security requirement on AI systems or their providers. Sec. 2 directs federal bodies to prioritise the cyber defence of government information systems, including with AI-enabled defensive tools; these are duties of the state.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No duty on developers: Sec. 3(b) directs officials to design a voluntary framework through which developers could give the government pre-release access to \"covered frontier models\", and Sec. 3(c) rules out a mandatory licensing, preclearance or permitting requirement.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "No duties on developers of frontier models (see gpai_obligations); the \"covered frontier model\" threshold of Sec. 3(a) is to be set by a classified benchmarking process for a voluntary framework.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No route for an affected person; the order does not create any right or benefit enforceable at law (Sec. 5(c)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "absent",
+     "note": "No body supervises AI under the order. Sec. 4 directs the Attorney General to prioritise enforcement of existing federal criminal law against those who use AI to access computers without authorisation, which is coded under penalties only as a note.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "The order states no sanction of its own; Sec. 4 refers to existing federal criminal statutes (18 U.S.C. 1028, 1030, 1343).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "AI innovation and security policy: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "absent",
+     "note": "The order states no date on which it takes effect. It is dated 2 June 2026 and was published on 5 June 2026; its deadlines run from \"the date of this order\".",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No part applies on another stated date; its 30- and 60-day deadlines are duties of federal officials.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "us-ca-eo-n-9-26",
+    "record_id_prefix": "2079f6c6",
+    "short": "California Executive Order N-9-26 (independent AI oversight)",
+    "scope_type": "ai_specific",
+    "jurisdiction": "United States — California",
+    "text_version": "California Executive Order N-9-26, signed 18 September 2026, as published by the Office of the Governor (signed PDF).",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.gov.ca.gov/wp-content/uploads/2026/09/FINAL-N-9-26-AI-EO-9.18.26-SIGNED.pdf",
+    "source_note": "Signed order PDF on gov.ca.gov, retrieved 8 December 2026; text extracted with pdftotext and saved. The order directs state bodies to carry out duties set by statute (Government Code sections 8898.1 and 11549.82, added by AB 1405, Stats. 2026); the statutes themselves were not coded here.",
+    "texts": [
+     "us-ca-eo-n-9-26.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "absent",
+     "note": "The order does not define artificial intelligence or an AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "absent",
+     "note": "The order directs federal officials and agencies; it says nothing about where, or to whom by place, rules on AI apply.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "Nothing excludes military, defence or national-security uses.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "Nothing excludes research, development or testing.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "Nothing on open-source AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "No duty on developers: paragraph 3 directs the Government Operations Agency to submit recommendations on possible requirements for \"large frontier developers\" (on-site independent verification, independent verification of safety frameworks, a \"kill switch\", loss-of-control incidents); these are proposals, not duties.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "The order places no duties on developers of frontier models; paragraph 3 asks for recommendations on possible amendments of state law.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "absent",
+     "note": "No route for an affected person; the order does not create any rights or benefits enforceable at law or in equity.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "absent",
+     "note": "No body supervises AI under the order itself; it directs the Government Operations Agency to implement statutory duties (certification of independent verification organizations; AI auditor duties).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "Implementation of state AI statutes: the order sets no such rule for AI developers, deployers or systems; its duties fall on federal officials (coded as state duties, not here).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Ordering clause",
+     "quote": "do hereby issue the following Order to become effective immediately",
+     "note": "Signed on 18 September 2026 (date in the attestation clause).",
+     "structured": {
+      "date": "2026-09-18"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "absent",
+     "note": "No part applies on another date; its dates (16 November 2026, 1 May 2027, 1 December 2027) are deadlines for state bodies, coded as state duties.",
+     "second_pass": "agree"
+    }
+   ]
+  },
+  {
+   "law": {
+    "key": "gb-data-use-and-access-act-2025",
+    "record_id_prefix": "daa5b4e5",
+    "short": "UK Data (Use and Access) Act 2025",
+    "scope_type": "general_law_ai_relevant",
+    "jurisdiction": "United Kingdom",
+    "text_version": "Data (Use and Access) Act 2025 (c. 18), as enacted (Royal Assent 19 June 2025), the King's Printer PDF on legislation.gov.uk. A general law on data, coded as an \"AI-relevant general law\": the cells code what the Act itself states, chiefly the new rules on automated decision-making it inserts into the UK GDPR (Articles 22A to 22D, section 80), complaints (section 103) and the duties on copyright and AI systems (sections 135 to 137). Provisions of the UK GDPR and the Data Protection Act 2018 that the Act does not amend are not coded.",
+    "language": "en",
+    "language_note": "English (official).",
+    "source_url": "https://www.legislation.gov.uk/ukpga/2025/18/enacted",
+    "source_note": "Text from the as-enacted PDF (https://www.legislation.gov.uk/ukpga/2025/18/pdfs/ukpga_20250018_en.pdf), retrieved 8 December 2026 and saved. Commencement of the Act is mostly by regulations (section 142(1)); commencement regulations were not coded.",
+    "texts": [
+     "gb-duaa-2025.txt"
+    ]
+   },
+   "cells": [
+    {
+     "provision": "ai_definition",
+     "value": "present",
+     "articles": "Section 135(4)",
+     "quote": "\"AI system\" means a machine-based system that, from the input it receives, can infer how to",
+     "note": "General law, not AI-specific: the definition applies to sections 135 to 137 (copyright and AI systems; section 136(9)). The automated decision-making rules use \"a decision based solely on automated processing\" (Article 22A(1)(a) of the UK GDPR as inserted), defined by the absence of meaningful human involvement.",
+     "structured": {
+      "term": "AI system (sections 135 to 137); decision based solely on automated processing (UK GDPR Article 22A)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "territorial_scope",
+     "value": "present",
+     "articles": "Section 141(1)",
+     "quote": "This Act extends to England and Wales, Scotland and Northern Ireland, subject to subsections (2) to (5).",
+     "note": "General law, not AI-specific: extent within the United Kingdom; the territorial scope of the UK GDPR (Article 3) is not changed by the Act and is not coded here.",
+     "structured": {
+      "extraterritorial": "not stated in the Act"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_defence",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act states no exclusion for military, defence or national-security uses of automated decision-making (exemptions of the Data Protection Act 2018 not amended here are not coded).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_research",
+     "value": "absent",
+     "note": "General law, not AI-specific: no exclusion of AI research or testing from the automated decision-making rules is stated in the Act (it amends the research provisions of the UK GDPR, which concern personal data, not AI).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "exempt_open_source",
+     "value": "absent",
+     "note": "General law, not AI-specific: nothing on open-source software or models.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_tiers",
+     "value": "absent",
+     "note": "General law, not AI-specific: no classes of AI. The rules turn on \"significant decisions\" (Article 22A(1)(b)) and on special-category data (Article 22B), not on classes of systems.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "prohibited_practices",
+     "value": "partial",
+     "articles": "Section 80(1) (UK GDPR Article 22B(1), (4))",
+     "quote": "A significant decision based entirely or partly on processing described in Article 9(1) (processing of special categories of personal data) may not be taken based solely on automated processing, unless one of the following conditions is met.",
+     "note": "General law, not AI-specific: no AI use is banned outright. A solely automated significant decision based on special-category data is allowed only with explicit consent or under a contract or law together with Article 9(2)(g); a solely automated significant decision relying on recognised legitimate interests (Article 6(1)(ea)) is not allowed (Article 22B(4)).",
+     "structured": {
+      "practices": [
+       "significant decisions based solely on automated processing of special categories of personal data, outside the conditions of Article 22B(2) and (3)",
+       "significant decisions based solely on automated processing where the processing relies on Article 6(1)(ea)"
+      ]
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "high_risk_categories",
+     "value": "absent",
+     "note": "General law, not AI-specific: no class of high-risk AI by areas.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "risk_management",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act adds no risk-management duty for AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "impact_assessment",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act adds no impact-assessment duty for AI systems; the data protection impact assessment of the UK GDPR is not amended for AI and is not coded here.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "data_governance",
+     "value": "absent",
+     "note": "General law, not AI-specific: no requirement on training or input data of AI; the Act amends general personal-data rules (lawful bases, purposes), not coded here.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "transparency_users",
+     "value": "partial",
+     "articles": "Section 80(1) (UK GDPR Article 22C(2)(a))",
+     "quote": "provide the data subject with information about decisions",
+     "note": "General law, not AI-specific: the controller must give information about solely automated significant decisions taken about the data subject; there is no duty to tell people that they are interacting with an AI system.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "content_labelling",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to mark AI-generated content. Section 138 creates an offence of creating a purported intimate image of an adult without consent, which is not a labelling duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "human_oversight",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to design for or to exercise oversight of a system in operation. The data subject's right to obtain human intervention in a solely automated significant decision (Article 22C(2)(c)) is coded under redress, as for the GDPR.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "accuracy_security",
+     "value": "absent",
+     "note": "General law, not AI-specific: no accuracy or security requirement specific to AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "documentation_logging",
+     "value": "absent",
+     "note": "General law, not AI-specific: no documentation or logging duty specific to AI (the logging of law-enforcement processing, section 82, is not about AI).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "conformity_assessment",
+     "value": "absent",
+     "note": "General law, not AI-specific: no assessment of AI before it is offered or used.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "registration",
+     "value": "absent",
+     "note": "General law, not AI-specific: no registration of AI systems or algorithms.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "post_market_monitoring",
+     "value": "absent",
+     "note": "General law, not AI-specific: no monitoring duty for AI after deployment.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "incident_reporting",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duty to report AI incidents (the Act changes time periods for personal-data breach notices under the PEC Regulations, section 111, which is not about AI).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "local_representative",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act adds no representative duty.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "gpai_obligations",
+     "value": "absent",
+     "note": "General law, not AI-specific: no duties on developers of AI models as such. Sections 135 to 137 place reporting duties on the Secretary of State about copyright and the development of AI systems (state duties).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "systemic_risk_threshold",
+     "value": "not_applicable",
+     "note": "General law, not AI-specific: no obligations for general-purpose or frontier models, so no threshold can arise.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "right_explanation",
+     "value": "partial",
+     "articles": "Section 80(1) (UK GDPR Article 22C(2)(a))",
+     "quote": "provide the data subject with information about decisions",
+     "note": "General law, not AI-specific: a safeguard for solely automated significant decisions: information about the decisions taken in relation to the data subject. The text does not use the word \"explanation\"; the Secretary of State may set further requirements by regulations (Article 22D(3)).",
+     "structured": {
+      "deadline": "not stated"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "complaint_mechanism",
+     "value": "present",
+     "articles": "Section 103(2) (Data Protection Act 2018, section 164A(1))",
+     "quote": "A data subject may make a complaint to the controller if the data subject considers that, in connection with personal data relating to the data subject, there is an infringement of the UK GDPR or Part 3 of this Act.",
+     "note": "General law, not AI-specific: a complaint first to the controller, who must acknowledge it within 30 days and respond without undue delay (section 164A(3), (4)); complaints to the Commissioner continue under section 165 of the 2018 Act as amended (section 103(3)), and Article 77 of the UK GDPR is omitted (section 103(6)).",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "redress",
+     "value": "present",
+     "articles": "Section 80(1) (UK GDPR Article 22C(2)(b) to (d))",
+     "quote": "enable the data subject to obtain human intervention on the part of the controller in relation to such decisions",
+     "note": "General law, not AI-specific: the safeguards must also let the data subject make representations about, and contest, solely automated significant decisions (Article 22C(2)(b), (d)). Rights of action under the UK GDPR and the 2018 Act are not amended here and not coded.",
+     "structured": {
+      "private_right_of_action": "not stated in the Act"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "enforcement_authority",
+     "value": "present",
+     "articles": "Section 117(2) (Data Protection Act 2018, section 114A(1))",
+     "quote": "A body corporate called the Information Commission is established.",
+     "note": "General law, not AI-specific: the Information Commission replaces the Information Commissioner (section 118) and takes over its functions (section 119), including supervision of the UK GDPR rules on automated decision-making.",
+     "structured": {
+      "authority": "Information Commission (successor to the Information Commissioner)"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "penalties",
+     "value": "absent",
+     "note": "General law, not AI-specific: the Act sets no new penalty for breaches of the automated decision-making rules; they fall under the existing penalty regime of the Data Protection Act 2018 (not coded). The Act raises the penalties under the PEC Regulations (section 115, Schedule 13), which do not concern AI.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "sandboxes",
+     "value": "absent",
+     "note": "General law, not AI-specific: no regulatory sandbox.",
+     "second_pass": "agree"
+    },
+    {
+     "provision": "entry_into_force",
+     "value": "present",
+     "articles": "Section 142(1), (2)",
+     "quote": "Except as provided by subsections (2) to (4), this Act comes into force on such day as the Secretary of State may by regulations appoint.",
+     "note": "General law, not AI-specific: Royal Assent on 19 June 2025 (date in the heading of the Act); the provisions listed in section 142(2), including Part 8, came into force on that day. Sections 80, 103 and 135 to 137 come into force by regulations; the duties of sections 135 to 137 run from the day the Act was passed.",
+     "structured": {
+      "date": "2025-06-19"
+     },
+     "second_pass": "agree"
+    },
+    {
+     "provision": "application_dates",
+     "value": "partial",
+     "articles": "Section 142(3)",
+     "quote": "The following provisions come into force at the end of the period of two months beginning with the day on which this Act is passed",
+     "note": "General law, not AI-specific: sections 69, 82, 96 and 97 from 19 August 2025 (the period of two months beginning with 19 June 2025 ends on 18 August 2025; worked out by the coder); everything else by commencement regulations, not coded.",
+     "structured": {
+      "dates": [
+       {
+        "what": "Sections 69, 82, 96 and 97",
+        "date": "2025-08-19"
+       }
+      ]
+     },
+     "second_pass": "agree"
+    }
+   ]
+  }
+ ]
+}
