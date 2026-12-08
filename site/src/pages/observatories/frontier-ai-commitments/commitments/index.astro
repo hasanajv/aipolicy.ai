@@ -11,6 +11,6 @@ import T from '../../../../content/commitments-tracker.json';
 <Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
   <DueSoon client:idle />
   <Explorer client:load />
-  <InNumbers client:idle dataset="commitments-tracker" />   {/* Phase 8 A: computed from published records */}
+  <InNumbers client:idle dataset="commitments-tracker" omit={['promises', 'by_status']} />   {/* Phase 8 A: computed from published records */}
   <OverTime client:idle dataset="commitments-tracker" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

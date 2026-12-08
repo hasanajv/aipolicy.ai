@@ -175,7 +175,7 @@ export const COMMITMENTS_TRACKER = defineObservatory({
       { id: 'history', text: 'Every change of status is kept, dated, with its evidence.' },
       { id: 'disputes', text: 'A disputed status is marked as disputed, with the organisation\'s own position.' },
       { id: 'review', text: 'A promise is published after an independent check against its sources. Until a person has reviewed it, it is labelled as not yet reviewed by a person.' },
-      { id: 'same_rules', text: 'Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic\'s records follow the same rules and checks as every other company\'s.' },
+      { id: 'same_rules', text: 'Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic\'s records follow the same rules as every other company\'s, and the independent check reads every Anthropic record, not a sample.' },
     ],
     limitations: ['Not every promise of every organisation is recorded.', 'A status says what public primary sources show on the date assessed.'],
   },

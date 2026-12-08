@@ -62,8 +62,13 @@ function ChartBody({ ch }) {
   return <Bars items={rows} limit={8} total={ch.percent && ch.form !== 'seg' ? ch.base : undefined} unit={unitOf(ch.unit)} />;
 }
 
-export default function InNumbers({ dataset, compact = false }) {
-  const { data: b, loading } = useJson(dataset ? `/v1/numbers/${dataset}` : null);
+// `omit`: ids of figures and charts the same page already shows (layout decision A of 8 Dec 2026, docs/DESIGN-REVIEW-MONDAY.md):
+// the page's summary strip gives the published records and the jurisdictions, some explorers draw the same chart; they are
+// not repeated here. The block stays in its place on the page, after the records (decision: the record list comes first).
+export default function InNumbers({ dataset, compact = false, omit = [] }) {
+  const { data: raw, loading } = useJson(dataset ? `/v1/numbers/${dataset}` : null);
+  const skip = new Set(omit);
+  const b = raw && skip.size ? { ...raw, figures: (raw.figures ?? []).filter((f) => !skip.has(f.id)), charts: (raw.charts ?? []).filter((c) => !skip.has(c.id)) } : raw;
   // While the API answers, a quiet skeleton of the figure strip holds the space (no layout jump); it collapses if empty.
   if (!b && loading) return <div class="dv-in dv-in--loading" aria-hidden="true"><div class="dv-in__skel" /></div>;
   if (!b || (!b.figures?.length && !b.charts?.length) || !b.base?.records) return null;

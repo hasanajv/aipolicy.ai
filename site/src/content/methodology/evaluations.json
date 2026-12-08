@@ -91,11 +91,11 @@
               ],
               [
                 "selection",
-                "Candidates come from free public sources only — evaluations published by AI safety and security institutes and public bodies, and algorithm registers that link to evaluation, audit and peer-review reports — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically."
+                "Candidates come from free public sources only — evaluations published by AI safety and security institutes, public bodies, independent evaluators and researchers, evaluations developers publish about their own systems (labelled self-reported), and algorithm registers that link to evaluation, audit and peer-review reports — found by written collection and search rules. Every candidate is checked against its sources before it is published; nothing is published automatically."
               ],
               [
                 "review_basis (DRAFT entry beside the approved rule)",
-                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+                "Who approved the records: the first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are published after an independent check against their sources and carry the label \"not yet reviewed by a person\"."
               ]
             ]
           },

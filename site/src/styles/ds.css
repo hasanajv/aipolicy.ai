@@ -108,6 +108,9 @@
 .ds-titleblock > * { padding: 7px 10px; border-top: 1px solid var(--ink); margin: 0; }
 .ds-titleblock > *:nth-child(even) { border-left: 1px solid var(--ink); }
 .ds-titleblock > .ds-titleblock__head { grid-column: 1 / -1; border-top: 0; border-left: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 800 1rem Sora, sans-serif; letter-spacing: -.03em; text-transform: none; }
+.ds-titleblock > .ds-titleblock__dl { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; padding: 0; border-top: 0; border-left: 0; margin: 0; }
+.ds-titleblock__dl > * { padding: 7px 10px; border-top: 1px solid var(--ink); margin: 0; min-width: 0; }
+.ds-titleblock__dl > *:nth-child(odd) { border-left: 1px solid var(--ink); }
 .ds-titleblock__head small { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; }
 .ds-titleblock dt { color: var(--muted); font-weight: 700; display: block; }
 .ds-titleblock dd { margin: 0; display: block; color: var(--ink); }

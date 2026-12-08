@@ -7,14 +7,16 @@
     "name": "AI Law Provision Matrix",
     "titleSuffix": "aipolicy",
     "crumb": "Databases",
+    "partName": "Compare article by article",
+    "database": "AI Law & Standards Database",
     "notice": "Information, not legal advice.",
     "noticeLong": "Each cell records what the official text of a law says, as read on the coding date. It is not an assessment of how a law applies to any person, product or case. For a decision that matters, read the text and ask a lawyer.",
     "draft": "First batch of laws. More laws are added as they are coded and checked."
   },
   "page": {
-    "pageTitle": "AI Law Provision Matrix — aipolicy",
+    "pageTitle": "Compare article by article — AI Law & Standards Database — aipolicy",
     "description": "Major AI laws compared provision by provision. Each cell gives the article and the exact words of the official text. Information, not legal advice.",
-    "title": "AI Law Provision Matrix",
+    "title": "Compare article by article",
     "lede": "Major AI laws, read clause by clause against one list of questions. Each answer gives the article and the exact words of the official text, so you can check it yourself.",
     "plain": "How to read it: pick a row (a question, such as \"Must AI-generated content be labelled?\") and a column (a law). The cell says whether the text contains such a rule. Select a cell to see the article, the quotation and a link to the official text."
   },

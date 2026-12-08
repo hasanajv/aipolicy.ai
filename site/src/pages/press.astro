@@ -21,10 +21,10 @@ const v = { topics: press.topics };
 
   
 
-  <section style="max-width:1000px; margin:0 auto; padding:88px 32px 64px;">
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Press</div>
+  <section style="max-width:var(--read-max); margin:0 auto; padding:88px 32px 64px;">
+    <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Press</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(28px,3.8vw,42px); line-height:1.08; margin:0 0 24px;">Press &amp; Media Kit</h1>
-    <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0 0 24px; text-wrap:pretty;">For interviews, briefings or comment on AI bias incidents and regulation, contact <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+    <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; margin:0 0 24px; text-wrap:pretty;">For interviews, briefings or comment on AI bias incidents and regulation, contact <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
     <div style="margin:0 0 40px;"><Film /></div>
 
     <section class="pk ds-sheet" aria-labelledby="pk-h" data-no-justify>
@@ -48,28 +48,28 @@ const v = { topics: press.topics };
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:48px; margin-bottom:64px; border-top:1px solid #DCD6C8; padding-top:40px;">
       <div>
-        <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Organisation boilerplate</div>
-        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;">{K.boilerplate}</p>
+        <div style="font-size:0.78125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Organisation boilerplate</div>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;">{K.boilerplate}</p>
       </div>
       <div>
-        <div style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Founder</div>
-        <p style="font-size:15.5px; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">Dr. Valon Hasanaj</strong> — {K.founder}</p>
+        <div style="font-size:0.78125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:12px;">Founder</div>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">Dr. Valon Hasanaj</strong> — {K.founder}</p>
       </div>
     </div>
 
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Brand assets</div>
+    <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Brand assets</div>
     <div style="border:1px dashed #DCD6C8; padding:40px 32px; margin-bottom:64px; text-align:center;">
-      <p style="font-size:15px; color:#4A4F5C; margin:0;">{K.assets} <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+      <p style="font-size:0.9375rem; color:#4A4F5C; margin:0;">{K.assets} <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
     </div>
 
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Topics we comment on</div>
+    <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:24px;">Topics we comment on</div>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap:1px; background:#DCD6C8; border:1px solid #DCD6C8;">
       {(v.topics ?? []).map((t, $index) => (<Fragment>
         <div style="background:#F6F3EC; padding:24px;">
-          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:17px; margin:0 0 12px;">{t?.title}</h2>
+          <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.0625rem; margin:0 0 12px;">{t?.title}</h2>
           <div style="display:flex; flex-direction:column; gap:6px;">
             {(t?.items ?? []).map((i, $index) => (<Fragment>
-              <div style="font-size:14px; color:#4A4F5C;">— {i}</div>
+              <div style="font-size:0.875rem; color:#4A4F5C;">— {i}</div>
             </Fragment>))}
           </div>
         </div>
@@ -88,10 +88,10 @@ const v = { topics: press.topics };
   .pk__head :global(.ds-titleblock) { min-width:280px; }
   .pk__head :global(.ds-titleblock dd) { text-transform:none; letter-spacing:.02em; overflow-wrap:anywhere; }
   .pk__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 36px; }
-  .pk__grid h2 { font:700 15px/1.3 Sora,sans-serif; margin:0; }
-  .pk__grid p, .pk__grid li { font-size:14.5px; line-height:1.6; text-align:left; }
+  .pk__grid h2 { font:700 0.9375rem/1.3 Sora,sans-serif; margin:0; }
+  .pk__grid p, .pk__grid li { font-size:0.90625rem; line-height:1.6; text-align:left; }
   .pk__arms li span { display:block; }
   .pk__arms a, .pk__more a { color:#161A22; font-weight:700; text-underline-offset:3px; text-decoration-color:#B23B2E; }
   .pk__more { margin-top:8px !important; }
-  @media (max-width:760px) { .pk { padding:16px 14px; } .pk__head, .pk__grid { grid-template-columns:1fr; } .pk__head :global(.ds-titleblock) { min-width:0; grid-template-columns:1fr; max-width:none; } .pk__head :global(.ds-titleblock > *) { border-left:0; } }
+  @media (max-width:760px) { .pk { padding:16px 14px; } .pk__head, .pk__grid { grid-template-columns:1fr; } .pk__head :global(.ds-titleblock) { min-width:0; grid-template-columns:1fr; max-width:none; } .pk__head :global(.ds-titleblock > *), .pk__head :global(.ds-titleblock__dl > *) { border-left:0; } .pk__head :global(.ds-titleblock__dl) { grid-template-columns:1fr; } }
 </style>

@@ -1,6 +1,26 @@
 {
-  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026.",
+  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decision 3 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md): wording and layout proposals decided by Claude.",
+      "version": "v1.22.0",
+      "date": "2026-12-08",
+      "tag": "site · app · API · wording · design",
+      "title": "Wording and layout decisions: part names, method texts and two corrections",
+      "desc": "The parts of merged databases now carry their approved names as headings, several method texts now say exactly how records are checked, two evaluation records were corrected, and repeated figures were removed from \"In numbers\".",
+      "bullets": [
+        "Part pages now carry their approved part names as headings: \"Compare article by article\" (was \"AI Law Provision Matrix\"), \"Standards implementation\" (was \"Standards Implementation Tracker\") and \"Impact assessments\" (was \"AI Impact Assessment Registry\"), each under the name of its database.",
+        "Method texts of the AI Evaluation & Audit Database, the AI Enforcement & Litigation Tracker, the AI Remedy Database, Impact assessments and Standards implementation: \"Records added by monthly updates are approved one by one by a person\" was not true since 2 December 2026. They now say that such records are published after an independent check against their sources and carry the label \"not yet reviewed by a person\".",
+        "AI Evaluation & Audit Database, scope: evaluations that developers publish about their own systems are included and labelled \"self-reported by the developer\"; ratings of organisations, such as scores of a company's safety practices, are not included because they do not test an AI system. Where the records come from now also names independent evaluators' own sites and developers' reports, and no longer says that candidates are selected \"without AI\".",
+        "Correction, AI Evaluation & Audit Database: two METR pre-deployment evaluations (Claude Mythos 5.2 and Claude Opus 5.5) were shown as \"Independent (as stated by a source)\". The quoted passage does not state independence, and METR states that the developer could review the text. Both now read \"Independence not stated\". Each record's history lists the change.",
+        "Commitments Tracker method (pages not yet shown): \"Anthropic's records follow the same rules and checks as every other company's\" was not exact, because every Anthropic record is checked, not a sample. It now reads: \"Anthropic's records follow the same rules as every other company's, and the independent check reads every Anthropic record, not a sample.\"",
+        "Compare proposals: the licence is now stated under the table: AIPolicy's own work in it is published under CC BY 4.0; quoted text keeps its source's terms.",
+        "Intelligence Hub: the number of databases in \"each of its … databases is built to be updated every month\" is now counted from the databases shown, never typed.",
+        "\"In numbers\" on the pages of the AI Enforcement & Litigation Tracker, the AI Evaluation & Audit Database, the AI Remedy Database and the Public AI Procurement Database no longer repeats the published records and jurisdictions already shown at the top of the page, nor a chart the page already draws. The block stays after the records.",
+        "Home: \"Enforcement & litigation\" is now \"Enforcement & Litigation\", as in the database's name.",
+        "Accessibility: the title block's heading row now sits outside its list of facts, and the logo's drawn \"i\" now carries a real letter, so the logo's name matches what it shows. Nothing looks different."
+      ]
+    },
     {
       "_status": "Owner request of 8 Dec 2026 (docs/architecture/DECISIONS.md, 'Home background illustration').",
       "version": "v1.21.0",

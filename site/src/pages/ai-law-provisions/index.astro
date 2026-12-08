@@ -9,10 +9,14 @@ import { PlainWords } from '../../components/ds/index.js';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
 import T from '../../content/law-provisions.json';
 import M from '../../content/law-provisions-method.json';
+import PartNav from '../../components/ds/PartNav.astro';
+import { dbParts } from '../../lib/db-parts.js';
+const parts = dbParts('law-and-standards');   // part of the AI Law & Standards Database (part-page headings, 8 Dec 2026)
 // the labels of the two kinds of law are written once, in the methodology content
 const labels = { kindAi: M.lawLabels.kindAi, kindGeneral: M.lawLabels.kindGeneral, generalLine: M.lawLabels.generalLine };
 ---
 <Shell>
+  <div class="ds-wrap ds-wrap--r"><PartNav named of={parts.of} items={parts.items} current="/ai-law-provisions/" /></div>
   <div class="ds-wrap ds-wrap--r mx-plain"><PlainWords page="ai-law-provisions" /></div>
   <div class="ds-wrap ds-wrap--r"><ExploreEntry client:load dataset="law-provisions" /></div>
   <Matrix client:load labels={labels} />

@@ -30,7 +30,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 .rs-foot__s { display: inline-flex; padding: 4px; }
 .rs-foot .ds-stamp { transform: rotate(-3deg); }
 .rs-foot .ds-titleblock { flex: 1 1 240px; min-width: 0; }
-.rs-foot .ds-titleblock > * { overflow-wrap: anywhere; }
+.rs-foot .ds-titleblock > *, .rs-foot .ds-titleblock__dl > * { overflow-wrap: anywhere; }
 /* the numbered point on the sheet: shown where no leader line is drawn (narrow screens, print); set by the component */
 .rs [data-rs-n] { position: relative; }
 .rs.is-annotated [data-rs-n]::after { content: attr(data-rs-n); position: absolute; left: -11px; top: -11px; z-index: 2; display: none; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 50%; background: var(--sheet); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); font: 700 0.75rem/1 var(--ds-mono); letter-spacing: 0; text-transform: none; font-style: normal; }

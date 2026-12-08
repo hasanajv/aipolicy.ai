@@ -98,7 +98,7 @@
       { "h": "Check-by date", "p": "Each promise has a check-by date: the due date it states; otherwise the date by which the organisation said it would report or decide; otherwise \"none stated\". Promises whose check-by date is near are checked first each month." },
       { "h": "History", "p": "Every change of status is kept, dated, with the evidence for it. Every change to a record is kept as a dated version, and the tracker is archived as dated snapshots. Corrections are dated and public." },
       { "h": "Checks and review", "p": "Each promise is checked independently against its sources before it is published. A published promise shows that it has not yet been reviewed by a person until a person has reviewed it. A promise whose check is uncertain or failed is not published." },
-      { "h": "Same rules for every company", "p": "Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic's records follow the same rules and checks as every other company's." }
+      { "h": "Same rules for every company", "p": "Our research tools include Claude, made by Anthropic, one of the companies we track. Anthropic's records follow the same rules as every other company's, and the independent check reads every Anthropic record, not a sample." }
     ]
   }
 }

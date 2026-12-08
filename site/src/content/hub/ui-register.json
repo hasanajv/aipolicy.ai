@@ -46,7 +46,7 @@
     },
     "living": {
       "title": "A living database",
-      "text": "The Intelligence Hub is a living database. It is updated periodically: each of its eight databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
+      "text": "The Intelligence Hub is a living database. It is updated periodically: each of its {count} databases is built to be updated every month. Between one update and the next, records can be added, corrected or withdrawn, so a figure or a record you see today may read differently later. When you cite the Hub, give the date of the data.",
       "asOf": "Data as of",
       "next": "Next update",
       "cadenceLabel": "Update schedule",

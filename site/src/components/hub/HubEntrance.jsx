@@ -10,6 +10,7 @@
 // Observatory and the AI Accountability & Remedy Observatory belong to the AI Bias arm (/registry/, BiasDatabases.jsx),
 // which reuses the observatory panel exported here. Website and app show the same entrance.
 import { on, shown } from '../../lib/features.js';
+import { dbText } from '../../lib/database-count.js';   // the Hub's count of databases is computed, never typed (8 Dec 2026)
 import { useIm } from '../incident/lib.jsx';
 import IMT from '../../content/incident-map.json';
 import { useApi, num } from './lib.js';
@@ -159,7 +160,7 @@ export default function HubEntrance({ app = false }) {
       {!app && <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">
           <h2 class="he-living__h" id="he-living"><span class="hd-dot" aria-hidden="true" />{V.title}</h2>
-          <p>{V.text}</p>
+          <p>{dbText(V.text)}</p>
         </div>
         <div class="he-living__dates">
           <table>

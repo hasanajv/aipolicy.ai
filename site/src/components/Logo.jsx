@@ -11,7 +11,7 @@ export default function Logo({ size = 40, variant = 'dark', href = '/' }) {
         <span aria-hidden="true" style={`position:absolute; left:50%; bottom:${v.aLineBottom}px; transform:translateX(-50%); width:${v.aiLineW}px; height:${v.aLineH}px; background:${v.accentColor};`}></span>
       </span>
       <span style={`position:relative; display:inline-flex; flex-direction:column; align-items:center; width:${v.iWidth}px; margin:0 1px;`}>
-        <span class="visually-hidden">i</span>
+        <span style={`position:absolute; inset:0; overflow:hidden; color:transparent; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:${v.wordmarkSize}px; line-height:1; text-align:center;`}>i</span>
     <span aria-hidden="true" style={`width:${v.dotSize}px; height:${v.dotSize}px; background:${v.accentColor}; transform:rotate(45deg); margin-bottom:${v.dotGap}px;`}></span>
         <span style={`width:${v.iBarWidth}px; height:${v.iBarHeight}px; background:${v.inkColor}; border-radius:1px;`}></span>
       </span>

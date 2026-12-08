@@ -25,8 +25,8 @@
     "empty": "No record has been published yet. Records appear here once they have been checked against their sources."
   },
   "explorer": {
-    "pageTitle": "Standards Implementation Tracker — aipolicy",
-    "title": "Standards Implementation Tracker",
+    "pageTitle": "Standards implementation — Rules in Practice Tracker — aipolicy",
+    "title": "Standards implementation",
     "lede": "What happens to AI standards after they are published: references in law and in the EU Official Journal, adoptions by other standards bodies, official guidance, and uses, certifications or declarations that named bodies state — each with its source.",
     "description": "Evidence of how AI-related standards are referenced in law, adopted and used, version by version, each with the official reference or the body that states it. A living database, updated monthly.",
     "searchLabel": "Search the tracker",
@@ -135,7 +135,7 @@
         "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically.",
         "_draftReplacement": {
           "status": "DRAFT — proposed replacement of the APPROVED paragraph above (methodology audit of 1 Dec 2026, A1; docs/WORDING-PACK-METHODOLOGY.md part B). Not shown on the page until the owner approves it.",
-          "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are approved one by one by a person."
+          "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are published after an independent check against their sources and carry the label \"not yet reviewed by a person\"."
         }
       },
       {

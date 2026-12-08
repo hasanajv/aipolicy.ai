@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, routeKey, sourceRole, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, routeKey, sourceRole, modelKey, developmentKind, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -476,6 +476,23 @@ describe('research importer: observatory lines in the shared research shape (Pha
     expect(outcomeIssues(t, c.line).join()).toMatch(/possible duplicate/);
     const { t: t2, c: c2 } = run(base({ observatory: 'AI & Society', record_type: 'socioeconomic', possible_duplicate_of: null }));
     expect(outcomeIssues(t2, c2.line)).toEqual([]);
+  });
+});
+
+describe('research import: AI Models releases on one page (deep research round 2, Frontier AI)', () => {
+  it('models on one release-notes page are not duplicates; the same model name is; a model update is a model release', () => {
+    const t = targetOf('observatories', { record_type: 'ai-models', model_name: 'X' } as ResearchLine);
+    expect(t.dataset).toBe('ai-models');
+    const PAGE = 'https://docs.example.ai/release-notes';
+    const idx = { urls: new Map([[urlKey(PAGE)!, 'MD-1']]), keys: new Map<string, string>(), refs: new Map([['MD-1', modelKey('Voice 3.0')!]]) };
+    const line = (name: string, url = PAGE) => ({ model_name: name, sources: [{ url }] }) as ResearchLine;
+    expect(findDuplicate(idx, line('Voice Transcribe 2.0'), t)).toBeNull();
+    expect(findDuplicate(idx, line('Voice  3.0'), t)).toBe('MD-1');
+    expect(findDuplicate(idx, line('voice 3.0', 'https://other.example.ai/post'), t)).toBe('MD-1');
+    expect(developmentKind('model update')).toBe('model_release');
+    expect(developmentKind('weights access (announced)')).toBe('other');
+    expect(developmentKind('product deployment')).toBe('other');
+    expect(developmentKind('something new')).toBe('something new');   // unknown: left as written, held
   });
 });
 

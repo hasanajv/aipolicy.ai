@@ -1,0 +1,505 @@
+{
+ "dataset": "observatories",
+ "file": "deep-r2-obs-frontier.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 51,
+ "counts": {
+  "published": 37,
+  "held": 9,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 5,
+  "unsupported": 0
+ },
+ "per_target": {
+  "ai-models": {
+   "published": 31,
+   "held": 8
+  },
+  "observatory-developments": {
+   "published": 6,
+   "held": 1,
+   "invalid": 5
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "MD-88885995",
+   "research_id": "obs-2026-12-r2f-001",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "MD-7AD55B93",
+   "research_id": "obs-2026-12-r2f-002",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "MD-B6C99DEE",
+   "research_id": "obs-2026-12-r2f-003",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "MD-FCEE07E8",
+   "research_id": "obs-2026-12-r2f-004",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-DB06CBAD",
+   "research_id": "obs-2026-12-r2f-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-B98F24D6",
+   "research_id": "obs-2026-12-r2f-006",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope: not clearly a compute & infrastructure development (a model-distribution and credits partnership; the page title does not match the compute rule); the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-12-01 (updated 2026-12-02); 'up to $25 million in AWS credits' confirmed, and the page adds that OpenAI gives '$50,000 per eligible customer)"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "obs-2026-12-r2f-007",
+   "target": "observatory-developments",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "obs-2026-12-r2f-008",
+   "target": "observatory-developments",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 9,
+   "id": "MD-386BC928",
+   "research_id": "obs-2026-12-r2f-009",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "MD-047860F5",
+   "research_id": "obs-2026-12-r2f-010",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "MD-065B607D",
+   "research_id": "obs-2026-12-r2f-011",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "obs-2026-12-r2f-012",
+   "target": "observatory-developments",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 13,
+   "id": "MD-90347831",
+   "research_id": "obs-2026-12-r2f-013",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "obs-2026-12-r2f-014",
+   "target": "observatory-developments",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 15,
+   "id": "OD-277277C2",
+   "research_id": "obs-2026-12-r2f-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "MD-C36D3A1A",
+   "research_id": "obs-2026-12-r2f-016",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "MD-5CF064C4",
+   "research_id": "obs-2026-12-r2f-017",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "MD-007EEE43",
+   "research_id": "obs-2026-12-r2f-018",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "MD-35AB67A2",
+   "research_id": "obs-2026-12-r2f-019",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "obs-2026-12-r2f-020",
+   "target": "observatory-developments",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 21,
+   "id": "MD-FB44BD6A",
+   "research_id": "obs-2026-12-r2f-021",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "MD-C09584A3",
+   "research_id": "obs-2026-12-r2f-022",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "MD-5C6C8BE0",
+   "research_id": "obs-2026-12-r2f-023",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "MD-6FAD0040",
+   "research_id": "obs-2026-12-r2f-024",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "MD-712670AC",
+   "research_id": "obs-2026-12-r2f-025",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "OD-DB104693",
+   "research_id": "obs-2026-12-r2f-026",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "MD-3D7D6FC7",
+   "research_id": "obs-2026-12-r2f-027",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "MD-70B58316",
+   "research_id": "obs-2026-12-r2f-028",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "clean step: weights_access: invalid"
+  },
+  {
+   "line": 29,
+   "id": "MD-9FBFFE61",
+   "research_id": "obs-2026-12-r2f-029",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "MD-2D4953F2",
+   "research_id": "obs-2026-12-r2f-030",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "MD-696B6701",
+   "research_id": "obs-2026-12-r2f-031",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "not in scope: the developer calls them 'two new model variants' of models already recorded (MAI Image 2.5, MAI Voice 2), and says MAI Voice 2 Flash was 'First introduced at Build'; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-07-23; quotes found. Held under the significant-release rule (variants; and not the first announcement of MAI Voice 2 Flash). No duplicate i)"
+  },
+  {
+   "line": 32,
+   "id": "MD-6F24E4A5",
+   "research_id": "obs-2026-12-r2f-032",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "not in scope: the developer's changelog calls it 'a fine-tune of Cohere Transcribe' (significant-release rule, point 1); the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-07-07; quotes found; Hugging Face API: licence apache-2.0, gated. Held on scope only. No duplicate in the folder's earlier files, existing-u)"
+  },
+  {
+   "line": 33,
+   "id": "MD-7A3C6172",
+   "research_id": "obs-2026-12-r2f-033",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "not clearly in scope: the card says 'built upon Kimi K2.6' (significant-release rule, point 1), and the only date is the repository creation time; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: card quotes found in the README (raw file); Hugging Face API: created 2026-06-11, licence name modified-mit. No dated announcement by the developer was fo)"
+  },
+  {
+   "line": 34,
+   "id": "MD-31F02DAC",
+   "research_id": "obs-2026-12-r2f-034",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "MD-2E0B84CA",
+   "research_id": "obs-2026-12-r2f-035",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "MD-366C0D22",
+   "research_id": "obs-2026-12-r2f-036",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "MD-4C71F4E6",
+   "research_id": "obs-2026-12-r2f-037",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "MD-E9F8DD57",
+   "research_id": "obs-2026-12-r2f-038",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "MD-33549104",
+   "research_id": "obs-2026-12-r2f-039",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "MD-EA7E12EF",
+   "research_id": "obs-2026-12-r2f-040",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "MD-A242C2D9",
+   "research_id": "obs-2026-12-r2f-041",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "date not confirmed as the first public announcement: the source is the API release note; the developer's own announcement (x.ai/news) could not be read (HTTP 403); the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Entry 'Mar 10 — Grok 4.20 and Grok 4.20 multi-agent are live' confirmed, year 2026 by the page's order. The model tracker's date rule is the first public announcement; an )"
+  },
+  {
+   "line": 42,
+   "id": "MD-5C34DB5B",
+   "research_id": "obs-2026-12-r2f-042",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "MD-2A73CAE4",
+   "research_id": "obs-2026-12-r2f-043",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "MD-64017BB0",
+   "research_id": "obs-2026-12-r2f-044",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "not clearly in scope: a 'Flash' variant of GLM-4.7 (already recorded, 2025-12-22) with no launch post of its own in the developer's release notes; the only date is the repository creation time; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Card sentence 'GLM-4.7-Flash is a 30B-A3B MoE model.' confirmed; Hugging Face API: created 2026-01-19, licence mit. Corrected parameters_stated to the card's own words: th)"
+  },
+  {
+   "line": 45,
+   "id": "MD-D5B2B21F",
+   "research_id": "obs-2026-12-r2f-045",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "possible duplicate of the existing record 'Amazon Nova 2' (2025-12-02): that record's source page presents Nova 2 Omni as part of the Nova 2 family announced the same day; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: 'Posted on: Dec 2, 2025'; quotes found; preview with early access for Nova Forge customers. Merge or separate entry is a person's decision.); possible duplicate of an existing record (research note: Amazon Nova 2 (2025-12-02, https://www.aboutamazon.com/news/aws/aws-agentic-ai-amazon-bedrock-nova-models)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 46,
+   "id": "MD-ADC70CF9",
+   "research_id": "obs-2026-12-r2f-046",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "possible duplicate of the existing record 'Amazon Nova 2' (2025-12-02): that record's source page presents Nova 2 Sonic as part of the Nova 2 family announced the same day; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: 'Posted on: Dec 2, 2025'; quote found. Merge or separate entry is a person's decision.); possible duplicate of an existing record (research note: Amazon Nova 2 (2025-12-02, https://www.aboutamazon.com/news/aws/aws-agentic-ai-amazon-bedrock-nova-models)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 47,
+   "id": "MD-4CD83FAB",
+   "research_id": "obs-2026-12-r2f-047",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-FAAB2559",
+   "research_id": "obs-2026-12-r2f-048",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "OD-6B9CAD95",
+   "research_id": "obs-2026-12-r2f-049",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "OD-E2EB7A05",
+   "research_id": "obs-2026-12-r2f-050",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "MD-7D7ED6B7",
+   "research_id": "obs-2026-12-r2f-051",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "deep-r2-obs-frontier-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "ai-models",
+    "proposed": 20,
+    "open": 20
+   },
+   {
+    "dataset": "observatory-developments",
+    "proposed": 50,
+    "open": 50
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  },
+  "complete_back_to": {
+   "date": "2025-01-01",
+   "updated_on": "2026-12-08",
+   "note": "research complete back to this date; older years are the next round (Phase 3, Honest charts)"
+  }
+ },
+ "written": "2026-12-08T10:50:14.307Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 7,
+   "research_id": "obs-2026-12-r2f-007",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 8,
+   "research_id": "obs-2026-12-r2f-008",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 12,
+   "research_id": "obs-2026-12-r2f-012",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 14,
+   "research_id": "obs-2026-12-r2f-014",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  },
+  {
+   "line": 20,
+   "research_id": "obs-2026-12-r2f-020",
+   "outcome": "invalid",
+   "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
+  }
+ ]
+}

@@ -18,6 +18,6 @@ import '../../styles/ds-method.css';
   <DsRuntime />
   <ExploreEntry client:load dataset="enforcement" />
   <Explorer client:load />
-  <InNumbers client:idle dataset="enforcement" />   {/* Phase 8 A: computed from published records */}
+  <InNumbers client:idle dataset="enforcement" omit={['actions', 'jurisdictions', 'by_jurisdiction']} />   {/* Phase 8 A: computed from published records */}
   <OverTime client:idle dataset="enforcement" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

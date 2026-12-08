@@ -11,7 +11,8 @@ import '../../styles/provisions-ds.css';
 interface Props { title?: string; lede?: string; pageTitle?: string; description?: string; crumbs?: { name: string; href: string }[] }
 const C = T.common, P = T.page;
 const { title = P.title, lede = P.lede, pageTitle = P.pageTitle, description = P.description, crumbs } = Astro.props;
-const trail = crumbs ?? [{ name: C.crumb, href: '/databases/' }, { name: C.name, href: '/ai-law-provisions/' }];
+// Part of the AI Law & Standards Database (Phase 1); its approved part name is the heading (part-page headings, 8 Dec 2026).
+const trail = crumbs ?? [{ name: C.crumb, href: '/databases/' }, { name: C.database, href: '/intelligence-hub/law-and-standards/' }, { name: C.partName, href: '/ai-law-provisions/' }];
 ---
 <BaseLayout title={pageTitle} description={description} active="databases" noindex={!T.listing.listed} breadcrumbs={trail}>
   <DsRuntime />

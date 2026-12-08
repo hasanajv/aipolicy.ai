@@ -55,6 +55,7 @@
     "embedNote": "Copy this code to show the table on your own site. It always shows the current version.",
     "disclosure": "Disclosure",
     "heldNote": "Rows whose sources we could not yet read are not shown until they can be checked.",
+  "licence": "Licence: AIPolicy's own work in this table (the answers, the notes on what is missing, and the key-text summaries) is published under CC BY 4.0. Quoted text keeps its source's terms.",
     "keyTexts": "Key texts explained",
     "keyTextsNote": "Short summaries of the main texts in this table. The original text is the authority.",
     "bill": "Bill page"

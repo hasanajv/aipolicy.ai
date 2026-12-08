@@ -1,0 +1,468 @@
+{
+ "dataset": "observatories",
+ "file": "deep-r2-obs-frontier.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 51,
+ "counts": {
+  "published": 1,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 46,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "ai-models": {
+   "existing": 39
+  },
+  "observatory-developments": {
+   "existing": 7,
+   "held": 4,
+   "published": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "MD-88885995",
+   "research_id": "obs-2026-12-r2f-001",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "MD-7AD55B93",
+   "research_id": "obs-2026-12-r2f-002",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "MD-B6C99DEE",
+   "research_id": "obs-2026-12-r2f-003",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "MD-FCEE07E8",
+   "research_id": "obs-2026-12-r2f-004",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-DB06CBAD",
+   "research_id": "obs-2026-12-r2f-005",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-B98F24D6",
+   "research_id": "obs-2026-12-r2f-006",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "OD-BC56C469",
+   "research_id": "obs-2026-12-r2f-007",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope: a product made available in a new region is not a model release, a compute development or a commitment; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-12-07; all three quotes found. Held on scope only. No duplicate in the folder's earlier files, existing-urls.txt, publish3/data-src or the e)"
+  },
+  {
+   "line": 8,
+   "id": "OD-D8448B66",
+   "research_id": "obs-2026-12-r2f-008",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope: a product made available in a new region is not a model release, a compute development or a commitment; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-11-24; both quotes found. Held on scope only. No duplicate in the folder's earlier files, existing-urls.txt, publish3/data-src or the existi)"
+  },
+  {
+   "line": 9,
+   "id": "MD-386BC928",
+   "research_id": "obs-2026-12-r2f-009",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "MD-047860F5",
+   "research_id": "obs-2026-12-r2f-010",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "MD-065B607D",
+   "research_id": "obs-2026-12-r2f-011",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-F0ABFB23",
+   "research_id": "obs-2026-12-r2f-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "MD-90347831",
+   "research_id": "obs-2026-12-r2f-013",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-BA1EF91D",
+   "research_id": "obs-2026-12-r2f-014",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope: an API and platform change (the significant-release rule excludes availability, pricing or API changes); no tracker of this observatory covers it; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: news list entry 'DeepSeek Full-Suite App API Release 2026/11/13'; the safety-check sentences found. Held on scope only. No duplicate in the folder's earli)"
+  },
+  {
+   "line": 15,
+   "id": "OD-277277C2",
+   "research_id": "obs-2026-12-r2f-015",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "MD-C36D3A1A",
+   "research_id": "obs-2026-12-r2f-016",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "MD-5CF064C4",
+   "research_id": "obs-2026-12-r2f-017",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "MD-007EEE43",
+   "research_id": "obs-2026-12-r2f-018",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "MD-35AB67A2",
+   "research_id": "obs-2026-12-r2f-019",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "OD-CFCD4325",
+   "research_id": "obs-2026-12-r2f-020",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not in scope: a product launch on an existing tracked model (Muse Spark), not a model release, a compute development or a commitment; the independent check: uncertain (Source re-opened 8 Dec 2026; every quote found word for word (spacing ignored); the source is the developer's own official page. Facts confirmed: metadata 2026-09-08; all four quotes found. Held on scope only. No duplicate in the folder's earlier files, existing-urls.txt, publish3/data-src or the ex)"
+  },
+  {
+   "line": 21,
+   "id": "MD-FB44BD6A",
+   "research_id": "obs-2026-12-r2f-021",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "MD-C09584A3",
+   "research_id": "obs-2026-12-r2f-022",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "MD-5C6C8BE0",
+   "research_id": "obs-2026-12-r2f-023",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "MD-6FAD0040",
+   "research_id": "obs-2026-12-r2f-024",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "MD-712670AC",
+   "research_id": "obs-2026-12-r2f-025",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "OD-DB104693",
+   "research_id": "obs-2026-12-r2f-026",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "MD-3D7D6FC7",
+   "research_id": "obs-2026-12-r2f-027",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "MD-70B58316",
+   "research_id": "obs-2026-12-r2f-028",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "MD-9FBFFE61",
+   "research_id": "obs-2026-12-r2f-029",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "MD-2D4953F2",
+   "research_id": "obs-2026-12-r2f-030",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "MD-696B6701",
+   "research_id": "obs-2026-12-r2f-031",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "MD-6F24E4A5",
+   "research_id": "obs-2026-12-r2f-032",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "MD-7A3C6172",
+   "research_id": "obs-2026-12-r2f-033",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "MD-31F02DAC",
+   "research_id": "obs-2026-12-r2f-034",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "MD-2E0B84CA",
+   "research_id": "obs-2026-12-r2f-035",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "MD-366C0D22",
+   "research_id": "obs-2026-12-r2f-036",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "MD-4C71F4E6",
+   "research_id": "obs-2026-12-r2f-037",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "MD-E9F8DD57",
+   "research_id": "obs-2026-12-r2f-038",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "MD-33549104",
+   "research_id": "obs-2026-12-r2f-039",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "MD-EA7E12EF",
+   "research_id": "obs-2026-12-r2f-040",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "MD-A242C2D9",
+   "research_id": "obs-2026-12-r2f-041",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "MD-5C34DB5B",
+   "research_id": "obs-2026-12-r2f-042",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "MD-2A73CAE4",
+   "research_id": "obs-2026-12-r2f-043",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "MD-64017BB0",
+   "research_id": "obs-2026-12-r2f-044",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "MD-D5B2B21F",
+   "research_id": "obs-2026-12-r2f-045",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "MD-ADC70CF9",
+   "research_id": "obs-2026-12-r2f-046",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "MD-4CD83FAB",
+   "research_id": "obs-2026-12-r2f-047",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-FAAB2559",
+   "research_id": "obs-2026-12-r2f-048",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "OD-6B9CAD95",
+   "research_id": "obs-2026-12-r2f-049",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "OD-E2EB7A05",
+   "research_id": "obs-2026-12-r2f-050",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "MD-7D7ED6B7",
+   "research_id": "obs-2026-12-r2f-051",
+   "target": "ai-models",
+   "outcome": "existing",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "deep-r2-obs-frontier-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 51,
+    "open": 51
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  },
+  "complete_back_to": {
+   "date": "2025-01-01",
+   "updated_on": "2026-12-08",
+   "note": "research complete back to this date; older years are the next round (Phase 3, Honest charts)"
+  }
+ },
+ "written": "2026-12-08T10:53:31.554Z",
+ "dropped_or_not_imported": []
+}

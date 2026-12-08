@@ -9,7 +9,7 @@ import TextChanges from '../../components/provisions/TextChanges.jsx';
 import H from '../../content/law-provisions-changes.json';
 import T from '../../content/law-provisions.json';
 const P = H.page;
-const crumbs = [{ name: T.common.crumb, href: '/databases/' }, { name: T.common.name, href: '/ai-law-provisions/' }, { name: P.crumb, href: P.path }];
+const crumbs = [{ name: T.common.crumb, href: '/databases/' }, { name: T.common.partName, href: '/ai-law-provisions/' }, { name: P.crumb, href: P.path }];
 ---
 <Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} crumbs={crumbs}>
   <TextChanges client:load />

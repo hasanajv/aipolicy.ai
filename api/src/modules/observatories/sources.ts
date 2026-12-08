@@ -15,6 +15,9 @@ export const OBSERVATORY_SOURCES: Record<ObservatoryKey, LensSource[]> = {
     S('int-huggingface-hub-models', 'official', 'AI Models collector: official developer organisations (monthly)'),
     ...['openai', 'anthropic', 'google-deepmind', 'google-ai', 'meta-ai', 'microsoft-ai', 'mistral', 'qwen', 'deepseek', 'xai', 'cohere', 'aleph-alpha', 'nvidia', 'apple-ml', 'ibm', 'aws-ml']
       .map((id) => S(id, 'official', 'developer newsroom: AI Models collector, model announcements (monthly)')),
+    // deep research round 2 (8 Dec 2026): developers' own release notes and newsrooms read by a person (search rules OBS-9..OBS-11)
+    ...['us-microsoft-ai-news', 'us-xai-api-release-notes', 'cn-deepseek-api-news', 'ca-cohere-changelog', 'cn-zai-release-notes', 'cn-qwen-github', 'us-amazon-news', 'us-aws-whats-new', 'us-meta-newsroom']
+      .map((id) => S(id, 'official', 'developer\'s own release notes or newsroom: model releases and updates (search rules OBS-9..OBS-11, read by a person)')),
     S('gb-aisi-evaluations', 'official', 'evaluations of named models (Evaluations)'), S('us-nist-caissi-evaluations', 'official', 'evaluations of named models (Evaluations)'),
     S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'), S('int-arxiv-rss', 'discovery', 'Research Publications collector (monthly)'),
     S('epoch-ai', 'secondary', 'research institute feed (newsroom)'), S('int-epoch-ai-data', 'secondary', 'compilation: a lead, never a source of a record'),

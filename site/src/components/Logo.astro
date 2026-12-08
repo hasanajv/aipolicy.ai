@@ -3,6 +3,8 @@ import { logoVals } from '../lib/logo.js';
 interface Props { size?: number; variant?: 'dark' | 'light'; href?: string }
 const { size = 40, variant = 'dark', href = '/' } = Astro.props;
 const v = logoVals({ size, variant });
+// The drawn "i" (bar and dot) carries a real "i" in transparent text over it (logo label decision, 8 Dec 2026), so the visible
+// text is "aipolicy" for copy and for the label-in-name check, and the name stays "aipolicy — home".
 const word = `font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:${v.wordmarkSize}px; letter-spacing:-0.02em; -webkit-text-stroke:1px ${v.inkColor};`;
 ---
 <a href={href} data-home-link aria-label="aipolicy — home" style={`display:inline-flex; align-items:flex-end; text-decoration:none; color:${v.inkColor}; line-height:1; letter-spacing:-0.015em;`}>
@@ -11,7 +13,7 @@ const word = `font-family:'Space Grotesk', sans-serif; font-weight:700; font-siz
     <span aria-hidden="true" style={`position:absolute; left:50%; bottom:${v.aLineBottom}px; transform:translateX(-50%); width:${v.aiLineW}px; height:${v.aLineH}px; background:${v.accentColor};`}></span>
   </span>
   <span style={`position:relative; display:inline-flex; flex-direction:column; align-items:center; width:${v.iWidth}px; margin:0 1px;`}>
-    <span class="visually-hidden">i</span>
+    <span style={`position:absolute; inset:0; overflow:hidden; color:transparent; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:${v.wordmarkSize}px; line-height:1; text-align:center;`}>i</span>
     <span aria-hidden="true" style={`width:${v.dotSize}px; height:${v.dotSize}px; background:${v.accentColor}; transform:rotate(45deg); margin-bottom:${v.dotGap}px;`}></span>
     <span style={`width:${v.iBarWidth}px; height:${v.iBarHeight}px; background:${v.inkColor}; border-radius:1px;`}></span>
   </span>

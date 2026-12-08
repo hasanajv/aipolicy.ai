@@ -9,13 +9,15 @@ import KeyTextCard from '../../../../components/debates/KeyTextCard.astro';
 import T from '../../../../content/debates.json';
 import { LIVE, billHref, cellClass, fmtDate } from '../../../../lib/debates.js';
 import { on } from '../../../../lib/features.js';
+import { SITE, ORG_ID } from '../../../../lib/seo/schema.js';
 const P = T.compare, C = T.common;
 const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: P.title }];
 const bills = on('billsStepByStep');
 const embedCode = `<iframe src="https://aipolicy.ai/embed/compare-proposals/" title="${P.title} (aipolicy)" width="100%" height="640" style="border:0;max-width:100%" loading="lazy"></iframe>`;
-// Phase 8 (8 Dec 2026): a WebPage, not a Dataset, until the owner names this table's licence (a Dataset must state one;
-// seo-check jsonld-dataset). Listed under "Waiting for owner" in docs/prompts/MONDAY-PROGRESS.md.
-const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${P.title} — aipolicy`, description: P.description, isAccessibleForFree: true };
+// Licence (owner decision 4 of 8 Dec 2026, CC BY 4.0 for AIPolicy's own work in every database; Compare wording decided
+// under decision 3): a Dataset with its licence and creator (seo-check jsonld-dataset).
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: `${P.title} — aipolicy`, description: P.description, isAccessibleForFree: true,
+  url: `${SITE}/intelligence-hub/law-and-standards/compare-proposals/`, license: 'https://creativecommons.org/licenses/by/4.0/', creator: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } };
 ---
 <Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} trail={trail}>
   <section class="p10-section">
@@ -61,6 +63,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${P.ti
       </table>
     </div>
     <p class="p10-meta" style="margin-top:8px">{P.heldNote}</p>
+    <p class="p10-meta">{P.licence}</p>
     <div class="p10-actions">
       <a class="hb-btn hb-btn--ghost" href="/intelligence-hub/law-and-standards/compare-proposals/compare-proposals.csv" download>{P.csv}</a>
     </div>

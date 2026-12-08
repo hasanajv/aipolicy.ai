@@ -301,11 +301,17 @@ export function observatoryKey(name: unknown, tracker: unknown): string | null {
   return null;
 }
 const DEVELOPMENT_KIND: [RegExp, string][] = [
-  [/^model[ _]release/, 'model_release'], [/^compute/, 'compute_infrastructure'], [/^conference|workshop/, 'conference'], [/incident/, 'incident'],
+  // a "model update" (a new version of a recorded model, e.g. DeepSeek-V3.1-Terminus) is a model release in the codebook's
+  // own definition ("an AI model or a new version of one"; deep research round 2, Frontier AI)
+  [/^model[ _](release|update)/, 'model_release'], [/^compute/, 'compute_infrastructure'], [/^conference|workshop/, 'conference'], [/incident/, 'incident'],
   [/evaluation|assessment/, 'evaluation'], [/survey|statistic|indicator/, 'statistic'], [/^analysis|^research|study/, 'research_milestone'],
   [/strategy|investment programme|public programme/, 'strategy_or_investment'],
   // a consultation, an export rule or an investment restriction is a policy instrument a public body publishes (draft or final)
   [/framework|policy|guidance|guideline|consultation|export control|restriction|rule|order|prohibition/, 'framework_or_policy'],
+  // a product deployment, a platform (API) release or a weights-access programme has no kind of its own in the codebook:
+  // "other" (the research's own kind stays in selection_basis). Without a kind the database refuses even a held record
+  // (obd_quoted), so these lines would never reach the review list (deep research round 2, Frontier AI)
+  [/^(product deployment|platform release|weights access)/, 'other'],
 ];
 export function developmentKind(v: unknown): string | null {
   const s = String(v ?? '').trim().toLowerCase();
@@ -390,7 +396,8 @@ export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine
   }
   const summary = [str(x.summary), facts.join('. ')].filter(Boolean).join(' ');
   if (summary) out.summary = summary.length > 1500 ? `${summary.slice(0, 1496)} ...` : summary;
-  out.selection_basis = `Phase 3 research 2026-12 (${[x.observatory, x.tracker, x.record_type].filter(Boolean).join(' · ')})`.slice(0, 300);
+  const ownKind = out.kind === 'other' && str(x.kind) ? `kind: ${str(x.kind)}` : null;   // the research's own words for a kind coded "other"
+  out.selection_basis = `Phase 3 research 2026-12 (${[x.observatory, x.tracker, x.record_type, ownKind].filter(Boolean).join(' · ')})`.slice(0, 300);
   out.sources = (x.sources ?? []).map((s, i) => ({ ...s, source_type: s.source_type ?? s.type ?? sourceType(s), role: s.role ?? (i === 0 ? 'establishes_status' : 'supporting') }));
   for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
   return out;
@@ -455,6 +462,11 @@ export const routeKey = (type: unknown, provision: unknown) => {
   return `route|${t}|${['not stated', 'not recorded', 'unknown', 'n a', 'none stated'].includes(p) ? '' : p}`;
 };
 const isRemedy = (t: Target) => t.kind === 'scaffold' && t.dataset === 'accountability';
+/** AI Models: one developer page (a release-notes page, a changelog, a series repository) announces many models, so the
+ *  address alone does not make two releases the same; the model name does (deep research round 2, Frontier AI: six xAI
+ *  models on one release-notes page were "duplicates"). */
+const isModels = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-models';
+export const modelKey = (name: unknown) => { const n = normTitle(name); return n ? `model|${n}` : null; };
 /** Two references that both exist and differ: one official page (a Governor's release) can announce many laws. */
 const refsDiffer = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && !a.startsWith(b) && !b.startsWith(a);
 /** The primary source address of a line (the field the spec names for it, else its first source). */
@@ -497,6 +509,10 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
         idx.refs!.set(r.id, rk);
         const u = urlKey(r.url); if (u && !idx.urls.has(`${u}#${rk}`)) idx.urls.set(`${u}#${rk}`, r.id);
       }
+    if (isModels(t) && cols.has('model_name'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.model_name FROM ${tb} t`)).rows) {
+        const mk = modelKey(r.model_name); if (mk) idx.refs!.set(r.id, mk);
+      }
   } else if (t.kind === 'incident' && await has('im_cases')) {
     put((await db.query<any>(`SELECT case_id AS id, url FROM im_sources`)).rows);
     put((await db.query<any>(`SELECT id, title, date_key AS d, country AS j FROM im_cases`)).rows);
@@ -532,15 +548,18 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     return id && idx.refs?.get(id) !== `${str(x.source_id)}|${str(x.source_record_id)}` ? id : null;
   }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
+    else if (isModels(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
+  // AI Models: a release already recorded under the same model name (from another page) is the same release
+  if (isModels(t) && xr) for (const [id, r] of idx.refs ?? []) if (r === xr) return id;
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x));
   return k ? idx.keys.get(k) ?? null : null;
 }
@@ -548,6 +567,7 @@ const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   if (t.kind === 'register') { const k = registerKey(x as any); if (k) { idx.keys.set(k, id); (idx.refs ??= new Map()).set(id, `${str(x.source_id)}|${str(x.source_record_id)}`); } return; }
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
+  if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);

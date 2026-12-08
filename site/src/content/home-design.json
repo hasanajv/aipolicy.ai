@@ -116,7 +116,7 @@
         "more": "All databases",
         "links": [
           { "label": "AI Law Provision Matrix", "href": "/ai-law-provisions/" },
-          { "label": "Enforcement & litigation", "href": "/enforcement/" },
+          { "label": "Enforcement & Litigation", "href": "/enforcement/" },
           { "label": "Algorithm Register", "href": "/intelligence-hub/algorithm-register/" }
         ]
       },
