@@ -1,0 +1,9 @@
+# deep-thin-safety-incidents: progress (B2 deep research, 8 Dec 2026)
+Output: deep-thin-safety-incidents.jsonl (records, record_dataset ai-security-incidents, ids obs-2026-12-b3-tsi-NNN), deep-thin-safety-incidents-leads.jsonl.
+Re-check lines carry "recheck_of": <SI-... id of the held DB record> and "recheck_decision" (publish | keep_held | reject).
+Every quote is checked by script against the saved page text before the line is written (tools in /dev/shm/sec-inc/tools, pages in /dev/shm/sec-inc/pages).
+ATLAS case text read from the official release data (raw.githubusercontent.com/mitre-atlas/atlas-data dist/v6/ATLAS-2026.11.yaml); atlas.mitre.org study pages are a script app (HTTP 404 to a plain request).
+## Done
+## Next
+1. Re-check 29 held ATLAS cases (primary references opened), 23 held OpenAI case pages, 2 held GTIG reports.
+2. New: CISA KEV (cisagov/kev-data on GitHub, official mirror; cisa.gov 403) AI-software CVEs exploited in the wild; NVD prompt-injection CVEs; developer threat reports 2025-2026; CERT/government notices.
