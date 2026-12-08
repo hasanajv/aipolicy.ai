@@ -3,30 +3,63 @@
   "dry": false,
   "regrouping_article": {
     "id": 1,
-    "before": "held",
+    "before": "unpublished",
     "decision": "reject"
   },
   "launch_articles_unpublished": [
     {
       "id": 2,
       "subject": "launch:bills-step-by-step",
-      "before": "published"
+      "before": "unpublished"
     },
     {
       "id": 3,
       "subject": "launch:compare-proposals",
-      "before": "published"
+      "before": "unpublished"
     }
   ],
   "br002_link": {
     "record": "EN-FE5BA698",
     "link": 577,
-    "before": "proposed",
+    "before": "confirmed",
     "decision": "confirm",
     "result": {
-      "from": "proposed",
+      "from": "confirmed",
       "to": "confirmed",
+      "unchanged": true
+    }
+  },
+  "od_9cf96c24": {
+    "before": "candidate",
+    "decision": "reject",
+    "result": {
+      "id": "OD-9CF96C24",
+      "state": "unpublished",
       "unchanged": false
     }
+  },
+  "evaluation_states": {
+    "before": [
+      {
+        "id": "EV-3E9EBCB9",
+        "state": "candidate"
+      },
+      {
+        "id": "EV-8EE0AF16",
+        "state": "candidate"
+      }
+    ],
+    "result": [
+      {
+        "id": "EV-3E9EBCB9",
+        "state": "rejected",
+        "unchanged": false
+      },
+      {
+        "id": "EV-8EE0AF16",
+        "state": "rejected",
+        "unchanged": false
+      }
+    ]
   }
 }
