@@ -94,13 +94,13 @@ export async function exportBundle(db: Db, dir: string, source = 'preview databa
   for (const t of await tables(db)) {
     if (EXCLUDED[t.name]) continue;
     const where = PARTIAL[t.name]?.where;
-    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${q(t.name)}${where ? ` WHERE ${where}` : ''}`)).rows[0]!.n;
+    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(t.name)}${where ? ` WHERE ${where}` : ''}`)).rows[0]!.n;
     if (!n) continue;
     const order = t.pk.length ? t.pk.map(q).join(', ') : 'ctid';
     const cols = t.cols.map((c) => q(c.name)).join(', ');
     const lines: string[] = [];
     for (let off = 0; off < n; off += 5000) {
-      const rows = (await db.query<{ j: string }>(`SELECT row_to_json(x)::text AS j FROM (SELECT ${cols} FROM ${q(t.name)}${where ? ` WHERE ${where}` : ''}
+      const rows = (await db.query<{ j: string }>(`SELECT row_to_json(x)::text AS j FROM (SELECT ${cols} FROM ${qt(t.name)}${where ? ` WHERE ${where}` : ''}
         ORDER BY ${order} LIMIT 5000 OFFSET ${off}) x`)).rows;
       for (const r of rows) lines.push(r.j);
     }
@@ -124,82 +124,91 @@ export function readManifest(dir: string): Manifest {
   return m;
 }
 
-function readRows(dir: string, t: ManifestTable): unknown[] {
+/** The rows as their JSON text, never parsed in JavaScript: numbers keep their exact digits (10.00 stays 10.00, large
+ *  integers stay exact) and the database reads each value back with its own type. */
+function readRows(dir: string, t: ManifestTable): string[] {
   const buf = fs.readFileSync(path.join(dir, t.file));
   if (sha(buf) !== t.sha256) throw new Error(`${t.file}: the file does not match its SHA-256 in manifest.json (changed or damaged)`);
   const text = zlib.gunzipSync(buf).toString('utf8');
-  const rows = text.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const rows = text.split('\n').filter(Boolean);
   if (rows.length !== t.rows) throw new Error(`${t.file}: ${rows.length} rows, the manifest says ${t.rows}`);
   return rows;
 }
 
 export type LoadReport = { tables: { table: string; before: number; after: number; bundle: number; mode: 'insert' | 'merge' }[]; changed: number };
 
-/** Loads a baseline. Refuses a database whose migrations are behind the baseline's. Idempotent. */
+/** Record tables that are empty in a database no data has been loaded into (the migrations seed none of them). */
+const CORE = ['obs_records', 'intel_records', 'algo_systems', 'lpm_cells', 'im_cases'];
+
+/**
+ * Loads a baseline into a database that holds no records yet (only what the migrations seed). Refuses a database whose
+ * migrations are behind the baseline's. Idempotent: in a database that already holds exactly the baseline's rows it
+ * changes nothing; a database with other records is refused (new records arrive through the monthly import instead).
+ */
 export async function loadBundle(db: Db, dir: string, log: (s: string) => void = () => {}): Promise<LoadReport> {
   const m = readManifest(dir);
   const mig = await migrationsOf(db);
   if (mig.last < m.migrations.last) throw new Error(`the database is at migration ${mig.last || 'none'}, the baseline needs ${m.migrations.last}: run the migrations first (the server applies them at start)`);
   const info = new Map((await tables(db)).map((t) => [t.name, t]));
-  for (const t of m.tables) if (!info.has(t.table)) throw new Error(`table ${t.table} of the baseline does not exist in this database`);
+  for (const t of m.tables) {
+    const ti = info.get(t.table);
+    if (!ti) throw new Error(`table ${t.table} of the baseline does not exist in this database`);
+    const have = new Set(ti.cols.map((c) => c.name));
+    const missing = t.columns.filter((c) => !have.has(c));
+    if (missing.length) throw new Error(`${t.table}: columns ${missing.join(', ')} of the baseline do not exist in this database`);
+  }
   const report: LoadReport = { tables: [], changed: 0 };
+  let core = 0;
+  for (const c of CORE) core += (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(c)}`)).rows[0]!.n;
+  if (core > 0) {
+    const diff = (await compareCounts(db, dir)).filter((c) => !c.same);
+    if (!diff.length) { log('  The database already holds this baseline (every table has its rows): nothing to do.'); return report; }
+    throw new Error(`this database already holds records, and not exactly this baseline's (${diff.length} tables differ, e.g. ${diff.slice(0, 3).map((d) => `${d.table}: ${d.database} here, ${d.bundle} in the baseline`).join('; ')}). A baseline is loaded only into a new, empty database; new records arrive through bash deploy/monthly-import.sh`);
+  }
   await db.transaction(async (tx) => {
+    // Pause triggers (version writers, append-only guards, foreign-key checks) for this transaction only: the rows carry
+    // their own history. Every foreign key is checked below.
     await tx.exec(`SET LOCAL session_replication_role = replica`);
     for (const t of m.tables) {
-      const ti = info.get(t.table)!;
-      const typeOf = new Map(ti.cols.map((c) => [c.name, c.type]));
-      const cols = t.columns.filter((c) => typeOf.has(c));
-      const missing = t.columns.filter((c) => !typeOf.has(c));
-      if (missing.length) throw new Error(`${t.table}: columns ${missing.join(', ')} of the baseline do not exist in this database`);
-      const before = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${q(t.table)}`)).rows[0]!.n;
-      const mode = before === 0 ? 'insert' : 'merge';
-      const list = cols.map(q).join(', ');
-      let conflict = '';
-      if (mode === 'merge') {
-        const pk = ti.pk.length ? ti.pk : null;
-        const upd = cols.filter((c) => !pk?.includes(c));
-        // Only rows whose values differ are rewritten, so a second load changes nothing.
-        conflict = pk
-          ? ` ON CONFLICT (${pk.map(q).join(', ')}) DO ${upd.length ? `UPDATE SET ${upd.map((c) => `${q(c)} = EXCLUDED.${q(c)}`).join(', ')}
-              WHERE (${upd.map((c) => `${q(t.table)}.${q(c)}`).join(', ')}) IS DISTINCT FROM (${upd.map((c) => `EXCLUDED.${q(c)}`).join(', ')})` : 'NOTHING'}`
-          : ' ON CONFLICT DO NOTHING';
-      }
+      const list = t.columns.map(q).join(', ');
+      const before = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(t.table)}`)).rows[0]!.n;
+      // What the migrations seeded (settings, vocabularies, countries) is replaced by the baseline's rows, so ids and
+      // values are the previews'. Never a person's account: for a partly carried table only the carried kind is replaced.
+      if (before) await tx.exec(`DELETE FROM ${qt(t.table)}${t.where ? ` WHERE ${t.where}` : ''}`);
       const rows = readRows(dir, t);
-      let changed = 0;
       for (let i = 0; i < rows.length; i += 1000) {
-        const chunk = JSON.stringify(rows.slice(i, i + 1000));
-        const r = await tx.query<{ n: number }>(`WITH w AS (INSERT INTO ${q(t.table)} (${list}) OVERRIDING SYSTEM VALUE
-          SELECT ${list} FROM json_populate_recordset(NULL::${q(t.table)}, $1::json)${conflict} RETURNING 1) SELECT count(*)::int AS n FROM w`, [chunk]);
-        changed += r.rows[0]!.n;
+        await tx.query(`INSERT INTO ${qt(t.table)} (${list}) OVERRIDING SYSTEM VALUE
+          SELECT ${list} FROM json_populate_recordset(NULL::${qt(t.table)}, $1::json)`, [`[${rows.slice(i, i + 1000).join(',')}]`]);
       }
-      const after = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${q(t.table)}`)).rows[0]!.n;
-      report.tables.push({ table: t.table, before, after, bundle: t.rows, mode });
-      report.changed += changed;
-      if (changed) log(`  ${t.table}: ${changed} row(s) ${mode === 'insert' ? 'loaded' : 'brought to the baseline'}`);
+      const after = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(t.table)}${t.where ? ` WHERE ${t.where}` : ''}`)).rows[0]!.n;
+      report.tables.push({ table: t.table, before, after, bundle: t.rows, mode: before ? 'merge' : 'insert' });
+      report.changed += rows.length;
+      log(`  ${t.table}: ${rows.length} row(s)${before ? ` (replacing ${before} seeded by the migrations)` : ''}`);
     }
-    // Every foreign key must hold (the triggers that check them were paused for the load).
+    // Every foreign key must hold (the triggers that check them were paused for the load); otherwise nothing is kept.
     const fks = (await tx.query<{ t: string; r: string; c: string[]; rc: string[]; name: string }>(`SELECT conrelid::regclass::text AS t, confrelid::regclass::text AS r, conname AS name,
       ARRAY(SELECT attname FROM unnest(conkey) WITH ORDINALITY k(n, o) JOIN pg_attribute ON attrelid = conrelid AND attnum = k.n ORDER BY o)::text[] AS c,
       ARRAY(SELECT attname FROM unnest(confkey) WITH ORDINALITY k(n, o) JOIN pg_attribute ON attrelid = confrelid AND attnum = k.n ORDER BY o)::text[] AS rc
-      FROM pg_constraint WHERE contype = 'f' AND connamespace = 'public'::regnamespace`)).rows;
+      FROM pg_constraint WHERE contype = 'f' AND connamespace IN (SELECT oid FROM pg_namespace WHERE nspname = ANY($1::text[]))`, [SCHEMAS])).rows;
     const loaded = new Set(m.tables.map((t) => t.table));
+    const bare = (s: string) => s.replace(/"/g, '');
     const bad: string[] = [];
     for (const f of fks) {
-      const t = f.t.replace(/^"|"$/g, ''); const r = f.r.replace(/^"|"$/g, '');
+      const t = bare(f.t); const r = bare(f.r);
       if (!loaded.has(t) && !loaded.has(r)) continue;
       const notNull = f.c.map((c) => `x.${q(c)} IS NOT NULL`).join(' AND ');
       const join = f.c.map((c, i) => `y.${q(f.rc[i]!)} = x.${q(c)}`).join(' AND ');
-      const n = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${q(t)} x WHERE ${notNull} AND NOT EXISTS (SELECT 1 FROM ${q(r)} y WHERE ${join})`)).rows[0]!.n;
+      const n = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(t)} x WHERE ${notNull} AND NOT EXISTS (SELECT 1 FROM ${qt(r)} y WHERE ${join})`)).rows[0]!.n;
       if (n) bad.push(`${t}.${f.c.join(',')} → ${r}: ${n} row(s) point at a missing row (${f.name})`);
     }
     if (bad.length) throw new Error(`the load was undone: foreign keys do not hold\n  ${bad.join('\n  ')}`);
     // Move every id counter past the loaded ids.
     const seqs = (await tx.query<{ s: string; t: string; c: string }>(`SELECT s.oid::regclass::text AS s, d.refobjid::regclass::text AS t, a.attname AS c
       FROM pg_class s JOIN pg_depend d ON d.objid = s.oid AND d.deptype IN ('a','i') JOIN pg_attribute a ON a.attrelid = d.refobjid AND a.attnum = d.refobjsubid
-      WHERE s.relkind = 'S' AND s.relnamespace = 'public'::regnamespace`)).rows;
+      WHERE s.relkind = 'S' AND s.relnamespace IN (SELECT oid FROM pg_namespace WHERE nspname = ANY($1::text[]))`, [SCHEMAS])).rows;
     for (const s of seqs) {
-      if (!loaded.has(s.t.replace(/^"|"$/g, ''))) continue;
-      await tx.query(`SELECT setval($1::regclass, GREATEST((SELECT coalesce(max(${q(s.c)}), 0) FROM ${s.t}), (SELECT last_value FROM ${s.s}), 1))`, [s.s]);
+      if (!loaded.has(bare(s.t))) continue;
+      await tx.query(`SELECT setval($1::regclass, GREATEST((SELECT coalesce(max(${q(s.c)}), 0) FROM ${s.t}), 1))`, [s.s]);
     }
   });
   return report;
@@ -210,7 +219,7 @@ export async function compareCounts(db: Db, dir: string): Promise<CountRow[]> {
   const m = readManifest(dir);
   const out: CountRow[] = [];
   for (const t of m.tables) {
-    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${q(t.table)}${t.where ? ` WHERE ${t.where}` : ''}`)).rows[0]!.n;
+    const n = (await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${qt(t.table)}${t.where ? ` WHERE ${t.where}` : ''}`)).rows[0]!.n;
     out.push({ table: t.table, bundle: t.rows, database: n, same: n === t.rows });
   }
   return out;
@@ -230,7 +239,7 @@ async function main() {
       console.log(`Baseline written to ${dir}: ${m.tables.length} tables, ${m.tables.reduce((s, t) => s + t.rows, 0)} rows (migrations: ${m.migrations.count}, last ${m.migrations.last}).`);
     } else if (cmd === 'load') {
       const r = await loadBundle(db, dir, (s) => console.log(s));
-      console.log(r.changed ? `Baseline loaded: ${r.changed} row(s) written in ${r.tables.length} tables.` : 'Baseline already loaded: nothing changed.');
+      console.log(r.changed ? `Baseline loaded: ${r.changed} rows in ${r.tables.length} tables.` : 'Baseline already loaded: nothing changed.');
       const diff = (await compareCounts(db, dir)).filter((c) => !c.same);
       if (diff.length) { for (const d of diff) console.log(`  ! ${d.table}: baseline ${d.bundle}, database ${d.database}`); process.exitCode = 1; }
     } else {

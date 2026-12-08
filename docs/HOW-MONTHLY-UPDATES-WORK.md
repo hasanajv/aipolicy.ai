@@ -33,6 +33,34 @@ One page, plain words (7 Dec 2026).
 - **Key-text cards** (the "Key text explained" cards on bill, comparison and debate pages): written by the research run
   for each new key text, every sentence checked; a changed text gets a new version of its card, the old one is kept.
 
+## How a month's research reaches the live server (one command)
+
+Added 8 Dec 2026 (Monday prompt, Phase 5 step 3a).
+
+1. The research session writes its checked records as **files** (`api/data/monthly/<YYYY-MM>/`, one folder per month,
+   with a `manifest.json` listing the files in the order they load; format in `api/data/monthly/README.md`) and commits
+   them to GitHub. It never connects to the live database and never needs a database password.
+2. On the server you run, as for any update: **`bash deploy/update.sh`**. After the server is updated and healthy it runs
+   `bash deploy/monthly-import.sh`, which loads every monthly file **not loaded before**, under decision P (checked
+   records published as "not yet reviewed by a person" and in your review list; uncertain or sensitive ones held; ones
+   the checker contradicted dropped and reported). It switches no feature on, calls no AI and sends no e-mail.
+3. Each file is loaded **once**. The server keeps a ledger (in the database, settings key `monthly_import.ledger`: month,
+   file, its fingerprint, when, and the counts). Running it again changes nothing. A file corrected after it was loaded
+   is run again, and only its new lines arrive (every record line has a stable key).
+4. To see what would load without loading it: `bash deploy/monthly-import.sh --dry-run`.
+5. If a file fails, the import stops at that file, nothing of it is recorded, and the next run tries it again. The server
+   itself keeps running; `update.sh` says so in its last line.
+
+Tested on 8 Dec 2026 on a copy of the preview data in an empty scratch PostgreSQL: the first run loaded three test files
+(16 enforcement and 17 register records, all held because those files had no check yet; 147 Commitments lines already
+held were recognised and skipped); the second run changed nothing in any of the 367 tables (docs/checks/PHASE5-TESTS.md).
+
+**A new server** gets everything the previews show in one step: `bash deploy/first-data.sh` loads the data baseline
+(`api/data/baseline/<date>/`, exported from the preview database with `npm run data:bundle -- export <dir>`), checks
+every table's count against it, then loads the monthly files committed since. To refresh the baseline before going live
+(for example after more review work in the previews), export it again from the preview database into a new dated folder
+and commit it; `first-data.sh` always takes the newest.
+
 ## What you do each month
 1. Approve or decline each dataset's changes (Monthly update page, "Your approval, database by database").
 2. Work through **"Published, awaiting your review"** on the same page: Accept (it may then show as Verified), Reject (it is

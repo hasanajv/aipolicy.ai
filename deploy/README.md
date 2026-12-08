@@ -54,26 +54,26 @@ Both the API and the worker bring the database up to date when they start (the m
 
 ## 3. First data load (once)
 
-A new database has the country list and the settings, but no Intelligence Hub entries and no studies. Load them once, after the setup:
+A new database has the country list and the settings, but no records. Load them once, after the setup:
 
 ```bash
 bash deploy/first-data.sh
 ```
 
-It runs these commands inside the `api` container, in this order (you can also run them one by one):
+It runs these commands inside the `api` container (8 Dec 2026; before that it ran the November importers one by one):
 
 | Step | Command (prefix each with `docker compose -f deploy/docker-compose.yml exec api`) | What it does |
 |---|---|---|
-| 1 | `node dist/intel/snapshot.js` | Imports the research snapshot `api/data/snapshot-2026-11` as proposals (538). Nothing is public yet. |
-| 2 | `node dist/intel/verify-export.js import` | Loads the stored source checks for that snapshot (3 runs, 1,033 source checks, 611 decisions) with their original dates. No web requests, no AI. |
-| 3 | `node dist/intel/snapshot-publish.js` | Publishes the entries whose source check passed. The rest (23 at the time of writing) stay in the admin panel for an editor. |
-| 4 | `node dist/algorithms/import.js` | Loads the Global Algorithm Register, the Hub's second database, from `api/data/algorithm-register/snapshot-2026-11` (9,821 systems, 77 sources of which 36 hold systems) and writes its Excel export to the storage volume. No web requests, no AI. |
-| 5 | `node dist/incidents/import.js` | Loads the AI Incident Map of the Bias Registry from `api/data/incident-map/snapshot-2026-11`. Every case arrives **in review**; none is public until a person publishes it. No web requests, no AI. |
-| 6 | `node dist/jobs/initial-collections-cli.js` | Loads the initial collections of the observatories (Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability & Remedy, Governance Implementation) from `api/data/snapshot-2026-11/verification/observatories-2026-11-24/` (the candidates and the verdicts of the independent source check of 24 November 2026), publishes what passed (owner decision of 24 November 2026), holds the rest for the Review list, applies the corrections of the accuracy audit of 26 November 2026, and brings the review list, coverage, the search index and the dataset snapshots in step. No web requests, no AI. In development: `npm run observatories:publish-initial` in `api/`. |
-| 7 | `node dist/experiments/import-study-cli.js data/studies/module-2-conjoint.json --by "Your Name"` | Creates the study "AI tools in welfare offices" as a **draft**. |
-| 7 | `node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"` | Creates the study "Administrative decision-making in social assistance: an inbox task" as a **draft**. |
+| 1 | `node dist/jobs/data-bundle.js load data/baseline/<newest date>` | Loads the data baseline: every table as the previews hold it (173 tables, 373,867 rows in the baseline of 8 Dec 2026), with the same states (published, published and awaiting review, held, in review, dropped), versions, snapshots, monthly series, links, review tasks and the correction trail. One transaction: all or nothing. Every foreign key is checked before it is kept. A database that already holds the baseline is left as it is; a database with other records is refused. No people's accounts, sessions, keys or secrets are in the baseline (its `manifest.json` lists what is left out and why). |
+| 2 | `node dist/jobs/data-bundle.js counts data/baseline/<newest date>` | Compares the row count of every table with the baseline; all must be the same. |
+| 3 | `node dist/jobs/monthly-import.js` (`bash deploy/monthly-import.sh`) | Loads the monthly research files committed since the baseline (`api/data/monthly/`), each once (docs/HOW-MONTHLY-UPDATES-WORK.md). |
 
-Every step can be repeated safely: what is already there is skipped. The studies are never launched from the command line. In the admin panel (Research → Experiments) each one needs its texts confirmed, a review by a second person and a launch. Module 2 has **no hypotheses** in its file: they must be written before it can be sent for review (`docs/STUDY-MODULE-2.md`).
+The baseline is written from the preview database with `cd api && npm run data:bundle -- export data/baseline/<date>`
+(engineer). It was tested on 8 Dec 2026 on an empty PostgreSQL: load in 44 seconds, every table's count and content the
+same as the preview database (docs/checks/PHASE5-TESTS.md). The Research Lab study is a draft, as in the previews; the
+second study file (`data/studies/module-3-inbox.json`) can be added as a draft with
+`node dist/experiments/import-study-cli.js data/studies/module-3-inbox.json --by "Your Name"`. The studies are never
+launched from the command line.
 
 The AI-only benchmark of the inbox study costs AI money and is started deliberately, never by the setup: `docker compose -f deploy/docker-compose.yml exec api node dist/experiments/arm2-cli.js inbox-task-social-assistance --dry-run` shows what would be sent (see `docs/STUDY-MODULE-3.md`).
 
@@ -209,6 +209,6 @@ Not switched on by default: it adds a build step and a third-party module to the
 2. `https://api.aipolicy.ai/v1/health` shows `{"ok":true}`; `https://api.aipolicy.ai/admin` shows the sign-in page.
 3. `docker compose -f deploy/docker-compose.yml ps` shows db (healthy), api, worker, caddy and backup as running. `docker compose -f deploy/docker-compose.yml logs db --tail=30` ends with "database system is ready to accept connections" and shows no error.
 4. Admin → Settings → AI & automation shows OpenAI as configured. If it says the model is not available on your account, change `OPENAI_MODEL` in `deploy/.env` and run `bash deploy/update.sh`.
-5. `bash deploy/first-data.sh`, then open the website's Intelligence Hub: countries show entries.
+5. `bash deploy/first-data.sh` ends with "Done." and its step 2 says "all the same"; then open the website's Intelligence Hub: countries show entries.
 6. The aipolicy Monthly PDF: Admin → News & Newsletter → aipolicy Monthly → open any edition's PDF. It needs the Chromium that the server image installs; if the panel says "No browser is available", tell the engineer (the edition itself still works without the PDF).
 7. A manual backup and the first restore drill ("Backups and restoring" above).

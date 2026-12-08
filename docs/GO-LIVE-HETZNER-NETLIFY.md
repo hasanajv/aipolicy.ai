@@ -45,9 +45,11 @@ These must be true first. Plan going live **after the Monday job is fully finish
 1. **Monday's work is complete and tested** (its completeness audit and full test suite pass).
 2. **Merge the work branch into `main`.** Both Netlify and the server take `main`, which today is from before this
    week's work. Your rule: only after full tests, and only on your "yes, merge to main".
-3. **The server's first data load includes everything.** `deploy/first-data.sh` today loads the November 2026 data only.
-   It must also load all records researched since (December research, Monday's work, time series, index editions), and
-   be tested on an empty database so a fresh server shows exactly what the previews show. (Added to the Monday prompt.)
+3. **The server's first data load includes everything.** Done 8 Dec 2026: `deploy/first-data.sh` loads the data
+   baseline exported from the preview database (every dataset with its states, versions, snapshots and series), checked
+   on an empty database (every table the same as the preview), then the monthly files committed since. Before going
+   live, export the baseline again if the previews changed after 8 Dec (`api/data/monthly/README.md`,
+   docs/HOW-MONTHLY-UPDATES-WORK.md).
 4. **Spam protection on the forms** (Cloudflare Turnstile, checklist step 8.1) is built, or you accept launching with
    rate limits only.
 5. **The launch checklist is brought up to date** with today's structure (8 databases + 4 observatories, the app's tabs,
@@ -141,10 +143,10 @@ engineer checks it is on.
 ```bash
 bash deploy/first-data.sh
 ```
-It loads every database and observatory collection, publishes what passed its independent source check (decision P),
-keeps the held categories in Admin → Review, and creates the studies as drafts. It sends no e-mail, calls no AI and is
-safe to run twice. Then look in the admin panel: record counts per database must match the counts of the last preview
-report (the engineer gives you the table).
+It loads the data baseline: every database and observatory as the previews show it, with the same published, awaiting
+review and held states, then any monthly research files committed since. It sends no e-mail, calls no AI and is
+safe to run twice. Its step 2 compares every table with the baseline and must say "all the same"; the per-dataset table
+of 8 Dec 2026 is in docs/checks/PHASE5-TESTS.md.
 
 ## Stage 4. The website on Netlify (You, 20 minutes, engineer on hand) — first real test
 

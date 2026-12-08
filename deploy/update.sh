@@ -57,7 +57,11 @@ docker compose -f docker-compose.yml up -d || true
 docker image prune -f >/dev/null || true
 for _ in $(seq 1 60); do
   if docker compose -f docker-compose.yml exec -T api node -e "fetch('http://127.0.0.1:8787/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; then
-    echo "✓ Updated and running."; exit 0; fi
+    echo "✓ Updated and running."
+    # New monthly research files that came with this update (api/data/monthly/): loaded once each; nothing new → no change.
+    if bash ./monthly-import.sh; then exit 0; fi
+    echo "✗ The server is updated and running, but the monthly import stopped (lines above). Fix it, then run bash deploy/monthly-import.sh."
+    exit 1; fi
   sleep 5
 done
 docker compose -f docker-compose.yml logs --tail=30 api

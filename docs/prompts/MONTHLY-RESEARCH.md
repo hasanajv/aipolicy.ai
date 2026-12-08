@@ -20,6 +20,11 @@ Zurich time) waits for the owner's OK (docs/prompts/MONDAY-PROGRESS.md, "Waiting
 - **Usage guard.** If remaining usage looks under about 15%: finish the current dataset, commit and push, write the exact
   next step and every item not yet done in MONDAY-PROGRESS.md, and stop with "Continue from docs/prompts/MONDAY-PROGRESS.md".
   Never leave work half-imported.
+- **For the live server (8 Dec 2026).** The session never connects to the live database. When a month's batches have
+  passed their check, copy each batch with its check files into `api/data/monthly/<yyyy-mm>/` and list them in that
+  folder's `manifest.json` (format: `api/data/monthly/README.md`), then commit and push. The owner's
+  `bash deploy/update.sh` loads each file once (`deploy/monthly-import.sh`; docs/HOW-MONTHLY-UPDATES-WORK.md).
+  Test the manifest first on a preview copy: `cd api && npm run monthly:import -- --dry-run`.
 - **Decision P.** Records that pass the independent check are published with the label "not yet reviewed by a person" and
   appear in admin → Settings → Monthly update → "Published, awaiting your review". **Held, never auto-published:** records
   naming a private individual; a commitment status "not kept"; procurement "bought but not registered" leads; records the

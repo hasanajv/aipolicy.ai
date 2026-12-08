@@ -1,6 +1,6 @@
 # Launch checklist: website, server, admin panel and app
 
-Every step, in order. Last checked against the code on 26 November 2026 (the app is an installable web app: there is no
+Every step, in order. Last checked against the code on 8 December 2026 (the app is an installable web app: there is no
 App Store or Google Play version; the newsletter is aipolicy Monthly and is never sent by itself).
 
 - **You**: something only you can do (accounts, payments, DNS, approvals).
@@ -74,40 +74,54 @@ the internet. Its backups are copied off the server, encrypted, every night (ste
   (its last backup line says `off-site: ok`) and copy `deploy/.env` to the password manager again. Admin → Settings →
   System health → Backups then shows "Off the server". **First real test.**
 
-## Phase 4: first data (15 minutes, together) — first real test
+## Phase 4: first data (about 5 minutes, together) — first real test
 
-A new database is empty: no Intelligence Hub entries and no studies.
+A new database is empty. Since 8 December 2026 the first data is one saved copy of everything the previews show
+(`api/data/baseline/2026-12-08/`: 173 tables, 373,867 rows), loaded in one go. Details and the full counts table:
+`docs/checks/PHASE5-TESTS.md`.
 
-- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does seven things, in this order:
-  1. loads the Intelligence Hub research snapshot of November 2026 (538 entries, as proposals);
-  2. loads the source checks already done for those entries;
-  3. publishes the entries whose check passed, and keeps the rest (23 today) for you to decide in the admin panel;
-  4. loads the Global Algorithm Register, the Hub's second database (9,821 systems from 36 official sources, as collected in November 2026);
-  5. loads the AI Incident Map of the Bias Registry (185 cases, as collected in November 2026). Every case arrives **in review**. None is public;
-  6. loads the initial collections of the observatories (Enforcement & Litigation, Impact Assessments, Evaluations, Standards Implementation, Accountability & Remedy, Governance Implementation) and publishes what passed the independent source check of 24 November 2026, by your decision of that day; the rest is **held** and waits for you in Admin → Review;
-  7. creates the two studies as **drafts**.
+- [ ] **4.1 Together:** on the server, run `bash deploy/first-data.sh`. It does three things, in this order:
+  1. loads the saved copy into the empty database, in one step that either loads everything or nothing;
+  2. counts every table and compares it with the saved copy; it must end with "all the same";
+  3. runs the monthly import (`bash deploy/monthly-import.sh`), which loads any month in `api/data/monthly/` that is
+     newer than the saved copy. On the day this was written there was none, so it says "Nothing new".
 
-  It sends no e-mail, calls no AI, fetches nothing from the web and launches no study. It is safe to run twice.
-- [ ] **4.2 You:** Admin → **Intelligence Hub**: look at the overview and the **Verification centre** (the held entries).
-- [ ] **4.2a You:** Admin → **Intelligence Hub → Algorithm Register**: it shows 9,821 systems and snapshot 2026-11.
-  - 13 sources are marked **Automatic**: the worker downloads them again on the first day of each month, with the Hub's monthly run. The other 23 are **Manual**: they stay as collected until someone updates them by hand.
-  - The monthly download has not yet run on the live server. Its first run is the first real test. Do not press **Run refresh now** before the worker is running (step 3).
-- [ ] **4.2b You:** Admin → **Bias Reports → Incident Map**: it shows 185 cases in review and none published.
-  - The cases name real organisations, so **nothing shows on the website until a person approves it**. Open **Review queue and cases**, open a case, check it against its sources, then press **Publish**. You can also tick several cases and publish them together: the panel first lists exactly what will become public.
-  - Each case has a short checklist (a source that opens, a source for the legal status, the organisation's position where the matter is not decided, required fields, summary length). Open points are warnings. Only an admin can publish over them, and that is recorded.
-  - A published case stays under the same checklist: a change that would open one of its points is not saved, and the panel says which. Only an admin can **Save anyway**, and that is recorded.
-  - For a source you typed in yourself, save the case and press **Check links now** (Sources): until a link has been seen to open, the checklist says "None of the sources is known to open".
-  - If cases were published by mistake: as an admin, filter **Published**, tick them, **Unpublish selected…**, give the reason. They leave the website at once and stay in the panel.
-  - The import flags `--publish-preview` and `--publish-established` are for preview databases only. The live server (`NODE_ENV=production`) refuses them. `deploy/first-data.sh` does not use them.
-  - 1 case is marked **Held for editorial decision**, with its reason (an appeal outcome that still has to be looked up). Decide these yourself: clear the hold to publish, or reject the case.
-  - The texts of the methodology page (what is included, evidence grades, legal statuses, corrections, right of reply) are drafts. Read and approve them before the first case is published.
-  - Once a month, with the other two databases, the worker looks for new decisions on official feeds (they arrive under **Candidates**), tests every source link of the published cases and flags pending cases whose status is old. It never publishes or changes a case. Do not press **Run monthly check now** before the worker is running (step 3).
-  - The day and hour of the monthly update of all three databases is in Admin → **Settings → Databases: updates**.
-  - If a public body complains about an entry of the Algorithm Register, hide it there (Intelligence Hub → Algorithm Register → Systems → **Hide**, with a reason). It leaves the website and the downloads at once and stays hidden through the monthly refresh until you unhide it.
-- [ ] **4.3 You:** Admin → **Research → Experiments**: both studies are there as drafts. They are not public. Before either can be launched:
-  - "AI tools in welfare offices" needs its **hypotheses written** (the field is empty on purpose) and the draft texts confirmed;
-  - each study needs a second person to approve it, so add a colleague first (step 6.4);
-  - you tick the owner's checklist (ethics approval, data protection) and press Launch.
+  It sends no e-mail, calls no AI, fetches nothing from the web and launches no study. It is safe to run twice: the
+  second time it says the database already holds this data and changes nothing. It refuses a database that already
+  holds other data.
+
+  Not in the saved copy, on purpose: staff accounts other than the system account of the first release (you create
+  yours in phase 3), sign-in sessions, API keys, settings values with secrets, rate limits, usage counters, the job log
+  and the migration log. The server makes these itself.
+- [ ] **4.2 You:** in the admin panel, check that what you see matches the preview. The eight databases and four
+  observatories (structure of `docs/PHASE1-PLAN.md`):
+  - **AI Law & Standards Database:** 309 published, 78 awaiting verification, 3 archived; 770 published provisions.
+  - **Rules in Practice Tracker:** governance implementation 76 confirmed, 31 proposed, 25 withdrawn; impact
+    assessments 192 published, 81 candidates; standards implementation 40 published.
+  - **Global Algorithm Register:** 9,858 systems.
+  - **AI Evaluation & Audit Database:** 27 published, 5 candidates.
+  - **AI Incident Map:** 189 published, 4 in review.
+  - **aipolicy Bias Registry:** hidden (it needs a responsible person and e-mail first).
+  - **AI Enforcement & Litigation Tracker:** 81 published, 60 candidates, 1 in review.
+  - **AI Remedy Database:** 28 published, 11 candidates, 2 in review.
+  - **Observatories:** Frontier AI & Commitments (commitments 484 published, 14 candidates), AI Policy Pipeline
+    (11 bills step by step, 8 published comparisons, 6 debates), AI Safety & Risk, AI & Society.
+  - **Not public yet** (data is loaded but the page is switched off until you decide): Where to turn (34 published),
+    Public procurement (692 published), the public offices lookup (2,927 offices), the Accountability Index (50 places,
+    none scored yet: every place shows "not yet scored"), risk profiles, debate pages, press coverage.
+  - **Research → Experiments:** one study, "AI tools in welfare offices", as a **draft**. It is not public.
+- [ ] **4.3 You:** Admin → **Review**: candidates and held items wait for you there. Nothing is published without a
+  person, except under your decision P (official sources, checked), which the monthly import applies.
+  - The import flags `--publish-preview` and `--publish-established` are for preview databases only. The live server
+    (`NODE_ENV=production`) refuses them. `deploy/first-data.sh` does not use them.
+  - The cases of the AI Incident Map name real organisations: a case in review shows nowhere until a person publishes it.
+  - If a public body complains about an entry of the Algorithm Register, hide it there (Algorithm Register → Systems →
+    **Hide**, with a reason). It leaves the website and the downloads at once and stays hidden until you unhide it.
+- [ ] **4.4 Each month:** new research goes into a folder `api/data/monthly/<year-month>/`; `bash deploy/update.sh`
+  loads it by itself after the update (`docs/HOW-MONTHLY-UPDATES-WORK.md`). A month already loaded is never loaded
+  twice.
+- [ ] **4.5 You:** before a study can be launched: its hypotheses written, a second person to approve it (step 6.4),
+  and your checklist (ethics approval, data protection) ticked.
 
 ## Phase 5: website (20 minutes) — first real test
 
@@ -235,7 +249,7 @@ Play account, no Mac with Xcode and no Android Studio are needed. The app is the
 page `/get-app/`.
 
 - [ ] **10.1 Engineer:** finish the install flow on `/get-app/` and the admin page aipolicy App → App versions (in work on 26 November 2026; until a version is made current the page shows "No version of the aipolicy app is available at the moment…" and no install steps).
-- [ ] **10.2 Together:** open `/get-app/` on your own phone and on a computer, install the app, and check: the five tabs, news, a full study, a bias report up to the reference ID and the Intelligence Hub. **First real test.**
+- [ ] **10.2 Together:** open `/get-app/` on your own phone and on a computer, install the app, and check: the five tabs (Home, Databases, Observatories, Research, News), the databases and observatories, and news. **First real test.**
 
 ---
 
@@ -339,9 +353,9 @@ Full instructions: `docs/OPERATIONS.md` §9.
 - **No e-mail until phase 7.** Reader accounts, newsletter confirmation and contact notifications depend on it.
 - **News articles are not listed for search engines one by one.** The news pages and every Hub country page are in the sitemap; single articles open through a shared link but are not in it.
 - **Account, search, sign-in and status pages are deliberately hidden from search engines.**
-- **The two studies are drafts.** One has no hypotheses yet; both need your approvals before launch.
-- **23 Hub entries from the snapshot are held back** because their source check did not pass. An editor decides in the admin panel.
-- **Intelligence Hub alerts and "Ask" stay labelled "in build"** on the website, as the content rules require.
+- **The study is a draft.** It has no hypotheses yet and needs your approvals before launch.
+- **Candidates and held items wait in Admin → Review** (counts in phase 4). An editor decides; nothing is deleted.
+- **Switched off until they can operate** (rule of 1 Dec 2026): AI (including "Ask aipolicy" and Hub alerts), payments and the Pricing page, the Bias Registry, Where to turn, Public procurement, the public offices lookup, the Accountability Index (no place scored yet), risk profiles, debate pages, press coverage and chart embeds. They are not shown on the website or in the app.
 - **Push notifications in the app** are not built.
 - **Saved drafts on the phone** (a half-finished report) stay on that phone only and are not backed up.
 - **One server.** If it is down, the website still opens, but live data (news, Hub, forms, studies) is unavailable until it is back; pages then say that the data could not be loaded.
