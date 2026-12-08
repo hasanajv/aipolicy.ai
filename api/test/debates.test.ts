@@ -185,5 +185,7 @@ describe('quotes from official XML status files (8 Dec 2026)', () => {
   it('keep the words, not the markup', () => {
     const d = mapDebate({ question: 'q', positions: [], whats_next: [], happened: [{ date: '2025-07-01', what: 'w', quotes: ['<vote_result_text>Amendment Agreed to (99-1)</vote_result_text>'], sources: [{ url: 'https://x.example/' }], check: { status: 'passed' } }] });
     expect(d.happened[0].quote).toBe('Amendment Agreed to (99-1)');
+    const e = mapDebate({ question: 'q', positions: [], whats_next: [], happened: [{ date: '2025-07-01', what: 'w', quotes: ['x'], sources: [{ url: 'https://x.example/', quote: '<vote_result_text>Amendment Agreed to (99-1)</vote_result_text>' }], check: { status: 'passed' } }] });
+    expect(e.happened[0].sources[0].quote).toBe('Amendment Agreed to (99-1)');
   });
 });

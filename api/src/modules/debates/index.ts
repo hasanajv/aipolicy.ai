@@ -83,7 +83,7 @@ const checkOf = (r: any): 'passed' | 'not_sampled' | 'uncertain' | 'failed' | 'n
 const passed = (r: any) => ['passed', 'not_sampled'].includes(checkOf(r));
 const firstUrl = (r: any): string | null => (Array.isArray(r?.sources) ? r.sources.find((s: any) => typeof s?.url === 'string')?.url ?? null : null);
 const slugOf = (key: string, kind: Kind) => key.replace({ bill: /^p10-bill-/, compare_row: /^p10-cmp-/, debate: /^p10-debate-/, key_text: /^p10-kt-/ }[kind], '');
-const src = (s: any) => ({ url: String(s.url), retrieved: s.retrieved ?? null, quote: s.quote ?? null });
+const src = (s: any) => ({ url: String(s.url), retrieved: s.retrieved ?? null, quote: untag(s.quote ?? null) });
 
 // ------------------------------------------------------------------ mapping a research line to its record
 export interface Item { key: string; kind: Kind; slug: string; state: 'published' | 'held'; held_reason: string | null; check_status: ReturnType<typeof checkOf>; gate: Gate; data: Record<string, any> }
