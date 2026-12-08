@@ -93,8 +93,8 @@ from the rules they saw; evidence in `tests/law-standards-evidence.jsonl`, resul
 
 The one control that changes is deliberate: the Moroccan AI agency bill (74134528) was published by both judges on
 search results alone; under C2 and L3 a search result is not a source, so both passes reject it (`SOURCE_NOT_OPENED`,
-re-admit). **About 20 of the 116 agreed publishes rest partly on search results** ("confirmed by search", "found by
-search"). Under these rules each needs one opened page for that fact before publication. This is a tightening, not a
+re-admit). **44 of the 116 agreed publishes mention search results in a judge's reason, and for about 20-25 of them a core
+fact (date, adoption, number) rests on search results only** (count from the judges' reasons, not re-checked). Under these rules each needs one opened page for that fact before publication. This is a tightening, not a
 source of disagreement, and is put to the owner in `PUBLIC-WORDING-PROPOSALS.md` (decision point D2).
 
 Agreement estimate for the whole group: before 90.6% (125/138); with these rules about 97-99%. Residual risk: whether a
