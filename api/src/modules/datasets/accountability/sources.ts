@@ -43,6 +43,27 @@ export const ACCOUNTABILITY_SOURCES: AccountabilitySource[] = [
   { id: 'uk-ico-enforcement', role: 'official', collect: false, note: 'ICO enforcement notices that order a practice to stop or data to be deleted (REM-4)' },
   { id: 'im-se-imy', role: 'official', collect: false, note: 'IMY decisions recording a withdrawn system (REM-4)' },
   { id: 'int-commercial-legal-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
+  // Deep research round 2, AI Remedy Database (8 Dec 2026): official texts and pages of remedy ROUTES (search rule REM-7);
+  // new ones are defined in code-sources.ts, the others were already registered (Law & Standards, Where to turn, the Register)
+  { id: 'au-legislation-federal', role: 'official', collect: false, note: 'Australian Acts as made (Privacy Act amendments, APP 1.7 to 1.9) (REM-7)' },
+  { id: 'cl-leychile', role: 'official', collect: false, note: 'Chilean laws, consolidated text (Ley 21.719) (REM-7)' },
+  { id: 'br-planalto-legislacao', role: 'official', collect: false, note: 'Brazilian federal laws (LGPD Art. 20) (REM-7)' },
+  { id: 'za-gov-acts', role: 'official', collect: false, note: 'South African Acts as gazetted (POPIA) (REM-7)' },
+  { id: 'ng-ndpc', role: 'official', collect: false, note: 'Nigeria Data Protection Act 2023 (REM-7)' },
+  { id: 'ch-fedlex', role: 'official', collect: false, note: 'Swiss federal law (FADP Art. 21); the English version has no legal force (REM-7)' },
+  { id: 'cn-npc-laws', role: 'official', collect: false, note: 'Chinese laws (PIPL Art. 24) (REM-7)' },
+  { id: 'ar-argentina-normativa', role: 'official', collect: false, note: 'Argentine national laws, updated text (Ley 25.326) (REM-7)' },
+  { id: 'mx-diputados-leyes', role: 'official', collect: false, note: 'Mexican federal laws in force (data protection law of 2025) (REM-7)' },
+  { id: 'us-mn-revisor', role: 'official', collect: false, note: 'Minnesota statutes (325M.14) (REM-7)' },
+  { id: 'us-co-general-assembly', role: 'official', collect: false, note: 'Colorado bill pages and session laws (SB26-189) (REM-7)' },
+  { id: 'eu-dsa-out-of-court-dispute-settlement', role: 'official', collect: false, note: 'certified out-of-court dispute settlement bodies, DSA Article 21 (REM-7)' },
+  { id: 'gb-legislation-ukpga-feed', role: 'official', collect: false, note: 'UK legislation (UK GDPR Art. 22C, DPA 2018 s. 164A) on legislation.gov.uk (REM-7)' },
+  { id: 'ca-qc-legisquebec', role: 'official', collect: false, note: 'Quebec laws (public-sector access and privacy act, s. 65.2) (REM-7)' },
+  { id: 'uy-impo-normativa', role: 'official', collect: false, note: 'Uruguayan laws (Ley 18.331 Art. 16) (REM-7)' },
+  { id: 'za-inforegulator', role: 'official', collect: false, note: 'Information Regulator (South Africa) complaint page (REM-7)' },
+  { id: 'p2-wtt-www-edps-europa-eu-data-protection-our-role-supervisor-compl', role: 'official', collect: false, note: 'EDPS data protection complaint page (Regulation (EU) 2018/1725 Art. 63) (REM-7)' },
+  { id: 'p2-wtt-www-edps-europa-eu-our-work-our-role-under-ai-act-complaints', role: 'official', collect: false, note: 'EDPS complaint page under the AI Act (Art. 85) (REM-7)' },
+  { id: 'nz-algorithm-charter-other-agencies', role: 'official', collect: false, note: 'Algorithm Charter for Aotearoa New Zealand on data.govt.nz (a voluntary commitment, no legal basis) (REM-7)' },
 ];
 
 /** An official page of an institution that documents a complaint or help route (checked with one request on 23 Nov 2026). */

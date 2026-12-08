@@ -400,6 +400,11 @@ CODE_SOURCES.push(
   { ...LAW, id: 'ch-kmu-admin-news', name: 'Swiss federal SME portal (KMU portal): notices on AI regulation', category: 'government', basis: 'code:government',
     website: 'https://www.kmu.admin.ch/en', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person (search rule LAW-6): the notice of 23 Sep 2026 was read on screen; www.admin.ch refused automated requests (HTTP 403) on 7 Dec 2026.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'CH', languages: ['en', 'de', 'fr', 'it'] },
+  // Deep research round 2 (8 Dec 2026): read by both the AI Law & Standards round (HB26-1263, search rule LAW-3) and the AI
+  // Remedy Database round (SB26-189, REM-7); linked to accountability in modules/datasets/accountability/sources.ts.
+  { ...LAW, id: 'us-co-general-assembly', name: 'Colorado General Assembly: bill pages and session laws', category: 'parliament', basis: 'code:parliament',
+    website: 'https://leg.colorado.gov/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rules LAW-3 and REM-7): bill pages (summary, history) and session-law downloads answered on 8 Dec 2026. A bill page is summary level; the enacted text is the source for duties and dates.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
 );
 
 // ------------------------------------------------------------------ AI Accountability & Remedy Observatory (M3.22)
@@ -455,6 +460,43 @@ CODE_SOURCES.push(
   { ...ACC, id: 'au-fedcourt-judgments', name: 'Federal Court of Australia: judgments and class action orders', category: 'court', basis: 'code:court',
     website: 'https://www.judgments.fedcourt.gov.au/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person (search rule REM-2). Refused automated requests on 7 Dec 2026 (HTTP 403; research-2026-12/BLOCKED.md); not worked around. A person reads the judgment or order on the court\'s own site (search rule REM-2).', enabled: false, country: 'AU', languages: ['en'] },
+  // Deep research round 2, AI Remedy Database (8 Dec 2026): official texts of the laws that give a remedy ROUTE (a right to
+  // an explanation, a human review or a challenge; a complaint route), read by a person (search rule REM-7). The research did
+  // not record the licence or terms of these sites (deep-r2-remedy.md): licence not stated, facts and short quotes only.
+  // Switched off for automatic collection until a person has tested each address in the registry.
+  { ...ACC, id: 'au-legislation-federal', name: 'Federal Register of Legislation (Australia): Acts as made and compiled', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.legislation.gov.au/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the authorised PDF of the Privacy and Other Legislation Amendment Act 2024 and the title API answered on 8 Dec 2026.', enabled: false, country: 'AU', languages: ['en'] },
+  { ...ACC, id: 'cl-leychile', name: 'Ley Chile (Biblioteca del Congreso Nacional de Chile): consolidated texts of laws (XML and JSON services)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.bcn.cl/leychile', api_url: 'https://nuevo.leychile.cl/servicios/Navegar/get_norma_json', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): Ley 21.719 read through www.leychile.cl (XML) and nuevo.leychile.cl (JSON) on 8 Dec 2026; the www.bcn.cl/leychile page loads its text by script.', enabled: false, country: 'CL', languages: ['es'] },
+  { ...ACC, id: 'br-planalto-legislacao', name: 'Presidência da República (Brazil): federal legislation portal (Planalto)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.planalto.gov.br/ccivil_03/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the text of the LGPD (Lei nº 13.709/2018) answered on 8 Dec 2026.', enabled: false, country: 'BR', languages: ['pt'] },
+  { ...ACC, id: 'za-gov-acts', name: 'South African Government (gov.za): Acts as published in the Government Gazette', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.gov.za/documents/acts', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the gazetted PDF of the Protection of Personal Information Act 4 of 2013 answered on 8 Dec 2026; margin notes print inside sentences, so quotes are shorter passages.', enabled: false, country: 'ZA', languages: ['en'] },
+  { ...ACC, id: 'ng-ndpc', name: 'Nigeria Data Protection Commission (NDPC): the Act and regulations', category: 'regulator', basis: 'code:regulator',
+    website: 'https://ndpc.gov.ng/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the gazetted PDF of the Nigeria Data Protection Act 2023 answered on 8 Dec 2026.', enabled: false, country: 'NG', languages: ['en'] },
+  { ...ACC, id: 'ch-fedlex', name: 'Fedlex (Switzerland): classified compilation of federal law', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.fedlex.admin.ch/', data_url: 'https://fedlex.data.admin.ch/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the Federal Act on Data Protection read from the fedlex.data.admin.ch file store on 8 Dec 2026. The English version has no legal force (only German, French and Italian are official).', enabled: false, country: 'CH', languages: ['de', 'fr', 'it', 'en'] },
+  { ...ACC, id: 'cn-npc-laws', name: "National People's Congress of the People's Republic of China: texts of laws", category: 'parliament', basis: 'code:parliament',
+    website: 'http://www.npc.gov.cn/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the Personal Information Protection Law answered on 8 Dec 2026; quotes kept in Chinese with an English translation marked "translation: aipolicy".', enabled: false, country: 'CN', languages: ['zh'] },
+  { ...ACC, id: 'ar-argentina-normativa', name: 'Argentina.gob.ar: national legislation (updated texts)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.argentina.gob.ar/normativa', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the updated text of Ley 25.326 answered on 8 Dec 2026 (servicios.infoleg.gob.ar timed out; research-2026-12/BLOCKED.md).', enabled: false, country: 'AR', languages: ['es'] },
+  { ...ACC, id: 'mx-diputados-leyes', name: 'Cámara de Diputados (Mexico): federal laws in force (Leyes Federales Vigentes)', category: 'parliament', basis: 'code:parliament',
+    website: 'https://www.diputados.gob.mx/LeyesBiblio/index.htm', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the PDF of the federal data protection law (published 20 Mar 2025) answered on 8 Dec 2026.', enabled: false, country: 'MX', languages: ['es'] },
+  { ...ACC, id: 'us-mn-revisor', name: 'Minnesota Office of the Revisor of Statutes: statutes', category: 'parliament', basis: 'code:parliament',
+    website: 'https://www.revisor.mn.gov/statutes/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): section 325M.14 answered on 8 Dec 2026.', enabled: false, country: 'US', languages: ['en'] },
+  { ...ACC, id: 'eu-dsa-out-of-court-dispute-settlement', name: 'European Commission: out-of-court dispute settlement bodies under the Digital Services Act', category: 'government', basis: 'code:government',
+    website: 'https://digital-strategy.ec.europa.eu/en/policies/dsa-out-court-dispute-settlement', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-7): the Commission page on certified out-of-court dispute settlement bodies (DSA Article 21) answered on 8 Dec 2026.', enabled: false, country: 'EU', languages: ['en'] },
 );
 
 // Phase 3 research, Rules in Practice Tracker batch 1 (7 Dec 2026): official sources of acts of implementation (designations,
