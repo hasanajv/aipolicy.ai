@@ -1,0 +1,51 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-apac-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 12,
+ "counts": {
+  "published": 8,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 8,
+   "held": 4
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p4-core-countries/r2-apac-law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.6",
+    "created": true
+   }
+  ]
+ }
+}

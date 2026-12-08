@@ -1,0 +1,151 @@
+{
+ "dataset": "enforcement",
+ "file": "r2-americas-enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 12,
+ "counts": {
+  "published": 2,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 10,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 2,
+   "existing": 10
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-4C38E694",
+   "research_id": "P4-ENF-BR-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EN-FE5BA698",
+   "research_id": "P4-ENF-BR-002",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EN-8D5CCA78",
+   "research_id": "P4-ENF-CA-001",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-36B21AAD",
+   "research_id": "P4-ENF-MX-001",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EN-0B592467",
+   "research_id": "P4-ENF-MX-002",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EN-E59B6875",
+   "research_id": "P4-ENF-CL-001",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "EN-BA6FD374",
+   "research_id": "P4-ENF-CO-002",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "EN-5EE60C81",
+   "research_id": "P4-ENF-CO-004",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "EN-7BDFE0D7",
+   "research_id": "P4-ENF-CO-005",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "EN-516A7D89",
+   "research_id": "P4-ENF-CO-003",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "EN-EB597432",
+   "research_id": "P4-ENF-AR-001",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "EN-6D2EC68A",
+   "research_id": "P4-ENF-AR-002",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "r2-americas-enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.10",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:29:47.618Z",
+ "dropped_or_not_imported": []
+}

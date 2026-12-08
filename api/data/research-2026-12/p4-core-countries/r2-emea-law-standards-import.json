@@ -1,0 +1,206 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-emea-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 19,
+ "counts": {
+  "published": 19,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 19
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "4f03dda0-39ae-4246-a62f-8389562db67a",
+   "research_id": "P4-LAW-ZA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "35e5ec1e-d52f-4c0e-a86b-4a608e6f43eb",
+   "research_id": "P4-LAW-ZA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "e3e2605c-1745-4991-8b97-2039fcfcc2c7",
+   "research_id": "P4-LAW-ZA-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "bcd9fcbc-eb96-4b98-b27c-2139d86ec2e2",
+   "research_id": "P4-LAW-NG-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "33165bcb-0ecc-4685-8eb9-4d1247ff2ae3",
+   "research_id": "P4-LAW-NG-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "4c6dfeed-6610-4a47-8c3f-830e81f7dc9e",
+   "research_id": "P4-LAW-NG-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "394ee79b-1d24-4293-86a8-7051c1cf01bc",
+   "research_id": "P4-LAW-NG-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "334f686e-3f7a-4167-9386-0a611b431840",
+   "research_id": "P4-LAW-KE-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "ba2e66f4-1a73-4703-88aa-21b2661a78ac",
+   "research_id": "P4-LAW-SA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "9dc0c3e9-2018-405a-b92a-6b7677ed4b7e",
+   "research_id": "P4-LAW-SA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "2134b499-7cb4-4c36-8673-f67d1fa32f84",
+   "research_id": "P4-LAW-AE-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "a20c838e-c85a-43e5-8a08-13af6994a484",
+   "research_id": "P4-LAW-AE-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "50b53ee8-5a50-426e-9b68-b519637bc610",
+   "research_id": "P4-LAW-TR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "d13c424d-789d-4820-9e4b-a34213098eda",
+   "research_id": "P4-LAW-TR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "09d038c3-c5dc-4591-a11b-4914040f7887",
+   "research_id": "P4-LAW-CH-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "c8f325b0-f83f-48dc-9b8d-7de93a779334",
+   "research_id": "P4-LAW-CH-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "b45cd9d1-11c1-4f3a-9432-595d1774cd6d",
+   "research_id": "P4-LAW-CH-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "f49763af-1996-4681-bf5d-5fbd549d68d2",
+   "research_id": "P4-LAW-NO-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "3f1e4385-f0d7-4e60-9e21-df38cd2927a4",
+   "research_id": "P4-LAW-NO-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "r2-emea-law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.8",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:22:24.383Z",
+ "dropped_or_not_imported": []
+}

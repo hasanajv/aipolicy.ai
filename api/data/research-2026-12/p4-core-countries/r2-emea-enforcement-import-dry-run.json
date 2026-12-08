@@ -5,30 +5,29 @@
  "dry_run": true,
  "lines": 4,
  "counts": {
-  "published": 1,
-  "held": 1,
+  "published": 2,
+  "held": 0,
   "dropped": 1,
-  "duplicate": 1,
-  "existing": 0,
+  "duplicate": 0,
+  "existing": 1,
   "invalid": 0,
   "unsupported": 0
  },
  "per_target": {
   "enforcement": {
-   "held": 1,
+   "existing": 1,
    "dropped": 1,
-   "published": 1,
-   "duplicate": 1
+   "published": 2
   }
  },
  "results": [
   {
    "line": 1,
-   "id": null,
+   "id": "EN-56CA0B73",
    "research_id": "P4-ENF-ZA-001",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-emea-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: procedural_status, finding, final_status, sources_source_type, add_quotes, notes_append.)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 2,
@@ -40,7 +39,7 @@
   },
   {
    "line": 3,
-   "id": null,
+   "id": "EN-AB2D1B05",
    "research_id": "P4-ENF-CH-001",
    "target": "enforcement",
    "outcome": "published",
@@ -48,29 +47,22 @@
   },
   {
    "line": 4,
-   "id": "P4-ENF-CH-001",
+   "id": "EN-0F12ECB9",
    "research_id": "P4-ENF-CH-002",
    "target": "enforcement",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: P4-ENF-CH-001"
+   "outcome": "published",
+   "reason": null
   }
  ],
- "complete_back_to": "2025-01-01",
+ "complete_back_to": null,
  "report": "r2-emea-enforcement-import-dry-run.json",
- "written": "2026-12-08T18:54:21.492Z",
+ "written": "2026-12-08T19:25:07.637Z",
  "dropped_or_not_imported": [
   {
    "line": 2,
    "research_id": "P4-ENF-NG-001",
    "outcome": "dropped",
    "reason": "the independent check failed it: Independent check (p4-core-countries/r2-emea-enforcement-check.jsonl): fail."
-  },
-  {
-   "line": 4,
-   "research_id": "P4-ENF-CH-002",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: P4-ENF-CH-001",
-   "repeats": "P4-ENF-CH-001"
   }
  ]
 }

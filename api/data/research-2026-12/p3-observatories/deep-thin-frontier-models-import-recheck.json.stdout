@@ -1,0 +1,50 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-frontier-models.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 72,
+ "counts": {
+  "published": 4,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 68,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "existing": 28
+  },
+  "ai-models": {
+   "existing": 40,
+   "published": 4
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p3-observatories/deep-thin-frontier-models-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "ai-models",
+    "proposed": 19,
+    "open": 19
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ }
+}

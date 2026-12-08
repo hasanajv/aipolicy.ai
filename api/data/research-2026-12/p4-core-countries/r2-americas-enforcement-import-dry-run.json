@@ -5,18 +5,18 @@
  "dry_run": true,
  "lines": 12,
  "counts": {
-  "published": 6,
-  "held": 6,
+  "published": 2,
+  "held": 0,
   "dropped": 0,
   "duplicate": 0,
-  "existing": 0,
+  "existing": 10,
   "invalid": 0,
   "unsupported": 0
  },
  "per_target": {
   "enforcement": {
-   "published": 6,
-   "held": 6
+   "published": 2,
+   "existing": 10
   }
  },
  "results": [
@@ -30,95 +30,95 @@
   },
   {
    "line": 2,
-   "id": null,
+   "id": "EN-FE5BA698",
    "research_id": "P4-ENF-BR-002",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   },
   {
    "line": 3,
-   "id": null,
+   "id": "EN-8D5CCA78",
    "research_id": "P4-ENF-CA-001",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   },
   {
    "line": 4,
-   "id": null,
+   "id": "EN-36B21AAD",
    "research_id": "P4-ENF-MX-001",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: action_type, finding, appeal_status.)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 5,
-   "id": null,
+   "id": "EN-0B592467",
    "research_id": "P4-ENF-MX-002",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: action_type, finding, appeal_status.)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 6,
-   "id": null,
+   "id": "EN-E59B6875",
    "research_id": "P4-ENF-CL-001",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   },
   {
    "line": 7,
-   "id": null,
+   "id": "EN-BA6FD374",
    "research_id": "P4-ENF-CO-002",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "clean step: opened_on: \"not stated (tutela filed in 2020; first \" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 8,
-   "id": null,
+   "id": "EN-5EE60C81",
    "research_id": "P4-ENF-CO-004",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: action_type, procedural_status, finding, appeal_status.)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 9,
-   "id": null,
+   "id": "EN-7BDFE0D7",
    "research_id": "P4-ENF-CO-005",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: action_type, procedural_status, finding, appeal_status.); clean step: opened_on: \"2024 (tutelas decided at first instance \" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 10,
-   "id": null,
+   "id": "EN-516A7D89",
    "research_id": "P4-ENF-CO-003",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: action_type, procedural_status, finding, appeal_status.)"
+   "outcome": "existing",
+   "reason": null
   },
   {
    "line": 11,
-   "id": null,
+   "id": "EN-EB597432",
    "research_id": "P4-ENF-AR-001",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   },
   {
    "line": 12,
-   "id": null,
+   "id": "EN-6D2EC68A",
    "research_id": "P4-ENF-AR-002",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   }
  ],
- "complete_back_to": "2025-01-01",
+ "complete_back_to": null,
  "report": "r2-americas-enforcement-import-dry-run.json",
- "written": "2026-12-08T18:54:12.521Z",
+ "written": "2026-12-08T19:25:04.054Z",
  "dropped_or_not_imported": []
 }

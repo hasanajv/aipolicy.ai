@@ -1,0 +1,207 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-americas-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 19,
+ "counts": {
+  "published": 18,
+  "held": 1,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 18,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "8f092600-d9dc-4719-83ae-77dec9f75822",
+   "research_id": "P4-LAW-BR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "f1bfab4c-cabf-4891-9d67-959dc4c91239",
+   "research_id": "P4-LAW-BR-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "f8811297-4af7-41be-8e94-023b06963931",
+   "research_id": "P4-LAW-BR-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "dbd91e15-182e-4b62-9207-bc3273126f42",
+   "research_id": "P4-LAW-CA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "36a4a0a8-b53f-4d1b-bfb1-95f872ee85d6",
+   "research_id": "P4-LAW-CA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "f51ef5d8-dbe6-43a6-9d1e-df8d849c8c7f",
+   "research_id": "P4-LAW-CA-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "4d1943f4-391a-439e-87bf-918282200d1d",
+   "research_id": "P4-LAW-MX-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "c0972729-9354-4efe-ad3f-d6efaa0e2aeb",
+   "research_id": "P4-LAW-MX-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "proposal:fc4d8ddb-5272-4c65-8c88-a47744f19804",
+   "research_id": "P4-LAW-CL-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (two judges agree (decision-17 panel, owner decision 19)): reject. Law 21.855 only moves the commencement date of Law 21.719 and enlarges the Agency board; it contains no rule on AI or automated decisions. Its only AI relevance is through 21.719, and that change is carried on record 95a0a3d8 as a new version. A separate record would add a non-AI instrument to Chile's count. Kept unpublished as the source for the 21.719 version, not deleted."
+  },
+  {
+   "line": 10,
+   "id": "039e51f2-b417-4f3f-b63c-e0aa60cf3fed",
+   "research_id": "P4-LAW-CL-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "d7932c3f-2d83-4c7f-8129-963c521b3a91",
+   "research_id": "P4-LAW-CO-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "60668aed-78b6-4d97-bc7c-bae3b078ff57",
+   "research_id": "P4-LAW-CO-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "2fe93258-f49f-4d88-a0bb-64c71862e6e3",
+   "research_id": "P4-LAW-CO-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "0b3c6cf3-4aa8-4167-b5ff-875d0e028a48",
+   "research_id": "P4-LAW-AR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "b9257566-a498-42f9-878d-71347c566c1f",
+   "research_id": "P4-LAW-AR-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "df91f52b-9c77-4c58-9aee-34f6792f369b",
+   "research_id": "P4-LAW-AR-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "7be3bf5d-b0f6-4071-9abe-8cfebdfa188e",
+   "research_id": "P4-LAW-AR-005",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "3c5dfde4-07de-47f0-b4aa-055630574137",
+   "research_id": "P4-LAW-PE-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "8df20a82-539d-4bd9-adb0-17a9dfc33a1b",
+   "research_id": "P4-LAW-PE-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "r2-americas-law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.7",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:19:30.029Z",
+ "dropped_or_not_imported": []
+}

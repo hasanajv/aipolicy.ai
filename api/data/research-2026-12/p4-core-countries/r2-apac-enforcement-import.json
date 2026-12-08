@@ -1,0 +1,103 @@
+{
+ "dataset": "enforcement",
+ "file": "r2-apac-enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 6,
+ "counts": {
+  "published": 4,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 4,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-652FDD29",
+   "research_id": "P4-ENF-CN-002",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EN-1B21962B",
+   "research_id": "P4-ENF-JP-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EN-15E972C2",
+   "research_id": "P4-ENF-SG-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-D1A67CA6",
+   "research_id": "P4-ENF-KR-002",
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (judges A (reject) and B (publish) disagreed; judge C decided reject (decision-17 panel, owner decision 19)): reject. The tracker covers regulatory enforcement and court cases. This is a review Kakao applied for itself before launch ('alleged_violation: none alleged'), and the commission's own wording describes a scheme under which no adverse disposition follows if the agreed measures are implemented, so no violation was at issue or decided. Coding it as a final_decision with finding not_stated would present pre-clearance as a decided enforcement matter. The p3 world leads also excluded these reviews as advisory, so rejecting keeps the two rounds consistent. Kept unpublished with this reason."
+  },
+  {
+   "line": 5,
+   "id": "EN-8EFDC1FA",
+   "research_id": "P4-ENF-KR-003",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EN-0179894B",
+   "research_id": "P4-ENF-KR-004",
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (judges A (reject) and B (publish) disagreed; judge C decided reject (decision-17 panel, owner decision 19)): reject. Same scheme as KR-002: Meta applied for the review before launch, nothing was alleged, and nothing was found or sanctioned. The binding conditions and the planned post-launch check are part of the pre-clearance. Enforcement would arise only if Meta later failed to implement them, and no such action is recorded. Publishing would show advisory pre-clearance as an enforcement decision. Kept unpublished with this reason."
+  }
+ ],
+ "complete_back_to": null,
+ "report": "r2-apac-enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.7",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:18:01.325Z",
+ "dropped_or_not_imported": []
+}

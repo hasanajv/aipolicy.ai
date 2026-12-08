@@ -1,0 +1,51 @@
+{
+ "dataset": "enforcement",
+ "file": "r2-americas-enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 12,
+ "counts": {
+  "published": 2,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 10,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 2,
+   "existing": 10
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p4-core-countries/r2-americas-enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.10",
+    "created": true
+   }
+  ]
+ }
+}
