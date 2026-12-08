@@ -52,7 +52,7 @@ const STAFF = { id: null as unknown as string, name: ACTOR };
 const APPROVER = 'Owner decision 17 of 8 December 2026 (no human review queue: final decision of independent judges)';
 const TODAY = '2026-12-08';
 /** Names of private individuals that must never be published (redact_names of the file, the name part). */
-const PRIVATE_NAMES = ['Prygodicz'];
+const PRIVATE_NAMES = (): string[] => [...new Set(readFinal().flatMap((d) => d.redact_names ?? []).map((n) => n.split(' (')[0]!.trim()).filter(Boolean))];   // read from the file, not repeated in code
 
 interface Fix { field: string; value: unknown; quote?: string; from: string }
 interface Decision { id: string; group: string; decision: 'publish' | 'reject'; basis: string; reason: string; fixes: Fix[]; redact_names: string[]; line: number }
@@ -336,7 +336,7 @@ async function checkNames(db: Db, ids: string[]) {
     const def = observatory(id.startsWith('EV-') ? 'evaluations' : 'accountability')!;
     const r = await loadRecord(db, def, id);
     const text = JSON.stringify(r);
-    for (const n of PRIVATE_NAMES) if (text.toLowerCase().includes(n.toLowerCase())) hits.push(`${id}: ${n}`);
+    for (const n of PRIVATE_NAMES()) if (text.toLowerCase().includes(n.toLowerCase())) hits.push(`${id}: ${n}`);
   }
   return hits;
 }
@@ -347,7 +347,7 @@ export async function applyEvalsRemedyAdjudication(db: Db, o: { log?: (s: string
   if (finals.length !== 29 || new Set(finals.map((x) => x.id)).size !== 29) throw new Error(`expected 29 unique decisions, found ${finals.length}`);
   const fixCount = finals.reduce((n, d) => n + (d.decision === 'publish' ? d.fixes.length : 0), 0);
   if (fixCount !== 179) throw new Error(`expected 179 fixes on the published records, found ${fixCount}`);
-  for (const d of finals) if (d.redact_names?.length && !d.redact_names.every((n) => PRIVATE_NAMES.some((p) => n.includes(p)))) throw new Error(`${d.id}: a name to remove that the check does not know`);
+  for (const d of finals) if (d.redact_names?.length && !d.redact_names.every((n) => PRIVATE_NAMES().some((p) => n.includes(p)))) throw new Error(`${d.id}: a name to remove that the check does not know`);
   const out: Outcome[] = [];
   for (const d of finals) {
     const r = await applyOne(db, d, !!o.dry);
