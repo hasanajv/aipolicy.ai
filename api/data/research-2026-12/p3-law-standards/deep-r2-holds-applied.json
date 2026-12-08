@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (law-standards round 2 holds, owner decision 8 Dec 2026: not yet reviewed by a person)",
+ "input": "data/research-2026-12/p3-law-standards/deep-r2-law-standards.jsonl",
+ "before": {
+  "law_published": 505,
+  "proposals": [
+   {
+    "status": "approved",
+    "n": 667
+   },
+   {
+    "status": "pending",
+    "n": 2
+   },
+   {
+    "status": "rejected",
+    "n": 7
+   }
+  ],
+  "open_hub_tasks": 2
+ },
+ "after_counts": {
+  "law_published": 505,
+  "proposals": [
+   {
+    "status": "approved",
+    "n": 668
+   },
+   {
+    "status": "rejected",
+    "n": 8
+   }
+  ],
+  "open_hub_tasks": 0
+ },
+ "post": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "outcomes": [
+  {
+   "proposal": "1f7acfa0-f7ed-4f6c-8428-ab1c56110e18",
+   "line": 1,
+   "decision": "merge",
+   "before": "pending",
+   "after": "approved",
+   "record": "6be7665f-e831-485f-a4fa-bdf68657900a",
+   "changed": [
+    "summary",
+    "summary_detail",
+    "main_obligations",
+    "responsibilities",
+    "penalties"
+   ],
+   "note": "merged into 6be7665f (owner decision, 8 Dec 2026)"
+  },
+  {
+   "proposal": "084843d3-c0e9-42d5-a910-b815da06fc16",
+   "line": 14,
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "note": "out of scope (owner decision, 8 Dec 2026)"
+  }
+ ]
+}
