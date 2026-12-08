@@ -48,7 +48,9 @@ export function lintBackfillLine(x: Record<string, unknown>, line: number, seenI
     if (seenIds.has(x.id)) add('C1_id', 'error', 'id', `id "${x.id.slice(0, 40)}" repeats an earlier line`);
     seenIds.add(x.id);
   }
-  if (!/^[A-Z]{2}-[0-9A-F]{6,16}$/.test(String(x.record_id))) add('C1_id', 'error', 'record_id', `"${String(x.record_id).slice(0, 30)}" is not a record id`);
+  // Rules in Practice lines name their table; Governance observations and delivery records have numeric ids
+  const numericTable = x.table === 'gov_observations' || x.table === 'sd_delivery';
+  if (!(numericTable ? /^\d{1,12}$/ : /^[A-Z]{2}-[0-9A-F]{6,16}$/).test(String(x.record_id))) add('C1_id', 'error', 'record_id', `"${String(x.record_id).slice(0, 30)}" is not a record id`);
   // a placeholder spelling of a missing value next to a standard code in "missing_reason" (value "not stated",
   // missing_reason "not_stated" or "withheld") is a missing-value line, not a filled value; the code in missing_reason is
   // the reason kept, and a spelling that names another code is a warning
@@ -69,7 +71,12 @@ export function lintBackfillLine(x: Record<string, unknown>, line: number, seenI
     if (x.check_result === 'verified_via_proxy' && (typeof x.official_url !== 'string' || !/^https?:\/\//.test(x.official_url))) add('C5_source', 'error', 'official_url', 'verified_via_proxy without the official address readers can open');
   } else {
     if (typeof x.missing_reason !== 'string' || !MISSING_CODE_SET.has(x.missing_reason)) add('C4_missing', 'error', 'missing_reason', `no value and "${String(x.missing_reason)}" is not a standard missing-value code`);
-    if (x.check_result === 'pass') add('C8_check', 'error', 'check_result', 'a check verdict of pass on a line without a value');
+    // pass on a missing-value line is an error, unless the checker says it checked the missing-value code: then it is
+    // read as the check of that code (a warning), and nothing is imported either way
+    if (x.check_result === 'pass') {
+      if (typeof x.check_note === 'string' && /missing-value|C4 code/i.test(x.check_note)) add('C8_check', 'warning', 'check_result', 'pass on a line without a value: read as the check of its missing-value code (nothing is imported)');
+      else add('C8_check', 'error', 'check_result', 'a check verdict of pass on a line without a value');
+    }
     // the proxy source was read and does not give the value: a statement about the reading, never imported as a value
     else if (x.check_result === 'verified_via_proxy') add('C8_check', 'warning', 'check_result', 'verified_via_proxy on a line without a value (the proxy source does not give it; nothing is imported)');
   }

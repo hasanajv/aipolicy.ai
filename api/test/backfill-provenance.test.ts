@@ -34,6 +34,8 @@ describe('import gate and proxy note', () => {
     expect(backfillGate('**Gate: PASSED**').ok).toBe(true);
     expect(backfillGate('**Gate: HELD** 7% failed').ok).toBe(false);
     expect(backfillGate('no gate line here').ok).toBe(false);
+    expect(backfillGate('# Check\n\n## Gate: PASSED (not held)\n\n8 of 174 failed').ok).toBe(true);
+    expect(backfillGate('## Gate: HELD\n').ok).toBe(false);
     expect(backfillGate(null).ok).toBe(false);
   });
   it('words the proxy note as the deep-research plan sets it', () => {

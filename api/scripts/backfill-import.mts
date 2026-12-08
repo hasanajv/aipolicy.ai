@@ -14,12 +14,16 @@
 //     listed under "conflicts" in the report (an editor decides);
 //   - the write goes through the dataset's own path, so the record gets a new version (rec_versions) whose reason names
 //     the research line, source, quotation, archived copy and check result; the trail of the dataset is kept;
+//   - an archive_url that is not an address ("not saved", "not checked") is kept as the archive note, never as an address;
 //   - one rec_field_provenance row per filled field carries the evidence and the version it created. Every value is
 //     labelled "not yet reviewed by a person" until a person confirms it.
 // Datasets: Algorithm Register entries (AR-, algo_systems), Impact Assessments (IA-, observatory records) and
 // Accountability & Remedy mechanisms (AM-, observatory records; rules in modules/research-data/backfill-accountability.ts) and
-// Evaluations (EV-, observatory records; rules in modules/research-data/backfill-evaluations.ts). Other record
-// types are reported as "unsupported" and left alone. Idempotent: a line already imported (provenance row exists) is skipped.
+// Evaluations (EV-, observatory records; rules in modules/research-data/backfill-evaluations.ts) and Enforcement &
+// Litigation (EN-, observatory records; rules in modules/research-data/backfill-enforcement.ts). Other record
+// types are reported as "unsupported" and left alone. Rules in Practice lines name their table ("table": gov_observations,
+// std_adoptions, sd_delivery; rules in modules/research-data/backfill-rules-in-practice.ts): a confirmed observation gets a
+// new proposal and a published delivery record a candidate version, both waiting for a person. Idempotent: a line already imported (provenance row exists) is skipped.
 // Runs the pending migrations first (388 creates the provenance table). PGlite: openDb takes the folder's lock.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,7 +33,7 @@ import { openDb } from '../src/open-db.js';
 import { migrate } from '../src/migrate.js';
 import { lintBatch } from '../src/modules/research-data/lint.js';
 import { recordVersion } from '../src/modules/publishing/versions.js';
-import { BACKFILL_CHECK_RESULTS, NOT_REVIEWED_LABEL, backfillGate } from '../src/modules/research-data/field-provenance.js';
+import { BACKFILL_CHECK_RESULTS, NOT_REVIEWED_LABEL, backfillGate, proxyNameOf } from '../src/modules/research-data/field-provenance.js';
 import '../src/modules/datasets/index.js';   // registers every observatory's version subject
 import { IMPACT_ASSESSMENTS } from '../src/modules/datasets/impact-assessments/definition.js';
 import { applyCheckCorrections, loadRecord } from '../src/modules/observatory/store.js';
@@ -37,6 +41,9 @@ import { ACCOUNTABILITY } from '../src/modules/datasets/accountability/definitio
 import { ACC_FIELDS, applyAccountabilityFill, type AccLine } from '../src/modules/research-data/backfill-accountability.js';
 import { EVALUATIONS } from '../src/modules/datasets/evaluations/definition.js';
 import { EV_FIELDS, applyEvaluationFill, type EvLine } from '../src/modules/research-data/backfill-evaluations.js';
+import { ENFORCEMENT } from '../src/modules/datasets/enforcement/definition.js';
+import { EN_FIELDS, applyEnforcementFill, type EnLine } from '../src/modules/research-data/backfill-enforcement.js';
+import { RIP_APPLY, RIP_FIELDS, ripTableOf, type RipLine } from '../src/modules/research-data/backfill-rules-in-practice.js';
 
 const API = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -49,7 +56,7 @@ interface Line {
   retrieved?: string | null; official_url?: string | null; proxy_name?: string | null;
   // spellings of other research files: "checked" for checked_on, "date_basis" for basis, "language" of the source
   checked?: string | null; date_basis?: string | null; language?: string | null; missing_reason?: string | null;
-  check_date?: string | null; check_by?: string | null; proxy_note?: string | null;
+  check_date?: string | null; check_by?: string | null; proxy_note?: string | null; note?: string | null; table?: string | null;
 }
 const isEmpty = (v: unknown) => v == null || (typeof v === 'string' && v.trim() === '') || (Array.isArray(v) && !v.length);
 const translationOf = (t: Line['translation']) => (t == null ? null : typeof t === 'string' ? t : t.text ?? null);
@@ -63,7 +70,7 @@ export function gateOf(file: string) {
 
 // ------------------------------------------------------------------ the datasets
 interface Fill { line: Line; value: string }
-interface Outcome { filled: Fill[]; conflicts: { line: Line; existing: unknown }[]; blocked?: { line: Line; rule: string }[]; version: number | null; derived?: { field: string; from: unknown; to: unknown }[] }
+interface Outcome { filled: Fill[]; conflicts: { line: Line; existing: unknown }[]; blocked?: { line: Line; rule: string }[]; version: number | null; derived?: { field: string; from: unknown; to: unknown }[]; subjectId?: string }
 interface Target { subjectType: string; fields: Record<string, true>; apply(db: Db, id: string, fills: Line[], note: string): Promise<Outcome | null> }
 
 /** The record as stored before the backfill, as a version of its own when none records it yet (a record never versioned,
@@ -163,7 +170,33 @@ const EVALUATION_RECORDS: Target = {
       version: plan.filled.length ? await latestVersion(db, EVALUATIONS.recordType, id) : null };
   },
 };
-const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS, EV: EVALUATION_RECORDS };
+/** Enforcement & Litigation records: dates, decision codes, appeal, legal frameworks (rules in
+ *  modules/research-data/backfill-enforcement.ts; amounts and lines the check held wait for an editor). */
+const ENFORCEMENT_RECORDS: Target = {
+  subjectType: ENFORCEMENT.recordType,
+  fields: EN_FIELDS,
+  async apply(db, id, lines, note) {
+    const plan = await applyEnforcementFill(db, id, lines as unknown as EnLine[], ACTOR, note);
+    if (!plan) return null;
+    return { filled: plan.filled as unknown as Fill[], conflicts: plan.conflicts as unknown as Outcome['conflicts'], blocked: plan.blocked as unknown as Outcome['blocked'], derived: plan.derived,
+      version: plan.filled.length ? await latestVersion(db, ENFORCEMENT.recordType, id) : null };
+  },
+};
+const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS, EV: EVALUATION_RECORDS, EN: ENFORCEMENT_RECORDS };
+/** Rules in Practice (Governance Implementation, Standards Implementation, Duties on the State delivery records). */
+const ripTarget = (t: keyof typeof RIP_FIELDS): Target => ({
+  subjectType: t, fields: RIP_FIELDS[t],
+  async apply(db, id, lines, note) {
+    const r = await RIP_APPLY[t](db, id, lines as unknown as RipLine[], ACTOR, note);
+    if (!r) return null;
+    return { filled: r.filled as unknown as Fill[], conflicts: r.conflicts as unknown as Outcome['conflicts'], blocked: r.blocked as unknown as Outcome['blocked'], derived: r.derived,
+      version: r.version ?? (r.filled.length && t === 'std_adoptions' ? await latestVersion(db, t, id) : null), subjectId: r.subjectId };
+  },
+});
+const RIP_TARGETS: Record<string, Target> = { gov_observations: ripTarget('gov_observations'), std_adoptions: ripTarget('std_adoptions'), sd_delivery: ripTarget('sd_delivery') };
+/** The target of a line: its table (Rules in Practice) or its record id's prefix; grouped by "<table or prefix>:<id>". */
+const targetOf = (l: Line): Target | undefined => { const t = ripTableOf(l); return t ? RIP_TARGETS[t] : TARGETS[l.record_id.slice(0, 2)]; };
+const groupKey = (l: Line) => `${ripTableOf(l) ?? l.record_id.slice(0, 2)}:${l.record_id}`;
 
 // ------------------------------------------------------------------ the run
 async function main() {
@@ -179,14 +212,15 @@ async function main() {
   if (lint.summary.errors) { console.error(`NOT IMPORTED: research lint found ${lint.summary.errors} errors ${JSON.stringify(lint.summary.byRule)}`); process.exit(4); }
 
   for (const l of lines) {
-    l.checked_on ??= l.checked ?? l.check_date ?? null; l.checked_by ??= l.check_by ?? null; l.basis ??= l.date_basis ?? null;
+    if (l.archive_url && !/^https?:\/\//i.test(l.archive_url)) { l.archive_note ??= l.archive_url; l.archive_url = null; }
+    l.checked_on ??= l.checked ?? l.check_date ?? null; l.checked_by ??= l.check_by ?? (l as { checker?: string }).checker ?? null; l.basis ??= l.date_basis ?? null;
     // the proxy named in the researcher's own reader note ("... checked via <proxy>. Readers can verify it at ...")
-    l.proxy_name ??= (l.check_result === 'verified_via_proxy' && l.proxy_note ? /checked via (.+?)\. Readers can verify/.exec(l.proxy_note)?.[1] ?? null : null);
+    l.proxy_name ??= l.check_result === 'verified_via_proxy' ? proxyNameOf(l) : null;
   }
   const take = lines.filter((l) => (BACKFILL_CHECK_RESULTS as readonly string[]).includes(l.check_result) && !isEmpty(l.value) && !l.missing_reason);
-  const unsupported = take.filter((l) => !TARGETS[l.record_id.slice(0, 2)]?.fields[l.field]);
+  const unsupported = take.filter((l) => !targetOf(l)?.fields[l.field]);
   const byRecord = new Map<string, Line[]>();
-  for (const l of take) if (!unsupported.includes(l)) byRecord.set(l.record_id, [...(byRecord.get(l.record_id) ?? []), l]);
+  for (const l of take) if (!unsupported.includes(l)) byRecord.set(groupKey(l), [...(byRecord.get(groupKey(l)) ?? []), l]);
 
   const db = await openDb(dbUrl);
   const report = { file: rel, gate: gate.reason, dry: DRY, lines: lines.length, eligible: take.length, unsupported: unsupported.map((l) => ({ id: l.id, record_id: l.record_id, field: l.field })),
@@ -200,17 +234,18 @@ async function main() {
       if (applied.length) console.log(`migrations applied: ${applied.join(', ')}`);
     }
     const done = new Set((await db.query<{ research_line: string }>(`SELECT research_line FROM rec_field_provenance WHERE research_file = $1`, [rel])).rows.map((r) => r.research_line));
-    for (const [id, all] of byRecord) {
+    for (const [key, all] of byRecord) {
+      const id = all[0]!.record_id;
       const pending = all.filter((l) => !done.has(l.id));
       report.already += all.length - pending.length;
       if (!pending.length) continue;
-      const target = TARGETS[id.slice(0, 2)]!;
+      const target = targetOf(all[0]!)!;
       const note = `Backfill B1 (${rel}), independent check passed, ${NOT_REVIEWED_LABEL}. ` + pending.map((l) =>
-        `${l.field} = ${short(String(l.value), 120)} [line ${l.id}; ${l.check_result}; source ${l.source_url}${l.archive_url ? `; archive ${l.archive_url}` : ''}; quote "${short(l.quote, 160)}"]`).join(' ');
+        `${l.field} = ${short(Array.isArray(l.value) ? l.value.join('; ') : String(l.value), 120)} [line ${l.id}; ${l.check_result}; source ${l.source_url}${l.archive_url ? `; archive ${l.archive_url}` : ''}; quote "${short(l.quote, 160)}"]`).join(' ');
       try {
         await db.transaction(async (tx) => {
           const res = await target.apply(tx, id, pending, short(note, 3900));
-          if (!res) { report.not_found.push(id); return; }
+          if (!res) { report.not_found.push(key); return; }
           for (const c of res.conflicts) report.conflicts.push({ record_id: id, field: c.line.field, line: c.line.id, existing: c.existing, proposed: c.line.value });
           for (const d of res.derived ?? []) report.derived.push({ record_id: id, ...d });
           for (const b of res.blocked ?? []) report.blocked.push({ record_id: id, field: b.line.field, line: b.line.id, value: b.line.value, rule: b.rule });
@@ -219,7 +254,7 @@ async function main() {
             await tx.query(`INSERT INTO rec_field_provenance (subject_type, subject_id, field, value, quote, translation, source_url, archive_url, archive_note, basis, check_result,
                 official_url, proxy_name, check_note, checked_on, retrieved, checked_by, research_file, research_line, version, imported_by)
               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15::date,$16::date,$17,$18,$19,$20,$21)`,
-              [target.subjectType, id, l.field, f.value, l.quote, translationOf(l.translation), l.source_url, l.archive_url ?? null, l.archive_note ?? null, l.basis ?? null, l.check_result,
+              [target.subjectType, res.subjectId ?? id, l.field, f.value, l.quote, translationOf(l.translation), l.source_url, l.archive_url ?? null, l.archive_note ?? null, l.basis ?? null, l.check_result,
                 l.official_url ?? null, l.proxy_name ?? null, l.check_note ?? null, l.checked_on ?? null, l.retrieved ?? null, l.checked_by ?? null, rel, l.id, res.version, ACTOR]);
             report.filled[l.field] = (report.filled[l.field] ?? 0) + 1;
           }

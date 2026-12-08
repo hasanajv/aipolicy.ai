@@ -1,0 +1,971 @@
+{
+  "file": "data/research-2026-12/rules-in-practice/backfill-r1-rules-in-practice.jsonl",
+  "gate": "PASSED, not held.",
+  "dry": false,
+  "lines": 390,
+  "eligible": 256,
+  "unsupported": [],
+  "records": 117,
+  "filled": {
+    "evidence_date": 5,
+    "evidence_quote": 73,
+    "sector": 37,
+    "standard_published_on": 26,
+    "effective_on": 3,
+    "status_as_of": 1
+  },
+  "conflicts": [
+    {
+      "record_id": "ST-C69AF6C5",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-227",
+      "existing": "2024-06-14",
+      "proposed": "2024-06-14"
+    },
+    {
+      "record_id": "ST-46211801",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-231",
+      "existing": "2024-09-30",
+      "proposed": "2024-09-30"
+    },
+    {
+      "record_id": "ST-4E8168F0",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-235",
+      "existing": "2025-05-01",
+      "proposed": "2025-05-01"
+    },
+    {
+      "record_id": "ST-739E89AA",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-239",
+      "existing": "2024-06-11",
+      "proposed": "2024-06-11"
+    },
+    {
+      "record_id": "ST-79E47A39",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-243",
+      "existing": "2026-11-16",
+      "proposed": "2026-11-16"
+    },
+    {
+      "record_id": "ST-B4CB3A97",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-247",
+      "existing": "2025-07-08",
+      "proposed": "2025-07-08"
+    },
+    {
+      "record_id": "ST-B6266F76",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-251",
+      "existing": "2024-09-30",
+      "proposed": "2024-09-30"
+    },
+    {
+      "record_id": "ST-C4DE1ABF",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-255",
+      "existing": "2026-06-24",
+      "proposed": "2026-06-24"
+    },
+    {
+      "record_id": "ST-4BFBD087",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-259",
+      "existing": "2025-06-11",
+      "proposed": "2025-06-11"
+    },
+    {
+      "record_id": "ST-BA95E972",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-263",
+      "existing": "2026-05-20",
+      "proposed": "2026-05-20"
+    },
+    {
+      "record_id": "ST-606C5EFB",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-267",
+      "existing": "2025-03-17",
+      "proposed": "2025-03-17"
+    },
+    {
+      "record_id": "ST-6547C98F",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-271",
+      "existing": "2024-05-22",
+      "proposed": "2024-05-22"
+    },
+    {
+      "record_id": "ST-766EB4E6",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-275",
+      "existing": "2025-03-17",
+      "proposed": "2025-03-17"
+    },
+    {
+      "record_id": "ST-B2D60BFA",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-279",
+      "existing": "2026-07-31",
+      "proposed": "2026-07-31"
+    },
+    {
+      "record_id": "ST-D04C3A90",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-283",
+      "existing": "2024-10-31",
+      "proposed": "2024-10-31"
+    },
+    {
+      "record_id": "ST-E11E48EE",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-287",
+      "existing": "2025-12-16",
+      "proposed": "2025-12-16"
+    },
+    {
+      "record_id": "ST-EA9691EC",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-291",
+      "existing": "2025-01-14",
+      "proposed": "2025-01-14"
+    },
+    {
+      "record_id": "ST-F2524100",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-295",
+      "existing": "2025-12-15",
+      "proposed": "2025-12-15"
+    },
+    {
+      "record_id": "ST-23D2E776",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-299",
+      "existing": "2024-07-04",
+      "proposed": "2024-07-04"
+    },
+    {
+      "record_id": "ST-63BF77E4",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-303",
+      "existing": "2025-12-10",
+      "proposed": "2025-12-10"
+    },
+    {
+      "record_id": "ST-6803C95E",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-307",
+      "existing": "2026-03-11",
+      "proposed": "2026-03-11"
+    },
+    {
+      "record_id": "ST-B95CE767",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-311",
+      "existing": "2026-09-17",
+      "proposed": "2026-09-17"
+    },
+    {
+      "record_id": "ST-D2A3005A",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-315",
+      "existing": "2026-06-11",
+      "proposed": "2026-06-11"
+    },
+    {
+      "record_id": "ST-F6886115",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-319",
+      "existing": "2026-06-24",
+      "proposed": "2026-06-24"
+    },
+    {
+      "record_id": "ST-2CFCE3D4",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-323",
+      "existing": "2026-03-30",
+      "proposed": "2026-03-30"
+    },
+    {
+      "record_id": "ST-448FB9BE",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-327",
+      "existing": "2024-07-15",
+      "proposed": "2024-07-15"
+    },
+    {
+      "record_id": "ST-6446164C",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-331",
+      "existing": "2026-03-24",
+      "proposed": "2026-03-24"
+    },
+    {
+      "record_id": "ST-7E15C9EA",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-335",
+      "existing": "2024-06-27",
+      "proposed": "2024-06-27"
+    },
+    {
+      "record_id": "ST-CF4B09E7",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-339",
+      "existing": "2025-12-19",
+      "proposed": "2025-12-19"
+    },
+    {
+      "record_id": "ST-05014D74",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-343",
+      "existing": "2026-08-19",
+      "proposed": "2026-08-19"
+    },
+    {
+      "record_id": "ST-F6751146",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-347",
+      "existing": "2025-06-26",
+      "proposed": "2025-06-26"
+    },
+    {
+      "record_id": "ST-013274BB",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-351",
+      "existing": "2026-10-27",
+      "proposed": "2026-10-27"
+    },
+    {
+      "record_id": "ST-905E1176",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-354",
+      "existing": "2026-11-09",
+      "proposed": "2026-11-09"
+    },
+    {
+      "record_id": "ST-CC35E653",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-358",
+      "existing": "2026-10-07",
+      "proposed": "2026-10-07"
+    },
+    {
+      "record_id": "ST-7CFF7CC3",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-363",
+      "existing": "2026-11-17",
+      "proposed": "2026-06-10"
+    },
+    {
+      "record_id": "ST-F9E2FBE5",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-367",
+      "existing": "2026-11-17",
+      "proposed": "2026-06-10"
+    },
+    {
+      "record_id": "ST-8C183BF7",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-371",
+      "existing": "2026-05-14",
+      "proposed": "2026-04-13"
+    },
+    {
+      "record_id": "ST-E179A3EA",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-375",
+      "existing": "2026-08-06",
+      "proposed": "2026-06-24"
+    },
+    {
+      "record_id": "ST-1CCD9B77",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-379",
+      "existing": "2026-08-06",
+      "proposed": "2026-06-24"
+    },
+    {
+      "record_id": "ST-9B19FE48",
+      "field": "status_as_of",
+      "line": "ripbf-2026-12-b1-383",
+      "existing": "2024-03-08",
+      "proposed": "2024-03-08"
+    }
+  ],
+  "blocked": [
+    {
+      "record_id": "22",
+      "field": "evidence_url",
+      "line": "ripbf-2026-12-b1-059",
+      "value": "https://ec.europa.eu/transparency/expert-groups-register/core/api/front/expertGroupAddtitionalInfo/52631/download",
+      "rule": "no claim, no evidence: the status \"no_official_notice_found\" claims nothing, so the record carries no evidence (fieldsOf); a reviewer decides whether the new source changes the status"
+    },
+    {
+      "record_id": "22",
+      "field": "evidence_quote",
+      "line": "ripbf-2026-12-b1-060",
+      "value": "RULES OF PROCEDURE OF THE EUROPEAN ARTIFICIAL INTELLIGENCE BOARD The European Artificial Intelligence Board, Having regard to Regulation (EU) 2024/1689 [...] HAS ADOPTED THE FOLLOWING RULES OF PROCEDURE:",
+      "rule": "no claim, no evidence: the status \"no_official_notice_found\" claims nothing, so the record carries no evidence (fieldsOf); a reviewer decides whether the new source changes the status"
+    },
+    {
+      "record_id": "22",
+      "field": "evidence_date",
+      "line": "ripbf-2026-12-b1-061",
+      "value": "2024-09-12",
+      "rule": "no claim, no evidence: the status \"no_official_notice_found\" claims nothing, so the record carries no evidence date (fieldsOf); a reviewer decides whether the new source changes the status"
+    },
+    {
+      "record_id": "121",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-080",
+      "value": "High-Risk Automated Decision Systems (ADS) Report - 2025 (California Department of Technology)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "120",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-082",
+      "value": "Scottish AI Register",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "119",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-084",
+      "value": "Algorithmes mis en oeuvre par la Ville d'Antibes",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "118",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-086",
+      "value": "AI Register (City of Helsinki)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "117",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-088",
+      "value": "Registre de sistemes d’intel·ligència artificial i altres algorismes de l’Administració de la Generalitat",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "116",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-090",
+      "value": "Artificial Intelligence (AI) use cases in the Ontario Public Service",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "115",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-092",
+      "value": "Casos de uso de inteligencia artificial (IA) en el Estado",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "114",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-094",
+      "value": "2025 Federal Agency Artificial Intelligence (AI) Use Case Inventory",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "112",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-096",
+      "value": "Het Algoritmeregister van de Nederlandse overheid",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "111",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-098",
+      "value": "Algorithmic Transparency Recording Standard (ATRS) records on GOV.UK",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "110",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-100",
+      "value": "Kratid: Kasutuslood",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "109",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-102",
+      "value": "KI-Projekte der Bundesverwaltung (Projektliste)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "108",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-104",
+      "value": "Algorithmic Impact Assessments published on the Open Government Portal",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "107",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-106",
+      "value": "Zimbabwe National Artificial Intelligence Strategy 2026–2030",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "106",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-108",
+      "value": "National Artificial Intelligence Strategy of Zambia 2024–2026",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "105",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-110",
+      "value": "National Strategy on research, development and application of artificial intelligence (AI) until 2030",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "104",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-112",
+      "value": "national AI strategy until 2030 (Presidential Decree PQ-358)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "103",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-114",
+      "value": "Estrategia Nacional de Inteligencia Artificial 2024 – 2030",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "102",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-116",
+      "value": "Strategy for the Development of Artificial Intelligence through 2040",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "101",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-118",
+      "value": "Thailand national AI strategy and action plan (2022 – 2027)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "100",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-120",
+      "value": "Stratégie nationale et feuille de route du Sénégal sur l'Intelligence Artificielle",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "99",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-122",
+      "value": "National AI Strategy 2.0 (NAIS 2.0)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "96",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-124",
+      "value": "Strategy for the Development of Artificial Intelligence for the period 2025–2030",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "95",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-126",
+      "value": "National Strategy in the field of Artificial Intelligence for the period 2024-2027",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "93",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-128",
+      "value": "Palestinian National Strategy for Artificial Intelligence",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "92",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-130",
+      "value": "National AI Strategy Roadmap (NAISR) 2.0",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "90",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-132",
+      "value": "National Artificial Intelligence Strategy (NAIS)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "87",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-134",
+      "value": "National Artificial Intelligence Strategy of Libya (2025–2030)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "85",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-138",
+      "value": "Kenya Artificial Intelligence Strategy 2025-2030",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "83",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-140",
+      "value": "National AI Strategy Refresh 2024",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "81",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-142",
+      "value": "Hungary’s Artificial Intelligence Strategy for the 2025-2030 period",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "80",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-144",
+      "value": "Ghana’s National Artificial Intelligence Strategy",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "78",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-146",
+      "value": "Artificial Intelligence Strategy 2024",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "77",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-148",
+      "value": "second National AI Strategy (2025–2030)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "75",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-150",
+      "value": "Estrategia Nacional de Inteligencia Artificial (ENIA)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "74",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-152",
+      "value": "Strategie Künstliche Intelligenz der Bundesregierung",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "72",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-156",
+      "value": "National AI Strategy 2032",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "71",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-158",
+      "value": "Estrategia para el desarrollo de la Inteligencia Artificial",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "70",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-160",
+      "value": "Estrategia Nacional de Inteligencia Artificial (2024-2027)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "67",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-162",
+      "value": "\"AI for All\", Canada's national artificial intelligence strategy",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "66",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-164",
+      "value": "stratégie nationale d’Intelligence Artificielle et des Mégadonnées (SNIAM) 2023-2027",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "65",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-166",
+      "value": "Azerbaijan’s AI Strategy for 2025–2028 (Presidential Decree No. 530, 19 March 2025)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "63",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-168",
+      "value": "Ley de Inteligencia Artificial (proyecto)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "62",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-170",
+      "value": "S. 3062, the Guidelines for User Age-verification and Responsible Dialogue Act of 2025 (the “GUARD Act”)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "60",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-172",
+      "value": "Draft AI Act",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "56",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-174",
+      "value": "Senate Bill No. 852, Artificial Intelligence (AI) Regulation Act",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "52",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-178",
+      "value": "Artificial Intelligence (AI) Governance Bill",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "46",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-180",
+      "value": "General Scheme of the Regulation of Artificial Intelligence Bill 2026",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "40",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-184",
+      "value": "Proyecto de Ley Orgánica para el Desarrollo, Uso Ético y Gobernanza de la Inteligencia Artificial",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "37",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-188",
+      "value": "Artificial Intelligence Law of 2026 (proposed)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "36",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-190",
+      "value": "Law on the Regulation of Artificial Intelligence in Costa Rica (23771)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "34",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-192",
+      "value": "proyecto que regula sistemas de Inteligencia Artificial (boletines 15869-19 y 16821-19)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "33",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-194",
+      "value": "PL 2338/2023 (Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "28",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-196",
+      "value": "Law No. 134/2025/QH15 dated December 10, 2025 of the National Assembly on Artificial Intelligence",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "27",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-198",
+      "value": "Sunʼiy intellektga asoslangan yechimlarni yaratish, joriy qilish va ulardan foydalanish boʻyicha etika qoidalarini tasdiqlash toʻgʻrisida (order of the Minister of Digital Technologies, registered 14.03.2026, no. 3787)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "24",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-200",
+      "value": "Artificial Intelligence Basic Act (人工智慧基本法)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "23",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-202",
+      "value": "LEY DE FOMENTO A INTELIGENCIA ARTIFICIAL Y TECNOLOGÍAS (Decreto N.° 234)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "17",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-206",
+      "value": "Law No. 230-VIII of the Republic of Kazakhstan “On Artificial Intelligence”",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "16",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-208",
+      "value": "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "14",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-210",
+      "value": "人工知能関連技術の研究開発及び活用の推進に関する法律（令和七年法律第五十三号）",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "13",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-212",
+      "value": "LEGGE 23 settembre 2025, n. 132, Disposizioni e deleghe al Governo in materia di intelligenza artificiale",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "11",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-214",
+      "value": "European Union (Artificial Intelligence) (Designation) Regulations 2025 (S.I. No. 366 of 2025)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "10",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-216",
+      "value": "Act LXXV of 2025 on the Implementation in Hungary of the European Union Regulation on Artificial Intelligence",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "8",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-218",
+      "value": "Laki eräiden tekoälyjärjestelmien valvonnasta (1377/2025)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "7",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-220",
+      "value": "AI Act (Regulation (EU) 2024/1689)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "6",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-222",
+      "value": "Real Decreto 729/2023, de 22 de agosto, por el que se aprueba el Estatuto de la Agencia Española de Supervisión de Inteligencia Artificial",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "5",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-224",
+      "value": "Law No. 467, the Act on Supplementary Provisions to the AI Regulation (Lov om supplerende bestemmelser til forordningen om kunstig intelligens)",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    },
+    {
+      "record_id": "2",
+      "field": "value_text",
+      "line": "ripbf-2026-12-b1-226",
+      "value": "互联网信息服务深度合成管理规定",
+      "rule": "gov_obs_value_with_source_and_evidence: an observation holds exactly one value; this indicator is coded from its list (value \"yes\"), so the instrument's name has no field of its own and is not stored as a second value; an editor may name it in the coding note"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [
+    {
+      "record_id": "ST-46211801",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-4E8168F0",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-739E89AA",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-B4CB3A97",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-B6266F76",
+      "field": "effective_source",
+      "from": null,
+      "to": "https://algoritmes.overheid.nl/nl/algoritme/31138723"
+    },
+    {
+      "record_id": "ST-B6266F76",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-C4DE1ABF",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-4BFBD087",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-606C5EFB",
+      "field": "effective_source",
+      "from": null,
+      "to": "https://algoritmes.overheid.nl/nl/algoritme/41476521"
+    },
+    {
+      "record_id": "ST-606C5EFB",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-6547C98F",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-766EB4E6",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-D04C3A90",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-E11E48EE",
+      "field": "date_key",
+      "from": null,
+      "to": "2008-12-11"
+    },
+    {
+      "record_id": "ST-EA9691EC",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-23D2E776",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-63BF77E4",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-D2A3005A",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-2CFCE3D4",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-448FB9BE",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-6446164C",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-7E15C9EA",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-CF4B09E7",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-F6751146",
+      "field": "date_key",
+      "from": null,
+      "to": "2018-06"
+    },
+    {
+      "record_id": "ST-905E1176",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-10-05"
+    },
+    {
+      "record_id": "ST-8C183BF7",
+      "field": "date_key",
+      "from": null,
+      "to": "2023-01-26"
+    },
+    {
+      "record_id": "ST-7D03DCCC",
+      "field": "effective_source",
+      "from": null,
+      "to": "https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj"
+    },
+    {
+      "record_id": "ST-7D03DCCC",
+      "field": "date_key",
+      "from": null,
+      "to": "2026-10-14"
+    }
+  ],
+  "versions": 44
+}

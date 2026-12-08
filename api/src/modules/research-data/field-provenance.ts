@@ -16,11 +16,23 @@ export const NOT_REVIEWED_LABEL = 'not yet reviewed by a person';
 export const proxyNote = (proxy: string, officialUrl: string) =>
   `Official source could not be opened automatically; checked via ${proxy}. Readers can verify it at ${officialUrl}.`;
 
+/** The proxy source by name, from the researcher's reader note ("... checked via <proxy>. Readers can verify it at ..."),
+ *  in proxy_note or else in note; a generic note ("checked via proxy source_url") names the proxy's host instead. */
+export function proxyNameOf(l: { proxy_note?: string | null; note?: string | null; source_url: string }): string {
+  for (const t of [l.proxy_note, l.note]) {
+    const m = t ? /checked via (.+?)\. Readers can verify/.exec(t)?.[1]?.trim() : null;
+    if (m && !/^(the )?proxy( source(_url)?)?$/i.test(m)) return m;
+  }
+  try { return new URL(l.source_url).hostname.replace(/^www\./, ''); } catch { return l.source_url; }
+}
+
 /** The gate of a backfill batch, read from its independent check file: imported only when the check states PASSED; a
  *  HELD batch (more than 5% of the checked values failed) is refused. */
 export function backfillGate(checkText: string | null): { ok: boolean; reason: string } {
   if (checkText == null) return { ok: false, reason: 'no independent check file' };
-  const gate = /\*\*Gate[^*]*?:\s*([^*]+)\*\*/i.exec(checkText)?.[1]?.trim() ?? '';
+  // the gate in bold ("**Gate: PASSED**") or as a heading ("## Gate: PASSED (not held)")
+  const gate = (/\*\*Gate[^*]*?:\s*([^*]+)\*\*/i.exec(checkText)?.[1] ?? /^#{1,6}\s*Gate[^:\n]*:\s*(.+)$/im.exec(checkText)?.[1]
+    ?? /\bGate[^:*\n]{0,20}:\s*\*\*([^*]+)\*\*/i.exec(checkText)?.[1])   // "Gate result: **PASSED, not held.**"?.trim() ?? '';
   if (/HELD/i.test(gate) && !/not held/i.test(gate)) return { ok: false, reason: `the check holds the batch: ${gate}` };
   if (!/PASS/i.test(gate)) return { ok: false, reason: `the check file states no PASSED gate (found "${gate || 'nothing'}")` };
   return { ok: true, reason: gate };

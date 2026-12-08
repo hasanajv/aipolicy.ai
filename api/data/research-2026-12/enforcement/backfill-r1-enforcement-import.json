@@ -1,0 +1,154 @@
+{
+  "file": "data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl",
+  "gate": "PASSED (not held)",
+  "dry": false,
+  "lines": 298,
+  "eligible": 166,
+  "unsupported": [],
+  "records": 81,
+  "filled": {
+    "opened_on": 42,
+    "appeal_status": 25,
+    "legal_frameworks": 67,
+    "sanction_type": 19,
+    "decided_on": 4
+  },
+  "conflicts": [
+    {
+      "record_id": "EN-52B853A8",
+      "field": "opened_on",
+      "line": "enbf-2026-12-b1-026",
+      "existing": "main date (date_key) 2025-12-24 would become 2025-07",
+      "proposed": "2025-07"
+    }
+  ],
+  "blocked": [
+    {
+      "record_id": "EN-4548ED22",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-146",
+      "value": "other",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-2DD97D29",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-151",
+      "value": "other",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-0FE66EE7",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-171",
+      "value": "other",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-B0FA33A3",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-197",
+      "value": "other",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-C19C244A",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-220",
+      "value": "none",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-B9C506D7",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-225",
+      "value": "none",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-F500A251",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-230",
+      "value": "other",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    },
+    {
+      "record_id": "EN-3FA2D998",
+      "field": "sanction_type",
+      "line": "enbf-2026-12-b1-241",
+      "value": "order",
+      "rule": "held by the independent check: sanction coding to harmonise before import (check file, notes for import): outcomes with only recommendations, commitments, declaratory relief or an annulment are coded \"other\" in some records and \"none\" or \"order\" in others; an editor fixes one coding for all"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [
+    {
+      "record_id": "EN-824B91EB",
+      "field": "date_key",
+      "from": null,
+      "to": "2025-11-24"
+    },
+    {
+      "record_id": "EN-9B4AFD71",
+      "field": "date_key",
+      "from": null,
+      "to": "2025"
+    },
+    {
+      "record_id": "EN-4986C513",
+      "field": "date_key",
+      "from": null,
+      "to": "2024-11-20"
+    },
+    {
+      "record_id": "EN-CED10B49",
+      "field": "date_key",
+      "from": null,
+      "to": "2016-03-28"
+    },
+    {
+      "record_id": "EN-80D3C254",
+      "field": "date_key",
+      "from": null,
+      "to": "2022"
+    },
+    {
+      "record_id": "EN-DE241282",
+      "field": "date_key",
+      "from": null,
+      "to": "2020"
+    },
+    {
+      "record_id": "EN-76D0811A",
+      "field": "date_key",
+      "from": null,
+      "to": "2021-01"
+    },
+    {
+      "record_id": "EN-479B78F5",
+      "field": "date_key",
+      "from": null,
+      "to": "2023"
+    },
+    {
+      "record_id": "EN-7E004A4B",
+      "field": "date_key",
+      "from": null,
+      "to": "2023"
+    },
+    {
+      "record_id": "EN-9A0B509C",
+      "field": "date_key",
+      "from": null,
+      "to": "2022-04-22"
+    },
+    {
+      "record_id": "EN-B4AA46BF",
+      "field": "date_key",
+      "from": null,
+      "to": "2021-05-05"
+    }
+  ],
+  "versions": 81
+}
