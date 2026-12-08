@@ -70,7 +70,7 @@ aipolicy's own work: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/
 
 The catalogue sets no citation template for this dataset.
 
-Cite this codebook as: aipolicy (2026). aipolicy Bias Registry — codebook, version 1.0.0. docs/codebooks/bias-registry.md.
+Cite this codebook as: AIPolicy (2026). aipolicy Bias Registry — codebook, version 1.0.0. docs/codebooks/bias-registry.md.
 
 ## Known limitations
 

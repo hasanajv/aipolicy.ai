@@ -1,19 +1,19 @@
 /* The step-2 chart forms (Step2Charts.jsx; docs/OBSERVATORIES.md §27). The site's own inks and paper; figures in Space Grotesk. */
-.s2-legend { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:0.7813rem; color:#3A3F4B; }
+.s2-legend { list-style:none; margin:0 0 12px; padding:0; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:0.78125rem; color:#3A3F4B; }
 .s2-legend li { display:inline-flex; align-items:center; gap:6px; }
 .s2-legend__key { width:12px; height:12px; border-radius:3px; display:inline-block; }
 .s2-legend__n { font-family:'Space Grotesk','Sora',sans-serif; font-weight:700; color:#161A22; margin-left:2px; }
-.s2-tip { margin:8px 0 0; min-height:1.3em; font-size:0.7813rem; color:#161A22; font-weight:600; }
+.s2-tip { margin:8px 0 0; min-height:1.3em; font-size:0.78125rem; color:#161A22; font-weight:600; }
 
 /* state matrix */
 .s2-matrix__wrap { overflow-x:auto; }
 .s2-matrix__table { border-collapse:separate; border-spacing:0; width:100%; font-size:0.8125rem; }
-.s2-matrix__table thead th { font-size:0.7188rem; font-weight:700; color:#3A3F4B; text-align:left; vertical-align:bottom; padding:0 8px 8px; line-height:1.25; border-bottom:1px solid #161A22; }
+.s2-matrix__table thead th { font-size:0.71875rem; font-weight:700; color:#3A3F4B; text-align:left; vertical-align:bottom; padding:0 8px 8px; line-height:1.25; border-bottom:1px solid #161A22; }
 .s2-matrix__table tbody th { text-align:left; font-weight:600; color:#161A22; padding:6px 12px 6px 0; white-space:nowrap; border-bottom:1px solid #ECE7DB; }
 .s2-matrix__table td { padding:5px 8px; border-bottom:1px solid #ECE7DB; vertical-align:middle; }
 .s2-matrix__table tbody tr:hover th, .s2-matrix__table tbody tr:hover td { background:#FBF9F4; }
 .s2-matrix__none { color:#C9C3B5; text-align:left; }
-.s2-pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.7188rem; font-weight:700; line-height:1.35; white-space:nowrap; margin:1px 4px 1px 0; outline:none; }
+.s2-pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.71875rem; font-weight:700; line-height:1.35; white-space:nowrap; margin:1px 4px 1px 0; outline:none; }
 .s2-pill:focus-visible, .s2-pill:hover { box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #161A22; }
 
 /* scale */
@@ -27,18 +27,18 @@
 .s2-key { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:8px 18px; }
 .s2-key li { display:flex; gap:10px; align-items:flex-start; font-size:0.8125rem; line-height:1.4; padding:4px 6px; border-radius:4px; }
 .s2-key li.is-on { background:#F1EDE3; }
-.s2-key__n { flex:none; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-family:'Space Grotesk','Sora',sans-serif; font-weight:700; font-size:0.7188rem; }
+.s2-key__n { flex:none; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-family:'Space Grotesk','Sora',sans-serif; font-weight:700; font-size:0.71875rem; }
 .s2-key__meta { display:block; color:#5A5F6B; font-size:0.75rem; }
 
 /* amounts */
 .s2-amounts__panels { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
 .s2-panel { border:1px solid #E2DCCD; border-top:3px solid #161A22; padding:12px 14px 10px; background:#FFFFFF; }
 .s2-panel__cur { margin:0; font-family:'Sora',sans-serif; font-size:0.875rem; }
-.s2-panel__note { margin:2px 0 10px; font-size:0.7188rem; color:#5A5F6B; }
+.s2-panel__note { margin:2px 0 10px; font-size:0.71875rem; color:#5A5F6B; }
 .s2-panel__bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
 .s2-panel__bars li { display:grid; grid-template-columns:1fr; gap:3px; outline:none; }
 .s2-panel__bars li:focus-visible { box-shadow:0 0 0 2px #161A22; }
-.s2-panel__who { font-size:0.7813rem; font-weight:600; color:#161A22; display:flex; justify-content:space-between; gap:8px; }
+.s2-panel__who { font-size:0.78125rem; font-weight:600; color:#161A22; display:flex; justify-content:space-between; gap:8px; }
 .s2-panel__date { font-weight:400; color:#5A5F6B; }
 .s2-panel__track { display:block; height:14px; background:#F1EDE3; border-radius:0 4px 4px 0; }
 .s2-panel__bar { display:block; height:14px; border-radius:0 4px 4px 0; min-width:3px; }
@@ -61,19 +61,19 @@
 .s2-dot--off { background:transparent; box-shadow:inset 0 0 0 1.5px #C9C3B5; width:12px; height:12px; }
 .s2-dot:focus-visible, .s2-dot:hover { box-shadow:0 0 0 2px #FFFFFF, 0 0 0 4px #161A22; }
 .s2-legend .s2-dot { width:12px; height:12px; }
-.s2-num { text-align:right; font-family:'Space Grotesk','Sora',sans-serif; font-weight:700; font-size:0.7813rem; color:#3A3F4B; white-space:nowrap; }
+.s2-num { text-align:right; font-family:'Space Grotesk','Sora',sans-serif; font-weight:700; font-size:0.78125rem; color:#3A3F4B; white-space:nowrap; }
 
 /* a coverage note beside a chart (e.g. jurisdictions not yet read) */
 .s2-note { margin:0 0 12px; padding:8px 12px; border-left:3px solid #B47A12; background:#FBF6EC; font-size:0.8125rem; line-height:1.45; color:#3A3F4B; }
 /* Show what exists first (owner, 2 Dec 2026): summary, order control, the not-applicable key, the quiet separator */
 .s2-summary { margin:0 0 8px; font-size:0.875rem; font-weight:600; color:#161A22; }
 .s2-matrix__bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px 18px; }
-.s2-order { display:inline-flex; align-items:center; gap:0; border:1px solid #DCD6C8; border-radius:6px; overflow:hidden; font-size:0.7813rem; }
+.s2-order { display:inline-flex; align-items:center; gap:0; border:1px solid #DCD6C8; border-radius:6px; overflow:hidden; font-size:0.78125rem; }
 .s2-order__k { padding:0 10px; color:#4A4F5C; font-weight:600; }
 .s2-order button { border:0; border-left:1px solid #DCD6C8; background:#FDFBF7; padding:6px 10px; min-height:32px; font:inherit; font-weight:600; color:#161A22; cursor:pointer; }
 .s2-order button[aria-pressed="true"] { background:#161A22; color:#F6F3EC; }
 .s2-order button:hover:not([aria-pressed="true"]) { background:#FBF0EC; }
-.s2-na { margin:6px 0 10px; font-size:0.7813rem; color:#4A4F5C; }
+.s2-na { margin:6px 0 10px; font-size:0.78125rem; color:#4A4F5C; }
 .s2-matrix__table tr.s2-sep th { padding:14px 0 6px; font-size:0.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#4A4F5C; border-bottom:1px dashed #DCD6C8; background:transparent; }
 .s2-matrix__table tbody tr.s2-row--empty th { color:#4A4F5C; font-weight:500; }
 .s2-more { margin:8px 0 0; }

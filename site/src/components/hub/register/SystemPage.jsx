@@ -72,7 +72,7 @@ export default function SystemPage() {
   const fieldName = (k) => meta?.fields?.[k] ?? P.facts[k] ?? P.derived[k] ?? String(k).replace(/_/g, ' ');
   const dataDate = longDate(meta?.data_as_of ?? r.last_seen ?? r.retrieved_at);
   const pageUrl = () => `${String(import.meta.env.SITE || 'https://aipolicy.ai').replace(/\/$/, '')}${systemHref(r.id)}`;
-  const citation = () => fill(P.citeText, { name, body: r.public_body, country: cName, id: r.id, date: dataDate, source: srcName ?? '', url: pageUrl() });
+  const citation = () => fill(P.citeText, { year: String(meta?.data_as_of ?? r.last_seen ?? r.retrieved_at ?? '').slice(0, 4) || String(new Date().getUTCFullYear()), name, body: r.public_body, country: cName, id: r.id, date: dataDate, source: srcName ?? '', url: pageUrl() });
   const sinceBits = [r.start_date && fill(P.since, { date: sourceDate(r.start_date) }), r.end_date && fill(P.ended, { date: sourceDate(r.end_date) })].filter(Boolean);
 
   // The annotated sheet (design pass, part 2): the notes are built from what this page already shows. An entry is shown

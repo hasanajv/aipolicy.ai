@@ -102,7 +102,7 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
   const first = sources.find((x) => isUrl(x.url));
   const dataDate = longDate(meta?.data_as_of ?? r.updated_at ?? r.published_at);
   const pageUrl = () => `${String(import.meta.env.SITE || 'https://aipolicy.ai').replace(/\/$/, '')}${caseHref(r.id)}`;
-  const citation = () => fill(P.citeText, { id: r.id, title, status: enumLabel(meta, 'legal_status', status), statusDate: longDate(r.status_as_of), date: dataDate, url: pageUrl() });
+  const citation = () => fill(P.citeText, { year: String(meta?.data_as_of ?? r.updated_at ?? r.published_at ?? '').slice(0, 4) || String(new Date().getUTCFullYear()), id: r.id, title, status: enumLabel(meta, 'legal_status', status), statusDate: longDate(r.status_as_of), date: dataDate, url: pageUrl() });
   const when = [r.date_start && fill(P.facts.started, { date: longDate(r.date_start) }), r.date_key && fill(P.facts.keyDate, { date: longDate(r.date_key) })].filter(Boolean);
   const list = (a, field) => (a?.length ? a.map((c) => (field ? enumLabel(meta, field, c) : c)).join('; ') : null);
   const grounds = (r.protected_grounds ?? []).filter((g) => g !== 'none_stated');

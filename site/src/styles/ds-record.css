@@ -4,7 +4,7 @@
    .is-plain      the existing layout exactly as before (the notes, footer, timeline and cite block are folded away). */
 .rs, .rs * { box-sizing: border-box; }
 .rs-tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 22px; }
-.rs-tools__m { font: 600 0.8438rem Sora, sans-serif; color: var(--ink); }
+.rs-tools__m { font: 600 0.84375rem Sora, sans-serif; color: var(--ink); }
 .rs-switch { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px; overflow: hidden; background: #fff; }
 .rs-switch button { font: 600 0.8125rem Sora, sans-serif; border: 0; background: transparent; padding: 8px 14px; cursor: pointer; color: var(--ink); min-height: 40px; }
 .rs-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -57,7 +57,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 @media (max-width: 760px) {
   .rs-col { grid-template-columns: minmax(0, 1fr); }
   .rs-doc { padding: 18px 14px 16px; box-shadow: none; }
-  .rs-switch button { min-height: 44px; font-size: 0.8438rem; }
+  .rs-switch button { min-height: 44px; font-size: 0.84375rem; }
   .rs-foot { gap: 16px; }
   .rs.is-annotated [data-rs-n]::after { left: -9px; font-size: 0.8125rem; min-width: 24px; height: 24px; }
 }
@@ -96,7 +96,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 .rs-use h2 { margin-bottom: 14px; }
 .rs-cite { font: 500 0.8125rem/1.6 var(--ds-mono); background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
 .rs-use__btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-.rs-btn { font-size: 0.8438rem; padding: 10px 16px; min-height: 44px; }
+.rs-btn { font-size: 0.84375rem; padding: 10px 16px; min-height: 44px; }
 html:not(.ds-js) .rs-use__btns button { display: none; }
 
 /* ---------- the compact form: one value among many (a governance observation) ---------- */

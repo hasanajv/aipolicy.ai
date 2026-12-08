@@ -37,7 +37,7 @@
 .ds-band--tint { background: var(--paper-2); }
 .ds-sec-head { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; margin-bottom: 28px; }
 .ds-sec-head h2 { font-size: clamp(1.5rem,2.9vw,2.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
-.ds-sec-head p { max-width: 42.5rem; color: var(--body); margin: 0; font-size: 0.9688rem; line-height: 1.6; }
+.ds-sec-head p { max-width: 42.5rem; color: var(--body); margin: 0; font-size: 0.96875rem; line-height: 1.6; }
 .ds-mono { font-family: var(--ds-mono); font-variant-numeric: tabular-nums; }
 .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
@@ -47,7 +47,7 @@
 }
 
 /* ---------- buttons ---------- */
-.ds-btn { display: inline-flex; align-items: center; gap: 8px; font: 700 0.9063rem Sora, sans-serif; padding: 13px 20px; background: var(--red); color: #fff; text-decoration: none; border: 0; border-radius: 2px; cursor: pointer; min-height: 46px; }
+.ds-btn { display: inline-flex; align-items: center; gap: 8px; font: 700 0.90625rem Sora, sans-serif; padding: 13px 20px; background: var(--red); color: #fff; text-decoration: none; border: 0; border-radius: 2px; cursor: pointer; min-height: 46px; }
 .ds-btn:hover { background: var(--red-hover); color: #fff; }
 .ds-btn--ink { background: var(--ink); } .ds-btn--ink:hover { background: #2A2F3A; }
 .ds-btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); } .ds-btn--line:hover { background: var(--ink); color: #fff; }
@@ -55,7 +55,7 @@
 .ds-tb { font: 600 0.8125rem Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
 .ds-tb:hover { border-color: var(--ink); }
 .ds-tb[aria-pressed="true"], .ds-tb[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-@media (max-width: 760px) { .ds-tb { min-height: 44px; font-size: 0.8438rem; } }
+@media (max-width: 760px) { .ds-tb { min-height: 44px; font-size: 0.84375rem; } }
 
 /* ---------- annotation components ---------- */
 /* key label (eyebrow) */
@@ -75,7 +75,7 @@
 /* callout: a note that belongs to a point in a drawing */
 .ds-callout { position: relative; border-top: 1.5px solid var(--ink); padding: 10px 0 0; }
 .ds-callout__h { display: flex; gap: 9px; align-items: center; margin-bottom: 6px; }
-.ds-callout__h h3, .ds-callout__h h4 { font-size: 0.9688rem; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.25; }
+.ds-callout__h h3, .ds-callout__h h4 { font-size: 0.96875rem; font-weight: 700; letter-spacing: -.01em; margin: 0; line-height: 1.25; }
 .ds-callout p { font-size: 0.875rem; line-height: 1.5; color: var(--body); margin: 0 0 6px; }
 .ds-callout .ds-mono { font-size: var(--ds-label); color: var(--muted); word-break: break-word; }
 .ds-callout ul { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.875rem; }
@@ -92,7 +92,7 @@
 [data-anchor].is-hot { outline: 2px solid var(--red); outline-offset: 2px; }
 /* stamp */
 .ds-stamp { display: inline-flex; flex-direction: column; gap: 2px; align-items: center; font: 700 var(--ds-label)/1.25 var(--ds-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); border: 1.6px solid var(--red); outline: 1px solid var(--red); outline-offset: 2px; border-radius: 4px; padding: 8px 12px; transform: rotate(-4deg); background: rgba(253,251,247,.7); text-align: center; }
-.ds-stamp b { font-size: 0.8438rem; letter-spacing: .14em; }
+.ds-stamp b { font-size: 0.84375rem; letter-spacing: .14em; }
 .ds-stamp--teal { color: var(--teal); border-color: var(--teal); outline-color: var(--teal); }
 /* dimension line: a measured span with a label */
 .ds-dim { position: relative; height: 20px; margin: 6px 0; }
@@ -112,14 +112,14 @@
 .ds-titleblock dt { color: var(--muted); font-weight: 700; display: block; }
 .ds-titleblock dd { margin: 0; display: block; color: var(--ink); }
 /* quote: the exact words of a source */
-.ds-quote { position: relative; margin: 0; padding: 10px 14px 10px 16px; border-left: 3px solid var(--red); background: #fff; font-size: 0.9063rem; line-height: 1.55; color: var(--ink); }
+.ds-quote { position: relative; margin: 0; padding: 10px 14px 10px 16px; border-left: 3px solid var(--red); background: #fff; font-size: 0.90625rem; line-height: 1.55; color: var(--ink); }
 .ds-quote mark { background: linear-gradient(transparent 55%, #F3C9BF 55%); color: inherit; }
 .ds-quote cite, .ds-quote footer { display: block; font: 500 var(--ds-label)/1.45 var(--ds-mono); font-style: normal; color: var(--muted); margin-top: 6px; }
 /* small mono note */
 .ds-note { font: 500 var(--ds-label)/1.5 var(--ds-mono); color: var(--muted); letter-spacing: .01em; margin: 0; }
 
 /* ---------- peel layers ---------- */
-.ds-peel { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.8438rem; color: var(--muted); }
+.ds-peel { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.84375rem; color: var(--muted); }
 .ds-peel > span { white-space: nowrap; }
 .ds-layers { position: relative; }
 .ds-layer { transition: opacity var(--t-med) var(--e-out), transform var(--t-med) var(--e-out); }
@@ -211,7 +211,7 @@ html:not(.ds-js) .ds-scrub { display: none; }
 .ds-figure { background: var(--sheet); border: 1px solid var(--rule); border-top: 2px solid var(--ink); padding: 20px 22px 16px; position: relative; margin: 0; }
 .ds-figure__no { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .12em; color: var(--red); text-transform: uppercase; margin: 0 0 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .ds-figure__title { font-size: 1.1875rem; font-weight: 700; margin: 0 0 10px; max-width: 40rem; line-height: 1.25; letter-spacing: -.015em; }
-.ds-figure__sub { font-size: 0.8438rem; color: var(--muted); margin: 0 0 12px; max-width: 40rem; line-height: 1.5; }
+.ds-figure__sub { font-size: 0.84375rem; color: var(--muted); margin: 0 0 12px; max-width: 40rem; line-height: 1.5; }
 .ds-headline { display: flex; align-items: baseline; gap: 10px; border-left: 2px solid var(--red); padding-left: 12px; margin: 0 0 14px; }
 .ds-headline b { white-space: nowrap; font-size: 2.375rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
 .ds-headline span { font-size: 0.875rem; color: var(--body); line-height: 1.4; }
@@ -235,7 +235,7 @@ html:not(.ds-js) .ds-scrub { display: none; }
 .ds-ftabs button { font: 600 0.8125rem Sora, sans-serif; border: 0; background: transparent; padding: 8px 13px; cursor: pointer; color: var(--ink); min-height: 40px; }
 .ds-ftabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
 html:not(.ds-js) .ds-ftabs { display: none; }
-.ds-table { width: 100%; border-collapse: collapse; font-size: 0.8438rem; }
+.ds-table { width: 100%; border-collapse: collapse; font-size: 0.84375rem; }
 .ds-table th, .ds-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .ds-table thead th { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
 .ds-table td.n, .ds-table th.n { text-align: right; font-family: var(--ds-mono); font-variant-numeric: tabular-nums; }
@@ -270,7 +270,7 @@ html:not(.ds-js) .ds-ftabs { display: none; }
 .ds-plain__more { display: none; }
 @media screen and (max-width: 760px) {
   .ds-js .ds-plain:not(.is-open) .ds-plain__rest { display: none; }
-  .ds-js .ds-plain__more { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 0 0; padding: 0 14px; font: 600 0.8438rem Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; cursor: pointer; }
+  .ds-js .ds-plain__more { display: inline-flex; align-items: center; min-height: 44px; margin: 6px 0 0; padding: 0 14px; font: 600 0.84375rem Sora, sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--rule-2); border-radius: 999px; cursor: pointer; }
   .ds-js .ds-plain.is-open .ds-plain__more { margin-top: 10px; }
 }
 

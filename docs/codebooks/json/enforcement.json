@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Decisions, judgments and other official texts remain their authors'; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

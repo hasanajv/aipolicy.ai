@@ -84,15 +84,15 @@ import Firewall from '../components/about/Firewall.astro';
           </div>
           <div>
             <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.0625rem; margin:0 0 4px;">{arm?.name}</h2>
-            <p style={`font-size:0.9063rem; font-weight:700; color:${arm?.accent ?? ""}; margin:0 0 8px;`}>{arm?.verb}</p>
+            <p style={`font-size:0.90625rem; font-weight:700; color:${arm?.accent ?? ""}; margin:0 0 8px;`}>{arm?.verb}</p>
             <p style="font-size:0.875rem; line-height:1.5; color:#4A4F5C; margin:0 0 12px;">{dbText(arm?.desc)}</p>
-            {arm?.note && (!arm.noteLiveWhen || on(arm.noteLiveWhen)) && <p style="font-size:0.7813rem; line-height:1.5; color:#4A4F5C; margin:0 0 12px;">{arm.note}</p>}
+            {arm?.note && (!arm.noteLiveWhen || on(arm.noteLiveWhen)) && <p style="font-size:0.78125rem; line-height:1.5; color:#4A4F5C; margin:0 0 12px;">{arm.note}</p>}
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;">
               {(arm?.highlights ?? []).map((h, $index) => (<Fragment>
                 <span style="font-size:0.6875rem; font-weight:600; color:#3A3F4B; background:#F6F3EC; border:1px solid #DCD6C8; padding:3px 9px; border-radius:12px;">{h}</span>
               </Fragment>))}
             </div>
-            <span style={`font-size:0.7813rem; font-weight:700; color:${arm?.accent ?? ""};`}>{arm?.cta}</span>
+            <span style={`font-size:0.78125rem; font-weight:700; color:${arm?.accent ?? ""};`}>{arm?.cta}</span>
           </div>
         </a>
       </Fragment>))}
@@ -103,10 +103,10 @@ import Firewall from '../components/about/Firewall.astro';
     <div style="background:#161A22; display:grid; grid-template-columns:6px 1fr auto; align-items:center; gap:0;" class="cta-band">
       <div style="align-self:stretch; background:#B23B2E;"></div>
       <div style="padding:32px 36px;">
-        <div style="font-size:0.7188rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#E8785A; margin-bottom:10px;">{services.advisory.eyebrow}</div>
+        <div style="font-size:0.71875rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#E8785A; margin-bottom:10px;">{services.advisory.eyebrow}</div>
         <p style="font-size:1rem; color:#F6F3EC; margin:0; max-width:620px; line-height:1.5;">{services.advisory.text}</p>
       </div>
-      <a href={services.advisory.href} style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.9063rem; font-weight:700; padding:18px 30px; white-space:nowrap; align-self:stretch; display:flex; align-items:center; transition:background 0.2s ease;" class="hv-servic-2">{services.advisory.cta}</a>
+      <a href={services.advisory.href} style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.90625rem; font-weight:700; padding:18px 30px; white-space:nowrap; align-self:stretch; display:flex; align-items:center; transition:background 0.2s ease;" class="hv-servic-2">{services.advisory.cta}</a>
     </div>
   </section>
 

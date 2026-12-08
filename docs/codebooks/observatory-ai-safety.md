@@ -376,11 +376,11 @@ CC BY 4.0 for aipolicy's own work (tracker definitions, codes, counts and charts
 
 ## 8. Citation
 
-Template: aipolicy ({year}). AI Safety & Alignment Observatory, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).
+Template: AIPolicy ({year}). AI Safety & Alignment Observatory, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI Safety & Alignment Observatory, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-safety/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI Safety & Alignment Observatory, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-safety/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI Safety & Alignment Observatory — tracker codebook, version 1.0.0. docs/codebooks/observatory-ai-safety.md.
+Cite this codebook as: AIPolicy (2026). AI Safety & Alignment Observatory — tracker codebook, version 1.0.0. docs/codebooks/observatory-ai-safety.md.
 
 ## 9. Version and changelog
 

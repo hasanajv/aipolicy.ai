@@ -6,7 +6,7 @@ a.hm-film:hover { border-color: var(--ink); transform: translateY(-1px); color: 
 .hm-film__poster svg, .hm-film__poster img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .hm-film__play { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--red); }
 .hm-film__play::after { content: ""; position: absolute; left: 13px; top: 9px; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
-.hm-film__t b { display: block; font-size: 0.9688rem; font-weight: 700; line-height: 1.3; }
+.hm-film__t b { display: block; font-size: 0.96875rem; font-weight: 700; line-height: 1.3; }
 .hm-film__t small { font-size: 0.8125rem; color: var(--muted); }
 .hm-filmd { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; }
 .hm-filmd::backdrop { background: rgba(22,26,34,.78); }

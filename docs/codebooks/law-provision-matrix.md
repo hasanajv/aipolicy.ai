@@ -259,7 +259,7 @@ aipolicy's coding (values, structured fields, notes, codebook) is CC BY 4.0. Quo
 
 ## 10. Citation
 
-No catalogue citation template exists for the matrix (it has no `ds_datasets` row). Cite the coding date and the codebook version with the cell. Cite this document as: aipolicy (2026). AI Law Provision Matrix — codebook of the data, version 1.0.0. docs/codebooks/law-provision-matrix.md.
+No catalogue citation template exists for the matrix (it has no `ds_datasets` row). Cite the coding date and the codebook version with the cell. Cite this document as: AIPolicy (2026). AI Law Provision Matrix — codebook of the data, version 1.0.0. docs/codebooks/law-provision-matrix.md.
 
 ## Version and changelog
 

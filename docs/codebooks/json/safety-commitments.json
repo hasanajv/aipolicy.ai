@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work (selection, classification, structure). Quoted words remain their authors' and keep their own terms; see each source."
     }
   ],
-  "citation_template": "aipolicy ({year}). Safety Commitments, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Safety Commitments, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

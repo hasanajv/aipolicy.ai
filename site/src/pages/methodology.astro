@@ -28,7 +28,7 @@ const IND = D4.independence;
   <section class="meth-section" style="max-width:var(--read-max); margin:0 auto; padding:88px 32px 56px;">
     <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Methodology &amp; Independence</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:clamp(30px,4vw,46px); line-height:1.06; margin:0 0 24px; max-width:820px;">How we work — and what we will not claim.</h1>
-    <p style="font-size:1.0313rem; line-height:1.6; color:#4A4F5C; margin:0 0 18px; max-width:660px;">A project that examines other people's processes has to publish its own. This page states {intake ? (R?.introClause ?? 'how a report becomes a finding, ') : ''}how the arms are kept apart, and where the limits of our evidence lie.</p>
+    <p style="font-size:1.03125rem; line-height:1.6; color:#4A4F5C; margin:0 0 18px; max-width:660px;">A project that examines other people's processes has to publish its own. This page states {intake ? (R?.introClause ?? 'how a report becomes a finding, ') : ''}how the arms are kept apart, and where the limits of our evidence lie.</p>
     <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; margin:0; max-width:660px;">Last reviewed August 2026. Substantive changes are recorded in the <a href="/changelog/">changelog</a>.</p>
     {apiDocs.listing?.listed === true && <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; margin:8px 0 0; max-width:660px;" data-api-docs-link><a href="/api-docs/">{apiDocs.listing.methodologyLabel}</a></p>}
   </section>
@@ -57,7 +57,7 @@ const IND = D4.independence;
           <p style="font-size:0.9375rem; line-height:1.6; color:#C9CDD6; margin:0;">We publish our funding sources annually, including the share of revenue from our largest single client. Concentration is a form of capture.</p>
         </div>
       </div>
-      <p style="font-size:0.9063rem; line-height:1.6; color:#A8AEBA; margin:22px 0 0; max-width:700px;">The Registry and Research functions are being established with their own governance, separate from the commercial arms. The intended end state is a legal separation between the public-interest work and the fee-earning work; we will publish the structure once it is filed rather than describe it in advance.</p>
+      <p style="font-size:0.90625rem; line-height:1.6; color:#A8AEBA; margin:22px 0 0; max-width:700px;">The Registry and Research functions are being established with their own governance, separate from the commercial arms. The intended end state is a legal separation between the public-interest work and the fee-earning work; we will publish the structure once it is filed rather than describe it in advance.</p>
     </div>
   </section>
 
@@ -90,7 +90,7 @@ const IND = D4.independence;
           <span style={`width:100%; height:4px; background:${l?.color ?? ""};`}></span>
           <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:0.6875rem; letter-spacing:0.1em; color:#4A4F5C;">{R?.levelLabel ?? 'LEVEL'} {l?.num}</div>
           <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:1rem; letter-spacing:-0.01em; margin:0;">{l?.name}</h3>
-          <p style="font-size:0.9063rem; line-height:1.55; color:#4A4F5C; margin:0;">{l?.desc}</p>
+          <p style="font-size:0.90625rem; line-height:1.55; color:#4A4F5C; margin:0;">{l?.desc}</p>
         </div>
       </Fragment>))}
     </div>
@@ -105,8 +105,8 @@ const IND = D4.independence;
     <div style="display:flex; flex-direction:column; gap:20px;">
       {(v.limits ?? []).map((l, $index) => (<Fragment>
         <div style="border-left:3px solid #B23B2E; padding:4px 0 4px 20px;">
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:1.0313rem; letter-spacing:-0.01em; margin:0 0 6px;">{l?.title}</h3>
-          <p style="font-size:0.9688rem; line-height:1.6; color:#4A4F5C; margin:0; max-width:760px;">{pick(l?.desc)}</p>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; font-size:1.03125rem; letter-spacing:-0.01em; margin:0 0 6px;">{l?.title}</h3>
+          <p style="font-size:0.96875rem; line-height:1.6; color:#4A4F5C; margin:0; max-width:760px;">{pick(l?.desc)}</p>
         </div>
       </Fragment>))}
     </div>
@@ -129,13 +129,13 @@ const IND = D4.independence;
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:44px;">
       <div>
         <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">06 — Sources &amp; citation</div>
-        <p style="font-size:0.9688rem; line-height:1.65; color:#4A4F5C; margin:0 0 12px;">Every regulatory entry records its primary source, the date it was last verified, and its stage history. Where we rely on secondary reporting, we say so and name the outlet. Where a case is contested or the subject disputes it, we state that in the entry rather than omitting it.</p>
-        <p style="font-size:0.9688rem; line-height:1.65; color:#4A4F5C; margin:0;">Our own published figures are derived from queries we are willing to show. If a number on this site cannot be traced to a defined method, it should not be there — tell us and we will remove it.</p>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#4A4F5C; margin:0 0 12px;">Every regulatory entry records its primary source, the date it was last verified, and its stage history. Where we rely on secondary reporting, we say so and name the outlet. Where a case is contested or the subject disputes it, we state that in the entry rather than omitting it.</p>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#4A4F5C; margin:0;">Our own published figures are derived from queries we are willing to show. If a number on this site cannot be traced to a defined method, it should not be there — tell us and we will remove it.</p>
       </div>
       <div>
         <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">07 — Corrections</div>
-        <p style="font-size:0.9688rem; line-height:1.65; color:#4A4F5C; margin:0 0 12px;">Errors are corrected in place, with a dated note saying what changed. We do not silently edit findings. Substantive corrections are also listed in the changelog so the record is reconstructable.</p>
-        <p style="font-size:0.9688rem; line-height:1.65; color:#4A4F5C; margin:0;">To dispute a finding or report an error, write to <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a> with the entry reference. Organisations named in an entry receive a right of reply, published alongside it.</p>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#4A4F5C; margin:0 0 12px;">Errors are corrected in place, with a dated note saying what changed. We do not silently edit findings. Substantive corrections are also listed in the changelog so the record is reconstructable.</p>
+        <p style="font-size:0.96875rem; line-height:1.65; color:#4A4F5C; margin:0;">To dispute a finding or report an error, write to <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a> with the entry reference. Organisations named in an entry receive a right of reply, published alongside it.</p>
       </div>
     </div>
   </section>

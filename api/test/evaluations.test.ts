@@ -233,7 +233,7 @@ describe('collection from institutes’ publication lists (generic connectors, s
     const { db } = await setup();
     await syncRegistry(db);
     const l = await linkEvaluationSources(db);
-    expect(l.missing.filter((m) => !['ca-aia-open-government', 'nl-algoritmeregister', 'es-ct-registre-ia', 'us-sf-ai-use-inventory', 'us-vt-ai-inventory'].includes(m))).toEqual([]);   // register sources not in this test database
+    expect(l.missing.filter((m) => !['ca-aia-open-government', 'nl-algoritmeregister', 'es-ct-registre-ia', 'us-sf-ai-use-inventory', 'us-vt-ai-inventory', 'sg-imda', 'jp-aisi'].includes(m))).toEqual([]);   // register and news-registry sources not in this test database
     const src = (await db.query<any>(`SELECT s.id, s.access, s.enabled, s.connector, l.collect FROM obs_dataset_sources l JOIN src_sources s ON s.id = l.source_id WHERE l.dataset = 'evaluations' ORDER BY s.id`)).rows;
     expect(src.filter((x) => x.collect).map((x) => x.id)).toEqual(['gb-aisi-evaluations', 'us-nist-caissi-evaluations']);
     expect(src.find((x) => x.id === 'int-commercial-ai-evaluation-services')).toMatchObject({ access: 'not_collected_paid', collect: false, enabled: false });

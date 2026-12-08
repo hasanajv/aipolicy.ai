@@ -1,0 +1,375 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "deep-r2-evaluation-audit.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 40,
+ "counts": {
+  "published": 15,
+  "held": 25,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "held": 25,
+   "published": 15
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EV-50FBB5C9",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 2,
+   "id": "EV-C52BC996",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 3,
+   "id": "EV-A99EFCA2",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 4,
+   "id": "EV-AF550800",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 5,
+   "id": "EV-4043B7E3",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): 23 of 40 Atomic Tasks, 0 of 10 scenarios, 50 private chal)"
+  },
+  {
+   "line": 6,
+   "id": "EV-C70348E4",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): 12-challenge subset, 12 solved vs 5 and none, 'without ou)"
+  },
+  {
+   "line": 7,
+   "id": "EV-0E31FE52",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): ten-challenge subset, 67.6%, 61.7%, 53.0%, under 1%, cybe)"
+  },
+  {
+   "line": 8,
+   "id": "EV-EC24D454",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 9,
+   "id": "EV-B5492EF6",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): nine-challenge subset, 33.7%, 24.4%, 3.3%, 47.0%, deploym)"
+  },
+  {
+   "line": 10,
+   "id": "EV-6CEAD68B",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 11,
+   "id": "EV-C54FF9EA",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 12,
+   "id": "EV-919D4917",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 13,
+   "id": "EV-E7621B35",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 14,
+   "id": "EV-2245E963",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 15,
+   "id": "EV-7399FD7C",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 16,
+   "id": "EV-4E4A85FB",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 17,
+   "id": "EV-F7D1B431",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 18,
+   "id": "EV-4581975F",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 19,
+   "id": "EV-27DCDC9C",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 20,
+   "id": "EV-2439D42E",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 21,
+   "id": "EV-C5703AFF",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: Required fields are empty: Country of the evaluator"
+  },
+  {
+   "line": 22,
+   "id": "EV-3E9EBCB9",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "uncertain: the page publishes no results or scope that can be quoted (the same ground on which batch 1 held a post without results); the independent check: uncertain (Held by the researcher; the hold is confirmed. Source re-opened 8 Dec 2026, all quotes found. The page publishes no result and no testable scope (only 'finding it responsibly secure'), so it does not meet the rule for publication (a post with no results or stated scope).)"
+  },
+  {
+   "line": 23,
+   "id": "EV-0D84DC06",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "EV-1BD32BA8",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "EV-452FCA35",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "EV-4BD6B309",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "EV-3D9EEA35",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "EV-6E621BA7",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "EV-F908A22A",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "EV-7BB9DE0F",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "EV-8EE0AF16",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: a vendor's comparison of its own guardrail product with a competitor's (close to a marketing claim); tester not independent of the product compared; the independent check: uncertain (Held: not in scope. Source re-opened 8 Dec 2026 and all quotes found, but the case study is a guardrail vendor (Dynamo AI) measuring its own guardrail product against a competitor's and against no guardrails, and reporting that its own did better. That is close to a marketing claim, which the datase)"
+  },
+  {
+   "line": 32,
+   "id": "EV-A843FB0F",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "EV-5837FA13",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "EV-6B3AE9DC",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "EV-62C74143",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: The title or summary reports a pass/fail, a score or a rating, but no outcome stated by the report is recorded"
+  },
+  {
+   "line": 36,
+   "id": "EV-A2F435A9",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "EV-4CB6F70D",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "EV-3889A6CE",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "EV-A2665898",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "EV-113D5D32",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against OpenAI's own system card (re-opened 8 Dec 2026, 'Published November 5, 2026', all quotes found): designations, 36.94)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-evaluation-audit-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "evaluations",
+    "proposed": 3,
+    "open": 3
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "evaluations",
+    "version": "2026-12-08.3",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T10:28:02.626Z",
+ "dropped_or_not_imported": []
+}

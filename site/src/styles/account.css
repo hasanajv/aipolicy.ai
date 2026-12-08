@@ -1,9 +1,9 @@
 /* Reader account pages (/auth/, /account/) and the Save-to-account button. Mobile first. */
 .acct { max-width: 45rem; margin: 0 auto; padding: 48px 20px 96px; font-family: 'Sora', sans-serif; color: var(--ink); }
-.acct__eyebrow { font-size: 0.7813rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+.acct__eyebrow { font-size: 0.78125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
 .acct__title { font-weight: 700; letter-spacing: -0.01em; font-size: clamp(1.75rem, 6vw, 2.25rem); line-height: 1.12; margin: 0 0 14px; }
 .acct p { font-size: 0.9375rem; line-height: 1.6; color: var(--body); margin: 0 0 14px; text-wrap: pretty; }
-.acct__muted, .acct p.acct__muted { font-size: 0.8438rem; color: var(--muted); }
+.acct__muted, .acct p.acct__muted { font-size: 0.84375rem; color: var(--muted); }
 .acct__who { overflow-wrap: anywhere; }
 .acct__form { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
 .acct label, .acct legend { font-size: 0.8125rem; font-weight: 600; display: block; margin-bottom: 6px; padding: 0; }
@@ -26,11 +26,11 @@
 .acct__list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .acct__list a { font-size: 0.9375rem; font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .acct__list a:hover { color: var(--red); text-decoration: underline; }
-.acct__kind { display: block; font-size: 0.7188rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-.acct__small { font-family: 'Sora', sans-serif; font-size: 0.7813rem; font-weight: 700; padding: 8px 12px; min-height: 36px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
+.acct__kind { display: block; font-size: 0.71875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.acct__small { font-family: 'Sora', sans-serif; font-size: 0.78125rem; font-weight: 700; padding: 8px 12px; min-height: 36px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
 .acct__small:hover { border-color: var(--ink); }
 .acct__chips { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.acct__chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); font-size: 0.8438rem; font-weight: 600; }
+.acct__chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); font-size: 0.84375rem; font-weight: 600; }
 .acct__chip span { padding: 7px 4px 7px 12px; }
 .acct__chip button { border: 0; background: transparent; font-size: 1.125rem; line-height: 1; padding: 6px 10px; min-height: 36px; cursor: pointer; color: var(--ink); }
 .acct__chip button:hover { color: var(--red); }
@@ -65,11 +65,11 @@
 .acct__methods strong { overflow-wrap: anywhere; }
 
 /* Download links of the databases (components/account/DownloadLink.jsx) and the sign-in dialog. */
-.dl-lock { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 6px; border: 1px solid currentColor; font-family: 'Sora', sans-serif; font-size: 0.6563rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
+.dl-lock { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 6px; border: 1px solid currentColor; font-family: 'Sora', sans-serif; font-size: 0.65625rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
 /* (No opacity: at 0.85 the red lock label measured 4.47:1 on white and less on paper, under WCAG AA for 10.5px text.) */
 .dl-lock svg { width: 10px; height: 10px; flex: none; }
 .dl-status:empty { display: none; }
-.dl-status { display: inline-block; margin-left: 10px; font-family: 'Sora', sans-serif; font-size: 0.7813rem; font-weight: 600; color: var(--muted); }
+.dl-status { display: inline-block; margin-left: 10px; font-family: 'Sora', sans-serif; font-size: 0.78125rem; font-weight: 600; color: var(--muted); }
 .dl-status--error { color: var(--red); }
 .dl-dialog { border: 1px solid var(--ink); padding: 0; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box; background: var(--paper); color: var(--ink); overflow: auto; }
 .dl-dialog::backdrop { background: rgba(22, 26, 34, 0.55); }

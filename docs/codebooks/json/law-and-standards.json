@@ -16,7 +16,7 @@
       "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). Global AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Global AI Law & Standards Database, {edition}. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
   "resources": [
     {
       "name": "records",

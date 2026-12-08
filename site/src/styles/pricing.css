@@ -9,17 +9,17 @@
 .acct .pr-card__price strong { font-size: 1.75rem; color: var(--ink); letter-spacing: -0.01em; }
 .acct .pr-card__price span { font-size: 0.875rem; color: var(--muted); }
 .acct p.pr-card__desc { font-size: 0.875rem; }
-.acct p.pr-card__inc { font-size: 0.7188rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
+.acct p.pr-card__inc { font-size: 0.71875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 6px; }
 .pr-card__list, .pr__notes { margin: 0 0 12px; padding-left: 18px; font-size: 0.875rem; line-height: 1.6; color: var(--body); }
 .pr__notes { font-size: 0.9375rem; }
-.acct p.pr-card__allow { font-size: 0.8438rem; font-weight: 600; }
+.acct p.pr-card__allow { font-size: 0.84375rem; font-weight: 600; }
 .pr-card__act { margin-top: auto; padding-top: 8px; }
 .pr-card__act .acct__btn { width: 100%; }
 .acct p.pr-card__off { margin: 0; }
 .pr__box { border: 1px solid var(--rule); background: var(--paper-2); padding: 18px 20px; margin: 28px 0 8px; }
 .pr__box p:last-child { margin-bottom: 0; }
-.acct p.pr__kicker { font-size: 0.7813rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; }
-.pr__kicker .arm-badge { margin-left: 6px; letter-spacing: 0.08em; display: inline-block; font-size: 0.6563rem; font-weight: 700; text-transform: uppercase; color: #4A4F5C; border: 1px solid #DCD6C8; padding: 2px 7px; border-radius: 2px; background: #F6F3EC; vertical-align: middle; }
+.acct p.pr__kicker { font-size: 0.78125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; }
+.pr__kicker .arm-badge { margin-left: 6px; letter-spacing: 0.08em; display: inline-block; font-size: 0.65625rem; font-weight: 700; text-transform: uppercase; color: #4A4F5C; border: 1px solid #DCD6C8; padding: 2px 7px; border-radius: 2px; background: #F6F3EC; vertical-align: middle; }
 
 /* Account page: plan, licence seat, API keys. */
 .acct__plans { list-style: none; margin: 0 0 12px; padding: 0; }

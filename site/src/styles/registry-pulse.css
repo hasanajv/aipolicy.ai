@@ -3,13 +3,13 @@
   background:var(--ink); color:var(--paper); padding:22px 24px 18px; margin:0 0 24px; position:relative; overflow:hidden; }
 .rp::before { content:""; position:absolute; right:-80px; top:-80px; width:240px; height:240px; border-radius:50%; border:1px solid var(--line); box-shadow:0 0 0 30px rgba(246,243,236,.03), 0 0 0 60px rgba(246,243,236,.02); pointer-events:none; }
 .rp-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
-.rp-eyebrow { margin:0; font-family:'Sora',sans-serif; font-size:0.7813rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E8785A; display:flex; align-items:center; gap:8px; }
+.rp-eyebrow { margin:0; font-family:'Sora',sans-serif; font-size:0.78125rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E8785A; display:flex; align-items:center; gap:8px; }
 .rp-dot { width:8px; height:8px; border-radius:50%; background:#E8785A; box-shadow:0 0 0 0 rgba(232,120,90,.6); animation:rpPulse 2s ease-out infinite; }
 @keyframes rpPulse { 70% { box-shadow:0 0 0 9px rgba(232,120,90,0); } 100% { box-shadow:0 0 0 0 rgba(232,120,90,0); } }
 @media (prefers-reduced-motion:reduce) { .rp-dot { animation:none; } }
 .rp-meta { font-size:0.75rem; color:var(--soft); }
 .rp-tag { display:inline-block; padding:3px 8px; border:1px dashed #E8785A; color:#E8785A; font-size:0.6875rem; letter-spacing:.08em; text-transform:uppercase; }
-.rp-sample { margin:-6px 0 14px; font-size:0.7813rem; line-height:1.5; color:var(--soft); }
+.rp-sample { margin:-6px 0 14px; font-size:0.78125rem; line-height:1.5; color:var(--soft); }
 .rp-grid { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
 .rp-tile--sectors { grid-column:span 4; }
 .rp-tile--more { grid-column:span 2; }
@@ -20,21 +20,21 @@
 .rp-tile { background:var(--ink); padding:16px; display:flex; flex-direction:column; gap:8px; min-width:0; }
 .rp-label { display:block; margin:0; font-size:0.6875rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); }
 .rp-sectors { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-.rp-sectors li { display:grid; grid-template-columns:18px minmax(0,1fr) minmax(60px,30%) 38px; align-items:center; gap:8px; font-size:0.8438rem; }
+.rp-sectors li { display:grid; grid-template-columns:18px minmax(0,1fr) minmax(60px,30%) 38px; align-items:center; gap:8px; font-size:0.84375rem; }
 .rp-rank { font-family:'SF Mono','Roboto Mono',monospace; font-size:0.6875rem; color:var(--soft); }
 .rp-sname { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .rp-bar { height:6px; background:rgba(246,243,236,.1); border-radius:3px; overflow:hidden; }
 .rp-bar i { display:block; height:100%; background:var(--red); border-radius:3px; }
 .rp-sectors b { text-align:right; font-variant-numeric:tabular-nums; }
-.rp-foot { margin:auto 0 0; font-size:0.7188rem; color:var(--soft); }
+.rp-foot { margin:auto 0 0; font-size:0.71875rem; color:var(--soft); }
 .rp-big { font-family:'Sora',sans-serif; font-size:2.25rem; line-height:1; letter-spacing:-.02em; color:#fff; }
-.rp-text { font-size:0.8438rem; line-height:1.4; color:var(--paper); }
-.rp-tile--more p { margin:0; font-size:0.8438rem; line-height:1.45; }
+.rp-text { font-size:0.84375rem; line-height:1.4; color:var(--paper); }
+.rp-tile--more p { margin:0; font-size:0.84375rem; line-height:1.45; }
 .rp-tile--more p + p { padding-top:10px; border-top:1px solid var(--line); }
 .rp-up { color:#E8785A; font-weight:800; }
 .rp-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
 .rp-cta { font-family:'Sora',sans-serif; font-weight:700; font-size:0.9375rem; }
-.rp-more { color:#E8785A; font-size:0.8438rem; font-weight:700; text-decoration:none; }
+.rp-more { color:#E8785A; font-size:0.84375rem; font-weight:700; text-decoration:none; }
 .rp-more:hover { text-decoration:underline; }
 .rp-method { margin:8px 0 0; font-size:0.6875rem; color:var(--soft); font-family:'SF Mono','Roboto Mono',monospace; line-height:1.5; }
 @media (max-width:760px) {

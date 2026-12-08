@@ -88,14 +88,14 @@ export default class ArmPage extends Component {
 <Fragment>
 {!p0.bodyOnly && (<Fragment>
 <section class={cls('arm-c-back')} style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:56px 32px 0;">{" "}
-  <a href="/services/" style="text-decoration:none; font-size:0.8438rem; font-weight:700; color:#B23B2E;">← All services</a>
+  <a href="/services/" style="text-decoration:none; font-size:0.84375rem; font-weight:700; color:#B23B2E;">← All services</a>
 </section>
 
 <section class={cls('arm-c-hero')} style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:28px 32px 48px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:40px; align-items:center;">{" "}
   <div>{" "}
     <div style="display:flex; align-items:center; gap:20px; margin-bottom:20px;">{" "}
       <div style="width:56px; height:56px; border-radius:50%; background:#161A22; color:#F6F3EC; display:flex; align-items:center; justify-content:center; font-family:'Sora', sans-serif; font-weight:800; font-size:1.1875rem; flex-shrink:0;">{v.num}</div>{" "}
-      <div style="font-size:0.7813rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}{v.badge && <span class="arm-badge" style="margin-left:10px; vertical-align:1px;">{v.badge}</span>}</div>{" "}
+      <div style="font-size:0.78125rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#4A4F5C;">{v.kicker}{v.badge && <span class="arm-badge" style="margin-left:10px; vertical-align:1px;">{v.badge}</span>}</div>{" "}
     </div>{" "}
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(27px,3.7vw,42px); line-height:1.05; margin:0 0 20px;"><span style="color:#B23B2E;">ai</span>policy{v.armNameRest}</h1>{" "}
     <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; max-width:600px; margin:0 0 32px; text-wrap:pretty;">{v.intro}</p>{" "}
@@ -160,7 +160,7 @@ export default class ArmPage extends Component {
     {(v.stats ?? []).map((st, $index) => (<Fragment key={$index}>{" "}
       <div style={`padding:26px 24px; border-right:${st?.borderRight ?? ""};`}>{" "}
         <div style="font-family:'SF Mono', 'Roboto Mono', monospace; font-size:1.5rem; font-weight:700; color:#161A22;">{st?.value}</div>{" "}
-        <div style="font-size:0.7813rem; color:#4A4F5C; margin-top:2px;">{st?.label}</div>{" "}
+        <div style="font-size:0.78125rem; color:#4A4F5C; margin-top:2px;">{st?.label}</div>{" "}
       </div>{" "}
     </Fragment>))}{" "}
   </div>
@@ -171,7 +171,7 @@ export default class ArmPage extends Component {
 <section id="capabilities" style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Capabilities</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">What{" "}<span style="color:#B23B2E;">ai</span>policy{v.armNameRest}{" "}delivers.</h2>{" "}
-  <p style="font-size:0.9688rem; color:#4A4F5C; margin:0 0 32px;">A focused portfolio, defensible to regulators, courts and peer review.</p>{" "}
+  <p style="font-size:0.96875rem; color:#4A4F5C; margin:0 0 32px;">A focused portfolio, defensible to regulators, courts and peer review.</p>{" "}
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:16px;">{" "}
     {(v.capabilities ?? []).map((cap, $index) => (<Fragment key={$index}>{" "}
       <button type="button" onClick={cap?.openDetail} style={`display:block; text-align:left; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid ${v.accentColor ?? ""}; padding:26px 24px 22px; cursor:pointer; font-family:'Sora'; position:relative; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;`} class="hv-armpag-1">{" "}
@@ -189,9 +189,9 @@ export default class ArmPage extends Component {
   <div onClick={v.closeCapDetail} style="position:fixed; inset:0; background:rgba(22,26,34,0.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;">{" "}
     <div data-dialog role="dialog" aria-modal="true" onClick={v.stopPropagation} style="background:#F6F3EC; max-width:580px; width:100%; padding:36px; position:relative; border-radius:6px; box-shadow:0 30px 70px rgba(0,0,0,0.35);">{" "}
       <button type="button" onClick={v.closeCapDetail} aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:1.125rem; color:#4A4F5C; cursor:pointer;">✕</button>{" "}
-      <div style="font-size:0.7188rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Capability{" "}{v.activeCap?.n}</div>{" "}
+      <div style="font-size:0.71875rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Capability{" "}{v.activeCap?.n}</div>{" "}
       <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.25rem; margin:0 0 14px; line-height:1.3;">{v.activeCap?.text}</h3>{" "}
-      <p style="font-size:0.9688rem; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeCap?.detail)}</p>{" "}
+      <p style="font-size:0.96875rem; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeCap?.detail)}</p>{" "}
     </div>{" "}
   </div>
 </Fragment>)}
@@ -219,7 +219,7 @@ export default class ArmPage extends Component {
               <span style="font-family:'Sora', sans-serif; font-weight:700; font-size:0.9375rem;">{st?.title}</span>{" "}
               <span style="font-size:0.875rem; color:#4A4F5C;">{" "}—{" "}{st?.desc}</span>{" "}
             </span>{" "}
-            <span style="font-size:0.7188rem; font-weight:700; color:#B23B2E; flex-shrink:0; white-space:nowrap; margin-top:2px;">Learn more →</span>{" "}
+            <span style="font-size:0.71875rem; font-weight:700; color:#B23B2E; flex-shrink:0; white-space:nowrap; margin-top:2px;">Learn more →</span>{" "}
           </button>{" "}
         </Fragment>))}{" "}
       </div>{" "}
@@ -231,9 +231,9 @@ export default class ArmPage extends Component {
   <div onClick={v.closeStepDetail} style="position:fixed; inset:0; background:rgba(22,26,34,0.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;">{" "}
     <div data-dialog role="dialog" aria-modal="true" onClick={v.stopPropagation} style="background:#F6F3EC; max-width:580px; width:100%; padding:36px; position:relative; border-radius:6px; box-shadow:0 30px 70px rgba(0,0,0,0.35);">{" "}
       <button type="button" onClick={v.closeStepDetail} aria-label="Close" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:1.125rem; color:#4A4F5C; cursor:pointer;">✕</button>{" "}
-      <div style="font-size:0.7188rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Step{" "}{v.activeStep?.n}</div>{" "}
+      <div style="font-size:0.71875rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Step{" "}{v.activeStep?.n}</div>{" "}
       <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.25rem; margin:0 0 14px; line-height:1.3;">{v.activeStep?.title}</h3>{" "}
-      <p style="font-size:0.9688rem; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeStep?.detail)}</p>{" "}
+      <p style="font-size:0.96875rem; line-height:1.6; color:#3A3F4B; margin:0; text-wrap:pretty;">{brandify(v.activeStep?.detail)}</p>{" "}
     </div>{" "}
   </div>
 </Fragment>)}
@@ -241,13 +241,13 @@ export default class ArmPage extends Component {
 {(v.workstreams ?? []).length > 0 && <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:64px 32px;">{" "}
   <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:16px;">Workstreams</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">Organised by purpose.</h2>{" "}
-  <p style="font-size:0.9688rem; color:#4A4F5C; margin:0 0 36px; max-width:640px;">Outputs, reports and engagements are published here as they're released.</p>{" "}
+  <p style="font-size:0.96875rem; color:#4A4F5C; margin:0 0 36px; max-width:640px;">Outputs, reports and engagements are published here as they're released.</p>{" "}
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:16px; align-items:start;">{" "}
     {(v.workstreams ?? []).map((ws, $index) => (<Fragment key={$index}>{" "}
       <div onMouseEnter={ws?.onEnter} onMouseLeave={ws?.onLeave} style="background:#EFEAE0; border:1px solid #DCD6C8; padding:26px 24px; transition:transform 0.2s ease, box-shadow 0.2s ease;" class="hv-armpag-3">{" "}
-        <div style={`font-size:0.6563rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:${ws?.tagColor ?? ""}; margin-bottom:10px;`}>{ws?.tag}</div>{" "}
+        <div style={`font-size:0.65625rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:${ws?.tagColor ?? ""}; margin-bottom:10px;`}>{ws?.tag}</div>{" "}
         <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.125rem; margin:0 0 8px;">{ws?.title}</h3>{" "}
-        <p style="font-size:0.9063rem; line-height:1.5; color:#4A4F5C; margin:0;">{ws?.desc}</p>{" "}
+        <p style="font-size:0.90625rem; line-height:1.5; color:#4A4F5C; margin:0;">{ws?.desc}</p>{" "}
         {(ws?.hovered) && (<Fragment>{" "}
           <p style="font-size:0.875rem; line-height:1.5; color:#3A3F4B; margin:12px 0 0; padding-top:12px; border-top:1px solid #DCD6C8;">{brandify(ws?.detail)}</p>{" "}
         </Fragment>)}{" "}

@@ -201,11 +201,11 @@ Open findings of the record-contract report (`docs/architecture/RECORD-CONTRACT-
 
 Template (`ds_datasets.citation`; `{edition}` is "version …, data as of …" or "data as of …", `{accessed}` the day of access):
 
-> aipolicy ({year}). AI Socioeconomic Indicators, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).
+> AIPolicy ({year}). AI Socioeconomic Indicators, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI Socioeconomic Indicators, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI Socioeconomic Indicators, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI Socioeconomic Indicators — codebook, version 1.0.0. docs/codebooks/socioeconomic-indicators.md.
+Cite this codebook as: AIPolicy (2026). AI Socioeconomic Indicators — codebook, version 1.0.0. docs/codebooks/socioeconomic-indicators.md.
 
 ## 11. Trackers that read this dataset
 

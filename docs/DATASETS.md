@@ -32,7 +32,7 @@ single report; individual reports are never published under any licence).
 - `citation` is a template filled live by `citationFor`: `{year}`, `{date}` (the dataset's own date of the data),
   `{edition}` ("version <v>, data as of <date>", or "data as of <date>" for the Incident Map, which has no versions),
   `{accessed}` (the day of the request; "[date of access]" in a stored file that is downloaded later). No DOI is given.
-  Example: `aipolicy (2026). AI Incident Map, data as of 2026-11-15. A Swiss-based research project.
+  Example: `AIPolicy (2026). AI Incident Map, data as of 2026-11-15.
   https://aipolicy.ai/registry/incident-map/ (accessed 2026-11-18).` The citation is null while a dataset has no date.
 - Where it appears: `GET /v1/datasets` (`licence {id, name, url, scope}`, `citation {text, version, data_as_of,
   accessed}`); `/v1/incidents/meta|methodology`, `/v1/algorithms/meta|methodology`, `/v1/intel/meta|methodology`,

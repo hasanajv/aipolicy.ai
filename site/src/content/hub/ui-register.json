@@ -424,7 +424,7 @@
     "to": "After",
     "field": "Field",
     "citeTitle": "Cite this entry",
-    "citeText": "{name}, {body} ({country}). In: aipolicy Intelligence Hub, Global Algorithm Register, entry {id}, data as of {date}. Source: {source}. {url}",
+    "citeText": "AIPolicy ({year}). {name}, {body} ({country}). Global Algorithm Register, entry {id}, data as of {date}. Source: {source}. {url}",
     "citeNote": "Cite the official source as well; its licence is shown under Provenance.",
     "copy": "Copy citation",
     "copied": "Copied",

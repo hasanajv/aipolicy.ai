@@ -225,7 +225,7 @@ export default function RecordPage({ id: given = null, initial = null, initialMe
   const unit = ((r.subnational ?? (/^Subnational: ([^.]*)/.exec(r.scope ?? '') ?? [])[1]) ?? '').trim().replace(/^unit not named$/, '');
   // Citations always carry the public address of the site, whatever host this page happens to be served from.
   const pageUrl = () => `${String(import.meta.env.SITE || 'https://aipolicy.ai').replace(/\/$/, '')}/intelligence-hub/record/?id=${r.id}`;
-  const citation = () => fill(P.cite.text, { title: r.title, jurisdiction, status: r.status_label ?? P.cite.noStatus, verification: vLabel, date: fmtLong(String(r.updated_at ?? vf.at ?? '').slice(0, 10)), url: pageUrl() });
+  const citation = () => fill(P.cite.text, { year: String(r.updated_at ?? vf.at ?? '').slice(0, 4) || String(new Date().getUTCFullYear()), title: r.title, jurisdiction, status: r.status_label ?? P.cite.noStatus, verification: vLabel, date: fmtLong(String(r.updated_at ?? vf.at ?? '').slice(0, 10)), url: pageUrl() });
   const firstQuoteId = {};
   const quoteId = (field) => { if (firstQuoteId[field]) return undefined; firstQuoteId[field] = true; return `rp-q-${field}`; };
 

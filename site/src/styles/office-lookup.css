@@ -23,15 +23,15 @@
 .ofl-dl dt { color: #4A4F5C; }
 .ofl-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .ofl-systems, .ofl-routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.ofl-desc { margin: 6px 0 0; font-size: 0.9063rem; line-height: 1.6; text-align: justify; hyphens: auto; }
+.ofl-desc { margin: 6px 0 0; font-size: 0.90625rem; line-height: 1.6; text-align: justify; hyphens: auto; }
 .ofl-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; background: var(--hb-soft, #F1EEE6); border: 1px solid var(--hb-line, #DCD6C8); padding: 2px 8px; border-radius: 2px; margin: 4px 0; }
 .ofl-letter { border: 1px solid var(--hb-line, #DCD6C8); border-radius: 2px; padding: 16px; margin: 0 0 16px; }
 .ofl-letter__fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 10px 0; }
-.ofl-letter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8438rem; font-weight: 600; }
+.ofl-letter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84375rem; font-weight: 600; }
 .ofl-letter input, .ofl-letter textarea, .ofl-letter select { font: 0.875rem 'Sora', sans-serif; padding: 9px 10px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; min-width: 0; }
 .ofl-letter__text { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.875rem/1.6 'Source Serif 4', Georgia, serif; background: var(--hb-soft, #F1EEE6); padding: 14px; border-radius: 2px; margin: 8px 0; max-width: 100%; }
 .ofl-letter__actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.ofl-basis { padding-left: 20px; font-size: 0.8438rem; }
+.ofl-basis { padding-left: 20px; font-size: 0.84375rem; }
 .ofl-more summary { cursor: pointer; font-weight: 600; margin-top: 10px; }
 @media (max-width: 560px) { .ofl-dl { grid-template-columns: 1fr; } .ofl-dl dt { margin-top: 6px; } }
 @media print {

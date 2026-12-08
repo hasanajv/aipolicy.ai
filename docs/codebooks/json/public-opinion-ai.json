@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work (selection, classification, structure). Quoted words and published values remain their authors' and keep their own terms; see each source."
     }
   ],
-  "citation_template": "aipolicy ({year}). Public Opinion on AI, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Public Opinion on AI, {edition}. https://aipolicy.ai/observatories/ai-socioeconomic/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

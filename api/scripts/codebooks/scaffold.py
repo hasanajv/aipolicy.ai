@@ -362,7 +362,7 @@ def render(d):
     w('## 10. Citation\n')
     w(f'Template (`ds_datasets.citation`; `{{edition}}` is "version …, data as of …" or "data as of …", `{{accessed}}` the day of access):\n\n> {ds.get("citation")}\n')
     w(f'Example: {citation_example(ds.get("citation"))}\n')
-    w(f'Cite this codebook as: aipolicy (2026). {name} — codebook, version {CODEBOOK_VERSION}. docs/codebooks/{d["dataset"]}.md.\n')
+    w(f'Cite this codebook as: AIPolicy (2026). {name} — codebook, version {CODEBOOK_VERSION}. docs/codebooks/{d["dataset"]}.md.\n')
 
     # 11 trackers
     if trk:

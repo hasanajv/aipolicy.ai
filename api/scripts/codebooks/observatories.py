@@ -128,7 +128,7 @@ def run():
         w('## 8. Citation\n')
         cit = ds.get('citation')
         w((f'Template: {cit}\n\nExample: {citation_example(cit)}\n' if cit else 'No citation template is set in the catalogue for this observatory.\n'))
-        w(f'Cite this codebook as: aipolicy (2026). {title} — tracker codebook, version {CODEBOOK_VERSION}. docs/codebooks/observatory-{okey}.md.\n')
+        w(f'Cite this codebook as: AIPolicy (2026). {title} — tracker codebook, version {CODEBOOK_VERSION}. docs/codebooks/observatory-{okey}.md.\n')
         w('## 9. Version and changelog\n')
         w(table(['Version', 'Date', 'Change'], [(CODEBOOK_VERSION, GENERATED, 'First published tracker codebook, written from the tracker registry as it stands on this date.')]))
         write(os.path.join(OUT, f'observatory-{okey}.md'), '\n'.join(L))

@@ -20,7 +20,7 @@
       "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Safety & Alignment Observatory, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Safety & Alignment Observatory, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).",
   "trackers": [
     {
       "key": "commitments",

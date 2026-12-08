@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work in this dataset (topic classification, structure and codebook) is available under CC BY 4.0. Bibliographic metadata from arXiv and OpenAlex is CC0; abstracts and full texts keep their authors' licences."
     }
   ],
-  "citation_template": "aipolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

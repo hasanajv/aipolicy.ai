@@ -140,7 +140,7 @@
     },
     "cite": {
       "title": "Cite this record",
-      "text": "{title}. {jurisdiction}. Recorded status: {status}. Verification: {verification}. aipolicy Intelligence Hub, record data as of {date}. {url}",
+      "text": "AIPolicy ({year}). {title}. {jurisdiction}. Recorded status: {status}. Verification: {verification}. AI Law & Standards Database, record data as of {date}. {url}",
       "noStatus": "not recorded",
       "copy": "Copy citation",
       "copied": "Citation copied",

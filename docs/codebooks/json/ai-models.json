@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work in this dataset (structure, classifications and codebook) is available under CC BY 4.0. Model cards, announcements and benchmark reports remain their authors' and keep their own terms; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Models, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Models, {edition}. https://aipolicy.ai/observatories/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

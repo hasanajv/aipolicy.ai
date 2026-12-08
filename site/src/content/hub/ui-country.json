@@ -101,7 +101,7 @@
     "cite": {
       "title": "Cite or download this profile",
       "label": "Suggested citation",
-      "text": "aipolicy Intelligence Hub, {name}: AI law and policy profile, data as of {date}. aipolicy.ai/intelligence-hub/countries/{slug}/",
+      "text": "AIPolicy ({year}). {name}: AI law and policy profile. AI Law & Standards Database, data as of {date}. https://aipolicy.ai/intelligence-hub/countries/{slug}/",
       "download": "Download this country's records (CSV)",
       "downloadNote": "All published records for {name}, with their status, dates, sources and verification outcome.",
       "methodology": "Methodology"

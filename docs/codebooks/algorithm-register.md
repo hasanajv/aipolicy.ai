@@ -165,11 +165,11 @@ aipolicy's own work: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/
 
 ## Citation
 
-Template: aipolicy ({year}). Global Algorithm Register, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).
+Template: AIPolicy ({year}). Global Algorithm Register, {edition}. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).
 
-Example: aipolicy (2026). Global Algorithm Register, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed 2026-12-01).
+Example: AIPolicy (2026). Global Algorithm Register, data as of 2026-12-01. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). Global Algorithm Register — codebook, version 1.0.0. docs/codebooks/algorithm-register.md.
+Cite this codebook as: AIPolicy (2026). Global Algorithm Register — codebook, version 1.0.0. docs/codebooks/algorithm-register.md.
 
 ## Known limitations and coverage
 

@@ -81,11 +81,11 @@ dialog.app-sheet[data-closing]::backdrop { animation: appFadeOut .2s ease both; 
 .am-group__sum:active { color: var(--app-ink); }
 .am-group__sum:focus-visible { outline: 3px solid var(--app-red); outline-offset: -3px; border-radius: 8px; }
 .am-list--quiet { margin: 0 0 12px; border-radius: 12px; }
-.am-row--quiet { min-height: 46px; font-weight: 500; font-size: 0.9688rem; }
+.am-row--quiet { min-height: 46px; font-weight: 500; font-size: 0.96875rem; }
 .am-install { margin: 18px 0 0; background: var(--app-card); border: 1px solid #E6E0D3; border-radius: 14px; }
 .am-install[hidden] { display: none; }
 @media (display-mode: standalone) { .am-install { display: none; } }
-.am-fine { margin: 16px 4px 0; font-size: 0.7813rem; line-height: 1.6; color: var(--app-muted); text-align: left; }
+.am-fine { margin: 16px 4px 0; font-size: 0.78125rem; line-height: 1.6; color: var(--app-muted); text-align: left; }
 .am-fine a { color: var(--app-red); }
 .app-more-page { padding-top: 12px; }
 
@@ -160,7 +160,7 @@ html.is-app .npx--app .npx__seg[aria-current]:hover { background: var(--app-card
 .hx-action--report .hx-action__ic { background: rgba(178,59,46,.1); }
 .hx-action:active { transform: scale(.97); }
 .hx-sec { margin: 0 0 26px; }
-.hx-key { margin: 0 4px 4px; font: 700 0.7188rem/1.2 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--app-red); }
+.hx-key { margin: 0 4px 4px; font: 700 0.71875rem/1.2 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--app-red); }
 .hx-h2 { margin: 0 4px 12px; font: 800 1.3125rem/1.2 'Sora', sans-serif; letter-spacing: -.02em; color: var(--app-ink); }
 .hx-arms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hx-arm { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 148px; box-sizing: border-box; padding: 16px 14px 14px; overflow: hidden;
@@ -169,9 +169,9 @@ html.is-app .npx--app .npx__seg[aria-current]:hover { background: var(--app-card
 .hx-arm:active { transform: scale(.97); background: #FBF9F4; }
 .hx-arm__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .hx-arm__n { font: 700 0.75rem/1 'Space Grotesk', monospace; color: var(--c); }
-.hx-live { display: inline-flex; align-items: center; gap: 5px; font: 700 0.6563rem/1 'Sora', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #2F6B4A; }
+.hx-live { display: inline-flex; align-items: center; gap: 5px; font: 700 0.65625rem/1 'Sora', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #2F6B4A; }
 .hx-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2F8F5B; }
-.hx-arm__name { font: 800 1.0313rem/1.2 'Sora', sans-serif; letter-spacing: -.01em; }
+.hx-arm__name { font: 800 1.03125rem/1.2 'Sora', sans-serif; letter-spacing: -.01em; }
 .hx-arm__text { font-size: 0.875rem; line-height: 1.4; color: #4A4F5C; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .hx-list { list-style: none; margin: 0; padding: 0; background: var(--app-card); border: 1px solid #E6E0D3; border-radius: 16px; overflow: hidden; }
 .hx-list > li + li { border-top: 1px solid #EDE8DB; }
@@ -181,14 +181,14 @@ html.is-app .npx--app .npx__seg[aria-current]:hover { background: var(--app-card
 .hx-row:active { background: #EFEAE0; }
 .hx-row:focus-visible, .hx-arm:focus-visible, .hx-action:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
 .hx-row__main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.hx-row__sub { font-size: 0.7813rem; line-height: 1.3; color: #6A6F7B; }
+.hx-row__sub { font-size: 0.78125rem; line-height: 1.3; color: #6A6F7B; }
 .hx-row__t { font: 600 1rem/1.3 'Sora', sans-serif; }
 .hx-door__l { flex: none; width: 30px; height: 30px; border-radius: 9px; background: #F1EEE6; display: inline-flex; align-items: center; justify-content: center; font: 700 0.8125rem/1 'Space Grotesk', monospace; color: var(--app-red); }
 .hx-go { flex: none; color: #8D93A3; font-size: 1.375rem; line-height: 1; transition: transform .2s ease; }
 .hx-why[open] .hx-go--fold { transform: rotate(90deg); }
-.hx-why p { margin: 0; padding: 0 16px 16px 56px; font-size: 0.9688rem; line-height: 1.55; color: #3A3F4B; text-align: left; }
+.hx-why p { margin: 0; padding: 0 16px 16px 56px; font-size: 0.96875rem; line-height: 1.55; color: #3A3F4B; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .hx-action, .hx-arm, .hx-go { transition: none; } .hx-action:active, .hx-arm:active { transform: none; } }
-@media (max-width: 359px) { .hx-title { font-size: 1.75rem; } .hx-arm { padding: 14px 12px 12px; } .hx-arm__name { font-size: 0.9688rem; } }
+@media (max-width: 359px) { .hx-title { font-size: 1.75rem; } .hx-arm { padding: 14px 12px 12px; } .hx-arm__name { font-size: 0.96875rem; } }
 
 /* Databases tab: the databases themselves first; the overview figures and map follow them (same content, phone order). */
 html.is-app .dba--app { display: flex; flex-direction: column; }
@@ -229,7 +229,7 @@ html.is-app main details > summary { min-height: 44px; box-sizing: border-box; d
 .hx-title--poster .hx-title__w--1 { position: relative; display: inline-block; margin-top: 2px; }
 /* a short red underline under "for all." */
 .hx-title--poster .hx-title__w--1::after { content: ""; position: absolute; left: 0; right: .25em; bottom: -.08em; height: .07em; background: var(--app-red); border-radius: 2px; }
-.hx-first .hx-line { margin: 16px auto 0; max-width: 21em; font-size: 0.9688rem; line-height: 1.5; color: #3A3F4B; }
+.hx-first .hx-line { margin: 16px auto 0; max-width: 21em; font-size: 0.96875rem; line-height: 1.5; color: #3A3F4B; }
 
 /* the prompt bar and the second action */
 .hx-do { display: grid; gap: 10px; }
@@ -241,7 +241,7 @@ html.is-app main details > summary { min-height: 44px; box-sizing: border-box; d
 .hx-do__ask .brand-ai { color: var(--app-red); }
 .hx-do__go { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--app-red); color: #fff; flex: none; }
 .hx-do__report { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
-  color: var(--app-ink); font: 600 0.9063rem 'Sora', sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  color: var(--app-ink); font: 600 0.90625rem 'Sora', sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .hx-do__report .hx-do__ic { color: var(--app-red); display: flex; }
 .hx-do__report .hx-do__t { border-bottom: 1.5px solid var(--app-red); padding-bottom: 1px; }
 .hx-do__ask:active { transform: scale(.98); }
@@ -309,7 +309,7 @@ html.is-app [class*="ac-"] { --ac-field: var(--app-card); }
 .np-fold__go { position: absolute; right: 4px; top: 50%; margin-top: -15px; width: 30px; height: 30px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--app-rule); color: var(--app-red); font: 600 1.125rem/1 'Sora', sans-serif; transition: transform .2s ease; }
 .np-fold[open] .np-fold__go { transform: rotate(45deg); }
 .np-fold__body { padding: 0 2px 16px; }
-.np-fold__body p { margin: 0 0 8px; font: 400 0.9688rem/1.5 'Source Serif 4', Georgia, serif; color: #3A3F4B; }
+.np-fold__body p { margin: 0 0 8px; font: 400 0.96875rem/1.5 'Source Serif 4', Georgia, serif; color: #3A3F4B; }
 .np-fold__body .np-more { display: inline-block; margin-top: 8px; }
 .np-fold > summary:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .np-fold__go { transition: none; } }
@@ -318,7 +318,7 @@ html.is-app [class*="ac-"] { --ac-field: var(--app-card); }
 .np-fold > summary { display: block !important; }
 /* the tab bar keeps clear of the phone's rounded corners, so "Research" and "News" are never cut (owner, 2 Dec 2026) */
 html.is-app .app-tabs { padding-left: max(14px, env(safe-area-inset-left, 0px)) !important; padding-right: max(14px, env(safe-area-inset-right, 0px)) !important; }
-html.is-app .app-tab__label { font-size: 0.6563rem; letter-spacing: -.015em; }
+html.is-app .app-tab__label { font-size: 0.65625rem; letter-spacing: -.015em; }
 
 /* ---- The top bar, seamless (owner, 2 Dec 2026: "this is not smooth") ----
    At rest the bar has no surface of its own: the page (on Home, its warm glow) runs up behind it to the top of the
@@ -340,7 +340,7 @@ html.is-app .app-tab__label { font-size: 0.6563rem; letter-spacing: -.015em; }
 .hx-do > a:only-child { grid-column: 1 / -1; }
 .hx-do__ask, .hx-do__report { display: flex !important; align-items: center; justify-content: center; gap: 8px; justify-self: stretch !important;
   min-height: 50px !important; padding: 0 12px !important; border-radius: 999px !important; box-sizing: border-box;
-  font: 700 0.9063rem 'Sora', sans-serif !important; white-space: nowrap; box-shadow: none !important; }
+  font: 700 0.90625rem 'Sora', sans-serif !important; white-space: nowrap; box-shadow: none !important; }
 .hx-do__ask { background: var(--app-red) !important; color: #F6F3EC !important; border: 0 !important; }
 .hx-do__ask .hx-do__ic, .hx-do__ask .brand-ai { color: inherit !important; }
 .hx-do__ask .hx-do__t { flex: none !important; }
@@ -386,7 +386,7 @@ html.is-app body:has(.ac) { padding-bottom: 0 !important; }
 html.is-app .ac-composer textarea { background: transparent !important; }
 html.is-app .ac-composer__box { border-color: rgba(22,26,34,.12); background: var(--app-card); }
 /* Ask aipolicy's welcome line in three lines on a phone (owner, 2 Dec 2026) */
-html.is-app .ac-empty__sub { font-size: 0.9063rem !important; line-height: 1.5 !important; max-width: 25em; margin-left: auto; margin-right: auto; }
+html.is-app .ac-empty__sub { font-size: 0.90625rem !important; line-height: 1.5 !important; max-width: 25em; margin-left: auto; margin-right: auto; }
 /* Ask aipolicy and Report AI bias in one design (owner, 2 Dec 2026): two filled pills, red and black, as the two buttons
    of the website's hero */
 .hx-do__report { background: var(--app-ink) !important; color: #F6F3EC !important; border: 0 !important; }
@@ -399,7 +399,7 @@ html.is-app .ac-empty__sub { font-size: 0.9063rem !important; line-height: 1.5 !
 .nx-lead__text { display: block; padding: 12px 2px 0; }
 .nx-lead__text .np-kicker { display: block !important; margin: 0 0 6px !important; font-size: 0.6875rem; }
 .nx-lead__h { display: block; font: 700 1.5rem/1.18 'Source Serif 4', Georgia, serif; letter-spacing: -.01em; color: var(--app-ink); }
-.nx-lead__dek { display: block; margin-top: 8px; font: 400 0.9688rem/1.45 'Source Serif 4', Georgia, serif; color: #3A3F4B; text-align: left !important; }
+.nx-lead__dek { display: block; margin-top: 8px; font: 400 0.96875rem/1.45 'Source Serif 4', Georgia, serif; color: #3A3F4B; text-align: left !important; }
 .nx-lead .np-meta { margin-top: 8px; font-size: 0.75rem; text-align: left !important; }
 .nx-list { border-top: 1px solid var(--app-rule); margin: 0 0 18px; }
 .nx-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--app-rule);
@@ -408,9 +408,9 @@ html.is-app .ac-empty__sub { font-size: 0.9063rem !important; line-height: 1.5 !
 .nx-row__pic > * { display: block; width: 100%; }
 .nx-row__pic .np-cover__kicker, .nx-row__pic .np-cover__name { font-size: 0.5625rem !important; }
 .nx-row__text { display: block; min-width: 0; }
-.nx-row__text .np-kicker { display: block !important; margin: 0 0 4px !important; font-size: 0.6563rem; }
-.nx-row__h { display: block; font: 700 1.0313rem/1.25 'Source Serif 4', Georgia, serif; color: var(--app-ink); text-align: left !important; }
-.nx-row .np-meta { margin-top: 6px; font-size: 0.7188rem; text-align: left !important; }
+.nx-row__text .np-kicker { display: block !important; margin: 0 0 4px !important; font-size: 0.65625rem; }
+.nx-row__h { display: block; font: 700 1.03125rem/1.25 'Source Serif 4', Georgia, serif; color: var(--app-ink); text-align: left !important; }
+.nx-row .np-meta { margin-top: 6px; font-size: 0.71875rem; text-align: left !important; }
 .nx-lead:active .nx-lead__pic, .nx-row:active { opacity: .75; }
 .nx-lead:focus-visible, .nx-row:focus-visible { outline: 3px solid var(--app-red); outline-offset: 2px; }
 /* the design-preview label stays, smaller */

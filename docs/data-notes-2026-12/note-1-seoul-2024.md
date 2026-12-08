@@ -123,4 +123,4 @@ This counts what the documents name in the words we quote. It is not a rating of
 
 ---
 
-**Cite as:** aipolicy (2026). *Seoul 2024: which frontier AI safety promises show public evidence of delivery?* aipolicy data note 1, DRAFT of 1 December 2026. Data: aipolicy Commitments vs Delivery and Safety frameworks trackers, snapshot of 1 December 2026. Counts and comparisons only; not a score or ranking of any organisation.
+**Cite as:** AIPolicy (2026). *Seoul 2024: which frontier AI safety promises show public evidence of delivery?* aipolicy data note 1, DRAFT of 1 December 2026. Data: aipolicy Commitments vs Delivery and Safety frameworks trackers, snapshot of 1 December 2026. Counts and comparisons only; not a score or ranking of any organisation.

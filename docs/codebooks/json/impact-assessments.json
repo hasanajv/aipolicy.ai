@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work in this registry (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Assessment documents remain their publishers' and keep their own terms; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Impact Assessment Registry, {edition}. A Swiss-based research project. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Impact Assessment Registry, {edition}. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

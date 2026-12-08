@@ -2,6 +2,18 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Owner request of 8 Dec 2026 (docs/architecture/DECISIONS.md, 'Home background illustration').",
+      "version": "v1.21.0",
+      "date": "2026-12-08",
+      "tag": "home · design",
+      "title": "Home: the heading in two lines, and a new line drawing",
+      "desc": "The home heading keeps turning between \"Fair AI, for all.\" and \"Safe AI, for all.\", now always in two lines, and a quiet line drawing under it shows how a record is made.",
+      "bullets": [
+        "Home heading: \"Fair AI,\" and \"Safe AI,\" on the first line and \"for all.\" on the second, the same for both words, so the heading no longer changes shape when the word turns.",
+        "Home, on computer screens: a static line drawing under the heading, \"Evidence trail\": source, verified, record, public. It is decorative and never sits behind text."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decisions 2, 4 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
       "version": "v1.20.0",
       "date": "2026-12-08",

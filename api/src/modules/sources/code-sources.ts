@@ -274,6 +274,31 @@ CODE_SOURCES.push(
     access_note: 'Read by a person (search rule EVA-3): evaluations and red-teaming of named models. A post without published results or scope is held for the owner (the brief asks for results bound to their stated scope). Answered on 7 Dec 2026.',
     enabled: false, country: 'GB', languages: ['en'] },
 );
+// Deep research round 2, AI Evaluation & Audit Database (8 Dec 2026): publication lists the research read that were not yet
+// registered (search rules EVA-7..EVA-9 in api/data/research-2026-12/p3-evaluation-audit/SEARCH-RULES.md). Manual, switched
+// off until a connector is tested. Third-party evaluators and developers are not official bodies: independence only as stated.
+CODE_SOURCES.push(
+  { ...EV, id: 'int-irregular-research', name: 'Irregular: published model assessments and offensive-security research', category: 'research', official: false, tier: 2, basis: 'code:research',
+    website: 'https://www.irregular.com/research', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No open licence found (8 Dec 2026): linked and cited only; short supporting passages quoted.',
+    access_note: 'Read by a person (search rule EVA-7): every model-specific assessment page, newest first (oldest Feb 2025). Pages where the developer ran the benchmark itself are developer self-reports (held for the owner). The evaluator\'s country is not stated on the pages read; never guessed. Answered on 8 Dec 2026.',
+    enabled: false, country: null, languages: ['en'] },
+  { ...EV, id: 'sg-aisi-resources', name: 'Singapore AI Safety Institute: resources (evaluation and joint testing reports)', category: 'government', basis: 'code:government',
+    website: 'https://sgaisi.sg/resources', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No licence is stated on the site (8 Dec 2026): records link to and cite the pages; only short supporting passages are quoted.',
+    access_note: 'Read by a person (search rule EVA-4): evaluation reports and international joint testing reports (with the International Network of AI Safety Institutes and the Korea AISI); the list was read through the site\'s public interface. Answered on 8 Dec 2026.',
+    enabled: false, country: 'SG', languages: ['en'] },
+  { ...EV, id: 'sg-aiverify-sandbox-case-studies', name: 'AI Verify Foundation: Global AI Assurance Sandbox case studies', category: 'other', official: false, tier: 3, basis: 'code:other',
+    website: 'https://aiverifyfoundation.sg/ai-assurance/case-studies/', connector: 'manual', collection: 'manual', access: 'public', licence: '© AI Verify Foundation (no open licence stated)',
+    terms_note: 'No open licence stated (8 Dec 2026): linked and cited only; short supporting passages quoted.',
+    access_note: 'Read by a person (search rule EVA-8): one record per case study PDF (go.gov.sg links); third-party technical tests of generative AI applications; the PDFs carry no date (year only, as listed). A tester comparing its own product is held. 2026 list read in full on 8 Dec 2026; 2025 pilot case studies not yet read.',
+    enabled: false, country: 'SG', languages: ['en'] },
+  { ...EV, id: 'us-openai-deployment-safety-hub', name: 'OpenAI Deployment Safety Hub: system cards (developer self-reports)', category: 'company', official: false, tier: 3, basis: 'code:company',
+    website: 'https://deploymentsafety.openai.com/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No open licence found (8 Dec 2026): linked and cited only; short supporting passages quoted.',
+    access_note: 'Read by a person (search rule EVA-9): system cards are the developer\'s own self-reported evaluations; held for the owner (decision pending on self-reports), never auto-published. Answered on 8 Dec 2026.',
+    enabled: false, country: 'US', languages: ['en'] },
+);
 
 // ------------------------------------------------------------------ Standards Implementation Tracker (M3.18)
 // Free public sources only (owner's rule, 18 Nov 2026); standards texts are sold and stay "not collected: paid access"

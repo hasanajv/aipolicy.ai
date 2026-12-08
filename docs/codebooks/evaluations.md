@@ -618,11 +618,11 @@ Open findings of the record-contract report (`docs/architecture/RECORD-CONTRACT-
 
 Template (`ds_datasets.citation`; `{edition}` is "version …, data as of …" or "data as of …", `{accessed}` the day of access):
 
-> aipolicy ({year}). AI System Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).
+> AIPolicy ({year}). AI System Evaluation & Audit Database, {edition}. https://aipolicy.ai/evaluations/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI System Evaluation & Audit Database, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI System Evaluation & Audit Database, data as of 2026-12-01. https://aipolicy.ai/evaluations/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI System Evaluation & Audit Database — codebook, version 1.0.0. docs/codebooks/evaluations.md.
+Cite this codebook as: AIPolicy (2026). AI System Evaluation & Audit Database — codebook, version 1.0.0. docs/codebooks/evaluations.md.
 
 ## 11. Trackers that read this dataset
 

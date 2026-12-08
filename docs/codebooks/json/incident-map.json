@@ -17,7 +17,7 @@
       "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Incident Map, {edition}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Incident Map, {edition}. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

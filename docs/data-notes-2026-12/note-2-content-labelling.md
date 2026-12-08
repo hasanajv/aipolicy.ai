@@ -142,4 +142,4 @@ The earliest of the nine duties applies from 1 March 2022 (China's Algorithmic R
 
 ---
 
-**Cite as:** aipolicy (2026). *How 20 AI laws treat AI-generated content labelling.* aipolicy data note 2, DRAFT of 1 December 2026. Data: aipolicy AI Law Provision Matrix, releases 1 and 2 (codebook version 3), texts as in force on 1 December 2026. Information, not legal advice. Counts and comparisons only; not a score or ranking of any jurisdiction.
+**Cite as:** AIPolicy (2026). *How 20 AI laws treat AI-generated content labelling.* aipolicy data note 2, DRAFT of 1 December 2026. Data: aipolicy AI Law Provision Matrix, releases 1 and 2 (codebook version 3), texts as in force on 1 December 2026. Information, not legal advice. Counts and comparisons only; not a score or ranking of any jurisdiction.

@@ -17,7 +17,7 @@
       "scope": "aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Entries copied from official registers keep each register's licence, listed under Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). Global Algorithm Register, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Global Algorithm Register, {edition}. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

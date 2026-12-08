@@ -34,7 +34,7 @@ def licence_cit(w, ds, slug, title):
         w(f'Template: {ds["citation"]}\n\nExample: {citation_example(ds["citation"])}\n')
     else:
         w('The catalogue sets no citation template for this dataset.\n')
-    w(f'Cite this codebook as: aipolicy (2026). {title} — codebook, version {CODEBOOK_VERSION}. docs/codebooks/{slug}.md.\n')
+    w(f'Cite this codebook as: AIPolicy (2026). {title} — codebook, version {CODEBOOK_VERSION}. docs/codebooks/{slug}.md.\n')
 
 def changelog(w, tables_):
     w('## Version and changelog\n')
@@ -400,7 +400,7 @@ def provision_matrix():
                'One codebook version per cell: `UNIQUE (law_id, provision_key)` blocks cells of two codebook versions from coexisting for the same law (INFRA-REVIEW D7).',
                '`lpm_cells` has no retrieval time and no text hash: a quotation cannot be re-proved word for word from the database alone (record contract rule 3, D3).']))
     w('## 10. Citation\n')
-    w(f'No catalogue citation template exists for the matrix (it has no `ds_datasets` row). Cite the coding date and the codebook version with the cell. Cite this document as: aipolicy (2026). AI Law Provision Matrix — codebook of the data, version {CODEBOOK_VERSION}. docs/codebooks/law-provision-matrix.md.\n')
+    w(f'No catalogue citation template exists for the matrix (it has no `ds_datasets` row). Cite the coding date and the codebook version with the cell. Cite this document as: AIPolicy (2026). AI Law Provision Matrix — codebook of the data, version {CODEBOOK_VERSION}. docs/codebooks/law-provision-matrix.md.\n')
     changelog(w, ['lpm_laws', 'lpm_cells', 'lpm_threshold_values', 'lpm_provisions'])
     write(os.path.join(OUT, 'law-provision-matrix.md'), '\n'.join(L))
     tbl = lambda t: [{'name': c['column_name'], 'type': sqltype(c), 'description': comment(t, c['column_name'])} for c in cols(t)]

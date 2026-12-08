@@ -211,11 +211,11 @@ aipolicy's own work: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/
 
 ## Citation
 
-Template: aipolicy ({year}). AI Governance Implementation Database, {edition}. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).
+Template: AIPolicy ({year}). AI Governance Implementation Database, {edition}. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI Governance Implementation Database, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI Governance Implementation Database, data as of 2026-12-01. https://aipolicy.ai/governance-implementation/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI Governance Implementation Database — codebook, version 1.0.0. docs/codebooks/governance-implementation.md.
+Cite this codebook as: AIPolicy (2026). AI Governance Implementation Database — codebook, version 1.0.0. docs/codebooks/governance-implementation.md.
 
 ## Known limitations and coverage
 

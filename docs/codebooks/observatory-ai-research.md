@@ -260,11 +260,11 @@ CC BY 4.0 for aipolicy's own work (tracker definitions, codes, counts and charts
 
 ## 8. Citation
 
-Template: aipolicy ({year}). AI Research Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-research/ (accessed {accessed}).
+Template: AIPolicy ({year}). AI Research Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-research/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI Research Intelligence Observatory, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-research/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI Research Intelligence Observatory, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-research/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI Research Intelligence Observatory — tracker codebook, version 1.0.0. docs/codebooks/observatory-ai-research.md.
+Cite this codebook as: AIPolicy (2026). AI Research Intelligence Observatory — tracker codebook, version 1.0.0. docs/codebooks/observatory-ai-research.md.
 
 ## 9. Version and changelog
 

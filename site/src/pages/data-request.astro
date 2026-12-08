@@ -19,14 +19,14 @@ const v = { rights: dr.rights };
     <div style="border:1px solid #DCD6C8; background:#EDE8DB; padding:28px; margin-bottom:48px;">
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.1875rem; margin:0 0 10px;">Send a request</h2>
       <p style="font-size:0.9375rem; line-height:1.65; color:#3A3F4B; margin:0 0 18px; text-wrap:pretty;">Email info@aipolicy.ai from the address on file (where possible). We aim to acknowledge within <strong>72 hours</strong> and respond substantively within <strong>30 days</strong>, extendable by up to two months for complex requests under GDPR Art. 12(3).</p>
-      <a href="mailto:info@aipolicy.ai?subject=Data%20request%20(DSAR)" style="display:inline-block; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:0.9063rem; font-weight:700; padding:14px 22px; border-radius:2px;">Open a pre-filled email</a>
+      <a href="mailto:info@aipolicy.ai?subject=Data%20request%20(DSAR)" style="display:inline-block; text-decoration:none; background:#161A22; color:#F6F3EC; font-size:0.90625rem; font-weight:700; padding:14px 22px; border-radius:2px;">Open a pre-filled email</a>
     </div>
 
     <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:0 0 20px;">Your rights</h2>
     <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:44px;">
       {(v.rights ?? []).map((r, $index) => (<Fragment>
         <div style="border-left:2px solid #B23B2E; padding-left:16px;">
-          <div style="font-weight:700; font-size:0.9688rem; margin-bottom:4px;">{r?.title}</div>
+          <div style="font-weight:700; font-size:0.96875rem; margin-bottom:4px;">{r?.title}</div>
           <div style="font-size:0.9375rem; color:#4A4F5C; line-height:1.6;">{r?.desc}</div>
         </div>
       </Fragment>))}
@@ -45,8 +45,8 @@ const v = { rights: dr.rights };
     <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; margin:0 0 40px; text-wrap:pretty;">You may lodge a complaint with your local supervisory authority. Swiss residents may contact the Federal Data Protection and Information Commissioner (FDPIC). EU residents may contact the authority of their member state.</p>
 
     <div style="display:flex; gap:20px;">
-      <a href="/privacy/" style="font-size:0.9063rem; font-weight:700;">Privacy Policy</a>
-      <a href="/changelog/" style="font-size:0.9063rem; font-weight:700;">Methodology changelog</a>
+      <a href="/privacy/" style="font-size:0.90625rem; font-weight:700;">Privacy Policy</a>
+      <a href="/changelog/" style="font-size:0.90625rem; font-weight:700;">Methodology changelog</a>
     </div>
   </section>
 

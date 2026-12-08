@@ -426,7 +426,7 @@
     "requestText": "If something on this page is wrong or out of date, or if you speak for an organisation named here and want its position shown, write to us. Please quote the case number. Corrections are dated and listed on this page.",
     "requestBtn": "Contact us about this case",
     "citeTitle": "Cite this case",
-    "citeText": "aipolicy Bias Registry, AI Incident Map, case {id}: “{title}”. Legal status: {status}, as of {statusDate}. Data as of {date}. {url}",
+    "citeText": "AIPolicy ({year}). “{title}”. AI Incident Map, case {id}. Legal status: {status}, as of {statusDate}. Data as of {date}. {url}",
     "citeNote": "Keep the legal status and its date with the citation: a status can change.",
     "copy": "Copy citation",
     "copied": "Copied",

@@ -15,7 +15,7 @@
       "scope": "aipolicy's own work in this observatory (the indicator codebook and the coding of observations) is available under CC BY 4.0 — reuse with credit to aipolicy. Laws, official pages and reports cited as evidence remain their authors' and keep their own terms."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Governance Implementation Database, {edition}. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Governance Implementation Database, {edition}. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
   "resources": [
     {
       "name": "codebook",

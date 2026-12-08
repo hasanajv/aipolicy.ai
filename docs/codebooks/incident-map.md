@@ -348,11 +348,11 @@ aipolicy's own work: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/
 
 ## Citation
 
-Template: aipolicy ({year}). AI Incident Map, {edition}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).
+Template: AIPolicy ({year}). AI Incident Map, {edition}. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).
 
-Example: aipolicy (2026). AI Incident Map, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed 2026-12-01).
+Example: AIPolicy (2026). AI Incident Map, data as of 2026-12-01. https://aipolicy.ai/registry/incident-map/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). AI Incident Map — codebook, version 1.0.0. docs/codebooks/incident-map.md.
+Cite this codebook as: AIPolicy (2026). AI Incident Map — codebook, version 1.0.0. docs/codebooks/incident-map.md.
 
 Note from the methodology: The summaries are our own text. Court and regulator documents belong to their publishers and are linked, not copied.
 

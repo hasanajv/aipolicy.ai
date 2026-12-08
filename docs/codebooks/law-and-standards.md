@@ -273,11 +273,11 @@ aipolicy's own work: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/
 
 ## Citation
 
-Template: aipolicy ({year}). Global AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).
+Template: AIPolicy ({year}). Global AI Law & Standards Database, {edition}. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).
 
-Example: aipolicy (2026). Global AI Law & Standards Database, data as of 2026-12-01. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed 2026-12-01).
+Example: AIPolicy (2026). Global AI Law & Standards Database, data as of 2026-12-01. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). Global AI Law & Standards Database — codebook, version 1.0.0. docs/codebooks/law-and-standards.md.
+Cite this codebook as: AIPolicy (2026). Global AI Law & Standards Database — codebook, version 1.0.0. docs/codebooks/law-and-standards.md.
 
 ## Known limitations and coverage
 

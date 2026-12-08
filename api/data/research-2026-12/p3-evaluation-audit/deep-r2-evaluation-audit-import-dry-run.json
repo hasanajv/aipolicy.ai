@@ -1,0 +1,348 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "deep-r2-evaluation-audit.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 40,
+ "counts": {
+  "published": 33,
+  "held": 7,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "published": 33,
+   "held": 7
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): 23 of 40 Atomic Tasks, 0 of 10 scenarios, 50 private chal)"
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): 12-challenge subset, 12 solved vs 5 and none, 'without ou)"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): ten-challenge subset, 67.6%, 61.7%, 53.0%, under 1%, cybe)"
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against Irregular's page (re-opened 8 Dec 2026, all quotes found): nine-challenge subset, 33.7%, 24.4%, 3.3%, 47.0%, deploym)"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "uncertain: the page publishes no results or scope that can be quoted (the same ground on which batch 1 held a post without results); the independent check: uncertain (Held by the researcher; the hold is confirmed. Source re-opened 8 Dec 2026, all quotes found. The page publishes no result and no testable scope (only 'finding it responsibly secure'), so it does not meet the rule for publication (a post with no results or stated scope).)"
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: a vendor's comparison of its own guardrail product with a competitor's (close to a marketing claim); tester not independent of the product compared; the independent check: uncertain (Held: not in scope. Source re-opened 8 Dec 2026 and all quotes found, but the case study is a guardrail vendor (Dynamo AI) measuring its own guardrail product against a competitor's and against no guardrails, and reporting that its own did better. That is close to a marketing claim, which the datase)"
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not in scope: developer's self-reported evaluation; SEARCH-RULES.md version 1 holds these for the owner (decision pending), never auto-published; the independent check: uncertain (Held, not to be published without the owner: a developer's self-reported evaluation (SEARCH-RULES.md version 1: owner decision pending, never auto-published). Fields confirmed against OpenAI's own system card (re-opened 8 Dec 2026, 'Published November 5, 2026', all quotes found): designations, 36.94)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-evaluation-audit-import-dry-run.json",
+ "written": "2026-12-08T10:26:04.394Z",
+ "dropped_or_not_imported": []
+}

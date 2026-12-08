@@ -45,13 +45,13 @@ const hasStatus = Astro.slots.has('status');
             <p style="font-size:0.8125rem; color:#4A4F5C; margin:0 0 10px;">{monthly.intro}</p>
             <div data-newsletter-thanks role="status" hidden style="align-items:flex-start; gap:8px; border:1px solid #B23B2E; padding:10px 12px; background:#F6F3EC;">
               <span aria-hidden="true" style="color:#B23B2E; font-size:0.8125rem; line-height:1.4;">✓</span>
-              <span style="font-size:0.7813rem; line-height:1.45; color:#4A4F5C;">{monthly.thanks}</span>
+              <span style="font-size:0.78125rem; line-height:1.45; color:#4A4F5C;">{monthly.thanks}</span>
             </div>
             {/* aipolicy monthly: the same double opt-in as every other sign-up (src/lib/monthly.js); without PUBLIC_API_BASE it says it is not connected. */}
             <form data-newsletter-form data-offline={monthly.offline} style="display:flex; flex-direction:column; gap:8px;">
               <label for="nl-email" class="visually-hidden">{monthly.label}</label>
-              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={monthly.placeholder} style="font-family:'Sora'; font-size:0.7813rem; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
-              <button type="submit" class="nl-subscribe" style="font-family:'Sora'; font-size:0.7813rem; font-weight:700; padding:9px 11px; background:#B23B2E; color:#F6F3EC; border:none; cursor:pointer;">{monthly.button}</button>
+              <input id="nl-email" type="email" name="email" autocomplete="email" required aria-required="true" placeholder={monthly.placeholder} style="font-family:'Sora'; font-size:0.78125rem; padding:9px 11px; border:1px solid #DCD6C8; background:#F6F3EC; color:#161A22;" />
+              <button type="submit" class="nl-subscribe" style="font-family:'Sora'; font-size:0.78125rem; font-weight:700; padding:9px 11px; background:#B23B2E; color:#F6F3EC; border:none; cursor:pointer;">{monthly.button}</button>
             </form>
           </div>
         )}

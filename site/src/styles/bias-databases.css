@@ -5,7 +5,7 @@
 .bdb .he-panels { margin-top: 4px; }
 /* The report button sits above the panel's stretched link (.imp-link::after, z-index 2). */
 .bdb-report { position: relative; z-index: 3; margin: 18px 0 0; }
-.bdb-report__btn { display: inline-block; text-decoration: none; background: #B23B2E; color: #F6F3EC; font: 700 0.9063rem/1.2 'Sora', sans-serif; padding: 13px 20px; border-radius: 2px; transition: background .15s ease; }
+.bdb-report__btn { display: inline-block; text-decoration: none; background: #B23B2E; color: #F6F3EC; font: 700 0.90625rem/1.2 'Sora', sans-serif; padding: 13px 20px; border-radius: 2px; transition: background .15s ease; }
 .bdb-report__btn::after { content: " →"; }
 .bdb-report__btn:hover { background: #8F2E24; color: #F6F3EC; }
 .bdb-report__btn:focus-visible { outline: 3px solid #161A22; outline-offset: 3px; }
@@ -14,7 +14,7 @@
 .imp-visual--motif .he-visual { margin: 0; width: 100%; height: 100%; min-height: inherit; border: 0; background: transparent; padding: 22px 28px; }
 .imp--bias .imp-state { padding-top: 0; }
 .imp--bias .imp-tag { font-size: 1.0625rem; letter-spacing: -0.02em; }
-.bdb-ra { margin: 18px 0 0; font: 600 0.8438rem/1.4 'SF Mono', 'Roboto Mono', monospace; color: #161A22; }
+.bdb-ra { margin: 18px 0 0; font: 600 0.84375rem/1.4 'SF Mono', 'Roboto Mono', monospace; color: #161A22; }
 .bdb-ra a { color: #161A22; text-decoration: underline; text-decoration-color: #B23B2E; text-underline-offset: 3px; }
 .bdb-ra a:hover { color: #B23B2E; }
 .imp-wrap.bdb-summaries { padding-top: 56px; }

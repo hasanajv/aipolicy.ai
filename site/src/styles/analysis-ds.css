@@ -10,7 +10,7 @@
 /* ---------- label floor: 12 px, 13 px on phones (var(--ds-label)) ---------- */
 .an-wrap .an-prov, .an-wrap .an-hist__axis, .an-wrap .an-small, .an-wrap .an-field > span, .an-wrap .an-tag, .an-wrap .an-c__meta, .an-wrap .an-c__note,
 .an-wrap .an-tl__date, .an-wrap .an-tl__meta, .an-wrap .an-tl__j, .an-wrap .an-muted, .an-wrap .an-rule summary, .an-wrap .an-rule p, .an-wrap .an-c__more, .an-wrap .an-cmp__sec th,
-.an-wrap .an-tip, .an-wrap .an-chip, .an-wrap .an-c__none, .an-wrap .an-tl__h, .an-wrap .an-empty, .an-wrap .an-check, .an-wrap .an-count, .an-wrap .an-linkbtn, .an-wrap .an-pager, .an-wrap .an-btn--sm, .an-wrap .an-topics a, .an-wrap .an-hist__col[data-tip]::after { font-size: max(var(--ds-label), 0.7813rem); }
+.an-wrap .an-tip, .an-wrap .an-chip, .an-wrap .an-c__none, .an-wrap .an-tl__h, .an-wrap .an-empty, .an-wrap .an-check, .an-wrap .an-count, .an-wrap .an-linkbtn, .an-wrap .an-pager, .an-wrap .an-btn--sm, .an-wrap .an-topics a, .an-wrap .an-hist__col[data-tip]::after { font-size: max(var(--ds-label), 0.78125rem); }
 .an-wrap .an-prov, .an-wrap .an-hist__axis, .an-wrap .an-tl__date { font-family: var(--ds-mono); }
 .an-wrap .an-axis { font: 500 12px var(--ds-mono); fill: var(--muted); }
 @media (max-width: 760px) { .an-wrap .an-axis { font-size: 13px; } }
@@ -64,8 +64,8 @@
 .an-wrap .an-laws { margin: 0 0 16px; }
 .an-laws__k { margin: 0 0 2px; grid-column: 1; }
 .an-laws__t { grid-column: 1; font: 700 1.1875rem/1.25 Sora, sans-serif; letter-spacing: -.01em; }
-.an-laws__p { grid-column: 1; font-size: 0.9063rem; line-height: 1.55; color: var(--body); max-width: 47.5rem; }
-.an-laws__go { grid-column: 2; grid-row: 1 / span 3; font: 700 0.9063rem Sora, sans-serif; background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 2px; white-space: nowrap; }
+.an-laws__p { grid-column: 1; font-size: 0.90625rem; line-height: 1.55; color: var(--body); max-width: 47.5rem; }
+.an-laws__go { grid-column: 2; grid-row: 1 / span 3; font: 700 0.90625rem Sora, sans-serif; background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 2px; white-space: nowrap; }
 .an-laws:hover .an-laws__go { background: var(--red); }
 .an-laws:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 @media (max-width: 760px) { .an-laws { grid-template-columns: 1fr; padding: 14px; } .an-laws__go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; white-space: normal; } }

@@ -1116,9 +1116,9 @@ There is a limit of 240 requests in ten minutes per reader. Answers are cached f
 
 #### How to cite
 
-The whole matrix: aipolicy (2026). AI Law Provision Matrix, codebook version 3. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).
+The whole matrix: AIPolicy (2026). AI Law Provision Matrix, codebook version 3. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).
 
-One answer: aipolicy (2026). AI Law Provision Matrix: [law], [question], coded on [coding date], codebook version [n], version [n] of the answer. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).
+One answer: AIPolicy (2026). AI Law Provision Matrix: [law], [question], coded on [coding date], codebook version [n], version [n] of the answer. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).
 
 For the wording of a law, cite the law itself. The matrix gives the article and the official address for that purpose.
 

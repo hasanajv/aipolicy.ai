@@ -1,4 +1,6 @@
-/* The home page's background (owner, 2 Dec 2026): quieter than flat, CSS only, no motion, no layout shift.
+/* 8 Dec 2026 (owner): colours unchanged; a static line drawing "Evidence trail" (source -> verified -> record -> public)
+   is added under the hero text on desktop (block at the end of this file; options A-K were shown, F chosen).
+   The home page's background (owner, 2 Dec 2026): quieter than flat, CSS only, no motion, no layout shift.
    Concept B (the world map) was tried and rejected the same day; this is the subtle background again
    (docs/architecture/DECISIONS.md, "Home background: world map rejected").
    - Hero: a faint drafting grid (120 px major, 24 px minor lines) that fades out towards the edges (CSS mask), and a
@@ -106,3 +108,24 @@
   .hm > .hm-hero { box-sizing: border-box; min-height: calc(100vh - 30px); min-height: calc(100svh - 30px); display: flex; flex-direction: column; justify-content: center; padding-bottom: clamp(28px, 5vh, 56px); }
   .hm > .hm-hero > .hm-hero__g { width: 100%; }
 }
+
+/* ==== Home background, option F: Evidence trail (CHOSEN by the owner, 8 Dec 2026) ====
+   Paper and text colours unchanged (#F6F3EC / #EFEAE0). To apply: append this block to src/styles/home-bg.css, then update
+   its header comment and docs/architecture/DECISIONS.md.
+   Illustration: a source document, a verification seal with a red tick and a ledger with red checks, joined by dashed arrows to a red registration mark; labels 01 SOURCE / 02 VERIFIED / 03 RECORD / PUBLIC over a measuring line.
+   Static line drawing (inline SVG, 520 x 180), drawn by a CSS pseudo-element (decorative, skipped by screen readers), under
+   the hero's text column, left of the film; never over text, buttons or the film (checked at 1280x720, 1280x800, 1366x768,
+   1440x900, 1920x1080, 2560x1440). Desktop only (>= 1280 x 700), 360 / 450 / 540 px wide at 700 / 820 / 900 px tall; hidden in forced-colours mode. */
+.hm { --hm-art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='180' viewBox='0 0 520 180' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Cpath d='M8.5 22.5H64.5L80.5 38.5V122.5H8.5Z'/%3E%3Cpath d='M64.5 22.5V38.5H80.5'/%3E%3Cpath d='M20 52H68M20 61H68M20 70H56M20 84H68M20 93H68M20 102H48'/%3E%3C/g%3E%3Cg stroke='%23B23B2E' stroke-opacity='0.75' stroke-width='1'%3E%3Cpath d='M20 70H56' stroke-width='1.3'/%3E%3C/g%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Cpath d='M92 72H140' stroke-dasharray='2 4'/%3E%3Cpath d='M136 68.5L141 72L136 75.5'/%3E%3C/g%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Ccircle cx='196' cy='72' r='32'/%3E%3Cpath d='M232.0 72.0L236.0 72.0M230.8 81.3L234.6 82.4M227.2 90.0L230.6 92.0M221.5 97.5L224.3 100.3M214.0 103.2L216.0 106.6M205.3 106.8L206.4 110.6M196.0 108.0L196.0 112.0M186.7 106.8L185.6 110.6M178.0 103.2L176.0 106.6M170.5 97.5L167.7 100.3M164.8 90.0L161.4 92.0M161.2 81.3L157.4 82.4M160.0 72.0L156.0 72.0M161.2 62.7L157.4 61.6M164.8 54.0L161.4 52.0M170.5 46.5L167.7 43.7M178.0 40.8L176.0 37.4M186.7 37.2L185.6 33.4M196.0 36.0L196.0 32.0M205.3 37.2L206.4 33.4M214.0 40.8L216.0 37.4M221.5 46.5L224.3 43.7M227.2 54.0L230.6 52.0M230.8 62.7L234.6 61.6'/%3E%3C/g%3E%3Cg stroke='%23B23B2E' stroke-opacity='0.75' stroke-width='1'%3E%3Ccircle cx='196' cy='72' r='24' stroke-dasharray='1.5 3'/%3E%3Cpath d='M184 73L192 81L209 62' stroke-width='1.4'/%3E%3C/g%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Cpath d='M248 72H296' stroke-dasharray='2 4'/%3E%3Cpath d='M292 68.5L297 72L292 75.5'/%3E%3C/g%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Crect x='308.5' y='26.5' width='150' height='96'/%3E%3Cpath d='M308 40.5H458' stroke-opacity='.6'/%3E%3Cpath d='M308 56H458M308 68H458M308 80H458M308 92H458M308 104H458M308 116H458'/%3E%3Cpath d='M336.5 27V122M424.5 27V122'/%3E%3Cpath d='M316 33H328M344 33H372M432 33H450' stroke-width='1.6'/%3E%3Cpath d='M316 48H328M344 48H404M316 60H328M344 60H392M316 72H328M344 72H412M316 84H328M344 84H384M316 96H328M344 96H400M316 108H328M344 108H372'/%3E%3C/g%3E%3Cg stroke='%23B23B2E' stroke-opacity='0.75' stroke-width='1'%3E%3Cpath d='M344 75.5H412'/%3E%3Cpath d='M434 72l4 4 8-8M434 96l4 4 8-8'/%3E%3C/g%3E%3Cg stroke='%23161A22' stroke-opacity='0.38' stroke-width='1'%3E%3Cpath d='M466 72H486' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg stroke='%23B23B2E' stroke-opacity='0.75' stroke-width='1'%3E%3Ccircle cx='500' cy='72' r='6'/%3E%3Cpath d='M488 72H512M500 60V84'/%3E%3C/g%3E%3Ctext x='8' y='146' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='8.5' letter-spacing='1.2' text-anchor='start' fill='%23161A22' fill-opacity='0.5' stroke='none'%3E01 SOURCE%3C/text%3E%3Ctext x='164' y='146' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='8.5' letter-spacing='1.2' text-anchor='start' fill='%23161A22' fill-opacity='0.5' stroke='none'%3E02 VERIFIED%3C/text%3E%3Ctext x='308' y='146' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='8.5' letter-spacing='1.2' text-anchor='start' fill='%23161A22' fill-opacity='0.5' stroke='none'%3E03 RECORD%3C/text%3E%3Ctext x='512' y='146' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' font-size='8.5' letter-spacing='1.2' text-anchor='end' fill='%23B23B2E' fill-opacity='0.8' stroke='none'%3EPUBLIC%3C/text%3E%3Cg stroke='%23161A22' stroke-opacity='0.3' stroke-width='1'%3E%3Cpath d='M8 162H512M8 158V166M196 158V166M383 158V166M512 158V166'/%3E%3C/g%3E%3C/svg%3E"); }
+.hm-hero__copy { position: relative; }
+@media (min-width: 1280px) and (min-height: 700px) {
+  .hm-hero__copy::after { content: ""; position: absolute; left: 24px; top: calc(100% + 28px); width: 360px; height: 125px;
+    background: var(--hm-art) no-repeat 0 0 / 100% 100%; pointer-events: none; }
+}
+@media (min-width: 1280px) and (min-height: 820px) {
+  .hm-hero__copy::after { top: calc(100% + 32px); width: 450px; height: 156px; }
+}
+@media (min-width: 1280px) and (min-height: 900px) {
+  .hm-hero__copy::after { top: calc(100% + 40px); width: 540px; height: 187px; }
+}
+@media (forced-colors: active) { .hm-hero__copy::after { display: none; } }

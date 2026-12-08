@@ -233,11 +233,11 @@ Open findings of the record-contract report (`docs/architecture/RECORD-CONTRACT-
 
 Template (`ds_datasets.citation`; `{edition}` is "version …, data as of …" or "data as of …", `{accessed}` the day of access):
 
-> aipolicy ({year}). Safety Frameworks, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).
+> AIPolicy ({year}). Safety Frameworks, {edition}. https://aipolicy.ai/observatories/ai-safety/ (accessed {accessed}).
 
-Example: aipolicy (2026). Safety Frameworks, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-safety/ (accessed 2026-12-01).
+Example: AIPolicy (2026). Safety Frameworks, data as of 2026-12-01. https://aipolicy.ai/observatories/ai-safety/ (accessed 2026-12-01).
 
-Cite this codebook as: aipolicy (2026). Safety Frameworks — codebook, version 1.0.0. docs/codebooks/safety-frameworks.md.
+Cite this codebook as: AIPolicy (2026). Safety Frameworks — codebook, version 1.0.0. docs/codebooks/safety-frameworks.md.
 
 ## 11. Trackers that read this dataset
 

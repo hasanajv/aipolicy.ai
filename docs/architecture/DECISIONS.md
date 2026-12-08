@@ -630,3 +630,35 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
 - **Citation:** author "AIPolicy", never a person (migration 386 for `ds_datasets.citation`; site templates, BibTeX,
   CITATION.cff/.bib).
 - **Agreement:** published on the method notes where it is computed (AI Law Provision Matrix: 917 of 930, 98.6 %).
+
+## 8 Dec 2026 — Fluid scale for wide viewports (screen size and browser zoom)
+
+- **Owner request (8 Dec 2026):** the site adjusts by itself to the reader's screen size and zoom ("90 %, 80 % …"). A
+  1440 px laptop at 80 % zoom has an 1800 px CSS viewport, at 67 % 2149 px; a 1920 monitor at 80 % 2400 px. Measured
+  before the change: one fixed 1320 px column and fixed px type from 1440 px up, so at 2149–2560 px the page was a small
+  column between 400–620 px empty margins with 11.5–13 px body text on the database pages.
+- **Decision: fluid CSS, never JavaScript zoom detection and never overriding the reader's zoom.** Up to 1440 px CSS
+  nothing changes (phones, tablets, laptops, anyone who zooms in). Above it (`site/src/styles/global.css`):
+  `html { font-size: clamp(100%, 74.2857% + 0.28571vw, 120%) }` (1.0 at 1440 px, 1.2 at 2560 px, based on the reader's
+  own default font size) and `--page-max: clamp(82.5rem, 46vw + 657.6px, 120rem)` (1320 px at 1440, about 1835 px at
+  2560); `--page-in` follows it; `--read-max: 62.5rem` for prose columns.
+- **Type in rem.** Every font size in `site/src/styles/*.css` (not `home-bg.css`), in the two observatory chart CSS files
+  and in the `font-size` / `font:` of the shared components and non-home pages was converted from px to rem (px ÷ 16,
+  identical at the default setting), so text follows the fluid root and also the reader's browser font-size setting.
+  Rules styling SVG chart text keep px (their drawings size their own labels). Text-measure `max-width`s of 320–1100 px
+  became rem, so line lengths keep their character count as type grows. Fixed page columns (1240/1260/1320/1350 px)
+  now use `--page-max`; prose columns use `--read-max` or rem. The home film may grow to 920 px on wide screens.
+- **Header:** the full desktop row now stays down to 1100 px (was 1240), so a 1440 laptop at 110–125 % zoom keeps the
+  desktop navigation; with the Report button in the row the switch stays at 1240 px.
+- **Accessibility:** WCAG 1.4.4 — the largest scale is 1.2 × the smallest (limit 2.5 ×), and all text is rem-based, so
+  browser zoom and the font-size setting enlarge it; at 200 % zoom on a 1440 screen text is exactly 2 ×. WCAG 1.4.10 —
+  no horizontal scroll at 320 CSS px. Phones (390 px) render as before.
+- Not converted yet (follow-up): inline `fontSize` numbers in JSX style objects and the home components owned by the
+  home jobs (`components/home/*`, `HomePage.jsx`, `HowBuilt.astro`, `AppPromo.astro`); they keep their px sizes.
+
+## Home background illustration: "Evidence trail" (owner, 8 Dec 2026)
+The owner asked for a darker background and a minimalist illustration. Five darker versions (A–E) were shown, and the owner kept the colour as it is. Six illustrations (F–K) were then shown, and the owner chose F, "Evidence trail": a source page, then a verification seal, then a record ledger, then a red registration mark labelled PUBLIC, as thin lines with red accents (end of `site/src/styles/home-bg.css`).
+- Static and decorative (screen readers skip it).
+- Shown only at 1280 px or wider and 700 px or taller; hidden in forced-colors mode.
+- Checked at 7 desktop sizes: it never overlaps text, buttons or the film.
+The same day the home heading was set to break in two lines for both words: "Fair AI," / "for all." and "Safe AI," / "for all." (`components/HomePage.jsx`).

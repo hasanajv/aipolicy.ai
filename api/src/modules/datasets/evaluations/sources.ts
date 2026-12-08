@@ -36,6 +36,13 @@ export const EVALUATION_SOURCES: EvaluationSource[] = [
   { id: 'gb-aisi-research', role: 'official', collect: false, note: 'UK AISI research and blog lists, all kinds of evaluations of named models (EVA-1); read by a person' },
   { id: 'us-metr-updates', role: 'official', collect: false, note: 'METR evaluation reports on its own site: the evaluator’s own publication; independence only as stated (EVA-3); read by a person' },
   { id: 'us-apollo-research', role: 'official', collect: false, note: 'Apollo Research reports on its own site: the evaluator’s own publication (EVA-3); read by a person' },
+  // Deep research round 2 (8 Dec 2026): search rules EVA-7..EVA-9
+  { id: 'int-irregular-research', role: 'official', collect: false, note: 'Irregular model assessments on its own site: the evaluator’s own publication; developer-run pages are self-reports (EVA-7); read by a person' },
+  { id: 'sg-aisi-resources', role: 'official', collect: false, note: 'Singapore AISI evaluation and joint testing reports (EVA-4); read by a person' },
+  { id: 'sg-aiverify-sandbox-case-studies', role: 'official', collect: false, note: 'Global AI Assurance Sandbox case studies, one record per PDF (EVA-8); read by a person' },
+  { id: 'sg-imda', role: 'official', collect: false, note: 'IMDA reports, e.g. the Singapore AI Safety Red Teaming Challenge report (EVA-4); read by a person' },
+  { id: 'jp-aisi', role: 'official', collect: false, note: 'Japan AISI activity lists, links to joint testing reports (EVA-4); read by a person' },
+  { id: 'us-openai-deployment-safety-hub', role: 'secondary', collect: false, note: 'developer system cards: self-reported, held for the owner (EVA-9); read by a person' },
 ];
 
 /** Link the observatory's sources that exist in the registry (idempotent; a person's later change of `collect` or `keywords` is kept). */

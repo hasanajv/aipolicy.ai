@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work (selection, classification, structure). Quoted words remain their authors' and keep their own terms; see each source."
     }
   ],
-  "citation_template": "aipolicy ({year}). Strategic Measures, {edition}. https://aipolicy.ai/observatories/ai-geopolitics/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Strategic Measures, {edition}. https://aipolicy.ai/observatories/ai-geopolitics/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

@@ -33,7 +33,7 @@
 .arm-c-hero > div:first-child > div:first-child { margin-bottom: 12px !important; gap: 14px !important; }
 .arm-c-hero > div:first-child > div:first-child > div:first-child { width: 42px !important; height: 42px !important; font-size: 0.9375rem !important; }
 .arm-c-hero h1 { font-size: clamp(1.625rem, 3vw, 2.25rem) !important; margin-bottom: 12px !important; }
-.arm-c-hero p { font-size: 0.9063rem !important; line-height: 1.55 !important; margin-bottom: 18px !important; max-width: 47.5rem !important; }
+.arm-c-hero p { font-size: 0.90625rem !important; line-height: 1.55 !important; margin-bottom: 18px !important; max-width: 47.5rem !important; }
 .arm-c-hero a { padding: 12px 20px !important; font-size: 0.875rem !important; }
 .arm-c-hero .arm-plate { max-width: 300px; aspect-ratio: 3 / 2; margin-right: 0; box-shadow: 0 16px 32px -24px rgba(22, 26, 34, 0.25); }
 .arm-c-stats > div > div { padding: 10px 24px !important; display: flex; align-items: baseline; gap: 10px; }
@@ -62,8 +62,8 @@
 .arm-c-hero--slim .arm-plate { max-width: 190px; aspect-ratio: 3 / 2; }
 .arm-c-stats--slim > div { display: flex !important; flex-wrap: wrap; gap: 0 28px; }
 .arm-c-stats--slim > div > div { padding: 7px 0 !important; border-right: 0 !important; gap: 8px; }
-.arm-c-stats--slim > div > div > div:first-child { font-size: 0.9063rem !important; }
-.arm-c-stats--slim > div > div > div:last-child { font-size: 0.7813rem !important; }
+.arm-c-stats--slim > div > div > div:first-child { font-size: 0.90625rem !important; }
+.arm-c-stats--slim > div > div > div:last-child { font-size: 0.78125rem !important; }
 @media (max-width: 860px) {
   .arm-c-hero--slim { grid-template-columns: 1fr !important; padding: 6px 20px 14px !important; }
   .arm-c-stats--slim > div { padding: 0 20px !important; gap: 0 18px; }

@@ -72,7 +72,7 @@ const groups = G.categories.map((c) => ({ name: c, id: `topic-${c.toLowerCase().
 </script>
 
 <style>
-  .gl { max-width: 73.75rem; margin: 0 auto; padding: 48px 32px 80px; font-size: 0.9688rem; line-height: 1.6; }
+  .gl { max-width: 73.75rem; margin: 0 auto; padding: 48px 32px 80px; font-size: 0.96875rem; line-height: 1.6; }
   .gl-head h1 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -.022em; line-height: 1.06; margin: 0 0 14px; }
   .gl-lede { font-size: 1.125rem; line-height: 1.6; color: var(--body); max-width: 680px; margin: 0 0 10px; }
   .gl-tools { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px 40px; align-items: start; margin: 28px 0 8px; padding: 18px 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -80,7 +80,7 @@ const groups = G.categories.map((c) => ({ name: c, id: `topic-${c.toLowerCase().
   .gl-find input { width: 100%; box-sizing: border-box; font: 400 1rem Sora, sans-serif; padding: 12px 14px; border: 1px solid var(--rule-2); min-height: 48px; }
   .gl-topics ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   /* inline-block, not flex: a flex box would drop the spaces around the styled brand name */
-  .gl-topics a { display: inline-block; padding: 9px 12px; line-height: 20px; border: 1px solid var(--rule-2); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-size: 0.8438rem; font-weight: 600; }
+  .gl-topics a { display: inline-block; padding: 9px 12px; line-height: 20px; border: 1px solid var(--rule-2); border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-size: 0.84375rem; font-weight: 600; }
   .gl-topics a:hover { border-color: var(--ink); }
   .gl-none { font-weight: 600; margin: 24px 0; }
   .gl-group { margin-top: 40px; }
@@ -90,14 +90,14 @@ const groups = G.categories.map((c) => ({ name: c, id: `topic-${c.toLowerCase().
   .gl-term { padding: 16px 0 14px; border-bottom: 1px solid var(--rule); scroll-margin-top: 110px; break-inside: avoid; }
   .gl-term:target { background: var(--red-wash); box-shadow: -12px 0 0 var(--red-wash), 12px 0 0 var(--red-wash); }
   .gl-term dt { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
-  .gl-alias { font-size: 0.8438rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .gl-alias { font-size: 0.84375rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   .gl-term dd { margin: 4px 0 0; }
   .gl-plain { margin: 0 0 6px; color: var(--body); max-width: 60ch; }
   .gl-term details { margin: 0 0 6px; }
-  .gl-term summary { cursor: pointer; font-size: 0.8438rem; font-weight: 600; color: var(--ink); padding: 6px 0; }
+  .gl-term summary { cursor: pointer; font-size: 0.84375rem; font-weight: 600; color: var(--ink); padding: 6px 0; }
   .gl-term summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-  .gl-term details p { margin: 2px 0 6px; font-size: 0.9063rem; color: var(--body); max-width: 60ch; }
-  .gl-rel { margin: 2px 0 0; font-size: 0.8438rem; color: var(--muted); }
+  .gl-term details p { margin: 2px 0 6px; font-size: 0.90625rem; color: var(--body); max-width: 60ch; }
+  .gl-rel { margin: 2px 0 0; font-size: 0.84375rem; color: var(--muted); }
   .gl-rel span { font-weight: 600; }
   .gl-rel a { color: var(--ink); }
   @media (max-width: 860px) { .gl-tools { grid-template-columns: 1fr; } .gl-group dl { grid-template-columns: 1fr; } }

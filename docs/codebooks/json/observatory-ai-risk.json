@@ -22,7 +22,7 @@
       "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
     }
   ],
-  "citation_template": "aipolicy ({year}). AI Risk Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-risk/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). AI Risk Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/ai-risk/ (accessed {accessed}).",
   "trackers": [
     {
       "key": "register",

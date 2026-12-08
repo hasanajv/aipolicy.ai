@@ -26,7 +26,7 @@
       "scope": "aipolicy's own work in this tracker (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Standards remain their publishers' and are never reproduced; laws, decisions and register entries keep their own terms; see Sources."
     }
   ],
-  "citation_template": "aipolicy ({year}). Standards Implementation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Standards Implementation Tracker, {edition}. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
   "schema": {
     "primaryKey": "id",
     "fields": [

@@ -19,11 +19,11 @@
 .obs-fig__pairs { color: var(--muted); font-size: 0.8125rem; }
 .obs-fig__chart { max-width: 61.25rem; min-width: 0; }
 .obs-fig__chart + .obs-fig__chart { margin-top: 18px; }
-.obs-fig__anns { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.8438rem; line-height: 1.45; color: var(--body); }
+.obs-fig__anns { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.84375rem; line-height: 1.45; color: var(--body); }
 .obs-fig__anns li { border-left: 2px solid var(--red); padding-left: 10px; }
 .obs-fig__anns b { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-right: 6px; }
 .obs-fig__table + .obs-fig__table { margin-top: 16px; }
-.obs-fig__tcap { font-size: 0.8438rem; font-weight: 700; margin: 0 0 6px; }
+.obs-fig__tcap { font-size: 0.84375rem; font-weight: 700; margin: 0 0 6px; }
 .obs-fig .ds-method dl { line-height: 1.5; row-gap: 8px; }
 .obs-fig .ds-method dt { line-height: 1.6; }
 .obs-fig .ds-method { background: var(--paper); }
@@ -42,7 +42,7 @@
 .obs-page .obs-table th { font: 700 var(--ds-label) var(--ds-mono); letter-spacing: .08em; background: transparent; color: var(--muted); border-bottom: 1px solid var(--rule-2); }
 .obs-page .obs-table td { border-bottom: 1px solid var(--rule); }
 .obs-page .obs-table tbody tr:hover > td { background: var(--sheet); }
-.obs-page .obs-table--compact tbody th { font: 600 0.8438rem Sora, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.obs-page .obs-table--compact tbody th { font: 600 0.84375rem Sora, sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink); }
 .obs-page .obs-table--compare tbody th { font: 700 var(--ds-label) var(--ds-mono); background: transparent; }
 .obs-page .obs-table .obs-date, .obs-page .obs-feed__date { font-family: var(--ds-mono); font-size: 0.8125rem; }
 .obs-page .obs-evidence { font: 700 var(--ds-label)/1 Sora, sans-serif; color: var(--teal); border: 1px solid var(--teal); background: var(--teal-wash); border-radius: 3px; padding: 4px 7px; white-space: nowrap; }
@@ -72,7 +72,7 @@
 .obs-strata__details { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 12px; }
 .obs-strata__details > .ds-key { margin-bottom: 4px; }
 .obs-strata__d { border-bottom: 1px solid var(--rule); }
-.obs-strata__d > summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 10px 0; font-size: 0.9063rem; font-weight: 700; color: var(--ink); min-height: 44px; }
+.obs-strata__d > summary { list-style: none; cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 10px 0; font-size: 0.90625rem; font-weight: 700; color: var(--ink); min-height: 44px; }
 .obs-strata__d > summary::-webkit-details-marker { display: none; }
 .obs-strata__d > summary::before { content: "+"; flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 1.2px solid var(--ink); border-radius: 50%; font: 700 0.875rem/1 var(--ds-mono); }
 .obs-strata__d[open] > summary::before { content: "–"; background: var(--ink); color: #fff; }
@@ -81,7 +81,7 @@
 .obs-strata__d .ds-table td, .obs-strata__d .ds-table th { overflow-wrap: anywhere; min-width: 96px; }
 .obs-strata__code { font: 500 var(--ds-label)/1.5 var(--ds-mono); background: var(--paper-2); border: 1px solid var(--rule); padding: 10px 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; color: var(--ink); }
 .obs-strata__sec { border-top: 1px solid var(--rule); padding: 18px 0 6px; }
-.obs-strata__rest > summary, .obs-method-live > summary { font-size: 0.8438rem; }
+.obs-strata__rest > summary, .obs-method-live > summary { font-size: 0.84375rem; }
 .obs-method-live { margin-top: 14px; }
 html:not(.ds-js) .obs-strata__g { grid-template-columns: 1fr; }
 @media (max-width: 900px) {
@@ -96,4 +96,4 @@ html:not(.ds-js) .obs-strata__g { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .obs-strata .ds-peel .ds-tb { transition: none; } }
 @media print { .obs-strata__g { grid-template-columns: 1fr; } }
-.obs-status--ds + .obs-status__note { margin: 10px 0 0; font-size: 0.8438rem; max-width: 45rem; }
+.obs-status--ds + .obs-status__note { margin: 10px 0 0; font-size: 0.84375rem; max-width: 45rem; }

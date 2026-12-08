@@ -19,7 +19,7 @@
       "scope": "aipolicy's own work (selection rules, classifications, tables). Sources keep their own terms."
     }
   ],
-  "citation_template": "aipolicy ({year}). Frontier AI & Model Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/frontier-ai/ (accessed {accessed}).",
+  "citation_template": "AIPolicy ({year}). Frontier AI & Model Intelligence Observatory, {edition}. https://aipolicy.ai/observatories/frontier-ai/ (accessed {accessed}).",
   "trackers": [
     {
       "key": "models",

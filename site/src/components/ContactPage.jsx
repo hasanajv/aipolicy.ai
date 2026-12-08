@@ -61,15 +61,15 @@ export default class ContactPage extends Component {
     <div>{" "}
       <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:22px;">Contact</div>{" "}
       <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(30px,4vw,42px); line-height:1.1; margin:0 0 24px;">Let's talk.</h1>{" "}
-      <p style="font-size:0.9688rem; line-height:1.6; color:#4A4F5C; margin:0 0 40px; text-wrap:pretty;">Advisory enquiries, research collaborations, regulatory intelligence, registry support — or guidance after an AI decision affected you. Confidential by default. We read every message and reply as soon as we can — reports of harm come first.</p>{" "}
+      <p style="font-size:0.96875rem; line-height:1.6; color:#4A4F5C; margin:0 0 40px; text-wrap:pretty;">Advisory enquiries, research collaborations, regulatory intelligence, registry support — or guidance after an AI decision affected you. Confidential by default. We read every message and reply as soon as we can — reports of harm come first.</p>{" "}
 
       <div style="display:flex; flex-direction:column; gap:24px; margin-bottom:36px;">{" "}
         <div>{" "}
-          <div style="font-size:0.7813rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Email</div>{" "}
+          <div style="font-size:0.78125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Email</div>{" "}
           <a href="mailto:info@aipolicy.ai" style="font-size:1rem; font-weight:600;">info@aipolicy.ai</a>{" "}
         </div>{" "}
         <div>{" "}
-          <div style="font-size:0.7813rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Swiss office</div>{" "}
+          <div style="font-size:0.78125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">Swiss office</div>{" "}
           <div style="font-size:1rem;">Bern, Switzerland</div>{" "}
         </div>{" "}
       </div>{" "}
@@ -77,7 +77,7 @@ export default class ContactPage extends Component {
       {on('biasReporting') && <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:24px;">{" "}
         <div style="font-size:0.875rem; font-weight:700; margin-bottom:8px;">Anonymous reporting</div>{" "}
         <a href="/report-bias/" style="display:inline-block; font-size:0.9375rem; font-weight:700; margin-bottom:8px;">Report AI bias →</a>{" "}
-        <p style="font-size:0.9063rem; color:#4A4F5C; margin:0;">Anonymous by default — for affected individuals, employees and whistleblowers.</p>{" "}
+        <p style="font-size:0.90625rem; color:#4A4F5C; margin:0;">Anonymous by default — for affected individuals, employees and whistleblowers.</p>{" "}
       </div>}{" "}
     </div>{" "}
 
@@ -85,8 +85,8 @@ export default class ContactPage extends Component {
       <div role="status" style="border:1px solid #B23B2E; border-left:4px solid #B23B2E; padding:32px 36px; background:#EFEAE0;">{" "}
         <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#B23B2E; margin-bottom:10px;">Message received</div>{" "}
         <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:0 0 10px;">Thank you — your message is with us.</h2>{" "}
-        <p style="font-size:0.9688rem; line-height:1.6; color:#4A4F5C; margin:0 0 14px;">We read every message and reply as soon as we can — reports of harm come first. Enquiries are routed to the relevant arm of <Brand />. If your matter is urgent, or you would rather not use a web form, write to us directly.</p>{" "}
-        <a href="mailto:info@aipolicy.ai" style="font-size:0.9063rem; font-weight:700;">info@aipolicy.ai</a>{" "}
+        <p style="font-size:0.96875rem; line-height:1.6; color:#4A4F5C; margin:0 0 14px;">We read every message and reply as soon as we can — reports of harm come first. Enquiries are routed to the relevant arm of <Brand />. If your matter is urgent, or you would rather not use a web form, write to us directly.</p>{" "}
+        <a href="mailto:info@aipolicy.ai" style="font-size:0.90625rem; font-weight:700;">info@aipolicy.ai</a>{" "}
       </div>{" "}
     </Fragment>)}{" "}
     {(v.contactNotSent) && (<Fragment>{" "}
@@ -128,9 +128,9 @@ export default class ContactPage extends Component {
         <label for="c-6" style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:6px;">Message</label>{" "}
         <textarea id="c-6" rows="5" name="message" style="width:100%; box-sizing:border-box; font-family:'Sora'; font-size:0.9375rem; padding:13px; border:1px solid #DCD6C8; resize:vertical;"></textarea>{" "}
       </div>{" "}
-      {v.sendError && <p role="alert" style="font-size:0.9063rem; color:#B23B2E; margin:0;">{v.sendError}</p>}
+      {v.sendError && <p role="alert" style="font-size:0.90625rem; color:#B23B2E; margin:0;">{v.sendError}</p>}
         <button type="submit" disabled={v.sending} aria-busy={v.sending} style="font-family:'Sora'; font-size:0.9375rem; font-weight:700; padding:16px; background:#161A22; color:#F6F3EC; border:none; cursor:pointer; margin-top:8px;">{v.sending ? msgs.submitting : 'Send message'}</button>{" "}
-      <p style="font-size:0.8125rem; color:#4A4F5C; line-height:1.5; margin:0;">By submitting, you agree to our processing of this enquiry under GDPR &amp; nDSG. Messages go to{" "}<a href="mailto:info@aipolicy.ai" style="font-size:0.7813rem;">info@aipolicy.ai</a>{" "}— you can write there directly instead.</p>{" "}
+      <p style="font-size:0.8125rem; color:#4A4F5C; line-height:1.5; margin:0;">By submitting, you agree to our processing of this enquiry under GDPR &amp; nDSG. Messages go to{" "}<a href="mailto:info@aipolicy.ai" style="font-size:0.78125rem;">info@aipolicy.ai</a>{" "}— you can write there directly instead.</p>{" "}
     </form>{" "}
     </Fragment>)}{" "}
   </section>{" "}

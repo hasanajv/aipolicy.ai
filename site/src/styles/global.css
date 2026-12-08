@@ -241,10 +241,10 @@ a .brand.brand { color:inherit; }
    one tap away ("How we count visits"). The inline styles of the notice are set in BaseLayout.astro. */
 @media (max-width: 600px) {
   .aipolicy-cookie-banner { padding: 10px 14px !important; gap: 8px 12px !important; }
-  .aipolicy-cookie-banner > div:first-child { font-size: 0.7813rem !important; line-height: 1.4 !important; }
+  .aipolicy-cookie-banner > div:first-child { font-size: 0.78125rem !important; line-height: 1.4 !important; }
   .aipolicy-cookie-banner .ck-more { display: none; }
   .aipolicy-cookie-banner .ck-btns { width: 100%; justify-content: flex-end; flex-wrap: nowrap !important; gap: 8px !important; }
-  .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 0.7813rem !important; min-height: 36px; }
+  .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 0.78125rem !important; min-height: 36px; }
 }
 
 /* ---------- Touch screens: finger-sized targets (UX review, 2 Dec 2026) ----------
