@@ -308,6 +308,8 @@ describe('Accountability Index: units from the names real records use', () => {
     expect(await unit('Texas')).toBe('US-TX');
     expect(await unit('DE')).toBe('DE');
     expect(await unit('US-NY')).toBe('US-NY');
+    expect(await unit('Oregon (state court)')).toBe('US-OR');              // a note in brackets is ignored
+    expect(await unit('United States — New York City')).toBeNull();        // a city: no unit
     expect(await unit('Atlantis')).toBeNull();
     // the coverage check's "none found" (our own search) is not coded at all; V2 has no "none found" zero
     expect(INDICATORS.find((i) => i.id === 'V2')!.sources.some((s) => /none_found/.test(s.sql))).toBe(false);
@@ -348,6 +350,7 @@ describe('Accountability Index: owner decisions of 8 Dec 2026', () => {
     await matrixLaw(ctx, sid, { country: 'EU', jurisdiction: 'European Union', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', cells: { transparency_users: 'present', human_oversight: 'absent' } });
     await matrixLaw(ctx, sid, { country: 'EU', jurisdiction: 'European Union', url: 'https://eur-lex.europa.eu/eli/dir/2019/882/oj', cells: { prohibited_practices: 'present' } });   // a directive: EU only
     await matrixLaw(ctx, sid, { country: 'US', jurisdiction: 'United States — California', url: 'https://leginfo.legislature.ca.gov/test', cells: { transparency_users: 'present' } });
+    await matrixLaw(ctx, sid, { country: 'US', jurisdiction: 'United States — New York City', url: 'https://legistar.council.nyc.gov/test', cells: { penalties: 'present' } });   // a local law
     await gov(ctx.db, sid, 'US', 'GOV-OVR-03', 'no');   // a federal value, so the US is a unit
     const e = await computeEdition(ctx.db, { by: 'test', now: new Date('2026-12-08T10:00:00Z') });
     const u = (c: string) => e.data.units.find((x) => x.code === c);
@@ -364,8 +367,10 @@ describe('Accountability Index: owner decisions of 8 Dec 2026', () => {
     expect(u('CH')).toBeUndefined();                                          // not a member state
     expect(u('US-CA')!.indicators.R1!.value).toBe(1);
     expect(u('US')!.indicators.R1!.value).toBeNull();                         // federal measures only
-    expect(u('US')!.subnational).toMatchObject({ count: 1, states: 1 });
+    expect(u('US')!.indicators.E4!.value).toBeNull();                         // a city law never counts for the US
+    expect(u('US')!.subnational).toMatchObject({ count: 2, states: 1 });       // CA law + NYC local law
     expect(u('US')!.subnational!.laws[0]).toMatchObject({ unit: 'US-CA', page: expect.stringMatching(/^\/ai-law-provisions\/\?law=/) });
+    expect(u('US')!.subnational!.laws[1]).toMatchObject({ unit: null });
     expect(e.data.indicator_coverage!.R1).toBeGreaterThanOrEqual(29);         // EU + 27 members + US-CA
     // not enough evidence: listed with coverage, not scored, never filled in
     expect(u('DE')!.scored).toBe(false); expect(u('DE')!.score).toBeNull();

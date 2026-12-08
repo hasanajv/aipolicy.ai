@@ -81,9 +81,10 @@ const ALIASES: Record<string, string> = {
 };
 const sqlStr = (v: string) => `'${v.replace(/'/g, "''")}'`;
 const VALUES = (m: Record<string, string>, swap = false) => Object.entries(m).map(([k, v]) => `(${sqlStr(swap ? v.toLowerCase() : k)}, ${sqlStr(swap ? k : v)})`).join(', ');
-/** The state named in a text ("United States — California", "San Francisco, California", "Connecticut"), as US-XX, or NULL. */
+/** The state named in a text ("United States — California", "San Francisco, California", "Connecticut", "Oregon (state
+ *  court)"), as US-XX, or NULL. A trailing note in brackets is ignored. */
 const STATE_OF = (e: string) => `(SELECT 'US-' || s.c FROM (VALUES ${VALUES(US_STATES, true)}) s(n, c)
-    WHERE s.n = lower(btrim(regexp_replace(regexp_replace(${e}, '^United States( of America)?\\s*[—–:-]\\s*', '', 'i'), '^.*,\\s*', ''))) LIMIT 1)`;
+    WHERE s.n = lower(btrim(regexp_replace(regexp_replace(regexp_replace(${e}, '\\s*\\([^)]*\\)\\s*$', ''), '^United States( of America)?\\s*[—–:-]\\s*', '', 'i'), '^.*,\\s*', ''))) LIMIT 1)`;
 /** A jurisdiction written as a code or a name, as a unit code: a code as it is; "European Union" EU; a country by name
  *  (the countries table, then the aliases); "United States — <state>" the state. NULL when nothing matches. */
 export const UNIT_OF_NAME = (e: string) => `(CASE WHEN ${e} ~ '^(US-[A-Z]{2}|[A-Z]{2}|EU)$' THEN ${e}
@@ -103,6 +104,10 @@ const firstQuote = (o = 'o') => `(SELECT s.quote FROM obs_sources s WHERE s.reco
 export const EU_MEMBERS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'] as const;
 /** An EU act that applies directly: a regulation, recognised by its official ELI address (eur-lex …/eli/reg/…). */
 const EU_DIRECT = (url: string) => `(${url} ~* '^https?://eur-lex\\.europa\\.eu/eli/reg/')`;
+
+/** A register source filed under "US" counts for the United States only at national (federal) level: state and local
+ *  registers bind no federal body (owner decision, 8 Dec 2026). */
+const US_FEDERAL_ONLY = (s: string) => `NOT (${s}.jurisdiction = 'US' AND lower(coalesce(${s}.level, '')) !~ '^national')`;
 
 /** Published records of a database on the shared scaffold: one row per unit at the given level. */
 function OBS(dataset: string, table: string, cond: string, o: { level?: string; url?: string } = {}): string {
@@ -129,24 +134,28 @@ const IN_FORCE = `('in_force','partially_applicable','fully_applicable','amended
  *  recorded, like "unclear" and "not applicable". An EU regulation (directly applicable) also counts for every EU member
  *  state, marked "via EU law" (owner decision, 8 Dec 2026). A US state law counts for its state, never for the US. */
 function LPM(keys: string[]): string {
-  const home = `coalesce(${UNIT_OF_NAME('l.jurisdiction')}, r.country)`;
+  // A US law counts for the United States only when its jurisdiction is the United States itself (federal); a state law
+  // counts for its state; a local law (a city or county, e.g. New York City) counts for no unit and is listed as
+  // subnational activity beside the US score (owner decision, 8 Dec 2026: the US score uses federal measures only).
+  const home = `(CASE WHEN r.country = 'US' THEN ${UNIT_OF_NAME('l.jurisdiction')} ELSE coalesce(${UNIT_OF_NAME('l.jurisdiction')}, r.country) END)`;
   return `SELECT u.j, (CASE c.value WHEN 'present' THEN 1 ELSE 0.5 END)::numeric AS level, count(*)::int AS n,
       jsonb_agg(${ref('law-provisions', `l.id || ':' || c.provision_key`, `l.short_name || ' (' || coalesce(c.articles, 'article not stated') || ')' || CASE WHEN u.via THEN ' (via EU law)' ELSE '' END`, `'/ai-law-provisions/?law=' || l.id`, 'coalesce(c.source_url, r.official_url)', 'c.quote', `, 'via', CASE WHEN u.via THEN 'EU law' END`)} ORDER BY l.id, c.provision_key) AS refs
     FROM lpm_cells c JOIN lpm_laws l ON l.id = c.law_id AND l.codebook_version = c.codebook_version
     JOIN intel_records r ON r.id = l.record_id
     CROSS JOIN LATERAL (SELECT ${home} AS j, false AS via
       UNION ALL SELECT m.c, true FROM (VALUES ${EU_MEMBERS.map((m) => `('${m}')`).join(', ')}) m(c) WHERE ${home} = 'EU' AND ${EU_DIRECT('r.official_url')}) u
-    WHERE c.state = 'published' AND c.value IN ('present','partial') AND c.provision_key IN (${keys.map((k) => `'${k}'`).join(', ')})
+    WHERE u.j IS NOT NULL AND c.state = 'published' AND c.value IN ('present','partial') AND c.provision_key IN (${keys.map((k) => `'${k}'`).join(', ')})
       AND r.state = 'published' AND r.deleted_at IS NULL AND r.status IN ${IN_FORCE}
     GROUP BY 1, 2`;
 }
 
-/** United States (owner decision, 8 Dec 2026): the US score uses federal measures only. State laws coded in the AI Law
- *  Provision Matrix (published, of a US state) are shown beside it as "subnational activity": count and links. */
+/** United States (owner decision, 8 Dec 2026): the US score uses federal measures only. State and local laws coded in
+ *  the AI Law Provision Matrix (published, of the US but not federal) are shown beside it as "subnational activity":
+ *  count and links. A local law (unit NULL, e.g. New York City) is listed but counts for no unit. */
 export const US_SUBNATIONAL = `SELECT l.id, l.short_name AS title, ${UNIT_OF_NAME('l.jurisdiction')} AS unit, l.jurisdiction AS place, r.status,
     '/ai-law-provisions/?law=' || l.id AS page, r.official_url
   FROM lpm_laws l JOIN intel_records r ON r.id = l.record_id
-  WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.country = 'US' AND ${UNIT_OF_NAME('l.jurisdiction')} LIKE 'US-%'
+  WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.country = 'US' AND coalesce(${UNIT_OF_NAME('l.jurisdiction')}, '') <> 'US'
   ORDER BY l.jurisdiction, l.short_name`;
 
 /** Governance Implementation: the latest CONFIRMED observation of an APPROVED indicator per jurisdiction.
@@ -187,6 +196,7 @@ const REGISTER = `SELECT s.jurisdiction AS j, (CASE WHEN s.level IN ('national',
     jsonb_agg(${ref('algorithm-register', 's.id', `s.name || ' (' || x.n || ' entries held)'`, `'/intelligence-hub/algorithm-register/country/?code=' || s.jurisdiction`, 's.url')} ORDER BY s.id) AS refs
   FROM algo_sources s JOIN LATERAL (SELECT count(*)::int AS n FROM algo_systems a WHERE a.source_id = s.id AND a.withdrawn_at IS NULL AND a.hidden_at IS NULL) x ON true
   WHERE s.kind = 'official_register' AND s.ingested AND s.url IS NOT NULL AND x.n > 0 AND s.jurisdiction ~ '^([A-Z]{2}|EU|US-[A-Z]{2})$'
+    AND ${US_FEDERAL_ONLY('s')}
   GROUP BY 1, 2`;
 /** The Register's coverage list (Phase 6 check, findings 5 and 9): an official register FOUND at national or Union level
  *  counts 1 with its URL, whether or not the Register holds its entries yet (our backlog is not the jurisdiction's).
@@ -203,7 +213,7 @@ const REGISTER_COVERAGE = `SELECT c.iso2 AS j, 1::numeric AS level, count(*)::in
 const REGISTER_IA_SHARE = `WITH e AS (
     SELECT a.jurisdiction AS j, a.source_id, a.impact_assessment FROM algo_systems a JOIN algo_sources s ON s.id = a.source_id
     WHERE s.kind = 'official_register' AND s.url IS NOT NULL AND a.withdrawn_at IS NULL AND a.hidden_at IS NULL AND a.jurisdiction ~ '^([A-Z]{2}|EU|US-[A-Z]{2})$'
-      AND jsonb_typeof(s.fields_available) = 'array' AND s.fields_available ? 'impact_assessment')
+      AND jsonb_typeof(s.fields_available) = 'array' AND s.fields_available ? 'impact_assessment' AND ${US_FEDERAL_ONLY('s')})
   SELECT e.j, round(avg(CASE WHEN e.impact_assessment <> 'not_stated' THEN 1 ELSE 0 END)::numeric, 4) AS level, count(*)::int AS n,
     (SELECT jsonb_agg(${ref('algorithm-register', 's.id', `s.name || ' (register entries held)'`, `'/intelligence-hub/algorithm-register/country/?code=' || e.j`, 's.url')} ORDER BY s.id)
        FROM algo_sources s WHERE s.id IN (SELECT DISTINCT e2.source_id FROM e e2 WHERE e2.j = e.j)) AS refs
@@ -231,23 +241,23 @@ const NR_DEFAULT = 'Not recorded when no published record of the sources gives a
 const INDICATORS_AS_WRITTEN: readonly Indicator[] = [
   // ------------------------------------------------------------------ 1. Rules
   { id: 'R1', pillar: 'rules', name: 'Transparency towards people affected', question: 'Does binding law require that people are told when AI is used on them?',
-    rule: 'Highest level among the published Provision Matrix cells "transparency towards users" of the jurisdiction\'s coded laws in force (present 1, partly 0.5); otherwise a confirmed Governance Implementation value of GOV-PST-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "transparency towards users" of the jurisdiction\'s coded laws in force (present 1, partly 0.5); otherwise a confirmed Governance Implementation value of GOV-PST-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law & Standards (AI Law Provision Matrix); Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['transparency_users'], 'transparency towards users'), gov('GOV-PST-01', 'Duty for public bodies to disclose their use of algorithmic or AI systems')] },
   { id: 'R2', pillar: 'rules', name: 'Human oversight', question: 'Does binding law require human oversight of AI systems?',
-    rule: 'Highest level among the published Provision Matrix cells "human oversight" of the coded laws in force; otherwise GOV-OVR-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "human oversight" of the coded laws in force; otherwise GOV-OVR-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law & Standards (AI Law Provision Matrix); Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['human_oversight'], 'human oversight'), gov('GOV-OVR-01', 'Human oversight required for high-risk or automated decisions')] },
   { id: 'R3', pillar: 'rules', name: 'Right to explanation or to contest', question: 'Does binding law give people a right to an explanation, to contest, or to redress?',
-    rule: 'Highest level among the published Provision Matrix cells "right to explanation", "complaint mechanism" and "redress" of the coded laws in force; otherwise GOV-CMP-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "right to explanation", "complaint mechanism" and "redress" of the coded laws in force; otherwise GOV-CMP-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law & Standards (AI Law Provision Matrix); Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['right_explanation', 'complaint_mechanism', 'redress'], 'right to explanation, complaint mechanism, redress'), gov('GOV-CMP-01', 'Right to explanation, human review or to contest an automated decision in law')] },
   { id: 'R4', pillar: 'rules', name: 'Prohibited uses', question: 'Does binding law prohibit some uses of AI?',
-    rule: 'Highest level among the published Provision Matrix cells "prohibited practices" of the coded laws in force; otherwise GOV-OVR-03 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "prohibited practices" of the coded laws in force; otherwise GOV-OVR-03 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law & Standards (AI Law Provision Matrix); Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['prohibited_practices'], 'prohibited practices'), gov('GOV-OVR-03', 'Prohibited AI practices defined in law')] },
   { id: 'R5', pillar: 'rules', name: 'Impact assessment required', question: 'Does binding law require an impact assessment before AI is used?',
-    rule: 'Highest level among the published Provision Matrix cells "impact assessment" of the coded laws in force; otherwise GOV-IAS-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "impact assessment" of the coded laws in force; otherwise GOV-IAS-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law & Standards (AI Law Provision Matrix); Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['impact_assessment'], 'impact assessment'), gov('GOV-IAS-01', 'Required impact assessment of algorithmic or AI systems used by public bodies')] },
 
@@ -276,12 +286,12 @@ const INDICATORS_AS_WRITTEN: readonly Indicator[] = [
 
   // ------------------------------------------------------------------ 3. Visible systems
   { id: 'V1', pillar: 'visible', name: 'Official algorithm register exists and is populated', question: 'Can the public look up which AI and algorithmic systems public bodies use?',
-    rule: 'An official register at national or Union level 1, whether or not the Global Algorithm Register holds its entries yet (linked to the register); regional or local registers only 0.5. Otherwise GOV-REG-01 (yes 1, no 0). aipolicy\'s own search that found no register is not recorded.',
+    rule: 'An official register at national or Union level 1, whether or not the Global Algorithm Register holds its entries yet (linked to the register); regional or local registers only 0.5 (registers of US states and cities do not count for the United States). Otherwise GOV-REG-01 (yes 1, no 0). aipolicy\'s own search that found no register is not recorded.',
     database: 'Global Algorithm Register; Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [yes('Global Algorithm Register: official registers held', null, 'algo_sources', REGISTER), yes('Global Algorithm Register coverage list: official national register found (with its address)', null, 'algo_coverage', REGISTER_COVERAGE),
       gov('GOV-REG-01', 'Official public register of algorithmic or AI systems at national or Union level')] },
   { id: 'V2', pillar: 'visible', name: 'Register entries say whether an impact assessment was made', question: 'Do the register entries tell the public whether the system was assessed?',
-    rule: 'Share of the jurisdiction\'s held official-register entries whose impact-assessment field is stated (not "not stated"), only for registers that publish an impact-assessment field. Where no such register is held, the indicator does not apply and is not recorded.',
+    rule: 'Share of the jurisdiction\'s held official-register entries whose impact-assessment field is stated (not "not stated"), only for registers that publish an impact-assessment field (for the United States, federal registers only). Where no such register is held, the indicator does not apply and is not recorded.',
     database: 'Global Algorithm Register', notRecorded: NR_DEFAULT,
     sources: [level('Global Algorithm Register: share of entries stating an impact assessment', null, 'algo_systems', REGISTER_IA_SHARE)] },
   { id: 'V3', pillar: 'visible', name: 'Impact assessments published', question: 'Has at least one completed AI impact assessment been published?',
@@ -331,7 +341,7 @@ const INDICATORS_AS_WRITTEN: readonly Indicator[] = [
     database: 'AI Enforcement & Litigation Tracker', notRecorded: NR_DEFAULT,
     sources: [level('Enforcement: share of decisions with the official decision text', 'enforcement', 'enf_actions', OBS_SHARE('enforcement', 'enf_actions', ENF_DECIDED, `x.official_decision_url IS NOT NULL`, 'x.official_decision_url', MIN_DECISIONS))] },
   { id: 'E4', pillar: 'enforcement', name: 'Power to sanction', question: 'Can breaches of AI rules be sanctioned?',
-    rule: 'Highest level among the published Provision Matrix cells "penalties" of the coded laws in force; otherwise GOV-ENF-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
+    rule: 'Highest level among the published Provision Matrix cells "penalties" of the coded laws in force; otherwise GOV-ENF-01 (yes 1, no 0). An EU regulation counts for every EU member state (via EU law); a US state law counts for its state, not for the United States, and a US local law (such as a New York City law) counts for no unit. A provision missing from one coded law is not recorded (other laws may not be coded yet).',
     database: 'AI Law Provision Matrix; Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [lpm(['penalties'], 'penalties'), gov('GOV-ENF-01', 'Power to sanction breaches of AI rules')] },
   { id: 'E5', pillar: 'enforcement', name: 'Sanction imposed', question: 'Has a sanction been imposed in a case concerning AI?',

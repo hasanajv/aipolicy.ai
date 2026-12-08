@@ -1,6 +1,21 @@
 {
-  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entry v1.19.0 (8 Dec 2026) is published under the owner's decisions of 8 Dec 2026.",
+  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026.",
   "entries": [
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions 1 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md); a correction found by an independent check of v1.19.0.",
+      "version": "v1.19.1",
+      "date": "2026-12-08",
+      "tag": "research · correction",
+      "title": "AI Accountability Index: United States counts federal measures only",
+      "desc": "Correction to the first edition: some state and city measures had counted for the United States. The edition is recomputed as December 2026, version 2; version 1 stays listed as replaced.",
+      "bullets": [
+        "New York City Local Law 144 (a city law) no longer counts for the United States. It is listed beside the US entry as subnational activity and counts for no unit.",
+        "Five enforcement records of state courts or a state attorney general (Texas, Indiana, Illinois, California) now count for their state, not for the United States. Each record keeps its history.",
+        "Registers of US states and cities no longer count for the United States in the register indicators.",
+        "Jurisdictions written with a note in brackets, such as \"Oregon (state court)\", are now read as the state.",
+        "Still no jurisdiction has enough evidence to be scored."
+      ]
+    },
     {
       "_status": "Published on 8 Dec 2026 under the owner's decisions 1 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md); wording decided by Claude under decision 3.",
       "version": "v1.19.0",

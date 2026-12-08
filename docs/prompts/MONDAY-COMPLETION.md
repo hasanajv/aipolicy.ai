@@ -192,7 +192,7 @@ Design (binding):
 - **P6.D.4** Pillar 4, Tested systems (Evaluation & Audit): DONE (same).
 - **P6.D.5** Pillar 5, Enforcement (Enforcement & Litigation): DONE (same).
 - **P6.D.6** Pillar 6, Redress (Where to turn, Remedy): DONE (same; Where to turn is only 3 of 20 jurisdictions, see P2.A.2).
-- **P6.D.7** Other design bullets (coding rules, 80% per pillar, robustness, edition rules, the "no evidence found" rule): DONE (8 Dec, owner decision 1): no evidence = not recorded, never 0 (also a matrix "absent" in one law); 80% per pillar kept, not lowered; method 1.1 in `docs/INDEX-METHOD.md` and on the method page.
+- **P6.D.7** Other design bullets (coding rules, 80% per pillar, robustness, edition rules, the "no evidence found" rule): DONE (8 Dec, owner decision 1): no evidence = not recorded, never 0 (also a matrix "absent" in one law); 80% per pillar kept, not lowered; method 1.1 in `docs/INDEX-METHOD.md` and on the method page. Checker fix (8 Dec): US federal-only rule tightened (NYC Local Law 144, 5 state-court/state-AG enforcement records and state/city registers no longer count for the US); edition 2026-12 v2 published, v1 kept as replaced; changelog v1.19.1.
 
 Pages, admin and monthly updates:
 - **P6.PA.1** Public pages (`/research/index/`, jurisdiction, method), featured first card, "Challenge a score" contact topic: DONE as built; public pages behind the switch (progress line 72). (checked: pages in `site/src/pages/research/`; removed from the launch build while the switch is off)

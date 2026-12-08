@@ -20,7 +20,7 @@ const UNIT_RE = /^([A-Z]{2}|EU|US-[A-Z]{2})$/;
  *  regulation counts for a member state. */
 export interface Ref { dataset: string; id: string; title: string; page: string; official_url: string | null; quote?: string | null; via?: string | null }
 /** United States: state laws shown beside the federal-only score (owner decision, 8 Dec 2026). */
-export interface Subnational { note: string; count: number; states: number; laws: { id: string; title: string; unit: string; place: string; status: string; page: string; official_url: string | null }[] }
+export interface Subnational { note: string; count: number; states: number; laws: { id: string; title: string; unit: string | null; place: string; status: string; page: string; official_url: string | null }[] }
 export interface IndicatorValue { value: number | null; n: number; evidence: Ref[]; sources: string[] }
 export interface UnitData {
   code: string; kind: 'country' | 'us_state'; name: string;
@@ -102,8 +102,8 @@ export async function computeData(db: Db): Promise<EditionData> {
   const us = units.find((u) => u.code === 'US');
   if (us) {
     const laws = (await db.query<any>(US_SUBNATIONAL).catch(() => ({ rows: [] }))).rows;
-    us.subnational = { note: 'The United States score uses federal measures only. State laws bind only their state, so they do not raise the national score; they are listed here as subnational activity and count for each state in the US-states table.',
-      count: laws.length, states: new Set(laws.map((l: any) => l.unit)).size, laws };
+    us.subnational = { note: 'The United States score uses federal measures only. State and local laws bind only their state or city, so they do not raise the national score; they are listed here as subnational activity. A state law counts for its state in the US-states table; a local law (such as a New York City law) counts for no unit.',
+      count: laws.length, states: new Set(laws.map((l: any) => l.unit).filter(Boolean)).size, laws };
   }
   const rob: EditionData['robustness'] = { country: null, us_state: null };
   for (const kind of ['country', 'us_state'] as const) {
