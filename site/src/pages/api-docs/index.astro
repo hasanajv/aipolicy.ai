@@ -9,18 +9,18 @@ const API = (import.meta.env.PUBLIC_API_BASE || '') === 'same-origin' ? '' : (im
 ---
 <BaseLayout title={T.pageTitle} description={T.metaDescription} noindex={T.listing.listed !== true}>
   <section class="ad" style="max-width:860px; margin:0 auto; padding:72px 32px 100px;">
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{T.eyebrow}</div>
+    <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">{T.eyebrow}</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 20px;">{T.title}</h1>
-    <p style="font-size:17px; line-height:1.7; color:#3A3F4B; margin:0 0 36px;">{T.lede}</p>
+    <p style="font-size:1.0625rem; line-height:1.7; color:#3A3F4B; margin:0 0 36px;">{T.lede}</p>
     {T.sections.map((s) => (
       <section id={s.id} style="margin:0 0 32px;">
-        <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:22px; margin:0 0 12px;">{s.heading}</h2>
-        {s.paragraphs.map((p) => <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0 0 12px; overflow-wrap:anywhere;">{p}</p>)}
+        <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:1.375rem; margin:0 0 12px;">{s.heading}</h2>
+        {s.paragraphs.map((p) => <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; margin:0 0 12px; overflow-wrap:anywhere;">{p}</p>)}
       </section>
     ))}
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:22px; margin:8px 0 12px;">{T.endpointsHeading}</h2>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; font-size:1.375rem; margin:8px 0 12px;">{T.endpointsHeading}</h2>
     <p><a href={`${API}/v1/openapi.json`} rel="noopener">{T.openApiLink}</a></p>
-    <div id="ad-endpoints" data-api={API} data-loading={T.endpointsLoading} data-unavailable={T.endpointsUnavailable} style="font-size:14px; line-height:1.55;">{T.endpointsLoading}</div>
+    <div id="ad-endpoints" data-api={API} data-loading={T.endpointsLoading} data-unavailable={T.endpointsUnavailable} style="font-size:0.875rem; line-height:1.55;">{T.endpointsLoading}</div>
   </section>
   <script>
     const box = document.getElementById('ad-endpoints');
@@ -34,7 +34,7 @@ const API = (import.meta.env.PUBLIC_API_BASE || '') === 'same-origin' ? '' : (im
         }
         box.textContent = '';
         for (const [tag, ops] of byTag) {
-          const h = document.createElement('h3'); h.textContent = tag; h.style.cssText = 'font-size:16px; margin:20px 0 6px;';
+          const h = document.createElement('h3'); h.textContent = tag; h.style.cssText = 'font-size:1rem; margin:20px 0 6px;';
           const ul = document.createElement('ul'); ul.style.cssText = 'margin:0; padding-left:18px;';
           for (const [m, p, s] of ops) { const li = document.createElement('li'); const c = document.createElement('code'); c.textContent = `${m} ${p}`; li.append(c, ` — ${s}`); li.style.overflowWrap = 'anywhere'; ul.append(li); }
           box.append(h, ul);

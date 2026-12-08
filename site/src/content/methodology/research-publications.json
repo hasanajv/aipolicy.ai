@@ -424,7 +424,7 @@
       "id": "versions",
       "h": "10. Versions, downloads and citation",
       "plain": [
-        "Downloads are open without an account. The observatory tracker data are also offered as JSON, CSV and a data package."
+        "Downloads are free with a reader account. The observatory tracker data are also offered as JSON, CSV and a data package."
       ],
       "shared": [
         "downloads",
@@ -433,7 +433,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/research-publications/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). Research Publications, {edition}. https://aipolicy.ai/research-publications/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

@@ -28,6 +28,15 @@ export const RULES_IN_PRACTICE_SOURCES: PracticeSource[] = [
   // Asia-Pacific (RIP-6)
   { id: 'jp-cao-ai', role: 'official', collect: false, note: 'Cabinet Office: AI Strategy Headquarters page (www8.cao.go.jp/cstp/ai/ai_hq/ai_hq.html), AI Basic Plan and guidelines' },
   { id: 'kr-msit-press', role: 'official', collect: false, note: 'press list loaded by a script, unreadable by a plain request on 7 Dec 2026: read by a person' },
+  // Deep research round 2 (8 Dec 2026; search rules RIP-8..RIP-10): new sources (code-sources.ts) and registered ones now read
+  { id: 'eu-ai-act-service-desk', role: 'official', collect: false, note: 'AI Act timeline and national resources (RIP-8)' },
+  { id: 'eu-publications-cellar-legal-texts', role: 'official', collect: false, note: 'Official Journal acts amending or implementing the AI Act, read at the Publications Office when EUR-Lex refuses (RIP-8)' },
+  { id: 'us-doj-ag-memoranda', role: 'official', collect: false, note: 'Attorney General deliveries under executive orders (RIP-3)' },
+  { id: 'us-co-ag-news', role: 'official', collect: false, note: 'coag.gov/ai/: Colorado AI Act and Chatbot Safety Act rule-making pages (RIP-9)' },
+  { id: 'us-ca-cppa-regulations', role: 'official', collect: false, note: 'CPPA rule-makings (RIP-9)' },
+  { id: 'us-tx-dir-public-sector-ai', role: 'official', collect: false, note: 'Texas DIR AI programmes (RIP-9)' },
+  { id: 'us-tx-legislature-online', role: 'official', collect: false, note: 'enrolled Texas bill texts (RIP-9)' },
+  { id: 'gb-legislation-ukpga-feed', role: 'official', collect: false, note: 'sections of UK Acts that set reporting duties on the state (Data (Use and Access) Act 2025 ss. 135-137) (RIP-10)' },
 ];
 
 /** Link the tracker's sources that exist in the registry (idempotent; a person's later change of `collect` is kept). */

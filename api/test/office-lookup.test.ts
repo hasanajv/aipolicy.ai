@@ -25,7 +25,7 @@ import { applyLive, liveStatus } from '../src/algorithms/office-lookup/live.js';
 import { officeDetail } from '../src/algorithms/office-lookup/read.js';
 import { loadTemplates, recordCheck, monthlyRecheck, judgingWords, TEMPLATES_FILE } from '../src/algorithms/office-lookup/templates.js';
 import { monthlyOfficeLookup } from '../src/algorithms/office-lookup/monthly.js';
-import { embedChart, parseChartId, hostOf, countLoad, loadsReport, embedSvg, creditLine } from '../src/modules/embeds/index.js';
+import { embedChart, parseChartId, hostOf, countLoad, loadsReport, embedSvg, creditLine, EMBED_LICENCE } from '../src/modules/embeds/index.js';
 
 // ------------------------------------------------------------------ fixtures (invented bodies, example.org addresses)
 let seq = 0;
@@ -320,7 +320,9 @@ describe('chart embeds', () => {
     const res = await app.request('/v1/embeds/ot.enforcement.records.b?edition=2026-11');
     const body = await res.json() as any;
     expect(body.credit).toBe(creditLine('AI Enforcement & Litigation Tracker', 'November 2026').replace('AI Enforcement & Litigation Tracker', body.dataset));
-    expect(body.credit).not.toMatch(/CC BY/);   // the licence in the credit line waits for the owner
+    // CC BY 4.0 and the credit line "Source: AIPolicy (aipolicy.ai)" (owner decision 2 of 8 Dec 2026)
+    expect(EMBED_LICENCE).toBe('CC BY 4.0');
+    expect(body.credit).toBe(`Source: AIPolicy (aipolicy.ai), ${body.dataset}, data as of November 2026, CC BY 4.0`);
     expect(res.headers.get('set-cookie')).toBeNull();
     const svg = await app.request('/v1/embeds/ot.enforcement.records.b.svg');
     expect(svg.headers.get('content-type')).toMatch(/image\/svg\+xml/);
@@ -344,13 +346,15 @@ describe('chart embeds', () => {
     expect(html).toMatch(/<svg[^>]+role="img"/);
     expect(html).toMatch(/<table>/);
     expect(html).toMatch(/data as of October 2026/);
+    expect(html).toContain('Source: AIPolicy (aipolicy.ai)');
+    expect(html).toContain('CC BY 4.0');
     expect(html).toMatch(/href="https:\/\/aipolicy\.ai\/enforcement\/"/);
     // an unpublished chart: the message and a link, no numbers
     const gone = await (await app.request('/v1/embeds/page/ot.enforcement.nothing.b/')).text();
     expect(gone).toMatch(/This chart is no longer published/);
     expect(gone).not.toMatch(/<svg|<table/);
     // every other answer keeps its frame protection
-    for (const path of ['/v1/embeds/ot.enforcement.records.b', '/v1/series/enforcement', '/v1/health']) {
+    for (const path of ['/v1/embeds/ot.enforcement.records.b', '/v1/embeds/ot.enforcement.records.b.svg', '/v1/series/enforcement', '/v1/health', '/v1/intel/export.csv', '/v1/account/me', '/v1/embeds/page-not/ot.enforcement.records.b/']) {
       const x = await app.request(path);
       expect(x.headers.get('content-security-policy') ?? '', path).toMatch(/frame-ancestors 'none'/);
       expect(x.headers.get('x-frame-options'), path).not.toBeNull();

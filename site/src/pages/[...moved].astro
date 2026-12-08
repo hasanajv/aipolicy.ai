@@ -21,7 +21,7 @@ const target = new URL(f.to, Astro.site ?? Astro.url).href;
     </script>
   </Fragment>
   <div class="arm-wrap moved" data-forward-to={f.to} style="padding:64px 0 96px">
-    <h1 style="font-family:'Sora',sans-serif;font-size:28px;margin:0 0 12px">{f.title}</h1>
+    <h1 style="font-family:'Sora',sans-serif;font-size:1.75rem;margin:0 0 12px">{f.title}</h1>
     <p>{fill(R.moved)} <a href={f.to}>{fill(R.open)} →</a></p>
   </div>
 </BaseLayout>

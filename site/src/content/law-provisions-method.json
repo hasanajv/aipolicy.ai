@@ -888,10 +888,19 @@
         "307 of 310 (99.0 %)",
         "304 confirmed, 6 held",
         "308 confirmed; 2 wait for a person"
+       ],
+       [
+        "All three",
+        "30 instruments, 930 answers",
+        "922 of 930 unchanged",
+        "917 of 930 (98.6 %)",
+        "909 confirmed, 21 held",
+        "925 confirmed; 5 wait for a person"
        ]
       ]
      },
      "paragraphs": [
+      "Agreement rate between the two runs: 917 of 930 answers (98.6 %) had the same value in both runs, before any rule was added (batch 1: 97.8 %, batch 2: 98.8 %, batch 3: 99.0 %). It is the share of answers on which two separate readings agreed, not a measure of agreement between two people: both readings are by the same AI model (see \"What AI-checked means here\").",
       "\"Same value\" means the two runs chose the same one of the five values. \"Confirmed\" is stricter: the second run accepted the value, the article, the quotation and the recorded fields. An answer can have the same value and still be held, for example when an amount was put in the wrong field.",
       "The second pass is by the same coder, so it shows consistency and nothing more.",
       "Batch 1. The nine held answers were decided by the eight boundary sentences of codebook version 2. Eleven answers changed, and the second run confirmed all eleven. One other answer became doubtful under a new sentence. Five answers were later coded again under version 3 and re-checked.",
@@ -1327,8 +1336,8 @@
      "id": "cite",
      "summary": "How to cite",
      "paragraphs": [
-      "The whole matrix: aipolicy (2026). AI Law Provision Matrix, codebook version 3. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).",
-      "One answer: aipolicy (2026). AI Law Provision Matrix: [law], [question], coded on [coding date], codebook version [n], version [n] of the answer. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).",
+      "The whole matrix: AIPolicy (2026). AI Law Provision Matrix, codebook version 3. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).",
+      "One answer: AIPolicy (2026). AI Law Provision Matrix: [law], [question], coded on [coding date], codebook version [n], version [n] of the answer. https://aipolicy.ai/ai-law-provisions/ (accessed [date]).",
       "For the wording of a law, cite the law itself. The matrix gives the article and the official address for that purpose."
      ],
      "order": [

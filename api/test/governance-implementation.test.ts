@@ -243,7 +243,7 @@ describe('governance implementation — derivation, confirmation and the public 
     const files = async () => {
       const all: Record<string, unknown> = {};
       for (const f of FILES) {
-        expect((await ctx.callAnon('GET', `/v1/governance-implementation${f}`)).status, f).toBe(200);   // open without an account (owner, 1 Dec 2026)
+        expect((await ctx.callAnon('GET', `/v1/governance-implementation${f}`)).status, f).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
         const r = await ctx.call('GET', `/v1/governance-implementation${f}`);
         expect(r.status, f).toBe(200);
         if (f.endsWith('.json')) {

@@ -9,6 +9,8 @@
 import { on, shown } from '../../lib/features.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import O from '../../content/arms/observatories.json';
+import EMPTY from '../../content/empty-states.json';   // honest empty states (Track A, 8 Dec 2026)
+const emptyNote = (map, key) => (map[key] ? EMPTY.notes[map[key]] : null);
 import { sourceFor, scopedSource, useGet, dateText, monthText, num, rangeText, fill } from './obs/data.js';
 import { ChartCard } from './obs/Charts.jsx';
 import { TrackersSection } from './obs/Trackers.jsx';
@@ -81,14 +83,14 @@ export function ObservatoryCards({ preview }) {
             <div class="obs-product__tracks">
               <p class="obs-product__k">{active ? O.card.tracks : O.card.plannedTracks}</p>
               <ul>{active && !trackers.length ? (o.parts ?? []).filter(shown).map((p) => <li>{p.label}</li>)
-                : active ? [...trackers].sort((a, b) => (b.items > 0) - (a.items > 0)).map((t) => <li>{t.label}{t.items != null && <span class="obs-product__n">{num(t.items)}</span>}</li>)
+                : active ? [...trackers].sort((a, b) => (b.items > 0) - (a.items > 0)).map((t) => <li>{t.label}{t.items != null && (t.items === 0 && emptyNote(EMPTY.trackers, t.key) ? <span class="obs-product__n obs-product__n--none">{EMPTY.label}</span> : <span class="obs-product__n">{num(t.items)}</span>)}</li>)
                 : (x?.planned?.length ? x.planned : (o.parts ?? []).flatMap((p) => O.views.find((v) => v.api === p.api)?.monitors ?? [])).map((t) => <li>{t}</li>)}</ul>
             </div>
             <p class="obs-product__foot">
               <span class="obs-product__activity">
                 {s.state === 'loading' ? O.loading : s.state === 'ok' && x?.latest_activity
                   ? <>{O.card.latest}: <strong>{dateText(x.latest_activity)}</strong> · {num(x.published_items)} {preview ? O.preview.state.candidate.toLowerCase() : O.card.published}</>
-                  : O.card.noActivity}
+                  : emptyNote(EMPTY.cards, o.slug) ?? O.card.noActivity}
               </span>
               {active && <a class="obs-product__explore" href={`/observatories/${o.slug}/?tab=explore`}>{XT.ui.open} <span aria-hidden="true">→</span></a>}
               <span class="obs-product__open" aria-hidden="true">{O.card.open} →</span>
@@ -209,11 +211,17 @@ function Summary({ src, overview, preview, o }) {
     <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><div><p class="obs-glance__lead">{O.summary.inBuild}</p>
       <ul class="obs-glance__planned">{o.monitors.map((m) => <li>{m}</li>)}</ul><p class="obs-small">{O.trackers.inBuildNote}</p><EmptyLinks /></div></div>);
   if (!s.data) return <div class="obs-glance obs-glance--loading" aria-busy="true"><p class="obs-small">{s.state === 'failed' ? O.failed : O.loading}</p></div>;
-  if (nothing) return <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><div><p class="obs-glance__lead">{preview ? O.summary.emptyPreview : O.summary.empty}</p><EmptyLinks /></div></div>;
+  if (nothing) return <div class="obs-glance obs-glance--empty"><span class="obs-pulse" aria-hidden="true" /><div><p class="obs-glance__lead">{preview ? O.summary.emptyPreview : emptyNote(EMPTY.observatories, o?.api) ?? O.summary.empty}</p><EmptyLinks /></div></div>;
   return (
     <div class="obs-glance">
       <dl class="obs-heads" data-no-justify>
-        {heads.map((h) => (
+        {heads.map((h) => { const none = !h.value && !h.text && emptyNote(EMPTY.headlines, `${o?.api}/${h.id}`); return none ? (
+          <div class={`obs-head obs-head--${h.kind} obs-head--none`}>
+            <dt>{h.label}</dt>
+            <dd><span class="obs-head__text">{EMPTY.label}</span></dd>
+            <dd class="obs-head__basis">{none}</dd>
+          </div>
+        ) : (
           <div class={`obs-head obs-head--${h.kind}`}>
             <dt>{h.label}</dt>
             <dd>
@@ -225,7 +233,7 @@ function Summary({ src, overview, preview, o }) {
             </dd>
             <dd class="obs-head__basis">{strip(h.basis)}</dd>
           </div>
-        ))}
+        ); })}
       </dl>
       <div class="obs-glance__body">
         {overview?.lead_chart && <div class="obs-glance__chart">{lead ? <ChartCard chart={lead} O={O} preview={!!preview} lead /> : <p class="obs-small">{ind.state === 'failed' ? O.failed : O.loading}</p>}</div>}

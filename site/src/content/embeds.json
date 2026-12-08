@@ -1,6 +1,6 @@
 {
- "_status": "NEW WORDING under decision P (Monday prompt of 7 Dec 2026, Phase 9 B; listed in docs/WORDING-PACK-MONDAY.md \"Phase 9\"). Hidden (site feature chartEmbeds) until the owner approves the licence named in the credit line. `licence` is empty until then: the credit line is then shown without a licence; with the owner's OK it becomes \"CC BY 4.0\" here and in api/src/modules/embeds/index.ts EMBED_LICENCE.",
- "licence": "",
+ "_status": "Approved under owner decision 2 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md): CC BY 4.0, credit line \"Source: AIPolicy (aipolicy.ai)\"; the same licence in api/src/modules/embeds/index.ts EMBED_LICENCE. Shown with the site feature chartEmbeds (on).",
+ "licence": "CC BY 4.0",
  "button": "Embed",
  "panelTitle": "Embed this chart",
  "fixed": "Fixed at this edition",
@@ -14,7 +14,7 @@
  "png": "Download PNG",
  "svg": "Download SVG",
  "credit": "Credit line",
- "creditTemplate": "Source: aipolicy, {dataset}, data as of {date}{licence}, aipolicy.ai",
+ "creditTemplate": "Source: AIPolicy (aipolicy.ai), {dataset}, data as of {date}{licence}",
  "help": "How embedding works",
  "unpublished": "This chart is no longer published.",
  "unpublishedLink": "See the current figures on aipolicy",
@@ -27,10 +27,10 @@
  "noscript": "The chart as an image.",
  "page": {
   "title": "Use our charts",
-  "lede": "You can put aipolicy's charts on your own site. Each one carries its source, the date of its data and a link back.",
+  "lede": "You can put AIPolicy's charts on your own site, free under CC BY 4.0. Each one carries its source, the date of its data and a link back.",
   "sections": [
    { "h": "Two choices", "p": "\"Fixed at this edition\" never changes: an article published today keeps showing what its author saw. It is offered for charts whose past months are never recounted. \"Always latest\" updates with each monthly update; if the chart is no longer published (for example because too few records remain), it says so and links back, instead of showing old or partial numbers." },
-   { "h": "The credit line", "p": "Every embedded chart shows the credit line \"Source: aipolicy, [database], data as of [date], aipolicy.ai\". Please keep it, also under a downloaded image." },
+   { "h": "Licence and credit line", "p": "The charts and their data are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): you may reuse them, also commercially, as long as you credit the source. Every embedded chart shows the credit line \"Source: AIPolicy (aipolicy.ai), [database], data as of [date], CC BY 4.0\". Please keep it, also under a downloaded image." },
    { "h": "Privacy", "p": "Embedded charts set no cookies and track no one. We count how often each chart is loaded and on which website domain, nothing else." },
    { "h": "Accessibility", "p": "Each embedded chart has a table view with every value, works from 300 pixels wide, in light and dark mode, and shows a plain image when JavaScript is off." }
   ]

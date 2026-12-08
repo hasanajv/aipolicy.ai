@@ -4,9 +4,9 @@
    .is-plain      the existing layout exactly as before (the notes, footer, timeline and cite block are folded away). */
 .rs, .rs * { box-sizing: border-box; }
 .rs-tools { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 22px; }
-.rs-tools__m { font: 600 13.5px Sora, sans-serif; color: var(--ink); }
+.rs-tools__m { font: 600 0.8438rem Sora, sans-serif; color: var(--ink); }
 .rs-switch { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 999px; overflow: hidden; background: #fff; }
-.rs-switch button { font: 600 13px Sora, sans-serif; border: 0; background: transparent; padding: 8px 14px; cursor: pointer; color: var(--ink); min-height: 40px; }
+.rs-switch button { font: 600 0.8125rem Sora, sans-serif; border: 0; background: transparent; padding: 8px 14px; cursor: pointer; color: var(--ink); min-height: 40px; }
 .rs-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .rs-switch button:focus-visible, .rs-note:focus-visible, .rs-cite:focus-visible, .rs-btn:focus-visible, .rs-tools__m:focus-visible, .rs-obs > summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 /* the switch needs JavaScript; without it the annotated sheet is shown */
@@ -15,7 +15,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 /* ---------- the drawing: notes | sheet | notes ---------- */
 .rs-drawing { display: grid; grid-template-columns: 208px minmax(0, 1fr) 208px; gap: 40px; align-items: start; padding-bottom: 48px; }
 .rs-col { display: flex; flex-direction: column; gap: 28px; padding-top: 8px; min-width: 0; }
-.rs-howto { font-size: 14px; line-height: 1.5; color: var(--body); }
+.rs-howto { font-size: 0.875rem; line-height: 1.5; color: var(--body); }
 .rs-howto p { margin: 0 0 8px; }
 .rs-howto .ds-dim { margin-top: 14px; }
 .rs-note b { color: var(--ink); }
@@ -33,7 +33,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 .rs-foot .ds-titleblock > * { overflow-wrap: anywhere; }
 /* the numbered point on the sheet: shown where no leader line is drawn (narrow screens, print); set by the component */
 .rs [data-rs-n] { position: relative; }
-.rs.is-annotated [data-rs-n]::after { content: attr(data-rs-n); position: absolute; left: -11px; top: -11px; z-index: 2; display: none; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 50%; background: var(--sheet); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); font: 700 12px/1 var(--ds-mono); letter-spacing: 0; text-transform: none; font-style: normal; }
+.rs.is-annotated [data-rs-n]::after { content: attr(data-rs-n); position: absolute; left: -11px; top: -11px; z-index: 2; display: none; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 50%; background: var(--sheet); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); font: 700 0.75rem/1 var(--ds-mono); letter-spacing: 0; text-transform: none; font-style: normal; }
 /* inside the sheet the existing layouts read as one column, and what the sheet replaces is folded away */
 .rs.is-annotated [data-rs-plain] { display: none !important; }
 .rs.is-annotated .dv-rec { display: block; }
@@ -41,7 +41,7 @@ html:not(.ds-js) .rs-switch { display: none; }
 .rs.is-annotated .rp-side { position: static; }
 @media (min-width: 1280px) {
   /* wide screens: the drawing may be wider than the page column, so the sheet keeps a readable measure */
-  .rs.is-annotated .rs-drawing { --rs-w: min(calc(100vw - 72px), 1320px); width: var(--rs-w); margin-left: calc((100% - var(--rs-w)) / 2); grid-template-columns: 224px minmax(0, 1fr) 224px; gap: 48px; }
+  .rs.is-annotated .rs-drawing { --rs-w: min(calc(100vw - 72px), var(--page-max)); width: var(--rs-w); margin-left: calc((100% - var(--rs-w)) / 2); grid-template-columns: 14rem minmax(0, 1fr) 14rem; gap: 48px; }
 }
 @media (max-width: 1099.98px) {
   .rs-drawing { grid-template-columns: minmax(0, 1fr); gap: 20px; --ds-leaders: off; padding-bottom: 36px; }
@@ -57,9 +57,9 @@ html:not(.ds-js) .rs-switch { display: none; }
 @media (max-width: 760px) {
   .rs-col { grid-template-columns: minmax(0, 1fr); }
   .rs-doc { padding: 18px 14px 16px; box-shadow: none; }
-  .rs-switch button { min-height: 44px; font-size: 13.5px; }
+  .rs-switch button { min-height: 44px; font-size: 0.8438rem; }
   .rs-foot { gap: 16px; }
-  .rs.is-annotated [data-rs-n]::after { left: -9px; font-size: 13px; min-width: 24px; height: 24px; }
+  .rs.is-annotated [data-rs-n]::after { left: -9px; font-size: 0.8125rem; min-width: 24px; height: 24px; }
 }
 
 /* ---------- plain view: the page as it was ---------- */
@@ -69,13 +69,13 @@ html:not(.ds-js) .rs-switch { display: none; }
 
 /* ---------- version history ---------- */
 .rs-after { border-top: 1px solid var(--rule); padding-top: 40px; display: grid; gap: 48px; }
-.rs-tl .ds-sec-head h2, .rs-use h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
+.rs-tl .ds-sec-head h2, .rs-use h2 { font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 0; }
 .rs-tl__list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 0; }
 .rs-tl__i { position: relative; padding: 0 24px 0 0; border-top: 1.5px solid var(--ink); margin-top: 30px; }
 .rs-tl__d { position: absolute; top: -30px; left: 0; font-size: var(--ds-label); font-weight: 700; color: var(--red); }
 .rs-tl__dot { position: absolute; top: -7.5px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--paper); }
-.rs-tl__i h3 { font-size: 16px; margin: 18px 0 4px; letter-spacing: -.01em; }
-.rs-tl__i p { font-size: 14px; color: var(--body); line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
+.rs-tl__i h3 { font-size: 1rem; margin: 18px 0 4px; letter-spacing: -.01em; }
+.rs-tl__i p { font-size: 0.875rem; color: var(--body); line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
 .rs-tl__i--next { border-top-style: dashed; border-top-color: var(--rule-2); }
 .rs-tl__i--next .rs-tl__dot { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink), 0 0 0 3px var(--paper); }
 .rs-tl__i--next h3 { color: var(--muted); }
@@ -92,21 +92,21 @@ html:not(.ds-js) .rs-switch { display: none; }
 }
 
 /* ---------- cite and download ---------- */
-.rs-use { max-width: 760px; }
+.rs-use { max-width: 47.5rem; }
 .rs-use h2 { margin-bottom: 14px; }
-.rs-cite { font: 500 13px/1.6 var(--ds-mono); background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.rs-cite { font: 500 0.8125rem/1.6 var(--ds-mono); background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--ink); padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
 .rs-use__btns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-.rs-btn { font-size: 13.5px; padding: 10px 16px; min-height: 44px; }
+.rs-btn { font-size: 0.8438rem; padding: 10px 16px; min-height: 44px; }
 html:not(.ds-js) .rs-use__btns button { display: none; }
 
 /* ---------- the compact form: one value among many (a governance observation) ---------- */
 .rs-obs { margin-top: 8px; border-top: 1px dashed var(--rule-2); }
 .rs-obs > summary::-webkit-details-marker { display: none; }
-.rs-obs > summary::before { content: "+"; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.2px solid var(--rule-2); display: grid; place-items: center; font: 700 14px/1 var(--ds-mono); background: #fff; }
+.rs-obs > summary::before { content: "+"; flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.2px solid var(--rule-2); display: grid; place-items: center; font: 700 0.875rem/1 var(--ds-mono); background: #fff; }
 .rs-obs[open] > summary::before { content: "–"; background: var(--ink); color: #fff; border-color: var(--ink); }
-.rs-obs > summary { list-style: none; cursor: pointer; font: 600 13px Sora, sans-serif; color: var(--ink); padding: 10px 0; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.rs-obs > summary { list-style: none; cursor: pointer; font: 600 0.8125rem Sora, sans-serif; color: var(--ink); padding: 10px 0; min-height: 44px; display: flex; align-items: center; gap: 8px; }
 .rs-obs__list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
-.rs-obs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--body); }
+.rs-obs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; line-height: 1.5; color: var(--body); }
 .rs-obs__list b { color: var(--ink); display: block; }
 .rs-obs__list p { margin: 0; overflow-wrap: anywhere; }
 .rs-obs__list .ds-mono { font-size: var(--ds-label); color: var(--muted); }

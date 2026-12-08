@@ -411,5 +411,5 @@ thead th{position:sticky;top:0;background:var(--bg)}a{color:var(--fg)}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Compare proposals — aipolicy</title><style>${style}</style></head><body><main>`
     + `<h1>Compare proposals</h1><p class="m">Rows in order of date, not of preference; no score. "Not yet researched" is not a finding. Not yet reviewed by a person.</p>`
     + `<div class="w"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`
-    + `<p class="m">Source: aipolicy, AI Law &amp; Standards Database, data as of ${escH(date)}, aipolicy.ai · <a href="${escH(back)}" target="_blank" rel="noopener">Open on aipolicy</a></p></main></body></html>`;
+    + `<p class="m">Source: AIPolicy (aipolicy.ai), AI Law &amp; Standards Database, data as of ${escH(date)}, CC BY 4.0 · <a href="${escH(back)}" target="_blank" rel="noopener">Open on aipolicy</a></p></main></body></html>`;
 }

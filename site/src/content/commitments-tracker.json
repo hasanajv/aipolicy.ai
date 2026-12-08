@@ -31,7 +31,7 @@
     "filters": { "status": "Status", "topic": "Topic", "orgType": "Kind of organisation", "instrumentType": "Kind of instrument", "country": "Country", "all": "All" },
     "columns": { "promise": "Promise", "organisation": "Who made it", "status": "Status", "checkBy": "Check by", "country": "Country" },
     "count": "{n} published promises",
-    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "download": "Download (CSV, Excel, JSON): open data under CC BY 4.0, free with a reader account",
     "useTitle": "Use the data",
     "formats": { "csv": "Download as CSV", "xlsx": "Download as Excel", "json": "Download as JSON" },
     "licenceColumns": "Each row carries two licences: aipolicy's own work (CC BY 4.0) and the terms of the source it quotes.",

@@ -3,6 +3,27 @@
 Internal reference files for researchers and for the research rounds (docs/DATA-SCIENCE-REVIEW.md). Not published on the
 site; wording marked DRAFT awaits the owner.
 
+## Licence, downloads and citation (owner decisions 2 and 4 of 8 Dec 2026)
+
+- **Licence.** AIPolicy's own work in every database (selection, structure, codebooks, summaries, classifications) is
+  published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/). This covers every database, including Where to turn, the Commitments
+  Tracker and the Public AI Procurement Database. Quoted words of laws, authorities, notices and other sources keep their
+  own terms; every row carries both licences (`licence` and `source_licence`).
+- **Downloads.** CSV, Excel, JSON and the ZIP for R are free for anyone signed in with a free reader account
+  (`api/src/account/downloads.ts`; a visitor who is not signed in gets `401 sign_in_required`). Reading in the browser and
+  the read API need no account. There is no Zenodo deposit and no DOI for now; release packages built with
+  `research-release.mts` are not published.
+- **Citation.** The author is the platform, never a person: "AIPolicy (<year>). <dataset name>, version <version>, data
+  as of <date>. <URL> (accessed <date>)." The template of each database is in `ds_datasets.citation` (migration 386);
+  `CITATION.cff` and `CITATION.bib` in a release package name "AIPolicy" as author.
+- **Chart embeds.** CC BY 4.0, credit line "Source: AIPolicy (aipolicy.ai), <database>, data as of <date>, CC BY 4.0"
+  (`api/src/modules/embeds/index.ts`, `EMBED_LICENCE`).
+- **Agreement between readings.** Where it is computed, it is published on the method notes: the AI Law Provision
+  Matrix publishes the share of answers on which two separate runs agreed (917 of 930, 98.6 %, checks of 1 Dec 2026).
+  The research databases record the independent checker's corrections in prose (`batch-N-check.md`); per-field agreement
+  is counted from January 2027 (collection rule C8) and published with the method notes once computed.
+
 | File | What it is | Made by |
 |---|---|---|
 | `jurisdictions.csv`, `jurisdictions.json` | Every jurisdiction code aipolicy uses (198: 196 countries, `EU`, `INT`) with ISO 3166-1 alpha-3 and numeric codes, UN M49 region and sub-region, EU membership. Join key for World Bank, OECD and V-Dem data (`iso3`). `EU` and `INT` are aipolicy codes with no ISO equivalent. | `api/scripts/research-data-crosswalk.mts` (from `api/src/countries.ts` and the `i18n-iso-countries` package); a test checks the CSV is current |

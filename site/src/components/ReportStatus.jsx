@@ -69,14 +69,14 @@ export default class ReportStatus extends Component {
                 <h2 id="st-h" tabIndex={-1} class="visually-hidden">{r.reference}: {st.label}</h2>
                 <div class="st-status">
                   <span class="st-pill">{st.label}</span>
-                  <span style="font-size:13px; color:var(--muted)">{r.reference} · {t.submitted} {day(r.submittedOn)}</span>
+                  <span style="font-size:0.8125rem; color:var(--muted)">{r.reference} · {t.submitted} {day(r.submittedOn)}</span>
                 </div>
                 <ol class="st-steps" aria-label="Progress">
                   {t.stages.map((label, i) => <li class={i < stage ? 'is-done' : ''} aria-current={i + 1 === stage ? 'step' : undefined}>{label}</li>)}
                 </ol>
-                <p style="font-size:15px; line-height:1.6; margin:0 0 30px">{st.text}</p>
+                <p style="font-size:0.9375rem; line-height:1.6; margin:0 0 30px">{st.text}</p>
 
-                <h2 class="rs-label" style="font-size:17px; margin:0 0 14px">{t.messagesTitle}</h2>
+                <h2 class="rs-label" style="font-size:1.0625rem; margin:0 0 14px">{t.messagesTitle}</h2>
                 {r.messages.length === 0 && <p class="st-empty">{t.noMessages}</p>}
                 <div class="st-thread">
                   {r.messages.map((m) => <div class={`st-msg${m.from === 'you' ? ' st-msg--you' : ''}`}>{m.body}<small>{m.from === 'you' ? t.fromYou : t.fromUs} · {when(m.sentAt)}</small></div>)}
@@ -91,7 +91,7 @@ export default class ReportStatus extends Component {
                   <div><button type="submit" class="rs-btn rs-btn--ink" disabled={s.sending || !s.reply.trim()}>{s.sending ? t.sending : t.send}</button></div>
                 </form>
                 <div class="st-danger">
-                  <h2 class="rs-label" style="font-size:15px; margin:0 0 6px">{t.deleteTitle}</h2>
+                  <h2 class="rs-label" style="font-size:0.9375rem; margin:0 0 6px">{t.deleteTitle}</h2>
                   <p class="rs-note" style="margin:0 0 14px">{t.deleteText}</p>
                   <div style="display:flex; gap:12px; flex-wrap:wrap">
                     <a class="rs-btn rs-btn--link" href="/registry/delete/">{t.deleteLink}</a>

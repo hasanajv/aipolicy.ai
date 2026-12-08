@@ -133,7 +133,7 @@ export function buildRelease(input: ReleaseInput): { files: ReleaseFile[]; manif
 
   const licence = input.licence ?? { id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/', scope: null };
   const year = input.dataAsOf.slice(0, 4);
-  const citation = input.citationText ?? `aipolicy (${year}). ${input.name}, version ${input.version}, data as of ${input.dataAsOf}.${input.pageUrl ? ` ${input.pageUrl}` : ''}`;
+  const citation = input.citationText ?? `AIPolicy (${year}). ${input.name}, version ${input.version}, data as of ${input.dataAsOf}.${input.pageUrl ? ` ${input.pageUrl}` : ''}`;
 
   const files: ReleaseFile[] = tables.map((t) => ({ name: `${t.name}.csv`, content: toCsv(t.header, t.rows), rows: t.rows.length }));
   const datapackage = {
@@ -163,16 +163,15 @@ export function buildRelease(input: ReleaseInput): { files: ReleaseFile[]; manif
     `version: ${JSON.stringify(input.version)}`,
     `date-released: ${JSON.stringify(generatedAt.slice(0, 10))}`,
     'authors:',
-    '  - name: "aipolicy"',
+    '  - name: "AIPolicy"',
     `license: ${licence.id}`,
     ...(input.pageUrl ? [`url: ${JSON.stringify(input.pageUrl)}`] : []),
     `abstract: ${JSON.stringify(`${input.name}: ${recs.length} published records, data as of ${input.dataAsOf}.`)}`,
-    '# doi: added when the release is deposited (DOI decision pending with the owner)',
-    '',
+        '',
   ].join('\n');
   files.push({ name: 'CITATION.cff', content: cff, rows: null });
   const bibKey = `aipolicy_${input.dataset.replace(/[^a-z0-9]/gi, '_')}_${input.version.replace(/[^0-9a-z]/gi, '_')}`;
-  files.push({ name: 'CITATION.bib', content: `@misc{${bibKey},\n  author = {{aipolicy}},\n  title = {${input.name}},\n  year = {${year}},\n  version = {${input.version}},\n  note = {Data as of ${input.dataAsOf}. Licence ${licence.id}}${input.pageUrl ? `,\n  url = {${input.pageUrl}}` : ''}\n}\n`, rows: null });
+  files.push({ name: 'CITATION.bib', content: `@misc{${bibKey},\n  author = {{AIPolicy}},\n  title = {${input.name}},\n  year = {${year}},\n  version = {${input.version}},\n  note = {Data as of ${input.dataAsOf}. Licence ${licence.id}}${input.pageUrl ? `,\n  url = {${input.pageUrl}}` : ''}\n}\n`, rows: null });
   files.push({ name: 'README.md', content: readme(input, recs.length, tables, citation, licence, generatedAt), rows: null });
 
   const manifest: ReleaseManifest = {

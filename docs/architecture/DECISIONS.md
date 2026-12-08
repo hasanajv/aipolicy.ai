@@ -618,3 +618,15 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
   are in git history).
 - **Blueprint count:** the databases are counted as grouped on the Databases page (merged databases once, switched-off
   ones not at all), no longer "datasets + 1 for the Matrix".
+
+## 8 Dec 2026 — Licence, downloads, citation, chart embeds (owner decisions 2 and 4)
+
+- **Licence:** CC BY 4.0 for AIPolicy's own work in every database (Where to turn, Commitments Tracker and Public
+  Procurement included); source terms kept per row. Chart embeds: `EMBED_LICENCE = 'CC BY 4.0'`, credit line
+  "Source: AIPolicy (aipolicy.ai), <database>, data as of <date>, CC BY 4.0"; `chartEmbeds` switched on.
+- **Downloads:** replaces "Open downloads without login" of 1 Dec 2026. Bulk downloads need a free reader account
+  (`readerDownload` in `api/src/account/downloads.ts`; 401 `sign_in_required` otherwise); `DOWNLOADS_OPEN=1` restores
+  open downloads where sign-in cannot operate. No Zenodo, no DOI.
+- **Citation:** author "AIPolicy", never a person (migration 386 for `ds_datasets.citation`; site templates, BibTeX,
+  CITATION.cff/.bib).
+- **Agreement:** published on the method notes where it is computed (AI Law Provision Matrix: 917 of 930, 98.6 %).

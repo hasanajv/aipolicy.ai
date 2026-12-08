@@ -240,7 +240,15 @@ aipolicy's licence; `docs/GOVERNANCE-IMPLEMENTATION.md` §7). The codebook's ind
 menu and the app's Explore group list it after the Accountability & Remedy Observatory; `UNLISTED` in
 `test/datasets.test.ts` is now empty.
 
-## Open downloads without login (1 Dec 2026)
+## Downloads with a free reader account (8 Dec 2026)
+
+Owner decision 4 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md): "free download for those signed up". Every
+bulk download in `DOWNLOADS` (CSV, Excel, JSON, R) is served to a signed-in reader (session or two-minute ticket), limited
+per reader and recorded in reader_downloads; anyone else gets `401 sign_in_required` and the site's DownloadLink sends them
+to the free sign-in. `DOWNLOADS_OPEN=1` restores the open downloads below for a deployment whose sign-in cannot operate.
+Citations name "AIPolicy" as author (migration 386). The section below is kept as history.
+
+## Open downloads without login (1 Dec 2026, replaced on 8 Dec 2026)
 
 Owner decision of 1 Dec 2026 ("Open downloads without login": "yes"; docs/architecture/DECISIONS.md). **Every CC BY
 data download is open: no reader account, no ticket.** This covers the database exports (CSV, JSON, Excel, Download

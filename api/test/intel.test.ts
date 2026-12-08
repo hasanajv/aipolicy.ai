@@ -512,14 +512,14 @@ describe('public hub: live statistics, verification, explorer filters and map me
     expect(lines[0]).toContain('verification_outcome');
     expect(lines).toHaveLength(5);   // header, one record, blank, citation, methodology
     expect(lines[1]).toContain('Artificial Intelligence Act');
-    expect(lines[3]).toMatch(/^Citation,.*Filtered export of 1 published record,/);
+    expect(lines[3]).toMatch(/^Citation,"?AIPolicy \(\d{4}\)\. AI Law & Standards Database: filtered export of 1 published record,/);
     expect(lines[4]).toMatch(/^Methodology,.*\/intelligence-hub\/methodology\//);
     expect((await get(ctx, '/v1/intel/export.json?country=AL')).data.meta).toMatchObject({ count: 1, filters: { country: 'AL' } });
     // Licence (migration 065): a Link header on the CSV (body unchanged, see above); licence and citation objects in the JSON.
     expect((await ctx.call('GET', '/v1/intel/export.csv?outcome=verified_primary')).headers.get('link')).toBe('<https://creativecommons.org/licenses/by/4.0/>; rel="license"');
     const exported = (await get(ctx, '/v1/intel/export.json?country=AL')).data;
     expect(exported.licence).toMatchObject({ id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/' });
-    expect(exported.citation.text).toMatch(/^aipolicy \(\d{4}\)\. AI Law & Standards Database, (version [^,]+, )?data as of \d{4}-\d{2}-\d{2}\. A Swiss-based research project\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
+    expect(exported.citation.text).toMatch(/^AIPolicy \(\d{4}\)\. AI Law & Standards Database, (version [^,]+, )?data as of \d{4}-\d{2}-\d{2}\. https:\/\/aipolicy\.ai\/intelligence-hub\/law-and-standards\/ \(accessed \d{4}-\d{2}-\d{2}\)\.$/);
     for (const p of ['/v1/intel/methodology', '/v1/intel/meta']) expect((await get(ctx, p)).data.licence).toEqual(exported.licence);
 
     // --- map metrics: categories and counts, no score

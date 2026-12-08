@@ -993,7 +993,7 @@ export function intelRoutes(deps: Deps) {
     const site = deps.cfg.publicSiteUrl.replace(/\/$/, '');
     const at = new Date().toISOString();
     const filters = Object.fromEntries(Object.entries(q).filter(([k, v]) => v && !['page', 'sort'].includes(k)).map(([k, v]) => [k, String(v).slice(0, 120)]));
-    const citation = `aipolicy Intelligence Hub. Filtered export of ${rows.length} published record${rows.length === 1 ? '' : 's'}, extracted ${at.slice(0, 10)}. ${site}/intelligence-hub/`;
+    const citation = `AIPolicy (${at.slice(0, 4)}). AI Law & Standards Database: filtered export of ${rows.length} published record${rows.length === 1 ? '' : 's'}, extracted ${at.slice(0, 10)}. ${site}/intelligence-hub/`;
     const methodology = `Each record carries its own verification outcome; "not_verified" means not yet verified against the primary source. Definitions and limits: ${site}/intelligence-hub/methodology/`;
     const meta = { source: 'aipolicy Intelligence Hub', extracted_at: at, citation, methodology, licence_note: 'Records are facts with their sources; summaries marked analysis_origin = ai are machine-drafted. Methodology: /intelligence-hub/methodology/', filters, count: rows.length };
     c.header('Content-Disposition', `attachment; filename="aipolicy-intelligence-hub-${at.slice(0, 10)}.${fmt}"`);

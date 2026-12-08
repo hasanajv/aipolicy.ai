@@ -28,7 +28,7 @@
   },
   {
    "label": "Data downloads",
-   "text": "data files can be downloaded without an account, and a download without an account is not recorded. If you download a data file while signed in to your reader account, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records."
+   "text": "data files are downloaded with a free reader account. When you download a data file, we record which database, the file format, the filters you chose and the time, linked to your account, so that we can see which data is in demand. No network address or browser details are stored with it, and deleting your account deletes these records."
   },
   {
    "label": "Corrections and responses",

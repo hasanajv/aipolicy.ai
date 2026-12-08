@@ -1,4 +1,4 @@
-# Rules in Practice Tracker: written search rules (version 1, 8 Dec 2026)
+# Rules in Practice Tracker: written search rules (version 2, 8 Dec 2026: RIP-8..RIP-10 added by deep research round 2)
 
 Used by the monthly research run (docs/prompts/MONTHLY-RESEARCH.md, section 2) for acts of implementation: regulators
 designated, guidance and implementing acts issued, plans and reports delivered, deadlines met or missed, duties on the state
@@ -24,6 +24,9 @@ read and the date range covered, so the next run knows where to continue.
 | RIP-5 | United Kingdom (`gb-govuk-ai-publications`, `uk-dsit`) | government responses, regulators' AI implementation reports and guidance | artificial intelligence, AI, government response, regulator, guidance |
 | RIP-6 | Asia-Pacific (`jp-cao-ai`, `kr-msit-press`; China CAC, India, Australia, Singapore when reached) | AI Basic Plan, guidelines, headquarters decisions; Korea enforcement decree and guidelines | AI Basic Plan, AI Promotion Act, 人工知能基本計画, 인공지능 기본법, enforcement decree |
 | RIP-7 | Open rows of the held duties | each duty with status "not yet checked", "partly" or "no official notice found", against its declared places | as coded in the duty |
+| RIP-8 | EU AI Act Service Desk (`eu-ai-act-service-desk`) and the Publications Office copy of the Official Journal (`eu-publications-cellar-legal-texts`) | the application timeline, the resources and national-resources lists; OJ acts amending or implementing the AI Act (read at the Publications Office when EUR-Lex refuses) | AI Act, amending regulation, implementing decision, national competent authority, timeline |
+| RIP-9 | US states, round 2 additions (`us-co-ag-news` coag.gov/ai, `us-ca-cppa-regulations`, `us-tx-dir-public-sector-ai`, `us-tx-legislature-online`) | rule-making pages and adopted rules; agency programme pages; enrolled bill texts that set the duty (the bill text, not the agency page, establishes the duty) | rulemaking, adopted rules, automated decision-making technology, sandbox, Government Code, enrolled |
+| RIP-10 | UK Acts (`gb-legislation-ukpga-feed`) with GOV.UK deliveries (`gb-govuk-ai-publications`) | sections of Acts that require the government to report or publish by a date (e.g. Data (Use and Access) Act 2025 ss. 135-137) and the documents laid in answer ("Presented to Parliament"; record the GOV.UK date when the laying day is not stated) | must publish, report, lay before Parliament, beginning with the day |
 
 Unreachable on 7 Dec 2026 (research-2026-12/BLOCKED.md; not worked around): eur-lex.europa.eu (blocked that day),
 leginfo.legislature.ca.gov (HTTP 403), www.federalregister.gov full-text pages (automated-access challenge; the API and

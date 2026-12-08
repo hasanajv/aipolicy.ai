@@ -349,7 +349,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Governance Implementation Database, {edition}. A Swiss-based research project. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Governance Implementation Database, {edition}. https://aipolicy.ai/governance-implementation/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

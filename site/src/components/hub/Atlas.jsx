@@ -73,7 +73,7 @@ function Graph() {
         </div>}
         {s.data && <details class="hb-legendbox" open={s.data.edges.length < 30}>
           <summary>{A.list}</summary>
-          <ul style="margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.7">{s.data.edges.map((e) => {
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:0.875rem;line-height:1.7">{s.data.edges.map((e) => {
             const a = byId.get(e.from), b = byId.get(e.to);
             const link = (n) => (n.type === 'record' || n.type === 'agreement' ? <a href={recordHref(n.id.slice(2))}>{label(n)}</a> : n.type === 'country' && NAME[n.label] ? <a href={`/intelligence-hub/countries/${NAME[n.label].slug}/`}>{label(n)}</a> : label(n));
             return a && b ? <li>{link(a)} <span class="hb-muted">— {e.type.replace(/_/g, ' ')} →</span> {link(b)}</li> : null;

@@ -524,7 +524,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Incident Map, {edition}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Incident Map, {edition}. https://aipolicy.ai/registry/incident-map/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

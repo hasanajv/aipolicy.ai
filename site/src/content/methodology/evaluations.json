@@ -865,7 +865,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Evaluation & Audit Database, {edition}. A Swiss-based research project. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Evaluation & Audit Database, {edition}. https://aipolicy.ai/evaluations/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

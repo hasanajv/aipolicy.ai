@@ -714,7 +714,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). Standards Implementation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). Standards Implementation Tracker, {edition}. https://aipolicy.ai/standards-implementation/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

@@ -1122,12 +1122,12 @@
     "evidence": "Evidence",
     "allLaws": "All laws and regulations",
     "useTitle": "Use the data",
-    "useNote": "The published records can be downloaded without an account, and cited. Each row carries its sources and its verification label.",
+    "useNote": "The published records can be downloaded free with a reader account, and cited. Each row carries its sources and its verification label.",
     "download": "Download all records (CSV)",
     "methodology": "Read the methodology",
     "licence": "Licence: aipolicy's own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.",
     "cite": "Suggested citation",
-    "citation": "aipolicy ({year}). AI Law & Standards Database, data as of {date}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed})."
+    "citation": "AIPolicy ({year}). AI Law & Standards Database, data as of {date}. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed})."
   },
   "changes": {
     "title": "What changed in the last update",

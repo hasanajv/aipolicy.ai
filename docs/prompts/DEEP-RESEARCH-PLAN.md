@@ -24,3 +24,6 @@ Research prompts from round 3 on include the rules block C1–C8 in docs/DATA-SC
 
 ## Blocked official sites (owner, 8 Dec 2026)
 When an official site refuses automated access, use a proxy source. Order: official mirror, then Official Journal or gazette, then official press release, then court-docket mirror, then a reliable secondary source quoting the document. Keep the official URL in the record and show the note "Official source could not be opened automatically; checked via <proxy>. Readers can verify it at <official URL>." The record's check result field says `verified_via_proxy`.
+
+## No human review queue (owner decision 17, 8 Dec 2026)
+"Held" is never a waiting state for a person. After each batch, every record not published by the checker goes to the judge panel: two independent Fable judges and a tie-break. The panel publishes or rejects; a rejected record is unpublished with its reason, never deleted. Names of private individuals are removed, never published.

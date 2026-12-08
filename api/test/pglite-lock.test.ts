@@ -4,9 +4,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { describe, it, expect } from 'vitest';
-import { openPglite, acquireFolderLock, LOCK_FILE, PgliteLockedError } from '../src/db-pglite.js';
+import { openPglite, acquireFolderLock, LOCK_FILE, PgliteLockedError, UNREADABLE_LOCK_STALE_MS } from '../src/db-pglite.js';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'aipolicy-lock-'));
 
@@ -46,6 +46,46 @@ describe('PGlite folder lock', () => {
       expect(() => acquireFolderLock(dir)).toThrow(/in use by another process/);
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
+
+  it('an unreadable lock is read again, not refused at once; recovered only once old and unused, never while fresh', () => {
+    const dir = tmp();
+    try {
+      const file = path.join(dir, LOCK_FILE);
+      fs.writeFileSync(file, '');   // e.g. left when the disk was full, or a writer between create and write
+      const t0 = Date.now();
+      let err: unknown;
+      try { acquireFolderLock(dir); } catch (e) { err = e; }
+      // A fresh empty lock: looked at again for a while, then refused, and not deleted (it may belong to a live writer).
+      expect(err).toBeInstanceOf(PgliteLockedError);
+      expect(Date.now() - t0).toBeGreaterThanOrEqual(1_000);
+      expect(fs.existsSync(file)).toBe(true);
+      // The same empty lock, older than the safe timeout, no process using the folder: recovered.
+      const old = (Date.now() - UNREADABLE_LOCK_STALE_MS - 60_000) / 1000;
+      fs.utimesSync(file, old, old);
+      const release = acquireFolderLock(dir);
+      expect(JSON.parse(fs.readFileSync(file, 'utf8')).pid).toBe(process.pid);
+      release();
+      expect(fs.existsSync(file)).toBe(false);
+      expect(fs.readdirSync(dir)).toEqual([]);   // no draft or stale files left behind
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }, 20_000);
+
+  it('an empty lock that a writer fills while we look again is honoured: a live holder is refused, its lock kept', async () => {
+    const dir = tmp();
+    try {
+      const file = path.join(dir, LOCK_FILE);
+      fs.writeFileSync(file, '');
+      // another process fills it 300 ms later, while acquireFolderLock (synchronous) is re-reading it
+      const child = spawn(process.execPath, ['-e', `setTimeout(() => require('fs').writeFileSync(${JSON.stringify(file)}, JSON.stringify({ pid: ${process.ppid}, host: ${JSON.stringify(os.hostname())}, started_at: 'now' })), 300)`]);
+      await new Promise((r) => setTimeout(r, 50));
+      let err: unknown;
+      try { acquireFolderLock(dir); } catch (e) { err = e; }
+      expect(err).toBeInstanceOf(PgliteLockedError);
+      expect((err as PgliteLockedError).holder?.pid).toBe(process.ppid);   // it saw the filled lock, not "unreadable"
+      await new Promise((r) => child.on('exit', r));
+      expect(JSON.parse(fs.readFileSync(file, 'utf8')).pid).toBe(process.ppid);   // the live lock is left in place
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }, 20_000);
 
   it('in-memory databases take no lock', async () => {
     const a = await openPglite();

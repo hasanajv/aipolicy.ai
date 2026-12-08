@@ -23,18 +23,18 @@ export default function AuthPage() {
   return (
     <section class="acct acct--auth" style="max-width:440px; margin:0 auto; padding:100px 32px 140px;">
       <Logo size={40} showWordmark={false} />
-      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:32px; margin:24px 0 8px;">{T.title}</h1>
+      <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:2rem; margin:24px 0 8px;">{T.title}</h1>
       {signedIn ? (
         <>
-          <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{T.signedIn}</p>
+          <p style="font-size:0.9375rem; color:#4A4F5C; margin:0 0 32px;">{T.signedIn}</p>
           <a class="acct__btn" href="/account/">{T.toAccount}</a>
         </>
       ) : (
         <>
-          <p style="font-size:15px; color:#4A4F5C; margin:0 0 32px;">{T.intro}</p>
+          <p style="font-size:0.9375rem; color:#4A4F5C; margin:0 0 32px;">{T.intro}</p>
           <SignIn next={next} onSignedIn={done} idPrefix="auth" />
           <p class="acct__muted" style="margin-top:24px;">{T.stored} <a href={U.privacyHref}>{U.privacyLink}</a></p>
-          <p style="font-size:14px; color:#4A4F5C; margin-top:24px; text-align:center;">{T.noAccountNeeded}</p>
+          <p style="font-size:0.875rem; color:#4A4F5C; margin-top:24px; text-align:center;">{T.noAccountNeeded}</p>
         </>
       )}
     </section>

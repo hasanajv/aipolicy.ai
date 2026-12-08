@@ -73,17 +73,17 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
   {on('researchReports') && <Fragment>
   <section style="background:#F6F3EC; padding:64px 0 8px;">
     <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
-      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Monthly reports</div>
+      <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Monthly reports</div>
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px;">State of AI Bias, every month.</h2>
-      <p style="font-size:16px; color:#4A4F5C; margin:0 0 8px; max-width:680px;">A summary of every issue is free to read. The full report — underlying data, methodology and sector breakdowns — will be available to signed-in subscribers once the first issue is published.</p>
-      <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11.5px; color:#4A4F5C; margin:0; max-width:680px;">The issues below illustrate the intended format. The first published issue will be announced here and in the changelog.</p>
+      <p style="font-size:1rem; color:#4A4F5C; margin:0 0 8px; max-width:680px;">A summary of every issue is free to read. The full report — underlying data, methodology and sector breakdowns — will be available to signed-in subscribers once the first issue is published.</p>
+      <p style="font-family:'SF Mono','Roboto Mono',monospace; font-size:0.7188rem; color:#4A4F5C; margin:0; max-width:680px;">The issues below illustrate the intended format. The first published issue will be announced here and in the changelog.</p>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:16px; margin-top:32px; margin-bottom:16px;">
         {(v.monthlyReports ?? []).map((rep, $index) => (<Fragment>
           <div style="border:1px solid #DCD6C8; background:#EFEAE0; padding:26px 24px; display:flex; flex-direction:column; gap:14px;">
-            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#7A5C3E;">{rep?.month}</div>
-            <div style="font-family:'Sora', sans-serif; font-weight:700; font-size:16px; line-height:1.3;">{rep?.title}</div>
-            <p style="font-size:14px; line-height:1.55; color:#4A4F5C; margin:0; flex:1;">{rep?.teaser}</p>
-            <a href="/auth/" style="display:flex; align-items:center; gap:8px; text-decoration:none; font-size:12.5px; font-weight:700; color:#4A4F5C; border-top:1px solid #DCD6C8; padding-top:14px;">
+            <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:0.6875rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:#7A5C3E;">{rep?.month}</div>
+            <div style="font-family:'Sora', sans-serif; font-weight:700; font-size:1rem; line-height:1.3;">{rep?.title}</div>
+            <p style="font-size:0.875rem; line-height:1.55; color:#4A4F5C; margin:0; flex:1;">{rep?.teaser}</p>
+            <a href="/auth/" style="display:flex; align-items:center; gap:8px; text-decoration:none; font-size:0.7813rem; font-weight:700; color:#4A4F5C; border-top:1px solid #DCD6C8; padding-top:14px;">
               <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="1.5"></rect><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9"></path></svg>
               Sign in for the full report
             </a>
@@ -95,12 +95,12 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
 
   <section style="background:#EDE8DB; padding:56px 0;">
     <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
-      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Library</div>
+      <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Library</div>
       <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(22px,2.8vw,30px); line-height:1.15; margin:0 0 14px;">Publications, datasets &amp; links.</h2>
-      <p style="font-size:16px; color:#4A4F5C; margin:0 0 40px; max-width:680px;">The catalogue that will hold our studies, working papers, briefings and external references. Nothing is listed yet — the first entries will be announced here and in the changelog.</p>
+      <p style="font-size:1rem; color:#4A4F5C; margin:0 0 40px; max-width:680px;">The catalogue that will hold our studies, working papers, briefings and external references. Nothing is listed yet — the first entries will be announced here and in the changelog.</p>
       <div style="border:1px dashed #DCD6C8; padding:56px 32px; text-align:center; background:#F6F3EC;">
-        <p style="font-family:'Sora', sans-serif; font-style:italic; font-size:18px; color:#4A4F5C; margin:0 0 12px;">The library is being assembled.</p>
-        <p style="font-size:15.5px; color:#4A4F5C; margin:0;">Publications and datasets will appear here as they're released. To propose a collaboration or contribute a study, <a href="/contact/">get in touch</a>.</p>
+        <p style="font-family:'Sora', sans-serif; font-style:italic; font-size:1.125rem; color:#4A4F5C; margin:0 0 12px;">The library is being assembled.</p>
+        <p style="font-size:0.9688rem; color:#4A4F5C; margin:0;">Publications and datasets will appear here as they're released. To propose a collaboration or contribute a study, <a href="/contact/">get in touch</a>.</p>
       </div>
     </div>
   </section>
@@ -131,7 +131,7 @@ const more = A.more.map((m) => ({ ...m, ...resolve(m.from) }));
       </a>}
     </div>
     <div class="arm-section">
-      <h3 class="arm-h2" style="font-size:20px">{P.analysis.moreTitle}</h3>
+      <h3 class="arm-h2" style="font-size:1.25rem">{P.analysis.moreTitle}</h3>
       <p class="arm-note">{P.analysis.moreNote}</p>
       <ul class="arm-cards" data-no-justify>
         {more.map((i) => (

@@ -356,7 +356,7 @@ describe('incident map: public API', () => {
     expect(m.licence).toEqual({ id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/',
       scope: 'aipolicy\'s own work in this database (summaries, classifications, structure and codebook) is available under CC BY 4.0 — reuse with credit to aipolicy. Texts and data from other sources keep their own terms; see Sources.' });
     const day = m.data_as_of.slice(0, 10), today = new Date().toISOString().slice(0, 10);
-    expect(m.citation).toEqual({ text: `aipolicy (${day.slice(0, 4)}). AI Incident Map, data as of ${day}. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
+    expect(m.citation).toEqual({ text: `AIPolicy (${day.slice(0, 4)}). AI Incident Map, data as of ${day}. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
       version: null, data_as_of: m.data_as_of, accessed: today });
     const meta = (await get(ctx, '/meta')).body;
     expect(meta.licence).toEqual(m.licence);
@@ -388,10 +388,10 @@ describe('incident map: public API', () => {
     const cases = wb.getWorksheet('Cases')!;   // the deployer's column, found by its header (columns follow the completeness rule)
     const deployers = cases.getColumn((cases.getRow(1).values as any[]).indexOf('Organisation that used the system')).values.map(String);
     expect(deployers).toContain(`'=Example Biometrics Inc`);
-    // Both files are open without an account (owner, 1 Dec 2026); a signed-in reader's ticket still works.
+    // Both files are free with a reader account (owner decision 4 of 8 Dec 2026): refused without one, served by ticket.
     for (const p of ['/v1/incidents/export.csv', '/v1/incidents/dataset']) {
       const anon = await ctx.callAnon('GET', p);
-      expect(anon.status).toBe(200);
+      expect(anon.status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
       const byTicket = await ctx.callAnon('GET', await ticketFor(ctx, p));
       expect(byTicket.status).toBe(200);
       expect(byTicket.headers.get('cache-control')).toBe('private, no-store');

@@ -98,7 +98,7 @@
   },
   "use": {
     "useTitle": "Use the data",
-    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "download": "Download (CSV, Excel, JSON): open data under CC BY 4.0, free with a reader account",
     "codebookNote": "Every indicator with its status: drafts are marked as drafts awaiting a researcher's approval. The codebook is aipolicy's own work (CC BY 4.0).",
     "observationsTitle": "Confirmed observations",
     "observationsNote": "Only confirmed values, for approved indicators: one row per indicator, jurisdiction and period, with its source. The first collection was confirmed on 24 November 2026 by the owner's decision after an independent source check; later values are confirmed one by one by a person. There is no total, score or index.",

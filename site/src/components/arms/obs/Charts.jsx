@@ -5,6 +5,7 @@
 // #8C8577 for "not stated"), checked with the dataviz palette validator against the white chart surface and the paper
 // (CVD ΔE ≥ 10.8, normal-vision ΔE ≥ 17.5, contrast ≥ 3:1). Values come from the API's written rules; nothing is computed
 // or ranked here.
+import EMPTY from '../../../content/empty-states.json';   // honest empty states (Track A, 8 Dec 2026)
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { monthShort, monthText, num, dateText, fill } from './data.js';
 import { Step2Body, isStep2Chart, step2Total } from '../../observatories/Step2Charts.jsx';
@@ -298,7 +299,7 @@ export function ChartCard({ chart, O, preview, lead, compact }) {
         {/* Computed notes served with the chart: the months it covers, how many items are not drawn (a cap), how a list field is counted. */}
         {[chart.note, chart.counting_note].filter(Boolean).map((t) => <p class="obs-chart__rule obs-chart__note">{String(t).replace(/DRAFT — /g, '')}</p>)}
       </figcaption>
-      {total === 0 ? <p class="obs-empty-line">{O.indicators.empty}</p> : (
+      {total === 0 ? <p class="obs-empty-line">{(EMPTY.trackers[chart.tracker] && EMPTY.notes[EMPTY.trackers[chart.tracker]]) || O.indicators.empty}</p> : (
         <>
           <Legend chart={chart} />
           {isValueChart(chart) ? <ValueBody chart={chart} table={table} /> : isStep2Chart(chart) ? <Step2Body chart={chart} table={table} /> : table ? <ChartTable chart={chart} O={O} /> : chart.kind === 'bars' ? <Bars chart={chart} /> : chart.kind === 'multiples' ? <Multiples chart={chart} /> : chart.kind === 'dots' ? <Dots chart={chart} lead={lead} />

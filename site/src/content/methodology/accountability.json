@@ -778,7 +778,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Remedy Database, {edition}. A Swiss-based research project. https://aipolicy.ai/accountability/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Remedy Database, {edition}. https://aipolicy.ai/accountability/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

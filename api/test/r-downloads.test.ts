@@ -167,7 +167,7 @@ async function reader(ctx: Ctx) {
 }
 
 describe('Download for R on every public dataset', () => {
-  it('has an R package for every dataset, each open without an account, recorded as format "r" for a signed-in reader', async () => {
+  it('has an R package for every dataset, each free with a reader account, recorded as format "r" for a signed-in reader', async () => {
     // At least these (observatory datasets added on the scaffold since bring their own, derived from OBSERVATORY_DEFS).
     expect(R_PATHS).toEqual(expect.arrayContaining(['/v1/accountability/export.r.zip', '/v1/ai-models/export.r.zip', '/v1/algorithms/export.r.zip', '/v1/enforcement/export.r.zip', '/v1/evaluations/export.r.zip',
       '/v1/governance-implementation/codebook.r.zip', '/v1/governance-implementation/observations.r.zip', '/v1/impact-assessments/export.r.zip', '/v1/incidents/export.r.zip',
@@ -254,7 +254,7 @@ describe('Download for R on every public dataset', () => {
     expect(r.columns.map((c) => r.labels[c])).toEqual(csv[0]);
     expect(files['README.txt']).toContain('Filters:       country=FR');
     expect(files['README.txt']).toContain('source_licence');
-    expect(files['README.txt']).toMatch(/How to cite\n {2}aipolicy \(\d{4}\)\. AI Enforcement & Litigation Tracker/);
+    expect(files['README.txt']).toMatch(/How to cite\n {2}AIPolicy \(\d{4}\)\. AI Enforcement & Litigation Tracker/);
     // A filter that matches nothing: the header only, still loadable.
     const none = await open(await ctx.call('GET', '/v1/enforcement/export.r.zip?country=DE'));
     expect(parseCsv(none.files['records.csv']!)).toHaveLength(1);

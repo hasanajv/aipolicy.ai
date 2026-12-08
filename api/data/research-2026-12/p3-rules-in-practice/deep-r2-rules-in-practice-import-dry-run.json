@@ -1,0 +1,336 @@
+{
+ "dataset": "rules-in-practice",
+ "file": "deep-r2-rules-in-practice.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 22,
+ "counts": {
+  "published": 0,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 22
+ },
+ "per_target": {
+  "state-duties": {
+   "unsupported": 22
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "RIP-R2-001",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "RIP-R2-002",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "RIP-R2-003",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 4,
+   "id": "sd:2",
+   "research_id": "RIP-R2-004",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 5,
+   "id": "sd:3",
+   "research_id": "RIP-R2-005",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "RIP-R2-006",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "RIP-R2-007",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "RIP-R2-008",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "RIP-R2-009",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "RIP-R2-010",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "RIP-R2-011",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14409): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "RIP-R2-012",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14409): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "RIP-R2-013",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "RIP-R2-014",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "RIP-R2-015",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "RIP-R2-016",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "RIP-R2-017",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "RIP-R2-018",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 19,
+   "id": "sd:388",
+   "research_id": "RIP-R2-019",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "RIP-R2-020",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (kr-ai-basic-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "RIP-R2-021",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-co-hb26-1263): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": "RIP-R2-022",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  }
+ ],
+ "complete_back_to": "2025-10-01",
+ "report": "deep-r2-rules-in-practice-import-dry-run.json",
+ "written": "2026-12-08T09:59:26.569Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 1,
+   "research_id": "RIP-R2-001",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 2,
+   "research_id": "RIP-R2-002",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 3,
+   "research_id": "RIP-R2-003",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 4,
+   "research_id": "RIP-R2-004",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 5,
+   "research_id": "RIP-R2-005",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 6,
+   "research_id": "RIP-R2-006",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 7,
+   "research_id": "RIP-R2-007",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 8,
+   "research_id": "RIP-R2-008",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 9,
+   "research_id": "RIP-R2-009",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 10,
+   "research_id": "RIP-R2-010",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14365): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 11,
+   "research_id": "RIP-R2-011",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14409): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 12,
+   "research_id": "RIP-R2-012",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-eo-14409): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 13,
+   "research_id": "RIP-R2-013",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 14,
+   "research_id": "RIP-R2-014",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 15,
+   "research_id": "RIP-R2-015",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 16,
+   "research_id": "RIP-R2-016",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 17,
+   "research_id": "RIP-R2-017",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (gb-data-use-and-access-act-2025): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 18,
+   "research_id": "RIP-R2-018",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 19,
+   "research_id": "RIP-R2-019",
+   "outcome": "unsupported",
+   "reason": "the delivery record is candidate and waits for a person; the line is kept as a lead for that review"
+  },
+  {
+   "line": 20,
+   "research_id": "RIP-R2-020",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (kr-ai-basic-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 21,
+   "research_id": "RIP-R2-021",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (us-co-hb26-1263): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 22,
+   "research_id": "RIP-R2-022",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  }
+ ]
+}

@@ -26,3 +26,25 @@ Owner's words are quoted; the "Applied as" line is how Claude carries them out.
 11. **Sites that block automated access:** use proxy sources. That means, in order: an official mirror; the Official Journal or gazette; an official press release; a court docket mirror (e.g. CourtListener); a reliable secondary source that quotes the document. The record then carries a visible note: "Official source could not be opened automatically; checked via <proxy>. Readers can verify it at <official URL>." The official URL is always kept.
 12. **AI:** stays off for now, but must be made fully ready. All AI features are complete and tested in dry-run mode with the switch off, so that switching on is one step.
 13. **Payments, e-mail sending and going live:** at a later stage.
+
+## Thin sections (owner, 8 Dec 2026)
+14. "Delete whatever is not backed up with data, and reorganize everything else accordingly after those deletions, including the video film if it was impacted."
+   - Applied as: a database, observatory or part page is shown only if it meets a minimum bar of credible published data. The bar: at least 50 checked published records, from at least 10 independent sources, covering at least 5 jurisdictions. For a part page inside a section, the bar is at least 20 records from at least 5 sources.
+   - Sections below the bar are removed from the website, app, navigation, home, counts, sitemap, film and docs.
+   - Their published records are not deleted (never delete records). They move into the closest remaining database as a filtered collection, or stay reachable through search and country pages.
+   - Research continues on them. A removed section comes back only when it meets the bar, as a new release with a Changelog entry.
+   - **Exception, the Bias Registry (owner, same day): "do not touch aipolicy registry bias, as it will be filled from future responses."** It stays exactly as it is (pages, form, structure), outside the bar.
+   - Everything else is reorganised so that structure, names, numbers and the intro film match what remains. Changelog entry.
+15. **Order (owner, same day):** "first do the deep search, and then if you see that the threshold is not passed for a specific dataset or observatory, then permanently delete it."
+   - Applied as: no removals yet. First, deep research on the thin sections (newest first). Then the bar from decision 14 is measured.
+   - A section still below the bar is removed permanently: its pages, navigation and film mentions go, and it does not come back automatically.
+   - Its checked records that fit another database move there. The rest stay in the internal database, unpublished with the reason "section removed (owner decision 15)", so the audit trail is kept.
+   - The Bias Registry is exempt.
+16. **Remedy is kept (owner, same day):** "cases with remedy data does not look bad. I would keep it." The Remedy Database is kept whatever the bar result. Research on it continues.
+17. **No human review queue (owner, same day):** "What does held for checks mean? I will not check anything. You use the best agents out there to decide if you use it or not."
+   - Applied as: "held" is no longer a waiting state for a person. Every held or candidate record gets a final decision from an independent panel of the strongest research model (Fable): two judges decide separately, and a third breaks a tie.
+   - Outcome publish: the record is published (fixed first where needed).
+   - Outcome reject: the record stays unpublished internally with its reason and is never shown. It is not deleted.
+   - Private individuals are not "held": their names are removed and the record is judged on the rest. Allegations are published marked alleged/unproven with the subject's position, as before.
+   - The label "not yet reviewed by a person" stays on research records (it is true). It is not a request to the owner.
+   - Owner-review screens in the admin no longer list anything as waiting for the owner.

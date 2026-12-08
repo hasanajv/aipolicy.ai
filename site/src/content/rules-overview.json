@@ -1,0 +1,12 @@
+{
+  "_note": "Rules in Practice overview (Track A of docs/prompts/DATASET-EXCELLENCE-PLAN.md, 8 Dec 2026): the three parts of database 2 on its front page. Reused wording: title and lede (arms/databases.json cards.items.rules-in-practice name and oneLine), part labels (its parts), part texts (governance-implementation.json home.lede, standards-implementation.json explorer.lede, state-duties.json board.lede). New: partsTitle, governanceTitle, the figure lines and open.",
+  "partsTitle": "The three parts",
+  "governanceTitle": "Governance implementation",
+  "open": "Open",
+  "method": "Method",
+  "figures": {
+    "governance-implementation": "{observations} confirmed observations · {jurisdictions} jurisdictions",
+    "standards-implementation": "{records} records · {countries} countries",
+    "state-duties": "{duties} duties on the state · {laws} laws"
+  }
+}

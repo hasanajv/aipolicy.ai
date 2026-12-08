@@ -25,16 +25,25 @@
 /* One page column for the whole site (polish pass, 2 Dec 2026; docs/SIZING-AUDIT-2026-12-02.md): 1320 wide with its
    32 px gutters, centred, so the header, every page's content and the footer share the home page's left edge.
    --page-max = the outer width of a border-box wrapper; --page-in = the content width of a content-box wrapper. */
-:root { --page-max: 1320px; --page-in: 1256px;
+/* Screen size and browser zoom (8 Dec 2026; docs/architecture/DECISIONS.md "Fluid scale for wide viewports"): a 1440 px
+   laptop at 80 % zoom has an 1800 px CSS viewport, a 1920 monitor at 80 % one of 2400 px. Up to 1440 px nothing changes
+   (phones, tablets, laptops, and anyone who zooms in). Above it the root font size grows linearly to 120 % at 2560 px,
+   and since every font size in styles/*.css is in rem, text grows with it; the page column grows from 1320 to about
+   1840 px. The base is the reader's own default font size (100 % = their setting), so browser zoom and the font-size
+   setting still enlarge everything (WCAG 1.4.4): the largest scale is 1.2 × the smallest, well inside the 2.5 × limit. */
+html { font-size: clamp(100%, 74.2857% + 0.28571vw, 120%); }
+:root { --page-max: clamp(82.5rem, 46vw + 657.6px, 120rem); --page-in: calc(var(--page-max) - 64px);
+  /* reading columns (prose pages, articles): in rem, so they widen with the text */
+  --read-max: 62.5rem;
   /* page titles (h1 of every page but Home's hero) grow with the screen like the home hero: 28 on phones, 40 at 1366,
      about 49 at 1920, never above 50 */
-  --h1-page: clamp(28px, 1.6vw + 18px, 50px); }
+  --h1-page: clamp(1.75rem, 1.6vw + 1.125rem, 3.125rem); }
 body { margin:0; background:#F6F3EC; color:#161A22; font-family:'Sora', sans-serif; -webkit-font-smoothing:antialiased; }
 a { color:#B23B2E; }
 a:hover { color:#8E2E24; }
 ::selection { background:#B23B2E; color:#F6F3EC; }
 
-.skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:13px; font-weight:700; padding:12px 18px; text-decoration:none; }
+.skip-link { position:absolute; left:-9999px; top:0; z-index:1000; background:#161A22; color:#F6F3EC; font-family:'Sora',sans-serif; font-size:0.8125rem; font-weight:700; padding:12px 18px; text-decoration:none; }
 .skip-link:focus { left:12px; top:12px; color:#F6F3EC; }
 
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
@@ -119,7 +128,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: #B23B2E; width: 16px
 textarea { resize: vertical; min-height: 7em; }
 /* iOS zooms the page when a field under 16px gets focus */
 @media (max-width: 640px) {
-  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 1rem !important; }
   /* Contact form (components/ContactPage.jsx, padding set inline): 40px inside a 32px page gutter left 244px-wide
      fields on a 390px phone. */
   .contact-form { padding: 24px 20px !important; }
@@ -168,16 +177,16 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 .is-app .site-header__bar { gap:14px !important; }
 
 /* App-only screens (My reports, More) */
-  .app-screen { max-width:640px; margin:0 auto; padding:4px 20px 40px; }
-  .app-h1 { font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-.02em; font-size:34px; margin:12px 0 18px; }
+  .app-screen { max-width:40rem; margin:0 auto; padding:4px 20px 40px; }
+  .app-h1 { font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-.02em; font-size:2.125rem; margin:12px 0 18px; }
   .app-group { margin-bottom:22px; }
-  .app-group__title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:#4A4F5C; margin:0 0 8px; }
+  .app-group__title { font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:#4A4F5C; margin:0 0 8px; }
   .app-list { list-style:none; margin:0; padding:0; border:1px solid #DCD6C8; background:#FFFFFF; border-radius:16px; overflow:hidden; }
   .app-list li + li { border-top:1px solid #EDE8DB; }
-  .app-list a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; min-height:48px; box-sizing:border-box; text-decoration:none; color:#161A22; font-size:15px; font-weight:500; }
-  .app-list a span { color:#4A4F5C; font-size:20px; line-height:1; }
+  .app-list a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; min-height:48px; box-sizing:border-box; text-decoration:none; color:#161A22; font-size:0.9375rem; font-weight:500; }
+  .app-list a span { color:#4A4F5C; font-size:1.25rem; line-height:1; }
   .app-list a:active { background:#EFEAE0; }
-  .app-fine { font-size:12px; color:#4A4F5C; line-height:1.6; margin:8px 0 0; }
+  .app-fine { font-size:0.75rem; color:#4A4F5C; line-height:1.6; margin:8px 0 0; }
 
 /* App: native-feeling scroll — no visible scrollbars, no reading-progress bar, momentum scrolling,
    and cross-page transitions instead of a white flash between screens. */
@@ -189,8 +198,8 @@ html.is-app .site-header .site-header__actions { display:flex !important; }
 
 .app-account { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; text-decoration:none; color:#F6F3EC !important; background:#161A22; border-radius:16px; padding:16px; margin:0 0 24px; }
 .app-account__icon { width:44px; height:44px; border-radius:50%; background:#B23B2E; display:flex; align-items:center; justify-content:center; }
-.app-account__label { font-size:16px; font-weight:700; }
-.app-account__go { font-size:24px; color:#8D93A3; }
+.app-account__label { font-size:1rem; font-weight:700; }
+.app-account__go { font-size:1.5rem; color:#8D93A3; }
 .app-fine a { color:#B23B2E; }
 
 /* Weekly newsletter sign-up buttons: the brand red (footer on every page, and the news sign-up box). */
@@ -232,10 +241,10 @@ a .brand.brand { color:inherit; }
    one tap away ("How we count visits"). The inline styles of the notice are set in BaseLayout.astro. */
 @media (max-width: 600px) {
   .aipolicy-cookie-banner { padding: 10px 14px !important; gap: 8px 12px !important; }
-  .aipolicy-cookie-banner > div:first-child { font-size: 12.5px !important; line-height: 1.4 !important; }
+  .aipolicy-cookie-banner > div:first-child { font-size: 0.7813rem !important; line-height: 1.4 !important; }
   .aipolicy-cookie-banner .ck-more { display: none; }
   .aipolicy-cookie-banner .ck-btns { width: 100%; justify-content: flex-end; flex-wrap: nowrap !important; gap: 8px !important; }
-  .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 12.5px !important; min-height: 36px; }
+  .aipolicy-cookie-banner .ck-btns button { padding: 8px 14px !important; font-size: 0.7813rem !important; min-height: 36px; }
 }
 
 /* ---------- Touch screens: finger-sized targets (UX review, 2 Dec 2026) ----------
@@ -267,6 +276,6 @@ main:has(> .hb) { padding-bottom: 64px; min-height: 50vh; }
 }
 /* #36: no text under 11 px (mono labels) or 12 px (everything else) on phones */
 @media (max-width: 760px) {
-  .im-year__short, .arch-st { font-size: 11px; }
-  main small { font-size: max(12px, 1em); }
+  .im-year__short, .arch-st { font-size: 0.6875rem; }
+  main small { font-size: max(0.75rem, 1em); }
 }

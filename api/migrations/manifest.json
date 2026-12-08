@@ -872,6 +872,10 @@
   {
    "file": "385_office_letter_templates_columns.sql",
    "sha256": "62acb17a91deb23db3831e46c33170a6fb48a1440ac20654054b3b93cde14dce"
+  },
+  {
+   "file": "386_citation_author_aipolicy.sql",
+   "sha256": "28b61b72462968a37eaf3c9f6edf4df230dd20d18ceaa64c1e62f214bfd1448a"
   }
  ]
 }

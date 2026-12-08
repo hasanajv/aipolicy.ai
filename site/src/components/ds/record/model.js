@@ -78,5 +78,5 @@ export function notesOf(model, ke) {
 export function bibtex({ id, title, datasetName, url, year, version }) {
   const clean = (s) => String(s ?? '').replace(/[{}\\]/g, '');
   const key = `aipolicy_${String(id).replace(/[^A-Za-z0-9]+/g, '_')}`;
-  return `@misc{${key},\n  author = {{aipolicy}},\n  title = {${clean(title)}},\n  year = {${clean(year)}},\n  howpublished = {${clean(datasetName)}, record ${clean(id)}${version ? `, version ${version}` : ''}},\n  url = {${url}}\n}\n`;
+  return `@misc{${key},\n  author = {{AIPolicy}},\n  title = {${clean(title)}},\n  year = {${clean(year)}},\n  howpublished = {${clean(datasetName)}, record ${clean(id)}${version ? `, version ${version}` : ''}},\n  url = {${url}}\n}\n`;
 }

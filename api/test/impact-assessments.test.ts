@@ -331,7 +331,6 @@ describe('the publication rule and the public API (listed by migration 125)', ()
     expect(json.fields.map((f: any) => f.label)).toEqual(expect.arrayContaining(["Licence of aipolicy's work", 'Licence of the source content']));
     expect(json.records[0]).toHaveProperty('source_licence');
     expect((await ctx.callAnon('GET', '/v1/impact-assessments/export.csv')).status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
-    expect((await ctx.call('GET', '/v1/impact-assessments/export.csv')).status).toBe(200);
     expect(await (await ctx.call('GET', '/v1/impact-assessments/export.csv')).text()).toContain(r.id);
     expect((await ctx.db.query(`SELECT 1 FROM reader_downloads WHERE database = 'impact-assessments'`)).rows.length).toBe(2);   // CSV and JSON
     expect((await ctx.db.query(`SELECT doc_id FROM search_documents WHERE doc_type = 'impact-assessments'`)).rows).toEqual([{ doc_id: r.id }]);

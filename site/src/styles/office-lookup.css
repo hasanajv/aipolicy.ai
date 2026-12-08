@@ -1,37 +1,37 @@
 /* "Look up a public office" (Phase 9 A). Same look on every office page; no colour judges an office. */
-.ofl-search { max-width: 760px; margin: 0 0 20px; }
-.ofl-label { display: block; font: 700 15px/1.3 'Sora', sans-serif; margin: 0 0 8px; }
+.ofl-search { max-width: 47.5rem; margin: 0 0 20px; }
+.ofl-label { display: block; font: 700 0.9375rem/1.3 'Sora', sans-serif; margin: 0 0 8px; }
 .ofl-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.ofl-row input { flex: 1 1 260px; min-width: 0; font: 15px 'Sora', sans-serif; padding: 12px 14px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; }
-.ofl-row select { flex: 0 1 220px; min-width: 0; max-width: 100%; font: 14px 'Sora', sans-serif; padding: 11px 10px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; }
+.ofl-row input { flex: 1 1 260px; min-width: 0; font: 0.9375rem 'Sora', sans-serif; padding: 12px 14px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; }
+.ofl-row select { flex: 0 1 220px; min-width: 0; max-width: 100%; font: 0.875rem 'Sora', sans-serif; padding: 11px 10px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; }
 .ofl-row input:focus-visible, .ofl-row select:focus-visible, .ofl-letter input:focus-visible, .ofl-letter textarea:focus-visible, .ofl-letter select:focus-visible { outline: 3px solid #008C99; outline-offset: 1px; }
-.ofl-small { font-size: 13px; line-height: 1.55; color: #4A4F5C; margin: 6px 0 0; text-align: justify; hyphens: auto; }
-.ofl-empty { border: 1px dashed #C9C2B2; border-radius: 2px; padding: 14px; color: #4A4F5C; font-size: 14px; }
+.ofl-small { font-size: 0.8125rem; line-height: 1.55; color: #4A4F5C; margin: 6px 0 0; text-align: justify; hyphens: auto; }
+.ofl-empty { border: 1px dashed #C9C2B2; border-radius: 2px; padding: 14px; color: #4A4F5C; font-size: 0.875rem; }
 .ofl-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .ofl-result { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--hb-line, #DCD6C8); border-radius: 2px; background: var(--hb-card, #fff); min-width: 0; }
 .ofl-result__name { font-weight: 700; color: #161A22; overflow-wrap: anywhere; }
 .ofl-result__name:hover, .ofl-result__name:focus-visible { color: #B23B2E; }
-.ofl-result__meta { font-size: 13px; color: #4A4F5C; overflow-wrap: anywhere; }
+.ofl-result__meta { font-size: 0.8125rem; color: #4A4F5C; overflow-wrap: anywhere; }
 .ofl-browse { margin-top: 36px; }
 .ofl-country { border-top: 1px solid var(--hb-line, #DCD6C8); padding: 10px 0; }
-.ofl-country > summary { cursor: pointer; font: 700 16px/1.4 'Sora', sans-serif; min-height: 32px; }
+.ofl-country > summary { cursor: pointer; font: 700 1rem/1.4 'Sora', sans-serif; min-height: 32px; }
 .ofl-country > summary:focus-visible { outline: 3px solid #008C99; }
 .ofl-level { margin: 12px 0 0 0; }
-.ofl-region__h { font: 600 14px/1.3 'Sora', sans-serif; margin: 12px 0 4px; }
+.ofl-region__h { font: 600 0.875rem/1.3 'Sora', sans-serif; margin: 12px 0 4px; }
 .ofl-office { display: grid; gap: 8px; }
-.ofl-dl { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; gap: 4px 14px; margin: 8px 0 0; font-size: 14px; }
+.ofl-dl { display: grid; grid-template-columns: minmax(110px, 200px) 1fr; gap: 4px 14px; margin: 8px 0 0; font-size: 0.875rem; }
 .ofl-dl dt { color: #4A4F5C; }
 .ofl-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .ofl-systems, .ofl-routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.ofl-desc { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; text-align: justify; hyphens: auto; }
-.ofl-tag { display: inline-block; font-size: 12px; font-weight: 600; background: var(--hb-soft, #F1EEE6); border: 1px solid var(--hb-line, #DCD6C8); padding: 2px 8px; border-radius: 2px; margin: 4px 0; }
+.ofl-desc { margin: 6px 0 0; font-size: 0.9063rem; line-height: 1.6; text-align: justify; hyphens: auto; }
+.ofl-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; background: var(--hb-soft, #F1EEE6); border: 1px solid var(--hb-line, #DCD6C8); padding: 2px 8px; border-radius: 2px; margin: 4px 0; }
 .ofl-letter { border: 1px solid var(--hb-line, #DCD6C8); border-radius: 2px; padding: 16px; margin: 0 0 16px; }
 .ofl-letter__fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 10px 0; }
-.ofl-letter label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; }
-.ofl-letter input, .ofl-letter textarea, .ofl-letter select { font: 14px 'Sora', sans-serif; padding: 9px 10px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; min-width: 0; }
-.ofl-letter__text { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 'Source Serif 4', Georgia, serif; background: var(--hb-soft, #F1EEE6); padding: 14px; border-radius: 2px; margin: 8px 0; max-width: 100%; }
+.ofl-letter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8438rem; font-weight: 600; }
+.ofl-letter input, .ofl-letter textarea, .ofl-letter select { font: 0.875rem 'Sora', sans-serif; padding: 9px 10px; border: 1px solid #8A8F99; border-radius: 2px; background: var(--hb-card, #fff); color: inherit; min-width: 0; }
+.ofl-letter__text { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.875rem/1.6 'Source Serif 4', Georgia, serif; background: var(--hb-soft, #F1EEE6); padding: 14px; border-radius: 2px; margin: 8px 0; max-width: 100%; }
 .ofl-letter__actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.ofl-basis { padding-left: 20px; font-size: 13.5px; }
+.ofl-basis { padding-left: 20px; font-size: 0.8438rem; }
 .ofl-more summary { cursor: pointer; font-weight: 600; margin-top: 10px; }
 @media (max-width: 560px) { .ofl-dl { grid-template-columns: 1fr; } .ofl-dl dt { margin-top: 6px; } }
 @media print {
@@ -41,4 +41,4 @@
 }
 /* Phase 8 B #33: the placeholder fits a phone field; a long one ends with an ellipsis instead of a cut */
 .ofl-row input { text-overflow: ellipsis; }
-.ofl-row input::placeholder { font-size: 14px; }
+.ofl-row input::placeholder { font-size: 0.875rem; }

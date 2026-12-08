@@ -57,6 +57,7 @@ import '../modules/datasets/index.js';
 import { observatory } from '../modules/observatory/registry.js';
 import { cleanValue, createRecord, publishByOwnerDecision, ObservatoryError, type Actor, type OwnerDecision } from '../modules/observatory/store.js';
 import type { ObservatoryDef } from '../modules/observatory/types.js';
+import { shortQuote } from '../modules/observatory/public.js';
 import type { ObsClaim, ObsSource } from '../modules/observatory/types.js';
 import { addHold } from '../modules/publishing/holds.js';
 import { readGate, readVerdicts, type Gate } from './where-to-turn-import.js';
@@ -415,6 +416,9 @@ export function lawShape(x: ResearchLine): ResearchLine {
     else { out[f] = null; notes.push(`${f.replace(/_on$/, '').replace(/_/g, ' ')}: ${v.trim()}`); }
   }
   for (const [k, v] of Object.entries(out)) if (typeof v === 'string' && NOT_STATED.includes(v.trim().toLowerCase()) && !SKIP_CLEAN.has(k)) out[k] = null;
+  // An international standard or agreement (ISO/IEC, ETSI: "country": "not stated", "jurisdiction": "International (ISO and
+  // IEC)") has no country: "INT" here, stored as an international record (intel_records.country null), never guessed.
+  if (out.country == null && /^international\b/i.test(String(out.jurisdiction ?? '').trim())) out.country = 'INT';
   if (out.gazette_ref == null && str(out.reference_number)) out.gazette_ref = str(out.reference_number);
   if (out.responsibilities == null && str(out.responsible_body)) out.responsibilities = str(out.responsible_body);
   const kind = String(out.kind ?? '').trim().toLowerCase();
@@ -440,6 +444,15 @@ export const dupKey = (title: unknown, date: unknown, jurisdiction: unknown) => 
 export interface DupIndex { urls: Map<string, string>; keys: Map<string, string>; refs?: Map<string, string> }
 /** An official reference (bill or act number) for comparing two records: "SB 813" ≈ "SB 813; Chapter 12". */
 export const refKey = (v: unknown) => { const s = normTitle(String(v ?? '').split(';')[0]); return s && !['not stated', 'not recorded', 'unknown', 'n a'].includes(s) ? s : null; };
+/** A remedy route (AI Remedy Database): its kind of mechanism + the provision it rests on. One law text (one source address)
+ *  holds many routes (deep research round 2: AI Act Articles 85, 87 and 110; a complaint and a right to object in one data
+ *  protection act), so the address alone does not make two routes the same. */
+export const routeKey = (type: unknown, provision: unknown) => {
+  const t = normTitle(type); if (!t) return null;
+  const p = normTitle(provision);
+  return `route|${t}|${['not stated', 'not recorded', 'unknown', 'n a', 'none stated'].includes(p) ? '' : p}`;
+};
+const isRemedy = (t: Target) => t.kind === 'scaffold' && t.dataset === 'accountability';
 /** Two references that both exist and differ: one official page (a Governor's release) can announce many laws. */
 const refsDiffer = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && !a.startsWith(b) && !b.startsWith(a);
 /** The primary source address of a line (the field the spec names for it, else its first source). */
@@ -475,6 +488,13 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     const jparts = [cols.has('jurisdiction') ? 't.jurisdiction' : null, cols.has('country') ? 't.country' : null, rcols.has('country') ? 'r.country' : null].filter(Boolean);
     const jcol = jparts.length > 1 ? `coalesce(${jparts.join(', ')})` : jparts[0] ?? 'NULL';
     put((await db.query<any>(`SELECT r.id, r.title, ${dcol ? `t.${dcol}::text` : 'NULL'} AS d, ${jcol} AS j FROM obs_records r JOIN ${tb} t ON t.id = r.id WHERE r.dataset = $1`, [t.dataset])).rows);
+    if (isRemedy(t) && cols.has('mechanism_type'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.mechanism_type, ${cols.has('legal_basis_provision') ? 't.legal_basis_provision' : 'NULL'} AS p,
+          (SELECT s.url FROM obs_sources s WHERE s.record_id = t.id ORDER BY s.position, s.id LIMIT 1) AS url FROM ${tb} t`)).rows) {
+        const rk = routeKey(r.mechanism_type, r.p); if (!rk) continue;
+        idx.refs!.set(r.id, rk);
+        const u = urlKey(r.url); if (u && !idx.urls.has(`${u}#${rk}`)) idx.urls.set(`${u}#${rk}`, r.id);
+      }
   } else if (t.kind === 'incident' && await has('im_cases')) {
     put((await db.query<any>(`SELECT case_id AS id, url FROM im_sources`)).rows);
     put((await db.query<any>(`SELECT id, title, date_key AS d, country AS j FROM im_cases`)).rows);
@@ -510,13 +530,14 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     return id && idx.refs?.get(id) !== `${str(x.source_id)}|${str(x.source_record_id)}` ? id : null;
   }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
-    if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
+    if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
+    else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x));
   return k ? idx.keys.get(k) ?? null : null;
@@ -524,6 +545,7 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
 const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   if (t.kind === 'register') { const k = registerKey(x as any); if (k) { idx.keys.set(k, id); (idx.refs ??= new Map()).set(id, `${str(x.source_id)}|${str(x.source_record_id)}`); } return; }
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
+  if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
@@ -609,6 +631,46 @@ export function inferEvaluationSources(x: ResearchLine, sources: ObsSource[]) {
     if (first) first.role = 'establishes_status';
   }
 }
+/** A source role as the research wrote it ("establishes the status", "official decision") → the role code; else supporting. */
+export const sourceRole = (r: unknown) => {
+  const k = String(r ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return ['official_decision', 'establishes_status', 'supporting', 'background'].includes(k) ? k : /^establishes(_the)?_status$/.test(k) ? 'establishes_status' : 'supporting';
+};
+/**
+ * AI Remedy Database sources the research left without a role (deep research round 2): the official text the legal basis
+ * (else the formal status, else the institution) is quoted from establishes the route; else the first official source.
+ * A source marked by the research is kept as it is.
+ */
+export function inferRemedySources(x: ResearchLine, sources: ObsSource[], official: readonly string[]) {
+  if (sources.some((s) => s.role === 'establishes_status' || s.role === 'official_decision')) return;
+  const isOfficial = (s: ObsSource) => official.includes(String(s.source_type ?? ''));
+  for (const f of ['legal_basis_source', 'formal_status_source', 'institution_source']) {
+    const u = urlKey(x[f]); if (!u) continue;
+    const hit = sources.find((s) => isOfficial(s) && urlKey(s.url) === u);
+    if (hit) { hit.role = 'establishes_status'; return; }
+  }
+  const first = sources.find(isOfficial);
+  if (first) first.role = 'establishes_status';
+}
+/**
+ * The institution as the remedy record stores it (database rule acc_institution_has_its_source): "kind of body only" carries
+ * no name, so a generic designation the research wrote there ("the controller", "the creditor") is left out (the kind
+ * says it); "kind of body only" with no kind from the list ("not named") is "institution not stated".
+ */
+export function normaliseLegalBasis(fields: Record<string, unknown>, sources: ObsSource[]) {
+  // "none stated by a source" names the source that states none (database rule acc_legal_basis_has_its_source): the
+  // research left it empty where the route's own official document (e.g. a charter without legal force) is that source
+  if (fields.legal_basis_status === 'none_stated' && !fields.legal_basis_source) {
+    const est = sources.find((s) => s.role === 'establishes_status') ?? sources[0];
+    if (est) fields.legal_basis_source = est.url;
+  }
+}
+export function normaliseInstitution(fields: Record<string, unknown>) {
+  if (fields.institution_status === 'kind_only') {
+    delete fields.institution_name; delete fields.institution_entity_id;
+    if (!fields.institution_kind || fields.institution_kind === 'not_named') fields.institution_status = 'not_stated';
+  } else if (fields.institution_status === 'not_stated') { delete fields.institution_name; delete fields.institution_entity_id; }
+}
 /** Per record definition: research values that name a code in other words (applied before the vocabulary check). */
 const VALUE_SYNONYMS: Record<string, Record<string, (v: string, x: ResearchLine) => string | null>> = {
   enforcement: {
@@ -641,14 +703,23 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     if (f.kind === 'enum' && typeof v === 'string' && !(f.vocab && v in f.vocab)) { const k = v.trim().toLowerCase().replace(/\s+/g, '_'); v = f.vocab && k in f.vocab ? k : k.replace(/-/g, '_'); }
     try { fields[f.name] = cleanValue(f, v); } catch (e) { issues.push(`${f.name}: ${(e as any).extra?.why ?? (e as Error).message}`.slice(0, 200)); }
   }
+  // A text quoted from a source whose licence the registry has not recorded as open may be a short quotation only
+  // (quoteLimit, decision of 23 Nov 2026): a longer passage the research quoted in full is cut at a word and marked "…"
+  // (deep research round 2: three EU and Minnesota passages of 315 to 370 characters). The cut text stays word for word.
+  const shortened = new Set<string>();
+  for (const f of def.fields) {
+    if (!f.quoteLimit || typeof fields[f.name] !== 'string' || [...String(fields[f.name])].length <= f.quoteLimit.max) continue;
+    fields[f.name] = shortQuote(fields[f.name], f.quoteLimit.max); shortened.add(f.name);
+  }
   if (!fields.date_key && def.fields.some((f) => f.name === 'date_key')) { const d = cleanDate(lineDate(x)); if (d) fields.date_key = d; }
   if (!fields.status_as_of && def.fields.some((f) => f.name === 'status_as_of')) {
     const d = cleanDate(x.check?.date ?? x.date_retrieved ?? x.sources?.[0]?.retrieved); if (d && d.length === 10) fields.status_as_of = d;
   }
   const sources: ObsSource[] = (x.sources ?? []).map((s) => ({ url: s.url, title: str(s.title), publisher: str(s.publisher), source_type: str(s.source_type) ?? 'other',
-    role: ['official_decision', 'establishes_status', 'supporting', 'background'].includes(String(s.role)) ? s.role : 'supporting', quote: str(s.quote), date: s.date ?? null, language: str(s.language),
+    role: sourceRole(s.role), quote: str(s.quote), date: s.date ?? null, language: str(s.language),
     ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
   if (def.dataset === 'enforcement') inferEnforcementSources(x, sources);
+  if (def.dataset === 'accountability') { inferRemedySources(x, sources, def.officialSourceTypes ?? []); normaliseInstitution(fields); normaliseLegalBasis(fields, sources); }
   if (def.dataset === 'evaluations') {
     inferEvaluationSources(x, sources);
     // "independence not stated" carries no statement (database rule evo_independence_has_its_source): a passage the research
@@ -664,7 +735,7 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     if (def.dataset === 'evaluations' && fields.independence === 'not_stated' && (field === 'independence_text' || field === 'independence_source')) continue;
     const head = String(q).replace(/\s+/g, ' ').trim().slice(0, 60);
     const i = sources.findIndex((s) => (s.quote ?? '').replace(/\s+/g, ' ').includes(head));
-    claims.push({ field, quote: String(q).trim(), source_index: i >= 0 ? i : sources.length ? 0 : null } as ObsClaim);
+    claims.push({ field, quote: shortened.has(field) ? String(fields[field]) : String(q).trim(), source_index: i >= 0 ? i : sources.length ? 0 : null } as ObsClaim);
   }
   return { fields, sources, claims, issues };
 }
@@ -883,7 +954,7 @@ async function writeLaw(c: Ctx, x: ResearchLine, d: Decision, extraIssues: strin
   ].filter((e) => e.url);
   const p = (await c.db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin)
     VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,$8,'normal',$9,'pending','import:research-2026-12') RETURNING id::text AS id`,
-    [str(x.country)?.toUpperCase() ?? null, kind || 'legal', String(x.title).slice(0, 500), JSON.stringify(fields),
+    [str(x.country)?.toUpperCase() === 'INT' ? null : str(x.country)?.toUpperCase() ?? null, kind || 'legal', String(x.title).slice(0, 500), JSON.stringify(fields),
       JSON.stringify({ research: { key: c.key, dataset: 'law-standards', file: path.basename(c.file), line: c.n, id: x.id ?? null, block: x.block ?? null, held_reason: x.held_reason ?? null, date_notes: x.date_notes ?? null, notes: str(x.notes) } }),
       JSON.stringify(evidence), JSON.stringify({ independent_check: d.status ?? 'not_recorded', notes: x.check?.notes ?? null, checked_on: c.checkedOn }),
       d.status === 'passed' ? 'high' : 'medium', reasons.length ? reasons.map((r) => r.slice(0, 500)) : ['Phase 3 research (decision P)']])).rows[0]!.id;

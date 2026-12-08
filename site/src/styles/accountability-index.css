@@ -1,7 +1,7 @@
 /* aipolicy AI Accountability Index (Phase 6, 7 Dec 2026). Uses the Hub's tokens; running text justified. */
 .aai p, .aai li { text-align: justify; hyphens: auto; }
 .aai-question { font-size: 1.15rem; font-style: italic; margin: 8px 0 0; text-align: left !important; }
-.aai-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.aai-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .aai-table th, .aai-table td { padding: 8px 10px; border-bottom: 1px solid var(--line, #DCD6C8); text-align: left; vertical-align: top; }
 .aai-table td.num, .aai-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .aai-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
@@ -9,9 +9,9 @@
 .aai-bar { display: inline-block; height: 8px; background: var(--accent, #1F4E79); border-radius: 2px; vertical-align: middle; }
 .aai-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .aai-ind { margin: 0 0 14px; }
-.aai-ind h3 { font-size: 15px; margin: 0 0 4px; }
-.aai-refs { margin: 4px 0 0 18px; padding: 0; font-size: 13px; }
+.aai-ind h3 { font-size: 0.9375rem; margin: 0 0 4px; }
+.aai-refs { margin: 4px 0 0 18px; padding: 0; font-size: 0.8125rem; }
 .aai-refs li { text-align: left; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .aai-table { font-size: 13px; } .aai-table th, .aai-table td { padding: 6px; } }
+@media (max-width: 640px) { .aai-table { font-size: 0.8125rem; } .aai-table th, .aai-table td { padding: 6px; } }
 /* Phase 8 B #32: error and empty states in the standard dashed box of the design system */
 .aai-state { border: 1px dashed #C9C2B2; background: #FBFAF6; padding: 16px 18px; margin: 16px 0; text-align: left; }

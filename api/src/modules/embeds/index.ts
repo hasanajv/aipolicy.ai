@@ -16,11 +16,12 @@ import { readSeries, seriesPublic, MIN_POINTS } from '../series/index.js';
 import { profiles } from '../numbers/risk-profiles.js';   // Phase 8 A2: a risk profile's lines are embeddable while its page is live
 import { dateText } from './page.js';   // Phase 8 B #34: dates as the site writes them
 
-/** The licence named in the credit line. NULL until the owner approves the CC BY 4.0 credit for embeds (Waiting for owner,
- *  Monday prompt Phase 9 B): the credit line then reads "Source: aipolicy, [dataset], data as of [date], CC BY 4.0, …". */
-export const EMBED_LICENCE: string | null = null;
+/** The licence named in the credit line: CC BY 4.0 (owner decision 2 of 8 Dec 2026; docs/prompts/OWNER-DECISIONS-2026-12-08.md).
+ *  The credit line starts with "Source: AIPolicy (aipolicy.ai)" and names the database, the data date and the licence. */
+export const EMBED_LICENCE: string | null = 'CC BY 4.0';
+export const CREDIT_SOURCE = 'Source: AIPolicy (aipolicy.ai)';
 export const creditLine = (dataset: string, dataDate: string, licence: string | null = EMBED_LICENCE) =>
-  `Source: aipolicy, ${dataset}, data as of ${dataDate}${licence ? `, ${licence}` : ''}, aipolicy.ai`;
+  `${CREDIT_SOURCE}, ${dataset}, data as of ${dataDate}${licence ? `, ${licence}` : ''}`;
 
 export const CHART_ID = /^ot\.([a-z-]{3,40})\.([a-z_]{2,40})\.([ab])(?:\.([A-Z]{3}))?$/;
 export const EDITION = /^\d{4}-(0[1-9]|1[0-2])$/;

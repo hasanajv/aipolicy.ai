@@ -69,7 +69,7 @@ const DS = [
   version: id === 'algorithm-register' ? '2026-11' : null, data_as_of: records ? ago(24 * 3) : null, records, record_unit: null, counted_at: new Date().toISOString(),
   ...(id === 'bias-registry' ? { records_withheld: { reason: 'below_publication_threshold', threshold: 50 } } : {}),
   licence: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/', scope: 'Sample scope note for the demo build.' } : null,
-  citation: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { text: `aipolicy (2026). ${name}, data as of 2026-11-15. A Swiss-based research project. (sample citation for the demo build)`, version: null, data_as_of: null, accessed: null } : null,
+  citation: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { text: `AIPolicy (2026). ${name}, data as of 2026-11-15. (sample citation for the demo build)`, version: null, data_as_of: null, accessed: null } : null,
   limitations: status === 'planned' ? ['Sample rule for the demo build.'] : ['Sample limitation for the demo build (sample figures, not live data).'],
   methodology_url, page_url: null, api_url: null, version_source: null, updated_at: ago(24), updated_by: 'migration' }));
 

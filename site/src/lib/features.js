@@ -34,10 +34,13 @@ const { profile, switches } = resolveProfile(F, { PUBLIC_FEATURE_PROFILE: env.PU
 export const PROFILE = profile;
 
 export const FEATURES = F.features;
+const FORCED_ON = String(env.PUBLIC_FEATURES_ON ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 /** Whether a feature operates and may be shown. Unknown keys are off. */
 export function on(key) {
   if (ALL) return true;
+  // A feature named in PUBLIC_FEATURES_ON for this build is on even before its data threshold (a review preview).
+  if (FORCED_ON.includes(key)) return switches[key] === true;
   const f = FEATURES[key], d = byData(f);
   return d ?? switches[key] === true;
 }

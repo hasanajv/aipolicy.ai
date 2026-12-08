@@ -3,7 +3,7 @@
 // It cannot drift from the code:
 //   * test/openapi.test.ts reads the composed application's route table and fails when a /v1 or /v2 route is neither
 //     described here nor listed in NOT_DESCRIBED (with its reason), when a described operation has no route, when a bulk
-//     download (account/downloads.ts DOWNLOADS) is not described as open (anonymous, an optional reader session or
+//     download (account/downloads.ts DOWNLOADS) is not described as needing a reader (a reader session or a
 //     ticket), or the reverse;
 //   * the observatories, their filters (enum vocabularies from each definition.ts), sorts and downloads are GENERATED from
 //     OBSERVATORY_DEFS; the Incident Map and Register filters from the routes' own filter tables; the search parameters
@@ -28,7 +28,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.19.0';
+export const API_DESCRIPTION_VERSION = '1.20.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -361,7 +361,7 @@ export function operations(): Op[] {
     // reader account: what a client needs for the bulk downloads
     { method: 'post', path: '/v1/account/login', tag: T.acc, summary: 'Ask for a sign-in link by e-mail (free reader account; bulk downloads do not need one).', body: { type: 'object', required: ['email'], properties: { email: { type: 'string', format: 'email' }, captchaToken: { type: 'string' } } } },
     { method: 'post', path: '/v1/account/session', tag: T.acc, summary: 'Exchange the token of the sign-in link for a session token (sent as `Authorization: Bearer …`).', body: { type: 'object', required: ['token'], properties: { token: { type: 'string' } } } },
-    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download by a signed-in reader (optional: downloads are open; a ticket only counts the download in the reader\'s own history and limit).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
+    { method: 'post', path: '/v1/account/download-ticket', tag: T.acc, summary: 'A two-minute ticket address for one bulk download by a signed-in reader (bulk downloads are free with a reader account; the ticket lets a plain link fetch the file).', body: { type: 'object', required: ['path'], properties: { path: { type: 'string', description: 'The download path with its query.' } } }, notes: 'reader' },
     // aipolicy 2.0 Phase 6: plans and API access (docs/COMMERCE.md; draft wording). The reader's own subscription routes are NOT_DESCRIBED.
     { method: 'get', path: '/v1/commerce/products', tag: T.com, summary: 'Published plans and products with their price (US$), billing interval, what each includes and how it is bought (checkout or contact). Empty until the owner publishes prices.' },
     { method: 'get', path: '/v1/commerce/api/plan', tag: T.com, summary: 'Premium endpoint: what the API key sent may do (scopes, limits, whether its API access plan is active, the premium endpoints). Needs an `X-API-Key` with API access (401 without a key, 402 without an active plan).' },
@@ -427,8 +427,8 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
       parameters: [...pathParams, ...query],
       ...(op.body ? { requestBody: { required: true, content: { 'application/json': { schema: op.body } } } } : {}),
       responses: { 200: { description: 'OK', ...ok }, ...errorResponses() },
-      // Bulk downloads are open (owner, 1 Dec 2026): anonymous, or with a reader session or ticket (then counted per reader).
-      security: download ? [{}, { readerSession: [] }, { downloadTicket: [] }] : op.notes === 'reader' ? [{ readerSession: [] }] : [{}, { apiKey: [] }],
+      // Bulk downloads are free with a reader account (owner decision 4 of 8 Dec 2026): a reader session or a ticket.
+      security: download ? [{ readerSession: [] }, { downloadTicket: [] }] : op.notes === 'reader' ? [{ readerSession: [] }] : [{}, { apiKey: [] }],
       ...(download ? { 'x-bulk-download': true } : {}),
     };
   }
@@ -437,7 +437,7 @@ export function buildOpenApi(serverUrl = 'https://api.aipolicy.ai'): Record<stri
     openapi: OPENAPI_VERSION,
     info: {
       title: 'aipolicy public API', version: API_DESCRIPTION_VERSION, 'x-wording': 'approved',
-      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads (CSV, Excel, JSON, R) are open without an account, with rate limits. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
+      description: 'Read-only access to the published records of the aipolicy datasets and observatories, living databases updated monthly. Anonymous access needs no key. Bulk downloads (CSV, Excel, JSON, R) are free with a reader account (session token or download ticket), with rate limits. An optional API key (header X-API-Key, issued by aipolicy) gives its own, higher rate limits. Versioning, deprecation and the changelog: docs/API.md.',
       license: { name: 'CC BY 4.0 for aipolicy\'s own work; third-party content keeps its source\'s terms (see each dataset\'s licence)', url: 'https://creativecommons.org/licenses/by/4.0/' },
     },
     jsonSchemaDialect: 'https://spec.openapis.org/oas/3.1/dialect/base',

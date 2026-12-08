@@ -8,6 +8,8 @@ export const kineticStill = () => home.kineticStill;
 
 export default function KineticWord({ class: cls = '' }) {
   const [a, b] = home.kineticWords;
+  // One word (owner, 8 Dec 2026: "Safe AI, for all."): a still word, no animation.
+  if (!b) return <span class={`kw kw--still ${cls}`.trim()} aria-hidden="true">{a}</span>;
   const [wa, wb] = home.kineticWidthsEm;
   return (
     <span class={`kw ${cls}`.trim()} aria-hidden="true">

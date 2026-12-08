@@ -8,7 +8,7 @@ import T from '../content/corrections.json';
 interface Props { dataset: string; idFrom?: 'id' | 'slug' | 'path'; id?: string }
 const { dataset, idFrom = 'id', id = '' } = Astro.props;
 ---
-<p class="corr-route" data-dataset={dataset} data-id-from={idFrom} data-id={id} style="font-size:14px; line-height:1.6; margin:24px 0 0; overflow-wrap:anywhere;">
+<p class="corr-route" data-dataset={dataset} data-id-from={idFrom} data-id={id} style="font-size:0.875rem; line-height:1.6; margin:24px 0 0; overflow-wrap:anywhere;">
   <a class="corr-route__ask" href={`/corrections/?dataset=${encodeURIComponent(dataset)}${id ? `&id=${encodeURIComponent(id)}` : ''}`}>{T.history.requestLink}</a>
   <span aria-hidden="true"> · </span>
   <a class="corr-route__history" href={`/corrections/record/?dataset=${encodeURIComponent(dataset)}${id ? `&id=${encodeURIComponent(id)}` : ''}`}>{T.history.heading}</a>

@@ -323,7 +323,6 @@ describe('the publication rule and the public API (listed by migration 141)', ()
     expect(m).toMatch(/it is not legal advice/);
     expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('accountability');   // listed (migration 141)
     expect((await ctx.callAnon('GET', '/v1/accountability/export.csv')).status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
-    expect((await ctx.call('GET', '/v1/accountability/export.csv')).status).toBe(200);
     const csv = await (await ctx.call('GET', '/v1/accountability/export.csv')).text();
     expect(csv).toContain(r.id);
     expect(csv.split('\r\n')[0]).not.toMatch(/(^|,)Date(,|$)/);   // no date column either

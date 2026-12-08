@@ -14,5 +14,6 @@ Monday prompt of 7 Dec 2026, Phase 9 B. Decisions: `docs/architecture/DECISIONS.
 - **Netlify:** `scripts/seo-redirects.mjs` adds `/embed/*  <api>/v1/embeds/page/:splat  200!` when `chartEmbeds` is on and
   `PUBLIC_API_BASE` is https.
 - **"Use our charts"** page: `/use-our-charts/` (wording `site/src/content/embeds.json`).
-- **Switch:** `chartEmbeds` is off. It waits for the owner's licence decision (CC BY): set `EMBED_LICENCE` in
-  `api/src/modules/embeds/index.ts` and `licence` in `embeds.json`, then switch `chartEmbeds` on.
+- **Switch:** `chartEmbeds` is on since 8 Dec 2026 (owner decision 2): `EMBED_LICENCE` = "CC BY 4.0" in
+  `api/src/modules/embeds/index.ts` and `licence` in `embeds.json`; credit line "Source: AIPolicy (aipolicy.ai), <database>,
+  data as of <date>, CC BY 4.0".

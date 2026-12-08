@@ -107,8 +107,8 @@ function Watchlist() {
       <p class="hb-small hb-muted" style="margin:0 0 10px">{W.note}</p>
       {!n ? <p class="hb-empty">{W.empty}</p> : <div class="hb-grid hb-grid--3">
         {!!w.countries.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.countries}</h3>{w.countries.map((c) => <span class="hb-chip" style="margin:0 6px 6px 0"><a href={countryHref(c.slug)}>{c.name}</a><button type="button" aria-label={`${W.remove} ${c.name}`} onClick={() => toggle('countries', c)}>×</button></span>)}</div>}
-        {!!w.records.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.records}</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6">{w.records.map((r) => <li><a href={recordHref(r.id)}>{r.title}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:12px" aria-label={`${W.remove} ${r.title}`} onClick={() => toggle('records', r)}>×</button></li>)}</ul></div>}
-        {!!w.searches.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.searches}</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6">{w.searches.map((r) => <li><a href={r.href}>{r.label}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:12px" aria-label={`${W.remove} ${r.label}`} onClick={() => toggle('searches', r)}>×</button></li>)}</ul></div>}
+        {!!w.records.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.records}</h3><ul style="margin:0;padding-left:18px;font-size:0.8438rem;line-height:1.6">{w.records.map((r) => <li><a href={recordHref(r.id)}>{r.title}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:0.75rem" aria-label={`${W.remove} ${r.title}`} onClick={() => toggle('records', r)}>×</button></li>)}</ul></div>}
+        {!!w.searches.length && <div><h3 class="hb-small" style="margin:0 0 6px">{W.searches}</h3><ul style="margin:0;padding-left:18px;font-size:0.8438rem;line-height:1.6">{w.searches.map((r) => <li><a href={r.href}>{r.label}</a> <button type="button" class="hb-btn hb-btn--ghost" style="min-height:28px;padding:2px 8px;font-size:0.75rem" aria-label={`${W.remove} ${r.label}`} onClick={() => toggle('searches', r)}>×</button></li>)}</ul></div>}
       </div>}
     </section>
   );
@@ -145,7 +145,7 @@ function Institution() {
         <section class="hb-section"><h2 class="hb-h2">{T.institutions.records}</h2>{s.data.records.length ? <ul class="hb-recs">{s.data.records.map((r) => <RecordRow r={r} meta={meta} />)}</ul> : <p class="hb-empty">{C.noVerified}</p>}</section>
         <section class="hb-section" aria-labelledby="inst-chg"><h2 class="hb-h2" id="inst-chg">{XR.record.changes.title}</h2>
           <ChangesOverTime type="institutions" id={i.id} fieldName={instField} firstAt={i.published_at ?? null} /></section>
-        {!!s.data.evidence.length && <section class="hb-section"><h2 class="hb-h2">{C.sources}</h2><ul style="padding-left:18px;font-size:14px;line-height:1.6">{s.data.evidence.map((e) => <li><Ext href={e.url}>{e.publisher || e.url}</Ext>{e.grade ? ` (${e.grade})` : ''}{e.quote ? <> — <q>{e.quote}</q></> : ''}</li>)}</ul></section>}
+        {!!s.data.evidence.length && <section class="hb-section"><h2 class="hb-h2">{C.sources}</h2><ul style="padding-left:18px;font-size:0.875rem;line-height:1.6">{s.data.evidence.map((e) => <li><Ext href={e.url}>{e.publisher || e.url}</Ext>{e.grade ? ` (${e.grade})` : ''}{e.quote ? <> — <q>{e.quote}</q></> : ''}</li>)}</ul></section>}
       </>}
     </State>
   );

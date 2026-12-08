@@ -78,7 +78,7 @@
     "zeroNote": "DRAFT — No record in: {list}.",
     "mapNote": "DRAFT — Where the matching records are, by country. A country without a record may simply not be covered yet.",
     "noMap": "DRAFT — These records are not tied to a single country, so there is no map view.",
-    "citeText": "aipolicy ({year}). “{title}”. {name}, record {id}. {url} (accessed {date}).",
+    "citeText": "AIPolicy ({year}). “{title}”. {name}, record {id}. {url} (accessed {date}).",
     "trackerLink": "DRAFT — The items of this tracker are records of a database: open them there.",
     "noTrackers": "DRAFT — This observatory has no tracker with published items yet.",
     "governanceNote": "DRAFT — Each indicator is shown on its own: there is no total, score or ranking across indicators or jurisdictions, and no chart of values.",

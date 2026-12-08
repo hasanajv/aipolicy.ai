@@ -2,6 +2,21 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions 2, 4 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.20.0",
+      "date": "2026-12-08",
+      "tag": "data · licence · downloads",
+      "title": "Licence, downloads, citation and chart embeds",
+      "desc": "The data are under CC BY 4.0 in every database, downloads are free with a reader account, every citation names AIPolicy as its author, and charts can be embedded on other sites.",
+      "bullets": [
+        "Licence: AIPolicy's own work in every database is published under CC BY 4.0, now stated for Where to turn, the Commitments Tracker and the Public AI Procurement Database as well. Quoted words of sources keep their own terms.",
+        "Downloads (CSV, Excel, JSON and R) are free for anyone signed in with a free reader account (was: open without an account, since 1 Dec 2026). Reading the databases needs no account. The AI Law Provision Matrix table stays open.",
+        "Citation: every suggested citation names \"AIPolicy\" as its author, with the database's name, its version and data date, and its address (was: \"aipolicy\", followed by \"A Swiss-based research project\"). No person is named.",
+        "Chart embeds are on: the Embed button under the charts, the embed pages and the \"Use our charts\" page. Embedded charts are CC BY 4.0 and carry the credit line \"Source: AIPolicy (aipolicy.ai)\", with the database and the data date.",
+        "AI Law Provision Matrix method: the agreement rate between the two checking runs is now stated, 917 of 930 answers (98.6 %)."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decisions 1 and 8 of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md); a correction found by an independent check of v1.19.0.",
       "version": "v1.19.1",
       "date": "2026-12-08",

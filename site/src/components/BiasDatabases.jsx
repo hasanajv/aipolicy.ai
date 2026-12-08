@@ -15,6 +15,7 @@
 // stored in the page and nothing about any single report is ever read here.
 import { useEffect, useState } from 'preact/hooks';
 import DB from '../content/arms/databases.json';
+import EMPTY from '../content/empty-states.json';
 import AU from '../content/account/ui.json';
 import IncidentPanel from './incident/IncidentPanel.jsx';
 import RegistryStats from './RegistryStats.jsx';
@@ -29,6 +30,8 @@ import '../styles/incident-map.css';
 import '../styles/bias-databases.css';
 
 const B = DB.biasRegistry, S = DB.summaries;
+// Honest empty state (Track A, 8 Dec 2026): why nothing is shown, with the publication threshold the API states.
+const emptyText = (s) => (s && s.threshold ? EMPTY.biasRegistry.replace('{threshold}', s.threshold) : S.empty);
 const fmt = (n) => Number(n).toLocaleString('en');
 
 /** GET /v1/registry/stats, once for the page: { state: loading | ok | offline | error, s }. */
@@ -63,7 +66,7 @@ export function BiasRegistryPanel({ st, href = '#what-reports-show' }) {
         <dl class="imp-figs" data-figures={s?.live ? 'ok' : st.state} aria-label={B.figuresLabel}>
           <div class="imp-fig"><dt>{B.figures.total}</dt><dd data-value={total ?? ''}>{total != null ? fmt(total) : <span class="imp-dash" aria-hidden="true">–</span>}</dd></div>
         </dl>
-        {!s?.live && <p class="imp-state" role="status">{S.empty}</p>}
+        {!s?.live && <p class="imp-state" role="status">{emptyText(s)}</p>}
       </div>
       <p class="imp-open" aria-hidden="true">{B.open} <span class="imp-open__go">→</span></p>
     </article>
@@ -109,7 +112,7 @@ function WhatReportsShow({ st }) {
       ) : (
         <div class="hd-panel bdb-empty">
           <p class="rgs-lede">{S.lede}</p>
-          <p class="bdb-empty__state" role="status">{S.empty}</p>
+          <p class="bdb-empty__state" role="status">{emptyText(s)}</p>
           <p class="hd-note">{S.rule}</p>
           {k != null && <p class="hd-note">{S.method.replace('{k}', k)}</p>}
         </div>

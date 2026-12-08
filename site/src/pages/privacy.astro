@@ -12,62 +12,62 @@ const v = { collectItems: privacy.items };
   
 
   <section style="max-width:760px; margin:0 auto; padding:88px 32px 100px;">
-    <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Legal</div>
+    <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:18px;">Legal</div>
     <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(34px,5vw,52px); line-height:1.1; margin:0 0 12px;">Privacy Policy</h1>
-    <p style="font-size:15px; color:#4A4F5C; margin:0 0 40px;">Last updated: 2026-11-24</p>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This Privacy Policy explains how aipolicy ("we", "us") processes personal data on aipolicy.ai. We comply with the EU General Data Protection Regulation (GDPR) and the Swiss Federal Act on Data Protection (FADP / nFADP).</p>
+    <p style="font-size:0.9375rem; color:#4A4F5C; margin:0 0 40px;">Last updated: 2026-11-24</p>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This Privacy Policy explains how aipolicy ("we", "us") processes personal data on aipolicy.ai. We comply with the EU General Data Protection Regulation (GDPR) and the Swiss Federal Act on Data Protection (FADP / nFADP).</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">1. Data controller</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">aipolicy · info@aipolicy.ai · Based in Bern, Switzerland. Contact us at any time at <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">1. Data controller</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">aipolicy · info@aipolicy.ai · Based in Bern, Switzerland. Contact us at any time at <a href="mailto:info@aipolicy.ai">info@aipolicy.ai</a>.</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">2. What we collect and why</h2>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">2. What we collect and why</h2>
     <div style="display:flex; flex-direction:column; gap:14px;">
       {(v.collectItems ?? []).map((it, $index) => (<Fragment>
-        <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{it?.label}</strong> — {it?.text}</p>
+        <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{it?.label}</strong> — {it?.text}</p>
       </Fragment>))}
     </div>
 
-    <h3 id="reader-accounts" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:18px; margin:32px 0 12px;">{privacy.readerAccounts.heading}</h3>
+    <h3 id="reader-accounts" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.125rem; margin:32px 0 12px;">{privacy.readerAccounts.heading}</h3>
     <div style="display:flex; flex-direction:column; gap:14px;">
       {privacy.readerAccounts.paragraphs.map(([lead, text]) => (
-        <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;">{lead && <strong style="color:#161A22;">{lead}</strong>}{lead && ' '}{text}</p>
+        <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;">{lead && <strong style="color:#161A22;">{lead}</strong>}{lead && ' '}{text}</p>
       ))}
-      {on('ask') && <p style="font-size:16px; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{privacy.askChat.lead}</strong> {privacy.askChat.text}</p>}
+      {on('ask') && <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; margin:0; text-wrap:pretty;"><strong style="color:#161A22;">{privacy.askChat.lead}</strong> {privacy.askChat.text}</p>}
     </div>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">3. Legal basis (GDPR Art. 6)</h2>
-    <ul style="font-size:16px; line-height:1.8; color:#3A3F4B; padding-left:20px; margin:0;">
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">3. Legal basis (GDPR Art. 6)</h2>
+    <ul style="font-size:1rem; line-height:1.8; color:#3A3F4B; padding-left:20px; margin:0;">
       <li>Consent — newsletter, optional registry fields.</li>
       <li>Legitimate interest — public accountability research, abuse prevention, security.</li>
       <li>Contract / pre-contract — responding to enquiries and engagements.</li>
     </ul>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">4. Sharing and processors</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We do not sell personal data. Limited categories of sub-processors operate our infrastructure under data-processing agreements: Supabase (database and authentication), Cloudflare (network, bot mitigation) and our transactional email provider. Aggregated, anonymised registry statistics may be published.</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">4. Sharing and processors</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We do not sell personal data. Limited categories of sub-processors operate our infrastructure under data-processing agreements: Supabase (database and authentication), Cloudflare (network, bot mitigation) and our transactional email provider. Aggregated, anonymised registry statistics may be published.</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">5. International transfers</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Data may be transferred outside Switzerland and the EEA under appropriate safeguards (Standard Contractual Clauses or equivalent).</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">5. International transfers</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Data may be transferred outside Switzerland and the EEA under appropriate safeguards (Standard Contractual Clauses or equivalent).</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">6. Retention</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Registry submissions are retained as long as needed for research and public-interest accountability. Excel exports generated for internal review are deleted automatically after 30 days. Email-send logs are purged after 90 days. Abuse signals are purged after 48 hours.</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">6. Retention</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Registry submissions are retained as long as needed for research and public-interest accountability. Excel exports generated for internal review are deleted automatically after 30 days. Email-send logs are purged after 90 days. Abuse signals are purged after 48 hours.</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">7. Your rights</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">You may request access, rectification, deletion, restriction, objection, portability and to withdraw consent at any time. See the dedicated <a href="/data-request/">data-request (DSAR) page</a> for the full process, response times and identity checks.{on('biasReporting') && <Fragment> For anonymous registry submissions, use your reference code at <a href="/registry/delete/">/registry/delete</a>.</Fragment>} You may also complain to a supervisory authority (e.g. the Swiss FDPIC).</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">7. Your rights</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">You may request access, rectification, deletion, restriction, objection, portability and to withdraw consent at any time. See the dedicated <a href="/data-request/">data-request (DSAR) page</a> for the full process, response times and identity checks.{on('biasReporting') && <Fragment> For anonymous registry submissions, use your reference code at <a href="/registry/delete/">/registry/delete</a>.</Fragment>} You may also complain to a supervisory authority (e.g. the Swiss FDPIC).</p>
 
-    <h2 id="cookies" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">8. Cookies, local storage and visit counting</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This site sets no advertising or tracking cookies and loads no third-party scripts. Your browser keeps a few entries in its local storage so the site works: your choice in the privacy notice, your sign-in if you use a free reader account, and filters you set on database pages.</p>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">To understand how the site and the app are used, we count visits on our own server. For each page view we record the page address, the website you came from (if any), the kind of device (computer, phone or tablet) and whether it was the website or the app. To count how many different visitors there are without identifying anyone, we combine your network address and browser type with a random value that is replaced every day and every week, and keep only the resulting code; your network address itself is not stored. Nothing is stored on your device for this.</p>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">If you choose “Don't count my visits” in the notice, your visits are not counted on this device. You can change your choice at any time: <button type="button" data-privacy-choice style="font:inherit;font-weight:700;color:#B23B2E;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;">change my choice</button>.</p>
+    <h2 id="cookies" style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">8. Cookies, local storage and visit counting</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">This site sets no advertising or tracking cookies and loads no third-party scripts. Your browser keeps a few entries in its local storage so the site works: your choice in the privacy notice, your sign-in if you use a free reader account, and filters you set on database pages.</p>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">To understand how the site and the app are used, we count visits on our own server. For each page view we record the page address, the website you came from (if any), the kind of device (computer, phone or tablet) and whether it was the website or the app. To count how many different visitors there are without identifying anyone, we combine your network address and browser type with a random value that is replaced every day and every week, and keep only the resulting code; your network address itself is not stored. Nothing is stored on your device for this.</p>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">If you choose “Don't count my visits” in the notice, your visits are not counted on this device. You can change your choice at any time: <button type="button" data-privacy-choice style="font:inherit;font-weight:700;color:#B23B2E;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;">change my choice</button>.</p>
     <script>
       // Clears the stored choice and reloads, so the notice appears again.
       document.querySelector("[data-privacy-choice]")?.addEventListener("click", () => { try { localStorage.removeItem("aipolicy_cookie_consent"); } catch {} location.reload(); });
     </script>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">9. Security</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Encryption in transit (HTTPS), row-level access policies, salted IP hashing, CAPTCHA verification, rate limiting and HIBP-leaked-password checks on sign-up.</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">9. Security</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">Encryption in transit (HTTPS), row-level access policies, salted IP hashing, CAPTCHA verification, rate limiting and HIBP-leaked-password checks on sign-up.</p>
 
-    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:22px; margin:40px 0 14px;">10. Changes</h2>
-    <p style="font-size:16px; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We will post any updates to this page and update the "last updated" date above.</p>
+    <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.375rem; margin:40px 0 14px;">10. Changes</h2>
+    <p style="font-size:1rem; line-height:1.7; color:#3A3F4B; text-wrap:pretty;">We will post any updates to this page and update the "last updated" date above.</p>
   </section>
 
   

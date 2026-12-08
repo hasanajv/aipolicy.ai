@@ -57,12 +57,12 @@ describe('OpenAPI description (M8.4)', () => {
     expect(described.size).toBeGreaterThan(150);
   });
 
-  it('every bulk download is described as open (anonymous, optional reader session or ticket), and nothing else is', () => {
+  it('every bulk download is described as needing a free reader account (session or ticket), and nothing else is', () => {
     const spec = buildOpenApi() as any;
     for (const [path, item] of Object.entries<any>(spec.paths)) for (const [m, op] of Object.entries<any>(item)) {
       const isDownload = m === 'get' && !!DOWNLOADS[path];
       expect(!!op['x-bulk-download'], `${m} ${path}`).toBe(isDownload);
-      if (isDownload) expect(op.security).toEqual([{}, { readerSession: [] }, { downloadTicket: [] }]);
+      if (isDownload) expect(op.security).toEqual([{ readerSession: [] }, { downloadTicket: [] }]);
       else if (op.security.some((s: any) => s.readerSession)) expect(path).toBe('/v1/account/download-ticket');
       else expect(op.security).toEqual([{}, { apiKey: [] }]);   // anonymous, or with an optional key
     }

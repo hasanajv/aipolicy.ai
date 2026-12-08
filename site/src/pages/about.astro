@@ -21,15 +21,15 @@ const v = {
   <section style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:88px 32px 72px;">
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap:64px; align-items:start;">
       <div style="border-left:2px solid #B23B2E; padding-left:24px; display:flex; flex-direction:column; height:100%;">
-        <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
+        <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:20px;">{about.hero.eyebrow}</div>
         <h1 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.02em; font-size:var(--h1-page); line-height:1.06; margin:0 0 22px; text-wrap:balance;">{about.hero.title}</h1>
-        <p style="font-size:17px; line-height:1.6; color:#4A4F5C; margin:0 0 22px; max-width:440px;">{about.hero.intro}</p>
+        <p style="font-size:1.0625rem; line-height:1.6; color:#4A4F5C; margin:0 0 22px; max-width:440px;">{about.hero.intro}</p>
         <div style="margin:0 0 auto;"><Film /></div>
         <div style="display:flex; gap:32px; flex-wrap:wrap; padding-top:24px; margin-top:36px; border-top:1px solid #DCD6C8;">
           {about.figures.map((fg) => (
             <div>
-              <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:20px; font-weight:700; color:#161A22;">{fg.value}</div>
-              <div style="font-size:11.5px; color:#4A4F5C; margin-top:3px;">{fg.label}</div>
+              <div style="font-family:'SF Mono','Roboto Mono',monospace; font-size:1.25rem; font-weight:700; color:#161A22;">{fg.value}</div>
+              <div style="font-size:0.7188rem; color:#4A4F5C; margin-top:3px;">{fg.label}</div>
             </div>
           ))}
         </div>
@@ -67,7 +67,7 @@ const v = {
   {/* Principles ("Six rules we never bend.") removed (owner, 2 Dec 2026: "I would delete these principles"); the wording stays in content/about.json. */}
   <section style="background:#F6F3EC; padding:72px 0; border-top:1px solid #DCD6C8;">
     <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
-      <div style="font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:36px; text-align:center;">Swiss Office &amp; Leadership</div>
+      <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:36px; text-align:center;">Swiss Office &amp; Leadership</div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:2px; margin-bottom:44px; background:#DCD6C8; border-top:1px solid #DCD6C8; border-bottom:1px solid #DCD6C8;">
         <div style="padding:32px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; background:#EFEAE0;">
@@ -80,29 +80,29 @@ const v = {
             </div>
           </div>
           <div>
-            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">{about.office.kicker}</div>
-            <div style="font-family:'Sora', sans-serif; font-size:19px; margin-bottom:14px;">{about.office.place}</div>
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">{about.office.kicker}</div>
+            <div style="font-family:'Sora', sans-serif; font-size:1.1875rem; margin-bottom:14px;">{about.office.place}</div>
           </div>
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:19px; margin:0;">{about.office.title}</h3>
-          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">{about.office.text}</p>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.1875rem; margin:0;">{about.office.title}</h3>
+          <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">{about.office.text}</p>
         </div>
         <div style="padding:32px 28px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px; background:#EFEAE0;">
           <div style="width:112px; height:112px; border-radius:50%; overflow:hidden; flex-shrink:0;">
             <ImageSlot src={about.photos.founder.src} alt={about.photos.founder.alt} monogram="VH" width={448} height={448} />
           </div>
           <div>
-            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">{about.founder.kicker}</div>
-            <div style="font-family:'Sora', sans-serif; font-size:19px; margin-bottom:14px;">{about.founder.name}</div>
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:4px;">{about.founder.kicker}</div>
+            <div style="font-family:'Sora', sans-serif; font-size:1.1875rem; margin-bottom:14px;">{about.founder.name}</div>
           </div>
-          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:19px; margin:0;">{about.founder.title}</h3>
-          <p style="font-size:15px; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">{about.founder.text}</p>
-          <a href={`mailto:${about.founder.email}`} style="font-size:14px;">{about.founder.email}</a>
+          <h3 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:1.1875rem; margin:0;">{about.founder.title}</h3>
+          <p style="font-size:0.9375rem; line-height:1.6; color:#4A4F5C; margin:0; text-wrap:pretty;">{about.founder.text}</p>
+          <a href={`mailto:${about.founder.email}`} style="font-size:0.875rem;">{about.founder.email}</a>
         </div>
       </div>
 
       <div style="text-align:center; border-top:1px solid #DCD6C8; padding-top:28px;">
-        <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">{about.reach.title}</div>
-        <div style="font-size:15px; color:#B23B2E; font-weight:600;">{about.reach.text}</div>
+        <div style="font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#4A4F5C; margin-bottom:6px;">{about.reach.title}</div>
+        <div style="font-size:0.9375rem; color:#B23B2E; font-weight:600;">{about.reach.text}</div>
       </div>
     </div>
   </section>
@@ -120,13 +120,13 @@ const v = {
     .served-card:hover .served-kicker { color:#B23B2E !important; }
     @keyframes servedFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
     .ab-angle { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:18px; align-items:center; padding:22px 0; border-top:1px solid #DCD6C8; text-decoration:none; color:#161A22; transition:padding .2s ease; }
-    .ab-angle__num { font-family:'SF Mono','Roboto Mono',monospace; font-size:13px; font-weight:700; color:var(--c); width:44px; height:44px; border-radius:50%; border:1.5px solid var(--c); display:flex; align-items:center; justify-content:center; background:#FFFFFF; }
+    .ab-angle__num { font-family:'SF Mono','Roboto Mono',monospace; font-size:0.8125rem; font-weight:700; color:var(--c); width:44px; height:44px; border-radius:50%; border:1.5px solid var(--c); display:flex; align-items:center; justify-content:center; background:#FFFFFF; }
     .ab-angle__body { display:flex; flex-direction:column; gap:3px; min-width:0; }
     .ab-angle__verb { font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(22px,2.4vw,28px); letter-spacing:-0.02em; line-height:1.1; color:#161A22; }
-    .ab-angle__desc { font-size:15px; line-height:1.5; color:#4A4F5C; }
-    .ab-angle__arm { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--c); white-space:nowrap; }
+    .ab-angle__desc { font-size:0.9375rem; line-height:1.5; color:#4A4F5C; }
+    .ab-angle__arm { font-family:'SF Mono','Roboto Mono',monospace; font-size:0.6875rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--c); white-space:nowrap; }
     .ab-angle:hover { padding-left:8px; }
-    .ab-advisory { margin:18px 0 0; font-size:14.5px; line-height:1.6; color:#4A4F5C; }
+    .ab-advisory { margin:18px 0 0; font-size:0.9063rem; line-height:1.6; color:#4A4F5C; }
     .ab-advisory a { font-weight:700; white-space:nowrap; }
     .ab-angle:hover .ab-angle__verb { color:var(--c); }
     .ab-angle:focus-visible { outline:3px solid #B23B2E; outline-offset:4px; }
@@ -134,11 +134,11 @@ const v = {
     @media (prefers-reduced-motion: reduce) { .ab-angle { transition:none; } }
     .ab-align { background:#F6F3EC; border-top:1px solid #DCD6C8; padding:56px 32px 64px; scroll-margin-top:84px; }
     .ab-align__in { max-width:760px; margin:0 auto; border-left:2px solid #2F5D62; padding-left:24px; }
-    .ab-align__k { margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#2F5D62; }
+    .ab-align__k { margin:0 0 10px; font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#2F5D62; }
     .ab-align__h { font-family:'Sora',sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.2; margin:0 0 14px; }
-    .ab-align__p { margin:0; font-size:16px; line-height:1.65; color:#3A3F4B; text-wrap:pretty; }
+    .ab-align__p { margin:0; font-size:1rem; line-height:1.65; color:#3A3F4B; text-wrap:pretty; }
     @media (max-width:640px) { .ab-align { padding:44px 20px 48px; } .ab-align__in { padding-left:16px; } }
     @keyframes revealUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-.ab-built { max-width:var(--page-in); margin:0 auto; padding:28px 32px 36px; font:700 16px Sora, sans-serif; }
+.ab-built { max-width:var(--page-in); margin:0 auto; padding:28px 32px 36px; font:700 1rem Sora, sans-serif; }
   .ab-built a { color:#161A22; text-decoration:underline; text-decoration-color:#B23B2E; text-underline-offset:4px; }
 </style>

@@ -44,7 +44,7 @@ const LABEL = { description: 'Description', coverage: 'Coverage note', update_po
 const texts = Object.fromEntries(DBS.map((d) => [d.id, {
   description: `Sample description of the ${d.name} (demo text, not the real one).`,
   coverage: 'Sample coverage note (demo).', update_policy: 'Sample update policy: updated once a month after a check against its sources (demo).',
-  limitations: ['It is not a complete list (sample limitation, demo).'], citation: `aipolicy ({year}). ${d.name}, {edition}. (sample citation, demo)`,
+  limitations: ['It is not a complete list (sample limitation, demo).'], citation: `AIPolicy ({year}). ${d.name}, {edition}. (sample citation, demo)`,
 }]));
 const history = Object.fromEntries(DBS.map((d) => [d.id, []]));
 let changeId = 1;

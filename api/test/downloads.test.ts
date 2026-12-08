@@ -57,8 +57,10 @@ describe('bulk downloads need a free reader account', () => {
   it('serves every bulk download to a signed-in reader with a free account (the file, or the honest 404 of a dataset with nothing to download yet)', async () => {
     const ctx = await setup();
     const r = await signIn(ctx, 'free@example.org');
-    for (const p of GATED) {
-      const res = await ctx.callAnon('GET', p, undefined, r.auth);
+    let reader = r;
+    for (const [i, p] of GATED.entries()) {
+      if (i && i % 50 === 0) reader = await signIn(ctx, `free${i}@example.org`);   // the per-reader limit (60 a minute) is tested below
+      const res = await ctx.callAnon('GET', p, undefined, reader.auth);
       expect([200, 404], p).toContain(res.status);
       expect(await res.text(), p).not.toContain('sign_in_required');
     }

@@ -5,7 +5,7 @@
   "privacyLink": "Privacy policy",
   "auth": {
     "title": "Sign in",
-    "intro": "A reader account is free. It lets you save items, follow countries and topics, and get an e-mail update, daily or weekly, about what you follow. Data files can be downloaded without an account.",
+    "intro": "A reader account is free. It lets you save items, follow countries and topics, and get an e-mail update, daily or weekly, about what you follow. It is also what you need to download data files (CSV, Excel, JSON, R), free.",
     "how": "There is no password. Enter your e-mail address and we send you a link; opening it signs you in. If you have no account yet, opening the link creates one.",
     "emailLabel": "E-mail address",
     "button": "E-mail me a sign-in link",

@@ -1,0 +1,276 @@
+{
+ "dataset": "remedy",
+ "file": "deep-r2-remedy.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 31,
+ "counts": {
+  "published": 4,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 27,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "existing": 27,
+   "published": 4
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "AM-48674D26",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "AM-ECA4180E",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "AM-DA166DA2",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "AM-5B0BD0AA",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "AM-46AE7D04",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "AM-F292D1E7",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "AM-DBDCBA65",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "AM-370EC0FE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "AM-652F8684",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "AM-BF21E5C5",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "AM-00E16308",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "AM-1C3D9122",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "AM-7F877D63",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "AM-35F35A6A",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "AM-6F4E050F",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "AM-05797B39",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "AM-FD4E084F",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "AM-F75707C3",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "AM-38081EDC",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "AM-5F3FEF54",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "AM-D7F5F334",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "AM-44AA2398",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "AM-9121F7BE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "AM-0173976A",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "AM-1B01BC3B",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "AM-31A6D616",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "AM-A8B18EBB",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-remedy-import-dry-run.json",
+ "written": "2026-12-08T10:18:32.495Z",
+ "dropped_or_not_imported": []
+}

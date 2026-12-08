@@ -450,6 +450,27 @@ CODE_SOURCES.push(
     access_note: 'Read by a person (search rule RIP-5): government responses, regulators\' implementation reports and guidance. Search-based, so "as found", not exhaustive.', enabled: false, country: 'GB', languages: ['en'] },
 );
 
+// Phase 3 deep research round 2, Rules in Practice Tracker (8 Dec 2026): official sources the round read that were not yet
+// registered (api/data/research-2026-12/p3-rules-in-practice/deep-r2-rules-in-practice.md; search rules RIP-8..RIP-10).
+// Read by a person; switched off for automatic collection until a person has tested each address.
+CODE_SOURCES.push(
+  { ...RIP, id: 'eu-ai-act-service-desk', name: 'European Commission: AI Act Service Desk (timeline, resources, national resources)', category: 'government', basis: 'code:government',
+    website: 'https://ai-act-service-desk.ec.europa.eu/en', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule RIP-8): the application timeline, the resources list (pages 1 to 4 read on 8 Dec 2026) and the national resources list of Member States\' authorities.', enabled: false, country: 'EU', languages: ['en'] },
+  { ...RIP, id: 'us-doj-ag-memoranda', name: 'US Department of Justice, Office of the Attorney General: memoranda and directives', category: 'government', basis: 'code:government',
+    website: 'https://www.justice.gov/ag', connector: 'manual', collection: 'manual', access: 'public', licence: 'US government work, public domain (17 U.S.C. § 105)',
+    access_note: 'Read by a person (search rule RIP-3): deliveries by the Attorney General under executive orders (memorandum of 9 January 2026 under EO 14365). Some memoranda are scans; quote only clean passages.', enabled: false, country: 'US', languages: ['en'] },
+  { ...RIP, id: 'us-ca-cppa-regulations', name: 'California Privacy Protection Agency: regulations and rule-makings', category: 'regulator', basis: 'code:regulator',
+    website: 'https://cppa.ca.gov/regulations/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule RIP-9): rule-makings on automated decision-making technology and their comment periods (index only read on 8 Dec 2026).', enabled: false, country: 'US', languages: ['en'] },
+  { ...RIP, id: 'us-tx-dir-public-sector-ai', name: 'Texas Department of Information Resources: public sector AI pages (AI sandbox programme)', category: 'government', basis: 'code:government',
+    website: 'https://dir.texas.gov/public-sector-ai-sandbox-program', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule RIP-9): the agency\'s own account of programmes set up under Government Code § 2054.706 (Senate Bill 1964, 2025). The bill text is the source for the duty.', enabled: false, country: 'US', languages: ['en'] },
+  { ...RIP, id: 'us-tx-legislature-online', name: 'Texas Legislature Online: bill texts and history', category: 'parliament', basis: 'code:parliament',
+    website: 'https://capitol.texas.gov/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule RIP-9): enrolled bill texts that set duties on the state (Senate Bill 1964, 89th Legislature, read on 8 Dec 2026).', enabled: false, country: 'US', languages: ['en'] },
+);
+
 // ------------------------------------------------------------------ The six intelligence observatories (aipolicy 2.0, WP3.2)
 // Free official and primary sources per observatory (docs/OBSERVATORIES.md §6). Each row lists the observatory datasets it
 // feeds (the lens ids, so each observatory's Sources tab shows it) and the record dataset it fills (ai-models,

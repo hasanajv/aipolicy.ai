@@ -506,7 +506,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Law & Standards Database, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Law & Standards Database, {edition}. https://aipolicy.ai/intelligence-hub/law-and-standards/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

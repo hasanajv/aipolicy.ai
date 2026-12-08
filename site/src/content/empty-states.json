@@ -1,0 +1,37 @@
+{
+  "_note": "Honest empty states (Track A of docs/prompts/DATASET-EXCELLENCE-PLAN.md, 8 Dec 2026): where a part holds no published item, the page says why and what comes next instead of a bare 0 or an empty chart. Keys: trackers = tracker key of /v1/observatories (card counts); headlines = <observatory api>/<headline id> of /summary; observatories = <observatory api> (whole view empty); cards = observatory slug on /observatories/. Each value names an entry of notes.",
+  "label": "None published yet",
+  "notes": {
+    "exportControls": "No chip, export-control or compute-threshold measure is published yet. The measures collected so far are still being checked against their official sources; each one appears here once it has passed that check and been approved. Collection runs once a month.",
+    "safetyResearch": "No safety research paper is published yet. These counts read the Research Publications records, and every collected paper is still waiting for review; each one is counted here once it is published.",
+    "evidence": "No empirical study is published yet. The studies collected so far are still waiting for review against their source; each one is counted here once it is published.",
+    "research": "No research publication is published yet. Every collected paper is still waiting for review; papers and conferences appear here once they are published.",
+    "pipeline": "Its own trackers (bills in progress, consultations, deadlines) hold no published item yet. The page links to the national strategies and international agreements held in the AI Law & Standards Database."
+  },
+  "trackers": {
+    "thresholds": "exportControls",
+    "export_controls": "exportControls",
+    "research": "safetyResearch",
+    "evidence": "evidence",
+    "papers": "research",
+    "conferences": "research"
+  },
+  "headlines": {
+    "ai-geopolitics/thresholds": "exportControls",
+    "ai-geopolitics/measures": "exportControls",
+    "ai-safety/papers": "safetyResearch",
+    "ai-socioeconomic/studies": "evidence",
+    "ai-socioeconomic/causal": "evidence",
+    "ai-research/papers": "research",
+    "ai-research/institutions": "research",
+    "ai-research/top_topic": "research"
+  },
+  "observatories": {
+    "ai-geopolitics": "exportControls",
+    "ai-research": "research"
+  },
+  "cards": {
+    "policy-pipeline": "pipeline"
+  },
+  "biasRegistry": "No aggregate statistics are published yet. They are published only once at least {threshold} people have agreed to an anonymised summary of their report."
+}

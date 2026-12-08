@@ -210,7 +210,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
-  // Bulk data files (CSV, JSON, Excel, R): open without an account (owner, 1 Dec 2026), rate-limited per reader or per address.
+  // Bulk data files (CSV, JSON, Excel, R): free with a reader account (owner decision 4 of 8 Dec 2026), rate-limited per reader.
   for (const path of Object.keys(DOWNLOADS)) app.use(path, readerDownload(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/registry', registryDownloadRoutes(deps));   // the Bias Registry's published aggregate tables as files

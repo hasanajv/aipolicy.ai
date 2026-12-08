@@ -55,7 +55,7 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // Phase 9 A: data-driven on the site (site/src/content/office-lookup-live.json, written by `npm run office-lookup:live` once
   // 10 countries have both indexed offices and checked Where to turn routes and every automatic name merge is checked)
   officeLookup: [],
-  // Phase 9 B: charts others can embed; an owner decision (the credit line's licence), not a server prerequisite
+  // Phase 9 B: charts others can embed; on since 8 Dec 2026 (owner decision 2: CC BY 4.0), no server prerequisite
   chartEmbeds: [],
   // Phase 10: Bills step by step, Compare proposals and the debate pages are data-driven on the site (each shown once its
   // records pass their check); owner decisions, not server prerequisites

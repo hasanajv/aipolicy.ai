@@ -719,7 +719,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Impact Assessment Registry, {edition}. A Swiss-based research project. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Impact Assessment Registry, {edition}. https://aipolicy.ai/impact-assessments/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

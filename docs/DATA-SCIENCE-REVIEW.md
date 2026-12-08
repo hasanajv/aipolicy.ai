@@ -108,6 +108,18 @@ writes packages to storage (not public); field-level agreement from check files;
 | B7 | Publishing inter-coder agreement figures per release. | Yes, with plain wording ("share of fields an independent checker confirmed"). |
 | B8 | Release cadence and name (`aipolicy-data YYYY.MM`). | Monthly after the approved monthly update, as in roadmap C2. |
 
+**Decided 8 Dec 2026 (owner decisions 2 and 4, docs/prompts/OWNER-DECISIONS-2026-12-08.md):**
+- B1: not taken. Downloads (CSV/JSON/Excel/R) are free for anyone signed in with a free reader account ("keep it simple for
+  now, free download for those signed up"); `DOWNLOADS_OPEN=1` serves them openly only where sign-in cannot operate.
+- B2: not now (no Zenodo, no DOI).
+- B5: organisation only. Every citation names "AIPolicy" as author (dataset name, version and date, URL); no people
+  (migration 386; CITATION.cff/.bib in release packages).
+- B6: CC BY 4.0 for AIPolicy's own work in every database, Where to turn, Commitments Tracker and Public Procurement
+  included; source terms kept per source. Chart embeds: CC BY 4.0 with the credit line "Source: AIPolicy (aipolicy.ai)".
+- B7: yes where computed: the AI Law Provision Matrix method notes publish the agreement rate between its two runs
+  (917 of 930, 98.6 %). Per-field agreement for the research databases follows from rule C8 (January 2027).
+- B3, B4, B8: not part of these decisions; the download page and release packages stay unpublished.
+
 **Proposed public wording (DRAFT, not used anywhere yet):**
 1. Download page heading: "Download the data" · sub-line: "Every release is versioned, checksummed and free to reuse under CC BY 4.0."
 2. How-to-cite box: "Please cite the release you used: {citation}. The version number and the date of the data tell readers exactly which data you analysed."

@@ -162,7 +162,7 @@ export async function rPackageFiles(p: RPackageInput): Promise<RPackageFile[]> {
     ...p.sourceLicence.map((l) => `  ${scrubContactText(l)}`),
     '',
     'How to cite',
-    `  ${p.citation?.text ?? `aipolicy. ${p.name}${p.dataAsOf ? `, data as of ${p.dataAsOf.slice(0, 10)}` : ''}.`}`,
+    `  ${p.citation?.text ?? `AIPolicy. ${p.name}${p.dataAsOf ? `, data as of ${p.dataAsOf.slice(0, 10)}` : ''}.`}`,
     '',
     'Use',
     '  In R, from this folder:  source("load.R")',

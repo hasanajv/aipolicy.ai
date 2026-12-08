@@ -6,7 +6,7 @@
 
 /* Arm-page hero "specimen plate": frames the arm illustration so the hero is balanced. */
 .arm-plate {
-  position: relative; width: 100%; max-width: 520px; aspect-ratio: 5 / 4; margin: 0 auto; box-sizing: border-box;
+  position: relative; width: 100%; max-width: 32.5rem; aspect-ratio: 5 / 4; margin: 0 auto; box-sizing: border-box;
   background-color: #EFEAE0;
   background-image: radial-gradient(circle, rgba(22, 26, 34, 0.13) 1px, transparent 1.2px);
   background-size: 18px 18px; background-position: 9px 9px;
@@ -31,13 +31,13 @@
 .arm-c-back { padding-top: 22px !important; }
 .arm-c-hero { padding: 12px 32px 20px !important; gap: 20px 48px !important; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) !important; }
 .arm-c-hero > div:first-child > div:first-child { margin-bottom: 12px !important; gap: 14px !important; }
-.arm-c-hero > div:first-child > div:first-child > div:first-child { width: 42px !important; height: 42px !important; font-size: 15px !important; }
-.arm-c-hero h1 { font-size: clamp(26px, 3vw, 36px) !important; margin-bottom: 12px !important; }
-.arm-c-hero p { font-size: 14.5px !important; line-height: 1.55 !important; margin-bottom: 18px !important; max-width: 760px !important; }
-.arm-c-hero a { padding: 12px 20px !important; font-size: 14px !important; }
+.arm-c-hero > div:first-child > div:first-child > div:first-child { width: 42px !important; height: 42px !important; font-size: 0.9375rem !important; }
+.arm-c-hero h1 { font-size: clamp(1.625rem, 3vw, 2.25rem) !important; margin-bottom: 12px !important; }
+.arm-c-hero p { font-size: 0.9063rem !important; line-height: 1.55 !important; margin-bottom: 18px !important; max-width: 47.5rem !important; }
+.arm-c-hero a { padding: 12px 20px !important; font-size: 0.875rem !important; }
 .arm-c-hero .arm-plate { max-width: 300px; aspect-ratio: 3 / 2; margin-right: 0; box-shadow: 0 16px 32px -24px rgba(22, 26, 34, 0.25); }
 .arm-c-stats > div > div { padding: 10px 24px !important; display: flex; align-items: baseline; gap: 10px; }
-.arm-c-stats > div > div > div:first-child { font-size: 17px !important; }
+.arm-c-stats > div > div > div:first-child { font-size: 1.0625rem !important; }
 .arm-c-stats > div > div > div:last-child { margin-top: 0 !important; }
 @media (max-width: 860px) {
   .arm-c-hero { grid-template-columns: 1fr !important; padding: 10px 20px 18px !important; }
@@ -45,8 +45,8 @@
   .arm-c-back { padding: 16px 20px 0 !important; }
   .arm-c-stats > div { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; padding: 0 8px !important; }
   .arm-c-stats > div > div { padding: 8px 10px !important; flex-direction: column; gap: 0; }
-  .arm-c-stats > div > div > div:first-child { font-size: 15px !important; }
-  .arm-c-stats > div > div > div:last-child { font-size: 11px !important; line-height: 1.25; }
+  .arm-c-stats > div > div > div:first-child { font-size: 0.9375rem !important; }
+  .arm-c-stats > div > div > div:last-child { font-size: 0.6875rem !important; line-height: 1.25; }
 }
 
 /* ---------- Slim hero (opt-in: <ArmPage compact="slim">, the Bias Registry arm) ----------
@@ -55,24 +55,24 @@
 .arm-c-back--slim { padding-top: 10px !important; }
 .arm-c-hero--slim { padding: 4px 32px 10px !important; gap: 12px 40px !important; grid-template-columns: minmax(0, 1fr) 190px !important; }
 .arm-c-hero--slim > div:first-child > div:first-child { margin-bottom: 8px !important; gap: 12px !important; }
-.arm-c-hero--slim > div:first-child > div:first-child > div:first-child { width: 34px !important; height: 34px !important; font-size: 13px !important; }
-.arm-c-hero--slim h1 { font-size: clamp(25px, 2.6vw, 32px) !important; margin-bottom: 6px !important; }
-.arm-c-hero--slim p { font-size: 14px !important; line-height: 1.5 !important; margin-bottom: 10px !important; max-width: 980px !important; }
+.arm-c-hero--slim > div:first-child > div:first-child > div:first-child { width: 34px !important; height: 34px !important; font-size: 0.8125rem !important; }
+.arm-c-hero--slim h1 { font-size: clamp(1.5625rem, 2.6vw, 2rem) !important; margin-bottom: 6px !important; }
+.arm-c-hero--slim p { font-size: 0.875rem !important; line-height: 1.5 !important; margin-bottom: 10px !important; max-width: 61.25rem !important; }
 .arm-c-hero--slim a { padding: 11px 20px !important; }
 .arm-c-hero--slim .arm-plate { max-width: 190px; aspect-ratio: 3 / 2; }
 .arm-c-stats--slim > div { display: flex !important; flex-wrap: wrap; gap: 0 28px; }
 .arm-c-stats--slim > div > div { padding: 7px 0 !important; border-right: 0 !important; gap: 8px; }
-.arm-c-stats--slim > div > div > div:first-child { font-size: 14.5px !important; }
-.arm-c-stats--slim > div > div > div:last-child { font-size: 12.5px !important; }
+.arm-c-stats--slim > div > div > div:first-child { font-size: 0.9063rem !important; }
+.arm-c-stats--slim > div > div > div:last-child { font-size: 0.7813rem !important; }
 @media (max-width: 860px) {
   .arm-c-hero--slim { grid-template-columns: 1fr !important; padding: 6px 20px 14px !important; }
   .arm-c-stats--slim > div { padding: 0 20px !important; gap: 0 18px; }
   .arm-c-stats--slim > div > div { flex-direction: row; padding: 6px 0 !important; gap: 6px; }
-  .arm-c-stats--slim > div > div > div:first-child { font-size: 13px !important; }
-  .arm-c-stats--slim > div > div > div:last-child { font-size: 12px !important; }
+  .arm-c-stats--slim > div > div > div:first-child { font-size: 0.8125rem !important; }
+  .arm-c-stats--slim > div > div > div:last-child { font-size: 0.75rem !important; }
 }
 /* The hero button in the brand red (opt-in: <ArmPage ctaRed>). */
-.arm-cta--red { background: #B23B2E !important; color: #F6F3EC !important; font-size: 17px !important; padding: 19px 34px !important; box-shadow: 0 10px 30px rgba(178,59,46,0.32); transition: background .15s ease, transform .15s ease; }
+.arm-cta--red { background: #B23B2E !important; color: #F6F3EC !important; font-size: 1.0625rem !important; padding: 19px 34px !important; box-shadow: 0 10px 30px rgba(178,59,46,0.32); transition: background .15s ease, transform .15s ease; }
 .arm-cta--red::after { content: " →"; }
 .arm-cta--red:hover { transform: translateY(-1px); }
 .arm-cta--red:hover { background: #8F2E24 !important; }

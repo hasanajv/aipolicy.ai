@@ -43,7 +43,7 @@
     "count": "{n} published publications",
     "standingNote": "Inclusion follows a written relevance rule; it is not a judgement of a publication's quality or importance. A preprint is not peer-reviewed as such.",
     "useTitle": "Use the data",
-    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "download": "Download (CSV, Excel, JSON): open data under CC BY 4.0, free with a reader account",
     "formats": {
       "csv": "Download as CSV",
       "xlsx": "Download as Excel",

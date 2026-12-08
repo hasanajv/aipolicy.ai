@@ -297,7 +297,7 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
           <h2 class="hd-h" id="developments-h">{N.developments.title} <span class="cy-n">{num(tot.developments)}</span></h2>
           {d.developments.length ? <ul class="hd-news">{d.developments.slice(0, 6).map((x) => (
             <li><span class="hd-news__m"><span>{x.event_on ? fmtDate(x.event_on) : fill(N.developments.recorded, { date: fmtDate(x.published_on) })}</span><span>{meta?.developmentCategories?.[x.category] ?? x.category?.replace(/_/g, ' ')}</span></span>
-              {x.record_id ? <a href={recordHref(x.record_id)} data-record-field="title">{x.headline}</a> : x.source_url ? <a href={x.source_url} data-record-field="title">{x.headline}</a> : <span style="display:block;margin-top:4px;font-weight:700;font-size:14px" data-record-field="title">{x.headline}</span>}</li>
+              {x.record_id ? <a href={recordHref(x.record_id)} data-record-field="title">{x.headline}</a> : x.source_url ? <a href={x.source_url} data-record-field="title">{x.headline}</a> : <span style="display:block;margin-top:4px;font-weight:700;font-size:0.875rem" data-record-field="title">{x.headline}</span>}</li>
           ))}</ul> : <p class="cy-line" data-none="developments">{fill(N.developments.empty, { name })}</p>}
           {tot.developments > 0 && <p class="cy-more"><a href={`${HUB}/developments/?country=${code}&all=1`}>{fill(P.allDevelopments, { n: num(tot.developments) })} →</a></p>}
         </section>
@@ -313,9 +313,9 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
         <h2 class="hd-h" id="more-h">{P.sections.more}</h2>
         {d.briefing && <details class="cy-details hb-block-ai"><summary>{d.briefing.title || P.briefing} <span class="hb-label-ai">{V.aiAssisted}</span></summary><div class="cy-details__body">
           <p class="hb-small hb-muted" style="margin:0 0 10px">{fill(P.briefingNote, { date: fmtDate(d.briefing.data_cutoff) })}</p>
-          {d.briefing.content.sections.map((x) => <div><h3 class="hb-h3" style="font-size:14.5px;margin-top:10px">{x.heading}</h3>{x.paragraphs.map((p) => {
+          {d.briefing.content.sections.map((x) => <div><h3 class="hb-h3" style="font-size:0.9063rem;margin-top:10px">{x.heading}</h3>{x.paragraphs.map((p) => {
             const src = (id) => d.briefing.content.sources.find((y) => y.id === id);
-            return <p style="font-size:14.5px;line-height:1.6;margin:0 0 8px">{p.text} {p.cites.map((c) => { const r = src(c); return r?.record_id ? <a class="hb-cite" href={recordHref(r.record_id)} title={r.title}>[{c}]</a> : <span class="hb-cite">[{c}]</span>; })}</p>;
+            return <p style="font-size:0.9063rem;line-height:1.6;margin:0 0 8px">{p.text} {p.cites.map((c) => { const r = src(c); return r?.record_id ? <a class="hb-cite" href={recordHref(r.record_id)} title={r.title}>[{c}]</a> : <span class="hb-cite">[{c}]</span>; })}</p>;
           })}</div>)}
         </div></details>}
         {(!!d.tracker.length || !!sec.enforcement.length) && <details class="cy-details" id="implementation"><summary>{N.more.implementation} ({d.tracker.length + tot.enforcement})</summary><div class="cy-details__body">
@@ -413,7 +413,7 @@ export function ImplementationRows({ items, showCountry }) {
         <h3 class="hb-rec__title"><a href={recordHref(r.id)} data-record-field="title">{r.title}</a></h3>
         <p class="hb-rec__meta">{['adopted_on', 'published_on', 'in_force_on', 'applicable_on'].filter((k) => r[k]).map((k) => <span>{T.record.dates[k]} {fmtDate(r[k])}</span>)}</p>
         <p class="hb-rec__meta"><span>{r.summary.met} {I.met}</span><span>{r.summary.scheduled} {I.scheduled}</span><span>{r.summary.delayed} {I.delayed}</span><span class={r.summary.unconfirmed ? 'hb-no' : ''}>{r.summary.unconfirmed} {I.unconfirmed}</span><span>{r.updates.length} {I.updates}</span><span>{r.enforcement} {I.enforcement}</span></p>
-        {!!r.milestones.length && <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6">{r.milestones.map((m) => <li><time datetime={m.due_on}>{fmtDate(m.due_on)}</time> — {m.title} <span class="hb-muted">({T.implementation.status[m.status] ?? m.status})</span></li>)}</ul>}
+        {!!r.milestones.length && <ul style="margin:8px 0 0;padding-left:18px;font-size:0.8438rem;line-height:1.6">{r.milestones.map((m) => <li><time datetime={m.due_on}>{fmtDate(m.due_on)}</time> — {m.title} <span class="hb-muted">({T.implementation.status[m.status] ?? m.status})</span></li>)}</ul>}
         {!!r.gaps.length && <p class="hb-small hb-no" style="margin:6px 0 0">{r.gaps.join(' · ')}</p>}
       </li>
     ))}</ul>

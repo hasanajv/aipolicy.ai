@@ -17,7 +17,7 @@
       "heading": "Getting started",
       "paragraphs": [
         "The description of every public endpoint is at /v1/openapi.json. It can be opened in any OpenAPI viewer or used to generate a client.",
-        "Reading needs no account and no key. Bulk downloads (CSV, JSON and Excel files) need no account either, as on the website."
+        "Reading needs no account and no key. Bulk downloads (CSV, JSON and Excel files) are free with a reader account, as on the website: sign in, then ask for a download ticket (POST /v1/account/download-ticket) or send the session token."
       ]
     },
     {

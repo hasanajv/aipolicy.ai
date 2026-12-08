@@ -44,7 +44,7 @@
       "date": "Date"
     },
     "count": "{n} published actions",
-    "download": "Download (CSV, Excel, JSON) — open data, no account needed",
+    "download": "Download (CSV, Excel, JSON): open data under CC BY 4.0, free with a reader account",
     "useTitle": "Use the data",
     "formats": {
       "csv": "Download as CSV",

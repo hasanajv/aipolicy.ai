@@ -103,7 +103,7 @@
     "copy": "Copy the citation",
     "copied": "Citation copied",
     "cite": "Cite this record",
-    "citeText": "aipolicy ({year}). {title}. {name}, record {id}. {url} (accessed {date}).",
+    "citeText": "AIPolicy ({year}). {title}. {name}, record {id}. {url} (accessed {date}).",
     "onThisPage": "On this page",
     "official": "Official source",
     "published": "Published",

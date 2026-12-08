@@ -1,0 +1,424 @@
+{
+ "dataset": "remedy",
+ "file": "deep-r2-remedy.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 31,
+ "counts": {
+  "published": 0,
+  "held": 11,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 20,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "invalid": 20,
+   "held": 11
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 3,
+   "id": "AM-ECA4180E",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 4,
+   "id": "AM-DA166DA2",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 8,
+   "id": "AM-F292D1E7",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 9,
+   "id": "AM-DBDCBA65",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 10,
+   "id": "AM-370EC0FE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 11,
+   "id": "AM-652F8684",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 16,
+   "id": "AM-35F35A6A",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 19,
+   "id": "AM-FD4E084F",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 21,
+   "id": "AM-38081EDC",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 26,
+   "id": "AM-0173976A",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 27,
+   "id": "AM-1B01BC3B",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official text, institution page or report is marked as establishing the mechanism"
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "invalid"
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-remedy-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "accountability",
+    "proposed": 7,
+    "open": 7
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "accountability",
+    "version": "2026-12-08",
+    "created": false
+   }
+  ]
+ },
+ "written": "2026-12-08T10:09:27.637Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 1,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 2,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 5,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 6,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 7,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 12,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 13,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 14,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 15,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 17,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 18,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 20,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 22,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 23,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 24,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 25,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 28,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 29,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "invalid"
+  },
+  {
+   "line": 30,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  },
+  {
+   "line": 31,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_institution_has_its_source\""
+  }
+ ]
+}

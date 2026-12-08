@@ -364,7 +364,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). Global Algorithm Register, {edition}. A Swiss-based research project. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). Global Algorithm Register, {edition}. https://aipolicy.ai/intelligence-hub/algorithm-register/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

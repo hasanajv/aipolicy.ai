@@ -619,15 +619,15 @@
     "downloads": {
       "h": "Downloads",
       "plain": [
-        "All open-data downloads work without an account. Limits on the number of requests per minute stay in place to protect the service.",
+        "All open-data downloads are free for anyone signed in with a free reader account. Limits on the number of requests per minute stay in place to protect the service.",
         "aipolicy's own work (summaries, classifications, structure, codebooks) is under CC BY 4.0: you may reuse it with credit. Text from other sources, such as official documents, quotations, titles and abstracts, keeps its own terms.",
         "Personal data never appears in exports."
       ],
       "details": [
         {
           "h": "Rate limit",
-          "text": "An anonymous request draws on a per-address limit of 30 downloads a minute.",
-          "source": "docs/DATASETS.md \"Open downloads without login (1 Dec 2026)\"; api/src/account/downloads.ts"
+          "text": "A signed-in reader can download up to 60 files a minute. A visitor who is not signed in is asked to sign in first (free).",
+          "source": "docs/prompts/OWNER-DECISIONS-2026-12-08.md, decision 4; api/src/account/downloads.ts"
         },
         {
           "h": "Short quotations",

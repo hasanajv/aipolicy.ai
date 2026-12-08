@@ -17,9 +17,25 @@ import '../../styles/ds-method.css';
 import PartNav from '../../components/ds/PartNav.astro';
 import { dbParts } from '../../lib/db-parts.js';
 const parts = dbParts('rules-in-practice');
+// The overview of the three parts (Track A, 8 Dec 2026): this page is the database's front page, so it opens with its name,
+// its one line and the three parts; the governance implementation part follows below (its address is unchanged).
+import RulesOverview from '../../components/observatory/RulesOverview.jsx';
+import DB from '../../content/arms/databases.json';
+import RO from '../../content/rules-overview.json';
+import SI from '../../content/standards-implementation.json';
+import SD from '../../content/state-duties.json';
+import { shown } from '../../lib/features.js';
+const card = DB.cards.items['rules-in-practice'];
+const TEXT = { 'governance-implementation': T.home.lede, 'standards-implementation': SI.explorer.lede, 'state-duties': SD.board.lede };
+const overviewParts = (card.parts ?? []).filter(shown).map((p) => {
+  const key = p.dataset ?? 'state-duties';
+  return { key, label: p.label, text: TEXT[key], method: p.method ?? null, href: p.href === '/rules-in-practice/' ? '#governance' : p.href };
+});
 ---
-<Shell title={T.home.title} lede={T.home.lede} pageTitle={T.home.pageTitle} description={T.home.description} jsonLd={[datasetLd]}>
+<Shell title={card.name} lede={card.oneLine} pageTitle={T.home.pageTitle} description={T.home.description} jsonLd={[datasetLd]}>
   <PartNav named of={parts.of} items={parts.items} current="/rules-in-practice/" />
+  <RulesOverview client:load parts={overviewParts} />
+  <h2 class="hb-h2" id="governance" style="scroll-margin-top:96px">{RO.governanceTitle}</h2>
   <div class="ds-plain-slot"><PlainWords page="governance-implementation" /></div>
   <DsRuntime />
   <ExploreEntry client:load dataset="governance-implementation" />

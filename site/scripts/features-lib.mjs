@@ -19,7 +19,9 @@ export const PROFILE = profile;
 const ALL = process.env.PUBLIC_FEATURES_ALL === '1';
 // Data-driven features ("onWhenData": { file, list }): on exactly while that list of that content file has an entry.
 const byData = (f) => { if (!f?.onWhenData) return null; try { return (JSON.parse(fs.readFileSync(new URL(`../src/content/${f.onWhenData.file}`, import.meta.url), 'utf8'))[f.onWhenData.list]?.length ?? 0) > 0; } catch { return false; } };
-export const on = (key) => ALL || (byData(FEATURES[key]) ?? switches[key] === true);
+// A feature named in PUBLIC_FEATURES_ON for this build is on even before its data threshold (a review preview), as in src/lib/features.js.
+const FORCED_ON = String(setting('PUBLIC_FEATURES_ON') ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+export const on = (key) => ALL || (FORCED_ON.includes(key) ? switches[key] === true : byData(FEATURES[key]) ?? switches[key] === true);
 
 /** [{ key, route, prefix, fallback }] for every feature that is off. */
 export function hiddenRoutes() {

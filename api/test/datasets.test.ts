@@ -161,7 +161,7 @@ describe('GET /v1/datasets', () => {
     await ctx.db.query(`INSERT INTO im_cases (id, key, title, country, state, published_at) VALUES ('IM-AAAAAA','k1','A case','NL','published', '2026-11-10T08:00:00Z')`);
     const im = (await (await ctx.call('GET', '/v1/datasets/incident-map')).json() as any).citation;
     const today = new Date().toISOString().slice(0, 10);
-    expect(im).toEqual({ text: `aipolicy (2026). AI Incident Map, data as of 2026-11-10. A Swiss-based research project. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
+    expect(im).toEqual({ text: `AIPolicy (2026). AI Incident Map, data as of 2026-11-10. https://aipolicy.ai/registry/incident-map/ (accessed ${today}).`,
       version: null, data_as_of: '2026-11-10T08:00:00.000Z', accessed: today });
     // An edit made in the admin after 042 is never overwritten by 065 (it only fills empty fields): checked on the SQL.
     const sql = fs.readFileSync(new URL('../migrations/065_dataset_licence.sql', import.meta.url), 'utf8');

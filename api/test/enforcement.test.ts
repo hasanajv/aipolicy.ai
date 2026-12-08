@@ -108,7 +108,6 @@ describe('the publication rule: a person, never a system', () => {
     expect((await ctx.call('GET', '/v1/enforcement/records?procedural_status=nonsense')).status).toBe(400);
     expect(((await (await ctx.call('GET', '/v1/enforcement/meta')).json()) as any).wording).toBe('approved');   // owner's instruction of 18 Nov 2026, evening
     expect((await ctx.callAnon('GET', '/v1/enforcement/export.csv')).status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
-    expect((await ctx.call('GET', '/v1/enforcement/export.csv')).status).toBe(200);
     const csv = await ctx.call('GET', '/v1/enforcement/export.csv');
     expect(csv.status).toBe(200);
     expect(await csv.text()).toContain(id);

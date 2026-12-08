@@ -1,38 +1,38 @@
 /* Reader account pages (/auth/, /account/) and the Save-to-account button. Mobile first. */
-.acct { max-width: 720px; margin: 0 auto; padding: 48px 20px 96px; font-family: 'Sora', sans-serif; color: var(--ink); }
-.acct__eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
-.acct__title { font-weight: 700; letter-spacing: -0.01em; font-size: clamp(28px, 6vw, 36px); line-height: 1.12; margin: 0 0 14px; }
-.acct p { font-size: 15px; line-height: 1.6; color: var(--body); margin: 0 0 14px; text-wrap: pretty; }
-.acct__muted, .acct p.acct__muted { font-size: 13.5px; color: var(--muted); }
+.acct { max-width: 45rem; margin: 0 auto; padding: 48px 20px 96px; font-family: 'Sora', sans-serif; color: var(--ink); }
+.acct__eyebrow { font-size: 0.7813rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+.acct__title { font-weight: 700; letter-spacing: -0.01em; font-size: clamp(1.75rem, 6vw, 2.25rem); line-height: 1.12; margin: 0 0 14px; }
+.acct p { font-size: 0.9375rem; line-height: 1.6; color: var(--body); margin: 0 0 14px; text-wrap: pretty; }
+.acct__muted, .acct p.acct__muted { font-size: 0.8438rem; color: var(--muted); }
 .acct__who { overflow-wrap: anywhere; }
 .acct__form { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
-.acct label, .acct legend { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; padding: 0; }
-.acct input[type="email"], .acct input[type="text"], .acct input[type="tel"], .acct select { width: 100%; box-sizing: border-box; font-family: 'Sora', sans-serif; font-size: 16px; padding: 12px; border: 1px solid var(--rule); border-radius: 0; background: #fff; color: var(--ink); min-height: 48px; }
-.acct__btn { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; padding: 14px 18px; min-height: 48px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; box-sizing: border-box; }
+.acct label, .acct legend { font-size: 0.8125rem; font-weight: 600; display: block; margin-bottom: 6px; padding: 0; }
+.acct input[type="email"], .acct input[type="text"], .acct input[type="tel"], .acct select { width: 100%; box-sizing: border-box; font-family: 'Sora', sans-serif; font-size: 1rem; padding: 12px; border: 1px solid var(--rule); border-radius: 0; background: #fff; color: var(--ink); min-height: 48px; }
+.acct__btn { font-family: 'Sora', sans-serif; font-size: 0.9375rem; font-weight: 700; padding: 14px 18px; min-height: 48px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; box-sizing: border-box; }
 .acct__btn:hover { background: #000; color: var(--paper); }
 .acct__btn[disabled] { opacity: 0.55; cursor: default; }
 .acct__btn--quiet { background: transparent; color: var(--ink); border-color: var(--rule); }
 .acct__btn--quiet:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
 .acct__btn--danger { background: var(--red); border-color: var(--red); }
 .acct__btn--danger:hover { background: var(--red-hover); }
-.acct__link { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--red); text-decoration: underline; cursor: pointer; }
+.acct__link { background: none; border: 0; padding: 0; font: inherit; font-size: 0.875rem; color: var(--red); text-decoration: underline; cursor: pointer; }
 .acct__note { border: 1px solid var(--rule); background: var(--paper-2); padding: 16px; margin: 20px 0; }
 .acct__note p:last-child { margin-bottom: 0; }
-.acct__error { color: var(--red); font-size: 14px; font-weight: 600; }
-.acct__ok { color: var(--teal); font-size: 14px; font-weight: 600; min-height: 1px; }
+.acct__error { color: var(--red); font-size: 0.875rem; font-weight: 600; }
+.acct__ok { color: var(--teal); font-size: 0.875rem; font-weight: 600; min-height: 1px; }
 .acct__section { border-top: 1px solid var(--rule); padding: 28px 0 8px; margin-top: 24px; }
-.acct__h2 { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+.acct__h2 { font-size: 1.1875rem; font-weight: 700; margin: 0 0 10px; }
 .acct__list { list-style: none; margin: 0 0 16px; padding: 0; }
 .acct__list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.acct__list a { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.acct__list a { font-size: 0.9375rem; font-weight: 600; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .acct__list a:hover { color: var(--red); text-decoration: underline; }
-.acct__kind { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-.acct__small { font-family: 'Sora', sans-serif; font-size: 12.5px; font-weight: 700; padding: 8px 12px; min-height: 36px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
+.acct__kind { display: block; font-size: 0.7188rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.acct__small { font-family: 'Sora', sans-serif; font-size: 0.7813rem; font-weight: 700; padding: 8px 12px; min-height: 36px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
 .acct__small:hover { border-color: var(--ink); }
 .acct__chips { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.acct__chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); font-size: 13.5px; font-weight: 600; }
+.acct__chip { display: inline-flex; align-items: center; border: 1px solid var(--ink); font-size: 0.8438rem; font-weight: 600; }
 .acct__chip span { padding: 7px 4px 7px 12px; }
-.acct__chip button { border: 0; background: transparent; font-size: 18px; line-height: 1; padding: 6px 10px; min-height: 36px; cursor: pointer; color: var(--ink); }
+.acct__chip button { border: 0; background: transparent; font-size: 1.125rem; line-height: 1; padding: 6px 10px; min-height: 36px; cursor: pointer; color: var(--ink); }
 .acct__chip button:hover { color: var(--red); }
 .acct__add { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-bottom: 14px; }
 .acct__add label { grid-column: 1 / -1; margin-bottom: 0; }
@@ -40,10 +40,10 @@
 .acct__radios { display: flex; flex-wrap: wrap; gap: 8px; }
 .acct__radio { position: relative; }
 .acct__radio input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.acct__radio span { display: block; padding: 11px 18px; border: 1px solid var(--rule); font-size: 14px; font-weight: 700; }
+.acct__radio span { display: block; padding: 11px 18px; border: 1px solid var(--rule); font-size: 0.875rem; font-weight: 700; }
 .acct__radio input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .acct__radio input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
-.acct label.acct__check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 500; margin: 0 0 14px; }
+.acct label.acct__check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; font-weight: 500; margin: 0 0 14px; }
 .acct__check input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--red); }
 .acct__row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 @media (min-width: 700px) { .acct { padding: 80px 32px 120px; } }
@@ -51,31 +51,31 @@
 /* Sign-in: the two ways in (the segmented control of the Auth design), the number and the code. */
 .acct__signin { margin: 0 0 8px; }
 .acct__choice { display: flex; border: 1px solid var(--rule); margin: 0 0 12px; }
-.acct__choice-btn { flex: 1; padding: 12px 8px; min-height: 48px; font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; border: 0; cursor: pointer; background: transparent; color: var(--ink); text-wrap: balance; hyphens: manual; }
+.acct__choice-btn { flex: 1; padding: 12px 8px; min-height: 48px; font-family: 'Sora', sans-serif; font-size: 0.875rem; font-weight: 700; border: 0; cursor: pointer; background: transparent; color: var(--ink); text-wrap: balance; hyphens: manual; }
 /* text-wrap: balance — on phones "Continue with e-mail" broke as "Continue with e- / mail"; balanced it reads "Continue with / e-mail". */
 .acct__choice-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .acct__choice-btn[disabled] { color: var(--muted); cursor: not-allowed; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(22,26,34,0.04) 6px 12px); }
 .acct__choice-btn:focus-visible, .acct__link:focus-visible, .acct__btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .acct__phone { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 420px) { .acct__phone { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }
-.acct input.acct__code { font-family: var(--mono); font-size: 24px; letter-spacing: 0.3em; max-width: 220px; }
+.acct input.acct__code { font-family: var(--mono); font-size: 1.5rem; letter-spacing: 0.3em; max-width: 220px; }
 .acct__link[disabled] { color: var(--muted); cursor: default; text-decoration: none; }
 .acct__methods { list-style: none; margin: 0 0 12px; padding: 0; }
 .acct__methods li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .acct__methods strong { overflow-wrap: anywhere; }
 
 /* Download links of the databases (components/account/DownloadLink.jsx) and the sign-in dialog. */
-.dl-lock { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 6px; border: 1px solid currentColor; font-family: 'Sora', sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
+.dl-lock { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 6px; border: 1px solid currentColor; font-family: 'Sora', sans-serif; font-size: 0.6563rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; vertical-align: middle; white-space: nowrap; }
 /* (No opacity: at 0.85 the red lock label measured 4.47:1 on white and less on paper, under WCAG AA for 10.5px text.) */
 .dl-lock svg { width: 10px; height: 10px; flex: none; }
 .dl-status:empty { display: none; }
-.dl-status { display: inline-block; margin-left: 10px; font-family: 'Sora', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.dl-status { display: inline-block; margin-left: 10px; font-family: 'Sora', sans-serif; font-size: 0.7813rem; font-weight: 600; color: var(--muted); }
 .dl-status--error { color: var(--red); }
 .dl-dialog { border: 1px solid var(--ink); padding: 0; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-sizing: border-box; background: var(--paper); color: var(--ink); overflow: auto; }
 .dl-dialog::backdrop { background: rgba(22, 26, 34, 0.55); }
 .dl-dialog .acct { padding: 28px 20px 24px; max-width: none; }
-.dl-dialog .acct__title { font-size: 24px; padding-right: 40px; }
-.dl-dialog__close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.dl-dialog .acct__title { font-size: 1.5rem; padding-right: 40px; }
+.dl-dialog__close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 1.375rem; line-height: 1; cursor: pointer; }
 .dl-dialog__close:hover { border-color: var(--ink); }
 .dl-dialog__close:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (min-width: 600px) { .dl-dialog .acct { padding: 36px 32px 28px; } }

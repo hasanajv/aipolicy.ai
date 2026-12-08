@@ -152,13 +152,12 @@
       "detail": "Watchlist-screening and risk-scoring tools used in security contexts can operate with limited transparency and due-process protection. US government auditors reported in 2006 that people are most commonly misidentified when their names are identical or similar to names on the terrorist watch list, which can lead to delays and to intensive questioning and searches."
     }
   ],
-  "_kinetic": "APPROVED (owner, 7 Dec 2026): the home heading reads \"Fair AI, for all.\" and, about five seconds later, \"Safe AI, for all.\", in turn (components/home/KineticWord.jsx). kineticWidthsEm are the two words' widths in the heading font (Sora 800), so the space eases from one word to the other and the first word starts on the left edge; measure again if a word changes. kineticStill is the one line read by screen readers and search engines and shown when animations are turned off. Was: kineticWords Fair, Accountable, Explainable, of which only Fair was shown.",
+  "_kinetic": "CHANGED (owner, 8 Dec 2026): the heading is one still line, \"Safe AI, for all.\" (Safe in red); the alternation with \"Fair\" is gone. With one word in kineticWords, KineticWord renders it still. Before: APPROVED (owner, 7 Dec 2026): the home heading reads \"Fair AI, for all.\" and, about five seconds later, \"Safe AI, for all.\", in turn (components/home/KineticWord.jsx). kineticWidthsEm are the two words' widths in the heading font (Sora 800), so the space eases from one word to the other and the first word starts on the left edge; measure again if a word changes. kineticStill is the one line read by screen readers and search engines and shown when animations are turned off. Was: kineticWords Fair, Accountable, Explainable, of which only Fair was shown.",
   "kineticWords": [
-    "Fair",
     "Safe"
   ],
-  "kineticStill": "Fair and safe",
-  "kineticWidthsEm": [1.8, 2.16],
+  "kineticStill": "Safe",
+  "kineticWidthsEm": [2.16],
   "regTicker": [
     {
       "time": "14:22:11",

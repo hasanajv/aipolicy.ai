@@ -661,7 +661,7 @@
       "details": [
         {
           "h": "Citation line",
-          "text": "aipolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. A Swiss-based research project. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
+          "text": "AIPolicy ({year}). AI Enforcement & Litigation Tracker, {edition}. https://aipolicy.ai/enforcement/ (accessed {accessed}).",
           "source": "ds_datasets.citation"
         },
         {

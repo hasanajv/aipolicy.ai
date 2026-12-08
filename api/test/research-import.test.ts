@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, routeKey, sourceRole, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -334,6 +334,72 @@ describe('research importer: remedy outcome lines (Phase 3, dataset 4)', () => {
     expect(outcomeIssues(t, o)[0]).toMatch(/practical_status: observed_in_use \| practical_text: Paid\./);
     expect(asMechanism(t, { practical_status: 'observed_in_use' } as ResearchLine).practical_status).toBe('observed_in_use');
     expect(outcomeIssues(targetOf('enforcement', {} as ResearchLine), { record_kind: 'remedy_outcome' } as ResearchLine)).toEqual([]);
+  });
+  it('routes in one law text are not duplicates: same address + same kind + same provision is (deep research round 2)', () => {
+    const t = targetOf('remedy', {} as ResearchLine);
+    const LAW = 'https://publications.europa.eu/resource/celex/02024R1689-20260727';
+    const art85 = routeKey('administrative_complaint', 'Article 85')!;
+    const idx = { urls: new Map([[urlKey(LAW)!, 'AM-1'], [`${urlKey(LAW)}#${art85}`, 'AM-1']]), keys: new Map<string, string>(), refs: new Map([['AM-1', art85]]) };
+    const line = (type: string, provision: string | null) => ({ mechanism_type: type, legal_basis_provision: provision, sources: [{ url: LAW }] }) as ResearchLine;
+    expect(findDuplicate(idx, line('public_reporting', 'Article 87'), t)).toBeNull();
+    expect(findDuplicate(idx, line('administrative_complaint', 'Article 110'), t)).toBeNull();
+    expect(findDuplicate(idx, line('administrative_complaint', 'Article 85'), t)).toBe('AM-1');
+    expect(findDuplicate(idx, line('administrative_complaint', null), t)).toBe('AM-1');   // provision unknown: kept as a duplicate (conservative)
+    // a keyword-seeded stub of another kind on the same bill page is not the same route
+    const BILL = 'https://leg.colorado.gov/bills/sb26-189';
+    const idx2 = { urls: new Map([[urlKey(BILL)!, 'AM-2']]), keys: new Map<string, string>(), refs: new Map([['AM-2', routeKey('access_to_information', null)!]]) };
+    expect(findDuplicate(idx2, { mechanism_type: 'human_review', legal_basis_provision: 'C.R.S. section 6-1-1705(1)(a)', sources: [{ url: BILL }] } as ResearchLine, t)).toBeNull();
+    // other datasets keep the address rule
+    expect(findDuplicate({ urls: new Map([[urlKey(LAW)!, 'EN-1']]), keys: new Map() }, { mechanism_type: 'x', sources: [{ url: LAW }] } as ResearchLine, targetOf('enforcement', {} as ResearchLine))).toBe('EN-1');
+  });
+});
+
+describe('research importer: remedy routes as deep research round 2 writes them (lock-free retry of 8 Dec 2026)', () => {
+  const FILE = new URL('../data/research-2026-12/p3-remedy/deep-r2-remedy.jsonl', import.meta.url);
+  const real = fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as ResearchLine);
+  it('a source without a role: the official text the legal basis is quoted from establishes the route; role words become codes', () => {
+    const t = targetOf('remedy', {} as ResearchLine);
+    const m = mapScaffold(t.def!, real[7]!);   // line 8: EDPS, two sources, neither marked
+    const est = m.sources.filter((s) => s.role === 'establishes_status');
+    expect(est).toHaveLength(1);
+    expect(urlKey(est[0]!.url)).toBe(urlKey(real[7]!.legal_basis_source));
+    expect(sourceRole('establishes the status')).toBe('establishes_status');
+    expect(sourceRole('official decision')).toBe('official_decision');
+    expect(sourceRole('whatever')).toBe('supporting');
+  });
+  it('"kind of body only" carries no name; with no kind it is "not stated"; long quotations are cut; such lines import and publish', async () => {
+    const t = targetOf('remedy', {} as ResearchLine);
+    expect(mapScaffold(t.def!, real[0]!).fields).toMatchObject({ institution_status: 'kind_only', institution_kind: 'deploying_organisation' });
+    expect(mapScaffold(t.def!, real[0]!).fields.institution_name).toBeUndefined();
+    expect(mapScaffold(t.def!, real[5]!).fields).toMatchObject({ institution_status: 'not_stated' });   // line 6: kind "not named"
+    expect(mapScaffold(t.def!, real[7]!).fields).toMatchObject({ institution_status: 'named', institution_name: 'European Data Protection Supervisor' });
+    const { db } = await setup();
+    // a quoted passage over the short-quotation limit (300) is cut at a word and marked "…"; "none stated" names its source
+    const long = mapScaffold(t.def!, real[1]!).fields.remedies_text as string;
+    expect([...long].length).toBeLessThanOrEqual(300);
+    expect(long.endsWith(' …')).toBe(true);
+    expect(String(real[1]!.remedies_text).replace(/\s+/g, ' ')).toContain(long.slice(0, -2));
+    expect(mapScaffold(t.def!, real[30]!).fields).toMatchObject({ legal_basis_status: 'none_stated', legal_basis_source: real[30]!.sources![0]!.url });
+    const f = batch([0, 1, 2, 5, 6, 7, 28, 30].map((i) => real[i]), 'PASSED');
+    const r = await importResearchFile(db, 'remedy', f, {});
+    expect(r.results.map((x) => x.reason).filter(Boolean)).toEqual([]);
+    expect(r.counts).toMatchObject({ published: 8, held: 0, invalid: 0 });
+  });
+});
+
+describe('research importer: international standards (deep research round 2, ISO/IEC and ETSI)', () => {
+  it('"country: not stated" with an international jurisdiction is an international record (no country), never refused or guessed', async () => {
+    const t = targetOf('law-standards', {} as ResearchLine);
+    const iso = law('iso', { country: 'not stated', jurisdiction: 'International (ISO and IEC)', subtype: 'standard', status: 'published', title: 'ISO/IEC 99999:2026 Sample AI standard' });
+    expect(aliased(t, iso).country).toBe('INT');
+    expect(aliased(t, law('x', { country: 'not stated', jurisdiction: 'Somewhere' })).country).toBeNull();   // not international: missing, reported
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'law-standards', batch([iso], 'PASSED'), {});
+    expect(r.results.map((x) => x.reason).filter(Boolean)).toEqual([]);
+    expect(r.counts.published).toBe(1);
+    const row = (await db.query<any>(`SELECT country FROM intel_records WHERE title = 'ISO/IEC 99999:2026 Sample AI standard'`)).rows[0];
+    expect(row).toBeDefined();
+    expect(row.country).toBeNull();
   });
 });
 
