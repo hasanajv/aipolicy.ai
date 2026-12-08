@@ -1,0 +1,9 @@
+{"gov_observations:79":"Access: B opened the government page, A got 403 (source repair)",
+"gov_observations:84":"Definition: 'adopted' vs published by the government, drafted by experts",
+"gov_observations:98":"Access: B opened SDAIA's page, A could not (source repair)",
+"RIP-2026-12-014":"Definition: 'single act seen in public' (standing instruction)",
+"RIP-2026-12-015":"Definition: 'single act seen in public' (non-public submission)",
+"RIP-2026-12-018":"Definition: 'single act seen in public' (non-public submission)",
+"RIP-R2-012":"Definition: 'single act seen in public' (classified product)",
+"RIP-2026-12-020":"Unit: later fulfilment of a published duty vs new duty",
+"RIP-R2-019":"Access (HTTP 400 for A) and redundancy of a lead whose fact is on the row"}

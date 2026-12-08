@@ -1,0 +1,200 @@
+{
+ "dataset": "algorithm-register",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "IA-2647787A": {
+    "id": "IA-2647787A",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "A3",
+    "why": "The SSA PIA was never opened (403 from two networks, archive snapshot not fetched) and a search-index title is not enough; re-admit once the document is opened."
+   },
+   "IA-4A4E23BA": {
+    "id": "IA-4A4E23BA",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The opened PIA update covers only TSA/CBP passenger data sharing in ATS and never mentions cargo classification, so naming the parent system is not enough."
+   },
+   "IA-920C98ED": {
+    "id": "IA-920C98ED",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The ATD programme PIA never mentions the Hurricane Score or any scoring or prediction of absconding."
+   },
+   "IA-E51FEC72": {
+    "id": "IA-E51FEC72",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The OCHCO Talent Acquisition PIA covers DHS hiring in general, does not list a résumé screening tool, and says DHS will not use AI in candidate assessments."
+   },
+   "IA-3332053D": {
+    "id": "IA-3332053D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "A5",
+    "why": "The opened DHS PIA describes the Automatic Target Recognition function that Low-Pfa performs, was issued by DHS for TSA, and has no duplicate; the record should state that the PIA does not name Low-Pfa."
+   },
+   "IA-14A0C9BC": {
+    "id": "IA-14A0C9BC",
+    "decision": "reject",
+    "reason_code": "NO_ASSESSMENT_EVIDENCED",
+    "stopped_at": "A2",
+    "why": "The PIA field says 'to be posted ... pending HHS OCIO action' and points to a general index page, which is not an assessment."
+   },
+   "IA-BFBBD716": {
+    "id": "IA-BFBBD716",
+    "decision": "reject",
+    "reason_code": "WRONG_ATTRIBUTION",
+    "stopped_at": "A5",
+    "why": "The only linked document is SURF's own DPIA on Microsoft 365 Copilot, not an assessment by Gemeente Breda."
+   },
+   "IA-40201331": {
+    "id": "IA-40201331",
+    "decision": "reject",
+    "reason_code": "WRONG_ATTRIBUTION",
+    "stopped_at": "A5",
+    "why": "Only a civil-society inventory says the DPIA was carried out; no public body or document states it and no document was opened."
+   },
+   "AR-55E127C8C8": {
+    "id": "AR-55E127C8C8",
+    "decision": "reject",
+    "reason_code": "NOT_DEPLOYED",
+    "stopped_at": "R3",
+    "why": "The official report lists the tool as considered but never used, with no stated plan to use it."
+   },
+   "AR-408ABDB1EE": {
+    "id": "AR-408ABDB1EE",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "R4",
+    "why": "The source states a plan to use the tool, which qualifies under R3; code the status as planned, not in use."
+   },
+   "AR-3628248751": {
+    "id": "AR-3628248751",
+    "decision": "reject",
+    "reason_code": "NOT_DEPLOYED",
+    "stopped_at": "R3",
+    "why": "The pilot was cancelled and the source does not show it ever ran, so it is not decommissioned after use."
+   },
+   "AR-5C64E5B85B": {
+    "id": "AR-5C64E5B85B",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "R4",
+    "why": "The entry declares the system in the register; per R4 the contradiction (Production vs not live yet) is a fix: keep the source's words verbatim and code the more cautious status instead of 'in use'."
+   }
+  },
+  "opus": {
+   "IA-2647787A": {
+    "id": "IA-2647787A",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "A3",
+    "why": "The SSA PIA returned 403 from two networks and no copy of it was opened (the archive snapshot was never fetched); a search-index listing of its title does not count, so re-admit once a copy is opened."
+   },
+   "IA-4A4E23BA": {
+    "id": "IA-4A4E23BA",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The linked PIA update covers only sharing ATS passenger data with TSA; it names just the parent system and never mentions classifying cargo."
+   },
+   "IA-920C98ED": {
+    "id": "IA-920C98ED",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The ATD programme PIA names only the parent programme and never mentions the Hurricane Score or any scoring or prediction of absconding."
+   },
+   "IA-E51FEC72": {
+    "id": "IA-E51FEC72",
+    "decision": "reject",
+    "reason_code": "IA_DOC_NOT_ABOUT_SYSTEM",
+    "stopped_at": "A4",
+    "why": "The OCHCO Talent Acquisition PIA covers DHS hiring systems in general, its ICE appendix lists no résumé screening tool, and it states DHS will not use AI in candidate assessments."
+   },
+   "IA-3332053D": {
+    "id": "IA-3332053D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "A6",
+    "why": "The opened DHS PIA describes the specific function the use case performs (Automatic Target Recognition in AIT body scanners), which A4 accepts without naming Low-Pfa; it is a DHS assessment and no duplicate exists, with completion, date, level and conclusion only as the PIA states them."
+   },
+   "IA-14A0C9BC": {
+    "id": "IA-14A0C9BC",
+    "decision": "reject",
+    "reason_code": "NO_ASSESSMENT_EVIDENCED",
+    "stopped_at": "A2",
+    "why": "The PIA field reads 'To be posted ... pending HHS OCIO action' and points to a general index page, so no assessment is evidenced; re-admit when it is published."
+   },
+   "IA-BFBBD716": {
+    "id": "IA-BFBBD716",
+    "decision": "reject",
+    "reason_code": "WRONG_ATTRIBUTION",
+    "stopped_at": "A5",
+    "why": "The register's DPIA link leads only to a SURF news item about SURF's own Microsoft 365 Copilot DPIA, and no document by Gemeente Breda exists, so the assessment is another body's."
+   },
+   "IA-40201331": {
+    "id": "IA-40201331",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "A3",
+    "why": "No DPIA document was opened; the only evidence is a civil-society inventory citing press and third-party pages, which would also fail A5 because no public body or document states the DPIA was carried out."
+   },
+   "AR-55E127C8C8": {
+    "id": "AR-55E127C8C8",
+    "decision": "reject",
+    "reason_code": "NOT_DEPLOYED",
+    "stopped_at": "R3",
+    "why": "The official report says OLS considered the tool but never used it, and it states no plan to use it."
+   },
+   "AR-408ABDB1EE": {
+    "id": "AR-408ABDB1EE",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "R4",
+    "why": "The tool is not yet used but the report states a plan to use it, so it passes R3; status is fixed to planned, keeping the source's words 'Never used' and 'SCL plans to use it...' verbatim."
+   },
+   "AR-3628248751": {
+    "id": "AR-3628248751",
+    "decision": "reject",
+    "reason_code": "NOT_DEPLOYED",
+    "stopped_at": "R3",
+    "why": "The pilot is listed as 'Cancelled' at $0 cost and the source does not show it ever ran, so it is a pilot cancelled before running and the coded 'decommissioned' status is unsupported."
+   },
+   "AR-5C64E5B85B": {
+    "id": "AR-5C64E5B85B",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "R4",
+    "why": "The ATRS record is an opened register entry of a used system, so it passes R1 to R3; because it says both 'Production' and 'not live yet', the record keeps both phrases verbatim and is fixed from 'in use' to the more cautious status, in development."
+   }
+  }
+ },
+ "n": 12,
+ "agree": 12,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 8,
+  "opus": 8
+ },
+ "with_reference": 8,
+ "agree_by_set": {
+  "control": [
+   8,
+   8
+  ],
+  "disagreement": [
+   4,
+   4
+  ]
+ },
+ "disagree": []
+}

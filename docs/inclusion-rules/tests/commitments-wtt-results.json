@@ -1,0 +1,228 @@
+{
+ "dataset": "commitments-wtt",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "CT-8102F38A": {
+    "id": "CT-8102F38A",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "K3",
+    "why": "The promise's exact words in the first version were never read (HTTP 500, no archive copy), and the v2 change log can support the status but not the wording."
+   },
+   "WT-099FC71E": {
+    "id": "WT-099FC71E",
+    "decision": "reject",
+    "reason_code": "REMIT_NOT_STATED",
+    "stopped_at": "W5",
+    "why": "The channel is confirmed by the stored 7 Dec copy of the contact page, but no opened source states what the BfDI covers, and most company and state-body complaints go to state authorities."
+   },
+   "WT-1EFF65CE": {
+    "id": "WT-1EFF65CE",
+    "decision": "reject",
+    "reason_code": "NOT_YET_OPERATING",
+    "stopped_at": "W3",
+    "why": "SB 26-189 applies only from 1 January 2027, so the route is not operating today (re-admit on that date)."
+   },
+   "WT-A0D3E4C5": {
+    "id": "WT-A0D3E4C5",
+    "decision": "reject",
+    "reason_code": "ROUTE_SUSPENDED",
+    "stopped_at": "W3",
+    "why": "The authority's own complaint page says intake is temporarily suspended, with no reopening date."
+   },
+   "WT-B37DE097": {
+    "id": "WT-B37DE097",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "W5",
+    "why": "The authority's page, with a stored copy, confirms the online complaint form and the covered areas; add a note that the pages do not mention automated decisions and drop the unconfirmed phone channel wording."
+   },
+   "WT-B3CB8D30": {
+    "id": "WT-B3CB8D30",
+    "decision": "reject",
+    "reason_code": "CHANNEL_NOT_CONFIRMED",
+    "stopped_at": "W4",
+    "why": "12377 is the Illegal and Harmful Information Reporting Centre, and no opened source shows it takes personal-information complaints or names CAC's own channel for them."
+   },
+   "WT-B433F8E5": {
+    "id": "WT-B433F8E5",
+    "decision": "reject",
+    "reason_code": "CHANNEL_NOT_CONFIRMED",
+    "stopped_at": "W4",
+    "why": "Only the Privacy Act's contents list was read; the OAIC site was not opened and no complaint page or channel is confirmed."
+   },
+   "cmt-2026-12-r2-029": {
+    "id": "cmt-2026-12-r2-029",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "K1",
+    "why": "It is the same promise as published CT-6FA7F485, so the February 2026 change-log status goes to that record as an update."
+   },
+   "cmt-2026-12-r2-035": {
+    "id": "cmt-2026-12-r2-035",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "K1",
+    "why": "It is the same promise as published CT-56B14DC3, so the v2/v2.1 evidence goes to that record as an update."
+   },
+   "cmt-2026-12-r2-037": {
+    "id": "cmt-2026-12-r2-037",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "K5",
+    "why": "The promise 'We plan to release an updated version within three months' is read in the instrument itself; the draft has no date of its own, so its status is 'not yet assessed', which is never a reason to reject."
+   },
+   "CT-02E472A4": {
+    "id": "CT-02E472A4",
+    "decision": "reject",
+    "reason_code": "NOT_A_PROMISE",
+    "stopped_at": "K2",
+    "why": "'We recognize the need to enhance our shared knowledge' only recognises a need and states no commitment to a stated act."
+   },
+   "WT-69AFB6DD": {
+    "id": "WT-69AFB6DD",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "W2",
+    "why": "The site answered HTTP 403 twice with no stored copy or proxy, and the record is built from the researcher's knowledge with every field 'not stated'."
+   },
+   "WT-8D9E0DEA": {
+    "id": "WT-8D9E0DEA",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "W5",
+    "why": "The NAIH page was opened and confirms the report and formal application routes (not by e-mail) and that it handles personal data processing complaints in Hungary."
+   },
+   "CT-D3FF1324": {
+    "id": "CT-D3FF1324",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "K4",
+    "why": "The promise matches word for word on the opened GOV.UK commitments page, no other record is published, the merged line adds nothing new, and the organisation type is now settled as a research institute."
+   }
+  },
+  "opus": {
+   "CT-8102F38A": {
+    "id": "CT-8102F38A",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "K3",
+    "why": "The promise's own words in the first version were never read (HTTP 500, no archive copy), and the v2 change log may support the 'withdrawn' status but not the promise's wording."
+   },
+   "WT-099FC71E": {
+    "id": "WT-099FC71E",
+    "decision": "reject",
+    "reason_code": "REMIT_NOT_STATED",
+    "stopped_at": "W5",
+    "why": "The channel is confirmed by the stored 7 Dec copy of the BfDI contact page, but no opened source states which organisations or decisions the BfDI covers versus the 16 state authorities, so readers could be sent to the wrong office."
+   },
+   "WT-1EFF65CE": {
+    "id": "WT-1EFF65CE",
+    "decision": "reject",
+    "reason_code": "NOT_YET_OPERATING",
+    "stopped_at": "W3",
+    "why": "The route rests on SB 26-189, which applies only from 1 January 2027, so it cannot operate today (re-admit on that date)."
+   },
+   "WT-A0D3E4C5": {
+    "id": "WT-A0D3E4C5",
+    "decision": "reject",
+    "reason_code": "ROUTE_SUSPENDED",
+    "stopped_at": "W3",
+    "why": "The APD-GBA complaint page opened on 8 Dec 2026 says complaint intake is temporarily suspended, with no reopening date (re-admit when intake reopens)."
+   },
+   "WT-B37DE097": {
+    "id": "WT-B37DE097",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "W5",
+    "why": "Publish with fixes: the stored copy of dhr.ny.gov/complaint confirms the online form, the remit (employment, housing, credit and other areas) and current intake, so the record must state that the page does not mention automated decisions and drop the unconfirmed phone channel wording."
+   },
+   "WT-B3CB8D30": {
+    "id": "WT-B3CB8D30",
+    "decision": "reject",
+    "reason_code": "CHANNEL_NOT_CONFIRMED",
+    "stopped_at": "W4",
+    "why": "PIPL gives a right to complain, but the only channel on file (12377) belongs to the illegal and harmful information reporting centre, and nothing opened names CAC's channel for personal-information complaints."
+   },
+   "WT-B433F8E5": {
+    "id": "WT-B433F8E5",
+    "decision": "reject",
+    "reason_code": "CHANNEL_NOT_CONFIRMED",
+    "stopped_at": "W4",
+    "why": "The Privacy Act opened on the Federal Register of Legislation gives the right to complain, but no OAIC page or official proxy confirming a complaint channel was opened."
+   },
+   "cmt-2026-12-r2-029": {
+    "id": "cmt-2026-12-r2-029",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "K1",
+    "why": "This is the same Microsoft promise as published record CT-6FA7F485, so the 'kept' status evidence (February 2026 change log) is added to that record as an update."
+   },
+   "cmt-2026-12-r2-035": {
+    "id": "cmt-2026-12-r2-035",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "K1",
+    "why": "This is the same Meta promise as published record CT-56B14DC3, so the v2 and v2.1 evidence is added to that record as an update."
+   },
+   "cmt-2026-12-r2-037": {
+    "id": "cmt-2026-12-r2-037",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "K5",
+    "why": "Publish with fixes: 'We plan to release an updated version of this policy within three months' was read in the draft itself and is a promise, but the draft carries no date of its own, so the status is set to 'not yet assessed' (and the organisation type is filled in if missing)."
+   },
+   "CT-02E472A4": {
+    "id": "CT-02E472A4",
+    "decision": "reject",
+    "reason_code": "NOT_A_PROMISE",
+    "stopped_at": "K2",
+    "why": "'We recognize the need to enhance our shared knowledge' recognises a need rather than committing to a stated act."
+   },
+   "WT-69AFB6DD": {
+    "id": "WT-69AFB6DD",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "W2",
+    "why": "No source for the route opened (HTTP 403 on 7 and 8 Dec, no stored copy, no proxy), and every field comes from the researcher's knowledge."
+   },
+   "WT-8D9E0DEA": {
+    "id": "WT-8D9E0DEA",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "W5",
+    "why": "Publish with fixes: the opened NAIH page confirms the complaint routes (report and formal application, not by e-mail) and the remit (personal data processing in Hungary), so the record must add the no-e-mail note and say whether the page mentions automated decisions."
+   },
+   "CT-D3FF1324": {
+    "id": "CT-D3FF1324",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "K5",
+    "why": "Publish with fixes: promise III was read word for word on the GOV.UK Frontier AI Safety Commitments page with TII as a signatory, so the organisation type is set to research institute from tii.ae and research line cmt-2026-12-r2-006 is merged in."
+   }
+  }
+ },
+ "n": 14,
+ "agree": 14,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 4,
+  "opus": 4
+ },
+ "with_reference": 4,
+ "agree_by_set": {
+  "disagreement": [
+   10,
+   10
+  ],
+  "control": [
+   4,
+   4
+  ]
+ },
+ "disagree": []
+}

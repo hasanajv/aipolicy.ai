@@ -1,0 +1,116 @@
+{
+ "dataset": "incidents",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "IM-775930": {
+    "id": "IM-775930",
+    "decision": "reject",
+    "reason_code": "NOT_AI_ACT",
+    "stopped_at": "I3",
+    "why": "A human proctor requested the room scan and no output of the AI proctoring tools caused or informed it, so the system only provided the setting."
+   },
+   "IM-A9EF22": {
+    "id": "IM-A9EF22",
+    "decision": "reject",
+    "reason_code": "RISK_ONLY",
+    "stopped_at": "I4",
+    "why": "The ICO text speaks only of 'potential accuracy and bias risks', the Cambridge result is 'suggestive, not conclusive' and known only through press accounts of an unopened study, and no affected person is documented."
+   },
+   "IM-724C3B": {
+    "id": "IM-724C3B",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I6",
+    "why": "The opened NPL test report and ICO statement document a measured demographic disparity in the algorithm used by forces (grade A), with no duplicate and no status problem."
+   },
+   "IM-17X": {
+    "id": "IM-17X",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "I1",
+    "why": "The OPC Canada finding is a later regulator step in the same Grok-on-X course of events as published case IM-17D8D8, so it is added to that record as an update."
+   },
+   "IM-WMP": {
+    "id": "IM-WMP",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I6",
+    "why": "An opened official report shows copied generative AI output informed the decision restricting a described group (visiting supporters), which meets I3 and I4(a) on grade A evidence."
+   },
+   "IM-0A115D": {
+    "id": "IM-0A115D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I6",
+    "why": "The ANPD proceeding on biometric iris processing is a separate regulator and country from the published Chile and Kenya cases, and the opened board file supports the order, appeal and fine dates (grade A)."
+   }
+  },
+  "opus": {
+   "IM-775930": {
+    "id": "IM-775930",
+    "decision": "reject",
+    "reason_code": "NOT_AI_ACT",
+    "stopped_at": "I3",
+    "why": "The opened district court opinions show a human proctor requested the room scan and no automated or AI output about the student was at issue, so the proctoring tools only provided the setting."
+   },
+   "IM-A9EF22": {
+    "id": "IM-A9EF22",
+    "decision": "reject",
+    "reason_code": "RISK_ONLY",
+    "stopped_at": "I4",
+    "why": "The opened sources document only a precautionary pause over 'potential accuracy and bias risks' and a study result described as 'suggestive, not conclusive' (the study itself not opened), with no harmed person documented, which is not a measured result under I4(c)."
+   },
+   "IM-724C3B": {
+    "id": "IM-724C3B",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I7",
+    "why": "The opened NPL test report and the ICO statement document a measured demographic disparity in the facial search algorithm UK forces use in the Police National Database (grade A), so I1 to I6 pass; under I7 the record's summary should be expanded only with these sourced statements."
+   },
+   "IM-17X": {
+    "id": "IM-17X",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "I1",
+    "why": "The OPC Canada finding is a later regulator step in the same Grok-on-X sexualised-images course of events already published as IM-17D8D8, so it is added there as an update."
+   },
+   "IM-WMP": {
+    "id": "IM-WMP",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I7",
+    "why": "The opened official source shows generative AI output was copied into a police report that informed a decision restricting a described group of supporters, which counts as a system output informing the act (I3) with documented effect on that group, on a grade A source."
+   },
+   "IM-0A115D": {
+    "id": "IM-0A115D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "I7",
+    "why": "This is a distinct Brazilian regulator matter on biometric iris processing, and the opened ANPD board vote file (grade A) supports the inspection, the 23 Jan 2025 suspension order, the appeal rejected on 10 Feb 2025 and the BRL 50,000 daily fine as a regulator's proceeding on privacy harm from biometric processing, with current status supported."
+   }
+  }
+ },
+ "n": 6,
+ "agree": 6,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 4,
+  "opus": 4
+ },
+ "with_reference": 4,
+ "agree_by_set": {
+  "disagreement": [
+   2,
+   2
+  ],
+  "control": [
+   4,
+   4
+  ]
+ },
+ "disagree": []
+}

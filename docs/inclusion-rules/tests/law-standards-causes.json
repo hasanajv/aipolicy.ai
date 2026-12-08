@@ -1,0 +1,13 @@
+{"cc364c2c-99eb-4b8a-b4c2-f4a4438c4b9f":"Source repair: listed source does not name it; replacement only 'confirmed by search'",
+"e186eec6-3043-4673-83c8-b4cd683e8c66":"Source repair: listed source predates the bill; B opened the official Gaceta, A did not search",
+"d2112d81-979e-43ae-9d2d-32f0d32f702e":"Source repair: replacement only search results / law-firm pages",
+"8b0ce58b-4e11-423a-9fb4-880302e7f1e4":"Source repair: replacement only a search result (grade E aggregator)",
+"722478b5-eed6-42d1-8447-7eb52aa48e13":"Jurisdiction: host site's country vs issuer (Cambodia); duplicate",
+"1fb910a1-dcbd-4d83-a45a-3ff75aed58b5":"Source repair: replacement only search results (press)",
+"2843a1c2-dbfa-4d6f-ab8f-7b6a3125605c":"Duplicate lookup done by A only",
+"77762fc9-84c7-4915-89f1-3d6014508342":"Duplicate lookup done by A only",
+"14addcbc-e69d-4226-b1e7-36be9bdb28db":"Duplicate lookup done by A only",
+"cc6af482-4668-4815-b6f8-3a074230a4b7":"Duplicate lookup done by A only (two standards in one record)",
+"proposal:4f8c0104-9e89-4669-b0ba-2bb35a89d430":"Duplicate lookup: B found no duplicate, A matched the published BIS rule",
+"proposal:64e31c1f-c89d-4786-9463-c8e5f3981ccc":"Unit: a step (opinion) of a published instrument vs a separate document",
+"proposal:a0d68da8-c3cb-49b1-a716-a3c11bf7ecd3":"Duplicate lookup done by A only"}

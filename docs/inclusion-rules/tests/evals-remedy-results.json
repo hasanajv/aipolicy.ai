@@ -1,0 +1,116 @@
+{
+ "dataset": "evals-remedy",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "EV-6DB321A2": {
+    "id": "EV-6DB321A2",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "V1",
+    "why": "Published record EV-717705FB is the follow-up investigation of this same event and cites this page, so the incident report is added to it as a source or event."
+   },
+   "AM-AC6B1A6A": {
+    "id": "AM-AC6B1A6A",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "M1",
+    "why": "Access to information is already shown as an other type on published AM-A8B18EBB for the same provision, section 6-1-1705(1)(a) of Colorado SB 26-189."
+   },
+   "EV-EE875305": {
+    "id": "EV-EE875305",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "V4",
+    "why": "No duplicate, and the opened Apollo Research report accounts for planned red-teaming of a named system with evaluator, test period and method stated, with results recorded as not stated."
+   },
+   "EV-F9E9477D": {
+    "id": "EV-F9E9477D",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "V3",
+    "why": "The actual test report was never opened (ScienceDirect returned 403 by every route and the identifier points to an unrelated 2023 Lancet article), and the Vermont report only links to it."
+   },
+   "AM-6845A9D8": {
+    "id": "AM-6845A9D8",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "M1",
+    "why": "The same Data Commissioner complaint route is already published as AM-38081EDC from the Act itself (sections 56 and 65)."
+   },
+   "AM-ITUTOR": {
+    "id": "AM-ITUTOR",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "M4",
+    "why": "No duplicate, and the opened EEOC release states the consent decree outcome (USD 365,000 to applicants rejected by an automated age screen, 11 Sep 2023), which is in scope and entered."
+   }
+  },
+  "opus": {
+   "EV-6DB321A2": {
+    "id": "EV-6DB321A2",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "C5/V1",
+    "why": "Published record EV-717705FB covers this same AISI test event (28 July 2026 cyber range incident) and already cites this incident report as a source, so it is not a separate evaluation record."
+   },
+   "AM-AC6B1A6A": {
+    "id": "AM-AC6B1A6A",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "C5/M1",
+    "why": "Access to information is already an other type on published record AM-A8B18EBB for the same provision, Colorado SB 26-189 section 6-1-1705(1)(a), and that record's summary covers the request for personal data and correction."
+   },
+   "EV-EE875305": {
+    "id": "EV-EE875305",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "V4",
+    "why": "No duplicate; the opened Apollo Research page is the account of planned third-party red-teaming of a named system, stating evaluator, method and test period (Sep 2026), and it reports findings, with results correctly recorded as 'not stated'."
+   },
+   "EV-F9E9477D": {
+    "id": "EV-F9E9477D",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "V3",
+    "why": "The only evaluation report is a register link to a ScienceDirect address that returned HTTP 403 by every route; nobody opened it, and a link in a register is not enough."
+   },
+   "AM-6845A9D8": {
+    "id": "AM-6845A9D8",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "C5/M1",
+    "why": "The ODPC complaint page is the same statutory complaint route already published from the Kenya Data Protection Act itself in AM-38081EDC (sections 56 and 65)."
+   },
+   "AM-ITUTOR": {
+    "id": "AM-ITUTOR",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "M4",
+    "why": "No duplicate; the outcome concerns an automated age-screening hiring tool, and the opened EEOC release states an entered consent decree paying USD 365,000 to the rejected applicants, dated 11 Sep 2023."
+   }
+  }
+ },
+ "n": 6,
+ "agree": 6,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 4,
+  "opus": 4
+ },
+ "with_reference": 4,
+ "agree_by_set": {
+  "control": [
+   4,
+   4
+  ],
+  "disagreement": [
+   2,
+   2
+  ]
+ },
+ "disagree": []
+}

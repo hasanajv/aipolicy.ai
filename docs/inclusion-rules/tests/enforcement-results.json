@@ -1,0 +1,284 @@
+{
+ "dataset": "enforcement",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "EN-1B17CA5D": {
+    "id": "EN-1B17CA5D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The Board's own statement was opened and supports the certificate variation of 19 Aug 2025; the solicitor is an adult natural person, so names are removed under C6 and the entity link stays empty."
+   },
+   "EN-27A36A8B": {
+    "id": "EN-27A36A8B",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only a law-firm note was opened and nycourts.gov returned 403 with no archive copy; re-admit when the slip opinion is opened (2026 NY Slip Op 26021), and remove the student's name."
+   },
+   "EN-2BA269E3": {
+    "id": "EN-2BA269E3",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only iTnews was opened and the AustLII decision text was not read by anyone; re-admit when the decision is opened ([2026] ARTA 130)."
+   },
+   "EN-40AD41D8": {
+    "id": "EN-40AD41D8",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only Information Age was opened and the oaic.gov.au determination and statement returned 403; re-admit when the OAIC determination or statement is opened."
+   },
+   "EN-50FB050A": {
+    "id": "EN-50FB050A",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only a Privacy International analysis (a party in 2020) was opened and kenyalaw.org returned 403; re-admit when the judgment and ruling are opened on Kenya Law."
+   },
+   "EN-5869B2C9": {
+    "id": "EN-5869B2C9",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "iTWire is a press reproduction of the OAIC release and not an official source, and oaic.gov.au returned 403; re-admit when the OAIC determination or release is opened."
+   },
+   "EN-606F605F": {
+    "id": "EN-606F605F",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only SBS News was opened and the OAIC determination returned 403; re-admit when the determination is opened ([2025] AICmr 155), and the unsupported tribunal-review claim must be removed."
+   },
+   "EN-6F3B7A18": {
+    "id": "EN-6F3B7A18",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "The judgment and eSafety release were not opened, only Information Age; re-admit when the judgment is opened ([2025] FCA 1191), and the individual's name must be removed."
+   },
+   "EN-8C30D4A3": {
+    "id": "EN-8C30D4A3",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The judgment was opened on bccourts.ca and supports the personal costs order against counsel dated 20 Feb 2024; party and lawyer names are removed from the title under C6."
+   },
+   "EN-8FDE3FCE": {
+    "id": "EN-8FDE3FCE",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The complete judgment (case 071891/2023, 23 Jan 2025) was opened and Daily Maverick supports the SCA appeal heard on 25 Aug 2026 with judgment reserved."
+   },
+   "EN-D289A903": {
+    "id": "EN-D289A903",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only BBC was opened, no tribunal document exists or was opened, and the EHRC release returned 403; re-admit when an official EHRC or tribunal document is opened."
+   },
+   "EN-DCA5ACF9": {
+    "id": "EN-DCA5ACF9",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only an article by Naver's own counsel was opened and no KFTC or court document was found; re-admit when the KFTC decision or Decision 2023Du32709 is opened."
+   },
+   "EN-B888E5BC": {
+    "id": "EN-B888E5BC",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The collector's stored verbatim quote of the AG release counts as opened under C1 and meets E5, and two opened secondary sources support the USD 2.5M amount and the Suffolk filing; any fact not covered is removed."
+   },
+   "EN-33B93C36": {
+    "id": "EN-33B93C36",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The AEPD resolution was opened and supports the EUR 500,000 fine for the Art. 35 breach; the main date is corrected to the resolution date."
+   },
+   "EN-7E260658": {
+    "id": "EN-7E260658",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only CIPER was opened and the Supreme Court judgment was not found (the pjud.cl item is the earlier appeal ruling); re-admit when the Supreme Court judgment of 6 Jan 2025 is opened."
+   },
+   "EN-F0DFB11A": {
+    "id": "EN-F0DFB11A",
+    "decision": "reject",
+    "reason_code": "MINOR_RESPONDENT",
+    "stopped_at": "E4",
+    "why": "The respondents are minors in juvenile proceedings, which are not published."
+   },
+   "EN-F33703AF": {
+    "id": "EN-F33703AF",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "E1",
+    "why": "Published record EN-143273E8 covers the same AP decision of 12 April 2022, the same EUR 3.7M fine, respondent and FSV system."
+   },
+   "EN-29950CF2": {
+    "id": "EN-29950CF2",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only press articles were opened and no judgment or court or prosecutor publication was found; re-admit when the Seoul Central District Court judgment of 30 Oct 2024 is opened."
+   }
+  },
+  "opus": {
+   "EN-1B17CA5D": {
+    "id": "EN-1B17CA5D",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "Publish with fixes: the Victorian Legal Services Board's own statement (opened, HTTP 200) is an official source that supports the 19 Aug 2025 certificate variation and its conditions, so add it as the source, keep Lawyers Weekly as secondary, and remove the solicitor's name everywhere, including the statement's title as cited."
+   },
+   "EN-27A36A8B": {
+    "id": "EN-27A36A8B",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only a law-firm note was opened and the slip opinion was never read by any route; re-admit when the slip opinion 2026 NY Slip Op 26021 is opened (nycourts.gov/reporter), and keep the fix to remove the student petitioner's name from the title and case name."
+   },
+   "EN-2BA269E3": {
+    "id": "EN-2BA269E3",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only iTnews was opened, and a press article linking the decision does not meet E5; re-admit when the tribunal decision Bunnings Group Limited and Privacy Commissioner [2026] ARTA 130 is opened (AustLII)."
+   },
+   "EN-40AD41D8": {
+    "id": "EN-40AD41D8",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Information Age quoting the Commissioner's statement is a secondary proxy that cannot replace an official source in this tracker; re-admit when the OAIC 2021 Clearview AI determination or the OAIC August 2024 statement is opened (oaic.gov.au)."
+   },
+   "EN-50FB050A": {
+    "id": "EN-50FB050A",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only an analysis by Privacy International, a party to the 2020 case, was opened; re-admit when the High Court of Kenya judgment of 30 Jan 2020 or the ruling of 14 Oct 2021 is opened (kenyalaw.org)."
+   },
+   "EN-5869B2C9": {
+    "id": "EN-5869B2C9",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "A press article that reproduces the OAIC release is not the release itself read at an allowed route; re-admit when the OAIC 7-Eleven determination (2021) or the OAIC news release is opened (oaic.gov.au)."
+   },
+   "EN-606F605F": {
+    "id": "EN-606F605F",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only SBS News was opened; re-admit when [2025] AICmr 155 is opened (oaic.gov.au or AustLII), and keep the fix to remove the unsupported 'under tribunal review' status, since the SBS sentence on review concerns Bunnings."
+   },
+   "EN-6F3B7A18": {
+    "id": "EN-6F3B7A18",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "The judgment and eSafety's release were seen only in search results and were never opened; re-admit when [2025] FCA 1191 or the eSafety Commissioner's release is opened, and keep the respondent's name removed."
+   },
+   "EN-8C30D4A3": {
+    "id": "EN-8C30D4A3",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "Publish with fixes: 2024 BCSC 285 was opened on bccourts.ca and supports the personal costs order against counsel; add it as the official source with decision date 20 Feb 2024, and remove the parties' and the lawyer's names from the title and every field (retitle by citation)."
+   },
+   "EN-8FDE3FCE": {
+    "id": "EN-8FDE3FCE",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E7",
+    "why": "Publish with fixes: the complete judgment (case 071891/2023, 23 Jan 2025, with the court's header) was read on the applicant's site, which counts under E5, and Daily Maverick supports the SCA hearing of 25 Aug 2026 with judgment reserved; name the host, add the judgment and Daily Maverick as sources, and add the respondents' position or 'no public statement found in the sources consulted'."
+   },
+   "EN-D289A903": {
+    "id": "EN-D289A903",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Passes E2 because the claim was filed with the Employment Tribunal, but only BBC was opened, and the EHRC is a funder rather than the deciding authority; re-admit when an official tribunal record of the claim and its settlement or withdrawal is opened, and keep the claimant's name removed."
+   },
+   "EN-DCA5ACF9": {
+    "id": "EN-DCA5ACF9",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only an article by Naver's own counsel was opened, and that is a party source; re-admit when Supreme Court of Korea Decision 2023Du32709 (16 Oct 2025), or the KFTC 2021 decision or release, is opened."
+   },
+   "EN-B888E5BC": {
+    "id": "EN-B888E5BC",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E6",
+    "why": "The collector's stored verbatim quote from the Massachusetts AG release, collected this research month, counts as an opened copy of the authority's own publication; the assurance filed in Suffolk County Superior Court satisfies E2, and the opened secondaries support the USD 2.5M settlement and the end of the AI model variables (add them as secondary sources)."
+   },
+   "EN-33B93C36": {
+    "id": "EN-33B93C36",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "E7",
+    "why": "Publish with fixes: the AEPD resolution PS-00450-2024 was opened and supports the EUR 500,000 Art. 35 fine; change the main date from the 2023 complaint date to the resolution date, state that the Art. 9 charge was closed, and if an appeal is still possible, add FC Barcelona's position or 'no public statement found in the sources consulted'."
+   },
+   "EN-7E260658": {
+    "id": "EN-7E260658",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "The respondent is a company, so E4 passes, but only CIPER supports the Supreme Court judgment, and the pjud.cl item is the earlier Court of Appeals ruling, a different step; re-admit when the Corte Suprema judgment of 6 Jan 2025 is opened (pjud.cl), and keep the applicant's and the child's names removed."
+   },
+   "EN-F0DFB11A": {
+    "id": "EN-F0DFB11A",
+    "decision": "reject",
+    "reason_code": "MINOR_RESPONDENT",
+    "stopped_at": "E4",
+    "why": "The respondents are juveniles in juvenile proceedings, which are not published (agreed reject)."
+   },
+   "EN-F33703AF": {
+    "id": "EN-F33703AF",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "E1",
+    "why": "This is the same AP decision of 12 April 2022 (EUR 3.7M, Belastingdienst, FSV) as published record EN-143273E8; no new facts to carry over."
+   },
+   "EN-29950CF2": {
+    "id": "EN-29950CF2",
+    "decision": "reject",
+    "reason_code": "NO_OFFICIAL_SOURCE",
+    "stopped_at": "E5",
+    "why": "Only Asia Business Daily articles were opened; re-admit when the Seoul Central District Court Criminal Division 31 judgment of 30 Oct 2024 (or the appeal judgment, or a court or prosecutor publication) is opened, and keep the respondents' names removed."
+   }
+  }
+ },
+ "n": 18,
+ "agree": 18,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 18,
+  "opus": 18
+ },
+ "with_reference": 18,
+ "agree_by_set": {
+  "disagreement": [
+   12,
+   12
+  ],
+  "control": [
+   6,
+   6
+  ]
+ },
+ "disagree": []
+}
