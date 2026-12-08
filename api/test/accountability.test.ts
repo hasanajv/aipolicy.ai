@@ -33,7 +33,10 @@ const NOW = new Date('2026-11-23T12:00:00Z');
 /** Data protection authorities registered from the newsroom and Incident Map sources of the preview database (not in an empty test database). */
 const LEGACY = ['uk-ico', 'fr-cnil', 'it-garante', 'de-bfdi', 'ke-odpc', 'ca-opc', 'ie-dpc', 'edps',
   // linked for the remedy outcomes (Phase 3, 7 Dec 2026); defined outside code-sources, so not in the test registry
-  'us-ftc-press', 'us-eeoc-newsroom', 'uk-ico-enforcement', 'im-se-imy'];
+  'us-ftc-press', 'us-eeoc-newsroom', 'uk-ico-enforcement', 'im-se-imy',
+  // linked by the Accountability & Remedy and Where to turn research of 8 Dec 2026 (round 2 and adjudication); registered in the preview database only
+  'ca-qc-legisquebec', 'uy-impo-normativa', 'p2-wtt-www-edps-europa-eu-data-protection-our-role-supervisor-compl',
+  'p2-wtt-www-edps-europa-eu-our-work-our-role-under-ai-act-complaints', 'nz-algorithm-charter-other-agencies'];
 
 /** A registered source for a host, with its licence as the registry records it. */
 async function registerSource(db: Db, id: string, website: string, licence: string | null) {

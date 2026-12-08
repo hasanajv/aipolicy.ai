@@ -79,7 +79,7 @@ const RELATED = (ids: string) => ({ related_cases: `noted: ${LINK_NOTE(ids)}` })
 const OUTCOME_SAME = 'already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A\'s separate values are kept as the record holds them';
 const outcomeSame = { outcome_kind: OUTCOME_SAME, outcome_date: OUTCOME_SAME, outcome_status: OUTCOME_SAME, outcome_amount: OUTCOME_SAME, outcome_currency: OUTCOME_SAME, people_covered: OUTCOME_SAME };
 
-const AISI = 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing';
+const AISI = 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing'; void AISI;
 const CBSA_PDF = 'https://open.canada.ca/data/dataset/b8a34d1b-d27f-4506-973c-d2ea2f68c623/resource/1456b0c8-b753-4457-ab2a-2326c605f9da/download/cbsa-traveller-compliance-indicator-tci-plain-language-summary-of-peer-review-and-responses.pdf';
 const OMB = 'https://www.ombudsman.europa.eu/en/make-a-complaint';
 const BFDI = 'https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/BeschwerdeBeiDatenschutzbehoereden.html';

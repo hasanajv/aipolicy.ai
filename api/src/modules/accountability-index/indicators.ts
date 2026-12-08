@@ -227,7 +227,7 @@ const ENF_DECIDED = `x.decided_on IS NOT NULL AND x.procedural_status IN ('final
 
 const yes = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'yes', dataset, needs, sql });
 const yesNo = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'yes_no', dataset, needs, sql });
-const no = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'no', dataset, needs, sql });
+const no = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'no', dataset, needs, sql }); void no;   // the "no source" form, kept for indicators that list none yet
 const level = (label: string, dataset: string | null, needs: string, sql: string): Source => ({ label, kind: 'level', dataset, needs, sql });
 const gov = (id: string, name: string, o: { count?: boolean } = {}) =>
   yesNo(`Governance Implementation ${id} "${name}" (confirmed; yes 1, an official source stating no 0; no evidence found: not recorded)`, 'governance-implementation', 'gov_observations', GOV(id, o));

@@ -1,7 +1,7 @@
 // Track B1 backfill of AI Incident Map cases: the plan fills only empty fields of the six backfill fields, never
 // overwrites a filled one, takes only ISO (partial) dates, and holds a value that says it is not in the source.
 import { describe, expect, it } from 'vitest';
-import { IM_FIELDS, IM_LABELS, planIncidentFill, type ImLine } from '../src/modules/research-data/backfill-incidents.js';
+import { IM_FIELDS, IM_LABELS, planIncidentFill, type ImLine } from '../src/incidents/backfill.js';
 
 const SRC = 'https://regulator.example.org/decision';
 const rec = (o: Record<string, unknown> = {}) => ({ id: 'IM-0000AA', state: 'published', developer: null, place: null, outcome: 'Fine.', region: null, city: '', investigation_date: null, ...o });

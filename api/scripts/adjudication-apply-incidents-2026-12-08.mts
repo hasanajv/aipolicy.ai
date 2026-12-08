@@ -29,7 +29,7 @@ import { openDb } from '../src/open-db.js';
 import { audit } from '../src/admin/auth.js';
 import { addChange, addHistory, diffFields, eventContent, guardPublished, caseAfter, checklist, loadCase, moveCase, publishCase, replaceSources, replaceTimeline, setFields, sourceContent,
   PUBLIC_FIELDS, type FieldDiff } from '../src/incidents/store.js';
-import { FIELD_LABELS, LEGAL_STATUSES, TEXT_FIELDS, ARRAY_FIELDS } from '../src/incidents/constants.js';
+import { FIELD_LABELS, TEXT_FIELDS, ARRAY_FIELDS } from '../src/incidents/constants.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FINAL = path.resolve(HERE, '../data/research-2026-12/adjudication/incidents-final.jsonl');

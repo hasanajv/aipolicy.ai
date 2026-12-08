@@ -709,7 +709,7 @@ export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: st
       await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'updated',$2,$3)`, [id, note.slice(0, 600), by]);
       await db.query(`UPDATE obs_records SET public_updated_at = now() WHERE id = $1`, [id]);
     }
-    if (cur.state === 'published' && !diff.length && !patch.sources && !patch.events && !patch.claims) return { changed: [], sources: false };
+    if (cur.state === 'published' && !diff.length && !patch.sources && !patch.events && !patch.claims) return { changed: [] as string[], sources: false, events: false };
     const parts: Diff[] = [...diff];
     if (patch.sources) parts.push({ field: 'sources', from: cur.sources.length, to: patch.sources.length });
     if (patch.events) parts.push({ field: 'events', from: cur.events.length, to: patch.events.length });

@@ -76,10 +76,10 @@ interface Plan {
   relaxRequired?: string[];
   handled?: Record<string, string>;
 }
-const AISI = 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing';
+const AISI = 'https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing'; void AISI;
 const ANTH = 'https://www.anthropic.com/research/alignment-assessment-ukaisi';
 const OAI_3P = 'https://openai.com/index/third-party-cyber-evaluations-involving-openai-models/';
-const OAI_DETECT = 'https://openai.com/index/how-we-detect-frontier-model-misalignment';
+const OAI_DETECT = 'https://openai.com/index/how-we-detect-frontier-model-misalignment'; void OAI_DETECT;
 const OAI_HF = 'https://openai.com/index/hugging-face-model-evaluation-security-incident/';
 const OAI_ROAD = 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/';
 const HF = 'https://huggingface.co/blog/security-incident-july-2026';
@@ -137,7 +137,7 @@ const PLANS: Record<string, Plan> = {
 };
 
 const canon = (v: unknown) => JSON.stringify(v ?? null);
-const isEmpty = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
+const isEmpty = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length); void isEmpty;
 
 export interface FixOutcome { field: string; from: string; disposition: string }
 export interface Outcome { id: string; dataset: string; line: number; decision: string; before: string; after: string; changed: string[]; fixes: FixOutcome[]; links?: string[]; note?: string }

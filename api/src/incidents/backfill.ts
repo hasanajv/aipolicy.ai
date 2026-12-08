@@ -12,9 +12,9 @@
 // applyIncidentFill writes the plan through the map's own path (setFields, im_history with a new record version,
 // im_changes "updated" for a public field of a published case), marks the fields as edited so the snapshot import never
 // overwrites them, and checks that the stored values equal the lines.
-import type { Db } from '../../db.js';
-import { FIELD_LABELS } from '../../incidents/constants.js';
-import { PUBLIC_FIELDS, addChange, addHistory, caseAfter, guardPublished, loadCase, setFields, type FieldDiff } from '../../incidents/store.js';
+import type { Db } from '../db.js';
+import { FIELD_LABELS } from './constants.js';
+import { PUBLIC_FIELDS, addChange, addHistory, caseAfter, guardPublished, loadCase, setFields, type FieldDiff } from './store.js';
 
 export interface ImLine { id: string; record_id: string; field: string; value: unknown; quote: string; source_url: string; check_result: string }
 export interface ImPlan { fields: Record<string, string>; filled: { line: ImLine; value: string }[]; conflicts: { line: ImLine; existing: unknown }[]; blocked: { line: ImLine; rule: string }[] }

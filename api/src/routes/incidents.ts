@@ -7,7 +7,7 @@
 // download, and not by its id (404). Internal fields (the collector's confidence, the note for the reviewer, the
 // editors' notes, who edited what) are never selected into a response: the shapes below list what is returned.
 import { publicFieldProvenance } from '../modules/research-data/field-provenance.js';
-import { IM_LABELS } from '../modules/research-data/backfill-incidents.js';
+import { IM_LABELS } from '../incidents/backfill.js';
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import type { Db } from '../db.js';

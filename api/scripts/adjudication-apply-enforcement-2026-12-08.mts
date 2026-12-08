@@ -113,7 +113,7 @@ const MAIN_DATE = 'not applied: the main date is set by rule from the decision d
 const NO_UNKNOWN_APPEAL = 'applied as "none_known" (No appeal known): the appeal vocabulary has no "unknown"; no appeal is confirmed by a source the judges opened';
 const NOT_FINAL_RULE = 'not applied: a matter that is not final (investigation, complaint, preliminary finding, under appeal) has the final status "pending" by rule (normalise); the record\'s text says what is not known';
 const DECIDED_NO_NONE = 'already: the finding is "no_violation" (No violation found or claim rejected), which says the claim was dismissed; "none" is reserved for matters no body has decided (database rule of migration 067)';
-const UNKNOWN_FINAL = 'applied: final status "unknown" (follows from the corrected status: the sources do not show whether the matter is final)';
+const UNKNOWN_FINAL = 'applied: final status "unknown" (follows from the corrected status: the sources do not show whether the matter is final)'; void UNKNOWN_FINAL;   // kept for the record of the decision text
 
 const PLANS: Record<string, Plan> = {
   'EN-1B17CA5D': {

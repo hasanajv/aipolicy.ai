@@ -116,8 +116,10 @@ describe('GET /v1/datasets', () => {
     expect(siteJson('hub/ui.json').landing.lede).toContain(by['law-and-standards'].coverage);
     expect(hub.cardNote).toBe('It is not a complete list.');
     expect(by['algorithm-register'].name).toBe(hub.register.name);
-    expect(by['law-and-standards'].update.policy).toBe(hub.living.text);
-    expect(by['algorithm-register'].update.policy).toBe(hub.living.text);   // migration 263
+    // the site text carries the {count} token (site/src/lib/database-count.js fills it with the number of databases, eight)
+    const living = hub.living.text.replace('{count}', 'eight');
+    expect(by['law-and-standards'].update.policy).toBe(living);
+    expect(by['algorithm-register'].update.policy).toBe(living);   // migration 263
     // The Bias Registry sentence on /services/ is the approved dataset description; the page shows it only once the
     // intake operates (owner, 1 Dec 2026: everything visible is Live; site/src/content/features.json biasReporting).
     const services = siteJson('services.json');
