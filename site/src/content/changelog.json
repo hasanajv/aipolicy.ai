@@ -2,6 +2,83 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.7",
+      "date": "2026-12-08",
+      "tag": "data · debates · commitments",
+      "title": "Two comparison rows not published; one commitment status carried over",
+      "desc": "Two held items were decided, and one status from the older Safety Commitments tracker was carried over.",
+      "bullets": [
+        "Compare proposals: the rows for California SB 53 and New York's RAISE Act are not published, because the official bill pages could not be read. They are researched again in the next monthly round.",
+        "Commitments Tracker (not yet listed publicly): xAI's Seoul commitment to publish a safety framework by the Paris summit (10 and 11 February 2025) is recorded as partly kept: xAI published a first draft framework after that date. The other records of the older tracker either are already in the new tracker or do not quote a promise in the signatory's own words, so they are not carried over."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.6",
+      "date": "2026-12-08",
+      "tag": "data · method",
+      "title": "Public procurement: EU search rules EU-2",
+      "desc": "Before the first search of EU notices, the non-English keyword lists of the search rules were checked for translation. Every translation is correct.",
+      "bullets": [
+        "EU-2 replaces EU-1 and adds the forms that notices use besides the dictionary form: inflected forms (for example Polish \"sztucznej inteligencji\", Czech \"umělé inteligence\", Greek \"τεχνητής νοημοσύνης\"), plural forms, and Romanian spellings with a cedilla and without diacritics. No search had been run under EU-1. The full lists are on the method page."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.5",
+      "date": "2026-12-08",
+      "tag": "data · several databases",
+      "title": "Supporting quotations added to 215 records",
+      "desc": "227 records published on 24 November had no quotation from their source. For 215 a passage of the source that names the system, document or decision is now shown with the source.",
+      "bullets": [
+        "Databases: Impact assessments, AI Enforcement & Litigation Tracker, accountability routes and AI Evaluation & Audit Database. The records are otherwise unchanged; each change is in the record's history.",
+        "For 12 records no passage good enough was found. They stay published, and their record page says under \"Not recorded\": \"A quotation from the source (quote pending)\". They are researched again in the next monthly round."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.4",
+      "date": "2026-12-08",
+      "tag": "data · AI Evaluation & Audit Database",
+      "title": "26 held evaluations published, 4 not published",
+      "desc": "The 30 held records were decided by two independent judges (a third reading broke one tie).",
+      "bullets": [
+        "Published: 17 security evaluations by Irregular, 5 evaluations by developers of their own systems (labelled \"self-reported by the developer\"), CAISI's assessment of GLM-5.3's cyber capabilities (with its stated outcome and benchmark results), Apollo Research's red-teaming of Codex auto-review (results not published by the evaluator), the AIDX Tech test of MangaChat's chatbot for children (method only; the case study publishes no results) and the Canada Border Services Agency's peer review of the Traveller Compliance Indicator.",
+        "Where the evaluator's own pages state no country, the country is left empty: not recorded, not zero.",
+        "Not published (kept internally, not deleted): an incident report already counted in other databases, a report that could not be opened, a page without quotable results and a vendor's comparison of its own product."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.3",
+      "date": "2026-12-08",
+      "tag": "data · Law & Standards",
+      "title": "Three held records decided",
+      "desc": "Three records held for the owner were decided by two independent judges.",
+      "bullets": [
+        "EN 18286:2026, the first harmonised standard supporting the AI Act (quality management system, Article 17), is published as its own record.",
+        "The Commission's opinion of 8 July 2026 that the Code of Practice on Transparency of AI-Generated Content adequately covers Article 50(2), (4) and (5) is added to the code's record as an update; the AI Board adopted its adequacy assessment on 9 July 2026. Adherence to the code is not conclusive evidence of compliance.",
+        "California SB 1119 is listed under its bill number only. A second proposal for the same bill that used a child's name in its title was not taken."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.2",
+      "date": "2026-12-08",
+      "tag": "data · Law & Standards",
+      "title": "Corrections made: EU AI Act dates and the Colorado lawsuit wording",
+      "desc": "The corrections announced in v1.18.6 were checked a second time against official sources and are now made. Each has its own entry on the Corrections page.",
+      "bullets": [
+        "Commission guidelines on Article 50 of the AI Act: the summary now says that systems placed on the market before 2 August 2026 have until 2 December 2026 for the marking duty of Article 50(2) (Regulation (EU) 2026/1744). Correction.",
+        "Digital Omnibus on AI (Regulation (EU) 2026/1744): the summary now gives its dates: high-risk duties for Annex III systems from 2 December 2027 and for AI in Annex I products from 2 August 2028; the two new prohibitions (non-consensual intimate images, child sexual abuse material) from 2 December 2026; national sandboxes by 2 August 2027. Clarification.",
+        "EU member state notes in the country data: the list of EU rules that apply now names the two new prohibitions from 2 December 2026.",
+        "xAI v. Colorado: \"the Justice Department intervened\" is now \"the Justice Department moved to intervene\" (24 April 2026), as its own release says. Whether the court granted the motion was not confirmed from a court record, so nothing more is said.",
+        "Colorado SB 26-189: \"sources conflict on the effective date\" is replaced by what the General Assembly's bill page states: signed and in effect on 14 May 2026, with the deployer duties applying from 1 January 2027.",
+        "Sources: the European Commission's AI Act pages and AI Act Service Desk timeline, the European Parliament procedure file 2025/0359(COD), the Colorado General Assembly and the US Justice Department. EUR-Lex refused automated access; readers can check the regulation at eur-lex.europa.eu (OJ L 2026/1744)."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decision 3 of 8 Dec 2026: correction found by the check of v1.22.0.",
       "version": "v1.22.1",
       "date": "2026-12-08",

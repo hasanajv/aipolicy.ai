@@ -11,6 +11,7 @@ import { isPublicField, publicNameOf, specificFields } from './registry.js';
 import { dropHiddenColumns, fieldVisibility, type Visibility } from '../publishing/field-visibility.js';
 import type { FieldDef, ObservatoryDef, VocabMap } from './types.js';
 import { relatedRecords } from '../intelligence/related.js';
+import { publicFieldProvenance } from '../research-data/field-provenance.js';
 
 export const PUB = `o.state = 'published'`;
 const names = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -204,6 +205,9 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     published_at: iso(r.first_published_at), updated_at: iso(r.public_updated_at ?? r.published_at), last_checked: iso(r.last_checked_at),
     changes: changes.map((c) => ({ change: c.change, date: iso(c.date), note: c.note })),
     record_version: r.record_version,
+    // Track B1 (migration 388): the evidence of every backfilled field (quotation, source, archived copy, check result,
+    // the proxy note where the official site could not be opened automatically; not yet reviewed by a person).
+    field_provenance: await publicFieldProvenance(db, d.recordType, id, { shows: (f) => v.shows(f) && d.fields.some((x) => x.name === f && isPublicField(x)), labels: Object.fromEntries(d.fields.map((f) => [f.name, f.label])) }),
   };
 }
 

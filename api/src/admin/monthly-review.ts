@@ -56,7 +56,7 @@ const NEXT_ROUND: Record<string, string> = {
   enforcement: 'Decisions since the last run; then earlier years, newest first.',
   accountability: 'Outcomes for the people affected since the last run.',
   'where-to-turn': 'Jurisdictions with fewer than two checked routes; re-checks of complaint pages that changed.',
-  'public-procurement': 'Notices since the last search per portal (rules UK-2, EU-1, US-1); then the next jurisdiction.',
+  'public-procurement': 'Notices since the last search per portal (rules UK-2, EU-2, US-1); then the next jurisdiction.',
   'frontier-ai-commitments': 'Commitments Tracker: evidence for promises "not yet assessed", check-by dates passed; new model releases.',
   'policy-pipeline': 'Strategies, consultations and deadlines since the last run.',
   'safety-risk': 'Safety frameworks and risk records since the last run.',

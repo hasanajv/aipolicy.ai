@@ -1,0 +1,269 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "input": "data/research-2026-12/adjudication/incidents-final.jsonl",
+ "outcomes": [
+  {
+   "id": "IM-0A115D",
+   "line": 1,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-4D976C",
+   "line": 2,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-DB69BB",
+   "line": 3,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-775930",
+   "line": 4,
+   "decision": "reject",
+   "before": "in_review",
+   "after": "rejected",
+   "changed": [
+    "case_name",
+    "outcome",
+    "legal_status",
+    "status_as_of",
+    "status_source_url",
+    "hold_reason",
+    "review_note",
+    "editor_notes",
+    "sources"
+   ],
+   "note": "Not in scope as it now stands (human-requested room scan, no automated decision), and the district-court ruling was vacated on appeal on 4 December 2023 after the plaintiff's death; no finding stands."
+  },
+  {
+   "id": "IM-A9EF22",
+   "line": 5,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "date_start",
+    "summary",
+    "subject_position",
+    "system_name",
+    "developer",
+    "outcome",
+    "evidence_grade",
+    "legal_status",
+    "status_as_of",
+    "status_source_url",
+    "hold_reason",
+    "review_note",
+    "editor_notes",
+    "sources"
+   ]
+  },
+  {
+   "id": "IM-2B81E7",
+   "line": 6,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "summary",
+    "hold_reason",
+    "review_note",
+    "editor_notes",
+    "sources"
+   ]
+  },
+  {
+   "id": "IM-531398",
+   "line": 7,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-685F77",
+   "line": 8,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "case_name",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-724C3B",
+   "line": 9,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-BCF0C2",
+   "line": 10,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "date_start",
+    "hold_reason",
+    "editor_notes"
+   ]
+  },
+  {
+   "id": "IM-88DC4F",
+   "line": 11,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "date_start",
+    "summary",
+    "outcome",
+    "people_affected",
+    "hold_reason",
+    "review_note",
+    "editor_notes",
+    "sources",
+    "timeline"
+   ]
+  },
+  {
+   "id": "IM-AD1B5B",
+   "line": 12,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "date_start",
+    "place",
+    "summary",
+    "subject_position",
+    "hold_reason",
+    "review_note",
+    "editor_notes",
+    "sources"
+   ]
+  },
+  {
+   "id": "IM-B8CCF1",
+   "line": 13,
+   "decision": "reject",
+   "before": "in_review",
+   "after": "rejected",
+   "changed": [
+    "hold_reason",
+    "review_note",
+    "editor_notes"
+   ],
+   "note": "Merged into IM-17D8D8 (same incident); Canadian finding added there."
+  },
+  {
+   "id": "IM-17D8D8",
+   "line": null,
+   "decision": "merge target of IM-B8CCF1",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "summary",
+    "outcome",
+    "subject_position",
+    "other_countries",
+    "sources",
+    "timeline"
+   ]
+  },
+  {
+   "id": "IM-C1E34A",
+   "line": 14,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "date_start",
+    "summary",
+    "hold_reason",
+    "editor_notes",
+    "sources"
+   ]
+  },
+  {
+   "id": "IM-FF24E7",
+   "line": 15,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "title",
+    "subject_position",
+    "status_as_of",
+    "summary",
+    "hold_reason",
+    "editor_notes",
+    "sources"
+   ]
+  }
+ ],
+ "after": {
+  "review_schedule": {
+   "ok": true
+  },
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts": [
+  {
+   "state": "published",
+   "n": 203
+  },
+  {
+   "state": "rejected",
+   "n": 2
+  }
+ ],
+ "waiting_in_review": 0,
+ "open_review_tasks_incident_case": 0
+}

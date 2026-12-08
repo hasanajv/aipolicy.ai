@@ -328,6 +328,116 @@
         ]
       },
       {
+        "version": "EU-2",
+        "jurisdiction": "European Union",
+        "written": "2026-12-08",
+        "portals": "Tenders Electronic Daily (TED)",
+        "period": "Notices published from 1 January 2024 to the day of the search",
+        "kinds": "Contract awards; tenders",
+        "terms": [
+          {
+            "language": "English",
+            "list": "the UK-1 list"
+          },
+          {
+            "language": "German",
+            "list": "künstliche Intelligenz; maschinelles Lernen; neuronales Netz; Sprachmodell; Chatbot; automatisierte Entscheidung; neuronale Netze"
+          },
+          {
+            "language": "French",
+            "list": "intelligence artificielle; apprentissage automatique; réseau de neurones, réseau neuronal; modèle de langage; agent conversationnel, chatbot; décision automatisée; réseaux de neurones, réseaux neuronaux; modèles de langage"
+          },
+          {
+            "language": "Spanish",
+            "list": "inteligencia artificial; aprendizaje automático; red neuronal; modelo de lenguaje; asistente virtual, chatbot; decisión automatizada; redes neuronales; modelos de lenguaje"
+          },
+          {
+            "language": "Italian",
+            "list": "intelligenza artificiale; apprendimento automatico; rete neurale; modello linguistico; assistente virtuale, chatbot; decisione automatizzata; reti neurali; modello di linguaggio, modelli linguistici"
+          },
+          {
+            "language": "Dutch",
+            "list": "kunstmatige intelligentie, artificiële intelligentie; machine learning; neuraal netwerk; taalmodel; chatbot; geautomatiseerde besluitvorming; neurale netwerken; taalmodellen"
+          },
+          {
+            "language": "Polish",
+            "list": "sztuczna inteligencja; uczenie maszynowe; sieć neuronowa; model językowy; czatbot, chatbot; zautomatyzowane podejmowanie decyzji; sztucznej inteligencji, sztuczną inteligencję; uczenia maszynowego; sieci neuronowej, sieci neuronowe; modelu językowego, modele językowe"
+          },
+          {
+            "language": "Portuguese",
+            "list": "inteligência artificial; aprendizagem automática; rede neuronal, rede neural; modelo de linguagem; assistente virtual, chatbot; decisão automatizada; redes neuronais, redes neurais; modelos de linguagem"
+          },
+          {
+            "language": "Swedish",
+            "list": "artificiell intelligens; maskininlärning; neuralt nätverk; språkmodell; chattbot; automatiserat beslutsfattande; neurala nätverk; chatbot"
+          },
+          {
+            "language": "Danish",
+            "list": "kunstig intelligens; maskinlæring; neuralt netværk; sprogmodel; chatbot; automatiseret afgørelse; neurale netværk"
+          },
+          {
+            "language": "Finnish",
+            "list": "tekoäly; koneoppiminen; neuroverkko; kielimalli; chatbot, keskustelurobotti; automaattinen päätöksenteko; koneoppimisen, koneoppimista; neuroverkon, neuroverkot; automatisoitu päätöksenteko, automaattisen päätöksenteon"
+          },
+          {
+            "language": "Czech",
+            "list": "umělá inteligence; strojové učení; neuronová síť; jazykový model; chatbot; automatizované rozhodování; umělé inteligence, umělou inteligenci; strojového učení; neuronové sítě; jazykového modelu, jazykové modely"
+          },
+          {
+            "language": "Slovak",
+            "list": "umelá inteligencia; strojové učenie; neurónová sieť; jazykový model; chatbot; automatizované rozhodovanie; umelej inteligencie, umelú inteligenciu; strojového učenia; neurónovej siete, neurónové siete; jazykového modelu"
+          },
+          {
+            "language": "Slovenian",
+            "list": "umetna inteligenca; strojno učenje; nevronska mreža; jezikovni model; klepetalni robot; avtomatizirano odločanje; umetne inteligence, umetno inteligenco; strojnega učenja; nevronske mreže; jezikovnega modela; chatbot"
+          },
+          {
+            "language": "Croatian",
+            "list": "umjetna inteligencija; strojno učenje; neuronska mreža; jezični model; chatbot; automatizirano donošenje odluka; umjetne inteligencije, umjetnu inteligenciju; strojnog učenja; neuronske mreže; jezičnog modela"
+          },
+          {
+            "language": "Hungarian",
+            "list": "mesterséges intelligencia; gépi tanulás; neurális hálózat; nyelvi modell; chatbot; automatizált döntéshozatal; mesterséges intelligenciá- (as in mesterséges intelligenciát, mesterséges intelligenciával)"
+          },
+          {
+            "language": "Romanian",
+            "list": "inteligență artificială; învățare automată; rețea neuronală; model de limbaj; chatbot; decizie automatizată; inteligenței artificiale, inteligența artificială; inteligenţă artificială, inteligenţei artificiale (cedilla); inteligenta artificiala, inteligentei artificiale (without diacritics); rețele neuronale, retea neuronala; invatare automata"
+          },
+          {
+            "language": "Bulgarian",
+            "list": "изкуствен интелект; машинно обучение; невронна мрежа; езиков модел; чатбот; автоматизирано вземане на решения; изкуствения интелект; машинното обучение; невронни мрежи; езикови модели"
+          },
+          {
+            "language": "Greek",
+            "list": "τεχνητή νοημοσύνη; μηχανική μάθηση; νευρωνικό δίκτυο; γλωσσικό μοντέλο; chatbot; αυτοματοποιημένη λήψη αποφάσεων; τεχνητής νοημοσύνης; μηχανικής μάθησης; νευρωνικά δίκτυα, νευρωνικού δικτύου; γλωσσικά μοντέλα, γλωσσικού μοντέλου"
+          },
+          {
+            "language": "Lithuanian",
+            "list": "dirbtinis intelektas; mašininis mokymasis; neuroninis tinklas; kalbos modelis; pokalbių robotas; automatizuotas sprendimų priėmimas; dirbtinio intelekto, dirbtinį intelektą; mašininio mokymosi; neuroninių tinklų, neuroninio tinklo; kalbos modelio, kalbos modeliai; pokalbių roboto; chatbot"
+          },
+          {
+            "language": "Latvian",
+            "list": "mākslīgais intelekts; mašīnmācīšanās; neironu tīkls; valodas modelis; tērzēšanas robots; automatizēta lēmumu pieņemšana; mākslīgā intelekta, mākslīgo intelektu; neironu tīkla, neironu tīkli; valodas modeļa, valodas modeļi; tērzēšanas robota; chatbot"
+          },
+          {
+            "language": "Estonian",
+            "list": "tehisintellekt; masinõpe; närvivõrk; keelemudel; vestlusrobot; automatiseeritud otsustamine; masinõppe; närvivõrgu, närvivõrgud"
+          },
+          {
+            "language": "Short forms (whole word, capitals only, only together with a CPV code in 48000000 or 72000000)",
+            "list": "AI; KI (German); IA (French, Spanish, Italian, Portuguese, Romanian); SI (Polish); UI (Czech, Slovak, Slovenian, Croatian); MI (Hungarian, Latvian); DI (Lithuanian); TI (Estonian); ΤΝ (Greek); ИИ (Bulgarian)"
+          }
+        ],
+        "codes": "CPV families 48000000 (software) and 72000000 (IT services): a short form counts only together with one of these codes. The long terms match whatever the codes. All codes are recorded as stated.",
+        "steps": [
+          "One search per term in the notice text, in the language the notice is published in, every page read to the end.",
+          "Short forms: one search per short form limited to notices with a CPV code in 48000000 or 72000000.",
+          "Irish and Maltese notices are searched with the English list, because TED publishes them with an English version.",
+          "A candidate becomes a record only when the notice itself describes an AI or automated-decision system; a translated quote is marked as our translation.",
+          "Each list gives the dictionary form and the inflected, plural and spelling forms that notices use; every form is searched (EU-2)."
+        ]
+      },
+      {
         "version": "US-1",
         "jurisdiction": "United States (federal)",
         "written": "2026-12-07",
@@ -353,6 +463,11 @@
         "date": "2026-12-07",
         "version": "UK-2",
         "reason": "Written during the first United Kingdom search, before any record was published: exclusions made explicit (dictation, discovery work, staff support, AI only in a product or company name, notices before 2024), held cases added (ambient voice without AI words, awards with no award, publishing accounts instead of buyers), and a way to read Find a Tender pages when its next-page link repeats a page."
+      },
+      {
+        "date": "2026-12-08",
+        "version": "EU-2",
+        "reason": "Translation check of the EU-1 keyword lists before the first EU search: every translation is correct. Added the inflected forms notices commonly use (for example Polish \"sztucznej inteligencji\", Czech \"umělé inteligence\", Greek \"τεχνητής νοημοσύνης\"), plural forms, Romanian spellings with cedilla and without diacritics, and a few common variants, because a search for the dictionary form alone misses them. No search had been run under EU-1."
       }
     ]
   }

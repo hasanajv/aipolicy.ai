@@ -876,6 +876,14 @@
   {
    "file": "386_citation_author_aipolicy.sql",
    "sha256": "28b61b72462968a37eaf3c9f6edf4df230dd20d18ceaa64c1e62f214bfd1448a"
+  },
+  {
+   "file": "387_procurement_rules_eu2.sql",
+   "sha256": "c1f1e24c5bf68c05d4179750c62cb3b4a8c5ad8962b6a973a4bc32f2bcc75614"
+  },
+  {
+   "file": "388_field_provenance.sql",
+   "sha256": "ad21f4eb19adb2f4e20a18ac5b98d6ef2e8bbb9edf229d043c0b3ab010c09456"
   }
  ]
 }

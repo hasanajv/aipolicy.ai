@@ -46,7 +46,9 @@ const SNAP: Record<DatasetSubject, string> = {
   // last_seen / retrieved_at change at every monthly refresh without any change to the entry: observations, not versions.
   // possible_duplicate_of is the Register's derived "possibly the same system" flag, recomputed over the whole register.
   // name_sort / body_sort are the list's stored sort keys (migration 180), derived from name_original / public_body.
-  algo_systems: `SELECT r.id AS id, to_jsonb(r) - 'search' - 'search_fold' - 'updated_at' - 'last_seen' - 'retrieved_at' - 'content_hash' - 'body_norm' - 'start_sort' - 'start_year' - 'possible_duplicate_of' - 'name_sort' - 'body_sort' AS snap FROM algo_systems r`,
+  // first_published (migration 388) enters the snapshot only once filled, so adding the column made no new version.
+  algo_systems: `SELECT r.id AS id, (to_jsonb(r) - 'search' - 'search_fold' - 'updated_at' - 'last_seen' - 'retrieved_at' - 'content_hash' - 'body_norm' - 'start_sort' - 'start_year' - 'possible_duplicate_of' - 'name_sort' - 'body_sort' - 'first_published')
+      || jsonb_strip_nulls(jsonb_build_object('first_published', r.first_published)) AS snap FROM algo_systems r`,
 };
 const NATIVE: Record<DatasetSubject, (s: string) => string> = {
   intel_records: (s) => `${s}->>'state'`,

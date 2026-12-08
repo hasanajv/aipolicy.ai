@@ -51,7 +51,7 @@
       "notDone": "Not recorded",
       "noClaimCheck": "A claim-by-claim check against the source",
       "noPerson": "A review of this record on its own by a person",
-      "noQuote": "A quotation from the source"
+      "noQuote": "A quotation from the source (quote pending)"
     },
     "approval": {
       "title": "Approval basis",

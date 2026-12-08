@@ -14,7 +14,7 @@ export const PHASE2_DATASETS = ['where-to-turn', 'commitments-tracker', 'public-
 export const PHASE2_METHOD: Record<string, string> = {
   'where-to-turn': 'Research run (new jurisdictions and routes); the complaint pages of published routes are re-read automatically for changes.',
   'commitments-tracker': 'Research run (statuses and evidence); the instruments of published promises are re-read automatically for changes.',
-  'public-procurement': 'Research run with the written search rules (UK-2, EU-1, US-1); the portals are searched newest first.',
+  'public-procurement': 'Research run with the written search rules (UK-2, EU-2, US-1); the portals are searched newest first.',
 };
 
 const slug = (s: string) => s.toLowerCase().replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);

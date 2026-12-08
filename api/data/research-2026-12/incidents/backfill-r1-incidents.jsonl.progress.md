@@ -8,3 +8,8 @@
 - All 190 published records now covered for region/city/investigation_date (oldest: IM-BAB40F, 2016). 2 flags (IM-3CA095 dead UNOS source; IM-6BB50B dead vu.nl source, both archived).
 - Conventions used: country-wide or online harms get region/city not_applicable; a court seat is not taken as the incident city; a year read from a docket/case/register number carries a basis note "(aipolicy)"; relative dates ("last year", "filed Thursday") are not computed; media/NGO research with no official proceeding gets investigation_date not_applicable.
 - Remaining: Wayback availability lookups for source URLs added in this run (scratchpad bf-im/arch2.py writes arch.json; merge archive_url into lines that lack it). All lines are check_result pending (4 verified_via_proxy) and need a second-person check before import.
+- 2026-12-08 CHECK STEP (independent checker): every one of the 253 filled values was re-checked against a freshly fetched source.
+  - Results: 245 pass, 6 fail, 2 verified_via_proxy. Gate: passed, not held (2.4% fail).
+  - Check results are written into this file. Counts are in backfill-r1-incidents-check.md.
+  - Next: fix or blank the 6 failing lines before import (IM-567D74 developer, IM-F732D2 developer, IM-76A672 developer, IM-16A03C outcome, IM-2C5FCF city, IM-AB1BAE investigation_date).
+  - Missing-value lines were not judged and are still pending.

@@ -305,6 +305,9 @@ const DEVELOPMENT_KIND: [RegExp, string][] = [
   // own definition ("an AI model or a new version of one"; deep research round 2, Frontier AI)
   [/^model[ _](release|update)/, 'model_release'], [/^compute/, 'compute_infrastructure'], [/^conference|workshop/, 'conference'], [/incident/, 'incident'],
   [/evaluation|assessment/, 'evaluation'], [/survey|statistic|indicator/, 'statistic'], [/^analysis|^research|study/, 'research_milestone'],
+  // deep research round 2, AI & Society: a working paper, policy brief or research brief of an international organisation
+  // (ILO) is a research publication, not a policy the body adopts
+  [/working paper|policy brief|research brief|^government research/, 'research_milestone'],
   [/strategy|investment programme|public programme/, 'strategy_or_investment'],
   // a consultation, an export rule or an investment restriction is a policy instrument a public body publishes (draft or final)
   [/framework|policy|guidance|guideline|consultation|export control|restriction|rule|order|prohibition/, 'framework_or_policy'],
@@ -803,6 +806,19 @@ export function asMechanism(t: Target, x: ResearchLine): ResearchLine {
 
 // ------------------------------------------------------------------ outcome
 export interface LineResult { line: number; id: string | null; research_id: string | null; target: string; outcome: 'published' | 'held' | 'dropped' | 'duplicate' | 'existing' | 'invalid' | 'unsupported'; reason: string | null }
+/** The research file an obs_records key was imported from, when the record says so (its hold's report, or the
+ *  publication note "(<file>.jsonl, line n)"); true only when that file is known and differs from `file`. */
+export async function keyFromOtherFile(db: Db, key: string, file: string): Promise<boolean> {
+  const rec = (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0];
+  if (!rec) return false;
+  const files = new Set<string>();
+  for (const r of (await db.query<{ report: string | null }>(`SELECT report FROM pub_holds WHERE subject_type = 'obs_records' AND subject_id = $1`, [rec.id])).rows) if (r.report) files.add(r.report);
+  for (const r of (await db.query<{ note: string | null }>(`SELECT note FROM obs_history WHERE record_id = $1 AND note LIKE '%.jsonl, line %'`, [rec.id])).rows) {
+    const m = /\(([^(),]+\.jsonl), line \d+\)/.exec(r.note ?? ''); if (m) files.add(m[1]!);
+  }
+  return files.size > 0 && !files.has(file);
+}
+
 export interface FileOutcome {
   dataset: ResearchDataset; file: string; gate: Gate; dry_run: boolean; lines: number;
   counts: Record<LineResult['outcome'], number>; per_target: Record<string, Partial<Record<LineResult['outcome'], number>>>; results: LineResult[];
@@ -1137,7 +1153,11 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     if (cl.errors.length) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: cl.errors.join('; ') }); continue; }
     const d = decide(x, { gate, verdict: rid ? verdicts.get(rid) as any : undefined, issues: cl.issues });
     if (d.drop) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'dropped', reason: d.drop }); continue; }
-    const key = `research:${dataset}:${rid ?? `${path.basename(file)}:${n}`}`;
+    let key = `research:${dataset}:${rid ?? `${path.basename(file)}:${n}`}`;
+    // Two research files may reuse one id (deep research round 2: the Safety & Risk and the AI & Society files both
+    // number r2s-001..): a key imported from ANOTHER file is not this line. Such a line gets a file-qualified key, so it
+    // is imported once (and found again on a re-run) instead of being counted as "existing" and silently skipped.
+    if (rid && t.kind === 'scaffold' && await keyFromOtherFile(db, key, path.basename(file))) key = `research:${dataset}:${path.basename(file)}:${rid}`;
     if (!indexes.has(t.dataset)) indexes.set(t.dataset, await existingIndex(db, t));
     const idx = indexes.get(t.dataset)!;
     // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.

@@ -2,7 +2,7 @@
 //
 // Checks every batch file of a research round against the collection rules (docs/DATA-SCIENCE-REVIEW.md, part C) and
 // prints one coverage line per batch: lines, ids, countries, date range, sources with retrieval day and archived copy,
-// check verdicts, rule breaks. Read-only: never changes a research file, never imports. Leads, excluded and unread
+// check verdicts, rule breaks. Backfill files (one filled field per line, Track B1) are linted as such. Read-only: never changes a research file, never imports. Leads, excluded and unread
 // candidate files are skipped (they are not records).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { lintBatch } from '../src/modules/research-data/lint.js';
 const API = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const dir = path.resolve(API, arg('--dir') ?? 'data/research-2026-12');
-const SKIP = /(leads|excluded|unread|candidates)/;
+const SKIP = /(leads|excluded|unread|candidates|verdicts|flags)/;   // not record or field lines
 
 const files: string[] = [];
 for (const d of fs.readdirSync(dir, { withFileTypes: true })) {

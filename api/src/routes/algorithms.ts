@@ -36,6 +36,7 @@ const visible = <T extends Record<string, any>>(v: Visibility, o: T): T => {
   return out as T;
 };
 import { getSetting } from '../modules/config/store.js';
+import { publicFieldProvenance } from '../modules/research-data/field-provenance.js';
 
 const PAGE = 25, PAGE_MAX = 100;
 const VISIBLE = 's.hidden_at IS NULL';
@@ -408,6 +409,10 @@ export function algorithmRoutes(deps: Deps) {
       source: { id: r.source_id, name: r.source_name, owner: r.source_owner, licence: r.source_licence, url: r.source_url, kind: r.kind, refresh_mode: r.refresh_mode, last_refreshed: iso(r.last_refreshed), last_refresh_status: r.last_refresh_status },
       possible_duplicates: dups.map((d) => ({ id: d.id, name: d.name_original, public_body: d.public_body, kind: d.kind, kind_label: kindLabel(d.kind), source_id: d.source_id, source_name: d.source_name, withdrawn_at: iso(d.withdrawn_at) })),
       first_seen: r.first_seen, last_seen: r.last_seen, withdrawn_at: iso(r.withdrawn_at),
+      // Track B1 (migration 388): the register's own "first published" date, where a backfill filled it from the source,
+      // and the evidence of every backfilled field (quotation, source, archived copy, check result; not yet reviewed by a person).
+      ...(r.first_published ? { first_published: r.first_published } : {}),
+      field_provenance: await publicFieldProvenance(db, 'algo_systems', id, { shows: (f) => f === 'first_published' || v.shows(f), labels: FIELD_LABELS }),
       history: history.map((h) => ({ snapshot: h.snapshot, change: h.change, date: iso(h.created_at), fields: publicChangeFields(h.fields).filter((f: any) => v.shows(f.field)).map((f: any) => ({ field: f.field, label: FIELD_LABELS[f.field] ?? f.field, from: f.from ?? null, to: f.to ?? null })) })),
       ...(provenance ? { coding_provenance: provenance.filter((p) => v.shows(p.field)).map((p) => ({ field: p.field, code: p.code ?? null, basis: p.basis ?? 'not_coded' })) } : {}),
     } as Record<string, any>));

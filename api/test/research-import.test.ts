@@ -504,6 +504,38 @@ describe('research import: AI Models releases on one page (deep research round 2
       expect(developmentKind(k)).toBe('other');
     expect(developmentKind('official risk assessment / statement')).toBe('evaluation');   // earlier rules still win
   });
+  it('codes the AI & Society kinds of round 2 (papers and briefs of an international organisation, and government research, are research)', () => {
+    for (const k of ['working paper (international organisation)', 'policy brief (international organisation)', 'research brief (international organisation)', 'government research (publication)'])
+      expect(developmentKind(k)).toBe('research_milestone');
+    expect(developmentKind('public opinion survey')).toBe('statistic');
+  });
+});
+
+describe('research import: an id reused by two research files (deep research round 2)', () => {
+  it('imports the second file\'s line under a file-qualified key instead of counting it as existing', async () => {
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-'));
+    const write = (name: string, title: string, url: string) => {
+      const f = path.join(dir, name);
+      fs.writeFileSync(f, JSON.stringify({ id: 'obs-r2x-001', observatory: 'AI & Society', kind: 'public opinion survey', title, event_date: '2026-11-02', jurisdiction: 'GB',
+        evidence_status: 'reported by a third party', source_url: url, source_publisher: 'Sample institute', source_quote: 'Sample finding (sample).',
+        sources: [{ url, retrieved: '2026-12-07', quote: 'Sample finding (sample).' }], check: { status: 'passed', date: '2026-12-07' } }) + '\n');
+      fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n10% check gate: passed.\n');
+      return f;
+    };
+    const a = write('deep-r2-a.jsonl', 'Sample survey A on AI use', 'https://stats.example.org/a');
+    const b = write('deep-r2-b.jsonl', 'Sample survey B on AI trust', 'https://stats.example.org/b');
+    // (the sample source is not an official one, so each line is held, i.e. imported unpublished: still a new record)
+    const made = (r: { counts: Record<string, number> }) => r.counts.published + r.counts.held;
+    expect(made(await importResearchFile(db, 'observatories', a))).toBe(1);
+    const rb = await importResearchFile(db, 'observatories', b);
+    expect(made(rb)).toBe(1);
+    expect(rb.counts.existing).toBe(0);
+    expect((await db.query(`SELECT 1 FROM obs_records WHERE key = 'research:observatories:deep-r2-b.jsonl:obs-r2x-001'`)).rows).toHaveLength(1);
+    // re-runs stay idempotent for both files
+    expect((await importResearchFile(db, 'observatories', a)).counts).toMatchObject({ published: 0, held: 0, existing: 1 });
+    expect((await importResearchFile(db, 'observatories', b)).counts).toMatchObject({ published: 0, held: 0, existing: 1 });
+  });
 });
 
 describe('research import: incident update lines (deep research round 2)', () => {

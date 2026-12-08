@@ -68,6 +68,11 @@ export const OBSERVATORY_SOURCES: Record<ObservatoryKey, LensSource[]> = {
     S('oecd-opsi-case-study-library', 'secondary', 'public-sector innovation cases'), S('brookings-ai', 'secondary', 'research institute feed'), S('data-society', 'secondary', 'research institute feed'),
     S('ada-lovelace', 'secondary', 'research institute feed'), S('ai-now', 'secondary', 'research institute feed'), S('ria', 'secondary', 'research institute feed'),
     S('int-ssrn', 'secondary', 'not collected: refused automated access'), S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'),
+    // deep research round 2, AI & Society (8 Dec 2026): statistics offices and survey bodies read by a person (OBS-18..OBS-20)
+    S('gb-ons-ai-articles', 'official', 'ONS opinion bulletins, AI thematic account and data centres methodologies (search rule OBS-18, read by a person)'),
+    ...['us-census-btos', 'de-destatis-ai-enterprises', 'au-abs-business-characteristics']
+      .map((id) => S(id, 'official', 'statistics office\'s own AI-use releases (search rule OBS-19, read by a person)')),
+    S('us-gallup-ai', 'secondary', 'Gallup surveys on AI (search rule OBS-20, read by a person)'),
   ],
   'ai-research': [
     S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'), S('int-arxiv-rss', 'discovery', 'Research Publications collector (monthly)'),

@@ -6,6 +6,8 @@ Dedupe: batch-1 already holds US 2026-23529 (remote access) and 2026-23999 (enti
 - 18 US BIS records (tfc-001..018): FR rules 2024-01 to 2026-07 read at govinfo + BIS press releases. Not recorded (out of scope or not AI/chip): 2026-19537 polysilicon, 2026-24863, 2025-19508, 2025-05426, 2024-25411, firearms/space/Russia rules.
 - tfc-019..028: BIS enforcement (AMAT, Cadence), Treasury outbound thresholds (2), E.O. 14320 + ITA AI Exports Program (4), US-UAE AI agreement, G42/Humain approvals (via Reuters proxy; commerce.gov 403).
 - tfc-029 EU Delegated Reg. 2025/2003 (Cellar copy; EUR-Lex 202), tfc-030 NL Stcrt. 2025, 38653, tfc-031..033 Japan (METI US-JP chip project; two METI notices on semiconductor technologies). NL 2024-09 and 2025-01 measures skipped (already curated nl-sme-2024-09, nl-sme-2025-04).
+- Run 2 (resumed 8 Dec): tfc-034..044 China MOFCOM (aqygzj.mofcom.gov.cn list API): 2026 No.48 tech-catalogue AI draft, 2026 No.59/58 suspensions, 2025 No.72/70 suspensions, 2025 No.61/62/57/56/18 rare earths, 2024 No.46 Ga/Ge ban to US.
+  Skipped -> leads: dual-use regulation 792 (general), 2025 No.55 superhard, No.58 batteries, UEL TechInsights / Shield AI, 2026 Japan measures.
 ## Next
 1. US BIS rules via Federal Register API + govinfo copies (2026 back to 2024)
 2. BIS press releases (rescission of AI diffusion rule, guidance, licences)

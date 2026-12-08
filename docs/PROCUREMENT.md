@@ -48,7 +48,7 @@ Internal only (never public): `register_status` (`linked`, `not_found`, `not_che
 
 ## 3. Search rules (written before the search; repeatable)
 
-The rules are versioned per jurisdiction in `ppr_search_rules` (`UK-1`, `EU-1`, `US-1`, written 7 Dec 2026) and published
+The rules are versioned per jurisdiction in `ppr_search_rules` (`UK-1`, `EU-1`, `US-1`, written 7 Dec 2026; `UK-2` 7 Dec, `EU-2` 8 Dec) and published
 word for word on the method page (`site/src/content/public-procurement.json` → `methodology.searchRules`). The UK batch's
 own working copy is `api/data/research-2026-12/procurement/SEARCH-RULES-batch1.md` (identical in substance to UK-1).
 
@@ -83,7 +83,7 @@ Hungarian, Romanian, Bulgarian, Greek, Lithuanian, Latvian, Estonian — each wi
 machine learning, neural network, language model, chatbot and automated decision (the exact lists are in
 `methodology.searchRules[EU-1].terms`). Short forms (AI, KI, IA, SI, UI, MI, DI, TI, ΤΝ, ИИ) count only as whole words in
 capitals **and only together with a CPV code in 48000000 or 72000000** — the CPV-plus-keyword rule of the prompt. Irish and
-Maltese notices are searched with the English list. A translated quote is marked "translation: aipolicy".
+Maltese notices are searched with the English list. A translated quote is marked "translation: aipolicy". **EU-2** (8 Dec 2026) replaces EU-1 before any EU search: the same words, checked for translation, plus the inflected, plural and spelling forms notices use (`methodology.searchRules[EU-2].terms`).
 
 **US-1 (SAM.gov, USAspending).** The UK-1 English list. US notices use PSC and NAICS codes, not CPV: recorded as stated, never
 used to exclude. SAM.gov: one search per term, all pages, re-tested locally. USAspending: one award search per term on the
@@ -97,6 +97,7 @@ award description, all pages. The same award on both portals is one record with 
 |---|---|---|---|
 | 2026-12-07 | UK-1, EU-1, US-1 | — | first versions, written before the first search |
 | 2026-12-07 | UK-2 | UK-1 | nine clarifications written during the first UK search, before any record was published (`SEARCH-RULES-batch1.md` "Rule changes"): dictation, discovery work, staff support and AI only in a name excluded; ambient voice without AI words, awards with no award and publishing accounts held; notices before 2024 excluded; Find a Tender paging by time window |
+| 2026-12-08 | EU-2 | EU-1 | translation check of the non-English lists before the first EU search (P2.C.6): every translation correct; inflected, plural and spelling forms that notices use added (e.g. Polish "sztucznej inteligencji", Czech "umělé inteligence", Greek "τεχνητής νοημοσύνης", Romanian with cedilla and without diacritics); no search had been run under EU-1 |
 
 ## 4. Rules enforced by the database
 

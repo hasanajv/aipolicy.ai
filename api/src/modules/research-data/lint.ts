@@ -5,7 +5,7 @@
 // standard missing-value spellings, and sources with address, retrieval day, quotation and archived copy. It never changes
 // a file and never decides publication (that stays with the independent check and the importer). Internal tooling.
 import { isJurisdiction } from '../quality/validate.js';
-import { readMissing } from './missing.js';
+import { readMissing, MISSING_CODE_SET } from './missing.js';
 import { resolveJurisdiction } from './jurisdictions.js';
 
 export type LintRule = 'C1_id' | 'C2_country' | 'C2_subdivision' | 'C3_date' | 'C4_missing' | 'C5_source' | 'C6_archive' | 'C7_language' | 'C8_check';
@@ -31,7 +31,47 @@ function* walk(o: unknown, key = '', path = ''): Generator<[string, string, unkn
   yield [key, path, o];
 }
 
+/** A backfill line fills one field of one existing record (Track B1): {id, record_id, field, value | missing_reason, ...}. */
+export const isBackfillLine = (x: Record<string, unknown>) => typeof x.record_id === 'string' && typeof x.field === 'string' && !('sources' in x);
+const BACKFILL_RESULTS = new Set(['pending', 'pass', 'fail', 'verified_via_proxy']);
+const BACKFILL_DATE_FIELD = /(_date$|_on$|^first_published$|^source_updated$|^date)/;
+
+/** Lint one backfill line: id, record, field, a value with its quotation and source or a standard missing code (C4),
+ *  ISO dates (C3), archived copy or a note why there is none (C6), and the check verdict (C8). */
+export function lintBackfillLine(x: Record<string, unknown>, line: number, seenIds: Set<string>): LintIssue[] {
+  const out: LintIssue[] = [];
+  const id = idOf(x);
+  const add = (rule: LintRule, severity: LintIssue['severity'], field: string | null, detail: string) => out.push({ line, id, rule, severity, field, detail });
+  if (typeof x.id !== 'string' || !x.id) add('C1_id', 'error', 'id', 'no "id": the filled value cannot be traced back to this line');
+  else {
+    if (!LINE_ID.test(x.id)) add('C1_id', 'warning', 'id', `id "${x.id.slice(0, 40)}" does not follow <prefix>-<yyyy>-<mm>-b<batch>-<nnn>`);
+    if (seenIds.has(x.id)) add('C1_id', 'error', 'id', `id "${x.id.slice(0, 40)}" repeats an earlier line`);
+    seenIds.add(x.id);
+  }
+  if (!/^[A-Z]{2}-[0-9A-F]{6,16}$/.test(String(x.record_id))) add('C1_id', 'error', 'record_id', `"${String(x.record_id).slice(0, 30)}" is not a record id`);
+  const filled = x.value != null && x.value !== '';
+  const field = String(x.field);
+  if (filled) {
+    if (x.missing_reason != null) add('C4_missing', 'error', 'missing_reason', 'a value and a missing-value reason on the same line');
+    if (typeof x.quote !== 'string' || x.quote.trim().length < 3) add('C5_source', 'error', 'quote', 'a filled value without a verbatim quotation');
+    if (typeof x.source_url !== 'string' || !/^https?:\/\//.test(x.source_url)) add('C5_source', 'error', 'source_url', 'a filled value without an http(s) source address');
+    if (typeof x.retrieved !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(x.retrieved)) add('C5_source', 'warning', 'retrieved', 'no retrieval day ("retrieved": YYYY-MM-DD)');
+    if (typeof x.archive_url !== 'string' || !/^https?:\/\//.test(x.archive_url)) {
+      if (typeof x.archive_note !== 'string' || !x.archive_note.trim()) add('C6_archive', 'warning', 'archive_url', 'no archived copy and no "archive_note" saying why');
+    }
+    if (BACKFILL_DATE_FIELD.test(field) && typeof x.value === 'string' && !PARTIAL_DATE.test(x.value)) add('C3_date', 'error', field, `"${x.value.slice(0, 40)}" is not a date in YYYY, YYYY-MM or YYYY-MM-DD`);
+    if (x.check_result === 'verified_via_proxy' && (typeof x.official_url !== 'string' || !/^https?:\/\//.test(x.official_url))) add('C5_source', 'error', 'official_url', 'verified_via_proxy without the official address readers can open');
+  } else {
+    if (typeof x.missing_reason !== 'string' || !MISSING_CODE_SET.has(x.missing_reason)) add('C4_missing', 'error', 'missing_reason', `no value and "${String(x.missing_reason)}" is not a standard missing-value code`);
+    if (x.check_result === 'pass' || x.check_result === 'verified_via_proxy') add('C8_check', 'error', 'check_result', 'a check verdict of pass on a line without a value');
+  }
+  if (typeof x.check_result !== 'string' || !BACKFILL_RESULTS.has(x.check_result)) add('C8_check', 'error', 'check_result', `"${String(x.check_result)}" is not pending, pass, fail or verified_via_proxy`);
+  else if (x.check_result === 'pending' && filled) add('C8_check', 'info', 'check_result', 'filled value not yet checked independently');
+  return out;
+}
+
 export function lintLine(x: Record<string, unknown>, line: number, seenIds: Set<string>): LintIssue[] {
+  if (isBackfillLine(x)) return lintBackfillLine(x, line, seenIds);
   const out: LintIssue[] = [];
   const id = idOf(x);
   const add = (rule: LintRule, severity: LintIssue['severity'], field: string | null, detail: string) => out.push({ line, id, rule, severity, field, detail });
@@ -105,7 +145,7 @@ export function lintBatch(file: string, lines: Record<string, unknown>[]): { iss
     if (typeof x.country === 'string' && x.country) countries.add(x.country);
     const d = x.date_key ?? x.main_date ?? x.date ?? x.event_date;
     if (typeof d === 'string' && PARTIAL_DATE.test(d)) dates.push(d);
-    const st = (x.check as any)?.status; checkStatuses[typeof st === 'string' ? st : 'none'] = (checkStatuses[typeof st === 'string' ? st : 'none'] ?? 0) + 1;
+    const st = isBackfillLine(x) ? x.check_result : (x.check as any)?.status; checkStatuses[typeof st === 'string' ? st : 'none'] = (checkStatuses[typeof st === 'string' ? st : 'none'] ?? 0) + 1;
     for (const s of (Array.isArray(x.sources) ? x.sources : []) as Record<string, unknown>[]) {
       sources++;
       if (typeof s.archive_url === 'string' && s.archive_url) archived++;

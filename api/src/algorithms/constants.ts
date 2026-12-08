@@ -113,7 +113,7 @@ export const FIELD_LABELS: Record<string, string> = {
   personal_data: 'Personal data', human_oversight_original: 'Human oversight (as published)', legal_basis_original: 'Legal basis (as published)', developer: 'Developer / supplier', developer_type: 'Developed',
   contact_original: 'Contact (organisation)', source_name: 'Source register', source_id: 'Source ID', source_record_id: 'ID in source', entry_url: 'Link to the entry',
   source_updated: 'Source last updated', retrieved_at: 'Retrieved (UTC)', possible_duplicate_of: 'Possibly the same system as', notes: 'Notes',
-  first_seen: 'First seen (snapshot)', last_seen: 'Last seen (snapshot)', withdrawn_at: 'Withdrawn from the source',
+  first_published: 'First published in the register (source date)', first_seen: 'First seen (snapshot)', last_seen: 'Last seen (snapshot)', withdrawn_at: 'Withdrawn from the source',
 };
 /** Register sheet / CSV export columns: [field, width]. Same order as the Excel deliverable, plus the three tracking columns. */
 export const EXPORT_COLUMNS: [string, number][] = [
