@@ -2,7 +2,9 @@
 internal/
 
 # Dependencies and build output
-node_modules/
+node_modules
+__pycache__/
+*.pyc
 dist/
 app-dist/
 preview-dist/
