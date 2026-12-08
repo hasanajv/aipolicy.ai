@@ -106,7 +106,7 @@
     "outcomeHead": "Outcome",
     "outcomeNote": "Recorded only with its official source and a quotation from it. Amounts are shown as the source states them, never converted or added together.",
     "outcome": {
-      "type": "Outcome",
+      "type": "Kind of outcome",
       "otherTypes": "Also",
       "amount": "Amount (as stated)",
       "people": "People covered (as stated)",
