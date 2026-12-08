@@ -226,3 +226,34 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - www.pmc.gov.au (empty challenge page), www.industry.gov.au, consult.dewr.gov.au, consult.tga.gov.au, www.dta.gov.au, www.safetyandquality.gov.au | not readable; one PM&C consultation checked via a law-firm note quoting it (marked verified_via_proxy), others left as leads | p3-observatories deep research, thin sections (pipeline, world) | 2026-12-08
 - www.hcdn.gob.ar, rest.hcdn.gob.ar, datos.hcdn.gob.ar (HTTP 403), www.senado.gob.ar search (HTTP 500), sil.gobernacion.gob.mx, www.senado.gob.mx, wb2server.congreso.gob.pe (query refused), www.msit.go.kr, opinion.lawmaking.go.kr, law.nstc.gov.tw, main.knesset.gov.il, www.sebi.gov.in PDF (HTTP 502) | no usable answer; left as leads | p3-observatories deep research, thin sections (pipeline, world) | 2026-12-08
 - www.spa.gov.sa, bills.parliament.nz, www.tazkirim.gov.il, join.gov.tw (search), open.assembly.go.kr (API without key: first rows only) | not blocked; pages are built by script or the search could not be driven; left as leads or partly read | p3-observatories deep research, thin sections (pipeline, world) | 2026-12-08
+- www.in.gov.br | HTTP 404 at the address tried on 8 Dec 2026 (address to be corrected by a person; not a block) | core-countries source map (br-dou-in) | 2026-12-08
+- noticias.stf.jus.br | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (br-stf-noticias) | 2026-12-08
+- egazette.gov.in | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | core-countries source map (in-egazette) | 2026-12-08
+- www.jftc.go.jp | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (jp-jftc) | 2026-12-08
+- www.ftc.go.kr | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (kr-ftc) | 2026-12-08
+- www.austlii.edu.au | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (au-oaic-determinations) | 2026-12-08
+- www.industry.gov.au | connection failed (HTTP/2 stream error) | core-countries source map (au-industry-ai) | 2026-12-08
+- www.senado.gob.mx | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (mx-senado-gaceta) | 2026-12-08
+- www.internet2.scjn.gob.mx | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (mx-scjn) | 2026-12-08
+- tramitacion.senado.cl | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (cl-senado-boletin) | 2026-12-08
+- www.camara.cl | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (cl-camara) | 2026-12-08
+- www.sernac.cl | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (cl-sernac) | 2026-12-08
+- www.sic.gov.co | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | core-countries source map (co-sic) | 2026-12-08
+- www.suin-juriscol.gov.co | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | core-countries source map (co-suin) | 2026-12-08
+- www.dcdt.gov.za | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | core-countries source map (za-dcdt) | 2026-12-08
+- www.eca.gov.eg | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (eg-eca) | 2026-12-08
+- laws.boe.gov.sa | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (sa-dga-dgov) | 2026-12-08
+- gac.gov.sa | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (sa-gac) | 2026-12-08
+- uaelegislation.gov.ae | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (ae-uaelegislation) | 2026-12-08
+- ai.gov.ae | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (ae-ai-office) | 2026-12-08
+- www.difc.com | HTTP 429 to one request on 8 Dec 2026; not worked around | core-countries source map (ae-difc-commissioner) | 2026-12-08
+- www.kvkk.gov.tr | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | core-countries source map (tr-kvkk) | 2026-12-08
+- cbddo.gov.tr | TLS handshake failed through the session proxy (curl error 35) | core-countries source map (tr-cbddo) | 2026-12-08
+- peraturan.bpk.go.id | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (id-peraturan) | 2026-12-08
+- www.komdigi.go.id | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (id-komdigi) | 2026-12-08
+- kppu.go.id | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (id-kppu) | 2026-12-08
+- vbpl.vn | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (vn-vbpl) | 2026-12-08
+- www.regjeringen.no | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (no-regjeringen-hoering) | 2026-12-08
+- www.forbrukertilsynet.no | HTTP 406 to one request on 8 Dec 2026; not worked around | core-countries source map (no-forbrukertilsynet) | 2026-12-08
+- www.hcdn.gob.ar | HTTP 403 to one automated request on 8 Dec 2026 (access refused or challenge page); not worked around | core-countries source map (ar-hcdn) | 2026-12-08
+- servicios.infoleg.gob.ar | no response within 20 seconds (timeout) | core-countries source map (ar-infoleg) | 2026-12-08
