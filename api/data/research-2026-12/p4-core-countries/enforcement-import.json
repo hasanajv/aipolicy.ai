@@ -1,0 +1,94 @@
+{
+ "dataset": "enforcement",
+ "file": "enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 5,
+ "counts": {
+  "published": 5,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 5
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-CFCD63FA",
+   "research_id": "P4-ENF-CN-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EN-B0FFF676",
+   "research_id": "P4-ENF-KR-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EN-E819D3D4",
+   "research_id": "P4-ENF-TR-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-E02A07F4",
+   "research_id": "P4-ENF-TR-002",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EN-E5DD0FCF",
+   "research_id": "P4-ENF-CO-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.6",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:15:06.294Z",
+ "dropped_or_not_imported": []
+}

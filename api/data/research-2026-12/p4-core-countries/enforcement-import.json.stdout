@@ -1,0 +1,50 @@
+{
+ "dataset": "enforcement",
+ "file": "enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 5,
+ "counts": {
+  "published": 5,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 5
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p4-core-countries/enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.6",
+    "created": true
+   }
+  ]
+ }
+}

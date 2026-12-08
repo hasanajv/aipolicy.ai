@@ -1,0 +1,51 @@
+{
+ "dataset": "law-standards",
+ "file": "law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 11,
+ "counts": {
+  "published": 7,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "held": 4,
+   "published": 7
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p4-core-countries/law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.5",
+    "created": true
+   }
+  ]
+ }
+}

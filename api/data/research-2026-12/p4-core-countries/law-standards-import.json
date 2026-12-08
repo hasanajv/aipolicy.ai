@@ -1,0 +1,143 @@
+{
+ "dataset": "law-standards",
+ "file": "law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 11,
+ "counts": {
+  "published": 7,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "held": 4,
+   "published": 7
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "proposal:43f23e9f-42a3-4ab4-a177-424be75e9c54",
+   "research_id": "P4-LAW-CO-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (two judges agree (decision-17 panel, owner decision 19)): merge. This line and record e186eec6 describe the same instrument (Proyecto de Ley 025 de 2026 Cámara), so a second record would duplicate it. This line adds what the existing record lacks: the official Cámara PDF as official_url, the filing date and article-level quotes. Status stays 'introduced' because the first-debate report in Gaceta 1445/2026 is known only from a search result."
+  },
+  {
+   "line": 2,
+   "id": "proposal:275759ee-745e-4197-98ff-d345a69039af",
+   "research_id": "P4-LAW-PE-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (two judges agree (decision-17 panel, owner decision 19)): merge. Record c5c7fc47 is already Supreme Decree 115-2025-PCM, so a separate record would duplicate it. This line adds the El Peruano gazette text and dated quotes (signed 8 Sep 2025, published 9 Sep 2025, in force 90 working days after publication). Counting 90 working days from 9 Sep 2025, skipping weekends and national holidays, gives 20–21 Jan 2026. The existing 22 Jan 2026 is plausible once the public-sector non-working days are counted, but it is not stated by an official source, so the record should say how it was derived."
+  },
+  {
+   "line": 3,
+   "id": "efefb583-7fa7-4e7a-9943-84c67d7ac85a",
+   "research_id": "P4-LAW-MX-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "23875c19-d6ab-4c20-91bd-0f11cd672486",
+   "research_id": "P4-LAW-JP-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "22e91267-4b59-4007-aa86-792eb668adfe",
+   "research_id": "P4-LAW-BR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "proposal:35606c8f-1fb8-45cb-bf67-c99edf876e63",
+   "research_id": "P4-LAW-VN-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (two judges agree (decision-17 panel, owner decision 19)): merge. Record 34cf6944 is the same decree, recorded from a secondary source ('reported as No. 142/2026/ND-CP'). This line gives the Official Gazette primary source confirming the number, signature on 30 April 2026, entry into force on 1 May 2026 and publication in Gazette No. 278 on 18 May 2026. The existing record should take the official_url, dates and quotes, and drop the 'reported as' hedge."
+  },
+  {
+   "line": 7,
+   "id": "4a8ff0d4-fb35-48de-bd62-475a52e9e17f",
+   "research_id": "P4-LAW-VN-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "72075561-b24f-4a0d-80f0-363aa601758c",
+   "research_id": "P4-LAW-SG-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "a13e6e8e-a26f-46b3-b652-b74b07981c63",
+   "research_id": "P4-LAW-AR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "548be835-e7f4-4d01-9706-223700f7ef7d",
+   "research_id": "P4-LAW-AU-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "proposal:e408aa5c-8869-4968-bceb-ce6e3ecc5b95",
+   "research_id": "P4-LAW-KE-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Decided by the decision-17 panel (two judges agree (decision-17 panel, owner decision 19)): merge. Record 5f08a6b7 is the same bill (Senate Bills No. 4 of 2026); this line adds the library record and digest quotes. The existing record may state status 'introduced' and must not state 'rejected' or 'drafted'. The only report of a rejection is one press article (Techweez, 16 Oct 2026, seen in search results, not opened) about the ICT committee. A committee report is a recommendation, and no Senate vote or official record confirming rejection was found. The summary should therefore present the rejection as reported, not as fact."
+  }
+ ],
+ "complete_back_to": null,
+ "report": "law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.5",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:13:35.037Z",
+ "dropped_or_not_imported": []
+}
