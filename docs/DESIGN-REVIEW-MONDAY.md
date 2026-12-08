@@ -74,3 +74,16 @@ The builder took 59 after-screenshots in Phase 8 B. The prompt asks the **Fable 
 ## Files changed by this review
 
 `site/src/components/Header.astro`, `site/src/components/dbviz/Charts.jsx`, `site/src/components/dbviz/InNumbers.jsx`, `site/src/components/arms/obs/Charts.jsx`, `site/src/components/observatories/ValueCharts.jsx`, `site/src/components/observatories/Step2Charts.jsx`, `site/src/styles/observatories.css`. Style and markup only; no wording changed.
+
+## Decisions of 8 Dec 2026 (owner decision 3: "as you think best")
+
+| Proposal | Decision | Result |
+|---|---|---|
+| Item 42 (home) | Applied: "Enforcement & Litigation" | home-design.json, architecture.json |
+| Layout A, step 1 | Applied: "In numbers" leaves out what the page already shows (`omit` prop on six database pages) | Checked: Enforcement shows decided, fines, largest fine; no records, jurisdictions or by-jurisdiction chart |
+| Layout A, step 2, and B | Not applied: the record list stays first; the block stays after it (moving 1,000–2,800 px above the records would bury them) | — |
+| Small chart marks (target size) | Kept: each chart has a table view and a CSV with the same values (the WCAG 2.5.8 equivalent) | — |
+| Title block (`definition-list`) | Applied: heading row outside the `<dl>`, the `<dl>` its own two-column grid; looks the same | axe definition-list 0 on 15 pages at 390 and 1366 px |
+| Logo label | Name kept; the drawn "i" carries a transparent real "i" | axe label-content-name-mismatch 0 on the logo (26 remain on the matrix cells of /ai-law-provisions/, an older finding) |
+
+Overflow re-check (Playwright, scratch build of the launch profile with captured API answers): 15 pages (home, Compare article by article, Deadlines for governments, Rules in Practice, Standards implementation, Impact assessments, Intelligence Hub, Enforcement, Evaluation & Audit, Remedy, Evaluation method, Press, Frontier AI & Commitments, Changelog, Law & Standards) at 390, 1024 and 1366 px: no sideways scroll.
