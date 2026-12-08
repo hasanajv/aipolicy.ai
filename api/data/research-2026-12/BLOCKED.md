@@ -277,3 +277,6 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - new.kenyalaw.org and kenyalaw.org judgment pages (/akn/ke/judgment/kehc/2025/17216/...) and www.kenyalaw.org/kenya_gazette/ | HTTP 202 with an empty body (judgments) and HTTP 403 (gazette); not worked around | p4 core-countries round 2 EMEA (Kenya, KBC facial recognition judgment of 25 Nov 2025 left as a lead) | 2026-12-08
 - www.dpr.go.id, putusan3.mahkamahagung.go.id, www.mahkamahagung.go.id | HTTP 403 to automated requests; not worked around | p4 core-countries round 2 APAC (id-dpr, id-mahkamahagung-putusan) | 2026-12-08
 - peraturan.go.id | TLS handshake failed through the session proxy (curl 35) | p4 core-countries round 2 APAC (id-jdih-setneg note) | 2026-12-08
+- www.parliament.gov.eg, sis.gov.eg | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | p4 core-countries round 2 EMEA (Egypt legislature, State Information Service) | 2026-12-08
+- www.senategov.eg | proxy could not connect (CONNECT tunnel failed, response 502) | p4 core-countries round 2 EMEA (Egypt Senate) | 2026-12-08
+- www.eca.gov.eg | TLS handshake reset again (curl error 35) | p4 core-countries round 2 EMEA (Egypt Competition Authority) | 2026-12-08
