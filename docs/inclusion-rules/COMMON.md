@@ -7,20 +7,22 @@ the public sentences that would change are listed, before and after, in `PUBLIC-
 Each dataset file (`<dataset>.md`) adds its own definition and tests. A judge reads this file first, then the dataset file,
 and applies the tests **in the order given, stopping at the first test that ends the decision**.
 
-Why these rules exist: on 8 Dec 2026 two independent judges decided the same held records and disagreed on 36 of 690
+Why these rules exist: on 8 Dec 2026 two independent judges decided the same held records and disagreed on 52 of 898
 items decided by both (enforcement 12 of 76, law and standards 13 of 138, algorithm register 4 of 90, incidents 2 of 15,
-evaluations and remedy 2 of 29, rules in practice 3 of 340 so far). Most disagreements were not about the facts of the
-case. They came from five gaps in the written rules, which this shared part closes:
+evaluations and remedy 2 of 29, rules in practice 9 of 382, commitments and where to turn 10 of 168). Most disagreements
+were not about the facts of the case. They came from gaps in the written rules. This shared part closes the gaps common
+to all datasets; each dataset file closes its own:
 
-| Gap | Disagreements it caused | Closed by |
+| Gap | Disagreements it caused (about) | Closed by |
 |---|---|---|
-| One judge could open a blocked site and the other could not | 7 | C1 shared fetch log |
-| Whether a source "identified" but not opened counts | 13 | C2 what counts as opened |
-| Whether a judge may replace a source that does not support the record | 9 | C3 source repair |
-| Whether a duplicate lookup is required, and what is a duplicate or an update | 9 | C5 duplicates and updates |
+| A source was "identified" (citation, link, search result) but not opened; one judge counted it, the other did not | 15 | C2 what counts as opened |
+| Duplicates, updates and the unit of a record (one judge looked up published records, the other did not; a later step filed as a new record; a merge labelled "publish") | 12 | C5, and each dataset's unit |
+| One judge could open a blocked site and the other could not | 9 | C1 shared fetch log |
+| Whether a judge may replace a source that does not support the record | 8 | C3 source repair |
 | Whether a natural person as subject takes a record out of scope | 3 | C6 private individuals |
+| Dataset definitions left open (AI act vs AI setting; "seen in public"; "adopted"; a route that cannot be used today; what a promise is; whether a document is about the system) | 17 | the dataset files |
 
-(Some items had two causes, so the column adds up to more than 36.)
+(Some items had two causes, so the column adds up to more than 52.)
 
 ## Possible outcomes
 
@@ -48,8 +50,7 @@ and the path of the stored copy. A judge **reads the fetch log first** and adds 
 - A judge who cannot reach a site uses the stored copy. A decision is never made on access luck.
 - Judges still decide separately. They do not read each other's decisions or reasons before writing their own.
 
-This rule alone would have removed 7 of the 36 disagreements (France, Italy and Saudi Arabia national strategies; the
-Zhang v Chen and Victorian Legal Services Board records; the IEJ judgment; the Colombian bill).
+This rule alone would have removed about 9 of the 52 disagreements.
 
 ## C2. What counts as "opened and read"
 
