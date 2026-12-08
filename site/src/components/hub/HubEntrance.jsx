@@ -1,4 +1,4 @@
-// The Intelligence Hub's front door (/intelligence-hub/ and the app's AI Hub tab): the Hub's six databases as large
+// The Intelligence Hub's front door (/intelligence-hub/ and the app's AI Hub tab): the Hub's databases (historically six; 8 in 4 groups since Phase 1) as large
 // panels, each a single link, in two headed groups (owner's database placement of 24 Nov 2026, finishing package item 1;
 // the list is content/arms/databases.json `hub`): "Laws and enforcement" (the AI Law & Standards Database, the AI
 // Enforcement & Litigation Tracker, the Standards Implementation Tracker) and "Public-sector AI" (the Global Algorithm
@@ -130,7 +130,7 @@ const ROW_DATASET = { 'rules-in-practice': 'governance-implementation' };
 // Shown only once Ask aipolicy operates (content/features.json ask; everything visible is Live).
 export const ResearchAssistantLink = ({ class: cls }) => !on('ask') ? null : <p class={cls} data-research-assistant-link><a href={DB.researchAssistant.href}>{brandify(DB.researchAssistant.label)}</a></p>;
 
-/** The Hub's six databases in their three headed groups (content/arms/databases.json `hub`). Also on the Databases arm
+/** The Hub's databases in their headed groups (8 in 4 since Phase 1) (content/arms/databases.json `hub`). Also on the Databases arm
  *  page (/databases/, WP3.4), one heading level lower. */
 export function HubGroups({ headLevel = 'h2', panelLevel = 'h3', idPrefix = 'he-group' }) {
   const law = useApi('/stats'), reg = useAr('/dashboard'), H = headLevel;
@@ -154,7 +154,7 @@ export default function HubEntrance({ app = false }) {
     <div class={app ? 'he he--app' : 'he'}>
       <HubGroups />
 
-      {/* App build (owner, 30 Nov 2026: the AI Hub shows datasets only): the six database panels; the living-database
+      {/* App build (owner, 30 Nov 2026: the AI Hub shows datasets only): the database panels; the living-database
           table and its links stay on the website (each database page states its own date and update). */}
       {!app && <section class="he-living" aria-labelledby="he-living" data-living>
         <div class="he-living__text">

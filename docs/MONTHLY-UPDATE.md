@@ -235,6 +235,15 @@ never held. The automation centre shows held jobs without a next run. Switched o
   (the step waits for them, then stops waiting at its limit).
 - A full run reads every source once. Expect hours, mostly the Law & Standards crawl and the country discovery.
 
+## 6b. The intro film after a run (Phase 7, 8 Dec 2026)
+
+After the monthly run, before the site is rebuilt: `cd site && npm run film` (= `bash ../design/film/render-all.sh --if-changed`).
+It rebuilds `design/film/source/film-data.json` from the site's content files and feature switches and re-renders the
+film, its 60-second cut, loop, poster and captions only when that data (or the film page) changed (stored checksum
+`design/film/.render-sum`); otherwise it stops at once. It needs Playwright's Chromium and ffmpeg, so it runs where the
+site is built, not in the API worker. The replaced files are kept in `design/film/archive/<date>/`. A check failure
+(text outside its box or overlapping) stops it and the old film stays. Scene index: `design/film/source/SCENES.md`.
+
 ## 7. Tests (`api/test/monthly-update.test.ts`, both engines)
 
 - The whole update offline with fixtures (a fake fetcher; a small imported register whose official file has one entry

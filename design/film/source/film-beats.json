@@ -1,0 +1,28 @@
+{
+ "_note": "The film's beat list (hand-edited; read by build-film-data.mjs). One row per beat: id, template (hand = a hand-made scene in intro-v3.html; list, closeup, feature, app, end = templates), chapter (rail), feature (content/features.json key: the beat appears only in a variant whose profile has it on; app: only with a current app version), seconds per cut (0 = left out). Adding a database, observatory or tool is a line in the site's own content files, not here. See SCENES.md.",
+ "chapters": [["how", "How it is built"], ["db", "Databases"], ["obs", "Observatories"], ["res", "Research & Analysis"], ["news", "News & Publications"], ["use", "For you"], ["app", "The app"]],
+ "beats": [
+  { "id": "p1", "template": "hand", "chapter": "intro", "main": 5.4, "short": 3.4 },
+  { "id": "b1", "template": "hand", "chapter": "intro", "main": 6.0, "short": 3.6 },
+  { "id": "h1", "template": "hand", "chapter": "how", "main": 4.8, "short": 3.0 },
+  { "id": "h2", "template": "hand", "chapter": "how", "main": 7.6, "short": 4.2 },
+  { "id": "h3", "template": "hand", "chapter": "how", "main": 5.4, "short": 3.4 },
+  { "id": "h4", "template": "hand", "chapter": "how", "main": 5.2, "short": 0 },
+  { "id": "a0", "template": "hand", "chapter": "how", "main": 5.0, "short": 3.0 },
+  { "id": "d1", "template": "list", "chapter": "db", "list": "databases", "main": 7.2, "short": 4.8 },
+  { "id": "d2", "template": "closeup", "chapter": "db", "main": 5.6, "short": 3.4 },
+  { "id": "o1", "template": "list", "chapter": "obs", "list": "observatories", "main": 7.0, "short": 4.4 },
+  { "id": "o3", "template": "closeup", "chapter": "obs", "main": 7.0, "short": 0 },
+  { "id": "r1", "template": "list", "chapter": "res", "list": "research", "main": 7.2, "short": 4.6 },
+  { "id": "rl", "template": "hand", "chapter": "res", "feature": "researchLab", "main": 6.8, "short": 0 },
+  { "id": "n1", "template": "hand", "chapter": "news", "main": 7.4, "short": 4.4 },
+  { "id": "u1", "template": "list", "chapter": "use", "list": "forYou", "main": 6.8, "short": 4.4 },
+  { "id": "ol", "template": "feature", "chapter": "use", "feature": "officeLookup", "main": 6.0, "short": 0, "kicker": "For you", "title": "Was an algorithm <u class=\"mk\">used on me</u>?", "line": "Find an office, see what it published, know your rights.", "icon": "search", "name": "Look up a public office", "cardLine": "What the office published about its automated systems, and the routes to challenge a decision.", "typed": "Agency name or city" },
+  { "id": "rb", "template": "hand", "chapter": "use", "feature": "biasReporting", "main": 6.8, "short": 0 },
+  { "id": "r3", "template": "hand", "chapter": "use", "feature": "ask", "main": 5.0, "short": 0 },
+  { "id": "r4", "template": "hand", "chapter": "use", "feature": "ask", "main": 7.6, "short": 0 },
+  { "id": "ap", "template": "app", "chapter": "app", "feature": "app", "main": 6.4, "short": 3.6 },
+  { "id": "f1", "template": "hand", "chapter": "end", "main": 6.6, "short": 0 },
+  { "id": "c1", "template": "end", "chapter": "end", "main": 6.4, "short": 4.0 }
+ ]
+}

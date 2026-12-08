@@ -32,3 +32,6 @@ deploy/Caddyfile
 /admin/coverage/
 *.bak
 *.whl
+
+# Earlier versions of the intro film (the same files are in git history; kept locally only)
+design/film/archive/

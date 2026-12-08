@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <title>aipolicy — introduction film, version 3 (source)</title>
 <!--
-  aipolicy introduction film, version 3 — deterministic source. Built by build.py from src/.
-  Open with ?v=launch|pre  &cut=main|short  &o=land|vert  &t=<seconds>  (&play=1 plays in real time).
-  v=launch includes Ask aipolicy, Report AI bias and the Research Lab; v=pre leaves them out.
-  render.cjs calls window.seek(t) for every frame. Wording and numbers: src/body.html and the DATA block of src/film.js.
+  aipolicy introduction film, version 4 (Phase 7, 8 Dec 2026) — deterministic source, edited here (see SCENES.md for line ranges).
+  Open with ?v=launch|pre  &cut=main|short  &o=land|vert  &t=<seconds>  (&play=1 plays in real time; &check=1 prints the
+  overflow/overlap report; &label=1 shows the beat id, for contact sheets).
+  Structure, names and which beats appear come from film-data.js (= film-data.json, built by build-film-data.mjs from the
+  site's content files and features.json profiles): v=launch shows what the launch profile shows, v=pre the prelaunch one.
+  render.cjs calls window.seek(t) for every frame; bash ../render-all.sh renders everything.
 -->
 <style>
 @font-face{font-family:'Sora';font-weight:400;src:url(fonts/sora-400.woff2) format('woff2');}
@@ -336,6 +338,27 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
 /* news v2 */
 #np{height:700px;} body.pre #np{height:780px;top:20px;}
 .use{height:330px;padding:30px 30px;} .use svg{width:60px;height:60px;margin-bottom:22px;} .use b{font-size:36px;} .use span.d{font-size:23px;}
+
+/* ---- Phase 7 templates (list, feature, app, end card) ---- */
+.g4{position:absolute !important;left:0;top:0;width:900px;display:flex;flex-direction:column;gap:13px;}
+.grp4 .dbrow.sub{height:36px;font-size:19px;color:var(--muted);font-weight:600;border-top:none;padding-left:26px;}
+.grp4 .dbrow.sub i{font-style:normal;color:var(--c);font-weight:800;}
+.obl{position:absolute !important;left:0;width:900px;height:176px;padding:22px 30px 22px 112px;border-left:7px solid var(--teal);}
+.obl svg{position:absolute !important;left:34px;top:50%;margin-top:-24px;}
+.obl b{display:block;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.015em;}
+.obl span{display:block;font-size:21px;line-height:1.32;color:var(--muted);font-weight:500;margin-top:8px;}
+.ftc{position:absolute !important;left:0;top:40px;width:900px;padding:40px 44px;border-top:6px solid var(--c,var(--red));}
+.ftc .fi{width:72px;height:72px;border-radius:18px;background:var(--paper3);display:flex;align-items:center;justify-content:center;margin-bottom:26px;}
+.ftc b{display:block;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.12;}
+.ftc span.l{display:block;font-size:25px;color:var(--muted);font-weight:500;margin-top:12px;line-height:1.35;}
+.ftc .box{margin-top:34px;height:64px;border:2px solid var(--rule);border-radius:12px;display:flex;align-items:center;padding:0 22px;font-size:25px;font-weight:600;}
+.appc{position:absolute !important;left:0;top:40px;width:900px;height:640px;padding:46px 48px;display:flex;gap:48px;}
+.appc .at{flex:1;} .appc .at .mono-k{margin-bottom:22px;} .appc h4{font-size:54px;font-weight:800;letter-spacing:-.025em;line-height:1.08;}
+.appc .dl{margin-top:40px;display:inline-flex;gap:14px;align-items:center;font-size:26px;font-weight:700;color:var(--paper);background:var(--ink);padding:18px 28px;border-radius:14px;}
+.appc .qr{width:300px;flex:none;text-align:center;} .appc .qr svg{width:300px;height:300px;}
+.appc .qr span{display:block;font-size:20px;font-weight:600;color:var(--muted);margin-top:16px;} .appc .qr u{display:block;text-decoration:none;font-size:22px;font-weight:700;margin-top:6px;}
+.kw{display:inline-block;}
+#blabel{position:absolute;right:18px;bottom:14px;font:700 28px ui-monospace,Menlo,monospace;color:#fff;background:rgba(22,26,34,.82);padding:6px 14px;border-radius:8px;z-index:99;display:none;}
 </style>
 </head>
 <body>
@@ -355,7 +378,7 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   <div id="gem"></div>
   <div class="full" data-beat="b1" id="brand">
     <div data-norise id="logoBig"></div>
-    <div class="tag"><span class="red">Fair</span> AI, for all.</div>
+    <div class="tag" data-kinetic><span class="red kw">Fair</span> AI, for all.</div>
     <div class="sub">An independent record of how AI is governed, and how AI is changing.</div>
   </div>
 
@@ -372,8 +395,8 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   </div>
   <div class="tx" data-beat="h3">
     <div class="k">How it is built · 3 of 4</div>
-    <div class="h">Every later change is approved by <u class="mk">a person</u>.</div>
-    <div class="s">Corrections are public and dated.</div>
+    <div class="h">Every record passes <u class="mk">a review gate</u>.</div>
+    <div class="s">What fails is held for review. Corrections are public and dated.</div>
   </div>
   <div class="tx" data-beat="h4">
     <div class="k">How it is built · 4 of 4</div>
@@ -390,41 +413,6 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   </div>
 
   <!-- ============ 4 · DATABASES ============ -->
-  <div class="tx" data-beat="d1">
-    <div class="k">01 · Databases</div>
-    <div class="h">The <u class="mk">record</u> of how AI is governed.</div>
-    <div class="s"><span data-var="launch">Ten databases, in four subject groups.</span><span data-var="pre">Nine databases, in four subject groups.</span></div>
-  </div>
-  <div class="vis" data-beats="d1" data-lag="1" id="v-db">
-    <div id="g4">
-    <div class="grp4 card" style="--c:#008C99" data-on="d1:0.2">
-      <div class="gh"><b>Laws and rules</b></div>
-      <div class="dbrow" data-on="d1:0.4"><em></em>Global AI Law &amp; Standards Database</div>
-      <div class="dbrow" data-on="d1:0.5"><em></em>AI Law Provision Matrix</div>
-      <div class="dbrow" data-on="d1:0.6"><em></em>Standards Implementation Tracker</div>
-    </div>
-    <div class="grp4 card" style="--c:#2F5D62" data-on="d1:0.7">
-      <div class="gh"><b>AI in government</b></div>
-      <div class="dbrow" data-on="d1:0.9"><em></em>Global Algorithm Register</div>
-      <div class="dbrow" data-on="d1:1.0"><em></em>AI Impact Assessment Registry</div>
-    </div>
-    <div class="grp4 card" style="--c:#7A5C3E" data-on="d1:1.1">
-      <div class="gh"><b>Oversight and enforcement</b></div>
-      <div class="dbrow" data-on="d1:1.3"><em></em>AI System Evaluation &amp; Audit Database</div>
-      <div class="dbrow hl" id="rowEnf" data-on="d1:1.4"><em></em>AI Enforcement &amp; Litigation Tracker</div>
-    </div>
-    <div class="grp4 card" style="--c:#B23B2E" data-on="d1:1.5">
-      <div class="gh"><b>Harm and remedy</b></div>
-      <div class="dbrow" data-on="d1:1.7"><em></em>AI Incident Map</div>
-      <div class="dbrow" data-on="d1:1.8"><em></em>AI Accountability &amp; Remedy Database</div>
-      <div class="dbrow" data-var="launch" data-on="d1:1.9"><em></em>aipolicy Bias Registry</div>
-    </div>
-    <div id="dbpills" style="display:flex;gap:12px;margin-top:4px" data-on="d1:2.3">
-      <span class="pill">Updated monthly</span><span class="pill">Sources on every record</span><span class="pill">Cite and download</span>
-    </div>
-    </div>
-  </div>
-
   <div class="tx" data-beat="d2">
     <div class="k">01 · Databases · one record</div>
     <div class="h">Every record cites <u class="mk">its sources</u>.</div>
@@ -432,6 +420,7 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   </div>
   <div class="vis" data-beats="d2" id="v-rec">
     <div id="rec" class="card" data-on="d2:0.1">
+      <div class="mono-k">AI Enforcement &amp; Litigation Tracker · one record</div>
       <div class="tags"><span class="tagb t">Decision or judgment</span><span class="tagb">Court proceedings</span><span class="tagb">Netherlands</span><span class="tagb">EN-F500A251</span></div>
       <h3>NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878</h3>
       <div class="kv" data-on="d2:0.6"><b>Authority or court</b><span>Rechtbank Den Haag</span></div>
@@ -475,13 +464,6 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   </div>
 
   <!-- ============ 5 · OBSERVATORIES ============ -->
-  <div class="tx" data-beat="o1">
-    <div class="k">02 · Observatories</div>
-    <div class="h sm">Watching how AI itself, and its effects, are <u class="mk">changing</u>.</div>
-    <div class="s">Six observatories. Each follows one field.</div>
-  </div>
-  <div class="vis" data-beats="o1" data-lag="1" id="v-obs"></div>
-
   <div class="tx" data-beat="o2">
     <div class="k">02 · Observatories</div>
     <div class="h">Key questions, answered with charts.</div>
@@ -498,19 +480,12 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   </div>
 
   <div class="tx" data-beat="o3">
-    <div class="k">02 · Observatories · AI security</div>
+    <div class="k">02 · Observatories · AI Safety &amp; Risk</div>
     <div class="h">AI security threats, <u class="mk">as documented</u>.</div>
     <div class="s">Misuse of AI systems and attacks on them, from public reports.</div>
   </div>
 
   <!-- ============ 6 · RESEARCH & ANALYSIS ============ -->
-  <div class="tx" data-beat="r1">
-    <div class="k">03 · Research &amp; Analysis</div>
-    <div class="h sm">What the records show, counted by <u class="mk">written rules</u>.</div>
-    <div class="s">Four data tools. No AI. No ranking.</div>
-  </div>
-  <div class="vis" data-beats="r1" data-lag="1" id="v-tools"></div>
-
   <!-- Ask aipolicy (launch variant) -->
   <div class="tx" data-beat="r3">
     <div class="k">Ask <span class="brand"><span class="red">ai</span>policy</span> · for subscribers</div>
@@ -589,23 +564,10 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
       <div id="stories"></div>
       <div class="foot">Selected by written rules, without AI. Each story links to its original source.</div>
     </div>
-    <div class="lrow card" data-var="launch" style="top:724px;padding:20px 28px;border-top:6px solid var(--red)" data-on="n1:2.4"><div class="t"><b style="font-size:27px"><span class="red">ai</span>policy monthly</b></div><span style="font-size:22px;font-weight:600;color:var(--muted)">A free briefing by e-mail, once a month</span></div>
+    <div class="lrow card" data-feature="monthlySignup" style="top:724px;padding:20px 28px;border-top:6px solid var(--red)" data-on="n1:2.4"><div class="t"><b style="font-size:27px"><span class="red">ai</span>policy monthly</b></div><span style="font-size:22px;font-weight:600;color:var(--muted)">A free briefing by e-mail, once a month</span></div>
   </div>
 
   <!-- ============ 8 · WHAT YOU CAN USE ============ -->
-  <div class="tx" data-beat="u1">
-    <div class="k">What you can use</div>
-    <div class="h">Search. Compare. Cite. Download.</div>
-    <div class="s">Open to everyone.</div>
-  </div>
-  <div class="vis" data-beats="u1" data-lag="1" id="v-use"></div>
-
-  <div class="tx" data-beat="w1">
-    <div class="k">Who it is for</div>
-    <div class="h">One record. Many uses.</div>
-  </div>
-  <div class="vis" data-beats="w1" id="v-who"></div>
-
   <!-- ============ 9 · INDEPENDENCE ============ -->
   <div class="tx" data-beat="f1">
     <div class="k">Independence</div>
@@ -616,13 +578,15 @@ body.vert #bldwrap{left:36px;top:730px;transform-origin:0 0;}
   <!-- ============ 10 · CLOSE ============ -->
   <div class="full" data-beat="c1" data-noout id="close">
     <div id="logoEnd"></div>
-    <div class="tag"><span class="red">Fair</span> AI, for all.</div>
+    <div class="tag" data-kinetic><span class="red kw">Fair</span> AI, for all.</div>
     <div class="url"><b>ai</b>policy.ai</div>
   </div>
 
   <div id="chrome"><div id="logoSm"></div><div id="rail"></div></div>
+  <div id="blabel"></div>
 </div>
 
+<script src="film-data.js"></script>
 <script>
 /* ===================== DATA (edit here to re-render with new wording or numbers) ===================== */
 const Q = new URLSearchParams(location.search);
@@ -631,34 +595,12 @@ const CUT = Q.get('cut') === 'short' ? 'short' : 'main';
 const ORIENT = Q.get('o') === 'vert' ? 'vert' : 'land';
 document.body.classList.add(ORIENT, VARIANT);
 const FPS = 30;
-//  seconds per card:  id   pre-main pre-60s launch-main launch-60s chapter   (0 = card left out)
-const BEATS = [
-  ['p1', 5.4, 3.6, 5.4, 3.2, 'intro'],
-  ['b1', 6.0, 3.6, 6.0, 3.4, 'intro'],
-  ['h1', 4.8, 3.0, 4.8, 3.0, 'how'],
-  ['h2', 7.6, 4.4, 7.6, 4.0, 'how'],
-  ['h3', 5.4, 3.4, 5.4, 3.4, 'how'],
-  ['h4', 5.2, 3.2, 5.2, 0,   'how'],
-  ['a0', 5.0, 3.2, 5.0, 3.0, 'how'],
-  ['d1', 7.2, 5.0, 7.2, 4.6, 'db'],
-  ['d2', 5.6, 0,   5.6, 0,   'db'],
-  ['dx', 7.2, 0,   7.2, 0,   'db'],
-  ['d3', 9.0, 7.0, 9.0, 6.6, 'db'],
-  ['o1', 8.4, 6.0, 8.4, 5.4, 'obs'],
-  ['o2', 5.2, 0,   5.2, 0,   'obs'],
-  ['o3', 7.0, 0,   7.0, 0,   'obs'],
-  ['r1', 7.2, 5.2, 7.2, 4.8, 'res'],
-  ['r3', 0,   0,   5.0, 0,   'res'],
-  ['r4', 0,   0,   7.6, 6.4, 'res'],
-  ['rb', 0,   0,   6.8, 0,   'res'],
-  ['rl', 0,   0,   6.8, 0,   'res'],
-  ['n1', 7.4, 4.8, 7.4, 4.4, 'news'],
-  ['u1', 6.8, 4.4, 6.8, 4.2, 'use'],
-  ['w1', 5.0, 0,   0,   0,   'use'],
-  ['f1', 6.6, 0,   6.6, 0,   'use'],
-  ['c1', 5.6, 3.2, 5.6, 3.6, 'end'],
-];
-const CHAPTERS = [['how','How it is built'],['db','Databases'],['obs','Observatories'],['res','Research & Analysis'],['news','News & Publications'],['use','What you can use']];
+// Beats, chapters and which features are on in each variant: film-data.js (build-film-data.mjs, from the site's files).
+const FD = window.FILM_DATA, ON = new Set(FD.profiles[VARIANT]);
+if (Q.get('force')) Q.get('force').split(',').forEach(k => ON.add(k));            // preview only: show a feature that is off
+const isOn = k => !k || (k === 'app' ? (FD.app.current || ON.has('app')) : ON.has(k));
+const BEATS = FD.beats.filter(b => isOn(b.feature)).map(b => [b.id, b[CUT], b.chapter, b.template, b]);
+const CHAPTERS = FD.chapters;
 
 // AI Law Provision Matrix: api/data/law-provisions/release-1.json (9 laws) and release-2.json (11 laws). p present, a partly, n not found, x not applicable, u unclear.
 const LAWS = ['EU AI Act','KR AI Basic Act','JP Promotion Act','CN Deep Synthesis','CN Algorithm Rec.','CA SB 53','CO SB 26-189','TX TRAIGA','UT AI Policy Act','CA SB 243','CA SB 942','CA CCPA ADMT','NY RAISE Act','CN Gen. AI','CoE Convention','KR Decree','IT Law 132/2025','TW AI Basic Act','CN Labelling','CN Anthropom.'];
@@ -678,27 +620,11 @@ const ICON = {
 };
 const SOURCES = [['doc','Gazettes &','legislatures'],['bank','Regulators &','courts'],['table','Public','registers'],['chip','AI','developers'],['book','Research','']];
 const ARMS = [['db','Databases','','#8E2E24','#F4E3DF'],['eye','Observatories','','#2F5D62','#E0ECEC'],['bars','Research &','Analysis','#7A5C3E','#EFE6DB'],['news','News &','Publications','#B23B2E','#F7E1DC']];
-const TERRACE = [['search','Search'],['download','Data & API'],['quote','Citations']].concat(VARIANT === 'launch' ? [['chat','Ask aipolicy']] : []);
-const FOLLOW = ['Collected from a public source','Checked against its source','Evidence class recorded','A person approves','Stored once, as one record'];
+const TERRACE = [['search','Search'],['download','Data & API'],['quote','Citations']].concat(isOn('ask') ? [['chat','Ask aipolicy']] : []);
+const FOLLOW = ['Collected from a public source','Checked against its source','Evidence class recorded','Passes the review gate','Stored once, as one record'];
 
-const OBS = [
-  ['Frontier AI & Models','Model releases and the compute behind them','M4 20h6l3-9 5 18 4-13 2 4h8'],
-  ['AI Safety & Alignment','Developers’ commitments: each promise with its source, and no grades','M16 3 5 7v8c0 7 5 11 11 14 6-3 11-7 11-14V7zM11 16l4 4 7-8'],
-  ['AI Risk Intelligence','Documented, potential and speculative risks, kept apart','M16 4 3 27h26zM16 12v8M16 23v1'],
-  ['AI Geopolitics & Strategy','Thresholds in law, export controls and chip policy','M16 3a13 13 0 1 0 0 26 13 13 0 0 0 0-26zM3 16h26M16 3c-5 4-5 22 0 26M16 3c5 4 5 22 0 26'],
-  ['AI Socioeconomic Impact','Work, productivity, inequality and public services','M4 27V15h6v12M13 27V6h6v21M22 27V11h6v16M2 27h28'],
-  ['AI Research Intelligence','What is published, where, by whom, on which topics','M6 4h14l6 6v18H6zM20 4v6h6M10 16h12M10 21h12'],
-];
 const SEC_ROWS = ['Phishing and social engineering','Malware development','Influence operation','Fraud or scam','Prompt injection','Data poisoning','Deepfake or voice impersonation','Automated intrusion (AI agent)'];
 const SEC_COLS = ['State-linked<br>(as stated)','Criminal<br>(as stated)','Commercial<br>(as stated)','Researcher or<br>tester','Not<br>stated'];
-const TOOLS = [['Compare jurisdictions','Two to four, side by side'],['Timeline','Dated events, in order'],['Trends','Published records per year'],['Signals','Flagged by written rules']];
-const USES = [
-  ['Search','One search across everything published',ICON.search],
-  ['Compare','Jurisdictions side by side, from the published records',ICON.compare],
-  ['Cite','A citation for every database and record, with the date of the data',ICON.quote],
-  ['Download','Data downloads and the API',ICON.download],
-];
-const WHO = [['Researchers','cite and download'],['Officials','compare jurisdictions'],['Companies','follow laws and enforcement'],['Journalists','find the official source'],['Everyone','find rights and routes to remedy']];
 const DOCS = ['Law','Court judgment','Regulator’s decision','Public register','Model release','Safety framework','Research paper','Standard','Impact assessment','Incident','Guidance','Export control'];
 const RB_STEPS = ['What happened','The automated system','Why it seems unfair','The impact','In your own words','About you and consent','Check and send'];
 const ASK_Q = 'Has a court ruled on the Dutch SyRI system?';
@@ -713,8 +639,7 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 function rnd(seed){ let s = seed; return () => (s = (s*16807) % 2147483647, (s - 1)/2147483646); }
 
 const TL = {}; let TOTAL = 0; const ORDER = [];
-const COL = (VARIANT === 'launch' ? 3 : 1) + (CUT === 'short' ? 1 : 0);
-for (const b of BEATS){ const d = b[COL]; if (d > 0){ TL[b[0]] = { s: TOTAL, d, e: TOTAL + d, ch: b[5] }; ORDER.push(b[0]); TOTAL += d; } }
+for (const b of BEATS){ const d = b[1]; if (d > 0){ TL[b[0]] = { s: TOTAL, d, e: TOTAL + d, ch: b[2], tpl: b[3] }; ORDER.push(b[0]); TOTAL += d; } }
 const VS = ORIENT === 'vert' ? 1.12 : 1;
 const W = ORIENT === 'vert' ? 1080 : 1920, H = ORIENT === 'vert' ? 1920 : 1080;
 const LAG = CUT === 'short' ? .75 : 1.0;                         // time the building fly-in takes before an arm's own picture
@@ -753,7 +678,7 @@ function buildBld(){
       if (i < 3) g += `<circle cx="${x}" cy="572" r="13" fill="#FFFDF8" stroke="${INK}" stroke-width="1.5"/><g transform="translate(${x - 8} ${564}) scale(.667)" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${gl[i]}"/></g>`
                + `<path d="M${x - 24} 686V654h48v32M${x - 28} 654h56" fill="none" stroke="${INK}" stroke-width="1.8"/>`; });
     g += `<path d="M168 606H520M168 601v10M520 601v10" stroke="${RED}" stroke-width="1.3" fill="none"/><rect x="286" y="599" width="118" height="14" fill="#FFFDF8"/><text class="m" x="345" y="610" font-size="9" font-weight="700" text-anchor="middle" style="fill:${RED}">ONE MONTHLY CYCLE</text>`;
-    g += `<text class="m" x="${B.st[3]}" y="557" font-size="8.5" font-weight="700" text-anchor="middle" style="fill:${RED}">A PERSON APPROVES</text>`;
+    g += `<text class="m" x="${B.st[3]}" y="557" font-size="8.5" font-weight="700" text-anchor="middle" style="fill:${RED}">WHAT FAILS IS HELD</text>`;
     // the gate and the person
     g += `<path d="M566 ${B.y0}V640" stroke="${RED}" stroke-width="3.2"/><g id="gatearm"><path d="M566 648H520" stroke="${RED}" stroke-width="3.2" stroke-linecap="round"/></g>`;
     g += `<g id="person"><circle cx="592" cy="631" r="8.5" fill="${INK}"/><path d="M579 ${B.y0}v-34q0-12 13-12t13 12v34z" fill="${INK}"/></g>`;
@@ -800,10 +725,12 @@ function buildBld(){
 /* ---------- build dynamic DOM ---------- */
 function build(){
   $$('[data-var]').forEach(e => { if (e.dataset.var !== VARIANT) e.remove(); });
+  templates();
+  $$('[data-feature]').forEach(e => { if (!isOn(e.dataset.feature)) e.remove(); });
   $('#logoBig').innerHTML = logo(ORIENT === 'vert' ? 250 : 300);
   $('#logoEnd').innerHTML = logo(ORIENT === 'vert' ? 250 : 300);
   $('#logoSm').innerHTML = logo(46);
-  for (const [id, lab] of CHAPTERS){ const s = el('div', 'seg', `<div class="lab">${lab}</div><div class="bar"><i></i></div>`); s.dataset.ch = id; $('#rail').append(s); }
+  for (const [id, lab] of CHAPTERS){ if (!ORDER.some(i => TL[i].ch === id)) continue; const s = el('div', 'seg', `<div class="lab">${lab}</div><div class="bar"><i></i></div>`); s.dataset.ch = id; $('#rail').append(s); }
   // headline words: each word arrives on its own
   for (const h of $$('.tx .h')){ const out = [];
     for (const n of [...h.childNodes]){
@@ -831,12 +758,6 @@ function build(){
     for (let c = 0; c < LAWS.length; c++){ const cell = el('div', 'mc ' + CELLS[c][i]); cell.style.left = (240 + c*33) + 'px'; cell.style.top = y + 'px'; cell.style.height = '18px'; cell._c = c; cell._i = i; m.append(cell); }
     y += 20.5;
   });
-  // observatories
-  OBS.forEach((o, i) => {
-    const d = el('div', 'ob card', `<svg width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="#2F5D62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${o[2]}"/></svg><b>${o[0]}</b><span>${o[1]}</span>`);
-    d.style.left = (i % 2)*462 + 'px'; d.style.top = Math.floor(i/2)*256 + 'px'; d.dataset.on = 'o1:' + (0.2 + i*0.45).toFixed(2); if (i === 2) d.id = 'obRisk'; $('#v-obs').append(d);
-  });
-  { const f = el('div', 'abs', 'Each with its own sources and trackers.'); f.style.cssText = 'left:0;top:786px;color:var(--muted);font-size:21px;font-weight:600'; f.dataset.on = 'o1:3.2'; $('#v-obs').append(f); }
   // living chart (illustrative values, labelled on screen)
   { const svg = $('#chartsvg'); let h = '';
     const a = [60, 60, 60, 60, 60, 60, 60, 60], b = a, pts = [];   // no figures: every bar is the same empty outline
@@ -849,36 +770,121 @@ function build(){
   { const v = el('div', 'vis'); v.id = 'v-sec'; v.dataset.beats = 'o3';
     let g = ''; SEC_COLS.forEach((c, j) => g += `<div class="cl" style="left:${336 + j*100}px">${c}</div>`);
     SEC_ROWS.forEach((r0, i) => { g += `<div class="rl" style="top:${52 + i*46}px;line-height:36px">${r0}</div>`; for (let j = 0; j < 5; j++) g += `<div class="cell" data-k="${i + j}" style="left:${340 + j*100}px;top:${52 + i*46}px"></div>`; });
-    v.innerHTML = `<div id="sec" class="card" data-on="o3:0.1"><div class="mono-k">AI Risk Intelligence · key question</div><h5>What misuse of AI systems and attacks on them are documented?</h5><div id="secgrid">${g}</div></div>`
+    v.innerHTML = `<div id="sec" class="card" data-on="o3:0.1"><div class="mono-k">AI Safety &amp; Risk Observatory · key question</div><h5>What misuse of AI systems and attacks on them are documented?</h5><div id="secgrid">${g}</div></div>`
       + `<div class="secsrc" data-on="o3:1.6"><span class="pill">Developers’ threat reports</span><span class="pill">Government advisories</span><span class="pill">MITRE ATLAS case studies</span></div>`
       + `<div class="secrule" data-on="o3:2.4">Actor and technique are recorded as the source states them.<span>Counts are counts of public reports, not of attacks. Official risk assessments are tracked beside them.</span></div>`;
     $('#v-chart').after(v);
     $('#sec').style.height = '590px'; $('#sec h5').style.fontSize = '24px'; $('#secgrid').style.top = '118px'; }
-  // research tools
-  TOOLS.forEach((t, i) => {
-    let g = '';
-    if (i === 0) g = `<svg width="386" height="196">${[0,1,2,3].map(k => `<rect x="0" y="${14 + k*46}" width="${[150,110,170,80][k]}" height="16" rx="3" fill="#7A5C3E"/><rect x="206" y="${14 + k*46}" width="${[90,160,60,140][k]}" height="16" rx="3" fill="#C9B79F"/><rect x="0" y="${36 + k*46}" width="60" height="6" rx="3" fill="#DCD6C8"/>`).join('')}<line x1="193" y1="0" x2="193" y2="196" stroke="#DCD6C8" stroke-width="2"/></svg>`;
-    if (i === 1) g = `<svg width="386" height="196"><line x1="12" y1="8" x2="12" y2="190" stroke="#8C8778" stroke-width="2"/>${[0,1,2,3].map(k => `<circle cx="12" cy="${22 + k*50}" r="8" fill="${k === 0 ? '#7A5C3E' : '#FFFDF8'}" stroke="#7A5C3E" stroke-width="3"/><rect x="38" y="${14 + k*50}" width="${[220,170,250,140][k]}" height="14" rx="7" fill="#D9D3C4"/><rect x="38" y="${34 + k*50}" width="70" height="7" rx="3.5" fill="#E6E1D4"/>`).join('')}</svg>`;
-    if (i === 2) g = `<svg width="386" height="196">${[30,44,38,70,96,120,150,170].map((v, k) => `<rect class="tb" x="${8 + k*47}" y="${180 - v}" width="32" height="${v}" rx="3" fill="${k === 7 ? '#7A5C3E' : '#C9B79F'}" data-h="${v}"/>`).join('')}<line x1="0" y1="181" x2="386" y2="181" stroke="#8C8778" stroke-width="2"/></svg>`;
-    if (i === 3) g = `<svg width="386" height="196">${[0,1,2,3].map(k => `<rect x="0" y="${6 + k*48}" width="386" height="38" rx="6" fill="${k < 2 ? '#F3ECE0' : '#F6F3EC'}" stroke="#DCD6C8" stroke-width="1.5"/><path d="M14 ${15 + k*48}v20M14 ${16 + k*48}h16l-4 6 4 6H14" fill="${k < 2 ? '#7A5C3E' : 'none'}" stroke="#7A5C3E" stroke-width="2.4" stroke-linejoin="round"/><rect x="46" y="${19 + k*48}" width="${[240,190,270,160][k]}" height="12" rx="6" fill="#D9D3C4"/>`).join('')}</svg>`;
-    const d = el('div', 'tool card', `<div class="th"><b>${t[0]}</b></div><p>${t[1]}</p><div class="g">${g}</div>`);
-    d.style.left = (i % 2)*462 + 'px'; d.style.top = Math.floor(i/2)*354 + 'px'; d.dataset.on = 'r1:' + (0.2 + i*0.4).toFixed(2); $('#v-tools').append(d);
-  });
-  { const f = el('div', 'abs', 'Every number links to the records behind it. <span style="color:var(--muted);font-weight:500">Graphics schematic.</span>'); f.style.cssText = 'left:0;top:704px;width:900px;font-size:21px;font-weight:600'; f.dataset.on = 'r1:2.2'; $('#v-tools').append(f); }
   // report-bias steps
   if ($('#rbsteps')) RB_STEPS.forEach((t, i) => { const d = el('div', 'stp', `<u>${i + 1}</u>${t}`); d._i = i; $('#rbsteps').append(d); });
   // news (publishers' headlines are not reproduced: bars stand for them)
   { const rr = rnd(5); for (let i = 1; i <= 5; i++){ const s = el('div', 'story', `<div class="n">${i}</div><div class="l"><i class="sk" style="width:${70 + rr()*28}%"></i><i class="sk" style="width:${35 + rr()*40}%"></i><i class="sk s" style="width:${18 + rr()*12}%"></i></div>`); s.dataset.on = 'n1:' + (0.4 + i*0.2).toFixed(2); $('#stories').append(s); } }
-  // use
-  USES.forEach((u, i) => {
-    const d = el('div', 'use card', `<div class="uh"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#161A22" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${u[2]}"/></svg></div><b>${u[0]}</b><span class="d">${u[1]}</span>`);
-    d.style.left = (i % 2)*462 + 'px'; d.style.top = Math.floor(i/2)*352 + 'px'; d.dataset.on = 'u1:' + (0.2 + i*0.4).toFixed(2); $('#v-use').append(d);
-  });
-  { const a = el('div', '', `<em style="width:10px;height:10px;background:var(--red);transform:rotate(45deg);display:inline-block"></em>Advisory is a separate service, behind a firewall.`); a.id = 'adv60'; a.style.top = '716px'; a.dataset.cut = 'short'; a.dataset.on = 'u1:2.2'; $('#v-use').append(a); }
-  WHO.forEach((w, i) => { const d = el('div', 'who card', `<b>${w[0]}</b><span>${w[1]}</span>`); d.style.top = (20 + i*152) + 'px'; d.dataset.on = 'w1:' + (0.2 + i*0.45).toFixed(2); $('#v-who').append(d); });
   $$('[data-cut]').forEach(e => { if (e.dataset.cut !== CUT) e.remove(); });
   for (const p of $$('.draw')) if (!p.style.getPropertyValue('--len') && p.getTotalLength) p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2);
 }
+
+
+const FXS = [];   // custom scene effects, each f(t)
+/* ===================== TEMPLATES (Phase 7) =====================
+   Every beat in film-data names its template. list: a chapter title and grouped names (databases, observatories,
+   research, for you); feature: icon, name, one line, a small drawing; app: download sign and QR; end: the end card's
+   kinetic word. Hand-made scenes (building, record, security close-up, news, Ask, Report AI bias, Lab) stay in the body.
+   A template adds the scene's .tx and .vis to the stage; the generic engine (index/seek) animates them like any other. */
+const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const NUMW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const OBS_ICON = { 'frontier-ai-commitments': 'M4 20h6l3-9 5 18 4-13 2 4h8', 'policy-pipeline': 'M6 4h14l6 6v18H6zM20 4v6h6M10 16h12M10 21h8',
+  'safety-risk': 'M16 3 5 7v8c0 7 5 11 11 14 6-3 11-7 11-14V7zM11 16l4 4 7-8', 'ai-society': 'M4 27V15h6v12M13 27V6h6v21M22 27V11h6v16M2 27h28' };
+// the beat's own words (film wording; docs/WORDING-PACK-MONDAY.md "Phase 7"); {n} = the number of names shown
+const TPL_TEXT = {
+  d1: { k: '01 · Databases', h: 'The <u class="mk">record</u> of how AI is governed.', s: n => `${NUMW[n] ?? n} databases, in four groups.` },
+  o1: { k: '02 · Observatories', h: 'Watching how AI, and its effects, are <u class="mk">changing</u>.', sm: 1, s: n => `${NUMW[n] ?? n} observatories, each a view over the same records.` },
+  r1: { k: '03 · Research &amp; Analysis', h: 'What the records show, counted by <u class="mk">written rules</u>.', sm: 1, s: () => 'No AI. No ranking.' },
+  u1: { k: 'For you', h: 'Search. Cite. <u class="mk">Download</u>.', s: () => 'Open to everyone.' },
+};
+const visible = list => list.filter(g => isOn(g.feature)).map(g => ({ ...g, items: g.items.filter(i => isOn(i.feature)) })).filter(g => g.items.length);
+function txEl(id, t, n){
+  const d = el('div', 'tx'); d.dataset.beat = id;
+  d.innerHTML = `<div class="k">${t.k}</div><div class="h${t.sm ? ' sm' : ''}">${t.h}</div><div class="s">${t.s(n)}</div>`;
+  return d;
+}
+function visEl(id){ const v = el('div', 'vis'); v.id = 'v-' + id; v.dataset.beats = id; v.dataset.lag = '1'; return v; }
+// list of groups: one card per group, the names arriving in sequence
+function tplGroups(id, groups, color){
+  const v = visEl(id), g = el('div', 'g4'); let t = .2, n = 0;
+  groups.forEach(gr => {
+    const c = el('div', 'grp4 card'); c.style.setProperty('--c', gr.color || color); c.dataset.on = `${id}:${t.toFixed(2)}`; t += .12;
+    c.append(el('div', 'gh', `<b>${esc(gr.title)}</b>`));
+    gr.items.forEach(it => { n++;
+      const r = el('div', 'dbrow', `<em></em>${esc(it.name)}`); r.dataset.on = `${id}:${(t += .1).toFixed(2)}`;
+      if (it.id === 'enforcement'){ r.id = 'rowEnf'; r.classList.add('hl'); }
+      c.append(r);
+      (it.views || []).filter(w => isOn(w.feature)).forEach(w => { const r2 = el('div', 'dbrow sub', `<i>↳</i>${esc(w.name)}`); r2.dataset.on = `${id}:${(t += .1).toFixed(2)}`; c.append(r2); });
+    });
+    t += .08; g.append(c);
+  });
+  v.append(g); return [v, n];
+}
+// list of cards: one card per item with its one-liner (observatories)
+function tplCards(id, items){
+  const v = visEl(id);
+  items.forEach((o, i) => {
+    const c = el('div', 'obl card', `<svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="#2F5D62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${OBS_ICON[o.slug] || OBS_ICON['policy-pipeline']}"/></svg><b>${esc(o.name)}</b><span>${esc(o.line)}</span>`);
+    c.style.top = (i*196) + 'px'; c.dataset.on = `${id}:${(0.2 + i*0.4).toFixed(2)}`; if (o.slug === 'safety-risk') c.id = 'obRisk';
+    v.append(c);
+  });
+  return [v, items.length];
+}
+// feature: icon, name, one line, a small drawing (a search box typed out when the beat names `typed`)
+function tplFeature(id, b){
+  const tx = el('div', 'tx'); tx.dataset.beat = id;
+  tx.innerHTML = `<div class="k">${b.kicker}</div><div class="h">${b.title}</div><div class="s">${esc(b.line)}</div>`;
+  const v = visEl(id);
+  const c = el('div', 'ftc card', `<div class="fi"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#161A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[b.icon] || ICON.search}"/></svg></div><b>${esc(b.name)}</b><span class="l">${esc(b.cardLine || b.line)}</span>` + (b.typed ? `<div class="box" data-typed="${esc(b.typed)}"></div>` : ''));
+  c.dataset.on = `${id}:0.2`; v.append(c);
+  if (b.typed) FXS.push(t => { const T = TL[id]; if (!T || t < T.s || t > T.e) return; const box = c.querySelector('.box'), q = box.dataset.typed;
+    const k = Math.round(q.length*clamp((t - T.s - LAG - .6)/1.6)); box.textContent = q.slice(0, k) + (k < q.length ? '▍' : ''); });
+  return [tx, v];
+}
+// app: the download sign and the QR code to aipolicy.ai/get-app/ (no store badges: it is an installable web app)
+function tplApp(id){
+  const A = FD.app, tx = el('div', 'tx'); tx.dataset.beat = id;
+  tx.innerHTML = `<div class="k">${esc(A.eyebrow)}</div><div class="h">${esc(A.titleLead)} <u class="mk">${esc(A.titleAccent)}</u></div><div class="s">${esc(A.url)}</div>`;
+  const v = visEl(id);
+  const qr = A.qrPath ? `<svg viewBox="0 0 ${A.qrSize} ${A.qrSize}" shape-rendering="crispEdges"><path class="draw" d="${A.qrPath}" stroke="#161A22" stroke-width="1" fill="none"/></svg>` : '';
+  const c = el('div', 'appc card', `<div class="at"><div class="mono-k">${esc(A.eyebrow)}</div><h4>${esc(A.titleLead)} <span class="red">${esc(A.titleAccent)}</span></h4><div class="dl"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON.download}"/></svg>${esc(A.download)}</div></div><div class="qr">${qr}<span>${esc(A.qr)}</span><u>${esc(A.url)}</u></div>`);
+  c.dataset.on = `${id}:0.2`; v.append(c);
+  FXS.push(t => { const T = TL[id]; if (!T) return; setD(c.querySelector('.qr .draw'), (t - T.s - LAG - .5)/1.8); });   // the QR code draws itself in
+  return [tx, v];
+}
+function templates(){
+  const stage = $('#stage'), anchor = $('#chrome');
+  const add = (...els) => els.forEach(e => stage.insertBefore(e, anchor));
+  for (const id of ORDER){
+    const b = BEATS.find(x => x[0] === id)[4], T = TL[id].tpl;
+    if (T === 'list'){
+      let r;
+      if (b.list === 'databases') r = tplGroups(id, visible(FD.databases), '#8E2E24');
+      else if (b.list === 'observatories') r = tplCards(id, FD.observatories);
+      else if (b.list === 'research') r = tplGroups(id, visible(FD.research).map(g => ({ ...g, color: '#7A5C3E' })), '#7A5C3E');
+      else r = tplGroups(id, visible(FD.forYou).map(g => ({ ...g, color: '#B23B2E' })), '#B23B2E');
+      add(txEl(id, TPL_TEXT[id] || { k: '', h: '', s: () => '' }, r[1]), r[0]);
+    } else if (T === 'feature' && !document.querySelector(`[data-beat="${id}"]`)) add(...tplFeature(id, b));
+    else if (T === 'app') add(...tplApp(id));
+  }
+  // the short cut keeps its one line on Advisory at the end of "For you"
+  if (CUT === 'short' && $('#v-u1')){ const a = el('div', '', `<em style="width:10px;height:10px;background:var(--red);transform:rotate(45deg);display:inline-block"></em>Advisory is a separate service, behind a firewall.`); a.id = 'adv60'; a.dataset.on = 'u1:1.8'; $('#v-u1').append(a); }
+}
+// the kinetic word of the tag lines (owner, 7 Dec 2026: "Fair AI, for all." then "Safe AI, for all.", only the red word changing)
+FXS.push(t => {
+  for (const tag of $$('[data-kinetic]')){
+    const b = TL[tag.closest('[data-beat]')?.dataset.beat]; if (!b || t < b.s || t > b.e) continue;
+    const W = FD.end.words, k = tag.querySelector('.kw'), lt = t - b.s, sw = b.d*.5;     // the word changes half-way through the beat
+    const i = lt < sw ? 0 : 1, p = eio((lt - sw + .25)/.5);
+    k.textContent = W[Math.min(i, W.length - 1)];
+    const o = lt < sw - .25 ? 1 : lt < sw ? 1 - eio((lt - sw + .25)/.25) : eo((lt - sw)/.35);
+    k.style.opacity = o.toFixed(3); k.style.transform = `translate3d(0,${((1 - o)*(lt < sw ? -.25 : .25)).toFixed(3)}em,0)`;
+  }
+});
 
 /* ---------- generic animation lists ---------- */
 let TX = [], VIS = [], FULL = [];
@@ -953,7 +959,7 @@ function chrome(t){
 const setD = (e, v) => e && e.style.setProperty('--d', clamp(v).toFixed(4));
 
 /* ---------- custom scene effects ---------- */
-const FXS = [];
+
 let GEO = null;
 function geo(){
   const st = $('#stage').getBoundingClientRect(), vp = $('#v-problem');
@@ -1051,7 +1057,7 @@ FXS.push(t => {
 });
 
 // databases: the enforcement row lights up before the record opens
-FXS.push(t => { const b = TL.d1; if (!b) return; $('#rowEnf').style.setProperty('--hl', TL.d2 ? eo((t - (b.e - 1.9))/.6).toFixed(3) : 0); });
+FXS.push(t => { const b = TL.d1; if (!b || !$('#rowEnf')) return; $('#rowEnf').style.setProperty('--hl', TL.d2 ? eo((t - (b.e - 1.9))/.6).toFixed(3) : 0); });
 FXS.push(t => { const b = TL.d2; if (!b) return; setD($('#annRec .draw'), (t - b.s - 2.9)/.9); });
 // matrix: lights up cell by cell, then the camera pushes in on one row and one cell opens
 FXS.push(t => {
@@ -1071,7 +1077,7 @@ FXS.push(t => {
   [...$('#mpanel').children].forEach((c, i) => { c.style.opacity = eo((lt - zt - 1.8 - i*.12)/.6).toFixed(3); });
 });
 // observatories: the risk card is marked before the security scene
-FXS.push(t => { const b = TL.o1; if (!b || !TL.o3) return; const e = $('#obRisk'); e.style.boxShadow = `0 0 0 ${(eo((t - (b.e - 1.6))/.5)*4).toFixed(2)}px rgba(178,59,46,.55), 0 18px 40px -22px rgba(22,26,34,.22)`; });
+FXS.push(t => { const b = TL.o1; if (!b || !TL.o3 || !$('#obRisk')) return; const e = $('#obRisk'); e.style.boxShadow = `0 0 0 ${(eo((t - (b.e - 1.6))/.5)*4).toFixed(2)}px rgba(178,59,46,.55), 0 18px 40px -22px rgba(22,26,34,.22)`; });
 // living chart
 FXS.push(t => { const b = TL.o2; if (!b || t < b.s || t > b.e) return; const lt = t - b.s;
   $$('#chartsvg .cb').forEach(r => { const h = +r.dataset.h*eo((lt - .5 - (+r.dataset.i)*.12)/.7); r.setAttribute('height', h.toFixed(2)); r.setAttribute('y', (470 - h).toFixed(2)); });
@@ -1081,8 +1087,6 @@ FXS.push(t => { const b = TL.o3; if (!b || t < b.s || t > b.e) return; const lt 
   $$('#secgrid .cell').forEach(c => { const p = eo((lt - .5 - (+c.dataset.k)*.09)/.45); c.style.opacity = p.toFixed(3); c.style.transform = `scale(${(.7 + .3*p).toFixed(3)})`; });
   $$('#secgrid .rl').forEach((c, i) => c.style.opacity = eo((lt - .4 - i*.09)/.45).toFixed(3));
   $$('#secgrid .cl').forEach((c, i) => c.style.opacity = eo((lt - .4 - i*.09)/.45).toFixed(3)); });
-FXS.push(t => { const b = TL.r1; if (!b || t < b.s || t > b.e) return; const lt = t - b.s - LAG;
-  $$('.tb').forEach((r, i) => { const h = +r.dataset.h*eo((lt - 1.2 - i*.07)/.7); r.setAttribute('height', h.toFixed(2)); r.setAttribute('y', (180 - h).toFixed(2)); }); });
 // Ask aipolicy: the question is typed, the records are searched, the answer cites its record
 FXS.push(t => {
   const b4 = TL.r4; if (!b4) return; const b3 = TL.r3, s = (b3 || b4).s; if (t < s || t > b4.e) return;
@@ -1107,6 +1111,36 @@ FXS.push(t => { const b = TL.rb; if (!b || t < b.s || t > b.e) return; const lt 
 FXS.push(t => { const b = TL.rl; if (!b || t < b.s || t > b.e) return; const lt = t - b.s;
   setD($('#labline .draw'), (lt - .2)/2.4); $$('.lab svg .draw').forEach((p, i) => setD(p, (lt - 1.5 - i*.45)/.5)); });
 
+
+/* ---------- check mode (?check=1): seek to the middle of every beat; report text outside its box or overlapping ---------- */
+window.labelBeat = id => { $('#blabel').textContent = id; };
+function check(){
+  const st = $('#stage').getBoundingClientRect(), problems = [], beats = [];
+  const leafs = () => $$('#stage *').filter(e => !e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+    .filter(e => { let x = e; while (x && x.id !== 'stage'){ const cs = getComputedStyle(x); if (cs.visibility === 'hidden' || +cs.opacity < .6 || cs.display === 'none') return false; x = x.parentElement; } return true; });
+  const textRect = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+  for (const id of ORDER){
+    const T = TL[id], t = T.s + T.d*.62; seek(t);
+    const L = leafs().filter(e => !e.closest('#chrome') && !e.closest('#bldwrap') && !e.closest('#v-problem') && e.id !== 'blabel');
+    const R = L.map(e => [e, textRect(e)]).filter(([, r]) => r.width > 1 && r.height > 1);
+    for (const [e, r] of R){
+      const what = (e.innerText || '').trim().slice(0, 50);
+      if (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1 || r.bottom > st.bottom + 1) problems.push({ beat: id, kind: 'outside stage', text: what });
+      const box = e.closest('.card'); if (box && box !== e){ const b = box.getBoundingClientRect(); if (r.right > b.right + 2 || r.bottom > b.bottom + 2 || r.left < b.left - 2) problems.push({ beat: id, kind: 'outside its box', text: what }); }
+      if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow === 'hidden') problems.push({ beat: id, kind: 'cut off', text: what });
+    }
+    for (let a = 0; a < R.length; a++) for (let b = a + 1; b < R.length; b++){
+      const [ea, ra] = R[a], [eb, rb] = R[b]; if (ea.contains(eb) || eb.contains(ea)) continue;
+      const ix = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), iy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      // glyph boxes of adjacent lines touch (line-height below the font's box): only a real overlap counts
+      if (ix > 4 && iy > .4*Math.min(ra.height, rb.height)) problems.push({ beat: id, kind: 'overlap', text: (ea.innerText || '').trim().slice(0, 40) + ' / ' + (eb.innerText || '').trim().slice(0, 40) });
+    }
+    beats.push({ id, mid: +t.toFixed(2), chapter: T.ch, template: T.tpl });
+  }
+  seek(0);
+  return { variant: VARIANT, cut: CUT, orient: ORIENT, total: +TOTAL.toFixed(2), beats, problems, ok: problems.length === 0 };
+}
+
 /* ---------- boot ---------- */
 window.FILM = { total: 0, fps: FPS, timeline: null, texts: null, variant: VARIANT, cut: CUT };
 document.fonts.ready.then(async () => {
@@ -1115,19 +1149,22 @@ document.fonts.ready.then(async () => {
   FILM.total = TOTAL; FILM.timeline = ORDER.map(i => ({ id: i, start: +TL[i].s.toFixed(3), end: +TL[i].e.toFixed(3), chapter: TL[i].ch }));
   const clean = s => s.replace(/\s+/g, ' ').trim();
   const bldText = { h1: 'Gazettes & legislatures · Regulators & courts · Public registers · AI developers · Research', h2: 'COLLECT · CHECK · EVIDENCE CLASS · ONE MONTHLY CYCLE · Follow one record: ' + FOLLOW.slice(0, 3).join(' / '),
-    h3: 'REVIEW GATE · A PERSON APPROVES · Follow one record: ' + FOLLOW[3], h4: 'RECORDS · EACH KEPT ONCE · SEARCH INDEX · Follow one record: ' + FOLLOW[4],
+    h3: 'REVIEW GATE · WHAT FAILS IS HELD · Follow one record: ' + FOLLOW[3], h4: 'RECORDS · EACH KEPT ONCE · SEARCH INDEX · Follow one record: ' + FOLLOW[4],
     a0: 'Databases · Observatories · Research & Analysis · News & Publications · ' + TERRACE.map(x => x[1]).join(' · ') + ' · aipolicy SECTION A–A · HOW IT IS BUILT · NOT TO SCALE',
     f1: 'FIREWALL · Advisory, separate paid service · NEXT DOOR, NOT INSIDE · Works from what is already public. · Findings never reach Advisory clients before they are published.' };
   FILM.texts = ORDER.map(i => {
     const tx = document.querySelector(`[data-beat="${i}"]`);
-    const lines = [...tx.children].map(c => [c.className.split(' ')[0] || (c.id === 'logoBig' || c.id === 'logoEnd' ? 'logo' : ''), c.id === 'logoBig' || c.id === 'logoEnd' ? 'aipolicy' : clean(c.innerText)]).filter(x => x[1]);
+    const lines = [...tx.children].map(c => [c.className.split(' ')[0] || (c.id === 'logoBig' || c.id === 'logoEnd' ? 'logo' : ''), c.id === 'logoBig' || c.id === 'logoEnd' ? 'aipolicy' : c.hasAttribute('data-kinetic') ? `${FD.end.still} AI, for all.` : clean(c.innerText)]).filter(x => x[1]);
     const vis = $$('.vis').find(v => v.dataset.beats.split(' ').includes(i));
     let vt = vis ? clean(vis.innerText) : (bldText[i] || '');
     if (i === 'r3' || i === 'r4') vt = 'Question typed: ' + ASK_Q + ' · ' + vt;
+    if (i === 'b1' || i === 'c1') vt = 'Kinetic word: ' + FD.end.words.join(' → ');
     return { id: i, start: TL[i].s, end: TL[i].e, lines, visual: vt };
   });
   seek(parseFloat(Q.get('t') || 0));
+  if (Q.get('label')) $('#blabel').style.display = 'block';
   window.READY = true;
+  if (Q.get('check')){ window.CHECK = check(); console.log(JSON.stringify(window.CHECK)); }
   if (Q.get('play')){ const t0 = performance.now(); (function loop(){ const t = ((performance.now() - t0)/1000) % TOTAL; seek(t); requestAnimationFrame(loop); })(); }
 });
 

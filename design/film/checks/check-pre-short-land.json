@@ -1,0 +1,88 @@
+{
+ "variant": "pre",
+ "cut": "short",
+ "orient": "land",
+ "total": 50.6,
+ "beats": [
+  {
+   "id": "p1",
+   "mid": 2.11,
+   "chapter": "intro",
+   "template": "hand"
+  },
+  {
+   "id": "b1",
+   "mid": 5.63,
+   "chapter": "intro",
+   "template": "hand"
+  },
+  {
+   "id": "h1",
+   "mid": 8.86,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "h2",
+   "mid": 12.6,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "h3",
+   "mid": 16.31,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "a0",
+   "mid": 19.46,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "d1",
+   "mid": 23.58,
+   "chapter": "db",
+   "template": "list"
+  },
+  {
+   "id": "d2",
+   "mid": 27.51,
+   "chapter": "db",
+   "template": "closeup"
+  },
+  {
+   "id": "o1",
+   "mid": 31.53,
+   "chapter": "obs",
+   "template": "list"
+  },
+  {
+   "id": "r1",
+   "mid": 36.05,
+   "chapter": "res",
+   "template": "list"
+  },
+  {
+   "id": "n1",
+   "mid": 40.53,
+   "chapter": "news",
+   "template": "hand"
+  },
+  {
+   "id": "u1",
+   "mid": 44.93,
+   "chapter": "use",
+   "template": "list"
+  },
+  {
+   "id": "c1",
+   "mid": 49.08,
+   "chapter": "end",
+   "template": "end"
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

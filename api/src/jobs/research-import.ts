@@ -213,7 +213,7 @@ export function targetOf(dataset: ResearchDataset, x: ResearchLine): Target {
       }
       return { kind: 'unsupported', dataset: 'rules-in-practice', why: 'the line names no part (standards, governance or state-duties) and has none of their key fields' };
     case 'observatories': {
-      const id = String(x.record_dataset ?? 'observatory-developments');
+      const id = String(x.record_dataset ?? observatoryRecordDataset(x));
       return OBSERVATORY_RECORD_DATASETS.includes(id) ? scaffold(id) : { kind: 'unsupported', dataset: id, why: `"${id}" is not an observatory record dataset (${OBSERVATORY_RECORD_DATASETS.join(', ')})` };
     }
   }
@@ -255,7 +255,143 @@ export function aliased(t: Target, x: ResearchLine): ResearchLine {
     if (/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(c)) { out.country = c.slice(0, 2); if (t.kind === 'scaffold' && out.jurisdiction == null) out.jurisdiction = c; }
     else if (out.country == null && /^([A-Z]{2}|EU|INT)$/.test(c)) out.country = c;
   }
-  return t.kind === 'law' ? lawShape(out) : out;
+  return t.kind === 'law' ? lawShape(out) : OBSERVATORY_RECORD_DATASETS.includes(t.dataset) && isObservatoryResearchLine(out) ? observatoryShape(t.dataset, out) : out;
+}
+
+// ------------------------------------------------------------------ observatories (Phase 3, briefs 8-11)
+/**
+ * The observatory research files are written in ONE shared shape for the four observatories (observatory by its public
+ * name, tracker, record_type, kind and evidence status in words, plus the facts of each kind: closing dates, survey
+ * fieldwork, citations). The record definitions are narrower. A line goes to:
+ *   - ai-models          when record_type is "ai-models" and it names the model (model_name);
+ *   - strategic-measures when record_type is "strategic-measures" and its track is "investment" (the table holds public AI
+ *     investments only, migration 355; export controls and thresholds are kept as developments, Law & Standards holds them);
+ *   - otherwise the generic item of every observatory, observatory-developments (a dated development with its source's
+ *     own words). The specialised definitions (risk register, indicators, opinion, frameworks) need coded fields the
+ *     research does not carry (question wording, series keys, risk domains); a line is never forced into them.
+ * Values are coded by fixed tables (observatory, kind, evidence status, weights access); a value the table does not know
+ * is left as written, so the record definition refuses it and the record is held for a person (never guessed). The facts
+ * the target has no field for (status in words, opening and closing dates, fieldwork, sample, citation) are kept in the
+ * record's summary as the research states them, and the research's record_type and tracker in selection_basis.
+ */
+const code = (v: unknown) => String(v ?? '').trim().toLowerCase().replace(/&/g, ' ').replace(/[\s/-]+/g, '_').replace(/_+/g, '_');
+/** A line in the shared research shape (observatory named in words, or a record_type), not already in a definition's own fields. */
+export function isObservatoryResearchLine(x: ResearchLine): boolean {
+  return x.record_type != null || x.tracker != null || (typeof x.observatory === 'string' && /\s/.test(x.observatory));
+}
+export function observatoryRecordDataset(x: ResearchLine): string {
+  const rt = String(x.record_type ?? '').trim();
+  if (rt === 'ai-models' && str(x.model_name)) return 'ai-models';
+  // Strategic Measures holds public AI investments only (migration 355): thresholds and export controls are governance
+  // instruments of AI Law & Standards, so such a line is kept as a dated development of its observatory (never forced in)
+  if (rt === 'strategic-measures' && code(x.track) === 'investment') return 'strategic-measures';
+  return 'observatory-developments';
+}
+/** The observatory key of a line: the public name and its tracker → the observatory the records are kept under (grouping.ts). */
+export function observatoryKey(name: unknown, tracker: unknown): string | null {
+  const n = String(name ?? '').toLowerCase(), tr = code(tracker);
+  if (/^(frontier-ai|ai-safety|ai-risk|ai-geopolitics|ai-socioeconomic|ai-research)$/.test(n)) return n;
+  if (/frontier/.test(n)) return ['export_controls', 'thresholds', 'strategies', 'instruments'].includes(tr) ? 'ai-geopolitics' : 'frontier-ai';
+  if (/policy pipeline|geopolitic/.test(n)) return 'ai-geopolitics';
+  if (/safety|risk/.test(n)) return ['assessments', 'incidents', 'risks', 'risk'].includes(tr) ? 'ai-risk' : /risk/.test(n) && !/safety/.test(n) ? 'ai-risk' : 'ai-safety';
+  if (/society|socioeconomic/.test(n)) return 'ai-socioeconomic';
+  if (/research/.test(n)) return 'ai-research';
+  return null;
+}
+const DEVELOPMENT_KIND: [RegExp, string][] = [
+  [/^model[ _]release/, 'model_release'], [/^compute/, 'compute_infrastructure'], [/^conference|workshop/, 'conference'], [/incident/, 'incident'],
+  [/evaluation|assessment/, 'evaluation'], [/survey|statistic|indicator/, 'statistic'], [/^analysis|^research|study/, 'research_milestone'],
+  [/strategy|investment programme|public programme/, 'strategy_or_investment'],
+  // a consultation, an export rule or an investment restriction is a policy instrument a public body publishes (draft or final)
+  [/framework|policy|guidance|guideline|consultation|export control|restriction|rule|order|prohibition/, 'framework_or_policy'],
+];
+export function developmentKind(v: unknown): string | null {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (!s) return null;
+  return DEVELOPMENT_KIND.find(([re]) => re.test(s))?.[1] ?? s;
+}
+export function evidenceCode(v: unknown): string | null {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (!s) return null;
+  if (/^announced by (the|its) actor/.test(s)) return 'announced_by_actor';
+  if (/^official record/.test(s)) return 'official_record';
+  if (/^reported by (a )?third party/.test(s)) return 'reported_by_third_party';
+  if (/^scheduled by (its|the) organi[sz]er/.test(s)) return 'scheduled_by_organiser';
+  return code(s);
+}
+export function weightsCode(v: unknown): string | null {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (!s) return null;
+  if (/^open[ _-]weights?/.test(s)) return 'open_weights';
+  if (/^closed[ _-]weights?/.test(s)) return 'closed_weights';
+  if (/^not[ _-]stated/.test(s)) return 'not_stated';
+  return code(s);
+}
+const NOT_STATED_TEXT = /^not (stated|captured|recorded|given)\b/i;
+const GAZETTE_HOST = /(^|\.)(federalregister\.gov|govinfo\.gov|legislation\.gov\.uk|eur-lex\.europa\.eu)$/;
+const hostOfUrl = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+/** Facts the target has no field for, kept in the summary as the research states them (never re-worded into a status). */
+const SUMMARY_FACTS: [string, string][] = [
+  ['instrument_type', 'Instrument'], ['status', 'Status'], ['citation', 'Citation'], ['document_number', 'Document number'], ['rin', 'RIN'], ['signed_on', 'Signed'], ['published_on', 'Published'],
+  ['effective_on', 'Takes effect'], ['opens_on', 'Opens'], ['closes_on', 'Closes'], ['comments_close_on', 'Comments close'], ['application_deadline', 'Applications close'], ['scheduled_for', 'Scheduled for'],
+  ['upcoming_date', 'Next date'], ['incident_date', 'Incident date'], ['affected_party', 'Affected party'], ['risk_category', 'Risk category'], ['evidence_level', 'Evidence level'], ['assessed_by', 'Assessed by'],
+  ['subject_position', 'Position of the subject'], ['framework_name', 'Framework'], ['version', 'Version'], ['model', 'Model'], ['indicator', 'Indicator'], ['value', 'Value'], ['fieldwork', 'Fieldwork'],
+  ['sample_size', 'Sample'], ['method', 'Method'], ['data_source', 'Data source'], ['source_survey', 'Survey'], ['outcome', 'Outcome'], ['countries', 'Countries'], ['also_in', 'Also in'],
+];
+/** The meta fields of a research line, kept whatever the target. */
+const LINE_META = ['id', 'quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'translation', 'names_private_individual', 'possible_duplicate_of', 'record_dataset', 'date_retrieved', 'title', 'jurisdiction', 'country'];
+export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine {
+  const out: ResearchLine = {};
+  for (const k of LINE_META) if (x[k] !== undefined) out[k] = x[k];
+  const used = new Set<string>(LINE_META);
+  const take = (k: string) => { used.add(k); const v = x[k]; return typeof v === 'string' && NOT_STATED_TEXT.test(v.trim()) ? null : v ?? null; };
+  const actors = Array.isArray(x.actors) ? (x.actors as unknown[]).map(String) : typeof x.actors === 'string' ? [x.actors] : [];
+  const evidence = evidenceCode(x.evidence_status);
+  const primary = cleanUrl(x.source_url) ?? x.sources?.[0]?.url ?? null;
+  let sourceType: (s: ResearchSource) => string;
+  if (dataset === 'ai-models') {
+    used.add('developer'); used.add('weights_access'); used.add('modalities');
+    Object.assign(out, { model_name: take('model_name'), developer_name: x.developer_name ?? x.developer ?? actors[0] ?? null, announced_on: take('announced_on') ?? x.event_date ?? null,
+      weights_access: weightsCode(x.weights_access) ?? 'not_stated', licence_stated: take('licence_stated'), parameters_stated: take('parameters_stated'), model_card_url: take('model_card_url'),
+      framework_stated: take('framework_stated'), version_label: take('version_label'), announcement_url: primary });
+    if (Array.isArray(x.modalities) && x.modalities.length) { out.modalities = (x.modalities as unknown[]).map((m) => code(m)); out.modalities_source_url = primary; }   // database rule aim_stated_with_source
+    if (out.framework_stated) out.framework_source_url = primary;
+    if (out.weights_access !== 'not_stated') out.weights_source_url = primary;
+    const devHost = hostOfUrl(primary);
+    sourceType = (s) => (hostOfUrl(s.url) === devHost || /announcement|blog|news/i.test(String(s.title ?? '')) ? 'developer_announcement' : 'other');
+  } else if (dataset === 'strategic-measures') {
+    const title = String(x.title ?? '');
+    const bis = actors.some((a) => /Bureau of Industry and Security/i.test(a));
+    const status = code(x.status);
+    Object.assign(out, { track: code(take('track')), jurisdiction: x.jurisdiction ?? null, event_date: take('event_date'), effective_date: take('effective_on') ?? take('effective_date'),
+      measure_type: /entity list/i.test(title) ? 'entity_listing' : bis ? 'export_rule' : null, issuing_body: actors.length === 1 ? actors[0] : null,
+      status: status === 'in_force' ? 'in_force' : null, status_quote: status === 'in_force' ? str(x.quotes?.status) : null, status_url: status === 'in_force' && str(x.quotes?.status) ? primary : null,
+      fr_document_number: take('document_number'), source_url: take('source_url'), source_publisher: take('source_publisher'), source_quote: take('source_quote'), evidence_status: evidence });
+    if (out.status) used.add('status');
+    used.add('evidence_status');
+    sourceType = (s) => (GAZETTE_HOST.test(hostOfUrl(s.url)) ? 'official_record' : 'official_page');
+  } else {
+    used.add('observatory'); used.add('kind'); used.add('evidence_status'); used.add('actors');
+    Object.assign(out, { observatory: observatoryKey(x.observatory, x.tracker) ?? x.observatory, kind: developmentKind(x.kind), actors, event_date: take('event_date'),
+      source_url: take('source_url'), source_publisher: take('source_publisher'), source_quote: take('source_quote'), evidence_status: evidence, official_url: take('official_url'), location: take('location') });
+    const pub = String(x.source_publisher ?? '').toLowerCase();
+    const own = actors.some((a) => pub && (pub.includes(a.toLowerCase().replace(/\s*\(.*\)$/, '')) || a.toLowerCase().includes(pub)));
+    sourceType = (s) => evidence === 'announced_by_actor' ? 'actor_announcement' : evidence === 'official_record' ? (GAZETTE_HOST.test(hostOfUrl(s.url)) ? 'official_record' : 'official_page')
+      : evidence === 'scheduled_by_organiser' ? 'official_page' : own ? 'official_page' : 'other';
+  }
+  // the facts the target has no field for: kept in the summary, as written
+  const facts: string[] = [];
+  for (const [k, label] of SUMMARY_FACTS) {
+    if (used.has(k) || x[k] == null || out[k] != null) continue;
+    const v = Array.isArray(x[k]) ? (x[k] as unknown[]).join(', ') : typeof x[k] === 'object' ? JSON.stringify(x[k]) : String(x[k]);
+    if (v.trim()) facts.push(`${label}: ${v.trim()}`);
+  }
+  const summary = [str(x.summary), facts.join('. ')].filter(Boolean).join(' ');
+  if (summary) out.summary = summary.length > 1500 ? `${summary.slice(0, 1496)} ...` : summary;
+  out.selection_basis = `Phase 3 research 2026-12 (${[x.observatory, x.tracker, x.record_type].filter(Boolean).join(' · ')})`.slice(0, 300);
+  out.sources = (x.sources ?? []).map((s, i) => ({ ...s, source_type: s.source_type ?? s.type ?? sourceType(s), role: s.role ?? (i === 0 ? 'establishes_status' : 'supporting') }));
+  for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
+  return out;
 }
 
 const LAW_DATES = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
@@ -333,7 +469,10 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     const tb = t.def!.recordType;
     const cols = new Set((await db.query<{ c: string }>(`SELECT column_name AS c FROM information_schema.columns WHERE table_name = $1`, [tb])).rows.map((r) => r.c));
     const dcol = ['date_key', 'event_date', 'decided_on', 'published_on'].find((c) => cols.has(c));
-    const jcol = cols.has('jurisdiction') ? `coalesce(t.jurisdiction, t.country)` : cols.has('country') ? 't.country' : 'NULL';
+    // the country may sit on the record (obs_records.country) or on the specific table; a specific table may have only one of them
+    const rcols = new Set((await db.query<{ c: string }>(`SELECT column_name AS c FROM information_schema.columns WHERE table_name = 'obs_records'`)).rows.map((r) => r.c));
+    const jparts = [cols.has('jurisdiction') ? 't.jurisdiction' : null, cols.has('country') ? 't.country' : null, rcols.has('country') ? 'r.country' : null].filter(Boolean);
+    const jcol = jparts.length > 1 ? `coalesce(${jparts.join(', ')})` : jparts[0] ?? 'NULL';
     put((await db.query<any>(`SELECT r.id, r.title, ${dcol ? `t.${dcol}::text` : 'NULL'} AS d, ${jcol} AS j FROM obs_records r JOIN ${tb} t ON t.id = r.id WHERE r.dataset = $1`, [t.dataset])).rows);
   } else if (t.kind === 'incident' && await has('im_cases')) {
     put((await db.query<any>(`SELECT case_id AS id, url FROM im_sources`)).rows);
@@ -512,6 +651,8 @@ export function outcomeIssues(t: Target, x: ResearchLine): string[] {
     const text = `${str(x.notes) ?? ''} ${str(x.check?.notes) ?? ''}`;
     return UPDATE_OF_EXISTING.test(text) ? ['probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice'] : [];
   }
+  if (OBSERVATORY_RECORD_DATASETS.includes(t.dataset) && str(x.possible_duplicate_of))
+    return [`possible duplicate of an existing record (research note: ${str(x.possible_duplicate_of)!.slice(0, 300)}): held so a person decides whether it is new or belongs to that record, never shown twice`];
   if (t.dataset !== 'accountability' || String(x.record_kind ?? '').trim().toLowerCase() !== 'remedy_outcome') return [];
   const v = (k: string) => { const s = x[k] == null ? null : Array.isArray(x[k]) ? (x[k] as unknown[]).join(', ') : typeof x[k] === 'object' ? JSON.stringify(x[k]) : String(x[k]); return s && s.trim() ? `${k}: ${s.trim()}` : null; };
   const kept = ['outcome_kind', 'outcome_date', 'outcome_status', 'amount', 'currency', 'people_covered', 'related_cases', 'practical_status', 'practical_text', 'practical_source'].map(v).filter(Boolean).join(' | ');
@@ -523,7 +664,7 @@ export function outcomeIssues(t: Target, x: ResearchLine): string[] {
  * guidance address) refuse it. It is therefore stored as "not assessed" (kept verbatim in the hold reason; never guessed).
  */
 export function asMechanism(t: Target, x: ResearchLine): ResearchLine {
-  if (!outcomeIssues(t, x).length) return x;
+  if (t.dataset !== 'accountability' || !outcomeIssues(t, x).length) return x;
   return { ...x, practical_status: 'not_assessed', practical_text: null, practical_source: null };
 }
 
@@ -865,7 +1006,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
       } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
       continue;
     }
-    if (o.dryRun) { const r = [...d.holdReasons, ...extra]; push({ id: null, research_id: rid, target: t.dataset, outcome: d.publish && !extra.length ? 'published' : 'held', reason: r.join('; ') || null }); continue; }
+    if (o.dryRun) { const r = [...d.holdReasons, ...extra, ...(t.kind === 'scaffold' ? mapScaffold(t.def!, asMechanism(t, x)).issues.map((i) => `clean step: ${i}`) : [])]; push({ id: null, research_id: rid, target: t.dataset, outcome: r.length ? 'held' : 'published', reason: r.join('; ') || null }); continue; }
     const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
     const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };
     try {

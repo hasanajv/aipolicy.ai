@@ -1,0 +1,106 @@
+{
+ "variant": "pre",
+ "cut": "main",
+ "orient": "vert",
+ "total": 100.6,
+ "beats": [
+  {
+   "id": "p1",
+   "mid": 3.35,
+   "chapter": "intro",
+   "template": "hand"
+  },
+  {
+   "id": "b1",
+   "mid": 9.12,
+   "chapter": "intro",
+   "template": "hand"
+  },
+  {
+   "id": "h1",
+   "mid": 14.38,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "h2",
+   "mid": 20.91,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "h3",
+   "mid": 27.15,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "h4",
+   "mid": 32.42,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "a0",
+   "mid": 37.5,
+   "chapter": "how",
+   "template": "hand"
+  },
+  {
+   "id": "d1",
+   "mid": 43.86,
+   "chapter": "db",
+   "template": "list"
+  },
+  {
+   "id": "d2",
+   "mid": 50.07,
+   "chapter": "db",
+   "template": "closeup"
+  },
+  {
+   "id": "o1",
+   "mid": 56.54,
+   "chapter": "obs",
+   "template": "list"
+  },
+  {
+   "id": "o3",
+   "mid": 63.54,
+   "chapter": "obs",
+   "template": "closeup"
+  },
+  {
+   "id": "r1",
+   "mid": 70.66,
+   "chapter": "res",
+   "template": "list"
+  },
+  {
+   "id": "n1",
+   "mid": 77.99,
+   "chapter": "news",
+   "template": "hand"
+  },
+  {
+   "id": "u1",
+   "mid": 85.02,
+   "chapter": "use",
+   "template": "list"
+  },
+  {
+   "id": "f1",
+   "mid": 91.69,
+   "chapter": "end",
+   "template": "hand"
+  },
+  {
+   "id": "c1",
+   "mid": 98.17,
+   "chapter": "end",
+   "template": "end"
+  }
+ ],
+ "problems": [],
+ "ok": true
+}

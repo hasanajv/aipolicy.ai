@@ -1,0 +1,42 @@
+# The four observatories: written search rules (version 1, 8 Dec 2026)
+
+Used by the monthly research run (docs/prompts/MONTHLY-RESEARCH.md, section 2) for the Frontier AI & Commitments, AI Policy
+Pipeline, AI Safety & Risk and AI & Society observatories (definitions: docs/OBSERVATORIES.md). The sources named here are
+in the source registry (`api/src/modules/sources/code-sources.ts`) and linked to the observatories in
+`api/src/modules/observatories/sources.ts` (developer newsrooms also in `datasets/observatory-developments/sources.ts` and
+`datasets/ai-models/sources.ts`). Free public sources only. The actor's or the public body's own page is the source; other
+trackers, compilations and news are leads only. Opinion pieces are excluded.
+
+Every rule: work newest first, one time block at a time (anything with a date in the next 60 days first, then the last
+3 months, the rest of the year, the previous year, then one year at a time back as far as the source goes). Record each
+listing read and the date range covered, so the next run knows where to continue. Commitments have their own research
+(`../commitments/`) and are not repeated here.
+
+How a line is imported (`npm run research:import -- --dataset observatories`): a model release with a model name goes to
+AI Models; a public AI investment (track "investment") to Strategic Measures; everything else is a dated development of
+its observatory (Field Developments). Export controls and thresholds are kept as developments: the instruments themselves
+are AI Law & Standards records (migration 355).
+
+| Rule | Observatory | Where | What to read | Keywords (any) |
+|---|---|---|---|---|
+| OBS-1 | Frontier AI & Commitments | developer newsrooms already registered (`openai`, `google-deepmind`, `anthropic`, `mistral`, `meta-ai`, `microsoft-ai`, `aws-ml`, `deepseek`, `qwen`, `xai`, ...) | model releases, new variants, weights releases (licence and parameters as stated), system and model cards | introducing, release, model, weights, open model, system card |
+| OBS-2 | Frontier AI & Commitments | `nvidia`, `aws-ml`, other compute newsrooms | compute and infrastructure announcements (title rule COMPUTE_RULE) | data center, supercomputer, GPU, generally available, compute |
+| OBS-3 | AI Policy Pipeline; Frontier (chips) | Federal Register API (`us-federal-register`, `us-federal-register-bis`), gazette copies at `us-govinfo-federal-register` | presidential documents; BIS and Treasury rules; proposed rules and notices with an open comment date naming AI; statistical agencies' information collections | artificial intelligence, AI, **super intelligence**, advanced computing, semiconductor, outbound investment |
+| OBS-4 | AI Policy Pipeline; Safety & Risk | `eu-dsm-consultations`, `eu-dsm-ai-news`, `eu-ai-office` | consultations with opening and closing dates; AI Act application dates; AI Office calls and workshops | AI Act, artificial intelligence, consultation, guidelines, call, workshop |
+| OBS-5 | AI Policy Pipeline | `gb-govuk-ai-consultations`, `gb-govuk-ai-publications` (dates and departments from the GOV.UK content API) | open and closed consultations; guidance and toolkits | artificial intelligence, AI, data centres, EdTech |
+| OBS-6 | AI Safety & Risk | `gb-aisi-research`, `gb-aisi-evaluations`, `us-nist-caissi-evaluations`; developers' safety posts (`openai`, `anthropic`, `google-deepmind`); International AI Safety Report | official assessments and evaluations (scope limits quoted), incident reports, safety frameworks and safety cases | evaluation, assessment, incident, misalignment, safety case, framework, cyber |
+| OBS-7 | AI & Society | `int-pew-ai-topic`, `gb-ons-bics-ai`, `gb-govuk-ai-publications` (official statistics), `eu-eurostat-isoc-eb-ai`; next round: US Census BTOS, BLS, OECD, ILO | survey results with fieldwork, sample and question as stated; official indicators each release | artificial intelligence, AI use, survey, employment, exposure |
+| OBS-8 | all | the leads file of each batch (`leads.jsonl`) | leads become records only after the primary source is opened and read | - |
+
+Held for the owner, never auto-published: an incident whose own primary disclosure was not read; an incident naming
+companies whose public position was not read; a line marked as a possible duplicate of an existing record (merge or new
+record is a person's call); anything naming a private individual.
+
+Note on OBS-3: since Executive Order 14434 (29 Sep 2026) US official documents say "Super Intelligence (SI)" where they
+mean AI. A search for "artificial intelligence" alone misses them, so the term is part of this rule. The automatic
+collector's own term list (`us-federal-register-bis`, Law & Standards) is unchanged; widening it is listed for the owner
+in MONDAY-PROGRESS.md.
+
+Unreachable on 7 Dec 2026 (research-2026-12/BLOCKED.md; not worked around): www.federalregister.gov full-text pages
+(automated-access challenge; API and govinfo.gov copies used), x.ai/news (HTTP 403), about.fb.com AI feed address
+(HTTP 404), two AISI pages and one DeepMind page whose text could not be read with a plain request.

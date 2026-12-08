@@ -328,3 +328,53 @@ describe('research importer: law & standards batch as the checker writes it (Pha
     expect(p.s).toBe('adopted');
   });
 });
+
+describe('research importer: observatory lines in the shared research shape (Phase 3, briefs 8-11)', () => {
+  const base = (o: Record<string, unknown>): ResearchLine => ({ id: 'obs-1', title: 'Sample', jurisdiction: 'US', event_date: '2026-10-01', source_url: 'https://example.org/news/a', source_publisher: 'Sample Lab',
+    source_quote: 'We are releasing Sample.', actors: ['Sample Lab'], check: { status: 'passed' }, sources: [{ url: 'https://example.org/news/a', retrieved: '2026-12-07', quote: 'We are releasing Sample.' }], ...o } as ResearchLine);
+  const run = (x: ResearchLine) => { const t = targetOf('observatories', x); const c = cleanLine(aliased(t, x), requiredOf(t)); return { t, c, m: mapScaffold(t.def!, c.line) }; };
+
+  it('routes by record_type: models with a model name, strategic measures with a known track, everything else to Field Developments', () => {
+    expect(run(base({ observatory: 'Frontier AI & Commitments', tracker: 'models', record_type: 'ai-models', model_name: 'Sample 2' })).t.dataset).toBe('ai-models');
+    expect(run(base({ observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'export_control' })).t.dataset).toBe('observatory-developments');
+    expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures', track: 'investment' })).t.dataset).toBe('strategic-measures');
+    expect(run(base({ observatory: 'AI Policy Pipeline', tracker: 'strategies', record_type: 'strategic-measures' })).t.dataset).toBe('observatory-developments');
+    expect(run(base({ observatory: 'AI & Society', tracker: 'opinion', record_type: 'socioeconomic' })).t.dataset).toBe('observatory-developments');
+  });
+
+  it('codes observatory, kind, evidence status and weights by fixed tables; unknown facts go to the summary, "not stated" stays empty', () => {
+    const d = run(base({ observatory: 'AI Policy Pipeline', tracker: 'consultations', record_type: 'observatory-developments', kind: 'consultation', evidence_status: 'official record',
+      status: 'open', closes_on: '2027-01-08', upcoming_date: '2027-01-08 (within 60 days)' }));
+    expect(d.c.issues).toEqual([]);
+    expect(d.m.issues).toEqual([]);
+    expect(d.m.fields).toMatchObject({ observatory: 'ai-geopolitics', kind: 'framework_or_policy', evidence_status: 'official_record', event_date: '2026-10-01' });
+    expect(String(d.m.fields.summary)).toMatch(/Status: open\. Closes: 2027-01-08\. Next date: 2027-01-08 \(within 60 days\)/);
+    expect(d.m.sources[0]).toMatchObject({ source_type: 'official_page', role: 'establishes_status' });
+    const risk = run(base({ observatory: 'AI Safety & Risk', tracker: 'assessments', record_type: 'ai-risk', kind: 'official risk assessment / evaluation', evidence_status: 'official record' }));
+    expect(risk.m.fields).toMatchObject({ observatory: 'ai-risk', kind: 'evaluation' });
+    const m = run(base({ observatory: 'Frontier AI & Commitments', tracker: 'models', record_type: 'ai-models', kind: 'model release', model_name: 'Sample 2', developer: 'Sample Lab',
+      announced_on: '2026-10-01', weights_access: 'open weights (stated as an "open model")', licence_stated: 'not stated', model_card_url: 'not stated (a card is referred to)', modalities: ['text', 'image'] }));
+    expect(m.c.issues).toEqual([]);
+    expect(m.m.issues).toEqual([]);
+    expect(m.m.fields).toMatchObject({ model_name: 'Sample 2', developer_name: 'Sample Lab', weights_access: 'open_weights', modalities: ['text', 'image'], modalities_source_url: 'https://example.org/news/a',
+      weights_source_url: 'https://example.org/news/a', announcement_url: 'https://example.org/news/a' });
+    expect(m.m.fields.licence_stated).toBeUndefined();
+    expect(m.m.fields.model_card_url).toBeUndefined();
+    expect(m.m.sources[0]!.source_type).toBe('developer_announcement');
+    const s = run(base({ observatory: 'Frontier AI & Commitments', tracker: 'export_controls', record_type: 'strategic-measures', track: 'investment', status: 'proposed (comment period closed)',
+      evidence_status: 'official record', actors: ['Office of Sample, US Department of the Treasury'], document_number: '2026-1', source_url: 'https://www.federalregister.gov/documents/2026/10/26/x',
+      sources: [{ url: 'https://www.federalregister.gov/documents/2026/10/26/x', retrieved: '2026-12-07' }] }));
+    expect(s.m.issues).toEqual([]);
+    expect(s.m.fields).toMatchObject({ track: 'investment', jurisdiction: 'US', fr_document_number: '2026-1', evidence_status: 'official_record' });
+    expect(s.m.fields.status).toBeUndefined();   // "proposed" is not a coded status: kept as written in the summary, never guessed
+    expect(String(s.m.fields.summary)).toMatch(/Status: proposed/);
+    expect(s.m.sources[0]!.source_type).toBe('official_record');
+  });
+
+  it('holds a line the research marks as a possible duplicate of an existing record', () => {
+    const { t, c } = run(base({ observatory: 'Frontier AI & Commitments', record_type: 'ai-models', model_name: 'Sample 2', possible_duplicate_of: 'existing record "Sample 2"' }));
+    expect(outcomeIssues(t, c.line).join()).toMatch(/possible duplicate/);
+    const { t: t2, c: c2 } = run(base({ observatory: 'AI & Society', record_type: 'socioeconomic', possible_duplicate_of: null }));
+    expect(outcomeIssues(t2, c2.line)).toEqual([]);
+  });
+});

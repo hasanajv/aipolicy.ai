@@ -10,6 +10,7 @@
     "seo:check:app": "node scripts/seo-check.mjs app-dist --app",
     "preview": "astro preview",
     "check:internal": "node scripts/check-no-internal.mjs",
+    "film": "bash ../design/film/render-all.sh --if-changed",
     "build:app": "node scripts/require-feature-profile.mjs && PUBLIC_APP=1 astro build --outDir app-dist && node scripts/drop-hidden-pages.mjs app-dist && node scripts/app-postbuild.mjs && node scripts/check-no-internal.mjs app-dist && node scripts/check-public-build.mjs app-dist && node scripts/check-redirects-2026-12.mjs app-dist --app",
     "check:public": "node scripts/check-public-build.mjs",
     "check:redirects": "node scripts/check-redirects-2026-12.mjs"

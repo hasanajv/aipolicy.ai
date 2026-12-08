@@ -137,28 +137,28 @@
       "count": "{n} databases · {entries} published entries",
       "groups": [
         {
-          "id": "laws",
-          "label": "Laws and rules",
+          "id": "rules",
+          "label": "The rules",
           "count": "{n} databases",
-          "href": "/databases/#db-laws"
+          "href": "/databases/#db-rules"
         },
         {
-          "id": "government",
-          "label": "AI in government",
+          "id": "systems",
+          "label": "The systems",
           "count": "{n} databases",
-          "href": "/databases/#db-government"
+          "href": "/databases/#db-systems"
         },
         {
-          "id": "oversight",
-          "label": "Oversight and enforcement",
+          "id": "harms",
+          "label": "The harms",
           "count": "{n} databases",
-          "href": "/databases/#db-oversight"
+          "href": "/databases/#db-harms"
         },
         {
-          "id": "harm",
-          "label": "Harm and remedy",
+          "id": "consequences",
+          "label": "The consequences",
           "count": "{n} databases",
-          "href": "/databases/#db-harm"
+          "href": "/databases/#db-consequences"
         }
       ]
     },
@@ -169,7 +169,7 @@
       "href": "/observatories/",
       "color": "#2F5D62",
       "status": "live",
-      "text": "Six monitoring products on how AI develops: frontier AI, safety, risk, geopolitics, socioeconomic impact and research.",
+      "text": "Four observatories on how AI develops: frontier AI and commitments, the policy pipeline, safety and risk, and AI and society.",
       "fallback": "Four observatories",
       "count": "{n} observatories · {running} with trackers running",
       "published": "{n} published items"
@@ -426,8 +426,8 @@
       }
     },
     "armTips": {
-      "databases": "Open, sourced databases in subject groups: laws and rules, AI in government, oversight and enforcement, harm and remedy.",
-      "observatories": "Six monitoring products on how AI develops, each with its own trackers.",
+      "databases": "Open, sourced databases in four groups: the rules, the systems, the harms and the consequences.",
+      "observatories": "Four observatories on how AI develops, each a view over the same records.",
       "research": "Comparisons, timelines, trends and signals counted from the records, and studies built for peer review.",
       "publications": "The day's top AI-policy stories, with the sources."
     },
@@ -948,5 +948,6 @@
   },
   "_status_live": "1 Dec 2026, owner decision \"Everything visible is Live\": only Live is shown; items that need a feature that is not operating carry liveWhen (content/features.json) and are left out until it is on. Statuses of the Knowledge Engine's record and link layers are not shown (no chip). Changed wording (legend note, Advisory tip) is DRAFT, listed in docs/WORDING-PACK-FRAMING.md.",
   "_launch_wording": "DRAFT (launch wording pass, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md): the texts describing features of the launch profile (content/features.json profiles.launch) were rewritten in present tense, as operating at launch; old → new in the pack. Not approved yet.",
-  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): the label \"Real-time alerts\" is now \"E-mail alerts (daily or weekly)\" (feature key `alerts` unchanged; what operates is a daily or weekly e-mail update), the two alert descriptions say \"daily or weekly\", and the cycle stage \"aipolicy monthly\" has two wordings by `aiWriting` (with AI: written with AI; AI off or paused: fixed templates, no AI-written text — api/src/weekly/monthly.ts). Old → new in the pack. Not approved yet."
+  "_truth_fixes": "DRAFT (launch truth fixes, 1 Dec 2026; docs/WORDING-PACK-LAUNCH.md, \"Truth fixes\"): the label \"Real-time alerts\" is now \"E-mail alerts (daily or weekly)\" (feature key `alerts` unchanged; what operates is a daily or weekly e-mail update), the two alert descriptions say \"daily or weekly\", and the cycle stage \"aipolicy monthly\" has two wordings by `aiWriting` (with AI: written with AI; AI off or paused: fixed templates, no AI-written text — api/src/weekly/monthly.ts). Old → new in the pack. Not approved yet.",
+  "_phase7_2026_12": "Phase 7 (Monday prompt, 8 Dec 2026, decision P; docs/WORDING-PACK-MONDAY.md \"Phase 7\"): the Databases arm groups follow the 8 + 4 regrouping (The rules, The systems, The harms, The consequences; anchors #db-<group>), the Observatories arm text and tip say four observatories, the Databases tip names the four groups. Old → new in the pack."
 }

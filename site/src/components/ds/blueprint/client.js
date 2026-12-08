@@ -10,6 +10,8 @@
 import { layout, frame, rise, drop, PERIOD, REST, STEP_AT, stepAt } from './layout.js';
 import { API_BASE, apiEnabled } from '../../../lib/api.js';
 import { on } from '../../../lib/features.js';
+import DBJ from '../../../content/arms/databases.json';
+const DBC = DBJ.cards;
 
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,9 +109,15 @@ async function counts() {
   if (!apiEnabled) return;
   const [ds, obs, an, matrix, digest] = await Promise.all(['/v1/datasets', '/v1/observatories', '/v1/analysis/meta', '/v1/law-provisions/meta', '/v1/news/digest'].map(getJson));
   const n = {};
-  // a database of a feature that is off is not counted (the Bias Registry until its intake operates); the matrix has its own meta
-  const dbs = (ds?.items ?? []).filter((d) => d.id !== 'bias-registry' || on('biasReporting'));
-  if (dbs.length) n.databases = dbs.length + (matrix?.laws?.length ? 1 : 0);
+  // Phase 7 (8 Dec 2026): the databases are counted as grouped on the Databases page (content/arms/databases.json
+  // `cards.groups`, 8 in 4 groups since Phase 1): one per named database the API lists (a merged one counts once, when
+  // any of its parts is listed); a database of a feature that is off is not counted (Bias Registry, Phase 2 additions).
+  const listed = new Set((ds?.items ?? []).map((d) => d.id));
+  if (matrix?.laws?.length) listed.add('law-provisions');
+  const OFF = { 'bias-registry': 'biasReporting', 'where-to-turn': 'whereToTurn', 'public-procurement': 'publicProcurement' };
+  const dbs = DBC.groups.flatMap((g) => g.items).filter((id) => !OFF[id] || on(OFF[id]))
+    .filter((id) => listed.has(id) || (DBC.items[id]?.parts ?? []).some((p) => p.dataset && listed.has(p.dataset)));
+  if (listed.size && dbs.length) n.databases = dbs.length;
   if (obs?.items?.length) n.observatories = obs.items.length;
   if (an?.features) n.research = ['compare', 'timeline', 'trends', 'signals'].filter((k) => an.features[k]?.on).length || undefined;
   $$('[data-bp-count]').forEach((t) => {
