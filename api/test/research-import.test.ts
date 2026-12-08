@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, cveKey, inferSecuritySources, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, cveKey, findingKey, inferSecuritySources, inferObservatorySources, seriesKey, refusalReason, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -838,5 +838,73 @@ describe('research import: safety research outputs → Research Publications (de
     expect(row.approval_decision).toMatch(/decision Q/);
     expect(row.authors).toEqual([]);
     expect(JSON.stringify(row.approval_checklist)).toMatch(/"waived_required":\["authors"\]/);
+  });
+});
+
+describe('research import: survey results → Public Opinion on AI (deep research, AI & Society thin section "opinion")', () => {
+  const PDF = 'https://www.example-polls.org/ai-monitor-2026.pdf';
+  const line = (id: string, o: Record<string, unknown> = {}) => ({
+    id, observatory: 'AI & Society', tracker: 'opinion', record_type: 'socioeconomic', record_dataset: 'public-opinion-ai', kind: 'public opinion survey',
+    title: `Sample AI Monitor 2026: GB, 60% agree ${id}`, country: 'GB', jurisdiction: 'GB', survey: 'Sample AI Monitor 2026', organisation: 'Sample Polls', actors: ['Sample Polls'],
+    question_key: 'sample26-understand-ai', question_wording: 'I have a good understanding of what artificial intelligence is', answer: 'Agree',
+    field_start: '2026-03-20', field_end: '2026-04-03', published_on: '2026-06-02', sample_stated: '1,000 adults', result_value: 60, result_text: '60%', result_other: 'Disagree: 30%',
+    method: 'online panel', source_url: PDF, source_quote: 'Great Britain 60% 30%', evidence_status: 'primary topline published by the polling organisation',
+    sources: [{ url: PDF, retrieved: '2026-12-08', quote: 'Great Britain 60% 30%', source_type: 'survey_report', role: 'primary' }], missing: {}, check: { status: 'pass', date: '2026-12-08' }, ...o }) as ResearchLine;
+  it('keeps the survey fields; many results of one report are told apart by question, country and answer', () => {
+    const t = targetOf('observatories', line('a'));
+    expect(t.dataset).toBe('public-opinion-ai');
+    const x = aliased(t, line('a'));
+    expect(x).toMatchObject({ survey: 'Sample AI Monitor 2026', question_key: 'sample26-understand-ai', answer: 'Agree', result_value: 60, result_text: '60%', published_on: '2026-06-02', source_url: PDF });
+    const idx = { urls: new Map([[urlKey(PDF)!, 'PO-1']]), keys: new Map<string, string>(), refs: new Map([['PO-1', findingKey('sample26-understand-ai', 'GB', 'Agree')!]]) };
+    expect(findDuplicate(idx, aliased(t, line('b', { country: 'FR', jurisdiction: 'FR' })), t)).toBeNull();          // another country
+    expect(findDuplicate(idx, aliased(t, line('c', { answer: 'Disagree' })), t)).toBeNull();                             // another answer
+    expect(findDuplicate(idx, aliased(t, line('d', { title: 'other title' })), t)).toBe('PO-1');                         // the same result
+  });
+  it('imports under decision Q; a result whose report does not publish the question wording is not imported (database rule spo_as_published)', async () => {
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-po-'));
+    const f = path.join(dir, 'po.jsonl');
+    fs.writeFileSync(f, [line('p1'), line('p2', { country: 'FR', jurisdiction: 'FR', title: 'Sample FR' }), line('p3', { country: 'DE', jurisdiction: 'DE', title: 'Sample DE', question_wording: 'not stated', missing: { question_wording: 'not_found' } })]
+      .map((l) => JSON.stringify(l)).join('\n') + '\n');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 3 failed.\n');
+    const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    // the line stays in its research file as a lead; the wording is never guessed and the record is never stored without it
+    expect(r.results.map((x) => x.outcome)).toEqual(['published', 'published', 'invalid']);
+    expect(r.results[2]!.reason).toMatch(/spo_as_published/);
+    const row = (await db.query<any>(`SELECT o.state, o.approval_decision, t.question_wording, t.result_text FROM obs_records o JOIN spo_findings t ON t.id = o.id WHERE o.id = $1`, [r.results[0]!.id])).rows[0];
+    expect(row).toMatchObject({ state: 'published', question_wording: 'I have a good understanding of what artificial intelligence is', result_text: '60%' });
+    expect(row.approval_decision).toMatch(/decision Q/);
+  });
+});
+
+describe('research importer: AI & Society economy slice (deep research, thin sections, 8 Dec 2026)', () => {
+  it('maps the research\'s source words to Field Developments and socioeconomic source types; an abstract mirror is never official', () => {
+    const dev = ['official_table', 'press_release', 'official_document', 'survey_report', 'news', 'bibliographic_database', 'secondary_reprint', 'made_up', 'official_page'].map((t) => ({ url: 'https://x.example/', source_type: t }));
+    inferObservatorySources('observatory-developments', dev as any, { actor_announcement: {}, official_page: {}, official_record: {}, press: {}, research: {}, other: {} });
+    expect(dev.map((s) => s.source_type)).toEqual(['official_page', 'actor_announcement', 'official_page', 'official_page', 'press', 'research', 'other', 'other', 'official_page']);
+    const sei = ['statistical_api', 'official_page', 'bibliographic_database'].map((t) => ({ url: 'https://x.example/', source_type: t }));
+    inferObservatorySources('socioeconomic-indicators', sei as any, { research_record: {}, bibliographic_index: {}, statistical_api: {}, official_table: {}, survey_report: {}, other: {} });
+    expect(sei.map((s) => s.source_type)).toEqual(['statistical_api', 'other', 'bibliographic_index']);
+    const other = [{ url: 'https://x.example/', source_type: 'press_release' }];
+    inferObservatorySources('enforcement', other as any, {});
+    expect(other[0].source_type).toBe('press_release');   // datasets without a map are left alone
+  });
+
+  it('series of one statistical table address are told apart by series key and release date; the same series and release is a duplicate', () => {
+    const t = targetOf('observatories', { record_dataset: 'socioeconomic-indicators' } as ResearchLine);
+    expect(t.dataset).toBe('socioeconomic-indicators');
+    const API = 'https://api.statbank.example/v1/data/ITAV28/CSV?lang=en';
+    const line = (id: string, key: string, release = '2026-09-15'): ResearchLine => ({ id, title: `Series ${id}`, country: 'DK', series_key: key, release_date: release, source_url: API, sources: [{ url: API }] } as ResearchLine);
+    const idx = { urls: new Map([[urlKey(API)!, 'SX-1']]), keys: new Map<string, string>(), refs: new Map([['SX-1', seriesKey('ITAV28:SIZE=1010', '2026-09-15')!]]) };
+    expect(findDuplicate(idx, line('a', 'ITAV28:SIZE=1140'), t)).toBeNull();
+    expect(findDuplicate(idx, line('b', 'ITAV28:SIZE=1010', '2027-09-15'), t)).toBeNull();   // a later release is its own record
+    expect(findDuplicate(idx, line('c', 'itav28:size=1010'), t)).toBe('SX-1');
+    expect(seriesKey('not stated', '2026-01-01')).toBeNull();
+  });
+
+  it('a store\'s validation refusal is reported with its field and reason, not a bare "invalid"', async () => {
+    const { ObservatoryError } = await import('../src/modules/observatory/store.js');
+    expect(refusalReason(new ObservatoryError('invalid', 400, { field: 'sources', message: 'unknown source type official_table' }))).toBe('invalid (sources: unknown source type official_table)');
+    expect(refusalReason(new Error('A study needs its Research Publications record (sev_coded)'))).toBe('A study needs its Research Publications record (sev_coded)');
   });
 });

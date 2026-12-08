@@ -264,6 +264,7 @@ export const REQUIRED: Record<string, (string | string[])[]> = {
   'law-and-standards': ['title', 'country', 'kind'],
   'governance-implementation': ['indicator_id', 'jurisdiction', 'period', 'value_status'],
   'state-duties': ['delivery_status', 'evidence_url'],
+  'public-opinion-ai': ['title', 'survey', 'organisation', 'question_key', 'question_wording', 'answer', 'published_on', 'result_text'],   // the record definition's required fields (source_url is the line's primary source)
 };
 export const requiredOf = (t: Target) => REQUIRED[t.dataset] ?? ['title'];
 
@@ -476,6 +477,16 @@ export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine
     if (out.status) used.add('status');
     used.add('evidence_status');
     sourceType = (s) => (GAZETTE_HOST.test(hostOfUrl(s.url)) ? 'official_record' : 'official_page');
+  } else if (dataset === 'public-opinion-ai') {
+    // Public Opinion on AI (deep research, thin sections, 8 Dec 2026): a line routed here by record_dataset carries the
+    // survey's own coded fields (question wording, answer, result as published); they are taken as written, a "not stated"
+    // value is left empty (a required one is then held with its reason code, rule C4), and nothing is guessed
+    used.add('observatory'); used.add('kind'); used.add('evidence_status'); used.add('actors');
+    for (const k of ['survey', 'organisation', 'question_key', 'question_wording', 'answer', 'field_start', 'field_end', 'published_on', 'sample_stated', 'result_text', 'source_quote']) out[k] = take(k);
+    used.add('result_value'); out.result_value = typeof x.result_value === 'number' ? x.result_value : null;
+    out.source_url = primary; used.add('source_url');
+    if (x.missing && typeof x.missing === 'object') out.missing = x.missing;   // the reason codes of empty values (cleanLine, rule C4)
+    sourceType = () => 'survey_report';
   } else {
     used.add('observatory'); used.add('kind'); used.add('evidence_status'); used.add('actors');
     Object.assign(out, { observatory: observatoryKey(x.observatory, x.tracker) ?? x.observatory, kind: developmentKind(x.kind), actors, event_date: take('event_date'),
@@ -577,6 +588,24 @@ const isEvaluations = (t: Target) => t.kind === 'scaffold' && t.dataset === 'eva
 const isSecurityIncidents = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-security-incidents';
 export const cveKey = (...v: unknown[]) => { const m = /\bCVE-\d{4}-\d{4,}\b/i.exec(v.map((x) => (Array.isArray(x) ? x.join(' ') : String(x ?? ''))).join(' ')); return m ? `cve|${m[0].toUpperCase()}` : null; };
 export const systemKey = (name: unknown) => { const n = normTitle(name); return n && !['not stated', 'not recorded', 'unknown', 'n a'].includes(n) ? `system|${n}` : null; };
+/** Public Opinion on AI: one survey report (a topline PDF, a chart page) holds many results, one per question, country and
+ *  answer option; the same report with a different question, country or answer is a different result (deep research, thin
+ *  sections, 8 Dec 2026: 789 of 805 Ipsos/KPMG/Pew/OECD results were "duplicates" of the first row of their report). The same
+ *  report, question key, country and answer stays a duplicate. */
+const isOpinion = (t: Target) => t.kind === 'scaffold' && t.dataset === 'public-opinion-ai';
+/** AI Socioeconomic Indicators: one statistical API table address (Statistics Denmark ITAV28, Statistics Finland 13vg, SCB)
+ *  holds several series, one per size class or indicator code, each release on its own date; the same address with another
+ *  series key or release date is a different record (deep research, AI & Society economy slice, 8 Dec 2026: 3 of 11 series
+ *  were "duplicates" of the first series of their table). The same series key and release date stays a duplicate. */
+const isIndicators = (t: Target) => t.kind === 'scaffold' && t.dataset === 'socioeconomic-indicators';
+export const seriesKey = (key: unknown, release: unknown) => {
+  const k = String(key ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  return k && !NOT_STATED_TEXT.test(k) ? `series|${k}|${String(release ?? '').trim().slice(0, 10)}` : null;
+};
+export const findingKey = (question: unknown, country: unknown, answer: unknown) => {
+  const q = normTitle(question), a = normTitle(answer), c = String(country ?? '').trim().toUpperCase();
+  return q && a ? `finding|${q}|${c}|${a}` : null;
+};
 /** Field Developments: one official page (the AI Act implementation timeline, a bill's stage page) holds several dated steps;
  *  the same page with a different step date is a different development (deep research, thin sections, 8 Dec 2026). */
 const isDevelopments = (t: Target) => t.kind === 'scaffold' && t.dataset === 'observatory-developments';
@@ -642,6 +671,19 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     // Federal Register page): without it a re-run compared a line only with the first source, and a second line on the same
     // page and date was published twice (deep research, Frontier AI chips, tfc-021/022)
     if (isDevelopments(t) && cols.has('source_url')) put((await db.query<any>(`SELECT t.id, t.source_url AS url FROM ${tb} t`)).rows);
+    if (isOpinion(t) && cols.has('question_key') && cols.has('answer'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.question_key, t.answer, ${jcol} AS j, (SELECT s.url FROM obs_sources s WHERE s.record_id = t.id ORDER BY s.position, s.id LIMIT 1) AS url
+          FROM ${tb} t JOIN obs_records r ON r.id = t.id WHERE r.dataset = $1`, [t.dataset])).rows) {
+        const fk = findingKey(r.question_key, r.j, r.answer); if (!fk) continue;
+        idx.refs!.set(r.id, fk);
+        const u = urlKey(r.url); if (u && !idx.urls.has(`${u}#${fk}`)) idx.urls.set(`${u}#${fk}`, r.id);
+      }
+    if (isIndicators(t) && cols.has('series_key'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.series_key, t.release_date::text AS d, t.source_url AS url FROM ${tb} t`)).rows) {
+        const sk = seriesKey(r.series_key, r.d); if (!sk) continue;
+        idx.refs!.set(r.id, sk);
+        const u = urlKey(r.url); if (u && !idx.urls.has(`${u}#${sk}`)) idx.urls.set(`${u}#${sk}`, r.id);
+      }
     if (isEvaluations(t) && cols.has('system_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.system_name FROM ${tb} t`)).rows) { const sk = systemKey(r.system_name); if (sk) idx.refs!.set(r.id, sk); }
     if (isSecurityIncidents(t))
@@ -694,14 +736,14 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     const lu = urlKey(x.landing_url); if (lu && idx.urls.has(lu)) return idx.urls.get(lu)!;
   }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : isSecurityIncidents(t) ? cveKey(x.instrument_ids, x.title) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : isSecurityIncidents(t) ? cveKey(x.instrument_ids, x.title) : isOpinion(t) ? findingKey(x.question_key, lineJurisdiction(x), x.answer) : isIndicators(t) ? seriesKey(x.series_key, x.release_date) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
-    else if (isModels(t) || isEvaluations(t) || isSecurityIncidents(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
+    else if (isModels(t) || isEvaluations(t) || isSecurityIncidents(t) || isOpinion(t) || isIndicators(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
     else if (isDevelopments(t)) { const a = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number), b = idx.refs?.get(id); if (!stepsDiffer(a, b)) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
@@ -717,6 +759,8 @@ const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
   if (isEvaluations(t)) { const sk = systemKey(x.system_name); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
+  if (isOpinion(t)) { const fk = findingKey(x.question_key, lineJurisdiction(x), x.answer); if (fk) { (idx.refs ??= new Map()).set(id, fk); if (u) idx.urls.set(`${u}#${fk}`, id); } }
+  if (isIndicators(t)) { const sk = seriesKey(x.series_key, x.release_date); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
   if (isDevelopments(t)) { const sk = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number); if (sk) (idx.refs ??= new Map()).set(id, sk); }
   if (isSecurityIncidents(t)) { const ck = cveKey(x.instrument_ids, x.title); if (ck) { (idx.refs ??= new Map()).set(id, ck); if (u) idx.urls.set(`${u}#${ck}`, id); } }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
@@ -822,6 +866,30 @@ export function inferSecuritySources(sources: ObsSource[], known: Record<string,
     if (!(t in known)) s.source_type = SECURITY_SOURCE_TYPE[t] ?? 'other';
   }
 }
+/**
+ * Field Developments and the socioeconomic record types: the research names some sources in its own words (deep research,
+ * thin sections, AI & Society economy slice, 8 Dec 2026). A statistics office's release, table or document, a survey report
+ * and an official document are the body's own page; a body's press release about its own statistics or programme is its own
+ * announcement; a news report is the press; an abstract mirror in a bibliographic database (RePEc, OpenAlex, Europe PMC) is a
+ * research record there, never official; a secondary reprint stays "other". In the socioeconomic record types a
+ * bibliographic database is the bibliographic index and any other unknown word is "other". A type already in the dataset's
+ * list is kept.
+ */
+export const OBSERVATORY_SOURCE_TYPE: Record<string, Record<string, string>> = {
+  'observatory-developments': {
+    official_table: 'official_page', official_document: 'official_page', survey_report: 'official_page', statistical_api: 'official_page',
+    press_release: 'actor_announcement', news: 'press', bibliographic_database: 'research', secondary_reprint: 'other',
+  },
+  'socioeconomic-indicators': { bibliographic_database: 'bibliographic_index' },
+  'socioeconomic-evidence': { bibliographic_database: 'bibliographic_index' },
+};
+export function inferObservatorySources(dataset: string, sources: ObsSource[], known: Record<string, unknown>) {
+  const map = OBSERVATORY_SOURCE_TYPE[dataset]; if (!map) return;
+  for (const s of sources) {
+    const t = String(s.source_type ?? '');
+    if (!(t in known)) s.source_type = map[t] ?? 'other';
+  }
+}
 /** A source role as the research wrote it ("establishes the status", "official decision") → the role code; else supporting. */
 export const sourceRole = (r: unknown) => {
   const k = String(r ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
@@ -911,6 +979,7 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
   if (def.dataset === 'enforcement') inferEnforcementSources(x, sources);
   if (def.dataset === 'ai-security-incidents') inferSecuritySources(sources, def.sourceTypes);
+  inferObservatorySources(def.dataset, sources, def.sourceTypes);
   if (def.dataset === 'accountability') { inferRemedySources(x, sources, def.officialSourceTypes ?? []); normaliseInstitution(fields); normaliseLegalBasis(fields, sources); }
   if (def.dataset === 'evaluations') {
     inferEvaluationSources(x, sources);
@@ -1000,6 +1069,15 @@ export function asMechanism(t: Target, x: ResearchLine): ResearchLine {
 }
 
 // ------------------------------------------------------------------ outcome
+/** A refusal's reason for the report: the message plus, for a store's validation refusal, the field and why it was refused
+ *  (a bare "invalid" said nothing about which field; deep research, thin sections, 8 Dec 2026). */
+export function refusalReason(e: unknown): string {
+  const msg = (e as Error)?.message ?? String(e);
+  const extra = (e as { extra?: unknown })?.extra;
+  const x = extra && typeof extra === 'object' ? extra as Record<string, unknown> : null;
+  const detail = x ? [x.field, x.message ?? x.why].filter((v) => v != null && v !== '').map(String).join(': ') : '';
+  return (detail ? `${msg} (${detail})` : msg).slice(0, 500);
+}
 export interface LineResult { line: number; id: string | null; research_id: string | null; target: string; outcome: 'published' | 'held' | 'dropped' | 'duplicate' | 'existing' | 'invalid' | 'unsupported'; reason: string | null }
 /** The research file an obs_records key was imported from, when the record says so (its hold's report, or the
  *  publication note "(<file>.jsonl, line n)"); true only when that file is known and differs from `file`. */
@@ -1483,7 +1561,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
         : t.kind === 'law' ? await writeLaw(c, x, d, extra) : await writeGovernance(c, x, d, []);
       push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
       log(`${t.dataset} ${r.id} ${r.outcome}`);
-    } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
+    } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: refusalReason(e) }); }
   }
   // "none": the newest block is still open, so the dataset is not complete back to any date yet (nothing is recorded)
   out.complete_back_to = o.completeBackTo === 'none' ? null : o.completeBackTo ?? earliest;
