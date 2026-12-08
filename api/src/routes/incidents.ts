@@ -6,6 +6,8 @@
 // unpublished does not exist for this API: not in a list, a count, a facet, the map, the timeline, the changes, a
 // download, and not by its id (404). Internal fields (the collector's confidence, the note for the reviewer, the
 // editors' notes, who edited what) are never selected into a response: the shapes below list what is returned.
+import { publicFieldProvenance } from '../modules/research-data/field-provenance.js';
+import { IM_LABELS } from '../modules/research-data/backfill-incidents.js';
 import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import type { Db } from '../db.js';
@@ -386,6 +388,10 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
     // The completeness rule: fields filled for too few published cases are left out (incidents/public-fields.ts).
     const v = await incidentVisibility(db);
     const shownBrief = brief ? omitHidden(v, brief) : null;
+    // Track B1: values filled from the case's own source, with the quotation, source, archived copy and check (only for
+    // fields this answer shows: the brief fields only while they are public)
+    const BRIEF = ['region', 'city', 'investigation_date'];
+    const provenance = await publicFieldProvenance(db, 'im_cases', id, { shows: (f) => (BRIEF.includes(f) ? !!shownBrief && f in shownBrief : v.shows(f)), labels: IM_LABELS });
     return omitHidden(v, {
       id: r.id, title: r.title, case_name: r.case_name, summary: r.summary, what_the_system_did: r.what_the_system_did, country: r.country, country_name: countryName(r.country),
       other_countries: (r.other_countries ?? []).map((code: string) => ({ code, name: countryName(code) })), place: r.place, lat: r.lat, lon: r.lon, date_start: r.date_start, date_key: r.date_key, year: r.year,
@@ -405,5 +411,6 @@ export async function publicCase(db: Db, rawId: string, o: { preview?: boolean }
       corrections, history: history.map((h) => ({ date: iso(h.date), change: h.change, change_label: labelOf(CHANGE_TYPES, h.change), note: h.note, ...(h.baseline ? { baseline: true } : {}) })),
       right_of_reply: METHODOLOGY.right_of_reply,
       ...(shownBrief && Object.keys(shownBrief).length ? { brief: shownBrief } : {}), ...(dims ? { verification_dimensions: dims } : {}),
+      ...(provenance.length ? { field_provenance: provenance } : {}),
     } as Record<string, any>);
 }

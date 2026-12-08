@@ -17,6 +17,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { setDescription } from '../hub/lib.js';
 import '../../styles/hub-records.css';
 import { IncidentBrief, VerificationDimensions } from '../drafts/DraftFields.jsx';
+import FieldProvenance from '../dbviz/FieldProvenance.jsx';   // values backfilled from the source, with their quotation and check (Track B1)
 import { T, IM, useIm, useImMeta, fill, longDate, imUrl, caseHref, casesHref, flag, countryName, enumLabel, groupOf, groupLabel, bannerTone, statusDefinition, gradeDefinition, langName, hostOf, isUrl, safeUrl, contactHref, money, Mark, GradeBadge, ImState, Ext } from './lib.jsx';
 import { brandify } from '../Brand.jsx';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
@@ -191,6 +192,8 @@ export default function CasePage({ id: given = null, initial = null, initialMeta
               <Row k={P.facts.sanction} show={!!sanction}>{sanction}</Row>
             </dl>
           </section>
+
+          {!!r.field_provenance?.length && <div class="hd-panel"><FieldProvenance items={r.field_provenance} id="im-fprov" /></div>}
 
           <section class="hd-panel" aria-labelledby="im-tl">
             <h2 class="hd-h" id="im-tl">{P.timelineTitle}</h2>

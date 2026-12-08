@@ -20,7 +20,8 @@
 // Datasets: Algorithm Register entries (AR-, algo_systems), Impact Assessments (IA-, observatory records) and
 // Accountability & Remedy mechanisms (AM-, observatory records; rules in modules/research-data/backfill-accountability.ts) and
 // Evaluations (EV-, observatory records; rules in modules/research-data/backfill-evaluations.ts) and Enforcement &
-// Litigation (EN-, observatory records; rules in modules/research-data/backfill-enforcement.ts). Other record
+// Litigation (EN-, observatory records; rules in modules/research-data/backfill-enforcement.ts) and AI Incident Map cases
+// (IM-, im_cases; rules in modules/research-data/backfill-incidents.ts). Other record
 // types are reported as "unsupported" and left alone. Rules in Practice lines name their table ("table": gov_observations,
 // std_adoptions, sd_delivery; rules in modules/research-data/backfill-rules-in-practice.ts): a confirmed observation gets a
 // new proposal and a published delivery record a candidate version, both waiting for a person. Idempotent: a line already imported (provenance row exists) is skipped.
@@ -43,6 +44,7 @@ import { EVALUATIONS } from '../src/modules/datasets/evaluations/definition.js';
 import { EV_FIELDS, applyEvaluationFill, type EvLine } from '../src/modules/research-data/backfill-evaluations.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/definition.js';
 import { EN_FIELDS, applyEnforcementFill, type EnLine } from '../src/modules/research-data/backfill-enforcement.js';
+import { IM_FIELDS, applyIncidentFill, type ImLine } from '../src/modules/research-data/backfill-incidents.js';
 import { RIP_APPLY, RIP_FIELDS, ripTableOf, type RipLine } from '../src/modules/research-data/backfill-rules-in-practice.js';
 
 const API = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -182,7 +184,21 @@ const ENFORCEMENT_RECORDS: Target = {
       version: plan.filled.length ? await latestVersion(db, ENFORCEMENT.recordType, id) : null };
   },
 };
-const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS, EV: EVALUATION_RECORDS, EN: ENFORCEMENT_RECORDS };
+/** AI Incident Map cases: region, city, investigation date, developer, place, outcome (rules in
+ *  modules/research-data/backfill-incidents.ts; written through the map's own path: im_history, record version, im_changes). */
+const INCIDENT_CASES: Target = {
+  subjectType: 'im_cases',
+  fields: IM_FIELDS,
+  async apply(db, id, lines, note) {
+    if (!(await db.query(`SELECT 1 FROM im_cases WHERE id = $1`, [id])).rows.length) return null;
+    await before(db, 'im_cases', id);
+    const plan = await applyIncidentFill(db, id, lines as unknown as ImLine[], ACTOR, note);
+    if (!plan) return null;
+    return { filled: plan.filled as unknown as Fill[], conflicts: plan.conflicts as unknown as Outcome['conflicts'], blocked: plan.blocked as unknown as Outcome['blocked'],
+      version: plan.filled.length ? await latestVersion(db, 'im_cases', id) : null };
+  },
+};
+const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS, EV: EVALUATION_RECORDS, EN: ENFORCEMENT_RECORDS, IM: INCIDENT_CASES };
 /** Rules in Practice (Governance Implementation, Standards Implementation, Duties on the State delivery records). */
 const ripTarget = (t: keyof typeof RIP_FIELDS): Target => ({
   subjectType: t, fields: RIP_FIELDS[t],
