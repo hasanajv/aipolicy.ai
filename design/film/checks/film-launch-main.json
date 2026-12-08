@@ -1,0 +1,526 @@
+{
+ "total": 126.8,
+ "fps": 30,
+ "timeline": [
+  {
+   "id": "p1",
+   "start": 0,
+   "end": 5.4,
+   "chapter": "intro"
+  },
+  {
+   "id": "b1",
+   "start": 5.4,
+   "end": 11.4,
+   "chapter": "intro"
+  },
+  {
+   "id": "h1",
+   "start": 11.4,
+   "end": 16.2,
+   "chapter": "how"
+  },
+  {
+   "id": "h2",
+   "start": 16.2,
+   "end": 23.8,
+   "chapter": "how"
+  },
+  {
+   "id": "h3",
+   "start": 23.8,
+   "end": 29.2,
+   "chapter": "how"
+  },
+  {
+   "id": "h4",
+   "start": 29.2,
+   "end": 34.4,
+   "chapter": "how"
+  },
+  {
+   "id": "a0",
+   "start": 34.4,
+   "end": 39.4,
+   "chapter": "how"
+  },
+  {
+   "id": "d1",
+   "start": 39.4,
+   "end": 46.6,
+   "chapter": "db"
+  },
+  {
+   "id": "d2",
+   "start": 46.6,
+   "end": 52.2,
+   "chapter": "db"
+  },
+  {
+   "id": "o1",
+   "start": 52.2,
+   "end": 59.2,
+   "chapter": "obs"
+  },
+  {
+   "id": "o3",
+   "start": 59.2,
+   "end": 66.2,
+   "chapter": "obs"
+  },
+  {
+   "id": "r1",
+   "start": 66.2,
+   "end": 73.4,
+   "chapter": "res"
+  },
+  {
+   "id": "rl",
+   "start": 73.4,
+   "end": 80.2,
+   "chapter": "res"
+  },
+  {
+   "id": "n1",
+   "start": 80.2,
+   "end": 87.6,
+   "chapter": "news"
+  },
+  {
+   "id": "u1",
+   "start": 87.6,
+   "end": 94.4,
+   "chapter": "use"
+  },
+  {
+   "id": "rb",
+   "start": 94.4,
+   "end": 101.2,
+   "chapter": "use"
+  },
+  {
+   "id": "r3",
+   "start": 101.2,
+   "end": 106.2,
+   "chapter": "use"
+  },
+  {
+   "id": "r4",
+   "start": 106.2,
+   "end": 113.8,
+   "chapter": "use"
+  },
+  {
+   "id": "f1",
+   "start": 113.8,
+   "end": 120.4,
+   "chapter": "end"
+  },
+  {
+   "id": "c1",
+   "start": 120.4,
+   "end": 126.8,
+   "chapter": "end"
+  }
+ ],
+ "texts": [
+  {
+   "id": "p1",
+   "start": 0,
+   "end": 5.4,
+   "lines": [
+    [
+     "k",
+     "THE PROBLEM"
+    ],
+    [
+     "h",
+     "AI rules, cases and developments are scattered."
+    ],
+    [
+     "s",
+     "Hard to compare. Hard to check."
+    ]
+   ],
+   "visual": "Law Court judgment Regulator’s decision Public register Model release Safety framework Research paper Standard Impact assessment Incident Guidance Export control"
+  },
+  {
+   "id": "b1",
+   "start": 5.4,
+   "end": 11.4,
+   "lines": [
+    [
+     "logo",
+     "aipolicy"
+    ],
+    [
+     "tag",
+     "Fair and safe AI, for all."
+    ],
+    [
+     "sub",
+     "An independent record of how AI is governed, and how AI is changing."
+    ]
+   ],
+   "visual": "Kinetic word: Fair → Safe"
+  },
+  {
+   "id": "h1",
+   "start": 11.4,
+   "end": 16.2,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 1 OF 4"
+    ],
+    [
+     "h",
+     "Built on public, free sources."
+    ],
+    [
+     "s",
+     "The foundations."
+    ]
+   ],
+   "visual": "Gazettes & legislatures · Regulators & courts · Public registers · AI developers · Research"
+  },
+  {
+   "id": "h2",
+   "start": 16.2,
+   "end": 23.799999999999997,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 2 OF 4"
+    ],
+    [
+     "h",
+     "Every record links to its official source."
+    ],
+    [
+     "s",
+     "Every fact links to its source, with the date it was checked."
+    ]
+   ],
+   "visual": "COLLECT · CHECK · EVIDENCE CLASS · ONE MONTHLY CYCLE · Follow one record: Collected from a public source / Checked against its source / Evidence class recorded"
+  },
+  {
+   "id": "h3",
+   "start": 23.799999999999997,
+   "end": 29.199999999999996,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 3 OF 4"
+    ],
+    [
+     "h",
+     "Every record passes a review gate."
+    ],
+    [
+     "s",
+     "What fails is held for review. Corrections are public and dated."
+    ]
+   ],
+   "visual": "REVIEW GATE · WHAT FAILS IS HELD · Follow one record: Passes the review gate"
+  },
+  {
+   "id": "h4",
+   "start": 29.199999999999996,
+   "end": 34.4,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 4 OF 4"
+    ],
+    [
+     "h",
+     "One shared record system."
+    ],
+    [
+     "s",
+     "Each record is kept once, in one place."
+    ]
+   ],
+   "visual": "RECORDS · EACH KEPT ONCE · SEARCH INDEX · Follow one record: Stored once, as one record"
+  },
+  {
+   "id": "a0",
+   "start": 34.4,
+   "end": 39.4,
+   "lines": [
+    [
+     "k",
+     "THE PLATFORM"
+    ],
+    [
+     "h",
+     "Four arms, built on the same records."
+    ]
+   ],
+   "visual": "Databases · Observatories · Research & Analysis · News & Publications · Search · Data & API · Citations · Ask aipolicy · aipolicy SECTION A–A · HOW IT IS BUILT · NOT TO SCALE"
+  },
+  {
+   "id": "d1",
+   "start": 39.4,
+   "end": 46.6,
+   "lines": [
+    [
+     "k",
+     "01 · DATABASES"
+    ],
+    [
+     "h",
+     "The record of how AI is governed."
+    ],
+    [
+     "s",
+     "Eight databases, in four groups."
+    ]
+   ],
+   "visual": "The rules AI Law & Standards Database ↳ Compare proposals Rules in Practice Tracker The systems Global Algorithm Register AI Evaluation & Audit Database The harms AI Incident Map aipolicy Bias Registry The consequences AI Enforcement & Litigation Tracker AI Remedy Database"
+  },
+  {
+   "id": "d2",
+   "start": 46.6,
+   "end": 52.2,
+   "lines": [
+    [
+     "k",
+     "01 · DATABASES · ONE RECORD"
+    ],
+    [
+     "h",
+     "Every record cites its sources."
+    ],
+    [
+     "s",
+     "With its evidence class, version history and a citation."
+    ]
+   ],
+   "visual": "AI ENFORCEMENT & LITIGATION TRACKER · ONE RECORD Decision or judgment Court proceedings Netherlands EN-F500A251 NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878 Authority or court Rechtbank Den Haag AI system SyRI (Systeem Risico Indicatie) Status as of 2020-02-05 · Decision or judgment Outcome Section 65 SUWI Act and Chapter 5a SUWI Decree declared to have no binding effect. Official decision data.rechtspraak.nl ↗ EVIDENCE CLASS What kind of evidence stands behind the record VERSION HISTORY Earlier versions kept, with their dates CITE THIS RECORD aipolicy (2026). NJCM et al. v. State of the Netherlands … record EN-F500A251."
+  },
+  {
+   "id": "o1",
+   "start": 52.2,
+   "end": 59.2,
+   "lines": [
+    [
+     "k",
+     "02 · OBSERVATORIES"
+    ],
+    [
+     "h",
+     "Watching how AI, and its effects, are changing."
+    ],
+    [
+     "s",
+     "Four observatories, each a view over the same records."
+    ]
+   ],
+   "visual": "Frontier AI & Commitments Observatory What AI companies release and promise. AI Policy Pipeline Observatory What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines. AI Safety & Risk Observatory How serious risks develop. AI & Society Observatory What AI does to people's lives: work, wages, public services, rights."
+  },
+  {
+   "id": "o3",
+   "start": 59.2,
+   "end": 66.2,
+   "lines": [
+    [
+     "k",
+     "02 · OBSERVATORIES · AI SAFETY & RISK"
+    ],
+    [
+     "h",
+     "AI security threats, as documented."
+    ],
+    [
+     "s",
+     "Misuse of AI systems and attacks on them, from public reports."
+    ]
+   ],
+   "visual": "AI SAFETY & RISK OBSERVATORY · KEY QUESTION What misuse of AI systems and attacks on them are documented? State-linked (as stated) Criminal (as stated) Commercial (as stated) Researcher or tester Not stated Phishing and social engineering Malware development Influence operation Fraud or scam Prompt injection Data poisoning Deepfake or voice impersonation Automated intrusion (AI agent) Developers’ threat reports Government advisories MITRE ATLAS case studies Actor and technique are recorded as the source states them. Counts are counts of public reports, not of attacks. Official risk assessments are tracked beside them."
+  },
+  {
+   "id": "r1",
+   "start": 66.2,
+   "end": 73.4,
+   "lines": [
+    [
+     "k",
+     "03 · RESEARCH & ANALYSIS"
+    ],
+    [
+     "h",
+     "What the records show, counted by written rules."
+    ],
+    [
+     "s",
+     "No AI. No ranking."
+    ]
+   ],
+   "visual": "Library Research library AI Research Intelligence Data tools Compare jurisdictions Timeline Trends Signals Research Lab Built-in experiments"
+  },
+  {
+   "id": "rl",
+   "start": 73.4,
+   "end": 80.2,
+   "lines": [
+    [
+     "k",
+     "RESEARCH BY AIPOLICY · RESEARCH LAB"
+    ],
+    [
+     "h",
+     "Our own studies, run on the platform."
+    ],
+    [
+     "s",
+     "Protocol locked before fieldwork. Results published with the method."
+    ]
+   ],
+   "visual": "1 Protocol Pre-registered, fingerprinted and locked before launch. SHA-256 2 Ethics approval Recorded for each protocol version before fieldwork. 3 Fieldwork Participants respond on the platform. Survey A/B experiment Choice game Card game Quick poll 4 Results Published with the protocol and the method."
+  },
+  {
+   "id": "n1",
+   "start": 80.2,
+   "end": 87.60000000000001,
+   "lines": [
+    [
+     "k",
+     "04 · NEWS & PUBLICATIONS"
+    ],
+    [
+     "h",
+     "The day’s top AI policy stories."
+    ],
+    [
+     "s",
+     "Up to five a day, chosen by written rules. An editor approves each day."
+    ]
+   ],
+   "visual": "Today’s top AI stories PUBLISHERS’ OWN HEADLINES 1 2 3 4 5 Selected by written rules, without AI. Each story links to its original source. aipolicy monthly A free briefing by e-mail, once a month"
+  },
+  {
+   "id": "u1",
+   "start": 87.60000000000001,
+   "end": 94.4,
+   "lines": [
+    [
+     "k",
+     "FOR YOU"
+    ],
+    [
+     "h",
+     "Search. Cite. Download."
+    ],
+    [
+     "s",
+     "Open to everyone."
+    ]
+   ],
+   "visual": "Use the records Search Cite Download Open API Report AI bias Anonymous, with consent for each use Ask aipolicy Answers from the published records, each cited"
+  },
+  {
+   "id": "rb",
+   "start": 94.4,
+   "end": 101.2,
+   "lines": [
+    [
+     "k",
+     "RESEARCH BY AIPOLICY · BIAS REGISTRY"
+    ],
+    [
+     "h",
+     "Anyone can report AI bias."
+    ],
+    [
+     "s",
+     "No name, no e-mail. Consent is asked for each use."
+    ]
+   ],
+   "visual": "REPORT AI BIAS · SEVEN STEPS 1 What happened 2 The automated system 3 Why it seems unfair 4 The impact 5 In your own words 6 About you and consent 7 Check and send ABOUT YOU AND CONSENT Store this report for research into AI bias required to keep it Publish an anonymised, aggregated summary optional Share coded answers with university researchers optional Quote short passages, with anything identifying removed optional Checked by hand every report Coded with one codebook Published as aggregate statistics"
+  },
+  {
+   "id": "r3",
+   "start": 101.2,
+   "end": 106.2,
+   "lines": [
+    [
+     "k",
+     "ASK AIPOLICY · FOR SUBSCRIBERS"
+    ],
+    [
+     "h",
+     "Ask in plain language."
+    ],
+    [
+     "s",
+     "Answers come from the published, checked records."
+    ]
+   ],
+   "visual": "Question typed: Has a court ruled on the Dutch SyRI system? · a Ask aipolicy Research assistant · answers from published records SUBSCRIBERS Searching the published records… Answer from the published records ILLUSTRATIVE ANSWER Finding: Rechtbank Den Haag declared Section 65 SUWI Act and Chapter 5a SUWI Decree, on SyRI, to have no binding effect (5 February 2020). [1] WHAT THE RECORDS DO NOT COVER No published record on an appeal was found. Absence of records is not absence of activity. SOURCES [1] NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878 AI Enforcement & Litigation Tracker · Netherlands · 2020-02-05 · EN-F500A251 Ask about AI laws, cases, enforcement or public-sector algorithms Send"
+  },
+  {
+   "id": "r4",
+   "start": 106.2,
+   "end": 113.8,
+   "lines": [
+    [
+     "k",
+     "ASK AIPOLICY · FOR SUBSCRIBERS"
+    ],
+    [
+     "h",
+     "Every statement cites its record."
+    ],
+    [
+     "s",
+     "And it says what the records do not cover."
+    ]
+   ],
+   "visual": "Question typed: Has a court ruled on the Dutch SyRI system? · a Ask aipolicy Research assistant · answers from published records SUBSCRIBERS Searching the published records… Answer from the published records ILLUSTRATIVE ANSWER Finding: Rechtbank Den Haag declared Section 65 SUWI Act and Chapter 5a SUWI Decree, on SyRI, to have no binding effect (5 February 2020). [1] WHAT THE RECORDS DO NOT COVER No published record on an appeal was found. Absence of records is not absence of activity. SOURCES [1] NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878 AI Enforcement & Litigation Tracker · Netherlands · 2020-02-05 · EN-F500A251 Ask about AI laws, cases, enforcement or public-sector algorithms Send"
+  },
+  {
+   "id": "f1",
+   "start": 113.8,
+   "end": 120.39999999999999,
+   "lines": [
+    [
+     "k",
+     "INDEPENDENCE"
+    ],
+    [
+     "h",
+     "Advisory is a separate service, behind a firewall."
+    ],
+    [
+     "s",
+     "It does not certify developers whose systems aipolicy examines."
+    ]
+   ],
+   "visual": "FIREWALL · Advisory, separate paid service · NEXT DOOR, NOT INSIDE · Works from what is already public. · Findings never reach Advisory clients before they are published."
+  },
+  {
+   "id": "c1",
+   "start": 120.39999999999999,
+   "end": 126.8,
+   "lines": [
+    [
+     "logo",
+     "aipolicy"
+    ],
+    [
+     "tag",
+     "Fair and safe AI, for all."
+    ],
+    [
+     "url",
+     "aipolicy.ai"
+    ]
+   ],
+   "visual": "Kinetic word: Fair → Safe"
+  }
+ ],
+ "variant": "launch",
+ "cut": "main"
+}

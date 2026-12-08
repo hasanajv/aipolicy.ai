@@ -1,0 +1,344 @@
+{
+ "total": 50.599999999999994,
+ "fps": 30,
+ "timeline": [
+  {
+   "id": "p1",
+   "start": 0,
+   "end": 3.4,
+   "chapter": "intro"
+  },
+  {
+   "id": "b1",
+   "start": 3.4,
+   "end": 7,
+   "chapter": "intro"
+  },
+  {
+   "id": "h1",
+   "start": 7,
+   "end": 10,
+   "chapter": "how"
+  },
+  {
+   "id": "h2",
+   "start": 10,
+   "end": 14.2,
+   "chapter": "how"
+  },
+  {
+   "id": "h3",
+   "start": 14.2,
+   "end": 17.6,
+   "chapter": "how"
+  },
+  {
+   "id": "a0",
+   "start": 17.6,
+   "end": 20.6,
+   "chapter": "how"
+  },
+  {
+   "id": "d1",
+   "start": 20.6,
+   "end": 25.4,
+   "chapter": "db"
+  },
+  {
+   "id": "d2",
+   "start": 25.4,
+   "end": 28.8,
+   "chapter": "db"
+  },
+  {
+   "id": "o1",
+   "start": 28.8,
+   "end": 33.2,
+   "chapter": "obs"
+  },
+  {
+   "id": "r1",
+   "start": 33.2,
+   "end": 37.8,
+   "chapter": "res"
+  },
+  {
+   "id": "n1",
+   "start": 37.8,
+   "end": 42.2,
+   "chapter": "news"
+  },
+  {
+   "id": "u1",
+   "start": 42.2,
+   "end": 46.6,
+   "chapter": "use"
+  },
+  {
+   "id": "c1",
+   "start": 46.6,
+   "end": 50.6,
+   "chapter": "end"
+  }
+ ],
+ "texts": [
+  {
+   "id": "p1",
+   "start": 0,
+   "end": 3.4,
+   "lines": [
+    [
+     "k",
+     "THE PROBLEM"
+    ],
+    [
+     "h",
+     "AI rules, cases and developments are scattered."
+    ],
+    [
+     "s",
+     "Hard to compare. Hard to check."
+    ]
+   ],
+   "visual": "Law Court judgment Regulator’s decision Public register Model release Safety framework Research paper Standard Impact assessment Incident Guidance Export control"
+  },
+  {
+   "id": "b1",
+   "start": 3.4,
+   "end": 7,
+   "lines": [
+    [
+     "logo",
+     "aipolicy"
+    ],
+    [
+     "tag",
+     "Fair and safe AI, for all."
+    ],
+    [
+     "sub",
+     "An independent record of how AI is governed, and how AI is changing."
+    ]
+   ],
+   "visual": "Kinetic word: Fair → Safe"
+  },
+  {
+   "id": "h1",
+   "start": 7,
+   "end": 10,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 1 OF 4"
+    ],
+    [
+     "h",
+     "Built on public, free sources."
+    ],
+    [
+     "s",
+     "The foundations."
+    ]
+   ],
+   "visual": "Gazettes & legislatures · Regulators & courts · Public registers · AI developers · Research"
+  },
+  {
+   "id": "h2",
+   "start": 10,
+   "end": 14.2,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 2 OF 4"
+    ],
+    [
+     "h",
+     "Every record links to its official source."
+    ],
+    [
+     "s",
+     "Every fact links to its source, with the date it was checked."
+    ]
+   ],
+   "visual": "COLLECT · CHECK · EVIDENCE CLASS · ONE MONTHLY CYCLE · Follow one record: Collected from a public source / Checked against its source / Evidence class recorded"
+  },
+  {
+   "id": "h3",
+   "start": 14.2,
+   "end": 17.599999999999998,
+   "lines": [
+    [
+     "k",
+     "HOW IT IS BUILT · 3 OF 4"
+    ],
+    [
+     "h",
+     "Every record passes a review gate."
+    ],
+    [
+     "s",
+     "What fails is held for review. Corrections are public and dated."
+    ]
+   ],
+   "visual": "REVIEW GATE · WHAT FAILS IS HELD · Follow one record: Passes the review gate"
+  },
+  {
+   "id": "a0",
+   "start": 17.599999999999998,
+   "end": 20.599999999999998,
+   "lines": [
+    [
+     "k",
+     "THE PLATFORM"
+    ],
+    [
+     "h",
+     "Four arms, built on the same records."
+    ]
+   ],
+   "visual": "Databases · Observatories · Research & Analysis · News & Publications · Search · Data & API · Citations · aipolicy SECTION A–A · HOW IT IS BUILT · NOT TO SCALE"
+  },
+  {
+   "id": "d1",
+   "start": 20.599999999999998,
+   "end": 25.4,
+   "lines": [
+    [
+     "k",
+     "01 · DATABASES"
+    ],
+    [
+     "h",
+     "The record of how AI is governed."
+    ],
+    [
+     "s",
+     "Seven databases, in four groups."
+    ]
+   ],
+   "visual": "The rules AI Law & Standards Database ↳ Compare proposals Rules in Practice Tracker The systems Global Algorithm Register AI Evaluation & Audit Database The harms AI Incident Map The consequences AI Enforcement & Litigation Tracker AI Remedy Database"
+  },
+  {
+   "id": "d2",
+   "start": 25.4,
+   "end": 28.799999999999997,
+   "lines": [
+    [
+     "k",
+     "01 · DATABASES · ONE RECORD"
+    ],
+    [
+     "h",
+     "Every record cites its sources."
+    ],
+    [
+     "s",
+     "With its evidence class, version history and a citation."
+    ]
+   ],
+   "visual": "AI ENFORCEMENT & LITIGATION TRACKER · ONE RECORD Decision or judgment Court proceedings Netherlands EN-F500A251 NJCM et al. v. State of the Netherlands, ECLI:NL:RBDHA:2020:1878 Authority or court Rechtbank Den Haag AI system SyRI (Systeem Risico Indicatie) Status as of 2020-02-05 · Decision or judgment Outcome Section 65 SUWI Act and Chapter 5a SUWI Decree declared to have no binding effect. Official decision data.rechtspraak.nl ↗ EVIDENCE CLASS What kind of evidence stands behind the record VERSION HISTORY Earlier versions kept, with their dates CITE THIS RECORD aipolicy (2026). NJCM et al. v. State of the Netherlands … record EN-F500A251."
+  },
+  {
+   "id": "o1",
+   "start": 28.799999999999997,
+   "end": 33.199999999999996,
+   "lines": [
+    [
+     "k",
+     "02 · OBSERVATORIES"
+    ],
+    [
+     "h",
+     "Watching how AI, and its effects, are changing."
+    ],
+    [
+     "s",
+     "Four observatories, each a view over the same records."
+    ]
+   ],
+   "visual": "Frontier AI & Commitments Observatory What AI companies release and promise. AI Policy Pipeline Observatory What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines. AI Safety & Risk Observatory How serious risks develop. AI & Society Observatory What AI does to people's lives: work, wages, public services, rights."
+  },
+  {
+   "id": "r1",
+   "start": 33.199999999999996,
+   "end": 37.8,
+   "lines": [
+    [
+     "k",
+     "03 · RESEARCH & ANALYSIS"
+    ],
+    [
+     "h",
+     "What the records show, counted by written rules."
+    ],
+    [
+     "s",
+     "No AI. No ranking."
+    ]
+   ],
+   "visual": "Library Research library AI Research Intelligence Data tools Compare jurisdictions Timeline Trends Signals"
+  },
+  {
+   "id": "n1",
+   "start": 37.8,
+   "end": 42.199999999999996,
+   "lines": [
+    [
+     "k",
+     "04 · NEWS & PUBLICATIONS"
+    ],
+    [
+     "h",
+     "The day’s top AI policy stories."
+    ],
+    [
+     "s",
+     "Up to five a day, chosen by written rules. An editor approves each day."
+    ]
+   ],
+   "visual": "Today’s top AI stories PUBLISHERS’ OWN HEADLINES 1 2 3 4 5 Selected by written rules, without AI. Each story links to its original source."
+  },
+  {
+   "id": "u1",
+   "start": 42.199999999999996,
+   "end": 46.599999999999994,
+   "lines": [
+    [
+     "k",
+     "FOR YOU"
+    ],
+    [
+     "h",
+     "Search. Cite. Download."
+    ],
+    [
+     "s",
+     "Open to everyone."
+    ]
+   ],
+   "visual": "Use the records Search Cite Download Open API Advisory is a separate service, behind a firewall."
+  },
+  {
+   "id": "c1",
+   "start": 46.599999999999994,
+   "end": 50.599999999999994,
+   "lines": [
+    [
+     "logo",
+     "aipolicy"
+    ],
+    [
+     "tag",
+     "Fair and safe AI, for all."
+    ],
+    [
+     "url",
+     "aipolicy.ai"
+    ]
+   ],
+   "visual": "Kinetic word: Fair → Safe"
+  }
+ ],
+ "variant": "pre",
+ "cut": "short"
+}
