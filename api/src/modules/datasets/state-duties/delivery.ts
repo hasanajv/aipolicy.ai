@@ -18,7 +18,7 @@
 // the corrections module; a status changes only through setDelivery by a reviewer who has read an official source.
 import type { Db } from '../../../db.js';
 import { EVIDENCED_STATUSES, type DeliveryChangeKind, type DeliveryOrigin, type DeliveryStatus, type EvidenceKind, type SearchResult } from './codebook.js';
-import { correctionEntry, SdError, type SdActor } from './store.js';
+import { approverOf, assertApprover, correctionEntry, SdError, type SdActor } from './store.js';
 
 export interface DeliveryEvidence {
   evidence_url: string; evidence_title?: string | null; evidence_publisher?: string | null; evidence_kind: EvidenceKind;
@@ -40,7 +40,6 @@ export interface DeliveryInput {
 export interface DeliveryVersionRow { id: string; delivery_id: string; version_no: number; change_kind: DeliveryChangeKind; status: DeliveryStatus; as_of: string | null; state: 'candidate' | 'published' | 'rejected' | 'withdrawn'; published_at: string | null; superseded_at: string | null }
 
 const errMsg = (e: unknown) => String((e as Error)?.message ?? e).replace(/^error: /, '').slice(0, 400);
-const approverOf = (actor: SdActor) => ({ basis: actor.kind === 'ai_check' ? 'first_release_ai_checked' : 'person_review', staff: actor.staffId ?? null, name: actor.name });
 
 /** The record's fields as written to sd_delivery and to each of its versions (the same columns in both). */
 const FIELDS = ['due_on', 'due_on_basis', 'status', 'delivered_on', 'delivered_on_basis', 'delivered_on_not_established', 'delivered_on_note', 'evidence_url', 'evidence_title', 'evidence_publisher', 'evidence_kind',
@@ -85,7 +84,7 @@ export async function setDelivery(db: Db, input: DeliveryInput, actor: SdActor, 
     const unit = (await tx.query(`SELECT 1 FROM sd_units WHERE duty_id = $1 AND unit_code = $2`, [input.duty_id, input.unit_code])).rows[0];
     if (!unit) throw new SdError('not_found', 'No such duty and unit.', 404);
     const x = (await tx.query<any>(`SELECT * FROM sd_delivery WHERE duty_id = $1 AND unit_code = $2 AND period = $3 FOR UPDATE`, [input.duty_id, input.unit_code, period])).rows[0];
-    const origin = input.origin ?? (actor.kind === 'person' ? 'person' : actor.kind === 'ai_check' ? 'ai_research' : 'collector');
+    const origin = input.origin ?? (actor.kind === 'person' ? 'person' : actor.kind === 'ai_check' || actor.kind === 'owner_decision' ? 'ai_research' : 'collector');
     if (!x) {
       const due = input.due_on !== undefined ? input.due_on
         : (await tx.query<{ d: string | null }>(`SELECT CASE WHEN $2 = 'once' THEN deadline_on ELSE $2 END AS d FROM sd_duties WHERE id = $1 AND deadline_kind <> 'none_stated'`, [input.duty_id, period])).rows[0]?.d ?? null;
@@ -122,8 +121,8 @@ export async function decideDelivery(db: Db, ids: string[], decision: 'approve' 
         if (decision === 'approve') {
           if (x.state !== 'candidate') throw new Error(`the record is ${x.state}; only a candidate is approved`);
           if (x.duty_state !== 'published') throw new Error(`its duty is ${x.duty_state}; a delivery record is published with a published duty`);
-          if (!a.staff) throw new Error('an approval names the approving account');
           const ref = o.approvalRefs?.[id] ?? o.approvalRef ?? null;
+          assertApprover(a, ref);
           if (actor.kind === 'ai_check' && !ref) throw new Error('an AI-checked approval names the verdicts it rests on');
           const vid = await insertVersion(tx, id, x, { kind: 'first_record', prev: null, state: 'published', actor: a, ref, runId: x.run_id, collectorJobId: x.collector_job_id, origin: x.origin });
           await tx.query(`UPDATE sd_delivery SET state = 'published', approval_basis = $2, approval_ref = $3, approved_by_staff = $4, approved_by_name = $5, approved_at = now(), current_version_id = $6::bigint,
@@ -146,7 +145,7 @@ export async function decideDelivery(db: Db, ids: string[], decision: 'approve' 
 }
 
 /** Publishes candidate delivery versions and mirrors the head row, in one transaction (bulk: as-of renewals after a sample). */
-export async function publishDeliveryVersion(db: Db, versionIds: string[], actor: SdActor, o: { correction?: { summary: string } } = {}): Promise<{ published: string[]; refused: { id: string; reason: string }[] }> {
+export async function publishDeliveryVersion(db: Db, versionIds: string[], actor: SdActor, o: { correction?: { summary: string }; approvalRef?: string } = {}): Promise<{ published: string[]; refused: { id: string; reason: string }[] }> {
   const published: string[] = [], refused: { id: string; reason: string }[] = [];
   const a = approverOf(actor);
   for (const vid of [...new Set(versionIds.map(String))]) {
@@ -155,18 +154,19 @@ export async function publishDeliveryVersion(db: Db, versionIds: string[], actor
         const v = (await tx.query<any>(`SELECT * FROM sd_delivery_versions WHERE id = $1::bigint FOR UPDATE`, [vid])).rows[0];
         if (!v) throw new Error('no such version');
         if (v.state !== 'candidate') throw new Error(`the version is ${v.state}`);
-        if (!a.staff) throw new Error('an approval names the approving account');
+        assertApprover(a, o.approvalRef);
         const x = (await tx.query<any>(`SELECT * FROM sd_delivery WHERE id = $1 FOR UPDATE`, [v.delivery_id])).rows[0];
         if (x.state !== 'published') throw new Error(`the record is ${x.state}; a version is published on a published record`);
         if (String(v.prev_version_id) !== String(x.current_version_id)) throw new Error('the version does not follow the published version (a newer one was published)');
         let corr: number | null = null;
         if (v.change_kind === 'correction') corr = await correctionEntry(tx, 'sd_delivery', String(v.delivery_id), o.correction?.summary ?? v.change_reason, a.name);
-        await tx.query(`UPDATE sd_delivery_versions SET state = 'published', approval_basis = $2, approved_by_staff = $3, approved_by_name = $4, approved_at = now(), published_at = now(), correction_entry_id = $5 WHERE id = $1::bigint`,
-          [vid, a.basis, a.staff, a.name, corr]);
+        await tx.query(`UPDATE sd_delivery_versions SET state = 'published', approval_basis = $2, approved_by_staff = $3, approved_by_name = $4, approved_at = now(), published_at = now(), correction_entry_id = $5,
+            approval_ref = coalesce($6, approval_ref) WHERE id = $1::bigint`,
+          [vid, a.basis, a.staff, a.name, corr, o.approvalRef ?? null]);
         await tx.query(`UPDATE sd_delivery_versions SET superseded_at = now(), superseded_by = $2::bigint WHERE id = $1`, [x.current_version_id, vid]);
         await tx.query(`UPDATE sd_delivery SET ${FIELDS.map((k, i) => `${k} = $${i + 2}`).join(', ')}, version = version + 1, current_version_id = $${FIELDS.length + 2}::bigint,
-            approval_basis = $${FIELDS.length + 3}, approved_by_staff = $${FIELDS.length + 4}, approved_by_name = $${FIELDS.length + 5}, approved_at = now(), approval_ref = NULL WHERE id = $1`,
-          [x.id, ...FIELDS.map((k) => v[k]), vid, a.basis, a.staff, a.name]);
+            approval_basis = $${FIELDS.length + 3}, approved_by_staff = $${FIELDS.length + 4}, approved_by_name = $${FIELDS.length + 5}, approved_at = now(), approval_ref = $${FIELDS.length + 6} WHERE id = $1`,
+          [x.id, ...FIELDS.map((k) => v[k]), vid, a.basis, a.staff, a.name, o.approvalRef ?? null]);
       });
       published.push(vid);
     } catch (e) { refused.push({ id: vid, reason: errMsg(e) }); }

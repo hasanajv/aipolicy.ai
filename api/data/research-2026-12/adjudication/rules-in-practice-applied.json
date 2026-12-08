@@ -1,0 +1,3757 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "decider": "Owner decision 17 of 8 Dec 2026 (independent judges; not yet reviewed by a person)",
+ "input": "data/research-2026-12/adjudication/rules-in-practice-final.jsonl",
+ "summary": {
+  "publish": 308,
+  "reject": 74,
+  "publish_applied": 290,
+  "publish_related_fact_recorded": 7,
+  "publish_not_applied_outside_matrix": 11,
+  "reject_in_database": 52,
+  "reject_research_lines_no_record": 22
+ },
+ "before": {
+  "sd_duties": [
+   {
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "state": "published",
+    "n": 87
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery": [
+   {
+    "state": "candidate",
+    "n": 279
+   },
+   {
+    "state": "published",
+    "n": 122
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery_versions": [
+   {
+    "state": "candidate",
+    "n": 7
+   },
+   {
+    "state": "published",
+    "n": 122
+   },
+   {
+    "state": "rejected",
+    "n": 1
+   }
+  ],
+  "gov_observations": [
+   {
+    "state": "confirmed",
+    "n": 76
+   },
+   {
+    "state": "proposed",
+    "n": 104
+   },
+   {
+    "state": "withdrawn",
+    "n": 25
+   }
+  ],
+  "std_adoptions": [
+   {
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "state": "published",
+    "n": 40
+   }
+  ]
+ },
+ "after": {
+  "sd_duties": [
+   {
+    "state": "published",
+    "n": 91
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery": [
+   {
+    "state": "published",
+    "n": 403
+   },
+   {
+    "state": "rejected",
+    "n": 2
+   }
+  ],
+  "sd_delivery_versions": [
+   {
+    "state": "candidate",
+    "n": 5
+   },
+   {
+    "state": "published",
+    "n": 405
+   },
+   {
+    "state": "rejected",
+    "n": 3
+   }
+  ],
+  "gov_observations": [
+   {
+    "state": "confirmed",
+    "n": 80
+   },
+   {
+    "state": "proposed",
+    "n": 73
+   },
+   {
+    "state": "rejected",
+    "n": 27
+   },
+   {
+    "state": "withdrawn",
+    "n": 25
+   }
+  ],
+  "std_adoptions": [
+   {
+    "state": "published",
+    "n": 41
+   }
+  ]
+ },
+ "open_review": {
+  "pub_holds_held": [],
+  "rev_tasks_open": [],
+  "sd_candidates": [
+   {
+    "t": "sd_duties",
+    "n": 0
+   },
+   {
+    "t": "sd_delivery",
+    "n": 0
+   },
+   {
+    "t": "sd_delivery_versions",
+    "n": 5
+   }
+  ]
+ },
+ "post": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "outcomes": [
+  {
+   "id": "SD-us-ca-sb53-003",
+   "line": 280,
+   "decision": "publish",
+   "kind": "sd_duty",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "note"
+   ]
+  },
+  {
+   "id": "SD-us-ca-sb53-005",
+   "line": 281,
+   "decision": "publish",
+   "kind": "sd_duty",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "note"
+   ]
+  },
+  {
+   "id": "RIP-2026-12-021",
+   "line": 316,
+   "decision": "publish",
+   "kind": "research_line (new duty, matrix law)",
+   "before": "research line",
+   "after": "published as SD-jp-ai-promotion-001",
+   "applied": [
+    "law_id",
+    "law_quote",
+    "articles",
+    "addressee",
+    "what",
+    "part_note"
+   ]
+  },
+  {
+   "id": "RIP-2026-12-022",
+   "line": 317,
+   "decision": "publish",
+   "kind": "research_line (new duty, matrix law)",
+   "before": "research line",
+   "after": "published as SD-jp-ai-promotion-002",
+   "applied": [
+    "law_id",
+    "articles",
+    "law_quote",
+    "part_note",
+    "addressee"
+   ]
+  },
+  {
+   "id": "sd_delivery:43",
+   "line": 1,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:44",
+   "line": 2,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:45",
+   "line": 3,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:46",
+   "line": 4,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:47",
+   "line": 5,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:48",
+   "line": 6,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:49",
+   "line": 7,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:50",
+   "line": 8,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:51",
+   "line": 9,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:52",
+   "line": 10,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:53",
+   "line": 11,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:54",
+   "line": 12,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:55",
+   "line": 13,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:56",
+   "line": 14,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:57",
+   "line": 15,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:58",
+   "line": 16,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:59",
+   "line": 17,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:60",
+   "line": 18,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:61",
+   "line": 19,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:62",
+   "line": 20,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:63",
+   "line": 21,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:64",
+   "line": 22,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:65",
+   "line": 23,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:66",
+   "line": 24,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:67",
+   "line": 25,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:68",
+   "line": 26,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:69",
+   "line": 27,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:70",
+   "line": 28,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:71",
+   "line": 29,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:72",
+   "line": 30,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:73",
+   "line": 31,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:74",
+   "line": 32,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:75",
+   "line": 33,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:76",
+   "line": 34,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:77",
+   "line": 35,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:78",
+   "line": 36,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:79",
+   "line": 37,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:80",
+   "line": 38,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:81",
+   "line": 39,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:82",
+   "line": 40,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:83",
+   "line": 41,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:84",
+   "line": 42,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:85",
+   "line": 43,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:86",
+   "line": 44,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:87",
+   "line": 45,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:88",
+   "line": 46,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:89",
+   "line": 47,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:90",
+   "line": 48,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:91",
+   "line": 49,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:92",
+   "line": 50,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:93",
+   "line": 51,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:94",
+   "line": 52,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:95",
+   "line": 53,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:96",
+   "line": 54,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:97",
+   "line": 55,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:98",
+   "line": 56,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:99",
+   "line": 57,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:100",
+   "line": 58,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:101",
+   "line": 59,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:102",
+   "line": 60,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:103",
+   "line": 61,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:104",
+   "line": 62,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:105",
+   "line": 63,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:106",
+   "line": 64,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:107",
+   "line": 65,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:108",
+   "line": 66,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:109",
+   "line": 67,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:110",
+   "line": 68,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:111",
+   "line": 69,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:112",
+   "line": 70,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:113",
+   "line": 71,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:114",
+   "line": 72,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:115",
+   "line": 73,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:116",
+   "line": 74,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:117",
+   "line": 75,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:118",
+   "line": 76,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:119",
+   "line": 77,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:120",
+   "line": 78,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:121",
+   "line": 79,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:122",
+   "line": 80,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:123",
+   "line": 81,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-016 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:124",
+   "line": 82,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:125",
+   "line": 83,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:126",
+   "line": 84,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:127",
+   "line": 85,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:128",
+   "line": 86,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:129",
+   "line": 87,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:130",
+   "line": 88,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:131",
+   "line": 89,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:132",
+   "line": 90,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:133",
+   "line": 91,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:134",
+   "line": 92,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:135",
+   "line": 93,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:136",
+   "line": 94,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:137",
+   "line": 95,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:138",
+   "line": 96,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:139",
+   "line": 97,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:140",
+   "line": 98,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:141",
+   "line": 99,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:142",
+   "line": 100,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:143",
+   "line": 101,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:144",
+   "line": 102,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:145",
+   "line": 103,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:146",
+   "line": 104,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:147",
+   "line": 105,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:148",
+   "line": 106,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:149",
+   "line": 107,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:150",
+   "line": 108,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:151",
+   "line": 109,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:152",
+   "line": 110,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:153",
+   "line": 111,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:154",
+   "line": 112,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:155",
+   "line": 113,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:156",
+   "line": 114,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:157",
+   "line": 115,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:158",
+   "line": 116,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:159",
+   "line": 117,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:160",
+   "line": 118,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:161",
+   "line": 119,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:162",
+   "line": 120,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:163",
+   "line": 121,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:164",
+   "line": 122,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:165",
+   "line": 123,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:166",
+   "line": 124,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:167",
+   "line": 125,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:168",
+   "line": 126,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:169",
+   "line": 127,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:170",
+   "line": 128,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:171",
+   "line": 129,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:172",
+   "line": 130,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:173",
+   "line": 131,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:174",
+   "line": 132,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:175",
+   "line": 133,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:176",
+   "line": 134,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:177",
+   "line": 135,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:178",
+   "line": 136,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:179",
+   "line": 137,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:180",
+   "line": 138,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:181",
+   "line": 139,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:182",
+   "line": 140,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:183",
+   "line": 141,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:184",
+   "line": 142,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:185",
+   "line": 143,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:186",
+   "line": 144,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:187",
+   "line": 145,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:188",
+   "line": 146,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:189",
+   "line": 147,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:190",
+   "line": 148,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:191",
+   "line": 149,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:192",
+   "line": 150,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:193",
+   "line": 151,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:194",
+   "line": 152,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:195",
+   "line": 153,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:196",
+   "line": 154,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:197",
+   "line": 155,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:198",
+   "line": 156,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:199",
+   "line": 157,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:200",
+   "line": 158,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:201",
+   "line": 159,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:202",
+   "line": 160,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:203",
+   "line": 161,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:204",
+   "line": 162,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:205",
+   "line": 163,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:206",
+   "line": 164,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:207",
+   "line": 165,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:208",
+   "line": 166,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:209",
+   "line": 167,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:210",
+   "line": 168,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:211",
+   "line": 169,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:212",
+   "line": 170,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:213",
+   "line": 171,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:214",
+   "line": 172,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:215",
+   "line": 173,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:216",
+   "line": 174,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:217",
+   "line": 175,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:218",
+   "line": 176,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:219",
+   "line": 177,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:220",
+   "line": 178,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:221",
+   "line": 179,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:222",
+   "line": 180,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:223",
+   "line": 181,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:224",
+   "line": 182,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:225",
+   "line": 183,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:226",
+   "line": 184,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:227",
+   "line": 185,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:228",
+   "line": 186,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:229",
+   "line": 187,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:230",
+   "line": 188,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:231",
+   "line": 189,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:232",
+   "line": 190,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:233",
+   "line": 191,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:234",
+   "line": 192,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:235",
+   "line": 193,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:236",
+   "line": 194,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:237",
+   "line": 195,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:238",
+   "line": 196,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:239",
+   "line": 197,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:240",
+   "line": 198,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:241",
+   "line": 199,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:242",
+   "line": 200,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:243",
+   "line": 201,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:244",
+   "line": 202,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:245",
+   "line": 203,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:246",
+   "line": 204,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:247",
+   "line": 205,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:248",
+   "line": 206,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:249",
+   "line": 207,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:250",
+   "line": 208,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:251",
+   "line": 209,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:252",
+   "line": 210,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:253",
+   "line": 211,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:254",
+   "line": 212,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:255",
+   "line": 213,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:256",
+   "line": 214,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:257",
+   "line": 215,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:258",
+   "line": 216,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:259",
+   "line": 217,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:260",
+   "line": 218,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:261",
+   "line": 219,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:262",
+   "line": 220,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:263",
+   "line": 221,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:264",
+   "line": 222,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:265",
+   "line": 223,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:266",
+   "line": 224,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:267",
+   "line": 225,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:268",
+   "line": 226,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:269",
+   "line": 227,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:270",
+   "line": 228,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:271",
+   "line": 229,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:272",
+   "line": 230,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:273",
+   "line": 231,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:274",
+   "line": 232,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:275",
+   "line": 233,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:276",
+   "line": 234,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:277",
+   "line": 235,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:278",
+   "line": 236,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:279",
+   "line": 237,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:280",
+   "line": 238,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:281",
+   "line": 239,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:282",
+   "line": 240,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:283",
+   "line": 241,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:284",
+   "line": 242,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:285",
+   "line": 243,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:286",
+   "line": 244,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:287",
+   "line": 245,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:288",
+   "line": 246,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:289",
+   "line": 247,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:290",
+   "line": 248,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:291",
+   "line": 249,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:292",
+   "line": 250,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:293",
+   "line": 251,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:294",
+   "line": 252,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:295",
+   "line": 253,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:296",
+   "line": 254,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:297",
+   "line": 255,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:298",
+   "line": 256,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:299",
+   "line": 257,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:300",
+   "line": 258,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:301",
+   "line": 259,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:302",
+   "line": 260,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:303",
+   "line": 261,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:304",
+   "line": 262,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:305",
+   "line": 263,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:306",
+   "line": 264,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:307",
+   "line": 265,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:308",
+   "line": 266,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:309",
+   "line": 267,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:310",
+   "line": 268,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:311",
+   "line": 269,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:312",
+   "line": 270,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:2",
+   "line": 271,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-002 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:3",
+   "line": 272,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-003 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:4",
+   "line": 273,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:5",
+   "line": 274,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:7",
+   "line": 275,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "source_urls: on duty SD-eu-ai-act-007 (corrected)"
+   ]
+  },
+  {
+   "id": "sd_delivery:314",
+   "line": 276,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:388",
+   "line": 277,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "status",
+    "delivered_on",
+    "evidence_*",
+    "delivered_on_note (part_note)",
+    "unit_name"
+   ]
+  },
+  {
+   "id": "sd_delivery:394",
+   "line": 278,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd_delivery:396",
+   "line": 279,
+   "decision": "publish",
+   "kind": "sd_delivery",
+   "before": "candidate",
+   "after": "published",
+   "applied": []
+  },
+  {
+   "id": "sd:8:v123",
+   "line": 282,
+   "decision": "publish",
+   "kind": "sd_delivery_version",
+   "before": "candidate",
+   "after": "published (partly)",
+   "applied": [
+    "part_note"
+   ]
+  },
+  {
+   "id": "sd:22:v124",
+   "line": 283,
+   "decision": "publish",
+   "kind": "sd_delivery_version",
+   "before": "rejected",
+   "after": "published (done)",
+   "applied": [
+    "delivered_on_note (part_note of the judges; a done status keeps no part note)",
+    "status"
+   ]
+  },
+  {
+   "id": "RIP-2026-12-001",
+   "line": 284,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Duplicate. The same fact (OJ reference of EN 18286:2026 by Commission Implementing Decision (EU) 2026/2274) is the standards record ST-7D03DCCC and is proposed again in RIP-R2-001. Publishing the reference of a harmonised standard is a general Commission act under Regulation 1025/2012, tracked in the standards dataset, not a dated duty under the AI Act; law_quote 'not stated'. | B: Source re-op"
+  },
+  {
+   "id": "RIP-2026-12-008",
+   "line": 285,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; the Commission page itself says the report 'expresses the current views of the AI Office, which may be subject to change'. Article 55(1)(b) is an obligation on GPAI providers, not on the AI Office."
+  },
+  {
+   "id": "RIP-2026-12-009",
+   "line": 286,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; law_id and articles are 'not stated'; the Annual Progress Report on simplification is a political commitment of the Commission, not a duty set by an AI law. Out of scope. | B: Source re-opened; the"
+  },
+  {
+   "id": "RIP-2026-12-010",
+   "line": 287,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; the enforcement page (re-opened) describes a complaints tool and a whistleblower tool but cites no article requiring the AI Office to open them; articles 'not stated'. Could be re-proposed only wit"
+  },
+  {
+   "id": "RIP-2026-12-012",
+   "line": 288,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; a UK government consultation response stating an intention to legislate ('The government intends to introduce a new statutory framework') is a policy statement, not the delivery of a legal duty. Ou"
+  },
+  {
+   "id": "RIP-2026-12-013",
+   "line": 289,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; responding to an independent commission's recommendations is not a duty set by law; law_id 'not stated'. Out of scope. | B: Source re-opened (GOV.UK response of 6 Oct 2026 accepting all 44 recommen"
+  },
+  {
+   "id": "RIP-R2-013",
+   "line": 290,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; the ACUS Federal Register notice is a voluntary request for public input; no statute or order is cited that requires the project. Out of scope. | B: Out of scope: an ACUS request for comments (FR D"
+  },
+  {
+   "id": "RIP-R2-014",
+   "line": 291,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; NIST's retitling of its consortium (FR 2026-10779) is a voluntary agency action; no legal instrument requiring it is cited. Out of scope. | B: Federal Register notice re-opened (29 May 2026: AISIC "
+  },
+  {
+   "id": "RIP-R2-018",
+   "line": 292,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; the AI Opportunities Action Plan progress report is a policy commitment, not a statutory duty. Out of scope. | B: Source re-opened (GOV.UK 'AI Opportunities Action Plan: One Year On', 29 Jan 2026)."
+  },
+  {
+   "id": "RIP-R2-020",
+   "line": 293,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No legal duty quoted: law_quote is 'not stated' and the source re-opened on 8 Dec 2026 is an executive/agency page, not the law's text. A duty on the state can only be coded from the law's own words; the grace period for fines and the support desk are ministry policy announced in a press release (the MSIT page now returns HTTP 400), not duties stated in the AI Basic Act. Out of scope. | B: MSIT"
+  },
+  {
+   "id": "RIP-R2-021",
+   "line": 294,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Not publishable as coded. law_quote and articles are 'not stated'; the only source (coag.gov/ai) answers with an empty HTTP 202 bot check on 8 Dec 2026, so neither the rule-making steps nor the adoption date (19 Nov 2026) could be re-read. The duty must be coded from the enrolled text of the Colorado act; keep as a lead. | B: Duplicate: the Colorado Attorney General's page (re-opened; rules ado"
+  },
+  {
+   "id": "RIP-R2-006",
+   "line": 295,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: No duty: law_quote 'not stated'. Under the AI Act the Commission's assessment and approval of a code of practice is a power ('may'), not a dated duty, and the proposal itself says Article 50(7) is 'not stated on the page'. The fact (Commission opinion of 8 July 2026 that the transparency code adequately covers Article 50 obligations) belongs as context to the Article 50 guidance duty, not as a "
+  },
+  {
+   "id": "RIP-R2-001",
+   "line": 296,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Duplicate of standards record ST-7D03DCCC (same act: Commission Implementing Decision (EU) 2026/2274 referencing EN 18286:2026) and of RIP-2026-12-001. The Publications Office CELEX record re-opened on 8 Dec 2026 (metadata only) confirms the act: 'COMMISSION IMPLEMENTING DECISION (EU) …/… on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689', OJ L"
+  },
+  {
+   "id": "RIP-R2-002",
+   "line": 297,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Not a duty on the state: Regulation (EU) 2026/1744 is the legislature's amending act, not an act of implementation owed by an authority. Its effect is to change dates on existing duties; those changes belong in the codebook (SD-eu-ai-act-016 already shows 2 August 2027, confirmed on the AI Act Service Desk explorer, Article 57(1) 'AMENDED ... operational by 2 August 2027'). Remaining date chang"
+  },
+  {
+   "id": "RIP-R2-003",
+   "line": 298,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Not a duty on the state: the date from which prohibitions apply to operators (Article 113 as amended) is an application date of the law, not something an authority must deliver. Source re-opened (Commission news 'EU ban on AI nudification apps starts to apply', quote present). Belongs in the law's timeline, not in duties on the state. | B: Out of scope: an application date set by the law and ob"
+  },
+  {
+   "id": "RIP-2026-12-023",
+   "line": 299,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "A: Not a duty to deliver: the AI Strategy Headquarters is created by the Act itself (Article 19: '内閣に、人工知能戦略本部...を置く'), so no implementing act is owed; law_quote 'not stated' and delivery date not established. Out of scope as a duty on the state. | B: The AI Strategy Headquarters is created by the Act itself (Art. 19: '内閣に、人工知能戦略本部...を置く'), so there is no act owed by the state to deliver. The expe"
+  },
+  {
+   "id": "RIP-2026-12-020",
+   "line": 300,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with A: duplicate duty row. Re-opened the AI Promotion Act (Act No. 53 of 2025, saved official text jp-ja.txt): Article 18(1) requires the Government to set the AI Basic Plan, 18(3)-(4) Cabinet decision and publication, and 18(5) applies the same to changes of the plan. That is one duty, published as RIP-2026-12-021 (first plan, Cabinet decision 23 Dec 2025). Re-opened the Cabinet Offic"
+  },
+  {
+   "id": "RIP-2026-12-014",
+   "line": 301,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with B. Re-opened EO 14434 (govinfo PDF, FR Doc. 2026-20321): Sec. 2(a) \"executive departments and agencies (agencies) shall use ‘‘Super Intelligence’’ and ‘‘SI’’ in place of ‘‘Artificial Intelligence’’ and ‘‘AI’’ in official correspondence, public communications, websites, reports, policy documents, and other non-statutory documents\". The quote is correct, but this is a standing instru"
+  },
+  {
+   "id": "RIP-2026-12-015",
+   "line": 302,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with B. Re-opened EO 14434 Sec. 3(b): \"Within 60 days of the date of this order, the Assistant to the President for Science and Technology (APST) ... shall submit to the President proposed legislative language\". Quote and computed date (28 Nov 2026) are right, but the act is an internal submission to the President that the order does not require to be made public, so it fails inclusion "
+  },
+  {
+   "id": "RIP-2026-12-016",
+   "line": 303,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"law_id\",\"value\":\"us-ca-eo-n-9-26\",\"quote\":\"EXECUTIVE ORDER N-9-26\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-2026-12-017",
+   "line": 304,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"law_id\",\"value\":\"us-ca-eo-n-9-26\",\"quote\":\"EXECUTIVE ORDER N-9-26\",\"from\":\"A\"},{\"field\":\"what\",\"value\":\"Complete the requirements of Government Code § 11549.82(a) and begin the actions required by subdivision (b) of that section.\",\"quote\":\"shall complete the requirements of subdivision (a) of Section 11549.82 of the Government Code and begin taking the actions required by subdivision (b) of that Section.\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-2026-12-018",
+   "line": 305,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with B. Re-opened the signed EO N-9-26 PDF (gov.ca.gov), paragraph 3: \"shall, no later than November 16, 2026, submit to my office recommendations\". The order does not require the recommendations to be published (contrast the requirements it says must be publicly posted), so the act is an internal submission to the Governor and fails inclusion condition 3 (a single act that can be seen "
+  },
+  {
+   "id": "RIP-R2-007",
+   "line": 306,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"evidence_kind\",\"value\":\"government_site\",\"quote\":\"MEMORANDUM FOR ALL DEPARTMENT OF JUSTICE EMPLOYEES FROM: THE ATTORNEY GENERAL\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-R2-008",
+   "line": 307,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: []"
+  },
+  {
+   "id": "RIP-R2-009",
+   "line": 308,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: []"
+  },
+  {
+   "id": "RIP-R2-010",
+   "line": 309,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"evidence_kind\",\"value\":\"official_gazette\",\"quote\":\"Federal Register / Vol. 91, No. 128 / Tuesday, July 7, 2026 / Notices\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-R2-011",
+   "line": 310,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: []"
+  },
+  {
+   "id": "RIP-R2-012",
+   "line": 311,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with B. Re-opened EO 14409 Sec. 3 (govinfo PDF, 5 June 2026): (a) \"develop and maintain a classified benchmarking process\" and (b) \"design a voluntary framework with AI developers\". (a) is classified by the order's own terms and (b) is a design negotiated with developers that the order does not require to be published, so neither is a single act that can be seen in public (inclusion con"
+  },
+  {
+   "id": "RIP-R2-015",
+   "line": 312,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"evidence_kind\",\"value\":\"government_site\",\"quote\":\"From: Department for Science, Innovation and Technology , Department for Culture, Media and Sport and Intellectual Property Office Published: 15 December 2025\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-R2-016",
+   "line": 313,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"evidence_kind\",\"value\":\"government_site\",\"quote\":\"Published: 18 March 2026\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-R2-017",
+   "line": 314,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"evidence_kind\",\"value\":\"government_site\",\"quote\":\"Report on Copyright and Artificial Intelligence Ref: ISBN 978-1-5286-6308-3\",\"from\":\"A\"}]"
+  },
+  {
+   "id": "RIP-R2-022",
+   "line": 315,
+   "decision": "publish",
+   "kind": "research_line (new duty, instrument outside the matrix)",
+   "before": "research line",
+   "after": "not applied",
+   "applied": [],
+   "note": "Not applied: the instrument is not a law of the AI Law Provision Matrix (lpm_laws), and a duty on the state is a row of a matrix law (sd_duties.law_id). Adding the instrument is a codebook release of its own (npm run state-duties:release); the judges' publish decision and fixes are its input. Fixes: [{\"field\":\"law_id\",\"value\":\"us-tx-sb1964\",\"quote\":\"Senate Bill 1964 (89R) directed DIR to develop an Artificial Intelligence (AI) System Sandbox Program\",\"from\":\"A\"},{\"field\":\"delivery_status\",\"value\":\"not_assessed\",\"quote\":\"The department shall establish and administer a program to support eligible entities in contracting with vendors to engage in research, development, training, testing, and other pre-deployment activities (Sec. 2054.706(b)); DIR page not re-openable on 8 Dec 2026 (HTTP 403)\",\"from\":\"B\"},{\"field\":\"evidence_url/evidence_title/evidence_publisher/evidence_kind/evidence_date\",\"value\":null,\"quote\":\"not_assessed rows carry no evidence fields\",\"from\":\"tie-break\"}]"
+  },
+  {
+   "id": "RIP-2026-12-002",
+   "line": 318,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-039 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-2026-12-006",
+   "line": 319,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-027 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-2026-12-007",
+   "line": 320,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-028 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-2026-12-011",
+   "line": 321,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-039 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-2026-12-019",
+   "line": 322,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-us-ca-sb53-007 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-R2-004",
+   "line": 323,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-002 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-R2-005",
+   "line": 324,
+   "decision": "publish",
+   "kind": "research_line (related fact)",
+   "before": "research line",
+   "after": "related fact recorded on SD-eu-ai-act-003 (no public field; no status change)",
+   "applied": []
+  },
+  {
+   "id": "RIP-R2-019",
+   "line": 325,
+   "decision": "reject",
+   "kind": "research_line",
+   "before": "research line (not in the database)",
+   "after": "rejected (kept in its research file; no database record)",
+   "applied": [],
+   "note": "Tie-break, with A: not a separate record. The research line is evidence for sd_delivery:388, and its fact is carried there. Re-opened the MSIT press page (title \"인공지능 3대 강국의 기틀인 「인공지능기본법」 시행\" opens; body text is in attachments) and the saved official law.go.kr text of the Enforcement Decree (kr-decree.txt, sha256 44434bd1...): addenda \"<대통령령 제36053호, 2026. 1. 21.> 제1조(시행일) 이 영은 2026년 1월 22일부터 시행한다"
+  },
+  {
+   "id": "gov_observations:3",
+   "line": 326,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:12",
+   "line": 327,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:19",
+   "line": 328,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:20",
+   "line": 329,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:25",
+   "line": 330,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:30",
+   "line": 331,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:31",
+   "line": 332,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:35",
+   "line": 333,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:39",
+   "line": 334,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:41",
+   "line": 335,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:45",
+   "line": 336,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:47",
+   "line": 337,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:49",
+   "line": 338,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:51",
+   "line": 339,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:53",
+   "line": 340,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:55",
+   "line": 341,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:57",
+   "line": 342,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:59",
+   "line": 343,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:61",
+   "line": 344,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:64",
+   "line": 345,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:76",
+   "line": 346,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:82",
+   "line": 347,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:91",
+   "line": 348,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:94",
+   "line": 349,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:97",
+   "line": 350,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "withdrawn",
+   "after": "withdrawn",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:4",
+   "line": 351,
+   "decision": "publish",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "confirmed",
+   "applied": [
+    "source_url",
+    "source_title",
+    "source_publisher",
+    "evidence_quote",
+    "as_of"
+   ]
+  },
+  {
+   "id": "gov_observations:1",
+   "line": 352,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:9",
+   "line": 353,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:15",
+   "line": 354,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:18",
+   "line": 355,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:22",
+   "line": 356,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:26",
+   "line": 357,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:29",
+   "line": 358,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:32",
+   "line": 359,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:48",
+   "line": 360,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:58",
+   "line": 361,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:44",
+   "line": 362,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:50",
+   "line": 363,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:42",
+   "line": 364,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:68",
+   "line": 365,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:69",
+   "line": 366,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:88",
+   "line": 367,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:89",
+   "line": 368,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:79",
+   "line": 369,
+   "decision": "publish",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "confirmed",
+   "applied": [
+    "source_url",
+    "source_title",
+    "source_publisher",
+    "evidence_quote",
+    "as_of"
+   ]
+  },
+  {
+   "id": "gov_observations:84",
+   "line": 370,
+   "decision": "publish",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "confirmed",
+   "applied": [
+    "source_url",
+    "source_publisher",
+    "coding_note",
+    "evidence_quote",
+    "as_of"
+   ]
+  },
+  {
+   "id": "gov_observations:98",
+   "line": 371,
+   "decision": "publish",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "confirmed",
+   "applied": [
+    "source_url",
+    "source_publisher",
+    "evidence_quote",
+    "as_of"
+   ]
+  },
+  {
+   "id": "gov_observations:113",
+   "line": 372,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:130",
+   "line": 373,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:122",
+   "line": 374,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:123",
+   "line": 375,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:124",
+   "line": 376,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:125",
+   "line": 377,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:126",
+   "line": 378,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:127",
+   "line": 379,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:131",
+   "line": 380,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "gov_observations:132",
+   "line": 381,
+   "decision": "reject",
+   "kind": "gov_observation",
+   "before": "proposed",
+   "after": "rejected",
+   "applied": []
+  },
+  {
+   "id": "ST-7D03DCCC",
+   "line": 382,
+   "decision": "publish",
+   "kind": "std_adoption",
+   "before": "candidate",
+   "after": "published",
+   "applied": [
+    "official_publication_date: the record's date (as stated) is 2026-10-14; kept",
+    "status_as_of"
+   ]
+  }
+ ]
+}

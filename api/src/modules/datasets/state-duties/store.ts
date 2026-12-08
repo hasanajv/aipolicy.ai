@@ -16,7 +16,9 @@ import type { Db } from '../../../db.js';
 import { comparePartialDates, deadlinePassed, dutyProblems, type DutyChangeKind, type DutyInput } from './codebook.js';
 
 /** Who acts (the same shape as the matrix's Actor; kept here because of rule R1). */
-export interface SdActor { kind: 'person' | 'system' | 'ai_check'; name: string; staffId?: string }
+/** Who acts. 'owner_decision': a recorded owner decision (e.g. owner decision 17 of 8 Dec 2026, independent judges), no staff
+ *  account; its approvals carry the basis 'owner_decision_batch' and must name their reference (migration 393). */
+export interface SdActor { kind: 'person' | 'system' | 'ai_check' | 'owner_decision'; name: string; staffId?: string }
 export type DutyDecision = 'approve' | 'reject' | 'unpublish';
 
 /** The release file of a first release or a later one (api/data/state-duties/release-<n>/duties.json + delivery.json). */
@@ -130,7 +132,13 @@ export async function importDuties(db: Db, rel: StateDutiesRelease, actor: SdAct
   return report;
 }
 
-const approverOf = (actor: SdActor) => ({ basis: actor.kind === 'ai_check' ? 'first_release_ai_checked' : 'person_review', staff: actor.staffId ?? null, name: actor.name });
+export const approverOf = (actor: SdActor) => ({ basis: actor.kind === 'ai_check' ? 'first_release_ai_checked' : actor.kind === 'owner_decision' ? 'owner_decision_batch' : 'person_review',
+  staff: actor.kind === 'owner_decision' ? null : actor.staffId ?? null, name: actor.name });
+/** An approval names its account, or (owner decision, migration 393) the decision and the reference it rests on. */
+export function assertApprover(a: ReturnType<typeof approverOf>, ref: string | null | undefined) {
+  if (a.basis === 'owner_decision_batch') { if (!a.name?.trim() || !ref?.trim()) throw new Error('an approval by owner decision names the decision and its reference'); return; }
+  if (!a.staff) throw new Error('an approval names the approving account');
+}
 
 /** Approves (with its first ledger row), rejects (reason) or unpublishes (reason) duties. AI-check: first release only. */
 export async function decideDuties(db: Db, ids: string[], decision: DutyDecision, actor: SdActor, reason?: string, o: { approvalRef?: string; approvalRefs?: Record<string, string>; reviewNotes?: Record<string, string> } = {}): Promise<{ done: string[]; refused: { id: string; reason: string }[] }> {
@@ -143,9 +151,9 @@ export async function decideDuties(db: Db, ids: string[], decision: DutyDecision
         if (!d) throw new Error('no such duty');
         if (decision === 'approve') {
           if (d.state !== 'candidate') throw new Error(`the duty is ${d.state}; only a candidate is approved`);
-          if (!a.staff) throw new Error('an approval names the approving account');
           if (d.quote_check === 'fail') throw new Error('the quotation failed the program check');
           const ref = o.approvalRefs?.[id] ?? o.approvalRef ?? null;
+          assertApprover(a, ref);
           if (actor.kind === 'ai_check' && !ref) throw new Error('an AI-checked approval names the verdicts it rests on');
           const v = (await tx.query<{ id: string }>(`INSERT INTO sd_duty_versions (duty_id, law_id, text_version_id, codebook_version, change_kind, content, deadline_on, deadline_on_basis, state, approval_basis, approval_ref,
               approved_by_staff, approved_by_name, approved_at, published_at, run_id, collector_job_id, created_by_kind)
@@ -209,7 +217,7 @@ export async function correctionEntry(tx: Pick<Db, 'query'>, subjectType: 'sd_du
 }
 
 /** Publishes candidate duty versions (ledger) and mirrors the head row, in one transaction. */
-export async function publishDutyVersion(db: Db, versionIds: string[], actor: SdActor, o: { correction?: { summary: string } } = {}): Promise<{ published: string[]; refused: { id: string; reason: string }[] }> {
+export async function publishDutyVersion(db: Db, versionIds: string[], actor: SdActor, o: { correction?: { summary: string }; approvalRef?: string } = {}): Promise<{ published: string[]; refused: { id: string; reason: string }[] }> {
   const published: string[] = [], refused: { id: string; reason: string }[] = [];
   const a = approverOf(actor);
   for (const vid of [...new Set(versionIds.map(String))]) {
@@ -218,20 +226,21 @@ export async function publishDutyVersion(db: Db, versionIds: string[], actor: Sd
         const v = (await tx.query<any>(`SELECT * FROM sd_duty_versions WHERE id = $1::bigint FOR UPDATE`, [vid])).rows[0];
         if (!v) throw new Error('no such version');
         if (v.state !== 'candidate') throw new Error(`the version is ${v.state}`);
-        if (!a.staff) throw new Error('an approval names the approving account');
+        assertApprover(a, o.approvalRef);
         const d = (await tx.query<any>(`SELECT * FROM sd_duties WHERE id = $1 FOR UPDATE`, [v.duty_id])).rows[0];
         if (d.state !== 'published') throw new Error(`the duty is ${d.state}; a version is published on a published duty`);
         if (String(v.prev_version_id) !== String(d.current_version_id)) throw new Error('the version does not follow the published version (a newer one was published)');
         let corr: number | null = null;
         if (v.change_kind === 'correction') corr = await correctionEntry(tx, 'sd_duty', v.duty_id, o.correction?.summary ?? v.change_reason, a.name);
-        await tx.query(`UPDATE sd_duty_versions SET state = 'published', approval_basis = $2, approved_by_staff = $3, approved_by_name = $4, approved_at = now(), published_at = now(), correction_entry_id = $5 WHERE id = $1::bigint`,
-          [vid, a.basis, a.staff, a.name, corr]);
+        await tx.query(`UPDATE sd_duty_versions SET state = 'published', approval_basis = $2, approved_by_staff = $3, approved_by_name = $4, approved_at = now(), published_at = now(), correction_entry_id = $5,
+            approval_ref = coalesce($6, approval_ref) WHERE id = $1::bigint`,
+          [vid, a.basis, a.staff, a.name, corr, o.approvalRef ?? null]);
         await tx.query(`UPDATE sd_duty_versions SET superseded_at = now(), superseded_by = $2::bigint WHERE id = $1`, [d.current_version_id, vid]);
         const c = v.content as Record<string, any>;
         await tx.query(`UPDATE sd_duties SET ${CONTENT_FIELDS.map((k, i) => `${k} = $${i + 2}`).join(', ')}, text_version_id = $${CONTENT_FIELDS.length + 2}, codebook_version = $${CONTENT_FIELDS.length + 3},
             version = version + 1, current_version_id = $${CONTENT_FIELDS.length + 4}::bigint, approved_by_staff = $${CONTENT_FIELDS.length + 5}, approved_by_name = $${CONTENT_FIELDS.length + 6}, approved_at = now(), approval_basis = $${CONTENT_FIELDS.length + 7},
-            approval_ref = NULL WHERE id = $1`,
-          [v.duty_id, ...CONTENT_FIELDS.map((k) => c[k] ?? (k === 'deadline_computed' ? false : null)), v.text_version_id, v.codebook_version, vid, a.staff, a.name, a.basis]);
+            approval_ref = $${CONTENT_FIELDS.length + 8} WHERE id = $1`,
+          [v.duty_id, ...CONTENT_FIELDS.map((k) => c[k] ?? (k === 'deadline_computed' ? false : null)), v.text_version_id, v.codebook_version, vid, a.staff, a.name, a.basis, o.approvalRef ?? null]);
       });
       published.push(vid);
     } catch (e) { refused.push({ id: vid, reason: errMsg(e) }); }

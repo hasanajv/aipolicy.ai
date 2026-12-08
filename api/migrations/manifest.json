@@ -896,6 +896,10 @@
   {
    "file": "392_lpm_record_changed_text_cast.sql",
    "sha256": "c00d49ee96ba843db72c60d7ce51364046b70a8fd10fd544fb665cb3ba2fea8f"
+  },
+  {
+   "file": "393_sd_owner_decision_approval.sql",
+   "sha256": "d4f08617cd4c094df721c0670647ca1019276ae4518ee264a8929202e529c6d6"
   }
  ]
 }
