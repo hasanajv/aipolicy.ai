@@ -5,19 +5,19 @@
  "dry_run": false,
  "lines": 4,
  "counts": {
-  "published": 1,
-  "held": 2,
+  "published": 2,
+  "held": 0,
   "dropped": 1,
   "duplicate": 0,
-  "existing": 0,
+  "existing": 1,
   "invalid": 0,
   "unsupported": 0
  },
  "per_target": {
   "enforcement": {
-   "published": 1,
+   "existing": 1,
    "dropped": 1,
-   "held": 2
+   "published": 2
   }
  },
  "results": [
@@ -26,7 +26,7 @@
    "id": "EN-56CA0B73",
    "research_id": "P4-ENF-ZA-001",
    "target": "enforcement",
-   "outcome": "published",
+   "outcome": "existing",
    "reason": null
   },
   {
@@ -42,16 +42,16 @@
    "id": "EN-AB2D1B05",
    "research_id": "P4-ENF-CH-001",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "not published: checklist_open: No source is marked as establishing the procedural status"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 4,
    "id": "EN-0F12ECB9",
    "research_id": "P4-ENF-CH-002",
    "target": "enforcement",
-   "outcome": "held",
-   "reason": "not published: checklist_open: No source is marked as establishing the procedural status"
+   "outcome": "published",
+   "reason": null
   }
  ],
  "complete_back_to": null,
@@ -78,12 +78,12 @@
   "snapshot": [
    {
     "dataset": "enforcement",
-    "version": "2026-12-08.9",
+    "version": "2026-12-08.11",
     "created": true
    }
   ]
  },
- "written": "2026-12-08T19:23:47.584Z",
+ "written": "2026-12-08T19:31:10.462Z",
  "dropped_or_not_imported": [
   {
    "line": 2,

@@ -1,0 +1,95 @@
+{
+ "dataset": "enforcement",
+ "file": "r2-emea-enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 4,
+ "counts": {
+  "published": 2,
+  "held": 0,
+  "dropped": 1,
+  "duplicate": 0,
+  "existing": 1,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "existing": 1,
+   "dropped": 1,
+   "published": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-56CA0B73",
+   "research_id": "P4-ENF-ZA-001",
+   "target": "enforcement",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-ENF-NG-001",
+   "target": "enforcement",
+   "outcome": "dropped",
+   "reason": "the independent check failed it: Independent check (p4-core-countries/r2-emea-enforcement-check.jsonl): fail."
+  },
+  {
+   "line": 3,
+   "id": "EN-AB2D1B05",
+   "research_id": "P4-ENF-CH-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-0F12ECB9",
+   "research_id": "P4-ENF-CH-002",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "r2-emea-enforcement-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.11",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T19:31:10.462Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 2,
+   "research_id": "P4-ENF-NG-001",
+   "outcome": "dropped",
+   "reason": "the independent check failed it: Independent check (p4-core-countries/r2-emea-enforcement-check.jsonl): fail."
+  }
+ ]
+}

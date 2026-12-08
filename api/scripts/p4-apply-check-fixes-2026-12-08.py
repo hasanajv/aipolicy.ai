@@ -92,6 +92,56 @@ ENF_TYPES = {'official_decision', 'court_judgment', 'court_filing', 'authority_a
              'respondent_statement', 'press', 'ngo_report', 'research', 'other'}
 
 
+# Format fixes found by the importer's dry run (codes only; the research's own wording is kept in the notes):
+# development kinds and evidence statuses outside the codebook, and weights wording the weights mapper cannot read.
+FORMAT = {}
+for n in range(39, 48):
+    FORMAT[f'obs-2026-12-b3-tfm-{n:03d}'] = {'kind': ('regulator filing list (generative AI services)', 'other')}
+for n in range(48, 58):
+    FORMAT[f'obs-2026-12-b3-tfm-{n:03d}'] = {'kind': ('benchmark results (benchmark owner)', 'evaluation (benchmark results published by the benchmark owner)'),
+                                             'evidence_status': ('published by the benchmark owner', 'reported by third party (the benchmark owner, not the model developers)')}
+FORMAT['obs-2026-12-b3-tfm-059'] = {'kind': ('official analysis', 'analysis (official, by a public body)')}
+FORMAT['obs-2026-12-b3-tfm-026'] = {'weights_access': ('closed (weights licensable to companies, per the developer)', 'closed weights (licensable to companies, per the developer)')}
+FORMAT['obs-2026-12-b3-tfm-061'] = {'weights_access': ('open source on Hugging Face (announced)', 'open weights (announced as open source on Hugging Face)')}
+FORMAT['obs-2026-12-b3-tfm-063'] = {'weights_access': ('closed (API, partners, enterprise licence)', 'closed weights (API, partners, enterprise licence)')}
+FORMAT['obs-2026-12-b3-tfm-069'] = {'weights_access': ('open', 'open weights')}
+FORMAT['P4-ENF-CO-002'] = {'opened_on': (None, 'not stated')}
+# The check set subtype "guidance" (regulatory guidance) on four lines the research had coded kind "policy": that subtype
+# exists only under kind "legal", as for the eleven other regulator-guidance lines of these files (C4).
+for _id in ('P4-LAW-CN-003', 'P4-LAW-JP-002', 'P4-LAW-KR-002', 'P4-LAW-ID-002'):
+    FORMAT[_id] = {'kind': ('policy', 'legal')}
+# BR-001: the check's notes keep the daily fine in 'outcome' for a preliminary finding; the database allows an amount only
+# once decided (enf_sanction_only_when_decided), so the amount the fix line also gave is not stored as a field.
+FORMAT['P4-ENF-BR-001'] = {'sanction_amount': (250000, None), 'sanction_currency': ('BRL', None)}
+FORMAT['P4-ENF-CO-005'] = {'opened_on': ('2024 (tutelas decided at first instance Nov-Dec 2024)', '2024')}
+# the trigger aim_never_ranks: a developer's superlative is not repeated in our summary; it stays in the source quote
+_RANK = {
+    '031': ('; the team calls it the best fully open European-made LLM to date (its own claim).', '; the team\'s own comparison with other European models is in the quoted source.'),
+    '036': (', which it calls its most capable model to date for agentic, software-engineering and long-horizon tasks,', ', which it describes as built for agentic, software-engineering and long-horizon tasks,'),
+    '069': ('; the developer states it sets a new state of the art among open deep-research agents on 9 of 10 benchmarks (its own evaluation).', '; the developer reports its own benchmark results against other open deep-research agents (its own evaluation, in the quoted source).'),
+    '072': ('; the developer calls it the most capable multilingual open-weight model at its scale (its own claim).', '; the developer\'s own comparison with other models of its size is in the quoted source.'),
+}
+
+
+def apply_format(x):
+    done = []
+    r = _RANK.get(x['id'].rsplit('-', 1)[-1]) if x['id'].startswith('obs-2026-12-b3-tfm-') else None
+    if r and r[0] in (x.get('summary') or ''):
+        x['summary'] = x['summary'].replace(r[0], r[1])
+        _notes_add(x, f'Summary reworded on {TODAY}: the developer\'s own superlative is kept only in the quoted source (rule aim_never_ranks).')
+        done.append('summary (never ranks)')
+    for f, (old, new) in FORMAT.get(x['id'], {}).items():
+        if x.get(f) == new:
+            continue
+        if old is not None and x.get(f) != old:
+            raise SystemExit(f'{x["id"]}: {f} is {x.get(f)!r}, expected {old!r}')
+        was = x.get(f)
+        x[f] = new
+        _notes_add(x, f'Research wording of {f}: "{was}" (coded for the importer on {TODAY}).')
+        done.append(f'{f} (format)')
+    return done
+
+
 def norm_url(u):
     return (u or '').strip().rstrip('/')
 
@@ -234,12 +284,18 @@ def run(judges=None):
                 x['check'] = {'status': status, 'date': c.get('date') or c.get('checked_on') or TODAY, 'gate': 'passed',
                               'notes': f'Independent check ({cfile}): {verdict}.' + (f' Fixes applied on {TODAY}: {", ".join(applied)}.' if applied else ''),
                               'checked_by': c.get('checked_by'), 'fixes_applied': applied}
+            applied += apply_format(x)
             if enf:
                 for s in x.get('sources', []):
                     t = enf_source_type(x, s)
                     if s.get('source_type') != t:
                         s['source_type'] = t
                         applied.append(f'source type {t}')
+                # the official report the closure is stated in (official_decision_url) establishes the procedural status
+                if not any(s.get('role') in ('establishes_status', 'official_decision') for s in x.get('sources', [])):
+                    for s in x.get('sources', []):
+                        if s.get('source_type') == 'official_report' and norm_url(s.get('url')) == norm_url(x.get('official_decision_url')):
+                            s['role'] = 'establishes_status'; applied.append('source role establishes_status'); break
             j = finals.get(rid)
             if rid in PANEL and not j and x['check'].get('status') == 'uncertain':
                 x['held_reason'] = 'Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).'
