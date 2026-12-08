@@ -1,0 +1,2614 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "publisher": "Adjudication 2026-12-08 publication",
+ "input": "data/research-2026-12/adjudication/enforcement-final.jsonl",
+ "counts_before": {
+  "enforcement": [
+   {
+    "state": "candidate",
+    "n": 75
+   },
+   {
+    "state": "in_review",
+    "n": 1
+   },
+   {
+    "state": "published",
+    "n": 117
+   }
+  ],
+  "holds": [
+   {
+    "state": "held",
+    "n": 76
+   }
+  ],
+  "open_review_tasks": [
+   {
+    "queue": "publication_held",
+    "n": 76
+   }
+  ]
+ },
+ "counts": {
+  "enforcement": [
+   {
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "state": "published",
+    "n": 164
+   },
+   {
+    "state": "rejected",
+    "n": 26
+   },
+   {
+    "state": "unpublished",
+    "n": 1
+   }
+  ],
+  "holds": [
+   {
+    "state": "held",
+    "n": 2
+   },
+   {
+    "state": "published",
+    "n": 47
+   },
+   {
+    "state": "rejected",
+    "n": 27
+   }
+  ],
+  "open_review_tasks": [
+   {
+    "queue": "publication_held",
+    "n": 2
+   }
+  ]
+ },
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "totals": {
+  "publish": 49,
+  "reject": 27,
+  "published_now": 47,
+  "rejected_now": 26,
+  "refused_by_rule": [
+   {
+    "id": "EN-1B17CA5D",
+    "why": "Not published: the only official source the judges opened (the Victorian Legal Services Board's statement) has the solicitor's surname in its web address, and a private individual's name may not appear in any public field (owner decision 17). Without it the record has only a press source, so its checklist (an official source) refuses it as well. Re-admit when an official address without the name is found. Not published: the record's checklist refuses it (No official source (a decision, judgment, filing or the authority’s own publication))."
+   },
+   {
+    "id": "EN-C8546642",
+    "why": "Not published: the record's checklist refuses it (No official source (a decision, judgment, filing or the authority’s own publication))."
+   }
+  ],
+  "fixes": 279,
+  "by_disposition": {
+   "not applied": 6,
+   "applied": 177,
+   "noted": 25,
+   "applied in wording, not as a code": 2,
+   "already": 64,
+   "applied as \"none_known\" (No appeal known)": 3,
+   "applied through the rule": 1,
+   "not applied as the official decision": 1
+  },
+  "fields_completed": [
+   {
+    "id": "EN-8FDE3FCE",
+    "authority_name": "High Court of South Africa, Gauteng Division, Pretoria (the court named in the judges' case reference (the field was empty and is required))"
+   },
+   {
+    "id": "EN-31715B95",
+    "authority_name": "Commission nationale de l'informatique et des libertés (CNIL) (the authority named in the title and in the official decision the judges added (the field was empty and is required))"
+   },
+   {
+    "id": "EN-536B05FB",
+    "authority_name": "First Judicial District Court, Santa Fe (New Mexico) (the court named in the judges' case reference (the field was empty and is required))"
+   },
+   {
+    "id": "EN-6EBBCB5B",
+    "authority_name": "Tribunal de Justiça de São Paulo (8ª Câmara de Direito Público); first instance: 37ª Vara Cível de São Paulo (the courts named in the court's notice the judges added and in the title (the field was empty and is required))"
+   },
+   {
+    "id": "EN-8F3976F0",
+    "authority_name": "Hellenic Data Protection Authority (the authority named in the judges' case reference (\"Hellenic DPA decision 13/2024\"; the field was empty and is required))"
+   }
+  ],
+  "records_with_names_removed": [
+   "EN-27A36A8B"
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "EN-29950CF2",
+   "line": 1,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Out of scope: the respondent is a natural person, and the tracker covers companies and public bodies only (entity types CO, ORG, AUTH, INST, DEPT). A criminal conviction of individuals, sourced to press only. | B: Press-only: the tracker excludes press-only cases by design (docs/ENFORCEMENT.md) a"
+  },
+  {
+   "id": "EN-4A8E05E0",
+   "line": 2,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Out of scope: the respondent is a natural person, and the tracker covers companies and public bodies only (entity types CO, ORG, AUTH, INST, DEPT). The subjects are fifteen minors in juvenile proceedings, sourced to press only. | B: Not in scope and press-only. The respondents are fifteen minors "
+  },
+  {
+   "id": "EN-4C06769D",
+   "line": 3,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; the settlement amount appears in a headline only and no court document was found. Re-admit when th"
+  },
+  {
+   "id": "EN-5984DCAD",
+   "line": 4,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; no KFTC decision or court judgment was found. The reported court outcome also needs the judgment b"
+  },
+  {
+   "id": "EN-61429DA3",
+   "line": 5,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only one broadcaster article could be opened; neither the authority decision nor the court rulings were found. Re-admit when t"
+  },
+  {
+   "id": "EN-6183E95F",
+   "line": 6,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only trade press could be opened; no complaint or order was found. Allegations are unproven. Re-admit when the official docume"
+  },
+  {
+   "id": "EN-6587F318",
+   "line": 7,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; no KFTC or court document was found. Press now reports a final fine of KRW 162.8 billion, paid, wi"
+  },
+  {
+   "id": "EN-7395942B",
+   "line": 8,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; no Senacon decision or official gazette entry was found. Re-admit when the official document is at"
+  },
+  {
+   "id": "EN-7BF6CEE1",
+   "line": 9,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Out of scope: the respondent is a natural person, and the tracker covers companies and public bodies only (entity types CO, ORG, AUTH, INST, DEPT). The AEPD resolution was opened and is genuine, but the sanctioned party is a private individual, apparently a minor. | B: Not in scope. AEPD resoluti"
+  },
+  {
+   "id": "EN-7E260658",
+   "line": 10,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; the Supreme Court ruling was not found. The applicant is a minor. Re-admit when the official docum"
+  },
+  {
+   "id": "EN-93F98E01",
+   "line": 11,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Out of scope: the respondent is a natural person, and the tracker covers companies and public bodies only (entity types CO, ORG, AUTH, INST, DEPT). A criminal case against an individual, sourced to press only. | B: Press-only: the tracker excludes press-only cases by design (docs/ENFORCEMENT.md) "
+  },
+  {
+   "id": "EN-AB4EFE36",
+   "line": 12,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only an NGO report could be opened; no court filing or docket entry was found. Re-admit when the official document is attached"
+  },
+  {
+   "id": "EN-DE1EB603",
+   "line": 13,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; no verdict form, judgment or appeal filing was found. The victims are private individuals. Re-admi"
+  },
+  {
+   "id": "EN-DEE368EF",
+   "line": 14,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; no court order was found. The petitioner is named in the caption only. Re-admit when the official "
+  },
+  {
+   "id": "EN-E0AFF425",
+   "line": 15,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only press could be opened; reports support a USD 200,000 settlement of 13 May 2025, but no court document was found. Re-admit"
+  },
+  {
+   "id": "EN-EC268402",
+   "line": 16,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Not published: the tracker method requires at least one official source (the decision, judgment, filing or the authority's own publication) and excludes press-only cases. Only a state-media report could be opened; the judgments were not found. The plaintiff is a private individual. Re-admit when "
+  },
+  {
+   "id": "EN-F0DFB11A",
+   "line": 17,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Out of scope: the respondent is a natural person, and the tracker covers companies and public bodies only (entity types CO, ORG, AUTH, INST, DEPT). The subjects are juveniles; the charging notice was opened but the disposition has no source. | B: Not in scope and core facts unsupported. The respo"
+  },
+  {
+   "id": "EN-F33703AF",
+   "line": 18,
+   "decision": "reject",
+   "before": "in_review",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of EN-143273E8, which is kept: same Autoriteit Persoonsgegevens decision of 12 April 2022, same EUR 3.7 million fine, same respondent and system (Fraude Signalering Voorziening). The source is sound; a second record would double-count the decision. Move any extra detail onto EN-143273E8"
+  },
+  {
+   "id": "EN-1B17CA5D",
+   "line": 19,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "title",
+    "decided_on",
+    "remedy",
+    "respondent_name",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "not applied: the address of the regulator's statement carries the surname of the solicitor, a private individual whose name the judges removed; it can be shown neither as the official decision nor as a source"
+    },
+    {
+     "field": "title",
+     "from": "judges",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "decided_on",
+     "from": "judges",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "remedy",
+     "from": "judges",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "respondent_name",
+     "from": "judges",
+     "disposition": "applied: respondent_name written"
+    }
+   ],
+   "refused": "Not published: the only official source the judges opened (the Victorian Legal Services Board's statement) has the solicitor's surname in its web address, and a private individual's name may not appear in any public field (owner decision 17). Without it the record has only a press source, so its checklist (an official source) refuses it as well. Re-admit when an official address without the name is found. Not published: the record's checklist refuses it (No official source (a decision, judgment, filing or the authority’s own publication))."
+  },
+  {
+   "id": "EN-27A36A8B",
+   "line": 20,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [
+    "title"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "case_reference",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "names_removed": [
+    "title"
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-2BA269E3",
+   "line": 21,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "appeal_note",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-40AD41D8",
+   "line": 22,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-50FB050A",
+   "line": 23,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-5869B2C9",
+   "line": 24,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-606F605F",
+   "line": 25,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "procedural_status",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "appeal_note",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "respondent_position",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-6F3B7A18",
+   "line": 26,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "case_reference",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-8C30D4A3",
+   "line": 27,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "title",
+    "official_decision_url",
+    "case_reference",
+    "decided_on",
+    "status_as_of",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "judges",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "applied: official_decision_url written"
+    },
+    {
+     "field": "case_reference",
+     "from": "judges",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "decided_on",
+     "from": "judges",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "status_as_of",
+     "from": "judges",
+     "disposition": "applied: status_as_of written"
+    },
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "applied: outcome written"
+    }
+   ]
+  },
+  {
+   "id": "EN-8FDE3FCE",
+   "line": 28,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "appeal_note",
+    "official_decision_url",
+    "case_reference",
+    "authority_name",
+    "title",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "judges",
+     "disposition": "applied: the address (its note \"copy of the judgment\" is in the source's title); added as the official source"
+    },
+    {
+     "field": "case_reference",
+     "from": "judges",
+     "disposition": "applied: case number, court and date; the neutral citation \"[2025] ZAGPPHC 29\" is not confirmed, so it is not used and is also taken out of the title"
+    },
+    {
+     "field": "sources",
+     "from": "judges",
+     "disposition": "applied: added as a supporting press source"
+    },
+    {
+     "field": "decided_on",
+     "from": "judges",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "appeal_note",
+     "from": "judges",
+     "disposition": "applied: appeal_note written"
+    }
+   ],
+   "extra": {
+    "authority_name": "High Court of South Africa, Gauteng Division, Pretoria (the court named in the judges' case reference (the field was empty and is required))"
+   }
+  },
+  {
+   "id": "EN-D289A903",
+   "line": 29,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "authority_name",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "action_type",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "alleged_violation",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "decided_on",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "appeal_status",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "final_status",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-DCA5ACF9",
+   "line": 30,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "outcome",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    },
+    {
+     "field": "procedural_status",
+     "from": "judges",
+     "disposition": "noted: kept in the editor notes for re-admission (the record is rejected)"
+    }
+   ],
+   "note": "Reject (unpublished, not deleted). B identified the official document but could not open it, and the tie-breaker's own attempt on 8 Dec 2026 also got HTTP 403 (or no answer) from the official host. The method requires an official source we opened and read (codebook enforcement.md: 'It contains the a"
+  },
+  {
+   "id": "EN-06209FA4",
+   "line": 31,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "case_reference",
+    "appeal_note",
+    "decided_on",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: the date of the court's press release (12 June 2026); the date of the decision itself is not published; the note on the date is in the record's text"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "appeal_note",
+     "from": "A",
+     "disposition": "applied: appeal_note written"
+    },
+    {
+     "field": "procedural_status",
+     "from": "B",
+     "disposition": "applied in wording, not as a code: the status vocabulary has no code for interim relief (\"preliminary finding\" is an authority's provisional view); the record keeps \"Decision or judgment\" with final status \"pending\" and appeal \"possible\", and its title and outcome say it is an interim injunction that is not final"
+    }
+   ]
+  },
+  {
+   "id": "EN-09C9496F",
+   "line": 32,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sanction_amount",
+    "sanction_currency",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "applied: no amount (the two judgments are proposed and partly suspended; the 20.9 million figure is in no source); the two figures are kept in the outcome text, as the method says for a proposed amount"
+    },
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: the outcome now says the orders are proposed and their entry by the court is not confirmed; the ban and the two partly suspended judgments stay in the text"
+    },
+    {
+     "field": "alleged_violation",
+     "from": "A",
+     "disposition": "already: the alleged violation is written as the FTC's allegation (\"Alleged …; settled\")"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    }
+   ]
+  },
+  {
+   "id": "EN-14D1AB4B",
+   "line": 33,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the four recipients named as the eSafety release names them, and the summary says the notices require information and are not a finding of a breach"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting press source (a republication of the release)"
+    }
+   ]
+  },
+  {
+   "id": "EN-15FC30C8",
+   "line": 34,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "appeal_note",
+    "decided_on"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: 2025-06-03, the date of the AEPD's publication; the appeal note says the decision date is not stated"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "appeal_note",
+     "from": "tie-breaker",
+     "disposition": "applied: appeal_note written"
+    }
+   ]
+  },
+  {
+   "id": "EN-19946681",
+   "line": 35,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "decided_on",
+    "official_decision_url",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (the Civil Rights Division's case page)"
+    },
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: B's wording; the court's approval and final judgment of 27 June 2022 are kept because judge A confirmed them from the DOJ case page (\"On June 27, 2022, the court approved the parties' settlement agreement and entered a final judgment\")"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting press source"
+    }
+   ]
+  },
+  {
+   "id": "EN-1C2F156B",
+   "line": 36,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: the address (its note \"copy of the order\" is in the source's title); added as the official source"
+    },
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the finding is \"no_violation\" (No violation found or claim rejected), which says the claim was dismissed; \"none\" is reserved for matters no body has decided (database rule of migration 067)"
+    }
+   ]
+  },
+  {
+   "id": "EN-201439AC",
+   "line": 37,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "outcome",
+    "decided_on",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting source (the plaintiff union's release of 10 October 2017)"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: decided_on written"
+    }
+   ]
+  },
+  {
+   "id": "EN-31715B95",
+   "line": 38,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "remedy",
+    "respondent_position",
+    "official_decision_url",
+    "title",
+    "authority_name",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (Légifrance)"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: the title gives the penalty-payment decision as SAN-2023-005 with both dates (17 April 2023 on Légifrance; 13 April 2023 in the CNIL's communication as reported)"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the Le Monde link (not reachable) is replaced by the TechCrunch article the judges opened (press, supporting)"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ],
+   "extra": {
+    "authority_name": "Commission nationale de l'informatique et des libertés (CNIL) (the authority named in the title and in the official decision the judges added (the field was empty and is required))"
+   }
+  },
+  {
+   "id": "EN-33B93C36",
+   "line": 39,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "already: no decision date is recorded (the resolution is undated)"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "already: the summary says the fine rests on Article 35 and the Article 9 charge was closed (archived)"
+    },
+    {
+     "field": "date_key",
+     "from": "B",
+     "disposition": "not applied: the main date is set by rule from the decision date, else the opening date (the tracker's normalise rule, applied on every write); the decision date is not stated, so the main date stays the opening date. The publication date is said in the summary instead"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-41B20018",
+   "line": 40,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: the date of the authority's announcement (30 September 2025); the date of the fine notice is not published; the note on the date is in the record's text"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "appeal_status",
+     "from": "A",
+     "disposition": "already: appeal status \"none_known\" (No appeal known; the vocabulary has no \"none\")"
+    },
+    {
+     "field": "final_status",
+     "from": "B",
+     "disposition": "already: final status \"final\" (the outcome and appeal note say the company accepted the fine notice)"
+    }
+   ]
+  },
+  {
+   "id": "EN-435A00C0",
+   "line": 41,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "case_reference",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "already: no decision date is recorded (the resolution carries no signature date)"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "date_key",
+     "from": "B",
+     "disposition": "not applied: the main date is set by rule from the decision date, else the opening date (the tracker's normalise rule, applied on every write); the decision date is not stated, so the main date stays the opening date. The publication date is said in the summary instead"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-520A2908",
+   "line": 42,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "outcome",
+    "respondent_position",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the summary (the record had none) is the fixed template plus the judges' sentence on the order of 21 May 2025 and that the allegations were never tried"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: both added as supporting press sources"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-536B05FB",
+   "line": 43,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "case_reference",
+    "remedy",
+    "appeal_note",
+    "outcome",
+    "official_decision_url",
+    "decided_on",
+    "sanction_amount",
+    "sanction_currency",
+    "authority_name",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A+B",
+     "disposition": "applied: added as the official source (the court's judgment)"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: \"2026-08\" (month only: the judgment date is not in its text)"
+    },
+    {
+     "field": "appeal_note",
+     "from": "A",
+     "disposition": "applied: appeal_note written"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the TechPolicy.Press report added (press, supporting); TechCrunch kept only as background for the August 2025 statement"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "tie-breaker",
+     "disposition": "applied: 375,000,000 (civil penalties, jury verdict of March 2026) with the currency USD"
+    }
+   ],
+   "extra": {
+    "authority_name": "First Judicial District Court, Santa Fe (New Mexico) (the court named in the judges' case reference (the field was empty and is required))"
+   }
+  },
+  {
+   "id": "EN-686C2143",
+   "line": 44,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "procedural_status",
+    "final_status",
+    "outcome",
+    "respondent_position",
+    "appeal_status",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "procedural_status",
+     "from": "A",
+     "disposition": "applied: procedural_status written"
+    },
+    {
+     "field": "appeal_status",
+     "from": "A",
+     "disposition": "applied as \"none_known\" (No appeal known): the appeal vocabulary has no \"unknown\"; no appeal is confirmed by a source the judges opened"
+    },
+    {
+     "field": "final_status",
+     "from": "A",
+     "disposition": "applied: final_status written"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-6EBBCB5B",
+   "line": 45,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "procedural_status",
+    "final_status",
+    "outcome",
+    "respondent_position",
+    "official_decision_url",
+    "decided_on",
+    "appeal_status",
+    "sanction_type",
+    "authority_name",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (the court's own notice)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: 2023-05-10, the date of the court's notice (the outcome says the date as reported)"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "procedural_status",
+     "from": "A",
+     "disposition": "applied: procedural_status written"
+    },
+    {
+     "field": "appeal_status",
+     "from": "A",
+     "disposition": "applied as \"none_known\" (No appeal known): the appeal vocabulary has no \"unknown\"; no appeal is confirmed by a source the judges opened"
+    },
+    {
+     "field": "final_status",
+     "from": "A",
+     "disposition": "applied: final_status written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: both added as supporting sources (the claimant's release; the first-instance judgment)"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "sanction_type",
+     "from": "B",
+     "disposition": "applied: \"damages\" (collective moral damages, not a fine)"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ],
+   "extra": {
+    "authority_name": "Tribunal de Justiça de São Paulo (8ª Câmara de Direito Público); first instance: 37ª Vara Cível de São Paulo (the courts named in the court's notice the judges added and in the title (the field was empty and is required))"
+   }
+  },
+  {
+   "id": "EN-7C8FD4D9",
+   "line": 46,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "final_status",
+    "appeal_status",
+    "appeal_note",
+    "ai_system_name",
+    "respondent_position",
+    "outcome",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the summary (the record had none) is the fixed template plus what the Supreme Court's opinion says, in the judges' words"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: no decision date; the two dates in no source the judges opened (7 Feb 2017, 14 May 2018) are taken out of the outcome"
+    },
+    {
+     "field": "final_status",
+     "from": "A",
+     "disposition": "applied: final status \"final\", appeal status \"decided\" and the appeal note \"Appeal dismissed as moot by the Supreme Court of Arkansas on 11 April 2019 (2019 Ark. 100)\""
+    },
+    {
+     "field": "ai_system_name",
+     "from": "A",
+     "disposition": "applied: described as the hours-allocation algorithm; \"RUGs\" is kept because the court's ruling names it (judge B's quote: \"barred from using the RUGs methodology\"); the ArPath label, in no source opened, is dropped"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: the judges' sentence, without the unsourced sentence on federal Medicaid expectations"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: kept (B), without the two dates in no opened source (A)"
+    }
+   ]
+  },
+  {
+   "id": "EN-862C2420",
+   "line": 47,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "remedy",
+    "respondent_position",
+    "authority_name",
+    "official_decision_url",
+    "decided_on",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A+B",
+     "disposition": "applied: added as the official source"
+    },
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "applied: respondent_position written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: the date of the announcement of the proposed stipulated order (26 November 2024); entry by the court is not confirmed; the note on the date is in the record's text"
+    },
+    {
+     "field": "authority_name",
+     "from": "B",
+     "disposition": "applied: authority_name written"
+    }
+   ]
+  },
+  {
+   "id": "EN-8A79EEC7",
+   "line": 48,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "alleged_violation",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: the address (its note \"the application as filed\" is in the source's title); added as the official source establishing the status"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "already: the respondent's position says no public statement was found in the sources consulted"
+    },
+    {
+     "field": "alleged_violation",
+     "from": "B",
+     "disposition": "applied: alleged_violation written"
+    }
+   ]
+  },
+  {
+   "id": "EN-8F3976F0",
+   "line": 49,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "remedy",
+    "respondent_position",
+    "official_decision_url",
+    "authority_name",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source"
+    },
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "remedy",
+     "from": "B",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the Computer Weekly article is replaced by the authority's announcement on the EDPB site (the address of judge A's fix; B's shorter address is the same page) and the Hellenic DPA's own release"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ],
+   "extra": {
+    "authority_name": "Hellenic Data Protection Authority (the authority named in the judges' case reference (\"Hellenic DPA decision 13/2024\"; the field was empty and is required))"
+   }
+  },
+  {
+   "id": "EN-98D3A60C",
+   "line": 50,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "alleged_violation",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: the address (its note \"the complaint as filed\" is in the source's title); added as the official source establishing the status"
+    },
+    {
+     "field": "opened_on",
+     "from": "A+B",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "alleged_violation",
+     "from": "B",
+     "disposition": "applied: alleged_violation written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "already: the respondent's position says no public statement was found in the sources consulted"
+    }
+   ]
+  },
+  {
+   "id": "EN-9AADB5D8",
+   "line": 51,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "procedural_status",
+    "outcome",
+    "respondent_position",
+    "appeal_status",
+    "final_status",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the summary (the record had none) is the fixed template plus the two fines and the order to Alipay, in the judges' words"
+    },
+    {
+     "field": "procedural_status",
+     "from": "A",
+     "disposition": "applied: procedural_status written"
+    },
+    {
+     "field": "appeal_status",
+     "from": "A",
+     "disposition": "applied as \"none_known\" (No appeal known): the appeal vocabulary has no \"unknown\"; no appeal is confirmed by a source the judges opened"
+    },
+    {
+     "field": "appeal_note",
+     "from": "A",
+     "disposition": "already: no appeal note is recorded"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-9D5B7186",
+   "line": 52,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "official_decision_url",
+    "sanction_amount",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (the tribunal's decision)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "applied: 812.02 (the outcome text says CAD 812.02)"
+    },
+    {
+     "field": "sanction_type",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "sanction_currency",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "case_reference",
+     "from": "A+B",
+     "disposition": "applied: case_reference written"
+    }
+   ]
+  },
+  {
+   "id": "EN-9E8BE3EC",
+   "line": 53,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "case_reference",
+    "respondent_position",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: the address (its note \"copy of the complaint as filed\" is in the source's title); added as the official source establishing the status"
+    },
+    {
+     "field": "opened_on",
+     "from": "A+B",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-A840D0B3",
+   "line": 54,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sanction_amount",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "applied: 50,000 (the amount to be paid); the USD 18 million judgment, largely suspended, stays in the outcome text and is not shown as paid"
+    },
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: the outcome now says the order is proposed (Commission vote 2-0) and its entry by the court is not confirmed; the ban and both figures stay in the text"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    }
+   ]
+  },
+  {
+   "id": "EN-AC5B22B5",
+   "line": 55,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "outcome",
+    "decided_on",
+    "title",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: added as the official source"
+    },
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "title",
+     "from": "B",
+     "disposition": "applied: title written"
+    }
+   ]
+  },
+  {
+   "id": "EN-AD1226C9",
+   "line": 56,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sanction_amount",
+    "sanction_currency",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: the outcome now says the order is proposed (vote 3-0) and its entry by the court is not confirmed; the ban, the partly suspended USD 25 million judgment and the turnover stay in the text"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "applied: no amount (the USD 25 million judgment is partly suspended and is not shown as paid); the figure stays in the outcome text"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    }
+   ]
+  },
+  {
+   "id": "EN-B3DDDA89",
+   "line": 57,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: 2026-04-30, the date of the AGCM's announcement (the summary says the authority announced the closure on that date)"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-B45465C4",
+   "line": 58,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "remedy",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-B4B776FC",
+   "line": 59,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "title",
+    "official_decision_url",
+    "outcome",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (the court's order with the settlement agreement)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: the outcome is attributed to the settlement agreement filed with the court's order and, as summarised, to the plaintiff's counsel (the ACLU)"
+    },
+    {
+     "field": "title",
+     "from": "tie-breaker",
+     "disposition": "applied: title written"
+    }
+   ]
+  },
+  {
+   "id": "EN-B888E5BC",
+   "line": 60,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "respondent_position",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting source (a law firm's report on the settlement)"
+    }
+   ]
+  },
+  {
+   "id": "EN-C12D221A",
+   "line": 61,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "respondent_position",
+    "official_decision_url",
+    "sanction_type",
+    "remedy",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (the commission's press release)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sanction_type",
+     "from": "A",
+     "disposition": "applied: sanction type \"other\" (Other sanction or measure; the vocabulary has no code for a recommendation or guidance), with the judges' words in the remedy: a recommendation under Art. 42(1) and guidance under Art. 41, no fine"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-C2503472",
+   "line": 62,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "outcome",
+    "appeal_note",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: the first-instance judgment in the repository of the Ministerio Público de la Defensa, added as the official source"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the Diario Judicial report (press, supporting) and the appeal ruling (court judgment, supporting; opened by the tie-breaker)"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "appeal_note",
+     "from": "tie-breaker",
+     "disposition": "applied: appeal_note written"
+    },
+    {
+     "field": "sources",
+     "from": "tie-breaker",
+     "disposition": "already: the same two sources as the fix above"
+    }
+   ]
+  },
+  {
+   "id": "EN-C542FEB7",
+   "line": 63,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sanction_amount",
+    "sanction_currency",
+    "outcome"
+   ],
+   "fixes": [
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: the outcome now says the order is proposed (vote 3-0) and its entry by the court is not confirmed; the ban, the partly suspended USD 15.7 million judgment and the turnover stay in the text"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "applied: no amount (the USD 15.7 million judgment is partly suspended and is not shown as paid); the figure stays in the outcome text"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    }
+   ]
+  },
+  {
+   "id": "EN-C64AE752",
+   "line": 64,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "remedy",
+    "outcome",
+    "decided_on",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: 2026-05-20, the date the tie-breaker kept (the release as opened shows 20/05/2026)"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "date_key",
+     "from": "B",
+     "disposition": "applied through the rule: the main date follows the decision date, now 2026-05-20"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting press source (a distributed copy of the release)"
+    }
+   ]
+  },
+  {
+   "id": "EN-C8546642",
+   "line": 65,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "remedy"
+   ],
+   "fixes": [
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ],
+   "refused": "Not published: the record's checklist refuses it (No official source (a decision, judgment, filing or the authority’s own publication))."
+  },
+  {
+   "id": "EN-C9D00E95",
+   "line": 66,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authority_name",
+    "case_reference",
+    "appeal_note",
+    "official_decision_url",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: the coalition's notice (already a cited source) is the official decision address"
+    },
+    {
+     "field": "authority_name",
+     "from": "B",
+     "disposition": "applied: authority_name written"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the two counts kept apart (40 attorneys general on the notice, as Minnesota counts them; at least 42 states and the District of Columbia objecting to a separate sale, as Oregon says)"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "appeal_note",
+     "from": "B",
+     "disposition": "applied: appeal_note written"
+    }
+   ]
+  },
+  {
+   "id": "EN-CC43640F",
+   "line": 67,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "opened_on",
+    "respondent_position",
+    "remedy",
+    "appeal_note",
+    "official_decision_url",
+    "decided_on",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A+B",
+     "disposition": "applied: added as the official source"
+    },
+    {
+     "field": "opened_on",
+     "from": "A",
+     "disposition": "applied: opened_on written"
+    },
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: the outcome now says the order is proposed (vote 3-0), subject to approval by the bankruptcy court and the district court, and its entry is not confirmed; the five-year ban stays in the text"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "applied: respondent_position written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: the date of the announcement of the proposed stipulated order (19 December 2023); the note on the date is in the record's text"
+    },
+    {
+     "field": "remedy",
+     "from": "B",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "appeal_note",
+     "from": "B",
+     "disposition": "applied: appeal_note written"
+    }
+   ]
+  },
+  {
+   "id": "EN-CE913CA4",
+   "line": 68,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "outcome",
+    "decided_on",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "already: the summary says it is a formal warning for breach of an industry standard under the Online Safety Act"
+    },
+    {
+     "field": "outcome",
+     "from": "A",
+     "disposition": "applied: outcome written"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: \"2025-09\" (month only; the release the judges opened gives the month)"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: added as a supporting press source"
+    }
+   ]
+  },
+  {
+   "id": "EN-CF0FA2C0",
+   "line": 69,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "case_reference",
+    "official_decision_url",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A+B",
+     "disposition": "applied: added as the official source establishing the status (the complaint, RECAP copy)"
+    },
+    {
+     "field": "case_reference",
+     "from": "B",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "respondent_position",
+     "from": "A",
+     "disposition": "already: the respondent's position says no public statement by Google was found in the sources consulted"
+    },
+    {
+     "field": "status_as_of",
+     "from": "B",
+     "disposition": "already: the record holds this value"
+    }
+   ]
+  },
+  {
+   "id": "EN-CF13833F",
+   "line": 70,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "case_reference",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "date_key",
+     "from": "B",
+     "disposition": "not applied: the main date is set by rule from the decision date, else the opening date (the tracker's normalise rule, applied on every write); the decision date is not stated, so the main date stays the opening date. The publication date is said in the summary instead"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-D8718648",
+   "line": 71,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "status_as_of",
+    "case_reference",
+    "official_decision_url"
+   ],
+   "fixes": [
+    {
+     "field": "status_as_of",
+     "from": "A+B",
+     "disposition": "applied: status_as_of written"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "already: the summary says it is a preventive measure and that no final finding or sanction is reported"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "final_status",
+     "from": "A",
+     "disposition": "not applied: a matter that is not final (investigation, complaint, preliminary finding, under appeal) has the final status \"pending\" by rule (normalise); the record's text says what is not known"
+    },
+    {
+     "field": "official_decision_url",
+     "from": "B",
+     "disposition": "applied: the ANPD's own release (already a cited source) is the official decision address"
+    }
+   ]
+  },
+  {
+   "id": "EN-DD29030F",
+   "line": 72,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "respondent_name",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "not applied as the official decision: the Court's press release is not the decision; the judgment itself (EUR-Lex), already the official decision address, stays, and the press release is added as a source (judge B's fix)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: the summary (the record had none) is the fixed template plus the Court's condition, in the judges' words"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the Court's press release No 186/23 added (authority announcement, supporting)"
+    },
+    {
+     "field": "respondent_name",
+     "from": "B",
+     "disposition": "applied: respondent_name written"
+    }
+   ]
+  },
+  {
+   "id": "EN-E1726922",
+   "line": 73,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A+B",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "finding",
+     "from": "A",
+     "disposition": "already: the finding is \"no_violation\" (No violation found or claim rejected), the code for the judges' words"
+    },
+    {
+     "field": "outcome",
+     "from": "B",
+     "disposition": "already: kept as the judges said (\"keep\")"
+    }
+   ]
+  },
+  {
+   "id": "EN-EF7D9E90",
+   "line": 74,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "appeal_note",
+    "respondent_position",
+    "decided_on",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: the date of the DPC's announcement (12 June 2025); the note on the date is in the record's text"
+    },
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "appeal_note",
+     "from": "B",
+     "disposition": "applied: appeal_note written"
+    },
+    {
+     "field": "final_status",
+     "from": "A",
+     "disposition": "not applied: a matter that is not final (investigation, complaint, preliminary finding, under appeal) has the final status \"pending\" by rule (normalise); the record's text says what is not known"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: both added as supporting press sources"
+    },
+    {
+     "field": "respondent_position",
+     "from": "B",
+     "disposition": "applied: respondent_position written"
+    }
+   ]
+  },
+  {
+   "id": "EN-F4A10A71",
+   "line": 75,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "case_reference",
+    "remedy",
+    "official_decision_url",
+    "finding",
+    "outcome",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "official_decision_url",
+     "from": "A",
+     "disposition": "applied: added as the official source (Légifrance)"
+    },
+    {
+     "field": "decided_on",
+     "from": "A",
+     "disposition": "applied: decided_on written"
+    },
+    {
+     "field": "case_reference",
+     "from": "A",
+     "disposition": "applied: case_reference written"
+    },
+    {
+     "field": "remedy",
+     "from": "A",
+     "disposition": "applied: remedy written"
+    },
+    {
+     "field": "procedural_status",
+     "from": "A",
+     "disposition": "applied in wording, not as a code: the record keeps \"Decision or judgment\" (the authority decided to give formal notice) and the outcome says a formal notice is not a sanction; no later closure is sourced, so none is added"
+    },
+    {
+     "field": "finding",
+     "from": "B",
+     "disposition": "applied: finding \"violation\" (a breach found in a formal notice; no sanction, as the outcome says)"
+    }
+   ]
+  },
+  {
+   "id": "EN-F9EF1BED",
+   "line": 76,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "decided_on",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "sanction_amount",
+     "from": "A",
+     "disposition": "already: the record holds this value"
+    },
+    {
+     "field": "decided_on",
+     "from": "B",
+     "disposition": "applied: 2025-05-20 (the payment, after which the proceedings ended) as the decision and main date; the summary says the resolution states no decision date"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "already: the summary says the proposed EUR 160,000 was reduced to EUR 96,000 on acknowledgement and voluntary payment"
+    }
+   ]
+  }
+ ]
+}
