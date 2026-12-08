@@ -8,3 +8,4 @@ Resume rule: read the three .jsonl files; a country with all seven coverage line
 
 ## Log (append-only)
 - 8 Dec 2026: round started; dedup index built from research-2026-12 and the preview data (core.json, explorer.json, extra.json).
+- ZA done: law ZA-001 (POPIA), ZA-002 (FSCA/PA/SARB AI discussion paper), ZA-003 (SAHPRA AI/ML devices); enforcement ZA-001 (MDPMI remedial actions incl. OpenAI); coverage C1-C7. Blocked: www.saflii.org (403), www.dcdt.gov.za (TLS, already listed).

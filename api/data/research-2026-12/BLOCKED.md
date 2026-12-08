@@ -263,3 +263,4 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - www.dpb.gov.in | connection reset (curl 56) on 8 Dec 2026; not worked around | p4 core-countries round 2 APAC (in-dpb, India DPA) | 2026-12-08
 - doca.gov.in (/ccpa/) | TLS certificate could not be verified through the session proxy (curl 60); not retried with verification off | p4 core-countries round 2 APAC (in-ccpa) | 2026-12-08
 - www.gov.cn/zhengce/zhengceku/ (listing root only) | HTTP 403; document pages under it answered 200 | p4 core-countries round 2 APAC (cn-gov-zhengceku) | 2026-12-08
+- www.saflii.org | HTTP 403 to one automated request on 8 Dec 2026; not worked around (South African court rulings on AI from 2025 left as leads) | p4 core-countries round 2 EMEA (South Africa, za-saflii) | 2026-12-08
