@@ -708,6 +708,26 @@ export async function withdrawForAudit(outer: Db, d: ObservatoryDef, id: string,
   });
 }
 
+/**
+ * Reject a never-published candidate by a RECORDED DECISION that is not a person's review (owner decision 17 of 8 Dec 2026:
+ * no human review queue; held records get a final decision from independent judges). candidate/in review → rejected, with
+ * the reason; never deleted. The trail line names the system step and the decision (reference); a record version follows.
+ */
+export async function rejectByDecision(outer: Db, d: ObservatoryDef, id: string, o: { by: string; reason: string; reference: string }) {
+  const actor: Actor = { name: o.by, kind: 'system' };
+  const why = cleanText(o.reason)?.slice(0, 1000) ?? null;
+  if (!why) throw new ObservatoryError('reason_required', 400);
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    if (s.state === 'rejected') return { id, state: 'rejected', unchanged: true };
+    if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
+    if (s.first_published_at) throw new ObservatoryError('published_before', 409, { message: 'Published before: use unpublish with a reason.' });
+    await db.query(`UPDATE obs_records SET state = 'rejected', state_reason = $2, updated_at = now() WHERE id = $1`, [id, why]);
+    await afterWrite(db, d, id, actor, 'rejected', [{ field: 'state', from: s.state, to: 'rejected' }], `${why} (${o.reference})`.slice(0, 4000));
+    return { id, state: 'rejected', unchanged: false };
+  });
+}
+
 /** published → unpublished (with a reason; listed publicly as withdrawn); candidate/in review → rejected; rejected/unpublished → in review. */
 export async function moveRecord(outer: Db, d: ObservatoryDef, id: string, to: 'unpublished' | 'rejected' | 'in_review' | 'archived', actor: Actor, reason?: string | null) {
   needPerson(actor);

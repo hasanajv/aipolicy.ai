@@ -14,7 +14,7 @@ import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { IMPACT_ASSESSMENTS, candidatesOf, collectForAssessments, linkAssessmentSources, prepareAssessments, proposeRegisterLinks, publishedAssessment, scheduleAssessmentCollection, typeByRule } from '../src/modules/datasets/impact-assessments/index.js';
 import { ENFORCEMENT } from '../src/modules/datasets/enforcement/index.js';
-import { createRecord, publishRecord, updateRecord, checklist, loadRecord, type Actor } from '../src/modules/observatory/store.js';
+import { createRecord, publishRecord, updateRecord, checklist, loadRecord, rejectByDecision, type Actor } from '../src/modules/observatory/store.js';
 import type { FullRecord } from '../src/modules/observatory/types.js';
 import { syncRegistry } from '../src/modules/sources/sync.js';
 import { syncReview } from '../src/modules/review/sync.js';
@@ -292,6 +292,20 @@ describe('relationships: two signals, proposed, confirmed only by a person', () 
 });
 
 describe('the publication rule and the public API (listed by migration 125)', () => {
+  it('a candidate rejected by a recorded decision (owner decision 17) is kept with its reason, never deleted; a published record cannot be rejected this way', async () => {
+    const ctx = await setup();
+    const r = await createRecord(ctx.db, IMPACT_ASSESSMENTS, { key: 'test:reject-by-decision', fields: COMPLETE, sources: SOURCES }, SYSTEM);
+    await expect(rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, r.id, { by: 'import (test)', reason: ' ', reference: 'test' })).rejects.toMatchObject({ code: 'reason_required' });
+    const out = await rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, r.id, { by: 'import (test)', reason: 'Out of scope: the linked document does not assess this system.', reference: 'decision file line 1' });
+    expect(out).toMatchObject({ state: 'rejected', unchanged: false });
+    const row = (await ctx.db.query<any>(`SELECT state, state_reason FROM obs_records WHERE id = $1`, [r.id])).rows[0];
+    expect(row).toMatchObject({ state: 'rejected', state_reason: 'Out of scope: the linked document does not assess this system.' });
+    const h = (await ctx.db.query<any>(`SELECT actor, actor_kind, action, note FROM obs_history WHERE record_id = $1 ORDER BY id DESC LIMIT 1`, [r.id])).rows[0];
+    expect(h).toMatchObject({ actor: 'import (test)', actor_kind: 'system', action: 'rejected' });
+    expect(h.note).toContain('decision file line 1');
+    expect((await rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, r.id, { by: 'import (test)', reason: 'again', reference: 'x' })).unchanged).toBe(true);   // idempotent
+    expect((await ctx.call('GET', `/v1/impact-assessments/records/${r.id}`)).status).toBe(404);
+  });
   it('a system cannot publish; a person publishes from review; the public API states the rules; listed; export behind the reader gate; rollback', async () => {
     const ctx = await setup();
     const r = await createRecord(ctx.db, IMPACT_ASSESSMENTS, { key: 'test:pub', fields: COMPLETE, sources: SOURCES }, SYSTEM);
