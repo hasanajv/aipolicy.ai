@@ -280,3 +280,6 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - www.parliament.gov.eg, sis.gov.eg | TLS certificate could not be verified through the session proxy (curl error 60); not retried with verification off | p4 core-countries round 2 EMEA (Egypt legislature, State Information Service) | 2026-12-08
 - www.senategov.eg | proxy could not connect (CONNECT tunnel failed, response 502) | p4 core-countries round 2 EMEA (Egypt Senate) | 2026-12-08
 - www.eca.gov.eg | TLS handshake reset again (curl error 35) | p4 core-countries round 2 EMEA (Egypt Competition Authority) | 2026-12-08
+- a05.bocongan.gov.vn | connection reset (curl 56) | p4 core-countries round 2 APAC (vn-a05, Vietnam DPA) | 2026-12-08
+- vcca.gov.vn, anle.toaan.gov.vn | TLS certificate could not be verified through the session proxy (curl 60); not retried with verification off | p4 core-countries round 2 APAC (vn-vcca, vn-toaan-banan) | 2026-12-08
+- congbobanan.toaan.gov.vn | TLS handshake failed (curl 35) | p4 core-countries round 2 APAC (vn-toaan-banan) | 2026-12-08
